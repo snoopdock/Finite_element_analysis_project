@@ -1669,6 +1669,12 @@ class RepositoryInvestigator:
             ],
         }
 
+    def _finalization_source_candidate_limit(self, requested_limit: int) -> int:
+        """Bound candidate IDs per declared source path while preserving path coverage."""
+        if self._required_source_paths and not self._required_source_anchors:
+            return min(requested_limit, max(5, 3 * len(self._required_source_paths)))
+        return requested_limit
+
     def _finalization_context_messages(
         self,
         *,
@@ -1708,12 +1714,13 @@ class RepositoryInvestigator:
                 "response_sha256": summary.response_sha256,
                 "response": self._compact_for_model(
                     self._model_response_view(summary),
-                    string_limit=max(80, string_limit),
-                    list_limit=max(2, list_limit),
+                    string_limit=max(24, string_limit),
+                    list_limit=max(1, list_limit),
                 ),
             }
 
         anchor_witnesses = self._required_anchor_reference_candidates()
+        candidate_limit = self._finalization_source_candidate_limit(candidate_limit)
         if self._required_source_anchors:
             # In a task with exact required line anchors, the model needs those
             # witnesses, not every incidental source line from every read. This
@@ -1742,7 +1749,6 @@ class RepositoryInvestigator:
             "initial_repository_evidence": summary_view,
             "evidence_ledger": evidence_items,
             "source_reference_candidates": candidates,
-            "required_source_coverage": self._required_source_coverage(),
         }
         # Keep graph telemetry in the final report, but do not duplicate the
         # full graph-coverage object into model context when graph interaction
@@ -1956,7 +1962,9 @@ class RepositoryInvestigator:
             "target_exceeded": chosen_chars > target_chars,
             "evidence_items_retained": len(self._ledger),
             "source_reference_candidates_retained": len(
-                self._available_source_reference_candidates(maximum=chosen_meta[2])
+                self._source_reference_candidate_index(
+                    maximum=self._finalization_source_candidate_limit(chosen_meta[2])
+                )
             ) if chosen_meta[2] else 0,
             "detail_level": chosen_meta[0],
             "response_details_included": chosen_meta[3],
