@@ -58,6 +58,7 @@ def test_recovery_feedback_is_compacted_before_exact_source_candidates_are_dropp
     # Graph coverage remains in the final report, but must not consume model
     # context when this investigation did not require graph interaction.
     assert "graph_interaction_coverage" not in latest_context
+    assert "required_source_coverage" not in latest_context
     assert latest_context["source_reference_candidates"] == [{
         "candidate_id": _source_reference_candidate_id({
             "evidence_id": "E0002", "path": SOURCE, "line": 2, "source_sha256": SOURCE_HASH
@@ -81,6 +82,17 @@ def test_recovery_feedback_is_compacted_before_exact_source_candidates_are_dropp
     assert "Do not request tools" in compacted_feedback["message"]
     assert len(compacted_feedback["message"]) <= 240
     assert "not-json" not in json.dumps({"messages": provider.messages, "report": report})
+
+
+
+def test_required_source_candidate_index_is_bounded_per_path_not_globally_truncated():
+    investigator, _ = _investigator([])
+    investigator._required_source_paths = ("one.py", "two.py", "three.py")
+    assert investigator._finalization_source_candidate_limit(80) == 9
+    investigator._required_source_paths = tuple(f"module_{index}.py" for index in range(12))
+    assert investigator._finalization_source_candidate_limit(80) == 36
+    investigator._required_source_paths = ()
+    assert investigator._finalization_source_candidate_limit(80) == 80
 
 
 def test_finalization_token_reserve_protects_future_reserved_rounds():
