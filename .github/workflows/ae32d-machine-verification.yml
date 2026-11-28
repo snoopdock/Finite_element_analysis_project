@@ -28,6 +28,7 @@ on:
       - tests/semantic_audit/test_ae32d_c3_executor.py
       - tests/semantic_audit/test_ae32d_c3_fake_provider_execution.py
       - tests/semantic_audit/test_ae32d_c3_end_to_end.py
+      - tests/semantic_audit/test_ae32d_c3_budget_stress.py
       - tests/semantic_audit/test_ae32c_cost_estimation.py
       - tools/ae32d_trial_contracts.py
       - tools/ae32d_validate_rule_catalog.py
@@ -183,6 +184,13 @@ jobs:
         env:
           AE32D_CASE_SOURCE_ROOT: ${{ github.workspace }}/.ae32d-case-source
         run: python -m pytest tests/semantic_audit/test_ae32d_c3_end_to_end.py -q
+
+      - name: Stress C3 candidate budget on pinned representative cases (fake provider only)
+        env:
+          AE32D_CANDIDATE_SOURCE_ROOT: ${{ github.workspace }}/.ae32d-candidate-source
+          AE32D_CASE_SOURCE_ROOT: ${{ github.workspace }}/.ae32d-case-source
+          AE32D_EXTENDED_SOURCE_ROOT: ${{ github.workspace }}/.ae32d-extended-source
+        run: python -m pytest tests/semantic_audit/test_ae32d_c3_budget_stress.py -q -s
 
       - name: Test deterministic outcome classifier
         run: python -m unittest discover -s tests/semantic_audit -p 'test_ae32d_score_outcomes.py' -v
