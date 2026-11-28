@@ -357,3 +357,57 @@ def test_real_c1_c2_retained_c3_session_completes_within_budget():
             assert reservation["max_total_tokens"] == 30_720
             assert reservation["projected_reserved_tokens"] > 30_720
             assert production_report["budget"]["finalization_token_reserve_total"] == 21_504
+
+        # Evaluate a tighter runtime profile without changing the registered
+        # hard ceilings: two evidence turns, then one diagnosis turn plus two
+        # protected recovery turns. The fake provider validates orchestration
+        # and reservation arithmetic only; it is not a live-provider trial.
+        candidate_authorization = dict(authorization)
+        candidate_authorization.update(
+            max_model_rounds=5,
+            max_tool_calls=12,
+            max_tokens_per_call=768,
+            finalization_max_tokens_per_call=1_024,
+            max_total_tokens=30_720,
+            max_elapsed_seconds=900,
+            max_cost_usd=0.50,
+        )
+        candidate_request_package = build_c_request_package(
+            c_projection, b_report, candidate_authorization
+        )
+        candidate_provider = CloudflareDeterministicFakeProvider([
+            action_tool("read_source_file", {
+                "path": "helper.py", "start_line": 1, "end_line": 2,
+            }),
+            action_tool("read_source_file", {
+                "path": "expected_behavior.json", "start_line": 1, "end_line": 40,
+            }),
+            _final_action_with_required_source_refs(root),
+        ])
+        candidate_provider.max_logical_calls = candidate_authorization["max_model_rounds"]
+        candidate_provider.max_tokens_per_call = candidate_authorization["max_tokens_per_call"]
+        with prepare_c3_execution(
+            c_projection,
+            b_report,
+            candidate_request_package,
+            c2_report,
+            candidate_authorization,
+            root,
+            manual_dispatch_confirmed=True,
+        ) as candidate_session:
+            candidate_report = candidate_session.run(candidate_provider)
+            assert candidate_report["status"] == "completed", {
+                "stop_reason": candidate_report.get("stop_reason"),
+                "provider_calls": candidate_provider.calls,
+                "budget": candidate_report.get("budget"),
+            }
+            assert candidate_provider.calls == 3
+            assert candidate_report["snapshot_check_status"] == "verified"
+            assert candidate_report["budget"]["max_rounds"] == 5
+            assert candidate_report["budget"]["finalization_start_round"] == 3
+            assert candidate_report["budget"]["finalization_rounds_used"] == 1
+            assert candidate_report["budget"]["finalization_token_reserve_total"] == 6_144
+            assert candidate_report["budget"]["reserved_token_estimate"] <= 30_720
+            assert candidate_report["budget"]["finalization_context_fit"] is True
+            assert candidate_report["required_source_coverage"]["status"] == "complete"
+            assert candidate_report["graph_interaction_coverage"]["graph_follow_through_complete"] is True
