@@ -348,3 +348,131 @@ def test_candidate_runtime_profile_completes_pinned_c3_budget_stress():
     print("AE45_C3_PINNED_CASE_FULL_BUDGET_STRESS=" + json.dumps(
         measurements, ensure_ascii=True, sort_keys=True
     ))
+
+
+def test_candidate_runtime_profile_preserves_one_finalization_recovery_round():
+    case_id = "AE32D-CANDIDATE-AMBIGUOUS-PROVIDER-001"
+    record = _case_record(case_id)
+    source = _source_root("AE32D_CASE_SOURCE_ROOT")
+    expected_sha = record["source"]["source_commit_sha"]
+    assert _git_head(source) == expected_sha
+
+    b_projection = build_sanitized_task_projection(
+        record, experiment_id="AE45-C3-RECOVERY-STRESS", condition="B_graph"
+    )
+    c_projection = build_sanitized_task_projection(
+        record, experiment_id="AE45-C3-RECOVERY-STRESS", condition="C_graph_llm"
+    )
+    b_report = run_graph_assisted_audit(b_projection, source)
+    preflight = build_c_preflight(b_report)
+    authorization = build_auth(preflight)
+    authorization.update(
+        max_model_rounds=5,
+        max_tool_calls=12,
+        max_tokens_per_call=768,
+        finalization_max_tokens_per_call=1_024,
+        max_total_tokens=30_720,
+        max_elapsed_seconds=900,
+        max_cost_usd=0.50,
+    )
+    request_package = build_c_request_package(
+        c_projection, b_report, authorization
+    )
+    assert request_package["status"] == "prepared_manual_only"
+    c2_report = verify_c_graph_snapshot(c_projection, b_report, source)
+    assert c2_report["status"] == "verified"
+
+    with prepare_c3_execution(
+        c_projection,
+        b_report,
+        request_package,
+        c2_report,
+        authorization,
+        source,
+        manual_dispatch_confirmed=True,
+    ) as session:
+        request = request_package["request"]
+        graph_target = request["investigation_requirements"]["required_graph_target"]
+        required_paths = request["investigation_requirements"]["required_source_paths"]
+        context_paths = request["investigation_requirements"]["required_context_paths"]
+        graph_query = next(
+            (
+                item for item in b_report["graph_retrieval"]
+                if item["tool"] == "graph_neighbors"
+                and item["arguments"].get("node") == graph_target
+            ),
+            None,
+        )
+        surfaced_paths = (
+            graph_query["payload"].get("source_paths", [])
+            if graph_query is not None else []
+        )
+        graph_followthrough_target = next(
+            (
+                path for path in surfaced_paths
+                if path in required_paths and path != graph_target
+            ),
+            graph_target,
+        )
+        second_target = next(
+            (path for path in context_paths if path != graph_followthrough_target),
+            context_paths[0],
+        )
+        provider_holder = {}
+
+        def append_recovery_final():
+            provider = provider_holder["provider"]
+            if provider.calls == 4:
+                provider.responses.append(
+                    _final_action_from_ledger(session, required_paths)
+                )
+
+        provider = AdaptiveBudgetCloudflareFake([
+            action_tool("read_source_file", {
+                "path": graph_followthrough_target, "start_line": 1, "end_line": 20,
+            }),
+            action_tool("read_source_file", {
+                "path": second_target, "start_line": 1, "end_line": 40,
+            }),
+            "not-json",
+        ], on_chat=append_recovery_final)
+        provider_holder["provider"] = provider
+        report = session.run(provider)
+
+        assert report["status"] == "completed", {
+            "stop_reason": report.get("stop_reason"),
+            "provider_calls": provider.calls,
+            "budget": report.get("budget"),
+        }
+        assert provider.calls == 4
+        assert report["budget"]["finalization_rounds_used"] == 2
+        assert report["budget"]["finalization_rejections_used"] == 1
+        assert report["budget"]["finalization_context_rebuilds"] >= 2
+        assert report["budget"]["finalization_context_future_reserve_tokens"] == 2_048
+        assert report["budget"]["finalization_context_response_reservation"] == 1_024
+        assert report["budget"]["finalization_context_safety_margin_tokens"] == 1_024
+        assert report["budget"]["finalization_context_fit"] is True
+        reservation = report["budget"]["last_provider_reservation_check"]
+        assert reservation["decision"] == "accepted"
+        assert reservation["projected_reserved_tokens"] <= 30_720 - 1_024
+        assert report["required_source_coverage"]["status"] == "complete"
+        assert report["investigation_context_coverage"]["required_context_contract"]["status"] == "complete"
+        assert report["graph_interaction_coverage"]["graph_follow_through_complete"] is True
+        assert any(
+            event.get("event") == "finalization_context_compacted"
+            and event.get("round") == 4
+            for event in report["errors"]
+        )
+
+        print("AE45_C3_FINALIZATION_RECOVERY_STRESS=" + json.dumps({
+            "case_id": case_id,
+            "provider_calls": provider.calls,
+            "finalization_rounds_used": report["budget"]["finalization_rounds_used"],
+            "finalization_rejections_used": report["budget"]["finalization_rejections_used"],
+            "finalization_context_future_reserve_tokens": report["budget"]["finalization_context_future_reserve_tokens"],
+            "finalization_context_safety_margin_tokens": report["budget"]["finalization_context_safety_margin_tokens"],
+            "projected_reserved_tokens": reservation["projected_reserved_tokens"],
+            "remaining_token_headroom": 30_720 - reservation["projected_reserved_tokens"],
+            "status": report["status"],
+            "stop_reason": report["stop_reason"],
+        }, ensure_ascii=True, sort_keys=True))
