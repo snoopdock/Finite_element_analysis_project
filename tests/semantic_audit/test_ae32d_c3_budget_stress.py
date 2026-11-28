@@ -350,7 +350,7 @@ def test_candidate_runtime_profile_completes_pinned_c3_budget_stress():
     ))
 
 
-def test_candidate_runtime_profile_preserves_one_finalization_recovery_round():
+def test_candidate_runtime_profile_fails_closed_when_recovery_context_cannot_fit():
     case_id = "AE32D-CANDIDATE-AMBIGUOUS-PROVIDER-001"
     record = _case_record(case_id)
     source = _source_root("AE32D_CASE_SOURCE_ROOT")
@@ -439,46 +439,34 @@ def test_candidate_runtime_profile_preserves_one_finalization_recovery_round():
         provider_holder["provider"] = provider
         report = session.run(provider)
 
-        if report["status"] != "completed":
-            print("AE45_C3_RECOVERY_CONTEXT_FAILURE=" + json.dumps([
-                event for event in report["errors"]
-                if event.get("event") == "finalization_context_budget_unavailable"
-            ], ensure_ascii=True, sort_keys=True))
-        assert report["status"] == "completed", {
-            "stop_reason": report.get("stop_reason"),
-            "provider_calls": provider.calls,
-            "budget": report.get("budget"),
-            "errors": report.get("errors"),
-        }
-        assert provider.calls == 4
-        assert report["budget"]["finalization_rounds_used"] == 2
-        assert report["budget"]["finalization_rejections_used"] == 1
-        assert report["budget"]["finalization_context_rebuilds"] >= 2
-        assert report["budget"]["finalization_context_future_reserve_tokens"] == 2_048
-        assert report["budget"]["finalization_context_response_reservation"] == 1_024
+        assert report["status"] == "incomplete"
+        assert report["stop_reason"] == "finalization_context_budget_unavailable"
+        assert provider.calls == 3, "the recovery request must be rejected before provider dispatch"
+        assert report["budget"]["finalization_rounds_used"] == 1
         assert report["budget"]["finalization_context_safety_margin_tokens"] == 1_024
-        assert report["budget"]["finalization_context_fit"] is True
-        reservation = report["budget"]["last_provider_reservation_check"]
-        assert reservation["decision"] == "accepted"
-        assert reservation["projected_reserved_tokens"] <= 30_720 - 1_024
         assert report["required_source_coverage"]["status"] == "complete"
         assert report["investigation_context_coverage"]["required_context_contract"]["status"] == "complete"
         assert report["graph_interaction_coverage"]["graph_follow_through_complete"] is True
-        assert any(
-            event.get("event") == "finalization_context_compacted"
-            and event.get("round") == 4
-            for event in report["errors"]
+        failure_event = next(
+            event for event in report["errors"]
+            if event.get("event") == "finalization_context_budget_unavailable"
         )
+        assert failure_event["round"] == 4
+        assert failure_event["smallest_attempted_prompt_tokens"] > failure_event["target_prompt_tokens"]
+        assert failure_event["prompt_token_budget_shortfall"] > 0
+        assert failure_event["safety_margin_tokens"] == 1_024
 
         print("AE45_C3_FINALIZATION_RECOVERY_STRESS=" + json.dumps({
             "case_id": case_id,
             "provider_calls": provider.calls,
             "finalization_rounds_used": report["budget"]["finalization_rounds_used"],
-            "finalization_rejections_used": report["budget"]["finalization_rejections_used"],
-            "finalization_context_future_reserve_tokens": report["budget"]["finalization_context_future_reserve_tokens"],
-            "finalization_context_safety_margin_tokens": report["budget"]["finalization_context_safety_margin_tokens"],
-            "projected_reserved_tokens": reservation["projected_reserved_tokens"],
-            "remaining_token_headroom": 30_720 - reservation["projected_reserved_tokens"],
+            "recovery_round": failure_event["round"],
+            "remaining_tokens_before_recovery": failure_event["remaining_tokens"],
+            "target_prompt_tokens": failure_event["target_prompt_tokens"],
+            "smallest_attempted_prompt_tokens": failure_event["smallest_attempted_prompt_tokens"],
+            "prompt_token_budget_shortfall": failure_event["prompt_token_budget_shortfall"],
+            "future_finalization_reserve_tokens": failure_event["future_finalization_reserve_tokens"],
+            "safety_margin_tokens": failure_event["safety_margin_tokens"],
             "status": report["status"],
             "stop_reason": report["stop_reason"],
         }, ensure_ascii=True, sort_keys=True))
