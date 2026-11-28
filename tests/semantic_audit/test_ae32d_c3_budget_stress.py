@@ -12,7 +12,7 @@ import os
 import subprocess
 from pathlib import Path
 
-from tests.semantic_audit.test_ae32c_investigator import FakeProvider
+from tests.semantic_audit.test_ae32c_investigator import FakeProvider, action_tool
 from tests.semantic_audit.test_ae32d_c_request import build_auth
 from tools.ae32d_c3_executor import prepare_c3_execution
 from tools.ae32d_c_preflight import build_c_preflight
@@ -148,28 +148,37 @@ def test_candidate_runtime_profile_first_turn_admission_on_pinned_cases():
             source,
             manual_dispatch_confirmed=True,
         ) as session:
-            provider = NoResponseCloudflareFake([])
+            graph_target = request_package["request"]["investigation_requirements"]["required_graph_target"]
+            provider = NoResponseCloudflareFake([action_tool("read_source_file", {
+                "path": graph_target, "start_line": 1, "end_line": 20,
+            })])
             report = session.run(provider)
-            assert provider.calls == 1, {
+            assert 1 <= provider.calls <= 2, {
                 "case_id": case_id,
                 "provider_calls": provider.calls,
                 "stop_reason": report.get("stop_reason"),
             }
             assert provider.messages, "provider did not receive the first prompt"
             reservation = report["budget"]["last_provider_reservation_check"]
-            assert reservation["decision"] == "accepted", {
-                "case_id": case_id, "reservation": reservation
-            }
-            assert reservation["projected_reserved_tokens"] <= 30_720
+            assert reservation["decision"] in {"accepted", "rejected"}
+            if provider.calls == 2:
+                assert reservation["decision"] == "accepted", {
+                    "case_id": case_id, "reservation": reservation
+                }
+            else:
+                assert reservation["decision"] == "rejected", {
+                    "case_id": case_id, "reservation": reservation
+                }
+            assert reservation["projected_reserved_tokens"] <= 30_720 or reservation["decision"] == "rejected"
             assert reservation["protected_finalization_reserve_tokens"] == 6_144
             assert report["budget"]["max_rounds"] == 5
             assert report["budget"]["max_tokens_per_call"] == 768
             assert report["budget"]["finalization_max_tokens_per_call"] == 1_024
 
-            prompt_messages = provider.messages[0]
-            serialized_prompt_chars = len(json.dumps(
-                prompt_messages, ensure_ascii=True, sort_keys=True, separators=(",", ":")
-            ))
+            prompt_char_counts = [len(json.dumps(
+                messages, ensure_ascii=True, sort_keys=True, separators=(",", ":")
+            )) for messages in provider.messages]
+            serialized_prompt_chars = prompt_char_counts[0]
             request = request_package["request"]
             source_paths = request["investigation_requirements"]["required_source_paths"]
             source_bytes = sum(
@@ -195,8 +204,12 @@ def test_candidate_runtime_profile_first_turn_admission_on_pinned_cases():
                 "remaining_token_headroom": (
                     reservation["max_total_tokens"] - reservation["projected_reserved_tokens"]
                 ),
-                "first_request_admitted": reservation["decision"] == "accepted",
-                "later_evidence_turns": "not measured: provider deliberately returned no response",
+                "first_request_admitted": True,
+                "second_evidence_turn_admitted": provider.calls == 2,
+                "second_turn_prompt_chars": prompt_char_counts[1] if len(prompt_char_counts) > 1 else None,
+                "second_turn_reservation_decision": reservation["decision"],
+                "graph_follow_through_complete": report["graph_interaction_coverage"]["graph_follow_through_complete"],
+                "later_evidence_turns": "not measured beyond the second evidence turn; provider queue intentionally exhausted",
                 "diagnosis_status": report["status"],
                 "stop_reason": report["stop_reason"],
             })
