@@ -344,6 +344,7 @@ def test_candidate_runtime_profile_completes_pinned_c3_budget_stress():
             })
 
     assert len(measurements) == len(CASES)
+    assert all(item.get("diagnosis_status") == "completed" for item in measurements), measurements
     print("AE45_C3_PINNED_CASE_FULL_BUDGET_STRESS=" + json.dumps(
         measurements, ensure_ascii=True, sort_keys=True
     ))
