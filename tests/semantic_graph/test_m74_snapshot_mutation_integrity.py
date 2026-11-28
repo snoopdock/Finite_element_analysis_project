@@ -14,6 +14,7 @@ from importlib.util import find_spec
 import pytest
 
 import audit_engine.semantic_audit.graph.backend.adapter_traversal as adapter_traversal_module
+import audit_engine.semantic_audit.graph.backend.networkx_traversal as networkx_traversal_module
 from audit_engine.semantic_audit.core.semantic_graph import (
     SemanticEdge,
     SemanticGraph,
@@ -446,42 +447,53 @@ def test_g4_caller_mutation_after_final_postflight_cannot_change_pinned_query_re
 ):
     """A late caller edit cannot rewrite a result already bound to the engine snapshot."""
     _require_backend(backend)
-    if backend == "networkx":
-        pytest.skip("native adapter snapshot boundary; NetworkX has a separate engine")
     graph = _integrity_graph()
     engine = _engine(graph, backend, verify_parity=False)
+    module = (
+        networkx_traversal_module
+        if backend == "networkx" else adapter_traversal_module
+    )
     try:
+        original_fingerprint = module.graph_fingerprint
+        baseline_caller_checks = 0
+
+        def count_source_checks(candidate):
+            nonlocal baseline_caller_checks
+            digest = original_fingerprint(candidate)
+            if candidate is graph:
+                baseline_caller_checks += 1
+            return digest
+
+        monkeypatch.setattr(module, "graph_fingerprint", count_source_checks)
         expected = engine.walk("A", direction="outgoing", max_depth=2)
-        original_fingerprint = adapter_traversal_module.graph_fingerprint
+        assert baseline_caller_checks > 0
+
         caller_checks = 0
         mutation_applied = False
 
-        def mutate_after_last_source_check(candidate):
+        def mutate_after_final_source_check(candidate):
             nonlocal caller_checks, mutation_applied
             digest = original_fingerprint(candidate)
             if candidate is graph:
                 caller_checks += 1
-                # walk() performs five caller-source checks: before traversal,
-                # after traversal, pre/post projection audit, and after audit.
-                # Mutate immediately after the final check has observed the
-                # original source, i.e. in the postflight-to-return window.
-                if caller_checks == 5 and not mutation_applied:
+                # Derive the boundary from an observed dry run rather than
+                # assuming a fixed number of checks across engine classes.
+                if caller_checks == baseline_caller_checks and not mutation_applied:
                     graph.nodes[2].metadata["source"]["sha256"] = "f" * 64
                     graph.edges[0].attributes["nested"]["occurrence"] = 99
                     mutation_applied = True
             return digest
 
         monkeypatch.setattr(
-            adapter_traversal_module, "graph_fingerprint",
-            mutate_after_last_source_check,
+            module, "graph_fingerprint", mutate_after_final_source_check,
         )
         result = engine.walk("A", direction="outgoing", max_depth=2)
 
         assert mutation_applied is True
-        assert caller_checks == 5
+        assert caller_checks == baseline_caller_checks
         assert result == expected
-        # The result remains valid for the private, immutable-by-ownership
-        # snapshot. The changed caller object invalidates the next query.
+        # The result remains valid for the private, pinned snapshot. The
+        # changed caller object invalidates the next query.
         with pytest.raises(RuntimeError, match="canonical_graph_changed"):
             engine.walk("A", direction="outgoing", max_depth=2)
     finally:
