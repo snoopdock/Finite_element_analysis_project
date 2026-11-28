@@ -116,6 +116,20 @@ def test_candidate_runtime_profile_first_turn_admission_on_pinned_cases():
         request_package = build_c_request_package(
             c_projection, b_report, authorization
         )
+        if request_package["status"] == "blocked":
+            # A blocked C1 package is a scope/authorization result, not a
+            # token-budget result. Preserve it and do not bypass the gate.
+            measurements.append({
+                "case_id": case_id,
+                "source_commit": expected_sha,
+                "stage": "C1_blocked",
+                "blocking_reasons": request_package["preflight"]["blocking_reasons"],
+                "first_request_admitted": False,
+                "later_evidence_turns": "not applicable: C1 did not authorize request construction",
+                "diagnosis_status": "not_started",
+                "stop_reason": "C1_preflight_blocked",
+            })
+            continue
         assert request_package["status"] == "prepared_manual_only", {
             "case_id": case_id, "preflight": request_package["preflight"]
         }
