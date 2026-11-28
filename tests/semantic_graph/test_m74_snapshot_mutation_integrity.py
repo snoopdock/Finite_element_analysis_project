@@ -221,6 +221,21 @@ def test_g4_projection_snapshot_is_deeply_isolated_and_stale_canonical_fails_clo
 
 
 @pytest.mark.parametrize("backend", BACKENDS)
+def test_g4_engine_owned_canonical_snapshot_mutation_fails_closed(backend):
+    """The guard must inspect the engine-owned snapshot without recursion."""
+    _require_backend(backend)
+    graph = _integrity_graph()
+    engine = _engine(graph, backend, verify_parity=False)
+    try:
+        engine.graph.nodes[2].metadata["source"]["sha256"] = "e" * 64
+        with pytest.raises(RuntimeError, match="canonical_snapshot_changed"):
+            engine.walk("A", direction="outgoing", max_depth=1)
+        assert engine.runtime_report()["backend_execution"]["queries_failed"] == 1
+    finally:
+        _close_worker(engine, backend)
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
 def test_g4_canonical_mutation_during_native_adjacency_query_fails_closed(backend, monkeypatch):
     _require_backend(backend)
     graph = _integrity_graph()
