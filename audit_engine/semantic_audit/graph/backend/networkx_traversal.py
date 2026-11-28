@@ -152,7 +152,8 @@ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
         return "networkx"
 
     def _assert_source_unchanged(self, error_code: str) -> None:
-        self._assert_source_unchanged("canonical_snapshot_changed")
+        if graph_fingerprint(self.graph) != self._source_fingerprint:
+            raise BackendProjectionError("canonical_snapshot_changed")
         if graph_fingerprint(self._caller_graph) != self._source_fingerprint:
             raise BackendProjectionError(error_code)
 
