@@ -215,6 +215,18 @@ def test_candidate_runtime_profile_completes_pinned_c3_budget_stress():
                 (path for path in context_paths if path != graph_followthrough_target),
                 context_paths[0],
             )
+            if case_id == "AE32D-CANDIDATE-PROVIDER-INTERFACE-001":
+                second_action = action_tool("search_repository", {
+                    "query": "total_calls",
+                    "mode": "content",
+                    "max_results": 5,
+                })
+                second_action_label = "search_repository:total_calls"
+            else:
+                second_action = action_tool("read_source_file", {
+                    "path": second_target, "start_line": 1, "end_line": 40,
+                })
+                second_action_label = second_target
             provider_holder = {}
 
             def append_ledger_bound_final():
@@ -227,9 +239,7 @@ def test_candidate_runtime_profile_completes_pinned_c3_budget_stress():
                 action_tool("read_source_file", {
                     "path": graph_followthrough_target, "start_line": 1, "end_line": 20,
                 }),
-                action_tool("read_source_file", {
-                    "path": second_target, "start_line": 1, "end_line": 40,
-                }),
+                second_action,
             ], on_chat=append_ledger_bound_final)
             provider_holder["provider"] = provider
             report = session.run(provider)
@@ -302,7 +312,7 @@ def test_candidate_runtime_profile_completes_pinned_c3_budget_stress():
                 "scope_source_bytes": source_bytes,
                 "graph_target": graph_target,
                 "graph_followthrough_read_path": graph_followthrough_target,
-                "second_evidence_read_path": second_target,
+                "second_evidence_action": second_action_label,
                 "c1_request_context_bytes": len(canonical_json_bytes(request["context"])),
                 "investigator_problem_chars": len(request["investigator_problem"]),
                 "tool_catalog_chars": len(json.dumps(
