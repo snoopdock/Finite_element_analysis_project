@@ -303,3 +303,27 @@ The updated `validation/profiles/G9.42.yaml` now includes the M7.4 task suite, G
 ### 19.5 Out-of-scope architecture layers
 
 This matrix covers graph traversal backends for the four public graph-analysis tasks only. It does not accept the pluggable LLM integration, remediation decision optimization, formal-solver portfolio or governed self-examination/termination layers. Each needs its own task contract, authority boundary, evidence model, tests and acceptance decision. Passing M7.4 does not imply acceptance of those layers or of the overall audit engine.
+
+
+## 12. G4 caller-graph aliasing and postflight-to-return pinning — validation pending
+
+A code review identified that the native adapter engine and NetworkX engine retained the caller-owned mutable `SemanticGraph` as their traversal graph. A caller could mutate that shared object after the final postflight fingerprint observation but before the query returned.
+
+The correction now:
+- creates an engine-owned canonical graph snapshot at construction;
+- builds the native backend projection and canonical edge-occurrence evidence side channel from that owned snapshot;
+- retains the original caller graph only as a mutation witness;
+- checks both the owned snapshot and caller graph at operation boundaries;
+- ensures a late caller mutation cannot rewrite the already-running query's pinned graph/evidence result; the next query rejects the changed caller graph.
+
+**Implementation commits on `stage1/section-uuids`:**
+- Native adapter snapshot ownership: `3344e7e820f806c2d4f659d2cf3da6c87b717a85`
+- Native edge-occurrence pinning: `e6c543c2dcabab2b10b29954e2d7e757f6b7fcf7`
+- NetworkX snapshot ownership: `3f5d60dc54b760cf9f1f4e1af8efbaba2c728081`
+- Five-backend late-mutation regression: `b3a6ef22435e8ce110937992f5aa28cb72e479a2`
+
+The regression first counts the selected engine's caller-source fingerprint observations, then mutates both an off-path node metadata value and an edge attribute immediately after the final observation. It requires the in-flight result to equal the result from the pinned snapshot and the next query to fail closed. It targets NetworkX, SciPy, python-igraph, graph-tool and SNAP.
+
+The E.8.5/E.8.8 workflow path filters include both modified backend source files and `tests/semantic_graph/**`; the final test commit therefore triggers the five-backend matrix on the exact pushed source. The run result has not yet been independently retrieved or verified in this review.
+
+**G4 remains Partial.** This patch addresses caller-object aliasing only. Direct mutation of the engine-owned `graph` attribute, filesystem snapshot scope, hard-link/metadata/external-side-effect coverage and the other previously listed limitations remain open. No task/backend suitability outcome changes; all 20 remain `Insufficient evidence`; `production_approval=false`.
