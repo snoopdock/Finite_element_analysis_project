@@ -855,14 +855,16 @@ A clean Git commit tree and a dirty working tree are different source scopes. Th
 
 ### 28.2 Acceptance work before G4 can become Pass
 
-- Define source-scope semantics for committed, index, working-tree and untracked content.
-- Implement an immutable-object reader for the committed-tree scope, binding tree SHA, path, mode, blob object ID and content digest.
-- Keep the existing live-tree reader as a separate best-effort mode until a platform snapshot provider is available.
-- On Windows and Linux, test rename/replacement, symlink or reparse-point substitution, hard-link aliases, mutation followed by restoration, parent-directory replacement, and mutation immediately after the final identity check.
-- Prove that the graph, evidence index, findings and coverage report all carry the same source-snapshot identity.
+**Completed for the committed-tree scope:** the integrated `GitObjectSourceProvider` reads the exact committed tree's regular-file bytes by blob object ID and supplies those bytes to both the architecture audit and repository evidence graph builder. The provider verifies commit/tree identity, complete tree inventory, Git object IDs and SHA-256 content digests; it rejects unsupported object modes and does not fall back to worktree paths. Exact-source Linux and Windows qualification and adversarial provider tests are recorded in [the immutable Git-object source-reader design](AE-32C-M7.4-G4-Immutable-Git-Object-Reader-Design.md).
+
+Remaining acceptance work:
+- Keep dirty/index/working-tree and untracked content as explicitly separate scopes; do not substitute committed `HEAD` for requested workspace content.
+- A platform filesystem snapshot provider is still required for a true point-in-time dirty-working-tree view.
+- Continue testing filesystem rename/replacement, symlink/reparse-point substitution, hard-link aliases, mutation/restoration, parent-directory replacement and external side effects for the live-tree mode.
+- Preserve identical source identity across graph, evidence index, coverage, findings and task reports.
 - Make unsupported or inconsistent source modes abstain; do not downgrade them to a passing snapshot.
 
-The immutable-object reader is a candidate next implementation, not yet present. It will not close the working-tree snapshot case by itself.
+The immutable Git-object path closes the committed-tree byte-source integration gap only. It does not close the working-tree snapshot case, recursive submodule content or hydrated LFS payload verification.
 
 **Decision:** retain the 16 MiB SNAP worker request cap and current source-snapshot behavior until a separately reviewed design and measured resource envelope justify changes. G4 remains **Partial**; `atomic_snapshot_established=false` remains the authoritative status.
 
@@ -881,22 +883,30 @@ Artifact metadata binds all five backend archives to run `45778108441` and sourc
 **G4 interpretation:** the regression matrix passed for its declared tests and the four in-process full-repository executions. It does not close the atomic-snapshot gap, mutation/restoration schedules, all filesystem alias/replacement races, the final-postflight race, or the need to prove a graph/evidence/finding set derives from one immutable source identity. The SNAP 16 MiB cap remains unchanged. G4 remains **Partial**; `atomic_snapshot_established=false`; `production_approval=false`.
 
 
-## 30. G4 immutable-object implementation contract
+## 30. G4 immutable-object implementation status — supersedes the earlier design-only wording
 
-The next implementation must connect the Git object inventory to the actual bytes parsed into the semantic graph. The current source manifest uses `git ls-tree` and `git cat-file --batch` to identify and hash committed blobs, but `RepositoryEvidenceTools` still builds its inventory and loads parser input through the filesystem-oriented `audit_repository(root)` path. A Git-backed manifest alone therefore does not prove that graph construction consumed immutable Git-object bytes.
+The earlier wording in this section is stale. The committed-tree provider is implemented and integrated; it is not merely a design proposal.
 
-The source-reader contract, Git modes (regular blob, symlink, gitlink and LFS pointer), source-scope rules, graph/evidence identity propagation, and adversarial test matrix are specified in [AE-32C M7.4 G4 Immutable Git-object Source Reader Design](AE-32C-M7.4-G4-Immutable-Git-Object-Reader-Design.md).
+`GitObjectSourceProvider` is implemented at `audit_engine/semantic_audit/ae32c/git_object_source.py`. `RepositoryEvidenceTools` accepts the provider and loads indexed parser bytes through `read_entry(path)`; the architecture audit receives the same provider instance. The provider binds the exact commit and root tree, compares the complete NUL-delimited tree inventory, reads included regular-file blobs by object ID, and verifies both Git object identity and the manifest SHA-256. It does not follow symlinks, recurse into gitlinks, hydrate LFS payloads, or fall back to mutable worktree paths.
 
-This is a design record, not an implementation claim. The existing live-tree path remains `BEST_EFFORT_NON_ATOMIC`. The immutable Git-object path must not be reported as implemented until the audit scanner and evidence graph builder consume the provider's object bytes directly and every derived artifact carries the same source snapshot identity. Dirty/untracked working-tree capture remains a separate problem.
+The implementation and exact-source Linux/Windows qualification are recorded in [AE-32C M7.4 G4 Immutable Git-object Source Reader Design](AE-32C-M7.4-G4-Immutable-Git-Object-Reader-Design.md), including the later adversarial provider tranche. The committed-tree source class is `IMMUTABLE_GIT_OBJECTS` with scope `committed_tree_only`.
 
-**Decision:** G4 remains Partial; `atomic_snapshot_established=false`.
+The following remain distinct and unresolved:
+- atomic snapshot semantics for dirty, staged, unstaged and untracked workspace content;
+- recursive submodule content and hydrated Git LFS payload verification;
+- complete external filesystem-side-effect coverage;
+- consistency of every downstream finding/task artifact across all execution modes.
+
+**Decision:** the committed-tree source-reader integration gap is closed for its declared scope. Overall G4 remains Partial; `atomic_snapshot_established=false`; `production_approval=false`.
 
 
 ## Addendum — native query result pinning across the postflight-to-return window
 
 **Implementation commits:**  
-- Adapter change: `3344e7e820f806c2d4f659d2cf3da6c87b717a85`  
-- Adversarial regression test: `eeebd0590757fa54a4c82d5e97bec606aeecf24e`
+- Native adapter ownership: `3344e7e820f806c2d4f659d2cf3da6c87b717a85`  
+- Native edge-side-channel pinning: `e6c543c2dcabab2b10b29954e2d7e757f6b7fcf7`  
+- NetworkX ownership: `3f5d60dc54b760cf9f1f4e1af8efbaba2c728081`  
+- Five-backend adversarial regression: `b3a6ef22435e8ce110937992f5aa28cb72e479a2`
 
 ### Finding
 
@@ -910,12 +920,12 @@ The original caller graph is retained as a mutation witness. Operation-boundary 
 
 ### Regression contract
 
-The new cross-backend test injects a caller-graph mutation immediately after the fifth/final source fingerprint observation in the postflight-to-return sequence. It requires:
+The new cross-backend test first measures the selected engine's source-fingerprint observation count, then injects a caller-graph mutation immediately after that engine's final observation in the postflight-to-return sequence. It requires:
 - the in-flight query result to equal the result previously obtained from the pinned snapshot;
 - the mutation to have occurred after the final witness observation;
 - the next query to fail closed because the caller graph no longer matches the original fingerprint.
 
-The test targets SciPy, python-igraph, graph-tool and SNAP. NetworkX is explicitly excluded because it uses a separate traversal engine and requires its own corresponding contract test.
+The test targets all five backends: NetworkX, SciPy, python-igraph, graph-tool and SNAP. The test derives the final-check boundary from a dry run rather than assuming identical internal check counts across the two engine implementations.
 
 ### Limits and decision
 
