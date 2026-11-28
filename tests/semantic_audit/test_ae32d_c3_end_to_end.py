@@ -314,8 +314,8 @@ def test_real_c1_c2_retained_c3_session_completes_within_budget():
 
         # Probe the maximum authorized production profile with the same tiny,
         # already-verified source fixture. This is a budget-admission test only:
-        # the supplied provider is fake, and the expected result is rejection
-        # before any provider request is dispatched.
+        # the supplied provider is fake, and the expected result is a
+        # fail-closed budget stop before the three-turn diagnosis completes.
         production_authorization = dict(authorization)
         production_authorization.update(
             max_model_rounds=11,
@@ -351,6 +351,7 @@ def test_real_c1_c2_retained_c3_session_completes_within_budget():
             reservation = production_report["budget"]["last_provider_reservation_check"]
             assert production_report["status"] == "incomplete", production_report
             assert production_report["stop_reason"] == "estimated_token_budget_exhausted", reservation
+            assert production_provider.calls == production_report["budget"]["provider_requests_attempted"]
             assert production_provider.calls < 3
             assert reservation["protected_finalization_reserve_tokens"] == 21_504
             assert reservation["max_total_tokens"] == 30_720
