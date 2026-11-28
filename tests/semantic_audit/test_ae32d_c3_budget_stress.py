@@ -245,6 +245,20 @@ def test_candidate_runtime_profile_completes_pinned_c3_budget_stress():
             )) for messages in provider.messages]
             finalization_messages = provider.messages[2]
             finalization_payload = json.loads(finalization_messages[1]["content"])
+            candidate_paths = {
+                item["path"] for item in finalization_payload["source_reference_candidates"]
+            }
+            assert set(required_paths).issubset(candidate_paths), {
+                "case_id": case_id,
+                "required_paths": required_paths,
+                "candidate_paths": sorted(candidate_paths),
+            }
+            assert len(finalization_payload["source_reference_candidates"]) <= max(
+                5, 3 * len(required_paths)
+            )
+            assert "required_source_coverage" not in finalization_payload
+            finalization_notice = json.loads(finalization_messages[-1]["content"])
+            assert finalization_notice["finalization_mode"]["required_source_coverage"]["status"] == "complete"
             finalization_component_chars = {
                 key: len(json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(",", ":")))
                 for key, value in finalization_payload.items()
