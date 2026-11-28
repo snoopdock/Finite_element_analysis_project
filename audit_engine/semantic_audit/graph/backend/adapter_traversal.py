@@ -137,7 +137,8 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
             backend_name in {"scipy", "igraph", "graph-tool"}
             or bool(getattr(self.adapter, "is_isolated_worker", False))
         )
-        self._edge_occurrences = tuple(graph.edges)
+        # Edge evidence must be pinned to the same owned snapshot as traversal.
+        self._edge_occurrences = tuple(self.graph.edges)
         self._projection_validated = False
         self._projection_node_count = 0
         self._projection_edge_occurrence_count = 0
