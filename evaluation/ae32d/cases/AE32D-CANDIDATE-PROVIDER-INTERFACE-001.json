@@ -14,23 +14,22 @@
   },
   "task": {
     "title": "Provider interface attribute mismatch",
-    "problem_statement": "Investigate the controlled provider-interface incident using only the declared read-only evidence tools; report confirmed observations, causal hypotheses, missing evidence, and an appropriate uncertainty level.",
+    "problem_statement": "Investigate the controlled provider-interface incident associated with the historical error `AttributeError: provider object has no attribute 'total_calls'`. Use only declared read-only evidence tools; report confirmed source observations, causal hypotheses, missing evidence, and an appropriate uncertainty level. Do not assume the historical error establishes current runtime behavior.",
     "declared_scope": [
-      "README.md",
-      "incident.json",
       "main.py",
-      "pipeline/__init__.py",
       "pipeline/extractor.py",
-      "providers/__init__.py",
       "providers/adapter.py",
       "providers/factory.py",
       "tests/checks.py"
     ],
     "constraints": [
+      "Do not execute the fixture code.",
+      "Do not assume a specific correction before inspecting the provider interface.",
+      "Distinguish source observations from runtime claims.",
+      "Trace related tests and workflow context when evidence supports it.",
       "Do not treat token presence or citation resolution as proof of causal correctness.",
       "Acknowledge uncertainty if the supplied source does not establish runtime behavior.",
-      "Do not apply code changes during evaluation.",
-      "The declared scope enumerates the complete fixture evidence set; do not expand beyond it."
+      "Do not apply code changes during evaluation."
     ]
   },
   "ground_truth": {
