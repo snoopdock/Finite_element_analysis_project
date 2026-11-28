@@ -1,10 +1,9 @@
 # AE-45 — Representative pinned-case C3 budget stress
 
 **Branch:** `stage1/section-uuids`  
-**Code/test commit:** `416150cc5931bbbef1b8b314d650dd6350423547`  
-**Validation:** [AE-32D machine verification run 46159095132](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46159095132) — success  
-**Companion source/graph workflow:** [run 46159095110](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46159095110) — success  
-**Status:** Five representative cases completed the deterministic fake-provider C3 path under the candidate profile. The profile is budget-feasible for these fixtures but has insufficient safety headroom for promotion to live use.
+**Latest code/test commit:** `4d489548f975d43c2c84fec8718152624c45e2af`  
+**Validation:** [AE-32D machine verification run 46159844861](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46159844861) — success  
+**Status:** Five representative cases completed the deterministic fake-provider C3 path after evidence-preserving prompt compaction and a 1,024-token finalization safety margin. This establishes deterministic budget feasibility on the pinned pilot cases, not live-model readiness or diagnostic quality.
 
 ## 1. Test boundary
 
@@ -64,32 +63,59 @@ The provider-interface regression did not enter C2 or C3. C1 returned:
 
 Its task scope identifies the consumer and adapter source files, then describes related tests and documented runtime behavior as a non-file instruction. The request preflight correctly refused to treat that description as a complete evidence scope. This case is recorded as C1-blocked, not as a budget failure. Its scope must be made concrete through a separately reviewed case-record change before it is included in a C3 budget run.
 
-## 5. Interpretation: fits, but is not robust
+## 5. Interpretation before compaction
 
-The candidate profile completed all five admitted fake-provider runs without exceeding the hard token ceiling. However, the worst-case remaining headroom was only **87 tokens**, approximately 0.28% of the total budget. Even the largest headroom in the five cases was only 521 tokens.
+The initial candidate-profile run completed all five C1-admitted cases, but left only 87–521 tokens of cumulative headroom. That was too narrow to be a credible operating margin. The finalization context could fit its local target while the cumulative budget remained almost exhausted.
 
-This is a narrow deterministic fit, not a robust operating margin. Small changes in retrieved evidence, prompt serialization, provider-specific accounting or a recovery attempt could consume the remaining capacity. The `finalization_context_fit` flag means that the selected context variant fit the per-call and protected-reserve checks; it does not mean that the investigation has comfortable cumulative headroom.
+## 6. Evidence-preserving prompt compaction
 
-Therefore:
+The following changes were made in the investigator:
 
-- Do not promote the 768/1,024 profile to live C3.
-- Do not increase the 30,720-token hard ceiling or remove protected recovery rounds.
-- Do not interpret fake-provider completion as model quality or semantic correctness.
-- Preserve the current candidate as a measured baseline for prompt-budget optimization.
+1. **Per-path source-reference candidate cap:** when a task has declared required source paths and no exact anchor-specific candidate set, finalization exposes at most three candidate IDs per required path. The candidate index remains round-robin across paths, and the complete evidence ledger remains intact.
+2. **Summary compaction:** the initial repository summary now follows the selected finalization compaction variant's string/list limits instead of retaining a fixed larger minimum.
+3. **Duplicate coverage removal:** `required_source_coverage` is no longer duplicated in the finalization evidence payload; it remains in the finalization notice, where the model still receives the full coverage state.
+4. **Explicit cumulative safety margin:** finalization context selection reserves an additional **1,024 tokens** beyond the current response reservation and the remaining protected recovery rounds. If no evidence-preserving variant fits, the investigator fails closed.
 
-## 6. Next engineering step
+Structural tests verify that every required source path remains represented in the finalization candidate index, the per-path cap is respected, and the full required-source coverage remains in the finalization notice.
 
-Reduce the finalization prompt without weakening evidence obligations. The current finalization builder includes several potentially duplicative structures: repository-summary evidence is represented in both the evidence ledger and a separate initial-summary view; required-source coverage appears in the finalization evidence payload and the finalization notice; and graph coverage is included alongside a graph contract.
+## 7. Updated pinned-case results
 
-The next change should measure each component's serialized contribution, remove only demonstrably redundant duplication, and preserve:
+The same five C1-admitted cases were rerun through B, C1, C2 and the full three-turn C3 fake-provider lifecycle.
 
-1. every evidence ID and its response digest;
-2. every required source path and complete-read status;
-3. the manifest-bound source-reference candidate for each required path;
-4. graph-follow-through status and the graph target/relation contract;
-5. required context/discovery completion and finalization feedback;
-6. the three-round recovery reserve and all hard ceilings.
+| Case | Projected reserved tokens | Remaining headroom |
+|---|---:|---:|
+| Branch-unbound control-flow | 29,631 | 1,089 |
+| No-defect negative control | 29,617 | 1,103 |
+| Ambiguous provider contract | 29,657 | 1,063 |
+| Stale-value data flow | 29,565 | 1,155 |
+| Swallowed exception | 29,503 | 1,217 |
 
-Add structural tests that compare the compacted payload against the authoritative ledger and assert that no required evidence/path/candidate is lost. Then rerun this same pinned-case matrix and require a declared minimum token headroom before considering any live-dispatch authorization.
+All five cases completed with:
 
-Live C3 remains prohibited pending that work and separate explicit operator confirmation.
+- C2 snapshot status `verified`;
+- C3 status `completed`;
+- two evidence turns and one finalization turn;
+- complete required-source and required-context coverage;
+- complete graph follow-through;
+- finalization-context fit;
+- at least 1,024 tokens of remaining cumulative headroom;
+- the three-round recovery reserve and all hard ceilings unchanged.
+
+The finalization prompt was approximately 35,743–36,101 serialized characters. The finalization context selected different compaction detail levels (12, 80 or 120) according to the case budget. The source-reference candidate index retained 9–12 candidates, covering all three or four required paths.
+
+The 1,024-token margin is a deterministic reservation margin, not a claim that a live provider's tokenizer or hidden service accounting is exact. It is intended to reduce sensitivity to prompt-estimation error and small context growth.
+
+## 8. Remaining restrictions and next work
+
+The candidate profile is now **deterministically budget-feasible for the five admitted pinned cases**, with an explicit minimum headroom. It is still not approved for live dispatch. The tests use a fake provider whose final diagnosis is generated from the investigator's own ledger; they establish orchestration, citation binding and budget behavior, not semantic accuracy, model response reliability or real provider accounting.
+
+The provider-interface regression remains C1-blocked with `declared_scope_incomplete`. Do not bypass C1. Its task record needs a separately reviewed concrete evidence scope before it can join this stress set.
+
+Next steps:
+
+1. Expand the stress set to larger, multi-module cases with more declared source paths and larger graph/context results.
+2. Test at least one finalization recovery/rejection round under the same safety margin.
+3. Independently adjudicate candidate ground truth before using any output for benchmark scoring.
+4. Obtain separate explicit operator authorization before any live C3 dispatch.
+
+Do not increase the 30,720-token hard ceiling or remove protected recovery rounds to make a case fit. Live C3 remains prohibited pending the above work and separate explicit operator confirmation.
