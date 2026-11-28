@@ -467,6 +467,7 @@ def test_g4_caller_mutation_after_final_postflight_cannot_change_pinned_query_re
                 # original source, i.e. in the postflight-to-return window.
                 if caller_checks == 5 and not mutation_applied:
                     graph.nodes[2].metadata["source"]["sha256"] = "f" * 64
+                    graph.edges[0].attributes["nested"]["occurrence"] = 99
                     mutation_applied = True
             return digest
 
