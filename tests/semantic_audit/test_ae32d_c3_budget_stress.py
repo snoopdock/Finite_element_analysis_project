@@ -243,6 +243,16 @@ def test_candidate_runtime_profile_completes_pinned_c3_budget_stress():
             prompt_char_counts = [len(json.dumps(
                 messages, ensure_ascii=True, sort_keys=True, separators=(",", ":")
             )) for messages in provider.messages]
+            finalization_messages = provider.messages[2]
+            finalization_payload = json.loads(finalization_messages[1]["content"])
+            finalization_component_chars = {
+                key: len(json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(",", ":")))
+                for key, value in finalization_payload.items()
+            }
+            finalization_compaction_event = next(
+                event for event in report["errors"]
+                if event.get("event") == "finalization_context_compacted"
+            )
             source_bytes = sum(
                 (source / record["source"]["fixture_path"] / path).stat().st_size
                 for path in required_paths
@@ -261,6 +271,11 @@ def test_candidate_runtime_profile_completes_pinned_c3_budget_stress():
                 "serialized_first_prompt_chars": prompt_char_counts[0],
                 "serialized_second_prompt_chars": prompt_char_counts[1],
                 "serialized_finalization_prompt_chars": prompt_char_counts[2],
+                "finalization_context_component_chars": finalization_component_chars,
+                "finalization_system_chars": len(finalization_messages[0]["content"]),
+                "finalization_notice_chars": len(finalization_messages[-1]["content"]),
+                "finalization_compaction_detail_level": finalization_compaction_event["detail_level"],
+                "finalization_source_candidates_retained": finalization_compaction_event["source_reference_candidates_retained"],
                 "finalization_prompt_estimated_tokens": reservation["estimated_prompt_tokens"],
                 "finalization_response_reservation": reservation["response_tokens_reserved"],
                 "protected_remaining_finalization_reserve": reservation["protected_finalization_reserve_tokens"],
