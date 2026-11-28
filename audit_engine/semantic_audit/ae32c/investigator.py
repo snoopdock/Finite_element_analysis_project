@@ -51,6 +51,7 @@ MAX_PROBLEM_CHARS = 8_000
 MAX_MODEL_RESPONSE_CHARS = 16_000
 MAX_DIAGNOSIS_STRING_CHARS = 4_000
 MAX_DIAGNOSIS_LIST_ITEMS = 20
+FINALIZATION_CONTEXT_SAFETY_MARGIN_TOKENS = 1_024
 _REVISION_SHA256 = re.compile(r"^[0-9a-f]{64}$")
 _EVIDENCE_ID = re.compile(r"^E[0-9]{4,6}$")
 _SOURCE_CANDIDATE_ID = re.compile(r"^SRC[0-9a-f]{16}$")
@@ -1857,9 +1858,10 @@ class RepositoryInvestigator:
         future_reserve = self._finalization_future_reserve_tokens(round_number)
         remaining_tokens = max(0, self.limits.max_total_tokens - self._reserved_token_estimate)
         response_token_reservation = self._response_token_limit(round_number)
+        safety_margin_tokens = FINALIZATION_CONTEXT_SAFETY_MARGIN_TOKENS
         available_prompt_tokens = max(
             0,
-            remaining_tokens - future_reserve - response_token_reservation,
+            remaining_tokens - future_reserve - response_token_reservation - safety_margin_tokens,
         )
         token_char_ceiling = available_prompt_tokens * 4
         target_chars = min(remaining_chars, token_char_ceiling)
@@ -1906,6 +1908,7 @@ class RepositoryInvestigator:
                 + estimated_tokens
                 + response_token_reservation
                 + future_reserve
+                + safety_margin_tokens
                 <= self.limits.max_total_tokens
             )
             if char_fit and token_fit:
@@ -1923,6 +1926,7 @@ class RepositoryInvestigator:
                 "remaining_tokens": remaining_tokens,
                 "future_finalization_reserve_tokens": future_reserve,
                 "response_tokens_reserved": response_token_reservation,
+                "safety_margin_tokens": safety_margin_tokens,
                 "target_prompt_tokens": available_prompt_tokens,
                 "target_prompt_chars": target_chars,
                 "smallest_attempted_prompt_chars": smallest_chars,
@@ -1959,6 +1963,7 @@ class RepositoryInvestigator:
             "target_prompt_tokens_for_remaining_budget": available_prompt_tokens,
             "response_tokens_reserved": response_token_reservation,
             "future_finalization_reserve_tokens": future_reserve,
+            "safety_margin_tokens": safety_margin_tokens,
             "target_exceeded": chosen_chars > target_chars,
             "evidence_items_retained": len(self._ledger),
             "source_reference_candidates_retained": len(
@@ -4642,6 +4647,7 @@ class RepositoryInvestigator:
             "finalization_context_target_tokens": self._finalization_context_target_tokens,
             "finalization_context_future_reserve_tokens": self._finalization_context_future_reserve_tokens,
             "finalization_context_response_reservation": self._finalization_context_response_reservation,
+            "finalization_context_safety_margin_tokens": FINALIZATION_CONTEXT_SAFETY_MARGIN_TOKENS,
             "finalization_context_fit": self._finalization_context_fit,
             "finalization_prompt_tokens_reserved_per_round": self.limits.finalization_prompt_tokens_reserved_per_round,
             "finalization_token_reserve_total": min(
