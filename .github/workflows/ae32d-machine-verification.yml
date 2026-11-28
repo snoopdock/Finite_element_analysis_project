@@ -29,6 +29,7 @@ on:
       - tests/semantic_audit/test_ae32d_c3_fake_provider_execution.py
       - tests/semantic_audit/test_ae32d_c3_end_to_end.py
       - tests/semantic_audit/test_ae32d_c3_budget_stress.py
+      - tests/semantic_audit/test_ae32c_finalization_context_compaction.py
       - tests/semantic_audit/test_ae32c_cost_estimation.py
       - tools/ae32d_trial_contracts.py
       - tools/ae32d_validate_rule_catalog.py
@@ -184,6 +185,9 @@ jobs:
         env:
           AE32D_CASE_SOURCE_ROOT: ${{ github.workspace }}/.ae32d-case-source
         run: python -m pytest tests/semantic_audit/test_ae32d_c3_end_to_end.py -q
+
+      - name: Test finalization context compaction and per-path evidence preservation
+        run: python -m pytest tests/semantic_audit/test_ae32c_finalization_context_compaction.py -q
 
       - name: Stress C3 candidate budget on pinned representative cases (fake provider only)
         env:
