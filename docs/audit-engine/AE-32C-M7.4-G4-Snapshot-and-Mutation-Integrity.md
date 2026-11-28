@@ -957,3 +957,20 @@ The adversarial regression is generalized across all five backends. It first mea
 **Five-backend regression commit:** `b3a6ef22435e8ce110937992f5aa28cb72e479a2`.
 
 Validation remains pending the exact-source workflow. G4 remains Partial until that workflow passes and the separate filesystem/source-scope gates are addressed.
+
+
+
+
+## Addendum — repair recursive NetworkX snapshot guard
+
+A follow-up inspection of the live branch found a defect in `NetworkXGraphTraversalEngine._assert_source_unchanged`: its first statement called the same helper recursively instead of fingerprinting `self.graph`. Any query or context operation entering the guard could therefore terminate with `RecursionError` before evaluating either snapshot or caller-source integrity. This contradicted the documented five-backend ownership contract and invalidated the earlier assumption that the NetworkX guard was operational.
+
+**Correction:** the helper now independently fingerprints the engine-owned canonical graph and raises `BackendProjectionError("canonical_snapshot_changed")` if that snapshot differs from the construction fingerprint. It then fingerprints the caller-owned graph and raises the operation-specific error code if the caller source changed. The two checks are deliberately separate so internal snapshot corruption and caller mutation remain distinguishable.
+
+**Regression addition:** a new five-backend test mutates the engine-owned canonical graph directly while leaving the caller graph unchanged. The next query must fail closed with `canonical_snapshot_changed`. Existing caller-mutation tests continue to verify the distinct caller-source failure path. This test forces the NetworkX helper to execute and proves that it terminates normally on an unchanged snapshot rather than recursing.
+
+**Commits:** NetworkX guard correction `0241d07a33cdcbc59445f7215a5d917df076a214`; five-backend regression `5cc352409fb6a78679c4d71ff3328025cd021ddc`.
+
+**Validation:** the source and test commits touch paths covered by the E.8.5/E.8.8 push trigger. Exact-source five-backend execution is pending. The earlier recorded successful matrices do not validate these newer commits. Do not mark this correction passed until all five selected backend jobs run the updated G4 module against the exact tested SHA.
+
+**Decision:** this defect is corrected at source level, but validation remains pending. G4 remains Partial; `atomic_snapshot_established=false`; all 20 task/backend suitability outcomes remain Insufficient evidence; `production_approval=false`.
