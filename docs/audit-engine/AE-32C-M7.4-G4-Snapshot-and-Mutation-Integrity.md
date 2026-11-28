@@ -890,3 +890,37 @@ The source-reader contract, Git modes (regular blob, symlink, gitlink and LFS po
 This is a design record, not an implementation claim. The existing live-tree path remains `BEST_EFFORT_NON_ATOMIC`. The immutable Git-object path must not be reported as implemented until the audit scanner and evidence graph builder consume the provider's object bytes directly and every derived artifact carries the same source snapshot identity. Dirty/untracked working-tree capture remains a separate problem.
 
 **Decision:** G4 remains Partial; `atomic_snapshot_established=false`.
+
+
+## Addendum — native query result pinning across the postflight-to-return window
+
+**Implementation commits:**  
+- Adapter change: `3344e7e820f806c2d4f659d2cf3da6c87b717a85`  
+- Adversarial regression test: `eeebd0590757fa54a4c82d5e97bec606aeecf24e`
+
+### Finding
+
+The native adapter engine previously retained the caller-owned `SemanticGraph` directly as `self.graph`. Its final canonical fingerprint check occurred after the native projection postflight audit, but a caller holding the original graph could still mutate that shared object after the check and before the result returned. Repeating the fingerprint check cannot make a mutable shared object atomic with the return operation.
+
+### Correction
+
+The engine now creates an owned canonical graph snapshot during construction and passes that snapshot to the traversal base class. The native backend receives a separate clone of that owned snapshot. Traversal and reference-parity evaluation therefore operate on the same engine-owned canonical state rather than on the caller's mutable object.
+
+The original caller graph is retained as a mutation witness. Operation-boundary checks compare both the engine-owned snapshot and the caller graph with the construction fingerprint. A caller mutation observed during a query fails closed; a mutation that lands after the final witness check cannot rewrite the already-running query's owned snapshot result, and the next query detects the changed caller graph.
+
+### Regression contract
+
+The new cross-backend test injects a caller-graph mutation immediately after the fifth/final source fingerprint observation in the postflight-to-return sequence. It requires:
+- the in-flight query result to equal the result previously obtained from the pinned snapshot;
+- the mutation to have occurred after the final witness observation;
+- the next query to fail closed because the caller graph no longer matches the original fingerprint.
+
+The test targets SciPy, python-igraph, graph-tool and SNAP. NetworkX is explicitly excluded because it uses a separate traversal engine and requires its own corresponding contract test.
+
+### Limits and decision
+
+This change closes the specific aliasing window in which mutation of the original caller-owned graph could alter an in-flight native traversal after postflight. It does **not** make the engine-owned Python object deeply immutable against code that deliberately mutates the engine's internal `graph` attribute, nor does it close filesystem snapshot, Git-object scope, worker-compromise, or all possible concurrency boundaries. It is not a substitute for the immutable Git-object source provider and does not upgrade the repository-wide `atomic_snapshot_established` status.
+
+**Validation status:** awaiting the exact-source five-backend E.8.5/E.8.8 workflow triggered by the adapter and test commits. Do not mark the regression passed until the run checks out the exact tested source and all four native-adapter partitions, including SNAP, complete successfully.
+
+**G4 remains Partial.** All 20 task/backend suitability outcomes remain `Insufficient evidence`; `production_approval=false`.
