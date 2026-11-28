@@ -311,3 +311,48 @@ def test_real_c1_c2_retained_c3_session_completes_within_budget():
             assert "helper.py" in graph_coverage["cross_module_graph_derived_verified_read_paths"]
 
         assert session._closed is True
+
+        # Probe the maximum authorized production profile with the same tiny,
+        # already-verified source fixture. This is a budget-admission test only:
+        # the supplied provider is fake, and the expected result is rejection
+        # before any provider request is dispatched.
+        production_authorization = dict(authorization)
+        production_authorization.update(
+            max_model_rounds=11,
+            max_tool_calls=12,
+            max_tokens_per_call=2_048,
+            finalization_max_tokens_per_call=6_144,
+            max_total_tokens=30_720,
+            max_elapsed_seconds=900,
+            max_cost_usd=0.50,
+        )
+        production_request_package = build_c_request_package(
+            c_projection, b_report, production_authorization
+        )
+        production_provider = CloudflareDeterministicFakeProvider([
+            action_tool("read_source_file", {
+                "path": "helper.py", "start_line": 1, "end_line": 2,
+            }),
+            action_tool("read_source_file", {
+                "path": "expected_behavior.json", "start_line": 1, "end_line": 40,
+            }),
+            _final_action_with_required_source_refs(root),
+        ])
+        with prepare_c3_execution(
+            c_projection,
+            b_report,
+            production_request_package,
+            c2_report,
+            production_authorization,
+            root,
+            manual_dispatch_confirmed=True,
+        ) as production_session:
+            production_report = production_session.run(production_provider)
+            reservation = production_report["budget"]["last_provider_reservation_check"]
+            assert production_report["status"] == "incomplete", production_report
+            assert production_report["stop_reason"] == "estimated_token_budget_exhausted", reservation
+            assert production_provider.calls < 3
+            assert reservation["protected_finalization_reserve_tokens"] == 21_504
+            assert reservation["max_total_tokens"] == 30_720
+            assert reservation["projected_reserved_tokens"] > 30_720
+            assert production_report["budget"]["finalization_token_reserve_total"] == 21_504
