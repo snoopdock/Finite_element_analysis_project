@@ -232,7 +232,8 @@ def test_candidate_runtime_profile_completes_pinned_c3_budget_stress():
 
             reservation = report["budget"]["last_provider_reservation_check"]
             assert reservation["decision"] == "accepted"
-            assert reservation["projected_reserved_tokens"] <= 30_720
+            assert reservation["projected_reserved_tokens"] <= 30_720 - 1_024
+            assert report["budget"]["finalization_context_safety_margin_tokens"] == 1_024
             assert reservation["protected_finalization_reserve_tokens"] == 4_096
             assert report["budget"]["finalization_context_fit"] is True
             assert report["budget"]["finalization_rounds_used"] == 1
@@ -297,6 +298,7 @@ def test_candidate_runtime_profile_completes_pinned_c3_budget_stress():
                 "remaining_token_headroom": (
                     reservation["max_total_tokens"] - reservation["projected_reserved_tokens"]
                 ),
+                "required_safety_margin_tokens": report["budget"]["finalization_context_safety_margin_tokens"],
                 "model_rounds_used": provider.calls,
                 "finalization_context_fit": report["budget"]["finalization_context_fit"],
                 "required_source_coverage_status": report["required_source_coverage"]["status"],
