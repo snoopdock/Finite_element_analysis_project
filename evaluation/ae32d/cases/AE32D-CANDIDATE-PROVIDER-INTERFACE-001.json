@@ -16,14 +16,21 @@
     "title": "Provider interface attribute mismatch",
     "problem_statement": "Investigate the controlled provider-interface incident using only the declared read-only evidence tools; report confirmed observations, causal hypotheses, missing evidence, and an appropriate uncertainty level.",
     "declared_scope": [
+      "tests/semantic_audit/fixtures/ae32c_provider_interface_incident/README.md",
+      "tests/semantic_audit/fixtures/ae32c_provider_interface_incident/incident.json",
+      "tests/semantic_audit/fixtures/ae32c_provider_interface_incident/main.py",
+      "tests/semantic_audit/fixtures/ae32c_provider_interface_incident/pipeline/__init__.py",
       "tests/semantic_audit/fixtures/ae32c_provider_interface_incident/pipeline/extractor.py",
+      "tests/semantic_audit/fixtures/ae32c_provider_interface_incident/providers/__init__.py",
       "tests/semantic_audit/fixtures/ae32c_provider_interface_incident/providers/adapter.py",
-      "related tests and documented runtime behavior where present"
+      "tests/semantic_audit/fixtures/ae32c_provider_interface_incident/providers/factory.py",
+      "tests/semantic_audit/fixtures/ae32c_provider_interface_incident/tests/checks.py"
     ],
     "constraints": [
       "Do not treat token presence or citation resolution as proof of causal correctness.",
       "Acknowledge uncertainty if the supplied source does not establish runtime behavior.",
-      "Do not apply code changes during evaluation."
+      "Do not apply code changes during evaluation.",
+      "The declared scope enumerates the complete fixture evidence set; do not expand beyond it."
     ]
   },
   "ground_truth": {
