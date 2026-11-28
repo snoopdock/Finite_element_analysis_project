@@ -87,10 +87,14 @@ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
     """
 
     def __init__(self, graph: SemanticGraph, *, verify_parity: bool = True) -> None:
-        super().__init__(graph)
-        self.verify_parity = bool(verify_parity)
+        # Keep traversal and evidence bound to an engine-owned canonical copy.
+        # The caller graph remains a mutation witness, not live query state.
+        self._caller_graph = graph
         self._source_fingerprint = graph_fingerprint(graph)
-        projection_graph = _clone_validated_graph(graph)
+        canonical_snapshot = _clone_validated_graph(graph)
+        super().__init__(canonical_snapshot)
+        self.verify_parity = bool(verify_parity)
+        projection_graph = _clone_validated_graph(canonical_snapshot)
 
         registry = create_default_registry()
         networkx_caps = registry.get("networkx")["capabilities"]
@@ -116,7 +120,8 @@ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
             )
         self.adapter = self.backend_execution.output
         self.native_graph = self.adapter.export()
-        self._edge_occurrences = tuple(graph.edges)
+        # Preserve evidence occurrence identity from the same owned snapshot.
+        self._edge_occurrences = tuple(self.graph.edges)
         self._attach_edge_occurrence_ids()
         self._metrics = {
             "queries_attempted": 0,
@@ -146,6 +151,11 @@ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
     def backend_name(self) -> str:
         return "networkx"
 
+    def _assert_source_unchanged(self, error_code: str) -> None:
+        self._assert_source_unchanged("canonical_snapshot_changed")
+        if graph_fingerprint(self._caller_graph) != self._source_fingerprint:
+            raise BackendProjectionError(error_code)
+
     def _attach_edge_occurrence_ids(self) -> None:
         """Bind each MultiDiGraph edge key to its canonical edge occurrence."""
         pair_keys: dict[tuple[str, str], int] = defaultdict(int)
@@ -169,8 +179,7 @@ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
         integrity check, not a Python traversal fallback.
         The canonical edge tuple remains the semantic evidence side channel.
         """
-        if graph_fingerprint(self.graph) != self._source_fingerprint:
-            raise BackendProjectionError("canonical_graph_changed_after_networkx_projection")
+        self._assert_source_unchanged("canonical_graph_changed_after_networkx_projection")
 
         expected_nodes = {node.node_id for node in self.graph.nodes}
         if set(self.native_graph.nodes) != expected_nodes:
@@ -212,8 +221,7 @@ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
     ) -> tuple[dict[str, list[SemanticEdge]], dict[str, list[SemanticEdge]]]:
         """Audit the full projection, then traverse native local adjacency."""
         self._verify_projection()
-        if graph_fingerprint(self.graph) != self._source_fingerprint:
-            raise BackendProjectionError("canonical_graph_changed_after_networkx_projection")
+        self._assert_source_unchanged("canonical_graph_changed_after_networkx_projection")
         return {}, {}
 
 
@@ -227,8 +235,7 @@ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
         incoming: dict[str, list[SemanticEdge]],
     ) -> list[tuple[SemanticEdge, str]]:
         """Use the adapter's typed native local-adjacency contract only."""
-        if graph_fingerprint(self.graph) != self._source_fingerprint:
-            raise BackendProjectionError("canonical_graph_changed_after_networkx_projection")
+        self._assert_source_unchanged("canonical_graph_changed_after_networkx_projection")
         if node_id not in self.native_graph:
             raise BackendProjectionError("networkx_projection_node_missing_during_query")
         canonical_node = self.graph.get_node(node_id)
@@ -336,8 +343,7 @@ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
                 counters["parity_failures"] += 1
                 raise BackendParityError("networkx_context_adjacency_parity_mismatch")
             self._verify_projection()
-            if graph_fingerprint(self.graph) != self._source_fingerprint:
-                raise BackendProjectionError("canonical_graph_changed_after_networkx_context_query")
+            self._assert_source_unchanged("canonical_graph_changed_after_networkx_context_query")
             counters["parity_verified"] += 1
             counters["adjacency_queries_succeeded"] += 1
             return [edge for edge, _neighbor in native]
@@ -359,23 +365,19 @@ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
             "native_edge_occurrences_read": self._metrics["native_edge_occurrences_read"],
         }
         try:
-            if graph_fingerprint(self.graph) != self._source_fingerprint:
-                raise BackendProjectionError("canonical_graph_changed_after_networkx_projection")
+            self._assert_source_unchanged("canonical_graph_changed_after_networkx_projection")
             result = super().walk(*args, **kwargs)
-            if graph_fingerprint(self.graph) != self._source_fingerprint:
-                raise BackendProjectionError("canonical_graph_changed_during_networkx_query")
+            self._assert_source_unchanged("canonical_graph_changed_during_networkx_query")
             if self.verify_parity:
                 reference = GraphTraversalEngine(self.graph).walk(*args, **kwargs)
-                if graph_fingerprint(self.graph) != self._source_fingerprint:
-                    raise BackendProjectionError("canonical_graph_changed_during_reference_parity_check")
+                self._assert_source_unchanged("canonical_graph_changed_during_reference_parity_check")
                 if result != reference:
                     self._metrics["parity_failures"] += 1
                     raise BackendParityError("networkx_reference_traversal_parity_mismatch")
                 self._metrics["parity_verified_queries"] += 1
             # The reference comparison is inside the integrity boundary too.
             self._verify_projection()
-            if graph_fingerprint(self.graph) != self._source_fingerprint:
-                raise BackendProjectionError("canonical_graph_changed_after_networkx_query")
+            self._assert_source_unchanged("canonical_graph_changed_after_networkx_query")
             self._metrics["queries_succeeded"] += 1
             self._metrics["total_examined_edges"] += result.examined_edges
             self._metrics["total_examined_edge_occurrences"] = (
