@@ -1,9 +1,9 @@
-"""Representative pinned-case C3 first-turn budget stress test.
+"""Representative pinned-case C3 budget stress with deterministic fake responses.
 
-This test reconstructs B, C1 and C2 for the existing AE-32D candidate cases,
-then enters C3 with a deterministic no-response fake. It measures the actual
-serialized first request and the investigator's reservation decision. It does
-not claim full evidence-turn completion or diagnostic quality.
+For every C1-admitted candidate, reconstruct B/C1/C2, then run the actual C3
+investigator through two evidence turns and one finalization turn. The fake
+response is generated from the investigator's own manifest-bound evidence
+ledger. This measures protocol and budget feasibility, not model quality.
 """
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from pathlib import Path
 
 from tests.semantic_audit.test_ae32c_investigator import FakeProvider, action_tool
 from tests.semantic_audit.test_ae32d_c_request import build_auth
+from audit_engine.semantic_audit.ae32c.investigator import _source_reference_candidate_id
 from tools.ae32d_c3_executor import prepare_c3_execution
 from tools.ae32d_c_preflight import build_c_preflight
 from tools.ae32d_c_request import build_c_request_package
@@ -34,8 +35,8 @@ CASES = (
 )
 
 
-class NoResponseCloudflareFake(FakeProvider):
-    """Exact profile identity, but an empty deterministic response queue."""
+class AdaptiveBudgetCloudflareFake(FakeProvider):
+    """Exact profile identity; all responses remain local and deterministic."""
 
     provider_name = "cloudflare"
     model = MODEL
@@ -78,9 +79,51 @@ def _case_record(case_id: str) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def test_candidate_runtime_profile_first_turn_admission_on_pinned_cases():
+def _final_action_from_ledger(session, required_paths: list[str]) -> str:
+    investigator = session._investigator
+    candidates = investigator._available_source_reference_candidates(maximum=2_000)
+    selected = {}
+    for path in required_paths:
+        candidate = next((item for item in candidates if item["path"] == path), None)
+        if candidate is not None:
+            selected[path] = candidate
+    references = [
+        {"candidate_id": _source_reference_candidate_id(item)}
+        for path, item in sorted(selected.items())
+    ]
+    evidence_ids = sorted({item["evidence_id"] for item in selected.values()})
+    if set(selected) != set(required_paths) or not evidence_ids:
+        raise AssertionError({
+            "missing_manifest_bound_source_references": sorted(set(required_paths) - set(selected)),
+            "available_paths": sorted({item["path"] for item in candidates}),
+        })
+    return json.dumps({
+        "action": "final",
+        "diagnosis": {
+            "summary": "The deterministic stress response verifies evidence-bound completion, not benchmark correctness.",
+            "root_cause": {
+                "statement": "This fake-provider response is a protocol fixture; semantic ground truth remains independently adjudicated.",
+                "confidence": "medium",
+                "evidence_refs": evidence_ids,
+                "source_references": references,
+            },
+            "claims": [{
+                "statement": "The investigation evidence references resolve to the pinned declared source scope.",
+                "kind": "observation",
+                "confidence": "high",
+                "evidence_refs": evidence_ids,
+                "source_references": references,
+            }],
+            "proposed_corrective_action": "No source modification is proposed by this budget-only test.",
+            "limitations": ["A fake provider does not measure live model reasoning or diagnostic quality."],
+            "next_steps": ["Evaluate semantic correctness separately after independent case adjudication."],
+        },
+    })
+
+
+def test_candidate_runtime_profile_completes_pinned_c3_budget_stress():
     measurements = []
-    for index, (case_id, env_name) in enumerate(CASES):
+    for case_id, env_name in CASES:
         record = _case_record(case_id)
         source = _source_root(env_name)
         expected_sha = record["source"]["source_commit_sha"]
@@ -117,17 +160,13 @@ def test_candidate_runtime_profile_first_turn_admission_on_pinned_cases():
             c_projection, b_report, authorization
         )
         if request_package["status"] == "blocked":
-            # A blocked C1 package is a scope/authorization result, not a
-            # token-budget result. Preserve it and do not bypass the gate.
+            # Never bypass C1 to force a case into the budget experiment.
             measurements.append({
                 "case_id": case_id,
                 "source_commit": expected_sha,
                 "stage": "C1_blocked",
                 "blocking_reasons": request_package["preflight"]["blocking_reasons"],
-                "first_request_admitted": False,
-                "later_evidence_turns": "not applicable: C1 did not authorize request construction",
                 "diagnosis_status": "not_started",
-                "stop_reason": "C1_preflight_blocked",
             })
             continue
         assert request_package["status"] == "prepared_manual_only", {
@@ -148,29 +187,55 @@ def test_candidate_runtime_profile_first_turn_admission_on_pinned_cases():
             source,
             manual_dispatch_confirmed=True,
         ) as session:
-            graph_target = request_package["request"]["investigation_requirements"]["required_graph_target"]
-            provider = NoResponseCloudflareFake([action_tool("read_source_file", {
-                "path": graph_target, "start_line": 1, "end_line": 20,
-            })])
+            request = request_package["request"]
+            graph_target = request["investigation_requirements"]["required_graph_target"]
+            required_paths = request["investigation_requirements"]["required_source_paths"]
+            context_paths = request["investigation_requirements"]["required_context_paths"]
+            assert context_paths, {"case_id": case_id, "context_paths": context_paths}
+            second_target = context_paths[0]
+            provider_holder = {}
+
+            def append_ledger_bound_final():
+                provider = provider_holder["provider"]
+                if provider.calls == 3:
+                    provider.responses.append(_final_action_from_ledger(session, required_paths))
+
+            query = Path(graph_target).stem
+            provider = AdaptiveBudgetCloudflareFake([
+                action_tool("read_source_file", {
+                    "path": graph_target, "start_line": 1, "end_line": 20,
+                }),
+                action_tool("read_source_file", {
+                    "path": second_target, "start_line": 1, "end_line": 40,
+                }),
+            ], on_chat=append_ledger_bound_final)
+            provider_holder["provider"] = provider
             report = session.run(provider)
-            assert 1 <= provider.calls <= 2, {
+
+            assert provider.calls == 3, {
                 "case_id": case_id,
                 "provider_calls": provider.calls,
                 "stop_reason": report.get("stop_reason"),
+                "budget": report.get("budget"),
             }
-            assert provider.messages, "provider did not receive the first prompt"
+            assert report["status"] == "completed", {
+                "case_id": case_id,
+                "stop_reason": report.get("stop_reason"),
+                "budget": report.get("budget"),
+            }
+            assert report["diagnosis"] is not None
+            assert report["snapshot_check_status"] == "verified"
+            assert report["required_source_coverage"]["status"] == "complete"
+            assert report["required_source_coverage"]["missing_complete_reads"] == []
+            assert report["investigation_context_coverage"]["required_context_contract"]["status"] == "complete"
+            assert report["graph_interaction_coverage"]["graph_follow_through_complete"] is True
+
             reservation = report["budget"]["last_provider_reservation_check"]
-            assert reservation["decision"] in {"accepted", "rejected"}
-            if provider.calls == 2:
-                assert reservation["decision"] == "accepted", {
-                    "case_id": case_id, "reservation": reservation
-                }
-            else:
-                assert reservation["decision"] == "rejected", {
-                    "case_id": case_id, "reservation": reservation
-                }
-            assert reservation["projected_reserved_tokens"] <= 30_720 or reservation["decision"] == "rejected"
-            assert reservation["protected_finalization_reserve_tokens"] == 6_144
+            assert reservation["decision"] == "accepted"
+            assert reservation["projected_reserved_tokens"] <= 30_720
+            assert reservation["protected_finalization_reserve_tokens"] == 4_096
+            assert report["budget"]["finalization_context_fit"] is True
+            assert report["budget"]["finalization_rounds_used"] == 1
             assert report["budget"]["max_rounds"] == 5
             assert report["budget"]["max_tokens_per_call"] == 768
             assert report["budget"]["finalization_max_tokens_per_call"] == 1_024
@@ -178,47 +243,41 @@ def test_candidate_runtime_profile_first_turn_admission_on_pinned_cases():
             prompt_char_counts = [len(json.dumps(
                 messages, ensure_ascii=True, sort_keys=True, separators=(",", ":")
             )) for messages in provider.messages]
-            serialized_prompt_chars = prompt_char_counts[0]
-            request = request_package["request"]
-            source_paths = request["investigation_requirements"]["required_source_paths"]
             source_bytes = sum(
                 (source / record["source"]["fixture_path"] / path).stat().st_size
-                for path in source_paths
+                for path in required_paths
             )
             tool_catalog = session._investigator._tool_catalog_for_prompt()
             measurements.append({
                 "case_id": case_id,
                 "source_commit": expected_sha,
-                "scope_file_count": len(source_paths),
+                "scope_file_count": len(required_paths),
                 "scope_source_bytes": source_bytes,
                 "c1_request_context_bytes": len(canonical_json_bytes(request["context"])),
                 "investigator_problem_chars": len(request["investigator_problem"]),
                 "tool_catalog_chars": len(json.dumps(
                     tool_catalog, ensure_ascii=True, sort_keys=True, separators=(",", ":")
                 )),
-                "serialized_first_prompt_chars": serialized_prompt_chars,
-                "first_prompt_estimated_tokens": reservation["estimated_prompt_tokens"],
-                "normal_response_reservation": reservation["response_tokens_reserved"],
-                "protected_finalization_reserve": reservation["protected_finalization_reserve_tokens"],
+                "serialized_first_prompt_chars": prompt_char_counts[0],
+                "serialized_second_prompt_chars": prompt_char_counts[1],
+                "serialized_finalization_prompt_chars": prompt_char_counts[2],
+                "finalization_prompt_estimated_tokens": reservation["estimated_prompt_tokens"],
+                "finalization_response_reservation": reservation["response_tokens_reserved"],
+                "protected_remaining_finalization_reserve": reservation["protected_finalization_reserve_tokens"],
                 "projected_reserved_tokens": reservation["projected_reserved_tokens"],
                 "remaining_token_headroom": (
                     reservation["max_total_tokens"] - reservation["projected_reserved_tokens"]
                 ),
-                "first_request_admitted": True,
-                "second_evidence_turn_admitted": provider.calls == 2,
-                "second_turn_prompt_chars": prompt_char_counts[1] if len(prompt_char_counts) > 1 else None,
-                "second_turn_reservation_decision": reservation["decision"],
-                "graph_follow_through_complete": report["graph_interaction_coverage"]["graph_follow_through_complete"],
+                "model_rounds_used": provider.calls,
+                "finalization_context_fit": report["budget"]["finalization_context_fit"],
                 "required_source_coverage_status": report["required_source_coverage"]["status"],
-                "required_source_missing_paths": report["required_source_coverage"]["missing_complete_reads"],
-                "required_context_coverage_status": report["investigation_context_coverage"]["status"],
                 "required_context_contract_status": report["investigation_context_coverage"]["required_context_contract"]["status"],
-                "later_evidence_turns": "not measured beyond the second evidence turn; provider queue intentionally exhausted",
+                "graph_follow_through_complete": report["graph_interaction_coverage"]["graph_follow_through_complete"],
                 "diagnosis_status": report["status"],
                 "stop_reason": report["stop_reason"],
             })
 
     assert len(measurements) == len(CASES)
-    print("AE45_C3_PINNED_CASE_FIRST_TURN_BUDGET_STRESS=" + json.dumps(
+    print("AE45_C3_PINNED_CASE_FULL_BUDGET_STRESS=" + json.dumps(
         measurements, ensure_ascii=True, sort_keys=True
     ))
