@@ -439,10 +439,16 @@ def test_candidate_runtime_profile_preserves_one_finalization_recovery_round():
         provider_holder["provider"] = provider
         report = session.run(provider)
 
+        if report["status"] != "completed":
+            print("AE45_C3_RECOVERY_CONTEXT_FAILURE=" + json.dumps([
+                event for event in report["errors"]
+                if event.get("event") == "finalization_context_budget_unavailable"
+            ], ensure_ascii=True, sort_keys=True))
         assert report["status"] == "completed", {
             "stop_reason": report.get("stop_reason"),
             "provider_calls": provider.calls,
             "budget": report.get("budget"),
+            "errors": report.get("errors"),
         }
         assert provider.calls == 4
         assert report["budget"]["finalization_rounds_used"] == 2
