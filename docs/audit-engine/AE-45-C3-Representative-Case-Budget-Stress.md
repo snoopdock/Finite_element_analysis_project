@@ -1,10 +1,10 @@
 # AE-45 — Representative pinned-case C3 budget stress
 
 **Branch:** `stage1/section-uuids`  
-**Latest test/case commit:** `516bf9511b5e2791bcee1aa79b19d1d65518e398`  
-**Validation:** [AE-32D machine verification run 46160527847](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46160527847) — success  
-**Companion source/graph workflow:** [run 46160527848](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46160527848) — pending at the time of this update  
-**Status:** Six representative cases completed the deterministic fake-provider C3 path after evidence-preserving prompt compaction and a 1,024-token finalization safety margin. This establishes deterministic budget feasibility on the pinned pilot cases, not live-model readiness or diagnostic quality.
+**Latest test commit:** `e324d6ae3ae473f417d52310f240cc356cc30234`  
+**Validation:** [AE-32D machine verification run 46161497801](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46161497801) — success  
+**Companion source/graph workflow:** [run 46161497832](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46161497832) — status to be checked after publication  
+**Status:** Six representative cases completed the four-round deterministic fake-provider C3 profile, and the ambiguous-provider case completed one finalization recovery round under that profile. This establishes deterministic budget feasibility on the pinned pilot cases, not live-model readiness or diagnostic quality.
 
 ## 1. Test boundary
 
@@ -117,3 +117,73 @@ Next steps:
 4. Obtain separate explicit operator authorization before any live C3 dispatch.
 
 Do not increase the 30,720-token hard ceiling or remove protected recovery rounds to make a case fit. Live C3 remains prohibited pending the above work and separate explicit operator confirmation.
+
+
+## 9. Four-round runtime profile and recovery comparison
+
+The five-round profile above provides two model-directed evidence turns, but the recovery stress test showed that its remaining context budget cannot fit a second finalization prompt on the ambiguous-provider case:
+
+| Recovery metric — five-round profile | Value |
+|---|---:|
+| Tokens remaining before recovery | 5,159 |
+| Future finalization reserve | 2,048 |
+| Recovery response reservation | 1,024 |
+| Safety margin | 1,024 |
+| Prompt tokens available | 1,063 |
+| Smallest evidence-preserving recovery prompt | 5,030 |
+| Shortfall | 3,967 |
+
+C3 correctly stopped before dispatching the recovery request. The test records this as an expected fail-closed boundary, not a passing recovery.
+
+A second runtime allocation was then tested:
+
+| Limit | Four-round profile |
+|---|---:|
+| Model rounds | 4 |
+| Tool calls | 12 |
+| Normal completion tokens per call | 768 |
+| Finalization completion tokens per call | 1,024 |
+| Total reserved-token ceiling | 30,720 |
+| Elapsed-time ceiling | 900 seconds |
+| Estimated-cost ceiling | USD 0.50 |
+| Finalization rounds reserved | 3 |
+| Evidence turns before finalization | 1 |
+| Finalization starts | Round 2 |
+
+This profile trades one model-directed evidence turn for a larger finalization/recovery budget. The deterministic orchestrator still prefetches the declared source/context paths and required discovery results; the model's single evidence turn performs the required graph-follow-through read. The test asserts complete source coverage, complete context coverage and graph follow-through before accepting the final response.
+
+### Four-round results across all six pinned cases
+
+| Case | Projected reserved tokens | Remaining headroom |
+|---|---:|---:|
+| Provider-interface mismatch | 24,136 | 6,584 |
+| Branch-unbound control-flow | 21,471 | 9,249 |
+| No-defect negative control | 21,317 | 9,403 |
+| Ambiguous provider contract | 22,135 | 8,585 |
+| Stale-value data flow | 21,289 | 9,431 |
+| Swallowed exception | 21,540 | 9,180 |
+
+All six cases completed C1, C2 and C3 with the four-round profile. Each used one evidence turn and one successful finalization turn. Required-source coverage, required-context coverage and graph follow-through were complete. The minimum remaining headroom was 6,584 tokens.
+
+### Four-round recovery result
+
+The ambiguous-provider case was also run with a deliberately invalid first finalization response. C3 rejected it, rebuilt the finalization context, and completed on the next finalization round:
+
+- Provider calls: 3;
+- Model rounds: 3 of 4;
+- Finalization starts at round 2;
+- Finalization rounds used: 2;
+- Finalization rejections: 1;
+- Projected reserved tokens: 26,087;
+- Remaining headroom: 4,633;
+- One further finalization round remained reserved.
+
+This demonstrates one deterministic recovery on the tested case while retaining the 1,024-token safety margin and all hard ceilings.
+
+### Interpretation
+
+The four-round profile is currently the stronger deterministic candidate for cases where orchestrator prefetch plus one graph-follow-through read is sufficient. It has substantially more headroom and passed a real recovery-path test with a fake provider.
+
+It is not universally superior: a case that needs two or more model-directed evidence turns may be better served by the five-round allocation, but that allocation did not preserve enough recovery context for the ambiguous-provider case. The investigator must not silently trade away required evidence or recovery capacity. Case complexity and required model-directed evidence turns need to inform the runtime profile.
+
+Neither profile is approved for live dispatch. The four-round result is a deterministic fake-provider result only; it does not establish that a live model can reach a correct diagnosis in one evidence turn.
