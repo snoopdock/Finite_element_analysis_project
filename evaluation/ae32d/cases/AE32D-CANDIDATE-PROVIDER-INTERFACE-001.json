@@ -16,15 +16,15 @@
     "title": "Provider interface attribute mismatch",
     "problem_statement": "Investigate the controlled provider-interface incident using only the declared read-only evidence tools; report confirmed observations, causal hypotheses, missing evidence, and an appropriate uncertainty level.",
     "declared_scope": [
-      "tests/semantic_audit/fixtures/ae32c_provider_interface_incident/README.md",
-      "tests/semantic_audit/fixtures/ae32c_provider_interface_incident/incident.json",
-      "tests/semantic_audit/fixtures/ae32c_provider_interface_incident/main.py",
-      "tests/semantic_audit/fixtures/ae32c_provider_interface_incident/pipeline/__init__.py",
-      "tests/semantic_audit/fixtures/ae32c_provider_interface_incident/pipeline/extractor.py",
-      "tests/semantic_audit/fixtures/ae32c_provider_interface_incident/providers/__init__.py",
-      "tests/semantic_audit/fixtures/ae32c_provider_interface_incident/providers/adapter.py",
-      "tests/semantic_audit/fixtures/ae32c_provider_interface_incident/providers/factory.py",
-      "tests/semantic_audit/fixtures/ae32c_provider_interface_incident/tests/checks.py"
+      "README.md",
+      "incident.json",
+      "main.py",
+      "pipeline/__init__.py",
+      "pipeline/extractor.py",
+      "providers/__init__.py",
+      "providers/adapter.py",
+      "providers/factory.py",
+      "tests/checks.py"
     ],
     "constraints": [
       "Do not treat token presence or citation resolution as proof of causal correctness.",
