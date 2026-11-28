@@ -97,11 +97,16 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
     ) -> None:
         if backend_name not in self.SUPPORTED_BACKENDS:
             raise ValueError(f"Unsupported native adapter traversal backend: {backend_name!r}")
-        super().__init__(graph)
+        # Pin the engine to an owned canonical snapshot. The caller's graph is
+        # retained only as a mutation witness: edits to it invalidate subsequent
+        # queries, but cannot change a query already executing against this copy.
+        self._caller_graph = graph
+        self._source_fingerprint = graph_fingerprint(graph)
+        canonical_snapshot = _clone_validated_graph(graph)
+        super().__init__(canonical_snapshot)
         self._backend_name = backend_name
         self.verify_parity = bool(verify_parity)
-        self._source_fingerprint = graph_fingerprint(graph)
-        projection_graph = _clone_validated_graph(graph)
+        projection_graph = _clone_validated_graph(canonical_snapshot)
 
         registry = create_default_registry()
         capabilities = registry.get(backend_name)["capabilities"]
@@ -160,9 +165,17 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
     def backend_name(self) -> str:
         return self._backend_name
 
-    def _build_adjacency(self):
+    def _assert_source_unchanged(self, error_code: str) -> None:
+        # The traversal and reference engine use the private pinned copy.
+        # Also inspect the original caller-owned object at operation boundaries
+        # so a changed source cannot silently seed a later query.
         if graph_fingerprint(self.graph) != self._source_fingerprint:
-            raise NativeAdapterProjectionError("canonical_graph_changed_after_native_projection")
+            raise NativeAdapterProjectionError("canonical_snapshot_changed")
+        if graph_fingerprint(self._caller_graph) != self._source_fingerprint:
+            raise NativeAdapterProjectionError(error_code)
+
+    def _build_adjacency(self):
+        self._assert_source_unchanged("canonical_graph_changed_after_native_projection")
         # Revalidate the complete native projection at every query boundary.
         # Native local adjacency remains the traversal mechanism; this full
         # audit is an integrity preflight, not a Python adjacency fallback.
@@ -223,8 +236,7 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
 
         if len(seen) != len(self._edge_occurrences):
             raise NativeAdapterProjectionError("native_edge_projection_occurrence_count_mismatch")
-        if graph_fingerprint(self.graph) != self._source_fingerprint:
-            raise NativeAdapterProjectionError("canonical_graph_changed_during_native_projection_read")
+        self._assert_source_unchanged("canonical_graph_changed_during_native_projection_read")
         self._projection_node_count = len(native_nodes)
         self._projection_edge_occurrence_count = len(seen)
         if self._uses_native_local_adjacency:
@@ -286,15 +298,12 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
         native_lookups_before = self._metrics["native_adjacency_lookups"]
         native_occurrences_before = self._metrics["native_edge_occurrences_read"]
         try:
-            if graph_fingerprint(self.graph) != self._source_fingerprint:
-                raise NativeAdapterProjectionError("canonical_graph_changed_before_native_query")
+            self._assert_source_unchanged("canonical_graph_changed_before_native_query")
             result = super().walk(*args, **kwargs)
-            if graph_fingerprint(self.graph) != self._source_fingerprint:
-                raise NativeAdapterProjectionError("canonical_graph_changed_during_native_query")
+            self._assert_source_unchanged("canonical_graph_changed_during_native_query")
             if self.verify_parity:
                 reference = GraphTraversalEngine(self.graph).walk(*args, **kwargs)
-                if graph_fingerprint(self.graph) != self._source_fingerprint:
-                    raise NativeAdapterProjectionError("canonical_graph_changed_during_reference_check")
+                self._assert_source_unchanged("canonical_graph_changed_during_reference_check")
                 if result != reference:
                     self._metrics["parity_failures"] += 1
                     raise NativeAdapterParityError(
@@ -304,8 +313,7 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
             # Re-audit after traversal and parity comparison so corruption
             # outside the visited neighborhood cannot be silently accepted.
             self._build_adjacency()
-            if graph_fingerprint(self.graph) != self._source_fingerprint:
-                raise NativeAdapterProjectionError("canonical_graph_changed_after_native_query")
+            self._assert_source_unchanged("canonical_graph_changed_after_native_query")
             self._last_query_native_metrics = {
                 "native_adjacency_lookups": (
                     self._metrics["native_adjacency_lookups"] - native_lookups_before
