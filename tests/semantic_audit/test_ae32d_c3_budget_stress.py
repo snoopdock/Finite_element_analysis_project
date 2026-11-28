@@ -192,7 +192,29 @@ def test_candidate_runtime_profile_completes_pinned_c3_budget_stress():
             required_paths = request["investigation_requirements"]["required_source_paths"]
             context_paths = request["investigation_requirements"]["required_context_paths"]
             assert context_paths, {"case_id": case_id, "context_paths": context_paths}
-            second_target = context_paths[0]
+            target_graph_query = next(
+                (
+                    item for item in b_report["graph_retrieval"]
+                    if item["tool"] == "graph_neighbors"
+                    and item["arguments"].get("node") == graph_target
+                ),
+                None,
+            )
+            surfaced_paths = (
+                target_graph_query["payload"].get("source_paths", [])
+                if target_graph_query is not None else []
+            )
+            graph_followthrough_target = next(
+                (
+                    path for path in surfaced_paths
+                    if path in required_paths and path != graph_target
+                ),
+                graph_target,
+            )
+            second_target = next(
+                (path for path in context_paths if path != graph_followthrough_target),
+                context_paths[0],
+            )
             provider_holder = {}
 
             def append_ledger_bound_final():
@@ -203,7 +225,7 @@ def test_candidate_runtime_profile_completes_pinned_c3_budget_stress():
             query = Path(graph_target).stem
             provider = AdaptiveBudgetCloudflareFake([
                 action_tool("read_source_file", {
-                    "path": graph_target, "start_line": 1, "end_line": 20,
+                    "path": graph_followthrough_target, "start_line": 1, "end_line": 20,
                 }),
                 action_tool("read_source_file", {
                     "path": second_target, "start_line": 1, "end_line": 40,
@@ -278,6 +300,9 @@ def test_candidate_runtime_profile_completes_pinned_c3_budget_stress():
                 "source_commit": expected_sha,
                 "scope_file_count": len(required_paths),
                 "scope_source_bytes": source_bytes,
+                "graph_target": graph_target,
+                "graph_followthrough_read_path": graph_followthrough_target,
+                "second_evidence_read_path": second_target,
                 "c1_request_context_bytes": len(canonical_json_bytes(request["context"])),
                 "investigator_problem_chars": len(request["investigator_problem"]),
                 "tool_catalog_chars": len(json.dumps(
