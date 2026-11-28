@@ -935,3 +935,15 @@ The constructor now initializes `_edge_occurrences` from `self.graph.edges`, i.e
 **Follow-up commits:** adapter edge-side-channel correction `e6c543c2dcabab2b10b29954e2d7e757f6b7fcf7`; expanded regression `b3b9cbeb2699f84ac5c8d361ac8165eeb574c95e`.
 
 The exact-source workflow must validate these follow-up commits, not only the earlier test commit. G4 remains Partial pending that run.
+
+
+### NetworkX coverage extension
+
+The same ownership correction is now applied to `NetworkXGraphTraversalEngine`: traversal uses an owned canonical copy, the caller graph is retained only as a mutation witness, and the canonical edge-occurrence evidence tuple is derived from the owned copy. All operation-boundary source guards now inspect both objects.
+
+The adversarial regression is generalized across all five backends. It first measures the number of caller-source fingerprint observations for the selected engine, then injects node-metadata and edge-attribute mutations immediately after that engine's final observation. This avoids assuming that NetworkX and the adapter engines have identical internal check counts. The query must still return the result computed from its pinned snapshot; the next query must fail closed.
+
+**NetworkX implementation commit:** `3f5d60dc54b760cf9f1f4e1af8efbaba2c728081`.  
+**Five-backend regression commit:** `b3a6ef22435e8ce110937992f5aa28cb72e479a2`.
+
+Validation remains pending the exact-source workflow. G4 remains Partial until that workflow passes and the separate filesystem/source-scope gates are addressed.
