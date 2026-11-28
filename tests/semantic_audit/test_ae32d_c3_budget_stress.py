@@ -121,7 +121,7 @@ def _final_action_from_ledger(session, required_paths: list[str]) -> str:
     })
 
 
-def test_candidate_runtime_profile_completes_pinned_c3_budget_stress():
+def test_four_round_runtime_profile_completes_pinned_c3_budget_stress():
     measurements = []
     for case_id, env_name in CASES:
         record = _case_record(case_id)
@@ -148,7 +148,7 @@ def test_candidate_runtime_profile_completes_pinned_c3_budget_stress():
         preflight = build_c_preflight(b_report)
         authorization = build_auth(preflight)
         authorization.update(
-            max_model_rounds=5,
+            max_model_rounds=4,
             max_tool_calls=12,
             max_tokens_per_call=768,
             finalization_max_tokens_per_call=1_024,
@@ -211,40 +211,23 @@ def test_candidate_runtime_profile_completes_pinned_c3_budget_stress():
                 ),
                 graph_target,
             )
-            second_target = next(
-                (path for path in context_paths if path != graph_followthrough_target),
-                context_paths[0],
-            )
-            if case_id == "AE32D-CANDIDATE-PROVIDER-INTERFACE-001":
-                second_action = action_tool("search_repository", {
-                    "query": "total_calls",
-                    "mode": "content",
-                    "max_results": 5,
-                })
-                second_action_label = "search_repository:total_calls"
-            else:
-                second_action = action_tool("read_source_file", {
-                    "path": second_target, "start_line": 1, "end_line": 40,
-                })
-                second_action_label = second_target
             provider_holder = {}
 
             def append_ledger_bound_final():
                 provider = provider_holder["provider"]
-                if provider.calls == 3:
+                if provider.calls == 2:
                     provider.responses.append(_final_action_from_ledger(session, required_paths))
 
-            query = Path(graph_target).stem
             provider = AdaptiveBudgetCloudflareFake([
                 action_tool("read_source_file", {
                     "path": graph_followthrough_target, "start_line": 1, "end_line": 20,
                 }),
-                second_action,
             ], on_chat=append_ledger_bound_final)
+            provider.max_logical_calls = 4
             provider_holder["provider"] = provider
             report = session.run(provider)
 
-            assert provider.calls == 3, {
+            assert provider.calls == 2, {
                 "case_id": case_id,
                 "provider_calls": provider.calls,
                 "stop_reason": report.get("stop_reason"),
@@ -269,14 +252,15 @@ def test_candidate_runtime_profile_completes_pinned_c3_budget_stress():
             assert reservation["protected_finalization_reserve_tokens"] == 4_096
             assert report["budget"]["finalization_context_fit"] is True
             assert report["budget"]["finalization_rounds_used"] == 1
-            assert report["budget"]["max_rounds"] == 5
+            assert report["budget"]["finalization_start_round"] == 2
+            assert report["budget"]["max_rounds"] == 4
             assert report["budget"]["max_tokens_per_call"] == 768
             assert report["budget"]["finalization_max_tokens_per_call"] == 1_024
 
             prompt_char_counts = [len(json.dumps(
                 messages, ensure_ascii=True, sort_keys=True, separators=(",", ":")
             )) for messages in provider.messages]
-            finalization_messages = provider.messages[2]
+            finalization_messages = provider.messages[1]
             finalization_payload = json.loads(finalization_messages[1]["content"])
             candidate_paths = {
                 item["path"] for item in finalization_payload["source_reference_candidates"]
@@ -312,15 +296,14 @@ def test_candidate_runtime_profile_completes_pinned_c3_budget_stress():
                 "scope_source_bytes": source_bytes,
                 "graph_target": graph_target,
                 "graph_followthrough_read_path": graph_followthrough_target,
-                "second_evidence_action": second_action_label,
+                "evidence_turns_before_finalization": 1,
                 "c1_request_context_bytes": len(canonical_json_bytes(request["context"])),
                 "investigator_problem_chars": len(request["investigator_problem"]),
                 "tool_catalog_chars": len(json.dumps(
                     tool_catalog, ensure_ascii=True, sort_keys=True, separators=(",", ":")
                 )),
                 "serialized_first_prompt_chars": prompt_char_counts[0],
-                "serialized_second_prompt_chars": prompt_char_counts[1],
-                "serialized_finalization_prompt_chars": prompt_char_counts[2],
+                "serialized_finalization_prompt_chars": prompt_char_counts[1],
                 "finalization_context_component_chars": finalization_component_chars,
                 "finalization_system_chars": len(finalization_messages[0]["content"]),
                 "finalization_notice_chars": len(finalization_messages[-1]["content"]),
@@ -335,6 +318,7 @@ def test_candidate_runtime_profile_completes_pinned_c3_budget_stress():
                 ),
                 "required_safety_margin_tokens": report["budget"]["finalization_context_safety_margin_tokens"],
                 "model_rounds_used": provider.calls,
+                "finalization_start_round": report["budget"]["finalization_start_round"],
                 "finalization_context_fit": report["budget"]["finalization_context_fit"],
                 "required_source_coverage_status": report["required_source_coverage"]["status"],
                 "required_context_contract_status": report["investigation_context_coverage"]["required_context_contract"]["status"],
