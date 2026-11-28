@@ -86,7 +86,7 @@ def test_recovery_feedback_is_compacted_before_exact_source_candidates_are_dropp
 
 
 def test_required_source_candidate_index_is_bounded_per_path_not_globally_truncated():
-    investigator, _ = _investigator([])
+    investigator, _ = _investigator([], limits=InvestigationLimits())
     investigator._required_source_paths = ("one.py", "two.py", "three.py")
     assert investigator._finalization_source_candidate_limit(80) == 9
     investigator._required_source_paths = tuple(f"module_{index}.py" for index in range(12))
