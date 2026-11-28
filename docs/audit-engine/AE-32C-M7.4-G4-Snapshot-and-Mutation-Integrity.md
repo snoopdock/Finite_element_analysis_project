@@ -924,3 +924,14 @@ This change closes the specific aliasing window in which mutation of the origina
 **Validation status:** awaiting the exact-source five-backend E.8.5/E.8.8 workflow triggered by the adapter and test commits. Do not mark the regression passed until the run checks out the exact tested source and all four native-adapter partitions, including SNAP, complete successfully.
 
 **G4 remains Partial.** All 20 task/backend suitability outcomes remain `Insufficient evidence`; `production_approval=false`.
+
+
+### Follow-up correction — edge evidence ownership
+
+A final source review found that the first implementation commit still initialized the native engine's canonical edge-occurrence side channel from the caller graph. That would have left edge evidence exposed to the same late-mutation schedule even though traversal used the owned node/graph snapshot.
+
+The constructor now initializes `_edge_occurrences` from `self.graph.edges`, i.e. the engine-owned canonical snapshot. The adversarial test now mutates both an off-path node's metadata and a canonical edge's nested attributes after the final caller-source fingerprint observation. The in-flight result must remain identical to the pre-mutation result, and the next query must reject the changed caller graph.
+
+**Follow-up commits:** adapter edge-side-channel correction `e6c543c2dcabab2b10b29954e2d7e757f6b7fcf7`; expanded regression `b3b9cbeb2699f84ac5c8d361ac8165eeb574c95e`.
+
+The exact-source workflow must validate these follow-up commits, not only the earlier test commit. G4 remains Partial pending that run.
