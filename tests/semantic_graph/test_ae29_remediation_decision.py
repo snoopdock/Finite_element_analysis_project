@@ -173,6 +173,23 @@ class RemediationDecisionTests(unittest.TestCase):
         with self.assertRaisesRegex(RemediationDecisionError, "candidate_operations_digest_mismatch"):
             evaluate_remediation_candidates(_space([candidate]), decision_rule="PARETO")
 
+    def test_exhaustive_empty_candidate_space_reports_no_admissible_candidate(self):
+        result = evaluate_remediation_candidates(_space([]), decision_rule="PARETO")
+        self.assertEqual(result["generation"]["enumerated_count"], 0)
+        self.assertEqual(result["decision_status"], "NO_ADMISSIBLE_CANDIDATE")
+        self.assertEqual(result["feasible_candidate_ids"], [])
+
+    def test_overlapping_measurement_intervals_do_not_force_weighted_winner(self):
+        a = _candidate("repair-a", 10, 0.8)
+        b = _candidate("repair-b", 20, 0.7)
+        a["measurements"]["engineering_cost"] = {"lower": 5, "upper": 25}
+        b["measurements"]["engineering_cost"] = {"lower": 8, "upper": 28}
+        result = evaluate_remediation_candidates(
+            _space([a, b]), decision_rule="WEIGHTED_SUM"
+        )
+        self.assertEqual(result["decision_status"], "INCOMPARABLE")
+        self.assertIsNone(result["selected_candidate_id"])
+
     def test_no_admissible_candidate_is_a_valid_outcome(self):
         failed = _candidate("repair-x", 1, 1.0, safety="VIOLATED")
         result = evaluate_remediation_candidates(_space([failed]), decision_rule="PARETO")
