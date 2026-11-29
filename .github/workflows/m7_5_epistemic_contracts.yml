@@ -10,6 +10,7 @@ on:
       - "docs/audit-engine/AE-32C-M7.5.8-Validation-Record-45903022544.md"
       - "docs/audit-engine/AE-32C-M7.5.8-Validation-Record-45903188231.md"
       - "audit_engine/semantic_audit/epistemic/**"
+      - "audit_engine/semantic_audit/ae32c/projection_input.py"
       - "tests/semantic_graph/test_m75_epistemic_contracts.py"
       - "tests/semantic_graph/test_m75_epistemic_store.py"
       - "tests/semantic_graph/test_m75_epistemic_completeness.py"
@@ -22,6 +23,7 @@ on:
       - "tests/semantic_graph/test_m7513_extractor_execution.py"
       - "tests/semantic_graph/test_m7515_typed_evidence.py"
       - "tests/semantic_graph/test_m7513_git_object_source_integration.py"
+      - "tests/semantic_graph/test_m7542_projection_input.py"
       - "audit_engine/semantic_audit/ae32c/rule_contracts.py"
       - "audit_engine/semantic_audit/ae32c/__init__.py"
       - "docs/audit-engine/AE-32C-M7.5.9-Trusted-Rule-Derived-Coverage-Registry.md"
@@ -189,6 +191,16 @@ jobs:
             -p 'test_m7513_git_object_source_integration.py' \
             -v 2>&1 | tee reports/m75-git-object-source.log
 
+      - name: Run M7.5.42 projection input envelope tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          python -m unittest discover \
+            -s tests/semantic_graph \
+            -p 'test_m7542_projection_input.py' \
+            -v 2>&1 | tee reports/m75-42-projection-input.log
+
       - name: Upload exact-source validation logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -208,6 +220,7 @@ jobs:
             reports/m75-13-extractor-execution.log
             reports/m75-15-typed-evidence.log
             reports/m75-git-object-source.log
+            reports/m75-42-projection-input.log
           if-no-files-found: warn
           retention-days: 30
 
