@@ -1,15 +1,17 @@
 from __future__ import annotations
 import base64
 import hashlib
+from dataclasses import replace
 import pytest
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from audit_engine.semantic_audit.ae24.contracts import canonical, sha
 from audit_engine.semantic_audit.ae29.remediation_trust import APPROVAL_ED25519_POLICY_SCHEMA, APPROVAL_ED25519_SCHEMA
 from audit_engine.decision_ledger.evidence import EVIDENCE_BUNDLE_SCHEMA_VERSION, canonical_evidence_json
-from audit_engine.decision_ledger.evidence_acceptance_approval import ApprovedEvidenceAcceptanceError, verify_approved_evidence_package
+from audit_engine.decision_ledger.evidence_acceptance_approval import (ApprovedEvidenceAcceptanceError, verify_approved_evidence_package, verify_approved_evidence_package_state)
 from audit_engine.decision_ledger.github_provenance import GitHubProvenanceResult
 from audit_engine.decision_ledger.github_authority import AuthoritativeLedgerVerification
+from audit_engine.decision_ledger.ledger import LedgerSnapshot, VerifiedLedger
 from audit_engine.decision_ledger.github_artifact_attestation import GitHubArtifactAttestationResult
 from audit_engine.decision_ledger.trust_config import TrustConfiguration, TrustedKey
 
@@ -158,3 +160,91 @@ def test_rejects_policy_digest_not_pinned():
     f[9] = "9" * 64
     with pytest.raises(ApprovedEvidenceAcceptanceError):
         verify(f)
+
+
+def verify_state(f, *, consumed=frozenset(), revoked=frozenset(), issued=True,
+                 issued_override=None, verified_at=NOW):
+    b, a, c, p, ledger, att, proposal, approval, policy, digest = f
+    approval_digest = hashlib.sha256(canonical(approval)).hexdigest()
+    issuance = {
+        "approval_id": approval["approval_id"],
+        "nonce": approval["nonce"],
+        "approval_record_sha256": approval_digest,
+        "repair_sha256": proposal["repair_sha256"],
+        "base_snapshot_sha256": proposal["base_snapshot_sha256"],
+        "after_snapshot_sha256": proposal["after_snapshot_sha256"],
+        "approval_policy_sha256": digest,
+        "expires_at": approval["expires_at"],
+    } if issued else {}
+    if issued_override is not None:
+        issuance = issued_override
+    state = VerifiedLedger(
+        snapshot=LedgerSnapshot(LEDGER_COMMIT, "2" * 40, {}),
+        ordered_events=(), tip_digest=LEDGER_TIP,
+        issued_approvals={approval["approval_id"]: issuance} if issued else {},
+        consumed_approvals=frozenset(consumed),
+        revoked_approvals=frozenset(revoked),
+        used_nonces=frozenset({approval["nonce"]}) if issued else frozenset(),
+        used_operation_ids=frozenset(), accepted_attestations=frozenset(),
+        changed_policies={},
+    )
+    f[4] = replace(ledger, verified_ledger=state, verified_at_epoch=verified_at)
+    return verify_approved_evidence_package_state(
+        canonical_evidence_json(b), a, trust_config=c, github_provenance=p,
+        authoritative_ledger=f[4], artifact_attestation=att,
+        repair_proposal=proposal, approval_record=approval,
+        trusted_approval_policy={**policy, "policy_sha256": digest},
+        approval_policy_sha256=digest, now_epoch=NOW,
+    )
+
+
+def test_p4g_accepts_only_issued_unconsumed_unrevoked_approval():
+    result = verify_state(fixture())
+    assert result.disposition == "EVIDENCE_PACKAGE_APPROVAL_AND_LEDGER_STATE_VERIFIED_NOT_EXECUTION_AUTHORIZED"
+    assert result.approval_state_disposition == "ISSUED_UNCONSUMED_UNREVOKED"
+    assert result.approval_issued is True
+    assert result.approval_consumed is False
+    assert result.approval_revoked is False
+    assert result.execution_authorized is False
+    assert result.repository_mutation_authorized is False
+
+
+def test_p4g_rejects_approval_missing_from_authoritative_ledger():
+    with pytest.raises(ApprovedEvidenceAcceptanceError, match="approval_not_issued_in_authoritative_ledger"):
+        verify_state(fixture(), issued=False)
+
+
+def test_p4g_rejects_already_consumed_approval():
+    f = fixture()
+    with pytest.raises(ApprovedEvidenceAcceptanceError, match="approval_already_consumed"):
+        verify_state(f, consumed={"approval-real-0001"})
+
+
+def test_p4g_rejects_revoked_approval():
+    with pytest.raises(ApprovedEvidenceAcceptanceError, match="approval_revoked"):
+        verify_state(fixture(), revoked={"approval-real-0001"})
+
+
+def test_p4g_rejects_issuance_event_with_mismatched_digest():
+    f = fixture()
+    b, a, c, p, ledger, att, proposal, approval, policy, digest = f
+    wrong = {
+        "approval_id": approval["approval_id"], "nonce": approval["nonce"],
+        "approval_record_sha256": "9" * 64, "repair_sha256": proposal["repair_sha256"],
+        "base_snapshot_sha256": proposal["base_snapshot_sha256"],
+        "after_snapshot_sha256": proposal["after_snapshot_sha256"],
+        "approval_policy_sha256": digest, "expires_at": approval["expires_at"],
+    }
+    with pytest.raises(ApprovedEvidenceAcceptanceError, match="approval_issuance_event_binding_mismatch"):
+        verify_state(f, issued_override=wrong)
+
+
+def test_p4g_rejects_stale_authoritative_state_result():
+    with pytest.raises(ApprovedEvidenceAcceptanceError, match="freshness_invalid"):
+        verify_state(fixture(), verified_at=NOW - 1)
+
+
+def test_p4g_rejects_summary_only_authoritative_result():
+    f = fixture()
+    with pytest.raises(ApprovedEvidenceAcceptanceError, match="reconstructed_state_required"):
+        verify_state(f)
