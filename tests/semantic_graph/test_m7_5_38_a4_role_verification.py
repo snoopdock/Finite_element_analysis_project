@@ -401,6 +401,13 @@ def test_runner_attestation_challenge_nonce_is_single_use_in_verified_ledger():
         previous_record_sha256=first["record_sha256"],
         signing_keys={"ledger-key-0001": ledger_key},
     )
+    single_snapshot = LedgerSnapshot("3" * 40, "4" * 40, {
+        "runner-attestation-0001.json": event_bytes(first),
+    })
+    single_verified = verify_role_aware_ledger_snapshot(
+        single_snapshot, config, now_epoch=NOW)
+    assert len(single_verified.ordered_events) == 1
+
     snapshot = LedgerSnapshot("5" * 40, "6" * 40, {
         "runner-attestation-0001.json": event_bytes(first),
         "runner-attestation-0002.json": event_bytes(second),
