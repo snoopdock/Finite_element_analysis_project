@@ -98,12 +98,12 @@ class GitHubGitStore:
             try:
                 # GitHub's JSON representation may wrap base64 in whitespace.
                 # Remove only ASCII whitespace, then require strict base64.
-                encoded = re.sub(r"[\\t\\n\\r ]+", "", blob["content"])
+                encoded = re.sub(r"[\t\n\r ]+", "", blob["content"])
                 raw = base64.b64decode(encoded, validate=True)
             except (ValueError, TypeError) as exc:
                 raise LedgerIntegrityError("ledger_record_blob_invalid") from exc
             git_blob_sha = hashlib.sha1(
-                b"blob " + str(len(raw)).encode("ascii") + b"\\0" + raw
+                b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw
             ).hexdigest()
             if git_blob_sha != entry["sha"]:
                 raise LedgerIntegrityError("ledger_record_blob_content_digest_mismatch")
