@@ -240,7 +240,7 @@ class RemediationDecisionTests(unittest.TestCase):
 
     def test_ae29_protected_paths_are_intrinsically_excluded(self):
         candidate = _candidate("repair-p", 0, 1.0)
-        candidate["actions"][0]["target_paths"] = [".github/workflows/critical.yml"]
+        candidate["actions"][0]["target_paths"] = [".GitHub/workflows/critical.yml"]
         from audit_engine.semantic_audit.ae24.contracts import canonical, sha
         candidate["operations_sha256"] = sha(canonical(candidate["actions"]))
         candidate["composition_check"]["action_manifest_sha256"] = candidate["operations_sha256"]
@@ -248,6 +248,15 @@ class RemediationDecisionTests(unittest.TestCase):
         self.assertEqual(result["candidate_dispositions"]["repair-p"], "INFEASIBLE")
         self.assertEqual(result["candidate_exclusion_reasons"]["repair-p"], ["AE29_PROTECTED_PATH"])
         self.assertEqual(result["decision_status"], "NO_ADMISSIBLE_CANDIDATE")
+
+    def test_drive_qualified_target_paths_are_rejected(self):
+        candidate = _candidate("repair-drive", 10, 0.8)
+        candidate["actions"][0]["target_paths"] = ["C:/repo/config.yml"]
+        from audit_engine.semantic_audit.ae24.contracts import canonical, sha
+        candidate["operations_sha256"] = sha(canonical(candidate["actions"]))
+        candidate["composition_check"]["action_manifest_sha256"] = candidate["operations_sha256"]
+        with self.assertRaisesRegex(RemediationDecisionError, "candidate_action_targets_invalid"):
+            evaluate_remediation_candidates(_space([candidate]), decision_rule="PARETO")
 
     def test_unknown_criterion_value_is_not_imputed_as_zero(self):
         candidate = _candidate("repair-a", None, 0.8)
