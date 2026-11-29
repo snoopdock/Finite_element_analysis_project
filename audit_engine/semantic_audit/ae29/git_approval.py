@@ -35,16 +35,16 @@ def _require(condition: bool, code: str) -> None:
         raise RemediationTrustError(code)
 
 
-def _receipt_from_event(event: Mapping[str, Any], commit_sha: str) -> dict[str, Any]:
+def _receipt_from_event(event: Mapping[str, Any], commit_sha: str, issue: Mapping[str, Any]) -> dict[str, Any]:
     payload = event["payload"]
     receipt_body = {
         "schema_version": "ae29/approval-consumption-receipt/v1",
         "approval_id": payload["approval_id"],
         "approval_record_sha256": payload["approval_record_sha256"],
-        "repair_sha256": payload["repair_sha256"],
-        "base_snapshot_sha256": payload["base_snapshot_sha256"],
-        "after_snapshot_sha256": payload["after_snapshot_sha256"],
-        "approval_policy_sha256": payload["approval_policy_sha256"],
+        "repair_sha256": issue["repair_sha256"],
+        "base_snapshot_sha256": issue["base_snapshot_sha256"],
+        "after_snapshot_sha256": issue["after_snapshot_sha256"],
+        "approval_policy_sha256": issue["approval_policy_sha256"],
         "consumed_at": int(datetime.fromisoformat(event["recorded_at"].replace("Z", "+00:00")).timestamp()),
         "ledger_schema_version": "ae29-approval-ledger-v1",
         "repository_mutation_authorized": False,
@@ -171,7 +171,7 @@ def consume_ed25519_repair_approval_once_git(
                 "approval_record_sha256": approval_digest,
                 "operation_id": operation_id,
             }, "git_approval_operation_id_reused_with_different_binding")
-            return _receipt_from_event(prior, snapshot.commit_sha)
+            return _receipt_from_event(prior, snapshot.commit_sha, issue)
 
     _require(approval_id not in state.consumed_approvals,
              "approval_id_or_nonce_already_consumed")
@@ -197,4 +197,4 @@ def consume_ed25519_repair_approval_once_git(
     commit_sha = append_event(
         store, expected_commit_sha=snapshot.commit_sha, event=event, policy=ledger_policy
     )
-    return _receipt_from_event(event, commit_sha)
+    return _receipt_from_event(event, commit_sha, issue)
