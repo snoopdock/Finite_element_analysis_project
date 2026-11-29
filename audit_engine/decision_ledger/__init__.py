@@ -16,6 +16,10 @@ from .evidence import (
 from .evidence_acceptance import (
     EvidenceAcceptanceError, EvidenceAcceptanceResult, verify_evidence_acceptance,
 )
+from .evidence_acceptance_approval import (
+    ApprovedEvidenceAcceptanceError, ApprovedEvidenceAcceptanceResult,
+    verify_approved_evidence_package,
+)
 from .github_artifact_attestation import (
     ExpectedGitHubAttestation, GitHubArtifactAttestationError,
     GitHubArtifactAttestationResult, verify_github_artifact_attestation,
@@ -58,6 +62,8 @@ __all__ = [
     "RunnerAttestorTrust", "RunnerAttestorKey", "load_runner_attestor_trust",
     "verify_runner_attestation",
     "EvidenceAcceptanceError", "EvidenceAcceptanceResult", "verify_evidence_acceptance",
+    "ApprovedEvidenceAcceptanceError", "ApprovedEvidenceAcceptanceResult",
+    "verify_approved_evidence_package",
     "ExpectedGitHubAttestation", "GitHubArtifactAttestationError",
     "GitHubArtifactAttestationResult", "verify_github_artifact_attestation",
 ]
