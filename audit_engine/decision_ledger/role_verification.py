@@ -116,11 +116,13 @@ def verify_ed25519_repair_approval_with_trust_configuration(
     if key is None:
         raise RemediationTrustError("approval_signer_not_trusted")
     required_roles = config.event_roles["repair_approval"]
-    if not key.roles.intersection(required_roles):
+    eligible_roles = key.roles.intersection(required_roles)
+    if not eligible_roles:
         raise RemediationTrustError("approval_signer_role_not_authorized")
-    if not key.is_valid_for(next(iter(required_roles & key.roles)), issued_at):
+    signer_role = sorted(eligible_roles)[0]
+    if not key.is_valid_for(signer_role, issued_at):
         raise RemediationTrustError("approval_signer_invalid_at_issuance")
-    if not key.is_valid_for(next(iter(required_roles & key.roles)), now_epoch):
+    if not key.is_valid_for(signer_role, now_epoch):
         raise RemediationTrustError("approval_signer_revoked_or_expired_at_verification")
     if not issued_at < expires_at <= key.not_after:
         raise RemediationTrustError("approval_signer_validity_window_invalid")
