@@ -8,7 +8,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from audit_engine.decision_ledger.ledger import (
-    LedgerIntegrityError, LedgerSnapshot, build_event, event_bytes,
+    LedgerIntegrityError, LedgerPolicyError, LedgerSnapshot, build_event, event_bytes,
 )
 from audit_engine.decision_ledger.role_verification import (
     RoleAwareVerificationError, append_trust_configured_approval_issue_git,
