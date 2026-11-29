@@ -24,6 +24,8 @@ The signing job has no checkout and executes no repository code. The test job ha
 
 GitHub artifact attestations use Sigstore-issued short-lived signing certificates. For public repositories, GitHub stores a copy of the bundle and writes the signature to the public transparency log. GitHub CLI verifies the signature, certificate identity, and timestamp material. The verification command additionally enforces the repository and signer workflow identity.
 
+The verifier requires GitHub CLI 2.102.0 or newer because earlier releases had signer-workflow and source-ref policy-matching defects. It explicitly pins the GitHub Actions OIDC issuer and uses `--deny-self-hosted-runners` so a self-hosted-runner attestation is rejected.
+
 The policy binds:
 - repository: `snoopdock/Finite_element_analysis_project`;
 - signer workflow: `.github/workflows/m7_5_38_a4_evidence_bundle_conformance.yml`;
