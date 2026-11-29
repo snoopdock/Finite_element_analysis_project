@@ -180,7 +180,7 @@ def verify_approved_evidence_package_state(
         raise ApprovedEvidenceAcceptanceError("approval_not_issued_in_authoritative_ledger")
     expected_issued = {
         "approval_id": accepted.approval_id,
-        "nonce": accepted.approved_evidence.approval_id and approval_record.get("nonce"),
+        "nonce": approval_record.get("nonce"),
         "approval_record_sha256": accepted.approval_record_sha256,
         "repair_sha256": accepted.repair_sha256,
         "base_snapshot_sha256": approval_record.get("base_snapshot_sha256"),
