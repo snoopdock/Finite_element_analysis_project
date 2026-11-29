@@ -69,10 +69,10 @@ def _apply_action(
     _need(isinstance(targets, list) and len(targets) == 1
           and isinstance(targets[0], str), "byte_replace_requires_one_target")
     path = targets[0]
-    _need(path in files, "action_target_missing_from_snapshot:" + path)
     _need(path.split("/", 1)[0].casefold() not in {
         ".github", "validation", "validation-engine", "decision_memory", ".git"
     }, "protected_path_rejected:" + path)
+    _need(path in files, "action_target_missing_from_snapshot:" + path)
 
     parameters = action.get("parameters")
     required_parameters = {
@@ -178,9 +178,89 @@ def verify_action_composition(
     action_manifest_sha256: str,
 ) -> dict[str, Any]:
     _need(isinstance(receipt, Mapping), "composition_receipt_invalid")
-    after, expected = execute_action_composition(
-        snapshot, actions, action_manifest_sha256=action_manifest_sha256
-    )
+    # Independent replay path: deliberately does not call _apply_action or
+    # execute_action_composition. It reconstructs each state transition again.
+    _need(isinstance(actions, Sequence) and not isinstance(actions, (str, bytes))
+          and 0 < len(actions) <= 32, "action_sequence_invalid")
+    _need(sha(canonical(list(actions))) == action_manifest_sha256,
+          "action_manifest_digest_mismatch")
+    state = dict(snapshot.files)
+    rows = []
+    for index, action in enumerate(actions):
+        _need(isinstance(action, Mapping)
+              and action.get("operator_id") == BYTE_REPLACE_OPERATOR,
+              "independent_checker_operator_rejected")
+        targets = action.get("target_paths")
+        _need(isinstance(targets, list) and len(targets) == 1,
+              "independent_checker_target_cardinality")
+        path = targets[0]
+        _need(path.split("/", 1)[0].casefold() not in {
+            ".github", "validation", "validation-engine", "decision_memory", ".git"
+        }, "protected_path_rejected:" + path)
+        _need(path in state, "action_target_missing_from_snapshot:" + path)
+        p = action.get("parameters")
+        _need(isinstance(p, Mapping), "independent_checker_parameters_invalid")
+        before = state[path]
+        before_hash = hashlib.sha256(before).hexdigest()
+        _need(p.get("expected_before_sha256") == before_hash,
+              "independent_checker_before_digest_mismatch")
+        old = base64.b64decode(p.get("expected_old_b64", ""), validate=True)
+        new_bytes = base64.b64decode(p.get("replacement_b64", ""), validate=True)
+        offset = p.get("offset")
+        _need(type(offset) is int and offset >= 0 and bool(old),
+              "independent_checker_span_invalid")
+        _need(offset + len(old) <= len(before)
+              and before[offset:offset + len(old)] == old,
+              "independent_checker_old_span_mismatch")
+        updated = before[:offset] + new_bytes + before[offset + len(old):]
+        updated_hash = hashlib.sha256(updated).hexdigest()
+        _need(p.get("expected_after_sha256") == updated_hash,
+              "independent_checker_after_digest_mismatch")
+        pre = action.get("preconditions")
+        post = action.get("expected_postconditions")
+        _need(isinstance(pre, list) and len(pre) == 1
+              and dict(pre[0]) == {
+                  "kind": "file_digest_matches", "path": path, "sha256": before_hash
+              }, "independent_checker_precondition_failed")
+        _need(isinstance(post, list) and len(post) == 1
+              and dict(post[0]) == {
+                  "kind": "file_digest_matches", "path": path, "sha256": updated_hash
+              }, "independent_checker_postcondition_failed")
+        state[path] = updated
+        rows.append({
+            "index": index,
+            "action_id": action.get("action_id"),
+            "operator_id": BYTE_REPLACE_OPERATOR,
+            "path": path,
+            "before_sha256": before_hash,
+            "after_sha256": updated_hash,
+            "offset": offset,
+            "removed_bytes": len(old),
+            "inserted_bytes": len(new_bytes),
+            "preconditions_satisfied": True,
+            "postconditions_satisfied": True,
+        })
+    after = RepositorySnapshot(state)
+    body = {
+        "schema_version": COMPOSITION_SCHEMA,
+        "checker": {"id": CHECKER_ID, "version": CHECKER_VERSION},
+        "input_snapshot_sha256": snapshot.snapshot_sha256,
+        "action_manifest_sha256": action_manifest_sha256,
+        "action_count": len(actions),
+        "action_results": rows,
+        "output_snapshot_sha256": after.snapshot_sha256,
+        "changed_file_digests": [
+            {"path": path, "before_sha256": hashlib.sha256(snapshot.files[path]).hexdigest(),
+             "after_sha256": hashlib.sha256(after.files[path]).hexdigest()}
+            for path in sorted(snapshot.files)
+            if snapshot.files[path] != after.files[path]
+        ],
+        "authority": {
+            "repository_checkout_mutated": False,
+            "repair_authorized": False,
+        },
+    }
+    expected = _seal(body, "composition_sha256")
     _need(canonical(dict(receipt)) == canonical(expected),
           "composition_receipt_replay_mismatch")
     return {
