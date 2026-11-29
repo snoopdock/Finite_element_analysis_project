@@ -63,7 +63,7 @@ def test_verifies_github_attestation_with_exact_policy_arguments(tmp_path):
     assert result.disposition == "GITHUB_ARTIFACT_ATTESTATION_VERIFIED_NOT_EXECUTION_AUTHORIZED"
     assert result.subject_sha256 == DIGEST
     assert result.verified_attestation_count == 1
-    command, kwargs = calls[0]
+    command, kwargs = calls[1]
     assert command == [
         "gh", "attestation", "verify", str(subject.resolve()),
         "--repo", REPO, "--signer-workflow", WORKFLOW,
