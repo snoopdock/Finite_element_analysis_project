@@ -36,6 +36,7 @@ from .coverage_dossier import (
     build_and_persist_coverage_dossier, verify_dossier_against_current_stores,
 )
 from .dossier_verification import verify_coverage_dossier_replay
+from .source_reader import SourceReader, SourceReaderError
 from .source_inventory import (
     SourceExtractorInventoryError, extractor_candidate_registry,
     build_source_extractor_inventory, verify_source_extractor_inventory,
@@ -123,6 +124,7 @@ __all__ = [
     "CoverageDossier", "CoverageDossierError", "CoverageDossierStore",
     "build_and_persist_coverage_dossier", "verify_dossier_against_current_stores",
     "verify_coverage_dossier_replay",
+    "SourceReader", "SourceReaderError",
     "SourceExtractorInventoryError", "extractor_candidate_registry",
     "build_source_extractor_inventory", "verify_source_extractor_inventory",
     "ExtractorExecutionError", "extractor_executor_registry",
