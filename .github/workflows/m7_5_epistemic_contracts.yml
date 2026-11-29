@@ -19,6 +19,8 @@ on:
       - "tests/semantic_graph/test_m757_persisted_assurance.py"
       - "tests/semantic_graph/test_m758_epistemic_coverage.py"
       - "tests/semantic_graph/test_m759_rule_derived_coverage.py"
+      - "tests/semantic_graph/test_m7513_extractor_execution.py"
+      - "tests/semantic_graph/test_m7515_typed_evidence.py"
       - "audit_engine/semantic_audit/ae32c/rule_contracts.py"
       - "audit_engine/semantic_audit/ae32c/__init__.py"
       - "docs/audit-engine/AE-32C-M7.5.9-Trusted-Rule-Derived-Coverage-Registry.md"
@@ -44,7 +46,7 @@ concurrency:
 
 jobs:
   epistemic-validation:
-    name: M7.5.1–M7.5.9 structural and behavioral validation
+    name: M7.5 epistemic, source-reader and typed-evidence validation
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -156,6 +158,26 @@ jobs:
             -p 'test_m759_rule_derived_coverage.py' \
             -v 2>&1 | tee reports/m75-9-rule-derived-coverage.log
 
+      - name: Run M7.5.13 immutable source-reader and extractor tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          python -m unittest discover \
+            -s tests/semantic_graph \
+            -p 'test_m7513_extractor_execution.py' \
+            -v 2>&1 | tee reports/m75-13-extractor-execution.log
+
+      - name: Run M7.5.15 typed evidence and source-reader replay tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          python -m unittest discover \
+            -s tests/semantic_graph \
+            -p 'test_m7515_typed_evidence.py' \
+            -v 2>&1 | tee reports/m75-15-typed-evidence.log
+
       - name: Upload exact-source validation logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -172,6 +194,8 @@ jobs:
             reports/m75-7-persisted-assurance.log
             reports/m75-8-epistemic-coverage.log
             reports/m75-9-rule-derived-coverage.log
+            reports/m75-13-extractor-execution.log
+            reports/m75-15-typed-evidence.log
           if-no-files-found: warn
           retention-days: 30
 
