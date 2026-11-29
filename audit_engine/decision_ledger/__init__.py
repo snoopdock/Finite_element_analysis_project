@@ -13,6 +13,11 @@ from .evidence import (
     EVIDENCE_BUNDLE_SCHEMA_VERSION, EvidenceBundleError, EvidenceBundleInspection,
     canonical_evidence_json, inspect_evidence_bundle,
 )
+from .runner_attestation import (
+    ExpectedRunnerExecution, RunnerAttestationError, RunnerAttestationResult,
+    RunnerAttestorTrust, RunnerAttestorKey, load_runner_attestor_trust,
+    verify_runner_attestation,
+)
 from .role_verification import (
     RoleAwareVerificationError,
     append_trust_configured_approval_issue_git,
@@ -42,4 +47,7 @@ __all__ = [
     "verify_role_aware_ledger_snapshot",
     "verify_ed25519_repair_approval_with_trust_configuration",
     "TrustConfigurationError", "canonical_trust_json", "load_trust_configuration",
+    "ExpectedRunnerExecution", "RunnerAttestationError", "RunnerAttestationResult",
+    "RunnerAttestorTrust", "RunnerAttestorKey", "load_runner_attestor_trust",
+    "verify_runner_attestation",
 ]
