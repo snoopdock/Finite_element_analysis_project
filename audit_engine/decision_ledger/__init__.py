@@ -18,7 +18,8 @@ from .evidence_acceptance import (
 )
 from .evidence_acceptance_approval import (
     ApprovedEvidenceAcceptanceError, ApprovedEvidenceAcceptanceResult,
-    verify_approved_evidence_package,
+    verify_approved_evidence_package, ApprovalLedgerStateResult,
+    verify_approved_evidence_package_state,
 )
 from .github_artifact_attestation import (
     ExpectedGitHubAttestation, GitHubArtifactAttestationError,
@@ -63,7 +64,8 @@ __all__ = [
     "verify_runner_attestation",
     "EvidenceAcceptanceError", "EvidenceAcceptanceResult", "verify_evidence_acceptance",
     "ApprovedEvidenceAcceptanceError", "ApprovedEvidenceAcceptanceResult",
-    "verify_approved_evidence_package",
+    "verify_approved_evidence_package", "ApprovalLedgerStateResult",
+    "verify_approved_evidence_package_state",
     "ExpectedGitHubAttestation", "GitHubArtifactAttestationError",
     "GitHubArtifactAttestationResult", "verify_github_artifact_attestation",
 ]
