@@ -85,6 +85,7 @@ def seal_candidate_space(candidate_space: Mapping[str, Any]) -> dict[str, Any]:
 
 def _validate_candidate_space(space: Mapping[str, Any]) -> dict[str, Any]:
     body = _verify_seal(space, "candidate_space_sha256", "candidate_space")
+    body["candidate_space_sha256"] = space["candidate_space_sha256"]
     _need(body.get("schema_version") == CANDIDATE_SPACE_SCHEMA,
           "candidate_space_schema_unsupported")
     for key in ("decision_id", "handoff_sha256", "source_snapshot_id",
