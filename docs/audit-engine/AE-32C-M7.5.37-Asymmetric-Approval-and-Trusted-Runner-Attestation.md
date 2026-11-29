@@ -36,7 +36,8 @@ The verifier checks:
 
 - policy digest against an independently pinned `expected_policy_sha256`;
 - exact policy schema, policy ID/version and Ed25519 algorithm;
-- unique signer allowlist entry, signer validity interval and revocation state;\n- SHA-256 fingerprint of the separately supplied Ed25519 public key against the fingerprint pinned in the trusted policy;
+- unique signer allowlist entry, signer validity interval and revocation state;
+- SHA-256 fingerprint of the separately supplied Ed25519 public key against the fingerprint pinned in the trusted policy;
 - canonical approval signature and exact proposal, base-snapshot and after-snapshot bindings;
 - approval issue/expiry window and bounded nonce;
 - Ed25519 signature using a separately supplied 32-byte public key.
@@ -130,7 +131,11 @@ Coverage includes:
 9. absolute ledger path and restrictive permission checks;
 10. valid Ed25519 approval verification;
 11. Ed25519 approval tampering rejection;
-12. Ed25519 approval consumption and replay rejection;\n13. runner source-revision mismatch against independent run metadata;\n14. incompatible approval-ledger schema rejection;\n15. approval public-key fingerprint substitution rejection;\n16. runner public-key fingerprint substitution rejection.
+12. Ed25519 approval consumption and replay rejection;
+13. runner source-revision mismatch against independent run metadata;
+14. incompatible approval-ledger schema rejection;
+15. approval public-key fingerprint substitution rejection;
+16. runner public-key fingerprint substitution rejection.
 
 The AE-32C source/graph workflow runs this test module after the M7.5.36 validation tests. The suite contains 16 focused M7.5.37 tests. Exact-source CI results will be recorded after the workflow completes.
 
