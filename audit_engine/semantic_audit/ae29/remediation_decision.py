@@ -325,6 +325,19 @@ def evaluate_remediation_candidates(
     _need(decision_rule in DECISION_RULES, "decision_rule_unsupported")
     space = _validate_candidate_space(candidate_space)
     criteria = [dict(c) for c in space["criteria"]]
+    _need(isinstance(weight_scenarios, Sequence)
+          and not isinstance(weight_scenarios, (str, bytes)),
+          "weight_scenarios_invalid")
+    _need(not weight_scenarios or decision_rule == "WEIGHTED_SUM",
+          "weight_scenarios_require_weighted_sum")
+    _need(len(weight_scenarios) <= MAX_SCENARIOS, "weight_scenario_budget_exceeded")
+    for scenario in weight_scenarios:
+        _need(isinstance(scenario, Mapping)
+              and set(scenario) == {c["criterion_id"] for c in criteria},
+              "weight_scenario_criteria_mismatch")
+        values = [_number(scenario[c["criterion_id"]], "scenario_weight") for c in criteria]
+        _need(all(x >= 0 for x in values) and sum(values) > 0,
+              "scenario_weights_invalid")
     if decision_rule == "WEIGHTED_SUM":
         weights = [_number(c.get("weight"), "criterion_weight_missing") for c in criteria]
         _need(all(w >= 0 for w in weights) and sum(weights) > 0,
@@ -398,7 +411,6 @@ def evaluate_remediation_candidates(
                 space["generation"]["status"] == "EXHAUSTIVE",
             "boundary_statement": space["generation"]["boundary_statement"],
             "truncation_reasons": copy.deepcopy(space["generation"].get("truncation_reasons", [])),
-            "unsupported_patterns": copy.deepcopy(space["generation"].get("unsupported_patterns", [])),
         },
         "decision_rule": decision_rule,
         "candidate_dispositions": dispositions,
@@ -465,15 +477,8 @@ def evaluate_remediation_candidates(
         if scored and (len(scored) == 1 or scored[0][1] > max(x[2] for x in scored[1:])):
             winner = scored[0][0]
         if weight_scenarios:
-            _need(len(weight_scenarios) <= MAX_SCENARIOS, "weight_scenario_budget_exceeded")
             scenario_winners = []
             for scenario in weight_scenarios:
-                _need(isinstance(scenario, Mapping)
-                      and set(scenario) == {c["criterion_id"] for c in criteria},
-                      "weight_scenario_criteria_mismatch")
-                values = [_number(scenario[c["criterion_id"]], "scenario_weight") for c in criteria]
-                _need(all(x >= 0 for x in values) and sum(values) > 0,
-                      "scenario_weights_invalid")
                 scenario_criteria = [dict(c, weight=scenario[c["criterion_id"]]) for c in criteria]
                 scenario_scores = [
                     (c["candidate_id"], _weighted_score(c, scenario_criteria))
