@@ -111,7 +111,9 @@ def _validate_candidate_space(space: Mapping[str, Any]) -> dict[str, Any]:
         _need(generation.get("exhaustive_within_declared_domain") is True,
               "exhaustiveness_not_declared")
         _text(generation.get("completeness_basis"), "completeness_basis_missing")
-        _need(not generation.get("truncation_reasons"), "exhaustive_generation_has_truncation")
+        _need(not generation.get("truncation_reasons")
+              and not generation.get("unsupported_patterns"),
+              "exhaustive_generation_has_exclusions")
     else:
         _need(generation.get("exhaustive_within_declared_domain") is False,
               "incomplete_generation_must_not_claim_exhaustive")
@@ -266,6 +268,10 @@ def evaluate_remediation_candidates(
     _need(decision_rule in DECISION_RULES, "decision_rule_unsupported")
     space = _validate_candidate_space(candidate_space)
     criteria = [dict(c) for c in space["criteria"]]
+    if decision_rule == "WEIGHTED_SUM":
+        weights = [_number(c.get("weight"), "criterion_weight_missing") for c in criteria]
+        _need(all(w >= 0 for w in weights) and sum(weights) > 0,
+              "criterion_weights_invalid")
     candidates = [dict(c) for c in space["candidates"]]
     feasible, unresolved = [], []
     dispositions = {}
@@ -370,7 +376,8 @@ def evaluate_remediation_candidates(
                 "winner_ids": scenario_winners,
                 "stable": len(unique) == 1 and None not in unique,
             }
-            if not record["sensitivity"]["stable"]:
+            if (not record["sensitivity"]["stable"]
+                    or (scenario_winners and scenario_winners[0] != winner)):
                 winner = None
 
     record["best_candidate_within_explored_set"] = winner
