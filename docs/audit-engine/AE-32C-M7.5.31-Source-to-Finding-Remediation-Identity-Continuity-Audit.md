@@ -239,3 +239,14 @@ At source SHA `8afee0fa726215ff57f6a68dc61cc5734308d19b`:
 - all five E.8.5/E.8.8 backend conformance jobs and the aggregate gate passed at the same SHA in [46219447976](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46219447976).
 
 The implementation closes the deterministic finding-projection gap only. Candidate-space completeness, quantified decision criteria, AE-29 controller consumption, repair verification and final dossier composition remain open. The next stage is M7.5.33 candidate-space quantification under Note 004; M7.5.34 will then add the explicitly typed deterministic handoff path to AE-29 without changing the AE-28 neural v1 contract.
+
+
+## Addendum — M7.5.33 candidate decision model implemented
+
+M7.5.33 now adds a deterministic candidate-space and decision record in `audit_engine/semantic_audit/ae29/remediation_decision.py`. The implementation and its acceptance boundary are documented in [AE-32C-M7.5.33 — Quantified Remediation Candidate Decision](AE-32C-M7.5.33-Quantified-Remediation-Candidate-Decision.md).
+
+The new contract binds the M7.5.32 handoff, source/graph snapshot IDs, finding-ledger digest, bounded candidate-generation declaration, typed action manifests, hard-constraint results, criterion measurements and a replayable decision output.
+
+The primary decision rule must be explicit: Pareto or weighted sum. Hard constraints are evaluated before preference scoring. Unknown constraints/measurements remain unresolved; multi-action plans carry an explicit composition check. A candidate generator that is heuristic or truncated produces `CANDIDATE_SET_INCOMPLETE`; a unique best candidate in that explored set is not promoted to a selected repair. The evaluator never authorizes a repair or repository mutation.
+
+At the time this addendum was written, the exact-source validation runs for revision `03d4fef1c2651dedc23bce791a9344ac21d78a23` were pending. Later documentation-only commits do not change the implementation source under test. Validation status must be updated from the actual run conclusions before M7.5.33 is called complete.
