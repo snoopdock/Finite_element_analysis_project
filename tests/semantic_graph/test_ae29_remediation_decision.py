@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 import unittest
 
+from audit_engine.semantic_audit.ae24.contracts import canonical, sha
 from audit_engine.semantic_audit.ae29.remediation_decision import (
     CANDIDATE_SPACE_SCHEMA,
     RemediationDecisionError,
@@ -30,7 +31,6 @@ def _candidate(candidate_id, cost, reversibility, *, safety="SATISFIED",
         "expected_postconditions": [{"kind": "setting_equals", "path": "config/settings.yml",
                                     "key": "transport.mode", "value": "bounded"}],
     }]
-    from audit_engine.semantic_audit.ae24.contracts import canonical, sha
     return {
         "candidate_id": candidate_id,
         "description": "Bounded fixture candidate " + candidate_id,
@@ -65,6 +65,21 @@ def _space(candidates=None, *, status="EXHAUSTIVE", unsupported=None, truncation
             _candidate("repair-a", 20, 0.8),
             _candidate("repair-b", 10, 0.5),
         ]
+    hard_constraints = [{
+        "constraint_id": "no-protected-path-regression",
+        "description": "Candidate must not alter protected paths or increase protected reachability.",
+    }]
+    policy_id = "fixture-remediation-policy"
+    policy_version = "1.0.0"
+    policy = {
+        "policy_id": policy_id,
+        "policy_version": policy_version,
+        "hard_constraint_registry_sha256": sha(canonical({
+            "policy_id": policy_id,
+            "policy_version": policy_version,
+            "hard_constraints": hard_constraints,
+        })),
+    }
     generation = {
         "generator_id": "fixture-catalogue",
         "generator_version": "1.0.0",
@@ -90,11 +105,11 @@ def _space(candidates=None, *, status="EXHAUSTIVE", unsupported=None, truncation
         "source_snapshot_id": SOURCE,
         "graph_snapshot_id": GRAPH,
         "finding_ledger_sha256": LEDGER,
+        "ae29_snapshot_sha256": BASE,
+        "target_finding_ids": ["finding-1"],
+        "policy": policy,
         "generation": generation,
-        "hard_constraints": [{
-            "constraint_id": "no-protected-path-regression",
-            "description": "Candidate must not alter protected paths or increase protected reachability.",
-        }],
+        "hard_constraints": hard_constraints,
         "criteria": [
             {
                 "criterion_id": "engineering_cost",
