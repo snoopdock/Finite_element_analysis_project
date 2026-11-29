@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from audit_engine.semantic_audit.ae32b import RepositoryEvidenceTools
+from audit_engine.semantic_audit.ae32a.audit import audit_repository
 
 
 def _write(root: Path, relative: str, content: str) -> None:
@@ -24,15 +24,14 @@ class DecisionLedgerSourceBoundaryTests(unittest.TestCase):
             _write(root, "audit_engine/decision_ledger/records/approval.json", '{"approval_id":"APR-1"}\n')
             _write(root, "audit_engine/decision_ledger/records/README.md", "authoritative records\n")
 
-            server = RepositoryEvidenceTools(root)
-            indexed = set(server.contents)
-            self.assertIn("audit_engine/decision_ledger/__init__.py", indexed)
-            self.assertIn("audit_engine/decision_ledger/ledger.py", indexed)
-            self.assertIn("audit_engine/decision_ledger/schemas/event.json", indexed)
-            self.assertNotIn("audit_engine/decision_ledger/records/approval.json", indexed)
-            self.assertNotIn("audit_engine/decision_ledger/records/README.md", indexed)
-
-            rows = {row["path"]: row for row in server.report["source_manifest"]}
+            report = audit_repository(root)
+            rows = {row["path"]: row for row in report["source_manifest"]}
+            for path in (
+                "audit_engine/decision_ledger/__init__.py",
+                "audit_engine/decision_ledger/ledger.py",
+                "audit_engine/decision_ledger/schemas/event.json",
+            ):
+                self.assertEqual(rows[path]["status"], "included")
             for path in (
                 "audit_engine/decision_ledger/records/approval.json",
                 "audit_engine/decision_ledger/records/README.md",
@@ -40,12 +39,12 @@ class DecisionLedgerSourceBoundaryTests(unittest.TestCase):
                 self.assertEqual(
                     rows[path]["status"], "declared_excluded_decision_ledger_record"
                 )
-            policy = server.report["audit"]["scope_policy"]
+            policy = report["audit"]["scope_policy"]
             self.assertEqual(
                 policy["declared_source_exclusion_prefixes"][0]["prefix"],
                 "audit_engine/decision_ledger/records/",
             )
-            self.assertEqual(server.report["audit"]["status"], "complete")
+            self.assertEqual(report["audit"]["status"], "complete")
 
 
 if __name__ == "__main__":
