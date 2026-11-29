@@ -327,7 +327,7 @@ class FakeGitHubSession:
         if method == "POST" and path.endswith("/git/blobs"):
             raw = json["content"].encode()
             sha = hashlib.sha1(
-                b"blob " + str(len(raw)).encode("ascii") + b"\\0" + raw
+                b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw
             ).hexdigest()
             self.blobs[sha] = raw
             return Response({"sha": sha})
