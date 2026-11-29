@@ -166,21 +166,21 @@ The exact-source workflow [46221673114](https://github.com/snoopdock/Finite_elem
 10. missing weighted-sum weights;
 11. candidate-space digest tampering;
 12. decision replay and output tampering;
-13. duplicate candidate identity;
-14. unresolved multi-action composition;
-15. action-manifest digest verification;
-16. AE-29 protected-path exclusion, including mixed-case path variants;
-17. rejection of drive-qualified paths;
-18. an unresolved criterion preventing an explored-set winner claim;
-19. AE-29 snapshot identity binding;
-20. target finding IDs restricted to the M7.5.32 handoff;
-21. hard-constraint policy-version digest binding;
-22. action operator membership in the declared generator domain;
-23. candidate-count bound enforcement;
-24. composition-depth bound enforcement;
-25. min-max normalization invariance under a constant unit shift;
-26. explicit justification for declared correlated criteria;
-27. decision replay tampering with a changed selected candidate;
+13. rejection of drive-qualified paths;
+14. unknown criterion values not imputed as zero;
+15. an unresolved criterion preventing an explored-set winner claim;
+16. rank reversal under supplied weight scenarios;
+17. missing weighted-sum weights;
+18. candidate-space digest tampering;
+19. decision replay tampering with a changed selected candidate;
+20. AE-29 snapshot identity binding;
+21. target finding IDs restricted to the M7.5.32 handoff;
+22. hard-constraint policy-version digest binding;
+23. action operator membership in the declared generator domain;
+24. candidate-count bound enforcement;
+25. composition-depth bound enforcement;
+26. min-max normalization invariance under a constant unit shift;
+27. explicit justification for declared correlated criteria;
 28. duplicate candidate identity rejection.
 
 The exact-source workflow includes a dedicated unittest discovery step for this module. It passed at the validated source revision. The separate five-backend workflow [46221673079](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079) also completed successfully: NetworkX, SciPy, python-igraph, graph-tool and the isolated SNAP worker all passed their E.8.5/E.8.8 jobs, and the aggregate conformance gate passed. Evidence artifacts: [NetworkX 15293883826](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079/artifacts/15293883826), [SciPy 15294545847](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079/artifacts/15294545847), [SNAP 15293804061](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079/artifacts/15293804061), [python-igraph 15293908735](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079/artifacts/15293908735), [graph-tool 15294126994](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079/artifacts/15294126994).
