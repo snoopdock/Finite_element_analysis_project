@@ -22,11 +22,26 @@ LEDGER = "e" * 64
 
 def _candidate(candidate_id, cost, reversibility, *, safety="SATISFIED",
                safety_refs=None, operations=None):
+    actions = [{
+        "action_id": "action-" + candidate_id,
+        "operator_id": "replace-config-value",
+        "target_paths": ["config/settings.yml"],
+        "parameters": {"setting": "transport.mode", "value": "bounded"},
+        "preconditions": [{"kind": "file_digest_matches", "path": "config/settings.yml"}],
+        "expected_postconditions": [{"kind": "setting_equals", "path": "config/settings.yml",
+                                    "key": "transport.mode", "value": "bounded"}],
+    }]
+    from audit_engine.semantic_audit.ae24.contracts import canonical, sha
     return {
         "candidate_id": candidate_id,
         "description": "Bounded fixture candidate " + candidate_id,
         "base_snapshot_sha256": BASE,
-        "operations_sha256": operations or hashlib.sha256(candidate_id.encode("utf-8")).hexdigest(),
+        "operations_sha256": operations or sha(canonical(actions)),
+        "actions": actions,
+        "composition_check": {
+            "status": "SATISFIED",
+            "evidence_refs": ["composition:single-action-trivial"],
+        },
         "finding_ids": ["finding-1"],
         "hard_constraint_results": {
             "no-protected-path-regression": {
