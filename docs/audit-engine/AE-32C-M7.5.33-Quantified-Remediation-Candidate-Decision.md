@@ -3,7 +3,7 @@
 **Disposition:** Decision contract implemented and exact-source validated  
 **Branch:** `stage1/section-uuids`  
 **Validated implementation/test revision:** `ffefcb4cae7910c68ed2198004e039725fc02819`  
-**Validation:** [AE-32C source/graph workflow 46221673114](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673114) — success; [five-backend conformance 46221673079](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079) — four native partitions passed, SNAP worker still running at documentation time  
+**Validation:** [AE-32C source/graph workflow 46221673114](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673114) — success; [five-backend conformance 46221673079](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079) — success, all five backend jobs and aggregate summary passed  
 **Authority:** candidate evaluation only; no repair authorization, source mutation, commit, release or production approval
 
 ## 1. Design basis
@@ -183,7 +183,7 @@ The exact-source workflow [46221673114](https://github.com/snoopdock/Finite_elem
 27. decision replay tampering with a changed selected candidate;
 28. duplicate candidate identity rejection.
 
-The exact-source workflow includes a dedicated unittest discovery step for this module. It passed at the validated source revision. The separate five-backend workflow [46221673079](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079) had four native backend partitions complete successfully; SNAP's isolated worker was still in progress when this document was updated.
+The exact-source workflow includes a dedicated unittest discovery step for this module. It passed at the validated source revision. The separate five-backend workflow [46221673079](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079) also completed successfully: NetworkX, SciPy, python-igraph, graph-tool and the isolated SNAP worker all passed their E.8.5/E.8.8 jobs, and the aggregate conformance gate passed. Evidence artifacts: [NetworkX 15293883826](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079/artifacts/15293883826), [SciPy 15294545847](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079/artifacts/15294545847), [SNAP 15293804061](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079/artifacts/15293804061), [python-igraph 15293908735](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079/artifacts/15293908735), [graph-tool 15294126994](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079/artifacts/15294126994).
 
 ## 4. Deliberately deferred
 
