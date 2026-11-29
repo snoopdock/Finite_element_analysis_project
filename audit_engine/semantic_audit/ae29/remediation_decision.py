@@ -105,7 +105,7 @@ def _validate_candidate_space(space: Mapping[str, Any]) -> dict[str, Any]:
     enumerated = generation.get("enumerated_count")
     candidates = body.get("candidates")
     _need(type(enumerated) is int and enumerated >= 0, "enumerated_count_invalid")
-    _need(isinstance(candidates, list) and 0 < len(candidates) <= MAX_CANDIDATES,
+    _need(isinstance(candidates, list) and 0 <= len(candidates) <= MAX_CANDIDATES,
           "candidate_count_invalid")
     _need(enumerated == len(candidates), "enumerated_count_mismatch")
     if generation["status"] == "EXHAUSTIVE":
@@ -174,7 +174,7 @@ def _validate_candidate_space(space: Mapping[str, Any]) -> dict[str, Any]:
                   and all(
                       isinstance(x, str) and bool(x) and len(x) <= 512
                       and not x.startswith("/") and "\\" not in x
-                      and "\\x00" not in x
+                      and "\x00" not in x
                       and all(part not in {"", ".", ".."} for part in x.split("/"))
                       and x.split("/", 1)[0] != ".git"
                       for x in targets
