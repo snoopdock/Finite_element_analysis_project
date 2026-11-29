@@ -249,7 +249,7 @@ class RemediationDecisionTests(unittest.TestCase):
         self.assertEqual(result["decision_status"], "NEEDS_REVIEW")
         self.assertIsNone(result["best_candidate_within_explored_set"])
         self.assertIsNone(result["selected_candidate_id"])
-        self.assertEqual(result["unresolved_candidate_ids"], [])
+        self.assertEqual(result["measurement_unresolved_candidate_ids"], ["repair-b"])
 
     def test_weight_sensitivity_reports_rank_reversal(self):
         space = _space([
