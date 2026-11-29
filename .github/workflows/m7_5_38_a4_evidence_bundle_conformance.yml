@@ -67,10 +67,10 @@ jobs:
         run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_evidence_acceptance.py
 
       - name: Run A4 approval-bound evidence acceptance tests
-        run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_approval_bound_evidence_acceptance.py
+        run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_approval_bound_evidence_acceptance.py -k 'not p4g'
 
       - name: Run A4 authoritative approval-state tests
-        run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_approval_bound_evidence_acceptance.py
+        run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_approval_bound_evidence_acceptance.py -k p4g
 
       - name: Create conformance receipt after all suites pass
         run: |
