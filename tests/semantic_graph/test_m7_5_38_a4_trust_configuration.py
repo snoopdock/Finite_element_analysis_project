@@ -101,3 +101,23 @@ def test_rejects_unattainable_quorum_and_unknown_event():
     raw = canonical_trust_json(value)
     with pytest.raises(TrustConfigurationError, match="trust_event_role_name_invalid"):
         load_trust_configuration(raw, expected_sha256=hashlib.sha256(raw).hexdigest(), now_epoch=NOW)
+
+
+def test_rejects_same_public_key_registered_under_multiple_signer_ids():
+    value = fixture()
+    duplicate = copy.deepcopy(value["signers"][0])
+    duplicate["key_id"] = "second-approver-0001"
+    value["signers"].append(duplicate)
+    raw = canonical_trust_json(value)
+    with pytest.raises(TrustConfigurationError, match="trust_signer_public_key_duplicate"):
+        load_trust_configuration(raw, expected_sha256=hashlib.sha256(raw).hexdigest(), now_epoch=NOW)
+
+
+def test_json_schema_accepts_the_runtime_fixture():
+    import json
+    from pathlib import Path
+    import jsonschema
+
+    schema_path = Path(__file__).parents[2] / "audit_engine" / "decision_ledger" / "schemas" / "trust-configuration-v1.schema.json"
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    jsonschema.validate(fixture(), schema)
