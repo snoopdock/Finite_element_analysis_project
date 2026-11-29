@@ -20,7 +20,7 @@ from audit_engine.decision_ledger.trust_config import (
 )
 from audit_engine.semantic_audit.ae24.contracts import canonical, sha
 from audit_engine.semantic_audit.ae29.remediation_trust import (
-    APPROVAL_ED25519_POLICY_SCHEMA, APPROVAL_ED25519_SCHEMA,
+    APPROVAL_ED25519_POLICY_SCHEMA, APPROVAL_ED25519_SCHEMA, RemediationTrustError,
 )
 
 NOW = 1_795_946_400
@@ -351,7 +351,7 @@ def test_approval_verifier_rejects_signer_without_approval_role():
         outsider_private=outsider_key,
     )
     proposal, approval = approval_fixture(outsider_key, policy, signer_id="outsider-key-0001")
-    with pytest.raises(Exception, match="approval_signer_role_not_authorized"):
+    with pytest.raises(RemediationTrustError, match="approval_signer_role_not_authorized"):
         verify_ed25519_repair_approval_with_trust_configuration(
             repair_proposal=proposal, approval_record=approval,
             trusted_policy=policy, expected_policy_sha256=digest,
@@ -367,7 +367,7 @@ def test_approval_verifier_rejects_key_revoked_after_issue_before_use():
         approval_revoked_at=NOW - 30,
     )
     proposal, approval = approval_fixture(approval_key, policy)
-    with pytest.raises(Exception, match="approval_signer_revoked_or_expired_at_verification"):
+    with pytest.raises(RemediationTrustError, match="approval_signer_revoked_or_expired_at_verification"):
         verify_ed25519_repair_approval_with_trust_configuration(
             repair_proposal=proposal, approval_record=approval,
             trusted_policy=policy, expected_policy_sha256=digest,
@@ -382,7 +382,7 @@ def test_approval_verifier_rejects_external_policy_digest_mismatch():
         approval_private=approval_key, ledger_private=ledger_key
     )
     proposal, approval = approval_fixture(approval_key, policy)
-    with pytest.raises(Exception, match="approval_policy_not_in_external_trust_configuration"):
+    with pytest.raises(RemediationTrustError, match="approval_policy_not_in_external_trust_configuration"):
         verify_ed25519_repair_approval_with_trust_configuration(
             repair_proposal=proposal, approval_record=approval,
             trusted_policy=policy, expected_policy_sha256="f" * 64,
