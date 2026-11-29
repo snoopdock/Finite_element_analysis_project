@@ -21,6 +21,7 @@ on:
       - "tests/semantic_graph/test_m759_rule_derived_coverage.py"
       - "tests/semantic_graph/test_m7513_extractor_execution.py"
       - "tests/semantic_graph/test_m7515_typed_evidence.py"
+      - "tests/semantic_graph/test_ae32c_git_object_source.py"
       - "audit_engine/semantic_audit/ae32c/rule_contracts.py"
       - "audit_engine/semantic_audit/ae32c/__init__.py"
       - "docs/audit-engine/AE-32C-M7.5.9-Trusted-Rule-Derived-Coverage-Registry.md"
@@ -178,7 +179,49 @@ jobs:
             -p 'test_m7515_typed_evidence.py' \
             -v 2>&1 | tee reports/m75-15-typed-evidence.log
 
+      - name: Run immutable Git-object provider integration tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          python -m unittest discover \
+            -s tests/semantic_graph \
+            -p 'test_ae32c_git_object_source.py' \
+            -v 2>&1 | tee reports/m75-git-object-source.log
+
       - name: Upload exact-source validation logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m7-5-epistemic-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            reports/m75-compile.log
+            reports/m75-1-epistemic-contracts.log
+            reports/m75-2-epistemic-store.log
+            reports/m75-3-completeness.log
+            reports/m75-4-provenance.log
+            reports/m75-5-assurance-arguments.log
+            reports/m75-6-freshness-closure.log
+            reports/m75-7-persisted-assurance.log
+            reports/m75-8-epistemic-coverage.log
+            reports/m75-9-rule-derived-coverage.log
+            reports/m75-13-extractor-execution.log
+            reports/m75-15-typed-evidence.log
+            reports/m75-git-object-source.log
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Summarize validation boundary
+        if: always()
+        run: |
+          {
+            echo "## M7.5 epistemic validation"
+            echo "- Source SHA: $GITHUB_SHA"
+            echo "- Scope: immutable contracts, append-only persistence, scope-bound completeness, negative-claim admissibility, provenance dependencies, local freshness, recursive freshness closure, deterministic invalidation, assurance arguments, defeater lifecycle and provenance-backed persisted assurance evaluation, and claim-relative epistemic coverage/unknown-state assessment, and versioned AE-32C rule-derived obligation generation"
+            echo "- No proposition-truth inference, automatic completeness promotion, registry authentication, network, solver, or decision-gate integration"
+            echo "- Passing does not establish production durability or production approval"
+          } >> "$GITHUB_STEP_SUMMARY"
+
         if: always()
         uses: actions/upload-artifact@v4
         with:
