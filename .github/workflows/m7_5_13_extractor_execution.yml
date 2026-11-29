@@ -49,7 +49,7 @@ jobs:
       - name: Execute all candidates
         run: |
           set -euo pipefail
-          python tools/ae32c_extractor_execution.py execute --repository . --source-manifest "$RUNNER_TEMP/m7513/source.json" --inventory-output "$RUNNER_TEMP/m7513/inventory.json" --report-output "$RUNNER_TEMP/m7513/report.json"
+          python tools/ae32c_extractor_execution.py execute --repository . --source-manifest "$RUNNER_TEMP/m7513/source.json" --inventory-output "$RUNNER_TEMP/m7513/inventory.json" --report-output "$RUNNER_TEMP/m7513/report.json" --source-mode git-object
       - name: Postflight-verify a separate source-manifest copy
         run: |
           set -euo pipefail
@@ -66,7 +66,7 @@ jobs:
           assert after["status"] == "VERIFIED"
           PY
       - name: Independently replay outcomes against original verified manifest
-        run: python tools/ae32c_extractor_execution.py verify --repository . --source-manifest "$RUNNER_TEMP/m7513/source.json" --inventory "$RUNNER_TEMP/m7513/inventory.json" --report "$RUNNER_TEMP/m7513/report.json"
+        run: python tools/ae32c_extractor_execution.py verify --repository . --source-manifest "$RUNNER_TEMP/m7513/source.json" --inventory "$RUNNER_TEMP/m7513/inventory.json" --report "$RUNNER_TEMP/m7513/report.json" --source-mode git-object
       - name: Complete M7.5 regression
         run: python -m unittest discover -s tests/semantic_graph -p 'test_m75*.py' -v
       - name: Upload exact-source evidence
