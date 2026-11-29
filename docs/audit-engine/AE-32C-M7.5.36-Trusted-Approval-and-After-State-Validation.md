@@ -108,7 +108,7 @@ The tests cover:
 9. predicted after-state reconstruction and post-audit binding;
 10. open target finding rejection;
 11. proposal tampering rejection;
-12. stale base snapshot rejection.
+12. stale base snapshot rejection;\n13. suppressed findings are not treated as repaired.
 
 The AE-32C source/graph workflow adds this test module alongside the M7.5.34/M7.5.35 controller and compiler tests. At exact source/test revision `c02910712e0093d2eef992ea4386f9ed1a82aeb5`, all 13 M7.5.36 tests passed, the existing 23 controller/compiler tests passed, and the complete source/graph workflow succeeded.
 
