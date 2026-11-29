@@ -130,7 +130,7 @@ def load_trust_configuration(
 ) -> TrustConfiguration:
     """Load only when bytes match a separately provisioned digest pin."""
     if (not isinstance(raw, bytes) or not raw or len(raw) > MAX_TRUST_BYTES
-            or raw.startswith(b"\\xef\\xbb\\xbf")):
+            or raw.startswith(bytes((239, 187, 191)))):
         raise TrustConfigurationError("trust_bytes_invalid_or_too_large")
     if not isinstance(expected_sha256, str) or HEX.fullmatch(expected_sha256) is None:
         raise TrustConfigurationError("external_trust_digest_pin_invalid")
