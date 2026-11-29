@@ -14,7 +14,7 @@
 M7.5.35 emitted a deterministic repair proposal and a predicted in-memory snapshot, but did not verify a trusted approval or independently bind a post-repair audit. M7.5.36 adds two fail-closed boundaries:
 
 1. Verify an approval record against a deployment-pinned policy and separately supplied signer keyring.
-2. Reconstruct the proposed after-state from the exact base snapshot and concrete operations, then bind a structurally valid post-repair AE-29 audit report that explicitly marks every targeted finding as resolved or suppressed.
+2. Reconstruct the proposed after-state from the exact base snapshot and concrete operations, then bind a structurally valid post-repair AE-29 audit report that explicitly marks every targeted finding as resolved.
 
 The two checks are distinct. A valid approval signature does not prove the repair is semantically correct. A post-repair audit report does not establish that the auditor runtime is trusted.
 
