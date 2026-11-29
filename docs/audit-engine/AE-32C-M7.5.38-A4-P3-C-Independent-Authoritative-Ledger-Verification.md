@@ -1,7 +1,7 @@
 # AE-32C M7.5.38-A4-P3-C — Independent authoritative-ledger verification
 
 **Branch:** `stage1/section-uuids`  
-**Status:** implementation and conformance tests added; execution result pending  
+**Status:** implementation and conformance tests validated (14 tests; run 46270153952)  
 **Disposition:** authoritative Git ref and checkpoint-chain verification only. No repair, repository-write, merge, deployment, or production-approval authority.
 
 ## 1. Purpose and trust boundary
@@ -83,4 +83,4 @@ P3-C does not:
 
 The next gate remains independent runner attestation and its evidence-binding contract. It must not treat a GitHub-hosted runner label, workflow text, or release string as an attestation. The trust roots and verifier for runner identity and immutable image digest must be established before any privileged writer is considered.
 
-**Validation caveat:** tests are authored and wired into the read-only workflow. Their execution result must be checked from the resulting Actions run before this slice is marked validated.
+**Validation:** the 14-test authoritative-ledger suite passed in A4 run `46270153952`. The same run passed the complete six-suite A4 workflow (105 tests total).
