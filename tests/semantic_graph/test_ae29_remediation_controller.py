@@ -73,6 +73,7 @@ def _intake_inputs():
         digest = sha(canonical(candidate["actions"]))
         candidate["operations_sha256"] = digest
         candidate["composition_check"]["action_manifest_sha256"] = digest
+    body["generation"]["domain"]["operator_ids"] = [BYTE_REPLACE_OPERATOR]
     space = seal_candidate_space(body)
     decision = evaluate_remediation_candidates(space, decision_rule="WEIGHTED_SUM")
     return source, graph, snapshot, handoff, audit, space, decision
