@@ -112,12 +112,26 @@ def _validate_candidate_space(space: Mapping[str, Any]) -> dict[str, Any]:
         _text(generation.get(key), "generation_" + key)
     domain = generation.get("domain")
     _need(isinstance(domain, Mapping) and bool(domain), "candidate_domain_missing")
+    operator_ids = domain.get("operator_ids")
+    _need(isinstance(operator_ids, list) and bool(operator_ids)
+          and len(operator_ids) == len(set(operator_ids))
+          and all(isinstance(x, str) and x for x in operator_ids),
+          "candidate_operator_domain_invalid")
+    _need(isinstance(domain.get("parameter_bounds"), Mapping),
+          "candidate_parameter_domain_invalid")
+    max_depth = domain.get("max_composition_depth")
+    max_candidates = domain.get("max_candidates")
+    _need(type(max_depth) is int and 1 <= max_depth <= 32,
+          "candidate_composition_bound_invalid")
+    _need(type(max_candidates) is int and 1 <= max_candidates <= MAX_CANDIDATES,
+          "candidate_count_bound_invalid")
     enumerated = generation.get("enumerated_count")
     candidates = body.get("candidates")
     _need(type(enumerated) is int and enumerated >= 0, "enumerated_count_invalid")
     _need(isinstance(candidates, list) and 0 <= len(candidates) <= MAX_CANDIDATES,
           "candidate_count_invalid")
     _need(enumerated == len(candidates), "enumerated_count_mismatch")
+    _need(len(candidates) <= max_candidates, "candidate_generator_bound_exceeded")
     if generation["status"] == "EXHAUSTIVE":
         _need(generation.get("exhaustive_within_declared_domain") is True,
               "exhaustiveness_not_declared")
@@ -179,15 +193,16 @@ def _validate_candidate_space(space: Mapping[str, Any]) -> dict[str, Any]:
               "candidate_base_snapshot_mismatch")
         _digest(candidate.get("operations_sha256"), "candidate_operations")
         actions = candidate.get("actions")
-        _need(isinstance(actions, list) and 0 < len(actions) <= 32,
-              "candidate_actions_invalid")
+        _need(isinstance(actions, list) and 0 < len(actions) <= max_depth,
+              "candidate_actions_invalid_or_composition_bound_exceeded")
         action_ids: set[str] = set()
         for action in actions:
             _need(isinstance(action, Mapping), "candidate_action_invalid")
             action_id = _text(action.get("action_id"), "candidate_action_id")
             _need(action_id not in action_ids, "candidate_action_id_duplicate")
             action_ids.add(action_id)
-            _text(action.get("operator_id"), "candidate_operator_id")
+            operator_id = _text(action.get("operator_id"), "candidate_operator_id")
+            _need(operator_id in set(operator_ids), "candidate_operator_outside_declared_domain")
             targets = action.get("target_paths")
             _need(isinstance(targets, list) and bool(targets)
                   and all(
