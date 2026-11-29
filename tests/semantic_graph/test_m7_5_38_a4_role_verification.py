@@ -107,7 +107,7 @@ def make_config(*, approval_private, ledger_private, outsider_private=None,
         "runner_attestation_accepted": ["runner_attestor"],
         "trust_policy_changed": ["ledger_approver"],
     }
-    quorums = {event: (ledger_quorum if event != "repair_approval" else 1)
+    quorums = {event: (ledger_quorum if event == "approval_issued" else 1)
                for event in roles}
     value = {
         "schema_version": SCHEMA_VERSION,
