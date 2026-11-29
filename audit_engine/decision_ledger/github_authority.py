@@ -24,7 +24,7 @@ HEX = re.compile(r"^[0-9a-f]{64}$")
 MAX_TREE_ENTRIES = 100_000
 MAX_RECORD_BYTES = 1_000_000
 MAX_TOTAL_RECORD_BYTES = 100_000_000
-MAX_API_CALLS = 100_010
+MAX_API_CALLS = 110_010
 MAX_ANCESTRY_COMMITS = 10_000
 
 
@@ -56,7 +56,7 @@ class GitHubLedgerReadSource:
                  timeout: int = 20, max_api_calls: int = MAX_API_CALLS):
         if not isinstance(repository, str) or repository.count("/") != 1:
             raise ValueError("ledger_repository_invalid")
-        if not isinstance(api_url, str) or not api_url.startswith("https://"):
+        if api_url != "https://api.github.com":
             raise ValueError("github_api_origin_must_be_https")
         if type(timeout) is not int or timeout < 1:
             raise ValueError("github_timeout_invalid")
