@@ -42,7 +42,7 @@ Before invoking it, the adapter:
 - requires the policy's public-key fingerprint and validity interval to match the external key record; and
 - passes the public key from the external configuration, not from caller-supplied key material.
 
-The underlying AE-29 verifier still checks the approval envelope, proposal/snapshot bindings, policy digest, expiry, nonce, and Ed25519 signature. The returned result explicitly keeps `repair_authorized` and `repository_mutation_authorized` false.
+The underlying AE-29 verifier still checks the approval envelope, proposal/snapshot bindings, policy digest, expiry, nonce, and Ed25519 signature. The returned result explicitly keeps `repair_authorized` and `repository_mutation_authorized` false. The new `append_trust_configured_approval_issue_git` and `consume_trust_configured_approval_once_git` entry points carry this external-root verification into the existing Git-backed issue/consumption path. They derive the approval public key from the pinned configuration and construct the event verifier from the role-aware policy; callers do not supply a replacement approval key map.
 
 ### Single-signature envelope limitation
 
@@ -52,7 +52,7 @@ Ledger events use the existing signatures array and can enforce multi-signer eve
 
 ## 4. Tests
 
-New suite: `tests/semantic_graph/test_m7_5_38_a4_role_verification.py`.
+New suite: `tests/semantic_graph/test_m7_5_38_a4_role_verification.py` (10 tests).
 
 It covers:
 
@@ -64,7 +64,7 @@ It covers:
 - AE-29 approval verification using externally pinned public-key material;
 - approval signer role substitution rejection;
 - rejection when a signer is revoked after issuance but before use; and
-- rejection of a policy digest not present in the external trust configuration.
+- rejection of a policy digest not present in the external trust configuration;\n- rejection after the external trust configuration expires; and\n- end-to-end trust-configured Git approval issuance and one-time consumption.
 
 The A4 conformance workflow now runs this suite in addition to P1, P2, and P3-A tests. The workflow remains read-only with `contents: read` and checkout credentials disabled.
 
