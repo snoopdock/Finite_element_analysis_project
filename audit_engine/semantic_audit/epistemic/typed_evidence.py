@@ -426,19 +426,21 @@ def build_and_persist_typed_evidence_observations(
     reconciliation_id: str,
     reconciliation_store: ExecutionObligationReconciliationStore,
     assurance_store: AssuranceStore, epistemic_store: EpistemicStore,
-    dossier_store: CoverageDossierStore, repository_root: str | Path,
+    dossier_store: CoverageDossierStore, repository_root: str | Path | None = None,
+    source_reader: SourceReader | None = None,
 ) -> dict[str, Any]:
     """Persist observations only after independent M7.5.14 semantic replay."""
     verify_rule_derived_manifest(claim, plan, manifest)
     try:
         verify_source_extractor_inventory(source_manifest, inventory)
-        verify_extractor_execution_report(source_manifest, inventory, execution_report, repository_root)
+        verify_extractor_execution_report(source_manifest, inventory, execution_report, repository_root, source_reader=source_reader)
         reconciliation_check = verify_execution_obligation_reconciliation(
             reconciliation_id,
             reconciliation_store=reconciliation_store,
             dossier_id=dossier_id, claim=claim, plan=plan, manifest=manifest,
             source_manifest=source_manifest, inventory=inventory,
             execution_report=execution_report, repository_root=repository_root,
+            source_reader=source_reader,
             assurance_store=assurance_store, epistemic_store=epistemic_store,
             dossier_store=dossier_store,
         )
@@ -452,6 +454,6 @@ def build_and_persist_typed_evidence_observations(
         raise TypedEvidenceError("execution_snapshot_mismatch")
     bundle = derive_typed_evidence_observations(
         plan=plan, inventory=inventory, execution_report=execution_report,
-        repository_root=repository_root)
+        repository_root=repository_root, source_reader=source_reader)
     store.record(bundle)
     return bundle
