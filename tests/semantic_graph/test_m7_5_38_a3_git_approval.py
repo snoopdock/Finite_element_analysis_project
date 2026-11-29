@@ -182,6 +182,7 @@ def test_issue_and_consumption_bind_exact_approval_digest(setup_ledger):
     result = _consume(env)
     assert result["consumption_receipt"]["approval_record_sha256"] == "a" * 64
     assert result["consumption_receipt"]["repository_mutation_authorized"] is False
+    assert result["approval_verification"]["approval_verified"] is True
 
 
 def test_existing_sqlite_approval_consumption_api_remains_available():
@@ -206,3 +207,22 @@ def test_approval_issue_retry_is_idempotent(setup_ledger):
     )
     assert result == env["issue_commit"]
     assert len(verify_snapshot(env["store"].read_snapshot(), env["policy"]).ordered_events) == 1
+
+
+def test_issue_timestamp_must_match_verification_time(setup_ledger):
+    env = setup_ledger
+    with pytest.raises(RemediationTrustError, match="git_approval_issue_recorded_at_mismatch"):
+        append_verified_approval_issue_git(
+            repair_proposal={"fixture": "proposal"},
+            approval_record={"fixture": "approval"},
+            trusted_policy={"fixture": "policy"},
+            expected_policy_sha256="f" * 64,
+            trusted_public_keys={"fixture": b"\\\\0" * 32},
+            now_epoch=NOW,
+            event_id="issue-event-0002",
+            recorded_at="2026-11-29T09:59:59Z",
+            actor={"actor_id": "approver", "actor_type": "human"},
+            signing_keys=env["signing"], store=env["store"],
+            ledger_policy=env["policy"],
+            expected_commit_sha=env["store"].read_snapshot().commit_sha,
+        )
