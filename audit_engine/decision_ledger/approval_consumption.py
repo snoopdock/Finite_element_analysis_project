@@ -14,8 +14,7 @@ from typing import Any
 
 from .ledger import (
     GitLedgerStore, LedgerAmbiguousOutcome, LedgerConflict, LedgerPolicy,
-    LedgerPolicyError, LedgerSnapshot, VerifiedLedger, append_event,
-    build_event, event_bytes, verify_snapshot,
+    LedgerSnapshot, VerifiedLedger, append_event, build_event, verify_snapshot,
 )
 
 _ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$")
@@ -133,6 +132,10 @@ def consume_approval(
             if (p["approval_id"] != approval_id or p["nonce"] != nonce
                     or p["approval_record_sha256"] != approval_record_sha256):
                 raise ApprovalOperationConflict("operation_id_reused_with_different_payload")
+            if initial.commit_sha != expected_commit_sha:
+                ancestry = getattr(store, "is_descendant", None)
+                if not callable(ancestry) or not ancestry(expected_commit_sha, initial.commit_sha):
+                    raise ApprovalConsumptionError("ledger_ref_not_descendant_of_original_expected_tip")
             return _receipt(prior, initial.commit_sha, recovered=False, replay=True)
         if initial.commit_sha != expected_commit_sha:
             raise ApprovalConsumptionError("stale_expected_commit_requires_reverification")
@@ -142,15 +145,28 @@ def consume_approval(
         raise ApprovalConsumptionError("initial_authoritative_read_failed:" + type(exc).__name__) from exc
 
     expected_tip = expected_commit_sha
+    anchor_state = verified
     last_conflict: Exception | None = None
     for attempt in range(max_retries + 1):
         try:
             snapshot = store.read_snapshot()
             if snapshot.commit_sha != expected_tip:
-                # A conflict is retried only after this operation observed the
-                # expected initial tip; the new complete chain is re-verified.
-                verified = verify_snapshot(snapshot, policy)
+                ancestry = getattr(store, "is_descendant", None)
+                if not callable(ancestry):
+                    raise ApprovalConsumptionError("store_commit_ancestry_verifier_required")
+                if not ancestry(expected_tip, snapshot.commit_sha):
+                    raise ApprovalConsumptionError("ledger_ref_not_descendant_of_verified_tip")
+                next_state = verify_snapshot(snapshot, policy)
+                anchor_digests = [event["record_sha256"] for event in anchor_state.ordered_events]
+                current_prefix = [
+                    event["record_sha256"]
+                    for event in next_state.ordered_events[:len(anchor_digests)]
+                ]
+                if current_prefix != anchor_digests:
+                    raise ApprovalConsumptionError("ledger_event_prefix_changed_during_consumption")
+                verified = next_state
                 expected_tip = snapshot.commit_sha
+                anchor_state = next_state
             else:
                 verified = verify_snapshot(snapshot, policy)
 
