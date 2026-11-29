@@ -287,7 +287,7 @@ def test_real_ed25519_approval_flows_through_git_issue_and_consumption(setup_led
         "nonce": "nonce-real-a3-000001",
     }
     signature = approval_private.sign(
-        b"AE29-REPAIR-APPROVAL-V1\\\\0" + canonical(approval_body)
+        b"AE29-REPAIR-APPROVAL-V1\\0" + canonical(approval_body)
     )
     approval_record = {
         **approval_body,
