@@ -1,7 +1,7 @@
 # AE-32C M7.5.38-A4-P4-C — GitHub-native artifact provenance
 
 **Branch:** `stage1/section-uuids`  
-**Status:** implementation and live GitHub attestation validation passed in run 46271500351  
+**Status:** hardened implementation and live GitHub attestation validation passed in run 46271918727  
 **Disposition:** `GITHUB_ARTIFACT_ATTESTATION_VERIFIED_NOT_EXECUTION_AUTHORIZED`  
 **Infrastructure:** GitHub Actions, GitHub artifact-attestation service, Sigstore public-good instance for this public repository, GitHub CLI. No external cloud account, self-hosted runner, external attestor, or separate signing service is required.
 
@@ -62,7 +62,7 @@ The P3-B role-aware ledger, P3-C authoritative-ledger verification, and existing
 
 The workflow keeps `contents:read` as its baseline. The conformance job receives no OIDC or attestation-write permission. The separate attestation job receives only `contents:read`, `id-token:write`, and `attestations:write`; it performs no checkout and no repository mutation.
 
-The new policy suite passed 13 tests covering policy construction, command argument safety, local digest binding, CLI failure handling, malformed output, missing certificate/timestamp, predicate substitution, subject substitution, duplicate JSON keys, symlink rejection, and timeout validation. The complete seven-suite A4 workflow passed **119 tests**:
+The new policy suite passed 14 tests covering policy construction, command argument safety, local digest binding, minimum CLI version enforcement, CLI failure handling, malformed output, missing certificate/timestamp, predicate substitution, subject substitution, duplicate JSON keys, symlink rejection, and timeout validation. The complete seven-suite A4 workflow passed **120 tests**:
 
 | Suite | Passed |
 |---|---:|
@@ -72,12 +72,12 @@ The new policy suite passed 13 tests covering policy construction, command argum
 | Role-aware cryptographic verification | 13 |
 | Authoritative ledger checkpoint | 14 |
 | Legacy external runner-attestor contract | 27 |
-| GitHub-native artifact-attestation policy | 13 |
-| **Total** | **119** |
+| GitHub-native artifact-attestation policy | 14 |
+| **Total** | **120** |
 
-Live run: [46271500351](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46271500351), on source commit `1dc68e5cd726f1986a526ecfd215ab69b6f5a1dd`. Both jobs completed successfully. The attestation job generated GitHub/Sigstore build provenance, published it to the repository and Rekor, and successfully ran `gh attestation verify` with repository, exact signer workflow, source commit, source ref, SLSA predicate, and subject verification. GitHub attestation record: [73705403](https://github.com/snoopdock/Finite_element_analysis_project/attestations/73705403). Transparency-log index: `4179176914`.
+Live run: [46271918727](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46271918727), on source commit `0af399b7f83d0e5179aa5c4dc1cd954ff56e9ff8`. Both jobs completed successfully. The attestation job generated GitHub/Sigstore build provenance, published it to the repository and Rekor, and successfully ran `gh attestation verify` with repository, exact signer workflow, source commit, source ref, SLSA predicate, GitHub OIDC issuer, hosted-runner-only policy, and subject verification. GitHub CLI version: `2.105.0`. GitHub attestation record: [73705979](https://github.com/snoopdock/Finite_element_analysis_project/attestations/73705979). Transparency-log index: `4179235657`.
 
-GitHub retained the conformance receipt artifact (ID `15314252504`) and verification output artifact (ID `15313974431`), each with a 90-day retention period. This live run validates the implementation commit; the subsequent documentation-only updates do not alter the verifier or workflow behavior.
+GitHub retained the conformance receipt artifact (ID `15314332754`) and verification output artifact (ID `15314183493`), each with a 90-day retention period. This run validates the hardened implementation commit; the final report update is documentation-only.
 
 ## 6. Readiness boundary
 
