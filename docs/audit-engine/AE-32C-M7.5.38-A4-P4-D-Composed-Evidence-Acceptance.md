@@ -1,7 +1,7 @@
 # AE-32C M7.5.38-A4-P4-D — Composed evidence acceptance
 
 **Branch:** `stage1/section-uuids`  
-**Status:** implementation and isolated composition tests complete; final GitHub workflow validation pending  
+**Status:** implementation, 13 composed-acceptance tests, full A4 workflow and live GitHub attestation passed in run 46273559199  
 **Disposition:** `EVIDENCE_PACKAGE_VERIFIED_NOT_EXECUTION_AUTHORIZED`  
 **Infrastructure:** GitHub-hosted Actions and the existing A4 P1/P2/P3/P4-C verifiers only
 
@@ -72,7 +72,25 @@ The dedicated suite, `tests/semantic_graph/test_m7_5_38_a4_evidence_acceptance.p
 - missing/incorrectly typed verifier results;
 - invalid ledger and attestation dispositions.
 
-The complete A4 workflow now runs this suite after the six prior component suites and includes it in the conformance receipt. The initial integration runs exposed and corrected two packaging/workflow-string defects and test-fixture mistakes. Final status will be recorded only after the corrected workflow run completes.
+The complete A4 workflow runs this suite after the six prior component suites and includes it in the conformance receipt. The initial integration runs exposed and corrected two packaging/workflow-string defects and test-fixture mistakes.
+
+Final successful run: [46273559199](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46273559199), source commit `9850f1d5a750df9640a12ec42c87005a9070dd2d`. Both workflow jobs succeeded: all eight suites passed, the conformance receipt was uploaded, GitHub generated the artifact attestation, and GitHub CLI verified it.
+
+| Suite | Passed |
+|---|---:|
+| Evidence bundle structure | 11 |
+| GitHub run/workflow/artifact provenance | 25 |
+| Externally pinned trust configuration | 16 |
+| Role-aware cryptographic verification | 13 |
+| Authoritative ledger checkpoint | 14 |
+| Legacy external runner-attestor contract | 27 |
+| GitHub-native artifact-attestation policy | 14 |
+| Composed evidence acceptance | 13 |
+| **Total** | **133** |
+
+Live GitHub attestation: [73709423](https://github.com/snoopdock/Finite_element_analysis_project/attestations/73709423). Sigstore transparency-log index: `4179594517`. The retained conformance receipt artifact is `15314627749`; the verification-result artifact is `15315526135`. Both have 90-day retention.
+
+The live attestation covers the conformance receipt produced by this workflow. It does not by itself prove that an arbitrary P1 evidence bundle has been attested. The P4-D unit/integration suite proves the cross-layer binding behavior using controlled verifier-result fixtures; a real package-acceptance execution still requires a producer to attest the exact artifact named in the evidence bundle manifest.
 
 ## 6. Readiness boundary
 
