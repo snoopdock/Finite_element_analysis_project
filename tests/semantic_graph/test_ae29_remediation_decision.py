@@ -311,6 +311,30 @@ class RemediationDecisionTests(unittest.TestCase):
         with self.assertRaisesRegex(RemediationDecisionError, "decision_replay_mismatch"):
             verify_remediation_decision(space, tampered, decision_rule="WEIGHTED_SUM")
 
+    def test_candidate_must_use_the_handoff_ae29_snapshot(self):
+        candidate = _candidate("repair-a", 10, 0.8)
+        candidate["base_snapshot_sha256"] = "f" * 64
+        with self.assertRaisesRegex(RemediationDecisionError, "candidate_base_snapshot_mismatch"):
+            evaluate_remediation_candidates(_space([candidate]), decision_rule="PARETO")
+
+    def test_candidate_cannot_target_a_finding_outside_the_handoff(self):
+        candidate = _candidate("repair-a", 10, 0.8)
+        candidate["finding_ids"] = ["finding-not-in-handoff"]
+        with self.assertRaisesRegex(
+            RemediationDecisionError, "candidate_finding_ids_invalid_or_outside_handoff"
+        ):
+            evaluate_remediation_candidates(_space([candidate]), decision_rule="PARETO")
+
+    def test_hard_constraint_policy_version_is_digest_bound(self):
+        space = _space()
+        body = copy.deepcopy({k: v for k, v in space.items() if k != "candidate_space_sha256"})
+        body["policy"]["policy_version"] = "2.0.0"
+        malformed = seal_candidate_space(body)
+        with self.assertRaisesRegex(
+            RemediationDecisionError, "hard_constraint_policy_digest_mismatch"
+        ):
+            evaluate_remediation_candidates(malformed, decision_rule="PARETO")
+
     def test_duplicate_candidate_identity_is_rejected(self):
         candidate = _candidate("repair-a", 10, 0.5)
         with self.assertRaisesRegex(RemediationDecisionError, "candidate_id_duplicate"):
