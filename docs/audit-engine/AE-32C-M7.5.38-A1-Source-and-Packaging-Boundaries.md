@@ -1,9 +1,9 @@
 # AE-32C M7.5.38-A1 — Source and Packaging Boundaries
 
-**Status:** Implementation committed; GitHub Actions validation pending  
+**Status:** Implemented and CI-validated  
 **Branch:** `stage1/section-uuids`  
-**Implementation commit:** `481c02b399e0d13e9998af845f4fd0ffc3b3b892`  
-**Follow-up test commit:** pending  
+**Validated implementation revision:** `455d064e9145569d08f2656cf954f0c23af5a071`  
+**Graph/source workflow:** [Run 46252832110](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46252832110)  
 **Repair execution:** Disabled
 
 ## 1. Repository inspection findings
@@ -12,7 +12,7 @@ The AE-32C source snapshot manifest is a full Git-tree inventory. It records eve
 
 The graph projection uses AE-32B `RepositoryEvidenceTools`, which in turn uses AE-32A `audit_repository`. Before this change, the scanner selected text files by suffix and its generic runtime/generated exclusions. There was no explicit rule for the new operational ledger-record directory.
 
-The graph coverage builder already distinguishes files that are represented, excluded by evidence inventory, outside declared source scope, and unaccounted. Therefore the ledger data can remain in the full Git source inventory while being excluded from semantic ingestion.
+The graph coverage builder already distinguishes files that are represented, excluded by evidence inventory, outside declared source scope, and unaccounted. Therefore ledger data can remain in the full Git source inventory while being excluded from semantic ingestion.
 
 The M7.5.12 source/extractor inventory independently classifies every entry from the verified source manifest. It supports explicit scope exclusions, but had no mandatory default exclusion for decision-ledger records.
 
@@ -36,23 +36,47 @@ The setuptools configuration explicitly includes the versioned ledger schema and
 
 `MANIFEST.in` includes the schema JSON and prunes `audit_engine/decision_ledger/records/` from source distributions.
 
-A packaging test builds both wheel and source distribution, then checks that the schema is present and that no operational records path is present.
+The packaging test builds both wheel and source distribution, then checks that the schema is present and that no operational records path is present. Both packaging tests passed in run 46252832110.
 
-## 4. Tests added or extended
+## 4. Tests and workflow evidence
 
-- `test_m7_5_38_source_boundary.py`: verifies that implementation and schemas remain indexed while approval record JSON and record README content are excluded.
-- `test_m7512_source_inventory.py`: verifies mandatory exclusion and complete source-unit accounting.
-- `test_ae32c_graph_snapshot.py`: verifies that excluded ledger records remain accounted for and do not create unaccounted units.
-- `test_m7_5_38_packaging_boundary.py`: verifies schema inclusion and operational-record exclusion in both built distribution formats.
+Run 46252832110 completed with conclusion `success`. The following steps all completed successfully:
 
-The source/graph workflow runs these tests before source snapshot capture.
+- M7.5.38 source and ledger-boundary tests.
+- M7.5.12 source inventory tests.
+- AE-32C graph snapshot identity and coverage unit tests.
+- Wheel and source-distribution packaging boundary tests.
+- Git-object source provider tests.
+- Git LFS payload provenance and recursive submodule LFS accounting tests.
+- Source identity verification before and after graph projection.
+- Graph snapshot capture and artifact publication.
 
-## 5. Limitations and validation status
+The uploaded artifact is `ae32c-source-graph-snapshot-46252832110-1` (artifact ID `15306563327`), with SHA-256 `fdc0b67d9ea641ae2c9d02c86da866684637c85788b092c9e0687593436de72d`.
 
-The implementation is committed, but this record does not claim the GitHub Actions run passed. The workflow must execute on the branch and its logs must be inspected.
+## 5. Captured source/graph result
 
-The source snapshot manifest still records the ledger files and their digests. This change only excludes the records directory from semantic source ingestion and extractor candidacy.
+The source manifest reports 2,217 Git-tree entries and source snapshot ID:
 
-This change does not implement Git-backed ledger reads or writes, concurrent consumption, signature verification, workflow write authority, backup/recovery, or production trust provisioning. It does not remove or alter the existing SQLite implementation.
+`3b0bdd8c8366839b57171596ba8dc27e690be7877fdae02cb5503649af45902f`
 
-No authoritative ledger records have been created. Repair execution remains disabled.
+The graph manifest reports:
+
+- Source units: 2,217
+- Represented source units: 2,147
+- Explicitly excluded by evidence inventory: 1
+- Outside declared source scope: 69
+- Unaccounted source units: 0
+- Coverage: `COMPLETE_WITH_DECLARED_EXCLUSIONS`
+- Graph snapshot ID: `cfd715314b862d9c55f64a5e431dea73d6c962db69d7f44a80768cd7435fc352`
+
+Direct inspection of the published graph manifest confirmed that `audit_engine/decision_ledger/records/README.md` is retained as a source-unit row with status `excluded_by_evidence_inventory`, reason `declared_excluded_decision_ledger_record`, and a source-content digest. No operational JSON ledger record was present in this captured records directory; the exclusion test separately exercises a record payload.
+
+The source manifest was verified before graph projection and verified again afterward. The graph is bound to the same source snapshot ID. The run's summary reports zero unaccounted units.
+
+## 6. Limitations and next boundary
+
+This validates the source/graph and packaging boundary only. It does not implement Git-backed ledger reads or writes, concurrent consumption, signature verification, workflow write authority, backup/recovery, or production trust provisioning. It does not remove or alter the existing SQLite implementation.
+
+The Git-backed ledger transaction model remains the next implementation step. It must preserve append-only event semantics, idempotency, replay protection, concurrency control, and the separation between untrusted workflow execution and privileged approval/signing.
+
+No authoritative ledger records have been created. Repair execution remains disabled. A successful source/graph snapshot is not production authorization.
