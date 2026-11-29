@@ -254,7 +254,7 @@ class RemediationDecisionTests(unittest.TestCase):
         )
         self.assertTrue(result["sensitivity"]["evaluated"])
         self.assertFalse(result["sensitivity"]["stable"])
-        self.assertEqual(result["decision_status"], "INCOMPARABLE")
+        self.assertEqual(result["decision_status"], "NEEDS_REVIEW")
         self.assertIsNone(result["selected_candidate_id"])
 
     def test_weighted_sum_requires_explicit_weights(self):
