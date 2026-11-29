@@ -68,7 +68,12 @@ def _receipt_from_event(event: Mapping[str, Any], commit_sha: str, issue: Mappin
 
 def append_verified_approval_issue_git(
     *,
-    verified_approval: Mapping[str, Any],
+    repair_proposal: Mapping[str, Any],
+    approval_record: Mapping[str, Any],
+    trusted_policy: Mapping[str, Any] | None,
+    expected_policy_sha256: str | None,
+    trusted_public_keys: Mapping[str, bytes] | None,
+    now_epoch: int,
     event_id: str,
     recorded_at: str,
     actor: Mapping[str, str],
@@ -77,9 +82,13 @@ def append_verified_approval_issue_git(
     ledger_policy: LedgerPolicy,
     expected_commit_sha: str,
 ) -> str:
-    """Append a cryptographically verified AE-29 approval issuance event."""
-    _require(isinstance(verified_approval, Mapping)
-             and verified_approval.get("approval_verified") is True
+    """Verify an AE-29 signature and append its approval issuance event."""
+    verified_approval = verify_ed25519_repair_approval(
+        repair_proposal=repair_proposal, approval_record=approval_record,
+        trusted_policy=trusted_policy, expected_policy_sha256=expected_policy_sha256,
+        trusted_public_keys=trusted_public_keys, now_epoch=now_epoch,
+    )
+    _require(verified_approval.get("approval_verified") is True
              and verified_approval.get("repair_authorized") is False
              and verified_approval.get("repository_mutation_authorized") is False,
              "git_approval_issue_requires_verified_non_authorizing_approval")
