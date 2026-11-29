@@ -1,11 +1,14 @@
 name: M7.5.38-A4 P2 Completed-Run Evidence Envelope Builder
 
 on:
+  push:
+    branches:
+      - stage1/section-uuids
   workflow_dispatch:
     inputs:
       source_run_id:
-        description: Completed successful run ID from the A4 P2 Evidence Producer workflow
-        required: true
+        description: Optional completed successful run ID; blank selects the latest eligible producer run
+        required: false
         type: string
 
 permissions:
