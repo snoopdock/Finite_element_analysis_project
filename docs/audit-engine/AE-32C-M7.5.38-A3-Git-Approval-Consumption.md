@@ -39,14 +39,17 @@ The A3 conformance tests cover:
 - persistence after opening a second store instance over the same durable state;
 - recovery of the same operation without a second append;
 - rejection of a new operation attempting to consume an already-consumed approval;
-- exactly one winner when two consumers race against the same expected commit; and
+- exactly one winner when two consumers race against the same expected commit;
+- approval-issuance timestamp equality with the verifier's evaluation time;
 - preservation of the existing SQLite approval-consumption API.
+
+The current A3 adapter tests replace the cryptographic verifier with a controlled test double. They exercise the adapter's call boundary and ledger state transitions, but do not independently construct and verify a real Ed25519 AE-29 approval envelope. Existing AE-29 verifier tests and A3 adapter tests therefore remain separate evidence until a direct integration fixture is added.
 
 The concurrency test uses a compare-and-swap test store. It validates the adapter's conflict protocol and exactly-one-winner behavior in that model. It is not evidence of a real GitHub-hosted concurrent writer test. Similarly, reopening the test store demonstrates snapshot replay behavior but is not yet a pair of independent GitHub workflow executions.
 
 ## 5. Workflow and validation boundary
 
-The workflow is `.github/workflows/m7_5_38_a3_git_approval_conformance.yml`. It is read-only (`contents: read`), checks out the exact event revision without persisted checkout credentials, compiles the relevant packages, runs A3 tests, and reruns A2 ledger-core tests. It does not write ledger records and does not hold signing secrets.
+The workflow is `.github/workflows/m7_5_38_a3_git_approval_conformance.yml`. It is read-only (`contents: read`), checks out the exact event revision without persisted checkout credentials, compiles the relevant packages, runs A3 tests, and reruns A2 ledger-core tests. Its isolated dependency set includes `jsonschema`, which the A2 regression suite imports. It does not write ledger records and does not hold signing secrets.
 
 **Do not interpret workflow success as production trust provisioning.** No production trust roots, event-specific signer authority map, privileged ledger-writer workflow, independent runner, or backup/restore protocol is provisioned by A3. The GitHub Git-object adapter has not been used here to write a real approval event to the repository ledger.
 
@@ -62,3 +65,11 @@ A3 does not:
 - define backup and restore.
 
 Repair execution remains disabled. A4 remains responsible for a controlled writer workflow, independent evidence validation, narrowly scoped permissions, and conflict-aware real Git writes. A5 remains responsible for external trust roots, runner trust, backups, recovery, and residual-risk review.
+
+
+## 7. Additional A3 hardening
+
+- The issuance event timestamp must exactly match the UTC second at which the AE-29 verifier evaluated the approval. This prevents callers from recording a verified issuance under an independently chosen historical/future timestamp.
+- Consumption receipts now include the AE-29 `approval_verification` result, preserving the useful verification context exposed by the existing SQLite-backed API.
+- The A3 workflow dependency command was corrected to use a single shell line-continuation character and now installs `jsonschema` before rerunning A2 tests.
+- These changes are committed, but the A3 Actions result has not been retrieved; do not mark the milestone CI-validated until its job log confirms both suites pass.
