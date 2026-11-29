@@ -103,7 +103,9 @@ def verify_validation_runner_attestation(
              "after_state_validation_receipt_not_acceptable")
     _require(validation.get("auditor_execution_identity_trusted") is False,
              "unexpected_prior_auditor_trust_claim")
-    _require(validation_result.get("authority", {}).get("repository_mutation_authorized") is False,
+    authority = validation_result.get("authority")
+    _require(isinstance(authority, Mapping)
+             and authority.get("repository_mutation_authorized") is False,
              "after_state_validation_authority_invalid")
 
     _require(isinstance(trusted_policy, Mapping) and isinstance(trusted_public_keys, Mapping)
@@ -148,10 +150,12 @@ def verify_validation_runner_attestation(
     _require(isinstance(body.get("runner_image_digest"), str)
              and re.fullmatch(r"sha256:[0-9a-f]{64}", body["runner_image_digest"]) is not None,
              "runner_attestation_image_digest_invalid")
-    _require(body["source_revision"] == expected_source_revision
-             and _GIT_SHA.fullmatch(expected_source_revision or "") is not None,
+    _require(isinstance(expected_source_revision, str)
+             and body["source_revision"] == expected_source_revision
+             and _GIT_SHA.fullmatch(expected_source_revision) is not None,
              "runner_attestation_source_revision_binding_mismatch")
-    _require(body["workflow_run_id"] == expected_workflow_run_id
+    _require(isinstance(expected_workflow_run_id, str)
+             and body["workflow_run_id"] == expected_workflow_run_id
              and expected_workflow_run_id.isdigit(),
              "runner_attestation_workflow_run_binding_mismatch")
     _require(body["runner_image_digest"] == expected_runner_image_digest,
