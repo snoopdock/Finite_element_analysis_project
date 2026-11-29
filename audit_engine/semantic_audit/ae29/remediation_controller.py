@@ -57,6 +57,18 @@ def evaluate_deterministic_remediation_intake(
     composition receipt has been independently re-executed, or that a repair
     has been approved.
     """
+    # Detach caller-owned mutable envelopes before replay and comparison. The
+    # snapshot itself is immutable-by-contract and stores immutable bytes.
+    try:
+        source_manifest = copy.deepcopy(dict(source_manifest))
+        graph_manifest = copy.deepcopy(dict(graph_manifest))
+        handoff = copy.deepcopy(dict(handoff))
+        ae29_audit_report = copy.deepcopy(dict(ae29_audit_report))
+        candidate_space = copy.deepcopy(dict(candidate_space))
+        decision = copy.deepcopy(dict(decision))
+        weight_scenarios = copy.deepcopy(list(weight_scenarios))
+    except (TypeError, ValueError) as exc:
+        raise RemediationIntakeError("controller_input_detachment_failed") from exc
     try:
         handoff_check = verify_ae32c_finding_handoff(
             source_manifest, graph_manifest, snapshot, handoff, ae29_audit_report
