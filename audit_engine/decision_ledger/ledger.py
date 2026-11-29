@@ -137,6 +137,8 @@ class TrustedSigner:
     not_before: int
     not_after: int
     revoked: bool = False
+    roles: frozenset[str] = frozenset()
+    revoked_at: int | None = None
 
     def __post_init__(self) -> None:
         if not self.key_id or len(self.key_id) > 128:
@@ -147,6 +149,14 @@ class TrustedSigner:
             raise ValueError("invalid_trusted_signer_validity")
         if type(self.revoked) is not bool:
             raise ValueError("invalid_trusted_signer_revocation_state")
+        if (not isinstance(self.roles, (set, frozenset, tuple, list))
+                or any(not isinstance(role, str) or not role for role in self.roles)):
+            raise ValueError("invalid_trusted_signer_roles")
+        object.__setattr__(self, "roles", frozenset(self.roles))
+        if self.revoked_at is not None and (
+            type(self.revoked_at) is not int or self.revoked_at < self.not_before
+        ):
+            raise ValueError("invalid_trusted_signer_revoked_at")
 
 
 @dataclass(frozen=True)
@@ -155,6 +165,8 @@ class LedgerPolicy:
     minimum_signatures: int = 1
     max_event_bytes: int = 1_000_000
     max_records: int = 100_000
+    event_roles: Mapping[str, tuple[str, ...]] | None = None
+    event_quorums: Mapping[str, int] | None = None
 
     def __post_init__(self) -> None:
         if type(self.minimum_signatures) is not int or self.minimum_signatures < 1:
@@ -170,6 +182,32 @@ class LedgerPolicy:
             if not isinstance(signer, TrustedSigner) or key_id != signer.key_id:
                 raise ValueError("trusted_signer_key_mismatch")
         object.__setattr__(self, "trusted_signers", MappingProxyType(detached))
+        if (self.event_roles is None) != (self.event_quorums is None):
+            raise ValueError("event_role_policy_requires_roles_and_quorums")
+        if self.event_roles is not None:
+            roles = dict(self.event_roles)
+            quorums = dict(self.event_quorums or {})
+            if set(roles) != set(quorums) or not roles:
+                raise ValueError("event_role_policy_event_set_mismatch")
+            for event_type, allowed_roles in roles.items():
+                if event_type not in EVENT_TYPES or not isinstance(allowed_roles, (tuple, list)) or not allowed_roles:
+                    raise ValueError("event_role_policy_roles_invalid")
+                if (any(not isinstance(role, str) or not role for role in allowed_roles)
+                        or len(set(allowed_roles)) != len(allowed_roles)):
+                    raise ValueError("event_role_policy_roles_invalid")
+                quorum = quorums[event_type]
+                if type(quorum) is not int or quorum < 1:
+                    raise ValueError("event_role_policy_quorum_invalid")
+                eligible = {
+                    signer.key_id for signer in detached.values()
+                    if signer.roles.intersection(allowed_roles)
+                }
+                if quorum > len(eligible):
+                    raise ValueError("event_role_policy_quorum_unattainable")
+            object.__setattr__(self, "event_roles", MappingProxyType(
+                {event: tuple(roles_for_event) for event, roles_for_event in roles.items()}
+            ))
+            object.__setattr__(self, "event_quorums", MappingProxyType(quorums))
 
 
 @dataclass(frozen=True)
@@ -302,6 +340,14 @@ def _verify_event(event: dict[str, Any], policy: LedgerPolicy) -> tuple[str, int
             raise LedgerIntegrityError("event_signer_not_trusted")
         if trusted.revoked or not (trusted.not_before <= timestamp < trusted.not_after):
             raise LedgerIntegrityError("event_signer_revoked_or_outside_validity")
+        if trusted.revoked_at is not None and timestamp >= trusted.revoked_at:
+            raise LedgerIntegrityError("event_signer_revoked_at_signing_time")
+        if policy.event_roles is not None:
+            allowed_roles = policy.event_roles.get(event_type)
+            if allowed_roles is None:
+                raise LedgerIntegrityError("event_role_policy_missing_for_event")
+            if not trusted.roles.intersection(allowed_roles):
+                raise LedgerIntegrityError("event_signer_role_not_authorized")
         encoded = signature.get("signature")
         if not isinstance(encoded, str):
             raise LedgerIntegrityError("event_signature_encoding_invalid")
