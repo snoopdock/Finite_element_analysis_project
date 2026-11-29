@@ -15,7 +15,7 @@ from urllib.parse import quote
 
 import requests
 
-from .ledger import LedgerIntegrityError, LedgerSnapshot
+from .ledger import LedgerIntegrityError, LedgerSnapshot, VerifiedLedger
 from .role_verification import verify_role_aware_ledger_snapshot
 from .trust_config import TrustConfiguration
 
@@ -45,6 +45,8 @@ class AuthoritativeLedgerVerification:
     checkpoint_event_count: int
     current_event_count: int
     descendant_commits: int
+    verified_ledger: VerifiedLedger | None = None
+    verified_at_epoch: int | None = None
 
 
 class GitHubLedgerReadSource:
@@ -283,4 +285,6 @@ def verify_authoritative_ledger(
         checkpoint_event_count=len(checkpoint.ordered_events),
         current_event_count=len(current.ordered_events),
         descendant_commits=descendant_count,
+        verified_ledger=current,
+        verified_at_epoch=now_epoch,
     )
