@@ -36,12 +36,12 @@ The verifier checks:
 
 - policy digest against an independently pinned `expected_policy_sha256`;
 - exact policy schema, policy ID/version and Ed25519 algorithm;
-- unique signer allowlist entry, signer validity interval and revocation state;
+- unique signer allowlist entry, signer validity interval and revocation state;\n- SHA-256 fingerprint of the separately supplied Ed25519 public key against the fingerprint pinned in the trusted policy;
 - canonical approval signature and exact proposal, base-snapshot and after-snapshot bindings;
 - approval issue/expiry window and bounded nonce;
 - Ed25519 signature using a separately supplied 32-byte public key.
 
-The signature uses a purpose-specific domain prefix so a runner attestation signature cannot be replayed as a repair approval signature.
+The signature uses a purpose-specific domain prefix so a runner attestation signature cannot be replayed as a repair approval signature. The policy pins each signer's public-key fingerprint; substituting a different key under the same key ID is rejected.
 
 No key or policy is generated or installed by this module. Production trust must be provisioned outside the repository. A public key supplied by the same untrusted caller as the approval is not a trust anchor.
 
@@ -84,7 +84,7 @@ Schemas:
 - `ae29/validation-runner-policy/v1`
 - `ae29/validation-runner-attestation/v1`
 
-The verifier requires a deployment-pinned policy, an allowlisted runner identity, a non-revoked Ed25519 signer, a separately supplied public key, and a valid signature/time window. It also requires independently supplied expected source revision, workflow run ID, runner image digest, test-evidence digest and rule-registry digest; these are compared to the signed attestation rather than trusted from the attestation itself.
+The verifier requires a deployment-pinned policy, an allowlisted runner identity, a non-revoked Ed25519 signer, a separately supplied public key whose SHA-256 fingerprint matches the policy, and a valid signature/time window. It also requires independently supplied expected source revision, workflow run ID, runner image digest, test-evidence digest and rule-registry digest; these are compared to the signed attestation rather than trusted from the attestation itself.
 
 The signed attestation binds:
 
@@ -130,9 +130,9 @@ Coverage includes:
 9. absolute ledger path and restrictive permission checks;
 10. valid Ed25519 approval verification;
 11. Ed25519 approval tampering rejection;
-12. Ed25519 approval consumption and replay rejection;\n13. runner source-revision mismatch against independent run metadata;\n14. incompatible approval-ledger schema rejection.
+12. Ed25519 approval consumption and replay rejection;\n13. runner source-revision mismatch against independent run metadata;\n14. incompatible approval-ledger schema rejection;\n15. approval public-key fingerprint substitution rejection;\n16. runner public-key fingerprint substitution rejection.
 
-The AE-32C source/graph workflow runs this test module after the M7.5.36 validation tests. The suite contains 14 focused M7.5.37 tests. Exact-source CI results will be recorded after the workflow completes.
+The AE-32C source/graph workflow runs this test module after the M7.5.36 validation tests. The suite contains 16 focused M7.5.37 tests. Exact-source CI results will be recorded after the workflow completes.
 
 ## 7. Explicit non-authorities and deployment blockers
 
