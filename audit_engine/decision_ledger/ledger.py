@@ -269,13 +269,15 @@ def _verify_event(event: dict[str, Any], policy: LedgerPolicy) -> tuple[str, int
         raise LedgerIntegrityError("event_schema_unsupported")
     _valid_id(event.get("event_id"), "event_id_invalid")
     event_type = event.get("event_type")
-    if event_type not in EVENT_TYPES:
+    if not isinstance(event_type, str) or event_type not in EVENT_TYPES:
         raise LedgerIntegrityError("event_type_unsupported")
     timestamp = _timestamp_epoch(event.get("recorded_at"))
     actor = event.get("actor")
     if (not isinstance(actor, dict) or set(actor) != {"actor_id", "actor_type"}
             or not isinstance(actor.get("actor_id"), str) or not actor["actor_id"].strip()
-            or len(actor["actor_id"]) > 256 or actor.get("actor_type") not in ACTOR_TYPES):
+            or len(actor["actor_id"]) > 256
+            or not isinstance(actor.get("actor_type"), str)
+            or actor.get("actor_type") not in ACTOR_TYPES):
         raise LedgerIntegrityError("event_actor_invalid")
     _validate_payload(event_type, event.get("payload"))
     _valid_digest(event.get("previous_record_sha256"), "event_previous_digest_invalid", nullable=True)
@@ -459,7 +461,7 @@ def build_event(*, event_id: str, event_type: str, recorded_at: str,
                 signing_keys: Mapping[str, Ed25519PrivateKey | bytes]) -> dict[str, Any]:
     """Build a canonical signed event. Trust is checked when the snapshot is verified."""
     _valid_id(event_id, "event_id_invalid")
-    if event_type not in EVENT_TYPES:
+    if not isinstance(event_type, str) or event_type not in EVENT_TYPES:
         raise LedgerError("event_type_unsupported")
     base = {
         "schema_version": SCHEMA_VERSION,
