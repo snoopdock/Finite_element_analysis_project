@@ -140,7 +140,7 @@ class DeterministicRemediationControllerTests(unittest.TestCase):
             candidate["composition_check"]["action_manifest_sha256"] = digest
         values[5] = seal_candidate_space(body)
         values[6] = evaluate_remediation_candidates(values[5], decision_rule="WEIGHTED_SUM")
-        with self.assertRaisesRegex(RemediationIntakeError, "selected_candidate_target_outside_bounded_snapshot"):
+        with self.assertRaisesRegex(RemediationIntakeError, "candidate_target_outside_bounded_snapshot"):
             self._evaluate(tuple(values))
 
     def test_composition_receipt_is_not_misrepresented_as_independent_validation(self):
