@@ -86,9 +86,14 @@ def verify_validation_runner_attestation(
     trusted_policy: Mapping[str, Any] | None,
     expected_policy_sha256: str | None,
     trusted_public_keys: Mapping[str, bytes] | None,
+    expected_source_revision: str,
+    expected_workflow_run_id: str,
+    expected_runner_image_digest: str,
+    expected_test_evidence_sha256: str,
+    expected_rule_registry_sha256: str,
     now_epoch: int,
 ) -> dict[str, Any]:
-    """Verify a signed runner claim against an externally pinned Ed25519 policy."""
+    """Verify a signed runner claim against pinned policy and run metadata."""
     _require(isinstance(validation_result, Mapping), "after_state_validation_result_required")
     validation = validation_result.get("validation")
     _require(isinstance(validation, Mapping), "after_state_validation_receipt_missing")
@@ -143,6 +148,17 @@ def verify_validation_runner_attestation(
     _require(isinstance(body.get("runner_image_digest"), str)
              and re.fullmatch(r"sha256:[0-9a-f]{64}", body["runner_image_digest"]) is not None,
              "runner_attestation_image_digest_invalid")
+    _require(body["source_revision"] == expected_source_revision
+             and _GIT_SHA.fullmatch(expected_source_revision or "") is not None,
+             "runner_attestation_source_revision_binding_mismatch")
+    _require(body["workflow_run_id"] == expected_workflow_run_id
+             and expected_workflow_run_id.isdigit(),
+             "runner_attestation_workflow_run_binding_mismatch")
+    _require(body["runner_image_digest"] == expected_runner_image_digest,
+             "runner_attestation_image_binding_mismatch")
+    _require(body["test_evidence_sha256"] == expected_test_evidence_sha256
+             and body["rule_registry_sha256"] == expected_rule_registry_sha256,
+             "runner_attestation_test_or_rule_evidence_binding_mismatch")
     for field in (
         "repair_sha256", "base_snapshot_sha256", "after_snapshot_sha256",
         "post_repair_audit_sha256", "validation_sha256", "test_evidence_sha256",
