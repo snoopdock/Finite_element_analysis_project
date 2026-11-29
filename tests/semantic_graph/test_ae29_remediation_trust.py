@@ -65,6 +65,7 @@ class RemediationTrustTests(unittest.TestCase):
             "signers": [{
                 "key_id": "runner-signing-key-01",
                 "runner_id": "isolated-ae29-runner",
+                "public_key_sha256": hashlib.sha256(public).hexdigest(),
                 "not_before": 1000,
                 "not_after": 100000,
                 "revoked": False,
@@ -114,6 +115,7 @@ class RemediationTrustTests(unittest.TestCase):
             "max_approval_lifetime_seconds": 3600,
             "signers": [{
                 "key_id": "approval-signing-key-01",
+                "public_key_sha256": hashlib.sha256(public).hexdigest(),
                 "not_before": 1000,
                 "not_after": 100000,
                 "revoked": False,
@@ -149,6 +151,22 @@ class RemediationTrustTests(unittest.TestCase):
         )
         self.assertTrue(result["approval_verified"])
         self.assertFalse(result["repository_mutation_authorized"])
+
+    def test_ed25519_approval_public_key_must_match_policy_fingerprint(self):
+        _, _, compiled, _, _ = self._fixtures()
+        policy, keys, approval = self._ed25519_approval_inputs(compiled["repair_proposal"])
+        wrong_private = Ed25519PrivateKey.generate()
+        wrong_public = wrong_private.public_key().public_bytes(
+            encoding=serialization.Encoding.Raw,
+            format=serialization.PublicFormat.Raw,
+        )
+        with self.assertRaisesRegex(RemediationTrustError, "trusted_approval_public_key_fingerprint_mismatch"):
+            verify_ed25519_repair_approval(
+                repair_proposal=compiled["repair_proposal"], approval_record=approval,
+                trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
+                trusted_public_keys={"approval-signing-key-01": wrong_public},
+                now_epoch=2200,
+            )
 
     def test_ed25519_approval_tampering_is_rejected(self):
         _, _, compiled, _, _ = self._fixtures()
@@ -281,6 +299,27 @@ class RemediationTrustTests(unittest.TestCase):
                 trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
                 trusted_public_keys=keys,
                 expected_source_revision="e" * 40,
+                expected_workflow_run_id="46300000000",
+                expected_runner_image_digest="sha256:" + "b" * 64,
+                expected_test_evidence_sha256="c" * 64,
+                expected_rule_registry_sha256="d" * 64,
+                now_epoch=2200,
+            )
+
+    def test_runner_public_key_must_match_policy_fingerprint(self):
+        _, _, _, _, validation = self._fixtures()
+        policy, keys, attestation = self._runner_inputs(validation)
+        wrong_private = Ed25519PrivateKey.generate()
+        wrong_public = wrong_private.public_key().public_bytes(
+            encoding=serialization.Encoding.Raw,
+            format=serialization.PublicFormat.Raw,
+        )
+        with self.assertRaisesRegex(RemediationTrustError, "trusted_runner_public_key_fingerprint_mismatch"):
+            verify_validation_runner_attestation(
+                validation_result=validation, attestation=attestation,
+                trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
+                trusted_public_keys={"runner-signing-key-01": wrong_public},
+                expected_source_revision="a" * 40,
                 expected_workflow_run_id="46300000000",
                 expected_runner_image_digest="sha256:" + "b" * 64,
                 expected_test_evidence_sha256="c" * 64,
