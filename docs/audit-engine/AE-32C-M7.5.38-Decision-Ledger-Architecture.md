@@ -1,8 +1,9 @@
 # AE-32C M7.5.38 — Decision Ledger Architecture
 
-**Disposition:** A1 validated; A2 core implemented and awaiting repository CI validation  
+**Disposition:** A1 validated; A2 core implemented and CI-validated  
 **Branch:** stage1/section-uuids  
 **Latest implementation commits:** 6eab7c467dc3e0f014aa5883cad228946f6709c2; c77ce161319749d279bf1ad909f1085c5a6aab01; 213f9814cbd09215c301189fc6aadf9bc02eff55  
+**A2 conformance:** https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46255577441 — success, 18/18 tests
 **A2 validation workflow:** .github/workflows/m7_5_38_a2_git_ledger_conformance.yml  
 **Storage direction:** Git-backed append-only event stream; no external database provider assumed  
 **Existing reference implementation:** AE-29 SQLite approval-consumption ledger  
@@ -36,7 +37,7 @@ Closeout: docs/audit-engine/AE-32C-M7.5.38-A1-Source-and-Packaging-Boundaries.md
 
 ## 4. M7.5.38-A2 — Git ledger core
 
-**Status: implementation committed; repository CI validation pending.**
+**Status: implementation committed and CI-validated.**
 
 ### 4.1 Event format and cryptographic integrity
 
@@ -72,7 +73,7 @@ Git blobs, trees, or commits created before a rejected ref update may remain unr
 
 The new conformance test covers canonical digest/signature roundtrip, duplicate JSON keys, noncanonical JSON, digest tampering, unknown signers, invalid signatures, chain forks, one-time approval consumption, duplicate nonce rejection, append idempotency, competing consumers, tail-truncation checkpoint detection, chain ordering, snapshot immutability, JSON Schema validation, GitHub single-parent commit construction, non-force ref update, stale-parent rejection, and timeout-after-ref-update recovery.
 
-The same test suite passed locally: 17/17. This is not yet a repository-hosted CI result. The new workflow is read-only and runs compile checks plus the conformance suite on stage1/section-uuids.
+The suite passed in GitHub Actions run 46255577441: 18/18. The workflow is read-only, runs compile checks plus the conformance suite on stage1/section-uuids, and has contents: read permission only.
 
 ### 4.5 A2 limitations and explicit non-authorities
 

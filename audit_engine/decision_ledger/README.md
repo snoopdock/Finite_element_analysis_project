@@ -2,7 +2,7 @@
 
 ## Status
 
-**M7.5.38-A2 core implemented; CI validation pending.** The package provides a strict event-integrity core and a GitHub Git-object adapter. It is not yet wired to an approval-consuming workflow and has no provisioned production trust roots.
+**M7.5.38-A2 core implemented and CI-validated.** The read-only conformance run passed 18/18 tests: https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46255577441 The package provides a strict event-integrity core and a GitHub Git-object adapter. It is not yet wired to an approval-consuming workflow and has no provisioned production trust roots.
 
 The subsystem remains under `audit_engine/decision_ledger/` on `stage1/section-uuids`. No separate ledger branch or external database provider is assumed. The existing AE-29 SQLite implementation remains unchanged and is not silently replaced.
 
