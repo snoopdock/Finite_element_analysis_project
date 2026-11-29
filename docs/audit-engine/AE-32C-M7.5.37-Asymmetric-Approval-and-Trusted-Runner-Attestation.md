@@ -47,7 +47,7 @@ No key or policy is generated or installed by this module. Production trust must
 
 ## 3. Atomic one-time approval consumption
 
-The SQLite ledger stores unique approval IDs and unique nonces, plus the approval-record, repair, base-snapshot, after-snapshot and policy digests and consumption time.
+The SQLite ledger stores a versioned metadata row plus unique approval IDs and unique nonces, plus the approval-record, repair, base-snapshot, after-snapshot and policy digests and consumption time. An unknown ledger schema version is rejected.
 
 The consume operation:
 
@@ -130,9 +130,9 @@ Coverage includes:
 9. absolute ledger path and restrictive permission checks;
 10. valid Ed25519 approval verification;
 11. Ed25519 approval tampering rejection;
-12. Ed25519 approval consumption and replay rejection;\n13. runner source-revision mismatch against independent run metadata.
+12. Ed25519 approval consumption and replay rejection;\n13. runner source-revision mismatch against independent run metadata;\n14. incompatible approval-ledger schema rejection.
 
-The AE-32C source/graph workflow runs this test module after the M7.5.36 validation tests. The suite contains 13 focused M7.5.37 tests. Exact-source CI results will be recorded after the workflow completes.
+The AE-32C source/graph workflow runs this test module after the M7.5.36 validation tests. The suite contains 14 focused M7.5.37 tests. Exact-source CI results will be recorded after the workflow completes.
 
 ## 7. Explicit non-authorities and deployment blockers
 
