@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -27,6 +28,12 @@ class EvidenceRecord:
     source_kind: str = "semantic_edge"
     provenance: dict[str, Any] = field(default_factory=dict)
 
+    def __post_init__(self) -> None:
+        # ``frozen=True`` protects field rebinding, not nested mutable values.
+        # Own a deep copy so provenance cannot alias graph payloads or another
+        # caller-owned mapping supplied to the constructor.
+        object.__setattr__(self, "provenance", copy.deepcopy(self.provenance))
+
     @classmethod
     def from_edge(cls, edge: SemanticEdge) -> "EvidenceRecord":
         return cls(
@@ -35,8 +42,8 @@ class EvidenceRecord:
             predicate=edge.relation_type,
             object_id=edge.target_id,
             provenance={
-                "edge_attributes": dict(edge.attributes),
-                "edge_metadata": dict(edge.metadata),
+                "edge_attributes": edge.attributes,
+                "edge_metadata": edge.metadata,
             },
         )
 
@@ -48,5 +55,5 @@ class EvidenceRecord:
             "object_id": self.object_id,
             "verification_status": self.verification_status.value,
             "source_kind": self.source_kind,
-            "provenance": dict(self.provenance),
+            "provenance": copy.deepcopy(self.provenance),
         }
