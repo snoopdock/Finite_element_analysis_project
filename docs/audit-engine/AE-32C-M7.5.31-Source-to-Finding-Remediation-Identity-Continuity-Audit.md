@@ -223,3 +223,19 @@ This audit does not establish:
 **Current disposition:** AE-32C source-to-graph-to-finding identity is implemented and exact-source validated. AE-29 already supplies a bounded repair controller, but its snapshot, handoff, repair and decision records are not yet cross-bound to AE-32C source/graph/finding identities and do not quantify the full candidate space. The next step is the deterministic AE-32C-to-AE-29 bridge, not a new repair engine or duplicate source/graph identity model.
 
 **Production approval:** `false`.
+
+
+## Addendum — M7.5.32 deterministic handoff completed
+
+The first implementation step recommended above is now implemented and exact-source validated in [M7.5.32 — Deterministic AE-32C-to-AE-29 Finding Handoff](AE-32C-M7.5.32-AE32C-to-AE29-Deterministic-Finding-Handoff.md).
+
+At source SHA `8afee0fa726215ff57f6a68dc61cc5734308d19b`:
+- the AE-32C-to-AE-29 bridge maps only `EVIDENCE_BOUND` findings;
+- source manifest, graph manifest, finding ledger and bounded AE-29 snapshot identities are cross-checked;
+- every selected finding's evidence paths and source hashes must be present in the AE-29 subset;
+- replay verification rejects handoff and audit-report tampering;
+- the bridge does not create an AE-28 neural handoff, repair proposal, controller transition or mutation;
+- 10 bridge tests passed inside the 117-test AE-32C source/graph workflow [46219447948](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46219447948);
+- all five E.8.5/E.8.8 backend conformance jobs and the aggregate gate passed at the same SHA in [46219447976](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46219447976).
+
+The implementation closes the deterministic finding-projection gap only. Candidate-space completeness, quantified decision criteria, AE-29 controller consumption, repair verification and final dossier composition remain open. The next stage is M7.5.33 candidate-space quantification under Note 004; M7.5.34 will then add the explicitly typed deterministic handoff path to AE-29 without changing the AE-28 neural v1 contract.
