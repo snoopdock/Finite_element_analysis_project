@@ -62,12 +62,16 @@ from .remediation_compiler import (
 )
 
 from .remediation_trust import (
+    APPROVAL_ED25519_POLICY_SCHEMA as REMEDIATION_ED25519_APPROVAL_POLICY_SCHEMA,
+    APPROVAL_ED25519_SCHEMA as REMEDIATION_ED25519_APPROVAL_SCHEMA,
     RUNNER_POLICY_SCHEMA as REMEDIATION_RUNNER_POLICY_SCHEMA,
     RUNNER_ATTESTATION_SCHEMA as REMEDIATION_RUNNER_ATTESTATION_SCHEMA,
     APPROVAL_CONSUMPTION_SCHEMA as REMEDIATION_APPROVAL_CONSUMPTION_SCHEMA,
     RemediationTrustError,
     verify_validation_runner_attestation,
+    verify_ed25519_repair_approval,
     consume_repair_approval_once,
+    consume_ed25519_repair_approval_once,
 )
 
 from .remediation_validation import (
@@ -112,7 +116,9 @@ __all__ = [
     "REMEDIATION_APPROVAL_POLICY_SCHEMA", "REMEDIATION_APPROVAL_SCHEMA",
     "REMEDIATION_AFTER_STATE_VALIDATION_SCHEMA", "RemediationValidationError",
     "verify_repair_approval", "validate_predicted_after_state",
+    "REMEDIATION_ED25519_APPROVAL_POLICY_SCHEMA", "REMEDIATION_ED25519_APPROVAL_SCHEMA",
     "REMEDIATION_RUNNER_POLICY_SCHEMA", "REMEDIATION_RUNNER_ATTESTATION_SCHEMA",
     "REMEDIATION_APPROVAL_CONSUMPTION_SCHEMA", "RemediationTrustError",
-    "verify_validation_runner_attestation", "consume_repair_approval_once",
+    "verify_validation_runner_attestation", "verify_ed25519_repair_approval",
+    "consume_repair_approval_once", "consume_ed25519_repair_approval_once",
 ]
