@@ -104,13 +104,19 @@ def append_verified_approval_issue_git(
     }
     snapshot = store.read_snapshot()
     state = verify_snapshot(snapshot, ledger_policy)
-    if state.tip_digest is not None:
-        previous = state.tip_digest
-    else:
-        previous = None
+    for prior in state.ordered_events:
+        if prior["event_id"] == event_id:
+            _require(prior["event_type"] == "approval_issued"
+                     and prior["payload"] == payload,
+                     "git_approval_issue_event_id_reused_with_different_binding")
+            return snapshot.commit_sha
+    _require(verified_approval["approval_id"] not in state.issued_approvals,
+             "git_approval_already_issued")
+    _require(snapshot.commit_sha == expected_commit_sha,
+             "git_approval_issue_expected_commit_mismatch")
     event = build_event(
         event_id=event_id, event_type="approval_issued", recorded_at=recorded_at,
-        actor=actor, payload=payload, previous_record_sha256=previous,
+        actor=actor, payload=payload, previous_record_sha256=state.tip_digest,
         signing_keys=signing_keys,
     )
     return append_event(store, expected_commit_sha=expected_commit_sha,
