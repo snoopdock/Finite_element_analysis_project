@@ -157,10 +157,11 @@ def test_lost_response_recovers_exact_authoritative_event_without_duplicate():
     assert sum(e["event_type"] == "approval_consumed" for e in state.ordered_events) == 1
 
 
-def test_known_success_retry_returns_original_event_receipt():
-    store, policy, private, _ = setup_store()
-    first = invoke(store, policy, private)
-    second = invoke(store, policy, private, expected=store.snapshot.commit_sha)
+def test_known_success_retry_returns_original_event_receipt_even_with_original_stale_tip():
+    store, policy, private, original_tip = setup_store()
+    first = invoke(store, policy, private, expected=original_tip)
+    second = invoke(store, policy, private, expected=original_tip,
+                    event_id="consume-retry-001")
     assert second.idempotent_replay is True
     assert second.event_id == first.event_id
     assert second.event_digest == first.event_digest
