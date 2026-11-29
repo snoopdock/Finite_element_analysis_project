@@ -1,7 +1,7 @@
 # AE-32C M7.5.38-A4-P3-B — Role-aware cryptographic verification
 
 **Branch:** `stage1/section-uuids`  
-**Status:** implementation added; GitHub conformance pending  
+**Status:** implementation and conformance validated (run 46270153952)  
 **Disposition:** signature and role verification only. This slice does not establish ledger freshness, runner attestation, authorization, or write readiness.
 
 ## 1. Purpose
@@ -18,7 +18,7 @@ The trust configuration remains an input supplied by a deployment-controlled cha
 `audit_engine/decision_ledger/ledger.py` extends the existing `TrustedSigner` and `LedgerPolicy` contracts without changing their default behavior:
 
 - Existing callers that omit event-role policy retain the existing global signature-quorum behavior.
-- A role-aware policy binds each ledger event type to an allowed role set and a required distinct-signer quorum.
+- A role-aware policy binds each ledger event type to an allowed role set and a required distinct-signer quorum. `_verify_event()` enforces the event-specific `event_quorums[event_type]` value; it does not fall back to the global minimum when role-aware policy is active.
 - A signature from a known key is rejected when that key lacks a role allowed for the event.
 - Signer validity is evaluated at the event's `recorded_at` timestamp.
 - A `revoked_at` timestamp rejects signatures at or after revocation while preserving the ability to validate historical events signed before the effective revocation time.
@@ -52,7 +52,7 @@ Ledger events use the existing signatures array and can enforce multi-signer eve
 
 ## 4. Tests
 
-New suite: `tests/semantic_graph/test_m7_5_38_a4_role_verification.py` (11 tests).
+New suite: `tests/semantic_graph/test_m7_5_38_a4_role_verification.py` (12 tests).
 
 It covers:
 
@@ -66,7 +66,7 @@ It covers:
 - rejection when a signer is revoked after issuance but before use; and
 - rejection of a policy digest not present in the external trust configuration;\n- rejection after the external trust configuration expires; and\n- end-to-end trust-configured Git approval issuance and one-time consumption.
 
-The A4 conformance workflow now runs this suite in addition to P1, P2, and P3-A tests. The workflow remains read-only with `contents: read` and checkout credentials disabled.
+A CI review exposed that the first implementation stored event-specific quorums but still checked only the legacy global minimum. The regression test correctly failed with one signature against a configured quorum of two. `_verify_event()` was corrected to enforce the event-specific quorum and a positive test now proves that two distinct eligible signatures satisfy it. The full A4 conformance workflow subsequently passed in run `46270153952` (12 tests in this suite). The workflow remains read-only with `contents: read` and checkout credentials disabled.
 
 ## 5. Explicit non-claims and remaining gates
 
@@ -80,6 +80,6 @@ This slice does **not**:
 - issue, consume, or revoke production approvals in a production ledger;
 - grant repair, repository mutation, commit, merge, or deployment authority.
 
-The next slice is independent authoritative-ledger retrieval and checkpoint verification. It must establish the repository/ref identity, verify the complete role-aware event chain, compare the externally pinned checkpoint, and distinguish a current descendant of the checkpoint from a stale, truncated, substituted, or forked ledger. Runner attestation remains a separate gate.
+P3-C implements independent authoritative-ledger retrieval and checkpoint verification. Runner attestation remains a separate gate.
 
 SQLite AE-29 behavior remains unchanged.
