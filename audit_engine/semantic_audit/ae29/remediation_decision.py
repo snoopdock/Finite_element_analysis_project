@@ -169,6 +169,19 @@ def _validate_candidate_space(space: Mapping[str, Any]) -> dict[str, Any]:
         _need(low < high, "criterion_scale_not_increasing")
         _need(scale.get("normalization") == "MIN_MAX_LINEAR",
               "criterion_normalization_not_declared")
+    correlation_groups: dict[str, list[Mapping[str, Any]]] = {}
+    for criterion in criteria:
+        group = criterion.get("correlation_group")
+        if group is not None:
+            group = _text(group, "criterion_correlation_group")
+            correlation_groups.setdefault(group, []).append(criterion)
+    for members in correlation_groups.values():
+        if len(members) > 1:
+            for criterion in members:
+                _need(criterion.get("correlation_handling") == "EXPLICITLY_JUSTIFIED",
+                      "criterion_correlation_not_addressed")
+                _text(criterion.get("correlation_justification"),
+                      "criterion_correlation_justification_missing")
     _need(policy["hard_constraint_registry_sha256"] == sha(canonical({
         "policy_id": policy["policy_id"],
         "policy_version": policy["policy_version"],
