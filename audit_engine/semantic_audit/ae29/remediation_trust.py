@@ -383,6 +383,12 @@ def _consume_verified_approval(
         with sqlite3.connect(str(db_path), timeout=10, isolation_level=None) as connection:
             connection.execute("PRAGMA synchronous=FULL")
             connection.execute("""
+                CREATE TABLE IF NOT EXISTS ledger_metadata (
+                    singleton INTEGER PRIMARY KEY CHECK (singleton = 1),
+                    schema_version TEXT NOT NULL
+                )
+            """)
+            connection.execute("""
                 CREATE TABLE IF NOT EXISTS approval_consumptions (
                     approval_id TEXT PRIMARY KEY,
                     nonce TEXT NOT NULL UNIQUE,
@@ -396,6 +402,15 @@ def _consume_verified_approval(
                 )
             """)
             connection.execute("BEGIN IMMEDIATE")
+            connection.execute(
+                "INSERT OR IGNORE INTO ledger_metadata (singleton, schema_version) VALUES (1, ?)",
+                (LEDGER_SCHEMA_VERSION,),
+            )
+            row = connection.execute(
+                "SELECT schema_version FROM ledger_metadata WHERE singleton = 1"
+            ).fetchone()
+            _require(row is not None and row[0] == LEDGER_SCHEMA_VERSION,
+                     "approval_ledger_schema_version_mismatch")
             connection.execute(
                 """INSERT INTO approval_consumptions (
                     approval_id, nonce, approval_record_sha256, repair_sha256,
