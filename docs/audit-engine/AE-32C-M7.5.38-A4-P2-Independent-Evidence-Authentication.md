@@ -135,3 +135,53 @@ The next implementation slice is:
 6. Keep signer-role, approval, ledger-tip, and runner gates blocked until their independent trust inputs are provisioned and verified.
 
 **Current result:** P1 remains `STRUCTURALLY_VALID_UNTRUSTED`. P2 is not yet authenticated, authorized, or write-ready. No privileged writer or repair execution is permitted.
+
+
+## 11. Implemented P2 provenance slice
+
+The first read-only implementation slice is now committed:
+
+- `audit_engine/decision_ledger/github_provenance.py`
+- `tests/semantic_graph/test_m7_5_38_a4_github_provenance.py`
+- Updated `.github/workflows/m7_5_38_a4_evidence_bundle_conformance.yml`
+
+The implementation provides:
+
+- A GitHub read-only source client with fixed repository/API coordinates, timeouts, bounded page count, bounded artifact download size, and explicit numeric run/artifact identifiers.
+- Run metadata retrieval and comparison of repository ID/full name, run ID/attempt, workflow ID/path, event, status/conclusion, source revision, and branch.
+- Workflow file retrieval at the exact run source revision and comparison of its SHA-256 to an externally supplied `TrustedWorkflow` allowlist entry.
+- Complete artifact ID/name set comparison, artifact-to-run association checks, expiry rejection, archive-size verification, and archive SHA-256 verification against GitHub's archive digest.
+- Strict separation between GitHub ZIP archive digests/sizes and P1 extracted-payload digests/sizes.
+- A deliberately limited disposition: `GITHUB_PROVENANCE_VERIFIED_NOT_AUTHENTICATED`. It cannot be mistaken for signer authentication or authorization.
+
+The workflow declares `requests>=2.31,<3`, retains `contents: read`, and uses checkout with `persist-credentials: false`. No secrets or write permissions were added.
+
+### Conformance evidence
+
+The A4 workflow completed successfully on commit `f60a411839b7bfa8fc5877f600bd13b6dddba114`:
+
+- Run [46262120939](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46262120939)
+- P1 structural tests: 11 passed
+- P2 provenance tests: 21 passed
+- Job permissions observed in logs: `Contents: read`, `Metadata: read`
+- The workflow's compile, dependency installation, P1 tests, and P2 tests all completed successfully.
+
+These tests include run metadata substitution, wrong repository identity, workflow digest substitution, missing external workflow allowlist, missing/extra/replaced/expired/cross-run artifacts, archive size/digest mismatch, unavailable archive digest, duplicate IDs, archive byte-set mismatch, fixed-source URL rejection, pagination completion/truncation, and bounded archive downloads.
+
+This is deterministic unit/conformance evidence. It is not yet a real evidence-producing workflow integration test.
+
+## 12. Remaining P2 gates
+
+The following are still not implemented or independently proven:
+
+1. A dedicated evidence-producing workflow that publishes a deterministic bundle and one or more real GitHub Actions artifacts. The inspected A4 conformance run 46261317486 had zero artifacts; the A4 conformance workflow is not itself an evidence producer.
+2. Real-run integration of the API client, including actual artifact ZIP retrieval and digest comparison.
+3. An externally provisioned production trust-root and event-specific signer-role configuration.
+4. Approval-record signature verification wired to those external roots, with validity, revocation, quorum, policy digest, and signer-role enforcement.
+5. Independent authoritative ledger retrieval and external commit/tip checkpoint comparison.
+6. Independently verifiable runner identity and immutable runner-image digest. GitHub-hosted runner labels/image release text are not an independent attestation.
+7. A final report combining the four dispositions without collapsing structural validity, GitHub provenance, authorization, and write readiness.
+
+The P2 module currently verifies GitHub run/workflow/artifact provenance only. Its result intentionally does not satisfy the document's broader `AUTHENTICATED` state because signer authority, approval, ledger, and runner evidence remain unverified.
+
+**Current disposition:** P1 structural conformance passed; P2 GitHub provenance comparator and read-only source client are implemented and CI-validated; end-to-end evidence authentication remains incomplete. `AUTHORIZED` and `WRITE_READY` remain unavailable. Repair execution and privileged ledger writes remain disabled.
