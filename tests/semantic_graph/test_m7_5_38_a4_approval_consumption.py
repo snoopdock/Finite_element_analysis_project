@@ -32,6 +32,7 @@ class FakeGitStore:
         self.lock = threading.Lock()
         self.before_append = None
         self.lose_response = False
+        self.ambiguous_before_commit = False
         self.read_barrier = None
         self.read_count = 0
         self.parents = {}
@@ -64,6 +65,9 @@ class FakeGitStore:
             hook, self.before_append = self.before_append, None
         if hook is not None:
             hook(self)
+        if self.ambiguous_before_commit:
+            self.ambiguous_before_commit = False
+            raise LedgerAmbiguousOutcome("simulated_transport_timeout_before_ref_update")
         with self.lock:
             if self.snapshot.commit_sha != expected_commit_sha:
                 raise LedgerConflict("fake_expected_tip_mismatch")
@@ -302,3 +306,12 @@ def test_conflict_retry_budget_is_bounded():
     with pytest.raises(ApprovalConsumptionError, match="cas_conflict_retry_budget_exhausted"):
         invoke(store, policy, private, retries=2)
     assert attempts["count"] == 3
+
+
+def test_ambiguous_precommit_response_retries_only_after_ref_recheck():
+    store, policy, private, _ = setup_store()
+    store.ambiguous_before_commit = True
+    result = invoke(store, policy, private, retries=1)
+    assert result.recovered_after_ambiguous_outcome is False
+    state = verify_snapshot(store.snapshot, policy)
+    assert len([e for e in state.ordered_events if e["event_type"] == "approval_consumed"]) == 1
