@@ -89,6 +89,11 @@ def verify_repair_approval(
     trust source is not accepted as an implicit trust decision.
     """
     _require(isinstance(repair_proposal, Mapping), "repair_proposal_invalid")
+    proposal_body = _without(repair_proposal, "repair_sha256")
+    _require(repair_proposal.get("schema_version") == "ae29/deterministic-repair-proposal/v1"
+             and isinstance(repair_proposal.get("repair_sha256"), str)
+             and sha(canonical(proposal_body)) == repair_proposal.get("repair_sha256"),
+             "repair_proposal_digest_mismatch")
     if not trusted_policy or not trusted_keyring or not expected_policy_sha256:
         return {
             "status": "NOT_CONFIGURED",
@@ -241,6 +246,9 @@ def validate_predicted_after_state(
         path = operation["path"]
         _require(isinstance(path, str) and path in staged and path not in seen,
                  "repair_operation_path_invalid_or_duplicate")
+        _require(path.split("/", 1)[0].casefold() not in {
+            ".github", "validation", "validation-engine", "decision_memory", ".git"
+        }, "repair_operation_protected_path_rejected")
         seen.add(path)
         before_digest = hashlib.sha256(staged[path]).hexdigest()
         _require(operation["before_sha256"] == before_digest,
