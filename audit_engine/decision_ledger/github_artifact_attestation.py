@@ -20,6 +20,7 @@ from typing import Any, Callable, Mapping
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 _GIT_SHA = re.compile(r"^[0-9a-f]{40}$")
 _MAX_OUTPUT_BYTES = 4_000_000
+_MAX_SUBJECT_BYTES = 16_000_000
 _MAX_ATTESTATIONS = 30
 _DEFAULT_PREDICATE = "https://slsa.dev/provenance/v1"
 
@@ -141,8 +142,8 @@ def verify_github_artifact_attestation(
     """Verify a local subject using GitHub CLI and enforce exact source policy.
 
     The CLI fetches attestations from GitHub's API (no offline bundle is passed),
-    validates Sigstore material and the certificate identity, and enforces the
-    repository, signer workflow, source commit, source ref, and predicate.
+    validates Sigstore material and certificate identity, and enforces repository,
+    signer workflow, source commit, source ref, and predicate constraints.
     """
     if not isinstance(expected, ExpectedGitHubAttestation):
         raise GitHubArtifactAttestationError("github_attestation_expectation_invalid")
@@ -155,8 +156,14 @@ def verify_github_artifact_attestation(
         info = raw_path.lstat()
         if stat.S_ISLNK(info.st_mode) or not stat.S_ISREG(info.st_mode):
             raise GitHubArtifactAttestationError("github_attestation_subject_not_regular_file")
+        if info.st_size < 1 or info.st_size > _MAX_SUBJECT_BYTES:
+            raise GitHubArtifactAttestationError("github_attestation_subject_size_invalid")
         path = raw_path.resolve(strict=True)
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        with path.open("rb") as stream:
+            payload = stream.read(_MAX_SUBJECT_BYTES + 1)
+        if len(payload) > _MAX_SUBJECT_BYTES:
+            raise GitHubArtifactAttestationError("github_attestation_subject_size_invalid")
+        digest = hashlib.sha256(payload).hexdigest()
     except GitHubArtifactAttestationError:
         raise
     except (OSError, TypeError, ValueError) as exc:
