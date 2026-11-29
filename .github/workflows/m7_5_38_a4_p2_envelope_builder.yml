@@ -35,6 +35,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_SHA: ${{ github.sha }}
           SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          SOURCE_WORKFLOW_ID: "434614366"
           EXPECTED_SOURCE_BRANCH: stage1/section-uuids
         run: python scripts/audit_engine/build_a4_p2_integration_bundle.py
 
