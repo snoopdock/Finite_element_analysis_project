@@ -506,12 +506,14 @@ def evaluate_remediation_candidates(
                 winner = None
                 sensitivity_requires_review = True
 
-    record["best_candidate_within_explored_set"] = winner
     generation_complete = space["generation"]["status"] == "EXHAUSTIVE"
     any_unknown_measurement = any(
         value is None or (isinstance(value, Mapping) and value.get("status") == "UNKNOWN")
         for candidate in feasible for value in candidate["measurements"].values()
     )
+    if unresolved or any_unknown_measurement:
+        winner = None
+    record["best_candidate_within_explored_set"] = winner
     if not generation_complete:
         record["decision_status"] = "CANDIDATE_SET_INCOMPLETE"
     elif unresolved or any_unknown_measurement or sensitivity_requires_review:
