@@ -178,6 +178,27 @@ class TypedEvidenceObservationTests(unittest.TestCase):
         graph=next(x for x in bundle["observations"] if x["evidence_kind"]=="graph_import")
         self.assertEqual(graph["source_line_sha256"],hashlib.sha256(b"import networkx as nx").hexdigest())
 
+        reconciliation=build_and_persist_execution_obligation_reconciliation(
+            reconciliation_store=self.reconciliation_store,dossier_id="dossier:m7515",
+            claim=self.claim,plan=self.plan,manifest=self.manifest,
+            source_manifest=self.source,inventory=self.inventory,execution_report=execution,
+            source_reader=reader,assurance_store=self.assurance,epistemic_store=self.epistemic,
+            dossier_store=self.dossiers)
+        self.assertEqual(reconciliation["schema"],
+                         "ae32c/execution-obligation-reconciliation/v2")
+        self.assertEqual(reconciliation["source_reader_identity"],
+                         execution["source_reader_identity"])
+        persisted=build_and_persist_typed_evidence_observations(
+            store=self.observation_store,plan=self.plan,claim=self.claim,manifest=self.manifest,
+            source_manifest=self.source,inventory=self.inventory,execution_report=execution,
+            dossier_id="dossier:m7515",
+            reconciliation_id=reconciliation["reconciliation_sha256"],
+            reconciliation_store=self.reconciliation_store,
+            assurance_store=self.assurance,epistemic_store=self.epistemic,
+            dossier_store=self.dossiers,source_reader=reader)
+        self.assertEqual(persisted,bundle)
+        self.assertEqual(self.observation_store.get(bundle["bundle_sha256"]),bundle)
+
     def test_bundle_digest_tampering_rejected(self):
         bundle = derive_typed_evidence_observations(
             plan=self.plan,inventory=self.inventory,execution_report=self.execution,
