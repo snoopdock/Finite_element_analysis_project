@@ -15,6 +15,9 @@ import sys
 import zipfile
 from io import BytesIO
 
+# Direct script execution sets sys.path[0] to this subdirectory, not the repo root.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 from audit_engine.decision_ledger.evidence import (
     EVIDENCE_BUNDLE_SCHEMA_VERSION,
     canonical_evidence_json,
