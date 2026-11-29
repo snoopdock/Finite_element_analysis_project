@@ -84,7 +84,7 @@ def test_rejects_noncanonical_duplicate_key_and_bom():
     raw = b'{"schema_version":"x","schema_version":"y"}\n'
     with pytest.raises(TrustConfigurationError, match="trust_duplicate_json_key"):
         load_trust_configuration(raw, expected_sha256=hashlib.sha256(raw).hexdigest(), now_epoch=NOW)
-    raw = b"\\xef\\xbb\\xbf" + canonical_trust_json(fixture())
+    raw = bytes((239, 187, 191)) + canonical_trust_json(fixture())
     with pytest.raises(TrustConfigurationError, match="trust_bytes_invalid_or_too_large"):
         load_trust_configuration(raw, expected_sha256=hashlib.sha256(raw).hexdigest(), now_epoch=NOW)
 
