@@ -34,8 +34,10 @@ jobs:
             "requests>=2.31,<3" \
             "pytest>=7.0.0,<9.0.0"
 
-      - name: Compile decision ledger package
-        run: python -m compileall -q audit_engine/decision_ledger
+      - name: Compile decision ledger package and integration builder
+        run: |
+          python -m compileall -q audit_engine/decision_ledger
+          python -m py_compile scripts/audit_engine/build_a4_p2_integration_bundle.py
 
       - name: Run A4 evidence bundle structural tests
         run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_evidence_bundle.py
