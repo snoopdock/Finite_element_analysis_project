@@ -157,6 +157,17 @@ class TypedEvidenceObservationTests(unittest.TestCase):
             def read_entry(self,path): return self.files[path]
         reader=Reader(self.source,self.files)
         execution=build_extractor_execution_report(self.source,self.inventory,source_reader=reader)
+        with self.assertRaisesRegex(TypedEvidenceError,"source_reader_required_for_provider_execution_report"):
+            derive_typed_evidence_observations(plan=self.plan,inventory=self.inventory,
+                execution_report=execution,repository_root=self.root)
+        class WrongReader(Reader):
+            def snapshot_identity(self):
+                identity=super().snapshot_identity()
+                identity["source_snapshot_id"]="different-snapshot"
+                return identity
+        with self.assertRaisesRegex(TypedEvidenceError,"execution_report_source_reader_identity_mismatch"):
+            derive_typed_evidence_observations(plan=self.plan,inventory=self.inventory,
+                execution_report=execution,source_reader=WrongReader(self.source,self.files))
         bundle=derive_typed_evidence_observations(plan=self.plan,inventory=self.inventory,
             execution_report=execution,source_reader=reader)
         (self.root/"src/graph.py").write_bytes(b"import os\\n")
