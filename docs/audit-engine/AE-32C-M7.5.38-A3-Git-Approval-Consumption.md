@@ -43,7 +43,7 @@ The A3 conformance tests cover:
 - approval-issuance timestamp equality with the verifier's evaluation time;
 - preservation of the existing SQLite approval-consumption API.
 
-The current A3 adapter tests replace the cryptographic verifier with a controlled test double. They exercise the adapter's call boundary and ledger state transitions, but do not independently construct and verify a real Ed25519 AE-29 approval envelope. Existing AE-29 verifier tests and A3 adapter tests therefore remain separate evidence until a direct integration fixture is added.
+Most A3 state-transition tests replace the verifier with a controlled test double so they can isolate ledger semantics. A separate end-to-end integration test now constructs an actual Ed25519 approval envelope, signs it with a generated approval key, verifies it through the production AE-29 verifier, appends its issuance event, and consumes it through the Git-backed adapter. This proves the cryptographic verifier-to-ledger wiring in the test environment; it does not provision or test production trust roots.
 
 The concurrency test uses a compare-and-swap test store. It validates the adapter's conflict protocol and exactly-one-winner behavior in that model. It is not evidence of a real GitHub-hosted concurrent writer test. Similarly, reopening the test store demonstrates snapshot replay behavior but is not yet a pair of independent GitHub workflow executions.
 
@@ -72,4 +72,4 @@ Repair execution remains disabled. A4 remains responsible for a controlled write
 - The issuance event timestamp must exactly match the UTC second at which the AE-29 verifier evaluated the approval. This prevents callers from recording a verified issuance under an independently chosen historical/future timestamp.
 - Consumption receipts now include the AE-29 `approval_verification` result, preserving the useful verification context exposed by the existing SQLite-backed API.
 - The A3 workflow dependency command was corrected to use a single shell line-continuation character and now installs `jsonschema` before rerunning A2 tests.
-- These changes are committed, but the A3 Actions result has not been retrieved; do not mark the milestone CI-validated until its job log confirms both suites pass.
+- A3 currently has nine targeted adapter tests, including the real Ed25519 integration path, and the workflow reruns the 18-test A2 core suite. These changes are committed, but the latest A3 Actions result has not been retrieved; do not mark the milestone CI-validated until its job log confirms both suites pass.
