@@ -335,9 +335,13 @@ def verify_runner_attestation(
         raise RunnerAttestationError("runner_attestation_subject_invalid")
     subject = _object(subjects[0], {"name", "digest"}, "runner_attestation_subject_invalid")
     digest_obj = _object(subject["digest"], {"sha256"}, "runner_attestation_subject_digest_invalid")
-    if (subject["name"] != expected.subject_name
+    if (not isinstance(expected.subject_sha256, str)
+            or HEX64.fullmatch(expected.subject_sha256) is None
+            or not isinstance(expected.subject_name, str) or not expected.subject_name
+            or subject["name"] != expected.subject_name
             or digest_obj["sha256"] != expected.subject_sha256
-            or HEX64.fullmatch(str(digest_obj["sha256"])) is None):
+            or not isinstance(digest_obj["sha256"], str)
+            or HEX64.fullmatch(digest_obj["sha256"]) is None):
         raise RunnerAttestationError("runner_attestation_subject_binding_mismatch")
 
     predicate_fields = {
@@ -355,6 +359,7 @@ def verify_runner_attestation(
     issued = _epoch(p["issued_at"], "runner_attestation_issued_at_invalid")
     expires = _epoch(p["expires_at"], "runner_attestation_expires_at_invalid")
     if (issued > now_epoch or expires <= now_epoch or expires <= issued
+            or expires - issued > trust.max_attestation_age_seconds
             or now_epoch - issued > trust.max_attestation_age_seconds):
         raise RunnerAttestationError("runner_attestation_time_invalid")
     if not key.not_before <= issued < key.not_after or not key.not_before <= now_epoch < key.not_after:
