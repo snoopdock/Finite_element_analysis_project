@@ -69,6 +69,9 @@ jobs:
       - name: Run A4 approval-bound evidence acceptance tests
         run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_approval_bound_evidence_acceptance.py
 
+      - name: Run A4 authoritative approval-state tests
+        run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_approval_bound_evidence_acceptance.py
+
       - name: Create conformance receipt after all suites pass
         run: |
           python - <<'PY'
@@ -96,6 +99,7 @@ jobs:
                   "github_native_artifact_attestation_policy",
                   "composed_evidence_acceptance",
                   "approval_bound_evidence_acceptance",
+                  "authoritative_approval_lifecycle_state",
               ],
           }
           Path("a4-conformance-receipt.json").write_text(
