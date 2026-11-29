@@ -75,6 +75,9 @@ jobs:
       - name: Run A4 atomic approval-consumption race and recovery tests
         run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_approval_consumption.py
 
+      - name: Run A4 GitHub ledger adapter integrity tests
+        run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_github_store.py
+
       - name: Create conformance receipt after all suites pass
         run: |
           python - <<'PY'
@@ -104,6 +107,7 @@ jobs:
                   "approval_bound_evidence_acceptance",
                   "authoritative_approval_lifecycle_state",
                   "atomic_approval_consumption_race_and_recovery",
+                  "github_ledger_adapter_blob_and_ancestry_integrity",
               ],
           }
           Path("a4-conformance-receipt.json").write_text(
