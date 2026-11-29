@@ -1,0 +1,238 @@
+from __future__ import annotations
+
+import base64
+import copy
+import hashlib
+import hmac
+import os
+import tempfile
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+from audit_engine.semantic_audit.ae24.contracts import canonical, sha
+from audit_engine.semantic_audit.ae29.remediation_trust import (
+    RUNNER_ATTESTATION_SCHEMA,
+    RUNNER_POLICY_SCHEMA,
+    RemediationTrustError,
+    consume_repair_approval_once,
+    verify_validation_runner_attestation,
+)
+from audit_engine.semantic_audit.ae29.remediation_validation import (
+    APPROVAL_ALGORITHM,
+    APPROVAL_POLICY_SCHEMA,
+    APPROVAL_SCHEMA,
+    validate_predicted_after_state,
+)
+from test_ae29_remediation_controller import _intake_inputs
+from test_ae29_remediation_validation import RemediationValidationTests
+
+
+class RemediationTrustTests(unittest.TestCase):
+    def _fixtures(self):
+        helper = RemediationValidationTests()
+        values, compiled = helper._compiled()
+        report = helper._post_audit(values, compiled)
+        validation = validate_predicted_after_state(
+            base_snapshot=values[2],
+            repair_proposal=compiled["repair_proposal"],
+            post_repair_audit_report=report,
+        )
+        return helper, values, compiled, report, validation
+
+    def _approval_inputs(self, helper, proposal):
+        return helper._policy_and_approval(proposal)
+
+    def _runner_inputs(self, validation):
+        private = Ed25519PrivateKey.generate()
+        public = private.public_key().public_bytes(
+            encoding=serialization.Encoding.Raw,
+            format=serialization.PublicFormat.Raw,
+        )
+        policy_body = {
+            "schema_version": RUNNER_POLICY_SCHEMA,
+            "policy_id": "trusted-ae29-validation-runners",
+            "policy_version": "1.0.0",
+            "algorithm": "Ed25519",
+            "max_attestation_lifetime_seconds": 1800,
+            "signers": [{
+                "key_id": "runner-signing-key-01",
+                "runner_id": "isolated-ae29-runner",
+                "not_before": 1000,
+                "not_after": 100000,
+                "revoked": False,
+            }],
+        }
+        policy = dict(policy_body)
+        policy["policy_sha256"] = sha(canonical(policy_body))
+        v = validation["validation"]
+        body = {
+            "schema_version": RUNNER_ATTESTATION_SCHEMA,
+            "attestation_id": "runner-attestation-2026-01",
+            "signer_key_id": "runner-signing-key-01",
+            "runner_id": "isolated-ae29-runner",
+            "issued_at": 2000,
+            "expires_at": 2600,
+            "source_revision": "a" * 40,
+            "workflow_run_id": "46300000000",
+            "runner_image_digest": "sha256:" + "b" * 64,
+            "repair_sha256": v["repair_sha256"],
+            "base_snapshot_sha256": v["base_snapshot_sha256"],
+            "after_snapshot_sha256": v["after_snapshot_sha256"],
+            "post_repair_audit_sha256": v["post_repair_audit_sha256"],
+            "validation_sha256": v["validation_sha256"],
+            "test_evidence_sha256": "c" * 64,
+            "rule_registry_sha256": "d" * 64,
+            "tests_status": "passed",
+            "audit_status": "passed",
+            "coverage_status": "COMPLETE_WITH_DECLARED_EXCLUSIONS",
+            "semantic_postconditions_status": "passed",
+        }
+        signature = private.sign(canonical(body))
+        attestation = dict(body)
+        attestation["signature_ed25519"] = base64.b64encode(signature).decode("ascii")
+        return policy, {"runner-signing-key-01": public}, attestation
+
+    def test_signed_runner_attestation_verifies_and_binds_all_digests(self):
+        _, _, _, _, validation = self._fixtures()
+        policy, keys, attestation = self._runner_inputs(validation)
+        result = verify_validation_runner_attestation(
+            validation_result=validation, attestation=attestation,
+            trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
+            trusted_public_keys=keys, now_epoch=2200,
+        )
+        self.assertTrue(result["signature_verified"])
+        self.assertTrue(result["runner_execution_identity_trusted"])
+        self.assertTrue(result["runner_attested_semantic_postconditions_passed"])
+        self.assertFalse(result["semantic_correctness_proven"])
+        self.assertFalse(result["repository_mutation_authorized"])
+
+    def test_runner_attestation_signature_tampering_is_rejected(self):
+        _, _, _, _, validation = self._fixtures()
+        policy, keys, attestation = self._runner_inputs(validation)
+        attestation["test_evidence_sha256"] = "e" * 64
+        with self.assertRaisesRegex(RemediationTrustError, "runner_attestation_signature_invalid"):
+            verify_validation_runner_attestation(
+                validation_result=validation, attestation=attestation,
+                trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
+                trusted_public_keys=keys, now_epoch=2200,
+            )
+
+    def test_unpinned_runner_policy_is_rejected(self):
+        _, _, _, _, validation = self._fixtures()
+        policy, keys, attestation = self._runner_inputs(validation)
+        with self.assertRaisesRegex(RemediationTrustError, "trusted_policy_digest_not_pinned"):
+            verify_validation_runner_attestation(
+                validation_result=validation, attestation=attestation,
+                trusted_policy=policy, expected_policy_sha256="f" * 64,
+                trusted_public_keys=keys, now_epoch=2200,
+            )
+
+    def test_runner_id_and_signer_policy_must_match(self):
+        _, _, _, _, validation = self._fixtures()
+        policy, keys, attestation = self._runner_inputs(validation)
+        attestation["runner_id"] = "untrusted-runner"
+        private = Ed25519PrivateKey.generate()
+        attestation["signature_ed25519"] = base64.b64encode(
+            private.sign(canonical({k: v for k, v in attestation.items()
+                                    if k != "signature_ed25519"}))
+        ).decode("ascii")
+        with self.assertRaisesRegex(RemediationTrustError, "runner_identity_not_allowlisted"):
+            verify_validation_runner_attestation(
+                validation_result=validation, attestation=attestation,
+                trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
+                trusted_public_keys=keys, now_epoch=2200,
+            )
+
+    def test_runner_attestation_must_bind_exact_after_state(self):
+        _, _, _, _, validation = self._fixtures()
+        policy, keys, attestation = self._runner_inputs(validation)
+        attestation["after_snapshot_sha256"] = "f" * 64
+        with self.assertRaisesRegex(RemediationTrustError, "runner_attestation_after_state_binding_mismatch"):
+            # Signature is checked after the after-state binding.
+            verify_validation_runner_attestation(
+                validation_result=validation, attestation=attestation,
+                trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
+                trusted_public_keys=keys, now_epoch=2200,
+            )
+
+    def test_incomplete_runner_coverage_is_rejected(self):
+        _, _, _, _, validation = self._fixtures()
+        policy, keys, attestation = self._runner_inputs(validation)
+        attestation["coverage_status"] = "INCOMPLETE"
+        with self.assertRaisesRegex(RemediationTrustError, "runner_attestation_execution_not_successful"):
+            verify_validation_runner_attestation(
+                validation_result=validation, attestation=attestation,
+                trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
+                trusted_public_keys=keys, now_epoch=2200,
+            )
+
+    def test_approval_consumption_is_persistent_and_one_time(self):
+        helper, _, compiled, _, _ = self._fixtures()
+        policy, keyring, approval = self._approval_inputs(helper, compiled["repair_proposal"])
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "approval-ledger.sqlite3")
+            first = consume_repair_approval_once(
+                repair_proposal=compiled["repair_proposal"], approval_record=approval,
+                trusted_policy=policy, trusted_keyring=keyring,
+                expected_policy_sha256=policy["policy_sha256"], now_epoch=2200,
+                ledger_path=path,
+            )
+            self.assertFalse(first["repository_mutation_authorized"])
+            with self.assertRaisesRegex(RemediationTrustError, "approval_id_or_nonce_already_consumed"):
+                consume_repair_approval_once(
+                    repair_proposal=compiled["repair_proposal"], approval_record=approval,
+                    trusted_policy=policy, trusted_keyring=keyring,
+                    expected_policy_sha256=policy["policy_sha256"], now_epoch=2200,
+                    ledger_path=path,
+                )
+
+    def test_concurrent_consumption_allows_exactly_one_winner(self):
+        helper, _, compiled, _, _ = self._fixtures()
+        policy, keyring, approval = self._approval_inputs(helper, compiled["repair_proposal"])
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "approval-ledger.sqlite3")
+            def attempt():
+                try:
+                    consume_repair_approval_once(
+                        repair_proposal=compiled["repair_proposal"], approval_record=approval,
+                        trusted_policy=policy, trusted_keyring=keyring,
+                        expected_policy_sha256=policy["policy_sha256"], now_epoch=2200,
+                        ledger_path=path,
+                    )
+                    return "consumed"
+                except RemediationTrustError as exc:
+                    return str(exc)
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                results = list(pool.map(lambda _: attempt(), range(2)))
+            self.assertEqual(results.count("consumed"), 1)
+            self.assertEqual(results.count("approval_id_or_nonce_already_consumed"), 1)
+
+    def test_ledger_requires_absolute_path_and_restrictive_permissions(self):
+        helper, _, compiled, _, _ = self._fixtures()
+        policy, keyring, approval = self._approval_inputs(helper, compiled["repair_proposal"])
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(RemediationTrustError, "approval_ledger_path_must_be_absolute"):
+                consume_repair_approval_once(
+                    repair_proposal=compiled["repair_proposal"], approval_record=approval,
+                    trusted_policy=policy, trusted_keyring=keyring,
+                    expected_policy_sha256=policy["policy_sha256"], now_epoch=2200,
+                    ledger_path="relative.sqlite3",
+                )
+            path = os.path.join(directory, "open.sqlite3")
+            with open(path, "wb"):
+                pass
+            os.chmod(path, 0o644)
+            with self.assertRaisesRegex(RemediationTrustError, "approval_ledger_permissions_too_open"):
+                consume_repair_approval_once(
+                    repair_proposal=compiled["repair_proposal"], approval_record=approval,
+                    trusted_policy=policy, trusted_keyring=keyring,
+                    expected_policy_sha256=policy["policy_sha256"], now_epoch=2200,
+                    ledger_path=path,
+                )
+
+
+if __name__ == "__main__":
+    unittest.main()
