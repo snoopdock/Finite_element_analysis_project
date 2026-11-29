@@ -137,7 +137,7 @@ jobs:
           import sys
 
           output = subprocess.check_output(["gh", "version"], text=True)
-          match = re.search(r"\\bgh version (\\d+)\\.(\\d+)\\.(\\d+)", output)
+          match = re.search(r"\bgh version (\d+)\.(\d+)\.(\d+)", output)
           if match is None or tuple(map(int, match.groups())) < (2, 102, 0):
               sys.exit("GitHub CLI >= 2.102.0 is required for exact signer/ref policy checks")
           print(output.splitlines()[0])
