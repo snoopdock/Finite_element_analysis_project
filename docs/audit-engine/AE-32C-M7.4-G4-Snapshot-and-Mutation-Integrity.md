@@ -1012,3 +1012,64 @@ The orchestrator change also creates an owned snapshot for the pure-Python refer
 **Exact-source validation:** run [46216974629](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46216974629) checked out the exact test commit. NetworkX, SciPy, python-igraph and graph-tool have each completed the expanded G4 module with 14 passed and 53 backend/platform skips. SNAP's task-level acceptance step is still running, so its G4 test step has not yet started. The five-backend workflow and the separate M7.4 task/G4 campaign remain incomplete at this observation. Do not claim full five-backend validation of the reference extension until the SNAP partition also completes.
 
 The source-snapshot cost/Windows workflow is run [46216974585](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46216974585); its Windows job and Linux cost job are still in progress. G4 remains Partial; `atomic_snapshot_established=false`; all 20 task/backend suitability outcomes remain Insufficient evidence; `production_approval=false`.
+
+
+## Addendum — exact-source validation closure for the reference orchestrator snapshot extension
+
+**Tested source:** `stage1/section-uuids` at `71307ebbd890da7397eafe43f7d52ce6eef66486` (commit: [Cover reference analysis snapshot ownership and mutation guard](https://github.com/snoopdock/Finite_element_analysis_project/commit/71307ebbd890da7397eafe43f7d52ce6eef66486)).
+
+The previously pending exact-source workflows have now completed. The source SHA in the E.8.5/E.8.8 jobs, the M7.4 task/G4 campaign, and the source-snapshot qualification is the same SHA above.
+
+### A. E.8.5 / E.8.8 five-backend conformance
+
+Workflow [46216974629](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46216974629), attempt 1, completed with conclusion `success`. All five backend jobs and the aggregate summary job completed successfully:
+
+| Backend | Job ID | M7.4 task acceptance | G4 snapshot/mutation | Repository side-effect qualification |
+|---|---:|---:|---:|---:|
+| NetworkX | 141203175678 | 23 passed | 14 passed | 7 passed |
+| SciPy | 141203175745 | 23 passed | 14 passed | 7 passed |
+| python-igraph | 141203175742 | 23 passed | 14 passed | 7 passed |
+| graph-tool | 141203175525 | 23 passed | 14 passed | 7 passed |
+| SNAP isolated worker | 141203175672 | 23 passed | 15 passed | 8 passed |
+
+The remaining skips are backend partition exclusions and explicitly platform/backend-specific tests; they are not failures. The extra SNAP tests are worker-specific. Each E.8.5/E.8.8 job also completed its synthetic and repository-backed conformance steps, and the aggregate summary job passed. The repository-backed report records the same graph fingerprint across backends (`graph:1aca2caea6acabcf695a6118f7202b6e`), 26 graph nodes, 41 edge occurrences, nine indexed files, complete evidence-index status, and zero query/parity failures. The SNAP report additionally records Python 3.9.25 / SNAP 6.0.0 inside the worker, a 30-second request timeout, no network, a read-only root filesystem, no writable mounts, no repository mount, dropped capabilities, and bounded CPU/memory/PID resources. These are the declared CI worker settings, not a general claim that every deployment environment is equally isolated.
+
+### B. M7.4 task and G4 acceptance campaign
+
+Workflow [46216974578](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46216974578), attempt 1, completed with conclusion `success`. The source-resolution job, all five backend acceptance jobs, and the five-backend gate passed.
+
+The selected-backend combined task/G4/repository-side-effect test totals were:
+- NetworkX: 44 passed, 160 skipped.
+- SciPy: 44 passed, 160 skipped.
+- python-igraph: 44 passed, 160 skipped.
+- graph-tool: 44 passed, 160 skipped.
+- SNAP isolated worker: 46 passed, 158 skipped.
+
+The full-repository source-derived task campaign completed for NetworkX, SciPy, python-igraph and graph-tool: one campaign test passed in each backend job. Each report described the same 2,122 repository files, 12,925 graph nodes and 46,317 edge occurrences; the selected analysis completed its structural relation, dependency-chain and impact tasks, identified 61 impact candidates, and attempted 19 native queries. These are task-execution observations on this repository revision, not proof of diagnostic completeness or universal suitability.
+
+**SNAP full-repository limitation:** the campaign was explicitly skipped because the isolated worker's 16 MiB JSON-lines initialization limit is below the full graph payload. The test records this as a bounded transport limitation, not a suitability pass. SNAP's synthetic, repository-backed E.8.5/E.8.8 checks and its selected-backend task/G4 tests passed; its full-repository campaign did not execute. Do not mark SNAP full-repository task suitability as passed.
+
+The workflow's all-five acceptance gate passed as configured. That gate establishes that all selected-backend test jobs passed their declared test contracts; it does not convert the explicitly skipped SNAP full-repository workload into a pass.
+
+### C. Source snapshot cost and Windows compatibility
+
+Workflow [46216974585](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46216974585), attempt 1, completed successfully:
+- Linux source-snapshot benchmark contract: 12 passed.
+- Linux G4 snapshot/mutation and repository side-effect tests: 21 passed, 68 expected skips.
+- Ten benchmark repeats completed and the report was verified against source and runner revision `71307ebbd890da7397eafe43f7d52ce6eef66486`.
+- Windows immutable Git-object/source-snapshot compatibility job passed.
+
+The cost report has SHA-256 `b6a02ce37cc001e7045cfed4c428a71e55ce48c80e644bd294855631cad3a784`; its manifest SHA-256 is `e01f82a41879047c1c2a91c38a8d035145e0120c8bb44affba9ab23709fb0b6f`. The uploaded report artifact is [15292825451](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46216974585/artifacts/15292825451). The workflow explicitly reports `atomic_snapshot_established=false`. The artifact contains the detailed measurements; the job log alone does not expose the per-operation timing table, so this record does not invent or summarize numeric latency values.
+
+### D. Updated interpretation
+
+The reference-backend orchestrator snapshot tests are now validated, completing the five-native-backend plus reference-backend coverage for the shared analyzer graph and pre-publication mutation guard. The five native backend G4 matrix and M7.4 acceptance workflows also pass at the exact tested SHA. Four of five full-repository campaigns executed successfully; SNAP remains blocked by the declared 16 MiB worker transport ceiling.
+
+This closes the validation-pending statements in the preceding addenda for the reference extension and its associated workflows. It does **not** close G4 as a whole. In particular:
+- `atomic_snapshot_established=false` remains the verified benchmark status;
+- dirty/index/worktree/untracked source consistency, submodule and hydrated LFS scope, and broader external filesystem side effects remain outside the committed-tree provider's declared scope;
+- mutation/restoration between observations, all concurrent lifecycle schedules, and final publication races are not proven impossible;
+- graph/evidence/finding/task/dossier identity continuity across the entire audit transaction remains to be established;
+- SNAP full-repository workload suitability remains untested due to the 16 MiB transport limit.
+
+The 20 task/backend suitability outcomes therefore remain `Insufficient evidence` pending the full task-specific evidence contract, including the SNAP workload gap. No backend ranking or automatic selection follows. `production_approval=false` remains invariant.
