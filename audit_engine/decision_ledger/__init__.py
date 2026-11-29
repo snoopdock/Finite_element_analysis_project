@@ -1,7 +1,38 @@
-"""Decision-ledger package.
+"""AE-32C append-only decision ledger core (not an execution authority)."""
+from .ledger import (
+    LedgerAmbiguousOutcome,
+    LedgerConflict,
+    LedgerError,
+    LedgerIntegrityError,
+    LedgerPolicy,
+    LedgerPolicyError,
+    LedgerSnapshot,
+    TrustedSigner,
+    VerifiedLedger,
+    append_event,
+    build_event,
+    canonical_json,
+    event_bytes,
+    sha256_hex,
+    verify_snapshot,
+)
+from .github_store import GitHubGitStore
 
-The package is initially a structural boundary. No authoritative ledger
-operations are exposed until the Git-backed store passes its conformance tests.
-"""
-
-__all__: list[str] = []
+__all__ = [
+    "LedgerAmbiguousOutcome",
+    "LedgerConflict",
+    "LedgerError",
+    "LedgerIntegrityError",
+    "LedgerPolicy",
+    "LedgerPolicyError",
+    "LedgerSnapshot",
+    "TrustedSigner",
+    "VerifiedLedger",
+    "append_event",
+    "build_event",
+    "canonical_json",
+    "event_bytes",
+    "sha256_hex",
+    "verify_snapshot",
+    "GitHubGitStore",
+]
