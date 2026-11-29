@@ -156,6 +156,13 @@ def _fixture(rule_id: str = "AE32A-PROVIDER-PATH-DUPLICATION"):
 
 
 class AE32CAE29BridgeTests(unittest.TestCase):
+    def test_public_ae29_package_exports_deterministic_bridge(self):
+        from audit_engine.semantic_audit import ae29
+
+        self.assertEqual(ae29.AE32C_HANDOFF_SCHEMA, "ae29/ae32c-finding-handoff/v1")
+        self.assertIs(ae29.build_ae32c_finding_handoff, build_ae32c_finding_handoff)
+        self.assertIs(ae29.verify_ae32c_finding_handoff, verify_ae32c_finding_handoff)
+
     def test_handoff_binds_source_graph_ledger_and_ae29_projection(self):
         source, graph, snapshot = _fixture()
         finding_id = graph["finding_ledger"]["findings"][0]["finding_id"]
