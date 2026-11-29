@@ -36,7 +36,6 @@ def _write_json(path: str, value: object) -> None:
 
 def main() -> int:
     repository = os.environ["GITHUB_REPOSITORY"]
-    source_run_id = int(os.environ["SOURCE_RUN_ID"])
     expected_branch = os.environ.get("EXPECTED_SOURCE_BRANCH", "stage1/section-uuids")
     source = GitHubReadOnlyEvidenceSource(
         repository=repository,
@@ -44,6 +43,28 @@ def main() -> int:
         max_pages=10,
         max_archive_bytes=25_000_000,
     )
+
+    requested_run_id = os.environ.get("SOURCE_RUN_ID", "").strip()
+    if requested_run_id:
+        source_run_id = int(requested_run_id)
+    else:
+        producer_workflow_id = int(os.environ["SOURCE_WORKFLOW_ID"])
+        candidates = source.list_successful_workflow_runs(
+            workflow_id=producer_workflow_id,
+            branch=expected_branch,
+            per_page=20,
+        )
+        eligible = [
+            item for item in candidates
+            if item.get("workflow_id") == producer_workflow_id
+            and item.get("status") == "completed"
+            and item.get("conclusion") == "success"
+            and item.get("head_branch") == expected_branch
+            and item.get("event") in {"push", "workflow_dispatch"}
+        ]
+        if not eligible:
+            raise RuntimeError("no_completed_successful_producer_run_found")
+        source_run_id = eligible[0]["id"]
 
     run = source.get_run(source_run_id)
     if run.get("status") != "completed" or run.get("conclusion") != "success":
