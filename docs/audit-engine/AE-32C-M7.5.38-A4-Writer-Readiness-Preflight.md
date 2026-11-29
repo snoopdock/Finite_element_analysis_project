@@ -3,7 +3,7 @@
 **Branch:** `stage1/section-uuids`  
 **Phase:** A4-P0 — design and readiness only  
 **Disposition:** preflight specification; no privileged writer implemented or activated  
-**A3 prerequisite:** implementation committed; Actions result not independently retrieved  
+**A3 prerequisite:** passed — runs 46261010794 and 46261239180 completed successfully  
 **Authority:** no production ledger writes, repair execution, repository mutation, commit/merge authorization, or deployment authority
 
 ## 1. Purpose and boundary
@@ -135,10 +135,10 @@ Mocks are useful for deterministic failure injection, but they do not replace th
 
 ## 10. Current disposition and next gate
 
-**A4-P0 is a design/readiness specification only.** No writer workflow, secret, key, permission change, or production record has been created.
+**A4-P0/P1 is complete and read-only.** The evidence-bundle structural validator, schema, tests, and conformance workflow are committed. Run [46261239216](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46261239216) passed on commit c80cb8209205176c0d5eb677ca3dc049882d012a; the log reports 11 tests passed. The A3 regression workflow also passed on that revision in run [46261239180](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46261239180).
 
-The A3 workflow file is present on `stage1/section-uuids` and declares `push`, `pull_request`, and `workflow_dispatch` triggers with `contents: read`, pinned checkout action, disabled persisted checkout credentials, compile checks, nine targeted A3 tests, and the A2 regression suite. The available GitHub workflow-run lookup returned no run for the A3 commit, and the combined commit status returned no status entries. This is an observability limitation; it is not evidence of either success or failure.
+The validator verifies canonical bundle structure and exact attached artifact bytes, but its only positive disposition is `STRUCTURALLY_VALID_UNTRUSTED`. It does not authenticate run metadata, trust roots, signer roles, approval validity, runner identity, or the authoritative ledger tip. It cannot authorize a write.
 
-**Next gate:** obtain the actual A3 Actions run and inspect its job conclusion and test logs. If it passes, proceed to A4 implementation planning with the constraints above. If it fails, fix A3 first. If its run remains unavailable, keep the writer unimplemented and continue only with read-only specification and test design.
+**Next gate:** implement the independent read-only evidence authenticator that retrieves run/artifact metadata from GitHub and compares it to the bundle, while sourcing trust roots and signer-role policy outside the bundle. The privileged writer remains unimplemented until that validator, production trust provisioning, branch/ruleset review, independent runner evidence, disposable-repository write tests, and backup/recovery controls are proven.
 
 Repair execution remains disabled.

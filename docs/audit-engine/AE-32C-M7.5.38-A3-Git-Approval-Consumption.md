@@ -1,7 +1,7 @@
 # AE-32C M7.5.38-A3 — Git-backed AE-29 Approval Consumption
 
 **Branch:** `stage1/section-uuids`  
-**Implementation status:** committed; conformance workflow result pending verification  
+**Implementation status:** committed and CI-validated — A3 run 46261239180 passed on commit c80cb8209205176c0d5eb677ca3dc049882d012a  
 **Scope:** approval issuance and one-time consumption only  
 **Authority:** repair execution, repository mutation, commit, and merge authorization remain disabled
 
@@ -72,4 +72,4 @@ Repair execution remains disabled. A4 remains responsible for a controlled write
 - The issuance event timestamp must exactly match the UTC second at which the AE-29 verifier evaluated the approval. This prevents callers from recording a verified issuance under an independently chosen historical/future timestamp.
 - Consumption receipts now include the AE-29 `approval_verification` result, preserving the useful verification context exposed by the existing SQLite-backed API.
 - The A3 workflow dependency command was corrected to use a single shell line-continuation character and now installs `jsonschema` before rerunning A2 tests.
-- A3 currently has nine targeted adapter tests, including the real Ed25519 integration path, and the workflow reruns the 18-test A2 core suite. These changes are committed, but the latest A3 Actions result has not been retrieved; do not mark the milestone CI-validated until its job log confirms both suites pass.
+- A3 has nine targeted adapter tests, including the real Ed25519 integration path, and reruns the 18-test A2 core suite. GitHub Actions run 46261010794 passed on commit 96c82815606ad0ea41b2a7a2c08621a44ee8b27c; the later run 46261239180 also passed on commit c80cb8209205176c0d5eb677ca3dc049882d012a. The A3 job completed compilation, all nine A3 tests, and the A2 regression command successfully. This validates the conformance workflow, not production trust provisioning or live GitHub ledger writes.

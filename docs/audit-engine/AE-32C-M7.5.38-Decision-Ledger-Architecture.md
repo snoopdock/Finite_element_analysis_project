@@ -1,8 +1,8 @@
 # AE-32C M7.5.38 — Decision Ledger Architecture
 
-**Disposition:** A1 validated; A2 core implemented and CI-validated; A3 adapter and conformance workflow committed, validation pending  
+**Disposition:** A1/A2/A3 validated; A4-P1 structural evidence-bundle validator implemented and CI-validated; privileged writer remains disabled  
 **Branch:** stage1/section-uuids  
-**Latest implementation commits:** 6eab7c467dc3e0f014aa5883cad228946f6709c2; c77ce161319749d279bf1ad909f1085c5a6aab01; 213f9814cbd09215c301189fc6aadf9bc02eff55  
+**Latest implementation commits:** 6eab7c467dc3e0f014aa5883cad228946f6709c2; c77ce161319749d279bf1ad909f1085c5a6aab01; 213f9814cbd09215c301189fc6aadf9bc02eff55; bcf7de9f43a157c8854ce544aa7e4718b0514c64; 96c82815606ad0ea41b2a7a2c08621a44ee8b27c; c80cb8209205176c0d5eb677ca3dc049882d012a  
 **A2 conformance:** https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46255577441 — success, 18/18 tests
 **A2 validation workflow:** .github/workflows/m7_5_38_a2_git_ledger_conformance.yml  
 **Storage direction:** Git-backed append-only event stream; no external database provider assumed  
@@ -85,7 +85,7 @@ A valid ledger event records a decision; it does not execute that decision. A2 d
 
 ### M7.5.38-A3 — Approval-consumption conformance
 
-**Implementation committed; workflow validation pending.** See [A3 implementation record](AE-32C-M7.5.38-A3-Git-Approval-Consumption.md).
+**Implementation committed and CI-validated.** Runs [46261010794](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46261010794) and [46261239180](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46261239180) passed. See [A3 implementation record](AE-32C-M7.5.38-A3-Git-Approval-Consumption.md).
 
 - Added a Git-backed AE-29 approval path while retaining the SQLite implementation and public API.
 - The adapter verifies the signed approval internally before recording issuance; it does not trust a caller-supplied verification claim.
@@ -94,14 +94,18 @@ A valid ledger event records a decision; it does not execute that decision. A2 d
 - The concurrency and persistence tests use a test store; live GitHub workflow concurrency and actual ledger writes remain unproven.
 - Repair execution and repository mutation remain disabled.
 
-### M7.5.38-A4 — Workflow integration
+### M7.5.38-A4 — Evidence validation and controlled writer
 
-- Add a dedicated controlled ledger-writer workflow.
-- Keep ordinary source and test workflows read-only.
-- Validate submitted evidence independently before writing.
-- Use least-privilege token permissions and conflict-aware writes.
-- Keep private signing keys out of jobs executing repository-controlled code.
-- Do not provide repair-execution capability.
+**A4-P1 structural validator implemented and CI-validated** in run [46261239216](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46261239216): 11 tests passed. It enforces a closed canonical bundle envelope, strict workflow-event/status fields, exact artifact name/size/digest matching, and bounded input sizes. Its result is explicitly `STRUCTURALLY_VALID_UNTRUSTED`; it does not authenticate GitHub run metadata, signer authority, policy roots, runner identity, or ledger state.
+
+Remaining A4 work:
+- independently retrieve and authenticate run metadata and immutable artifacts;
+- validate trust roots, signer roles, approval state, expiry and revocation from external trust inputs;
+- implement a privileged writer only after the pre-activation review in [A4 preflight](AE-32C-M7.5.38-A4-Writer-Readiness-Preflight.md);
+- keep ordinary source and test workflows read-only;
+- use non-force expected-tip writes and explicit ambiguous-outcome recovery;
+- keep private signing keys out of jobs executing repository-controlled code;
+- provide no repair-execution capability.
 
 ### M7.5.38-A5 — Independent evidence and deployment review
 
