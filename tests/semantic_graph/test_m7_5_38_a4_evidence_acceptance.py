@@ -122,7 +122,8 @@ def test_rejects_cross_layer_substitution(change):
     args = fixture()
     b, c, config, p, l, a = args
     with pytest.raises(EvidenceAcceptanceError):
-        verify((b, c, config, *change(b, c, p, l, a)))
+        changed = change(b, c, p, l, a)
+        verify((changed[0], changed[1], config, *changed[2:]))
 
 
 def test_rejects_workflow_or_policy_not_pinned():
@@ -141,7 +142,7 @@ def test_rejects_workflow_or_policy_not_pinned():
 def test_rejects_attestation_subject_not_in_bundle():
     args = fixture()
     b, c, config, p, l, a = args
-    b["artifacts"][0]["sha256"] = "9" * 64
+    a = replace(a, subject_sha256="9" * 64)
     with pytest.raises(EvidenceAcceptanceError, match="attested_subject_not_unique"):
         verify((b, c, config, p, l, a))
 
