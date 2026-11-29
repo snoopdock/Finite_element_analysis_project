@@ -23,6 +23,9 @@ from audit_engine.semantic_audit.ae32c.rule_contracts import (
     verify_finding_ledger,
 )
 from audit_engine.semantic_audit.ae32c.lfs_payload_verifier import verify_lfs_payloads
+from audit_engine.semantic_audit.ae32c.graph_canonicalization import (
+    GraphCanonicalizationError, canonical_bytes, canonicalize_graph,
+)
 
 GRAPH_MANIFEST_SCHEMA = "ae32c/graph-snapshot-manifest/v1"
 GRAPH_SCHEMA_VERSION = "semantic_graph/v1"
@@ -32,11 +35,6 @@ GRAPH_BUILDER_VERSION = "ae32b/repository-evidence-tools/v1"
 
 class GraphSnapshotError(RuntimeError):
     """A graph snapshot cannot be safely identified or accounted for."""
-
-
-def canonical_bytes(value: Any) -> bytes:
-    return (json.dumps(value, ensure_ascii=False, sort_keys=True,
-                       separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")
 
 
 def digest(value: Any) -> str:
@@ -69,23 +67,10 @@ def _verify_source_manifest(manifest: dict[str, Any], expected_revision: str | N
 
 
 def _canonical_graph(graph: Any) -> dict[str, Any]:
-    raw = graph.to_dict() if hasattr(graph, "to_dict") else graph
-    if not isinstance(raw, dict) or not isinstance(raw.get("nodes"), list) or not isinstance(raw.get("edges"), list):
-        raise GraphSnapshotError("graph_serialization_invalid")
-    nodes = sorted(raw["nodes"], key=lambda item: (str(item.get("id", "")), canonical_bytes(item)))
-    edges = sorted(raw["edges"], key=canonical_bytes)
-    node_ids = [item.get("id") for item in nodes]
-    if any(not isinstance(item, str) or not item for item in node_ids):
-        raise GraphSnapshotError("graph_node_identity_invalid")
-    if len(node_ids) != len(set(node_ids)):
-        raise GraphSnapshotError("graph_node_identity_duplicate")
-    known = set(node_ids)
-    for edge in edges:
-        if edge.get("source") not in known or edge.get("target") not in known:
-            raise GraphSnapshotError("graph_dangling_edge")
-        if not isinstance(edge.get("relation"), str) or not edge["relation"]:
-            raise GraphSnapshotError("graph_relation_invalid")
-    return {"nodes": nodes, "edges": edges}
+    try:
+        return canonicalize_graph(graph)
+    except GraphCanonicalizationError as exc:
+        raise GraphSnapshotError(str(exc)) from exc
 
 
 
