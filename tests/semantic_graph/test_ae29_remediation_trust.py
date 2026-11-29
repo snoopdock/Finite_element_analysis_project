@@ -145,8 +145,7 @@ class RemediationTrustTests(unittest.TestCase):
         result = verify_ed25519_repair_approval(
             repair_proposal=compiled["repair_proposal"], approval_record=approval,
             trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
-            trusted_public_keys=keys,
-            now_epoch=2200,
+            trusted_public_keys=keys, now_epoch=2200,
         )
         self.assertTrue(result["approval_verified"])
         self.assertFalse(result["repository_mutation_authorized"])
@@ -159,13 +158,7 @@ class RemediationTrustTests(unittest.TestCase):
             verify_ed25519_repair_approval(
                 repair_proposal=compiled["repair_proposal"], approval_record=approval,
                 trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
-                trusted_public_keys=keys,
-            expected_source_revision="a" * 40,
-            expected_workflow_run_id="46300000000",
-            expected_runner_image_digest="sha256:" + "b" * 64,
-            expected_test_evidence_sha256="c" * 64,
-            expected_rule_registry_sha256="d" * 64,
-            now_epoch=2200,
+                trusted_public_keys=keys, now_epoch=2200,
             )
 
     def test_ed25519_approval_consumption_is_atomic_and_one_time(self):
@@ -176,21 +169,14 @@ class RemediationTrustTests(unittest.TestCase):
             first = consume_ed25519_repair_approval_once(
                 repair_proposal=compiled["repair_proposal"], approval_record=approval,
                 trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
-                trusted_public_keys=keys,
-            now_epoch=2200, ledger_path=path,
+                trusted_public_keys=keys, now_epoch=2200, ledger_path=path,
             )
             self.assertFalse(first["repository_mutation_authorized"])
             with self.assertRaisesRegex(RemediationTrustError, "approval_id_or_nonce_already_consumed"):
                 consume_ed25519_repair_approval_once(
                     repair_proposal=compiled["repair_proposal"], approval_record=approval,
                     trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
-                    trusted_public_keys=keys,
-            expected_source_revision="a" * 40,
-            expected_workflow_run_id="46300000000",
-            expected_runner_image_digest="sha256:" + "b" * 64,
-            expected_test_evidence_sha256="c" * 64,
-            expected_rule_registry_sha256="d" * 64,
-            now_epoch=2200, ledger_path=path,
+                    trusted_public_keys=keys, now_epoch=2200, ledger_path=path,
                 )
 
     def test_signed_runner_attestation_verifies_and_binds_all_digests(self):
