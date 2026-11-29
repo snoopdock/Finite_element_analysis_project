@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import base64
 import copy
+import hashlib
 import unittest
 
 from audit_engine.semantic_audit.ae24.contracts import canonical, sha
@@ -8,7 +10,7 @@ from audit_engine.semantic_audit.ae29.remediation_decision import (
     evaluate_remediation_candidates,
     seal_candidate_space,
 )
-from audit_engine.semantic_audit.ae29.remediation_controller import (
+from audit_engine.semantic_audit.ae29.remediation_compiler import (\n    BYTE_REPLACE_OPERATOR,\n    RemediationCompilationError,\n    compile_deterministic_repair,\n    execute_action_composition,\n    verify_action_composition,\n    verify_deterministic_repair_proposal,\n)\nfrom audit_engine.semantic_audit.ae29.remediation_controller import (
     INTAKE_SCHEMA,
     RemediationIntakeError,
     evaluate_deterministic_remediation_intake,
@@ -41,9 +43,25 @@ def _intake_inputs():
         candidate["base_snapshot_sha256"] = snapshot.snapshot_sha256
         candidate["finding_ids"] = [finding_id]
         for action in candidate["actions"]:
+            before = snapshot.files["src/a.py"]
+            after = b"async def call():\\n    return transport()\\n"
+            action["operator_id"] = BYTE_REPLACE_OPERATOR
             action["target_paths"] = ["src/a.py"]
-            action["preconditions"] = [{"kind": "file_digest_matches", "path": "src/a.py"}]
-            action["expected_postconditions"] = [{"kind": "file_content_changed", "path": "src/a.py"}]
+            action["parameters"] = {
+                "offset": 0,
+                "expected_old_b64": base64.b64encode(b"def").decode("ascii"),
+                "replacement_b64": base64.b64encode(b"async def").decode("ascii"),
+                "expected_before_sha256": hashlib.sha256(before).hexdigest(),
+                "expected_after_sha256": hashlib.sha256(after).hexdigest(),
+            }
+            action["preconditions"] = [{
+                "kind": "file_digest_matches", "path": "src/a.py",
+                "sha256": hashlib.sha256(before).hexdigest(),
+            }]
+            action["expected_postconditions"] = [{
+                "kind": "file_digest_matches", "path": "src/a.py",
+                "sha256": hashlib.sha256(after).hexdigest(),
+            }]
         digest = sha(canonical(candidate["actions"]))
         candidate["operations_sha256"] = digest
         candidate["composition_check"]["action_manifest_sha256"] = digest
@@ -182,6 +200,177 @@ class DeterministicRemediationControllerTests(unittest.TestCase):
             ae29.verify_deterministic_remediation_intake,
             verify_deterministic_remediation_intake,
         )
+
+
+
+class DeterministicRepairCompilerTests(unittest.TestCase):
+    def _values(self):
+        return _intake_inputs()
+
+    def _compile(self, values=None):
+        source, graph, snapshot, handoff, audit, space, decision = values or self._values()
+        intake = evaluate_deterministic_remediation_intake(
+            source_manifest=source, graph_manifest=graph, snapshot=snapshot,
+            handoff=handoff, ae29_audit_report=audit, candidate_space=space,
+            decision=decision, decision_rule="WEIGHTED_SUM",
+        )
+        result = compile_deterministic_repair(
+            source_manifest=source, graph_manifest=graph, snapshot=snapshot,
+            handoff=handoff, ae29_audit_report=audit, candidate_space=space,
+            decision=decision, intake=intake, decision_rule="WEIGHTED_SUM",
+        )
+        return values or (source, graph, snapshot, handoff, audit, space, decision), intake, result
+
+    def test_independent_composition_checker_executes_action_and_postcondition(self):
+        values, intake, result = self._compile()
+        source, graph, snapshot, handoff, audit, space, decision = values
+        candidate = next(x for x in space["candidates"]
+                         if x["candidate_id"] == decision["selected_candidate_id"])
+        receipt = result["composition_receipt"]
+        verified = verify_action_composition(
+            snapshot, candidate["actions"], receipt,
+            action_manifest_sha256=candidate["operations_sha256"],
+        )
+        self.assertTrue(verified["valid"])
+        self.assertEqual(result["after_snapshot"].files["src/a.py"],
+                         b"async def call():\\n    return transport()\\n")
+
+    def test_composition_checker_rejects_manifest_digest_mismatch(self):
+        _, _, snapshot, _, _, space, decision = self._values()
+        candidate = next(x for x in space["candidates"]
+                         if x["candidate_id"] == decision["selected_candidate_id"])
+        with self.assertRaisesRegex(RemediationCompilationError, "action_manifest_digest_mismatch"):
+            execute_action_composition(snapshot, candidate["actions"], action_manifest_sha256="0" * 64)
+
+    def test_composition_checker_rejects_unregistered_operator(self):
+        _, _, snapshot, _, _, space, decision = self._values()
+        candidate = next(x for x in space["candidates"]
+                         if x["candidate_id"] == decision["selected_candidate_id"])
+        action = copy.deepcopy(candidate["actions"][0])
+        action["operator_id"] = "unregistered-operator/v1"
+        with self.assertRaisesRegex(RemediationCompilationError, "unsupported_action_operator"):
+            execute_action_composition(snapshot, [action],
+                                       action_manifest_sha256=sha(canonical([action])))
+
+    def test_composition_checker_rejects_wrong_before_digest(self):
+        _, _, snapshot, _, _, space, decision = self._values()
+        candidate = next(x for x in space["candidates"]
+                         if x["candidate_id"] == decision["selected_candidate_id"])
+        action = copy.deepcopy(candidate["actions"][0])
+        action["parameters"]["expected_before_sha256"] = "0" * 64
+        with self.assertRaisesRegex(RemediationCompilationError, "action_before_digest_mismatch"):
+            execute_action_composition(snapshot, [action],
+                                       action_manifest_sha256=sha(canonical([action])))
+
+    def test_composition_checker_rejects_wrong_after_digest(self):
+        _, _, snapshot, _, _, space, decision = self._values()
+        candidate = next(x for x in space["candidates"]
+                         if x["candidate_id"] == decision["selected_candidate_id"])
+        action = copy.deepcopy(candidate["actions"][0])
+        action["parameters"]["expected_after_sha256"] = "0" * 64
+        with self.assertRaisesRegex(RemediationCompilationError, "action_after_digest_mismatch"):
+            execute_action_composition(snapshot, [action],
+                                       action_manifest_sha256=sha(canonical([action])))
+
+    def test_composition_executes_ordered_actions_against_intermediate_state(self):
+        _, _, snapshot, _, _, space, decision = self._values()
+        candidate = next(x for x in space["candidates"]
+                         if x["candidate_id"] == decision["selected_candidate_id"])
+        first = copy.deepcopy(candidate["actions"][0])
+        intermediate = b"async def call():\\n    return transport()\\n"
+        final = b"async def call():\\n    return await transport()\\n"
+        second = copy.deepcopy(first)
+        second["action_id"] = "action-second"
+        second["parameters"] = {
+            "offset": intermediate.index(b"return transport"),
+            "expected_old_b64": base64.b64encode(b"return transport()").decode("ascii"),
+            "replacement_b64": base64.b64encode(b"return await transport()").decode("ascii"),
+            "expected_before_sha256": hashlib.sha256(intermediate).hexdigest(),
+            "expected_after_sha256": hashlib.sha256(final).hexdigest(),
+        }
+        second["preconditions"] = [{
+            "kind": "file_digest_matches", "path": "src/a.py",
+            "sha256": hashlib.sha256(intermediate).hexdigest(),
+        }]
+        second["expected_postconditions"] = [{
+            "kind": "file_digest_matches", "path": "src/a.py",
+            "sha256": hashlib.sha256(final).hexdigest(),
+        }]
+        actions = [first, second]
+        digest = sha(canonical(actions))
+        after, receipt = execute_action_composition(
+            snapshot, actions, action_manifest_sha256=digest
+        )
+        self.assertEqual(after.files["src/a.py"], final)
+        self.assertEqual(receipt["action_count"], 2)
+
+    def test_tampered_composition_receipt_is_rejected(self):
+        _, _, snapshot, _, _, space, decision = self._values()
+        candidate = next(x for x in space["candidates"]
+                         if x["candidate_id"] == decision["selected_candidate_id"])
+        _, receipt = execute_action_composition(
+            snapshot, candidate["actions"],
+            action_manifest_sha256=candidate["operations_sha256"],
+        )
+        receipt["output_snapshot_sha256"] = "0" * 64
+        with self.assertRaisesRegex(RemediationCompilationError, "composition_receipt_replay_mismatch"):
+            verify_action_composition(snapshot, candidate["actions"], receipt,
+                                      action_manifest_sha256=candidate["operations_sha256"])
+
+    def test_compiler_emits_distinct_deterministic_repair_schema_without_mutation(self):
+        values, intake, result = self._compile()
+        repair = result["repair_proposal"]
+        self.assertEqual(repair["schema_version"], "ae29/deterministic-repair-proposal/v1")
+        self.assertNotIn("neural_handoff_sha256", repair)
+        self.assertEqual(repair["status"], "COMPILED_AWAITING_TRUSTED_APPROVAL_POLICY")
+        self.assertEqual(repair["operations"][0]["op"], "write_file")
+        self.assertNotEqual(result["after_snapshot"].snapshot_sha256,
+                            values[2].snapshot_sha256)
+        self.assertEqual(values[2].files["src/a.py"], b"def call():\\n    return transport()\\n")
+
+    def test_repair_proposal_replays_from_primary_inputs(self):
+        values, intake, result = self._compile()
+        source, graph, snapshot, handoff, audit, space, decision = values
+        verified = verify_deterministic_repair_proposal(
+            source_manifest=source, graph_manifest=graph, snapshot=snapshot,
+            handoff=handoff, ae29_audit_report=audit, candidate_space=space,
+            decision=decision, intake=intake, repair_proposal=result["repair_proposal"],
+            decision_rule="WEIGHTED_SUM",
+        )
+        self.assertTrue(verified["valid"])
+        self.assertFalse(verified["repair_authorized"])
+
+    def test_repair_proposal_tampering_is_rejected(self):
+        values, intake, result = self._compile()
+        source, graph, snapshot, handoff, audit, space, decision = values
+        repair = copy.deepcopy(result["repair_proposal"])
+        repair["operations"][0]["content_b64"] = base64.b64encode(b"malicious").decode("ascii")
+        with self.assertRaisesRegex(RemediationCompilationError, "repair_proposal_digest_mismatch"):
+            verify_deterministic_repair_proposal(
+                source_manifest=source, graph_manifest=graph, snapshot=snapshot,
+                handoff=handoff, ae29_audit_report=audit, candidate_space=space,
+                decision=decision, intake=intake, repair_proposal=repair,
+                decision_rule="WEIGHTED_SUM",
+            )
+
+    def test_repair_proposal_never_grants_authority_or_claims_human_approval(self):
+        _, _, result = self._compile()
+        repair = result["repair_proposal"]
+        self.assertEqual(repair["approval"]["status"], "NOT_CONFIGURED")
+        self.assertFalse(repair["authority"]["repair_authorized"])
+        self.assertFalse(repair["authority"]["repository_mutation_authorized"])
+        self.assertFalse(repair["authority"]["commit_or_merge_authorized"])
+        self.assertFalse(repair["authority"]["production_approval"])
+
+    def test_protected_paths_are_rejected_even_if_candidate_manifest_is_sealed(self):
+        _, _, snapshot, _, _, space, decision = self._values()
+        candidate = next(x for x in space["candidates"]
+                         if x["candidate_id"] == decision["selected_candidate_id"])
+        action = copy.deepcopy(candidate["actions"][0])
+        action["target_paths"] = [".github/workflows/test.yml"]
+        with self.assertRaisesRegex(RemediationCompilationError, "protected_path_rejected"):
+            execute_action_composition(snapshot, [action],
+                                       action_manifest_sha256=sha(canonical([action])))
 
 
 if __name__ == "__main__":
