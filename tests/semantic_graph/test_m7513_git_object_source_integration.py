@@ -29,7 +29,7 @@ class GitObjectExtractorIntegrationTests(unittest.TestCase):
             self._git(root, "config", "user.email", "audit-test@example.invalid")
             self._git(root, "config", "user.name", "Audit Test")
             (root / "src").mkdir()
-            committed = b"VALUE = 'committed'\n"
+            committed = b"import networkx as nx\nVALUE = 'committed'\n"
             (root / "src" / "module.py").write_bytes(committed)
             symlink_available = True
             try:
@@ -48,7 +48,7 @@ class GitObjectExtractorIntegrationTests(unittest.TestCase):
             inventory = build_source_extractor_inventory(manifest)
 
             # The worktree is intentionally changed after provider construction.
-            (root / "src" / "module.py").write_text("CHANGED = True\n", encoding="utf-8")
+            (root / "src" / "module.py").write_text("import os\nCHANGED = True\n", encoding="utf-8")
             report = build_extractor_execution_report(manifest, inventory,
                                                        source_reader=provider)
             outcome = next(x for x in report["outcomes"]
@@ -56,10 +56,9 @@ class GitObjectExtractorIntegrationTests(unittest.TestCase):
             self.assertEqual(outcome["status"], "EXECUTED")
             self.assertEqual(outcome["source_content_sha256"],
                              hashlib.sha256(committed).hexdigest())
-            self.assertTrue(any(x["symbol"] == "VALUE"
-                                for x in outcome["result"]["symbols"]))
-            self.assertFalse(any(x["symbol"] == "CHANGED"
-                                 for x in outcome["result"]["symbols"]))
+            imported = {x["module"] for x in outcome["result"]["imports"]}
+            self.assertIn("networkx", imported)
+            self.assertNotIn("os", imported)
             if symlink_available:
                 link = next(x for x in report["outcomes"]
                             if x["source_path"] == "src/linked.py")
