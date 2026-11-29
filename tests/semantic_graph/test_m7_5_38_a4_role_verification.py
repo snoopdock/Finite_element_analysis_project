@@ -178,7 +178,7 @@ def test_role_aware_ledger_accepts_correct_role_and_quorum():
     approval_key = Ed25519PrivateKey.generate()
     ledger_key = Ed25519PrivateKey.generate()
     config, _, _ = make_config(approval_private=approval_key, ledger_private=ledger_key)
-    policy = build_role_aware_ledger_policy(config)
+    policy = build_role_aware_ledger_policy(config, now_epoch=NOW)
     payload = {
         "approval_id": "approval-ledger-0001",
         "nonce": "nonce-ledger-000000001",
@@ -199,7 +199,7 @@ def test_role_aware_ledger_accepts_correct_role_and_quorum():
     snapshot = LedgerSnapshot("1" * 40, "2" * 40,
                               {"issue-event-0001.json": event_bytes(event)})
     verified = verify_role_aware_ledger_snapshot(
-        snapshot, config, expected_tip_digest=event["record_sha256"]
+        snapshot, config, now_epoch=NOW, expected_tip_digest=event["record_sha256"]
     )
     assert verified.tip_digest == event["record_sha256"]
 
@@ -228,7 +228,7 @@ def test_role_aware_ledger_rejects_signer_with_wrong_event_role():
     snapshot = LedgerSnapshot("1" * 40, "2" * 40,
                               {"issue-event-0001.json": event_bytes(event)})
     with pytest.raises(LedgerIntegrityError, match="event_signer_role_not_authorized"):
-        verify_role_aware_ledger_snapshot(snapshot, config)
+        verify_role_aware_ledger_snapshot(snapshot, config, now_epoch=NOW)
 
 
 def test_role_aware_ledger_applies_revocation_at_signature_time():
