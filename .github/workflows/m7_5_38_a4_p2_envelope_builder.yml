@@ -1,0 +1,47 @@
+name: M7.5.38-A4 P2 Completed-Run Evidence Envelope Builder
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Completed successful run ID from the A4 P2 Evidence Producer workflow
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  build-envelope:
+    name: Retrieve completed run and verify real artifact provenance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout builder revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Establish Python runtime
+        run: python --version
+
+      - name: Install read-only API client dependency
+        run: python -m pip install --disable-pip-version-check "requests==2.31.0"
+
+      - name: Build test-only evidence envelope from completed source run
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          EXPECTED_SOURCE_BRANCH: stage1/section-uuids
+        run: python scripts/audit_engine/build_a4_p2_integration_bundle.py
+
+      - name: Publish test-only envelope and integration report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ae-p2-evidence-envelope
+          path: a4-p2-output/
+          if-no-files-found: error
+          retention-days: 7
