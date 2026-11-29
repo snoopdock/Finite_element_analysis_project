@@ -55,6 +55,8 @@ def test_verifies_github_attestation_with_exact_policy_arguments(tmp_path):
 
     def fake_runner(command, **kwargs):
         calls.append((command, kwargs))
+        if command[-1] == "version":
+            return subprocess.CompletedProcess(command, 0, "gh version 2.105.0 (2026-11-17)", "")
         return subprocess.CompletedProcess(command, 0, verified_output(), "")
 
     result = verify_github_artifact_attestation(subject, expected(), runner=fake_runner)
@@ -67,10 +69,13 @@ def test_verifies_github_attestation_with_exact_policy_arguments(tmp_path):
         "--repo", REPO, "--signer-workflow", WORKFLOW,
         "--source-digest", SOURCE, "--source-ref", REF,
         "--predicate-type", "https://slsa.dev/provenance/v1",
+        "--cert-oidc-issuer", "https://token.actions.githubusercontent.com",
+        "--deny-self-hosted-runners",
         "--format", "json",
     ]
     assert kwargs["shell"] is False
     assert kwargs["check"] is False
+    assert calls[0][0] == ["gh", "version"]
 
 
 def test_rejects_local_subject_digest_change_before_cli(tmp_path):
@@ -92,6 +97,8 @@ def test_rejects_nonzero_cli_exit(tmp_path):
     subject.write_bytes(PAYLOAD)
 
     def fake_runner(command, **kwargs):
+        if command[-1] == "version":
+            return subprocess.CompletedProcess(command, 0, "gh version 2.105.0", "")
         return subprocess.CompletedProcess(command, 1, "", "verification failed")
 
     with pytest.raises(GitHubArtifactAttestationError, match="cli_verification_failed"):
@@ -112,6 +119,8 @@ def test_rejects_unusable_or_mismatched_cli_verification_output(tmp_path, output
     subject.write_bytes(PAYLOAD)
 
     def fake_runner(command, **kwargs):
+        if command[-1] == "version":
+            return subprocess.CompletedProcess(command, 0, "gh version 2.105.0", "")
         return subprocess.CompletedProcess(command, 0, output, "")
 
     with pytest.raises(GitHubArtifactAttestationError, match=error):
@@ -133,6 +142,8 @@ def test_rejects_duplicate_json_keys(tmp_path):
     output = '[{"verificationResult":{},"verificationResult":{}}]'
 
     def fake_runner(command, **kwargs):
+        if command[-1] == "version":
+            return subprocess.CompletedProcess(command, 0, "gh version 2.105.0", "")
         return subprocess.CompletedProcess(command, 0, output, "")
 
     with pytest.raises(GitHubArtifactAttestationError, match="json_duplicate_key"):
@@ -146,3 +157,17 @@ def test_rejects_invalid_expectation_and_timeout():
         verify_github_artifact_attestation(
             "/missing", expected(), timeout_seconds=0, runner=lambda *a, **k: None
         )
+
+
+def test_rejects_gh_cli_versions_with_known_signer_identity_policy_bugs(tmp_path):
+    subject = tmp_path / "receipt.json"
+    subject.write_bytes(PAYLOAD)
+    calls = []
+
+    def fake_runner(command, **kwargs):
+        calls.append(command)
+        return subprocess.CompletedProcess(command, 0, "gh version 2.101.0", "")
+
+    with pytest.raises(GitHubArtifactAttestationError, match="cli_version_unsupported"):
+        verify_github_artifact_attestation(subject, expected(), runner=fake_runner)
+    assert calls == [["gh", "version"]]
