@@ -51,6 +51,9 @@ class GitObjectExtractorIntegrationTests(unittest.TestCase):
             (root / "src" / "module.py").write_text("import os\nCHANGED = True\n", encoding="utf-8")
             report = build_extractor_execution_report(manifest, inventory,
                                                        source_reader=provider)
+            self.assertEqual(report["schema"], "ae32c/extractor-execution-report/v2")
+            self.assertEqual(report["source_reader_identity"]["consistency_class"],
+                             "IMMUTABLE_GIT_OBJECTS")
             outcome = next(x for x in report["outcomes"]
                            if x["source_path"] == "src/module.py")
             self.assertEqual(outcome["status"], "EXECUTED")
