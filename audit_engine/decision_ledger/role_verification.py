@@ -28,10 +28,15 @@ class RoleAwareVerificationError(ValueError):
     """Trust configuration cannot safely authorize the requested verification."""
 
 
-def build_role_aware_ledger_policy(config: TrustConfiguration) -> LedgerPolicy:
-    """Build a role-aware policy; every ledger event type must be covered."""
+def build_role_aware_ledger_policy(
+    config: TrustConfiguration, *, now_epoch: int
+) -> LedgerPolicy:
+    """Build a current role-aware policy; every ledger event type must be covered."""
     if not isinstance(config, TrustConfiguration):
         raise RoleAwareVerificationError("pinned_trust_configuration_required")
+    if (type(now_epoch) is not int
+            or not config.issued_at <= now_epoch < config.expires_at):
+        raise RoleAwareVerificationError("trust_configuration_expired_or_not_yet_valid")
     missing = EVENT_TYPES.difference(config.event_roles)
     extra = set(config.event_roles).difference(EVENT_TYPES | {"repair_approval"})
     if missing or extra:
@@ -69,6 +74,7 @@ def verify_role_aware_ledger_snapshot(
     snapshot: LedgerSnapshot,
     config: TrustConfiguration,
     *,
+    now_epoch: int,
     expected_tip_digest: str | None = None,
 ) -> VerifiedLedger:
     """Verify ledger signatures with event-specific roles, quorums and revocation.
@@ -77,7 +83,7 @@ def verify_role_aware_ledger_snapshot(
     not silently treat the trust document's historical checkpoint as the
     current tip; checkpoint ancestry and freshness are a separate verification.
     """
-    policy = build_role_aware_ledger_policy(config)
+    policy = build_role_aware_ledger_policy(config, now_epoch=now_epoch)
     return verify_snapshot(snapshot, policy, expected_tip_digest=expected_tip_digest)
 
 
@@ -98,6 +104,8 @@ def verify_ed25519_repair_approval_with_trust_configuration(
     """
     if not isinstance(config, TrustConfiguration):
         raise RoleAwareVerificationError("pinned_trust_configuration_required")
+    if not config.issued_at <= now_epoch < config.expires_at:
+        raise RoleAwareVerificationError("trust_configuration_expired_or_not_yet_valid")
     if not isinstance(approval_record, Mapping):
         raise RemediationTrustError("approval_record_envelope_invalid")
     if type(now_epoch) is not int or now_epoch < 0:
