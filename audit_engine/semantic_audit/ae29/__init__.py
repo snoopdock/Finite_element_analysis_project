@@ -74,6 +74,11 @@ from .remediation_trust import (
     consume_ed25519_repair_approval_once,
 )
 
+from .git_approval import (
+    append_verified_approval_issue_git,
+    consume_ed25519_repair_approval_once_git,
+)
+
 from .remediation_validation import (
     APPROVAL_POLICY_SCHEMA as REMEDIATION_APPROVAL_POLICY_SCHEMA,
     APPROVAL_SCHEMA as REMEDIATION_APPROVAL_SCHEMA,
@@ -121,4 +126,5 @@ __all__ = [
     "REMEDIATION_APPROVAL_CONSUMPTION_SCHEMA", "RemediationTrustError",
     "verify_validation_runner_attestation", "verify_ed25519_repair_approval",
     "consume_repair_approval_once", "consume_ed25519_repair_approval_once",
+    "append_verified_approval_issue_git", "consume_ed25519_repair_approval_once_git",
 ]
