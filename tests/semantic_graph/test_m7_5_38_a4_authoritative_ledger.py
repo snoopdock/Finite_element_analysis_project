@@ -150,8 +150,9 @@ def make_fixture(*, current_records=None, checkpoint_records=None):
             entries.append({"path": "audit_engine/decision_ledger/records/" + path,
                             "type": "blob", "sha": blob_sha, "size": len(raw)})
             blobs[blob_sha] = raw
+        parents = ([{"sha": CHECKPOINT}] if commit_sha == CURRENT else [])
         routes[base + "/git/commits/" + commit_sha] = Response({
-            "sha": commit_sha, "tree": {"sha": tree_sha}})
+            "sha": commit_sha, "tree": {"sha": tree_sha}, "parents": parents})
         routes[base + "/git/trees/" + tree_sha + "?recursive=1"] = Response({
             "truncated": False, "tree": entries})
     add_snapshot(CHECKPOINT, TREE_CHECKPOINT, checkpoint_records)
@@ -203,18 +204,31 @@ def test_rejects_substituted_ref_identity():
         verify_authoritative_ledger(cfg, now_epoch=NOW, session=session)
 
 
-@pytest.mark.parametrize("status,merge,ahead,behind", [
-    ("behind", CURRENT, 0, 1), ("diverged", "5" * 40, 2, 2),
-    ("ahead", "5" * 40, 1, 0), ("ahead", CHECKPOINT, 0, 0),
-])
-def test_rejects_moved_back_or_non_descendant_ref(status, merge, ahead, behind):
+def test_rejects_moved_back_or_unreachable_git_ref():
     cfg, session, _, _, _private = make_fixture()
-    url = "https://api.github.com/repos/" + REPO + "/compare/" + CHECKPOINT + "..." + CURRENT + "?per_page=1"
-    session.routes[url] = Response({"status": status, "ahead_by": ahead,
-        "behind_by": behind, "merge_base_commit": {"sha": merge}})
+    base = "https://api.github.com/repos/" + REPO
+    current_url = base + "/git/commits/" + CURRENT
+    session.routes[current_url] = Response({
+        "sha": CURRENT, "tree": {"sha": TREE_CURRENT}, "parents": []})
+    with pytest.raises(AuthoritativeLedgerError, match="checkpoint_not_ancestor"):
+        verify_authoritative_ledger(cfg, now_epoch=NOW, session=session)
+    other = "5" * 40
+    session.routes[current_url] = Response({
+        "sha": CURRENT, "tree": {"sha": TREE_CURRENT}, "parents": [{"sha": other}]})
+    session.routes[base + "/git/commits/" + other] = Response({
+        "sha": other, "tree": {"sha": "6" * 40}, "parents": []})
     with pytest.raises(AuthoritativeLedgerError, match="checkpoint_not_ancestor"):
         verify_authoritative_ledger(cfg, now_epoch=NOW, session=session)
 
+
+def test_accepts_checkpoint_on_a_non_first_merge_parent():
+    cfg, session, _, _, _private = make_fixture()
+    base = "https://api.github.com/repos/" + REPO
+    session.routes[base + "/git/commits/" + CURRENT] = Response({
+        "sha": CURRENT, "tree": {"sha": TREE_CURRENT},
+        "parents": [{"sha": "5" * 40}, {"sha": CHECKPOINT}]})
+    result = verify_authoritative_ledger(cfg, now_epoch=NOW, session=session)
+    assert result.descendant_commits == 1
 
 def test_rejects_checkpoint_tip_digest_mismatch():
     cfg, session, _, _, _private = make_fixture()
