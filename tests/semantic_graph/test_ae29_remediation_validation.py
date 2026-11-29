@@ -210,7 +210,16 @@ class RemediationValidationTests(unittest.TestCase):
     def test_open_target_finding_fails_post_repair_validation(self):
         values, compiled = self._compiled()
         report = self._post_audit(values, compiled, status="open")
-        with self.assertRaisesRegex(RemediationValidationError, "target_finding_not_closed"):
+        with self.assertRaisesRegex(RemediationValidationError, "target_finding_not_resolved"):
+            validate_predicted_after_state(
+                base_snapshot=values[2], repair_proposal=compiled["repair_proposal"],
+                post_repair_audit_report=report,
+            )
+
+    def test_suppressed_target_finding_is_not_treated_as_repaired(self):
+        values, compiled = self._compiled()
+        report = self._post_audit(values, compiled, status="suppressed")
+        with self.assertRaisesRegex(RemediationValidationError, "target_finding_not_resolved"):
             validate_predicted_after_state(
                 base_snapshot=values[2], repair_proposal=compiled["repair_proposal"],
                 post_repair_audit_report=report,
