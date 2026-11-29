@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import copy
-import hashlib
 import unittest
 
 from audit_engine.semantic_audit.ae29.remediation_decision import (
@@ -139,6 +138,29 @@ class RemediationDecisionTests(unittest.TestCase):
         self.assertEqual(result["candidate_dispositions"]["repair-u"], "NEEDS_REVIEW")
         self.assertEqual(result["decision_status"], "NEEDS_REVIEW")
         self.assertIsNone(result["selected_candidate_id"])
+
+    def test_unresolved_multi_action_composition_requires_review(self):
+        candidate = _candidate("repair-c", 10, 0.8)
+        candidate["actions"].append({
+            "action_id": "action-secondary",
+            "operator_id": "update-dependent-reference",
+            "target_paths": ["src/client.py"],
+            "parameters": {"reference": "transport.mode"},
+            "preconditions": [{"kind": "reference_exists", "path": "src/client.py"}],
+            "expected_postconditions": [{"kind": "reference_updated", "path": "src/client.py"}],
+        })
+        from audit_engine.semantic_audit.ae24.contracts import canonical, sha
+        candidate["operations_sha256"] = sha(canonical(candidate["actions"]))
+        candidate["composition_check"] = {"status": "UNKNOWN", "evidence_refs": []}
+        result = evaluate_remediation_candidates(_space([candidate]), decision_rule="PARETO")
+        self.assertEqual(result["decision_status"], "NEEDS_REVIEW")
+        self.assertEqual(result["candidate_dispositions"]["repair-c"], "NEEDS_REVIEW")
+
+    def test_action_manifest_digest_is_verified(self):
+        candidate = _candidate("repair-d", 10, 0.8)
+        candidate["actions"][0]["parameters"]["value"] = "different"
+        with self.assertRaisesRegex(RemediationDecisionError, "candidate_operations_digest_mismatch"):
+            evaluate_remediation_candidates(_space([candidate]), decision_rule="PARETO")
 
     def test_no_admissible_candidate_is_a_valid_outcome(self):
         failed = _candidate("repair-x", 1, 1.0, safety="VIOLATED")
