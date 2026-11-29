@@ -39,6 +39,10 @@ def _candidate(candidate_id, cost, reversibility, *, safety="SATISFIED",
         "actions": actions,
         "composition_check": {
             "status": "SATISFIED",
+            "action_manifest_sha256": sha(canonical(actions)),
+            "method_id": "single-action-trivial",
+            "method_version": "1.0.0",
+            "checked_action_ids": ["action-" + candidate_id],
             "evidence_refs": ["composition:single-action-trivial"],
         },
         "finding_ids": ["finding-1"],
@@ -151,7 +155,14 @@ class RemediationDecisionTests(unittest.TestCase):
         })
         from audit_engine.semantic_audit.ae24.contracts import canonical, sha
         candidate["operations_sha256"] = sha(canonical(candidate["actions"]))
-        candidate["composition_check"] = {"status": "UNKNOWN", "evidence_refs": []}
+        candidate["composition_check"] = {
+            "status": "UNKNOWN",
+            "action_manifest_sha256": candidate["operations_sha256"],
+            "method_id": "bounded-conflict-check",
+            "method_version": "1.0.0",
+            "checked_action_ids": sorted(a["action_id"] for a in candidate["actions"]),
+            "evidence_refs": [],
+        }
         result = evaluate_remediation_candidates(_space([candidate]), decision_rule="PARETO")
         self.assertEqual(result["decision_status"], "NEEDS_REVIEW")
         self.assertEqual(result["candidate_dispositions"]["repair-c"], "NEEDS_REVIEW")
@@ -193,6 +204,17 @@ class RemediationDecisionTests(unittest.TestCase):
         self.assertEqual(result["decision_status"], "INCOMPARABLE")
         self.assertEqual(result["pareto_front_candidate_ids"], ["repair-a", "repair-b"])
         self.assertIsNone(result["selected_candidate_id"])
+
+    def test_ae29_protected_paths_are_intrinsically_excluded(self):
+        candidate = _candidate("repair-p", 0, 1.0)
+        candidate["actions"][0]["target_paths"] = [".github/workflows/critical.yml"]
+        from audit_engine.semantic_audit.ae24.contracts import canonical, sha
+        candidate["operations_sha256"] = sha(canonical(candidate["actions"]))
+        candidate["composition_check"]["action_manifest_sha256"] = candidate["operations_sha256"]
+        result = evaluate_remediation_candidates(_space([candidate]), decision_rule="WEIGHTED_SUM")
+        self.assertEqual(result["candidate_dispositions"]["repair-p"], "INFEASIBLE")
+        self.assertEqual(result["candidate_exclusion_reasons"]["repair-p"], ["AE29_PROTECTED_PATH"])
+        self.assertEqual(result["decision_status"], "NO_ADMISSIBLE_CANDIDATE")
 
     def test_unknown_criterion_value_is_not_imputed_as_zero(self):
         candidate = _candidate("repair-a", None, 0.8)
