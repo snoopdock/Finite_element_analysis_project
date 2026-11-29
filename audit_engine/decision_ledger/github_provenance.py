@@ -72,6 +72,10 @@ class GitHubReadOnlyEvidenceSource:
         self.max_pages = max_pages
         self.max_archive_bytes = max_archive_bytes
         self.session = session or requests.Session()
+        # This public-repository source is deliberately anonymous. Do not let
+        # an injected Session smuggle credentials into API or redirect calls.
+        self.session.auth = None
+        self.session.headers.pop("Authorization", None)
         self.session.headers.update({
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
