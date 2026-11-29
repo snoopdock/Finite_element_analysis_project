@@ -75,6 +75,8 @@ class ImmutableSourceReaderIntegrationTests(unittest.TestCase):
  def test_extraction_and_replay_use_pinned_bytes_not_mutated_worktree(self):
   (self.root/"src/app.py").write_bytes(b"import os\\n")
   report=build_extractor_execution_report(self.source,self.inv,source_reader=self.reader)
+  self.assertEqual(report["schema"],"ae32c/extractor-execution-report/v2")
+  self.assertEqual(report["source_reader_identity"]["source_snapshot_id"],self.source["source_snapshot_id"])
   ast_outcome=next(x for x in report["outcomes"] if x["extractor_id"]=="python_ast")
   self.assertEqual(ast_outcome["status"],"EXECUTED")
   self.assertTrue(any(x["module"]=="networkx" for x in ast_outcome["result"]["imports"]))
