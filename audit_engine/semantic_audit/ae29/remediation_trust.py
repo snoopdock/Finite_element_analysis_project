@@ -359,6 +359,7 @@ def verify_ed25519_repair_approval(
         "approval_verified": True,
         "approval_id": approval["approval_id"],
         "nonce": nonce,
+        "expires_at": expires,
         "approval_record_sha256": sha(canonical(dict(approval_record))),
         "repair_sha256": approval["repair_sha256"],
         "base_snapshot_sha256": approval["base_snapshot_sha256"],
