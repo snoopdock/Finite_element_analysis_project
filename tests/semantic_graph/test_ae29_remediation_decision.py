@@ -240,6 +240,17 @@ class RemediationDecisionTests(unittest.TestCase):
         self.assertEqual(result["ranking"], [])
         self.assertIsNone(result["selected_candidate_id"])
 
+    def test_unresolved_candidate_prevents_claiming_an_explored_set_winner(self):
+        known = _candidate("repair-a", 10, 0.8)
+        unknown = _candidate("repair-b", None, 0.9)
+        result = evaluate_remediation_candidates(
+            _space([known, unknown]), decision_rule="WEIGHTED_SUM"
+        )
+        self.assertEqual(result["decision_status"], "NEEDS_REVIEW")
+        self.assertIsNone(result["best_candidate_within_explored_set"])
+        self.assertIsNone(result["selected_candidate_id"])
+        self.assertEqual(result["unresolved_candidate_ids"], [])
+
     def test_weight_sensitivity_reports_rank_reversal(self):
         space = _space([
             _candidate("repair-a", 10, 0.2),
