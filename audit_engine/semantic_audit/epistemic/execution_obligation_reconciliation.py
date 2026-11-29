@@ -18,14 +18,17 @@ from .coverage import EpistemicCoverageManifest
 from .coverage_dossier import CoverageDossierStore, _canonical
 from .dossier_verification import verify_coverage_dossier_replay
 from .extractor_execution import (
-    ExtractorExecutionError, verify_extractor_execution_report,
+    SOURCE_READER_SCHEMA as EXECUTION_SOURCE_READER_SCHEMA,
+    verify_extractor_execution_report,
 )
+from .source_reader import SourceReader
 from .rule_coverage import RuleCoveragePlan, verify_rule_derived_manifest
 from .source_inventory import verify_source_extractor_inventory
 from .store import EpistemicStore
 
 
 SCHEMA = "ae32c/execution-obligation-reconciliation/v1"
+SOURCE_READER_SCHEMA = "ae32c/execution-obligation-reconciliation/v2"
 
 
 class ExecutionObligationReconciliationError(ValueError):
@@ -110,8 +113,9 @@ def build_execution_obligation_reconciliation(
     *, dossier_id: str, claim: AssuranceClaim, plan: RuleCoveragePlan,
     manifest: EpistemicCoverageManifest, source_manifest: Mapping[str, Any],
     inventory: Mapping[str, Any], execution_report: Mapping[str, Any],
-    repository_root: str | Path, assurance_store: AssuranceStore,
-    epistemic_store: EpistemicStore, dossier_store: CoverageDossierStore,
+    repository_root: str | Path | None = None, source_reader: SourceReader | None = None,
+    assurance_store: AssuranceStore, epistemic_store: EpistemicStore,
+    dossier_store: CoverageDossierStore,
 ) -> dict[str, Any]:
     """Build a dossier-bound reconciliation without upgrading epistemic coverage."""
     if not isinstance(dossier_id, str) or not dossier_id.strip():
@@ -126,7 +130,8 @@ def build_execution_obligation_reconciliation(
     try:
         inventory_check = verify_source_extractor_inventory(source_manifest, inventory)
         execution_check = verify_extractor_execution_report(
-            source_manifest, inventory, execution_report, repository_root
+            source_manifest, inventory, execution_report, repository_root,
+            source_reader=source_reader,
         )
     except (ValueError, KeyError, TypeError) as exc:
         raise ExecutionObligationReconciliationError("upstream_execution_evidence_verification_failed:" + type(exc).__name__) from exc
@@ -167,7 +172,9 @@ def build_execution_obligation_reconciliation(
     )
     unresolved_semantic = [x["obligation_id"] for x in assessments if x["kind"] == "typed_evidence"]
     payload = {
-        "schema": SCHEMA,
+        "schema": SOURCE_READER_SCHEMA if source_reader is not None else SCHEMA,
+        **({"source_reader_identity": dict(source_reader.snapshot_identity())}
+           if source_reader is not None else {}),
         "dossier_id": dossier_id,
         "dossier_sha256": _digest(dossier),
         "claim_id": claim.claim_id,
