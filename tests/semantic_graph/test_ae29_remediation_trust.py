@@ -94,7 +94,7 @@ class RemediationTrustTests(unittest.TestCase):
             "coverage_status": "COMPLETE_WITH_DECLARED_EXCLUSIONS",
             "semantic_postconditions_status": "passed",
         }
-        signature = private.sign(b"AE29-RUNNER-ATTESTATION-V1\\\\0" + canonical(body))
+        signature = private.sign(b"AE29-RUNNER-ATTESTATION-V1\\0" + canonical(body))
         attestation = dict(body)
         attestation["signature_ed25519"] = base64.b64encode(signature).decode("ascii")
         return policy, {"runner-signing-key-01": public}, attestation
@@ -133,7 +133,7 @@ class RemediationTrustTests(unittest.TestCase):
             "expires_at": 2600,
             "nonce": "ed25519-approval-nonce-001",
         }
-        signature = private.sign(b"AE29-REPAIR-APPROVAL-V1\\\\0" + canonical(body))
+        signature = private.sign(b"AE29-REPAIR-APPROVAL-V1\\0" + canonical(body))
         approval = dict(body)
         approval["signature_ed25519"] = base64.b64encode(signature).decode("ascii")
         return policy, {"approval-signing-key-01": public}, approval
