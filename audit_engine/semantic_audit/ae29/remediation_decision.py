@@ -196,6 +196,7 @@ def _validate_candidate_space(space: Mapping[str, Any]) -> dict[str, Any]:
                       and "\x00" not in x
                       and all(part not in {"", ".", ".."} for part in x.split("/"))
                       and x.split("/", 1)[0] != ".git"
+                      and ":" not in x.split("/", 1)[0]
                       for x in targets
                   ), "candidate_action_targets_invalid")
             _need(isinstance(action.get("parameters"), Mapping),
@@ -267,7 +268,7 @@ def _constraint_state(candidate: Mapping[str, Any]) -> str:
     for action in candidate["actions"]:
         for path in action["target_paths"]:
             normalized = path.replace("\\", "/")
-            if normalized.split("/", 1)[0] in protected_roots:
+            if normalized.split("/", 1)[0].casefold() in protected_roots:
                 return "INFEASIBLE"
     statuses = [item["status"] for item in candidate["hard_constraint_results"].values()]
     statuses.append(candidate["composition_check"]["status"])
@@ -376,7 +377,7 @@ def evaluate_remediation_candidates(
             protected_roots = {".github", "validation", "validation-engine", "decision_memory"}
             protected_paths = sorted({
                 path for action in candidate["actions"] for path in action["target_paths"]
-                if path.replace("\\", "/").split("/", 1)[0] in protected_roots
+                if path.replace("\\", "/").split("/", 1)[0].casefold() in protected_roots
             })
             violated = sorted(
                 key for key, value in candidate["hard_constraint_results"].items()
