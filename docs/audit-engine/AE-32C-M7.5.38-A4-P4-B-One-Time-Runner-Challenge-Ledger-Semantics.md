@@ -1,7 +1,7 @@
 # AE-32C M7.5.38-A4-P4-B — One-time runner challenge binding in the ledger
 
 **Branch:** `stage1/section-uuids`  
-**Status:** event schema and replay-detection logic implemented; conformance validation pending for the latest test-only refinement  
+**Status:** event schema, replay detection, and conformance tests validated (run 46270455070)  
 **Disposition:** ledger verification rejects reuse of a runner-attestation challenge nonce. No challenge issuance or ledger-write authority is provided.
 
 ## 1. Purpose
@@ -63,12 +63,12 @@ The Git-backed ledger's event verifier can reject a duplicate nonce once both ev
 
 ## 5. Tests
 
-The role-aware ledger suite now tests:
+The role-aware ledger suite passed in run `46270455070` and now tests:
 - acceptance of one enriched runner-attestation event with a fresh nonce;
 - rejection when a second event reuses that nonce, even with a different attestation ID; and
 - the event-specific signature quorum behavior from P3-B.
 
-The full A4 conformance workflow also runs the P4-A DSSE verifier suite. The workflow remains read-only, with `contents: read` and checkout credentials disabled. No attestor secret, challenge secret, signing key, writer token, or mutation step was introduced.
+The full A4 conformance workflow also runs the P4-A DSSE verifier suite. Run `46270455070` passed all six A4 suites (106 tests total), including the challenge replay test and 27 P4-A verifier tests. The workflow remains read-only, with `contents: read` and checkout credentials disabled. No attestor secret, challenge secret, signing key, writer token, or mutation step was introduced.
 
 ## 6. Non-claims and next gate
 
