@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import hashlib
 import threading
 from concurrent.futures import ThreadPoolExecutor
@@ -11,6 +12,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from audit_engine.decision_ledger.ledger import (
     LedgerConflict, LedgerPolicy, LedgerSnapshot, TrustedSigner, verify_snapshot,
 )
+from audit_engine.semantic_audit.ae24.contracts import canonical, sha
 from audit_engine.semantic_audit.ae29 import (
     RemediationTrustError,
     append_verified_approval_issue_git,
@@ -18,6 +20,10 @@ from audit_engine.semantic_audit.ae29 import (
     consume_ed25519_repair_approval_once_git,
 )
 import audit_engine.semantic_audit.ae29.git_approval as git_approval
+from audit_engine.semantic_audit.ae29.remediation_trust import (
+    APPROVAL_ED25519_POLICY_SCHEMA, APPROVAL_ED25519_SCHEMA,
+    verify_ed25519_repair_approval,
+)
 
 
 NOW = 1_795_946_400
@@ -226,3 +232,93 @@ def test_issue_timestamp_must_match_verification_time(setup_ledger):
             ledger_policy=env["policy"],
             expected_commit_sha=env["store"].read_snapshot().commit_sha,
         )
+
+
+def test_real_ed25519_approval_flows_through_git_issue_and_consumption(setup_ledger, monkeypatch):
+    env = setup_ledger
+    monkeypatch.setattr(git_approval, "verify_ed25519_repair_approval",
+                        verify_ed25519_repair_approval)
+
+    approval_private = Ed25519PrivateKey.generate()
+    approval_public = approval_private.public_key().public_bytes(
+        encoding=serialization.Encoding.Raw, format=serialization.PublicFormat.Raw
+    )
+    proposal = {
+        "schema_version": "ae29/deterministic-repair-proposal/v1",
+        "status": "COMPILED_AWAITING_TRUSTED_APPROVAL_POLICY",
+        "base_snapshot_sha256": "1" * 64,
+        "after_snapshot_sha256": "2" * 64,
+        "approval": {"status": "NOT_CONFIGURED"},
+        "authority": {
+            "repair_authorized": False,
+            "repository_mutation_authorized": False,
+            "commit_or_merge_authorized": False,
+            "production_approval": False,
+        },
+    }
+    proposal["repair_sha256"] = sha(canonical(proposal))
+    policy_body = {
+        "schema_version": APPROVAL_ED25519_POLICY_SCHEMA,
+        "policy_id": "approval-policy-a3",
+        "policy_version": "1",
+        "algorithm": "Ed25519",
+        "max_approval_lifetime_seconds": 3600,
+        "signers": [{
+            "key_id": "approver-key-a3",
+            "public_key_sha256": hashlib.sha256(approval_public).hexdigest(),
+            "not_before": NOW - 600,
+            "not_after": NOW + 7200,
+            "revoked": False,
+        }],
+    }
+    policy_digest = sha(canonical(policy_body))
+    policy = {**policy_body, "policy_sha256": policy_digest}
+    approval_body = {
+        "schema_version": APPROVAL_ED25519_SCHEMA,
+        "approval_id": "approval-real-a3",
+        "repair_sha256": proposal["repair_sha256"],
+        "base_snapshot_sha256": proposal["base_snapshot_sha256"],
+        "after_snapshot_sha256": proposal["after_snapshot_sha256"],
+        "policy_id": policy_body["policy_id"],
+        "policy_version": policy_body["policy_version"],
+        "signer_key_id": "approver-key-a3",
+        "issued_at": NOW - 60,
+        "expires_at": NOW + 1800,
+        "nonce": "nonce-real-a3-000001",
+    }
+    signature = approval_private.sign(
+        b"AE29-REPAIR-APPROVAL-V1\\\\0" + canonical(approval_body)
+    )
+    approval_record = {
+        **approval_body,
+        "signature_ed25519": base64.b64encode(signature).decode("ascii"),
+    }
+    trusted_keys = {"approver-key-a3": approval_public}
+    common = {
+        "repair_proposal": proposal,
+        "approval_record": approval_record,
+        "trusted_policy": policy,
+        "expected_policy_sha256": policy_digest,
+        "trusted_public_keys": trusted_keys,
+        "now_epoch": NOW,
+    }
+    append_verified_approval_issue_git(
+        **common,
+        event_id="issue-real-event-a3",
+        recorded_at="2026-11-29T10:00:00Z",
+        actor={"actor_id": "approver", "actor_type": "human"},
+        signing_keys=env["signing"], store=env["store"],
+        ledger_policy=env["policy"],
+        expected_commit_sha=env["store"].read_snapshot().commit_sha,
+    )
+    result = consume_ed25519_repair_approval_once_git(
+        **common,
+        operation_id="operation-real-a3",
+        event_id="consume-real-event-a3",
+        actor={"actor_id": "writer-workflow", "actor_type": "github_workflow"},
+        signing_keys=env["signing"], store=env["store"],
+        ledger_policy=env["policy"],
+    )
+    assert result["approval_verification"]["approval_verified"] is True
+    assert result["consumption_receipt"]["approval_id"] == "approval-real-a3"
+    assert result["repository_mutation_authorized"] is False
