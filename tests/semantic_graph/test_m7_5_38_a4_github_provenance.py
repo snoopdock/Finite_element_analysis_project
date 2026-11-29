@@ -269,3 +269,14 @@ def test_read_only_source_bounds_archive_downloads():
     )
     with pytest.raises(GitHubProvenanceError, match="artifact_archive_size_invalid"):
         source.download_artifact_archive(456)
+
+
+def test_read_only_source_strips_injected_session_credentials():
+    from audit_engine.decision_ledger.github_provenance import GitHubReadOnlyEvidenceSource
+
+    session = FakeSession([])
+    session.headers["Authorization"] = "Bearer must-not-leak"
+    session.auth = ("user", "password")
+    GitHubReadOnlyEvidenceSource(repository=REPO, session=session)
+    assert "Authorization" not in session.headers
+    assert session.auth is None
