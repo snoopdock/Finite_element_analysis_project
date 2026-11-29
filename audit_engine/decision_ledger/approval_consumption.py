@@ -123,10 +123,20 @@ def consume_approval(
 
     try:
         initial = store.read_snapshot()
+        verified = verify_snapshot(initial, policy)
+        # A retry may legitimately carry the original expected tip after a
+        # prior successful append. Resolve the stable operation ID first;
+        # only a genuinely new operation requires an exact current-tip match.
+        prior = _operation_event(verified, operation_id)
+        if prior is not None:
+            p = prior["payload"]
+            if (p["approval_id"] != approval_id or p["nonce"] != nonce
+                    or p["approval_record_sha256"] != approval_record_sha256):
+                raise ApprovalOperationConflict("operation_id_reused_with_different_payload")
+            return _receipt(prior, initial.commit_sha, recovered=False, replay=True)
         if initial.commit_sha != expected_commit_sha:
             raise ApprovalConsumptionError("stale_expected_commit_requires_reverification")
-        verified = verify_snapshot(initial, policy)
-    except ApprovalConsumptionError:
+    except (ApprovalConsumptionError, ApprovalOperationConflict):
         raise
     except Exception as exc:
         raise ApprovalConsumptionError("initial_authoritative_read_failed:" + type(exc).__name__) from exc
