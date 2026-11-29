@@ -171,9 +171,14 @@ def _validate_candidate_space(space: Mapping[str, Any]) -> dict[str, Any]:
             _text(action.get("operator_id"), "candidate_operator_id")
             targets = action.get("target_paths")
             _need(isinstance(targets, list) and bool(targets)
-                  and all(isinstance(x, str) and x and not x.startswith("/")
-                          and ".." not in x.split("/") for x in targets),
-                  "candidate_action_targets_invalid")
+                  and all(
+                      isinstance(x, str) and bool(x) and len(x) <= 512
+                      and not x.startswith("/") and "\\" not in x
+                      and "\\x00" not in x
+                      and all(part not in {"", ".", ".."} for part in x.split("/"))
+                      and x.split("/", 1)[0] != ".git"
+                      for x in targets
+                  ), "candidate_action_targets_invalid")
             _need(isinstance(action.get("parameters"), Mapping),
                   "candidate_action_parameters_invalid")
             _need(isinstance(action.get("preconditions"), list)
@@ -232,6 +237,7 @@ def _validate_candidate_space(space: Mapping[str, Any]) -> dict[str, Any]:
             else:
                 v = _number(value, "criterion_value")
                 _need(low <= v <= high, "criterion_value_out_of_scale")
+    _need(len(canonical(body)) <= MAX_CANONICAL_BYTES, "candidate_space_byte_budget_exceeded")
     return body
 
 
@@ -338,9 +344,12 @@ def evaluate_remediation_candidates(
                 key for key, value in candidate["hard_constraint_results"].items()
                 if value["status"] == "VIOLATED"
             )
-            exclusion_reasons[candidate["candidate_id"]] = (
-                ["AE29_PROTECTED_PATH"] if protected_paths else ["HARD_CONSTRAINT_VIOLATED"]
-            )
+            reasons = []
+            if protected_paths:
+                reasons.append("AE29_PROTECTED_PATH")
+            if violated:
+                reasons.extend("HARD_CONSTRAINT:" + item for item in violated)
+            exclusion_reasons[candidate["candidate_id"]] = reasons or ["COMPOSITION_CONSTRAINT_VIOLATED"]
         if state == "FEASIBLE":
             feasible.append(candidate)
         elif state == "NEEDS_REVIEW":
@@ -350,6 +359,21 @@ def evaluate_remediation_candidates(
         "schema_version": DECISION_SCHEMA,
         "decision_id": space["decision_id"],
         "candidate_space_sha256": space["candidate_space_sha256"],
+        "decision_basis": {
+            "criteria": copy.deepcopy(criteria),
+            "hard_constraints": copy.deepcopy(space["hard_constraints"]),
+            "candidates": [{
+                "candidate_id": item["candidate_id"],
+                "description": item.get("description"),
+                "base_snapshot_sha256": item["base_snapshot_sha256"],
+                "operations_sha256": item["operations_sha256"],
+                "actions": copy.deepcopy(item["actions"]),
+                "finding_ids": copy.deepcopy(item["finding_ids"]),
+                "hard_constraint_results": copy.deepcopy(item["hard_constraint_results"]),
+                "composition_check": copy.deepcopy(item["composition_check"]),
+                "raw_measurements": copy.deepcopy(item["measurements"]),
+            } for item in candidates],
+        },
         "source": {
             "handoff_sha256": space["handoff_sha256"],
             "source_snapshot_id": space["source_snapshot_id"],
@@ -373,6 +397,14 @@ def evaluate_remediation_candidates(
         "unresolved_candidate_ids": sorted(c["candidate_id"] for c in unresolved),
         "excluded_candidate_ids": sorted(cid for cid, state in dispositions.items() if state == "INFEASIBLE"),
         "ranking": [],
+        "criterion_evaluations": {
+            candidate["candidate_id"]: {
+                criterion["criterion_id"]: _normalized_interval(
+                    candidate["measurements"][criterion["criterion_id"]], criterion
+                )
+                for criterion in criteria
+            } for candidate in feasible
+        },
         "pareto_front_candidate_ids": [],
         "selected_candidate_id": None,
         "best_candidate_within_explored_set": None,
@@ -395,8 +427,11 @@ def evaluate_remediation_candidates(
         ]
         front = _pareto_front(fully_measured, criteria)
         record["pareto_front_candidate_ids"] = front
-        record["ranking"] = [{"candidate_id": cid, "rank": i + 1}
-                             for i, cid in enumerate(front)]
+        record["ranking"] = [{
+            "candidate_id": cid,
+            "rank": i + 1,
+            "criterion_intervals": record["criterion_evaluations"][cid],
+        } for i, cid in enumerate(front)]
         winner = front[0] if len(front) == 1 else None
     else:
         scored = []
