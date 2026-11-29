@@ -368,6 +368,25 @@ class RemediationDecisionTests(unittest.TestCase):
         ):
             evaluate_remediation_candidates(malformed, decision_rule="PARETO")
 
+    def test_candidate_action_count_cannot_exceed_composition_depth(self):
+        candidate = _candidate("repair-composed", 10, 0.8)
+        candidate["actions"].append(copy.deepcopy(candidate["actions"][0]))
+        candidate["actions"][1]["action_id"] = "action-secondary"
+        from audit_engine.semantic_audit.ae24.contracts import canonical, sha
+        candidate["operations_sha256"] = sha(canonical(candidate["actions"]))
+        candidate["composition_check"]["action_manifest_sha256"] = candidate["operations_sha256"]
+        candidate["composition_check"]["checked_action_ids"] = sorted(
+            action["action_id"] for action in candidate["actions"]
+        )
+        space = _space([candidate])
+        body = copy.deepcopy({k: v for k, v in space.items() if k != "candidate_space_sha256"})
+        body["generation"]["domain"]["max_composition_depth"] = 1
+        malformed = seal_candidate_space(body)
+        with self.assertRaisesRegex(
+            RemediationDecisionError, "candidate_actions_invalid_or_composition_bound_exceeded"
+        ):
+            evaluate_remediation_candidates(malformed, decision_rule="PARETO")
+
     def test_duplicate_candidate_identity_is_rejected(self):
         candidate = _candidate("repair-a", 10, 0.5)
         with self.assertRaisesRegex(RemediationDecisionError, "candidate_id_duplicate"):
