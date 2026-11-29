@@ -387,6 +387,41 @@ class RemediationDecisionTests(unittest.TestCase):
         ):
             evaluate_remediation_candidates(malformed, decision_rule="PARETO")
 
+    def test_min_max_normalization_is_invariant_to_constant_unit_shift(self):
+        original = _space()
+        baseline = evaluate_remediation_candidates(original, decision_rule="WEIGHTED_SUM")
+        body = copy.deepcopy({k: v for k, v in original.items() if k != "candidate_space_sha256"})
+        cost = next(c for c in body["criteria"] if c["criterion_id"] == "engineering_cost")
+        cost["scale"]["minimum"] += 10
+        cost["scale"]["maximum"] += 10
+        for candidate in body["candidates"]:
+            candidate["measurements"]["engineering_cost"] += 10
+        shifted = seal_candidate_space(body)
+        shifted_result = evaluate_remediation_candidates(shifted, decision_rule="WEIGHTED_SUM")
+        self.assertEqual(
+            baseline["selected_candidate_id"], shifted_result["selected_candidate_id"]
+        )
+        self.assertEqual(
+            baseline["ranking"][0]["score_lower"], shifted_result["ranking"][0]["score_lower"]
+        )
+
+    def test_declared_correlated_criteria_require_explicit_justification(self):
+        space = _space()
+        body = copy.deepcopy({k: v for k, v in space.items() if k != "candidate_space_sha256"})
+        first = body["criteria"][0]
+        first["correlation_group"] = "impact"
+        second = copy.deepcopy(first)
+        second["criterion_id"] = "impact_proxy_2"
+        second["weight"] = 0.2
+        body["criteria"].append(second)
+        for candidate in body["candidates"]:
+            candidate["measurements"]["impact_proxy_2"] = candidate["measurements"]["engineering_cost"]
+        malformed = seal_candidate_space(body)
+        with self.assertRaisesRegex(
+            RemediationDecisionError, "criterion_correlation_not_addressed"
+        ):
+            evaluate_remediation_candidates(malformed, decision_rule="WEIGHTED_SUM")
+
     def test_duplicate_candidate_identity_is_rejected(self):
         candidate = _candidate("repair-a", 10, 0.5)
         with self.assertRaisesRegex(RemediationDecisionError, "candidate_id_duplicate"):
