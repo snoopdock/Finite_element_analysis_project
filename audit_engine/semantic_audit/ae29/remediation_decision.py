@@ -1,0 +1,416 @@
+"""AE-29 M7.5.33: bounded, auditable remediation candidate decisions.
+
+This module evaluates an explicitly supplied finite candidate space. It does
+not generate source edits, prove that an external generator is complete,
+authorize a repair, or apply a candidate to a repository snapshot.
+"""
+from __future__ import annotations
+
+import copy
+import math
+import re
+from collections.abc import Mapping, Sequence
+from typing import Any
+
+from audit_engine.semantic_audit.ae24.contracts import canonical, sha
+
+DECISION_SCHEMA = "ae29/remediation-decision/v1"
+CANDIDATE_SPACE_SCHEMA = "ae29/remediation-candidate-space/v1"
+GENERATOR_STATUSES = frozenset({"EXHAUSTIVE", "INCOMPLETE", "HEURISTIC"})
+CRITERION_KINDS = frozenset({"ratio", "ordinal", "expert_judgment", "heuristic_proxy"})
+DIRECTIONS = frozenset({"MAXIMIZE", "MINIMIZE"})
+CONSTRAINT_STATES = frozenset({"SATISFIED", "VIOLATED", "UNKNOWN"})
+DECISION_RULES = frozenset({"PARETO", "WEIGHTED_SUM"})
+DIGEST = re.compile(r"^[0-9a-f]{64}$")
+MAX_CANDIDATES = 256
+MAX_CRITERIA = 32
+MAX_CONSTRAINTS = 64
+MAX_SCENARIOS = 64
+MAX_CANONICAL_BYTES = 2_000_000
+
+
+class RemediationDecisionError(ValueError):
+    """Malformed, inconsistent, or out-of-budget decision input."""
+
+
+def _need(condition: bool, message: str) -> None:
+    if not condition:
+        raise RemediationDecisionError(message)
+
+
+def _text(value: Any, label: str, limit: int = 512) -> str:
+    _need(isinstance(value, str) and bool(value.strip()) and value == value.strip()
+          and len(value) <= limit, label + "_invalid")
+    return value
+
+
+def _digest(value: Any, label: str) -> str:
+    _need(isinstance(value, str) and bool(DIGEST.fullmatch(value)), label + "_invalid")
+    return value
+
+
+def _number(value: Any, label: str) -> float:
+    _need(not isinstance(value, bool) and isinstance(value, (int, float))
+          and math.isfinite(float(value)), label + "_invalid")
+    return float(value)
+
+
+def _seal(body: Mapping[str, Any], field: str) -> dict[str, Any]:
+    result = copy.deepcopy(dict(body))
+    result.pop(field, None)
+    result[field] = sha(canonical(result))
+    return result
+
+
+def _verify_seal(value: Mapping[str, Any], field: str, label: str) -> dict[str, Any]:
+    _need(isinstance(value, Mapping), label + "_invalid")
+    body = copy.deepcopy(dict(value))
+    supplied = body.pop(field, None)
+    _digest(supplied, label + "_digest")
+    _need(sha(canonical(body)) == supplied, label + "_digest_mismatch")
+    return body
+
+
+def seal_candidate_space(candidate_space: Mapping[str, Any]) -> dict[str, Any]:
+    """Seal a caller-generated candidate-space manifest.
+
+    Sealing binds the declaration; it does not certify generator completeness.
+    """
+    _need(isinstance(candidate_space, Mapping), "candidate_space_invalid")
+    body = copy.deepcopy(dict(candidate_space))
+    _need(body.get("schema_version") == CANDIDATE_SPACE_SCHEMA,
+          "candidate_space_schema_unsupported")
+    return _seal(body, "candidate_space_sha256")
+
+
+def _validate_candidate_space(space: Mapping[str, Any]) -> dict[str, Any]:
+    body = _verify_seal(space, "candidate_space_sha256", "candidate_space")
+    _need(body.get("schema_version") == CANDIDATE_SPACE_SCHEMA,
+          "candidate_space_schema_unsupported")
+    for key in ("decision_id", "handoff_sha256", "source_snapshot_id",
+                "graph_snapshot_id", "finding_ledger_sha256"):
+        _text(body.get(key), key)
+    for key in ("handoff_sha256", "source_snapshot_id", "graph_snapshot_id",
+                "finding_ledger_sha256"):
+        _digest(body[key], key)
+
+    generation = body.get("generation")
+    _need(isinstance(generation, Mapping), "generation_manifest_invalid")
+    _need(generation.get("status") in GENERATOR_STATUSES, "generation_status_invalid")
+    for key in ("generator_id", "generator_version", "boundary_statement"):
+        _text(generation.get(key), "generation_" + key)
+    domain = generation.get("domain")
+    _need(isinstance(domain, Mapping) and bool(domain), "candidate_domain_missing")
+    enumerated = generation.get("enumerated_count")
+    candidates = body.get("candidates")
+    _need(type(enumerated) is int and enumerated >= 0, "enumerated_count_invalid")
+    _need(isinstance(candidates, list) and 0 < len(candidates) <= MAX_CANDIDATES,
+          "candidate_count_invalid")
+    _need(enumerated == len(candidates), "enumerated_count_mismatch")
+    if generation["status"] == "EXHAUSTIVE":
+        _need(generation.get("exhaustive_within_declared_domain") is True,
+              "exhaustiveness_not_declared")
+        _text(generation.get("completeness_basis"), "completeness_basis_missing")
+        _need(not generation.get("truncation_reasons"), "exhaustive_generation_has_truncation")
+    else:
+        _need(generation.get("exhaustive_within_declared_domain") is False,
+              "incomplete_generation_must_not_claim_exhaustive")
+        reasons = generation.get("truncation_reasons", [])
+        unsupported = generation.get("unsupported_patterns", [])
+        _need(isinstance(reasons, list) and isinstance(unsupported, list)
+              and bool(reasons or unsupported), "incomplete_generation_reason_missing")
+
+    criteria = body.get("criteria")
+    constraints = body.get("hard_constraints")
+    _need(isinstance(criteria, list) and 0 < len(criteria) <= MAX_CRITERIA,
+          "criteria_invalid")
+    _need(isinstance(constraints, list) and len(constraints) <= MAX_CONSTRAINTS,
+          "hard_constraints_invalid")
+    criterion_ids: set[str] = set()
+    for criterion in criteria:
+        _need(isinstance(criterion, Mapping), "criterion_invalid")
+        cid = _text(criterion.get("criterion_id"), "criterion_id_invalid")
+        _need(cid not in criterion_ids, "criterion_id_duplicate")
+        criterion_ids.add(cid)
+        _need(criterion.get("kind") in CRITERION_KINDS, "criterion_kind_invalid")
+        _need(criterion.get("direction") in DIRECTIONS, "criterion_direction_invalid")
+        _text(criterion.get("unit"), "criterion_unit_missing")
+        scale = criterion.get("scale")
+        _need(isinstance(scale, Mapping), "criterion_scale_missing")
+        low = _number(scale.get("minimum"), "criterion_scale_minimum")
+        high = _number(scale.get("maximum"), "criterion_scale_maximum")
+        _need(low < high, "criterion_scale_not_increasing")
+    constraint_ids: set[str] = set()
+    for constraint in constraints:
+        _need(isinstance(constraint, Mapping), "hard_constraint_invalid")
+        cid = _text(constraint.get("constraint_id"), "constraint_id_invalid")
+        _need(cid not in constraint_ids, "hard_constraint_id_duplicate")
+        constraint_ids.add(cid)
+        _text(constraint.get("description"), "hard_constraint_description_missing")
+
+    candidate_ids: set[str] = set()
+    for candidate in candidates:
+        _need(isinstance(candidate, Mapping), "candidate_invalid")
+        cid = _text(candidate.get("candidate_id"), "candidate_id_invalid")
+        _need(cid not in candidate_ids, "candidate_id_duplicate")
+        candidate_ids.add(cid)
+        _digest(candidate.get("base_snapshot_sha256"), "candidate_base_snapshot")
+        _digest(candidate.get("operations_sha256"), "candidate_operations")
+        finding_ids = candidate.get("finding_ids")
+        _need(isinstance(finding_ids, list) and bool(finding_ids)
+              and all(isinstance(x, str) and x for x in finding_ids),
+              "candidate_finding_ids_invalid")
+        states = candidate.get("hard_constraint_results")
+        measurements = candidate.get("measurements")
+        _need(isinstance(states, Mapping) and set(states) == constraint_ids,
+              "candidate_constraint_coverage_mismatch")
+        _need(isinstance(measurements, Mapping) and set(measurements) == criterion_ids,
+              "candidate_criterion_coverage_mismatch")
+        for constraint_id, result in states.items():
+            _need(isinstance(result, Mapping)
+                  and result.get("status") in CONSTRAINT_STATES,
+                  "hard_constraint_result_invalid")
+            refs = result.get("evidence_refs", [])
+            _need(isinstance(refs, list), "hard_constraint_evidence_invalid")
+            if result["status"] != "UNKNOWN":
+                _need(bool(refs), "hard_constraint_evidence_missing")
+        for criterion in criteria:
+            value = measurements[criterion["criterion_id"]]
+            if value is None or (isinstance(value, Mapping) and value.get("status") == "UNKNOWN"):
+                continue
+            scale = criterion["scale"]
+            low, high = float(scale["minimum"]), float(scale["maximum"])
+            if isinstance(value, Mapping):
+                _need(set(value) == {"lower", "upper"}, "criterion_interval_invalid")
+                a = _number(value["lower"], "criterion_interval_lower")
+                b = _number(value["upper"], "criterion_interval_upper")
+                _need(low <= a <= b <= high, "criterion_interval_out_of_scale")
+            else:
+                v = _number(value, "criterion_value")
+                _need(low <= v <= high, "criterion_value_out_of_scale")
+    return body
+
+
+def _constraint_state(candidate: Mapping[str, Any]) -> str:
+    statuses = [item["status"] for item in candidate["hard_constraint_results"].values()]
+    if "VIOLATED" in statuses:
+        return "INFEASIBLE"
+    if "UNKNOWN" in statuses:
+        return "NEEDS_REVIEW"
+    return "FEASIBLE"
+
+
+def _normalized_interval(value: Any, criterion: Mapping[str, Any]) -> tuple[float, float] | None:
+    if value is None or (isinstance(value, Mapping) and value.get("status") == "UNKNOWN"):
+        return None
+    scale = criterion["scale"]
+    low, high = float(scale["minimum"]), float(scale["maximum"])
+    if isinstance(value, Mapping):
+        a, b = float(value["lower"]), float(value["upper"])
+    else:
+        a = b = float(value)
+    a, b = (a - low) / (high - low), (b - low) / (high - low)
+    if criterion["direction"] == "MINIMIZE":
+        a, b = 1.0 - b, 1.0 - a
+    return a, b
+
+
+def _pareto_front(candidates: list[dict[str, Any]], criteria: list[dict[str, Any]]) -> list[str]:
+    normalized = {
+        c["candidate_id"]: [
+            _normalized_interval(c["measurements"][k["criterion_id"]], k)
+            for k in criteria
+        ] for c in candidates
+    }
+    def dominates(a: str, b: str) -> bool:
+        av, bv = normalized[a], normalized[b]
+        if any(x is None or y is None for x, y in zip(av, bv)):
+            return False
+        no_worse = all(x[0] >= y[1] for x, y in zip(av, bv))
+        strictly = any(x[0] > y[1] for x, y in zip(av, bv))
+        return no_worse and strictly
+    return sorted(
+        cid for cid in normalized
+        if not any(dominates(other, cid) for other in normalized if other != cid)
+    )
+
+
+def _weighted_score(candidate: Mapping[str, Any], criteria: list[dict[str, Any]]) -> tuple[float, float] | None:
+    weights = [_number(c.get("weight"), "criterion_weight_missing") for c in criteria]
+    _need(all(w >= 0 for w in weights) and sum(weights) > 0,
+          "criterion_weights_invalid")
+    total = sum(weights)
+    score_low = score_high = 0.0
+    for criterion, weight in zip(criteria, weights):
+        interval = _normalized_interval(candidate["measurements"][criterion["criterion_id"]], criterion)
+        if interval is None:
+            return None
+        score_low += (weight / total) * interval[0]
+        score_high += (weight / total) * interval[1]
+    return score_low, score_high
+
+
+def evaluate_remediation_candidates(
+    candidate_space: Mapping[str, Any],
+    *,
+    decision_rule: str,
+    weight_scenarios: Sequence[Mapping[str, float]] = (),
+) -> dict[str, Any]:
+    """Evaluate candidates without applying them or granting repair authority.
+
+    Pareto and weighted-sum are supported as alternative primary rules.
+    Expected utility and minimax regret are intentionally not inferred from
+    heuristic scores; they require explicit outcome/scenario probability and
+    utility contracts that are not part of this v1 input schema.
+    """
+    _need(decision_rule in DECISION_RULES, "decision_rule_unsupported")
+    space = _validate_candidate_space(candidate_space)
+    criteria = [dict(c) for c in space["criteria"]]
+    candidates = [dict(c) for c in space["candidates"]]
+    feasible, unresolved = [], []
+    dispositions = {}
+    for candidate in candidates:
+        state = _constraint_state(candidate)
+        dispositions[candidate["candidate_id"]] = state
+        if state == "FEASIBLE":
+            feasible.append(candidate)
+        elif state == "NEEDS_REVIEW":
+            unresolved.append(candidate)
+
+    record: dict[str, Any] = {
+        "schema_version": DECISION_SCHEMA,
+        "decision_id": space["decision_id"],
+        "candidate_space_sha256": space["candidate_space_sha256"],
+        "source": {
+            "handoff_sha256": space["handoff_sha256"],
+            "source_snapshot_id": space["source_snapshot_id"],
+            "graph_snapshot_id": space["graph_snapshot_id"],
+            "finding_ledger_sha256": space["finding_ledger_sha256"],
+        },
+        "generation": {
+            "status": space["generation"]["status"],
+            "declared_domain": copy.deepcopy(space["generation"]["domain"]),
+            "enumerated_count": len(candidates),
+            "exhaustive_within_declared_domain":
+                space["generation"]["status"] == "EXHAUSTIVE",
+            "boundary_statement": space["generation"]["boundary_statement"],
+            "truncation_reasons": copy.deepcopy(space["generation"].get("truncation_reasons", [])),
+            "unsupported_patterns": copy.deepcopy(space["generation"].get("unsupported_patterns", [])),
+        },
+        "decision_rule": decision_rule,
+        "candidate_dispositions": dispositions,
+        "feasible_candidate_ids": sorted(c["candidate_id"] for c in feasible),
+        "unresolved_candidate_ids": sorted(c["candidate_id"] for c in unresolved),
+        "excluded_candidate_ids": sorted(cid for cid, state in dispositions.items() if state == "INFEASIBLE"),
+        "ranking": [],
+        "pareto_front_candidate_ids": [],
+        "selected_candidate_id": None,
+        "best_candidate_within_explored_set": None,
+        "sensitivity": {"evaluated": False, "winner_ids": [], "stable": None},
+        "decision_status": None,
+        "authority": {
+            "candidate_only": True,
+            "repair_authorized": False,
+            "repository_mutation_authorized": False,
+            "global_optimality_established": False,
+        },
+    }
+
+    if decision_rule == "PARETO":
+        # Unknown measurements are preserved as review-required, never zero-filled.
+        fully_measured = [
+            c for c in feasible
+            if all(_normalized_interval(c["measurements"][k["criterion_id"]], k) is not None
+                   for k in criteria)
+        ]
+        front = _pareto_front(fully_measured, criteria)
+        record["pareto_front_candidate_ids"] = front
+        record["ranking"] = [{"candidate_id": cid, "rank": i + 1}
+                             for i, cid in enumerate(front)]
+        winner = front[0] if len(front) == 1 else None
+    else:
+        scored = []
+        for candidate in feasible:
+            score = _weighted_score(candidate, criteria)
+            if score is not None:
+                scored.append((candidate["candidate_id"], score[0], score[1]))
+        scored.sort(key=lambda item: (-item[1], -item[2], item[0]))
+        record["ranking"] = [
+            {"candidate_id": cid, "score_lower": low, "score_upper": high, "rank": i + 1}
+            for i, (cid, low, high) in enumerate(scored)
+        ]
+        winner = None
+        if scored and (len(scored) == 1 or scored[0][1] > max(x[2] for x in scored[1:])):
+            winner = scored[0][0]
+        if weight_scenarios:
+            _need(len(weight_scenarios) <= MAX_SCENARIOS, "weight_scenario_budget_exceeded")
+            scenario_winners = []
+            for scenario in weight_scenarios:
+                _need(isinstance(scenario, Mapping)
+                      and set(scenario) == {c["criterion_id"] for c in criteria},
+                      "weight_scenario_criteria_mismatch")
+                values = [_number(scenario[c["criterion_id"]], "scenario_weight") for c in criteria]
+                _need(all(x >= 0 for x in values) and sum(values) > 0,
+                      "scenario_weights_invalid")
+                scenario_criteria = [dict(c, weight=scenario[c["criterion_id"]]) for c in criteria]
+                scenario_scores = [
+                    (c["candidate_id"], _weighted_score(c, scenario_criteria))
+                    for c in feasible
+                ]
+                scenario_scores = [(cid, s) for cid, s in scenario_scores if s is not None]
+                scenario_scores.sort(key=lambda item: (-item[1][0], -item[1][1], item[0]))
+                if scenario_scores and (len(scenario_scores) == 1 or
+                    scenario_scores[0][1][0] > max(x[1][1] for x in scenario_scores[1:])):
+                    scenario_winners.append(scenario_scores[0][0])
+                else:
+                    scenario_winners.append(None)
+            unique = set(scenario_winners)
+            record["sensitivity"] = {
+                "evaluated": True,
+                "winner_ids": scenario_winners,
+                "stable": len(unique) == 1 and None not in unique,
+            }
+            if not record["sensitivity"]["stable"]:
+                winner = None
+
+    record["best_candidate_within_explored_set"] = winner
+    generation_complete = space["generation"]["status"] == "EXHAUSTIVE"
+    any_unknown_measurement = any(
+        value is None or (isinstance(value, Mapping) and value.get("status") == "UNKNOWN")
+        for candidate in feasible for value in candidate["measurements"].values()
+    )
+    if not generation_complete:
+        record["decision_status"] = "CANDIDATE_SET_INCOMPLETE"
+    elif unresolved or any_unknown_measurement:
+        record["decision_status"] = "NEEDS_REVIEW"
+    elif not feasible:
+        record["decision_status"] = "NO_ADMISSIBLE_CANDIDATE"
+    elif winner is None:
+        record["decision_status"] = "INCOMPARABLE"
+    else:
+        record["decision_status"] = "SELECTED_WITHIN_DECLARED_CANDIDATE_SET"
+        record["selected_candidate_id"] = winner
+    record["decision_sha256"] = sha(canonical(record))
+    return record
+
+
+def verify_remediation_decision(
+    candidate_space: Mapping[str, Any],
+    decision: Mapping[str, Any],
+    *,
+    decision_rule: str,
+    weight_scenarios: Sequence[Mapping[str, float]] = (),
+) -> dict[str, Any]:
+    """Replay the decision from the sealed candidate space and compare bytes."""
+    expected = evaluate_remediation_candidates(
+        candidate_space, decision_rule=decision_rule,
+        weight_scenarios=weight_scenarios,
+    )
+    _need(isinstance(decision, Mapping), "decision_record_invalid")
+    _need(canonical(dict(decision)) == canonical(expected), "decision_replay_mismatch")
+    return {
+        "valid": True,
+        "decision_sha256": expected["decision_sha256"],
+        "decision_status": expected["decision_status"],
+        "global_optimality_established": False,
+    }
