@@ -5,6 +5,10 @@ from .ledger import (
     append_event, build_event, canonical_json, event_bytes, sha256_hex, verify_snapshot,
 )
 from .github_store import GitHubGitStore
+from .github_authority import (
+    AuthoritativeLedgerError, AuthoritativeLedgerVerification,
+    GitHubLedgerReadSource, verify_authoritative_ledger,
+)
 from .evidence import (
     EVIDENCE_BUNDLE_SCHEMA_VERSION, EvidenceBundleError, EvidenceBundleInspection,
     canonical_evidence_json, inspect_evidence_bundle,
@@ -28,6 +32,8 @@ __all__ = [
     "LedgerPolicy", "LedgerPolicyError", "LedgerSnapshot", "TrustedSigner",
     "VerifiedLedger", "append_event", "build_event", "canonical_json", "event_bytes",
     "sha256_hex", "verify_snapshot", "GitHubGitStore",
+    "AuthoritativeLedgerError", "AuthoritativeLedgerVerification",
+    "GitHubLedgerReadSource", "verify_authoritative_ledger",
     "EVIDENCE_BUNDLE_SCHEMA_VERSION", "EvidenceBundleError",
     "EvidenceBundleInspection", "canonical_evidence_json", "inspect_evidence_bundle",
     "TRUST_CONFIGURATION_SCHEMA_VERSION", "TrustConfiguration", "TrustedKey",
