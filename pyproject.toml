@@ -30,6 +30,24 @@ graph-igraph = [
 testpaths = ["tests"]
 pythonpath = ["."]
 
+[tool.setuptools.packages.find]
+where = ["."]
+include = [
+    "analysis*",
+    "audit_engine*",
+    "core*",
+    "decision_memory*",
+    "formal*",
+    "processing*",
+    "providers*",
+    "research*",
+    "specs*",
+    "utils*",
+    "writing*",
+]
+exclude = ["tests*"]
+namespaces = true
+
 [tool.setuptools.package-data]
 "audit_engine.decision_ledger" = ["schemas/*.json"]
 
