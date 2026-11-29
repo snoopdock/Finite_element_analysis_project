@@ -1,7 +1,11 @@
 # AE-32C M7.5.37 — Asymmetric Approval, Atomic Consumption and Trusted Runner Attestation
 
-**Disposition:** Implemented; exact-source validation pending  
+**Disposition:** Implemented and exact-source validated  
 **Branch:** `stage1/section-uuids`  
+**Validated source/test revision:** `a12971d32fb3213a16ce63f46ca215cb5d79e55c`  
+**AE-32C source/graph workflow:** [46235242014](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46235242014) — success  
+**M7.5.37 tests:** 16/16 passed; M7.5.36 tests: 13/13 passed; M7.5.34/M7.5.35 controller/compiler tests: 23/23 passed  
+**Five-backend conformance:** [46235136716](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46235136716) — success on source revision `495faba0cb5c826e87064dacb39eda5a3c526878`
 **Predecessor:** M7.5.36 — fail-closed approval verification and predicted after-state validation  
 **Authority:** No repair execution, checkout mutation, commit, merge or production approval
 
@@ -137,7 +141,11 @@ Coverage includes:
 15. approval public-key fingerprint substitution rejection;
 16. runner public-key fingerprint substitution rejection.
 
-The AE-32C source/graph workflow runs this test module after the M7.5.36 validation tests. The suite contains 16 focused M7.5.37 tests. Exact-source CI results will be recorded after the workflow completes.
+The AE-32C source/graph workflow runs this test module after the M7.5.36 validation tests. At exact source/test revision `a12971d32fb3213a16ce63f46ca215cb5d79e55c`, all 16 focused M7.5.37 tests passed, the 13 M7.5.36 tests passed, the existing 23 controller/compiler tests passed, and the complete source/graph workflow succeeded. The final graph capture reported 2,208 source units, 2,140 represented units, zero unaccounted units, and `COMPLETE_WITH_DECLARED_EXCLUSIONS` coverage.
+
+### CI correction
+
+The first CI attempt exposed a race in the initial SQLite file creation: simultaneous consumers could both observe a missing file, and one would receive `FileExistsError` before beginning the transaction. The ledger bootstrap now catches that creation race and revalidates the winning file. The final 16-test run includes the concurrent first-consumption test and passed.
 
 ## 7. Explicit non-authorities and deployment blockers
 
