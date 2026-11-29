@@ -143,6 +143,8 @@ def _validate_candidate_space(space: Mapping[str, Any]) -> dict[str, Any]:
         low = _number(scale.get("minimum"), "criterion_scale_minimum")
         high = _number(scale.get("maximum"), "criterion_scale_maximum")
         _need(low < high, "criterion_scale_not_increasing")
+        _need(scale.get("normalization") == "MIN_MAX_LINEAR",
+              "criterion_normalization_not_declared")
     constraint_ids: set[str] = set()
     for constraint in constraints:
         _need(isinstance(constraint, Mapping), "hard_constraint_invalid")
@@ -327,6 +329,10 @@ def evaluate_remediation_candidates(
         weights = [_number(c.get("weight"), "criterion_weight_missing") for c in criteria]
         _need(all(w >= 0 for w in weights) and sum(weights) > 0,
               "criterion_weights_invalid")
+        for criterion in criteria:
+            if criterion["kind"] == "ordinal":
+                _text(criterion["scale"].get("cardinality_basis"),
+                      "ordinal_cardinality_basis_missing")
     candidates = [dict(c) for c in space["candidates"]]
     feasible, unresolved = [], []
     dispositions = {}
@@ -382,7 +388,11 @@ def evaluate_remediation_candidates(
         },
         "generation": {
             "status": space["generation"]["status"],
+            "generator_id": space["generation"]["generator_id"],
+            "generator_version": space["generation"]["generator_version"],
             "declared_domain": copy.deepcopy(space["generation"]["domain"]),
+            "completeness_basis": space["generation"].get("completeness_basis"),
+            "unsupported_patterns": copy.deepcopy(space["generation"].get("unsupported_patterns", [])),
             "enumerated_count": len(candidates),
             "exhaustive_within_declared_domain":
                 space["generation"]["status"] == "EXHAUSTIVE",
@@ -408,7 +418,13 @@ def evaluate_remediation_candidates(
         "pareto_front_candidate_ids": [],
         "selected_candidate_id": None,
         "best_candidate_within_explored_set": None,
-        "sensitivity": {"evaluated": False, "winner_ids": [], "stable": None},
+        "sensitivity": {
+            "evaluated": bool(weight_scenarios),
+            "weight_scenarios": [dict(item) for item in weight_scenarios],
+            "winner_ids": [],
+            "stable": None,
+            "consistent_with_primary": None,
+        },
         "decision_status": None,
         "authority": {
             "candidate_only": True,
@@ -472,8 +488,12 @@ def evaluate_remediation_candidates(
             unique = set(scenario_winners)
             record["sensitivity"] = {
                 "evaluated": True,
+                "weight_scenarios": [dict(item) for item in weight_scenarios],
                 "winner_ids": scenario_winners,
                 "stable": len(unique) == 1 and None not in unique,
+                "consistent_with_primary": (
+                    len(unique) == 1 and None not in unique and scenario_winners[0] == winner
+                ),
             }
             if (not record["sensitivity"]["stable"]
                     or (scenario_winners and scenario_winners[0] != winner)):
