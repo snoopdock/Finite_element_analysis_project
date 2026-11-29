@@ -11,6 +11,8 @@ from pathlib import Path
 from tools.ae32c_source_snapshot_manifest import capture_manifest, verify_manifest
 from audit_engine.semantic_audit.ae32c.git_object_source import GitObjectSourceProvider
 from audit_engine.semantic_audit.ae32a.audit import audit_repository
+from audit_engine.semantic_audit.epistemic.source_inventory import build_source_extractor_inventory
+from audit_engine.semantic_audit.epistemic.extractor_execution import build_extractor_execution_report, verify_extractor_execution_report
 
 
 class GitObjectSourceProviderTests(unittest.TestCase):
@@ -58,6 +60,29 @@ class GitObjectSourceProviderTests(unittest.TestCase):
             self.assertNotIn("scratch.py", paths)
             self.assertEqual(report["audit"]["source_provider"]["consistency_class"],
                              "IMMUTABLE_GIT_OBJECTS")
+
+
+    def test_epistemic_extractor_consumes_the_same_pinned_git_object_provider(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self._repository(root)
+            manifest = self._verified_manifest(root)
+            provider = GitObjectSourceProvider(root, manifest)
+            inventory = build_source_extractor_inventory(manifest)
+            # Deliberately diverge the worktree after pinning. Extraction must
+            # continue to consume committed bytes, not these replacement bytes.
+            (root / "src" / "module.py").write_text("CHANGED = True\\n", encoding="utf-8")
+            report = build_extractor_execution_report(manifest, inventory, source_reader=provider)
+            committed = next(x for x in report["outcomes"] if x["source_path"] == "src/module.py")
+            self.assertEqual(committed["status"], "EXECUTED")
+            self.assertTrue(any(x["symbol"] == "VALUE" for x in committed["result"]["symbols"]))
+            self.assertFalse(any(x["symbol"] == "CHANGED" for x in committed["result"]["symbols"]))
+            if self.symlink_available:
+                linked = next(x for x in report["outcomes"] if x["source_path"] == "src/linked.py")
+                self.assertEqual(linked["status"], "UNSUPPORTED_INPUT")
+                self.assertEqual(linked["diagnostic_code"], "source_not_regular_file_blob")
+            replay = verify_extractor_execution_report(manifest, inventory, report, source_reader=provider)
+            self.assertTrue(replay["replay_matches"])
 
     def test_worktree_mutation_does_not_change_committed_source_bytes(self):
         with tempfile.TemporaryDirectory() as temp:
