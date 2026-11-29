@@ -36,7 +36,7 @@ def public_bytes(private):
 
 def make_config(*, approval_private, ledger_private, outsider_private=None,
                 approval_revoked_at=None, ledger_revoked_at=None,
-                ledger_quorum=1, policy_signers_extra=()):
+                ledger_quorum=1, second_ledger_private=None):
     approval_public = public_bytes(approval_private)
     ledger_public = public_bytes(ledger_private)
     approval_signer = {
@@ -56,6 +56,16 @@ def make_config(*, approval_private, ledger_private, outsider_private=None,
         "revoked_at": ledger_revoked_at,
     }
     signers = [approval_signer, ledger_signer]
+    if second_ledger_private is not None:
+        second_public = public_bytes(second_ledger_private)
+        signers.append({
+            "key_id": "ledger-key-0002",
+            "public_key_ed25519": base64.b64encode(second_public).decode("ascii"),
+            "roles": ["ledger_approver"],
+            "not_before": NOW - 600,
+            "not_after": NOW + 7200,
+            "revoked_at": None,
+        })
     policy_signers = [{
         "key_id": "approval-key-0001",
         "public_key_sha256": hashlib.sha256(approval_public).hexdigest(),
@@ -286,11 +296,32 @@ def test_role_aware_ledger_rejects_event_signed_after_revocation():
 def test_role_aware_ledger_rejects_insufficient_event_quorum():
     approval_key = Ed25519PrivateKey.generate()
     ledger_key = Ed25519PrivateKey.generate()
+    second_ledger_key = Ed25519PrivateKey.generate()
     config, _, _ = make_config(
-        approval_private=approval_key, ledger_private=ledger_key, ledger_quorum=2
+        approval_private=approval_key, ledger_private=ledger_key,
+        second_ledger_private=second_ledger_key, ledger_quorum=2,
     )
-    with pytest.raises(RoleAwareVerificationError, match="role_aware_ledger_policy_invalid"):
-        build_role_aware_ledger_policy(config)
+    payload = {
+        "approval_id": "approval-ledger-0001",
+        "nonce": "nonce-ledger-000000001",
+        "approval_record_sha256": "a" * 64,
+        "repair_sha256": "b" * 64,
+        "base_snapshot_sha256": "c" * 64,
+        "after_snapshot_sha256": "d" * 64,
+        "approval_policy_sha256": "e" * 64,
+        "expires_at": NOW + 3600,
+    }
+    event = build_event(
+        event_id="issue-event-0001", event_type="approval_issued",
+        recorded_at=RECORDED_AT,
+        actor={"actor_id": "ledger-service", "actor_type": "system"},
+        payload=payload, previous_record_sha256=None,
+        signing_keys={"ledger-key-0001": ledger_key},
+    )
+    snapshot = LedgerSnapshot("1" * 40, "2" * 40,
+                              {"issue-event-0001.json": event_bytes(event)})
+    with pytest.raises(LedgerIntegrityError, match="event_signature_quorum_not_met"):
+        verify_role_aware_ledger_snapshot(snapshot, config)
 
 
 def test_approval_verifier_uses_external_root_and_policy_pin():
