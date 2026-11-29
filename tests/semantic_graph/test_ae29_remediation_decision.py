@@ -85,9 +85,13 @@ def _space(candidates=None, *, status="EXHAUSTIVE", unsupported=None, truncation
         "generator_version": "1.0.0",
         "status": status,
         "domain": {
-            "operator_ids": ["replace-config-value"],
+            "operator_ids": sorted({
+                action["operator_id"] for candidate in candidates for action in candidate["actions"]
+            }) or ["replace-config-value"],
             "parameter_bounds": {"target_count": [1, 2]},
-            "max_composition_depth": 1,
+            "max_composition_depth": max(
+                [len(candidate["actions"]) for candidate in candidates] or [1]
+            ),
             "max_candidates": 8,
         },
         "boundary_statement": "Only the declared one-step operator and bounded target domain are represented.",
@@ -341,6 +345,26 @@ class RemediationDecisionTests(unittest.TestCase):
         malformed = seal_candidate_space(body)
         with self.assertRaisesRegex(
             RemediationDecisionError, "hard_constraint_policy_digest_mismatch"
+        ):
+            evaluate_remediation_candidates(malformed, decision_rule="PARETO")
+
+    def test_action_operator_must_be_in_declared_generator_domain(self):
+        space = _space()
+        body = copy.deepcopy({k: v for k, v in space.items() if k != "candidate_space_sha256"})
+        body["generation"]["domain"]["operator_ids"] = ["different-operator"]
+        malformed = seal_candidate_space(body)
+        with self.assertRaisesRegex(
+            RemediationDecisionError, "candidate_operator_outside_declared_domain"
+        ):
+            evaluate_remediation_candidates(malformed, decision_rule="PARETO")
+
+    def test_candidate_count_cannot_exceed_declared_generator_bound(self):
+        space = _space()
+        body = copy.deepcopy({k: v for k, v in space.items() if k != "candidate_space_sha256"})
+        body["generation"]["domain"]["max_candidates"] = 1
+        malformed = seal_candidate_space(body)
+        with self.assertRaisesRegex(
+            RemediationDecisionError, "candidate_generator_bound_exceeded"
         ):
             evaluate_remediation_candidates(malformed, decision_rule="PARETO")
 
