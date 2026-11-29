@@ -1,7 +1,11 @@
 # AE-32C M7.5.35 — Composition-Checked Deterministic Repair Compilation
 
-**Disposition:** Composition checker and bounded deterministic compiler implemented; exact-source validation pending  
+**Disposition:** Implemented and exact-source validated  
 **Branch:** `stage1/section-uuids`  
+**Validated source/test revision:** `3a741ff2df36dd8436b6f0f590ae036353959dcb`  
+**AE-32C source/graph workflow:** [46225994406](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46225994406) — success  
+**Five-backend E.8.5/E.8.8 conformance:** [46225994392](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46225994392) — success; NetworkX, SciPy, python-igraph, graph-tool, SNAP and aggregate summary passed  
+**Controller/compiler suite:** 23/23 tests passed in the source/graph workflow  
 **Schemas:**
 - `ae29/action-composition-receipt/v1`
 - `ae29/deterministic-repair-proposal/v1`
@@ -94,7 +98,7 @@ The compiler returns a new immutable in-memory `RepositorySnapshot` as a predict
 
 ## 3. Approval is intentionally not implemented as a caller assertion
 
-A repository search found no configured trusted signer key, approval policy ID, or deterministic-remediation approval trust store. The existing live-evaluation documentation discusses GitHub Environment required reviewers as an optional workflow boundary; that is not, by itself, a signed approval record bound to a particular repair proposal.
+A search of tracked repository source found no declared trusted signer key, approval policy ID, or deterministic-remediation approval trust store. This source search does not inspect GitHub Environment settings or private repository secrets. The existing live-evaluation documentation discusses GitHub Environment required reviewers as an optional workflow boundary; that is not, by itself, a signed approval record bound to a particular repair proposal.
 
 A boolean, arbitrary public key supplied alongside the approval, or self-asserted reviewer name would not establish trusted approval. The proposal therefore records:
 
@@ -107,7 +111,7 @@ A later approval milestone must first provision a trust root outside the proposa
 
 ## 4. Tests
 
-The compiler tests are added to `tests/semantic_graph/test_ae29_remediation_controller.py` and run by the existing AE-32C source/graph workflow. They cover:
+The 12 compiler tests are added to `tests/semantic_graph/test_ae29_remediation_controller.py` and run by the existing AE-32C source/graph workflow. Together with the 11 M7.5.34 intake tests, the workflow executed 23 tests. They cover:
 
 1. successful byte-span composition and postcondition checking;
 2. action-manifest digest mismatch;
@@ -122,7 +126,7 @@ The compiler tests are added to `tests/semantic_graph/test_ae29_remediation_cont
 11. explicit absence of approval and mutation authority;
 12. protected-path rejection.
 
-The existing M7.5.34 handoff and decision tests remain in the same test module. Exact-source workflow results must be attached before this milestone is marked validated.
+The existing M7.5.34 handoff and decision tests remain in the same test module. At exact revision `3a741ff2df36dd8436b6f0f590ae036353959dcb`, all 23 tests passed; the complete AE-32C source/graph workflow succeeded, and the five-backend conformance workflow plus aggregate summary succeeded.
 
 ## 5. Explicit limitations
 
