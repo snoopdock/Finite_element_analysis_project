@@ -17,10 +17,7 @@ from .assurance_store import AssuranceStore
 from .coverage import EpistemicCoverageManifest
 from .coverage_dossier import CoverageDossierStore, _canonical
 from .dossier_verification import verify_coverage_dossier_replay
-from .extractor_execution import (
-    SOURCE_READER_SCHEMA as EXECUTION_SOURCE_READER_SCHEMA,
-    verify_extractor_execution_report,
-)
+from .extractor_execution import verify_extractor_execution_report
 from .source_reader import SourceReader
 from .rule_coverage import RuleCoveragePlan, verify_rule_derived_manifest
 from .source_inventory import verify_source_extractor_inventory
@@ -173,7 +170,7 @@ def build_execution_obligation_reconciliation(
     unresolved_semantic = [x["obligation_id"] for x in assessments if x["kind"] == "typed_evidence"]
     payload = {
         "schema": SOURCE_READER_SCHEMA if source_reader is not None else SCHEMA,
-        **({"source_reader_identity": dict(source_reader.snapshot_identity())}
+        **({"source_reader_identity": execution_report.get("source_reader_identity")}
            if source_reader is not None else {}),
         "dossier_id": dossier_id,
         "dossier_sha256": _digest(dossier),
