@@ -13,10 +13,12 @@ permissions:
   contents: read
 
 jobs:
-  evidence-structure:
+  conformance:
     name: Verify untrusted evidence and trust-input contracts
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
+    permissions:
+      contents: read
     steps:
       - name: Checkout event revision
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -32,6 +34,7 @@ jobs:
           python -m pip install --disable-pip-version-check \
             "jsonschema==4.25.1" \
             "requests>=2.31,<3" \
+            "cryptography>=44.0.0,<47.0.0" \
             "pytest>=7.0.0,<9.0.0"
 
       - name: Compile decision ledger package and integration builder
@@ -54,5 +57,93 @@ jobs:
       - name: Run A4 authoritative ledger checkpoint tests
         run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_authoritative_ledger.py
 
-      - name: Run A4 independent runner attestation tests
+      - name: Run A4 legacy external runner-attestor contract tests
         run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_runner_attestation.py
+
+      - name: Run A4 GitHub-native artifact-attestation policy tests
+        run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_github_artifact_attestation.py
+
+      - name: Create conformance receipt after all suites pass
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          receipt = {
+              "schema": "ae-a4-conformance-receipt/v1",
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "source_revision": os.environ["GITHUB_SHA"],
+              "source_ref": os.environ["GITHUB_REF"],
+              "workflow_ref": os.environ["GITHUB_WORKFLOW_REF"],
+              "workflow_sha": os.environ["GITHUB_WORKFLOW_SHA"],
+              "workflow_run_id": int(os.environ["GITHUB_RUN_ID"]),
+              "run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+              "result": "all_conformance_suites_passed",
+              "suites": [
+                  "evidence_bundle_structure",
+                  "github_run_workflow_artifact_provenance",
+                  "externally_pinned_trust_configuration",
+                  "role_aware_cryptographic_verification",
+                  "authoritative_ledger_checkpoint",
+                  "legacy_external_runner_attestor_contract",
+                  "github_native_artifact_attestation_policy",
+              ],
+          }
+          Path("a4-conformance-receipt.json").write_text(
+              json.dumps(receipt, sort_keys=True, separators=(",", ":")) + "\\n",
+              encoding="utf-8",
+          )
+          PY
+
+      - name: Retain conformance receipt as a GitHub Actions artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a4-conformance-receipt
+          path: a4-conformance-receipt.json
+          if-no-files-found: error
+          retention-days: 90
+
+  github-attestation:
+    name: Create and verify GitHub-native provenance
+    needs: conformance
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: Download conformance receipt
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: a4-conformance-receipt
+          path: evidence
+
+      - name: Generate GitHub artifact attestation
+        id: attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: evidence/a4-conformance-receipt.json
+
+      - name: Verify signature, repository, signer workflow, source and subject
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh version
+          gh attestation verify evidence/a4-conformance-receipt.json \
+            --repo "$GITHUB_REPOSITORY" \
+            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/m7_5_38_a4_evidence_bundle_conformance.yml" \
+            --source-digest "$GITHUB_SHA" \
+            --source-ref "$GITHUB_REF" \
+            --predicate-type "https://slsa.dev/provenance/v1" \
+            --format json > evidence/a4-attestation-verification.json
+
+      - name: Retain GitHub attestation verification result
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a4-github-attestation-verification
+          path: evidence/a4-attestation-verification.json
+          if-no-files-found: error
+          retention-days: 90
