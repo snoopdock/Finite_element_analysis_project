@@ -10,6 +10,7 @@ import hashlib
 import json
 import sqlite3
 from pathlib import Path
+from .source_reader import SourceReader, SourceReaderError, verify_source_reader, read_source_entry
 from typing import Any, Mapping
 
 from audit_engine.semantic_audit.ae32c.rule_contracts import resolve_rule, rule_registry
@@ -59,8 +60,8 @@ def _digest(value: Any) -> str:
     return hashlib.sha256(_canonical(value)).hexdigest()
 
 
-def _source_line(root: Path, path: str, line: int) -> tuple[str, str]:
-    raw = (root / path).read_bytes()
+def _source_line(root: Path | None, path: str, line: int, source_reader: SourceReader | None = None) -> tuple[str, str]:
+    raw = read_source_entry(source_reader,path) if source_reader is not None else (root / path).read_bytes()
     lines = raw.splitlines()
     if line < 1 or line > len(lines):
         raise TypedEvidenceError("extractor_line_outside_source:" + path)
@@ -88,7 +89,8 @@ def _observation(payload: dict[str, Any]) -> dict[str, Any]:
 
 def derive_typed_evidence_observations(
     *, plan: RuleCoveragePlan, inventory: Mapping[str, Any],
-    execution_report: Mapping[str, Any], repository_root: str | Path,
+    execution_report: Mapping[str, Any], repository_root: str | Path | None = None,
+    source_reader: SourceReader | None = None,
 ) -> dict[str, Any]:
     """Derive limited structural observations and explicit unresolved obligations.
 
@@ -115,9 +117,19 @@ def derive_typed_evidence_observations(
     if set(candidate_by_id) != set(outcome_by_id):
         raise TypedEvidenceError("candidate_outcome_identity_set_mismatch")
 
-    root = Path(repository_root).expanduser().resolve(strict=True)
-    if not root.is_dir():
-        raise TypedEvidenceError("repository_root_not_directory")
+    root = None
+    if source_reader is not None:
+        try:
+            verify_source_reader(source_reader,{"source_snapshot_id":plan.source_snapshot_id,
+                "source_inventory":inventory},inventory)
+        except SourceReaderError as exc:
+            raise TypedEvidenceError("source_provider_identity_invalid:"+str(exc)) from exc
+    else:
+        if repository_root is None:
+            raise TypedEvidenceError("repository_root_or_source_reader_required")
+        root = Path(repository_root).expanduser().resolve(strict=True)
+        if not root.is_dir():
+            raise TypedEvidenceError("repository_root_not_directory")
     observations: list[dict[str, Any]] = []
     unresolved: list[dict[str, str]] = []
     source_snapshot_id = plan.source_snapshot_id
@@ -131,7 +143,7 @@ def derive_typed_evidence_observations(
         )
         line_hash = None
         if line is not None:
-            _, line_hash = _source_line(root, source_path, line)
+            _, line_hash = _source_line(root, source_path, line, source_reader)
         payload = {
             "schema": "ae32c/typed-evidence-observation/v1",
             "source_snapshot_id": source_snapshot_id,
@@ -277,7 +289,8 @@ def derive_typed_evidence_observations(
 def verify_typed_evidence_observation_bundle(
     bundle: Mapping[str, Any], *, plan: RuleCoveragePlan,
     source_manifest: Mapping[str, Any], inventory: Mapping[str, Any],
-    execution_report: Mapping[str, Any], repository_root: str | Path,
+    execution_report: Mapping[str, Any], repository_root: str | Path | None = None,
+    source_reader: SourceReader | None = None,
 ) -> dict[str, Any]:
     if not isinstance(bundle, Mapping):
         raise TypedEvidenceError("bundle_must_be_an_object")
@@ -288,14 +301,14 @@ def verify_typed_evidence_observation_bundle(
         raise TypedEvidenceError("bundle_digest_mismatch")
     try:
         verify_source_extractor_inventory(source_manifest, inventory)
-        verify_extractor_execution_report(source_manifest, inventory, execution_report, repository_root)
+        verify_extractor_execution_report(source_manifest, inventory, execution_report, repository_root, source_reader=source_reader)
     except (ValueError, KeyError, TypeError) as exc:
         raise TypedEvidenceError("upstream_evidence_verification_failed:" + type(exc).__name__) from exc
     if source_manifest.get("source_snapshot_id") != plan.source_snapshot_id:
         raise TypedEvidenceError("source_snapshot_mismatch")
     expected = derive_typed_evidence_observations(
         plan=plan, inventory=inventory, execution_report=execution_report,
-        repository_root=repository_root)
+        repository_root=repository_root, source_reader=source_reader)
     if _canonical(expected) != _canonical(submitted):
         raise TypedEvidenceError("bundle_semantic_replay_mismatch")
     return {"bundle_sha256": digest, "semantic_integrity": True,
