@@ -5,6 +5,7 @@ import copy
 import hashlib
 import hmac
 import os
+import sqlite3
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -368,6 +369,23 @@ class RemediationTrustTests(unittest.TestCase):
                 results = list(pool.map(lambda _: attempt(), range(2)))
             self.assertEqual(results.count("consumed"), 1)
             self.assertEqual(results.count("approval_id_or_nonce_already_consumed"), 1)
+
+    def test_incompatible_ledger_schema_fails_closed(self):
+        helper, _, compiled, _, _ = self._fixtures()
+        policy, keyring, approval = self._approval_inputs(helper, compiled["repair_proposal"])
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "old-ledger.sqlite3")
+            with sqlite3.connect(path) as connection:
+                connection.execute("CREATE TABLE ledger_metadata (singleton INTEGER PRIMARY KEY, schema_version TEXT NOT NULL)")
+                connection.execute("INSERT INTO ledger_metadata VALUES (1, 'future-ledger-schema')")
+            os.chmod(path, 0o600)
+            with self.assertRaisesRegex(RemediationTrustError, "approval_ledger_schema_version_mismatch"):
+                consume_repair_approval_once(
+                    repair_proposal=compiled["repair_proposal"], approval_record=approval,
+                    trusted_policy=policy, trusted_keyring=keyring,
+                    expected_policy_sha256=policy["policy_sha256"], now_epoch=2200,
+                    ledger_path=path,
+                )
 
     def test_ledger_requires_absolute_path_and_restrictive_permissions(self):
         helper, _, compiled, _, _ = self._fixtures()
