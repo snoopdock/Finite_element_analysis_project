@@ -92,6 +92,33 @@ class ExecutionObligationReconciliationTests(unittest.TestCase):
         self.assertFalse(report["summary"]["epistemic_coverage_upgraded"])
         self.assertFalse(report["summary"]["coverage_dossier_mutated"])
 
+    def test_provider_backed_execution_reconciles_with_same_reader_identity(self):
+        class Reader:
+            def __init__(self, source, raw):
+                self.source=source; self.raw=raw
+                self.entries={x["path"]:dict(x) for x in source["source_inventory"]["entries"]}
+            def snapshot_identity(self):
+                return {"schema":"test/source-reader/v1",
+                        "source_snapshot_id":self.source["source_snapshot_id"],
+                        "source_inventory_sha256":self.source["source_inventory"]["sha256"],
+                        "commit_oid":self.source.get("source",{}).get("commit_oid")}
+            def entry_metadata(self,path): return dict(self.entries[path])
+            def read_entry(self,path): return self.raw[path]
+        reader=Reader(self.source,{"src/app.py":self.py})
+        execution=build_extractor_execution_report(self.source,self.inventory,source_reader=reader)
+        args=self.kwargs()
+        args["execution_report"]=execution
+        args["repository_root"]=None
+        args["source_reader"]=reader
+        report=build_and_persist_execution_obligation_reconciliation(
+            reconciliation_store=self.reconciliations,**args)
+        self.assertEqual(report["schema"],
+                         "ae32c/execution-obligation-reconciliation/v2")
+        self.assertEqual(report["source_reader_identity"],execution["source_reader_identity"])
+        replay=verify_execution_obligation_reconciliation(
+            report["reconciliation_sha256"],reconciliation_store=self.reconciliations,**args)
+        self.assertTrue(replay["semantic_replay"])
+
     def test_replay_rederives_entire_reconciliation(self):
         report = build_and_persist_execution_obligation_reconciliation(
             reconciliation_store=self.reconciliations,**self.kwargs())
