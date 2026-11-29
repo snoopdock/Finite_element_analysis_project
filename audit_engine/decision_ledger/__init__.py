@@ -13,7 +13,10 @@ from .evidence import (
     EVIDENCE_BUNDLE_SCHEMA_VERSION, EvidenceBundleError, EvidenceBundleInspection,
     canonical_evidence_json, inspect_evidence_bundle,
 )
-from .evidence_acceptance import (\n    EvidenceAcceptanceError, EvidenceAcceptanceResult, verify_evidence_acceptance,\n)\nfrom .github_artifact_attestation import (
+from .evidence_acceptance import (
+    EvidenceAcceptanceError, EvidenceAcceptanceResult, verify_evidence_acceptance,
+)
+from .github_artifact_attestation import (
     ExpectedGitHubAttestation, GitHubArtifactAttestationError,
     GitHubArtifactAttestationResult, verify_github_artifact_attestation,
 )
@@ -54,6 +57,7 @@ __all__ = [
     "ExpectedRunnerExecution", "RunnerAttestationError", "RunnerAttestationResult",
     "RunnerAttestorTrust", "RunnerAttestorKey", "load_runner_attestor_trust",
     "verify_runner_attestation",
-    "EvidenceAcceptanceError", "EvidenceAcceptanceResult", "verify_evidence_acceptance",\n    "ExpectedGitHubAttestation", "GitHubArtifactAttestationError",
+    "EvidenceAcceptanceError", "EvidenceAcceptanceResult", "verify_evidence_acceptance",
+    "ExpectedGitHubAttestation", "GitHubArtifactAttestationError",
     "GitHubArtifactAttestationResult", "verify_github_artifact_attestation",
 ]
