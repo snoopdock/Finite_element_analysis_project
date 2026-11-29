@@ -295,6 +295,22 @@ class RemediationTrustTests(unittest.TestCase):
             now_epoch=2200,
             )
 
+    def test_runner_attestation_must_match_independent_source_and_run_metadata(self):
+        _, _, _, _, validation = self._fixtures()
+        policy, keys, attestation = self._runner_inputs(validation)
+        with self.assertRaisesRegex(RemediationTrustError, "runner_attestation_source_revision_binding_mismatch"):
+            verify_validation_runner_attestation(
+                validation_result=validation, attestation=attestation,
+                trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
+                trusted_public_keys=keys,
+                expected_source_revision="e" * 40,
+                expected_workflow_run_id="46300000000",
+                expected_runner_image_digest="sha256:" + "b" * 64,
+                expected_test_evidence_sha256="c" * 64,
+                expected_rule_registry_sha256="d" * 64,
+                now_epoch=2200,
+            )
+
     def test_incomplete_runner_coverage_is_rejected(self):
         _, _, _, _, validation = self._fixtures()
         policy, keys, attestation = self._runner_inputs(validation)
