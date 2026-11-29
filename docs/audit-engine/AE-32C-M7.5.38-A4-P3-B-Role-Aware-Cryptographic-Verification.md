@@ -52,7 +52,7 @@ Ledger events use the existing signatures array and can enforce multi-signer eve
 
 ## 4. Tests
 
-New suite: `tests/semantic_graph/test_m7_5_38_a4_role_verification.py` (10 tests).
+New suite: `tests/semantic_graph/test_m7_5_38_a4_role_verification.py` (11 tests).
 
 It covers:
 
