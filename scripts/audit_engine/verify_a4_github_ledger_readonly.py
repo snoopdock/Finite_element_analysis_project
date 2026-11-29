@@ -7,6 +7,9 @@ from pathlib import Path
 import re
 import sys
 
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPOSITORY_ROOT))
+
 from audit_engine.decision_ledger.github_store import GitHubGitStore
 from audit_engine.decision_ledger.ledger import LedgerPolicy, verify_snapshot
 
