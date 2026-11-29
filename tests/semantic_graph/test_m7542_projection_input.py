@@ -172,14 +172,15 @@ class ProjectionInputEnvelopeTests(unittest.TestCase):
 
     def test_worktree_or_non_git_reader_cannot_enter_projection_profile(self):
         envelope = build_projection_input_envelope(**self._args())
+        original_reader = self.reader
         class WorktreeReader:
             def snapshot_identity(self):
-                identity = self.reader.snapshot_identity()
+                identity = original_reader.snapshot_identity()
                 identity["consistency_class"] = "WORKTREE"
                 identity["source_scope"] = "worktree"
                 return identity
-            def entry_metadata(self, path): return self.reader.entry_metadata(path)
-            def read_entry(self, path): return self.reader.read_entry(path)
+            def entry_metadata(self, path): return original_reader.entry_metadata(path)
+            def read_entry(self, path): return original_reader.read_entry(path)
         args = self._args()
         args["source_reader"] = WorktreeReader()
         with self.assertRaisesRegex(ProjectionInputEnvelopeError, "source_reader_not_exact_immutable_git_object_provider"):
