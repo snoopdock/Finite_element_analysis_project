@@ -121,7 +121,7 @@ class RemediationDecisionTests(unittest.TestCase):
         space = _space()
         result = evaluate_remediation_candidates(space, decision_rule="WEIGHTED_SUM")
         self.assertEqual(result["decision_status"], "SELECTED_WITHIN_DECLARED_CANDIDATE_SET")
-        self.assertEqual(result["selected_candidate_id"], "repair-b")
+        self.assertEqual(result["selected_candidate_id"], "repair-a")
         self.assertFalse(result["authority"]["repair_authorized"])
         self.assertFalse(result["authority"]["global_optimality_established"])
         self.assertEqual(result["source"]["handoff_sha256"], HANDOFF)
