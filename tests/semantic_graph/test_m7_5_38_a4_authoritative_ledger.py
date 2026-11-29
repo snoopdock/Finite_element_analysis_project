@@ -194,7 +194,7 @@ def test_rejects_wrong_repository_numeric_or_name_identity():
 
 
 def test_rejects_substituted_ref_identity():
-    cfg, session, _, _ = make_fixture()
+    cfg, session, _, _, _private = make_fixture()
     base = "https://api.github.com/repos/" + REPO
     session.routes[base + "/git/ref/heads/stage1/section-uuids-ledger"] = Response({
         "ref": "refs/heads/attacker-branch",
@@ -208,7 +208,7 @@ def test_rejects_substituted_ref_identity():
     ("ahead", "5" * 40, 1, 0), ("ahead", CHECKPOINT, 0, 0),
 ])
 def test_rejects_moved_back_or_non_descendant_ref(status, merge, ahead, behind):
-    cfg, session, _, _ = make_fixture()
+    cfg, session, _, _, _private = make_fixture()
     url = "https://api.github.com/repos/" + REPO + "/compare/" + CHECKPOINT + "..." + CURRENT + "?per_page=1"
     session.routes[url] = Response({"status": status, "ahead_by": ahead,
         "behind_by": behind, "merge_base_commit": {"sha": merge}})
@@ -217,7 +217,7 @@ def test_rejects_moved_back_or_non_descendant_ref(status, merge, ahead, behind):
 
 
 def test_rejects_checkpoint_tip_digest_mismatch():
-    cfg, session, _, _ = make_fixture()
+    cfg, session, _, _, _private = make_fixture()
     cfg = replace(cfg, ledger_checkpoint_tip="f" * 64)
     with pytest.raises(AuthoritativeLedgerError, match="event_chain_invalid"):
         verify_authoritative_ledger(cfg, now_epoch=NOW, session=session)
@@ -239,8 +239,7 @@ def test_rejects_truncated_event_chain_missing_checkpoint_prefix():
 
 
 def test_rejects_forked_ledger():
-    cfg, session, first, second = make_fixture()
-    private = Ed25519PrivateKey.generate()
+    cfg, session, first, second, private = make_fixture()
     # A second child of the checkpoint creates a branch in the hash chain.
     fork = build_event(
         event_id="policy-event-0003", event_type="trust_policy_changed",
@@ -267,7 +266,7 @@ def test_rejects_forked_ledger():
 
 
 def test_rejects_tampered_event_bytes():
-    cfg, session, _, _ = make_fixture()
+    cfg, session, _, _, _private = make_fixture()
     base = "https://api.github.com/repos/" + REPO
     session.routes[base + "/git/blobs/" + format(1, "040x")] = Response({
         "encoding": "base64", "content": base64.b64encode(b'{"tampered":true}\n').decode("ascii")})
@@ -276,7 +275,7 @@ def test_rejects_tampered_event_bytes():
 
 
 def test_rejects_truncated_recursive_git_tree():
-    cfg, session, _, _ = make_fixture()
+    cfg, session, _, _, _private = make_fixture()
     base = "https://api.github.com/repos/" + REPO
     session.routes[base + "/git/trees/" + TREE_CURRENT + "?recursive=1"] = Response({
         "truncated": True, "tree": []})
@@ -285,7 +284,7 @@ def test_rejects_truncated_recursive_git_tree():
 
 
 def test_rejects_missing_checkpoint_commit_and_api_errors():
-    cfg, session, _, _ = make_fixture()
+    cfg, session, _, _, _private = make_fixture()
     base = "https://api.github.com/repos/" + REPO
     session.routes[base + "/git/commits/" + CHECKPOINT] = Response({}, 404)
     with pytest.raises(AuthoritativeLedgerError, match="object_not_found"):
@@ -293,7 +292,7 @@ def test_rejects_missing_checkpoint_commit_and_api_errors():
 
 
 def test_rejects_separate_ledger_repository_without_numeric_identity_pin():
-    cfg, session, _, _ = make_fixture()
+    cfg, session, _, _, _private = make_fixture()
     cfg = replace(cfg, ledger_repository="other-owner/ledger-repository")
     with pytest.raises(AuthoritativeLedgerError, match="numeric_identity_not_pinned"):
         verify_authoritative_ledger(cfg, now_epoch=NOW, session=session)
