@@ -320,7 +320,7 @@ class RemediationDecisionTests(unittest.TestCase):
             space, result, decision_rule="WEIGHTED_SUM"
         )["valid"])
         tampered = copy.deepcopy(result)
-        tampered["selected_candidate_id"] = "repair-a"
+        tampered["selected_candidate_id"] = "repair-b"
         with self.assertRaisesRegex(RemediationDecisionError, "decision_replay_mismatch"):
             verify_remediation_decision(space, tampered, decision_rule="WEIGHTED_SUM")
 
