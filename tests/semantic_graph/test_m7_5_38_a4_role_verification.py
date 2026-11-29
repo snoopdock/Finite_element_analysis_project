@@ -325,6 +325,40 @@ def test_role_aware_ledger_rejects_insufficient_event_quorum():
         verify_role_aware_ledger_snapshot(snapshot, config, now_epoch=NOW)
 
 
+def test_role_aware_ledger_accepts_sufficient_distinct_event_signatures():
+    approval_key = Ed25519PrivateKey.generate()
+    ledger_key = Ed25519PrivateKey.generate()
+    second_ledger_key = Ed25519PrivateKey.generate()
+    config, _, _ = make_config(
+        approval_private=approval_key, ledger_private=ledger_key,
+        second_ledger_private=second_ledger_key, ledger_quorum=2,
+    )
+    payload = {
+        "approval_id": "approval-ledger-0002",
+        "nonce": "nonce-ledger-000000002",
+        "approval_record_sha256": "a" * 64,
+        "repair_sha256": "b" * 64,
+        "base_snapshot_sha256": "c" * 64,
+        "after_snapshot_sha256": "d" * 64,
+        "approval_policy_sha256": "e" * 64,
+        "expires_at": NOW + 3600,
+    }
+    event = build_event(
+        event_id="issue-event-0002", event_type="approval_issued",
+        recorded_at=RECORDED_AT,
+        actor={"actor_id": "ledger-service", "actor_type": "system"},
+        payload=payload, previous_record_sha256=None,
+        signing_keys={
+            "ledger-key-0001": ledger_key,
+            "ledger-key-0002": second_ledger_key,
+        },
+    )
+    snapshot = LedgerSnapshot("3" * 40, "4" * 40,
+                              {"issue-event-0002.json": event_bytes(event)})
+    verified = verify_role_aware_ledger_snapshot(snapshot, config, now_epoch=NOW)
+    assert len(verified.ordered_events) == 1
+
+
 def test_approval_verifier_uses_external_root_and_policy_pin():
     approval_key = Ed25519PrivateKey.generate()
     ledger_key = Ed25519PrivateKey.generate()
