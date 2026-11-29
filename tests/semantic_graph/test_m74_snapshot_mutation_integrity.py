@@ -28,6 +28,7 @@ from audit_engine.semantic_audit.graph.backend.networkx_traversal import (
     NetworkXGraphTraversalEngine,
 )
 from audit_engine.semantic_audit.graph.service import SemanticGraphAnalysisService
+from audit_engine.semantic_audit.graph.queries import GraphQuery, QueryType
 
 
 BACKENDS = ("networkx", "scipy", "igraph", "graph-tool", "snap")
@@ -171,6 +172,60 @@ def test_g4_evidence_provenance_is_detached_from_graph_and_serialized_copies(bac
         assert graph.edges[0].attributes["nested"]["occurrence"] == 1
     finally:
         _close_worker(engine, backend)
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_g4_analysis_engine_and_all_analyzers_share_one_owned_snapshot(backend):
+    _require_backend(backend)
+    graph = _integrity_graph()
+    service = SemanticGraphAnalysisService(
+        graph, traversal_backend=backend, verify_backend_parity=False,
+    )
+    analysis_engine = service.engine
+    try:
+        assert analysis_engine.graph is analysis_engine.traversal_engine.graph
+        assert analysis_engine.graph is not graph
+        assert all(
+            analyzer.graph is analysis_engine.graph
+            for analyzer in analysis_engine._analyzers.values()
+        )
+    finally:
+        _close_worker(analysis_engine.traversal_engine, backend)
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_g4_analysis_orchestrator_rejects_caller_mutation_after_analysis(backend, monkeypatch):
+    """The orchestration postflight covers direct analyzer graph reads too."""
+    _require_backend(backend)
+    graph = _integrity_graph()
+    service = SemanticGraphAnalysisService(
+        graph, traversal_backend=backend, verify_backend_parity=False,
+    )
+    analysis_engine = service.engine
+    analyzer = analysis_engine._analyzers[QueryType.IMPACT]
+    original_analyze = analyzer.analyze
+    mutation_applied = False
+
+    def mutate_caller_after_analysis(query):
+        nonlocal mutation_applied
+        result = original_analyze(query)
+        graph.nodes[2].metadata["source"]["sha256"] = "d" * 64
+        mutation_applied = True
+        return result
+
+    monkeypatch.setattr(analyzer, "analyze", mutate_caller_after_analysis)
+    query = GraphQuery(
+        query_id="g4-orchestrator-source-binding",
+        query_type=QueryType.IMPACT,
+        source_entities=("A",),
+    )
+    try:
+        with pytest.raises(RuntimeError, match="canonical_graph_changed:after_analysis"):
+            analysis_engine.execute(query)
+        assert mutation_applied is True
+        assert analysis_engine.graph.nodes[2].metadata["source"]["sha256"] == "c" * 64
+    finally:
+        _close_worker(analysis_engine.traversal_engine, backend)
 
 
 def _tamper_off_path_native_graph(engine, backend: str, marker: str) -> bool:
