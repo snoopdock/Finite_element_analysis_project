@@ -461,3 +461,16 @@ def test_external_trust_roots_drive_git_issue_and_one_time_consumption():
     assert final_state.consumed_approvals == frozenset({"approval-real-0001"})
     assert result["repository_mutation_authorized"] is False
     assert result["commit_or_merge_authorized"] is False
+
+
+def test_role_aware_policy_rejects_expired_external_trust_configuration():
+    approval_key = Ed25519PrivateKey.generate()
+    ledger_key = Ed25519PrivateKey.generate()
+    config, _, _ = make_config(
+        approval_private=approval_key, ledger_private=ledger_key
+    )
+    with pytest.raises(
+        RoleAwareVerificationError,
+        match="trust_configuration_expired_or_not_yet_valid",
+    ):
+        build_role_aware_ledger_policy(config, now_epoch=config.expires_at)
