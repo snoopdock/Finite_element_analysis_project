@@ -248,6 +248,19 @@ def consume_approval(
                 raise ApprovalConsumptionError(
                     "ambiguous_outcome_authority_unavailable"
                 ) from recovery_exc
+            # Absence is not assumed to mean failure. A retry is safe only
+            # after the authoritative ref is confirmed unchanged or a valid
+            # descendant; the next iteration reconstructs state and rechecks
+            # approval expiry, revocation and consumption before CAS.
+            if after.commit_sha != expected_tip:
+                ancestry = getattr(store, "is_descendant", None)
+                if not callable(ancestry) or not ancestry(expected_tip, after.commit_sha):
+                    raise ApprovalConsumptionError(
+                        "ambiguous_outcome_ref_not_descendant_of_expected_tip"
+                    ) from exc
+            last_conflict = exc
+            if attempt < max_retries:
+                continue
             raise ApprovalConsumptionError("ambiguous_outcome_event_not_found") from exc
         except Exception as exc:
             raise ApprovalConsumptionError("consumption_failed_closed:" + type(exc).__name__) from exc
