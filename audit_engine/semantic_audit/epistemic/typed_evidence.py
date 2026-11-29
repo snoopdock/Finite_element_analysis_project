@@ -61,7 +61,10 @@ def _digest(value: Any) -> str:
 
 
 def _source_line(root: Path | None, path: str, line: int, source_reader: SourceReader | None = None) -> tuple[str, str]:
-    raw = read_source_entry(source_reader,path) if source_reader is not None else (root / path).read_bytes()
+    try:
+        raw = read_source_entry(source_reader,path) if source_reader is not None else (root / path).read_bytes()
+    except SourceReaderError as exc:
+        raise TypedEvidenceError("source_line_read_failed:"+str(exc)) from exc
     lines = raw.splitlines()
     if line < 1 or line > len(lines):
         raise TypedEvidenceError("extractor_line_outside_source:" + path)
@@ -120,10 +123,11 @@ def derive_typed_evidence_observations(
     root = None
     if source_reader is not None:
         try:
-            verify_source_reader(source_reader,{"source_snapshot_id":plan.source_snapshot_id,
-                "source_inventory":inventory},inventory)
-        except SourceReaderError as exc:
-            raise TypedEvidenceError("source_provider_identity_invalid:"+str(exc)) from exc
+            identity = source_reader.snapshot_identity()
+            if not isinstance(identity, Mapping) or identity.get("source_snapshot_id") != plan.source_snapshot_id:
+                raise SourceReaderError("source_snapshot_id_mismatch")
+        except Exception as exc:
+            raise TypedEvidenceError("source_provider_identity_invalid:"+type(exc).__name__) from exc
     else:
         if repository_root is None:
             raise TypedEvidenceError("repository_root_or_source_reader_required")
