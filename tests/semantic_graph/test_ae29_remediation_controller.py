@@ -94,6 +94,8 @@ class DeterministicRemediationControllerTests(unittest.TestCase):
         body = {key: value for key, value in values[5].items()
                 if key != "candidate_space_sha256"}
         body["ae29_snapshot_sha256"] = "f" * 64
+        for candidate in body["candidates"]:
+            candidate["base_snapshot_sha256"] = "f" * 64
         values[5] = seal_candidate_space(body)
         values[6] = evaluate_remediation_candidates(values[5], decision_rule="WEIGHTED_SUM")
         with self.assertRaisesRegex(RemediationIntakeError, "candidate_space_snapshot_stale"):
