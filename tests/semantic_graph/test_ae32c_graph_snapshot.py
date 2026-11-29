@@ -9,7 +9,9 @@ from tools.ae32c_graph_snapshot import (
     canonical_bytes,
     digest,
     verify_graph_manifest,
+    _canonical_graph,
 )
+from audit_engine.semantic_audit.ae32c.graph_canonicalization import canonicalize_graph
 
 
 def source_manifest():
@@ -96,6 +98,49 @@ class GraphSnapshotTests(unittest.TestCase):
             python_runtime="3.test",
             lfs_attestation=lfs if lfs is not None else lfs_attestation(),
         )
+
+    def test_shared_canonicalizer_preserves_graph_snapshot_v1_golden_bytes(self):
+        graph = {
+            "nodes": [
+                {"id": "file:z.py", "type": "PythonSourceFile",
+                 "attributes": {"sha256": "b" * 64}, "metadata": {}},
+                {"id": "file:a.py", "type": "PythonSourceFile",
+                 "attributes": {"sha256": "a" * 64}, "metadata": {}},
+            ],
+            "edges": [
+                {"source": "file:z.py", "target": "file:a.py",
+                 "relation": "IMPORTS", "attributes": {"line": 4}},
+                {"source": "file:a.py", "target": "file:z.py",
+                 "relation": "CALLS", "attributes": {"line": 2}},
+            ],
+        }
+        expected = {
+            "nodes": [
+                {"attributes": {"sha256": "a" * 64}, "id": "file:a.py",
+                 "metadata": {}, "type": "PythonSourceFile"},
+                {"attributes": {"sha256": "b" * 64}, "id": "file:z.py",
+                 "metadata": {}, "type": "PythonSourceFile"},
+            ],
+            "edges": [
+                {"attributes": {"line": 2}, "relation": "CALLS",
+                 "source": "file:a.py", "target": "file:z.py"},
+                {"attributes": {"line": 4}, "relation": "IMPORTS",
+                 "source": "file:z.py", "target": "file:a.py"},
+            ],
+        }
+        expected_bytes = (
+            b'{"edges":[{"attributes":{"line":2},"relation":"CALLS","source":"file:a.py","target":"file:z.py"},'
+            b'{"attributes":{"line":4},"relation":"IMPORTS","source":"file:z.py","target":"file:a.py"}],'
+            b'"nodes":[{"attributes":{"sha256":"' + b"a" * 64 +
+            b'"},"id":"file:a.py","metadata":{},"type":"PythonSourceFile"},'
+            b'{"attributes":{"sha256":"' + b"b" * 64 +
+            b'"},"id":"file:z.py","metadata":{},"type":"PythonSourceFile"}]}\n'
+        )
+        self.assertEqual(_canonical_graph(graph), expected)
+        self.assertEqual(canonicalize_graph(graph), expected)
+        self.assertEqual(canonical_bytes(expected), expected_bytes)
+        self.assertEqual(digest(expected),
+                         "3d06d3f661d49686c93d84bab51b11d71bb2b5453c477696249489c43ae449f6")
 
     def test_decision_ledger_records_are_excluded_but_remain_accounted(self):
         manifest = source_manifest()
