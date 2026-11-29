@@ -25,6 +25,8 @@ from .remediation_validation import (
     verify_repair_approval,
 )
 
+APPROVAL_ED25519_POLICY_SCHEMA = "ae29/remediation-ed25519-approval-policy/v1"
+APPROVAL_ED25519_SCHEMA = "ae29/deterministic-repair-ed25519-approval/v1"
 RUNNER_POLICY_SCHEMA = "ae29/validation-runner-policy/v1"
 RUNNER_ATTESTATION_SCHEMA = "ae29/validation-runner-attestation/v1"
 APPROVAL_CONSUMPTION_SCHEMA = "ae29/approval-consumption-receipt/v1"
@@ -179,7 +181,9 @@ def verify_validation_runner_attestation(
     _require(isinstance(public_key, bytes) and len(public_key) == 32,
              "trusted_runner_public_key_missing")
     try:
-        Ed25519PublicKey.from_public_bytes(public_key).verify(signature, canonical(body))
+        Ed25519PublicKey.from_public_bytes(public_key).verify(
+            signature, b"AE29-RUNNER-ATTESTATION-V1\\0" + canonical(body)
+        )
     except (InvalidSignature, ValueError) as exc:
         raise RemediationTrustError("runner_attestation_signature_invalid") from exc
 
@@ -233,40 +237,124 @@ def _prepare_ledger(path: str | os.PathLike[str]) -> Path:
     return db_path
 
 
-def consume_repair_approval_once(
+def verify_ed25519_repair_approval(
     *,
     repair_proposal: Mapping[str, Any],
     approval_record: Mapping[str, Any],
     trusted_policy: Mapping[str, Any] | None,
-    trusted_keyring: Mapping[str, bytes] | None,
     expected_policy_sha256: str | None,
+    trusted_public_keys: Mapping[str, bytes] | None,
     now_epoch: int,
+) -> dict[str, Any]:
+    """Verify an asymmetric, proposal-bound approval using a pinned policy."""
+    from .remediation_validation import _require_unapproved_proposal
+
+    _require(isinstance(repair_proposal, Mapping), "repair_proposal_invalid")
+    body_proposal = copy.deepcopy(dict(repair_proposal))
+    proposal_digest = body_proposal.pop("repair_sha256", None)
+    _require(repair_proposal.get("schema_version") == "ae29/deterministic-repair-proposal/v1"
+             and repair_proposal.get("status") == "COMPILED_AWAITING_TRUSTED_APPROVAL_POLICY"
+             and isinstance(proposal_digest, str)
+             and sha(canonical(body_proposal)) == proposal_digest,
+             "repair_proposal_digest_or_status_invalid")
+    _require_unapproved_proposal(repair_proposal)
+    _require(isinstance(trusted_policy, Mapping) and isinstance(trusted_public_keys, Mapping)
+             and expected_policy_sha256, "approval_trust_not_configured")
+    policy = _policy_body(
+        trusted_policy, expected_policy_sha256, APPROVAL_ED25519_POLICY_SCHEMA
+    )
+    _require(policy.get("algorithm") == "Ed25519", "approval_policy_algorithm_unsupported")
+    max_lifetime = policy.get("max_approval_lifetime_seconds")
+    _require(type(max_lifetime) is int and 0 < max_lifetime <= MAX_ATTESTATION_LIFETIME_SECONDS,
+             "approval_policy_lifetime_invalid")
+    _require(type(now_epoch) is int and now_epoch >= 0, "verification_time_invalid")
+
+    required = {
+        "schema_version", "approval_id", "repair_sha256", "base_snapshot_sha256",
+        "after_snapshot_sha256", "policy_id", "policy_version", "signer_key_id",
+        "issued_at", "expires_at", "nonce", "signature_ed25519",
+    }
+    _require(isinstance(approval_record, Mapping) and set(approval_record) == required,
+             "approval_record_envelope_invalid")
+    approval = copy.deepcopy(dict(approval_record))
+    signature = _decode_b64(approval.pop("signature_ed25519"), 64,
+                            "approval_signature_encoding_invalid")
+    _require(approval.get("schema_version") == APPROVAL_ED25519_SCHEMA,
+             "approval_record_schema_mismatch")
+    _require(isinstance(approval.get("approval_id"), str)
+             and _SAFE_ID.fullmatch(approval["approval_id"]) is not None,
+             "approval_id_invalid")
+    _require(approval.get("repair_sha256") == repair_proposal.get("repair_sha256")
+             and approval.get("base_snapshot_sha256") == repair_proposal.get("base_snapshot_sha256")
+             and approval.get("after_snapshot_sha256") == repair_proposal.get("after_snapshot_sha256"),
+             "approval_repair_or_snapshot_binding_mismatch")
+    _require(approval.get("policy_id") == policy["policy_id"]
+             and approval.get("policy_version") == policy["policy_version"],
+             "approval_policy_binding_mismatch")
+    signer_id = approval.get("signer_key_id")
+    _require(isinstance(signer_id, str) and _SAFE_ID.fullmatch(signer_id) is not None,
+             "approval_signer_key_id_invalid")
+    _require(type(approval.get("issued_at")) is int and type(approval.get("expires_at")) is int,
+             "approval_time_window_invalid")
+    issued, expires = approval["issued_at"], approval["expires_at"]
+    _require(0 < expires - issued <= max_lifetime and issued <= now_epoch < expires,
+             "approval_expired_or_invalid_window")
+    nonce = approval.get("nonce")
+    _require(isinstance(nonce, str) and 16 <= len(nonce) <= 256,
+             "approval_nonce_invalid")
+
+    signers = policy.get("signers")
+    _require(isinstance(signers, list) and 0 < len(signers) <= 64,
+             "approval_policy_signers_invalid")
+    matches = [item for item in signers if isinstance(item, Mapping)
+               and item.get("key_id") == signer_id]
+    _require(len(matches) == 1, "approval_signer_not_trusted")
+    signer = matches[0]
+    _require(set(signer) == {"key_id", "not_before", "not_after", "revoked"},
+             "approval_policy_signer_invalid")
+    _require(type(signer.get("not_before")) is int and type(signer.get("not_after")) is int
+             and signer["not_before"] <= issued < expires <= signer["not_after"],
+             "approval_signer_validity_window_invalid")
+    _require(signer.get("revoked") is False, "approval_signer_revoked")
+    public_key = trusted_public_keys.get(signer_id)
+    _require(isinstance(public_key, bytes) and len(public_key) == 32,
+             "trusted_approval_public_key_missing")
+    try:
+        Ed25519PublicKey.from_public_bytes(public_key).verify(
+            signature, b"AE29-REPAIR-APPROVAL-V1\\0" + canonical(approval)
+        )
+    except (InvalidSignature, ValueError) as exc:
+        raise RemediationTrustError("approval_signature_invalid") from exc
+    return {
+        "status": "CRYPTOGRAPHICALLY_VERIFIED",
+        "approval_verified": True,
+        "approval_id": approval["approval_id"],
+        "nonce": nonce,
+        "approval_record_sha256": sha(canonical(dict(approval_record))),
+        "repair_sha256": approval["repair_sha256"],
+        "base_snapshot_sha256": approval["base_snapshot_sha256"],
+        "after_snapshot_sha256": approval["after_snapshot_sha256"],
+        "approval_policy_id": policy["policy_id"],
+        "approval_policy_version": policy["policy_version"],
+        "approval_policy_sha256": expected_policy_sha256,
+        "signer_key_id": signer_id,
+        "repair_authorized": False,
+        "repository_mutation_authorized": False,
+    }
+
+
+def _consume_verified_approval(
+    *, verified: Mapping[str, Any], approval_id: str, nonce: str,
+    approval_record_sha256: str, now_epoch: int,
     ledger_path: str | os.PathLike[str],
 ) -> dict[str, Any]:
-    """Verify then atomically consume an approval ID and nonce in SQLite.
-
-    The database must reside on durable storage shared by all competing
-    executors. A runner-local temporary directory is not a cross-run ledger.
-    This function still does not authorize or perform repository mutation.
-    """
-    _require(isinstance(approval_record, Mapping), "approval_record_missing")
-    verified = verify_repair_approval(
-        repair_proposal=repair_proposal,
-        approval_record=approval_record,
-        trusted_policy=trusted_policy,
-        trusted_keyring=trusted_keyring,
-        expected_policy_sha256=expected_policy_sha256,
-        now_epoch=now_epoch,
-    )
     _require(verified.get("approval_verified") is True,
              "approval_not_cryptographically_verified")
     db_path = _prepare_ledger(ledger_path)
-    approval_id = approval_record["approval_id"]
-    nonce = approval_record["nonce"]
     receipt_body = {
         "schema_version": APPROVAL_CONSUMPTION_SCHEMA,
         "approval_id": approval_id,
-        "approval_record_sha256": sha(canonical(dict(approval_record))),
+        "approval_record_sha256": approval_record_sha256,
         "repair_sha256": verified["repair_sha256"],
         "base_snapshot_sha256": verified["base_snapshot_sha256"],
         "after_snapshot_sha256": verified["after_snapshot_sha256"],
@@ -315,8 +403,57 @@ def consume_repair_approval_once(
     receipt["receipt_sha256"] = sha(canonical(receipt))
     return {
         "consumption_receipt": receipt,
-        "approval_verification": verified,
+        "approval_verification": copy.deepcopy(dict(verified)),
         "repair_authorized": False,
         "repository_mutation_authorized": False,
         "commit_or_merge_authorized": False,
     }
+
+
+def consume_repair_approval_once(
+    *,
+    repair_proposal: Mapping[str, Any],
+    approval_record: Mapping[str, Any],
+    trusted_policy: Mapping[str, Any] | None,
+    trusted_keyring: Mapping[str, bytes] | None,
+    expected_policy_sha256: str | None,
+    now_epoch: int,
+    ledger_path: str | os.PathLike[str],
+) -> dict[str, Any]:
+    """Verify HMAC approval then atomically consume its ID and nonce in SQLite."""
+    _require(isinstance(approval_record, Mapping), "approval_record_missing")
+    verified = verify_repair_approval(
+        repair_proposal=repair_proposal, approval_record=approval_record,
+        trusted_policy=trusted_policy, trusted_keyring=trusted_keyring,
+        expected_policy_sha256=expected_policy_sha256, now_epoch=now_epoch,
+    )
+    return _consume_verified_approval(
+        verified=verified, approval_id=approval_record["approval_id"],
+        nonce=approval_record["nonce"],
+        approval_record_sha256=sha(canonical(dict(approval_record))),
+        now_epoch=now_epoch, ledger_path=ledger_path,
+    )
+
+
+def consume_ed25519_repair_approval_once(
+    *,
+    repair_proposal: Mapping[str, Any],
+    approval_record: Mapping[str, Any],
+    trusted_policy: Mapping[str, Any] | None,
+    expected_policy_sha256: str | None,
+    trusted_public_keys: Mapping[str, bytes] | None,
+    now_epoch: int,
+    ledger_path: str | os.PathLike[str],
+) -> dict[str, Any]:
+    """Verify asymmetric approval then atomically consume its ID and nonce."""
+    verified = verify_ed25519_repair_approval(
+        repair_proposal=repair_proposal, approval_record=approval_record,
+        trusted_policy=trusted_policy, expected_policy_sha256=expected_policy_sha256,
+        trusted_public_keys=trusted_public_keys, now_epoch=now_epoch,
+    )
+    return _consume_verified_approval(
+        verified=verified, approval_id=approval_record["approval_id"],
+        nonce=approval_record["nonce"],
+        approval_record_sha256=verified["approval_record_sha256"],
+        now_epoch=now_epoch, ledger_path=ledger_path,
+    )
