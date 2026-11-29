@@ -11,6 +11,7 @@ on:
       - "tools/ae32c_extractor_execution.py"
       - "tools/ae32c_source_snapshot_manifest.py"
       - "tests/semantic_graph/test_m75*.py"
+      - "tests/semantic_graph/test_ae32c_git_object_source.py"
       - "docs/audit-engine/AE-32C-M7.5.13-*"
   workflow_dispatch:
 permissions:
@@ -38,6 +39,8 @@ jobs:
           python -m compileall -q audit_engine/semantic_audit/epistemic audit_engine/semantic_audit/extractors tools/ae32c_extractor_execution.py
       - name: Dedicated M7.5.13 tests
         run: python -m unittest discover -s tests/semantic_graph -p 'test_m7513_extractor_execution.py' -v
+      - name: Verify extractor integration with immutable Git object source
+        run: python -m unittest discover -s tests/semantic_graph -p 'test_ae32c_git_object_source.py' -v
       - name: Capture and verify source snapshot
         run: |
           set -euo pipefail
