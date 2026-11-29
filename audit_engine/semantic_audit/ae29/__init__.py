@@ -61,6 +61,15 @@ from .remediation_compiler import (
     verify_deterministic_repair_proposal,
 )
 
+from .remediation_validation import (
+    APPROVAL_POLICY_SCHEMA as REMEDIATION_APPROVAL_POLICY_SCHEMA,
+    APPROVAL_SCHEMA as REMEDIATION_APPROVAL_SCHEMA,
+    AFTER_STATE_VALIDATION_SCHEMA as REMEDIATION_AFTER_STATE_VALIDATION_SCHEMA,
+    RemediationValidationError,
+    verify_repair_approval,
+    validate_predicted_after_state,
+)
+
 from .remediation_controller import (
     INTAKE_SCHEMA as REMEDIATION_INTAKE_SCHEMA,
     RemediationIntakeError,
@@ -91,4 +100,7 @@ __all__ = [
     "REMEDIATION_COMPOSITION_CHECKER_VERSION", "RemediationCompilationError",
     "execute_action_composition", "verify_action_composition",
     "compile_deterministic_repair", "verify_deterministic_repair_proposal",
+    "REMEDIATION_APPROVAL_POLICY_SCHEMA", "REMEDIATION_APPROVAL_SCHEMA",
+    "REMEDIATION_AFTER_STATE_VALIDATION_SCHEMA", "RemediationValidationError",
+    "verify_repair_approval", "validate_predicted_after_state",
 ]
