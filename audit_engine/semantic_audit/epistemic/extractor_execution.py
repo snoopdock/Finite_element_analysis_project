@@ -9,6 +9,7 @@ from ..extractors.ast_extractor import ASTExtractor
 from ..extractors.workflow_extractor import WorkflowLexicalExtractor
 from .source_inventory import verify_source_extractor_inventory, SourceExtractorInventoryError
 SCHEMA="ae32c/extractor-execution-report/v1"
+SOURCE_READER_SCHEMA="ae32c/extractor-execution-report/v2"
 class ExtractorExecutionError(ValueError): pass
 def _canonical(x): return (json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
 def _hash(x): return hashlib.sha256(_canonical(x)).hexdigest()
@@ -69,8 +70,9 @@ def build_extractor_execution_report(source_manifest:Mapping[str,Any],inventory:
     try: verify_source_extractor_inventory(source_manifest,inventory)
     except SourceExtractorInventoryError as exc: raise ExtractorExecutionError("source_inventory_verification_failed:"+str(exc)) from exc
     root=None
+    source_reader_identity=None
     if source_reader is not None:
-        try: verify_source_reader(source_reader,source_manifest,inventory)
+        try: source_reader_identity=verify_source_reader(source_reader,source_manifest,inventory)
         except SourceReaderError as exc: raise ExtractorExecutionError("source_provider_identity_invalid:"+str(exc)) from exc
     else:
         if repository_root is None: raise ExtractorExecutionError("repository_root_or_source_reader_required")
@@ -86,7 +88,7 @@ def build_extractor_execution_report(source_manifest:Mapping[str,Any],inventory:
     for x in outcomes: counts[x["status"]]=counts.get(x["status"],0)+1
     executed=counts.get("EXECUTED",0); total=len(candidates)
     state="NO_CANDIDATES" if not total else "ALL_EXECUTED" if executed==total else "PARTIAL" if executed else "NONE_EXECUTED"
-    p={"schema":SCHEMA,"source_snapshot_id":source_manifest["source_snapshot_id"],"source_manifest_sha256":source_manifest["manifest_sha256"],"inventory_sha256":inventory["inventory_sha256"],"executor_registry_id":registry["registry_id"],"executor_registry_version":registry["version"],"executor_registry_sha256":registry["registry_sha256"],"limits":{"max_source_bytes":max_source_bytes,"max_ast_nodes":max_ast_nodes},"candidate_count":total,"outcome_count":len(outcomes),"outcome_counts":dict(sorted(counts.items())),"outcomes":outcomes,"reconciliation":{"status":"RECONCILED" if reconciled else "UNRECONCILED","every_candidate_has_exactly_one_outcome":reconciled},"execution_status":state,"authority":{"source_code_executed":False,"extractor_code_executed":True,"all_candidates_successfully_executed":state=="ALL_EXECUTED","yaml_semantics_validated":False,"graph_completeness_established":False,"proposition_truth_established":False,"audit_decision_authority":False,"production_approval":False}}
+    p={"schema":SOURCE_READER_SCHEMA if source_reader is not None else SCHEMA,"source_snapshot_id":source_manifest["source_snapshot_id"],"source_manifest_sha256":source_manifest["manifest_sha256"],**({"source_reader_identity":source_reader_identity} if source_reader is not None else {}),"inventory_sha256":inventory["inventory_sha256"],"executor_registry_id":registry["registry_id"],"executor_registry_version":registry["version"],"executor_registry_sha256":registry["registry_sha256"],"limits":{"max_source_bytes":max_source_bytes,"max_ast_nodes":max_ast_nodes},"candidate_count":total,"outcome_count":len(outcomes),"outcome_counts":dict(sorted(counts.items())),"outcomes":outcomes,"reconciliation":{"status":"RECONCILED" if reconciled else "UNRECONCILED","every_candidate_has_exactly_one_outcome":reconciled},"execution_status":state,"authority":{"source_code_executed":False,"extractor_code_executed":True,"all_candidates_successfully_executed":state=="ALL_EXECUTED","yaml_semantics_validated":False,"graph_completeness_established":False,"proposition_truth_established":False,"audit_decision_authority":False,"production_approval":False}}
     return {**p,"report_sha256":_hash(p)}
 def verify_extractor_execution_report(source_manifest,inventory,report,repository_root=None,*,source_reader=None):
     if not isinstance(report,Mapping): raise ExtractorExecutionError("execution_report_must_be_an_object")
