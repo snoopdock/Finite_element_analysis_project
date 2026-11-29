@@ -1,7 +1,10 @@
 # AE-32C M7.5.34 — Deterministic Remediation Intake into AE-29
 
-**Disposition:** Controller intake contract implemented; exact-source validation pending  
+**Disposition:** Implemented and exact-source validated  
 **Branch:** `stage1/section-uuids`  
+**Validated implementation/test revision:** `0ce785571dd65a340e1959bc7b8c94e6667201c4`  
+**Source/graph workflow:** [46224672039](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46224672039) — success  
+**Five-backend E.8.5/E.8.8 conformance:** [46224672212](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46224672212) — success; NetworkX, SciPy, python-igraph, graph-tool and isolated SNAP jobs plus aggregate summary passed  
 **Implementation scope:** Deterministic handoff and candidate-decision consumption only  
 **Authority:** Candidate selection only. No repair authorization, repository mutation, commit, merge, release or production approval.
 
@@ -63,7 +66,7 @@ The intake rejects a chain unless all of these match:
 
 The selected candidate must be unique in the supplied candidate space, target only findings named by the deterministic handoff, and be based on the current bounded AE-29 snapshot.
 
-For this intake version, every selected action target path must exist in the bounded AE-29 snapshot. This prevents the controller from silently accepting a candidate whose declared edit surface is outside the snapshot it was given. It is not a proof that the bounded snapshot contains every semantic dependency needed for a repair.
+For this intake version, every action target path across the entire candidate set—not only the winner—must exist in the bounded AE-29 snapshot. Otherwise an out-of-scope alternative could distort the ranking while being impossible to inspect. This is not proof that the bounded snapshot contains every semantic dependency needed for a repair. The source/graph replay establishes consistency of the supplied sealed manifests; it does not independently query the live remote branch head.
 
 ### 2.3 Selection gates
 
@@ -123,7 +126,7 @@ The verifier does not treat the intake record itself as an approval credential.
 
 Test file: `tests/semantic_graph/test_ae29_remediation_controller.py`
 
-The tests cover:
+The 11 tests cover:
 
 1. deterministic handoff consumption without AE-28 relabeling;
 2. replay of the complete handoff → candidate-space → decision → intake chain;
@@ -137,7 +140,7 @@ The tests cover:
 10. intake tampering detection; and
 11. public package exports.
 
-The AE-32C source/graph workflow now runs this test module after the existing bridge and quantified-decision suites. Exact-source CI results must be attached before this milestone is marked validated.
+The AE-32C source/graph workflow ran this suite after the existing bridge and quantified-decision suites at revision `0ce785571dd65a340e1959bc7b8c94e6667201c4`. The 11 intake tests passed. The full source/graph workflow succeeded at that exact revision. The five-backend E.8.5/E.8.8 workflow also succeeded at the same revision, including its aggregate conformance summary.
 
 ## 6. Deferred obligations
 
