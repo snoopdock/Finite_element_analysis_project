@@ -110,3 +110,100 @@ def verify_approved_evidence_package(
         raise
     except (EvidenceAcceptanceError, KeyError, TypeError, ValueError) as exc:
         raise ApprovedEvidenceAcceptanceError("approved_evidence_acceptance_failed:" + type(exc).__name__ + ":" + str(exc)) from exc
+
+
+@dataclass(frozen=True)
+class ApprovalLedgerStateResult:
+    disposition: str
+    approved_evidence: ApprovedEvidenceAcceptanceResult
+    authoritative_ledger_commit_sha: str
+    authoritative_ledger_tip_digest: str
+    verified_at_epoch: int
+    approval_issued: bool
+    approval_consumed: bool
+    approval_revoked: bool
+    approval_state_disposition: str
+    execution_authorized: bool = False
+    repository_mutation_authorized: bool = False
+
+
+def verify_approved_evidence_package_state(
+    raw_bundle: bytes, artifact_bytes: Mapping[str, bytes], *,
+    trust_config: TrustConfiguration,
+    github_provenance: GitHubProvenanceResult,
+    authoritative_ledger: AuthoritativeLedgerVerification,
+    artifact_attestation: GitHubArtifactAttestationResult,
+    repair_proposal: Mapping[str, Any], approval_record: Mapping[str, Any],
+    trusted_approval_policy: Mapping[str, Any], approval_policy_sha256: str,
+    now_epoch: int,
+) -> ApprovalLedgerStateResult:
+    """Verify approval signature and current issued/consumed/revoked ledger state.
+
+    Requires P3's actual reconstructed VerifiedLedger from the same current
+    snapshot. A summary-only P3 object, stale verification time, substituted
+    snapshot, missing issuance event, consumed approval, or revoked approval
+    fails closed. This is still verification, not one-time consumption.
+    """
+    from .ledger import VerifiedLedger
+    if not isinstance(authoritative_ledger, AuthoritativeLedgerVerification):
+        raise ApprovedEvidenceAcceptanceError("authoritative_ledger_result_required")
+    state = authoritative_ledger.verified_ledger
+    if not isinstance(state, VerifiedLedger):
+        raise ApprovedEvidenceAcceptanceError("authoritative_ledger_reconstructed_state_required")
+    if (
+        type(now_epoch) is not int
+        or authoritative_ledger.verified_at_epoch != now_epoch
+        or state.snapshot.commit_sha != authoritative_ledger.current_commit_sha
+        or state.tip_digest != authoritative_ledger.current_tip_digest
+        or authoritative_ledger.repository != trust_config.ledger_repository
+        or authoritative_ledger.ref != trust_config.ledger_ref
+        or authoritative_ledger.checkpoint_commit_sha != trust_config.ledger_checkpoint_commit
+        or authoritative_ledger.checkpoint_tip_digest != trust_config.ledger_checkpoint_tip
+        or authoritative_ledger.disposition not in {
+            "AUTHORITATIVE_LEDGER_CHECKPOINT_CURRENT",
+            "AUTHORITATIVE_LEDGER_VERIFIED_CHECKPOINT_DESCENDANT",
+        }
+    ):
+        raise ApprovedEvidenceAcceptanceError("authoritative_ledger_state_binding_or_freshness_invalid")
+
+    accepted = verify_approved_evidence_package(
+        raw_bundle, artifact_bytes, trust_config=trust_config,
+        github_provenance=github_provenance,
+        authoritative_ledger=authoritative_ledger,
+        artifact_attestation=artifact_attestation,
+        repair_proposal=repair_proposal, approval_record=approval_record,
+        trusted_approval_policy=trusted_approval_policy,
+        approval_policy_sha256=approval_policy_sha256, now_epoch=now_epoch,
+    )
+    issued = state.issued_approvals.get(accepted.approval_id)
+    if not isinstance(issued, Mapping):
+        raise ApprovedEvidenceAcceptanceError("approval_not_issued_in_authoritative_ledger")
+    expected_issued = {
+        "approval_id": accepted.approval_id,
+        "nonce": accepted.approved_evidence.approval_id and approval_record.get("nonce"),
+        "approval_record_sha256": accepted.approval_record_sha256,
+        "repair_sha256": accepted.repair_sha256,
+        "base_snapshot_sha256": approval_record.get("base_snapshot_sha256"),
+        "after_snapshot_sha256": approval_record.get("after_snapshot_sha256"),
+        "approval_policy_sha256": accepted.approval_policy_sha256,
+        "expires_at": accepted.approval_expires_at,
+    }
+    if any(issued.get(key) != value for key, value in expected_issued.items()):
+        raise ApprovedEvidenceAcceptanceError("approval_issuance_event_binding_mismatch")
+    if approval_record.get("nonce") not in state.used_nonces:
+        raise ApprovedEvidenceAcceptanceError("approval_nonce_absent_from_authoritative_state")
+    if accepted.approval_id in state.revoked_approvals:
+        raise ApprovedEvidenceAcceptanceError("approval_revoked_in_authoritative_ledger")
+    if accepted.approval_id in state.consumed_approvals:
+        raise ApprovedEvidenceAcceptanceError("approval_already_consumed_in_authoritative_ledger")
+    return ApprovalLedgerStateResult(
+        disposition="EVIDENCE_PACKAGE_APPROVAL_AND_LEDGER_STATE_VERIFIED_NOT_EXECUTION_AUTHORIZED",
+        approved_evidence=accepted,
+        authoritative_ledger_commit_sha=authoritative_ledger.current_commit_sha,
+        authoritative_ledger_tip_digest=authoritative_ledger.current_tip_digest,
+        verified_at_epoch=now_epoch,
+        approval_issued=True,
+        approval_consumed=False,
+        approval_revoked=False,
+        approval_state_disposition="ISSUED_UNCONSUMED_UNREVOKED",
+    )
