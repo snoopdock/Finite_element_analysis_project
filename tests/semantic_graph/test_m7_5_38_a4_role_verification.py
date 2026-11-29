@@ -321,7 +321,7 @@ def test_role_aware_ledger_rejects_insufficient_event_quorum():
     snapshot = LedgerSnapshot("1" * 40, "2" * 40,
                               {"issue-event-0001.json": event_bytes(event)})
     with pytest.raises(LedgerIntegrityError, match="event_signature_quorum_not_met"):
-        verify_role_aware_ledger_snapshot(snapshot, config)
+        verify_role_aware_ledger_snapshot(snapshot, config, now_epoch=NOW)
 
 
 def test_approval_verifier_uses_external_root_and_policy_pin():
