@@ -93,7 +93,7 @@ A runner attestation is one evidence input to a later readiness decision. It is 
 
 ## 6. Tests and workflow
 
-New suite: `tests/semantic_graph/test_m7_5_38_a4_runner_attestation.py`.
+New suite: `tests/semantic_graph/test_m7_5_38_a4_runner_attestation.py` (27 tests; passed in run `46270153952`).
 
 Coverage includes:
 - valid designated attestor signature and exact execution binding;
@@ -110,7 +110,7 @@ Coverage includes:
 - multiple signatures and noncanonical envelope; and
 - expired external runner trust.
 
-The existing A4 conformance workflow now compiles the package and runs this suite. It remains `contents: read` with checkout credentials disabled. No runner trust secret, signing key, writer token, or mutation step was added.
+The existing A4 conformance workflow now compiles the package and runs this suite. Run `46270153952` passed all six A4 suites (105 tests total), including 27 runner-attestation tests. It remains `contents: read` with checkout credentials disabled. No runner trust secret, signing key, writer token, or mutation step was added.
 
 ## 7. Next work
 
