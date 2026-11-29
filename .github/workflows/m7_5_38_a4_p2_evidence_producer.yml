@@ -1,0 +1,54 @@
+name: M7.5.38-A4 P2 Evidence Producer (Untrusted Fixture)
+
+on:
+  push:
+    branches:
+      - stage1/section-uuids
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  produce-fixture:
+    name: Produce deterministic non-sensitive evidence fixture
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout event revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Create deterministic evidence payload
+        env:
+          SOURCE_REVISION: ${{ github.sha }}
+          SOURCE_REPOSITORY: ${{ github.repository }}
+        run: |
+          mkdir -p evidence-fixtures
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          payload = {
+              "classification": "NON_SENSITIVE_TEST_FIXTURE",
+              "schema": "ae-p2-source-evidence/v1",
+              "repository": os.environ["SOURCE_REPOSITORY"],
+              "source_revision": os.environ["SOURCE_REVISION"],
+              "purpose": "exercise real GitHub Actions artifact provenance",
+          }
+          Path("evidence-fixtures/audit-report.json").write_text(
+              json.dumps(payload, sort_keys=True, separators=(",", ":")) + "\n",
+              encoding="utf-8",
+          )
+          PY
+
+      - name: Upload source evidence artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ae-p2-source-evidence
+          path: evidence-fixtures/audit-report.json
+          if-no-files-found: error
+          retention-days: 7
