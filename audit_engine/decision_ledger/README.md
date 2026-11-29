@@ -2,7 +2,7 @@
 
 ## Status
 
-**M7.5.38-A2 core implemented and CI-validated.** The read-only conformance run passed 18/18 tests: https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46255577441 The package provides a strict event-integrity core and a GitHub Git-object adapter. It is not yet wired to an approval-consuming workflow and has no provisioned production trust roots.
+**M7.5.38-A2 core implemented and CI-validated; A3 Git-backed AE-29 approval adapter committed with conformance pending.** The read-only conformance run passed 18/18 tests: https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46255577441 The package provides a strict event-integrity core and a GitHub Git-object adapter. The A3 adapter adds Git-backed issuance/consumption alongside SQLite; its conformance workflow result is pending. No privileged ledger-writer workflow or production trust roots are provisioned.
 
 The subsystem remains under `audit_engine/decision_ledger/` on `stage1/section-uuids`. No separate ledger branch or external database provider is assumed. The existing AE-29 SQLite implementation remains unchanged and is not silently replaced.
 
@@ -52,4 +52,4 @@ The in-memory store used in tests is only a test double. It is not a production 
 
 The core records and validates decisions. It does not execute repairs, modify repository source, authorize commits/merges, or establish production authorization. The GitHub adapter's token must be supplied by a future narrowly scoped workflow; no token or private key is stored in this package. The adapter does not provision trust roots or enforce event-specific signer roles. Those are deployment/trust-policy responsibilities and remain unprovisioned.
 
-A2 does not integrate AE-29 consumption yet; that is M7.5.38-A3. It also does not create authoritative records, add a writer workflow, or define backup/restore. Repair execution remains disabled.
+A3 adds an opt-in Git-backed AE-29 approval path while retaining SQLite; see docs/audit-engine/AE-32C-M7.5.38-A3-Git-Approval-Consumption.md. It also does not create authoritative records, add a writer workflow, or define backup/restore. Repair execution remains disabled.
