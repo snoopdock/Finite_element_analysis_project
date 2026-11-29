@@ -23,6 +23,7 @@ _MAX_OUTPUT_BYTES = 4_000_000
 _MAX_SUBJECT_BYTES = 16_000_000
 _MAX_ATTESTATIONS = 30
 _DEFAULT_PREDICATE = "https://slsa.dev/provenance/v1"
+_MIN_GH_CLI_VERSION = (2, 102, 0)
 
 
 class GitHubArtifactAttestationError(ValueError):
@@ -171,6 +172,24 @@ def verify_github_artifact_attestation(
     if digest != expected.subject_sha256:
         raise GitHubArtifactAttestationError("github_attestation_local_subject_digest_mismatch")
 
+    try:
+        version_result = runner(
+            [gh_executable, "version"], capture_output=True, text=True,
+            timeout=timeout_seconds, check=False, shell=False,
+        )
+    except FileNotFoundError as exc:
+        raise GitHubArtifactAttestationError("github_attestation_cli_not_found") from exc
+    except subprocess.TimeoutExpired as exc:
+        raise GitHubArtifactAttestationError("github_attestation_cli_timeout") from exc
+    except OSError as exc:
+        raise GitHubArtifactAttestationError("github_attestation_cli_execution_failed") from exc
+    if getattr(version_result, "returncode", None) != 0:
+        raise GitHubArtifactAttestationError("github_attestation_cli_version_query_failed")
+    version_text = getattr(version_result, "stdout", "")
+    version_match = re.search(r"\\bgh version (\\d+)\\.(\\d+)\\.(\\d+)", version_text)
+    if version_match is None or tuple(map(int, version_match.groups())) < _MIN_GH_CLI_VERSION:
+        raise GitHubArtifactAttestationError("github_attestation_cli_version_unsupported")
+
     command = [
         gh_executable, "attestation", "verify", str(path),
         "--repo", expected.repository,
@@ -178,6 +197,8 @@ def verify_github_artifact_attestation(
         "--source-digest", expected.source_digest,
         "--source-ref", expected.source_ref,
         "--predicate-type", expected.predicate_type,
+        "--cert-oidc-issuer", "https://token.actions.githubusercontent.com",
+        "--deny-self-hosted-runners",
         "--format", "json",
     ]
     try:
