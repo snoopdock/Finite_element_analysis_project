@@ -47,3 +47,6 @@ jobs:
 
       - name: Run A4 externally pinned trust configuration tests
         run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_trust_configuration.py
+
+      - name: Run A4 role-aware cryptographic verification tests
+        run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_role_verification.py
