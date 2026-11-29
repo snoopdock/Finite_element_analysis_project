@@ -151,7 +151,8 @@ class TypedEvidenceObservationTests(unittest.TestCase):
                 self.entries={x["path"]:dict(x) for x in source["source_inventory"]["entries"]}
             def snapshot_identity(self):
                 return {"source_snapshot_id":self.source["source_snapshot_id"],
-                        "source_inventory_sha256":self.source["source_inventory"]["sha256"]}
+                        "source_inventory_sha256":self.source["source_inventory"]["sha256"],
+                        "commit_oid":self.source.get("source",{}).get("commit_oid")}
             def entry_metadata(self,path): return dict(self.entries[path])
             def read_entry(self,path): return self.files[path]
         reader=Reader(self.source,self.files)
