@@ -34,6 +34,19 @@ class FakeGitStore:
         self.lose_response = False
         self.read_barrier = None
         self.read_count = 0
+        self.parents = {}
+
+    def is_descendant(self, ancestor, descendant):
+        cursor = descendant
+        seen = set()
+        while cursor not in seen:
+            if cursor == ancestor:
+                return True
+            seen.add(cursor)
+            cursor = self.parents.get(cursor)
+            if cursor is None:
+                return False
+        return False
 
     def read_snapshot(self):
         barrier = None
@@ -62,6 +75,7 @@ class FakeGitStore:
                 (self.snapshot.commit_sha + event_path + event_bytes.decode()).encode()
             ).hexdigest()
             self.snapshot = LedgerSnapshot(next_sha, hashlib.sha1(next_sha.encode()).hexdigest(), records)
+            self.parents[next_sha] = expected_commit_sha
             committed = next_sha
             lose = self.lose_response
             self.lose_response = False
@@ -123,6 +137,7 @@ def append_revocation(store, private):
     records = dict(snap.records)
     records["revoke-000001.json"] = event_bytes(event)
     sha = hashlib.sha1((snap.commit_sha + "revocation").encode()).hexdigest()
+    store.parents[sha] = snap.commit_sha
     store.snapshot = LedgerSnapshot(sha, hashlib.sha1(sha.encode()).hexdigest(), records)
 
 
@@ -196,10 +211,11 @@ def test_two_concurrent_consumers_have_exactly_one_winner():
     assert APPROVAL_ID in state.consumed_approvals
 
 
-def test_expiry_is_rechecked_at_consumption_boundary():
+def test_expiry_is_rechecked_between_verification_and_append():
     store, policy, private, _ = setup_store()
+    ticks = iter((NOW + 3599, NOW + 3600))
     with pytest.raises(ApprovalConsumptionError, match="approval_expired_at_consumption_boundary"):
-        invoke(store, policy, private, clock=lambda: NOW + 3600)
+        invoke(store, policy, private, clock=lambda: next(ticks))
 
 
 def test_revocation_winning_cas_race_blocks_consumption():
@@ -230,6 +246,7 @@ def test_unrelated_append_conflict_reloads_and_rechecks_before_retry():
         records = dict(snap.records)
         records["policy-000001.json"] = event_bytes(event)
         sha = hashlib.sha1((snap.commit_sha + "unrelated").encode()).hexdigest()
+        target.parents[sha] = snap.commit_sha
         target.snapshot = LedgerSnapshot(sha, hashlib.sha1(sha.encode()).hexdigest(), records)
     store.before_append = unrelated
     result = invoke(store, policy, private, retries=2)
@@ -246,3 +263,44 @@ def test_invalid_or_unreadable_authority_fails_closed():
     store.read_snapshot = broken
     with pytest.raises(ApprovalConsumptionError, match="initial_authoritative_read_failed"):
         invoke(store, policy, private)
+
+
+def test_ref_rewind_or_fork_during_cas_is_rejected():
+    for mode in ("rewind", "fork"):
+        store, policy, private, _ = setup_store()
+        def substitute(target):
+            original = target.snapshot
+            if mode == "rewind":
+                # A prior, truncated snapshot is not a descendant of the
+                # P4-G-verified tip.
+                sha = "0" * 40
+                target.snapshot = LedgerSnapshot(sha, "3" * 40, {})
+            else:
+                # A different valid-looking chain rooted independently is
+                # still not a Git descendant of the verified commit.
+                event = build_event(
+                    event_id="fork-root-001", event_type="trust_policy_changed",
+                    recorded_at=STAMP, actor=ACTOR,
+                    payload={"policy_id": "fork-policy", "policy_sha256": "f" * 64,
+                             "policy_version": "1"},
+                    previous_record_sha256=None,
+                    signing_keys={"ledger-key": private},
+                )
+                records = {"fork-root-001.json": event_bytes(event)}
+                sha = hashlib.sha1((original.commit_sha + "fork").encode()).hexdigest()
+                target.snapshot = LedgerSnapshot(sha, hashlib.sha1(sha.encode()).hexdigest(), records)
+        store.before_append = substitute
+        with pytest.raises(ApprovalConsumptionError, match="ledger_ref_not_descendant_of_verified_tip"):
+            invoke(store, policy, private)
+
+
+def test_conflict_retry_budget_is_bounded():
+    store, policy, private, _ = setup_store()
+    attempts = {"count": 0}
+    def always_conflict(**_kwargs):
+        attempts["count"] += 1
+        raise LedgerConflict("simulated_persistent_cas_conflict")
+    store.append = always_conflict
+    with pytest.raises(ApprovalConsumptionError, match="cas_conflict_retry_budget_exhausted"):
+        invoke(store, policy, private, retries=2)
+    assert attempts["count"] == 3
