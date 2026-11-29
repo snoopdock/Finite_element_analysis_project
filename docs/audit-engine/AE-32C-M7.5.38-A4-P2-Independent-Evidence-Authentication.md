@@ -190,3 +190,67 @@ The P2 module currently verifies GitHub run/workflow/artifact provenance only. I
 ### Anonymous-source hardening
 
 The client and its regression suite were hardened after the initial 21-test run: an injected HTTP session cannot retain an Authorization header or session authentication. The latest A4 workflow run [46262226164](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46262226164) passed on commit `1ec7dd360a73b78965eb0060f7665522a97f9d51`, with 11 P1 tests and 22 P2 tests passing. The job log confirms `Contents: read` and `Metadata: read` only.
+
+
+## 13. Real GitHub artifact integration smoke — passed
+
+A dedicated two-workflow path now exercises a completed producer run and a separate envelope-builder run. This avoids the impossible self-reference of trying to embed a workflow's final `completed/success` status in a bundle produced before that same workflow has completed.
+
+### Producer
+
+- Workflow: `.github/workflows/m7_5_38_a4_p2_evidence_producer.yml`
+- Workflow ID: `434614366`
+- Successful source run: [46264647123](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46264647123)
+- Source revision: `bad57fa7d53f5902a9f47696b96578ff8a3c300e`
+- Artifact ID: `15311343466`
+- Artifact name: `ae-p2-source-evidence`
+- GitHub archive size: 363 bytes
+- GitHub archive SHA-256: `c9cf7842303c8bce05aa599beb9be5961b03c05655605c21b3b774d6a1889d77`
+
+The producer emits a deterministic, non-sensitive JSON fixture. It has no secrets, no write permissions, and no repair or ledger behavior.
+
+### Envelope builder
+
+- Workflow: `.github/workflows/m7_5_38_a4_p2_envelope_builder.yml`
+- Successful builder run: [46264688658](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46264688658)
+- Builder revision: `8101bceda57e84fc6930085b2d6a9008785e0fd9`
+- Published envelope artifact ID: `15311452841`
+- Envelope artifact name: `ae-p2-evidence-envelope`
+- Envelope archive size: 1,633 bytes
+- Envelope archive SHA-256: `17e728ad2ddda84acd4cb4b7aeb989010c070041bfc488abc013dd85eb93a7d9`
+
+The builder independently retrieved the completed source run, enumerated its artifact metadata, downloaded the source artifact archive, checked the GitHub archive digest and size, extracted the exact `audit-report.json` payload, checked its payload digest/size through P1, fetched the workflow bytes at the source revision, and passed the independently retrieved metadata and bytes to the P2 comparator.
+
+The builder's emitted integration report recorded:
+
+- Source run: `46264647123`
+- Source workflow ID/path: `434614366` / `.github/workflows/m7_5_38_a4_p2_evidence_producer.yml`
+- Payload size: 263 bytes
+- Payload SHA-256: `09a72b587676e5c9e83c85d786401a946730b9526630d72c8e4dd385aa6e1e47`
+- Structural disposition: `STRUCTURALLY_VALID_UNTRUSTED`
+- GitHub provenance disposition: `GITHUB_PROVENANCE_VERIFIED_NOT_AUTHENTICATED`
+- Approval authorization: `UNAVAILABLE_TEST_PLACEHOLDERS`
+- Ledger authority: `UNAVAILABLE_NOT_CHECKED`
+- Runner identity: `UNAVAILABLE_NOT_ATTESTED`
+- `write_ready=false`
+
+### Conformance and permission evidence
+
+The A4 conformance workflow passed on the same implementation revision:
+
+- Run [46264688667](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46264688667)
+- P1 structural tests: 11 passed
+- P2 provenance tests: 25 passed
+- Integration builder Python compilation passed.
+
+The builder job log explicitly reports only `Actions: read`, `Contents: read`, and `Metadata: read`. It uses the ephemeral GitHub Actions token because GitHub's artifact download endpoint returned HTTP 401 for anonymous retrieval. The token is passed only on requests to the fixed `api.github.com` repository endpoint; it is not stored as a repository secret, is not sent to the raw-content host, and is not granted write permissions. Artifact downloads redirect to GitHub's artifact storage; the HTTP client relies on Requests' cross-host redirect handling to strip Authorization on that redirect.
+
+The builder runs automatically on pushes to `stage1/section-uuids` and selects the latest successful run of the fixed producer workflow ID. A workflow-dispatch input can optionally select a specific completed source run. This avoids depending on a manually exposed Run button for the integration smoke.
+
+### Interpretation and remaining boundary
+
+This is the first successful real GitHub Actions artifact retrieval and archive/payload verification. It validates the mechanics of run lookup, archive retrieval, digest/size checking, ZIP extraction, P1 structural inspection, and P2 metadata comparison.
+
+It does **not** establish the full `AUTHENTICATED` state. The workflow digest trust entry is deliberately self-measured from the retrieved workflow bytes for this smoke test; it is not an independently provisioned immutable trust anchor. The policy and approval values are explicit test placeholders. No production signer roots, signer-role map, approval signature, revocation state, authoritative ledger checkpoint, runner attestation, or image digest was supplied or checked.
+
+**Updated disposition:** real artifact integration smoke passed; `STRUCTURALLY_VALID_UNTRUSTED` and GitHub provenance consistency are demonstrated. `AUTHENTICATED` (in the full policy/signature/runner sense), `AUTHORIZED`, and `WRITE_READY` remain unavailable. No ledger write, repair execution, privileged writer, source mutation, merge, or deployment authority was introduced.
