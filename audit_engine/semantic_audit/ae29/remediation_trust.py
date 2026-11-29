@@ -245,17 +245,22 @@ def _prepare_ledger(path: str | os.PathLike[str]) -> Path:
     db_path = Path(path)
     _require(db_path.is_absolute(), "approval_ledger_path_must_be_absolute")
     _require(db_path.parent.is_dir(), "approval_ledger_parent_missing")
-    if db_path.exists() or db_path.is_symlink():
-        _require(not db_path.is_symlink() and db_path.is_file(),
-                 "approval_ledger_must_be_regular_file")
-        mode = stat.S_IMODE(db_path.stat().st_mode)
-        _require(mode & 0o077 == 0, "approval_ledger_permissions_too_open")
-    else:
+    if not db_path.exists() and not db_path.is_symlink():
         flags = os.O_CREAT | os.O_EXCL | os.O_RDWR
         if hasattr(os, "O_NOFOLLOW"):
             flags |= os.O_NOFOLLOW
-        fd = os.open(db_path, flags, 0o600)
-        os.close(fd)
+        try:
+            fd = os.open(db_path, flags, 0o600)
+        except FileExistsError:
+            # A concurrent consumer created the database after our existence check.
+            # Revalidate the winning file below rather than failing the operation.
+            pass
+        else:
+            os.close(fd)
+    _require(not db_path.is_symlink() and db_path.is_file(),
+             "approval_ledger_must_be_regular_file")
+    mode = stat.S_IMODE(db_path.stat().st_mode)
+    _require(mode & 0o077 == 0, "approval_ledger_permissions_too_open")
     return db_path
 
 
