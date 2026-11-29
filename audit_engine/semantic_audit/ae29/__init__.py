@@ -48,6 +48,19 @@ from .remediation_decision import (
     verify_remediation_decision,
 )
 
+from .remediation_compiler import (
+    COMPOSITION_SCHEMA as REMEDIATION_COMPOSITION_SCHEMA,
+    REPAIR_SCHEMA as DETERMINISTIC_REPAIR_SCHEMA,
+    BYTE_REPLACE_OPERATOR,
+    CHECKER_ID as REMEDIATION_COMPOSITION_CHECKER_ID,
+    CHECKER_VERSION as REMEDIATION_COMPOSITION_CHECKER_VERSION,
+    RemediationCompilationError,
+    execute_action_composition,
+    verify_action_composition,
+    compile_deterministic_repair,
+    verify_deterministic_repair_proposal,
+)
+
 from .remediation_controller import (
     INTAKE_SCHEMA as REMEDIATION_INTAKE_SCHEMA,
     RemediationIntakeError,
@@ -73,4 +86,9 @@ __all__ = [
     "REMEDIATION_INTAKE_SCHEMA", "RemediationIntakeError",
     "evaluate_deterministic_remediation_intake",
     "verify_deterministic_remediation_intake",
+    "REMEDIATION_COMPOSITION_SCHEMA", "DETERMINISTIC_REPAIR_SCHEMA",
+    "BYTE_REPLACE_OPERATOR", "REMEDIATION_COMPOSITION_CHECKER_ID",
+    "REMEDIATION_COMPOSITION_CHECKER_VERSION", "RemediationCompilationError",
+    "execute_action_composition", "verify_action_composition",
+    "compile_deterministic_repair", "verify_deterministic_repair_proposal",
 ]
