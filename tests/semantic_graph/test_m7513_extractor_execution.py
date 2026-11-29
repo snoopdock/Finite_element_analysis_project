@@ -49,4 +49,47 @@ class ExtractorExecutionTests(unittest.TestCase):
   with self.assertRaisesRegex(ExtractorExecutionError,"source_inventory_verification_failed"): build_extractor_execution_report(self.source,f,self.root)
  def test_invalid_limits_fail_closed(self):
   with self.assertRaisesRegex(ExtractorExecutionError,"positive_integer"): self.run_report(max_source_bytes=0)
+
+class _CommittedBytesReader:
+ def __init__(self, manifest, blobs, *, snapshot_id=None):
+  self.manifest=manifest; self.blobs=dict(blobs); self.snapshot_id=snapshot_id or manifest["source_snapshot_id"]
+ def snapshot_identity(self):
+  return {"schema":"test/source-reader/v1","source_snapshot_id":self.snapshot_id,
+          "source_inventory_sha256":self.manifest["source_inventory"]["sha256"]}
+ def entry_metadata(self,path):
+  return next(dict(x) for x in self.manifest["source_inventory"]["entries"] if x["path"]==path)
+ def read_entry(self,path): return self.blobs[path]
+
+class ImmutableSourceReaderIntegrationTests(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory(); self.root=Path(self.tmp.name)
+  self.py=b"import networkx as nx\nVALUE = 3\n"; self.yml=b"name: CI\non: push\njobs: {}\n"
+  (self.root/"src").mkdir(); (self.root/"src/app.py").write_bytes(self.py)
+  (self.root/".github/workflows").mkdir(parents=True); (self.root/".github/workflows/ci.yml").write_bytes(self.yml)
+  self.source=manifest([{"path":"src/app.py","mode":"100644","object_type":"blob","content_sha256":hashlib.sha256(self.py).hexdigest()},
+   {"path":".github/workflows/ci.yml","mode":"100644","object_type":"blob","content_sha256":hashlib.sha256(self.yml).hexdigest()}])
+  self.inv=build_source_extractor_inventory(self.source)
+  self.reader=_CommittedBytesReader(self.source,{"src/app.py":self.py,".github/workflows/ci.yml":self.yml})
+ def tearDown(self): self.tmp.cleanup()
+ def test_extraction_and_replay_use_pinned_bytes_not_mutated_worktree(self):
+  (self.root/"src/app.py").write_bytes(b"import os\\n")
+  report=build_extractor_execution_report(self.source,self.inv,source_reader=self.reader)
+  ast_outcome=next(x for x in report["outcomes"] if x["extractor_id"]=="python_ast")
+  self.assertEqual(ast_outcome["status"],"EXECUTED")
+  self.assertTrue(any(x["module"]=="networkx" for x in ast_outcome["result"]["imports"]))
+  replay=verify_extractor_execution_report(self.source,self.inv,report,source_reader=self.reader)
+  self.assertTrue(replay["replay_matches"])
+ def test_provider_snapshot_mismatch_fails_before_extraction(self):
+  wrong=_CommittedBytesReader(self.source,{"src/app.py":self.py,".github/workflows/ci.yml":self.yml},snapshot_id="other-snapshot")
+  with self.assertRaisesRegex(ExtractorExecutionError,"source_provider_identity_invalid"):
+   build_extractor_execution_report(self.source,self.inv,source_reader=wrong)
+ def test_non_regular_git_entry_is_reported_as_unsupported(self):
+  entries=[{"path":"src/link.py","mode":"120000","object_type":"blob","content_sha256":hashlib.sha256(b"target.py").hexdigest()}]
+  src=manifest(entries); inv=build_source_extractor_inventory(src)
+  reader=_CommittedBytesReader(src,{"src/link.py":b"target.py"})
+  report=build_extractor_execution_report(src,inv,source_reader=reader)
+  self.assertEqual(report["outcomes"][0]["status"],"UNSUPPORTED_INPUT")
+  self.assertEqual(report["outcomes"][0]["diagnostic_code"],"source_not_regular_file_blob")
+
+
 if __name__=="__main__": unittest.main()
