@@ -9,6 +9,12 @@ from .evidence import (
     EVIDENCE_BUNDLE_SCHEMA_VERSION, EvidenceBundleError, EvidenceBundleInspection,
     canonical_evidence_json, inspect_evidence_bundle,
 )
+from .role_verification import (
+    RoleAwareVerificationError,
+    build_role_aware_ledger_policy,
+    verify_role_aware_ledger_snapshot,
+    verify_ed25519_repair_approval_with_trust_configuration,
+)
 from .trust_config import (
     SCHEMA_VERSION as TRUST_CONFIGURATION_SCHEMA_VERSION,
     TrustConfiguration, TrustedKey, TrustConfigurationError,
@@ -23,5 +29,8 @@ __all__ = [
     "EVIDENCE_BUNDLE_SCHEMA_VERSION", "EvidenceBundleError",
     "EvidenceBundleInspection", "canonical_evidence_json", "inspect_evidence_bundle",
     "TRUST_CONFIGURATION_SCHEMA_VERSION", "TrustConfiguration", "TrustedKey",
+    "RoleAwareVerificationError", "build_role_aware_ledger_policy",
+    "verify_role_aware_ledger_snapshot",
+    "verify_ed25519_repair_approval_with_trust_configuration",
     "TrustConfigurationError", "canonical_trust_json", "load_trust_configuration",
 ]
