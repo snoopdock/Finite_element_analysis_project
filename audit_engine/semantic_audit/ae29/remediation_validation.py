@@ -60,6 +60,20 @@ def _without(record: Mapping[str, Any], field: str) -> dict[str, Any]:
     return result
 
 
+def _require_unapproved_proposal(proposal: Mapping[str, Any]) -> None:
+    approval = proposal.get("approval")
+    authority = proposal.get("authority")
+    _require(isinstance(approval, Mapping)
+             and approval.get("status") == "NOT_CONFIGURED",
+             "repair_proposal_approval_state_invalid")
+    _require(isinstance(authority, Mapping)
+             and authority.get("repair_authorized") is False
+             and authority.get("repository_mutation_authorized") is False
+             and authority.get("commit_or_merge_authorized") is False
+             and authority.get("production_approval") is False,
+             "repair_proposal_authority_state_invalid")
+
+
 def _decode_canonical_b64(value: Any) -> bytes:
     _require(isinstance(value, str), "operation_content_not_base64_text")
     try:
@@ -95,6 +109,7 @@ def verify_repair_approval(
              and isinstance(repair_proposal.get("repair_sha256"), str)
              and sha(canonical(proposal_body)) == repair_proposal.get("repair_sha256"),
              "repair_proposal_digest_or_status_invalid")
+    _require_unapproved_proposal(repair_proposal)
     if not trusted_policy or not trusted_keyring or not expected_policy_sha256:
         return {
             "status": "NOT_CONFIGURED",
@@ -229,6 +244,7 @@ def validate_predicted_after_state(
     _require(proposal.get("schema_version") == "ae29/deterministic-repair-proposal/v1"
              and proposal.get("status") == "COMPILED_AWAITING_TRUSTED_APPROVAL_POLICY",
              "repair_proposal_schema_or_status_mismatch")
+    _require_unapproved_proposal(proposal)
     _require(proposal.get("base_snapshot_sha256") == base_snapshot.snapshot_sha256,
              "repair_proposal_base_snapshot_stale")
     _digest(proposal.get("after_snapshot_sha256"), "expected_after_snapshot_digest")
