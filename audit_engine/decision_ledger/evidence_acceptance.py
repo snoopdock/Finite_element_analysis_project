@@ -116,7 +116,8 @@ def verify_evidence_acceptance(
     if (trusted_workflow is None
             or trusted_workflow.get("path") != workflow_path
             or trusted_workflow.get("sha256") != github_provenance.workflow_file_sha256
-            or trusted_workflow.get("branch") != workflow_path_branch(bundle, trust_config, workflow_id)):
+            or not isinstance(trusted_workflow.get("branch"), str)
+            or not trusted_workflow.get("branch")):
         raise EvidenceAcceptanceError("workflow_not_bound_to_external_trust_configuration")
 
     policy = bundle["policy"]
@@ -185,18 +186,3 @@ def verify_evidence_acceptance(
         artifact_attestation_disposition=artifact_attestation.disposition,
     )
 
-
-def workflow_path_branch(
-    bundle: Mapping[str, object],
-    trust_config: TrustConfiguration,
-    workflow_id: int,
-) -> str:
-    """Return the trusted branch only after checking the bundle's event ref.
-
-    Evidence-bundle v1 does not carry a separate source-ref field. Its allowed
-    event is push or workflow_dispatch, and the externally pinned workflow
-    policy supplies the branch. The provenance verifier has already checked
-    GitHub's head_branch against this trusted branch.
-    """
-    policy = trust_config.workflows.get(workflow_id)
-    return policy["branch"] if policy is not None else ""
