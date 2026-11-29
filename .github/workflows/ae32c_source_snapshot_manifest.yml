@@ -108,6 +108,8 @@ jobs:
 
       - name: Run trusted publisher orchestration tests
         run: python -m unittest discover -s tests/semantic_graph -p 'test_ae32c_trusted_publisher.py' -v
+      - name: Run deterministic AE-32C-to-AE-29 finding bridge tests
+        run: python -m unittest discover -s tests/semantic_graph -p 'test_ae32c_ae29_bridge.py' -v
       - name: Capture source-bound graph identity and coverage
         shell: bash
         run: |
