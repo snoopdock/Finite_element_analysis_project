@@ -11,9 +11,13 @@ permissions:
 
 jobs:
   produce-fixture:
-    name: Produce deterministic non-sensitive evidence fixture
+    name: Produce and attest deterministic non-sensitive evidence fixture
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     steps:
       - name: Checkout event revision
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -40,7 +44,7 @@ jobs:
               "purpose": "exercise real GitHub Actions artifact provenance",
           }
           Path("evidence-fixtures/audit-report.json").write_text(
-              json.dumps(payload, sort_keys=True, separators=(",", ":")) + "\n",
+              json.dumps(payload, sort_keys=True, separators=(",", ":")) + "\\n",
               encoding="utf-8",
           )
           PY
@@ -52,3 +56,23 @@ jobs:
           path: evidence-fixtures/audit-report.json
           if-no-files-found: error
           retention-days: 7
+
+      - name: Attest the exact P1-declarable evidence subject
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: evidence-fixtures/audit-report.json
+
+      - name: Verify GitHub-native signature and exact producer identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh attestation verify evidence-fixtures/audit-report.json \\
+            --repo "$GITHUB_REPOSITORY" \\
+            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/m7_5_38_a4_p2_evidence_producer.yml" \\
+            --source-digest "$GITHUB_SHA" \\
+            --source-ref "$GITHUB_REF" \\
+            --predicate-type "https://slsa.dev/provenance/v1" \\
+            --cert-oidc-issuer "https://token.actions.githubusercontent.com" \\
+            --deny-self-hosted-runners \\
+            --format json > evidence-fixtures/attestation-verification.json
