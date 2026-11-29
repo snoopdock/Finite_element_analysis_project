@@ -104,12 +104,12 @@ def verify_ed25519_repair_approval_with_trust_configuration(
     """
     if not isinstance(config, TrustConfiguration):
         raise RoleAwareVerificationError("pinned_trust_configuration_required")
+    if type(now_epoch) is not int or now_epoch < 0:
+        raise RemediationTrustError("verification_time_invalid")
     if not config.issued_at <= now_epoch < config.expires_at:
         raise RoleAwareVerificationError("trust_configuration_expired_or_not_yet_valid")
     if not isinstance(approval_record, Mapping):
         raise RemediationTrustError("approval_record_envelope_invalid")
-    if type(now_epoch) is not int or now_epoch < 0:
-        raise RemediationTrustError("verification_time_invalid")
     if config.quorums.get("repair_approval") != 1:
         raise RoleAwareVerificationError("multi_signer_approval_envelope_not_supported")
     if "repair_approval" not in config.event_roles:
