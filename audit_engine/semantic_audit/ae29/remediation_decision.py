@@ -89,11 +89,21 @@ def _validate_candidate_space(space: Mapping[str, Any]) -> dict[str, Any]:
     _need(body.get("schema_version") == CANDIDATE_SPACE_SCHEMA,
           "candidate_space_schema_unsupported")
     for key in ("decision_id", "handoff_sha256", "source_snapshot_id",
-                "graph_snapshot_id", "finding_ledger_sha256"):
+                "graph_snapshot_id", "finding_ledger_sha256", "ae29_snapshot_sha256"):
         _text(body.get(key), key)
     for key in ("handoff_sha256", "source_snapshot_id", "graph_snapshot_id",
-                "finding_ledger_sha256"):
+                "finding_ledger_sha256", "ae29_snapshot_sha256"):
         _digest(body[key], key)
+    policy = body.get("policy")
+    _need(isinstance(policy, Mapping), "decision_policy_invalid")
+    for key in ("policy_id", "policy_version"):
+        _text(policy.get(key), "decision_" + key)
+    _digest(policy.get("hard_constraint_registry_sha256"), "hard_constraint_registry")
+    target_finding_ids = body.get("target_finding_ids")
+    _need(isinstance(target_finding_ids, list) and bool(target_finding_ids)
+          and len(target_finding_ids) == len(set(target_finding_ids))
+          and all(isinstance(x, str) and x for x in target_finding_ids),
+          "target_finding_ids_invalid")
 
     generation = body.get("generation")
     _need(isinstance(generation, Mapping), "generation_manifest_invalid")
@@ -145,6 +155,11 @@ def _validate_candidate_space(space: Mapping[str, Any]) -> dict[str, Any]:
         _need(low < high, "criterion_scale_not_increasing")
         _need(scale.get("normalization") == "MIN_MAX_LINEAR",
               "criterion_normalization_not_declared")
+    _need(policy["hard_constraint_registry_sha256"] == sha(canonical({
+        "policy_id": policy["policy_id"],
+        "policy_version": policy["policy_version"],
+        "hard_constraints": constraints,
+    })), "hard_constraint_policy_digest_mismatch")
     constraint_ids: set[str] = set()
     for constraint in constraints:
         _need(isinstance(constraint, Mapping), "hard_constraint_invalid")
@@ -160,6 +175,8 @@ def _validate_candidate_space(space: Mapping[str, Any]) -> dict[str, Any]:
         _need(cid not in candidate_ids, "candidate_id_duplicate")
         candidate_ids.add(cid)
         _digest(candidate.get("base_snapshot_sha256"), "candidate_base_snapshot")
+        _need(candidate["base_snapshot_sha256"] == body["ae29_snapshot_sha256"],
+              "candidate_base_snapshot_mismatch")
         _digest(candidate.get("operations_sha256"), "candidate_operations")
         actions = candidate.get("actions")
         _need(isinstance(actions, list) and 0 < len(actions) <= 32,
@@ -209,8 +226,10 @@ def _validate_candidate_space(space: Mapping[str, Any]) -> dict[str, Any]:
             _need(bool(composition_refs), "candidate_composition_evidence_missing")
         finding_ids = candidate.get("finding_ids")
         _need(isinstance(finding_ids, list) and bool(finding_ids)
-              and all(isinstance(x, str) and x for x in finding_ids),
-              "candidate_finding_ids_invalid")
+              and len(finding_ids) == len(set(finding_ids))
+              and all(isinstance(x, str) and x for x in finding_ids)
+              and set(finding_ids) <= set(target_finding_ids),
+              "candidate_finding_ids_invalid_or_outside_handoff")
         states = candidate.get("hard_constraint_results")
         measurements = candidate.get("measurements")
         _need(isinstance(states, Mapping) and set(states) == constraint_ids,
@@ -379,8 +398,10 @@ def evaluate_remediation_candidates(
         "decision_id": space["decision_id"],
         "candidate_space_sha256": space["candidate_space_sha256"],
         "decision_basis": {
+            "policy": copy.deepcopy(space["policy"]),
             "criteria": copy.deepcopy(criteria),
             "hard_constraints": copy.deepcopy(space["hard_constraints"]),
+            "target_finding_ids": copy.deepcopy(space["target_finding_ids"]),
             "candidates": [{
                 "candidate_id": item["candidate_id"],
                 "description": item.get("description"),
@@ -395,6 +416,7 @@ def evaluate_remediation_candidates(
         },
         "source": {
             "handoff_sha256": space["handoff_sha256"],
+            "ae29_snapshot_sha256": space["ae29_snapshot_sha256"],
             "source_snapshot_id": space["source_snapshot_id"],
             "graph_snapshot_id": space["graph_snapshot_id"],
             "finding_ledger_sha256": space["finding_ledger_sha256"],
