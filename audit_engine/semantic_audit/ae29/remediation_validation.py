@@ -91,9 +91,10 @@ def verify_repair_approval(
     _require(isinstance(repair_proposal, Mapping), "repair_proposal_invalid")
     proposal_body = _without(repair_proposal, "repair_sha256")
     _require(repair_proposal.get("schema_version") == "ae29/deterministic-repair-proposal/v1"
+             and repair_proposal.get("status") == "COMPILED_AWAITING_TRUSTED_APPROVAL_POLICY"
              and isinstance(repair_proposal.get("repair_sha256"), str)
              and sha(canonical(proposal_body)) == repair_proposal.get("repair_sha256"),
-             "repair_proposal_digest_mismatch")
+             "repair_proposal_digest_or_status_invalid")
     if not trusted_policy or not trusted_keyring or not expected_policy_sha256:
         return {
             "status": "NOT_CONFIGURED",
@@ -225,8 +226,9 @@ def validate_predicted_after_state(
              and _HEX.fullmatch(supplied_digest) is not None
              and sha(canonical(proposal)) == supplied_digest,
              "repair_proposal_digest_mismatch")
-    _require(proposal.get("schema_version") == "ae29/deterministic-repair-proposal/v1",
-             "repair_proposal_schema_mismatch")
+    _require(proposal.get("schema_version") == "ae29/deterministic-repair-proposal/v1"
+             and proposal.get("status") == "COMPILED_AWAITING_TRUSTED_APPROVAL_POLICY",
+             "repair_proposal_schema_or_status_mismatch")
     _require(proposal.get("base_snapshot_sha256") == base_snapshot.snapshot_sha256,
              "repair_proposal_base_snapshot_stale")
     _digest(proposal.get("after_snapshot_sha256"), "expected_after_snapshot_digest")
@@ -271,14 +273,15 @@ def validate_predicted_after_state(
 
     target_ids = proposal.get("target_finding_ids")
     _require(isinstance(target_ids, list) and target_ids
-             and all(isinstance(item, str) for item in target_ids),
+             and all(isinstance(item, str) for item in target_ids)
+             and len(target_ids) == len(set(target_ids)),
              "repair_target_finding_ids_invalid")
     rows = {item["finding_id"]: item for item in audit["findings"]}
     _require(len(rows) == len(audit["findings"]), "post_repair_audit_duplicate_finding")
     for finding_id in target_ids:
         _require(finding_id in rows, "target_finding_missing_explicit_disposition:" + finding_id)
-        _require(rows[finding_id]["status"] in {"resolved", "suppressed"},
-                 "target_finding_not_closed:" + finding_id)
+        _require(rows[finding_id]["status"] == "resolved",
+                 "target_finding_not_resolved:" + finding_id)
 
     payload = {
         "schema_version": AFTER_STATE_VALIDATION_SCHEMA,
