@@ -1,9 +1,9 @@
 # AE-32C M7.5.33 — Quantified Remediation Candidate Decision
 
-**Disposition:** Implementation committed; exact-source validation pending  
+**Disposition:** Decision contract implemented and exact-source validated  
 **Branch:** `stage1/section-uuids`  
-**Implementation revision:** `03d4fef1c2651dedc23bce791a9344ac21d78a23`  
-**Validation:** [AE-32C source/graph workflow 46221011531](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221011531) and [five-backend conformance 46221011538](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221011538) — pending at documentation time  
+**Validated implementation/test revision:** `ffefcb4cae7910c68ed2198004e039725fc02819`  
+**Validation:** [AE-32C source/graph workflow 46221673114](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673114) — success; [five-backend conformance 46221673079](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079) — four native partitions passed, SNAP worker still running at documentation time  
 **Authority:** candidate evaluation only; no repair authorization, source mutation, commit, release or production approval
 
 ## 1. Design basis
@@ -74,18 +74,18 @@ The accepted generation states are:
 
 For non-exhaustive generation the result is always `CANDIDATE_SET_INCOMPLETE`, even if a unique best candidate exists among explored candidates. That candidate is reported only as `best_candidate_within_explored_set`; `selected_candidate_id` remains null and global optimality remains false.
 
-The manifest's completeness declaration is an input claim bound by a digest, not a proof that the generator implementation is complete. The generator and its finite-domain enumeration still require independent review and tests.
+The manifest's completeness declaration is an input claim bound by a digest, not a proof that the generator implementation is complete. Operator IDs, parameter-domain declaration, candidate-count bound and maximum composition depth are validated against the candidates supplied. The action list is checked against the declared operator domain and composition-depth bound. The generator and its finite-domain enumeration still require independent review and tests. This module validates a candidate-space manifest; it does not yet implement a repository-specific candidate generator.
 
 ### 2.4 Hard constraints before preferences
 
-Every candidate supplies a result for every declared hard constraint:
+Every candidate supplies a result for every declared hard constraint. The hard-constraint registry is bound to an explicit policy ID/version and digest, and every candidate must provide a result for each registered constraint:
 - `SATISFIED`;
 - `VIOLATED`;
 - `UNKNOWN`.
 
 A violated constraint excludes the candidate before any preference score is computed. A high preference score cannot compensate for a hard-constraint failure. An unknown hard constraint produces `NEEDS_REVIEW`, not a pass.
 
-Multi-action candidates also carry a plan-level composition check. Unknown composition compatibility requires review. This avoids assuming that individually acceptable actions are automatically safe when composed, as required by Note 004 D.8/D.12.
+Multi-action candidates also carry a plan-level composition-check record bound to the exact action-manifest digest, checker identity/version and checked action IDs. Unknown composition compatibility requires review. The evaluator validates this receipt's structure and binding; it does not independently execute the composition checker or prove its semantic adequacy. This avoids silently assuming that individually acceptable actions are automatically safe when composed, as required by Note 004 D.8/D.12.
 
 ### 2.5 Criterion typing and measurement semantics
 
@@ -101,7 +101,10 @@ Each criterion must declare:
 - direction (`MAXIMIZE` or `MINIMIZE`);
 - unit;
 - explicit minimum/maximum scale;
+- explicit `MIN_MAX_LINEAR` normalization;
 - weight when the selected rule is weighted sum.
+
+An ordinal criterion used in weighted sum must also supply a cardinality justification for treating its ordered categories as an interval-valued utility scale. Declared correlation groups with multiple criteria require an explicit justification; the engine does not infer statistical independence or discover undeclared correlations.
 
 Measurements may be exact numeric values, bounded intervals, or explicitly unknown. Values outside declared scales are rejected. Missing/unknown values are never imputed as zero. A candidate with unknown required measurements cannot be silently ranked as if the missing information were neutral.
 
@@ -150,7 +153,7 @@ The evaluator does not invoke AE-29's repair proposal, verification or session-t
 
 Test file: `tests/semantic_graph/test_ae29_remediation_decision.py`
 
-The 15 tests cover:
+The exact-source workflow [46221673114](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673114) passed all 28 decision tests (the full AE-32C source/graph workflow also completed successfully). The tests cover:
 1. weighted-sum selection within a complete declared candidate set;
 2. a high-scoring candidate rejected by a hard constraint;
 3. unknown hard-constraint state;
@@ -165,9 +168,22 @@ The 15 tests cover:
 12. decision replay and output tampering;
 13. duplicate candidate identity;
 14. unresolved multi-action composition;
-15. action-manifest digest verification.
+15. action-manifest digest verification;
+16. AE-29 protected-path exclusion, including mixed-case path variants;
+17. rejection of drive-qualified paths;
+18. an unresolved criterion preventing an explored-set winner claim;
+19. AE-29 snapshot identity binding;
+20. target finding IDs restricted to the M7.5.32 handoff;
+21. hard-constraint policy-version digest binding;
+22. action operator membership in the declared generator domain;
+23. candidate-count bound enforcement;
+24. composition-depth bound enforcement;
+25. min-max normalization invariance under a constant unit shift;
+26. explicit justification for declared correlated criteria;
+27. decision replay tampering with a changed selected candidate;
+28. duplicate candidate identity rejection.
 
-The exact-source workflow includes a dedicated unittest discovery step for this module. The implementation is not considered validated until that workflow has passed at the same source revision.
+The exact-source workflow includes a dedicated unittest discovery step for this module. It passed at the validated source revision. The separate five-backend workflow [46221673079](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079) had four native backend partitions complete successfully; SNAP's isolated worker was still in progress when this document was updated.
 
 ## 4. Deliberately deferred
 
