@@ -1,0 +1,178 @@
+from __future__ import annotations
+
+import hashlib
+import threading
+from concurrent.futures import ThreadPoolExecutor
+
+import pytest
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+from audit_engine.decision_ledger.ledger import (
+    LedgerConflict, LedgerPolicy, LedgerSnapshot, TrustedSigner, verify_snapshot,
+)
+from audit_engine.semantic_audit.ae29 import (
+    RemediationTrustError,
+    append_verified_approval_issue_git,
+    consume_ed25519_repair_approval_once_git,
+)
+import audit_engine.semantic_audit.ae29.git_approval as git_approval
+
+
+NOW = 1_795_946_400
+EXPIRES = 1_800_000_000
+
+
+class MemoryGitStore:
+    """Shared durable-state test double with compare-and-swap append semantics."""
+
+    def __init__(self, shared=None):
+        self.shared = shared or {
+            "commit": "1" * 40,
+            "tree": "2" * 40,
+            "records": {},
+            "lock": threading.Lock(),
+            "barrier": None,
+        }
+
+    def read_snapshot(self):
+        with self.shared["lock"]:
+            return LedgerSnapshot(self.shared["commit"], self.shared["tree"],
+                                  dict(self.shared["records"]))
+
+    def append(self, *, expected_commit_sha, event_path, event_bytes):
+        barrier = self.shared.get("barrier")
+        if barrier is not None:
+            barrier.wait(timeout=5)
+        with self.shared["lock"]:
+            if self.shared["commit"] != expected_commit_sha:
+                raise LedgerConflict("non_fast_forward")
+            if event_path in self.shared["records"]:
+                raise LedgerConflict("path_already_exists")
+            self.shared["records"][event_path] = event_bytes
+            next_commit = hashlib.sha1(
+                (self.shared["commit"] + event_path + hashlib.sha256(event_bytes).hexdigest()).encode()
+            ).hexdigest()
+            self.shared["commit"] = next_commit
+            self.shared["tree"] = hashlib.sha1(
+                (self.shared["tree"] + event_path + hashlib.sha256(event_bytes).hexdigest()).encode()
+            ).hexdigest()
+            return next_commit
+
+
+@pytest.fixture
+def setup_ledger(monkeypatch):
+    private = Ed25519PrivateKey.generate()
+    public = private.public_key().public_bytes(
+        encoding=serialization.Encoding.Raw, format=serialization.PublicFormat.Raw
+    )
+    policy = LedgerPolicy({
+        "ledger-key": TrustedSigner("ledger-key", public, 1_700_000_000, 1_900_000_000)
+    })
+    signing = {"ledger-key": private}
+    store = MemoryGitStore()
+    verified = {
+        "approval_verified": True,
+        "approval_id": "approval-0001",
+        "nonce": "nonce-000000000001",
+        "expires_at": EXPIRES,
+        "approval_record_sha256": "a" * 64,
+        "repair_sha256": "b" * 64,
+        "base_snapshot_sha256": "c" * 64,
+        "after_snapshot_sha256": "d" * 64,
+        "approval_policy_sha256": "e" * 64,
+        "repair_authorized": False,
+        "repository_mutation_authorized": False,
+    }
+    monkeypatch.setattr(git_approval, "verify_ed25519_repair_approval",
+                        lambda **_kwargs: dict(verified))
+    issue_commit = append_verified_approval_issue_git(
+        verified_approval=verified,
+        event_id="issue-event-0001",
+        recorded_at="2026-11-29T10:00:00Z",
+        actor={"actor_id": "approver", "actor_type": "human"},
+        signing_keys=signing, store=store, ledger_policy=policy,
+        expected_commit_sha=store.read_snapshot().commit_sha,
+    )
+    return {
+        "store": store, "policy": policy, "signing": signing,
+        "verified": verified, "issue_commit": issue_commit,
+    }
+
+
+def _consume(env, *, operation_id="operation-0001", event_id="consume-event-0001"):
+    return consume_ed25519_repair_approval_once_git(
+        repair_proposal={"fixture": "proposal"},
+        approval_record={"fixture": "approval"},
+        trusted_policy={"fixture": "policy"},
+        expected_policy_sha256="f" * 64,
+        trusted_public_keys={"fixture": b"\0" * 32},
+        now_epoch=NOW,
+        operation_id=operation_id,
+        event_id=event_id,
+        actor={"actor_id": "writer-workflow", "actor_type": "github_workflow"},
+        signing_keys=env["signing"],
+        store=env["store"],
+        ledger_policy=env["policy"],
+    )
+
+
+def test_git_approval_consumption_is_persistent_across_store_instances(setup_ledger):
+    env = setup_ledger
+    first = _consume(env)
+    reopened = MemoryGitStore(env["store"].shared)
+    verified = verify_snapshot(reopened.read_snapshot(), env["policy"])
+    assert "approval-0001" in verified.consumed_approvals
+    assert first["repository_mutation_authorized"] is False
+    assert first["commit_or_merge_authorized"] is False
+    assert first["ledger_receipt"]["commit_sha"] == reopened.read_snapshot().commit_sha
+
+
+def test_same_operation_recovers_idempotently_after_lost_response(setup_ledger):
+    env = setup_ledger
+    first = _consume(env)
+    before = env["store"].read_snapshot().commit_sha
+    second = _consume(env)
+    assert second == first
+    assert env["store"].read_snapshot().commit_sha == before
+
+
+def test_consumed_approval_cannot_be_resurrected_by_new_operation(setup_ledger):
+    env = setup_ledger
+    _consume(env)
+    with pytest.raises(RemediationTrustError, match="approval_id_or_nonce_already_consumed"):
+        _consume(env, operation_id="operation-0002", event_id="consume-event-0002")
+    assert len(verify_snapshot(env["store"].read_snapshot(), env["policy"]).ordered_events) == 2
+
+
+def test_competing_git_consumers_have_exactly_one_winner(setup_ledger):
+    env = setup_ledger
+    env["store"].shared["barrier"] = threading.Barrier(2)
+
+    def attempt(index):
+        try:
+            return _consume(
+                env,
+                operation_id=f"operation-000{index}",
+                event_id=f"consume-event-000{index}",
+            )
+        except LedgerConflict:
+            return "conflict"
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(attempt, (1, 2)))
+    assert sum(result != "conflict" for result in results) == 1
+    assert results.count("conflict") == 1
+    state = verify_snapshot(env["store"].read_snapshot(), env["policy"])
+    assert state.consumed_approvals == frozenset({"approval-0001"})
+    assert len(state.ordered_events) == 2
+
+
+def test_issue_and_consumption_bind_exact_approval_digest(setup_ledger):
+    env = setup_ledger
+    issue = verify_snapshot(env["store"].read_snapshot(), env["policy"]).issued_approvals["approval-0001"]
+    assert issue["approval_record_sha256"] == env["verified"]["approval_record_sha256"]
+    assert issue["expires_at"] == EXPIRES
+    result = _consume(env)
+    assert result["consumption_receipt"]["approval_record_sha256"] == "a" * 64
+    assert result["consumption_receipt"]["repository_mutation_authorized"] is False
