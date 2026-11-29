@@ -146,15 +146,15 @@ class TypedEvidenceObservationTests(unittest.TestCase):
 
     def test_typed_observation_replay_uses_same_pinned_source_reader(self):
         class Reader:
-            def __init__(self): self.entries={x["path"]:dict(x) for x in self.source["source_inventory"]["entries"]}
+            def __init__(self, source, files):
+                self.source=source; self.files=dict(files)
+                self.entries={x["path"]:dict(x) for x in source["source_inventory"]["entries"]}
             def snapshot_identity(self):
                 return {"source_snapshot_id":self.source["source_snapshot_id"],
                         "source_inventory_sha256":self.source["source_inventory"]["sha256"]}
             def entry_metadata(self,path): return dict(self.entries[path])
             def read_entry(self,path): return self.files[path]
-        reader=Reader()
-        reader.source=self.source
-        reader.files=dict(self.files)
+        reader=Reader(self.source,self.files)
         execution=build_extractor_execution_report(self.source,self.inventory,source_reader=reader)
         bundle=derive_typed_evidence_observations(plan=self.plan,inventory=self.inventory,
             execution_report=execution,source_reader=reader)
