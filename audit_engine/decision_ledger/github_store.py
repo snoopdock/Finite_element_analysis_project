@@ -6,6 +6,7 @@ non-force fast-forward update. It does not hold signing keys or decide policy.
 from __future__ import annotations
 
 import base64
+import hashlib
 import re
 import requests
 from urllib.parse import quote
@@ -90,12 +91,22 @@ class GitHubGitStore:
             if entry.get("type") != "blob" or not isinstance(entry.get("sha"), str):
                 raise LedgerIntegrityError("ledger_record_tree_entry_invalid")
             blob = self._request("GET", "/git/blobs/" + entry["sha"])
-            if blob.get("encoding") != "base64" or not isinstance(blob.get("content"), str):
-                raise LedgerIntegrityError("ledger_record_blob_encoding_invalid")
+            if (blob.get("encoding") != "base64"
+                    or not isinstance(blob.get("content"), str)
+                    or blob.get("sha") != entry["sha"]):
+                raise LedgerIntegrityError("ledger_record_blob_encoding_or_identity_invalid")
             try:
-                raw = base64.b64decode(blob["content"], validate=False)
+                # GitHub's JSON representation may wrap base64 in whitespace.
+                # Remove only ASCII whitespace, then require strict base64.
+                encoded = re.sub(r"[\\t\\n\\r ]+", "", blob["content"])
+                raw = base64.b64decode(encoded, validate=True)
             except (ValueError, TypeError) as exc:
                 raise LedgerIntegrityError("ledger_record_blob_invalid") from exc
+            git_blob_sha = hashlib.sha1(
+                b"blob " + str(len(raw)).encode("ascii") + b"\\0" + raw
+            ).hexdigest()
+            if git_blob_sha != entry["sha"]:
+                raise LedgerIntegrityError("ledger_record_blob_content_digest_mismatch")
             if relative in records:
                 raise LedgerIntegrityError("duplicate_ledger_record_tree_path")
             records[relative] = raw
