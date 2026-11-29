@@ -434,6 +434,7 @@ def evaluate_remediation_candidates(
         },
     }
 
+    sensitivity_requires_review = False
     if decision_rule == "PARETO":
         # Unknown measurements are preserved as review-required, never zero-filled.
         fully_measured = [
@@ -498,6 +499,7 @@ def evaluate_remediation_candidates(
             if (not record["sensitivity"]["stable"]
                     or (scenario_winners and scenario_winners[0] != winner)):
                 winner = None
+                sensitivity_requires_review = True
 
     record["best_candidate_within_explored_set"] = winner
     generation_complete = space["generation"]["status"] == "EXHAUSTIVE"
@@ -507,7 +509,7 @@ def evaluate_remediation_candidates(
     )
     if not generation_complete:
         record["decision_status"] = "CANDIDATE_SET_INCOMPLETE"
-    elif unresolved or any_unknown_measurement:
+    elif unresolved or any_unknown_measurement or sensitivity_requires_review:
         record["decision_status"] = "NEEDS_REVIEW"
     elif not feasible:
         record["decision_status"] = "NO_ADMISSIBLE_CANDIDATE"
