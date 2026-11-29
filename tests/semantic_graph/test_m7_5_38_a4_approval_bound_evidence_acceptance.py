@@ -163,7 +163,7 @@ def test_rejects_policy_digest_not_pinned():
 
 
 def verify_state(f, *, consumed=frozenset(), revoked=frozenset(), issued=True,
-                 issued_override=None, verified_at=NOW):
+                 issued_override=None, verified_at=NOW, include_state=True):
     b, a, c, p, ledger, att, proposal, approval, policy, digest = f
     approval_digest = hashlib.sha256(canonical(approval)).hexdigest()
     issuance = {
@@ -188,7 +188,8 @@ def verify_state(f, *, consumed=frozenset(), revoked=frozenset(), issued=True,
         used_operation_ids=frozenset(), accepted_attestations=frozenset(),
         changed_policies={},
     )
-    f[4] = replace(ledger, verified_ledger=state, verified_at_epoch=verified_at)
+    if include_state:
+        f[4] = replace(ledger, verified_ledger=state, verified_at_epoch=verified_at)
     return verify_approved_evidence_package_state(
         canonical_evidence_json(b), a, trust_config=c, github_provenance=p,
         authoritative_ledger=f[4], artifact_attestation=att,
@@ -247,4 +248,4 @@ def test_p4g_rejects_stale_authoritative_state_result():
 def test_p4g_rejects_summary_only_authoritative_result():
     f = fixture()
     with pytest.raises(ApprovedEvidenceAcceptanceError, match="reconstructed_state_required"):
-        verify_state(f)
+        verify_state(f, include_state=False)
