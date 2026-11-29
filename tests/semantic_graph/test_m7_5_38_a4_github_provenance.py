@@ -280,3 +280,32 @@ def test_read_only_source_strips_injected_session_credentials():
     GitHubReadOnlyEvidenceSource(repository=REPO, session=session)
     assert "Authorization" not in session.headers
     assert session.auth is None
+
+
+def test_read_only_source_lists_successful_runs_for_fixed_workflow_and_branch():
+    from audit_engine.decision_ledger.github_provenance import GitHubReadOnlyEvidenceSource
+
+    payload = {
+        "workflow_runs": [
+            {"id": RUN_ID, "workflow_id": 12345, "status": "completed",
+             "conclusion": "success", "head_branch": "stage1/section-uuids"}
+        ]
+    }
+    session = FakeSession([FakeResponse(payload=payload)])
+    source = GitHubReadOnlyEvidenceSource(repository=REPO, session=session)
+    runs = source.list_successful_workflow_runs(
+        workflow_id=12345, branch="stage1/section-uuids", per_page=20
+    )
+    assert runs[0]["id"] == RUN_ID
+    assert "workflows/12345/runs?branch=stage1/section-uuids&status=success&per_page=20" in session.urls[0]
+
+
+def test_read_only_source_rejects_malformed_workflow_run_listing():
+    from audit_engine.decision_ledger.github_provenance import GitHubReadOnlyEvidenceSource
+
+    session = FakeSession([FakeResponse(payload={"workflow_runs": "not-a-list"})])
+    source = GitHubReadOnlyEvidenceSource(repository=REPO, session=session)
+    with pytest.raises(GitHubProvenanceError, match="workflow_runs_response_invalid"):
+        source.list_successful_workflow_runs(
+            workflow_id=12345, branch="stage1/section-uuids"
+        )
