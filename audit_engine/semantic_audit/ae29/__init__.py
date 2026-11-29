@@ -48,6 +48,13 @@ from .remediation_decision import (
     verify_remediation_decision,
 )
 
+from .remediation_controller import (
+    INTAKE_SCHEMA as REMEDIATION_INTAKE_SCHEMA,
+    RemediationIntakeError,
+    evaluate_deterministic_remediation_intake,
+    verify_deterministic_remediation_intake,
+)
+
 __all__ = [
     "SESSION_SCHEMA", "FINDING_SCHEMA", "AUDIT_SCHEMA", "HANDOFF_SCHEMA",
     "REPAIR_SCHEMA", "VERIFICATION_SCHEMA", "DECISION_SCHEMA", "AE29_REPOSITORY_MANIFEST_ID",
@@ -63,4 +70,7 @@ __all__ = [
     "REMEDIATION_DECISION_SCHEMA", "REMEDIATION_CANDIDATE_SPACE_SCHEMA",
     "RemediationDecisionError", "seal_candidate_space",
     "evaluate_remediation_candidates", "verify_remediation_decision",
+    "REMEDIATION_INTAKE_SCHEMA", "RemediationIntakeError",
+    "evaluate_deterministic_remediation_intake",
+    "verify_deterministic_remediation_intake",
 ]
