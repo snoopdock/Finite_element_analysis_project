@@ -72,7 +72,7 @@ The dedicated suite, `tests/semantic_graph/test_m7_5_38_a4_evidence_acceptance.p
 - missing/incorrectly typed verifier results;
 - invalid ledger and attestation dispositions.
 
-The complete A4 workflow runs this suite after the six prior component suites and includes it in the conformance receipt. The initial integration runs exposed and corrected two packaging/workflow-string defects and test-fixture mistakes.
+The complete A4 workflow runs this suite after the seven prior component suites and includes it in the conformance receipt. The initial integration runs exposed and corrected two packaging/workflow-string defects and test-fixture mistakes.
 
 Final successful run: [46273559199](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46273559199), source commit `9850f1d5a750df9640a12ec42c87005a9070dd2d`. Both workflow jobs succeeded: all eight suites passed, the conformance receipt was uploaded, GitHub generated the artifact attestation, and GitHub CLI verified it.
 
