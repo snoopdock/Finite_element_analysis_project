@@ -114,6 +114,8 @@ jobs:
         run: python -m unittest discover -s tests/semantic_graph -p 'test_ae29_remediation_decision.py' -v
       - name: Run AE-29 deterministic remediation controller intake tests
         run: python -m unittest discover -s tests/semantic_graph -p 'test_ae29_remediation_controller.py' -v
+      - name: Run AE-29 remediation approval and after-state validation tests
+        run: python -m unittest discover -s tests/semantic_graph -p 'test_ae29_remediation_validation.py' -v
       - name: Capture source-bound graph identity and coverage
         shell: bash
         run: |
