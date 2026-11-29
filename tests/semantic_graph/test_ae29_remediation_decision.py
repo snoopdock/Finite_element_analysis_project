@@ -100,7 +100,7 @@ def _space(candidates=None, *, status="EXHAUSTIVE", unsupported=None, truncation
                 "kind": "ratio",
                 "direction": "MINIMIZE",
                 "unit": "engineer-hours",
-                "scale": {"minimum": 0, "maximum": 100},
+                "scale": {"minimum": 0, "maximum": 100, "normalization": "MIN_MAX_LINEAR"},
                 "weight": 0.6,
             },
             {
@@ -108,7 +108,7 @@ def _space(candidates=None, *, status="EXHAUSTIVE", unsupported=None, truncation
                 "kind": "ordinal",
                 "direction": "MAXIMIZE",
                 "unit": "declared 0..1 ordinal scale",
-                "scale": {"minimum": 0, "maximum": 1},
+                "scale": {"minimum": 0, "maximum": 1, "normalization": "MIN_MAX_LINEAR", "cardinality_basis": "Policy-approved equal-interval reversibility scale for this fixture."},
                 "weight": 0.4,
             },
         ],
