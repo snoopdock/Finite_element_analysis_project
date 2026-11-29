@@ -206,6 +206,7 @@ def load_trust_configuration(
         })
 
     signers: dict[str, TrustedKey] = {}
+    public_key_fingerprints: set[bytes] = set()
     if not isinstance(value["signers"], list) or not value["signers"]:
         raise TrustConfigurationError("trust_signers_required")
     for item in value["signers"]:
@@ -225,6 +226,9 @@ def load_trust_configuration(
         if (len(public_key) != 32
                 or base64.b64encode(public_key).decode("ascii") != encoded):
             raise TrustConfigurationError("trust_signer_public_key_invalid")
+        if public_key in public_key_fingerprints:
+            raise TrustConfigurationError("trust_signer_public_key_duplicate")
+        public_key_fingerprints.add(public_key)
         roles = item["roles"]
         if (not isinstance(roles, list) or not roles
                 or any(not isinstance(role, str) or not role or len(role) > 128
