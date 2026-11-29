@@ -84,7 +84,7 @@ Schemas:
 - `ae29/validation-runner-policy/v1`
 - `ae29/validation-runner-attestation/v1`
 
-The verifier requires a deployment-pinned policy, an allowlisted runner identity, a non-revoked Ed25519 signer, a separately supplied public key, and a valid signature/time window.
+The verifier requires a deployment-pinned policy, an allowlisted runner identity, a non-revoked Ed25519 signer, a separately supplied public key, and a valid signature/time window. It also requires independently supplied expected source revision, workflow run ID, runner image digest, test-evidence digest and rule-registry digest; these are compared to the signed attestation rather than trusted from the attestation itself.
 
 The signed attestation binds:
 
@@ -109,7 +109,7 @@ The signature authenticates what the allowlisted runner asserts. It does not pro
 
 ## 5. Cryptographic dependency
 
-The project declares `cryptography>=44.0.0,<47.0.0` for Ed25519 verification. The AE-32C source workflow installs a pinned `cryptography==45.0.7` runtime for reproducible CI execution.
+The project declares `cryptography>=44.0.0,<47.0.0` in both `pyproject.toml` and `requirements.txt` for Ed25519 verification. The AE-32C source workflow installs a pinned `cryptography==45.0.7` runtime for reproducible CI execution.
 
 No private signing key is stored in the repository or CI workflow. Tests generate ephemeral Ed25519 keys and are not production trust configuration.
 
@@ -130,9 +130,9 @@ Coverage includes:
 9. absolute ledger path and restrictive permission checks;
 10. valid Ed25519 approval verification;
 11. Ed25519 approval tampering rejection;
-12. Ed25519 approval consumption and replay rejection.
+12. Ed25519 approval consumption and replay rejection;\n13. runner source-revision mismatch against independent run metadata.
 
-The AE-32C source/graph workflow runs this test module after the M7.5.36 validation tests. Exact-source CI results will be recorded after the workflow completes.
+The AE-32C source/graph workflow runs this test module after the M7.5.36 validation tests. The suite contains 13 focused M7.5.37 tests. Exact-source CI results will be recorded after the workflow completes.
 
 ## 7. Explicit non-authorities and deployment blockers
 
