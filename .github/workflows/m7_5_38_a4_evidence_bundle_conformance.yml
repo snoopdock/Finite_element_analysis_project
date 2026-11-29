@@ -38,3 +38,6 @@ jobs:
 
       - name: Run A4 evidence bundle structural tests
         run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_evidence_bundle.py
+
+      - name: Run A4 independent GitHub provenance tests
+        run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_github_provenance.py
