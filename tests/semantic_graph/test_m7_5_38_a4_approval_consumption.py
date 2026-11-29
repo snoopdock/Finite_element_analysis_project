@@ -125,9 +125,9 @@ def invoke(store, policy, private, *, expected=None, operation=OPERATION_ID,
     )
 
 
-def append_revocation(store, private):
+def append_revocation(store, private, policy):
     snap = store.snapshot
-    state = verify_snapshot(snap, setup_policy)
+    state = verify_snapshot(snap, policy)
     event = build_event(
         event_id="revoke-000001", event_type="approval_revoked",
         recorded_at=STAMP, actor=ACTOR,
@@ -220,9 +220,7 @@ def test_expiry_is_rechecked_between_verification_and_append():
 
 def test_revocation_winning_cas_race_blocks_consumption():
     store, policy, private, _ = setup_store()
-    global setup_policy
-    setup_policy = policy
-    store.before_append = lambda target: append_revocation(target, private)
+    store.before_append = lambda target: append_revocation(target, private, policy)
     with pytest.raises(ApprovalConsumptionError, match="approval_revoked"):
         invoke(store, policy, private)
     state = verify_snapshot(store.snapshot, policy)
