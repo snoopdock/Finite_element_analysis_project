@@ -56,6 +56,7 @@ class GitHubReadOnlyEvidenceSource:
     def __init__(
         self, *, repository: str, timeout: int = 20, max_pages: int = 20,
         max_archive_bytes: int = 100_000_000,
+        token: str | None = None,
         session: requests.Session | None = None,
     ) -> None:
         if not isinstance(repository, str) or repository.count("/") != 1:
@@ -71,6 +72,9 @@ class GitHubReadOnlyEvidenceSource:
         self.timeout = timeout
         self.max_pages = max_pages
         self.max_archive_bytes = max_archive_bytes
+        if token is not None and (not isinstance(token, str) or not token.strip()):
+            raise ValueError("github_token_invalid")
+        self.token = token
         self.session = session or requests.Session()
         # This public-repository source is deliberately anonymous. Do not let
         # an injected Session smuggle credentials into API or redirect calls.
@@ -89,7 +93,17 @@ class GitHubReadOnlyEvidenceSource:
         ):
             raise GitHubProvenanceError("github_url_outside_fixed_source")
         try:
-            response = self.session.get(url, timeout=self.timeout, allow_redirects=True)
+            # GitHub Actions artifact downloads require an Actions-read token.
+            # Attach it only to api.github.com requests; requests strips auth
+            # when redirecting to the external artifact-storage host.
+            headers = (
+                {"Authorization": "Bearer " + self.token}
+                if self.token is not None and url.startswith(self.api)
+                else None
+            )
+            response = self.session.get(
+                url, timeout=self.timeout, allow_redirects=True, headers=headers
+            )
         except requests.RequestException as exc:
             raise GitHubProvenanceError("github_transport_failure") from exc
         if response.status_code != 200:
