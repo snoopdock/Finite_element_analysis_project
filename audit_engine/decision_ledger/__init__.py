@@ -9,6 +9,11 @@ from .evidence import (
     EVIDENCE_BUNDLE_SCHEMA_VERSION, EvidenceBundleError, EvidenceBundleInspection,
     canonical_evidence_json, inspect_evidence_bundle,
 )
+from .trust_config import (
+    SCHEMA_VERSION as TRUST_CONFIGURATION_SCHEMA_VERSION,
+    TrustConfiguration, TrustedKey, TrustConfigurationError,
+    canonical_trust_json, load_trust_configuration,
+)
 
 __all__ = [
     "LedgerAmbiguousOutcome", "LedgerConflict", "LedgerError", "LedgerIntegrityError",
@@ -17,4 +22,6 @@ __all__ = [
     "sha256_hex", "verify_snapshot", "GitHubGitStore",
     "EVIDENCE_BUNDLE_SCHEMA_VERSION", "EvidenceBundleError",
     "EvidenceBundleInspection", "canonical_evidence_json", "inspect_evidence_bundle",
+    "TRUST_CONFIGURATION_SCHEMA_VERSION", "TrustConfiguration", "TrustedKey",
+    "TrustConfigurationError", "canonical_trust_json", "load_trust_configuration",
 ]
