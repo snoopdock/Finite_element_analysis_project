@@ -228,6 +228,45 @@ def test_g4_analysis_orchestrator_rejects_caller_mutation_after_analysis(backend
         _close_worker(analysis_engine.traversal_engine, backend)
 
 
+def test_g4_reference_analysis_engine_uses_one_owned_snapshot():
+    graph = _integrity_graph()
+    service = SemanticGraphAnalysisService(
+        graph, traversal_backend="reference", verify_backend_parity=False,
+    )
+    analysis_engine = service.engine
+    assert analysis_engine.graph is analysis_engine.traversal_engine.graph
+    assert analysis_engine.graph is not graph
+    assert all(
+        analyzer.graph is analysis_engine.graph
+        for analyzer in analysis_engine._analyzers.values()
+    )
+
+
+def test_g4_reference_analysis_orchestrator_rejects_caller_mutation_after_analysis(monkeypatch):
+    graph = _integrity_graph()
+    service = SemanticGraphAnalysisService(
+        graph, traversal_backend="reference", verify_backend_parity=False,
+    )
+    analysis_engine = service.engine
+    analyzer = analysis_engine._analyzers[QueryType.IMPACT]
+    original_analyze = analyzer.analyze
+
+    def mutate_caller_after_analysis(query):
+        result = original_analyze(query)
+        graph.nodes[2].metadata["source"]["sha256"] = "d" * 64
+        return result
+
+    monkeypatch.setattr(analyzer, "analyze", mutate_caller_after_analysis)
+    query = GraphQuery(
+        query_id="g4-reference-orchestrator-source-binding",
+        query_type=QueryType.IMPACT,
+        source_entities=("A",),
+    )
+    with pytest.raises(RuntimeError, match="canonical_graph_changed:after_analysis"):
+        analysis_engine.execute(query)
+    assert analysis_engine.graph.nodes[2].metadata["source"]["sha256"] == "c" * 64
+
+
 def _tamper_off_path_native_graph(engine, backend: str, marker: str) -> bool:
     """Mutate the native C -> C self-loop, outside the query rooted at A."""
     if backend == "networkx":
