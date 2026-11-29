@@ -25,6 +25,7 @@ MAX_TREE_ENTRIES = 100_000
 MAX_RECORD_BYTES = 1_000_000
 MAX_TOTAL_RECORD_BYTES = 100_000_000
 MAX_API_CALLS = 100_010
+MAX_ANCESTRY_COMMITS = 10_000
 
 
 class AuthoritativeLedgerError(ValueError):
@@ -174,20 +175,36 @@ class GitHubLedgerReadSource:
         return LedgerSnapshot(commit_sha, tree_sha, records)
 
     def verify_ancestry(self, checkpoint: str, current: str) -> int:
+        """Walk immutable commit parent links; do not infer ancestry from ref names."""
         if checkpoint == current:
             return 0
-        payload = self._get(
-            "/compare/" + checkpoint + "..." + current + "?per_page=1"
-        )
-        status = payload.get("status")
-        merge = payload.get("merge_base_commit")
-        merge_sha = merge.get("sha") if isinstance(merge, dict) else None
-        ahead, behind = payload.get("ahead_by"), payload.get("behind_by")
-        if (status != "ahead" or merge_sha != checkpoint
-                or type(ahead) is not int or ahead < 1
-                or type(behind) is not int or behind != 0):
-            raise AuthoritativeLedgerError("ledger_checkpoint_not_ancestor_of_current_ref")
-        return ahead
+        pending: list[tuple[str, int]] = [(current, 0)]
+        visited: set[str] = set()
+        while pending:
+            sha, depth = pending.pop(0)
+            if sha in visited:
+                continue
+            visited.add(sha)
+            if len(visited) > MAX_ANCESTRY_COMMITS:
+                raise AuthoritativeLedgerError("ledger_commit_ancestry_limit_exceeded")
+            commit = self._get("/git/commits/" + sha)
+            if commit.get("sha") != sha:
+                raise AuthoritativeLedgerError("github_ancestry_commit_identity_mismatch")
+            parents = commit.get("parents")
+            if not isinstance(parents, list):
+                raise AuthoritativeLedgerError("github_commit_parent_list_invalid")
+            parent_shas: list[str] = []
+            for parent in parents:
+                parent_sha = parent.get("sha") if isinstance(parent, dict) else None
+                if not isinstance(parent_sha, str) or GIT_SHA.fullmatch(parent_sha) is None:
+                    raise AuthoritativeLedgerError("github_commit_parent_sha_invalid")
+                parent_shas.append(parent_sha)
+            if checkpoint in parent_shas:
+                return depth + 1
+            for parent_sha in parent_shas:
+                if parent_sha not in visited:
+                    pending.append((parent_sha, depth + 1))
+        raise AuthoritativeLedgerError("ledger_checkpoint_not_ancestor_of_current_ref")
 
 
 def verify_authoritative_ledger(
