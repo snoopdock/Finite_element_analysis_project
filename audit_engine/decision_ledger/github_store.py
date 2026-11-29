@@ -101,6 +101,34 @@ class GitHubGitStore:
             records[relative] = raw
         return LedgerSnapshot(commit_sha, tree_sha, records)
 
+    def is_descendant(self, ancestor_commit_sha: str,
+                      descendant_commit_sha: str) -> bool:
+        """Prove Git commit ancestry through GitHub's compare endpoint.
+
+        A matching ledger event prefix alone is insufficient: a rewritten
+        branch can preserve the prefix while no longer descending from the
+        P4-G-verified commit. This read-only check rejects rewinds and forks.
+        """
+        for value in (ancestor_commit_sha, descendant_commit_sha):
+            if not isinstance(value, str) or re.fullmatch(r"[0-9a-f]{40}", value) is None:
+                raise LedgerIntegrityError("ancestry_commit_sha_invalid")
+        if ancestor_commit_sha == descendant_commit_sha:
+            return True
+        comparison = self._request(
+            "GET", "/compare/" + ancestor_commit_sha + "..." + descendant_commit_sha
+        )
+        base = comparison.get("base_commit")
+        head = comparison.get("head_commit")
+        merge_base = comparison.get("merge_base_commit")
+        if (not isinstance(base, dict) or base.get("sha") != ancestor_commit_sha
+                or not isinstance(head, dict) or head.get("sha") != descendant_commit_sha
+                or not isinstance(merge_base, dict)):
+            raise LedgerIntegrityError("github_commit_comparison_identity_mismatch")
+        return (
+            comparison.get("status") in {"ahead", "identical"}
+            and merge_base.get("sha") == ancestor_commit_sha
+        )
+
     def append(self, *, expected_commit_sha: str,
                event_path: str, event_bytes: bytes) -> str:
         if not isinstance(expected_commit_sha, str) or re.fullmatch(r"[0-9a-f]{40}", expected_commit_sha) is None:
