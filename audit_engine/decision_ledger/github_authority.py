@@ -74,7 +74,7 @@ class GitHubLedgerReadSource:
         self.headers = {"Authorization": "Bearer " + token} if token else {}
 
     def _get(self, path: str) -> dict[str, Any]:
-        if not isinstance(path, str) or not path.startswith("/") or path.startswith("//"):
+        if not isinstance(path, str) or (path and not path.startswith("/")) or path.startswith("//"):
             raise AuthoritativeLedgerError("github_api_path_invalid")
         self.calls += 1
         if self.calls > self.max_api_calls:
