@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   evidence-structure:
-    name: Verify untrusted evidence bundle contract
+    name: Verify untrusted evidence and trust-input contracts
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -44,3 +44,6 @@ jobs:
 
       - name: Run A4 independent GitHub provenance tests
         run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_github_provenance.py
+
+      - name: Run A4 externally pinned trust configuration tests
+        run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_trust_configuration.py
