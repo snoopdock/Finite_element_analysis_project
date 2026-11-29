@@ -11,7 +11,8 @@ from audit_engine.decision_ledger.ledger import (
     LedgerIntegrityError, LedgerSnapshot, build_event, event_bytes,
 )
 from audit_engine.decision_ledger.role_verification import (
-    RoleAwareVerificationError, build_role_aware_ledger_policy,
+    RoleAwareVerificationError, append_trust_configured_approval_issue_git,
+    build_role_aware_ledger_policy, consume_trust_configured_approval_once_git,
     verify_ed25519_repair_approval_with_trust_configuration,
     verify_role_aware_ledger_snapshot,
 )
@@ -388,3 +389,75 @@ def test_approval_verifier_rejects_external_policy_digest_mismatch():
             trusted_policy=policy, expected_policy_sha256="f" * 64,
             config=config, now_epoch=NOW,
         )
+
+
+
+class MemoryGitStore:
+    def __init__(self):
+        self.commit = "1" * 40
+        self.tree = "2" * 40
+        self.records = {}
+
+    def read_snapshot(self):
+        return LedgerSnapshot(self.commit, self.tree, dict(self.records))
+
+    def append(self, *, expected_commit_sha, event_path, event_bytes):
+        if expected_commit_sha != self.commit or event_path in self.records:
+            from audit_engine.decision_ledger.ledger import LedgerConflict
+            raise LedgerConflict("non_fast_forward_or_duplicate")
+        self.records[event_path] = event_bytes
+        digest = hashlib.sha256(event_bytes).hexdigest()
+        self.commit = hashlib.sha1((self.commit + event_path + digest).encode()).hexdigest()
+        self.tree = hashlib.sha1((self.tree + event_path + digest).encode()).hexdigest()
+        return self.commit
+
+
+def test_external_trust_roots_drive_git_issue_and_one_time_consumption():
+    approval_key = Ed25519PrivateKey.generate()
+    ledger_key = Ed25519PrivateKey.generate()
+    config, policy, digest = make_config(
+        approval_private=approval_key, ledger_private=ledger_key
+    )
+    proposal, approval = approval_fixture(approval_key, policy)
+    store = MemoryGitStore()
+    signing_keys = {"ledger-key-0001": ledger_key}
+
+    issue_commit = append_trust_configured_approval_issue_git(
+        repair_proposal=proposal,
+        approval_record=approval,
+        trusted_policy=policy,
+        expected_policy_sha256=digest,
+        config=config,
+        now_epoch=NOW,
+        event_id="issue-event-0001",
+        recorded_at=RECORDED_AT,
+        actor={"actor_id": "approver", "actor_type": "human"},
+        signing_keys=signing_keys,
+        store=store,
+        expected_commit_sha=store.read_snapshot().commit_sha,
+    )
+    assert issue_commit == store.read_snapshot().commit_sha
+
+    issue_state = verify_role_aware_ledger_snapshot(
+        store.read_snapshot(), config, now_epoch=NOW
+    )
+    result = consume_trust_configured_approval_once_git(
+        repair_proposal=proposal,
+        approval_record=approval,
+        trusted_policy=policy,
+        expected_policy_sha256=digest,
+        config=config,
+        now_epoch=NOW,
+        operation_id="operation-0001",
+        event_id="consume-event-0001",
+        actor={"actor_id": "writer-workflow", "actor_type": "github_workflow"},
+        signing_keys=signing_keys,
+        store=store,
+        expected_tip_digest=issue_state.tip_digest,
+    )
+    final_state = verify_role_aware_ledger_snapshot(
+        store.read_snapshot(), config, now_epoch=NOW
+    )
+    assert final_state.consumed_approvals == frozenset({"approval-real-0001"})
+    assert result["repository_mutation_authorized"] is False
+    assert result["commit_or_merge_authorized"] is False
