@@ -101,11 +101,15 @@ def verify_evidence_acceptance(
     run_id = workflow["run_id"]
     attempt = workflow["run_attempt"]
     revision = bundle["source_revision"]
-    if (repository != trust_config.repository_full_name
+    if (github_provenance.disposition != "GITHUB_PROVENANCE_VERIFIED_NOT_AUTHENTICATED"
+            or repository != trust_config.repository_full_name
             or github_provenance.repository_id != trust_config.repository_id
             or github_provenance.source_revision != revision
             or github_provenance.run_id != run_id
-            or github_provenance.run_attempt != attempt):
+            or github_provenance.run_attempt != attempt
+            or set(github_provenance.artifact_archive_digests) != {
+                item["artifact_id"] for item in bundle["artifacts"]
+            }):
         raise EvidenceAcceptanceError("github_provenance_bundle_binding_mismatch")
 
     trusted_workflow = trust_config.workflows.get(workflow_id)
@@ -144,7 +148,9 @@ def verify_evidence_acceptance(
             or artifact_attestation.signer_workflow != expected_signer_workflow
             or artifact_attestation.source_digest != revision
             or artifact_attestation.source_ref != expected_source_ref
-            or artifact_attestation.predicate_type != "https://slsa.dev/provenance/v1"):
+            or artifact_attestation.predicate_type != "https://slsa.dev/provenance/v1"
+            or type(artifact_attestation.verified_attestation_count) is not int
+            or artifact_attestation.verified_attestation_count < 1):
         raise EvidenceAcceptanceError("github_artifact_attestation_bundle_binding_mismatch")
 
     matching_artifacts = [
