@@ -186,7 +186,7 @@ def verify_github_artifact_attestation(
     if getattr(version_result, "returncode", None) != 0:
         raise GitHubArtifactAttestationError("github_attestation_cli_version_query_failed")
     version_text = getattr(version_result, "stdout", "")
-    version_match = re.search(r"\\bgh version (\\d+)\\.(\\d+)\\.(\\d+)", version_text)
+    version_match = re.search(r"\bgh version (\d+)\.(\d+)\.(\d+)", version_text)
     if version_match is None or tuple(map(int, version_match.groups())) < _MIN_GH_CLI_VERSION:
         raise GitHubArtifactAttestationError("github_attestation_cli_version_unsupported")
 
