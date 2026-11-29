@@ -10,7 +10,7 @@ from audit_engine.decision_ledger.ledger import LedgerIntegrityError
 
 
 def git_blob_sha(raw: bytes) -> str:
-    return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\\0" + raw).hexdigest()
+    return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
 
 
 class Response:
@@ -45,7 +45,7 @@ def store_with(responses):
 
 
 def test_read_snapshot_verifies_git_blob_sha_and_preserves_readme():
-    readme = b"# ledger directory\\n"
+    readme = b"# ledger directory\n"
     blob_sha = git_blob_sha(readme)
     store, session = store_with([
         {"object": {"sha": "1" * 40}},
@@ -66,7 +66,7 @@ def test_read_snapshot_verifies_git_blob_sha_and_preserves_readme():
 
 
 def test_read_snapshot_rejects_blob_sha_identity_substitution():
-    readme = b"# ledger directory\\n"
+    readme = b"# ledger directory\n"
     expected = git_blob_sha(readme)
     store, _ = store_with([
         {"object": {"sha": "1" * 40}},
