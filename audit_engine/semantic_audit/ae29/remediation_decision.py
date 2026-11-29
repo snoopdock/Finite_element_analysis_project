@@ -158,6 +158,38 @@ def _validate_candidate_space(space: Mapping[str, Any]) -> dict[str, Any]:
         candidate_ids.add(cid)
         _digest(candidate.get("base_snapshot_sha256"), "candidate_base_snapshot")
         _digest(candidate.get("operations_sha256"), "candidate_operations")
+        actions = candidate.get("actions")
+        _need(isinstance(actions, list) and 0 < len(actions) <= 32,
+              "candidate_actions_invalid")
+        action_ids: set[str] = set()
+        for action in actions:
+            _need(isinstance(action, Mapping), "candidate_action_invalid")
+            action_id = _text(action.get("action_id"), "candidate_action_id")
+            _need(action_id not in action_ids, "candidate_action_id_duplicate")
+            action_ids.add(action_id)
+            _text(action.get("operator_id"), "candidate_operator_id")
+            targets = action.get("target_paths")
+            _need(isinstance(targets, list) and bool(targets)
+                  and all(isinstance(x, str) and x and not x.startswith("/")
+                          and ".." not in x.split("/") for x in targets),
+                  "candidate_action_targets_invalid")
+            _need(isinstance(action.get("parameters"), Mapping),
+                  "candidate_action_parameters_invalid")
+            _need(isinstance(action.get("preconditions"), list)
+                  and bool(action["preconditions"]), "candidate_preconditions_missing")
+            _need(isinstance(action.get("expected_postconditions"), list)
+                  and bool(action["expected_postconditions"]),
+                  "candidate_postconditions_missing")
+        _need(sha(canonical(actions)) == candidate["operations_sha256"],
+              "candidate_operations_digest_mismatch")
+        composition = candidate.get("composition_check")
+        _need(isinstance(composition, Mapping)
+              and composition.get("status") in CONSTRAINT_STATES,
+              "candidate_composition_check_invalid")
+        composition_refs = composition.get("evidence_refs", [])
+        _need(isinstance(composition_refs, list), "candidate_composition_evidence_invalid")
+        if composition["status"] != "UNKNOWN":
+            _need(bool(composition_refs), "candidate_composition_evidence_missing")
         finding_ids = candidate.get("finding_ids")
         _need(isinstance(finding_ids, list) and bool(finding_ids)
               and all(isinstance(x, str) and x for x in finding_ids),
@@ -195,6 +227,7 @@ def _validate_candidate_space(space: Mapping[str, Any]) -> dict[str, Any]:
 
 def _constraint_state(candidate: Mapping[str, Any]) -> str:
     statuses = [item["status"] for item in candidate["hard_constraint_results"].values()]
+    statuses.append(candidate["composition_check"]["status"])
     if "VIOLATED" in statuses:
         return "INFEASIBLE"
     if "UNKNOWN" in statuses:
