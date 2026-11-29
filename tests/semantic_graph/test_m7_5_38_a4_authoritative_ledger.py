@@ -282,8 +282,11 @@ def test_rejects_forked_ledger():
 def test_rejects_tampered_event_bytes():
     cfg, session, _, _, _private = make_fixture()
     base = "https://api.github.com/repos/" + REPO
-    session.routes[base + "/git/blobs/" + format(1, "040x")] = Response({
-        "encoding": "base64", "content": base64.b64encode(b'{"tampered":true}\n').decode("ascii")})
+    blob_url = base + "/git/blobs/" + format(1, "040x")
+    original = base64.b64decode(session.routes[blob_url].json()["content"])
+    tampered = bytes([original[0] ^ 1]) + original[1:]
+    session.routes[blob_url] = Response({
+        "encoding": "base64", "content": base64.b64encode(tampered).decode("ascii")})
     with pytest.raises(AuthoritativeLedgerError, match="event_chain_invalid"):
         verify_authoritative_ledger(cfg, now_epoch=NOW, session=session)
 
