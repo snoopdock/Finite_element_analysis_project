@@ -359,6 +359,56 @@ def test_role_aware_ledger_accepts_sufficient_distinct_event_signatures():
     assert len(verified.ordered_events) == 1
 
 
+def test_runner_attestation_challenge_nonce_is_single_use_in_verified_ledger():
+    approval_key = Ed25519PrivateKey.generate()
+    ledger_key = Ed25519PrivateKey.generate()
+    config, _, _ = make_config(
+        approval_private=approval_key, ledger_private=ledger_key,
+    )
+    nonce = "a" * 64
+    common = {
+        "attestation_sha256": "b" * 64,
+        "source_revision": "c" * 40,
+        "workflow_run_id": "123456789",
+        "runner_id": "ephemeral-runner-0001",
+        "runner_image_digest": "sha256:" + "d" * 64,
+        "challenge_nonce": nonce,
+        "workflow_id": 434614366,
+        "workflow_path": ".github/workflows/audit.yml",
+        "workflow_sha": "e" * 40,
+        "workflow_sha256": "f" * 64,
+        "run_attempt": 1,
+        "job_id": "audit-job-0001",
+        "subject_sha256": "1" * 64,
+        "measurement_evidence_sha256": "2" * 64,
+        "attestor_key_id": "attestor-key-0001",
+    }
+    first = build_event(
+        event_id="runner-attestation-0001",
+        event_type="runner_attestation_accepted",
+        recorded_at=RECORDED_AT,
+        actor={"actor_id": "audit-engine", "actor_type": "system"},
+        payload={"attestation_id": "attestation-0001", **common},
+        previous_record_sha256=None,
+        signing_keys={"ledger-key-0001": ledger_key},
+    )
+    second = build_event(
+        event_id="runner-attestation-0002",
+        event_type="runner_attestation_accepted",
+        recorded_at=RECORDED_AT,
+        actor={"actor_id": "audit-engine", "actor_type": "system"},
+        payload={"attestation_id": "attestation-0002", **common},
+        previous_record_sha256=first["record_sha256"],
+        signing_keys={"ledger-key-0001": ledger_key},
+    )
+    snapshot = LedgerSnapshot("5" * 40, "6" * 40, {
+        "runner-attestation-0001.json": event_bytes(first),
+        "runner-attestation-0002.json": event_bytes(second),
+    })
+    with pytest.raises(LedgerPolicyError, match="runner_attestation_challenge_reused"):
+        verify_role_aware_ledger_snapshot(snapshot, config, now_epoch=NOW)
+
+
 def test_approval_verifier_uses_external_root_and_policy_pin():
     approval_key = Ed25519PrivateKey.generate()
     ledger_key = Ed25519PrivateKey.generate()
