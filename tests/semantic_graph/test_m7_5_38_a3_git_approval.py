@@ -14,6 +14,7 @@ from audit_engine.decision_ledger.ledger import (
 from audit_engine.semantic_audit.ae29 import (
     RemediationTrustError,
     append_verified_approval_issue_git,
+    consume_ed25519_repair_approval_once,
     consume_ed25519_repair_approval_once_git,
 )
 import audit_engine.semantic_audit.ae29.git_approval as git_approval
@@ -181,3 +182,8 @@ def test_issue_and_consumption_bind_exact_approval_digest(setup_ledger):
     result = _consume(env)
     assert result["consumption_receipt"]["approval_record_sha256"] == "a" * 64
     assert result["consumption_receipt"]["repository_mutation_authorized"] is False
+
+
+def test_existing_sqlite_approval_consumption_api_remains_available():
+    # A3 adds a parallel Git-backed path; it does not replace the AE-29 API.
+    assert callable(consume_ed25519_repair_approval_once)
