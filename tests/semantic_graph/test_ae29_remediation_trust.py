@@ -202,7 +202,7 @@ class RemediationTrustTests(unittest.TestCase):
     def test_runner_attestation_signature_tampering_is_rejected(self):
         _, _, _, _, validation = self._fixtures()
         policy, keys, attestation = self._runner_inputs(validation)
-        attestation["signature_ed25519"] = base64.b64encode(b"\\\\0" * 64).decode("ascii")
+        attestation["signature_ed25519"] = base64.b64encode(bytes(64)).decode("ascii")
         with self.assertRaisesRegex(RemediationTrustError, "runner_attestation_signature_invalid"):
             verify_validation_runner_attestation(
                 validation_result=validation, attestation=attestation,
