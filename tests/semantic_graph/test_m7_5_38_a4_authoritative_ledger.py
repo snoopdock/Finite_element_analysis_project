@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import base64
+from dataclasses import replace
+from cryptography.hazmat.primitives import serialization
 from datetime import datetime, timezone
 
 import pytest
@@ -56,7 +58,7 @@ def config(first):
         digest="d" * 64, repository_id=REPO_ID, repository_full_name=REPO,
         workflows={}, policies={}, signers={
             "unused-key-0001": TrustedKey("unused-key-0001",
-                key.public_key().public_bytes_raw(), frozenset({"ledger"}),
+                key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw), frozenset({"ledger"}),
                 1_700_000_000, 1_900_000_000, None)
         },
         event_roles={name: ("ledger",) for name in (
@@ -116,7 +118,7 @@ def make_fixture(*, current_records=None, checkpoint_records=None):
         trust_config_id="trust-config-0001", version="1", digest="d" * 64,
         repository_id=REPO_ID, repository_full_name=REPO,
         workflows={}, policies={}, signers={
-            signer: TrustedKey(signer, private.public_key().public_bytes_raw(),
+            signer: TrustedKey(signer, private.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw),
                 frozenset({"ledger"}), 1_700_000_000, 1_900_000_000, None)
         },
         event_roles={name: ("ledger",) for name in (
@@ -160,11 +162,11 @@ def make_fixture(*, current_records=None, checkpoint_records=None):
     routes[base + "/compare/" + CHECKPOINT + "..." + CURRENT + "?per_page=1"] = Response({
         "status": "ahead", "ahead_by": 1, "behind_by": 0,
         "merge_base_commit": {"sha": CHECKPOINT}})
-    return cfg, FakeSession(routes), first, second
+    return cfg, FakeSession(routes), first, second, private
 
 
 def test_accepts_exact_checkpoint_and_valid_git_descendant():
-    cfg, session, first, second = make_fixture()
+    cfg, session, first, second, private = make_fixture()
     result = verify_authoritative_ledger(cfg, now_epoch=NOW, session=session)
     assert result.disposition == "AUTHORITATIVE_LEDGER_VERIFIED_CHECKPOINT_DESCENDANT"
     assert result.current_tip_digest == second["record_sha256"]
@@ -174,7 +176,7 @@ def test_accepts_exact_checkpoint_and_valid_git_descendant():
 
 
 def test_accepts_ref_at_checkpoint_commit():
-    cfg, session, first, _ = make_fixture()
+    cfg, session, first, _, _private = make_fixture()
     base = "https://api.github.com/repos/" + REPO
     session.routes[base + "/git/ref/heads/stage1/section-uuids-ledger"] = Response({
         "ref": BRANCH, "object": {"type": "commit", "sha": CHECKPOINT}})
@@ -184,7 +186,7 @@ def test_accepts_ref_at_checkpoint_commit():
 
 
 def test_rejects_wrong_repository_numeric_or_name_identity():
-    cfg, session, _, _ = make_fixture()
+    cfg, session, _, _, _private = make_fixture()
     base = "https://api.github.com/repos/" + REPO
     session.routes[base] = Response({"id": REPO_ID + 1, "full_name": REPO})
     with pytest.raises(AuthoritativeLedgerError, match="repository_identity_mismatch"):
@@ -216,13 +218,13 @@ def test_rejects_moved_back_or_non_descendant_ref(status, merge, ahead, behind):
 
 def test_rejects_checkpoint_tip_digest_mismatch():
     cfg, session, _, _ = make_fixture()
-    cfg.ledger_checkpoint_tip = "f" * 64
+    cfg = replace(cfg, ledger_checkpoint_tip="f" * 64)
     with pytest.raises(AuthoritativeLedgerError, match="event_chain_invalid"):
         verify_authoritative_ledger(cfg, now_epoch=NOW, session=session)
 
 
 def test_rejects_truncated_event_chain_missing_checkpoint_prefix():
-    cfg, session, _, second = make_fixture()
+    cfg, session, _, second, _private = make_fixture()
     raw = event_bytes(second)
     base = "https://api.github.com/repos/" + REPO
     # Replace the current tree with a syntactically present but predecessor-truncated event.
@@ -249,8 +251,18 @@ def test_rejects_forked_ledger():
         previous_record_sha256=first["record_sha256"],
         signing_keys={"ledger-signer-0001": private},
     )
-    # Wrong key also fails closed; this test asserts the malformed fork is not accepted.
-    with pytest.raises(AuthoritativeLedgerError):
+    base = "https://api.github.com/repos/" + REPO
+    fork_raw = event_bytes(fork)
+    fork_sha = "5" * 40
+    tree_url = base + "/git/trees/" + TREE_CURRENT + "?recursive=1"
+    tree = session.routes[tree_url].json()
+    tree["tree"].append({
+        "path": "audit_engine/decision_ledger/records/policy-event-0003.json",
+        "type": "blob", "sha": fork_sha, "size": len(fork_raw)})
+    session.routes[tree_url] = Response(tree)
+    session.routes[base + "/git/blobs/" + fork_sha] = Response({
+        "encoding": "base64", "content": base64.b64encode(fork_raw).decode("ascii")})
+    with pytest.raises(AuthoritativeLedgerError, match="event_chain_invalid"):
         verify_authoritative_ledger(cfg, now_epoch=NOW, session=session)
 
 
@@ -282,7 +294,7 @@ def test_rejects_missing_checkpoint_commit_and_api_errors():
 
 def test_rejects_separate_ledger_repository_without_numeric_identity_pin():
     cfg, session, _, _ = make_fixture()
-    cfg.ledger_repository = "other-owner/ledger-repository"
+    cfg = replace(cfg, ledger_repository="other-owner/ledger-repository")
     with pytest.raises(AuthoritativeLedgerError, match="numeric_identity_not_pinned"):
         verify_authoritative_ledger(cfg, now_epoch=NOW, session=session)
 
