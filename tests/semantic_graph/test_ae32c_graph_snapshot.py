@@ -5,6 +5,7 @@ import unittest
 from tools.ae32c_graph_snapshot import (
     GraphSnapshotError,
     build_graph_snapshot,
+    build_coverage_manifest,
     canonical_bytes,
     digest,
     verify_graph_manifest,
@@ -94,6 +95,45 @@ class GraphSnapshotTests(unittest.TestCase):
             file_hashes=hashes if hashes is not None else {"src/a.py": "4" * 64},
             python_runtime="3.test",
             lfs_attestation=lfs if lfs is not None else lfs_attestation(),
+        )
+
+    def test_decision_ledger_records_are_excluded_but_remain_accounted(self):
+        manifest = source_manifest()
+        ledger_entry = {
+            "path": "audit_engine/decision_ledger/records/approval.json",
+            "mode": "100644", "object_type": "blob",
+            "git_object_oid": "7" * 40, "content_sha256": "8" * 64,
+        }
+        entries = manifest["source_inventory"]["entries"] + [ledger_entry]
+        entries.sort(key=lambda row: row["path"].encode("utf-8"))
+        manifest["source_inventory"]["entries"] = entries
+        manifest["source_inventory"]["entry_count"] = len(entries)
+        manifest["source_inventory"]["sha256"] = digest(entries)
+        manifest["source"]["source_inventory_sha256"] = manifest["source_inventory"]["sha256"]
+        manifest["source_snapshot_id"] = digest(manifest["source"])
+        manifest["manifest_sha256"] = digest({
+            key: value for key, value in manifest.items() if key != "manifest_sha256"
+        })
+
+        evidence = report()
+        evidence["source_manifest"].append({
+            "path": ledger_entry["path"],
+            "status": "declared_excluded_decision_ledger_record",
+            "sha256": ledger_entry["content_sha256"],
+        })
+        coverage = build_coverage_manifest(
+            manifest, evidence, {"src/a.py"}, {"src/a.py": "4" * 64},
+            lfs_attestation=lfs_attestation(manifest),
+        )
+        ledger_unit = next(
+            row for row in coverage["source_units"] if row["path"] == ledger_entry["path"]
+        )
+        self.assertEqual(coverage["source_unit_count"], 3)
+        self.assertEqual(coverage["represented_count"], 1)
+        self.assertEqual(coverage["unaccounted_count"], 0)
+        self.assertEqual(ledger_unit["status"], "excluded_by_evidence_inventory")
+        self.assertEqual(
+            ledger_unit["reason"], "declared_excluded_decision_ledger_record"
         )
 
     def test_identity_is_deterministic_and_order_independent(self):

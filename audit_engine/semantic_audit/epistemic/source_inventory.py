@@ -145,6 +145,12 @@ def build_source_extractor_inventory(
     source_snapshot_id, entries = _verified_source_entries(source_manifest)
     exclusions = dict(scope_exclusions or {})
     paths = {item["path"] for item in entries}
+    # This is a mandatory source/data boundary. Ledger record blobs remain in
+    # the verified repository inventory, but are never extractor candidates.
+    ledger_prefix = "audit_engine/decision_ledger/records/"
+    for path in paths:
+        if path.startswith(ledger_prefix):
+            exclusions[path] = "operational decision-ledger records are data, not source units"
     for path, reason in exclusions.items():
         if path not in paths:
             raise SourceExtractorInventoryError("scope_exclusion_references_unknown_source:" + str(path))

@@ -32,6 +32,7 @@ EXCLUDED_DIRECTORY_NAMES = frozenset({
     ".ruff_cache", "node_modules", "dist", "build", ".tox", ".nox",
 })
 EXCLUDED_RUNTIME_PREFIXES = ("state/", "output/", "artifacts/", ".graph-state/", ".cache/")
+DECISION_LEDGER_RECORDS_PREFIX = "audit_engine/decision_ledger/records/"
 MAX_FILE_BYTES = 8 * 1024 * 1024
 MAX_TOTAL_BYTES = 200 * 1024 * 1024
 MAX_FILES = 30000
@@ -134,6 +135,14 @@ def _inventory(root: Path, output_rel: str | None, source_provider: Any | None =
             if rel in seen_paths:
                 raise ValueError(f"Git source provider returned duplicate path: {rel}")
             seen_paths.add(rel)
+            if rel.startswith(DECISION_LEDGER_RECORDS_PREFIX):
+                # Preserve the tracked path in the evidence manifest, but never
+                # read or index operational ledger payloads as source material.
+                rows.append({"path": rel, "status": "declared_excluded_decision_ledger_record",
+                             "size": None, "sha256": entry.get("content_sha256"),
+                             "git_object_oid": entry.get("git_object_oid"),
+                             "git_mode": entry.get("mode")})
+                continue
             parts = PurePosixPath(rel).parts
             if (not rel or rel.startswith(EXCLUDED_RUNTIME_PREFIXES)
                     or any(part in EXCLUDED_DIRECTORY_NAMES for part in parts)
@@ -198,6 +207,11 @@ def _inventory(root: Path, output_rel: str | None, source_provider: Any | None =
             candidate = current_path / filename
             rel = _relative(candidate, root)
             if _is_excluded(rel, output_rel):
+                continue
+            if rel.startswith(DECISION_LEDGER_RECORDS_PREFIX):
+                # Filesystem-scan mode follows the same declared data boundary.
+                rows.append({"path": rel, "status": "declared_excluded_decision_ledger_record",
+                             "size": None, "sha256": None})
                 continue
             if candidate.suffix.lower() not in SOURCE_SUFFIXES:
                 continue
@@ -1371,6 +1385,10 @@ def audit_repository(
                 "extensions": sorted(SOURCE_SUFFIXES),
                 "excluded_directory_names": sorted(EXCLUDED_DIRECTORY_NAMES),
                 "excluded_runtime_prefixes": list(EXCLUDED_RUNTIME_PREFIXES),
+                "declared_source_exclusion_prefixes": [{
+                    "prefix": DECISION_LEDGER_RECORDS_PREFIX,
+                    "reason": "operational decision-ledger records are data, not source units",
+                }],
                 "output_directory_excluded": output_rel,
                 "symlinks_followed": False,
                 "maximum_file_bytes": MAX_FILE_BYTES,
