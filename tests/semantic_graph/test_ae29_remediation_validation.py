@@ -145,6 +145,9 @@ class RemediationValidationTests(unittest.TestCase):
         policy, keyring, approval = self._policy_and_approval(compiled["repair_proposal"])
         altered = copy.deepcopy(compiled["repair_proposal"])
         altered["after_snapshot_sha256"] = "f" * 64
+        altered["repair_sha256"] = sha(canonical({
+            key: value for key, value in altered.items() if key != "repair_sha256"
+        }))
         with self.assertRaisesRegex(RemediationValidationError, "approval_repair_binding_mismatch|approval_after_snapshot_binding_mismatch"):
             verify_repair_approval(
                 repair_proposal=altered, approval_record=approval,
