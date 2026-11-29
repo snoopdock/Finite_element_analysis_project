@@ -21,7 +21,7 @@ on:
       - "tests/semantic_graph/test_m759_rule_derived_coverage.py"
       - "tests/semantic_graph/test_m7513_extractor_execution.py"
       - "tests/semantic_graph/test_m7515_typed_evidence.py"
-      - "tests/semantic_graph/test_ae32c_git_object_source.py"
+      - "tests/semantic_graph/test_m7513_git_object_source_integration.py"
       - "audit_engine/semantic_audit/ae32c/rule_contracts.py"
       - "audit_engine/semantic_audit/ae32c/__init__.py"
       - "docs/audit-engine/AE-32C-M7.5.9-Trusted-Rule-Derived-Coverage-Registry.md"
@@ -186,7 +186,7 @@ jobs:
           mkdir -p reports
           python -m unittest discover \
             -s tests/semantic_graph \
-            -p 'test_ae32c_git_object_source.py' \
+            -p 'test_m7513_git_object_source_integration.py' \
             -v 2>&1 | tee reports/m75-git-object-source.log
 
       - name: Upload exact-source validation logs
