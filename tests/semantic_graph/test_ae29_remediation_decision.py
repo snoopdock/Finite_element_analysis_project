@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import unittest
 
 from audit_engine.semantic_audit.ae29.remediation_decision import (
@@ -25,7 +26,7 @@ def _candidate(candidate_id, cost, reversibility, *, safety="SATISFIED",
         "candidate_id": candidate_id,
         "description": "Bounded fixture candidate " + candidate_id,
         "base_snapshot_sha256": BASE,
-        "operations_sha256": operations or (candidate_id[0].lower() * 64),
+        "operations_sha256": operations or hashlib.sha256(candidate_id.encode("utf-8")).hexdigest(),
         "finding_ids": ["finding-1"],
         "hard_constraint_results": {
             "no-protected-path-regression": {
