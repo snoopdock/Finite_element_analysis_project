@@ -37,6 +37,7 @@ jobs:
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_SHA: ${{ github.sha }}
+          GITHUB_TOKEN: ${{ github.token }}
           SOURCE_RUN_ID: ${{ inputs.source_run_id }}
           SOURCE_WORKFLOW_ID: "434614366"
           EXPECTED_SOURCE_BRANCH: stage1/section-uuids
