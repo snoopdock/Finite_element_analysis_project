@@ -112,6 +112,30 @@ class GitHubReadOnlyEvidenceSource:
             raise GitHubProvenanceError("run_response_invalid")
         return value
 
+    def list_successful_workflow_runs(
+        self, *, workflow_id: int, branch: str, per_page: int = 20
+    ) -> tuple[Mapping[str, Any], ...]:
+        """Return a bounded first page of successful runs for a fixed workflow."""
+        if type(workflow_id) is not int or workflow_id < 1:
+            raise GitHubProvenanceError("workflow_id_invalid")
+        if not isinstance(branch, str) or not branch or any(ch in branch for ch in "?#"):
+            raise GitHubProvenanceError("workflow_branch_invalid")
+        if type(per_page) is not int or not 1 <= per_page <= 100:
+            raise GitHubProvenanceError("workflow_runs_page_size_invalid")
+        from urllib.parse import quote
+        url = (
+            self.api + "/actions/workflows/" + str(workflow_id)
+            + "/runs?branch=" + quote(branch, safe="/")
+            + "&status=success&per_page=" + str(per_page)
+        )
+        page = self._get(url)
+        if not isinstance(page, dict) or not isinstance(page.get("workflow_runs"), list):
+            raise GitHubProvenanceError("workflow_runs_response_invalid")
+        runs = page["workflow_runs"]
+        if len(runs) > per_page or any(not isinstance(item, dict) for item in runs):
+            raise GitHubProvenanceError("workflow_runs_entries_invalid")
+        return tuple(runs)
+
     def list_all_artifacts(self, run_id: int) -> tuple[Mapping[str, Any], ...]:
         if type(run_id) is not int or run_id < 1:
             raise GitHubProvenanceError("run_id_invalid")
