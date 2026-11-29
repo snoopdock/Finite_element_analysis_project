@@ -360,7 +360,12 @@ def _verify_event(event: dict[str, Any], policy: LedgerPolicy) -> tuple[str, int
         except (ValueError, InvalidSignature) as exc:
             raise LedgerIntegrityError("event_signature_invalid") from exc
         valid_signers.add(key_id)
-    if len(valid_signers) < policy.minimum_signatures:
+    required_signatures = policy.minimum_signatures
+    if policy.event_roles is not None:
+        if policy.event_quorums is None or event_type not in policy.event_quorums:
+            raise LedgerIntegrityError("event_signature_quorum_policy_missing")
+        required_signatures = policy.event_quorums[event_type]
+    if len(valid_signers) < required_signatures:
         raise LedgerIntegrityError("event_signature_quorum_not_met")
     return claimed, timestamp
 
