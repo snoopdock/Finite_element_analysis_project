@@ -53,3 +53,6 @@ jobs:
 
       - name: Run A4 authoritative ledger checkpoint tests
         run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_authoritative_ledger.py
+
+      - name: Run A4 independent runner attestation tests
+        run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_runner_attestation.py
