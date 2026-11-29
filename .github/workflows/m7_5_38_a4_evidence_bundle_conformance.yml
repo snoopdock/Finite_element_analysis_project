@@ -50,3 +50,6 @@ jobs:
 
       - name: Run A4 role-aware cryptographic verification tests
         run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_role_verification.py
+
+      - name: Run A4 authoritative ledger checkpoint tests
+        run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_authoritative_ledger.py
