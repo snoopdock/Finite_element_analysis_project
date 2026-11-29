@@ -250,3 +250,18 @@ The new contract binds the M7.5.32 handoff, source/graph snapshot IDs, finding-l
 The primary decision rule must be explicit: Pareto or weighted sum. Hard constraints are evaluated before preference scoring. Unknown constraints/measurements remain unresolved; multi-action plans carry an explicit composition check. A candidate generator that is heuristic or truncated produces `CANDIDATE_SET_INCOMPLETE`; a unique best candidate in that explored set is not promoted to a selected repair. The evaluator never authorizes a repair or repository mutation.
 
 At the time this addendum was written, the exact-source validation runs for revision `03d4fef1c2651dedc23bce791a9344ac21d78a23` were pending. Later documentation-only commits do not change the implementation source under test. Validation status must be updated from the actual run conclusions before M7.5.33 is called complete.
+
+
+## Addendum — M7.5.33 exact-source validation
+
+M7.5.33's deterministic candidate decision contract passed its dedicated tests at source revision `ffefcb4cae7910c68ed2198004e039725fc02819`.
+
+[AE-32C source/graph workflow 46221673114](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673114) completed successfully. It passed:
+- 10 AE-32C-to-AE-29 handoff tests; and
+- 28 AE-29 remediation-decision tests.
+
+The new decision record binds the AE-29 subset snapshot from M7.5.32, the target findings from that handoff, a versioned hard-constraint policy, generator domain/bounds, typed action manifests, composition-check receipt, criterion definitions and the selected primary decision rule. Hard constraints are applied before preferences. Unknown measurements and unresolved constraints suppress winner claims. A non-exhaustive generator produces `CANDIDATE_SET_INCOMPLETE`; an incomplete search is never promoted to global optimality.
+
+The five-backend E.8.5/E.8.8 conformance run [46221673079](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079) had NetworkX, SciPy, python-igraph and graph-tool complete successfully. The SNAP isolated worker was still in progress at the time of this addendum; no five-backend aggregate pass is claimed here.
+
+**M7.5.33 disposition:** decision contract and evaluator implemented and exact-source validated. A repository-specific candidate generator, expected-utility/minimax-regret models, solver-backed optimization, AE-29 controller consumption, patch application and post-repair verification remain deferred to later stages. Production approval remains `false`.
