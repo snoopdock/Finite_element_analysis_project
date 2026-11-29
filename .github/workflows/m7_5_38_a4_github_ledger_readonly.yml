@@ -1,0 +1,57 @@
+name: M7.5.38-A4-P4-I Read-only GitHub Ledger Integration
+
+on:
+  push:
+    branches:
+      - stage1/section-uuids
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: a4-github-ledger-readonly-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  read-only-integration:
+    name: Verify live GitHub ledger read path
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout exact workflow source revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Establish Python runtime
+        run: python --version
+
+      - name: Install read-only adapter dependencies
+        run: |
+          python -m pip install --disable-pip-version-check \
+            "requests>=2.31,<3" \
+            "cryptography>=44.0.0,<47.0.0"
+
+      - name: Compile GitHub ledger adapter and integration probe
+        run: |
+          python -m py_compile audit_engine/decision_ledger/github_store.py
+          python -m py_compile scripts/audit_engine/verify_a4_github_ledger_readonly.py
+
+      - name: Verify live branch, Git tree, blobs and commit ancestry
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          AE_LEDGER_BRANCH: stage1/section-uuids
+        run: python scripts/audit_engine/verify_a4_github_ledger_readonly.py
+
+      - name: Retain read-only integration receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a4-github-ledger-readonly-receipt
+          path: a4-github-ledger-readonly-receipt.json
+          if-no-files-found: error
+          retention-days: 90
