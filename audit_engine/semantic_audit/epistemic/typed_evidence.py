@@ -10,13 +10,13 @@ import hashlib
 import json
 import sqlite3
 from pathlib import Path
-from .source_reader import SourceReader, SourceReaderError, verify_source_reader, read_source_entry
+from .source_reader import SourceReader, SourceReaderError, read_source_entry
 from typing import Any, Mapping
 
 from audit_engine.semantic_audit.ae32c.rule_contracts import resolve_rule, rule_registry
 from .assurance import AssuranceClaim
 from .coverage import EpistemicCoverageManifest
-from .extractor_execution import verify_extractor_execution_report
+from .extractor_execution import SOURCE_READER_SCHEMA, verify_extractor_execution_report
 from .rule_coverage import RuleCoveragePlan, verify_rule_derived_manifest
 from .source_inventory import verify_source_extractor_inventory
 from .execution_obligation_reconciliation import (
@@ -108,6 +108,18 @@ def derive_typed_evidence_observations(
         raise TypedEvidenceError("execution_report_source_snapshot_mismatch")
     if execution_report.get("inventory_sha256") != inventory.get("inventory_sha256"):
         raise TypedEvidenceError("execution_report_inventory_binding_mismatch")
+    report_schema = execution_report.get("schema")
+    if source_reader is not None:
+        if report_schema != SOURCE_READER_SCHEMA:
+            raise TypedEvidenceError("source_reader_requires_versioned_execution_report")
+        try:
+            reader_identity = source_reader.snapshot_identity()
+        except Exception as exc:
+            raise TypedEvidenceError("source_provider_identity_invalid:"+type(exc).__name__) from exc
+        if not isinstance(reader_identity, Mapping) or dict(reader_identity) != execution_report.get("source_reader_identity"):
+            raise TypedEvidenceError("execution_report_source_reader_identity_mismatch")
+    elif report_schema == SOURCE_READER_SCHEMA:
+        raise TypedEvidenceError("source_reader_required_for_provider_execution_report")
     requirements = _rule_evidence_requirements(plan)
     candidates = inventory.get("extractor_candidates")
     outcomes = execution_report.get("outcomes")
@@ -122,12 +134,8 @@ def derive_typed_evidence_observations(
 
     root = None
     if source_reader is not None:
-        try:
-            identity = source_reader.snapshot_identity()
-            if not isinstance(identity, Mapping) or identity.get("source_snapshot_id") != plan.source_snapshot_id:
-                raise SourceReaderError("source_snapshot_id_mismatch")
-        except Exception as exc:
-            raise TypedEvidenceError("source_provider_identity_invalid:"+type(exc).__name__) from exc
+        if reader_identity.get("source_snapshot_id") != plan.source_snapshot_id:
+            raise TypedEvidenceError("source_provider_snapshot_mismatch")
     else:
         if repository_root is None:
             raise TypedEvidenceError("repository_root_or_source_reader_required")
