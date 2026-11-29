@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import copy
 from dataclasses import replace
 
 from audit_engine.semantic_audit.core.semantic_graph import SemanticGraph
@@ -12,6 +13,7 @@ from .context import SemanticContext
 from .dependency import DependencyAnalyzer
 from .helpers import make_analysis_id
 from .impact import ImpactAnalyzer
+from .identity import graph_fingerprint
 from .memory import AuditWorkingMemory
 from .path import PathAnalyzer
 from .results import GraphAnalysisResult
@@ -60,23 +62,40 @@ class GraphAnalysisEngine:
         traversal_backend: str = "reference",
         verify_backend_parity: bool = True,
     ) -> None:
-        self.graph = graph
+        self._caller_graph = graph
+        self._source_fingerprint = graph_fingerprint(graph)
         self.memory = memory if memory is not None else AuditWorkingMemory()
         self.semantic_context = semantic_context or SemanticContext()
         self.traversal_backend = str(traversal_backend)
+
+        # Native engines take ownership of a canonical copy while retaining
+        # this original object as a mutation witness. The reference engine has
+        # no such adapter boundary, so give it an explicit owned copy here.
+        traversal_graph = copy.deepcopy(graph) if self.traversal_backend == "reference" else graph
         self.traversal_engine = _create_traversal_engine(
-            graph,
+            traversal_graph,
             self.traversal_backend,
             verify_backend_parity=verify_backend_parity,
         )
+        # All analyzers, query validation and traversal must read the same
+        # canonical object. In particular, ImpactAnalyzer performs direct
+        # node/edge scans in addition to invoking the traversal engine.
+        self.graph = self.traversal_engine.graph
         self._analyzers = {
-            QueryType.STRUCTURAL: StructuralAnalyzer(graph, traversal_engine=self.traversal_engine),
-            QueryType.DEPENDENCY: DependencyAnalyzer(graph, traversal_engine=self.traversal_engine),
-            QueryType.PATH: PathAnalyzer(graph, traversal_engine=self.traversal_engine),
-            QueryType.IMPACT: ImpactAnalyzer(graph, traversal_engine=self.traversal_engine),
+            QueryType.STRUCTURAL: StructuralAnalyzer(self.graph, traversal_engine=self.traversal_engine),
+            QueryType.DEPENDENCY: DependencyAnalyzer(self.graph, traversal_engine=self.traversal_engine),
+            QueryType.PATH: PathAnalyzer(self.graph, traversal_engine=self.traversal_engine),
+            QueryType.IMPACT: ImpactAnalyzer(self.graph, traversal_engine=self.traversal_engine),
         }
 
+    def _assert_snapshot_unchanged(self, boundary: str) -> None:
+        if graph_fingerprint(self.graph) != self._source_fingerprint:
+            raise RuntimeError(f"canonical_snapshot_changed:{boundary}")
+        if graph_fingerprint(self._caller_graph) != self._source_fingerprint:
+            raise RuntimeError(f"canonical_graph_changed:{boundary}")
+
     def execute(self, query: GraphQuery) -> GraphAnalysisResult:
+        self._assert_snapshot_unchanged("before_analysis")
         validate_query(query, self.graph)
 
         analyzer = self._analyzers.get(query.query_type)
@@ -86,6 +105,7 @@ class GraphAnalysisEngine:
             )
 
         primitive_result = analyzer.analyze(query)
+        self._assert_snapshot_unchanged("after_analysis")
         result_metadata = dict(primitive_result.metadata)
         result_metadata.update(self.traversal_engine.result_metadata())
         result = replace(
@@ -100,5 +120,6 @@ class GraphAnalysisEngine:
                 semantic_context=self.semantic_context,
             ),
         )
+        self._assert_snapshot_unchanged("before_publish")
         self.memory.record(result)
         return result
