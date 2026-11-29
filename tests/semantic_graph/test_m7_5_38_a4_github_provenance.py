@@ -204,9 +204,11 @@ class FakeSession:
         self.responses = list(responses)
         self.headers = {}
         self.urls = []
+        self.calls = []
 
     def get(self, url, **kwargs):
         self.urls.append(url)
+        self.calls.append((url, kwargs))
         if not self.responses:
             raise AssertionError("unexpected HTTP request")
         return self.responses.pop(0)
@@ -309,3 +311,24 @@ def test_read_only_source_rejects_malformed_workflow_run_listing():
         source.list_successful_workflow_runs(
             workflow_id=12345, branch="stage1/section-uuids"
         )
+
+
+def test_read_only_token_is_scoped_to_github_api_not_raw_or_redirect_hosts():
+    from audit_engine.decision_ledger.github_provenance import GitHubReadOnlyEvidenceSource
+
+    session = FakeSession([
+        FakeResponse(payload={"id": RUN_ID}),
+        FakeResponse(content=b"workflow bytes"),
+    ])
+    source = GitHubReadOnlyEvidenceSource(
+        repository=REPO, token="ephemeral-read-only-token", session=session
+    )
+    source.get_run(RUN_ID)
+    source.get_workflow_bytes(
+        revision=REVISION, path=".github/workflows/audit.yml"
+    )
+    assert session.calls[0][1]["headers"] == {
+        "Authorization": "Bearer ephemeral-read-only-token"
+    }
+    assert session.calls[1][1]["headers"] is None
+    assert "Authorization" not in session.headers
