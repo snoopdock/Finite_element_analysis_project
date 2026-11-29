@@ -139,6 +139,40 @@ def _close_worker(engine, backend: str) -> None:
         engine.adapter.close()
 
 
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_g4_evidence_provenance_is_detached_from_graph_and_serialized_copies(backend):
+    """Nested evidence payloads must not alias graph state or serialized output."""
+    _require_backend(backend)
+    graph = _integrity_graph()
+    engine = _engine(graph, backend, verify_parity=False)
+    try:
+        result = engine.walk("A", direction="outgoing", max_depth=1)
+        record = next(
+            item for item in result.evidence
+            if item.provenance["edge_attributes"]["nested"]["occurrence"] == 1
+        )
+        canonical_edge = next(
+            edge for edge in engine.graph.edges
+            if edge.attributes["nested"]["occurrence"] == 1
+        )
+
+        # A later canonical-graph mutation must not rewrite returned evidence.
+        canonical_edge.attributes["nested"]["occurrence"] = 101
+        assert record.provenance["edge_attributes"]["nested"]["occurrence"] == 1
+
+        # Mutating the returned evidence must not flow back into the graph.
+        record.provenance["edge_attributes"]["nested"]["occurrence"] = 202
+        assert canonical_edge.attributes["nested"]["occurrence"] == 101
+
+        # Serialization must also return an independent nested structure.
+        serialized = record.to_dict()
+        serialized["provenance"]["edge_attributes"]["nested"]["occurrence"] = 303
+        assert record.provenance["edge_attributes"]["nested"]["occurrence"] == 202
+        assert graph.edges[0].attributes["nested"]["occurrence"] == 1
+    finally:
+        _close_worker(engine, backend)
+
+
 def _tamper_off_path_native_graph(engine, backend: str, marker: str) -> bool:
     """Mutate the native C -> C self-loop, outside the query rooted at A."""
     if backend == "networkx":
