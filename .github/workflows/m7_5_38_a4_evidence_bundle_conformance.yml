@@ -90,7 +90,8 @@ jobs:
                   "role_aware_cryptographic_verification",
                   "authoritative_ledger_checkpoint",
                   "legacy_external_runner_attestor_contract",
-                  "github_native_artifact_attestation_policy",\n                  "composed_evidence_acceptance",
+                  "github_native_artifact_attestation_policy",
+                  "composed_evidence_acceptance",
               ],
           }
           Path("a4-conformance-receipt.json").write_text(
