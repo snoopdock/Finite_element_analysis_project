@@ -63,6 +63,9 @@ jobs:
       - name: Run A4 GitHub-native artifact-attestation policy tests
         run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_github_artifact_attestation.py
 
+      - name: Run A4 composed evidence-acceptance tests
+        run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_evidence_acceptance.py
+
       - name: Create conformance receipt after all suites pass
         run: |
           python - <<'PY'
