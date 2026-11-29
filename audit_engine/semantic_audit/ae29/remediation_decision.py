@@ -177,9 +177,12 @@ def _validate_candidate_space(space: Mapping[str, Any]) -> dict[str, Any]:
             _need(isinstance(action.get("parameters"), Mapping),
                   "candidate_action_parameters_invalid")
             _need(isinstance(action.get("preconditions"), list)
-                  and bool(action["preconditions"]), "candidate_preconditions_missing")
+                  and bool(action["preconditions"])
+                  and all(isinstance(x, Mapping) for x in action["preconditions"]),
+                  "candidate_preconditions_missing")
             _need(isinstance(action.get("expected_postconditions"), list)
-                  and bool(action["expected_postconditions"]),
+                  and bool(action["expected_postconditions"])
+                  and all(isinstance(x, Mapping) for x in action["expected_postconditions"]),
                   "candidate_postconditions_missing")
         _need(sha(canonical(actions)) == candidate["operations_sha256"],
               "candidate_operations_digest_mismatch")
@@ -187,6 +190,12 @@ def _validate_candidate_space(space: Mapping[str, Any]) -> dict[str, Any]:
         _need(isinstance(composition, Mapping)
               and composition.get("status") in CONSTRAINT_STATES,
               "candidate_composition_check_invalid")
+        _need(composition.get("action_manifest_sha256") == candidate["operations_sha256"],
+              "candidate_composition_action_binding_mismatch")
+        _text(composition.get("method_id"), "candidate_composition_method_missing")
+        _text(composition.get("method_version"), "candidate_composition_version_missing")
+        _need(composition.get("checked_action_ids") == sorted(action_ids),
+              "candidate_composition_action_coverage_mismatch")
         composition_refs = composition.get("evidence_refs", [])
         _need(isinstance(composition_refs, list), "candidate_composition_evidence_invalid")
         if composition["status"] != "UNKNOWN":
@@ -227,6 +236,12 @@ def _validate_candidate_space(space: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def _constraint_state(candidate: Mapping[str, Any]) -> str:
+    protected_roots = {".github", "validation", "validation-engine", "decision_memory"}
+    for action in candidate["actions"]:
+        for path in action["target_paths"]:
+            normalized = path.replace("\\", "/")
+            if normalized.split("/", 1)[0] in protected_roots:
+                return "INFEASIBLE"
     statuses = [item["status"] for item in candidate["hard_constraint_results"].values()]
     statuses.append(candidate["composition_check"]["status"])
     if "VIOLATED" in statuses:
@@ -309,9 +324,23 @@ def evaluate_remediation_candidates(
     candidates = [dict(c) for c in space["candidates"]]
     feasible, unresolved = [], []
     dispositions = {}
+    exclusion_reasons = {}
     for candidate in candidates:
         state = _constraint_state(candidate)
         dispositions[candidate["candidate_id"]] = state
+        if state == "INFEASIBLE":
+            protected_roots = {".github", "validation", "validation-engine", "decision_memory"}
+            protected_paths = sorted({
+                path for action in candidate["actions"] for path in action["target_paths"]
+                if path.replace("\\", "/").split("/", 1)[0] in protected_roots
+            })
+            violated = sorted(
+                key for key, value in candidate["hard_constraint_results"].items()
+                if value["status"] == "VIOLATED"
+            )
+            exclusion_reasons[candidate["candidate_id"]] = (
+                ["AE29_PROTECTED_PATH"] if protected_paths else ["HARD_CONSTRAINT_VIOLATED"]
+            )
         if state == "FEASIBLE":
             feasible.append(candidate)
         elif state == "NEEDS_REVIEW":
@@ -339,6 +368,7 @@ def evaluate_remediation_candidates(
         },
         "decision_rule": decision_rule,
         "candidate_dispositions": dispositions,
+        "candidate_exclusion_reasons": exclusion_reasons,
         "feasible_candidate_ids": sorted(c["candidate_id"] for c in feasible),
         "unresolved_candidate_ids": sorted(c["candidate_id"] for c in unresolved),
         "excluded_candidate_ids": sorted(cid for cid, state in dispositions.items() if state == "INFEASIBLE"),
