@@ -260,7 +260,7 @@ def test_role_aware_ledger_applies_revocation_at_signature_time():
     )
     snapshot = LedgerSnapshot("1" * 40, "2" * 40,
                               {"issue-event-0001.json": event_bytes(event)})
-    assert verify_role_aware_ledger_snapshot(snapshot, config).tip_digest == event["record_sha256"]
+    assert verify_role_aware_ledger_snapshot(snapshot, config, now_epoch=NOW).tip_digest == event["record_sha256"]
 
 
 def test_role_aware_ledger_rejects_event_signed_after_revocation():
@@ -290,7 +290,7 @@ def test_role_aware_ledger_rejects_event_signed_after_revocation():
     snapshot = LedgerSnapshot("1" * 40, "2" * 40,
                               {"issue-event-0001.json": event_bytes(event)})
     with pytest.raises(LedgerIntegrityError, match="event_signer_revoked_at_signing_time"):
-        verify_role_aware_ledger_snapshot(snapshot, config)
+        verify_role_aware_ledger_snapshot(snapshot, config, now_epoch=NOW)
 
 
 def test_role_aware_ledger_rejects_insufficient_event_quorum():
