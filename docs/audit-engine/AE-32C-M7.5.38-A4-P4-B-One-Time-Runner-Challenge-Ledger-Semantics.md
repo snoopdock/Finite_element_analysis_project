@@ -70,8 +70,10 @@ The role-aware ledger suite passed in run `46270455070` and now tests:
 
 The full A4 conformance workflow also runs the P4-A DSSE verifier suite. Run `46270455070` passed all six A4 suites (106 tests total), including the challenge replay test and 27 P4-A verifier tests. The workflow remains read-only, with `contents: read` and checkout credentials disabled. No attestor secret, challenge secret, signing key, writer token, or mutation step was introduced.
 
-## 6. Non-claims and next gate
+## 6. Non-claims and current GitHub-only boundary
 
 P4-B does not prove a live attestor's hardware-evidence validation, issue or consume production challenges, establish an independent runner provider, or authorize any privileged write. P4-A's signed attestor claim still requires a real platform-specific evidence verifier and evidence-retention integration.
 
-The next gate is selection and integration of a concrete independent attestation substrate, together with challenge issuance and consumption by a separately operated coordinator. Until then, the current GitHub-hosted workflow remains a conformance runner, not an independently attested execution environment.
+The project has no external attestation infrastructure. P4-C therefore adds GitHub-native artifact provenance without pretending that it consumes P4-B's runner challenge. A GitHub artifact attestation must not be recorded as a `runner_attestation_accepted` ledger event: the evidence types and guarantees differ.
+
+P4-B remains a valid replay-detection rule for the legacy external-attestor event shape, should that optional adapter ever be deployed. It is dormant in the current GitHub-only execution path. No production challenge coordinator, writer, repair executor, or mutation authority is enabled.
