@@ -60,7 +60,7 @@ class GitHubGitStore:
         ref = "heads/" + quote(self.branch, safe="/")
         payload = self._request("GET", "/git/ref/" + ref)
         sha = payload.get("object", {}).get("sha")
-        if not isinstance(sha, str) or len(sha) != 40:
+        if not isinstance(sha, str) or re.fullmatch(r"[0-9a-f]{40}", sha) is None:
             raise LedgerIntegrityError("github_branch_ref_invalid")
         return sha
 
@@ -71,13 +71,18 @@ class GitHubGitStore:
         if not isinstance(tree_sha, str) or len(tree_sha) != 40:
             raise LedgerIntegrityError("github_commit_tree_invalid")
         tree = self._request("GET", "/git/trees/" + tree_sha + "?recursive=1")
-        if tree.get("truncated") is True:
-            raise LedgerIntegrityError("github_tree_response_truncated")
+        if tree.get("truncated") is not False:
+            raise LedgerIntegrityError("github_tree_response_truncated_or_unconfirmed")
+        entries = tree.get("tree")
+        if not isinstance(entries, list):
+            raise LedgerIntegrityError("github_tree_entries_invalid")
         prefix = "audit_engine/decision_ledger/records/"
         records: dict[str, bytes] = {}
-        for entry in tree.get("tree", []):
-            path = entry.get("path")
-            if not isinstance(path, str) or not path.startswith(prefix):
+        for entry in entries:
+            if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
+                raise LedgerIntegrityError("github_tree_entry_invalid")
+            path = entry["path"]
+            if not path.startswith(prefix):
                 continue
             relative = path[len(prefix):]
             if not relative or "/" in relative:
@@ -91,6 +96,8 @@ class GitHubGitStore:
                 raw = base64.b64decode(blob["content"], validate=False)
             except (ValueError, TypeError) as exc:
                 raise LedgerIntegrityError("ledger_record_blob_invalid") from exc
+            if relative in records:
+                raise LedgerIntegrityError("duplicate_ledger_record_tree_path")
             records[relative] = raw
         return LedgerSnapshot(commit_sha, tree_sha, records)
 
