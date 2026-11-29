@@ -61,6 +61,15 @@ from .remediation_compiler import (
     verify_deterministic_repair_proposal,
 )
 
+from .remediation_trust import (
+    RUNNER_POLICY_SCHEMA as REMEDIATION_RUNNER_POLICY_SCHEMA,
+    RUNNER_ATTESTATION_SCHEMA as REMEDIATION_RUNNER_ATTESTATION_SCHEMA,
+    APPROVAL_CONSUMPTION_SCHEMA as REMEDIATION_APPROVAL_CONSUMPTION_SCHEMA,
+    RemediationTrustError,
+    verify_validation_runner_attestation,
+    consume_repair_approval_once,
+)
+
 from .remediation_validation import (
     APPROVAL_POLICY_SCHEMA as REMEDIATION_APPROVAL_POLICY_SCHEMA,
     APPROVAL_SCHEMA as REMEDIATION_APPROVAL_SCHEMA,
@@ -103,4 +112,7 @@ __all__ = [
     "REMEDIATION_APPROVAL_POLICY_SCHEMA", "REMEDIATION_APPROVAL_SCHEMA",
     "REMEDIATION_AFTER_STATE_VALIDATION_SCHEMA", "RemediationValidationError",
     "verify_repair_approval", "validate_predicted_after_state",
+    "REMEDIATION_RUNNER_POLICY_SCHEMA", "REMEDIATION_RUNNER_ATTESTATION_SCHEMA",
+    "REMEDIATION_APPROVAL_CONSUMPTION_SCHEMA", "RemediationTrustError",
+    "verify_validation_runner_attestation", "consume_repair_approval_once",
 ]
