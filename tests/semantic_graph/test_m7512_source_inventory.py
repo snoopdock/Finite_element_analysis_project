@@ -94,6 +94,32 @@ class SourceExtractorInventoryTests(unittest.TestCase):
         self.assertEqual(candidate["exclusion_reason"], "outside declared audit scope")
         self.assertEqual(inventory["counts"]["declared_excluded_source_count"], 1)
 
+    def test_decision_ledger_records_are_mandatory_declared_exclusions(self):
+        entries = list(self.manifest["source_inventory"]["entries"])
+        entries.append({
+            "path": "audit_engine/decision_ledger/records/approval.json",
+            "mode": "100644", "object_type": "blob",
+            "content_sha256": "9" * 64,
+        })
+        manifest = _source_manifest(entries)
+        inventory = build_source_extractor_inventory(manifest)
+        unit = next(
+            row for row in inventory["source_units"]
+            if row["path"] == "audit_engine/decision_ledger/records/approval.json"
+        )
+        self.assertEqual(unit["classification"], "DECLARED_EXCLUDED")
+        self.assertEqual(
+            unit["exclusion_reason"],
+            "operational decision-ledger records are data, not source units",
+        )
+        self.assertEqual(inventory["counts"]["source_unit_count"], 5)
+        self.assertEqual(inventory["counts"]["declared_excluded_source_count"], 1)
+        self.assertFalse(any(
+            row["source_path"] == "audit_engine/decision_ledger/records/approval.json"
+            and row["status"] == "CANDIDATE_NOT_EXECUTED"
+            for row in inventory["extractor_candidates"]
+        ))
+
     def test_unknown_exclusion_path_is_rejected(self):
         with self.assertRaisesRegex(SourceExtractorInventoryError, "unknown_source"):
             build_source_extractor_inventory(
