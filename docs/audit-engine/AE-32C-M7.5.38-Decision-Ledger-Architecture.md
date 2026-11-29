@@ -1,100 +1,102 @@
 # AE-32C M7.5.38 — Decision Ledger Architecture
 
-**Disposition:** A1 source/packaging boundary validated; A2 Git-ledger core is the active next stage  
-**Branch:** `stage1/section-uuids`  
-**Validated A1 revision:** `455d064e9145569d08f2656cf954f0c23af5a071`  
-**A1 workflow:** [Run 46252832110](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46252832110) — success  
-**Selected layout:** All ledger implementation, schemas, and authoritative records under `audit_engine/decision_ledger/`  
+**Disposition:** A1 validated; A2 core implemented and awaiting repository CI validation  
+**Branch:** stage1/section-uuids  
+**Latest implementation commits:** 6eab7c467dc3e0f014aa5883cad228946f6709c2; c77ce161319749d279bf1ad909f1085c5a6aab01; 213f9814cbd09215c301189fc6aadf9bc02eff55  
+**A2 validation workflow:** .github/workflows/m7_5_38_a2_git_ledger_conformance.yml  
 **Storage direction:** Git-backed append-only event stream; no external database provider assumed  
 **Existing reference implementation:** AE-29 SQLite approval-consumption ledger  
 **Authority:** Repair execution remains disabled; no production authorization is implied
 
 ## 1. Decision
 
-The project will use a single in-repository subsystem at:
+The project uses a single in-repository subsystem at:
 
-`audit_engine/decision_ledger/`
+audit_engine/decision_ledger/
 
-The implementation, schemas, and authoritative records will all be organized below this directory. A separate ledger branch is not part of the selected design.
+The implementation, schemas, and authoritative records remain under this directory. A separate ledger branch and an external database provider are not assumed.
 
-This decision prioritizes repository-local operation and direct integration with the audit engine. It deliberately accepts a weaker administrative separation than a separately protected branch or independently administered service. That limitation must remain visible in all status and authorization reporting.
+This design prioritizes repository-local operation. It accepts weaker administrative separation than an independently administered service. Repository administrators can rewrite repository history; this layout does not claim to prevent that.
 
-## 2. Why this layout
+## 2. Storage model
 
-The ledger is an audit-engine subsystem: it records approvals, consumption, revocations, policy changes, and accepted validation evidence. Co-location gives the engine a single package boundary for record schemas, storage behavior, validation, and recovery.
+The intended authoritative store is a Git-backed append-only event stream. Each event is a separate versioned JSON record. Git commits provide durable history and content addressing; the ledger protocol supplies event validation, digest linkage, unique-ID checks, replay prevention, and conflict handling.
 
-The records are operational data, not ordinary source code. Their physical co-location therefore creates obligations for source discovery, graph capture, snapshot manifests, packaging, testing, and workflow permissions.
+The existing SQLite implementation in audit_engine/semantic_audit/ae29/remediation_trust.py remains unchanged as the local transactional reference. It is not removed or silently reinterpreted as persistent GitHub storage.
 
-## 3. Storage model
+A repository folder is a durable versioned record store, not a general-purpose transactional database. It is suitable for low-to-moderate event volume and append-oriented audit evidence, not high-contention transaction workloads.
 
-The authoritative store is intended to be a Git-backed append-only event stream. Each event is a separate versioned JSON record. Git commits provide durable history and content addressing; the ledger protocol must supply event validation, digest linkage, unique-ID checks, replay prevention, and conflict handling.
-
-The existing SQLite implementation in `audit_engine/semantic_audit/ae29/remediation_trust.py` is retained as the local transactional reference. It is not removed or silently reinterpreted as persistent GitHub storage.
-
-A repository folder is a durable versioned record store, but not a general-purpose transactional database. Its concurrency guarantee must come from a compare-and-swap-style Git ref update and a strict retry protocol. It is appropriate for low-to-moderate event volume and append-oriented audit evidence, not high-contention transaction workloads.
-
-## 4. Required isolation controls
-
-Before records become authoritative:
-
-1. Exclude `audit_engine/decision_ledger/records/` from source-unit ingestion, while continuing to audit the ledger implementation and schemas.
-2. Keep operational records out of Python wheels and source distributions.
-3. Keep test fixtures and generated keys outside the records directory.
-4. Validate all event schemas, IDs, digest links, event transitions, signatures, signer validity, and revocation state before accepting a write.
-5. Give ledger-write permission only to the designated writer workflow; ordinary audit/test workflows must be read-only.
-6. Never expose private signing keys to jobs that execute repository-controlled or otherwise untrusted code.
-7. Define backup, recovery, corruption detection, and restore verification.
-8. Treat repository-administrator ability to rewrite history as a residual trust risk. This layout does not provide an independent administrative trust domain.
-
-## 5. Implementation sequence
-
-### M7.5.38-A1 — Structural and ingestion boundary
+## 3. M7.5.38-A1 — Source and packaging boundary
 
 **Status: complete and CI-validated.**
 
-Run 46252832110 on `stage1/section-uuids` completed successfully at revision `455d064e9145569d08f2656cf954f0c23af5a071`. The published graph manifest reports 2,217 source units, 2,147 represented units, one explicit evidence-inventory exclusion, 69 units outside declared source scope, and zero unaccounted units. The ledger records README is retained in source accounting and explicitly excluded from semantic graph ingestion. Wheel and source-distribution packaging tests passed. The closeout evidence is recorded in `AE-32C-M7.5.38-A1-Source-and-Packaging-Boundaries.md`.
+Run 46252832110 on stage1/section-uuids completed successfully at revision 455d064e9145569d08f2656cf954f0c23af5a071. The graph manifest reported 2,217 source units, 2,147 represented units, one explicit evidence-inventory exclusion, 69 units outside declared source scope, and zero unaccounted units. The ledger records README remained in source accounting and was explicitly excluded from semantic graph ingestion. Wheel and source-distribution packaging tests passed.
 
-### M7.5.38-A2 — Git ledger core
+Closeout: docs/audit-engine/AE-32C-M7.5.38-A1-Source-and-Packaging-Boundaries.md.
 
-**Status: next implementation stage; not yet implemented.**
+## 4. M7.5.38-A2 — Git ledger core
 
-A2 must implement the following transaction protocol:
+**Status: implementation committed; repository CI validation pending.**
 
-1. Read the target ref and pin the exact tip commit SHA.
-2. Read the ledger event files from that commit's tree, not from a mutable worktree.
-3. Parse every event strictly; reject duplicate JSON keys, unknown fields, unsupported schema versions, invalid timestamps, invalid identifiers, and noncanonical encodings.
-4. Verify each event digest and the complete predecessor chain. Detect missing predecessors, duplicate event IDs, forks, cycles, reordered records, and orphaned events.
-5. Reconstruct approval and nonce state from the verified event history. An approval may be consumed once; an approval ID or nonce may never be reused. Revoked, expired, or already-consumed approvals cannot be consumed.
-6. Construct a new event whose predecessor digest is the verified ledger tip. Canonical serialization and digest computation must be deterministic.
-7. Create the event blob, a tree based on the exact read tree, and a commit whose sole parent is the exact read tip.
-8. Advance the ledger ref without force. A non-fast-forward rejection is a concurrency conflict and must not be reported as success.
-9. On conflict, reload the new authoritative tip and re-run all policy/state checks. Do not blindly retry the old event or commit.
-10. Return success only after confirming that the authoritative ref contains the committed event and that the resulting ledger replays successfully.
+### 4.1 Event format and cryptographic integrity
 
-**Concurrency invariant:** Two consumers built against the same parent commit cannot both be accepted as the winning update. Git's non-fast-forward ref update rejects the losing sibling commit. The loser must reload and re-evaluate; if the approval was consumed by the winner, the retry must fail as already consumed.
+The implementation adds ledger.py and a strict event schema. Each event uses canonical UTF-8 JSON: sorted keys, compact separators, finite JSON numbers only, and one trailing LF.
 
-**Idempotency invariant:** A retry with the same operation identity must return the already-committed outcome only after proving that the exact event is present in the authoritative history and matches the requested operation. A matching event ID with different content is a hard conflict.
+record_sha256 is SHA-256 over the canonical event body excluding record_sha256 and signatures. Ed25519 signatures cover the domain prefix AE-LEDGER-EVENT-V1 followed by the 32 raw digest bytes. The core verifies signatures against runtime-supplied public keys, signer validity windows, revocation state, and a configured signature quorum. No trust key is embedded or provisioned by this implementation.
 
-**Storage interface:** Event validation and state-transition logic must be independent of GitHub API details. A narrow storage interface should expose an immutable ledger snapshot and an append operation conditioned on the exact expected parent commit. The GitHub implementation may use Git database objects and ref APIs; an in-memory fake is test-only and cannot be treated as persistent storage.
+The parser rejects duplicate JSON keys, BOMs, invalid UTF-8, noncanonical encodings, unknown envelope or payload fields, unsupported schema versions, invalid identifiers and timestamps, invalid digests, untrusted or revoked signers, expired signer validity, and invalid signatures.
 
-**Failure semantics:** Network timeout after a ref update is an ambiguous outcome, not an automatic failure or success. The writer must re-read the ref and search for the exact event before deciding whether to retry. Force updates, history rewriting, and deletion/replacement of prior records are prohibited.
+### 4.2 Chain and state reconstruction
+
+Each event is stored as records/{event_id}.json. The predecessor digest forms one linear chain. Verification rejects multiple roots, missing predecessors, forks, cycles, duplicate IDs or digests, and disconnected/orphaned records. Chain order is reconstructed from predecessor digests rather than directory order.
+
+Replay reconstructs approval issuance, consumption, revocation, nonce use, operation IDs, accepted runner-attestation IDs, and trust-policy digest state. Approval IDs and nonces cannot be reused. Consumption requires a previously issued, unrevoked, unexpired approval with matching nonce and approval-record digest. An approval can be consumed once. Operation IDs and accepted attestation IDs cannot be reused.
+
+A snapshot can be checked against an independently retained expected_tip_digest. This checkpoint is necessary to detect deletion of the final event suffix: a self-consistent older snapshot cannot prove that it is the latest one. The Git repository alone does not protect against an administrator who can rewrite the branch.
+
+### 4.3 GitHub Git-object adapter
+
+github_store.py implements the GitLedgerStore boundary. It reads the branch ref, commit tree, and record blobs from Git objects. An append operation:
+
+1. Re-reads the branch and requires the exact expected parent commit.
+2. Creates a new blob and a tree based on the exact parent tree.
+3. Creates a commit with exactly one parent: the expected commit.
+4. Updates the branch with force=false only.
+5. Re-reads the authoritative ref and confirms the exact event bytes are present.
+
+A stale parent or rejected non-fast-forward update is a conflict. The caller must reload and rebuild/revalidate; the adapter does not blindly retry. If the network fails during ref update, the adapter re-reads the branch and classifies success only if the exact event bytes are visible. Otherwise it raises an ambiguous-outcome error.
+
+Git blobs, trees, or commits created before a rejected ref update may remain unreachable objects; they are not authoritative ledger events. The in-memory store in tests is a test double, not a production backend.
+
+### 4.4 Structural and behavioral tests
+
+The new conformance test covers canonical digest/signature roundtrip, duplicate JSON keys, noncanonical JSON, digest tampering, unknown signers, invalid signatures, chain forks, one-time approval consumption, duplicate nonce rejection, append idempotency, competing consumers, tail-truncation checkpoint detection, chain ordering, snapshot immutability, JSON Schema validation, GitHub single-parent commit construction, non-force ref update, stale-parent rejection, and timeout-after-ref-update recovery.
+
+The same test suite passed locally: 17/17. This is not yet a repository-hosted CI result. The new workflow is read-only and runs compile checks plus the conformance suite on stage1/section-uuids.
+
+### 4.5 A2 limitations and explicit non-authorities
+
+A2 does not provision trust roots, establish event-specific signer roles, create authoritative records, add a ledger-writer workflow, integrate AE-29 approval consumption, or define backup and restore. The GitHub adapter receives a token at runtime but does not provision or store one. No private key or token is committed.
+
+A valid ledger event records a decision; it does not execute that decision. A2 does not authorize repairs, repository mutation, commits or merges, or production deployment. Repair execution remains disabled.
+
+## 5. Remaining implementation sequence
 
 ### M7.5.38-A3 — Approval-consumption conformance
 
 - Adapt the AE-29 approval-consumption interface to the Git-backed store without removing SQLite.
-- Prove exactly-one-winner behavior under concurrent consumption.
-- Prove replay rejection after independent workflow runs.
+- Prove exactly-one-winner behavior under concurrent consumption and replay rejection across independent workflow runs.
 - Prove recovery does not resurrect consumed approvals.
-- Preserve the existing AE-29 external behavior and authority flags.
+- Preserve AE-29 external behavior and authority flags.
 
 ### M7.5.38-A4 — Workflow integration
 
-- Add a dedicated manual/controlled ledger-writer workflow.
+- Add a dedicated controlled ledger-writer workflow.
 - Keep ordinary source and test workflows read-only.
-- Validate all submitted evidence independently before writing.
+- Validate submitted evidence independently before writing.
 - Use least-privilege token permissions and conflict-aware writes.
-- Do not provide any repair-execution capability.
-- Do not expose signing private keys to repository-controlled test or audit code.
+- Keep private signing keys out of jobs executing repository-controlled code.
+- Do not provide repair-execution capability.
 
 ### M7.5.38-A5 — Independent evidence and deployment review
 
@@ -105,27 +107,6 @@ A2 must implement the following transaction protocol:
 
 ## 6. Acceptance criteria
 
-M7.5.38 is not complete until tests demonstrate:
+M7.5.38 is not complete until tests demonstrate schema and canonical-digest correctness; append-only behavior; detection of edited, deleted, reordered, forked, and orphaned records; unique approval IDs and nonces; exactly one successful concurrent consumption; safe conflict reload and retry; idempotent recovery after ambiguous network outcomes; source-graph and packaging boundaries; least-privilege workflow permissions; no signing-secret exposure to untrusted jobs; and backup/restore integrity.
 
-- schema and canonical-digest correctness, including malformed and ambiguous inputs;
-- append-only behavior and detection of edited, deleted, reordered, forked, and orphaned records;
-- unique approval IDs and nonces across workflow runs;
-- exactly one successful concurrent consumption;
-- safe conflict reload and retry;
-- idempotent recovery after ambiguous network outcomes;
-- no replay after workflow restart or ledger recovery;
-- source graph exclusion without loss of repository accounting;
-- packaging exclusion;
-- least-privilege workflow write permissions;
-- no signing secret exposure to untrusted jobs;
-- backup and restore integrity.
-
-Tests must inspect both the resulting state and the transition behavior. A happy-path append test is insufficient.
-
-## 7. Non-authorities and limitations
-
-This architecture does not make repository administrators cryptographically unable to rewrite Git history. Git-backed storage is not equivalent to an independently administered transactional database or trust service. Branch protection, token scope, workflow review, and administrative controls remain relevant.
-
-A valid ledger event records a decision; it does not execute that decision. Passing A1 or A2 tests does not authorize repair execution, repository mutation, commit/merge, or production deployment.
-
-The existing AE-29 SQLite code remains unchanged until A3 conformance is proven. No private keys or secrets are committed. No authoritative ledger records are created during A1/A2. Repair execution remains disabled.
+Passing unit tests alone does not establish production authorization. Actual trusted keys, policy roots, workflow permissions, runner identity, and recovery controls must be provisioned and independently checked.
