@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
 import zipfile
 from io import BytesIO
 
@@ -57,21 +58,35 @@ def main() -> int:
         source_run_id = int(requested_run_id)
     else:
         producer_workflow_id = int(os.environ["SOURCE_WORKFLOW_ID"])
-        candidates = source.list_successful_workflow_runs(
-            workflow_id=producer_workflow_id,
-            branch=expected_branch,
-            per_page=20,
-        )
-        eligible = [
-            item for item in candidates
-            if item.get("workflow_id") == producer_workflow_id
-            and item.get("status") == "completed"
-            and item.get("conclusion") == "success"
-            and item.get("head_branch") == expected_branch
-            and item.get("event") in {"push", "workflow_dispatch"}
-        ]
-        if not eligible:
-            raise RuntimeError("no_completed_successful_producer_run_found")
+        # Push-triggered producer and builder workflows start concurrently.
+        # Wait for the producer run for this exact source revision; never
+        # silently fall back to an older successful run.
+        expected_revision = os.environ["GITHUB_SHA"]
+        deadline = time.monotonic() + 240
+        eligible = []
+        while time.monotonic() < deadline:
+            candidates = source.list_successful_workflow_runs(
+                workflow_id=producer_workflow_id,
+                branch=expected_branch,
+                per_page=50,
+            )
+            eligible = [
+                item for item in candidates
+                if item.get("workflow_id") == producer_workflow_id
+                and item.get("status") == "completed"
+                and item.get("conclusion") == "success"
+                and item.get("head_branch") == expected_branch
+                and item.get("head_sha") == expected_revision
+                and item.get("event") in {"push", "workflow_dispatch"}
+            ]
+            if eligible:
+                break
+            time.sleep(5)
+        if len(eligible) != 1:
+            raise RuntimeError(
+                "exact_revision_producer_run_not_found_or_ambiguous:"
+                + expected_revision
+            )
         source_run_id = eligible[0]["id"]
 
     run = source.get_run(source_run_id)
