@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ae-ledger/event/v1",
+  "title": "Audit Engine Decision Ledger Event",
+  "description": "Provisional envelope for append-only decision-ledger events. Schema validity alone does not establish trust or authorization.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "event_type",
+    "recorded_at",
+    "actor",
+    "payload",
+    "previous_record_sha256",
+    "record_sha256",
+    "signatures"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ae-ledger/event/v1"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]+$"
+    },
+    "event_type": {
+      "enum": [
+        "approval_issued",
+        "approval_consumed",
+        "approval_revoked",
+        "runner_attestation_accepted",
+        "trust_policy_changed"
+      ]
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actor_id", "actor_type"],
+      "properties": {
+        "actor_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "actor_type": {
+          "enum": ["human", "github_workflow", "trusted_runner", "system"]
+        }
+      }
+    },
+    "payload": {
+      "type": "object"
+    },
+    "previous_record_sha256": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "record_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "signatures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["algorithm", "key_id", "signature"],
+        "properties": {
+          "algorithm": {
+            "const": "Ed25519"
+          },
+          "key_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "signature": {
+            "type": "string",
+            "contentEncoding": "base64"
+          }
+        }
+      }
+    }
+  }
+}
