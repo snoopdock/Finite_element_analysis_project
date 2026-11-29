@@ -50,6 +50,17 @@ jobs:
         run: |
           set -euo pipefail
           python tools/ae32c_extractor_execution.py execute --repository . --source-manifest "$RUNNER_TEMP/m7513/source.json" --inventory-output "$RUNNER_TEMP/m7513/inventory.json" --report-output "$RUNNER_TEMP/m7513/report.json" --source-mode git-object
+      - name: Assert provider identity is bound into v2 execution report
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = json.loads((Path(os.environ["RUNNER_TEMP"]) / "m7513/report.json").read_text(encoding="utf-8"))
+          assert report["schema"] == "ae32c/extractor-execution-report/v2"
+          identity = report["source_reader_identity"]
+          assert identity["consistency_class"] == "IMMUTABLE_GIT_OBJECTS"
+          assert identity["source_snapshot_id"] == report["source_snapshot_id"]
+          PY
       - name: Postflight-verify a separate source-manifest copy
         run: |
           set -euo pipefail
