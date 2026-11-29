@@ -1,6 +1,6 @@
 # AE-32C M7.5.38 — Decision Ledger Architecture
 
-**Disposition:** A1 validated; A2 core implemented and CI-validated  
+**Disposition:** A1 validated; A2 core implemented and CI-validated; A3 adapter and conformance workflow committed, validation pending  
 **Branch:** stage1/section-uuids  
 **Latest implementation commits:** 6eab7c467dc3e0f014aa5883cad228946f6709c2; c77ce161319749d279bf1ad909f1085c5a6aab01; 213f9814cbd09215c301189fc6aadf9bc02eff55  
 **A2 conformance:** https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46255577441 — success, 18/18 tests
@@ -85,10 +85,14 @@ A valid ledger event records a decision; it does not execute that decision. A2 d
 
 ### M7.5.38-A3 — Approval-consumption conformance
 
-- Adapt the AE-29 approval-consumption interface to the Git-backed store without removing SQLite.
-- Prove exactly-one-winner behavior under concurrent consumption and replay rejection across independent workflow runs.
-- Prove recovery does not resurrect consumed approvals.
-- Preserve AE-29 external behavior and authority flags.
+**Implementation committed; workflow validation pending.** See [A3 implementation record](AE-32C-M7.5.38-A3-Git-Approval-Consumption.md).
+
+- Added a Git-backed AE-29 approval path while retaining the SQLite implementation and public API.
+- The adapter verifies the signed approval internally before recording issuance; it does not trust a caller-supplied verification claim.
+- Consumption requires a matching issuance event and binds approval ID, nonce, signed-record digest, and operation ID.
+- Added tests for persistence across reopened store instances, same-operation recovery, replay rejection, and exactly-one-winner CAS concurrency.
+- The concurrency and persistence tests use a test store; live GitHub workflow concurrency and actual ledger writes remain unproven.
+- Repair execution and repository mutation remain disabled.
 
 ### M7.5.38-A4 — Workflow integration
 
