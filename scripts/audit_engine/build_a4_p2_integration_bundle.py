@@ -45,6 +45,7 @@ def main() -> int:
         timeout=25,
         max_pages=10,
         max_archive_bytes=25_000_000,
+        token=os.environ.get("GITHUB_TOKEN"),
     )
 
     requested_run_id = os.environ.get("SOURCE_RUN_ID", "").strip()
