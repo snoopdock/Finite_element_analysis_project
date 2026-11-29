@@ -313,7 +313,10 @@ def test_rejects_separate_ledger_repository_without_numeric_identity_pin():
 
 
 def test_read_source_enforces_api_call_bound_and_does_not_reuse_session_credentials():
-    session = FakeSession({})
+    session = FakeSession({
+        "https://api.github.com/repos/" + REPO:
+            Response({"id": REPO_ID, "full_name": REPO})
+    })
     session.headers["Authorization"] = "Bearer ambient-secret"
     session.auth = ("ambient", "secret")
     source = GitHubLedgerReadSource(
