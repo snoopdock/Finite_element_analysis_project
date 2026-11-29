@@ -265,3 +265,17 @@ The new decision record binds the AE-29 subset snapshot from M7.5.32, the target
 The five-backend E.8.5/E.8.8 conformance run [46221673079](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079) had NetworkX, SciPy, python-igraph and graph-tool complete successfully. The SNAP isolated worker was still in progress at the time of this addendum; no five-backend aggregate pass is claimed here.
 
 **M7.5.33 disposition:** decision contract and evaluator implemented and exact-source validated. A repository-specific candidate generator, expected-utility/minimax-regret models, solver-backed optimization, AE-29 controller consumption, patch application and post-repair verification remain deferred to later stages. Production approval remains `false`.
+
+
+### Follow-up — five-backend conformance completed
+
+The previously pending SNAP worker completed successfully. Workflow [46221673079](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079) now has successful NetworkX, SciPy, python-igraph, graph-tool and isolated SNAP jobs, plus a successful aggregate E.8.5/E.8.8 conformance summary.
+
+The five evidence artifacts are:
+- [NetworkX 15293883826](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079/artifacts/15293883826)
+- [SciPy 15294545847](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079/artifacts/15294545847)
+- [SNAP 15293804061](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079/artifacts/15293804061)
+- [python-igraph 15293908735](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079/artifacts/15293908735)
+- [graph-tool 15294126994](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46221673079/artifacts/15294126994)
+
+This validates the existing native graph conformance suite at the M7.5.33 source revision. It does not imply a performance ranking among backends or change their problem-relevance selection policy.
