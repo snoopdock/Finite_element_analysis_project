@@ -39,6 +39,15 @@ from .ae32c_bridge import (
     verify_ae32c_finding_handoff,
 )
 
+from .remediation_decision import (
+    DECISION_SCHEMA as REMEDIATION_DECISION_SCHEMA,
+    CANDIDATE_SPACE_SCHEMA as REMEDIATION_CANDIDATE_SPACE_SCHEMA,
+    RemediationDecisionError,
+    seal_candidate_space,
+    evaluate_remediation_candidates,
+    verify_remediation_decision,
+)
+
 __all__ = [
     "SESSION_SCHEMA", "FINDING_SCHEMA", "AUDIT_SCHEMA", "HANDOFF_SCHEMA",
     "REPAIR_SCHEMA", "VERIFICATION_SCHEMA", "DECISION_SCHEMA", "AE29_REPOSITORY_MANIFEST_ID",
@@ -51,4 +60,7 @@ __all__ = [
     "materialize_accepted_snapshot",
     "AE32C_HANDOFF_SCHEMA", "AE32CBridgeError",
     "build_ae32c_finding_handoff", "verify_ae32c_finding_handoff",
+    "REMEDIATION_DECISION_SCHEMA", "REMEDIATION_CANDIDATE_SPACE_SCHEMA",
+    "RemediationDecisionError", "seal_candidate_space",
+    "evaluate_remediation_candidates", "verify_remediation_decision",
 ]
