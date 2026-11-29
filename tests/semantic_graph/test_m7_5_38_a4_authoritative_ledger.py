@@ -174,6 +174,10 @@ def test_accepts_exact_checkpoint_and_valid_git_descendant():
     assert result.checkpoint_event_count == 1
     assert result.current_event_count == 2
     assert result.descendant_commits == 1
+    assert result.verified_at_epoch == NOW
+    assert result.verified_ledger is not None
+    assert result.verified_ledger.snapshot.commit_sha == CURRENT
+    assert result.verified_ledger.tip_digest == second["record_sha256"]
 
 
 def test_accepts_ref_at_checkpoint_commit():
@@ -184,6 +188,9 @@ def test_accepts_ref_at_checkpoint_commit():
     result = verify_authoritative_ledger(cfg, now_epoch=NOW, session=session)
     assert result.disposition == "AUTHORITATIVE_LEDGER_CHECKPOINT_CURRENT"
     assert result.current_commit_sha == CHECKPOINT
+    assert result.verified_at_epoch == NOW
+    assert result.verified_ledger is not None
+    assert result.verified_ledger.snapshot.commit_sha == CHECKPOINT
 
 
 def test_rejects_wrong_repository_numeric_or_name_identity():
