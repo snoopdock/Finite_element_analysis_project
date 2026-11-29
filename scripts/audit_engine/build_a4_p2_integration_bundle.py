@@ -150,7 +150,7 @@ def main() -> int:
         },
         "artifacts": [{
             "artifact_id": artifact_id,
-            "name": "audit-report.json",
+            "name": "ae-p2-source-evidence",
             "sha256": hashlib.sha256(payload).hexdigest(),
             "size": len(payload),
             "kind": "audit_report",
@@ -163,7 +163,7 @@ def main() -> int:
     raw_bundle = canonical_evidence_json(bundle)
     inspection = inspect_evidence_bundle(
         raw_bundle,
-        {"audit-report.json": payload},
+        {"ae-p2-source-evidence": payload},
     )
 
     # This allowlist is deliberately ephemeral and self-measured. It tests
@@ -200,6 +200,7 @@ def main() -> int:
         "source_archive_size": len(archive),
         "source_archive_sha256": hashlib.sha256(archive).hexdigest(),
         "payload_name": "audit-report.json",
+        "github_artifact_name": "ae-p2-source-evidence",
         "payload_size": len(payload),
         "payload_sha256": hashlib.sha256(payload).hexdigest(),
         "structural_disposition": inspection.disposition,
