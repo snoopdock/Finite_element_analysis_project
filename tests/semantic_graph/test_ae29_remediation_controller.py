@@ -52,7 +52,7 @@ def _intake_inputs():
         candidate["finding_ids"] = [finding_id]
         for action in candidate["actions"]:
             before = snapshot.files["src/a.py"]
-            after = b"async def call():\\n    return transport()\\n"
+            after = b"async def call():\n    return transport()\n"
             action["operator_id"] = BYTE_REPLACE_OPERATOR
             action["target_paths"] = ["src/a.py"]
             action["parameters"] = {
@@ -242,7 +242,7 @@ class DeterministicRepairCompilerTests(unittest.TestCase):
         )
         self.assertTrue(verified["valid"])
         self.assertEqual(result["after_snapshot"].files["src/a.py"],
-                         b"async def call():\\n    return transport()\\n")
+                         b"async def call():\n    return transport()\n")
 
     def test_composition_checker_rejects_manifest_digest_mismatch(self):
         _, _, snapshot, _, _, space, decision = self._values()
@@ -286,8 +286,8 @@ class DeterministicRepairCompilerTests(unittest.TestCase):
         candidate = next(x for x in space["candidates"]
                          if x["candidate_id"] == decision["selected_candidate_id"])
         first = copy.deepcopy(candidate["actions"][0])
-        intermediate = b"async def call():\\n    return transport()\\n"
-        final = b"async def call():\\n    return await transport()\\n"
+        intermediate = b"async def call():\n    return transport()\n"
+        final = b"async def call():\n    return await transport()\n"
         second = copy.deepcopy(first)
         second["action_id"] = "action-second"
         second["parameters"] = {
@@ -335,7 +335,7 @@ class DeterministicRepairCompilerTests(unittest.TestCase):
         self.assertEqual(repair["operations"][0]["op"], "write_file")
         self.assertNotEqual(result["after_snapshot"].snapshot_sha256,
                             values[2].snapshot_sha256)
-        self.assertEqual(values[2].files["src/a.py"], b"def call():\\n    return transport()\\n")
+        self.assertEqual(values[2].files["src/a.py"], b"def call():\n    return transport()\n")
 
     def test_repair_proposal_replays_from_primary_inputs(self):
         values, intake, result = self._compile()
