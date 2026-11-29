@@ -87,7 +87,12 @@ def setup_ledger(monkeypatch):
     monkeypatch.setattr(git_approval, "verify_ed25519_repair_approval",
                         lambda **_kwargs: dict(verified))
     issue_commit = append_verified_approval_issue_git(
-        verified_approval=verified,
+        repair_proposal={"fixture": "proposal"},
+        approval_record={"fixture": "approval"},
+        trusted_policy={"fixture": "policy"},
+        expected_policy_sha256="f" * 64,
+        trusted_public_keys={"fixture": b"\\0" * 32},
+        now_epoch=NOW,
         event_id="issue-event-0001",
         recorded_at="2026-11-29T10:00:00Z",
         actor={"actor_id": "approver", "actor_type": "human"},
