@@ -119,6 +119,23 @@ def test_rejects_noncanonical_json_and_digest_tampering():
             {event["event_id"] + ".json": event_bytes(changed)}), policy)
 
 
+def test_malformed_event_and_actor_enum_types_fail_closed():
+    policy, keys = _policy_and_key()
+    event = _issue(policy, keys)
+    malformed = copy.deepcopy(event)
+    malformed["event_type"] = []
+    raw = canonical_json(malformed)
+    with pytest.raises(LedgerIntegrityError, match="event_type_unsupported"):
+        verify_snapshot(LedgerSnapshot("1" * 40, "2" * 40,
+            {event["event_id"] + ".json": raw}), policy)
+    malformed = copy.deepcopy(event)
+    malformed["actor"]["actor_type"] = []
+    raw = canonical_json(malformed)
+    with pytest.raises(LedgerIntegrityError, match="event_actor_invalid"):
+        verify_snapshot(LedgerSnapshot("1" * 40, "2" * 40,
+            {event["event_id"] + ".json": raw}), policy)
+
+
 def test_rejects_unknown_signer_and_invalid_signature():
     policy, keys = _policy_and_key()
     event = _issue(policy, keys)
@@ -286,6 +303,7 @@ class FakeGitHubSession:
         self.calls = []
         self.timeout_after_patch = False
         self.other_ref_before_append = False
+        self.truncated_value = False
 
     def request(self, method, url, json=None, timeout=None):
         path = urlsplit(url).path
@@ -301,7 +319,7 @@ class FakeGitHubSession:
             return Response(self.commits[path.rsplit("/", 1)[-1]])
         if method == "GET" and "/git/trees/" in path:
             sha = path.rsplit("/", 1)[-1].split("?", 1)[0]
-            return Response({"truncated": False, "tree": self.trees[sha]})
+            return Response({"truncated": self.truncated_value, "tree": self.trees[sha]})
         if method == "GET" and "/git/blobs/" in path:
             sha = path.rsplit("/", 1)[-1]
             return Response({"encoding": "base64", "content": base64.b64encode(self.blobs[sha]).decode()})
@@ -389,3 +407,12 @@ def test_github_adapter_rejects_stale_parent_before_creating_objects():
         store.append(expected_commit_sha="a" * 40,
                      event_path=event["event_id"] + ".json", event_bytes=event_bytes(event))
     assert not any(call[0] == "POST" for call in session.calls)
+
+
+def test_github_adapter_rejects_tree_response_without_confirmed_completeness():
+    _, _ = _github_event()
+    session = FakeGitHubSession()
+    session.truncated_value = None
+    store = _github_store(session)
+    with pytest.raises(LedgerIntegrityError, match="github_tree_response_truncated_or_unconfirmed"):
+        store.read_snapshot()
