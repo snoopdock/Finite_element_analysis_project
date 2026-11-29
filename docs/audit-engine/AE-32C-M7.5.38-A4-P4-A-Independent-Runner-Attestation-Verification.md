@@ -1,7 +1,7 @@
 # AE-32C M7.5.38-A4-P4-A — Independent runner-attestation verification contract
 
 **Branch:** `stage1/section-uuids`  
-**Status:** verifier and conformance tests validated in A4 run 46270153952  
+**Status:** retained legacy external-attestor contract; dormant for the GitHub-only execution path  
 **Disposition:** `RUNNER_ATTESTATION_VERIFIED_NOT_EXECUTION_AUTHORIZED`  
 **Authority:** none. This milestone does not enable a privileged writer, repair execution, repository mutation, merge, deployment, or production approval.
 
@@ -112,14 +112,10 @@ Coverage includes:
 
 The existing A4 conformance workflow now compiles the package and runs this suite. Run `46270153952` passed all six A4 suites (105 tests total), including 27 runner-attestation tests. It remains `contents: read` with checkout credentials disabled. No runner trust secret, signing key, writer token, or mutation step was added.
 
-## 7. Next work
+## 7. Current status in the GitHub-only architecture
 
-P4-A is a verifier contract, not a live runner deployment. The next slice must select and integrate a concrete independent attestation provider and prove the attestor's platform-evidence validation. It must also provide:
-1. out-of-band challenge issuance and one-time consumption;
-2. a platform-specific evidence verifier and certificate/revocation validation;
-3. independently pinned measured-image policy and verifier version;
-4. evidence retention/retrieval bound to the statement's evidence digest;
-5. a controlled end-to-end test using a real ephemeral runner and a deliberately untrusted image/measurement negative case; and
-6. explicit separation between the attestor service, audited runner, and any later privileged writer.
+The repository has no separately operated cloud attestor, self-hosted runner, TPM-backed host, or external signing service. P4-A is therefore retained as a dormant optional adapter contract; it is not part of the active GitHub-hosted path. Do not configure it with runner labels, job environment variables, or values inferred from GitHub metadata.
 
-Until those are demonstrated, GitHub-hosted runner labels and workflow metadata remain provenance only, not runner attestation, and no privileged writer is permitted.
+P4-C implements the available GitHub-native alternative: GitHub artifact attestations verified with the GitHub CLI. This proves signed artifact provenance and workflow identity, not TPM, Secure Boot, measured boot, hardware identity, or runner-image integrity. P4-A must not be represented as completed hardware attestation, and its result disposition is not interchangeable with P4-C's GitHub provenance disposition.
+
+The active path remains read-only and no privileged writer is permitted.
