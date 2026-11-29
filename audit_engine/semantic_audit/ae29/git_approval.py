@@ -15,12 +15,10 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from audit_engine.decision_ledger.ledger import (
     GitLedgerStore,
     LedgerPolicy,
-    LedgerPolicyError,
     LedgerSnapshot,
     VerifiedLedger,
     append_event,
     build_event,
-    sha256_hex,
     verify_snapshot,
     event_bytes,
 )
