@@ -189,7 +189,7 @@ def verify_validation_runner_attestation(
                and item.get("key_id") == body["signer_key_id"]]
     _require(len(matches) == 1, "runner_signer_not_allowlisted")
     signer = matches[0]
-    _require(set(signer) == {"key_id", "runner_id", "not_before", "not_after", "revoked"},
+    _require(set(signer) == {"key_id", "runner_id", "public_key_sha256", "not_before", "not_after", "revoked"},
              "runner_policy_signer_invalid")
     _require(signer.get("runner_id") == body["runner_id"],
              "runner_identity_not_allowlisted")
@@ -200,6 +200,8 @@ def verify_validation_runner_attestation(
     public_key = trusted_public_keys.get(body["signer_key_id"])
     _require(isinstance(public_key, bytes) and len(public_key) == 32,
              "trusted_runner_public_key_missing")
+    _require(signer.get("public_key_sha256") == hashlib.sha256(public_key).hexdigest(),
+             "trusted_runner_public_key_fingerprint_mismatch")
     try:
         Ed25519PublicKey.from_public_bytes(public_key).verify(
             signature, b"AE29-RUNNER-ATTESTATION-V1\\0" + canonical(body)
@@ -330,7 +332,7 @@ def verify_ed25519_repair_approval(
                and item.get("key_id") == signer_id]
     _require(len(matches) == 1, "approval_signer_not_trusted")
     signer = matches[0]
-    _require(set(signer) == {"key_id", "not_before", "not_after", "revoked"},
+    _require(set(signer) == {"key_id", "public_key_sha256", "not_before", "not_after", "revoked"},
              "approval_policy_signer_invalid")
     _require(type(signer.get("not_before")) is int and type(signer.get("not_after")) is int
              and signer["not_before"] <= issued < expires <= signer["not_after"],
@@ -339,6 +341,8 @@ def verify_ed25519_repair_approval(
     public_key = trusted_public_keys.get(signer_id)
     _require(isinstance(public_key, bytes) and len(public_key) == 32,
              "trusted_approval_public_key_missing")
+    _require(signer.get("public_key_sha256") == hashlib.sha256(public_key).hexdigest(),
+             "trusted_approval_public_key_fingerprint_mismatch")
     try:
         Ed25519PublicKey.from_public_bytes(public_key).verify(
             signature, b"AE29-REPAIR-APPROVAL-V1\\0" + canonical(approval)
