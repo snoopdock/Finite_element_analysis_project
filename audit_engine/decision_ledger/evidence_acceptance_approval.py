@@ -109,4 +109,4 @@ def verify_approved_evidence_package(
     except ApprovedEvidenceAcceptanceError:
         raise
     except (EvidenceAcceptanceError, KeyError, TypeError, ValueError) as exc:
-        raise ApprovedEvidenceAcceptanceError("approved_evidence_acceptance_failed") from exc
+        raise ApprovedEvidenceAcceptanceError("approved_evidence_acceptance_failed:" + type(exc).__name__ + ":" + str(exc)) from exc
