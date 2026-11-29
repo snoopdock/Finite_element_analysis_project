@@ -55,7 +55,8 @@ class _CommittedBytesReader:
   self.manifest=manifest; self.blobs=dict(blobs); self.snapshot_id=snapshot_id or manifest["source_snapshot_id"]
  def snapshot_identity(self):
   return {"schema":"test/source-reader/v1","source_snapshot_id":self.snapshot_id,
-          "source_inventory_sha256":self.manifest["source_inventory"]["sha256"]}
+          "source_inventory_sha256":self.manifest["source_inventory"]["sha256"],
+          "commit_oid":self.manifest.get("source",{}).get("commit_oid")}
  def entry_metadata(self,path):
   return next(dict(x) for x in self.manifest["source_inventory"]["entries"] if x["path"]==path)
  def read_entry(self,path): return self.blobs[path]
