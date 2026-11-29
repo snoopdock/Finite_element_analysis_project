@@ -68,4 +68,23 @@ def read_source_entry(reader: SourceReader, path: str,
         raise SourceReaderError("entry_bytes_invalid:" + path)
     if hashlib.sha256(raw).hexdigest() != declared:
         raise SourceReaderError("entry_content_sha256_mismatch:" + path)
+    # When the provider declares a Git object format, independently verify the
+    # Git blob OID as well as the manifest's SHA-256 content digest.
+    try:
+        identity = reader.snapshot_identity()
+    except Exception as exc:
+        raise SourceReaderError("snapshot_identity_unavailable") from exc
+    algorithm = identity.get("object_hash_algorithm") if isinstance(identity, Mapping) else None
+    git_oid = metadata.get("git_object_oid")
+    if algorithm is not None:
+        if not isinstance(algorithm, str) or not algorithm or not isinstance(git_oid, str):
+            raise SourceReaderError("git_blob_identity_missing:" + path)
+        try:
+            object_digest = hashlib.new(algorithm)
+        except ValueError as exc:
+            raise SourceReaderError("git_object_hash_algorithm_unsupported") from exc
+        object_digest.update(f"blob {len(raw)}\\0".encode("ascii"))
+        object_digest.update(raw)
+        if object_digest.hexdigest() != git_oid:
+            raise SourceReaderError("git_blob_oid_mismatch:" + path)
     return raw
