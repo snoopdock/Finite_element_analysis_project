@@ -146,11 +146,6 @@ class RemediationTrustTests(unittest.TestCase):
             repair_proposal=compiled["repair_proposal"], approval_record=approval,
             trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
             trusted_public_keys=keys,
-            expected_source_revision="a" * 40,
-            expected_workflow_run_id="46300000000",
-            expected_runner_image_digest="sha256:" + "b" * 64,
-            expected_test_evidence_sha256="c" * 64,
-            expected_rule_registry_sha256="d" * 64,
             now_epoch=2200,
         )
         self.assertTrue(result["approval_verified"])
@@ -182,11 +177,6 @@ class RemediationTrustTests(unittest.TestCase):
                 repair_proposal=compiled["repair_proposal"], approval_record=approval,
                 trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
                 trusted_public_keys=keys,
-            expected_source_revision="a" * 40,
-            expected_workflow_run_id="46300000000",
-            expected_runner_image_digest="sha256:" + "b" * 64,
-            expected_test_evidence_sha256="c" * 64,
-            expected_rule_registry_sha256="d" * 64,
             now_epoch=2200, ledger_path=path,
             )
             self.assertFalse(first["repository_mutation_authorized"])
@@ -226,7 +216,7 @@ class RemediationTrustTests(unittest.TestCase):
     def test_runner_attestation_signature_tampering_is_rejected(self):
         _, _, _, _, validation = self._fixtures()
         policy, keys, attestation = self._runner_inputs(validation)
-        attestation["test_evidence_sha256"] = "e" * 64
+        attestation["signature_ed25519"] = base64.b64encode(b"\\\\0" * 64).decode("ascii")
         with self.assertRaisesRegex(RemediationTrustError, "runner_attestation_signature_invalid"):
             verify_validation_runner_attestation(
                 validation_result=validation, attestation=attestation,
