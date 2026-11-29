@@ -54,10 +54,13 @@ class GitHubLedgerReadSource:
                  session: requests.Session | None = None,
                  api_url: str = "https://api.github.com",
                  timeout: int = 20, max_api_calls: int = MAX_API_CALLS):
-        if not isinstance(repository, str) or repository.count("/") != 1:
+        if (not isinstance(repository, str)
+                or re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository) is None):
             raise ValueError("ledger_repository_invalid")
         if api_url != "https://api.github.com":
-            raise ValueError("github_api_origin_must_be_https")
+            raise ValueError("github_api_origin_must_be_fixed")
+        if token is not None and (not isinstance(token, str) or not token):
+            raise ValueError("github_read_token_invalid")
         if type(timeout) is not int or timeout < 1:
             raise ValueError("github_timeout_invalid")
         if type(max_api_calls) is not int or max_api_calls < 1:
