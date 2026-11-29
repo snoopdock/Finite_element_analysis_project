@@ -1,8 +1,11 @@
 # AE-32C M7.5.36 — Fail-Closed Approval Verification and After-State Validation
 
-**Disposition:** Implemented; exact-source validation pending  
+**Disposition:** Implemented and exact-source validated  
 **Branch:** `stage1/section-uuids`  
 **Predecessor:** M7.5.35 — composition-checked deterministic repair compilation  
+**Validated source/test revision:** `c02910712e0093d2eef992ea4386f9ed1a82aeb5`  
+**AE-32C source/graph workflow:** [46233215096](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46233215096) — success  
+**Validation tests:** 13/13 passed; predecessor controller/compiler tests: 23/23 passed  
 **Approval policy:** No production trust root is provisioned by this milestone  
 **Authority:** No repair execution, checkout mutation, commit, merge or production approval
 
@@ -107,7 +110,7 @@ The tests cover:
 11. proposal tampering rejection;
 12. stale base snapshot rejection.
 
-The AE-32C source/graph workflow adds this test module alongside the M7.5.34/M7.5.35 controller and compiler tests. Exact-source CI results must be recorded before this milestone is marked validated.
+The AE-32C source/graph workflow adds this test module alongside the M7.5.34/M7.5.35 controller and compiler tests. At exact source/test revision `c02910712e0093d2eef992ea4386f9ed1a82aeb5`, all 13 M7.5.36 tests passed, the existing 23 controller/compiler tests passed, and the complete source/graph workflow succeeded.
 
 ## 5. Explicit non-authorities
 
