@@ -1,7 +1,7 @@
 # AE-32C M7.5.38-A4-P4-C — GitHub-native artifact provenance
 
 **Branch:** `stage1/section-uuids`  
-**Status:** implementation and conformance validation pending  
+**Status:** implementation and live GitHub attestation validation passed in run 46271500351  
 **Disposition:** `GITHUB_ARTIFACT_ATTESTATION_VERIFIED_NOT_EXECUTION_AUTHORIZED`  
 **Infrastructure:** GitHub Actions, GitHub artifact-attestation service, Sigstore public-good instance for this public repository, GitHub CLI. No external cloud account, self-hosted runner, external attestor, or separate signing service is required.
 
@@ -56,11 +56,26 @@ P4-B's challenge-nonce ledger semantics remain valid for any future attestor acc
 
 The P3-B role-aware ledger, P3-C authoritative-ledger verification, and existing SQLite support are unchanged.
 
-## 5. Security and validation requirements
+## 5. Security and validation results
 
 The workflow keeps `contents:read` as its baseline. The conformance job receives no OIDC or attestation-write permission. The separate attestation job receives only `contents:read`, `id-token:write`, and `attestations:write`; it performs no checkout and no repository mutation.
 
-The conformance suite tests policy construction, command argument safety, local digest binding, CLI failure handling, malformed output, missing certificate/timestamp, predicate substitution, subject substitution, and symlink rejection. These tests mock the GitHub CLI and do not replace the live workflow attestation/verification run.
+The new policy suite passed 13 tests covering policy construction, command argument safety, local digest binding, CLI failure handling, malformed output, missing certificate/timestamp, predicate substitution, subject substitution, duplicate JSON keys, symlink rejection, and timeout validation. The complete seven-suite A4 workflow passed **119 tests**:
+
+| Suite | Passed |
+|---|---:|
+| Evidence bundle structure | 11 |
+| GitHub run/workflow/artifact provenance | 25 |
+| Externally pinned trust configuration | 16 |
+| Role-aware cryptographic verification | 13 |
+| Authoritative ledger checkpoint | 14 |
+| Legacy external runner-attestor contract | 27 |
+| GitHub-native artifact-attestation policy | 13 |
+| **Total** | **119** |
+
+Live run: [46271500351](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46271500351), on source commit `1dc68e5cd726f1986a526ecfd215ab69b6f5a1dd`. Both jobs completed successfully. The attestation job generated GitHub/Sigstore build provenance, published it to the repository and Rekor, and successfully ran `gh attestation verify` with repository, exact signer workflow, source commit, source ref, SLSA predicate, and subject verification. GitHub attestation record: [73705403](https://github.com/snoopdock/Finite_element_analysis_project/attestations/73705403). Transparency-log index: `4179176914`.
+
+GitHub retained the conformance receipt artifact (ID `15314252504`) and verification output artifact (ID `15313974431`), each with a 90-day retention period. This live run validates the implementation commit; the subsequent documentation-only updates do not alter the verifier or workflow behavior.
 
 ## 6. Readiness boundary
 
