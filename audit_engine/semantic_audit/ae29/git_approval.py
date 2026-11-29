@@ -8,6 +8,7 @@ repairs or grants repository mutation authority.
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import copy
 from typing import Any, Mapping
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -33,7 +34,7 @@ def _require(condition: bool, code: str) -> None:
         raise RemediationTrustError(code)
 
 
-def _receipt_from_event(event: Mapping[str, Any], commit_sha: str, issue: Mapping[str, Any]) -> dict[str, Any]:
+def _receipt_from_event(event: Mapping[str, Any], commit_sha: str, issue: Mapping[str, Any], verified: Mapping[str, Any]) -> dict[str, Any]:
     payload = event["payload"]
     receipt_body = {
         "schema_version": "ae29/approval-consumption-receipt/v1",
@@ -55,6 +56,7 @@ def _receipt_from_event(event: Mapping[str, Any], commit_sha: str, issue: Mappin
     ).hexdigest()
     return {
         "consumption_receipt": receipt,
+        "approval_verification": copy.deepcopy(dict(verified)),
         "ledger_receipt": {
             "event_id": event["event_id"],
             "event_sha256": event["record_sha256"],
@@ -88,6 +90,8 @@ def append_verified_approval_issue_git(
         trusted_policy=trusted_policy, expected_policy_sha256=expected_policy_sha256,
         trusted_public_keys=trusted_public_keys, now_epoch=now_epoch,
     )
+    _require(recorded_at == datetime.fromtimestamp(now_epoch, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+             "git_approval_issue_recorded_at_mismatch")
     _require(verified_approval.get("approval_verified") is True
              and verified_approval.get("repair_authorized") is False
              and verified_approval.get("repository_mutation_authorized") is False,
@@ -184,7 +188,7 @@ def consume_ed25519_repair_approval_once_git(
                 "approval_record_sha256": approval_digest,
                 "operation_id": operation_id,
             }, "git_approval_operation_id_reused_with_different_binding")
-            return _receipt_from_event(prior, snapshot.commit_sha, issue)
+            return _receipt_from_event(prior, snapshot.commit_sha, issue, verified)
 
     _require(approval_id not in state.consumed_approvals,
              "approval_id_or_nonce_already_consumed")
@@ -210,4 +214,4 @@ def consume_ed25519_repair_approval_once_git(
     commit_sha = append_event(
         store, expected_commit_sha=snapshot.commit_sha, event=event, policy=ledger_policy
     )
-    return _receipt_from_event(event, commit_sha, issue)
+    return _receipt_from_event(event, commit_sha, issue, verified)
