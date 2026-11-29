@@ -322,10 +322,13 @@ class FakeGitHubSession:
             return Response({"truncated": self.truncated_value, "tree": self.trees[sha]})
         if method == "GET" and "/git/blobs/" in path:
             sha = path.rsplit("/", 1)[-1]
-            return Response({"encoding": "base64", "content": base64.b64encode(self.blobs[sha]).decode()})
+            return Response({"sha": sha, "encoding": "base64",
+                             "content": base64.b64encode(self.blobs[sha]).decode()})
         if method == "POST" and path.endswith("/git/blobs"):
             raw = json["content"].encode()
-            sha = hashlib.sha1(raw).hexdigest()
+            sha = hashlib.sha1(
+                b"blob " + str(len(raw)).encode("ascii") + b"\\0" + raw
+            ).hexdigest()
             self.blobs[sha] = raw
             return Response({"sha": sha})
         if method == "POST" and path.endswith("/git/trees"):
