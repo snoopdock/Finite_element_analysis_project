@@ -1,6 +1,6 @@
 # AE-32C M7.5.36 — Fail-Closed Approval Verification and After-State Validation
 
-**Disposition:** Implementation and exact-source validation pending  
+**Disposition:** Implemented; exact-source validation pending  
 **Branch:** `stage1/section-uuids`  
 **Predecessor:** M7.5.35 — composition-checked deterministic repair compilation  
 **Approval policy:** No production trust root is provisioned by this milestone  
@@ -70,7 +70,7 @@ The validator:
 5. Reconstructs the resulting `RepositorySnapshot` in memory.
 6. Verifies the reconstructed after-snapshot digest against the proposal.
 7. Validates the supplied post-repair AE-29 audit report against that reconstructed snapshot.
-8. Requires every targeted finding ID to be explicitly present with status `resolved` or `suppressed`.
+8. Requires every targeted finding ID to be explicitly present with status `resolved` (suppression is not accepted as repair).
 
 The result binds the repair digest, base and after snapshot digests, post-repair audit digest, auditor metadata and targeted finding dispositions.
 
