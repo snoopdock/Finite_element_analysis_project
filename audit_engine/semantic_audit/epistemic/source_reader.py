@@ -30,7 +30,7 @@ def verify_source_reader(reader: SourceReader, source_manifest: Mapping[str, Any
         raise SourceReaderError("snapshot_identity_invalid")
     if identity.get("source_snapshot_id") != source_manifest.get("source_snapshot_id"):
         raise SourceReaderError("source_snapshot_id_mismatch")
-    expected_inventory = inventory.get("inventory_sha256") or source_manifest.get("source_inventory", {}).get("sha256")
+    expected_inventory = source_manifest.get("source_inventory", {}).get("sha256")
     if identity.get("source_inventory_sha256") != expected_inventory:
         raise SourceReaderError("source_inventory_sha256_mismatch")
     source = source_manifest.get("source", {})
