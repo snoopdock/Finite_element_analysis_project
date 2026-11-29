@@ -185,3 +185,87 @@ def test_rejects_duplicate_artifact_ids_and_wrong_archive_set():
             trusted_workflows=trusted, run=run, artifacts=artifacts,
             workflow_file_bytes=WORKFLOW_BYTES, archive_bytes={},
         )
+
+
+class FakeResponse:
+    status_code = 200
+    url = "https://api.github.com/repos/" + REPO
+
+    def __init__(self, *, payload=None, content=b""):
+        self._payload = payload
+        self.content = content
+
+    def json(self):
+        return self._payload
+
+
+class FakeSession:
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.headers = {}
+        self.urls = []
+
+    def get(self, url, **kwargs):
+        self.urls.append(url)
+        if not self.responses:
+            raise AssertionError("unexpected HTTP request")
+        return self.responses.pop(0)
+
+
+def test_read_only_source_uses_fixed_repository_and_rejects_caller_urls():
+    from audit_engine.decision_ledger.github_provenance import GitHubReadOnlyEvidenceSource
+
+    session = FakeSession([FakeResponse(payload={"id": RUN_ID})])
+    source = GitHubReadOnlyEvidenceSource(repository=REPO, session=session)
+    assert source.get_run(RUN_ID)["id"] == RUN_ID
+    assert session.urls == [
+        "https://api.github.com/repos/" + REPO + "/actions/runs/" + str(RUN_ID)
+    ]
+    with pytest.raises(GitHubProvenanceError, match="github_url_outside_fixed_source"):
+        source._get("https://attacker.invalid/metadata")
+
+
+def test_read_only_source_paginates_artifacts_and_checks_complete_count():
+    from audit_engine.decision_ledger.github_provenance import GitHubReadOnlyEvidenceSource
+
+    page_one_items = [
+        {"id": index + 1, "name": "artifact-" + str(index)}
+        for index in range(100)
+    ]
+    session = FakeSession([
+        FakeResponse(payload={"total_count": 100, "artifacts": page_one_items}),
+        FakeResponse(payload={"total_count": 100, "artifacts": []}),
+    ])
+    source = GitHubReadOnlyEvidenceSource(repository=REPO, session=session)
+    result = source.list_all_artifacts(RUN_ID)
+    assert len(result) == 100
+    assert "page=2" in session.urls[1]
+
+
+def test_read_only_source_rejects_incomplete_or_truncated_pagination():
+    from audit_engine.decision_ledger.github_provenance import GitHubReadOnlyEvidenceSource
+
+    page_one_items = [{"id": index + 1, "name": "artifact"} for index in range(100)]
+    session = FakeSession([
+        FakeResponse(payload={"total_count": 101, "artifacts": page_one_items}),
+        FakeResponse(payload={"total_count": 101, "artifacts": []}),
+    ])
+    source = GitHubReadOnlyEvidenceSource(repository=REPO, session=session)
+    with pytest.raises(GitHubProvenanceError, match="artifact_pagination_incomplete"):
+        source.list_all_artifacts(RUN_ID)
+
+    session = FakeSession([FakeResponse(payload={"total_count": 100, "artifacts": page_one_items})])
+    source = GitHubReadOnlyEvidenceSource(repository=REPO, session=session, max_pages=1)
+    with pytest.raises(GitHubProvenanceError, match="artifact_pagination_page_limit"):
+        source.list_all_artifacts(RUN_ID)
+
+
+def test_read_only_source_bounds_archive_downloads():
+    from audit_engine.decision_ledger.github_provenance import GitHubReadOnlyEvidenceSource
+
+    session = FakeSession([FakeResponse(content=b"archive-too-large")])
+    source = GitHubReadOnlyEvidenceSource(
+        repository=REPO, session=session, max_archive_bytes=4
+    )
+    with pytest.raises(GitHubProvenanceError, match="artifact_archive_size_invalid"):
+        source.download_artifact_archive(456)
