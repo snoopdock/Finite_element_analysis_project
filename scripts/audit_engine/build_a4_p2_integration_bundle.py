@@ -28,6 +28,10 @@ from audit_engine.decision_ledger.github_provenance import (
     TrustedWorkflow,
     verify_github_provenance,
 )
+from audit_engine.decision_ledger.github_artifact_attestation import (
+    ExpectedGitHubAttestation,
+    verify_github_artifact_attestation,
+)
 
 
 def _write_json(path: str, value: object) -> None:
@@ -187,10 +191,23 @@ def main() -> int:
         archive_bytes={artifact_id: archive},
     )
 
-    Path("a4-p2-output").mkdir(exist_ok=True)
-    Path("a4-p2-output/evidence-bundle.json").write_bytes(raw_bundle)
+    output_dir = Path("a4-p2-output")
+    output_dir.mkdir(exist_ok=True)
+    subject_path = output_dir / "attested-subject.json"
+    subject_path.write_bytes(payload)
+    attestation = verify_github_artifact_attestation(
+        subject_path,
+        ExpectedGitHubAttestation(
+            repository=repository,
+            signer_workflow=repository + "/" + workflow_path,
+            source_digest=revision,
+            source_ref="refs/heads/" + run["head_branch"],
+            subject_sha256=hashlib.sha256(payload).hexdigest(),
+        ),
+    )
+    (output_dir / "evidence-bundle.json").write_bytes(raw_bundle)
     report = {
-        "classification": "INTEGRATION_SMOKE_ONLY_NOT_AUTHENTICATION",
+        "classification": "P1_P2_P4C_LIVE_INTEGRATION_SMOKE_NOT_AUTHENTICATION",
         "source_run_id": source_run_id,
         "source_revision": revision,
         "source_workflow_id": run["workflow_id"],
@@ -205,6 +222,11 @@ def main() -> int:
         "payload_sha256": hashlib.sha256(payload).hexdigest(),
         "structural_disposition": inspection.disposition,
         "github_provenance_disposition": provenance.disposition,
+        "artifact_attestation_disposition": attestation.disposition,
+        "attested_subject_sha256": attestation.subject_sha256,
+        "attested_signer_workflow": attestation.signer_workflow,
+        "attested_source_ref": attestation.source_ref,
+        "verified_attestation_count": attestation.verified_attestation_count,
         "workflow_digest_trust_basis": (
             "self-measured from fetched bytes for smoke testing only; "
             "not externally provisioned"
