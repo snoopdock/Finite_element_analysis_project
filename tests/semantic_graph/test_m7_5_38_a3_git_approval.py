@@ -187,3 +187,22 @@ def test_issue_and_consumption_bind_exact_approval_digest(setup_ledger):
 def test_existing_sqlite_approval_consumption_api_remains_available():
     # A3 adds a parallel Git-backed path; it does not replace the AE-29 API.
     assert callable(consume_ed25519_repair_approval_once)
+
+
+def test_approval_issue_retry_is_idempotent(setup_ledger):
+    env = setup_ledger
+    result = append_verified_approval_issue_git(
+        repair_proposal={"fixture": "proposal"},
+        approval_record={"fixture": "approval"},
+        trusted_policy={"fixture": "policy"},
+        expected_policy_sha256="f" * 64,
+        trusted_public_keys={"fixture": b"\\0" * 32},
+        now_epoch=NOW,
+        event_id="issue-event-0001",
+        recorded_at="2026-11-29T10:00:00Z",
+        actor={"actor_id": "approver", "actor_type": "human"},
+        signing_keys=env["signing"], store=env["store"],
+        ledger_policy=env["policy"], expected_commit_sha="1" * 40,
+    )
+    assert result == env["issue_commit"]
+    assert len(verify_snapshot(env["store"].read_snapshot(), env["policy"]).ordered_events) == 1
