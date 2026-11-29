@@ -150,9 +150,9 @@ def test_verifies_independent_attestor_and_exact_execution_binding():
 
 def test_rejects_wrong_attestor_signature():
     private, _, trust, expected, statement = fixture()
-    statement["predicate"]["runner_identity"] = "tampered-after-signing"
+    impostor = Ed25519PrivateKey.generate()
     with pytest.raises(RunnerAttestationError, match="signature_invalid"):
-        verify(private, trust, expected, statement)
+        verify_runner_attestation(envelope(impostor, statement), trust, expected, now_epoch=NOW)
 
 
 def test_rejects_untrusted_attestor_key_id():
@@ -180,7 +180,7 @@ def test_rejects_untrusted_attestor_key_id():
 def test_rejects_execution_context_substitution(field, value):
     private, _, trust, expected, statement = fixture()
     statement["predicate"][field] = value
-    with pytest.raises(RunnerAttestationError, match="signature_invalid"):
+    with pytest.raises(RunnerAttestationError, match="execution_binding_mismatch"):
         verify(private, trust, expected, statement)
 
 
@@ -195,7 +195,7 @@ def test_rejects_replay_against_different_expected_nonce():
 def test_rejects_wrong_artifact_subject_or_digest():
     private, _, trust, expected, statement = fixture()
     statement["subject"][0]["digest"]["sha256"] = "9" * 64
-    with pytest.raises(RunnerAttestationError, match="signature_invalid"):
+    with pytest.raises(RunnerAttestationError, match="subject_binding_mismatch"):
         verify(private, trust, expected, statement)
 
 
@@ -212,7 +212,7 @@ def test_rejects_wrong_artifact_subject_or_digest():
 def test_rejects_untrusted_or_unverified_runner_measurements(field, value, match):
     private, _, trust, expected, statement = fixture()
     statement["predicate"][field] = value
-    with pytest.raises(RunnerAttestationError, match="signature_invalid"):
+    with pytest.raises(RunnerAttestationError, match=match):
         # Re-sign to test semantic rejection, not merely signature rejection.
         verify_runner_attestation(envelope(private, statement), trust, expected, now_epoch=NOW)
 
