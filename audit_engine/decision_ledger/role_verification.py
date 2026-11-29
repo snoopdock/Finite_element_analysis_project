@@ -87,6 +87,96 @@ def verify_role_aware_ledger_snapshot(
     return verify_snapshot(snapshot, policy, expected_tip_digest=expected_tip_digest)
 
 
+def append_trust_configured_approval_issue_git(
+    *,
+    repair_proposal: Mapping[str, Any],
+    approval_record: Mapping[str, Any],
+    trusted_policy: Mapping[str, Any],
+    expected_policy_sha256: str,
+    config: TrustConfiguration,
+    now_epoch: int,
+    event_id: str,
+    recorded_at: str,
+    actor: Mapping[str, str],
+    signing_keys: Mapping[str, Any],
+    store: Any,
+    expected_commit_sha: str,
+) -> str:
+    """Append an approval issue after verifying it against external trust roots."""
+    verified = verify_ed25519_repair_approval_with_trust_configuration(
+        repair_proposal=repair_proposal,
+        approval_record=approval_record,
+        trusted_policy=trusted_policy,
+        expected_policy_sha256=expected_policy_sha256,
+        config=config,
+        now_epoch=now_epoch,
+    )
+    from audit_engine.semantic_audit.ae29.git_approval import (
+        append_verified_approval_issue_git,
+    )
+    signer_id = verified["signer_key_id"]
+    return append_verified_approval_issue_git(
+        repair_proposal=repair_proposal,
+        approval_record=approval_record,
+        trusted_policy=trusted_policy,
+        expected_policy_sha256=expected_policy_sha256,
+        trusted_public_keys={signer_id: config.signers[signer_id].public_key},
+        now_epoch=now_epoch,
+        event_id=event_id,
+        recorded_at=recorded_at,
+        actor=actor,
+        signing_keys=signing_keys,
+        store=store,
+        ledger_policy=build_role_aware_ledger_policy(config, now_epoch=now_epoch),
+        expected_commit_sha=expected_commit_sha,
+    )
+
+
+def consume_trust_configured_approval_once_git(
+    *,
+    repair_proposal: Mapping[str, Any],
+    approval_record: Mapping[str, Any],
+    trusted_policy: Mapping[str, Any],
+    expected_policy_sha256: str,
+    config: TrustConfiguration,
+    now_epoch: int,
+    operation_id: str,
+    event_id: str,
+    actor: Mapping[str, str],
+    signing_keys: Mapping[str, Any],
+    store: Any,
+    expected_tip_digest: str | None = None,
+) -> dict[str, Any]:
+    """Consume an approval only after external-root and signer-role verification."""
+    verified = verify_ed25519_repair_approval_with_trust_configuration(
+        repair_proposal=repair_proposal,
+        approval_record=approval_record,
+        trusted_policy=trusted_policy,
+        expected_policy_sha256=expected_policy_sha256,
+        config=config,
+        now_epoch=now_epoch,
+    )
+    from audit_engine.semantic_audit.ae29.git_approval import (
+        consume_ed25519_repair_approval_once_git,
+    )
+    signer_id = verified["signer_key_id"]
+    return consume_ed25519_repair_approval_once_git(
+        repair_proposal=repair_proposal,
+        approval_record=approval_record,
+        trusted_policy=trusted_policy,
+        expected_policy_sha256=expected_policy_sha256,
+        trusted_public_keys={signer_id: config.signers[signer_id].public_key},
+        now_epoch=now_epoch,
+        operation_id=operation_id,
+        event_id=event_id,
+        actor=actor,
+        signing_keys=signing_keys,
+        store=store,
+        ledger_policy=build_role_aware_ledger_policy(config, now_epoch=now_epoch),
+        expected_tip_digest=expected_tip_digest,
+    )
+
+
 def verify_ed25519_repair_approval_with_trust_configuration(
     *,
     repair_proposal: Mapping[str, Any],
