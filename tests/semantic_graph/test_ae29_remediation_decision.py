@@ -60,10 +60,11 @@ def _candidate(candidate_id, cost, reversibility, *, safety="SATISFIED",
 
 
 def _space(candidates=None, *, status="EXHAUSTIVE", unsupported=None, truncation=None):
-    candidates = candidates or [
-        _candidate("repair-a", 20, 0.8),
-        _candidate("repair-b", 10, 0.5),
-    ]
+    if candidates is None:
+        candidates = [
+            _candidate("repair-a", 20, 0.8),
+            _candidate("repair-b", 10, 0.5),
+        ]
     generation = {
         "generator_id": "fixture-catalogue",
         "generator_version": "1.0.0",
