@@ -256,7 +256,9 @@ def _validate_payload(event_type: str, payload: Any) -> None:
             {"approval_id", "reason"}, {"approval_id", "reason"}),
         "runner_attestation_accepted": (
             {"attestation_id", "attestation_sha256", "source_revision", "workflow_run_id",
-             "runner_id", "runner_image_digest"},
+             "runner_id", "runner_image_digest", "challenge_nonce", "workflow_id",
+             "workflow_path", "workflow_sha", "workflow_sha256", "run_attempt", "job_id",
+             "subject_sha256", "measurement_evidence_sha256", "attestor_key_id"},
             {"attestation_id", "attestation_sha256", "source_revision", "workflow_run_id",
              "runner_id", "runner_image_digest"}),
         "trust_policy_changed": (
@@ -293,6 +295,30 @@ def _validate_payload(event_type: str, payload: Any) -> None:
         image = payload.get("runner_image_digest")
         if not isinstance(image, str) or re.fullmatch(r"sha256:[0-9a-f]{64}", image) is None:
             raise LedgerIntegrityError("attestation_image_digest_invalid")
+        runner_binding_fields = {
+            "challenge_nonce", "workflow_id", "workflow_path", "workflow_sha",
+            "workflow_sha256", "run_attempt", "job_id", "subject_sha256",
+            "measurement_evidence_sha256", "attestor_key_id",
+        }
+        present = runner_binding_fields.intersection(payload)
+        if present and present != runner_binding_fields:
+            raise LedgerIntegrityError("attestation_execution_binding_fields_incomplete")
+        if present:
+            _valid_digest(payload["challenge_nonce"], "attestation_challenge_nonce_invalid")
+            if type(payload["workflow_id"]) is not int or payload["workflow_id"] < 1:
+                raise LedgerIntegrityError("attestation_workflow_id_invalid")
+            if (not isinstance(payload["workflow_path"], str)
+                    or not payload["workflow_path"].startswith(".github/workflows/")):
+                raise LedgerIntegrityError("attestation_workflow_path_invalid")
+            if not isinstance(payload["workflow_sha"], str) or GIT_SHA_RE.fullmatch(payload["workflow_sha"]) is None:
+                raise LedgerIntegrityError("attestation_workflow_sha_invalid")
+            _valid_digest(payload["workflow_sha256"], "attestation_workflow_digest_invalid")
+            if type(payload["run_attempt"]) is not int or payload["run_attempt"] < 1:
+                raise LedgerIntegrityError("attestation_run_attempt_invalid")
+            _valid_id(payload["job_id"], "attestation_job_id_invalid")
+            _valid_digest(payload["subject_sha256"], "attestation_subject_digest_invalid")
+            _valid_digest(payload["measurement_evidence_sha256"], "attestation_measurement_digest_invalid")
+            _valid_id(payload["attestor_key_id"], "attestation_attestor_key_id_invalid")
     elif event_type == "trust_policy_changed":
         _valid_id(payload.get("policy_id"), "trust_policy_id_invalid")
         _valid_digest(payload.get("policy_sha256"), "trust_policy_digest_invalid")
@@ -446,6 +472,7 @@ def verify_snapshot(snapshot: LedgerSnapshot, policy: LedgerPolicy, *,
     nonces: set[str] = set()
     operation_ids: set[str] = set()
     attestations: set[str] = set()
+    runner_challenge_nonces: set[str] = set()
     policies: dict[str, str] = {}
     for event in ordered:
         payload = event["payload"]
@@ -492,6 +519,11 @@ def verify_snapshot(snapshot: LedgerSnapshot, policy: LedgerPolicy, *,
             if attestation_id in attestations:
                 raise LedgerPolicyError("runner_attestation_already_accepted")
             attestations.add(attestation_id)
+            challenge_nonce = payload.get("challenge_nonce")
+            if challenge_nonce is not None:
+                if challenge_nonce in runner_challenge_nonces:
+                    raise LedgerPolicyError("runner_attestation_challenge_reused")
+                runner_challenge_nonces.add(challenge_nonce)
         elif event_type == "trust_policy_changed":
             policy_id, digest = payload["policy_id"], payload["policy_sha256"]
             if policy_id in policies and policies[policy_id] == digest:
