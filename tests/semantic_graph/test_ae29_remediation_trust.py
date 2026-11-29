@@ -31,12 +31,12 @@ from audit_engine.semantic_audit.ae29.remediation_validation import (
     validate_predicted_after_state,
 )
 from test_ae29_remediation_controller import _intake_inputs
-from test_ae29_remediation_validation import RemediationValidationTests
+import test_ae29_remediation_validation as validation_test_helpers
 
 
 class RemediationTrustTests(unittest.TestCase):
     def _fixtures(self):
-        helper = RemediationValidationTests()
+        helper = validation_test_helpers.RemediationValidationTests()
         values, compiled = helper._compiled()
         report = helper._post_audit(values, compiled)
         validation = validate_predicted_after_state(
@@ -144,7 +144,13 @@ class RemediationTrustTests(unittest.TestCase):
         result = verify_ed25519_repair_approval(
             repair_proposal=compiled["repair_proposal"], approval_record=approval,
             trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
-            trusted_public_keys=keys, now_epoch=2200,
+            trusted_public_keys=keys,
+            expected_source_revision="a" * 40,
+            expected_workflow_run_id="46300000000",
+            expected_runner_image_digest="sha256:" + "b" * 64,
+            expected_test_evidence_sha256="c" * 64,
+            expected_rule_registry_sha256="d" * 64,
+            now_epoch=2200,
         )
         self.assertTrue(result["approval_verified"])
         self.assertFalse(result["repository_mutation_authorized"])
@@ -157,7 +163,13 @@ class RemediationTrustTests(unittest.TestCase):
             verify_ed25519_repair_approval(
                 repair_proposal=compiled["repair_proposal"], approval_record=approval,
                 trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
-                trusted_public_keys=keys, now_epoch=2200,
+                trusted_public_keys=keys,
+            expected_source_revision="a" * 40,
+            expected_workflow_run_id="46300000000",
+            expected_runner_image_digest="sha256:" + "b" * 64,
+            expected_test_evidence_sha256="c" * 64,
+            expected_rule_registry_sha256="d" * 64,
+            now_epoch=2200,
             )
 
     def test_ed25519_approval_consumption_is_atomic_and_one_time(self):
@@ -168,14 +180,26 @@ class RemediationTrustTests(unittest.TestCase):
             first = consume_ed25519_repair_approval_once(
                 repair_proposal=compiled["repair_proposal"], approval_record=approval,
                 trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
-                trusted_public_keys=keys, now_epoch=2200, ledger_path=path,
+                trusted_public_keys=keys,
+            expected_source_revision="a" * 40,
+            expected_workflow_run_id="46300000000",
+            expected_runner_image_digest="sha256:" + "b" * 64,
+            expected_test_evidence_sha256="c" * 64,
+            expected_rule_registry_sha256="d" * 64,
+            now_epoch=2200, ledger_path=path,
             )
             self.assertFalse(first["repository_mutation_authorized"])
             with self.assertRaisesRegex(RemediationTrustError, "approval_id_or_nonce_already_consumed"):
                 consume_ed25519_repair_approval_once(
                     repair_proposal=compiled["repair_proposal"], approval_record=approval,
                     trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
-                    trusted_public_keys=keys, now_epoch=2200, ledger_path=path,
+                    trusted_public_keys=keys,
+            expected_source_revision="a" * 40,
+            expected_workflow_run_id="46300000000",
+            expected_runner_image_digest="sha256:" + "b" * 64,
+            expected_test_evidence_sha256="c" * 64,
+            expected_rule_registry_sha256="d" * 64,
+            now_epoch=2200, ledger_path=path,
                 )
 
     def test_signed_runner_attestation_verifies_and_binds_all_digests(self):
@@ -184,7 +208,13 @@ class RemediationTrustTests(unittest.TestCase):
         result = verify_validation_runner_attestation(
             validation_result=validation, attestation=attestation,
             trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
-            trusted_public_keys=keys, now_epoch=2200,
+            trusted_public_keys=keys,
+            expected_source_revision="a" * 40,
+            expected_workflow_run_id="46300000000",
+            expected_runner_image_digest="sha256:" + "b" * 64,
+            expected_test_evidence_sha256="c" * 64,
+            expected_rule_registry_sha256="d" * 64,
+            now_epoch=2200,
         )
         self.assertTrue(result["signature_verified"])
         self.assertTrue(result["runner_execution_identity_trusted"])
@@ -200,7 +230,13 @@ class RemediationTrustTests(unittest.TestCase):
             verify_validation_runner_attestation(
                 validation_result=validation, attestation=attestation,
                 trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
-                trusted_public_keys=keys, now_epoch=2200,
+                trusted_public_keys=keys,
+            expected_source_revision="a" * 40,
+            expected_workflow_run_id="46300000000",
+            expected_runner_image_digest="sha256:" + "b" * 64,
+            expected_test_evidence_sha256="c" * 64,
+            expected_rule_registry_sha256="d" * 64,
+            now_epoch=2200,
             )
 
     def test_unpinned_runner_policy_is_rejected(self):
@@ -210,7 +246,13 @@ class RemediationTrustTests(unittest.TestCase):
             verify_validation_runner_attestation(
                 validation_result=validation, attestation=attestation,
                 trusted_policy=policy, expected_policy_sha256="f" * 64,
-                trusted_public_keys=keys, now_epoch=2200,
+                trusted_public_keys=keys,
+            expected_source_revision="a" * 40,
+            expected_workflow_run_id="46300000000",
+            expected_runner_image_digest="sha256:" + "b" * 64,
+            expected_test_evidence_sha256="c" * 64,
+            expected_rule_registry_sha256="d" * 64,
+            now_epoch=2200,
             )
 
     def test_runner_id_and_signer_policy_must_match(self):
@@ -219,14 +261,20 @@ class RemediationTrustTests(unittest.TestCase):
         attestation["runner_id"] = "untrusted-runner"
         private = Ed25519PrivateKey.generate()
         attestation["signature_ed25519"] = base64.b64encode(
-            private.sign(canonical({k: v for k, v in attestation.items()
+            private.sign(b"AE29-RUNNER-ATTESTATION-V1\\\\0" + canonical({k: v for k, v in attestation.items()
                                     if k != "signature_ed25519"}))
         ).decode("ascii")
         with self.assertRaisesRegex(RemediationTrustError, "runner_identity_not_allowlisted"):
             verify_validation_runner_attestation(
                 validation_result=validation, attestation=attestation,
                 trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
-                trusted_public_keys=keys, now_epoch=2200,
+                trusted_public_keys=keys,
+            expected_source_revision="a" * 40,
+            expected_workflow_run_id="46300000000",
+            expected_runner_image_digest="sha256:" + "b" * 64,
+            expected_test_evidence_sha256="c" * 64,
+            expected_rule_registry_sha256="d" * 64,
+            now_epoch=2200,
             )
 
     def test_runner_attestation_must_bind_exact_after_state(self):
@@ -238,7 +286,13 @@ class RemediationTrustTests(unittest.TestCase):
             verify_validation_runner_attestation(
                 validation_result=validation, attestation=attestation,
                 trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
-                trusted_public_keys=keys, now_epoch=2200,
+                trusted_public_keys=keys,
+            expected_source_revision="a" * 40,
+            expected_workflow_run_id="46300000000",
+            expected_runner_image_digest="sha256:" + "b" * 64,
+            expected_test_evidence_sha256="c" * 64,
+            expected_rule_registry_sha256="d" * 64,
+            now_epoch=2200,
             )
 
     def test_incomplete_runner_coverage_is_rejected(self):
@@ -249,7 +303,13 @@ class RemediationTrustTests(unittest.TestCase):
             verify_validation_runner_attestation(
                 validation_result=validation, attestation=attestation,
                 trusted_policy=policy, expected_policy_sha256=policy["policy_sha256"],
-                trusted_public_keys=keys, now_epoch=2200,
+                trusted_public_keys=keys,
+            expected_source_revision="a" * 40,
+            expected_workflow_run_id="46300000000",
+            expected_runner_image_digest="sha256:" + "b" * 64,
+            expected_test_evidence_sha256="c" * 64,
+            expected_rule_registry_sha256="d" * 64,
+            now_epoch=2200,
             )
 
     def test_approval_consumption_is_persistent_and_one_time(self):
