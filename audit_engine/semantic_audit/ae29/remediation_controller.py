@@ -119,10 +119,15 @@ def evaluate_deterministic_remediation_intake(
              "selected_candidate_snapshot_stale")
     _require(set(selected.get("finding_ids", [])) <= set(target_ids),
              "selected_candidate_targets_outside_handoff")
-    _require(all(path in snapshot.files
-                 for action in selected["actions"]
-                 for path in action["target_paths"]),
-             "selected_candidate_target_outside_bounded_snapshot")
+    # Every alternative used in the decision must be grounded in the same
+    # bounded snapshot, not only the eventual winner. Otherwise an out-of-scope
+    # alternative could distort the ranking while being impossible to inspect.
+    _require(all(
+        path in snapshot.files
+        for candidate in candidate_space["candidates"]
+        for action in candidate["actions"]
+        for path in action["target_paths"]
+    ), "candidate_target_outside_bounded_snapshot")
     _require(all(item.get("status") == "SATISFIED"
                  for item in selected["hard_constraint_results"].values()),
              "selected_candidate_hard_constraint_not_satisfied")
