@@ -24,8 +24,8 @@ The coordinator:
 3. Treats `operation_id` as an idempotency key. A matching prior consumption returns the original event identity/digest; reusing the ID with a different approval, nonce or approval-record digest is rejected.
 4. Checks issuance binding, consumed/revoked state and expiry at the consumption boundary.
 5. Builds a signed `approval_consumed` event linked to the current tip and delegates the append to the existing `append_event` / `GitLedgerStore` CAS contract.
-6. On a CAS conflict, re-reads the authoritative snapshot, verifies the full chain again, and re-evaluates all state before a bounded retry. It never blindly replays the old predecessor decision.
-7. On an ambiguous response, re-reads authority and recovers only if the exact operation ID and payload are present in the verified chain. If authority cannot classify the result, it fails closed.
+6. On a CAS conflict, re-reads the authoritative snapshot, proves the new Git commit is a descendant of the previously verified commit, checks the old event chain is an exact prefix, verifies the full chain again, and re-evaluates all state before a bounded retry. It never blindly replays the old predecessor decision.
+7. On an ambiguous response, re-reads authority and recovers only if the exact operation ID and payload are present in the verified chain. A replay carrying the original stale expected SHA is accepted only when Git ancestry proves the current ref descends from that SHA. If authority cannot classify the result, it fails closed.
 8. Returns an immutable event receipt with explicit `execution_authorized=false` and `repository_mutation_authorized=false`.
 
 Existing SQLite AE-29 interfaces are not changed. The existing GitHub adapter remains an optional store implementation; this milestone does not activate it with credentials.
@@ -43,10 +43,14 @@ Coverage includes:
 - expiry at the consumption boundary;
 - revocation winning the CAS race;
 - unrelated append conflict followed by full re-read/re-evaluation;
+- branch rewind and independently rooted fork during the CAS window;
+- bounded retry exhaustion and expiry changing between initial verification and append;
 - unavailable authority failing closed;
 - receipt non-authorization invariants.
 
-The tests use an in-memory fake implementing atomic expected-tip semantics. They do not prove GitHub's production API availability, branch protection configuration, or operational credential isolation.
+The GitHub store now exposes a read-only `is_descendant` check using the GitHub compare-commits API. A changed ref is not treated as an ordinary concurrent append unless the exact previously verified commit is its Git ancestor and the complete old ledger event sequence remains an exact prefix. This rejects branch rewinds and forks even when the replacement branch contains a self-consistent-looking ledger.
+
+The tests use an in-memory fake implementing atomic expected-tip semantics and explicit parent ancestry. They do not prove GitHub's production API availability, branch protection configuration, or operational credential isolation.
 
 ## Transaction semantics and limits
 
