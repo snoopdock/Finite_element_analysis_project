@@ -41,13 +41,6 @@ class GitObjectExtractorIntegrationTests(unittest.TestCase):
             manifest = capture_manifest(root, event_name="push",
                                         repository_name="test/repo",
                                         ref="refs/heads/test")
-            manifest["status"] = "VERIFIED"
-            manifest["verification"]["status"] = "VERIFIED"
-            payload = {k: v for k, v in manifest.items() if k != "manifest_sha256"}
-            manifest["manifest_sha256"] = hashlib.sha256(
-                (json.dumps(payload, ensure_ascii=False, sort_keys=True,
-                            separators=(",", ":"), allow_nan=False) + "\n").encode()
-            ).hexdigest()
             manifest_path = root.parent / (root.name + "-source-manifest.json")
             manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
             manifest = verify_manifest(root, manifest_path)
