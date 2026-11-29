@@ -32,6 +32,13 @@ from .controller import (
     materialize_accepted_snapshot,
 )
 
+from .ae32c_bridge import (
+    HANDOFF_SCHEMA as AE32C_HANDOFF_SCHEMA,
+    AE32CBridgeError,
+    build_ae32c_finding_handoff,
+    verify_ae32c_finding_handoff,
+)
+
 __all__ = [
     "SESSION_SCHEMA", "FINDING_SCHEMA", "AUDIT_SCHEMA", "HANDOFF_SCHEMA",
     "REPAIR_SCHEMA", "VERIFICATION_SCHEMA", "DECISION_SCHEMA", "AE29_REPOSITORY_MANIFEST_ID",
@@ -42,4 +49,6 @@ __all__ = [
     "validate_verification", "make_decision_record", "validate_decision_record",
     "start_session", "evaluate_iteration", "advance_session",
     "materialize_accepted_snapshot",
+    "AE32C_HANDOFF_SCHEMA", "AE32CBridgeError",
+    "build_ae32c_finding_handoff", "verify_ae32c_finding_handoff",
 ]
