@@ -154,7 +154,7 @@ The implementation provides:
 - Strict separation between GitHub ZIP archive digests/sizes and P1 extracted-payload digests/sizes.
 - A deliberately limited disposition: `GITHUB_PROVENANCE_VERIFIED_NOT_AUTHENTICATED`. It cannot be mistaken for signer authentication or authorization.
 
-The workflow declares `requests>=2.31,<3`, retains `contents: read`, and uses checkout with `persist-credentials: false`. No secrets or write permissions were added.
+The workflow declares `requests>=2.31,<3`, retains `contents: read`, and uses checkout with `persist-credentials: false`. The read-only client strips any Authorization header or session authentication from an injected HTTP session; the public-repository retrieval path is anonymous. No secrets or write permissions were added.
 
 ### Conformance evidence
 
@@ -162,7 +162,7 @@ The A4 workflow completed successfully on commit `f60a411839b7bfa8fc5877f600bd13
 
 - Run [46262120939](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46262120939)
 - P1 structural tests: 11 passed
-- P2 provenance tests: 21 passed
+- P2 provenance tests: 22 passed in the latest run
 - Job permissions observed in logs: `Contents: read`, `Metadata: read`
 - The workflow's compile, dependency installation, P1 tests, and P2 tests all completed successfully.
 
@@ -185,3 +185,8 @@ The following are still not implemented or independently proven:
 The P2 module currently verifies GitHub run/workflow/artifact provenance only. Its result intentionally does not satisfy the document's broader `AUTHENTICATED` state because signer authority, approval, ledger, and runner evidence remain unverified.
 
 **Current disposition:** P1 structural conformance passed; P2 GitHub provenance comparator and read-only source client are implemented and CI-validated; end-to-end evidence authentication remains incomplete. `AUTHORIZED` and `WRITE_READY` remain unavailable. Repair execution and privileged ledger writes remain disabled.
+
+
+### Anonymous-source hardening
+
+The client and its regression suite were hardened after the initial 21-test run: an injected HTTP session cannot retain an Authorization header or session authentication. The latest A4 workflow run [46262226164](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46262226164) passed on commit `1ec7dd360a73b78965eb0060f7665522a97f9d51`, with 11 P1 tests and 22 P2 tests passing. The job log confirms `Contents: read` and `Metadata: read` only.
