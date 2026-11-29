@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ae-ledger/evidence-bundle/v1",
+  "title": "Audit Engine Evidence Bundle",
+  "description": "Closed structural envelope only. Does not authenticate workflow metadata, signer authority, policy roots, runner identity, or ledger authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version","repository","source_revision","workflow","validator","policy","approval","ledger","artifacts","created_at","expires_at","operation_id"],
+  "properties": {
+    "schema_version": {"const":"ae-ledger/evidence-bundle/v1"},
+    "repository": {"type":"object","additionalProperties":false,"required":["full_name"],"properties":{"full_name":{"type":"string","pattern":"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"}}},
+    "source_revision": {"type":"string","pattern":"^[0-9a-f]{40}$"},
+    "workflow": {"type":"object","additionalProperties":false,"required":["workflow_id","path","run_id","run_attempt","event","status","conclusion"],"properties":{
+      "workflow_id":{"type":"integer","minimum":1},
+      "path":{"type":"string","pattern":"^\\.github/workflows/.+\\.ya?ml$"},
+      "run_id":{"type":"integer","minimum":1},
+      "run_attempt":{"type":"integer","minimum":1},
+      "event":{"enum":["push","workflow_dispatch"]},
+      "status":{"const":"completed"},
+      "conclusion":{"const":"success"}
+    }},
+    "validator":{"type":"object","additionalProperties":false,"required":["implementation_revision","schema_version"],"properties":{
+      "implementation_revision":{"type":"string","pattern":"^[0-9a-f]{40}$"},
+      "schema_version":{"type":"string","minLength":1,"maxLength":128}
+    }},
+    "policy":{"type":"object","additionalProperties":false,"required":["policy_id","version","sha256"],"properties":{
+      "policy_id":{"type":"string","minLength":8,"maxLength":128,"pattern":"^[A-Za-z0-9][A-Za-z0-9._:-]+$"},
+      "version":{"type":"string","minLength":1,"maxLength":128},
+      "sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}
+    }},
+    "approval":{"type":"object","additionalProperties":false,"required":["approval_id","nonce","record_sha256","expires_at","signer_key_ids"],"properties":{
+      "approval_id":{"type":"string","minLength":8,"maxLength":128,"pattern":"^[A-Za-z0-9][A-Za-z0-9._:-]+$"},
+      "nonce":{"type":"string","minLength":8,"maxLength":128,"pattern":"^[A-Za-z0-9][A-Za-z0-9._:-]+$"},
+      "record_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+      "expires_at":{"type":"integer","minimum":1},
+      "signer_key_ids":{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string","minLength":1,"maxLength":128}}
+    }},
+    "ledger":{"type":"object","additionalProperties":false,"required":["expected_commit_sha","expected_tip_digest"],"properties":{
+      "expected_commit_sha":{"type":"string","pattern":"^[0-9a-f]{40}$"},
+      "expected_tip_digest":{"type":["string","null"],"pattern":"^[0-9a-f]{64}$"}
+    }},
+    "artifacts":{"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["artifact_id","name","sha256","size","kind","media_type"],"properties":{
+      "artifact_id":{"type":"integer","minimum":1},
+      "name":{"type":"string","minLength":1,"maxLength":128,"pattern":"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+      "sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+      "size":{"type":"integer","minimum":0,"maximum":25000000},
+      "kind":{"enum":["audit_report","test_results","approval_record","policy_snapshot","runner_attestation","other"]},
+      "media_type":{"type":"string","minLength":1,"maxLength":128}
+    }}},
+    "created_at":{"type":"string","format":"date-time","pattern":"Z$"},
+    "expires_at":{"type":"integer","minimum":1},
+    "operation_id":{"type":"string","minLength":8,"maxLength":128,"pattern":"^[A-Za-z0-9][A-Za-z0-9._:-]+$"}
+  }
+}

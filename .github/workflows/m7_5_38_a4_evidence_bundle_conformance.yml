@@ -1,0 +1,40 @@
+name: M7.5.38-A4 Evidence Bundle Structural Conformance
+
+on:
+  push:
+    branches:
+      - stage1/section-uuids
+  pull_request:
+    branches:
+      - stage1/section-uuids
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence-structure:
+    name: Verify untrusted evidence bundle contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout event revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Establish Python runtime
+        run: python --version
+
+      - name: Install isolated conformance dependencies
+        run: |
+          python -m pip install --disable-pip-version-check \
+            "jsonschema==4.25.1" \
+            "pytest>=7.0.0,<9.0.0"
+
+      - name: Compile decision ledger package
+        run: python -m compileall -q audit_engine/decision_ledger
+
+      - name: Run A4 evidence bundle structural tests
+        run: python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_evidence_bundle.py
