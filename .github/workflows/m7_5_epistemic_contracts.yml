@@ -368,6 +368,16 @@ jobs:
             -p 'test_ae32c_source_scope_inventory.py' \
             -v 2>&1 | tee reports/m75-50c-source-scope-inventory.log
 
+      - name: Run M7.5.50d immutable decision-frame tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          python -m unittest discover \
+            -s tests/semantic_graph \
+            -p 'test_ae32c_decision_frame.py' \
+            -v 2>&1 | tee reports/m75-50d-decision-frame.log
+
       - name: Run externally pinned root trust configuration regression tests
         shell: bash
         run: |
@@ -408,6 +418,7 @@ jobs:
             reports/m75-50a-root-trust.log
             reports/m75-50b-admission-evaluator.log
             reports/m75-50c-source-scope-inventory.log
+            reports/m75-50d-decision-frame.log
           if-no-files-found: warn
           retention-days: 30
 
