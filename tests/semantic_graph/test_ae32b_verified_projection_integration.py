@@ -10,6 +10,7 @@ from audit_engine.semantic_audit.ae32b.evidence_tools import (
 )
 from audit_engine.semantic_audit.ae32c.lfs_payload_verifier import verify_lfs_payloads
 from audit_engine.semantic_audit.ae32c.projection_input import build_projection_input_envelope
+from audit_engine.semantic_audit.ae32c.graph_canonicalization import canonicalize_graph
 from audit_engine.semantic_audit.ae32c.typed_observation_projection import project_typed_observations
 from audit_engine.semantic_audit.ae32c.graph_snapshot_v2 import build_graph_snapshot_v2
 from audit_engine.semantic_audit.epistemic.rule_coverage import (
@@ -144,7 +145,7 @@ class AE32BVerifiedProjectionIntegrationTests(unittest.TestCase):
     def test_verified_projection_installs_before_fingerprint_and_query_service(self):
         tools = self._base_tools(deferred=True)
         try:
-            base_graph_before = copy.deepcopy(tools.graph.to_dict())
+            base_graph_before = copy.deepcopy(canonicalize_graph(tools.graph))
             context = self._projection_context(tools)
             base_manifest_before = copy.deepcopy(context["base_graph_manifest"])
             verification = tools.install_verified_graph_snapshot_v2(**context)
@@ -154,7 +155,7 @@ class AE32BVerifiedProjectionIntegrationTests(unittest.TestCase):
             self.assertEqual(tools.graph_snapshot_v2_manifest["graph_snapshot_id"], context["manifest"]["graph_snapshot_id"])
             self.assertEqual(tools.projection_verification["verification_id"], verification["verification_id"])
             self.assertEqual(context["base_graph_manifest"], base_manifest_before)
-            projected_records = context["projected_graph"].to_dict()
+            projected_records = canonicalize_graph(context["projected_graph"])
             projected_node_ids = {row["id"] for row in projected_records["nodes"]}
             projected_edge_records = projected_records["edges"]
             self.assertTrue(all(row["id"] in projected_node_ids for row in base_graph_before["nodes"]))
