@@ -6126,12 +6126,6 @@ def render_markdown_report(report: Mapping[str, Any]) -> str:
         f"- Source manifest SHA-256: `{_markdown_safe(provenance.get('source_manifest_sha256', 'unavailable'), 64)}`",
         f"- Graph fingerprint: `{_markdown_safe(provenance.get('graph_fingerprint', 'unavailable'), 64)}`",
         f"- Snapshot check: `{_markdown_safe(report.get('snapshot_check_status', 'unknown'), 100)}`",
-    if provenance.get("graph_snapshot_v2_id") is not None:
-        lines[8:8] = [
-            f"- Graph snapshot v2 ID: `{_markdown_safe(provenance.get('graph_snapshot_v2_id'), 64)}`",
-            f"- Parent graph snapshot ID: `{_markdown_safe(provenance.get('parent_graph_snapshot_id'), 64)}`",
-            f"- Projection verification ID: `{_markdown_safe(provenance.get('projection_verification_id'), 64)}`",
-        ]
         f"- Elapsed seconds: `{report.get('elapsed_seconds', 0)}`",
         "",
         "## Problem statement",
@@ -6139,6 +6133,12 @@ def render_markdown_report(report: Mapping[str, Any]) -> str:
         _markdown_safe(report.get("problem_statement", ""), MAX_PROBLEM_CHARS),
         "",
     ]
+    if provenance.get("graph_snapshot_v2_id") is not None:
+        lines[8:8] = [
+            f"- Graph snapshot v2 ID: `{_markdown_safe(provenance.get('graph_snapshot_v2_id'), 64)}`",
+            f"- Parent graph snapshot ID: `{_markdown_safe(provenance.get('parent_graph_snapshot_id'), 64)}`",
+            f"- Projection verification ID: `{_markdown_safe(provenance.get('projection_verification_id'), 64)}`",
+        ]
     if diagnosis:
         root = diagnosis.get("root_cause", {}) if isinstance(diagnosis.get("root_cause"), Mapping) else {}
         lines.extend([
