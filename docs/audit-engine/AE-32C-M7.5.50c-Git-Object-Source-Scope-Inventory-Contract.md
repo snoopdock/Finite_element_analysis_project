@@ -1,7 +1,7 @@
 # AE-32C M7.5.50c — Git-object source-scope inventory contract
 
 **Branch:** `stage1/section-uuids`  
-**Status:** implementation and adversarial tests added; exact-source CI for verifier-capability and exact rule-coverage-plan binding pending.  
+**Status:** exact-source CI passed in [run 46443463157](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46443463157), validating source SHA `d489f897b6f6c0672d5913b23bb10841ef6dd770`; 10 focused source-scope tests and 277 tests across 24 workflow invocations passed.  
 **Depends on:** M7.5.50a signed assessment authorization and M7.5.50b admission evaluation.
 
 ## 1. Purpose and boundary
@@ -94,7 +94,7 @@ The current source-scope suite tests exact Git inventory and base/child graph-no
 
 The following adversarial cases remain candidates for dedicated integration fixtures: actual committed symlink and gitlink entries in an in-scope repository; an LFS pointer blob; a deliberately missing/corrupt Git object; and paired case-fold/Unicode alias paths in the same committed tree. Their production handling is fail-closed in the verifier/provider path, but the current focused fixture does not yet independently exercise every object class.
 
-Exact-source CI evidence will be linked here after the focused and full workflow completes.
+Exact-source evidence: [M7.5.50c validation record](AE-32C-M7.5.50c-Validation-Record-46443463157.md). The validation record distinguishes the typed test integration from a production live signed-assessment/persisted-evidence campaign.
 
 ## 7. Non-claims
 
