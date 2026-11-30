@@ -176,6 +176,16 @@ class SourceScopeInventoryTests(unittest.TestCase):
                     _validate_portable_path(path)
 
     
+    def test_caller_constructed_receipt_cannot_claim_verifier_execution(self):
+        receipt = self._verify()
+        forged = dataclasses.replace(
+            receipt, _verification_capability=None, receipt_sha256="",
+        )
+        forged = dataclasses.replace(
+            forged, receipt_sha256=canonical_digest(forged.payload()),
+        )
+        self.assertFalse(verify_source_scope_receipt(forged))
+
     def test_receipt_rehash_cannot_hide_source_unit_inventory_tampering(self):
         receipt = self._verify()
         original = receipt.source_units[0]
