@@ -157,6 +157,7 @@ def _source_scope_receipt_matches(
         and receipt.graph_snapshot_v2_id == assessment.graph_snapshot_v2_id
         and receipt.projection_verification_id == assessment.projection_verification_id
         and receipt.coverage_manifest_sha256 == assessment.coverage_manifest_sha256
+        and receipt.rule_coverage_plan_sha256 == assessment.rule_coverage_plan_sha256
         and receipt.policy_id == auth.policy_id
         and receipt.policy_sha256 == auth.policy_sha256
         and receipt.scope_id == assessment.scope_id
