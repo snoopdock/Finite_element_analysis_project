@@ -882,10 +882,13 @@ class RepositoryInvestigator:
         if not self._source_provenance:
             self._source_provenance = dict(entry.provenance)
             return
-        for key in ("source_manifest_sha256", "graph_fingerprint", "graph_projection_version", "graph_snapshot_v2_id", "parent_graph_snapshot_id", "projection_verification_id"):
+        for key in ("source_manifest_sha256", "graph_fingerprint", "graph_projection_version"):
             expected = self._source_provenance.get(key)
             actual = entry.provenance.get(key)
             if expected is not None and actual != expected:
+                raise _BudgetStop("evidence_provenance_mismatch")
+        for key in ("graph_snapshot_v2_id", "parent_graph_snapshot_id", "projection_verification_id"):
+            if entry.provenance.get(key) != self._source_provenance.get(key):
                 raise _BudgetStop("evidence_provenance_mismatch")
 
     def _compact_for_model(self, value: Any, *, string_limit: int, list_limit: int = 12, depth: int = 0) -> Any:
