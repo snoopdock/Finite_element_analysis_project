@@ -2,7 +2,7 @@
 
 **Branch:** `stage1/section-uuids`  
 **Scope:** software and execution semantics only  
-**Status:** implementation committed; CI acceptance pending  
+**Status:** implementation and 12-test projection suite passed exact-source CI  
 **Parent contract:** M7.5.42 projection-input envelope v1  
 **Implementation:** `audit_engine/semantic_audit/ae32c/typed_observation_projection.py`
 
@@ -82,11 +82,9 @@ The existing `test_m7542_projection_input.py` suite now includes tests for:
 
 The M7.5 workflow path filter now includes the projector module. The workflow already runs the complete `test_m7542_projection_input.py` file, so the new tests are included in that job.
 
-**CI status:** the first exact-source workflow run, [46346151556](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46346151556), failed at `Run M7.5.42 projection input envelope tests`. All preceding M7.5 steps succeeded.
+**CI status:** the first exact-source workflow run, [46346151556](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46346151556), failed at `Run M7.5.42 projection input envelope tests`. Static review identified the compatibility defect: the projector required a redundant `path` attribute, while canonical AE-32B file nodes encode the path in the node ID (`file:<path>`) and carry the digest in `attributes.sha256`. The correction in `aea35dfde1e690da1db10c8b4f4844e1d353baac` validates those canonical fields.
 
-Static review identified a concrete compatibility defect in the failing path: the projector required a redundant `path` attribute on a base file node, while the canonical AE-32B representation binds the path in the node ID (`file:<path>`) and carries the source digest in `attributes.sha256`. Existing graph-snapshot fixtures use that canonical representation without a `path` attribute. The projector now checks the stable node ID and source digest instead. This correction was committed separately as `aea35dfde1e690da1db10c8b4f4844e1d353baac`.
-
-This diagnosis is based on the source/test structure; the failed run's detailed step log was not available through the read interface. The correction is **not yet validated**. Acceptance still requires a successful workflow run on the corrected branch revision, with the complete projection test suite passing.
+The corrected implementation passed all 12 projection-input/projector tests in [run 46356820816](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46356820816), on revision `ab7675caeb112217c995cdb7570c95976c3eb99a`. See `AE-32C-M7.5.42u-Validation-Record-46356820816.md`.
 
 ## 6. Explicit non-goals
 
