@@ -161,7 +161,7 @@ class AdmissionEvaluatorTests(unittest.TestCase):
         ):
             evaluate_candidate_admission({"decision": "CONFIRMED_WITHIN_DECLARED_SCOPE"})
 
-    def test_positive_admission_is_not_available_in_this_milestone(self):
+    def test_positive_admission_requires_a_matching_source_scope_receipt(self):
         self.assertNotEqual(
             evaluate_candidate_admission(
                 _assessment("CONFIRMED_WITHIN_DECLARED_SCOPE", coverage=_complete_coverage()),
