@@ -124,10 +124,12 @@ def _receipt_payload(
 
 def _verified_authorization_matches(
     assessment: VerifiedGraphRuleCandidateAssessment,
+    *,
+    now_epoch: int | None,
 ) -> bool:
     auth = assessment.authorization
     return (
-        verify_assessment_authorization_capability(auth)
+        verify_assessment_authorization_capability(auth, now_epoch=now_epoch)
         and auth.assessment_sha256 == assessment.assessment_sha256
         and auth.claim_id == assessment.claim_id
         and auth.policy_id == assessment.policy_id
@@ -172,16 +174,19 @@ def evaluate_candidate_admission(
     assessment: VerifiedGraphRuleCandidateAssessment | None,
     *,
     source_scope_receipt: VerifiedSourceScopeInventory | None = None,
+    now_epoch: int | None = None,
 ) -> AdmissionEvaluation:
     """Map a verified assessment to a fail-closed admission outcome.
 
     No caller-supplied booleans or free-form authority labels are accepted.
-    Positive admission is possible only when the exact verified Git source-scope
-    inventory receipt matches the signed assessment and persisted coverage.
+    The caller must supply the current epoch; missing, malformed or expired
+    assessment/root-trust validity blocks admission. Positive admission is
+    possible only when the exact verified Git source-scope inventory receipt
+    matches the signed assessment and persisted coverage.
     """
     source_scope_verified = (
         isinstance(assessment, VerifiedGraphRuleCandidateAssessment)
-        and _verified_authorization_matches(assessment)
+        and _verified_authorization_matches(assessment, now_epoch=now_epoch)
         and _source_scope_receipt_matches(assessment, source_scope_receipt)
     )
     if assessment is None:
