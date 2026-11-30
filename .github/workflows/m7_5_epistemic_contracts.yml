@@ -329,7 +329,7 @@ jobs:
 
       - name: Install Ed25519 verification dependency
         shell: bash
-        run: python -m pip install 'cryptography>=44.0.0,<47.0.0' 'requests>=2.31.0,<3.0.0'
+        run: python -m pip install 'cryptography>=44.0.0,<47.0.0' 'requests>=2.31.0,<3.0.0' 'pytest>=9.1.1,<10.0.0'
 
       - name: Run M7.5.50a signed assessment authorization and scope-policy tests
         shell: bash
