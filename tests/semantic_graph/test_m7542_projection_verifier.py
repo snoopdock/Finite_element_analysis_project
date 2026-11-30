@@ -287,6 +287,84 @@ class TypedObservationProjectionVerifierTests(unittest.TestCase):
             "verifier_projection_receipt_mismatch",
         ):
             self._verify(projection_manifest=forged)
+    def test_excluded_source_file_node_fabrication_is_rejected(self):
+        from tools.ae32c_graph_snapshot import build_graph_snapshot
+        from audit_engine.semantic_audit.epistemic.source_inventory import build_source_extractor_inventory
+        from audit_engine.semantic_audit.epistemic.extractor_execution import build_extractor_execution_report
+        from audit_engine.semantic_audit.epistemic.rule_coverage import (
+            derive_rule_coverage_plan, build_rule_derived_coverage_manifest,
+        )
+        from audit_engine.semantic_audit.epistemic.coverage import (
+            CoverageObligation, ObligationDisposition,
+        )
+        from audit_engine.semantic_audit.epistemic.typed_evidence import derive_typed_evidence_observations
+
+        source = self.fixture.source
+        reader = self.fixture.reader
+        inventory = build_source_extractor_inventory(
+            source, scope_exclusions={"src/graph.py": "explicit test exclusion"},
+        )
+        execution = build_extractor_execution_report(source, inventory, source_reader=reader)
+        graph = {"nodes": [], "edges": []}
+        entry = source["source_inventory"]["entries"][0]
+        evidence_report = {
+            "audit": {"status": "complete", "scope_policy": {"extensions": [".py"]}},
+            "source_manifest": [{
+                "path": entry["path"], "status": "declared_excluded",
+                "sha256": entry["content_sha256"], "size": len(self.fixture.source_bytes),
+            }],
+            "python_parse_issues": [], "scope_issues": [],
+            "python_source_root_issues": [], "workflow_issues": [], "findings": [],
+        }
+        base_manifest = build_graph_snapshot(
+            source_manifest=source, graph=graph, evidence_report=evidence_report,
+            represented_paths=set(), file_hashes={}, python_runtime="3.11.test",
+            lfs_attestation=self.fixture.lfs,
+        )
+        plan = derive_rule_coverage_plan(
+            self.fixture.claim, source_snapshot_id=source["source_snapshot_id"],
+            graph_snapshot_id=base_manifest["graph_snapshot_id"],
+            rule_ids=("AE32A-GRAPH-SERVICE-UNUSED",),
+        )
+        coverage = build_rule_derived_coverage_manifest(
+            self.fixture.claim, plan,
+            assessments={
+                oid: CoverageObligation(
+                    oid, ObligationDisposition.UNKNOWN,
+                    limitation="declared exclusion is not semantic acceptance",
+                ) for oid in plan.expected_obligation_ids
+            },
+        )
+        bundle = derive_typed_evidence_observations(
+            plan=plan, inventory=inventory, execution_report=execution, source_reader=reader,
+        )
+        args = {
+            "base_graph": graph, "base_graph_manifest": base_manifest,
+            "source_manifest": source, "claim": self.fixture.claim, "plan": plan,
+            "coverage_manifest": coverage, "inventory": inventory,
+            "execution_report": execution, "typed_observation_bundle": bundle,
+            "source_reader": reader,
+        }
+        envelope = build_projection_input_envelope(**args)
+        projection = project_typed_observations(envelope=envelope, **args)
+        self.assertFalse(any(node["id"] == "file:src/graph.py" for node in projection.graph.to_dict()["nodes"]))
+        forged_graph = projection.graph.to_dict()
+        forged_graph["nodes"].append({
+            "id": "file:src/graph.py", "type": "PythonSourceFile",
+            "attributes": {"sha256": entry["content_sha256"]}, "metadata": {},
+        })
+        with self.assertRaisesRegex(
+            TypedObservationProjectionVerificationError,
+            "verifier_node_delta_mismatch",
+        ):
+            verify_typed_observation_projection(
+                envelope=envelope, base_graph=graph, base_graph_manifest=base_manifest,
+                projected_graph=forged_graph, projection_manifest=projection.manifest,
+                source_manifest=source, claim=self.fixture.claim, plan=plan,
+                coverage_manifest=coverage, inventory=inventory,
+                execution_report=execution, typed_observation_bundle=bundle,
+                source_reader=reader,
+            )
 
 
 if __name__ == "__main__":
