@@ -20,7 +20,6 @@ from audit_engine.semantic_audit.ae32c.graph_snapshot_v2_verifier import (
     verify_graph_snapshot_v2,
 )
 from audit_engine.semantic_audit.graph.analysis.identity import graph_fingerprint
-from tools.ae32c_graph_snapshot import digest as graph_snapshot_digest
 
 
 GRAPH_RULE_EVALUATOR_VERSION = "ae32c/positive-graph-rule-evaluator/v1"
@@ -365,7 +364,12 @@ def evaluate_graph_rule(
         raise GraphRuleEvaluationError("installation_verification_receipt_mismatch")
 
     graph_records = canonicalize_graph(tools.graph)
-    graph_content_sha256 = graph_snapshot_digest(graph_records)
+    graph_schema_version = (installation.v2_manifest.get("identity") or {}).get("graph_schema_version")
+    graph_content_sha256 = canonical_digest({
+        "graph_schema_version": graph_schema_version,
+        "nodes": graph_records["nodes"],
+        "edges": graph_records["edges"],
+    })
     expected_graph_sha256 = (installation.v2_manifest.get("graph") or {}).get("content_sha256")
     if graph_content_sha256 != expected_graph_sha256:
         raise GraphRuleEvaluationError("verified_graph_content_digest_mismatch")
