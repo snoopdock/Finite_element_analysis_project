@@ -14,6 +14,13 @@ from audit_engine.semantic_audit.ae32c.graph_rule_engine import (
     GraphRuleEvaluationError, get_graph_rule_definition, graph_rule_registry_digest,
 )
 from audit_engine.semantic_audit.ae32c.projection_input import canonical_digest
+from audit_engine.semantic_audit.epistemic.assurance import AssuranceClaim
+from audit_engine.semantic_audit.epistemic.coverage import (
+    EpistemicCoverageManifest, ObligationDisposition,
+)
+from audit_engine.semantic_audit.epistemic.rule_coverage import (
+    RuleCoveragePlan, RuleCoverageDerivationError, verify_rule_derived_manifest,
+)
 from audit_engine.semantic_audit.ae32c.graph_rule_finding_candidates import (
     GraphRuleCandidateError, GraphRuleCandidateSet, _verify_evaluation_receipt,
 )
@@ -52,6 +59,8 @@ class VerifiedGraphRuleCandidateAssessment:
     assessment_sha256: str
     candidate_id: str
     candidate_set_sha256: str
+    claim_id: str
+    policy_id: str
     rule_id: str
     rule_version: str
     rule_registry_sha256: str
@@ -70,6 +79,40 @@ def _verify_candidate_set(candidate_set: GraphRuleCandidateSet) -> None:
     if candidate_set.candidate_set_sha256 != canonical_digest(_candidate_set_payload(candidate_set)):
         raise GraphRuleCandidateAssessmentError("candidate_set_digest_mismatch")
     evaluation = candidate_set.evaluation
+    if (not isinstance(candidate_set.claim, AssuranceClaim)
+            or not isinstance(candidate_set.coverage_plan, RuleCoveragePlan)
+            or not isinstance(candidate_set.coverage_manifest, EpistemicCoverageManifest)):
+        raise GraphRuleCandidateAssessmentError("candidate_set_coverage_context_missing")
+    try:
+        verify_rule_derived_manifest(
+            candidate_set.claim, candidate_set.coverage_plan,
+            candidate_set.coverage_manifest,
+        )
+    except RuleCoverageDerivationError as exc:
+        raise GraphRuleCandidateAssessmentError("candidate_set_coverage_manifest_invalid") from exc
+    claim = candidate_set.claim
+    plan = candidate_set.coverage_plan
+    manifest = candidate_set.coverage_manifest
+    if (
+        claim.claim_id != evaluation.get("claim_id")
+        or claim.proposition_id != evaluation.get("proposition_id")
+        or claim.subject_id != evaluation.get("subject_id")
+        or claim.scope_id != evaluation.get("scope_id")
+        or claim.source_snapshot_id != evaluation.get("source_snapshot_id")
+        or manifest.claim_id != evaluation.get("claim_id")
+        or manifest.proposition_id != evaluation.get("proposition_id")
+        or manifest.subject_id != evaluation.get("subject_id")
+        or manifest.scope_id != evaluation.get("scope_id")
+        or manifest.source_snapshot_id != evaluation.get("source_snapshot_id")
+        or manifest.manifest_id != evaluation.get("coverage_manifest_id")
+        or manifest.manifest_sha256 != evaluation.get("coverage_manifest_sha256")
+        or manifest.registry_id != evaluation.get("coverage_registry_id")
+        or manifest.registry_sha256 != evaluation.get("coverage_registry_sha256")
+        or plan.plan_sha256 != evaluation.get("rule_coverage_plan_sha256")
+        or plan.source_snapshot_id != evaluation.get("source_snapshot_id")
+        or plan.graph_snapshot_id != evaluation.get("base_graph_snapshot_id")
+    ):
+        raise GraphRuleCandidateAssessmentError("candidate_set_claim_scope_coverage_binding_invalid")
     try:
         trusted_rule = get_graph_rule_definition(evaluation.get("rule_id"))
     except GraphRuleEvaluationError as exc:
@@ -92,7 +135,9 @@ def _verify_candidate_set(candidate_set: GraphRuleCandidateSet) -> None:
             raise GraphRuleCandidateAssessmentError("candidate_evaluation_binding_mismatch")
         if (candidate.get("rule_id") != evaluation.get("rule_id")
                 or candidate.get("rule_version") != evaluation.get("rule_version")
-                or candidate.get("rule_registry_sha256") != evaluation.get("rule_registry_sha256")):
+                or candidate.get("rule_registry_sha256") != evaluation.get("rule_registry_sha256")
+                or candidate.get("claim_id") != evaluation.get("claim_id")
+                or candidate.get("scope_id") != evaluation.get("scope_id")):
             raise GraphRuleCandidateAssessmentError("candidate_rule_registry_binding_invalid")
         if candidate.get("match_id") not in evaluation_match_ids:
             raise GraphRuleCandidateAssessmentError("candidate_match_binding_mismatch")
@@ -114,6 +159,7 @@ def assess_graph_rule_candidate(
     authority_id: str,
     policy_version: str,
     scope_id: str,
+    policy_id: str | None = None,
     rationale: str,
     evidence_refs: tuple[Mapping[str, Any], ...] = (),
     conflicting_evidence_refs: tuple[str, ...] = (),
@@ -141,6 +187,10 @@ def assess_graph_rule_candidate(
     if len(candidates) != 1:
         raise GraphRuleCandidateAssessmentError("candidate_not_found_or_ambiguous")
     candidate = candidates[0]
+    if scope_id != candidate.get("scope_id"):
+        raise GraphRuleCandidateAssessmentError("assessment_scope_mismatch_with_candidate_claim")
+    if policy_id is not None and (not isinstance(policy_id, str) or not policy_id.strip()):
+        raise GraphRuleCandidateAssessmentError("assessment_policy_id_required")
     allowed_evidence = {
         canonical_digest(dict(row))
         for row in candidate.get("source_references", [])
@@ -167,6 +217,14 @@ def assess_graph_rule_candidate(
             raise GraphRuleCandidateAssessmentError("confirmation_requires_complete_declared_scope")
         if candidate.get("source_coverage_status") != "COMPLETE":
             raise GraphRuleCandidateAssessmentError("confirmation_requires_complete_source_coverage")
+        manifest = candidate_set.coverage_manifest
+        expected_obligations = set(manifest.expected_obligation_ids)
+        supplied_obligations = {row.obligation_id for row in manifest.obligations}
+        if (supplied_obligations != expected_obligations
+                or any(row.disposition is not ObligationDisposition.EVIDENCE_BOUND
+                       or not row.evidence_ids or row.gap_ids
+                       for row in manifest.obligations)):
+            raise GraphRuleCandidateAssessmentError("confirmation_requires_complete_epistemic_coverage")
         if not supplied_evidence:
             raise GraphRuleCandidateAssessmentError("confirmation_requires_bound_source_evidence")
         if gaps:
@@ -183,6 +241,9 @@ def assess_graph_rule_candidate(
         "decision": decision,
         "candidate_id": candidate_id,
         "candidate_set_sha256": candidate_set.candidate_set_sha256,
+        "claim_id": candidate["claim_id"],
+        "proposition_id": candidate["proposition_id"],
+        "subject_id": candidate["subject_id"],
         "rule_id": candidate["rule_id"],
         "rule_version": candidate["rule_version"],
         "rule_registry_sha256": candidate["rule_registry_sha256"],
@@ -204,6 +265,7 @@ def assess_graph_rule_candidate(
         "projection_verification_id": candidate["projection_verification_id"],
         "assessor_id": assessor_id,
         "authority_id": authority_id,
+        "policy_id": policy_id,
         "policy_version": policy_version,
         "scope_id": scope_id,
         "rationale": rationale,
@@ -244,7 +306,7 @@ def verify_signed_graph_rule_candidate_assessment(
         raise GraphRuleCandidateAssessmentError("signed_assessment_payload_invalid")
     required = (
         "candidate_id", "decision", "assessor_id", "authority_id",
-        "policy_version", "scope_id", "rationale",
+        "policy_id", "policy_version", "scope_id", "rationale",
     )
     if any(not isinstance(assessment.get(key), str) or not assessment[key].strip()
            for key in required):
@@ -264,6 +326,7 @@ def verify_signed_graph_rule_candidate_assessment(
         authority_id=assessment["authority_id"],
         policy_version=assessment["policy_version"],
         scope_id=assessment["scope_id"],
+        policy_id=assessment["policy_id"],
         rationale=assessment["rationale"],
         evidence_refs=tuple(evidence_refs),
         conflicting_evidence_refs=tuple(conflicting_refs),
@@ -274,6 +337,13 @@ def verify_signed_graph_rule_candidate_assessment(
     policy = load_assessment_trust_policy(
         policy_raw, trust_config=trust_config, now_epoch=now_epoch,
     )
+    scope = policy.scopes.get(expected["scope_id"])
+    if scope is None:
+        raise GraphRuleCandidateAssessmentError("candidate_scope_not_in_pinned_policy")
+    for candidate_row in candidate_set.candidates:
+        references = candidate_row.get("source_references", [])
+        if not references or any(not scope.contains_path(ref.get("path")) for ref in references):
+            raise GraphRuleCandidateAssessmentError("candidate_source_reference_outside_authorized_scope")
     authorization = verify_signed_assessment_authorization(
         envelope, policy=policy, trust_config=trust_config, now_epoch=now_epoch,
     )
@@ -281,7 +351,7 @@ def verify_signed_graph_rule_candidate_assessment(
         raise GraphRuleCandidateAssessmentError("signed_assessment_authorization_digest_mismatch")
     return VerifiedGraphRuleCandidateAssessment(
         expected["assessment_sha256"], expected["candidate_id"],
-        expected["candidate_set_sha256"], expected["rule_id"],
+        expected["candidate_set_sha256"], expected["claim_id"], expected["policy_id"], expected["rule_id"],
         expected["rule_version"], expected["rule_registry_sha256"],
         expected["decision"], expected["scope_id"], authorization,
     )
