@@ -16,6 +16,7 @@ from audit_engine.semantic_audit.ae32c.assessment_trust import (
 )
 from audit_engine.semantic_audit.ae32c.graph_rule_candidate_assessment import (
     VerifiedGraphRuleCandidateAssessment,
+    verify_graph_rule_candidate_assessment_capability,
 )
 from audit_engine.semantic_audit.epistemic.coverage import (
     EpistemicCoverageResult,
@@ -129,7 +130,8 @@ def _verified_authorization_matches(
 ) -> bool:
     auth = assessment.authorization
     return (
-        verify_assessment_authorization_capability(auth, now_epoch=now_epoch)
+        verify_graph_rule_candidate_assessment_capability(assessment)
+        and verify_assessment_authorization_capability(auth, now_epoch=now_epoch)
         and auth.assessment_sha256 == assessment.assessment_sha256
         and auth.claim_id == assessment.claim_id
         and auth.policy_id == assessment.policy_id
