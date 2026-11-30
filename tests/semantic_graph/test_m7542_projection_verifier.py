@@ -103,6 +103,39 @@ class TypedObservationProjectionVerifierTests(unittest.TestCase):
         ]
         with self.assertRaises(TypedObservationProjectionVerificationError):
             self._verify(projected_graph=changed)
+    def test_unexpected_edge_is_rejected(self):
+        changed = copy.deepcopy(self.projection.graph.to_dict())
+        file_id = "file:src/graph.py"
+        changed["edges"].append({
+            "source": file_id, "target": file_id, "relation": "CALLS",
+            "attributes": {}, "metadata": {},
+        })
+        with self.assertRaisesRegex(
+            TypedObservationProjectionVerificationError,
+            "verifier_edge_delta_mismatch",
+        ):
+            self._verify(projected_graph=changed)
+
+    def test_semantic_acceptance_promotion_is_rejected(self):
+        changed = copy.deepcopy(self.projection.graph.to_dict())
+        observation = next(
+            node for node in changed["nodes"]
+            if node["type"] == "EvidenceObservation"
+        )
+        observation["attributes"]["semantic_acceptance"] = "ACCEPTED"
+        with self.assertRaises(TypedObservationProjectionVerificationError):
+            self._verify(projected_graph=changed)
+
+    def test_duplicate_node_identity_is_rejected(self):
+        changed = copy.deepcopy(self.projection.graph.to_dict())
+        changed["nodes"].append(copy.deepcopy(changed["nodes"][0]))
+        with self.assertRaises(TypedObservationProjectionVerificationError):
+            self._verify(projected_graph=changed)
+
+    def test_inputs_remain_unchanged_after_verification(self):
+        before = copy.deepcopy(self.args)
+        self._verify()
+        self.assertEqual(self.args, before)
 
 
 if __name__ == "__main__":
