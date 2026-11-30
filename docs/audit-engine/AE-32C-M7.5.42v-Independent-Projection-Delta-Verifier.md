@@ -2,9 +2,19 @@
 
 **Branch:** `stage1/section-uuids`  
 **Scope:** software and execution semantics only  
-**Status:** verifier contract recorded; implementation blocked on M7.5.42u CI acceptance  
+**Status:** independent verifier implementation and adversarial test suite committed; CI validation pending  
 **Parent implementation:** M7.5.42u detached typed-observation projection  
 **Target module:** `audit_engine/semantic_audit/ae32c/typed_observation_projection_verifier.py`
+
+## Implementation record
+
+The implementation is in `audit_engine/semantic_audit/ae32c/typed_observation_projection_verifier.py`. It imports the input-envelope verifier and canonical graph serialization, but does not import the projector module or its desired-record builder. Its own derivation reconstructs observation, source-occurrence, extractor, outcome, rule-obligation, source-snapshot and unresolved-gap records.
+
+The verifier compares the complete projected graph against the base graph and independently derived delta. It rejects base-node mutation/deletion, base-edge deletion, unexpected or missing node/edge additions, conflicting identity reuse, dangling graph structure, and a forged projection receipt. Receipt counts and digests are inspected only after graph-delta comparison.
+
+Initial adversarial tests are in `tests/semantic_graph/test_m7542_projection_verifier.py`: exact replay acceptance, deterministic verification, forged receipt counts, unexplained node additions, base-node mutation, and missing expected observation. The M7.5 workflow now compiles the AE-32C package and runs this test module, with both logs uploaded as workflow artifacts.
+
+**Validation remains pending.** A successful commit trigger is not a pass. Acceptance requires the exact-source M7.5 workflow to complete successfully and the verifier test step to pass. The current test set is an initial adversarial tranche; further cases in Section 7 remain required before snapshot v2.
 
 ## 1. Purpose
 
