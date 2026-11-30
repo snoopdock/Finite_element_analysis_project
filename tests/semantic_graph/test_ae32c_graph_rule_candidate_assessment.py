@@ -207,6 +207,8 @@ class GraphRuleCandidateAssessmentTests(unittest.TestCase):
             authority_id="authority-team-0001",
             policy_version="1",
             scope_id="scope:repo",
+            policy_sha256=policy.digest,
+            scope_definition_sha256=policy.scopes["scope:repo"].definition_sha256,
         )
         signature = private_key.sign(
             ASSESSMENT_SIGNATURE_DOMAIN + canonical_trust_json(assessment),
@@ -226,12 +228,14 @@ class GraphRuleCandidateAssessmentTests(unittest.TestCase):
             )
 
     def test_signed_assessment_consumer_binds_signature_to_exact_candidate_set(self):
-        private_key, trust, _policy, policy_raw = assessment_trust_fixtures()
+        private_key, trust, policy, policy_raw = assessment_trust_fixtures()
         assessment = self._assess(
             assessor_id="assessor-0001",
             authority_id="authority-team-0001",
             policy_version="1",
             scope_id="scope:repo",
+            policy_sha256=policy.digest,
+            scope_definition_sha256=policy.scopes["scope:repo"].definition_sha256,
         )
         signature = private_key.sign(
             ASSESSMENT_SIGNATURE_DOMAIN + canonical_trust_json(assessment),
@@ -258,6 +262,8 @@ class GraphRuleCandidateAssessmentTests(unittest.TestCase):
             authority_id="authority-team-0001",
             policy_version="1",
             scope_id="scope:repo",
+            policy_sha256=policy.digest,
+            scope_definition_sha256=policy.scopes["scope:repo"].definition_sha256,
         )
         assessment["candidate_set_sha256"] = "0" * 64
         payload = {key: value for key, value in assessment.items() if key != "assessment_sha256"}
