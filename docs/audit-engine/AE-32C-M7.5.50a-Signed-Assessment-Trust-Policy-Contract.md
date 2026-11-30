@@ -96,7 +96,7 @@ The verifier accepts exactly three envelope fields:
 
 The assessment's own `assessment_sha256` is recomputed from all other assessment fields. The signature covers the complete assessment mapping, including that digest, prefixed with the domain separator. Changing any field, changing the signer ID, using a different signer key, or supplying a malformed signature is rejected.
 
-A signed assessment must carry the policy version, assessor ID, authority ID, exact rule ID/version, decision, canonical scope ID, candidate/candidate-set identity, and source/graph snapshot identities.
+A signed assessment must carry the policy version, assessor ID, authority ID, exact rule ID/version and built-in graph-rule registry digest, decision, canonical scope ID, candidate/candidate-set identity, and source/graph snapshot identities.
 
 ## 5. Required failure behavior
 
@@ -119,7 +119,7 @@ No failure defaults to `UNKNOWN` as an authorization result, and no failure yiel
 
 ## 6. Integration obligations not yet satisfied
 
-The current `assess_graph_rule_candidate` function still constructs an unsigned assessment and accepts string labels. The new verifier is not yet called by that function or by a decision-frame admission evaluator. Therefore the mere existence of this module does not make current assessments authenticated.
+The `assess_graph_rule_candidate` function remains an unsigned payload constructor and accepts string labels. The new `verify_signed_graph_rule_candidate_assessment` consumer reconstructs the assessment from the exact candidate set, rejects any difference, and then verifies the signed authorization envelope against the root-pinned policy. Downstream admission must consume this verified receipt rather than the unsigned constructor result. This consumer still does not bind the policy scope to the candidate's independently verified claim scope.
 
 An exact-candidate consumer now reconstructs the assessment from the supplied candidate set, rejects any payload that differs from that reconstruction, then verifies the pinned policy and signature. This consumer is `verify_signed_graph_rule_candidate_assessment`. Before M7.5.50b may enable any positive admission path, a consumer must:
 
@@ -136,7 +136,7 @@ The existing assessment constructor remains a payload constructor only until thi
 
 ## 7. Validation plan
 
-The focused suite covers positive signature verification; external policy pin mismatch; exact decision/rule/scope grants; signer substitution; signature and payload tampering; revoked/expired signers; wrong signer role; malformed scope paths; and reloading the raw policy bytes against the root pin rather than trusting a caller-mutated dataclass.
+The focused suites cover positive signature verification; external policy pin mismatch; exact decision/rule/registry/scope grants; signer substitution; signature and payload tampering; revoked/expired signers; wrong signer role; malformed scope paths; exact candidate-set reconstruction; assessment rebinding rejection; and reloading the raw policy bytes against the root pin rather than trusting a caller-mutated dataclass.
 
 The M7.5 epistemic workflow now includes this focused suite and the existing root trust-configuration regression suite. Validation must be recorded against the exact triggering commit. Until that run succeeds, this implementation is pending validation.
 
