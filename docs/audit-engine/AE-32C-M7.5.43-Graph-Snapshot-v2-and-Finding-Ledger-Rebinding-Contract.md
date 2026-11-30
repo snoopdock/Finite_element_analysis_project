@@ -1,7 +1,7 @@
 # M7.5.43 — Graph snapshot v2 identity and finding-ledger rebinding contract
 
 **Branch:** `stage1/section-uuids`  
-**Status:** design contract only; no v2 implementation or migration authorized  
+**Status:** contract recorded; isolated v2 builder/verifier implementation added; CI validation pending; no migration or integration authorized  
 **Predecessors:** M7.5.42u detached typed-observation projection; M7.5.42v independent projection-delta verifier  
 **Scope:** software/execution structural semantics only
 
@@ -126,4 +126,4 @@ This milestone does not authorize:
 
 ## 9. Current gate
 
-This is a contract-only design artifact. M7.5.42v implementation and its expanded 29-test verifier suite passed exact-source CI in [run 46354416743](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46354416743), on commit `9f2395dbababd1ce26560387a4b90c57d0f42783`. See `AE-32C-M7.5.42v-Validation-Record-46354416743.md`. This validates the current verifier tranche; it does not authorize v2 implementation, schema migration or AE-32B constructor integration. Those require the separate v2 builder/verifier and ledger-rebinding test gates defined above.
+M7.5.42v implementation and its expanded 29-test verifier suite passed exact-source CI in [run 46354416743](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46354416743), on commit `9f2395dbababd1ce26560387a4b90c57d0f42783`. See `AE-32C-M7.5.42v-Validation-Record-46354416743.md`. The isolated v2 builder and independent v2 verifier modules have now been added, together with a dedicated test module and workflow step. Their CI validation is pending. This does not authorize v1 mutation, schema migration, persistence, or AE-32B constructor integration.
