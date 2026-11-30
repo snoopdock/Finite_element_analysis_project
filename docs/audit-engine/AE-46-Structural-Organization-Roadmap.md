@@ -336,15 +336,19 @@ Confirmed structural findings:
 
 ## 13. S1 execution record (2026-11-30)
 
-S1 has been opened as a finite, documentation-first work unit. The execution contract and acceptance criteria are recorded in [AE-46 S1 — Ownership and Dependency Map](AE-46-S1-Ownership-and-Dependency-Map.md).
+The detailed source-backed record is maintained in [AE-46 S1 — Ownership and Dependency Map](AE-46-S1-Ownership-and-Dependency-Map.md).
 
-The initial branch-tree inspection reconfirmed that:
-- the standalone top-level `graph_engine/` exists but is not yet the runtime owner;
-- the graph runtime remains under `audit_engine/semantic_audit/graph/`;
-- the canonical graph model remains under `audit_engine/semantic_audit/core/`;
-- the graph runtime is split into generic candidates and mixed domain/consumer integrations;
-- the graph analysis memory dependency and mixed RDF/OWL/domain modules remain unresolved ownership items.
+Inspected HEAD: `ccb063a6db4a949c26b33ae4525ad328bc4a8fd5`. Its recursive tree contains 2,582 paths and is not truncated. The three commits after S0 changed only AE-46 Markdown records; the source baseline remains `bda7ed221b30e55257891d2b87f7d20d76b4a7e4`.
 
-**S1 status:** IN PROGRESS. The initial package-level map is documented. Exact-HEAD refresh and module-by-module import/call-site/test/workflow/script tracing remain mandatory. No runtime source, imports, package metadata, tests, workflows, or directory layout have been changed in S1.
+S1 has advanced beyond the initial package-level map:
+- all 63 Python files under `audit_engine/semantic_audit/graph/` have been enumerated and first-pass ownership/import classifications recorded;
+- the canonical `SemanticGraph` model, query contracts, generic traversal/analysis candidates, backend adapters and package-path coupling have been confirmed;
+- AE-32B is confirmed as the primary runtime Audit Engine consumer; AE-32C consumes graph identity/fingerprint functionality; AE-32A's inspected graph indicator is a source-text inventory rather than a direct graph runtime import;
+- `AuditWorkingMemory` is confirmed to be a generic in-process analysis-result workspace with an Audit-specific name, and a neutral Graph Engine ownership decision is recorded;
+- the current impact analyzer and audit graph builder are distinguished from domain-neutral graph primitives;
+- scientific/SAT projection, RDF/OWL, persistent domain state and document reasoning are classified as consumer/domain integrations rather than code to move wholesale;
+- package discovery in `pyproject.toml` currently omits `graph_engine*`, and the top-level folder has no Python package entry point.
 
-**Next action:** execute S1.1–S1.5 against one exact branch HEAD, then record the minimal target layout and compatibility map in S1.6. No source move is authorized until all S1 acceptance criteria pass.
+**S1 status: IN PROGRESS.** The primary module map and first-pass ownership decisions are recorded. The full reverse-consumer census across every test, workflow, script, example, documentation page and configuration reference is not yet complete. The minimal target layout is a candidate, not an approved migration plan. No runtime source, imports, tests, workflows, package metadata, dependencies or folders have been changed.
+
+**Next action:** finish S1.3 consumer tracing and resolve the remaining serializer/provenance/benchmark/profile consumers; then finalize the import compatibility matrix and target layout. Do not begin source movement until the S1 acceptance criteria pass.
