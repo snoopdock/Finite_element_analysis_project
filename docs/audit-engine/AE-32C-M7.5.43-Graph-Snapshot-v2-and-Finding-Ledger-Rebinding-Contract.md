@@ -108,8 +108,8 @@ The v2 builder and verifier must be separate trust roles. The verifier must not 
 4. Add adversarial tests for identity forgery, parent mismatch, coverage/LFS mutation, finding-set drift, ledger rebinding errors, and failure atomicity.
 5. Run all existing v1 snapshot and finding-ledger tests unchanged, plus the v2-specific suite.
 6. Record exact implementation commit and workflow evidence.
-7. Only after these gates pass, propose an explicit opt-in AE-32B integration point before graph fingerprinting and graph-service initialization.
-8. Migrate graph consumers incrementally; preserve old construction paths until each consumer is verified against the canonical graph.
+7. M7.5.44 has implemented and validated the explicit opt-in AE-32B installation point before graph fingerprinting and graph-service initialization. It remains disabled by default.
+8. Migrate graph consumers incrementally; preserve old construction paths until each consumer is verified against the canonical graph. This consumer migration remains pending.
 
 ## 8. Prohibited scope expansion
 
@@ -126,4 +126,4 @@ This milestone does not authorize:
 
 ## 9. Current gate
 
-M7.5.42v implementation and its expanded 29-test verifier suite passed exact-source CI in [run 46354416743](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46354416743), on commit `9f2395dbababd1ce26560387a4b90c57d0f42783`. See `AE-32C-M7.5.42v-Validation-Record-46354416743.md`. The isolated v2 builder and independent v2 verifier modules, dedicated test module and workflow step passed extended exact-source CI in [run 46354901214](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46354901214), on commit `ad91657bbd42d04748a56da09680289828d1ff01`. The v2 suite ran 15 tests. See `AE-32C-M7.5.43-Validation-Record-46354901214.md`. This validates the current opt-in construction/verifier tranche only. Consumer-specific review and integration tests remain required before any AE-32B integration. No v1 mutation, schema migration, persistence, or constructor integration has been performed.
+M7.5.42v implementation and its expanded 29-test verifier suite passed exact-source CI in [run 46354416743](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46354416743), on commit `9f2395dbababd1ce26560387a4b90c57d0f42783`. See `AE-32C-M7.5.42v-Validation-Record-46354416743.md`. The isolated v2 builder and independent v2 verifier modules, dedicated test module and workflow step passed extended exact-source CI in [run 46354901214](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46354901214), on commit `ad91657bbd42d04748a56da09680289828d1ff01`. The v2 suite ran 15 tests. See `AE-32C-M7.5.43-Validation-Record-46354901214.md`. The opt-in AE-32B installation path then passed its four integration tests in [run 46355564522](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46355564522), on commit `55a6cb87a4fcdfbddfc28fa43ba10a10c592dcbc`; see `AE-32C-M7.5.44-Validation-Record-46355564522.md`. This validates only the opt-in in-memory integration path. Consumer migration, default activation, v1 mutation, schema migration, persistence, publication and repair remain prohibited or pending.
