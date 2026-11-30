@@ -2,7 +2,7 @@
 
 **Branch:** stage1/section-uuids  
 **Implementation base:** 0b8a25a9bd071817133f63ea8d954bd087fa8f99 and subsequent hardening commits  
-**Status:** verifier contract and exact candidate-set consumer implemented; exact-source CI passed in run 46402024405 (246 tests across 22 invocations). Candidate-scope equality and independent coverage-manifest verification remain open. No admission or remediation authority is enabled.
+**Status:** root-pinned signed-assessment verifier, exact candidate-set consumer, claim/scope/coverage binding and persisted-store gate implemented; exact-source CI passed in run 46404290475 (251 tests across 22 invocations). A positive end-to-end CONFIRMED path with complete source coverage and persisted evidence remains unproven. No admission or remediation authority is enabled.
 
 ## 1. Purpose and boundary
 
@@ -14,7 +14,7 @@ This contract adds an externally pinned authorization layer for AE-32C graph-rul
 
 The verifier consumes the existing decision-ledger `TrustConfiguration` as its root of trust. The root configuration must itself have been loaded with an expected SHA-256 supplied by deployment-controlled configuration. The assessment policy is a separate canonical JSON document whose exact digest and version must appear in that root configuration's `policies` map.
 
-This is an authorization receipt, not an admission decision. It does not create findings, satisfy obligations, approve repairs, mutate the source, or prove that a candidate's own declared scope equals or is narrower than the canonical scope.
+This is an authorization and provenance receipt, not an admission decision. It does not create findings, approve repairs, mutate the source, or establish semantic truth. It binds the assessment to the claim scope, the rule-derived coverage manifest and policy-pinned source-path boundaries.
 
 ## 2. Trust chain
 
@@ -27,7 +27,7 @@ The intended chain is:
 5. The root signer record must grant the `graph_rule_assessor` role and be current at verification time.
 6. An authority grant binds an exact rule ID, exact rule-contract version, allowed decision vocabulary, and allowed canonical scope IDs.
 7. The signed assessment envelope binds the complete assessment payload to the assessor's Ed25519 key using the domain separator `AE32C-GRAPH-RULE-ASSESSMENT-V1\0`.
-8. The verifier returns an immutable `VerifiedAssessmentAuthorization` receipt containing the assessment digest, root-pinned policy identity, signer identity, authority, exact rule/version/decision, canonical scope identity/version/digest, and repository ID.
+8. The signed assessment binds policy ID/version/digest and scope ID/definition digest, as well as claim/proposition/subject identity. The verifier returns an immutable `VerifiedAssessmentAuthorization` receipt containing the assessment digest, root-pinned policy identity and digest, signer identity, authority, exact rule/version/registry/decision, canonical scope identity/version/digest, claim identity and repository ID.
 
 The assessment payload cannot supply its own trusted key, expected digest, grant, scope definition, or authorization boolean.
 
@@ -84,7 +84,7 @@ Each scope has exactly:
 
 A scope is repository-bound. Paths are normalized repository-relative POSIX path prefixes: absolute paths, backslashes, empty path components, dot segments, parent traversal, duplicate prefixes, and overlapping inclusion prefixes are rejected. Every exclusion must lie within an included prefix. The canonical scope definition is hashed and the resulting digest is returned in the authorization receipt.
 
-This first schema deliberately uses exact scope identity and does not infer parent/child inheritance. It does not yet resolve symlinks, prove source-manifest inventory completeness, bind a scope to a particular source snapshot, or compare the selected scope with a candidate's declared claim scope. Those checks belong to the subsequent admission/provenance integration and must fail closed.
+This schema deliberately uses exact scope identity and does not infer parent/child inheritance. The candidate consumer requires the policy scope ID to equal the claim and coverage-manifest scope IDs, and checks every candidate source-reference path against the include/exclude prefixes. The scope-definition digest is included in the signed assessment. It does not resolve symlinks or prove that every source unit in the repository/snapshot has been accounted for.
 
 ## 4. Signed assessment envelope
 
@@ -94,9 +94,9 @@ The verifier accepts exactly three envelope fields:
 - `signer_key_id`: the key ID bound to the assessor in the pinned policy;
 - `signature_ed25519`: canonical Base64 Ed25519 signature.
 
-The assessment's own `assessment_sha256` is recomputed from all other assessment fields. The signature covers the complete assessment mapping, including that digest, prefixed with the domain separator. Changing any field, changing the signer ID, using a different signer key, or supplying a malformed signature is rejected.
+The assessment's own `assessment_sha256` is recomputed from all other assessment fields. The signature covers the complete assessment mapping, including policy ID/version/digest, scope ID/definition digest, claim identity and the assessment digest, prefixed with the domain separator. Changing any field, changing the signer ID, using a different signer key, or supplying a malformed signature is rejected.
 
-A signed assessment must carry the policy version, assessor ID, authority ID, exact rule ID/version and built-in graph-rule registry digest, decision, canonical scope ID, candidate/candidate-set identity, and source/graph snapshot identities.
+A signed assessment must carry policy ID/version/digest, assessor ID, authority ID, exact rule ID/version and built-in graph-rule registry digest, decision, canonical scope ID/definition digest, claim/proposition/subject identity, candidate/candidate-set identity, and source/graph snapshot identities.
 
 ## 5. Required failure behavior
 
@@ -117,29 +117,46 @@ The verifier raises typed `AssessmentTrustError` failures for:
 
 No failure defaults to `UNKNOWN` as an authorization result, and no failure yields an admission. The consumer must classify it as non-authorized/held and retain the error provenance.
 
-## 6. Integration obligations not yet satisfied
+## 6. Candidate and coverage integration
 
-The `assess_graph_rule_candidate` function remains an unsigned payload constructor and accepts string labels. The new `verify_signed_graph_rule_candidate_assessment` consumer reconstructs the assessment from the exact candidate set, rejects any difference, and then verifies the signed authorization envelope against the root-pinned policy. Downstream admission must consume this verified receipt rather than the unsigned constructor result. This consumer still does not bind the policy scope to the candidate's independently verified claim scope.
+The `assess_graph_rule_candidate` function remains an unsigned payload constructor. It is not an authorization boundary. The required consumer is `verify_signed_graph_rule_candidate_assessment`; downstream admission must consume its verified result, never the constructor output by itself.
 
-An exact-candidate consumer now reconstructs the assessment from the supplied candidate set, rejects any payload that differs from that reconstruction, then verifies the pinned policy and signature. This consumer is `verify_signed_graph_rule_candidate_assessment`. Before M7.5.50b may enable any positive admission path, a consumer must:
+The consumer now:
 
-1. obtain root trust configuration and policy bytes only from deployment-controlled, externally pinned sources;
-2. require the signed envelope, not bare assessor/authority/scope strings;
-3. verify the assessment against the current root and policy;
-4. independently verify candidate, graph, source, projection and coverage provenance;
-5. bind the exact canonical scope to the verified claim/manifest and prove no widening;
-6. reject stale policy, signer, scope, source, graph, coverage, or candidate identities;
-7. ensure the verifier and gate are outside the mutable proposal/LLM output surface;
-8. preserve side-effect freedom and ensure no LLM output can set authorization or admission state.
+1. reconstructs the assessment from the exact candidate set and rejects any difference;
+2. re-derives the rule-coverage plan from the built-in versioned rule-contract registry;
+3. verifies the attached claim, coverage manifest and plan against the graph-rule evaluation receipt, including manifest identity/digest, scope, source snapshot, registry identity and the complete expected-obligation universe;
+4. verifies the graph-rule ID/version/registry digest against the built-in AE-32C graph-rule registry;
+5. requires exact scope-ID equality across claim, manifest, candidate and assessment;
+6. checks every candidate source-reference path against the policy-pinned canonical scope's include/exclude rules;
+7. verifies the signed assessor authorization against the externally pinned root configuration and the exact policy/scope digests.
 
-The existing assessment constructor remains a payload constructor only until this integration exists.
+For `CONFIRMED_WITHIN_DECLARED_SCOPE`, the consumer additionally requires both persisted assurance and epistemic stores. It calls `evaluate_epistemic_coverage` and rejects unless coverage is complete within the declared manifest and the ledger is consistent. Missing stores fail closed. The successful store-backed confirmation path has not yet been exercised end-to-end because the current candidate fixture has incomplete declared source coverage.
 
-## 7. Validation plan
+Before M7.5.50b may enable positive decision-frame admission, the next integration must:
 
-The focused suites cover positive signature verification; external policy pin mismatch; exact decision/rule/registry/scope grants; signer substitution; signature and payload tampering; revoked/expired signers; wrong signer role; malformed scope paths; exact candidate-set reconstruction; assessment rebinding rejection; and reloading the raw policy bytes against the root pin rather than trusting a caller-mutated dataclass.
+1. exercise a complete-source candidate with real persisted evidence assertions and fresh provenance dependencies;
+2. establish exhaustive source-inventory accounting and completeness of the selected applicable rule set;
+3. ensure source-reference path validation accounts for repository path semantics, including the unresolved symlink/alias boundary;
+4. reject stale policy, signer, scope, source, graph, coverage, or candidate identities;
+5. keep the verifier and gate outside the mutable proposal/LLM output surface;
+6. preserve side-effect freedom and ensure no LLM output can set authorization or admission state.
 
-The M7.5 epistemic workflow includes the candidate-bound consumer tests, this focused suite and the existing root trust-configuration regression suite. Exact-source validation passed against commit ece16a09a450a6bded3a932152cd565b6efe8ac0. See [M7.5.50a Validation Record 46402024405](AE-32C-M7.5.50a-Validation-Record-46402024405.md).
+No positive decision-frame admission is enabled by this consumer.
+ 
+## 7. Validation
 
+The M7.5 epistemic workflow includes candidate-bound consumer tests, the signed assessment trust-policy suite, and the externally pinned root trust-configuration regression suite.
+
+Exact-source validation passed against commit `370dcf71a4c341a191aad802bf2b91328449d412` in [run 46404290475](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46404290475):
+
+- 251 tests passed across 22 test invocations;
+- 13 graph-rule candidate-assessment tests passed;
+- 14 assessment trust-policy and authorization tests passed;
+- 16 root trust-configuration pytest tests passed.
+
+See [M7.5.50a Validation Record 46404290475](AE-32C-M7.5.50a-Validation-Record-46404290475.md) for the exact validation boundary and non-claims. The earlier coverage-identity-only validation is retained in [Validation Record 46381903433](AE-32C-M7.5.50a-Validation-Record-46381903433.md).
+ 
 ## 8. Explicit non-claims
 
-This contract does not establish that an actual assessor key has been provisioned in deployment, that any live human is authorized, that a source snapshot is complete, that a candidate is semantically correct, that the selected scope is no broader than the claim scope, or that a decision frame is admissible. It does not authorize optimization, repair, approval, patch generation, or repository writes.
+This contract does not establish that an actual assessor key has been provisioned in deployment or that a key belongs to a particular natural person. It does not prove exhaustive source-inventory coverage, completeness of caller-selected rule IDs, symlink/alias resolution, semantic truth of evidence, or scientific correctness. The positive CONFIRMED path with complete persisted evidence remains to be validated end-to-end. No decision-frame admission, optimization, repair approval, patch generation, or repository write is authorized.
