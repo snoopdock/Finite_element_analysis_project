@@ -203,7 +203,7 @@ class GraphRuleCandidateAssessmentTests(unittest.TestCase):
         self.assertEqual(receipt.authorization.assessor_id, "assessor-0001")
         self.assertEqual(receipt.authorization.scope_id, "source-scope-0001")
 
-    def test_signed_assessment_cannot_rebind_rationale_or_candidate(self):
+    def test_signed_assessment_cannot_rebind_candidate_set_identity(self):
         private_key, trust, _policy, policy_raw = assessment_trust_fixtures()
         assessment = self._assess(
             assessor_id="assessor-0001",
@@ -211,7 +211,7 @@ class GraphRuleCandidateAssessmentTests(unittest.TestCase):
             policy_version="1",
             scope_id="source-scope-0001",
         )
-        assessment["rationale"] = "Altered after candidate assessment."
+        assessment["candidate_set_sha256"] = "0" * 64
         payload = {key: value for key, value in assessment.items() if key != "assessment_sha256"}
         from audit_engine.semantic_audit.ae32c.projection_input import canonical_digest
         assessment["assessment_sha256"] = canonical_digest(payload)
