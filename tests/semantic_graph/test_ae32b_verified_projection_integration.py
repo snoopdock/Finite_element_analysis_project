@@ -283,8 +283,14 @@ class AE32BVerifiedProjectionIntegrationTests(unittest.TestCase):
             report = investigator.run(
                 "Inspect the typed observation and its source occurrence."
             )
-            self.assertIsNotNone(report["diagnosis"])
-            self.assertEqual(report["snapshot_check_status"], "verified")
+            self.assertIsNotNone(report["diagnosis"], msg=json.dumps({
+                "status": report.get("status"),
+                "stop_reason": report.get("stop_reason"),
+                "errors": report.get("errors"),
+                "tool_trace": report.get("tool_trace"),
+                "model_action_trace": report.get("model_action_trace"),
+                "provider_calls": provider.calls if hasattr(provider, "calls") else len(provider.messages),
+            }, default=str))            self.assertEqual(report["snapshot_check_status"], "verified")
             self.assertEqual(
                 report["provenance"]["graph_snapshot_v2_id"],
                 context["manifest"]["graph_snapshot_id"],
