@@ -10,7 +10,7 @@ from __future__ import annotations
 import hashlib
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Mapping
 
 from audit_engine.semantic_audit.ae32c.ae32b_projection_orchestrator import (
@@ -54,6 +54,9 @@ _WINDOWS_RESERVED = frozenset({
     *(f"COM{i}" for i in range(1, 10)),
     *(f"LPT{i}" for i in range(1, 10)),
 })
+# In-process capability: a digest commits receipt content but does not prove
+# that the verifier actually executed. Only the verifier attaches this seal.
+_SOURCE_SCOPE_VERIFICATION_CAPABILITY = object()
 
 
 @dataclass(frozen=True)
@@ -91,6 +94,7 @@ class VerifiedSourceScopeInventory:
     source_units: tuple[tuple[str, str, str, str, str, str], ...]
     source_scope_verified: bool
     receipt_sha256: str
+    _verification_capability: object = field(repr=False, compare=False)
 
     def payload(self) -> dict[str, Any]:
         return {
@@ -521,6 +525,7 @@ def verify_source_scope_inventory(
         source_units=tuple(in_scope_units),
         source_scope_verified=True,
         receipt_sha256=digest,
+        _verification_capability=_SOURCE_SCOPE_VERIFICATION_CAPABILITY,
     )
 
 
@@ -530,6 +535,8 @@ def verify_source_scope_receipt(
     if not isinstance(receipt, VerifiedSourceScopeInventory):
         return False
     if receipt.source_scope_verified is not True:
+        return False
+    if receipt._verification_capability is not _SOURCE_SCOPE_VERIFICATION_CAPABILITY:
         return False
     counts = {
         "source_entry_count": receipt.source_entry_count,
