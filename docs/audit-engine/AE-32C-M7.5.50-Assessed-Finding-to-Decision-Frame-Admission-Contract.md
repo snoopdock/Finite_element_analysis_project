@@ -1,7 +1,7 @@
 # M7.5.50 — Assessed-finding to decision-frame admission contract
 
 **Branch:** `stage1/section-uuids`  
-**Status:** architecture and admission contract; coverage identity binding, root-pinned signed-assessment verification, exact candidate-set reconstruction, exact graph-rule registry binding, and canonical repository-scope policy loading are implemented; exact-source CI for the latest integration is pending; independent coverage-manifest verification and candidate-scope equality remain open; no positive admission or decision-frame implementation enabled  
+**Status:** architecture and admission contract; coverage identity binding, root-pinned signed-assessment verification, exact candidate-set reconstruction, exact built-in graph-rule registry binding, and canonical repository-scope policy loading are implemented; latest integration CI is pending; independent coverage-manifest verification and candidate-scope equality remain open; no positive admission or decision-frame implementation enabled  
 **Prerequisites:** M7.5.47 positive graph-rule evaluation; M7.5.48 non-authoritative candidate materialization; M7.5.49 explicit candidate assessment
 
 ## 1. Purpose and strict state boundary
