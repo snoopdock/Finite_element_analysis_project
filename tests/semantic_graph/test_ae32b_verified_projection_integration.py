@@ -315,7 +315,11 @@ class AE32BVerifiedProjectionIntegrationTests(unittest.TestCase):
             )
             self.assertTrue(any(
                 row.get("tool") == "graph_neighbors" and row.get("status") == "ok"
-                for row in report["tool_trace"]
+                for row in report["evidence_ledger"]
+            ))
+            self.assertTrue(any(
+                row.get("tool") == "read_source_file" and row.get("status") == "ok"
+                for row in report["evidence_ledger"]
             ))
             serialized_requests = json.dumps(provider.messages, sort_keys=True)
             self.assertIn(context["manifest"]["graph_snapshot_id"], serialized_requests)
