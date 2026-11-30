@@ -2,7 +2,7 @@
 
 **Branch:** `stage1/section-uuids`  
 **Scope:** software and execution semantics only  
-**Status:** initial independent verifier implementation and 13-test adversarial tranche passed CI; extended pre-snapshot-v2 verification matrix remains open  
+**Status:** independent verifier and 19-test adversarial tranche passed CI; remaining pre-snapshot-v2 edge cases remain open  
 **Parent implementation:** M7.5.42u detached typed-observation projection  
 **Target module:** `audit_engine/semantic_audit/ae32c/typed_observation_projection_verifier.py`
 
@@ -14,7 +14,7 @@ The verifier compares the complete projected graph against the base graph and in
 
 Initial adversarial tests are in `tests/semantic_graph/test_m7542_projection_verifier.py`: exact replay acceptance, deterministic verification, forged receipt counts, unexplained node additions, base-node mutation, and missing expected observation. The M7.5 workflow now compiles the AE-32C package and runs this test module, with both logs uploaded as workflow artifacts. The suite has since been expanded to cover unexpected edges, semantic-acceptance promotion, duplicate node identity, input immutability, missing extractor-candidate/outcome/obligation nodes, and forged projection identity. An earlier run exposed a test-harness mistake: the immutability test compared a deep-copied source-reader object by identity. The test now compares only the mutable evidence and graph records; the verifier itself was not the cause of that failure.
 
-**Initial validation passed.** Workflow run [46353968336](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46353968336) completed successfully on implementation-and-test commit `40226524dabcae1ae25179699985d24b710529f1`; the verifier suite ran 13 tests and reported `OK`. See `AE-32C-M7.5.42v-Validation-Record-46353968336.md` for the exact validation record. This accepts the initial verifier tranche only; the additional cases in Section 7 remain mandatory before snapshot v2.
+**Extended validation passed.** Workflow run [46354098608](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46354098608) completed successfully on implementation-and-test commit `c148272a3f1b6fa90aeca8c951cb5f5342f98ab8`; the verifier suite contains 19 tests and the combined projection-input/verifier execution reported 31 tests. See `AE-32C-M7.5.42v-Validation-Record-46354098608.md` for the exact validation record. This accepts the current verifier tranche only; the remaining cases in Section 7 remain mandatory before snapshot v2.
 
 ## 1. Purpose
 
