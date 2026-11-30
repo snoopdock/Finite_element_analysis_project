@@ -19,6 +19,10 @@ on:
       - "audit_engine/semantic_audit/ae32c/graph_rule_engine.py"
       - "audit_engine/semantic_audit/ae32c/graph_rule_finding_candidates.py"
       - "audit_engine/semantic_audit/ae32c/graph_rule_candidate_assessment.py"
+      - "audit_engine/semantic_audit/ae32c/assessment_trust.py"
+      - "audit_engine/decision_ledger/trust_config.py"
+      - "tests/semantic_graph/test_ae32c_assessment_trust.py"
+      - "tests/semantic_graph/test_m7_5_38_a4_trust_configuration.py"
       - "tests/semantic_graph/test_ae32c_graph_rule_candidate_assessment.py"
       - "docs/audit-engine/AE-32C-M7.5.49-Finding-Candidate-Assessment-Contract.md"
       - "docs/audit-engine/AE-32C-M7.5.50-Assessed-Finding-to-Decision-Frame-Admission-Contract.md"
@@ -322,6 +326,26 @@ jobs:
             -p 'test_ae32c_graph_rule_candidate_assessment.py' \
             -v 2>&1 | tee reports/m75-49-candidate-assessment.log
 
+      - name: Run M7.5.50a signed assessment authorization and scope-policy tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          python -m unittest discover \\
+            -s tests/semantic_graph \\
+            -p 'test_ae32c_assessment_trust.py' \\
+            -v 2>&1 | tee reports/m75-50a-assessment-trust.log
+
+      - name: Run externally pinned root trust configuration regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          python -m unittest discover \\
+            -s tests/semantic_graph \\
+            -p 'test_m7_5_38_a4_trust_configuration.py' \\
+            -v 2>&1 | tee reports/m75-50a-root-trust.log
+
       - name: Upload exact-source validation logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -351,6 +375,8 @@ jobs:
             reports/m75-47-graph-rule-engine.log
             reports/m75-48-graph-rule-candidates.log
             reports/m75-49-candidate-assessment.log
+            reports/m75-50a-assessment-trust.log
+            reports/m75-50a-root-trust.log
           if-no-files-found: warn
           retention-days: 30
 
