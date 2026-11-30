@@ -206,6 +206,66 @@ class GraphSnapshotV2Tests(unittest.TestCase):
                 typed_observation_bundle=args["typed_observation_bundle"],
                 source_reader=args["source_reader"], evidence_report=evidence,
             )
+    def test_lfs_attestation_tampering_is_rejected(self):
+        evidence, args, envelope, projection = self._case()
+        child = self._build(evidence, args, envelope, projection)
+        forged = copy.deepcopy(child)
+        forged["lfs_attestation"]["status"] = "VERIFIED_LOCAL_PAYLOADS"
+        with self.assertRaises(GraphSnapshotV2VerificationError):
+            self._verify(forged, evidence, args, envelope, projection)
+
+    def test_v2_builder_does_not_mutate_inputs(self):
+        evidence, args, envelope, projection = self._case()
+        mutable = {
+            "base_graph": args["base_graph"],
+            "base_graph_manifest": args["base_graph_manifest"],
+            "source_manifest": args["source_manifest"],
+            "inventory": args["inventory"],
+            "execution_report": args["execution_report"],
+            "typed_observation_bundle": args["typed_observation_bundle"],
+            "evidence_report": evidence,
+            "projected_graph": projection.graph.to_dict(),
+        }
+        before = copy.deepcopy(mutable)
+        self._build(evidence, args, envelope, projection)
+        after = {
+            "base_graph": args["base_graph"],
+            "base_graph_manifest": args["base_graph_manifest"],
+            "source_manifest": args["source_manifest"],
+            "inventory": args["inventory"],
+            "execution_report": args["execution_report"],
+            "typed_observation_bundle": args["typed_observation_bundle"],
+            "evidence_report": evidence,
+            "projected_graph": projection.graph.to_dict(),
+        }
+        self.assertEqual(after, before)
+
+    def test_v2_verifier_failure_preserves_inputs(self):
+        evidence, args, envelope, projection = self._case()
+        child = self._build(evidence, args, envelope, projection)
+        before = copy.deepcopy({
+            "base_graph": args["base_graph"],
+            "base_graph_manifest": args["base_graph_manifest"],
+            "source_manifest": args["source_manifest"],
+            "inventory": args["inventory"],
+            "execution_report": args["execution_report"],
+            "typed_observation_bundle": args["typed_observation_bundle"],
+            "evidence_report": evidence,
+        })
+        forged = copy.deepcopy(child)
+        forged["finding_ledger_rebinding"]["reason"] = "forged"
+        with self.assertRaises(GraphSnapshotV2VerificationError):
+            self._verify(forged, evidence, args, envelope, projection)
+        after = {
+            "base_graph": args["base_graph"],
+            "base_graph_manifest": args["base_graph_manifest"],
+            "source_manifest": args["source_manifest"],
+            "inventory": args["inventory"],
+            "execution_report": args["execution_report"],
+            "typed_observation_bundle": args["typed_observation_bundle"],
+            "evidence_report": evidence,
+        }
+        self.assertEqual(after, before)
 
 
 if __name__ == "__main__":
