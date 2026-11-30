@@ -7,7 +7,7 @@ or authorize repository mutation.
 from __future__ import annotations
 
 import base64
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import hashlib
 import re
@@ -125,6 +125,9 @@ class AssessmentTrustPolicy:
         object.__setattr__(self, "scopes", MappingProxyType(dict(self.scopes)))
 
 
+_VERIFIED_ASSESSMENT_AUTHORIZATION_CAPABILITY = object()
+
+
 @dataclass(frozen=True)
 class VerifiedAssessmentAuthorization:
     assessment_sha256: str
@@ -143,6 +146,18 @@ class VerifiedAssessmentAuthorization:
     scope_version: str
     scope_definition_sha256: str
     repository_id: int
+    _verification_capability: object = field(repr=False, compare=False)
+
+
+def verify_assessment_authorization_capability(
+    authorization: VerifiedAssessmentAuthorization,
+) -> bool:
+    """Return true only for receipts issued by the signature verifier in this process."""
+    return (
+        isinstance(authorization, VerifiedAssessmentAuthorization)
+        and authorization._verification_capability
+        is _VERIFIED_ASSESSMENT_AUTHORIZATION_CAPABILITY
+    )
 
 
 def load_assessment_trust_policy(
@@ -402,4 +417,5 @@ def verify_signed_assessment_authorization(
         assessment["rule_id"], assessment["rule_version"], assessment["rule_registry_sha256"],
         assessment["decision"],
         scope.scope_id, scope.scope_version, scope.definition_sha256, policy.repository_id,
+        _VERIFIED_ASSESSMENT_AUTHORIZATION_CAPABILITY,
     )
