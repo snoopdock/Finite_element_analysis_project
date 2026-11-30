@@ -10,7 +10,6 @@ from audit_engine.semantic_audit.ae32b.evidence_tools import (
     EvidenceToolError, RepositoryEvidenceTools,
 )
 from audit_engine.semantic_audit.ae32c.investigator import RepositoryInvestigator
-import tests.semantic_audit.test_ae32c_investigator as investigator_fixtures
 from audit_engine.semantic_audit.ae32c.lfs_payload_verifier import verify_lfs_payloads
 from audit_engine.semantic_audit.ae32c.projection_input import build_projection_input_envelope
 from audit_engine.semantic_audit.ae32c.graph_canonicalization import canonicalize_graph
@@ -23,6 +22,54 @@ from audit_engine.semantic_audit.epistemic.coverage import (
     CoverageObligation, ObligationDisposition,
 )
 from audit_engine.semantic_audit.epistemic.typed_evidence import derive_typed_evidence_observations
+
+
+class _ScriptedProvider:
+    provider_name = "integration-test-provider"
+    model = "integration-test-model"
+
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.messages = []
+        self.max_retries = 1
+        self.usage = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0, "reported_cost_usd": 0.0}
+
+    def chat(self, messages, temperature=0.2, max_tokens=None, model=None):
+        self.messages.append([dict(message) for message in messages])
+        if not self.responses:
+            return None, "scripted response queue exhausted"
+        self.usage["prompt_tokens"] += 20
+        self.usage["completion_tokens"] += 10
+        self.usage["total_tokens"] += 30
+        return self.responses.pop(0), None
+
+    def get_stats(self):
+        return {"provider": self.provider_name, "model": self.model, "http_attempts": 0, "usage": dict(self.usage)}
+
+
+def _tool_action(tool, arguments):
+    return json.dumps({"action": "tool_call", "tool": tool, "arguments": arguments, "reason": "inspect the projected observation"})
+
+
+def _final_action(evidence_id):
+    return json.dumps({
+        "action": "final",
+        "diagnosis": {
+            "summary": "The typed observation is connected to its source occurrence.",
+            "root_cause": {
+                "statement": "The graph query confirms a structural source-occurrence relation.",
+                "confidence": "medium", "evidence_refs": [evidence_id], "source_references": [],
+            },
+            "claims": [{
+                "statement": "A typed structural observation has a source occurrence.",
+                "kind": "observation", "confidence": "high",
+                "evidence_refs": [evidence_id], "source_references": [],
+            }],
+            "proposed_corrective_action": "Inspect the source occurrence before making semantic conclusions.",
+            "limitations": ["A structural observation does not establish semantic acceptance."],
+            "next_steps": ["Review the referenced source lines."],
+        },
+    })
 
 
 class AE32BVerifiedProjectionIntegrationTests(unittest.TestCase):
@@ -216,19 +263,14 @@ class AE32BVerifiedProjectionIntegrationTests(unittest.TestCase):
                 node for node in tools.graph.nodes
                 if node.entity_type == "EvidenceObservation"
             )
-            provider = investigator_fixtures.FakeProvider([
-                investigator_fixtures.action_tool(
-                    "graph_neighbors", {
-                        "node": observation.node_id,
-                        "direction": "outgoing",
-                        "max_depth": 1,
-                        "relation_types": ["HAS_SOURCE_OCCURRENCE"],
-                    },
-                ),
-                investigator_fixtures.final_action(
-                    evidence_id="E0001", source_reference=False,
-                    summary="The typed observation is connected to its source occurrence.",
-                ),
+            provider = _ScriptedProvider([
+                _tool_action("graph_neighbors", {
+                    "node": observation.node_id,
+                    "direction": "outgoing",
+                    "max_depth": 1,
+                    "relation_types": ["HAS_SOURCE_OCCURRENCE"],
+                }),
+                _final_action("E0001"),
             ])
             investigator = RepositoryInvestigator(
                 self.fixture.root, provider, evidence_tools=tools,
