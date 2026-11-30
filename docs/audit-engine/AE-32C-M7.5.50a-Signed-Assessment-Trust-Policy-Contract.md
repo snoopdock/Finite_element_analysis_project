@@ -2,7 +2,7 @@
 
 **Branch:** stage1/section-uuids  
 **Implementation base:** 0b8a25a9bd071817133f63ea8d954bd087fa8f99 and subsequent hardening commits  
-**Status:** verifier contract implemented; exact-source CI and integration into the candidate-assessment consumer remain pending. No admission or remediation authority is enabled.
+**Status:** verifier contract and exact candidate-set consumer implemented; exact-source CI passed in run 46402024405 (246 tests across 22 invocations). Candidate-scope equality and independent coverage-manifest verification remain open. No admission or remediation authority is enabled.
 
 ## 1. Purpose and boundary
 
@@ -138,7 +138,7 @@ The existing assessment constructor remains a payload constructor only until thi
 
 The focused suites cover positive signature verification; external policy pin mismatch; exact decision/rule/registry/scope grants; signer substitution; signature and payload tampering; revoked/expired signers; wrong signer role; malformed scope paths; exact candidate-set reconstruction; assessment rebinding rejection; and reloading the raw policy bytes against the root pin rather than trusting a caller-mutated dataclass.
 
-The M7.5 epistemic workflow now includes this focused suite and the existing root trust-configuration regression suite. Validation must be recorded against the exact triggering commit. Until that run succeeds, this implementation is pending validation.
+The M7.5 epistemic workflow includes the candidate-bound consumer tests, this focused suite and the existing root trust-configuration regression suite. Exact-source validation passed against commit ece16a09a450a6bded3a932152cd565b6efe8ac0. See [M7.5.50a Validation Record 46402024405](AE-32C-M7.5.50a-Validation-Record-46402024405.md).
 
 ## 8. Explicit non-claims
 
