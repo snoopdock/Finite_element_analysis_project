@@ -340,6 +340,17 @@ def verify_source_scope_inventory(
     unit_by_path = {row.get("path"): row for row in inventory_units if isinstance(row, Mapping)}
     if len(unit_by_path) != len(inventory_units) or set(unit_by_path) != {row.get("path") for row in entries}:
         raise SourceScopeInventoryError("source_extractor_inventory_path_set_mismatch")
+    manifest_entries = source_inventory.get("entries")
+    if not isinstance(manifest_entries, list) or len(manifest_entries) != len(entries):
+        raise SourceScopeInventoryError("verified_git_manifest_entry_count_mismatch")
+    git_manifest_by_path = {
+        row.get("path"): row for row in manifest_entries if isinstance(row, Mapping)
+    }
+    if (
+        len(git_manifest_by_path) != len(manifest_entries)
+        or set(git_manifest_by_path) != {row.get("path") for row in entries}
+    ):
+        raise SourceScopeInventoryError("verified_git_manifest_path_set_mismatch")
 
     aliases: dict[tuple[str, str], str] = {}
     classified: list[tuple[dict[str, Any], str]] = []
@@ -372,11 +383,15 @@ def verify_source_scope_inventory(
     for entry, disposition in classified:
         path = entry["path"]
         unit = unit_by_path[path]
+        git_manifest_entry = git_manifest_by_path[path]
         if (
             entry.get("path") != path
+            or git_manifest_entry.get("mode") != entry.get("mode")
+            or git_manifest_entry.get("object_type") != entry.get("object_type")
+            or git_manifest_entry.get("git_object_oid") != entry.get("git_object_oid")
+            or git_manifest_entry.get("content_sha256") != entry.get("content_sha256")
             or unit.get("mode") != entry.get("mode")
             or unit.get("object_type") != entry.get("object_type")
-            or unit.get("git_object_oid") != entry.get("git_object_oid")
             or unit.get("content_sha256") != entry.get("content_sha256")
         ):
             raise SourceScopeInventoryError("source_unit_git_inventory_binding_mismatch:" + path)
