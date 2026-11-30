@@ -143,6 +143,56 @@ class TypedObservationProjectionVerifierTests(unittest.TestCase):
         self._verify()
         after = {key: self.args[key] for key in mutable_inputs}
         self.assertEqual(after, before)
+    def test_missing_extractor_candidate_is_rejected(self):
+        changed = copy.deepcopy(self.projection.graph.to_dict())
+        removed = {
+            node["id"] for node in changed["nodes"]
+            if node["type"] == "ExtractorCandidate"
+        }
+        changed["nodes"] = [node for node in changed["nodes"] if node["id"] not in removed]
+        changed["edges"] = [
+            edge for edge in changed["edges"]
+            if edge["source"] not in removed and edge["target"] not in removed
+        ]
+        with self.assertRaises(TypedObservationProjectionVerificationError):
+            self._verify(projected_graph=changed)
+
+    def test_missing_extraction_outcome_is_rejected(self):
+        changed = copy.deepcopy(self.projection.graph.to_dict())
+        removed = {
+            node["id"] for node in changed["nodes"]
+            if node["type"] == "ExtractionOutcome"
+        }
+        changed["nodes"] = [node for node in changed["nodes"] if node["id"] not in removed]
+        changed["edges"] = [
+            edge for edge in changed["edges"]
+            if edge["source"] not in removed and edge["target"] not in removed
+        ]
+        with self.assertRaises(TypedObservationProjectionVerificationError):
+            self._verify(projected_graph=changed)
+
+    def test_missing_rule_obligation_is_rejected(self):
+        changed = copy.deepcopy(self.projection.graph.to_dict())
+        removed = {
+            node["id"] for node in changed["nodes"]
+            if node["type"] == "RuleObligation"
+        }
+        changed["nodes"] = [node for node in changed["nodes"] if node["id"] not in removed]
+        changed["edges"] = [
+            edge for edge in changed["edges"]
+            if edge["source"] not in removed and edge["target"] not in removed
+        ]
+        with self.assertRaises(TypedObservationProjectionVerificationError):
+            self._verify(projected_graph=changed)
+
+    def test_forged_projection_identity_is_rejected(self):
+        forged = copy.deepcopy(dict(self.projection.manifest))
+        forged["projection_id"] = "0" * 64
+        with self.assertRaisesRegex(
+            TypedObservationProjectionVerificationError,
+            "verifier_projection_receipt_mismatch",
+        ):
+            self._verify(projection_manifest=forged)
 
 
 if __name__ == "__main__":
