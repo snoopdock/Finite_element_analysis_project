@@ -4,7 +4,7 @@ import unittest
 from types import SimpleNamespace
 
 from audit_engine.semantic_audit.ae32c.investigator import (
-    RepositoryInvestigator, _BudgetStop, render_markdown_report,
+    RepositoryInvestigator, InvestigationLimits, _BudgetStop, _EvidenceEntry, render_markdown_report,
 )
 
 
@@ -66,6 +66,29 @@ class AE32CV2ProvenanceConsumerTests(unittest.TestCase):
         self.assertIn("c" * 64, rendered)
         self.assertIn("e" * 64, rendered)
 
+    def test_graph_neighbor_model_view_carries_v2_lineage(self):
+        provenance = {
+            "source_manifest_sha256": "a" * 64,
+            "graph_fingerprint": "b" * 64,
+            "graph_projection_version": "ae32b/projection/v1",
+            "graph_snapshot_v2_id": "c" * 64,
+            "parent_graph_snapshot_id": "d" * 64,
+            "projection_verification_id": "e" * 64,
+        }
+        investigator = object.__new__(RepositoryInvestigator)
+        investigator.limits = InvestigationLimits()
+        entry = _EvidenceEntry(
+            evidence_id="E0001", tool="graph_neighbors",
+            arguments={"node": "evidence-observation:test", "direction": "outgoing"},
+            status="ok", response_sha256="f" * 64, response_bytes=2,
+            provenance=provenance,
+            response={"schema_version": "test/v1", "tool": "graph_neighbors", "status": "ok", "result": {}},
+            summary="graph query",
+        )
+        view = investigator._graph_neighbors_model_view(entry)
+        self.assertIsNotNone(view)
+        self.assertEqual(view["provenance"]["graph_snapshot_v2_id"], "c" * 64)
+        self.assertEqual(view["provenance"]["projection_verification_id"], "e" * 64)
     def test_default_report_does_not_add_empty_v2_lineage(self):
         report = {
             "investigation_id": "test-investigation",
