@@ -106,6 +106,15 @@ def _assessment_payload(
         or payload.get("claim_id") != assessment.claim_id
         or payload.get("decision") != assessment.decision
         or payload.get("rule_id") != assessment.rule_id
+        or payload.get("rule_version") != assessment.rule_version
+        or payload.get("rule_registry_sha256") != assessment.rule_registry_sha256
+        or payload.get("coverage_manifest_id") != assessment.coverage_manifest_id
+        or payload.get("coverage_manifest_sha256") != assessment.coverage_manifest_sha256
+        or payload.get("coverage_registry_id") != assessment.coverage_registry_id
+        or payload.get("coverage_registry_sha256") != assessment.coverage_registry_sha256
+        or payload.get("rule_coverage_plan_sha256") != assessment.rule_coverage_plan_sha256
+        or payload.get("projection_verification_id") != assessment.projection_verification_id
+        or payload.get("policy_id") != assessment.policy_id
         or payload.get("scope_id") != assessment.scope_id
         or payload.get("source_snapshot_id") != assessment.source_snapshot_id
         or payload.get("graph_snapshot_v2_id") != assessment.graph_snapshot_v2_id
@@ -174,6 +183,36 @@ def build_decision_frame(
     candidate = matching[0]
     assessment_payload = _assessment_payload(assessment)
     auth = assessment.authorization
+    if (
+        assessment_payload.get("assessor_id") != auth.assessor_id
+        or assessment_payload.get("authority_id") != auth.authority_id
+        or assessment_payload.get("policy_id") != auth.policy_id
+        or assessment_payload.get("policy_version") != auth.policy_version
+        or assessment_payload.get("policy_sha256") != auth.policy_sha256
+        or assessment_payload.get("scope_definition_sha256") != auth.scope_definition_sha256
+        or assessment_payload.get("scope_id") != auth.scope_id
+        or candidate.get("rule_id") != assessment.rule_id
+        or candidate.get("rule_version") != assessment.rule_version
+        or candidate.get("rule_registry_sha256") != assessment.rule_registry_sha256
+        or candidate.get("claim_id") != assessment.claim_id
+        or candidate.get("source_snapshot_id") != assessment.source_snapshot_id
+        or candidate.get("graph_snapshot_v2_id") != assessment.graph_snapshot_v2_id
+        or candidate.get("projection_verification_id") != assessment.projection_verification_id
+        or candidate.get("matched_subgraph_sha256") != assessment_payload.get("matched_subgraph_sha256")
+        or candidate.get("match_id") != assessment_payload.get("match_id")
+        or candidate.get("evaluation_sha256") != assessment_payload.get("evaluation_sha256")
+    ):
+        raise DecisionFrameError("signed_assessment_candidate_authority_binding_mismatch")
+    allowed_evidence = {
+        canonical_digest(dict(row))
+        for row in candidate.get("source_references", [])
+        if isinstance(row, Mapping)
+    }
+    if any(
+        not isinstance(row, Mapping) or canonical_digest(dict(row)) not in allowed_evidence
+        for row in assessment_payload.get("evidence_refs", [])
+    ):
+        raise DecisionFrameError("signed_assessment_evidence_not_bound_to_candidate")
     if (
         source_scope_receipt.claim_id != assessment.claim_id
         or source_scope_receipt.candidate_set_sha256 != assessment.candidate_set_sha256
