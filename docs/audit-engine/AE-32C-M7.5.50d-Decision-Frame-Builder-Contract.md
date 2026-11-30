@@ -47,7 +47,9 @@ The canonical frame contains:
 - source references and the signed assessment's evidence/conflict/gap references;
 - rationale, assessor, signer key, authority and assessment-policy identity;
 - claim, proposition and subject identity;
-- source snapshot, base graph and projected graph snapshot identities;
+- source snapshot, exact Git commit OID, root-tree OID and complete source-inventory digest;
+- base graph and projected graph snapshot identities, graph manifest/content/coverage digests;
+- extractor inventory, execution-report and typed-observation-bundle digests;
 - projection-verification identity;
 - coverage manifest, coverage registry and rule-coverage-plan identities;
 - exact canonical scope ID/version/definition digest, include/exclude paths and repository ID;
