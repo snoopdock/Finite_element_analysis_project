@@ -253,6 +253,40 @@ class TypedObservationProjectionVerifierTests(unittest.TestCase):
         occurrence["attributes"]["source_content_sha256"] = "f" * 64
         with self.assertRaises(TypedObservationProjectionVerificationError):
             self._verify(projected_graph=changed)
+    def test_prohibited_truth_relation_injection_is_rejected(self):
+        changed = copy.deepcopy(self.projection.graph.to_dict())
+        observation = next(
+            node["id"] for node in changed["nodes"]
+            if node["type"] == "EvidenceObservation"
+        )
+        changed["edges"].append({
+            "source": observation, "target": "file:src/graph.py",
+            "relation": "SUPPORTS", "attributes": {}, "metadata": {},
+        })
+        with self.assertRaises(TypedObservationProjectionVerificationError):
+            self._verify(projected_graph=changed)
+
+    def test_candidate_provenance_tampering_is_rejected(self):
+        changed = copy.deepcopy(self.projection.graph.to_dict())
+        candidate = next(
+            node for node in changed["nodes"]
+            if node["type"] == "ExtractorCandidate"
+        )
+        candidate["attributes"]["source_path"] = "src/other.py"
+        with self.assertRaises(TypedObservationProjectionVerificationError):
+            self._verify(projected_graph=changed)
+
+    def test_base_snapshot_receipt_rebinding_is_rejected(self):
+        forged = copy.deepcopy(dict(self.projection.manifest))
+        forged["base_graph_snapshot_id"] = "f" * 64
+        payload = {key: value for key, value in forged.items() if key != "projection_id"}
+        from audit_engine.semantic_audit.ae32c.projection_input import canonical_digest
+        forged["projection_id"] = canonical_digest(payload)
+        with self.assertRaisesRegex(
+            TypedObservationProjectionVerificationError,
+            "verifier_projection_receipt_mismatch",
+        ):
+            self._verify(projection_manifest=forged)
 
 
 if __name__ == "__main__":
