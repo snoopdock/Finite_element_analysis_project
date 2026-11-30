@@ -64,25 +64,6 @@ class ProjectionInputEnvelopeTests(unittest.TestCase):
             "claim:projection", "prop:projection", "repository", "scope:repo",
             self.source["source_snapshot_id"], "structural projection fixture",
         )
-        self.plan = derive_rule_coverage_plan(
-            self.claim, source_snapshot_id=self.source["source_snapshot_id"],
-            graph_snapshot_id="graph:plan-base-reference",
-            rule_ids=("AE32A-GRAPH-SERVICE-UNUSED",),
-        )
-        self.coverage_manifest = build_rule_derived_coverage_manifest(
-            self.claim, self.plan,
-            assessments={
-                oid: CoverageObligation(
-                    oid, ObligationDisposition.UNKNOWN,
-                    limitation="structural observation is not semantic acceptance",
-                )
-                for oid in self.plan.expected_obligation_ids
-            },
-        )
-        self.bundle = derive_typed_evidence_observations(
-            plan=self.plan, inventory=self.inventory,
-            execution_report=self.execution, source_reader=self.reader,
-        )
         self.graph = {
             "nodes": [{
                 "id": "file:src/graph.py", "type": "PythonSourceFile",
@@ -108,6 +89,25 @@ class ProjectionInputEnvelopeTests(unittest.TestCase):
             represented_paths={"src/graph.py"},
             file_hashes={"src/graph.py": hashlib.sha256(self.source_bytes).hexdigest()},
             python_runtime="3.11.test", lfs_attestation=self.lfs,
+        )
+        self.plan = derive_rule_coverage_plan(
+            self.claim, source_snapshot_id=self.source["source_snapshot_id"],
+            graph_snapshot_id=self.base_manifest["graph_snapshot_id"],
+            rule_ids=("AE32A-GRAPH-SERVICE-UNUSED",),
+        )
+        self.coverage_manifest = build_rule_derived_coverage_manifest(
+            self.claim, self.plan,
+            assessments={
+                oid: CoverageObligation(
+                    oid, ObligationDisposition.UNKNOWN,
+                    limitation="structural observation is not semantic acceptance",
+                )
+                for oid in self.plan.expected_obligation_ids
+            },
+        )
+        self.bundle = derive_typed_evidence_observations(
+            plan=self.plan, inventory=self.inventory,
+            execution_report=self.execution, source_reader=self.reader,
         )
 
     def tearDown(self):
@@ -138,8 +138,16 @@ class ProjectionInputEnvelopeTests(unittest.TestCase):
         verified = verify_projection_input_envelope(envelope, **self._args())
         self.assertEqual(verified.projection_input_id, envelope["projection_input_id"])
         self.assertEqual(
+            verified.base_graph_snapshot_id,
+            self.base_manifest["graph_snapshot_id"],
+        )
+        self.assertEqual(
             verified.base_graph_content_sha256,
             self.base_manifest["graph"]["content_sha256"],
+        )
+        self.assertEqual(
+            envelope["base_graph"]["graph_snapshot_id"],
+            self.plan.graph_snapshot_id,
         )
         self.assertTrue(verified.typed_bundle_replay["semantic_replay"])
         self.assertEqual(
@@ -169,6 +177,35 @@ class ProjectionInputEnvelopeTests(unittest.TestCase):
         args["plan"] = forged_plan
         with self.assertRaisesRegex(ProjectionInputEnvelopeError, "rule_coverage_plan_verification_failed"):
             verify_projection_input_envelope(envelope, **args)
+
+    def test_plan_graph_snapshot_id_must_match_base_graph_identity(self):
+        wrong_plan = derive_rule_coverage_plan(
+            self.claim, source_snapshot_id=self.source["source_snapshot_id"],
+            graph_snapshot_id="graph:other-base",
+            rule_ids=("AE32A-GRAPH-SERVICE-UNUSED",),
+        )
+        wrong_manifest = build_rule_derived_coverage_manifest(
+            self.claim, wrong_plan,
+            assessments={
+                oid: CoverageObligation(
+                    oid, ObligationDisposition.UNKNOWN,
+                    limitation="structural observation is not semantic acceptance",
+                )
+                for oid in wrong_plan.expected_obligation_ids
+            },
+        )
+        wrong_bundle = derive_typed_evidence_observations(
+            plan=wrong_plan, inventory=self.inventory,
+            execution_report=self.execution, source_reader=self.reader,
+        )
+        args = self._args()
+        args["plan"] = wrong_plan
+        args["coverage_manifest"] = wrong_manifest
+        args["typed_observation_bundle"] = wrong_bundle
+        with self.assertRaisesRegex(
+            ProjectionInputEnvelopeError, "rule_coverage_plan_graph_snapshot_mismatch"
+        ):
+            build_projection_input_envelope(**args)
 
     def test_worktree_or_non_git_reader_cannot_enter_projection_profile(self):
         envelope = build_projection_input_envelope(**self._args())
