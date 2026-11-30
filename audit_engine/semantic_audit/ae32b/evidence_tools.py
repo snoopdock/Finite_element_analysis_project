@@ -8,6 +8,7 @@ or run a tool-use loop; that is reserved for AE-32C.
 from __future__ import annotations
 
 import ast
+import copy
 import configparser
 import fnmatch
 import hashlib
@@ -970,6 +971,7 @@ class RepositoryEvidenceTools:
         runner_revision: str | None = None,
         graph_backend: str = "networkx",
         source_provider: Any | None = None,
+        defer_graph_service: bool = False,
     ) -> None:
         self.root = _validate_root(repo_root)
         if graph_backend not in {"networkx", "scipy", "igraph", "graph-tool", "snap", "reference"}:
@@ -1026,20 +1028,15 @@ class RepositoryEvidenceTools:
         self._build_graph()
         if self.skipped_non_utf8_files or self.structured_record_issues or self.module_identity_issues:
             self.evidence_index_status = "incomplete"
-        self.graph_fingerprint = self._graph_fingerprint()
         self._context_backend_bypasses: Counter[str] = Counter()
         self._context_operation_telemetry: dict[str, dict[str, int]] = {}
-        self.graph_service = SemanticGraphAnalysisService(
-            self.graph,
-            semantic_context=SemanticContext(
-                graph_schema_version="semantic_graph/v1",
-                relationship_vocabulary_version="ae32b/source-relations/v1",
-                projection_contract_version=GRAPH_PROJECTION_VERSION,
-                analysis_contract_version="semantic_graph_analysis_contract/v2",
-            ),
-            traversal_backend=self.graph_backend,
-            verify_backend_parity=True,
-        )
+        self._defer_graph_service = bool(defer_graph_service)
+        self.graph_fingerprint: str | None = None
+        self.graph_service: SemanticGraphAnalysisService | None = None
+        self.graph_snapshot_v2_manifest: dict[str, Any] | None = None
+        self.projection_verification: dict[str, Any] | None = None
+        if not self._defer_graph_service:
+            self._initialize_graph_service()
         self._handlers: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
             "repository_summary": self._repository_summary,
             "search_repository": self._search_repository,
@@ -1647,6 +1644,92 @@ class RepositoryEvidenceTools:
     def _is_test_path(path: str) -> bool:
         name = PurePosixPath(path).name.lower()
         return path.startswith("tests/") or name.startswith("test_") or name.endswith("_test.py")
+
+    def _build_graph_service(self, graph: SemanticGraph) -> tuple[str, SemanticGraphAnalysisService]:
+        from audit_engine.semantic_audit.graph.analysis.identity import graph_fingerprint
+        fingerprint = graph_fingerprint(graph)
+        service = SemanticGraphAnalysisService(
+            graph,
+            semantic_context=SemanticContext(
+                graph_schema_version="semantic_graph/v1",
+                relationship_vocabulary_version="ae32b/source-relations/v1",
+                projection_contract_version=GRAPH_PROJECTION_VERSION,
+                analysis_contract_version="semantic_graph_analysis_contract/v2",
+            ),
+            traversal_backend=self.graph_backend,
+            verify_backend_parity=True,
+        )
+        return fingerprint, service
+
+    def _initialize_graph_service(self) -> None:
+        fingerprint, service = self._build_graph_service(self.graph)
+        self.graph_fingerprint = fingerprint
+        self.graph_service = service
+
+    def install_verified_graph_snapshot_v2(
+        self, *, manifest: Mapping[str, Any], envelope: Mapping[str, Any],
+        base_graph_manifest: Mapping[str, Any], projected_graph: SemanticGraph,
+        projection_manifest: Mapping[str, Any], source_manifest: Mapping[str, Any],
+        claim: Any, plan: Any, coverage_manifest: Any,
+        inventory: Mapping[str, Any], execution_report: Mapping[str, Any],
+        typed_observation_bundle: Mapping[str, Any], source_reader: Any,
+    ) -> Mapping[str, Any]:
+        """Atomically install a v2-verified graph before fingerprint/service creation.
+
+        This operation is available only when construction explicitly deferred
+        graph-service initialization. The v2 verifier is rerun against this
+        instance's exact base graph and AE-32B evidence report.
+        """
+        if not self._defer_graph_service or self.graph_service is not None:
+            raise EvidenceToolError(
+                "projection_installation_not_deferred",
+                "Verified projection installation requires a deferred, uninitialized graph service",
+            )
+        if not isinstance(projected_graph, SemanticGraph) or projected_graph is self.graph:
+            raise EvidenceToolError(
+                "projected_graph_not_detached",
+                "Projected graph must be a detached SemanticGraph instance",
+            )
+        try:
+            from audit_engine.semantic_audit.ae32c.graph_snapshot_v2_verifier import verify_graph_snapshot_v2
+            verification = verify_graph_snapshot_v2(
+                manifest=manifest, envelope=envelope, base_graph=self.graph,
+                base_graph_manifest=base_graph_manifest, projected_graph=projected_graph,
+                projection_manifest=projection_manifest, source_manifest=source_manifest,
+                claim=claim, plan=plan, coverage_manifest=coverage_manifest,
+                inventory=inventory, execution_report=execution_report,
+                typed_observation_bundle=typed_observation_bundle,
+                source_reader=source_reader, evidence_report=self.report,
+            )
+            detached_graph = copy.deepcopy(projected_graph)
+            from audit_engine.semantic_audit.ae32c.graph_canonicalization import canonicalize_graph
+            canonicalize_graph(detached_graph)
+            new_node_metadata = copy.deepcopy(self.node_metadata)
+            for node in detached_graph.nodes:
+                if node.node_id not in new_node_metadata:
+                    new_node_metadata[node.node_id] = {
+                        "node_id": node.node_id,
+                        "entity_type": node.entity_type,
+                        **copy.deepcopy(node.attributes),
+                    }
+            fingerprint, service = self._build_graph_service(detached_graph)
+        except Exception as exc:
+            raise EvidenceToolError(
+                "verified_projection_installation_failed",
+                "The v2 graph snapshot failed independent verification or atomic installation",
+            ) from exc
+
+        # Publish the new in-memory graph state only after verification,
+        # canonicalization, metadata indexing, fingerprinting and service
+        # construction have all succeeded.
+        self.graph = detached_graph
+        self.node_metadata = new_node_metadata
+        self.graph_fingerprint = fingerprint
+        self.graph_service = service
+        self.graph_snapshot_v2_manifest = copy.deepcopy(dict(manifest))
+        self.projection_verification = copy.deepcopy(dict(verification.manifest))
+        self._defer_graph_service = False
+        return copy.deepcopy(dict(verification.manifest))
 
     def _graph_fingerprint(self) -> str:
         # Use the existing canonical graph fingerprint implementation.
