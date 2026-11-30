@@ -531,4 +531,40 @@ def verify_source_scope_receipt(
         return False
     if receipt.source_scope_verified is not True:
         return False
+    counts = {
+        "source_entry_count": receipt.source_entry_count,
+        "in_scope_source_count": receipt.in_scope_source_count,
+        "excluded_source_count": receipt.excluded_source_count,
+        "out_of_scope_source_count": receipt.out_of_scope_source_count,
+    }
+    if any(type(value) is not int or value < 0 for value in counts.values()):
+        return False
+    if (
+        receipt.source_entry_count
+        != receipt.in_scope_source_count + receipt.excluded_source_count
+        + receipt.out_of_scope_source_count
+        or len(receipt.source_units) != receipt.in_scope_source_count
+    ):
+        return False
+    if any(
+        not isinstance(row, tuple) or len(row) != 6
+        or not all(isinstance(value, str) and value for value in row)
+        for row in receipt.source_units
+    ):
+        return False
+    paths = [row[0] for row in receipt.source_units]
+    if paths != sorted(set(paths), key=lambda value: value.encode("utf-8")):
+        return False
+    scope_inventory_payload = {
+        "schema": "ae32c/canonical-source-scope-inventory/v1",
+        "source_snapshot_id": receipt.source_snapshot_id,
+        "source_inventory_sha256": receipt.source_inventory_sha256,
+        "scope_id": receipt.scope_id,
+        "scope_version": receipt.scope_version,
+        "scope_definition_sha256": receipt.scope_definition_sha256,
+        "counts": counts,
+        "source_units": [list(row) for row in receipt.source_units],
+    }
+    if canonical_digest(scope_inventory_payload) != receipt.in_scope_inventory_sha256:
+        return False
     return canonical_digest(receipt.payload()) == receipt.receipt_sha256
