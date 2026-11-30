@@ -311,7 +311,8 @@ def verify_signed_graph_rule_candidate_assessment(
     """Verify that a signed assessment is exactly the assessment of this candidate set.
 
     This is an authorization/identity receipt only. It is not a decision-frame
-    admission and does not establish candidate-scope equality or coverage truth.
+    admission and does not establish full source-inventory coverage, evidence
+    existence/freshness, or semantic truth.
     """
     if not isinstance(envelope, Mapping) or set(envelope) != {
         "assessment", "signer_key_id", "signature_ed25519",
