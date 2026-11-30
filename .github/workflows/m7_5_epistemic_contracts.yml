@@ -15,6 +15,9 @@ on:
       - "audit_engine/semantic_audit/ae32c/typed_observation_projection_verifier.py"
       - "audit_engine/semantic_audit/ae32c/graph_snapshot_v2.py"
       - "audit_engine/semantic_audit/ae32c/graph_snapshot_v2_verifier.py"
+      - "audit_engine/semantic_audit/ae32c/ae32b_projection_orchestrator.py"
+      - "tests/semantic_graph/test_ae32c_ae32b_projection_orchestrator.py"
+      - "docs/audit-engine/AE-32C-M7.5.46-Canonical-Graph-Consumer-Inventory-and-Orchestration-Plan.md"
       - "audit_engine/semantic_audit/ae32b/evidence_tools.py"
       - "audit_engine/semantic_audit/ae32c/investigator.py"
       - "tests/semantic_graph/test_ae32c_v2_provenance_consumer.py"
@@ -269,6 +272,16 @@ jobs:
             -p 'test_ae32c_v2_provenance_consumer.py' \
             -v 2>&1 | tee reports/m75-45-v2-provenance-consumer.log
 
+      - name: Run M7.5.46 AE-32B projection orchestration tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          python -m unittest discover \
+            -s tests/semantic_graph \
+            -p 'test_ae32c_ae32b_projection_orchestrator.py' \
+            -v 2>&1 | tee reports/m75-46-ae32b-projection-orchestrator.log
+
       - name: Upload exact-source validation logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -294,6 +307,7 @@ jobs:
             reports/m75-43-graph-snapshot-v2.log
             reports/m75-44-ae32b-projection-integration.log
             reports/m75-45-v2-provenance-consumer.log
+            reports/m75-46-ae32b-projection-orchestrator.log
           if-no-files-found: warn
           retention-days: 30
 
