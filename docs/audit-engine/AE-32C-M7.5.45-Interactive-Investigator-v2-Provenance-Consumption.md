@@ -1,7 +1,7 @@
 # M7.5.45 — AE-32C investigator consumption of verified graph-snapshot provenance
 
 **Branch:** `stage1/section-uuids`  
-**Status:** implementation and tests committed; exact-source CI pending  
+**Status:** implementation and 6-test consumer suite passed exact-source CI  
 **Prerequisites:** M7.5.42v independent projection verifier; M7.5.43 v2 child snapshot; M7.5.44 opt-in AE-32B installation
 
 ## 1. Purpose
@@ -46,7 +46,7 @@ The dedicated consumer tests cover:
 - Markdown report exposes v2 IDs when present;
 - default Markdown report omits empty v2 lineage.
 
-The M7.5 workflow runs this module after installing the declared AE-32B YAML parser dependency.
+The M7.5 workflow runs this module after installing the declared AE-32B YAML parser dependency. The exact-source run [46356093361](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46356093361) passed all 6 consumer tests on commit `a098ca88fff4fd70dfdf732ed62ff246794692a0`; see `AE-32C-M7.5.45-Validation-Record-46356093361.md`.
 
 ## 6. Scope boundary
 
