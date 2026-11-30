@@ -15,6 +15,8 @@ on:
       - "audit_engine/semantic_audit/ae32c/typed_observation_projection_verifier.py"
       - "audit_engine/semantic_audit/ae32c/graph_snapshot_v2.py"
       - "audit_engine/semantic_audit/ae32c/graph_snapshot_v2_verifier.py"
+      - "audit_engine/semantic_audit/ae32b/evidence_tools.py"
+      - "tests/semantic_graph/test_ae32b_verified_projection_integration.py"
       - "docs/audit-engine/AE-32C-M7.5.43-Graph-Snapshot-v2-and-Finding-Ledger-Rebinding-Contract.md"
       - "docs/audit-engine/AE-32C-M7.5.42v-Independent-Projection-Delta-Verifier.md"
       - "docs/audit-engine/AE-32C-M7.5.42u-Detached-Typed-Observation-Projection.md"
@@ -237,6 +239,16 @@ jobs:
             -p 'test_ae32c_graph_snapshot_v2.py' \
             -v 2>&1 | tee reports/m75-43-graph-snapshot-v2.log
 
+      - name: Run M7.5.44 AE-32B verified-projection integration tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          python -m unittest discover \
+            -s tests/semantic_graph \
+            -p 'test_ae32b_verified_projection_integration.py' \
+            -v 2>&1 | tee reports/m75-44-ae32b-projection-integration.log
+
       - name: Upload exact-source validation logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -260,6 +272,7 @@ jobs:
             reports/m75-42-projection-compile.log
             reports/m75-42-projection-verifier.log
             reports/m75-43-graph-snapshot-v2.log
+            reports/m75-44-ae32b-projection-integration.log
           if-no-files-found: warn
           retention-days: 30
 
