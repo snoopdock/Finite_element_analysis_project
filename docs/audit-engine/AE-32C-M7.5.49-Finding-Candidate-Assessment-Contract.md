@@ -1,7 +1,7 @@
 # M7.5.49 — Finding-candidate assessment contract
 
 **Branch:** `stage1/section-uuids`  
-**Status:** contract only; assessment and authoritative finding materialization not implemented  
+**Status:** explicit non-authoritative candidate assessment adapter and tests committed; exact-source CI pending; authoritative finding materialization not implemented  
 **Prerequisites:** M7.5.47 positive graph-rule evaluation; M7.5.48 non-authoritative candidate materialization
 
 ## 1. Purpose
@@ -59,7 +59,7 @@ Assessment identity is deterministic over these fields. Wall-clock time may be r
 
 Only an explicitly authorized human or deterministic policy evaluator may supply the assessment decision. An LLM may annotate a held candidate, summarize evidence or identify gaps under the declared invocation policy; it must not independently confirm a finding, alter the decision vocabulary, or override hard evidence/coverage requirements.
 
-This assessment layer does not mutate the existing finding ledger. Authoritative finding materialization requires a separate contract and validation gate.
+This assessment layer does not mutate the existing finding ledger. Authoritative finding materialization requires a separate contract and validation gate. The adapter is `audit_engine/semantic_audit/ae32c/graph_rule_candidate_assessment.py`; its conformance suite is `tests/semantic_graph/test_ae32c_graph_rule_candidate_assessment.py`.
 
 ## 6. Required tests
 
