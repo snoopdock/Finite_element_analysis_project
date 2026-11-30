@@ -22,7 +22,7 @@ def _assessment(decision, *, coverage=None, authorization_overrides=None):
         "policy_id": "assessment-policy-0001",
         "policy_version": "1",
         "policy_sha256": "b" * 64,
-        "signer_id": "assessor-key-0001",
+        "signer_key_id": "assessor-key-0001",
         "assessor_id": "assessor-0001",
         "authority_id": "authority-team-0001",
         "rule_id": "AE32C-GRAPH-IMPORT-OBSERVATION-SOURCE-TRACE",
