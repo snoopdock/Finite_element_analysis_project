@@ -21,6 +21,10 @@ from audit_engine.semantic_audit.epistemic.coverage import (
     EpistemicCoverageStatus,
 )
 from audit_engine.semantic_audit.ae32c.projection_input import canonical_digest
+from audit_engine.semantic_audit.ae32c.source_scope_inventory import (
+    VerifiedSourceScopeInventory,
+    verify_source_scope_receipt,
+)
 
 
 class AdmissionEvaluationError(ValueError):
@@ -62,6 +66,8 @@ class AdmissionEvaluation:
     projection_verification_id: str | None
     epistemic_coverage_status: str | None
     source_scope_verified: bool
+    source_scope_inventory_sha256: str | None
+    source_scope_receipt_sha256: str | None
     admission_sha256: str
 
 
@@ -69,6 +75,8 @@ def _receipt_payload(
     outcome: str,
     reason_codes: tuple[str, ...],
     assessment: VerifiedGraphRuleCandidateAssessment | None,
+    source_scope_receipt: VerifiedSourceScopeInventory | None,
+    source_scope_verified: bool,
 ) -> dict[str, Any]:
     authorization = (
         assessment.authorization
@@ -101,7 +109,15 @@ def _receipt_payload(
         "rule_coverage_plan_sha256": assessment.rule_coverage_plan_sha256 if assessment else None,
         "projection_verification_id": assessment.projection_verification_id if assessment else None,
         "epistemic_coverage_status": coverage.status.value if coverage else None,
-        "source_scope_verified": False,
+        "source_scope_verified": source_scope_verified,
+        "source_scope_inventory_sha256": (
+            source_scope_receipt.in_scope_inventory_sha256
+            if source_scope_receipt is not None else None
+        ),
+        "source_scope_receipt_sha256": (
+            source_scope_receipt.receipt_sha256
+            if source_scope_receipt is not None else None
+        ),
     }
 
 
@@ -124,8 +140,36 @@ def _verified_authorization_matches(
     )
 
 
+def _source_scope_receipt_matches(
+    assessment: VerifiedGraphRuleCandidateAssessment,
+    receipt: VerifiedSourceScopeInventory | None,
+) -> bool:
+    if not isinstance(receipt, VerifiedSourceScopeInventory):
+        return False
+    if not verify_source_scope_receipt(receipt):
+        return False
+    auth = assessment.authorization
+    return (
+        receipt.source_snapshot_id == assessment.source_snapshot_id
+        and receipt.claim_id == assessment.claim_id
+        and receipt.candidate_set_sha256 == assessment.candidate_set_sha256
+        and receipt.rule_id == assessment.rule_id
+        and receipt.graph_snapshot_v2_id == assessment.graph_snapshot_v2_id
+        and receipt.projection_verification_id == assessment.projection_verification_id
+        and receipt.coverage_manifest_sha256 == assessment.coverage_manifest_sha256
+        and receipt.policy_id == auth.policy_id
+        and receipt.policy_sha256 == auth.policy_sha256
+        and receipt.scope_id == assessment.scope_id
+        and receipt.scope_definition_sha256 == auth.scope_definition_sha256
+        and receipt.repository_id == auth.repository_id
+        and receipt.source_scope_verified is True
+    )
+
+
 def evaluate_candidate_admission(
     assessment: VerifiedGraphRuleCandidateAssessment | None,
+    *,
+    source_scope_receipt: VerifiedSourceScopeInventory | None = None,
 ) -> AdmissionEvaluation:
     """Map a verified assessment to a fail-closed admission outcome.
 
@@ -133,6 +177,11 @@ def evaluate_candidate_admission(
     This implementation never returns ADMITTED_WITHIN_DECLARED_SCOPE: the
     trusted source-scope inventory verifier is not yet available.
     """
+    source_scope_verified = (
+        assessment is not None
+        and _verified_authorization_matches(assessment)
+        and _source_scope_receipt_matches(assessment, source_scope_receipt)
+    )
     if assessment is None:
         outcome = "UNASSESSED"
         reasons = ("assessment_missing",)
@@ -170,14 +219,24 @@ def evaluate_candidate_admission(
         ):
             outcome = "BLOCKED_SCOPE_OR_COVERAGE"
             reasons = ("epistemic_coverage_incomplete_or_inconsistent",)
-        else:
+        elif source_scope_receipt is None:
             outcome = "BLOCKED_SCOPE_OR_COVERAGE"
             reasons = ("verified_source_scope_inventory_receipt_missing",)
+        elif not source_scope_verified:
+            outcome = "BLOCKED_PROVENANCE"
+            reasons = ("verified_source_scope_inventory_receipt_mismatch",)
+        else:
+            outcome = "ADMITTED_WITHIN_DECLARED_SCOPE"
+            reasons = ("epistemic_coverage_and_git_source_scope_verified",)
     else:
         outcome = "BLOCKED_POLICY"
         reasons = ("assessment_decision_not_in_policy_vocabulary",)
 
-    payload = _receipt_payload(outcome, reasons, assessment)
+    payload = _receipt_payload(
+        outcome, reasons, assessment,
+        source_scope_receipt if source_scope_verified else None,
+        source_scope_verified,
+    )
     digest = canonical_digest(payload)
     return AdmissionEvaluation(
         outcome=outcome,
@@ -199,6 +258,8 @@ def evaluate_candidate_admission(
         rule_coverage_plan_sha256=payload["rule_coverage_plan_sha256"],
         projection_verification_id=payload["projection_verification_id"],
         epistemic_coverage_status=payload["epistemic_coverage_status"],
-        source_scope_verified=False,
+        source_scope_verified=source_scope_verified,
+        source_scope_inventory_sha256=payload["source_scope_inventory_sha256"],
+        source_scope_receipt_sha256=payload["source_scope_receipt_sha256"],
         admission_sha256=digest,
     )
