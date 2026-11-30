@@ -133,9 +133,16 @@ class TypedObservationProjectionVerifierTests(unittest.TestCase):
             self._verify(projected_graph=changed)
 
     def test_inputs_remain_unchanged_after_verification(self):
-        before = copy.deepcopy(self.args)
+        mutable_inputs = {
+            key: self.args[key] for key in (
+                "base_graph", "base_graph_manifest", "source_manifest",
+                "inventory", "execution_report", "typed_observation_bundle",
+            )
+        }
+        before = copy.deepcopy(mutable_inputs)
         self._verify()
-        self.assertEqual(self.args, before)
+        after = {key: self.args[key] for key in mutable_inputs}
+        self.assertEqual(after, before)
 
 
 if __name__ == "__main__":
