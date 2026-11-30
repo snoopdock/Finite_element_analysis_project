@@ -68,7 +68,8 @@ def _policy_body(*, decision_values=None, scope_paths=None, exclude_paths=None, 
 
 
 def _fixtures(*, revoked_at=None, not_after=1_900_000_000, decision_values=None,
-              scope_paths=None, exclude_paths=None, load_policy=True, signer_roles=None,\n              rule_registry_sha256=RULE_REGISTRY_SHA256):
+              scope_paths=None, exclude_paths=None, load_policy=True, signer_roles=None,
+              rule_registry_sha256=RULE_REGISTRY_SHA256):
     private_key = Ed25519PrivateKey.from_private_bytes(b"k" * 32)
     public_key = _public_bytes(private_key)
     policy_raw = canonical_trust_json(_policy_body(
