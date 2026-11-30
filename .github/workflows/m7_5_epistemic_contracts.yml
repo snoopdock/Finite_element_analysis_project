@@ -346,10 +346,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p reports
-          python -m unittest discover \
-            -s tests/semantic_graph \
-            -p 'test_m7_5_38_a4_trust_configuration.py' \
-            -v 2>&1 | tee reports/m75-50a-root-trust.log
+          python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_trust_configuration.py 2>&1 | tee reports/m75-50a-root-trust.log
 
       - name: Upload exact-source validation logs
         if: always()
