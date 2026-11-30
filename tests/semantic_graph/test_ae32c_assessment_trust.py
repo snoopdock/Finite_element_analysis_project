@@ -213,7 +213,7 @@ class AssessmentTrustTests(unittest.TestCase):
             with self.subTest(decision=decision):
                 with self.assertRaisesRegex(AssessmentTrustError, "assessment_decision_not_authorized"):
                     verify_signed_assessment_authorization(
-                        _envelope(private_key, decision=decision),
+                        _envelope(private_key, policy, decision=decision),
                         policy=policy, trust_config=trust, now_epoch=NOW,
                     )
 
@@ -221,12 +221,12 @@ class AssessmentTrustTests(unittest.TestCase):
         private_key, trust, policy, _ = _fixtures()
         with self.assertRaisesRegex(AssessmentTrustError, "assessment_scope_not_authorized"):
             verify_signed_assessment_authorization(
-                _envelope(private_key, scope_id="other-scope-0001"),
+                _envelope(private_key, policy, scope_id="other-scope-0001"),
                 policy=policy, trust_config=trust, now_epoch=NOW,
             )
         with self.assertRaisesRegex(AssessmentTrustError, "assessment_rule_authority_grant_missing"):
             verify_signed_assessment_authorization(
-                _envelope(private_key, rule_version="9.9.9"),
+                _envelope(private_key, policy, rule_version="9.9.9"),
                 policy=policy, trust_config=trust, now_epoch=NOW,
             )
 
