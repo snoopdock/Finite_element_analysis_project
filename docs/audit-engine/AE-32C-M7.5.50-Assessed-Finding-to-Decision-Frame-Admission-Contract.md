@@ -1,7 +1,7 @@
 # M7.5.50 — Assessed-finding to decision-frame admission contract
 
 **Branch:** `stage1/section-uuids`  
-**Status:** architecture and admission contract; M7.5.50a coverage identity binding passed, but authority authentication, canonical scope resolution and independent coverage-manifest verification remain open; no positive admission or decision-frame implementation enabled  
+**Status:** architecture and admission contract; coverage identity binding is implemented; a root-pinned signed-assessment authorization verifier and canonical repository-scope policy loader have been added, but exact-source CI and consumer integration remain pending; independent coverage-manifest verification and candidate-scope equality remain open; no positive admission or decision-frame implementation enabled  
 **Prerequisites:** M7.5.47 positive graph-rule evaluation; M7.5.48 non-authoritative candidate materialization; M7.5.49 explicit candidate assessment
 
 ## 1. Purpose and strict state boundary
@@ -74,7 +74,7 @@ All components must refer to the same compatible source and graph snapshot linea
 
 **M7.5.50a implementation update — coverage receipt binding:** the graph-rule evaluation receipt now carries the exact `coverage_manifest_id`, `coverage_manifest_sha256`, `coverage_registry_id`, `coverage_registry_sha256`, and `rule_coverage_plan_sha256` from the installed projection. The evaluation receipt digest covers these fields. Receipt validation rejects missing identifiers and malformed digest fields. The candidate assessment copies all five values from that digest-verified evaluation receipt into its own canonical payload, so `assessment_sha256` now commits to the coverage identity and registry provenance. A focused test checks exact field equality between the evaluation and assessment receipts.
 
-This closes the **identity-binding omission** in the M7.5.49 assessment payload; it does not yet independently re-open and verify the coverage manifest against the underlying obligation records, validate an authority policy, or resolve a canonical scope definition. A digest establishes payload identity, not truth, authority, freshness, or completeness. M7.5.50b must verify those properties against their trusted sources before admission. See the [M7.5.50a exact-source validation record](AE-32C-M7.5.50a-Validation-Record-46381903433.md) for the 215-test workflow result. See the [M7.5.50a authority and canonical-scope infrastructure audit](AE-32C-M7.5.50a-Authority-and-Scope-Infrastructure-Audit.md) for the repository inspection and implementation blocker.
+This closes the **identity-binding omission** in the M7.5.49 assessment payload; it does not independently re-open and verify the coverage manifest against the underlying obligation records. A digest establishes payload identity, not truth, authority, freshness, or completeness. A subsequent M7.5.50a implementation adds a separate externally pinned assessment-policy loader, Ed25519 signed-assessment verifier, exact rule/decision/scope grants, and canonical repository-relative scope definitions. That verifier is not yet integrated into the candidate-assessment consumer, and it does not prove that the selected scope equals or is narrower than the candidate's independently verified claim scope. See the [M7.5.50a signed assessment trust-policy contract](AE-32C-M7.5.50a-Signed-Assessment-Trust-Policy-Contract.md), the [authority and canonical-scope infrastructure audit](AE-32C-M7.5.50a-Authority-and-Scope-Infrastructure-Audit.md), and the [exact-source coverage-binding validation record](AE-32C-M7.5.50a-Validation-Record-46381903433.md).
 
 ### 3.4 Scope and coverage
 
@@ -188,7 +188,7 @@ No automatic action catalogue execution, ranking, approval, patch generation, so
 
 Implement in separate reviewable steps:
 
-**M7.5.50a — Provenance closure:** resolve the M7.5.49 coverage-receipt gap; specify and verify authority/scope policy references; add adversarial tests.
+**M7.5.50a — Provenance and authorization contracts:** bind coverage receipt identity; load the assessment policy through the externally pinned root trust configuration; verify signed assessor identity, exact authority/rule/decision grants and canonical scope definitions. Remaining work: integrate the verifier with the assessment consumer, bind scope to the verified claim/manifest, independently verify coverage obligations, and pass exact-source CI.
 
 **M7.5.50b — Admission evaluator:** implement the finite outcome vocabulary and fail-closed predicates; no frame persistence or source mutation.
 
