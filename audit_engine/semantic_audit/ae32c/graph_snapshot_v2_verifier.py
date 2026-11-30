@@ -18,11 +18,11 @@ from audit_engine.semantic_audit.ae32c.projection_input import (
 from audit_engine.semantic_audit.ae32c.typed_observation_projection_verifier import (
     verify_typed_observation_projection,
 )
-from audit_engine.semantic_audit.ae32c.graph_snapshot_v2 import (
-    GRAPH_SNAPSHOT_V2_SCHEMA, GRAPH_SNAPSHOT_V2_IDENTITY_SCHEMA,
-    GRAPH_SNAPSHOT_V2_BUILDER, GRAPH_SNAPSHOT_V2_CONTRACT,
-    FINDING_LEDGER_REBINDING_SCHEMA,
-)
+GRAPH_SNAPSHOT_V2_SCHEMA = "ae32c/graph-snapshot-manifest/v2"
+GRAPH_SNAPSHOT_V2_IDENTITY_SCHEMA = "ae32c/graph-snapshot-identity/v2"
+GRAPH_SNAPSHOT_V2_BUILDER = "ae32c/graph-snapshot-builder/v2"
+GRAPH_SNAPSHOT_V2_CONTRACT = "ae32c/verified-projection-child-snapshot/v1"
+FINDING_LEDGER_REBINDING_SCHEMA = "ae32c/finding-ledger-rebinding/v1"
 from audit_engine.semantic_audit.epistemic.assurance import AssuranceClaim
 from audit_engine.semantic_audit.epistemic.coverage import EpistemicCoverageManifest
 from audit_engine.semantic_audit.epistemic.rule_coverage import RuleCoveragePlan
