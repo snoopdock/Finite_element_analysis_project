@@ -443,6 +443,84 @@ class TypedObservationProjectionVerifierTests(unittest.TestCase):
                 typed_observation_bundle=self.args["typed_observation_bundle"],
                 source_reader=self.args["source_reader"],
             )
+    def test_unresolved_gap_projection_is_verified_and_gap_removal_rejected(self):
+        source_hash = self.fixture.source["source_inventory"]["entries"][0]["content_sha256"]
+        envelope, args = self.fixture._inputs_for_graph(
+            self.args["base_graph"], {"src/graph.py"},
+            {"src/graph.py": source_hash},
+            rule_id="AE32A-AE28-EXTERNAL-MODEL-INPUT",
+        )
+        self.assertEqual(args["typed_observation_bundle"]["observations"], [])
+        projection = project_typed_observations(envelope=envelope, **args)
+        accepted = verify_typed_observation_projection(
+            envelope=envelope, base_graph=args["base_graph"],
+            base_graph_manifest=args["base_graph_manifest"],
+            projected_graph=projection.graph, projection_manifest=projection.manifest,
+            source_manifest=args["source_manifest"], claim=args["claim"], plan=args["plan"],
+            coverage_manifest=args["coverage_manifest"], inventory=args["inventory"],
+            execution_report=args["execution_report"],
+            typed_observation_bundle=args["typed_observation_bundle"],
+            source_reader=args["source_reader"],
+        )
+        self.assertFalse(accepted.manifest["semantic_acceptance_established"])
+        changed = copy.deepcopy(projection.graph.to_dict())
+        removed = {
+            node["id"] for node in changed["nodes"]
+            if node["type"] in {"UnresolvedEvidenceGap", "ProjectionSourceSnapshot"}
+        }
+        changed["nodes"] = [node for node in changed["nodes"] if node["id"] not in removed]
+        changed["edges"] = [
+            edge for edge in changed["edges"]
+            if edge["source"] not in removed and edge["target"] not in removed
+        ]
+        with self.assertRaises(TypedObservationProjectionVerificationError):
+            verify_typed_observation_projection(
+                envelope=envelope, base_graph=args["base_graph"],
+                base_graph_manifest=args["base_graph_manifest"],
+                projected_graph=changed, projection_manifest=projection.manifest,
+                source_manifest=args["source_manifest"], claim=args["claim"], plan=args["plan"],
+                coverage_manifest=args["coverage_manifest"], inventory=args["inventory"],
+                execution_report=args["execution_report"],
+                typed_observation_bundle=args["typed_observation_bundle"],
+                source_reader=args["source_reader"],
+            )
+
+    def test_finding_node_injection_is_rejected(self):
+        changed = copy.deepcopy(self.projection.graph.to_dict())
+        changed["nodes"].append({
+            "id": "finding:forged", "type": "Finding",
+            "attributes": {"status": "OPEN"}, "metadata": {},
+        })
+        with self.assertRaises(TypedObservationProjectionVerificationError):
+            self._verify(projected_graph=changed)
+
+    def test_rule_obligation_satisfaction_injection_is_rejected(self):
+        changed = copy.deepcopy(self.projection.graph.to_dict())
+        obligation = next(
+            node for node in changed["nodes"]
+            if node["type"] == "RuleObligation"
+        )
+        obligation["attributes"]["status"] = "SATISFIED"
+        with self.assertRaises(TypedObservationProjectionVerificationError):
+            self._verify(projected_graph=changed)
+
+    def test_failed_verification_preserves_mutable_inputs(self):
+        mutable_inputs = {
+            key: self.args[key] for key in (
+                "base_graph", "base_graph_manifest", "source_manifest",
+                "inventory", "execution_report", "typed_observation_bundle",
+            )
+        }
+        before = copy.deepcopy(mutable_inputs)
+        changed = copy.deepcopy(self.projection.graph.to_dict())
+        changed["nodes"].append({
+            "id": "forged:failure", "type": "Unexpected",
+            "attributes": {}, "metadata": {},
+        })
+        with self.assertRaises(TypedObservationProjectionVerificationError):
+            self._verify(projected_graph=changed)
+        after = {key: self.args[key] for key in mutable_inputs}
+        self.assertEqual(after, before)
 
 
 if __name__ == "__main__":
