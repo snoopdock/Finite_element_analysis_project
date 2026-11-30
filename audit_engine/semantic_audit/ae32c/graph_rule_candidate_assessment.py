@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from audit_engine.decision_ledger.trust_config import TrustConfiguration
@@ -55,6 +55,9 @@ def _candidate_set_payload(candidate_set: GraphRuleCandidateSet) -> dict[str, An
     }
 
 
+_VERIFIED_GRAPH_RULE_ASSESSMENT_CAPABILITY = object()
+
+
 @dataclass(frozen=True)
 class VerifiedGraphRuleCandidateAssessment:
     """Candidate-bound signed assessment plus its separately verified authorization."""
@@ -79,6 +82,18 @@ class VerifiedGraphRuleCandidateAssessment:
     rule_coverage_plan_sha256: str
     authorization: VerifiedAssessmentAuthorization
     epistemic_coverage: EpistemicCoverageResult | None = None
+    _verification_capability: object = field(repr=False, compare=False, default=None)
+
+
+def verify_graph_rule_candidate_assessment_capability(
+    assessment: VerifiedGraphRuleCandidateAssessment,
+) -> bool:
+    """Return true only for assessment objects issued by the signed consumer."""
+    return (
+        isinstance(assessment, VerifiedGraphRuleCandidateAssessment)
+        and assessment._verification_capability
+        is _VERIFIED_GRAPH_RULE_ASSESSMENT_CAPABILITY
+    )
 
 
 def _verify_candidate_set(candidate_set: GraphRuleCandidateSet) -> None:
@@ -410,4 +425,5 @@ def verify_signed_graph_rule_candidate_assessment(
         expected["coverage_manifest_id"], expected["coverage_manifest_sha256"],
         expected["coverage_registry_id"], expected["coverage_registry_sha256"],
         expected["rule_coverage_plan_sha256"], authorization, epistemic_coverage,
+        _VERIFIED_GRAPH_RULE_ASSESSMENT_CAPABILITY,
     )
