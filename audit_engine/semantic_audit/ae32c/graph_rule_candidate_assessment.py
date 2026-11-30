@@ -8,6 +8,7 @@ from typing import Any
 from audit_engine.decision_ledger.trust_config import TrustConfiguration
 from audit_engine.semantic_audit.ae32c.assessment_trust import (
     VerifiedAssessmentAuthorization,
+    canonical_trust_json,
     load_assessment_trust_policy, verify_signed_assessment_authorization,
 )
 from audit_engine.semantic_audit.ae32c.graph_rule_engine import (
@@ -82,6 +83,7 @@ class VerifiedGraphRuleCandidateAssessment:
     rule_coverage_plan_sha256: str
     authorization: VerifiedAssessmentAuthorization
     epistemic_coverage: EpistemicCoverageResult | None = None
+    assessment_payload_json: str = ""
     _verification_capability: object = field(repr=False, compare=False, init=False, default=None)
 
 
@@ -425,6 +427,7 @@ def verify_signed_graph_rule_candidate_assessment(
         expected["coverage_manifest_id"], expected["coverage_manifest_sha256"],
         expected["coverage_registry_id"], expected["coverage_registry_sha256"],
         expected["rule_coverage_plan_sha256"], authorization, epistemic_coverage,
+        assessment_payload_json=canonical_trust_json(expected).decode("utf-8"),
     )
     object.__setattr__(
         verified_assessment, "_verification_capability",
