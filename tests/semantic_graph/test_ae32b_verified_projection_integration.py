@@ -123,6 +123,7 @@ class AE32BVerifiedProjectionIntegrationTests(unittest.TestCase):
         tools = self._base_tools(deferred=False)
         try:
             self.assertIsNotNone(tools.graph_service)
+            self.assertIs(tools.graph_service.engine._caller_graph, tools.graph)
             self.assertIsNotNone(tools.graph_fingerprint)
             self.assertIsNone(tools.graph_snapshot_v2_manifest)
             summary = tools.invoke("repository_summary")
