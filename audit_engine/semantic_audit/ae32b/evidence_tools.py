@@ -1707,11 +1707,20 @@ class RepositoryEvidenceTools:
             new_node_metadata = copy.deepcopy(self.node_metadata)
             for node in detached_graph.nodes:
                 if node.node_id not in new_node_metadata:
-                    new_node_metadata[node.node_id] = {
+                    attributes = copy.deepcopy(node.attributes)
+                    node_view = {
                         "node_id": node.node_id,
                         "entity_type": node.entity_type,
-                        **copy.deepcopy(node.attributes),
+                        **attributes,
                     }
+                    # The investigator's graph-follow-through contract consumes
+                    # path/source_sha256 aliases. Preserve the typed source names
+                    # while exposing those canonical locator fields in node views.
+                    if isinstance(attributes.get("source_path"), str):
+                        node_view.setdefault("path", attributes["source_path"])
+                    if isinstance(attributes.get("source_content_sha256"), str):
+                        node_view.setdefault("source_sha256", attributes["source_content_sha256"])
+                    new_node_metadata[node.node_id] = node_view
             fingerprint, service = self._build_graph_service(detached_graph)
         except Exception as exc:
             raise EvidenceToolError(
