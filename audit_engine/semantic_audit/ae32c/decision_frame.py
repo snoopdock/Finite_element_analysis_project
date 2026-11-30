@@ -178,6 +178,7 @@ def build_decision_frame(
         source_scope_receipt.claim_id != assessment.claim_id
         or source_scope_receipt.candidate_set_sha256 != assessment.candidate_set_sha256
         or source_scope_receipt.scope_id != assessment.scope_id
+        or source_scope_receipt.scope_version != auth.scope_version
         or source_scope_receipt.scope_definition_sha256 != auth.scope_definition_sha256
         or source_scope_receipt.policy_id != auth.policy_id
         or source_scope_receipt.policy_sha256 != auth.policy_sha256
