@@ -91,7 +91,7 @@ The assessment policy is not trusted because it is present in the repository or 
 
 The repository does not contain a production assessor enrollment or deployment-provisioned assessment-policy artifact. Test fixtures prove the verification contract, not that any live human assessor is authorized.
 
-M7.5.50b now has a fail-closed admission evaluator contract and implementation. Its current behavior maps verified assessments to held/rejected/blocked outcomes and never emits ADMITTED_WITHIN_DECLARED_SCOPE. The remaining source-inventory scope verifier must establish exact Git-object inventory identity and complete graph-coverage cross-binding before any positive admission can be enabled. See [M7.5.50b Fail-Closed Admission Evaluator Contract](AE-32C-M7.5.50b-Fail-Closed-Admission-Evaluator-Contract.md).
+M7.5.50b now has a fail-closed admission evaluator contract and implementation, validated in run 46405813371 (262 tests across 23 invocations). Its current behavior maps verified assessments to held/rejected/blocked outcomes and never emits ADMITTED_WITHIN_DECLARED_SCOPE. The remaining source-inventory scope verifier must establish exact Git-object inventory identity and complete graph-coverage cross-binding before any positive admission can be enabled. See [M7.5.50b Fail-Closed Admission Evaluator Contract](AE-32C-M7.5.50b-Fail-Closed-Admission-Evaluator-Contract.md) and [Validation Record 46405813371](AE-32C-M7.5.50b-Validation-Record-46405813371.md).
 
 ## 7. Non-claims
 
