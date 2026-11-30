@@ -270,3 +270,63 @@ This roadmap is complete when:
 - graph backends remain replaceable computation options;
 - future maintenance normally changes an existing module or a small number of cohesive modules rather than adding new folders;
 - all structural and behavioral claims are backed by exact-revision tests and repository evidence.
+
+
+---
+
+## 11. Architecture clarification — independent shared Graph Engine
+
+**Decision confirmed by project owner on 2026-11-30:** Graph Engine is a separate, reusable subsystem. It is not owned by or nested conceptually inside Audit Engine. It will be consumed by:
+
+- **Audit Engine**, for repository/code structure, dependency, impact, provenance, and investigation graph operations.
+- **Future Supervisor**, for scientific-content relationships, including concepts, propositions, equations, sources, and their dependencies.
+
+The top-level `graph_engine/` is therefore the intended canonical package home. Its current minimal contents are a transitional shell, not the desired final architecture. The existing generic graph model, query/analysis contracts, computation adapters, and graph-level serialization should be migrated into this package incrementally after dependency and compatibility evidence is complete.
+
+### 11.1 Shared Graph Engine boundary
+
+The shared package may own only domain-neutral graph infrastructure:
+- canonical attributed graph model, node/edge identity, integrity invariants, and graph snapshots;
+- backend-neutral query contracts and reusable graph algorithms/analysis;
+- computation-library adapter interfaces and implementations (NetworkX, igraph, graph-tool, SciPy, SNAP, and other already-supported options);
+- backend capability/operation contracts and conformance support;
+- generic graph serialization and graph-level provenance where it is genuinely domain-neutral.
+
+It must not own Audit Engine policy, repository-specific source extraction, scientific proposition acceptance, LLM investigation, or formal reasoning policy.
+
+### 11.2 Consumer-owned responsibilities
+
+Audit Engine and the future Supervisor are independent consumers. Each owns its domain-specific:
+- source/document ingestion and extraction;
+- domain vocabulary, validation and acceptance policy;
+- orchestration and user-facing workflow;
+- LLM/provider integration and prompt/response protocols;
+- solver selection, solver contracts, certificates, and domain-specific reasoning.
+
+Do not copy Audit Engine provider or solver infrastructure into the Supervisor. The Supervisor may reuse a lower-level component only if a concrete shared contract and multiple real consumers justify it. Similarity of implementation is not sufficient.
+
+### 11.3 Domain adapters
+
+A consumer may project its domain evidence into the shared graph model through a narrow adapter. The graph core must not import those consumer packages. Scientific/RDF/OWL functionality must be classified carefully: generic RDF graph serialization/interoperability may be shared infrastructure; domain-specific scientific vocabularies, proposition semantics, SAT-audit mappings, and acceptance rules remain consumer-owned. Mixed modules must be separated only when the boundary is demonstrated and the split reduces coupling.
+
+### 11.4 Required dependency direction
+
+`Audit Engine -> Graph Engine` and `Future Supervisor -> Graph Engine` are permitted. The reverse dependencies are prohibited. Graph Engine must not import `audit_engine.*`, `supervisor.*`, provider/LLM modules, or solver policy packages.
+
+The physical target should remain deliberately small. Prefer the existing concepts `graph_engine/`, `graph_engine/analysis/`, `graph_engine/queries/`, and `graph_engine/backend/` (or equivalent minimal names) rather than creating a deep mirrored hierarchy. The final names and exact file placement are decided in S1 after import and consumer mapping. Do not create these directories as empty placeholders.
+
+## 12. S0 baseline findings (2026-11-30)
+
+The detailed baseline is recorded in `AE-46-S0-Repository-Structural-Baseline.md`. The source snapshot is `bda7ed221b30e55257891d2b87f7d20d76b4a7e4`; the subsequent AE-46 roadmap commit changed documentation only.
+
+Confirmed structural findings:
+- `graph_engine/` contains only its impact schema and one impact profile directory; it is not currently the home of the graph runtime.
+- The canonical, domain-neutral `SemanticGraph` model is currently at `audit_engine/semantic_audit/core/semantic_graph.py`.
+- The 63-file graph runtime is currently at `audit_engine/semantic_audit/graph/`, divided into `analysis/`, `backend/`, and `queries/`.
+- The graph analysis service and engine currently instantiate/use `AuditWorkingMemory` by default. This is an Audit-specific dependency inside the graph runtime and is a concrete boundary defect to resolve before or during extraction.
+- `domain_integration.py` explicitly combines scientific and SAT-audit evidence projection. It is not automatically generic Graph Engine code; its consumers and future Supervisor ownership require review.
+- AE-32C's investigator imports AE-32B evidence tools and provider contracts. This LLM investigation path is Audit Engine functionality, not shared Graph Engine functionality.
+- Formal solver infrastructure exists under `formal/` and `audit_engine/semantic_audit/high_assurance/`. It must remain outside the shared Graph Engine boundary. Whether a solver component is Audit-specific or independently reusable is a separate consumer-ownership question.
+- Existing provider modules live in top-level `providers/`; their exact consumer scope must be established before moving or duplicating them. They are not Graph Engine dependencies.
+
+**S0 status:** baseline established; no source code, imports, tests, or folders changed. The Graphify snapshot is complete for the code-only pass except for one YAML decision specification that Graphify reported as an incomplete source. Per-module consumer mapping and classification of mixed RDF/domain modules remain explicit S1/S2 work. Graphify findings are navigation evidence, not execution proof.
