@@ -227,6 +227,58 @@ class GraphRuleCandidateAssessmentTests(unittest.TestCase):
                 trust_config=trust, now_epoch=NOW,
             )
 
+    def test_confirmed_signed_assessment_requires_persisted_coverage_stores(self):
+        private_key, trust, policy, policy_raw = assessment_trust_fixtures()
+        complete_manifest = build_rule_derived_coverage_manifest(
+            self.installation.claim, self.installation.plan,
+            assessments={
+                obligation_id: CoverageObligation(
+                    obligation_id, ObligationDisposition.EVIDENCE_BOUND,
+                    ("evidence:synthetic-unverified",),
+                )
+                for obligation_id in self.installation.plan.expected_obligation_ids
+            },
+        )
+        installation = dataclasses.replace(
+            self.installation, coverage_manifest=complete_manifest,
+        )
+        candidate_set = build_graph_rule_finding_candidates(
+            rule_id="AE32C-GRAPH-IMPORT-OBSERVATION-SOURCE-TRACE",
+            tools=self.tools, installation=installation,
+        )
+        candidate = candidate_set.candidates[0]
+        assessment = assess_graph_rule_candidate(
+            candidate_set,
+            candidate_id=candidate["candidate_id"],
+            decision="CONFIRMED_WITHIN_DECLARED_SCOPE",
+            assessor_id="assessor-0001",
+            authority_id="authority-team-0001",
+            policy_id=policy.policy_id,
+            policy_version=policy.policy_version,
+            policy_sha256=policy.digest,
+            scope_id=candidate["scope_id"],
+            scope_definition_sha256=policy.scopes[candidate["scope_id"]].definition_sha256,
+            rationale="All declared obligations are represented; persisted evidence must still be verified.",
+            evidence_refs=(candidate["source_references"][0],),
+            unresolved_gaps=(),
+        )
+        signature = private_key.sign(
+            ASSESSMENT_SIGNATURE_DOMAIN + canonical_trust_json(assessment),
+        )
+        envelope = {
+            "assessment": assessment,
+            "signer_key_id": "assessor-key-0001",
+            "signature_ed25519": base64.b64encode(signature).decode("ascii"),
+        }
+        with self.assertRaisesRegex(
+            GraphRuleCandidateAssessmentError,
+            "assessment_persisted_coverage_stores_required",
+        ):
+            verify_signed_graph_rule_candidate_assessment(
+                candidate_set, envelope, policy_raw=policy_raw,
+                trust_config=trust, now_epoch=NOW,
+            )
+
     def test_signed_assessment_consumer_binds_signature_to_exact_candidate_set(self):
         private_key, trust, policy, policy_raw = assessment_trust_fixtures()
         assessment = self._assess(
