@@ -187,7 +187,10 @@ def _build_desired_projection(
                 raise TypedObservationProjectionError("projection_source_file_node_missing:" + source_path)
         else:
             attrs = file_node.get("attributes", {})
-            if attrs.get("path") != source_path or attrs.get("sha256") != source_hash:
+            # Canonical AE-32B file nodes encode the repository path in the
+            # stable node ID (file:<path>); their attributes need not duplicate
+            # that path. Bind the occurrence to that ID and the content digest.
+            if file_node.get("id") != file_id or attrs.get("sha256") != source_hash:
                 raise TypedObservationProjectionError("projection_source_file_identity_mismatch:" + source_path)
             line = observation.get("source_line")
             line_hash = observation.get("source_line_sha256")
