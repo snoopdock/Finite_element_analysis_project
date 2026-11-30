@@ -12,6 +12,9 @@ from audit_engine.semantic_audit.ae32c.ae32b_projection_orchestrator import (
 from audit_engine.semantic_audit.ae32c.graph_rule_engine import (
     GRAPH_RULE_REGISTRY, GraphRuleDefinition, evaluate_graph_rule,
 )
+from audit_engine.semantic_audit.epistemic.assurance import AssuranceClaim
+from audit_engine.semantic_audit.epistemic.coverage import EpistemicCoverageManifest
+from audit_engine.semantic_audit.epistemic.rule_coverage import RuleCoveragePlan
 
 
 class GraphRuleCandidateError(ValueError):
@@ -24,6 +27,9 @@ class GraphRuleCandidateSet:
     candidates: tuple[Mapping[str, Any], ...]
     status: str
     candidate_set_sha256: str
+    claim: AssuranceClaim
+    coverage_plan: RuleCoveragePlan
+    coverage_manifest: EpistemicCoverageManifest
 
 
 def _verify_evaluation_receipt(evaluation: Mapping[str, Any]) -> None:
@@ -44,7 +50,8 @@ def _verify_evaluation_receipt(evaluation: Mapping[str, Any]) -> None:
     ):
         raise GraphRuleCandidateError("graph_rule_evaluation_authority_boundary_invalid")
     for field in (
-        "coverage_manifest_id", "coverage_registry_id",
+        "coverage_manifest_id", "coverage_registry_id", "claim_id",
+        "proposition_id", "subject_id", "scope_id",
     ):
         value = evaluation.get(field)
         if not isinstance(value, str) or not value.strip():
@@ -88,6 +95,10 @@ def _candidate_from_match(
         "severity": rule.severity,
         "claim_polarity": "positive",
         "source_snapshot_id": evaluation["source_snapshot_id"],
+        "claim_id": evaluation["claim_id"],
+        "proposition_id": evaluation["proposition_id"],
+        "subject_id": evaluation["subject_id"],
+        "scope_id": evaluation["scope_id"],
         "base_graph_snapshot_id": evaluation["base_graph_snapshot_id"],
         "parent_graph_snapshot_id": evaluation.get("parent_graph_snapshot_id"),
         "graph_snapshot_v2_id": evaluation["graph_snapshot_v2_id"],
@@ -156,4 +167,7 @@ def build_graph_rule_finding_candidates(
         candidates=candidates,
         status=status,
         candidate_set_sha256=canonical_digest(candidate_payload),
+        claim=installation.claim,
+        coverage_plan=installation.plan,
+        coverage_manifest=installation.coverage_manifest,
     )
