@@ -14,6 +14,7 @@ from audit_engine.semantic_audit.ae32c.assessment_trust import (
     CanonicalAssessmentScope,
     VerifiedAssessmentAuthorization,
     canonical_trust_json,
+    _VERIFIED_ASSESSMENT_AUTHORIZATION_CAPABILITY,
 )
 from audit_engine.semantic_audit.ae32c.admission_evaluator import (
     evaluate_candidate_admission,
@@ -220,6 +221,7 @@ class SourceScopeInventoryTests(unittest.TestCase):
             scope_version=receipt.scope_version,
             scope_definition_sha256=receipt.scope_definition_sha256,
             repository_id=receipt.repository_id,
+            _verification_capability=_VERIFIED_ASSESSMENT_AUTHORIZATION_CAPABILITY,
         )
         assessment = VerifiedGraphRuleCandidateAssessment(
             assessment_sha256=assessment_sha256,
