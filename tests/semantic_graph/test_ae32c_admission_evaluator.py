@@ -139,6 +139,15 @@ class AdmissionEvaluatorTests(unittest.TestCase):
         self.assertEqual(result.outcome, "BLOCKED_PROVENANCE")
         self.assertIn("verified_authorization_receipt_mismatch", result.reason_codes)
 
+    def test_malformed_nested_receipts_fail_closed_without_serialization_error(self):
+        assessment = dataclasses.replace(
+            _assessment("CONFIRMED_WITHIN_DECLARED_SCOPE"),
+            epistemic_coverage={"status": "complete"},
+        )
+        result = evaluate_candidate_admission(assessment)
+        self.assertEqual(result.outcome, "BLOCKED_PROVENANCE")
+        self.assertIsNone(result.epistemic_coverage_status)
+
     def test_receipt_digest_is_deterministic(self):
         assessment = _assessment("UNKNOWN")
         first = evaluate_candidate_admission(assessment)
