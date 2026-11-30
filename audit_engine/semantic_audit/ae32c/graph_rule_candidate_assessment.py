@@ -82,7 +82,7 @@ class VerifiedGraphRuleCandidateAssessment:
     rule_coverage_plan_sha256: str
     authorization: VerifiedAssessmentAuthorization
     epistemic_coverage: EpistemicCoverageResult | None = None
-    _verification_capability: object = field(repr=False, compare=False, default=None)
+    _verification_capability: object = field(repr=False, compare=False, init=False, default=None)
 
 
 def verify_graph_rule_candidate_assessment_capability(
@@ -416,7 +416,7 @@ def verify_signed_graph_rule_candidate_assessment(
             or not epistemic_coverage.ledger_consistent
         ):
             raise GraphRuleCandidateAssessmentError("assessment_epistemic_coverage_not_verified")
-    return VerifiedGraphRuleCandidateAssessment(
+    verified_assessment = VerifiedGraphRuleCandidateAssessment(
         expected["assessment_sha256"], expected["candidate_id"],
         expected["candidate_set_sha256"], expected["claim_id"], expected["policy_id"], expected["rule_id"],
         expected["rule_version"], expected["rule_registry_sha256"],
@@ -425,5 +425,9 @@ def verify_signed_graph_rule_candidate_assessment(
         expected["coverage_manifest_id"], expected["coverage_manifest_sha256"],
         expected["coverage_registry_id"], expected["coverage_registry_sha256"],
         expected["rule_coverage_plan_sha256"], authorization, epistemic_coverage,
+    )
+    object.__setattr__(
+        verified_assessment, "_verification_capability",
         _VERIFIED_GRAPH_RULE_ASSESSMENT_CAPABILITY,
     )
+    return verified_assessment
