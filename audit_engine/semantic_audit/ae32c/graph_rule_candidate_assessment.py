@@ -84,7 +84,7 @@ def assess_graph_rule_candidate(
 ) -> dict[str, Any]:
     """Record an explicit assessment; never create or mutate an authoritative finding."""
     _verify_candidate_set(candidate_set)
-    if decision not in _ALLOWED_DECISIONS:
+    if not isinstance(decision, str) or decision not in _ALLOWED_DECISIONS:
         raise GraphRuleCandidateAssessmentError("assessment_decision_invalid")
     for value, error in (
         (candidate_id, "candidate_id_required"),
@@ -118,10 +118,12 @@ def assess_graph_rule_candidate(
         supplied_evidence.append(reference)
     supplied_evidence.sort(key=canonical_digest)
 
+    if any(not isinstance(value, str) or not value.strip() for value in conflicting_evidence_refs):
+        raise GraphRuleCandidateAssessmentError("assessment_conflict_or_gap_reference_invalid")
+    if any(not isinstance(value, str) or not value.strip() for value in unresolved_gaps):
+        raise GraphRuleCandidateAssessmentError("assessment_conflict_or_gap_reference_invalid")
     conflicts = tuple(sorted(set(conflicting_evidence_refs)))
     gaps = tuple(sorted(set(unresolved_gaps)))
-    if any(not isinstance(value, str) or not value.strip() for value in conflicts + gaps):
-        raise GraphRuleCandidateAssessmentError("assessment_conflict_or_gap_reference_invalid")
 
     if decision == "CONFIRMED_WITHIN_DECLARED_SCOPE":
         if candidate.get("status") != "CANDIDATE_WITHIN_DECLARED_SCOPE":
@@ -149,6 +151,11 @@ def assess_graph_rule_candidate(
         "rule_registry_sha256": candidate["rule_registry_sha256"],
         "evaluation_sha256": candidate["evaluation_sha256"],
         "match_id": candidate["match_id"],
+        "candidate_status": candidate["status"],
+        "source_coverage_status": candidate.get("source_coverage_status"),
+        "required_evidence_kinds": list(candidate.get("required_evidence_kinds", [])),
+        "required_coverage_dimensions": list(candidate.get("required_coverage_dimensions", [])),
+        "source_references": [dict(row) for row in candidate.get("source_references", [])],
         "matched_subgraph_sha256": candidate["matched_subgraph_sha256"],
         "source_snapshot_id": candidate["source_snapshot_id"],
         "graph_snapshot_v2_id": candidate["graph_snapshot_v2_id"],
