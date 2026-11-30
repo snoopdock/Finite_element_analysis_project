@@ -58,11 +58,11 @@ def _policy_body(*, decision_values=None, scope_paths=None, exclude_paths=None, 
             "scope_ids": ["source-scope-0001"],
         }],
         "scopes": [{
-            "scope_id": "source-scope-0001",
+            "scope_id": "scope:repo",
             "scope_version": "1",
             "repository_id": REPOSITORY_ID,
-            "include_paths": scope_paths or ["audit_engine"],
-            "exclude_paths": exclude_paths if exclude_paths is not None else ["audit_engine/generated"],
+            "include_paths": scope_paths or ["src"],
+            "exclude_paths": exclude_paths if exclude_paths is not None else [],
         }],
     }
 
@@ -123,12 +123,16 @@ def _fixtures(*, revoked_at=None, not_after=1_900_000_000, decision_values=None,
 
 
 def _envelope(private_key, *, decision="CONFIRMED_WITHIN_DECLARED_SCOPE",
-              scope_id="source-scope-0001", rule_id=RULE_ID, rule_version=RULE_VERSION):
+              scope_id="scope:repo", rule_id=RULE_ID, rule_version=RULE_VERSION):
     payload = {
         "schema": "ae32c/graph-rule-candidate-assessment/v1",
         "decision": decision,
         "candidate_id": "candidate-0001",
         "candidate_set_sha256": "1" * 64,
+        "claim_id": "claim:demo",
+        "proposition_id": "prop:demo",
+        "subject_id": "repository",
+        "policy_id": "assessment-policy-0001",
         "rule_id": rule_id,
         "rule_version": rule_version,
         "rule_registry_sha256": RULE_REGISTRY_SHA256,
@@ -167,7 +171,7 @@ class AssessmentTrustTests(unittest.TestCase):
         self.assertEqual(receipt.assessor_id, "assessor-0001")
         self.assertEqual(receipt.signer_key_id, "assessor-key-0001")
         self.assertEqual(receipt.rule_id, RULE_ID)
-        self.assertEqual(receipt.scope_id, "source-scope-0001")
+        self.assertEqual(receipt.scope_id, "scope:repo")
         self.assertEqual(receipt.scope_definition_sha256, policy.scopes["source-scope-0001"].definition_sha256)
         self.assertTrue(receipt.assessment_sha256)
 
@@ -247,9 +251,9 @@ class AssessmentTrustTests(unittest.TestCase):
 
     def test_rejects_noncanonical_scope_path_sets(self):
         cases = [
-            (["audit_engine/../tests"], ["audit_engine/generated"], "assessment_scope_include_path_invalid"),
-            (["audit_engine", "audit_engine/semantic_audit"], ["audit_engine/generated"], "assessment_scope_include_paths_overlap"),
-            (["audit_engine"], ["tests"], "assessment_scope_exclusion_outside_inclusion"),
+            (["src/../tests"], ["src/generated"], "assessment_scope_include_path_invalid"),
+            (["src", "src/nested"], ["src/generated"], "assessment_scope_include_paths_overlap"),
+            (["src"], ["tests"], "assessment_scope_exclusion_outside_inclusion"),
         ]
         for includes, excludes, code in cases:
             with self.subTest(code=code):
