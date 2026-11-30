@@ -90,6 +90,7 @@ class AssessmentGrant:
     authority_id: str
     rule_id: str
     rule_version: str
+    rule_registry_sha256: str
     decisions: tuple[str, ...]
     scope_ids: tuple[str, ...]
 
@@ -324,7 +325,7 @@ def verify_signed_assessment_authorization(
         raise AssessmentTrustError("assessment_payload_invalid")
     required = {
         "schema", "decision", "candidate_id", "candidate_set_sha256", "rule_id",
-        "rule_version", "rule_registry_sha256", "assessor_id", "authority_id", "policy_version", "scope_id", "rule_registry_sha256",
+        "rule_version", "rule_registry_sha256", "assessor_id", "authority_id", "policy_version", "scope_id", "rule_registry_sha256", "rule_registry_sha256",
         "source_snapshot_id", "graph_snapshot_v2_id", "assessment_sha256",
     }
     if not required.issubset(assessment):
