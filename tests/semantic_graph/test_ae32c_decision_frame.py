@@ -172,6 +172,9 @@ class DecisionFrameTests(unittest.TestCase):
         self.assertEqual(payload["candidate"]["matched_edge_ids"], candidate["edge_ids"])
         self.assertEqual(payload["scope"]["include_paths"], list(self.source.scope.include_paths))
         self.assertEqual(payload["provenance"]["source_scope_inventory_sha256"], receipt.in_scope_inventory_sha256)
+        self.assertEqual(payload["provenance"]["source_commit_oid"], receipt.commit_oid)
+        self.assertEqual(payload["provenance"]["graph_manifest_sha256"], receipt.graph_manifest_sha256)
+        self.assertEqual(payload["provenance"]["execution_report_sha256"], receipt.execution_report_sha256)
         self.assertIn("not an authoritative finding-ledger entry", payload["non_claims"][0].lower())
         self.assertEqual(
             candidate_set_before,
