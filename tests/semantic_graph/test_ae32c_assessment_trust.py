@@ -65,7 +65,7 @@ def _policy_body(*, decision_values=None, scope_paths=None):
 
 
 def _fixtures(*, revoked_at=None, not_after=1_900_000_000, decision_values=None,
-              scope_paths=None):
+              scope_paths=None, load_policy=True):
     private_key = Ed25519PrivateKey.from_private_bytes(b"k" * 32)
     public_key = _public_bytes(private_key)
     policy_raw = canonical_trust_json(_policy_body(
@@ -111,9 +111,9 @@ def _fixtures(*, revoked_at=None, not_after=1_900_000_000, decision_values=None,
         trust_raw, expected_sha256=hashlib.sha256(trust_raw).hexdigest(),
         now_epoch=NOW,
     )
-    policy = load_assessment_trust_policy(
+    policy = (load_assessment_trust_policy(
         policy_raw, trust_config=trust, now_epoch=NOW,
-    )
+    ) if load_policy else None)
     return private_key, trust, policy, policy_raw
 
 
@@ -239,10 +239,9 @@ def test_rejects_scope_path_traversal_overlap_and_outside_exclusion():
         (["audit_engine/../tests"], "assessment_scope_include_path_invalid"),
         (["audit_engine", "audit_engine/semantic_audit"], "assessment_scope_include_paths_overlap"),
     ]:
-        private_key, trust, _, _ = _fixtures(scope_paths=paths)
-        # Rebuild a matching pinned root for malformed policy bytes.
-        body = _policy_body(scope_paths=paths)
-        raw = canonical_trust_json(body)
+        _, trust, _, raw = _fixtures(scope_paths=paths, load_policy=False)
+        with pytest.raises(AssessmentTrustError, match=code):
+            load_assessment_trust_policy(raw, trust_config=trust, now_epoch=NOW)
         with pytest.raises(AssessmentTrustError, match=code):
             load_assessment_trust_policy(raw, trust_config=trust, now_epoch=NOW)
 
