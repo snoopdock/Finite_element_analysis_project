@@ -290,7 +290,8 @@ class AE32BVerifiedProjectionIntegrationTests(unittest.TestCase):
                 "tool_trace": report.get("tool_trace"),
                 "model_action_trace": report.get("model_action_trace"),
                 "provider_calls": provider.calls if hasattr(provider, "calls") else len(provider.messages),
-            }, default=str))            self.assertEqual(report["snapshot_check_status"], "verified")
+            }, default=str))
+            self.assertEqual(report["snapshot_check_status"], "verified")
             self.assertEqual(
                 report["provenance"]["graph_snapshot_v2_id"],
                 context["manifest"]["graph_snapshot_id"],
