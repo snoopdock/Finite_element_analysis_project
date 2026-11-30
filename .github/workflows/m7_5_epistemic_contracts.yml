@@ -239,6 +239,12 @@ jobs:
             -p 'test_ae32c_graph_snapshot_v2.py' \
             -v 2>&1 | tee reports/m75-43-graph-snapshot-v2.log
 
+      - name: Install AE-32B YAML parser dependency
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install 'pyyaml>=6.0.0,<7.0.0'
+
       - name: Run M7.5.44 AE-32B verified-projection integration tests
         shell: bash
         run: |
