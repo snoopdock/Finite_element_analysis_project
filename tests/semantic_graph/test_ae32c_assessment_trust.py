@@ -55,7 +55,7 @@ def _policy_body(*, decision_values=None, scope_paths=None, exclude_paths=None, 
             "decisions": decision_values or [
                 "CONFIRMED_WITHIN_DECLARED_SCOPE", "NEEDS_REVIEW", "UNKNOWN",
             ],
-            "scope_ids": ["source-scope-0001"],
+            "scope_ids": ["scope:repo"],
         }],
         "scopes": [{
             "scope_id": "scope:repo",
@@ -158,8 +158,8 @@ class AssessmentTrustTests(unittest.TestCase):
     def test_loads_policy_only_from_external_root_pin_and_resolves_scope(self):
         private_key, trust, policy, _ = _fixtures()
         self.assertEqual(policy.policy_id, "assessment-policy-0001")
-        self.assertEqual(policy.scopes["source-scope-0001"].include_paths, ("audit_engine",))
-        self.assertEqual(policy.scopes["source-scope-0001"].exclude_paths, ("audit_engine/generated",))
+        self.assertEqual(policy.scopes["scope:repo"].include_paths, ("src",))
+        self.assertEqual(policy.scopes["source-scope-0001"].exclude_paths, ())
         self.assertTrue(policy.scopes["source-scope-0001"].definition_sha256)
         self.assertTrue(trust.signers["assessor-key-0001"].is_valid_for(ASSESSMENT_ROLE, NOW))
 
