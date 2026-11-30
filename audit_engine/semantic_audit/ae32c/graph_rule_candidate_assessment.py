@@ -16,8 +16,11 @@ from audit_engine.semantic_audit.ae32c.graph_rule_engine import (
 from audit_engine.semantic_audit.ae32c.projection_input import canonical_digest
 from audit_engine.semantic_audit.epistemic.assurance import AssuranceClaim
 from audit_engine.semantic_audit.epistemic.coverage import (
-    EpistemicCoverageManifest, ObligationDisposition,
+    EpistemicCoverageManifest, EpistemicCoverageResult,
+    EpistemicCoverageStatus, ObligationDisposition, evaluate_epistemic_coverage,
 )
+from audit_engine.semantic_audit.epistemic.assurance_store import AssuranceStore
+from audit_engine.semantic_audit.epistemic.store import EpistemicStore
 from audit_engine.semantic_audit.epistemic.rule_coverage import (
     RuleCoveragePlan, RuleCoverageDerivationError, verify_rule_derived_manifest,
 )
@@ -67,6 +70,7 @@ class VerifiedGraphRuleCandidateAssessment:
     decision: str
     scope_id: str
     authorization: VerifiedAssessmentAuthorization
+    epistemic_coverage: EpistemicCoverageResult | None = None
 
 
 def _verify_candidate_set(candidate_set: GraphRuleCandidateSet) -> None:
@@ -307,6 +311,8 @@ def verify_signed_graph_rule_candidate_assessment(
     policy_raw: bytes,
     trust_config: TrustConfiguration,
     now_epoch: int,
+    assurance_store: AssuranceStore | None = None,
+    epistemic_store: EpistemicStore | None = None,
 ) -> VerifiedGraphRuleCandidateAssessment:
     """Verify that a signed assessment is exactly the assessment of this candidate set.
 
@@ -369,9 +375,22 @@ def verify_signed_graph_rule_candidate_assessment(
     )
     if authorization.assessment_sha256 != expected["assessment_sha256"]:
         raise GraphRuleCandidateAssessmentError("signed_assessment_authorization_digest_mismatch")
+    epistemic_coverage = None
+    if expected["decision"] == "CONFIRMED_WITHIN_DECLARED_SCOPE":
+        if not isinstance(assurance_store, AssuranceStore) or not isinstance(epistemic_store, EpistemicStore):
+            raise GraphRuleCandidateAssessmentError("assessment_persisted_coverage_stores_required")
+        epistemic_coverage = evaluate_epistemic_coverage(
+            expected["claim_id"], candidate_set.coverage_manifest,
+            assurance_store, epistemic_store,
+        )
+        if (
+            epistemic_coverage.status is not EpistemicCoverageStatus.EVIDENCE_COMPLETE_WITHIN_DECLARED_MANIFEST
+            or not epistemic_coverage.ledger_consistent
+        ):
+            raise GraphRuleCandidateAssessmentError("assessment_epistemic_coverage_not_verified")
     return VerifiedGraphRuleCandidateAssessment(
         expected["assessment_sha256"], expected["candidate_id"],
         expected["candidate_set_sha256"], expected["claim_id"], expected["policy_id"], expected["rule_id"],
         expected["rule_version"], expected["rule_registry_sha256"],
-        expected["decision"], expected["scope_id"], authorization,
+        expected["decision"], expected["scope_id"], authorization, epistemic_coverage,
     )
