@@ -260,6 +260,7 @@ class RepositoryInvestigator:
         self._expected_graph_fingerprint = getattr(self.evidence_tools, "graph_fingerprint", None)
         initial_v2_manifest = getattr(self.evidence_tools, "graph_snapshot_v2_manifest", None)
         self._expected_graph_snapshot_v2_id = (initial_v2_manifest or {}).get("graph_snapshot_id")
+        self._expected_graph_snapshot_v2_manifest_sha256 = (initial_v2_manifest or {}).get("manifest_sha256")
         self._expected_parent_graph_snapshot_id = ((initial_v2_manifest or {}).get("parent") or {}).get("graph_snapshot_id")
         initial_projection_verification = getattr(self.evidence_tools, "projection_verification", None)
         self._expected_projection_verification_id = (initial_projection_verification or {}).get("verification_id")
@@ -720,6 +721,20 @@ class RepositoryInvestigator:
             if expected_graph_hash and getattr(self.evidence_tools, "graph_fingerprint", None) != expected_graph_hash:
                 self._snapshot_check_status = "graph_identity_changed"
                 return False, "graph_fingerprint_changed"
+            current_v2_manifest = getattr(self.evidence_tools, "graph_snapshot_v2_manifest", None) or {}
+            current_projection_verification = getattr(self.evidence_tools, "projection_verification", None) or {}
+            current_v2_identity = current_v2_manifest.get("graph_snapshot_id")
+            current_v2_manifest_sha = current_v2_manifest.get("manifest_sha256")
+            current_parent_snapshot_id = (current_v2_manifest.get("parent") or {}).get("graph_snapshot_id")
+            current_verification_id = current_projection_verification.get("verification_id")
+            if (
+                current_v2_identity != self._expected_graph_snapshot_v2_id
+                or current_v2_manifest_sha != self._expected_graph_snapshot_v2_manifest_sha256
+                or current_parent_snapshot_id != self._expected_parent_graph_snapshot_id
+                or current_verification_id != self._expected_projection_verification_id
+            ):
+                self._snapshot_check_status = "graph_snapshot_v2_identity_changed"
+                return False, "graph_snapshot_v2_changed"
             if graph is not None and expected_graph_hash:
                 from audit_engine.semantic_audit.graph.analysis.identity import graph_fingerprint
                 if graph_fingerprint(graph) != expected_graph_hash:
