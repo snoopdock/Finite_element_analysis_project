@@ -21,6 +21,7 @@ on:
       - "audit_engine/semantic_audit/ae32c/graph_rule_candidate_assessment.py"
       - "tests/semantic_graph/test_ae32c_graph_rule_candidate_assessment.py"
       - "docs/audit-engine/AE-32C-M7.5.49-Finding-Candidate-Assessment-Contract.md"
+      - "docs/audit-engine/AE-32C-M7.5.50-Assessed-Finding-to-Decision-Frame-Admission-Contract.md"
       - "tests/semantic_graph/test_ae32c_graph_rule_finding_candidates.py"
       - "docs/audit-engine/AE-32C-M7.5.48-Graph-Derived-Finding-and-Remediation-Decision-Contract.md"
       - "tests/semantic_graph/test_ae32c_graph_rule_engine.py"
