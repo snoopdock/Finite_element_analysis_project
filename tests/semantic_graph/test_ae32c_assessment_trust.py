@@ -242,8 +242,6 @@ def test_rejects_scope_path_traversal_overlap_and_outside_exclusion():
         _, trust, _, raw = _fixtures(scope_paths=paths, load_policy=False)
         with pytest.raises(AssessmentTrustError, match=code):
             load_assessment_trust_policy(raw, trust_config=trust, now_epoch=NOW)
-        with pytest.raises(AssessmentTrustError, match=code):
-            load_assessment_trust_policy(raw, trust_config=trust, now_epoch=NOW)
 
 
 def test_verifier_reloads_policy_bytes_instead_of_trusting_mutable_object_fields():
