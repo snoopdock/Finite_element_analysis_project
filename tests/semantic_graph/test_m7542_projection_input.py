@@ -97,7 +97,7 @@ class ProjectionInputEnvelopeTests(unittest.TestCase):
         self.plan = derive_rule_coverage_plan(
             self.claim, source_snapshot_id=self.source["source_snapshot_id"],
             graph_snapshot_id=self.base_manifest["graph_snapshot_id"],
-            rule_ids=(rule_id,),
+            rule_ids=("AE32A-GRAPH-SERVICE-UNUSED",),
         )
         self.coverage_manifest = build_rule_derived_coverage_manifest(
             self.claim, self.plan,
@@ -234,7 +234,7 @@ class ProjectionInputEnvelopeTests(unittest.TestCase):
         plan = derive_rule_coverage_plan(
             self.claim, source_snapshot_id=self.source["source_snapshot_id"],
             graph_snapshot_id=manifest["graph_snapshot_id"],
-            rule_ids=("AE32A-GRAPH-SERVICE-UNUSED",),
+            rule_ids=(rule_id,),
         )
         coverage = build_rule_derived_coverage_manifest(
             self.claim, plan,
