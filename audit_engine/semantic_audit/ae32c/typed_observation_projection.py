@@ -221,10 +221,22 @@ def _build_desired_projection(
                 raise TypedObservationProjectionError("projection_candidate_or_outcome_missing")
             if outcome.get("outcome_id") != outcome_id:
                 raise TypedObservationProjectionError("projection_outcome_identity_mismatch")
-            if candidate.get("source_path") != source_path or candidate.get(
-                "source_content_sha256"
-            ) != source_hash:
+            if (
+                candidate.get("source_snapshot_id") != source_snapshot_id
+                or candidate.get("source_path") != source_path
+                or candidate.get("source_content_sha256") != source_hash
+                or candidate.get("extractor_id") != observation.get("extractor_id")
+                or candidate.get("extractor_version") != observation.get("extractor_version")
+            ):
                 raise TypedObservationProjectionError("projection_candidate_source_binding_mismatch")
+            if (
+                outcome.get("source_snapshot_id") != source_snapshot_id
+                or outcome.get("source_path") != source_path
+                or outcome.get("source_content_sha256") != source_hash
+                or outcome.get("extractor_id") != observation.get("extractor_id")
+                or outcome.get("extractor_version") != observation.get("extractor_version")
+            ):
+                raise TypedObservationProjectionError("projection_outcome_source_binding_mismatch")
             candidate_node_id = add_node(_node(
                 _node_id("extractor-candidate", {
                     "source_snapshot_id": source_snapshot_id,
