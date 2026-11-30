@@ -15,6 +15,7 @@ from audit_engine.semantic_audit.ae32c.admission_evaluator import (
     verify_admission_evaluation,
 )
 from audit_engine.semantic_audit.ae32c.assessment_trust import (
+    canonical_trust_json,
     verify_assessment_authorization_capability,
 )
 from audit_engine.semantic_audit.ae32c.graph_rule_candidate_assessment import (
@@ -74,9 +75,7 @@ def verify_decision_frame(frame: DecisionFrame) -> bool:
         payload = frame.payload()
     except (TypeError, ValueError, json.JSONDecodeError):
         return False
-    canonical = json.dumps(
-        payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
-    )
+    canonical = canonical_trust_json(payload).decode("utf-8")
     return (
         canonical == frame.canonical_payload_json
         and payload.get("schema") == "ae32c/decision-frame/v1"
@@ -96,7 +95,7 @@ def _assessment_payload(
         raise DecisionFrameError("verified_signed_assessment_payload_invalid") from exc
     if not isinstance(payload, dict):
         raise DecisionFrameError("verified_signed_assessment_payload_invalid")
-    if json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False) != raw:
+    if canonical_trust_json(payload).decode("utf-8") != raw:
         raise DecisionFrameError("verified_signed_assessment_payload_not_canonical")
     digest_payload = {key: value for key, value in payload.items() if key != "assessment_sha256"}
     if (
@@ -271,9 +270,7 @@ def build_decision_frame(
         "decision_objective": "UNSPECIFIED",
         "non_claims": list(_FRAME_NON_CLAIMS),
     }
-    canonical = json.dumps(
-        payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
-    )
+    canonical = canonical_trust_json(payload).decode("utf-8")
     frame = DecisionFrame(
         decision_frame_id=canonical_digest(payload),
         canonical_payload_json=canonical,
