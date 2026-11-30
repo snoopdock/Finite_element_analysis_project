@@ -84,6 +84,16 @@ class CanonicalAssessmentScope:
     exclude_paths: tuple[str, ...]
     definition_sha256: str
 
+    def contains_path(self, value: Any) -> bool:
+        try:
+            path = _path(value, "assessment_scope_candidate_path_invalid")
+        except AssessmentTrustError:
+            return False
+        return (
+            any(_within(path, root) for root in self.include_paths)
+            and not any(_within(path, root) for root in self.exclude_paths)
+        )
+
 
 @dataclass(frozen=True)
 class AssessmentGrant:
@@ -118,6 +128,7 @@ class AssessmentTrustPolicy:
 @dataclass(frozen=True)
 class VerifiedAssessmentAuthorization:
     assessment_sha256: str
+    claim_id: str
     policy_id: str
     policy_version: str
     policy_sha256: str
@@ -324,8 +335,9 @@ def verify_signed_assessment_authorization(
     if not isinstance(assessment, Mapping):
         raise AssessmentTrustError("assessment_payload_invalid")
     required = {
-        "schema", "decision", "candidate_id", "candidate_set_sha256", "rule_id",
-        "rule_version", "rule_registry_sha256", "assessor_id", "authority_id",
+        "schema", "decision", "candidate_id", "candidate_set_sha256", "claim_id",
+        "proposition_id", "subject_id", "rule_id", "rule_version",
+        "rule_registry_sha256", "assessor_id", "authority_id", "policy_id",
         "policy_version", "scope_id", "source_snapshot_id", "graph_snapshot_v2_id",
         "assessment_sha256",
     }
@@ -340,6 +352,8 @@ def verify_signed_assessment_authorization(
                   "scope_id", "source_snapshot_id", "graph_snapshot_v2_id"):
         if not isinstance(assessment.get(field), str) or not assessment[field].strip():
             raise AssessmentTrustError("assessment_payload_identity_invalid")
+    if assessment["policy_id"] != policy.policy_id:
+        raise AssessmentTrustError("assessment_policy_id_mismatch")
     if assessment["policy_version"] != policy.policy_version:
         raise AssessmentTrustError("assessment_policy_version_mismatch")
     assessor = policy.assessors.get(assessment["assessor_id"])
@@ -374,6 +388,7 @@ def verify_signed_assessment_authorization(
     except (ValueError, InvalidSignature) as exc:
         raise AssessmentTrustError("assessment_signature_verification_failed") from exc
     return VerifiedAssessmentAuthorization(
+        assessment["claim_id"],
         assessment["assessment_sha256"], policy.policy_id, policy.policy_version,
         policy.digest, assessment["assessor_id"], key_id, assessment["authority_id"],
         assessment["rule_id"], assessment["rule_version"], assessment["decision"],
