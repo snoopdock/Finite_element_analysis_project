@@ -26,7 +26,7 @@ from audit_engine.semantic_audit.ae32c.rule_contracts import (
 )
 
 ASSESSMENT_TRUST_SCHEMA = "ae32c/assessment-trust-policy/v1"
-ASSESSMENT_SIGNATURE_DOMAIN = b"AE32C-GRAPH-RULE-ASSESSMENT-V1\\0"
+ASSESSMENT_SIGNATURE_DOMAIN = b"AE32C-GRAPH-RULE-ASSESSMENT-V1\0"
 ASSESSMENT_ROLE = "graph_rule_assessor"
 _ALLOWED_DECISIONS = frozenset({
     "CONFIRMED_WITHIN_DECLARED_SCOPE", "DISPUTED", "UNKNOWN",
