@@ -144,6 +144,8 @@ def _validate_portable_path(path: str) -> None:
         or "\\" in path or any(part in {"", ".", ".."} for part in path.split("/"))
     ):
         raise SourceScopeInventoryError("source_scope_path_not_canonical")
+    if path != unicodedata.normalize("NFC", path):
+        raise SourceScopeInventoryError("source_scope_path_not_unicode_nfc")
     for segment in path.split("/"):
         if segment.endswith((" ", ".")) or ":" in segment:
             raise SourceScopeInventoryError("source_scope_path_has_platform_alias")
@@ -371,8 +373,10 @@ def verify_source_scope_inventory(
         path = entry["path"]
         unit = unit_by_path[path]
         if (
-            unit.get("mode") != entry.get("mode")
+            entry.get("path") != path
+            or unit.get("mode") != entry.get("mode")
             or unit.get("object_type") != entry.get("object_type")
+            or unit.get("git_object_oid") != entry.get("git_object_oid")
             or unit.get("content_sha256") != entry.get("content_sha256")
         ):
             raise SourceScopeInventoryError("source_unit_git_inventory_binding_mismatch:" + path)
