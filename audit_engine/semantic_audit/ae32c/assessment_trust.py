@@ -149,7 +149,7 @@ class VerifiedAssessmentAuthorization:
     verified_at: int
     policy_expires_at: int
     trust_configuration_expires_at: int
-    _verification_capability: object = field(repr=False, compare=False)
+    _verification_capability: object = field(repr=False, compare=False, init=False, default=None)
 
 
 def verify_assessment_authorization_capability(
@@ -427,7 +427,7 @@ def verify_signed_assessment_authorization(
         )
     except (ValueError, InvalidSignature) as exc:
         raise AssessmentTrustError("assessment_signature_verification_failed") from exc
-    return VerifiedAssessmentAuthorization(
+    authorization = VerifiedAssessmentAuthorization(
         assessment["assessment_sha256"], assessment["claim_id"],
         policy.policy_id, policy.policy_version,
         policy.digest, assessment["assessor_id"], key_id, assessment["authority_id"],
@@ -435,5 +435,9 @@ def verify_signed_assessment_authorization(
         assessment["decision"],
         scope.scope_id, scope.scope_version, scope.definition_sha256, policy.repository_id,
         now_epoch, policy.expires_at, trust_config.expires_at,
+    )
+    object.__setattr__(
+        authorization, "_verification_capability",
         _VERIFIED_ASSESSMENT_AUTHORIZATION_CAPABILITY,
     )
+    return authorization
