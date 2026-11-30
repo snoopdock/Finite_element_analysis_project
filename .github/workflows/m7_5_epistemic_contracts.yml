@@ -12,6 +12,7 @@ on:
       - "audit_engine/semantic_audit/epistemic/**"
       - "audit_engine/semantic_audit/ae32c/projection_input.py"
       - "audit_engine/semantic_audit/ae32c/typed_observation_projection.py"
+      - "docs/audit-engine/AE-32C-M7.5.42u-Detached-Typed-Observation-Projection.md"
       - "tests/semantic_graph/test_m75_epistemic_contracts.py"
       - "tests/semantic_graph/test_m75_epistemic_store.py"
       - "tests/semantic_graph/test_m75_epistemic_completeness.py"
