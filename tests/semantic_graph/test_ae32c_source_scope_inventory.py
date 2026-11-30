@@ -221,6 +221,9 @@ class SourceScopeInventoryTests(unittest.TestCase):
             scope_version=receipt.scope_version,
             scope_definition_sha256=receipt.scope_definition_sha256,
             repository_id=receipt.repository_id,
+            verified_at=100,
+            policy_expires_at=200,
+            trust_configuration_expires_at=300,
             _verification_capability=_VERIFIED_ASSESSMENT_AUTHORIZATION_CAPABILITY,
         )
         assessment = VerifiedGraphRuleCandidateAssessment(
@@ -257,7 +260,7 @@ class SourceScopeInventoryTests(unittest.TestCase):
             ),
         )
         admitted = evaluate_candidate_admission(
-            assessment, source_scope_receipt=receipt,
+            assessment, source_scope_receipt=receipt, now_epoch=150,
         )
         self.assertEqual(admitted.outcome, "ADMITTED_WITHIN_DECLARED_SCOPE")
         self.assertTrue(admitted.source_scope_verified)
@@ -270,7 +273,7 @@ class SourceScopeInventoryTests(unittest.TestCase):
             receipt, scope_definition_sha256="0" * 64,
         )
         blocked = evaluate_candidate_admission(
-            assessment, source_scope_receipt=tampered_receipt,
+            assessment, source_scope_receipt=tampered_receipt, now_epoch=150,
         )
         self.assertEqual(blocked.outcome, "BLOCKED_PROVENANCE")
         self.assertFalse(blocked.source_scope_verified)
@@ -283,7 +286,7 @@ class SourceScopeInventoryTests(unittest.TestCase):
             receipt_sha256=canonical_digest(mismatched_plan.payload()),
         )
         blocked_plan = evaluate_candidate_admission(
-            assessment, source_scope_receipt=mismatched_plan,
+            assessment, source_scope_receipt=mismatched_plan, now_epoch=150,
         )
         self.assertEqual(blocked_plan.outcome, "BLOCKED_PROVENANCE")
         self.assertFalse(blocked_plan.source_scope_verified)
