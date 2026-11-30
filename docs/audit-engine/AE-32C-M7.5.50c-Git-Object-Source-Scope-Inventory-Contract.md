@@ -1,7 +1,7 @@
 # AE-32C M7.5.50c — Git-object source-scope inventory contract
 
 **Branch:** `stage1/section-uuids`  
-**Status:** implementation and adversarial tests added; exact-source CI pending.  
+**Status:** implementation and adversarial tests added; exact-source CI for verifier-capability and exact rule-coverage-plan binding pending.  
 **Depends on:** M7.5.50a signed assessment authorization and M7.5.50b admission evaluation.
 
 ## 1. Purpose and boundary
@@ -66,7 +66,7 @@ The immutable receipt binds:
 - projection-verification identity;
 - explicit `source_scope_verified = true` and receipt digest.
 
-M7.5.50b accepts this receipt only when its digest is valid and its source, claim, candidate-set, rule, graph, projection, coverage, policy, scope and repository identities match the verified assessment authorization.
+M7.5.50b accepts this receipt only when its verifier-issued in-process capability and digest are valid and its source, claim, candidate-set, rule, rule-coverage-plan, graph, projection, coverage, policy, scope and repository identities match the verified assessment authorization. The digest is an integrity commitment, not an authenticity proof. The capability prevents a caller from supplying a merely self-constructed dataclass as if the verifier had run; it is process-local and is not a cryptographic defense against arbitrary code execution inside the trusted Python process.
 
 ## 4. Fail-closed object handling
 
@@ -90,7 +90,7 @@ The positive admission integration test exercises the receipt-to-assessment iden
 
 ## 6. Validation and remaining work
 
-The current source-scope suite tests exact Git inventory and base/child graph-node reconciliation, claim-scope mismatch, empty scope, missing base-graph representation, candidate-set tampering, Git object identity rebinding, portable path aliases and the positive/negative admission receipt binding.
+The current source-scope suite tests exact Git inventory and base/child graph-node reconciliation, claim-scope mismatch, empty scope, missing base-graph representation, candidate-set tampering, Git object identity rebinding, portable path aliases, rejection of caller-constructed receipts, rehashed source-unit tampering, and positive/negative admission receipt binding including rule-coverage-plan rebinding.
 
 The following adversarial cases remain candidates for dedicated integration fixtures: actual committed symlink and gitlink entries in an in-scope repository; an LFS pointer blob; a deliberately missing/corrupt Git object; and paired case-fold/Unicode alias paths in the same committed tree. Their production handling is fail-closed in the verifier/provider path, but the current focused fixture does not yet independently exercise every object class.
 
