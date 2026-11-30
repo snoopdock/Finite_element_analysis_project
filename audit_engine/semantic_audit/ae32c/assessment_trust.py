@@ -338,7 +338,8 @@ def verify_signed_assessment_authorization(
         "schema", "decision", "candidate_id", "candidate_set_sha256", "claim_id",
         "proposition_id", "subject_id", "rule_id", "rule_version",
         "rule_registry_sha256", "assessor_id", "authority_id", "policy_id",
-        "policy_version", "scope_id", "source_snapshot_id", "graph_snapshot_v2_id",
+        "policy_version", "policy_sha256", "scope_id", "scope_definition_sha256",
+        "source_snapshot_id", "graph_snapshot_v2_id",
         "assessment_sha256",
     }
     if not required.issubset(assessment):
@@ -350,13 +351,16 @@ def verify_signed_assessment_authorization(
     for field in ("candidate_id", "candidate_set_sha256", "claim_id", "proposition_id",
                   "subject_id", "rule_id", "rule_version", "rule_registry_sha256",
                   "assessor_id", "authority_id", "policy_id", "policy_version",
-                  "scope_id", "source_snapshot_id", "graph_snapshot_v2_id"):
+                  "policy_sha256", "scope_id", "scope_definition_sha256",
+                  "source_snapshot_id", "graph_snapshot_v2_id"):
         if not isinstance(assessment.get(field), str) or not assessment[field].strip():
             raise AssessmentTrustError("assessment_payload_identity_invalid")
     if assessment["policy_id"] != policy.policy_id:
         raise AssessmentTrustError("assessment_policy_id_mismatch")
     if assessment["policy_version"] != policy.policy_version:
         raise AssessmentTrustError("assessment_policy_version_mismatch")
+    if assessment["policy_sha256"] != policy.digest:
+        raise AssessmentTrustError("assessment_policy_digest_mismatch")
     assessor = policy.assessors.get(assessment["assessor_id"])
     if assessor is None or assessor["authority_id"] != assessment["authority_id"]:
         raise AssessmentTrustError("assessment_assessor_or_authority_not_authorized")
@@ -376,6 +380,8 @@ def verify_signed_assessment_authorization(
     scope = policy.scopes.get(assessment["scope_id"])
     if scope is None or scope.scope_id not in grant.scope_ids:
         raise AssessmentTrustError("assessment_scope_not_authorized")
+    if assessment["scope_definition_sha256"] != scope.definition_sha256:
+        raise AssessmentTrustError("assessment_scope_definition_digest_mismatch")
     signature_text = _text(envelope["signature_ed25519"], "assessment_signature_invalid", 128)
     try:
         signature = base64.b64decode(signature_text, validate=True)
