@@ -199,7 +199,7 @@ class GraphRuleCandidateAssessmentTests(unittest.TestCase):
             self._assess(scope_id="wider-repository-scope")
 
     def test_signed_assessment_rejects_source_paths_outside_canonical_scope(self):
-        private_key, trust, _policy, policy_raw = assessment_trust_fixtures(
+        private_key, trust, policy, policy_raw = assessment_trust_fixtures(
             scope_paths=["other"],
         )
         assessment = self._assess(
@@ -256,7 +256,7 @@ class GraphRuleCandidateAssessmentTests(unittest.TestCase):
         self.assertEqual(receipt.authorization.scope_id, "scope:repo")
 
     def test_signed_assessment_cannot_rebind_candidate_set_identity(self):
-        private_key, trust, _policy, policy_raw = assessment_trust_fixtures()
+        private_key, trust, policy, policy_raw = assessment_trust_fixtures()
         assessment = self._assess(
             assessor_id="assessor-0001",
             authority_id="authority-team-0001",
