@@ -257,9 +257,11 @@ A feature is eligible only when it replaces an existing mechanism, removes compl
 
 ## 9. Immediate next action
 
-Start with **S0 only**. Refresh Graphify against the exact current `stage1/section-uuids` HEAD, complete the source/import/workflow/test inventory, and publish the resulting ownership map. Do not move or rewrite source files during S0.
+**S0 is complete** for the structural baseline and Graphify refresh. Its findings and known limitations are recorded in `AE-46-S0-Repository-Structural-Baseline.md`. The Graphify snapshot is pinned to source commit `bda7ed221b30e55257891d2b87f7d20d76b4a7e4`; subsequent AE-46 commits changed documentation only.
 
-The next milestone must be selected from S0 evidence, not from assumptions in this roadmap.
+Proceed with **S1 only**: complete the per-module import/consumer/dependency map, establish the generic-versus-consumer-specific boundary for each graph-runtime module, and define the minimal target layout under the now-confirmed standalone `graph_engine/` package. Include test, script, workflow, and documentation consumers. Do not move or rewrite source files during S1.
+
+S1 must explicitly resolve the `AuditWorkingMemory` dependency in graph analysis, the mixed scientific/SAT-audit domain integration, and the ownership of RDF/OWL modules. Keep LLM/provider and solver systems outside Graph Engine. The next source-changing trial cannot begin until S1's dependency map and target ownership decisions are reviewed and recorded.
 
 ## 10. Completion definition
 
