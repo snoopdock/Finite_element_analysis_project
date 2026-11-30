@@ -145,6 +145,8 @@ class VerifiedAssessmentAuthorization:
     scope_id: str
     scope_version: str
     scope_definition_sha256: str
+    scope_include_paths: tuple[str, ...]
+    scope_exclude_paths: tuple[str, ...]
     repository_id: int
     verified_at: int
     policy_expires_at: int
@@ -433,7 +435,8 @@ def verify_signed_assessment_authorization(
         policy.digest, assessment["assessor_id"], key_id, assessment["authority_id"],
         assessment["rule_id"], assessment["rule_version"], assessment["rule_registry_sha256"],
         assessment["decision"],
-        scope.scope_id, scope.scope_version, scope.definition_sha256, policy.repository_id,
+        scope.scope_id, scope.scope_version, scope.definition_sha256,
+        scope.include_paths, scope.exclude_paths, policy.repository_id,
         now_epoch, policy.expires_at, trust_config.expires_at,
     )
     object.__setattr__(
