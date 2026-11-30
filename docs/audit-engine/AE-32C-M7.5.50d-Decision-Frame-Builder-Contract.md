@@ -1,7 +1,7 @@
 # AE-32C M7.5.50d — Immutable decision-frame builder contract
 
 **Branch:** `stage1/section-uuids`  
-**Status:** implementation and focused tests added; exact-source CI pending.  
+**Status:** exact-source CI passed in [run 46446457499](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46446457499), validating source SHA `48cea0455950ce8303cbed4349fec7a327fb566a`; the focused decision-frame test passed and the full workflow passed 277 tests across 24 invocations.  
 **Depends on:** M7.5.50a signed assessment trust, M7.5.50b admission evaluator, M7.5.50c Git-object source-scope inventory.
 
 ## 1. Purpose
@@ -97,4 +97,4 @@ The focused test must prove:
 
 The current positive frame test uses a test fixture that issues verifier capabilities directly to isolate the builder's contract and identity checks. It is not a production end-to-end signed-assessment campaign. A production-shaped integration fixture must still run the real Ed25519 signed-assessment consumer, persisted assurance/epistemic stores, source-scope verifier and admission evaluator as one chain.
 
-M7.5.50d does not establish semantic truth, scientific or FEM model adequacy, numerical convergence, solver correctness, repository-wide completeness, or global optimality. Exact-source CI evidence will be linked after the workflow completes.
+M7.5.50d does not establish semantic truth, scientific or FEM model adequacy, numerical convergence, solver correctness, repository-wide completeness, or global optimality. Exact-source evidence: [M7.5.50d validation record](AE-32C-M7.5.50d-Validation-Record-46446457499.md). The record distinguishes the typed test fixture from the production-shaped signed-assessment/persisted-evidence integration still required by M7.5.50e.
