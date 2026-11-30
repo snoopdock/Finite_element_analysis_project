@@ -122,7 +122,7 @@ class DecisionFrameTests(unittest.TestCase):
             source_snapshot_id=receipt.source_snapshot_id,
             graph_snapshot_v2_id=receipt.graph_snapshot_v2_id,
             projection_verification_id=receipt.projection_verification_id,
-            coverage_manifest_id=receipt.coverage_manifest_id,
+            coverage_manifest_id=self.source.candidates.evaluation["coverage_manifest_id"],
             coverage_manifest_sha256=receipt.coverage_manifest_sha256,
             coverage_registry_id=self.source.candidates.evaluation["coverage_registry_id"],
             coverage_registry_sha256=self.source.candidates.evaluation["coverage_registry_sha256"],
