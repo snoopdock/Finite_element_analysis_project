@@ -5,6 +5,7 @@ import unittest
 
 import test_m7542_projection_input as projection_fixture
 from audit_engine.semantic_audit.ae32b.evidence_tools import RepositoryEvidenceTools
+from audit_engine.semantic_audit.ae32c.projection_input import canonical_digest
 from audit_engine.semantic_audit.ae32c.ae32b_projection_orchestrator import (
     AE32BProjectionOrchestrationError,
     install_prepared_ae32b_projection,
@@ -90,11 +91,28 @@ class AE32BProjectionOrchestratorTests(unittest.TestCase):
             ))
             self.assertEqual(
                 installation.dossier["dossier_sha256"],
-                installation.dossier["dossier_sha256"],
+                canonical_digest({
+                    key: value for key, value in installation.dossier.items()
+                    if key != "dossier_sha256"
+                }),
             )
         finally:
             tools.close()
 
+    def test_installation_dossier_is_deterministic_across_replays(self):
+        dossiers = []
+        for _ in range(2):
+            tools = self._tools()
+            try:
+                preparation = self._prepare(tools)
+                coverage = self._coverage(preparation)
+                installation = install_prepared_ae32b_projection(
+                    preparation, coverage_manifest=coverage, scope_exclusions={},
+                )
+                dossiers.append(dict(installation.dossier))
+            finally:
+                tools.close()
+        self.assertEqual(dossiers[0], dossiers[1])
     def test_orchestration_rejects_non_deferred_tools(self):
         tools = self._tools(deferred=False)
         try:
