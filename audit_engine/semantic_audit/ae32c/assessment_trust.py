@@ -347,8 +347,9 @@ def verify_signed_assessment_authorization(
     calculated = canonical_digest(payload)
     if assessment.get("schema") != "ae32c/graph-rule-candidate-assessment/v1" or assessment.get("assessment_sha256") != calculated:
         raise AssessmentTrustError("assessment_payload_digest_mismatch")
-    for field in ("candidate_id", "candidate_set_sha256", "rule_id", "rule_version",
-                  "rule_registry_sha256", "assessor_id", "authority_id", "policy_version",
+    for field in ("candidate_id", "candidate_set_sha256", "claim_id", "proposition_id",
+                  "subject_id", "rule_id", "rule_version", "rule_registry_sha256",
+                  "assessor_id", "authority_id", "policy_id", "policy_version",
                   "scope_id", "source_snapshot_id", "graph_snapshot_v2_id"):
         if not isinstance(assessment.get(field), str) or not assessment[field].strip():
             raise AssessmentTrustError("assessment_payload_identity_invalid")
@@ -388,8 +389,8 @@ def verify_signed_assessment_authorization(
     except (ValueError, InvalidSignature) as exc:
         raise AssessmentTrustError("assessment_signature_verification_failed") from exc
     return VerifiedAssessmentAuthorization(
-        assessment["claim_id"],
-        assessment["assessment_sha256"], policy.policy_id, policy.policy_version,
+        assessment["assessment_sha256"], assessment["claim_id"],
+        policy.policy_id, policy.policy_version,
         policy.digest, assessment["assessor_id"], key_id, assessment["authority_id"],
         assessment["rule_id"], assessment["rule_version"], assessment["decision"],
         scope.scope_id, scope.scope_version, scope.definition_sha256, policy.repository_id,
