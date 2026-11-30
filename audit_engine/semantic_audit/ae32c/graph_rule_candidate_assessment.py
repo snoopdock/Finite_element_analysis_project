@@ -137,6 +137,8 @@ def _verify_candidate_set(candidate_set: GraphRuleCandidateSet) -> None:
                 or candidate.get("rule_version") != evaluation.get("rule_version")
                 or candidate.get("rule_registry_sha256") != evaluation.get("rule_registry_sha256")
                 or candidate.get("claim_id") != evaluation.get("claim_id")
+                or candidate.get("proposition_id") != evaluation.get("proposition_id")
+                or candidate.get("subject_id") != evaluation.get("subject_id")
                 or candidate.get("scope_id") != evaluation.get("scope_id")):
             raise GraphRuleCandidateAssessmentError("candidate_rule_registry_binding_invalid")
         if candidate.get("match_id") not in evaluation_match_ids:
@@ -265,6 +267,7 @@ def assess_graph_rule_candidate(
         "projection_verification_id": candidate["projection_verification_id"],
         "assessor_id": assessor_id,
         "authority_id": authority_id,
+        "policy_id": policy_id,
         "policy_id": policy_id,
         "policy_version": policy_version,
         "scope_id": scope_id,
