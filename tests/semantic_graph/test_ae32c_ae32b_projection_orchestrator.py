@@ -4,6 +4,8 @@ import copy
 import unittest
 
 import test_m7542_projection_input as projection_fixture
+import test_ae32b_verified_projection_integration as integration_fixtures
+from audit_engine.semantic_audit.ae32c.investigator import RepositoryInvestigator
 from audit_engine.semantic_audit.ae32b.evidence_tools import RepositoryEvidenceTools
 from audit_engine.semantic_audit.ae32c.projection_input import canonical_digest
 from audit_engine.semantic_audit.ae32c.ae32b_projection_orchestrator import (
@@ -113,6 +115,61 @@ class AE32BProjectionOrchestratorTests(unittest.TestCase):
             finally:
                 tools.close()
         self.assertEqual(dossiers[0], dossiers[1])
+    def test_orchestrated_graph_is_consumed_by_investigator_end_to_end(self):
+        tools = self._tools()
+        try:
+            preparation = self._prepare(tools)
+            coverage = self._coverage(preparation)
+            installation = install_prepared_ae32b_projection(
+                preparation, coverage_manifest=coverage, scope_exclusions={},
+            )
+            observation = next(
+                node for node in tools.graph.nodes
+                if node.entity_type == "EvidenceObservation"
+            )
+            source_entry = self.fixture.source["source_inventory"]["entries"][0]
+            provider = integration_fixtures._ScriptedProvider([
+                integration_fixtures._tool_action("graph_neighbors", {
+                    "node": observation.node_id, "direction": "outgoing",
+                    "max_depth": 1, "relation_types": ["HAS_SOURCE_OCCURRENCE"],
+                }),
+                integration_fixtures._tool_action("read_source_file", {
+                    "path": source_entry["path"], "start_line": 1, "end_line": 1,
+                }),
+                integration_fixtures._final_action(
+                    "E0002", source_entry["path"], source_entry["content_sha256"],
+                ),
+            ])
+            investigator = RepositoryInvestigator(
+                self.fixture.root, provider, evidence_tools=tools,
+                require_graph_interaction=True,
+                required_graph_target=observation.node_id,
+                required_graph_relation_types=("HAS_SOURCE_OCCURRENCE",),
+                required_graph_direction="outgoing",
+                id_factory=lambda: "m7546-orchestrated-investigation",
+            )
+            report = investigator.run("Inspect the orchestrated typed observation.")
+            self.assertIsNotNone(report["diagnosis"])
+            self.assertEqual(report["snapshot_check_status"], "verified")
+            self.assertEqual(
+                report["provenance"]["graph_snapshot_v2_id"],
+                installation.v2_manifest["graph_snapshot_id"],
+            )
+            self.assertEqual(
+                report["graph_interaction_coverage"]["status"], "complete",
+                msg=str(report["graph_interaction_coverage"]),
+            )
+            self.assertTrue(report["graph_interaction_coverage"]["graph_follow_through_complete"])
+            self.assertIn(
+                source_entry["path"],
+                report["graph_interaction_coverage"]["graph_derived_verified_read_paths"],
+            )
+            self.assertEqual(
+                installation.dossier["projection_verification_id"],
+                report["provenance"]["projection_verification_id"],
+            )
+        finally:
+            tools.close()
     def test_orchestration_rejects_non_deferred_tools(self):
         tools = self._tools(deferred=False)
         try:
