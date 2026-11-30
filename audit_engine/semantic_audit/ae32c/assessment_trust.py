@@ -101,7 +101,6 @@ class AssessmentGrant:
     rule_id: str
     rule_version: str
     rule_registry_sha256: str
-    rule_registry_sha256: str
     decisions: tuple[str, ...]
     scope_ids: tuple[str, ...]
 
@@ -138,6 +137,7 @@ class VerifiedAssessmentAuthorization:
     authority_id: str
     rule_id: str
     rule_version: str
+    rule_registry_sha256: str
     decision: str
     scope_id: str
     scope_version: str
