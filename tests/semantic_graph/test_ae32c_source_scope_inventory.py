@@ -157,7 +157,7 @@ class SourceScopeInventoryTests(unittest.TestCase):
         entry = self.installation.source_reader.entries["src/graph.py"]
         entry["git_object_oid"] = "0" * len(entry["git_object_oid"])
         with self.assertRaisesRegex(
-            SourceScopeInventoryError, "source_unit_git_inventory_binding_mismatch",
+            SourceScopeInventoryError, "source_extractor_evidence_replay_failed",
         ):
             self._verify()
 
