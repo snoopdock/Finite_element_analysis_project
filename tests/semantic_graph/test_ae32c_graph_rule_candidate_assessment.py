@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import base64
 import copy
 import dataclasses
 import unittest
+
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 import test_m7542_projection_input as projection_fixture
 from audit_engine.semantic_audit.ae32b.evidence_tools import RepositoryEvidenceTools
@@ -14,7 +17,11 @@ from audit_engine.semantic_audit.ae32c.graph_rule_finding_candidates import (
 )
 from audit_engine.semantic_audit.ae32c.graph_rule_candidate_assessment import (
     GraphRuleCandidateAssessmentError, assess_graph_rule_candidate,
+    verify_signed_graph_rule_candidate_assessment,
 )
+from audit_engine.semantic_audit.ae32c.assessment_trust import ASSESSMENT_SIGNATURE_DOMAIN
+from audit_engine.decision_ledger.trust_config import canonical_trust_json
+from test_ae32c_assessment_trust import NOW, _fixtures as assessment_trust_fixtures
 from audit_engine.semantic_audit.epistemic.coverage import (
     CoverageObligation, ObligationDisposition,
 )
@@ -169,6 +176,61 @@ class GraphRuleCandidateAssessmentTests(unittest.TestCase):
             rationale="The matched pattern is not relevant under the declared policy.",
         )
         self.assertEqual(first["assessment_sha256"], second["assessment_sha256"])
+
+    def test_signed_assessment_consumer_binds_signature_to_exact_candidate_set(self):
+        private_key, trust, _policy, policy_raw = assessment_trust_fixtures()
+        assessment = self._assess(
+            assessor_id="assessor-0001",
+            authority_id="authority-team-0001",
+            policy_version="1",
+            scope_id="source-scope-0001",
+        )
+        signature = private_key.sign(
+            ASSESSMENT_SIGNATURE_DOMAIN + canonical_trust_json(assessment),
+        )
+        envelope = {
+            "assessment": assessment,
+            "signer_key_id": "assessor-key-0001",
+            "signature_ed25519": base64.b64encode(signature).decode("ascii"),
+        }
+        receipt = verify_signed_graph_rule_candidate_assessment(
+            self.candidate_set, envelope, policy_raw=policy_raw,
+            trust_config=trust, now_epoch=NOW,
+        )
+        self.assertEqual(receipt.candidate_id, self.candidate["candidate_id"])
+        self.assertEqual(receipt.candidate_set_sha256, self.candidate_set.candidate_set_sha256)
+        self.assertEqual(receipt.rule_id, self.candidate["rule_id"])
+        self.assertEqual(receipt.authorization.assessor_id, "assessor-0001")
+        self.assertEqual(receipt.authorization.scope_id, "source-scope-0001")
+
+    def test_signed_assessment_cannot_rebind_rationale_or_candidate(self):
+        private_key, trust, _policy, policy_raw = assessment_trust_fixtures()
+        assessment = self._assess(
+            assessor_id="assessor-0001",
+            authority_id="authority-team-0001",
+            policy_version="1",
+            scope_id="source-scope-0001",
+        )
+        assessment["rationale"] = "Altered after candidate assessment."
+        payload = {key: value for key, value in assessment.items() if key != "assessment_sha256"}
+        from audit_engine.semantic_audit.ae32c.projection_input import canonical_digest
+        assessment["assessment_sha256"] = canonical_digest(payload)
+        signature = private_key.sign(
+            ASSESSMENT_SIGNATURE_DOMAIN + canonical_trust_json(assessment),
+        )
+        envelope = {
+            "assessment": assessment,
+            "signer_key_id": "assessor-key-0001",
+            "signature_ed25519": base64.b64encode(signature).decode("ascii"),
+        }
+        with self.assertRaisesRegex(
+            GraphRuleCandidateAssessmentError,
+            "signed_assessment_does_not_match_candidate_set",
+        ):
+            verify_signed_graph_rule_candidate_assessment(
+                self.candidate_set, envelope, policy_raw=policy_raw,
+                trust_config=trust, now_epoch=NOW,
+            )
 
     def test_tampered_candidate_set_digest_is_rejected(self):
         tampered = dataclasses.replace(
