@@ -1,7 +1,7 @@
 # M7.5.50 — Assessed-finding to decision-frame admission contract
 
 **Branch:** `stage1/section-uuids`  
-**Status:** architecture and admission contract; coverage identity binding, root-pinned signed-assessment verification, exact candidate-set reconstruction, exact built-in graph-rule registry binding, and canonical repository-scope policy loading are implemented; claim/scope/coverage binding and signed-assessment CI passed in run 46404290475 (251 tests across 22 invocations); the M7.5.50b fail-closed admission evaluator passed exact-source CI in run 46405813371 (262 tests across 23 invocations); positive admission remains blocked pending complete source-scope verification; no positive admission or decision-frame implementation enabled  
+**Status:** M7.5.50a authorization/provenance, M7.5.50b fail-closed admission, and M7.5.50c Git-object source-scope inventory are implemented and exact-source CI validated in [run 46443463157](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46443463157) against `d489f897b6f6c0672d5913b23bb10841ef6dd770` (277 tests across 24 invocations); verifier-issued, non-copyable in-process capabilities protect signed authorization, verified candidate assessment, source-scope and admission receipts; admission requires current policy/root-trust validity and exact scope/coverage-plan binding; the positive admission path is exercised with typed test fixtures only, not a production live signed-assessment/persisted-evidence campaign; decision-frame construction remains unimplemented  
 **Prerequisites:** M7.5.47 positive graph-rule evaluation; M7.5.48 non-authoritative candidate materialization; M7.5.49 explicit candidate assessment
 
 ## 1. Purpose and strict state boundary
@@ -188,13 +188,15 @@ No automatic action catalogue execution, ranking, approval, patch generation, so
 
 Implement in separate reviewable steps:
 
-**M7.5.50a — Provenance and authorization contracts:** bind coverage receipt identity; load the assessment policy through the externally pinned root trust configuration; verify signed assessor identity, exact authority/rule/decision grants and canonical scope definitions. Remaining work: implement the Git-object-backed source-scope inventory receipt and exercise a complete-source CONFIRMED path with persisted evidence. Establish exhaustive source-inventory accounting and rule-selection completeness before enabling any positive admission.
+**M7.5.50a — Provenance and authorization contracts:** bind coverage receipt identity; load the assessment policy through the externally pinned root trust configuration; verify signed assessor identity, exact authority/rule/decision grants and canonical scope definitions. The authorization receipt is sealed to successful signature verification and carries policy/root-trust expiry boundaries.
 
-**M7.5.50b — Admission evaluator:** implement the finite outcome vocabulary and fail-closed predicates; no frame persistence or source mutation.
+**M7.5.50b — Admission evaluator:** implement the finite outcome vocabulary and fail-closed predicates; require current policy/root-trust validity, exact rule-coverage-plan binding and verifier-issued receipts. Admission results are sealed for downstream consumption. No frame persistence or source mutation.
 
-**M7.5.50c — Decision-frame builder:** construct canonical immutable frames only from admitted receipts; add replay, stale-input and side-effect tests.
+**M7.5.50c — Git-object source-scope inventory:** reconcile the complete committed-tree inventory, extractor/evidence replay, base and child graph file nodes, coverage denominator and exact canonical in-scope paths. Reject caller-constructed or tampered receipts. Exact-source CI passed; see [M7.5.50c validation record](AE-32C-M7.5.50c-Validation-Record-46443463157.md).
 
-**M7.5.50d — Exact-source validation:** run focused tests and the relevant regression suite against the exact triggering commit; record workflow run, commit SHA, test counts and limitations.
+**M7.5.50d — Decision-frame builder:** construct canonical immutable frames only from evaluator-issued, verified admission receipts; add replay, stale-input, determinism and side-effect tests. This work must not infer semantic truth or authorize remediation.
+
+**M7.5.50e — Exact-source and end-to-end validation:** run focused tests and the relevant regression suite against the exact triggering commit; add a production-shaped integration fixture that exercises the real signed-assessment verifier, persisted assurance/epistemic stores and source-scope verifier together; record workflow run, commit SHA, test counts and limitations.
 
 Exit requires all focused adversarial tests and relevant regression checks to pass on the exact source revision. A green compile alone is insufficient. No later remediation milestone is authorized by passing M7.5.50.
 
