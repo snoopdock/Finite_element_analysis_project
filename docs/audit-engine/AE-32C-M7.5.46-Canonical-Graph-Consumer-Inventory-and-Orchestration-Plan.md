@@ -1,7 +1,7 @@
 # M7.5.46 — Canonical graph consumer inventory and orchestration plan
 
 **Branch:** `stage1/section-uuids`  
-**Status:** source inventory recorded; orchestration implementation not started  
+**Status:** source inventory recorded; two-phase orchestration implementation and tests committed; CI validation pending  
 **Scope:** software/execution graph semantics only
 
 ## 1. Purpose
@@ -49,7 +49,7 @@ The current source inventory identifies AE-32B as the primary runtime graph cons
 
 The current installation method is deliberately low-level. A caller must still assemble the v1 base manifest, assurance claim, rule-coverage plan, coverage assessments, extractor inventory, execution report, typed-observation bundle, envelope, projection and v2 manifest.
 
-The next safe increment is a separate AE-32C orchestration adapter that accepts explicit user/policy inputs and performs this sequence:
+The two-phase adapter is now implemented in `audit_engine/semantic_audit/ae32c/ae32b_projection_orchestrator.py`. Its preparation phase binds the claim/rule selection to the exact deferred AE-32B graph; its installation phase requires an explicit coverage manifest before deriving typed evidence, projecting, verifying and installing. The sequence is:
 
 1. require an already deferred AE-32B `RepositoryEvidenceTools` instance;
 2. accept the immutable source manifest and Git-object source reader;
