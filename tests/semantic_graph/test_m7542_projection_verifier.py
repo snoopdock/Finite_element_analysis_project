@@ -3,7 +3,7 @@ from __future__ import annotations
 import copy
 import unittest
 
-from test_m7542_projection_input import ProjectionInputEnvelopeTests
+import test_m7542_projection_input as projection_fixture
 from audit_engine.semantic_audit.ae32c.projection_input import build_projection_input_envelope
 from audit_engine.semantic_audit.ae32c.typed_observation_projection import project_typed_observations
 from audit_engine.semantic_audit.ae32c.typed_observation_projection_verifier import (
@@ -14,7 +14,7 @@ from audit_engine.semantic_audit.ae32c.typed_observation_projection_verifier imp
 
 class TypedObservationProjectionVerifierTests(unittest.TestCase):
     def setUp(self):
-        self.fixture = ProjectionInputEnvelopeTests()
+        self.fixture = projection_fixture.ProjectionInputEnvelopeTests()
         self.fixture.setUp()
         self.args = self.fixture._args()
         self.envelope = build_projection_input_envelope(**self.args)
