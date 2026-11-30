@@ -273,6 +273,19 @@ class SourceScopeInventoryTests(unittest.TestCase):
         self.assertEqual(blocked.outcome, "BLOCKED_PROVENANCE")
         self.assertFalse(blocked.source_scope_verified)
 
+        mismatched_plan = dataclasses.replace(
+            receipt, rule_coverage_plan_sha256="0" * 64, receipt_sha256="",
+        )
+        mismatched_plan = dataclasses.replace(
+            mismatched_plan,
+            receipt_sha256=canonical_digest(mismatched_plan.payload()),
+        )
+        blocked_plan = evaluate_candidate_admission(
+            assessment, source_scope_receipt=mismatched_plan,
+        )
+        self.assertEqual(blocked_plan.outcome, "BLOCKED_PROVENANCE")
+        self.assertFalse(blocked_plan.source_scope_verified)
+
 
 if __name__ == "__main__":
     unittest.main()
