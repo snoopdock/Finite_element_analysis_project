@@ -73,7 +73,7 @@ A separate orchestrator/factory is preferred over embedding M7.5 domain construc
 - Query handlers must not treat `EvidenceObservation`, `SourceOccurrence`, `ExtractorCandidate`, `ExtractionOutcome`, `RuleObligation` or `UnresolvedEvidenceGap` as accepted truth.
 - `STRUCTURALLY_OBSERVED` remains distinct from semantic acceptance; no findings or satisfied obligations are created by installation.
 - The v1 snapshot, v1 finding ledger and original `RuleCoveragePlan.graph_snapshot_id` remain immutable.
-- The `node_metadata` index must receive metadata entries for every newly projected node: `_resolve_node` recognizes graph IDs through this index, and `_describe_node` uses it to describe query results. New typed nodes must not be inserted into `file_nodes`, `module_nodes` or symbol indexes unless a separate typed-index contract explicitly requires it.
+- The `node_metadata` index must receive metadata entries for every newly projected node: `_resolve_node` recognizes graph IDs through this index, and `_describe_node` uses it to describe query results. New typed nodes must not be inserted into `file_nodes`, `module_nodes` or symbol indexes unless a separate typed-index contract explicitly requires it. For typed source records, the metadata view also exposes `source_path` as the canonical `path` locator and `source_content_sha256` as `source_sha256`; the underlying graph-node attributes retain their original typed names. This allows graph-derived source-path discovery and hash-checked follow-through without changing the graph schema.
 
 ## 6. Required integration tests
 
