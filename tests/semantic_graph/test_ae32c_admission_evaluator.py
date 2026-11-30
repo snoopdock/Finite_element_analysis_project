@@ -35,6 +35,8 @@ def _assessment(decision, *, coverage=None, authorization_overrides=None):
         "scope_id": "scope:repo",
         "scope_version": "1",
         "scope_definition_sha256": "d" * 64,
+        "scope_include_paths": ("src",),
+        "scope_exclude_paths": (),
         "repository_id": 123,
         "verified_at": 100,
         "policy_expires_at": 200,
