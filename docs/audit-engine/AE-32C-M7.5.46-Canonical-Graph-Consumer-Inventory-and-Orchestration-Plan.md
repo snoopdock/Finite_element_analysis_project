@@ -1,7 +1,7 @@
 # M7.5.46 — Canonical graph consumer inventory and orchestration plan
 
 **Branch:** `stage1/section-uuids`  
-**Status:** source inventory and two-phase orchestration implementation passed exact-source CI; 6 orchestration tests passed  
+**Status:** source inventory and two-phase orchestration passed exact-source CI; 7 orchestration/end-to-end tests passed  
 **Scope:** software/execution graph semantics only
 
 ## 1. Purpose
@@ -62,7 +62,7 @@ The two-phase adapter is now implemented in `audit_engine/semantic_audit/ae32c/a
 9. build the v2 child snapshot and rebound finding ledger;
 10. call the AE-32B verified installation boundary, which re-verifies before publishing the graph service.
 
-The adapter must not choose claims/rules, silently resolve unknown obligations, invent scope exclusions, or mutate the source denominator. It must return a deterministic installation dossier linking source, v1 parent, projection, verifier, v2 child, ledger rebind and final graph fingerprint. Exact-source CI passed in [run 46357182307](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46357182307), on commit `718754aebb0948a93de0cdbc693991152c2beef5`; see `AE-32C-M7.5.46-Validation-Record-46357182307.md`.
+The adapter must not choose claims/rules, silently resolve unknown obligations, invent scope exclusions, or mutate the source denominator. It must return a deterministic installation dossier linking source, v1 parent, projection, verifier, v2 child, ledger rebind and final graph fingerprint. Exact-source CI passed in [run 46357303941](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46357303941), on commit `e04ad8b86c27733f6a417b5cbe707e19ae6b79e4`; the 7-test suite includes an end-to-end orchestrator-to-investigator graph query and source-read follow-through. See `AE-32C-M7.5.46-Validation-Record-46357303941.md`.
 
 ## 6. Required orchestration tests
 
