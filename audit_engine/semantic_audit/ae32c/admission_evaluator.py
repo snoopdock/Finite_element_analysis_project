@@ -1,9 +1,9 @@
 """Fail-closed M7.5.50b admission evaluation.
 
-This module maps an already verified assessment into an explicit admission
-state. It does not build decision frames, select solvers, or authorize repairs.
-Positive admission is intentionally unavailable until a verified source-scope
-inventory receipt is implemented and supplied by a trusted verifier.
+This module maps an already verified assessment and, for positive admission,
+an independently verified Git-object source-scope inventory receipt into an
+explicit admission state. It does not build decision frames, select solvers,
+or authorize repairs.
 """
 from __future__ import annotations
 
