@@ -218,7 +218,7 @@ def verify_source_scope_inventory(
         raise SourceScopeInventoryError("verified_graph_rule_candidate_set_required")
     if not isinstance(scope, CanonicalAssessmentScope):
         raise SourceScopeInventoryError("canonical_assessment_scope_required")
-    if not isinstance(tools, object) or getattr(tools, "graph", None) is None:
+    if tools is None or getattr(tools, "graph", None) is None:
         raise SourceScopeInventoryError("installed_graph_tools_required")
     if not isinstance(installation.source_reader, GitObjectSourceProvider):
         raise SourceScopeInventoryError("immutable_git_object_source_provider_required")
@@ -322,7 +322,7 @@ def verify_source_scope_inventory(
     if (
         base_manifest.get("source_snapshot_id") != source_manifest.get("source_snapshot_id")
         or base_manifest.get("source_inventory_sha256") != source_inventory.get("sha256")
-        or graph_manifest.get("source_inventory_sha256") != source_inventory.get("sha256")
+        or (graph_manifest.get("source") or {}).get("source_inventory_sha256") != source_inventory.get("sha256")
         or (graph_manifest.get("identity") or {}).get("source_inventory_sha256") != source_inventory.get("sha256")
         or not isinstance(graph_coverage, Mapping)
         or graph_manifest.get("coverage_sha256") != canonical_digest(dict(graph_coverage))
@@ -343,8 +343,9 @@ def verify_source_scope_inventory(
     classified: list[tuple[dict[str, Any], str]] = []
     for entry in entries:
         path = entry.get("path")
-        _validate_portable_path(path)
         in_scope = scope.contains_path(path)
+        if in_scope:
+            _validate_portable_path(path)
         for key in _path_alias_key(path):
             previous = aliases.get((key, key))
             if previous is not None and previous != path and (in_scope or scope.contains_path(previous)):
@@ -373,7 +374,7 @@ def verify_source_scope_inventory(
             raise SourceScopeInventoryError("in_scope_source_entry_not_regular_blob:" + path)
         try:
             prefix, _size = source_reader.read_entry_prefix(path, max_bytes=128)
-        except (GitObjectSourceError, Exception) as exc:
+        except Exception as exc:
             raise SourceScopeInventoryError("in_scope_git_blob_unreadable:" + path) from exc
         if prefix.startswith(_LFS_PREFIX):
             raise SourceScopeInventoryError("in_scope_lfs_pointer_payload_unverified:" + path)
