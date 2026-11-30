@@ -210,7 +210,7 @@ class GraphRuleCandidateAssessmentTests(unittest.TestCase):
             assessor_id="assessor-0001",
             authority_id="authority-team-0001",
             policy_version="1",
-            scope_id="source-scope-0001",
+            scope_id="scope:repo",
         )
         assessment["candidate_set_sha256"] = "0" * 64
         payload = {key: value for key, value in assessment.items() if key != "assessment_sha256"}
@@ -247,7 +247,7 @@ class GraphRuleCandidateAssessmentTests(unittest.TestCase):
                 assessor_id="reviewer-001",
                 authority_id="repository-audit-policy",
                 policy_version="1.0.0",
-                scope_id="source-snapshot-scope",
+                scope_id=self.candidate["scope_id"],
                 rationale="Review required.",
                 unresolved_gaps=("coverage_incomplete",),
             )
