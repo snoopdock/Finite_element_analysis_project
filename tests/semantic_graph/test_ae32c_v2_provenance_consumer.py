@@ -31,6 +31,17 @@ class AE32CV2ProvenanceConsumerTests(unittest.TestCase):
         with self.assertRaises(_BudgetStop):
             investigator._check_provenance(SimpleNamespace(provenance=changed))
 
+    def test_unexpected_v2_lineage_is_rejected_for_v1_investigation(self):
+        provenance = {
+            "source_manifest_sha256": "a" * 64,
+            "graph_fingerprint": "b" * 64,
+            "graph_projection_version": "ae32b/projection/v1",
+        }
+        investigator = self._investigator(provenance)
+        changed = dict(provenance)
+        changed["graph_snapshot_v2_id"] = "c" * 64
+        with self.assertRaises(_BudgetStop):
+            investigator._check_provenance(SimpleNamespace(provenance=changed))
     def test_markdown_report_exposes_v2_snapshot_lineage(self):
         report = {
             "investigation_id": "test-investigation",
