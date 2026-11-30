@@ -345,9 +345,9 @@ def verify_typed_observation_projection(
 ) -> TypedObservationProjectionVerification:
     """Verify graph additions independently; receipt claims are checked last."""
     tracked = (
-        envelope, base_graph, base_graph_manifest, source_manifest, claim, plan,
-        coverage_manifest, inventory, execution_report, typed_observation_bundle,
-        projection_manifest,
+        envelope, base_graph, base_graph_manifest, projected_graph, source_manifest,
+        claim, plan, coverage_manifest, inventory, execution_report,
+        typed_observation_bundle, projection_manifest,
     )
     before = copy.deepcopy(tracked)
     try:
