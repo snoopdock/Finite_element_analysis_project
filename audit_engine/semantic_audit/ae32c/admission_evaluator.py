@@ -12,6 +12,7 @@ from typing import Any
 
 from audit_engine.semantic_audit.ae32c.assessment_trust import (
     VerifiedAssessmentAuthorization,
+    verify_assessment_authorization_capability,
 )
 from audit_engine.semantic_audit.ae32c.graph_rule_candidate_assessment import (
     VerifiedGraphRuleCandidateAssessment,
@@ -126,7 +127,7 @@ def _verified_authorization_matches(
 ) -> bool:
     auth = assessment.authorization
     return (
-        isinstance(auth, VerifiedAssessmentAuthorization)
+        verify_assessment_authorization_capability(auth)
         and auth.assessment_sha256 == assessment.assessment_sha256
         and auth.claim_id == assessment.claim_id
         and auth.policy_id == assessment.policy_id
