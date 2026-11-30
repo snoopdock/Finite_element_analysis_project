@@ -77,7 +77,8 @@ The existing `test_m7542_projection_input.py` suite now includes tests for:
 - absence of prohibited truth/acceptance relations;
 - unchanged input graph on success;
 - collision rejection without partial mutation;
-- rejection of a missing file node for a non-exclusion observation without inventing one.
+- rejection of a missing file node for a non-exclusion observation without inventing one;
+- explicit unresolved-gap projection to the source-snapshot and rule-obligation nodes without semantic acceptance.
 
 The M7.5 workflow path filter now includes the projector module. The workflow already runs the complete `test_m7542_projection_input.py` file, so the new tests are included in that job.
 
