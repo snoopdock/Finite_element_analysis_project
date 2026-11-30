@@ -94,7 +94,7 @@ class VerifiedSourceScopeInventory:
     source_units: tuple[tuple[str, str, str, str, str, str], ...]
     source_scope_verified: bool
     receipt_sha256: str
-    _verification_capability: object = field(repr=False, compare=False)
+    _verification_capability: object = field(repr=False, compare=False, init=False, default=None)
 
     def payload(self) -> dict[str, Any]:
         return {
@@ -491,7 +491,7 @@ def verify_source_scope_inventory(
         "source_scope_verified": True,
     }
     digest = canonical_digest(payload)
-    return VerifiedSourceScopeInventory(
+    receipt = VerifiedSourceScopeInventory(
         schema=payload["schema"],
         source_snapshot_id=payload["source_snapshot_id"],
         commit_oid=payload["commit_oid"],
@@ -525,8 +525,11 @@ def verify_source_scope_inventory(
         source_units=tuple(in_scope_units),
         source_scope_verified=True,
         receipt_sha256=digest,
-        _verification_capability=_SOURCE_SCOPE_VERIFICATION_CAPABILITY,
     )
+    object.__setattr__(
+        receipt, "_verification_capability", _SOURCE_SCOPE_VERIFICATION_CAPABILITY,
+    )
+    return receipt
 
 
 def verify_source_scope_receipt(
