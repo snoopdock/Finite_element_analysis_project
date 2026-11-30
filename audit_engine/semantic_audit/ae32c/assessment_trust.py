@@ -101,6 +101,7 @@ class AssessmentGrant:
     rule_id: str
     rule_version: str
     rule_registry_sha256: str
+    rule_registry_sha256: str
     decisions: tuple[str, ...]
     scope_ids: tuple[str, ...]
 
@@ -398,6 +399,7 @@ def verify_signed_assessment_authorization(
         assessment["assessment_sha256"], assessment["claim_id"],
         policy.policy_id, policy.policy_version,
         policy.digest, assessment["assessor_id"], key_id, assessment["authority_id"],
-        assessment["rule_id"], assessment["rule_version"], assessment["decision"],
+        assessment["rule_id"], assessment["rule_version"], assessment["rule_registry_sha256"],
+        assessment["decision"],
         scope.scope_id, scope.scope_version, scope.definition_sha256, policy.repository_id,
     )
