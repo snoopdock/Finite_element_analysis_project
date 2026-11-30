@@ -3,8 +3,8 @@ from __future__ import annotations
 import base64
 from dataclasses import replace
 import hashlib
+import unittest
 
-import pytest
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
@@ -32,7 +32,7 @@ def _public_bytes(private_key):
     )
 
 
-def _policy_body(*, decision_values=None, scope_paths=None):
+def _policy_body(*, decision_values=None, scope_paths=None, exclude_paths=None):
     return {
         "schema_version": ASSESSMENT_TRUST_SCHEMA,
         "policy_id": "assessment-policy-0001",
@@ -59,17 +59,18 @@ def _policy_body(*, decision_values=None, scope_paths=None):
             "scope_version": "1",
             "repository_id": REPOSITORY_ID,
             "include_paths": scope_paths or ["audit_engine"],
-            "exclude_paths": ["audit_engine/generated"],
+            "exclude_paths": exclude_paths if exclude_paths is not None else ["audit_engine/generated"],
         }],
     }
 
 
 def _fixtures(*, revoked_at=None, not_after=1_900_000_000, decision_values=None,
-              scope_paths=None, load_policy=True):
+              scope_paths=None, exclude_paths=None, load_policy=True):
     private_key = Ed25519PrivateKey.from_private_bytes(b"k" * 32)
     public_key = _public_bytes(private_key)
     policy_raw = canonical_trust_json(_policy_body(
         decision_values=decision_values, scope_paths=scope_paths,
+        exclude_paths=exclude_paths,
     ))
     trust_value = {
         "schema_version": SCHEMA_VERSION,
@@ -144,110 +145,114 @@ def _envelope(private_key, *, decision="CONFIRMED_WITHIN_DECLARED_SCOPE",
     }
 
 
-def test_loads_policy_only_from_external_root_pin_and_resolves_canonical_scope():
-    private_key, trust, policy, _ = _fixtures()
-    assert policy.policy_id == "assessment-policy-0001"
-    assert policy.scopes["source-scope-0001"].include_paths == ("audit_engine",)
-    assert policy.scopes["source-scope-0001"].exclude_paths == ("audit_engine/generated",)
-    assert policy.scopes["source-scope-0001"].definition_sha256
-    assert trust.signers["assessor-key-0001"].is_valid_for(ASSESSMENT_ROLE, NOW)
+class AssessmentTrustTests(unittest.TestCase):
+    def test_loads_policy_only_from_external_root_pin_and_resolves_scope(self):
+        private_key, trust, policy, _ = _fixtures()
+        self.assertEqual(policy.policy_id, "assessment-policy-0001")
+        self.assertEqual(policy.scopes["source-scope-0001"].include_paths, ("audit_engine",))
+        self.assertEqual(policy.scopes["source-scope-0001"].exclude_paths, ("audit_engine/generated",))
+        self.assertTrue(policy.scopes["source-scope-0001"].definition_sha256)
+        self.assertTrue(trust.signers["assessor-key-0001"].is_valid_for(ASSESSMENT_ROLE, NOW))
 
-
-def test_verifies_signed_assessment_and_returns_non_admission_authorization_receipt():
-    private_key, trust, policy, _ = _fixtures()
-    receipt = verify_signed_assessment_authorization(
-        _envelope(private_key), policy=policy, trust_config=trust, now_epoch=NOW,
-    )
-    assert receipt.assessor_id == "assessor-0001"
-    assert receipt.signer_key_id == "assessor-key-0001"
-    assert receipt.rule_id == RULE_ID
-    assert receipt.scope_id == "source-scope-0001"
-    assert receipt.scope_definition_sha256 == policy.scopes["source-scope-0001"].definition_sha256
-    assert receipt.assessment_sha256
-
-
-def test_rejects_policy_bytes_not_pinned_by_external_trust_configuration():
-    _, trust, _, _ = _fixtures()
-    changed = canonical_trust_json(_policy_body(decision_values=["UNKNOWN"]))
-    with pytest.raises(AssessmentTrustError, match="assessment_policy_not_in_external_trust_configuration"):
-        load_assessment_trust_policy(changed, trust_config=trust, now_epoch=NOW)
-
-
-@pytest.mark.parametrize("decision,code", [
-    ("REJECTED", "assessment_decision_not_authorized"),
-    ("DISPUTED", "assessment_decision_not_authorized"),
-])
-def test_rejects_decision_outside_exact_authority_grant(decision, code):
-    private_key, trust, policy, _ = _fixtures()
-    with pytest.raises(AssessmentTrustError, match=code):
-        verify_signed_assessment_authorization(
-            _envelope(private_key, decision=decision),
-            policy=policy, trust_config=trust, now_epoch=NOW,
-        )
-
-
-def test_rejects_unknown_scope_and_rule_version_outside_grant():
-    private_key, trust, policy, _ = _fixtures()
-    with pytest.raises(AssessmentTrustError, match="assessment_scope_not_authorized"):
-        verify_signed_assessment_authorization(
-            _envelope(private_key, scope_id="other-scope-0001"),
-            policy=policy, trust_config=trust, now_epoch=NOW,
-        )
-    with pytest.raises(AssessmentTrustError, match="assessment_rule_authority_grant_missing"):
-        verify_signed_assessment_authorization(
-            _envelope(private_key, rule_version="9.9.9"),
-            policy=policy, trust_config=trust, now_epoch=NOW,
-        )
-
-
-def test_rejects_signer_substitution_and_signature_tampering():
-    private_key, trust, policy, _ = _fixtures()
-    envelope = _envelope(private_key)
-    envelope["signer_key_id"] = "different-key-0001"
-    with pytest.raises(AssessmentTrustError, match="assessment_signer_does_not_match_assessor"):
-        verify_signed_assessment_authorization(
-            envelope, policy=policy, trust_config=trust, now_epoch=NOW,
-        )
-    envelope = _envelope(private_key)
-    envelope["signature_ed25519"] = base64.b64encode(b"x" * 64).decode("ascii")
-    with pytest.raises(AssessmentTrustError, match="assessment_signature_verification_failed"):
-        verify_signed_assessment_authorization(
-            envelope, policy=policy, trust_config=trust, now_epoch=NOW,
-        )
-
-
-def test_rejects_tampered_assessment_even_when_signature_is_unchanged():
-    private_key, trust, policy, _ = _fixtures()
-    envelope = _envelope(private_key)
-    envelope["assessment"]["decision"] = "UNKNOWN"
-    with pytest.raises(AssessmentTrustError, match="assessment_payload_digest_mismatch"):
-        verify_signed_assessment_authorization(
-            envelope, policy=policy, trust_config=trust, now_epoch=NOW,
-        )
-
-
-def test_rejects_revoked_or_expired_assessment_signer():
-    private_key, trust, policy, _ = _fixtures(revoked_at=NOW - 1)
-    with pytest.raises(AssessmentTrustError, match="assessment_signer_not_currently_authorized"):
-        verify_signed_assessment_authorization(
+    def test_verifies_signed_assessment_authorization_receipt(self):
+        private_key, trust, policy, _ = _fixtures()
+        receipt = verify_signed_assessment_authorization(
             _envelope(private_key), policy=policy, trust_config=trust, now_epoch=NOW,
         )
+        self.assertEqual(receipt.assessor_id, "assessor-0001")
+        self.assertEqual(receipt.signer_key_id, "assessor-key-0001")
+        self.assertEqual(receipt.rule_id, RULE_ID)
+        self.assertEqual(receipt.scope_id, "source-scope-0001")
+        self.assertEqual(receipt.scope_definition_sha256, policy.scopes["source-scope-0001"].definition_sha256)
+        self.assertTrue(receipt.assessment_sha256)
+
+    def test_rejects_policy_bytes_not_pinned_by_root_configuration(self):
+        _, trust, _, _ = _fixtures()
+        changed = canonical_trust_json(_policy_body(decision_values=["UNKNOWN"]))
+        with self.assertRaisesRegex(AssessmentTrustError, "assessment_policy_not_in_external_trust_configuration"):
+            load_assessment_trust_policy(changed, trust_config=trust, now_epoch=NOW)
+
+    def test_rejects_decisions_outside_exact_authority_grant(self):
+        private_key, trust, policy, _ = _fixtures()
+        for decision in ("REJECTED", "DISPUTED"):
+            with self.subTest(decision=decision):
+                with self.assertRaisesRegex(AssessmentTrustError, "assessment_decision_not_authorized"):
+                    verify_signed_assessment_authorization(
+                        _envelope(private_key, decision=decision),
+                        policy=policy, trust_config=trust, now_epoch=NOW,
+                    )
+
+    def test_rejects_unknown_scope_and_rule_version_outside_grant(self):
+        private_key, trust, policy, _ = _fixtures()
+        with self.assertRaisesRegex(AssessmentTrustError, "assessment_scope_not_authorized"):
+            verify_signed_assessment_authorization(
+                _envelope(private_key, scope_id="other-scope-0001"),
+                policy=policy, trust_config=trust, now_epoch=NOW,
+            )
+        with self.assertRaisesRegex(AssessmentTrustError, "assessment_rule_authority_grant_missing"):
+            verify_signed_assessment_authorization(
+                _envelope(private_key, rule_version="9.9.9"),
+                policy=policy, trust_config=trust, now_epoch=NOW,
+            )
+
+    def test_rejects_signer_substitution_and_signature_tampering(self):
+        private_key, trust, policy, _ = _fixtures()
+        envelope = _envelope(private_key)
+        envelope["signer_key_id"] = "different-key-0001"
+        with self.assertRaisesRegex(AssessmentTrustError, "assessment_signer_does_not_match_assessor"):
+            verify_signed_assessment_authorization(
+                envelope, policy=policy, trust_config=trust, now_epoch=NOW,
+            )
+        envelope = _envelope(private_key)
+        envelope["signature_ed25519"] = base64.b64encode(b"x" * 64).decode("ascii")
+        with self.assertRaisesRegex(AssessmentTrustError, "assessment_signature_verification_failed"):
+            verify_signed_assessment_authorization(
+                envelope, policy=policy, trust_config=trust, now_epoch=NOW,
+            )
+
+    def test_rejects_tampered_assessment_payload(self):
+        private_key, trust, policy, _ = _fixtures()
+        envelope = _envelope(private_key)
+        envelope["assessment"]["decision"] = "UNKNOWN"
+        with self.assertRaisesRegex(AssessmentTrustError, "assessment_payload_digest_mismatch"):
+            verify_signed_assessment_authorization(
+                envelope, policy=policy, trust_config=trust, now_epoch=NOW,
+            )
+
+    def test_rejects_revoked_or_expired_signer(self):
+        private_key, trust, policy, _ = _fixtures(revoked_at=NOW - 1)
+        with self.assertRaisesRegex(AssessmentTrustError, "assessment_signer_not_currently_authorized"):
+            verify_signed_assessment_authorization(
+                _envelope(private_key), policy=policy, trust_config=trust, now_epoch=NOW,
+            )
+        private_key, trust, policy, _ = _fixtures(not_after=NOW - 1)
+        with self.assertRaisesRegex(AssessmentTrustError, "assessment_signer_not_currently_authorized"):
+            verify_signed_assessment_authorization(
+                _envelope(private_key), policy=policy, trust_config=trust, now_epoch=NOW,
+            )
+
+    def test_rejects_noncanonical_scope_path_sets(self):
+        cases = [
+            (["audit_engine/../tests"], ["audit_engine/generated"], "assessment_scope_include_path_invalid"),
+            (["audit_engine", "audit_engine/semantic_audit"], ["audit_engine/generated"], "assessment_scope_include_paths_overlap"),
+            (["audit_engine"], ["tests"], "assessment_scope_exclusion_outside_inclusion"),
+        ]
+        for includes, excludes, code in cases:
+            with self.subTest(code=code):
+                _, trust, _, raw = _fixtures(
+                    scope_paths=includes, exclude_paths=excludes, load_policy=False,
+                )
+                with self.assertRaisesRegex(AssessmentTrustError, code):
+                    load_assessment_trust_policy(raw, trust_config=trust, now_epoch=NOW)
+
+    def test_verifier_reloads_policy_bytes_instead_of_trusting_mutable_object_fields(self):
+        private_key, trust, policy, _ = _fixtures()
+        forged = replace(policy, grants={})
+        receipt = verify_signed_assessment_authorization(
+            _envelope(private_key), policy=forged, trust_config=trust, now_epoch=NOW,
+        )
+        self.assertEqual(receipt.authority_id, "authority-team-0001")
 
 
-def test_rejects_scope_path_traversal_overlap_and_outside_exclusion():
-    for paths, code in [
-        (["audit_engine/../tests"], "assessment_scope_include_path_invalid"),
-        (["audit_engine", "audit_engine/semantic_audit"], "assessment_scope_include_paths_overlap"),
-    ]:
-        _, trust, _, raw = _fixtures(scope_paths=paths, load_policy=False)
-        with pytest.raises(AssessmentTrustError, match=code):
-            load_assessment_trust_policy(raw, trust_config=trust, now_epoch=NOW)
-
-
-def test_verifier_reloads_policy_bytes_instead_of_trusting_mutable_object_fields():
-    private_key, trust, policy, _ = _fixtures()
-    forged = replace(policy, grants={})
-    receipt = verify_signed_assessment_authorization(
-        _envelope(private_key), policy=forged, trust_config=trust, now_epoch=NOW,
-    )
-    assert receipt.authority_id == "authority-team-0001"
+if __name__ == "__main__":
+    unittest.main()
