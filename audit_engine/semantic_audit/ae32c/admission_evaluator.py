@@ -1,0 +1,175 @@
+"""Fail-closed M7.5.50b admission evaluation.
+
+This module maps an already verified assessment into an explicit admission
+state. It does not build decision frames, select solvers, or authorize repairs.
+Positive admission is intentionally unavailable until a verified source-scope
+inventory receipt is implemented and supplied by a trusted verifier.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any
+
+from audit_engine.semantic_audit.ae32c.assessment_trust import (
+    VerifiedAssessmentAuthorization,
+)
+from audit_engine.semantic_audit.ae32c.graph_rule_candidate_assessment import (
+    VerifiedGraphRuleCandidateAssessment,
+)
+from audit_engine.semantic_audit.epistemic.coverage import (
+    EpistemicCoverageResult,
+    EpistemicCoverageStatus,
+)
+from audit_engine.semantic_audit.ae32c.projection_input import canonical_digest
+
+
+class AdmissionEvaluationError(ValueError):
+    """The supplied verified-assessment receipt is structurally invalid."""
+
+
+ADMISSION_OUTCOMES = frozenset({
+    "ADMITTED_WITHIN_DECLARED_SCOPE",
+    "HELD_DISPUTED",
+    "HELD_UNKNOWN",
+    "HELD_FOR_REVIEW",
+    "REJECTED_BY_ASSESSMENT",
+    "BLOCKED_PROVENANCE",
+    "BLOCKED_SCOPE_OR_COVERAGE",
+    "BLOCKED_POLICY",
+    "UNASSESSED",
+})
+
+
+@dataclass(frozen=True)
+class AdmissionEvaluation:
+    outcome: str
+    reason_codes: tuple[str, ...]
+    candidate_id: str | None
+    claim_id: str | None
+    assessment_sha256: str | None
+    candidate_set_sha256: str | None
+    policy_id: str | None
+    policy_sha256: str | None
+    scope_id: str | None
+    scope_definition_sha256: str | None
+    source_snapshot_id: str | None
+    graph_snapshot_v2_id: str | None
+    coverage_manifest_sha256: str | None
+    epistemic_coverage_status: str | None
+    source_scope_verified: bool
+    admission_sha256: str
+
+
+def _receipt_payload(
+    outcome: str,
+    reason_codes: tuple[str, ...],
+    assessment: VerifiedGraphRuleCandidateAssessment | None,
+) -> dict[str, Any]:
+    authorization = assessment.authorization if assessment is not None else None
+    coverage = assessment.epistemic_coverage if assessment is not None else None
+    return {
+        "schema": "ae32c/admission-evaluation/v1",
+        "outcome": outcome,
+        "reason_codes": list(reason_codes),
+        "candidate_id": assessment.candidate_id if assessment else None,
+        "claim_id": assessment.claim_id if assessment else None,
+        "assessment_sha256": assessment.assessment_sha256 if assessment else None,
+        "candidate_set_sha256": assessment.candidate_set_sha256 if assessment else None,
+        "policy_id": authorization.policy_id if authorization else None,
+        "policy_sha256": authorization.policy_sha256 if authorization else None,
+        "scope_id": assessment.scope_id if assessment else None,
+        "scope_definition_sha256": authorization.scope_definition_sha256 if authorization else None,
+        "source_snapshot_id": assessment.source_snapshot_id if assessment else None,
+        "graph_snapshot_v2_id": assessment.graph_snapshot_v2_id if assessment else None,
+        "coverage_manifest_sha256": assessment.coverage_manifest_sha256 if assessment else None,
+        "epistemic_coverage_status": coverage.status.value if coverage else None,
+        "source_scope_verified": False,
+    }
+
+
+def _verified_authorization_matches(
+    assessment: VerifiedGraphRuleCandidateAssessment,
+) -> bool:
+    auth = assessment.authorization
+    return (
+        isinstance(auth, VerifiedAssessmentAuthorization)
+        and auth.assessment_sha256 == assessment.assessment_sha256
+        and auth.claim_id == assessment.claim_id
+        and auth.policy_id == assessment.policy_id
+        and auth.rule_id == assessment.rule_id
+        and auth.rule_version == assessment.rule_version
+        and auth.rule_registry_sha256 == assessment.rule_registry_sha256
+        and auth.decision == assessment.decision
+        and auth.scope_id == assessment.scope_id
+        and bool(auth.policy_sha256)
+        and bool(auth.scope_definition_sha256)
+    )
+
+
+def evaluate_candidate_admission(
+    assessment: VerifiedGraphRuleCandidateAssessment | None,
+) -> AdmissionEvaluation:
+    """Map a verified assessment to a fail-closed admission outcome.
+
+    No caller-supplied booleans or free-form authority labels are accepted.
+    This implementation never returns ADMITTED_WITHIN_DECLARED_SCOPE: the
+    trusted source-scope inventory verifier is not yet available.
+    """
+    if assessment is None:
+        outcome = "UNASSESSED"
+        reasons = ("assessment_missing",)
+    elif not isinstance(assessment, VerifiedGraphRuleCandidateAssessment):
+        raise AdmissionEvaluationError("verified_candidate_assessment_required")
+    elif not _verified_authorization_matches(assessment):
+        outcome = "BLOCKED_PROVENANCE"
+        reasons = ("verified_authorization_receipt_mismatch",)
+    elif assessment.decision == "DISPUTED":
+        outcome = "HELD_DISPUTED"
+        reasons = ("assessment_disputed",)
+    elif assessment.decision == "UNKNOWN":
+        outcome = "HELD_UNKNOWN"
+        reasons = ("assessment_unknown",)
+    elif assessment.decision == "NEEDS_REVIEW":
+        outcome = "HELD_FOR_REVIEW"
+        reasons = ("assessment_requires_review",)
+    elif assessment.decision == "REJECTED":
+        outcome = "REJECTED_BY_ASSESSMENT"
+        reasons = ("candidate_rejected_by_assessment",)
+    elif assessment.decision == "CONFIRMED_WITHIN_DECLARED_SCOPE":
+        coverage = assessment.epistemic_coverage
+        if not isinstance(coverage, EpistemicCoverageResult):
+            outcome = "BLOCKED_PROVENANCE"
+            reasons = ("verified_epistemic_coverage_receipt_missing",)
+        elif (
+            coverage.status is not EpistemicCoverageStatus.EVIDENCE_COMPLETE_WITHIN_DECLARED_MANIFEST
+            or not coverage.ledger_consistent
+        ):
+            outcome = "BLOCKED_SCOPE_OR_COVERAGE"
+            reasons = ("epistemic_coverage_incomplete_or_inconsistent",)
+        else:
+            outcome = "BLOCKED_SCOPE_OR_COVERAGE"
+            reasons = ("verified_source_scope_inventory_receipt_missing",)
+    else:
+        outcome = "BLOCKED_POLICY"
+        reasons = ("assessment_decision_not_in_policy_vocabulary",)
+
+    payload = _receipt_payload(outcome, reasons, assessment)
+    digest = canonical_digest(payload)
+    return AdmissionEvaluation(
+        outcome=outcome,
+        reason_codes=reasons,
+        candidate_id=payload["candidate_id"],
+        claim_id=payload["claim_id"],
+        assessment_sha256=payload["assessment_sha256"],
+        candidate_set_sha256=payload["candidate_set_sha256"],
+        policy_id=payload["policy_id"],
+        policy_sha256=payload["policy_sha256"],
+        scope_id=payload["scope_id"],
+        scope_definition_sha256=payload["scope_definition_sha256"],
+        source_snapshot_id=payload["source_snapshot_id"],
+        graph_snapshot_v2_id=payload["graph_snapshot_v2_id"],
+        coverage_manifest_sha256=payload["coverage_manifest_sha256"],
+        epistemic_coverage_status=payload["epistemic_coverage_status"],
+        source_scope_verified=False,
+        admission_sha256=digest,
+    )
