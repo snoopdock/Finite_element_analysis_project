@@ -83,7 +83,7 @@ def read_source_entry(reader: SourceReader, path: str,
             object_digest = hashlib.new(algorithm)
         except ValueError as exc:
             raise SourceReaderError("git_object_hash_algorithm_unsupported") from exc
-        object_digest.update(f"blob {len(raw)}\\0".encode("ascii"))
+        object_digest.update(f"blob {len(raw)}\0".encode("ascii"))
         object_digest.update(raw)
         if object_digest.hexdigest() != git_oid:
             raise SourceReaderError("git_blob_oid_mismatch:" + path)
