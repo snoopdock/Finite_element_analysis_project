@@ -224,6 +224,8 @@ class SourceScopeInventoryTests(unittest.TestCase):
             scope_id=receipt.scope_id,
             scope_version=receipt.scope_version,
             scope_definition_sha256=receipt.scope_definition_sha256,
+            scope_include_paths=("src",),
+            scope_exclude_paths=(),
             repository_id=receipt.repository_id,
             verified_at=100,
             policy_expires_at=200,
