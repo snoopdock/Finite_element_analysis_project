@@ -17,8 +17,7 @@ from typing import Any, Mapping
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
-from audit_engine.decision_ledger.trust_config import (
-)
+from audit_engine.decision_ledger.trust_config import TrustConfiguration, canonical_trust_json
 from audit_engine.semantic_audit.ae32c.projection_input import canonical_digest
 from audit_engine.semantic_audit.ae32c.rule_contracts import (
     RuleContractError, resolve_rule,
@@ -191,10 +190,10 @@ def load_assessment_trust_policy(
         key_id = _text(item["key_id"], "assessment_policy_key_id_invalid", 128)
         authority_id = _text(item["authority_id"], "assessment_policy_authority_id_invalid", 128)
         if _ID.fullmatch(assessor_id) is None or assessor_id in assessors:
+            raise AssessmentTrustError("assessment_policy_assessor_duplicate_or_invalid")
         if key_id in assessor_key_ids:
             raise AssessmentTrustError("assessment_policy_signer_bound_to_multiple_assessors")
         assessor_key_ids.add(key_id)
-            raise AssessmentTrustError("assessment_policy_assessor_duplicate_or_invalid")
         if _ID.fullmatch(authority_id) is None or key_id not in trust_config.signers:
             raise AssessmentTrustError("assessment_policy_assessor_key_or_authority_unknown")
         if ASSESSMENT_ROLE not in trust_config.signers[key_id].roles:
