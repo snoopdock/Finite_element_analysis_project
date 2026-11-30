@@ -74,7 +74,7 @@ def _fixtures(*, revoked_at=None, not_after=1_900_000_000, decision_values=None,
     public_key = _public_bytes(private_key)
     policy_raw = canonical_trust_json(_policy_body(
         decision_values=decision_values, scope_paths=scope_paths,
-        exclude_paths=exclude_paths,
+        exclude_paths=exclude_paths, rule_registry_sha256=rule_registry_sha256,
     ))
     trust_value = {
         "schema_version": SCHEMA_VERSION,
