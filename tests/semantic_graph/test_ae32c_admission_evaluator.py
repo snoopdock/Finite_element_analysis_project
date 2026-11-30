@@ -3,6 +3,7 @@ import unittest
 
 from audit_engine.semantic_audit.ae32c.admission_evaluator import (
     AdmissionEvaluationError, evaluate_candidate_admission,
+    verify_admission_evaluation,
 )
 from audit_engine.semantic_audit.ae32c.assessment_trust import (
     VerifiedAssessmentAuthorization,
@@ -189,6 +190,17 @@ class AdmissionEvaluatorTests(unittest.TestCase):
         result = _evaluate(assessment)
         self.assertEqual(result.outcome, "BLOCKED_PROVENANCE")
         self.assertIsNone(result.epistemic_coverage_status)
+
+    def test_admission_receipt_requires_evaluator_capability_and_exact_digest(self):
+        assessment = _assessment("UNKNOWN")
+        receipt = _evaluate(assessment)
+        self.assertTrue(verify_admission_evaluation(receipt))
+
+        forged = dataclasses.replace(receipt, _verification_capability=None)
+        self.assertFalse(verify_admission_evaluation(forged))
+
+        tampered = dataclasses.replace(receipt, outcome="ADMITTED_WITHIN_DECLARED_SCOPE")
+        self.assertFalse(verify_admission_evaluation(tampered))
 
     def test_receipt_digest_is_deterministic(self):
         assessment = _assessment("UNKNOWN")
