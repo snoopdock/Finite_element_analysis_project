@@ -365,6 +365,51 @@ class TypedObservationProjectionVerifierTests(unittest.TestCase):
                 execution_report=execution, typed_observation_bundle=bundle,
                 source_reader=reader,
             )
+    def test_exact_existing_observation_node_is_reused_idempotently(self):
+        from audit_engine.semantic_audit.ae32c.projection_input import PROJECTION_POLICY
+        observation = self.args["typed_observation_bundle"]["observations"][0]
+        attributes = {
+            key: copy.deepcopy(observation.get(key))
+            for key in PROJECTION_POLICY["attribute_policy"]["observation"]
+        }
+        graph = copy.deepcopy(self.args["base_graph"])
+        observation_node_id = "evidence-observation:" + observation["evidence_observation_id"]
+        graph["nodes"].append({
+            "id": observation_node_id, "type": "EvidenceObservation",
+            "attributes": attributes, "metadata": {},
+        })
+        source_hash = self.fixture.source["source_inventory"]["entries"][0]["content_sha256"]
+        envelope, args = self.fixture._inputs_for_graph(
+            graph, {"src/graph.py"}, {"src/graph.py": source_hash},
+        )
+        projection = project_typed_observations(envelope=envelope, **args)
+        graph_nodes = projection.graph.to_dict()["nodes"]
+        self.assertEqual(sum(node["id"] == observation_node_id for node in graph_nodes), 1)
+        result = verify_typed_observation_projection(
+            envelope=envelope, base_graph=graph, base_graph_manifest=args["base_graph_manifest"],
+            projected_graph=projection.graph, projection_manifest=projection.manifest,
+            source_manifest=args["source_manifest"], claim=args["claim"], plan=args["plan"],
+            coverage_manifest=args["coverage_manifest"], inventory=args["inventory"],
+            execution_report=args["execution_report"],
+            typed_observation_bundle=args["typed_observation_bundle"],
+            source_reader=args["source_reader"],
+        )
+        self.assertTrue(result.manifest["base_graph_preserved"])
+
+    def test_source_coverage_denominator_tampering_is_rejected(self):
+        changed_manifest = copy.deepcopy(self.args["base_graph_manifest"])
+        changed_manifest["coverage"]["source_unit_count"] += 1
+        with self.assertRaises(TypedObservationProjectionVerificationError):
+            verify_typed_observation_projection(
+                envelope=self.envelope, base_graph=self.args["base_graph"],
+                base_graph_manifest=changed_manifest, projected_graph=self.projection.graph,
+                projection_manifest=self.projection.manifest,
+                source_manifest=self.args["source_manifest"], claim=self.args["claim"],
+                plan=self.args["plan"], coverage_manifest=self.args["coverage_manifest"],
+                inventory=self.args["inventory"], execution_report=self.args["execution_report"],
+                typed_observation_bundle=self.args["typed_observation_bundle"],
+                source_reader=self.args["source_reader"],
+            )
 
 
 if __name__ == "__main__":
