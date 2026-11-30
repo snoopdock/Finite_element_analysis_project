@@ -187,7 +187,7 @@ class GraphRuleCandidateAssessmentTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(
             GraphRuleCandidateAssessmentError,
-            "candidate_set_claim_scope_coverage_binding_invalid",
+            "candidate_set_coverage_manifest_invalid",
         ):
             self._assess(candidate_set=tampered_set)
 
