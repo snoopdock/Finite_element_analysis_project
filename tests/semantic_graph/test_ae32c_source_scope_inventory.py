@@ -21,6 +21,7 @@ from audit_engine.semantic_audit.ae32c.admission_evaluator import (
 )
 from audit_engine.semantic_audit.ae32c.graph_rule_candidate_assessment import (
     VerifiedGraphRuleCandidateAssessment,
+    _VERIFIED_GRAPH_RULE_ASSESSMENT_CAPABILITY,
 )
 from audit_engine.semantic_audit.epistemic.coverage import (
     CoverageObligation,
@@ -258,6 +259,7 @@ class SourceScopeInventoryTests(unittest.TestCase):
                 reasons=(),
                 ledger_consistent=True,
             ),
+            _verification_capability=_VERIFIED_GRAPH_RULE_ASSESSMENT_CAPABILITY,
         )
         admitted = evaluate_candidate_admission(
             assessment, source_scope_receipt=receipt, now_epoch=150,
