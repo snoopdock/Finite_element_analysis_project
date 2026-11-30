@@ -164,6 +164,8 @@ def assess_graph_rule_candidate(
     scope_id: str,
     policy_id: str | None = None,
     rationale: str,
+    policy_sha256: str | None = None,
+    scope_definition_sha256: str | None = None,
     evidence_refs: tuple[Mapping[str, Any], ...] = (),
     conflicting_evidence_refs: tuple[str, ...] = (),
     unresolved_gaps: tuple[str, ...] = (),
@@ -194,6 +196,15 @@ def assess_graph_rule_candidate(
         raise GraphRuleCandidateAssessmentError("assessment_scope_mismatch_with_candidate_claim")
     if policy_id is not None and (not isinstance(policy_id, str) or not policy_id.strip()):
         raise GraphRuleCandidateAssessmentError("assessment_policy_id_required")
+    for digest, code in (
+        (policy_sha256, "assessment_policy_digest_invalid"),
+        (scope_definition_sha256, "assessment_scope_definition_digest_invalid"),
+    ):
+        if digest is not None and (
+            not isinstance(digest, str) or len(digest) != 64
+            or any(character not in "0123456789abcdef" for character in digest)
+        ):
+            raise GraphRuleCandidateAssessmentError(code)
     allowed_evidence = {
         canonical_digest(dict(row))
         for row in candidate.get("source_references", [])
@@ -270,6 +281,8 @@ def assess_graph_rule_candidate(
         "authority_id": authority_id,
         "policy_id": policy_id,
         "policy_version": policy_version,
+        "policy_sha256": policy_sha256,
+        "scope_definition_sha256": scope_definition_sha256,
         "scope_id": scope_id,
         "rationale": rationale,
         "evidence_refs": supplied_evidence,
@@ -309,7 +322,8 @@ def verify_signed_graph_rule_candidate_assessment(
         raise GraphRuleCandidateAssessmentError("signed_assessment_payload_invalid")
     required = (
         "candidate_id", "decision", "assessor_id", "authority_id",
-        "policy_id", "policy_version", "scope_id", "rationale",
+        "policy_id", "policy_version", "policy_sha256", "scope_id",
+        "scope_definition_sha256", "rationale",
     )
     if any(not isinstance(assessment.get(key), str) or not assessment[key].strip()
            for key in required):
@@ -321,6 +335,12 @@ def verify_signed_graph_rule_candidate_assessment(
         raise GraphRuleCandidateAssessmentError("signed_assessment_evidence_references_invalid")
     if not isinstance(conflicting_refs, (list, tuple)) or not isinstance(unresolved_gaps, (list, tuple)):
         raise GraphRuleCandidateAssessmentError("signed_assessment_gap_references_invalid")
+    policy = load_assessment_trust_policy(
+        policy_raw, trust_config=trust_config, now_epoch=now_epoch,
+    )
+    scope = policy.scopes.get(assessment["scope_id"])
+    if scope is None:
+        raise GraphRuleCandidateAssessmentError("candidate_scope_not_in_pinned_policy")
     expected = assess_graph_rule_candidate(
         candidate_set,
         candidate_id=assessment["candidate_id"],
@@ -330,6 +350,8 @@ def verify_signed_graph_rule_candidate_assessment(
         policy_version=assessment["policy_version"],
         scope_id=assessment["scope_id"],
         policy_id=assessment["policy_id"],
+        policy_sha256=policy.digest,
+        scope_definition_sha256=scope.definition_sha256,
         rationale=assessment["rationale"],
         evidence_refs=tuple(evidence_refs),
         conflicting_evidence_refs=tuple(conflicting_refs),
@@ -337,12 +359,6 @@ def verify_signed_graph_rule_candidate_assessment(
     )
     if dict(assessment) != expected:
         raise GraphRuleCandidateAssessmentError("signed_assessment_does_not_match_candidate_set")
-    policy = load_assessment_trust_policy(
-        policy_raw, trust_config=trust_config, now_epoch=now_epoch,
-    )
-    scope = policy.scopes.get(expected["scope_id"])
-    if scope is None:
-        raise GraphRuleCandidateAssessmentError("candidate_scope_not_in_pinned_policy")
     for candidate_row in candidate_set.candidates:
         references = candidate_row.get("source_references", [])
         if not references or any(not scope.contains_path(ref.get("path")) for ref in references):
