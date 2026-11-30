@@ -1,7 +1,7 @@
 # M7.5.48 — Graph-derived finding and remediation-decision contract
 
 **Branch:** `stage1/section-uuids`  
-**Status:** contract only; finding materialization, triage and remediation are not implemented  
+**Status:** non-authoritative finding-candidate materializer and tests committed; triage and remediation are not implemented; CI pending  
 **Prerequisites:** M7.5.47 positive graph-rule evaluator
 
 ## 1. Purpose and separation of states
@@ -85,7 +85,7 @@ Under the existing ABSTAIN-only invocation policy, an LLM may annotate a held re
 
 A broader pre-decision critique or provisional-ALLOW veto is a different invocation policy and requires its own explicit contract and tests. Model confidence is metadata unless calibrated for the specific use.
 
-No automatic remediation is enabled by this contract.
+No automatic remediation is enabled by this contract. The first implementation boundary is `audit_engine/semantic_audit/ae32c/graph_rule_finding_candidates.py`: it creates deterministic candidate records from verified positive matches, without creating findings or changing the finding ledger.
 
 ## 8. Decision record and transactional repair
 
