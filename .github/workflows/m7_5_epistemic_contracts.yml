@@ -20,6 +20,7 @@ on:
       - "tests/semantic_graph/test_ae32c_v2_provenance_consumer.py"
       - "docs/audit-engine/AE-32C-M7.5.45-Interactive-Investigator-v2-Provenance-Consumption.md"
       - "tests/semantic_graph/test_ae32b_verified_projection_integration.py"
+      - "tests/semantic_audit/test_ae32c_investigator.py"
       - "docs/audit-engine/AE-32C-M7.5.43-Graph-Snapshot-v2-and-Finding-Ledger-Rebinding-Contract.md"
       - "docs/audit-engine/AE-32C-M7.5.42v-Independent-Projection-Delta-Verifier.md"
       - "docs/audit-engine/AE-32C-M7.5.42u-Detached-Typed-Observation-Projection.md"
