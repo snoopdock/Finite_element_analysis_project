@@ -6,11 +6,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import test_ae32c_source_scope_inventory as source_scope_fixture
+import test_m7542_projection_input as projection_fixture
 from test_ae32c_assessment_trust import (
     NOW,
     _fixtures as assessment_trust_fixtures,
 )
+from audit_engine.semantic_audit.ae32b.evidence_tools import RepositoryEvidenceTools
 from audit_engine.semantic_audit.epistemic import (
     AssuranceStore,
     AssertionPolarity,
@@ -28,6 +29,7 @@ from audit_engine.semantic_audit.epistemic.rule_coverage import (
 )
 from audit_engine.semantic_audit.ae32c.ae32b_projection_orchestrator import (
     install_prepared_ae32b_projection,
+    prepare_ae32b_projection,
 )
 from audit_engine.semantic_audit.ae32c.assessment_trust import (
     ASSESSMENT_SIGNATURE_DOMAIN,
@@ -38,7 +40,6 @@ from audit_engine.semantic_audit.ae32c.decision_frame import (
     verify_decision_frame,
 )
 from audit_engine.semantic_audit.ae32c.graph_rule_candidate_assessment import (
-    GraphRuleCandidateAssessmentError,
     assess_graph_rule_candidate,
     verify_signed_graph_rule_candidate_assessment,
 )
@@ -54,19 +55,37 @@ from audit_engine.decision_ledger.trust_config import canonical_trust_json
 
 class DecisionFrameTests(unittest.TestCase):
     def setUp(self):
-        self.source = source_scope_fixture.SourceScopeInventoryTests()
-        self.source.setUp()
-        self.addCleanup(self.source.tearDown)
-
+        self.fixture = projection_fixture.ProjectionInputEnvelopeTests()
+        self.fixture.setUp()
+        self.addCleanup(self.fixture.tearDown)
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         root = Path(self.temp.name)
+
+        self.tools = RepositoryEvidenceTools(
+            self.fixture.root,
+            source_revision=self.fixture.source["source"]["commit_oid"],
+            graph_backend="reference",
+            source_provider=self.fixture.reader,
+            defer_graph_service=True,
+        )
+        self.addCleanup(self.tools.close)
+
+        self.preparation = prepare_ae32b_projection(
+            self.tools,
+            source_manifest=self.fixture.source,
+            source_reader=self.fixture.reader,
+            claim=self.fixture.claim,
+            rule_ids=("AE32A-GRAPH-SERVICE-UNUSED",),
+            python_runtime="3.11.test",
+        )
+
         self.assurance = AssuranceStore(root / "assurance.sqlite")
         self.epistemic = EpistemicStore(root / "epistemic.sqlite")
         self.addCleanup(self.assurance.close)
         self.addCleanup(self.epistemic.close)
 
-        claim = self.source.fixture.claim
+        claim = self.fixture.claim
         self.assurance.record(claim)
         evidence_ref = EvidenceRef(
             "evidence:decision-frame",
@@ -105,40 +124,39 @@ class DecisionFrameTests(unittest.TestCase):
                 ObligationDisposition.EVIDENCE_BOUND,
                 ("evidence:decision-frame",),
             )
-            for obligation_id in self.source.preparation.plan.expected_obligation_ids
+            for obligation_id in self.preparation.plan.expected_obligation_ids
         }
         complete_manifest = build_rule_derived_coverage_manifest(
-            claim, self.source.preparation.plan,
+            claim, self.preparation.plan,
             assessments=complete_obligations,
         )
-        self.source.installation = install_prepared_ae32b_projection(
-            self.source.preparation,
+        self.installation = install_prepared_ae32b_projection(
+            self.preparation,
             coverage_manifest=complete_manifest,
             scope_exclusions={},
         )
-        self.source.candidates = build_graph_rule_finding_candidates(
+        self.candidates = build_graph_rule_finding_candidates(
             rule_id="AE32C-GRAPH-IMPORT-OBSERVATION-SOURCE-TRACE",
-            tools=self.source.tools,
-            installation=self.source.installation,
+            tools=self.tools,
+            installation=self.installation,
         )
 
         self.private_key, self.trust, self.policy, self.policy_raw = (
             assessment_trust_fixtures(scope_paths=["src"])
         )
         self.scope = self.policy.scopes["scope:repo"]
-        self.source.scope = self.scope
         self.source_scope_receipt = verify_source_scope_inventory(
-            tools=self.source.tools,
-            installation=self.source.installation,
-            candidate_set=self.source.candidates,
+            tools=self.tools,
+            installation=self.installation,
+            candidate_set=self.candidates,
             scope=self.scope,
             policy_id=self.policy.policy_id,
             policy_sha256=self.policy.digest,
         )
 
-        self.candidate = self.source.candidates.candidates[0]
+        self.candidate = self.candidates.candidates[0]
         self.assessment_record = assess_graph_rule_candidate(
-            self.source.candidates,
+            self.candidates,
             candidate_id=self.candidate["candidate_id"],
             decision="CONFIRMED_WITHIN_DECLARED_SCOPE",
             assessor_id="assessor-0001",
@@ -156,27 +174,24 @@ class DecisionFrameTests(unittest.TestCase):
         signature = self.private_key.sign(
             ASSESSMENT_SIGNATURE_DOMAIN + canonical_trust_json(self.assessment_record),
         )
-        self.assessment_envelope = {
+        envelope = {
             "assessment": self.assessment_record,
             "signer_key_id": "assessor-key-0001",
             "signature_ed25519": base64.b64encode(signature).decode("ascii"),
         }
         self.assessment = verify_signed_graph_rule_candidate_assessment(
-            self.source.candidates,
-            self.assessment_envelope,
+            self.candidates,
+            envelope,
             policy_raw=self.policy_raw,
             trust_config=self.trust,
             now_epoch=NOW,
             assurance_store=self.assurance,
             epistemic_store=self.epistemic,
         )
-        self.admission = self._evaluate_admission()
-
-    def _evaluate_admission(self):
         from audit_engine.semantic_audit.ae32c.admission_evaluator import (
             evaluate_candidate_admission,
         )
-        return evaluate_candidate_admission(
+        self.admission = evaluate_candidate_admission(
             self.assessment,
             source_scope_receipt=self.source_scope_receipt,
             now_epoch=NOW,
@@ -184,28 +199,22 @@ class DecisionFrameTests(unittest.TestCase):
 
     def test_real_signed_persisted_admission_builds_canonical_decision_frame(self):
         self.assertEqual(self.admission.outcome, "ADMITTED_WITHIN_DECLARED_SCOPE")
-        self.assertTrue(self.assessment.authorization.signer_key_id)
+        self.assertEqual(self.assessment.authorization.assessor_id, "assessor-0001")
         self.assertEqual(self.assessment.authorization.scope_id, self.scope.scope_id)
 
         candidate_set_before = canonical_digest({
-            "sha256": self.source.candidates.candidate_set_sha256,
-            "candidates": list(self.source.candidates.candidates),
-            "evaluation": dict(self.source.candidates.evaluation),
+            "sha256": self.candidates.candidate_set_sha256,
+            "candidates": list(self.candidates.candidates),
+            "evaluation": dict(self.candidates.evaluation),
         })
         receipt_before = canonical_digest(self.source_scope_receipt.payload())
         frame = build_decision_frame(
-            self.admission,
-            self.assessment,
-            self.source.candidates,
-            self.source_scope_receipt,
-            now_epoch=NOW,
+            self.admission, self.assessment, self.candidates,
+            self.source_scope_receipt, now_epoch=NOW,
         )
         replayed = build_decision_frame(
-            self.admission,
-            self.assessment,
-            self.source.candidates,
-            self.source_scope_receipt,
-            now_epoch=NOW,
+            self.admission, self.assessment, self.candidates,
+            self.source_scope_receipt, now_epoch=NOW,
         )
         self.assertTrue(verify_decision_frame(frame))
         self.assertEqual(frame.decision_frame_id, replayed.decision_frame_id)
@@ -232,9 +241,9 @@ class DecisionFrameTests(unittest.TestCase):
         self.assertEqual(
             candidate_set_before,
             canonical_digest({
-                "sha256": self.source.candidates.candidate_set_sha256,
-                "candidates": list(self.source.candidates.candidates),
-                "evaluation": dict(self.source.candidates.evaluation),
+                "sha256": self.candidates.candidate_set_sha256,
+                "candidates": list(self.candidates.candidates),
+                "evaluation": dict(self.candidates.evaluation),
             }),
         )
         self.assertEqual(
@@ -249,7 +258,7 @@ class DecisionFrameTests(unittest.TestCase):
             build_decision_frame(
                 dataclasses.replace(self.admission),
                 self.assessment,
-                self.source.candidates,
+                self.candidates,
                 self.source_scope_receipt,
                 now_epoch=NOW,
             )
@@ -260,13 +269,13 @@ class DecisionFrameTests(unittest.TestCase):
             build_decision_frame(
                 self.admission,
                 self.assessment,
-                self.source.candidates,
+                self.candidates,
                 self.source_scope_receipt,
                 now_epoch=self.assessment.authorization.policy_expires_at,
             )
 
         rebound = dataclasses.replace(
-            self.source.candidates, candidate_set_sha256="0" * 64,
+            self.candidates, candidate_set_sha256="0" * 64,
         )
         with self.assertRaisesRegex(
             DecisionFrameError, "candidate_set_verification_failed",
