@@ -168,7 +168,7 @@ def _build_desired_projection(
         observation_id = add_node(_node(
             "evidence-observation:" + observation_digest,
             "EvidenceObservation",
-            {key: copy.deepcopy(observation.get(key)) for key in policy["observation"]},
+            {key: copy.deepcopy(observation.get(key)) for key in PROJECTION_POLICY["attribute_policy"]["observation"]},
         ))
 
         source_path = observation.get("source_path")
