@@ -193,6 +193,66 @@ class TypedObservationProjectionVerifierTests(unittest.TestCase):
             "verifier_projection_receipt_mismatch",
         ):
             self._verify(projection_manifest=forged)
+    def _projection_with_base_edge(self):
+        graph = copy.deepcopy(self.args["base_graph"])
+        graph["nodes"].append({
+            "id": "anchor:sentinel", "type": "TestAnchor",
+            "attributes": {}, "metadata": {},
+        })
+        graph["edges"].append({
+            "source": "file:src/graph.py", "target": "anchor:sentinel",
+            "relation": "CALLS", "attributes": {"origin": "fixture"},
+            "metadata": {},
+        })
+        digest = self.fixture.source["source_inventory"]["entries"][0]["content_sha256"]
+        envelope, args = self.fixture._inputs_for_graph(
+            graph, {"src/graph.py"}, {"src/graph.py": digest},
+        )
+        projection = project_typed_observations(envelope=envelope, **args)
+        return envelope, args, projection
+
+    def _verify_alternate(self, envelope, args, projection, projected_graph):
+        return verify_typed_observation_projection(
+            envelope=envelope, base_graph=args["base_graph"],
+            base_graph_manifest=args["base_graph_manifest"],
+            projected_graph=projected_graph, projection_manifest=projection.manifest,
+            source_manifest=args["source_manifest"], claim=args["claim"],
+            plan=args["plan"], coverage_manifest=args["coverage_manifest"],
+            inventory=args["inventory"], execution_report=args["execution_report"],
+            typed_observation_bundle=args["typed_observation_bundle"],
+            source_reader=args["source_reader"],
+        )
+
+    def test_deleted_base_edge_is_rejected(self):
+        envelope, args, projection = self._projection_with_base_edge()
+        changed = copy.deepcopy(projection.graph.to_dict())
+        changed["edges"] = [edge for edge in changed["edges"] if edge["relation"] != "CALLS"]
+        with self.assertRaisesRegex(
+            TypedObservationProjectionVerificationError,
+            "verifier_base_edge_deleted",
+        ):
+            self._verify_alternate(envelope, args, projection, changed)
+
+    def test_mutated_base_edge_is_rejected(self):
+        envelope, args, projection = self._projection_with_base_edge()
+        changed = copy.deepcopy(projection.graph.to_dict())
+        edge = next(edge for edge in changed["edges"] if edge["relation"] == "CALLS")
+        edge["attributes"]["origin"] = "tampered"
+        with self.assertRaisesRegex(
+            TypedObservationProjectionVerificationError,
+            "verifier_base_edge_deleted",
+        ):
+            self._verify_alternate(envelope, args, projection, changed)
+
+    def test_source_occurrence_digest_tampering_is_rejected(self):
+        changed = copy.deepcopy(self.projection.graph.to_dict())
+        occurrence = next(
+            node for node in changed["nodes"]
+            if node["type"] == "SourceOccurrence"
+        )
+        occurrence["attributes"]["source_content_sha256"] = "f" * 64
+        with self.assertRaises(TypedObservationProjectionVerificationError):
+            self._verify(projected_graph=changed)
 
 
 if __name__ == "__main__":
