@@ -12,7 +12,20 @@ from audit_engine.semantic_audit.ae32c.ae32b_projection_orchestrator import (
 )
 from audit_engine.semantic_audit.ae32c.assessment_trust import (
     CanonicalAssessmentScope,
+    VerifiedAssessmentAuthorization,
     canonical_trust_json,
+)
+from audit_engine.semantic_audit.ae32c.admission_evaluator import (
+    evaluate_candidate_admission,
+)
+from audit_engine.semantic_audit.ae32c.graph_rule_candidate_assessment import (
+    VerifiedGraphRuleCandidateAssessment,
+)
+from audit_engine.semantic_audit.epistemic.coverage import (
+    CoverageObligation,
+    EpistemicCoverageResult,
+    EpistemicCoverageStatus,
+    ObligationDisposition,
 )
 from audit_engine.semantic_audit.ae32c.graph_rule_finding_candidates import (
     build_graph_rule_finding_candidates,
@@ -20,10 +33,6 @@ from audit_engine.semantic_audit.ae32c.graph_rule_finding_candidates import (
 from audit_engine.semantic_audit.ae32c.source_scope_inventory import (
     SourceScopeInventoryError,
     verify_source_scope_inventory,
-)
-from audit_engine.semantic_audit.epistemic.coverage import (
-    CoverageObligation,
-    ObligationDisposition,
 )
 from audit_engine.semantic_audit.epistemic.rule_coverage import (
     build_rule_derived_coverage_manifest,
@@ -144,14 +153,101 @@ class SourceScopeInventoryTests(unittest.TestCase):
         ):
             self._verify(candidates=changed_candidates)
 
+    def test_mutated_git_object_identity_fails_closed(self):
+        entry = self.installation.source_reader.entries["src/graph.py"]
+        entry["git_object_oid"] = "0" * len(entry["git_object_oid"])
+        with self.assertRaisesRegex(
+            SourceScopeInventoryError, "source_unit_git_inventory_binding_mismatch",
+        ):
+            self._verify()
+
     def test_path_aliases_and_windows_device_names_are_rejected(self):
         from audit_engine.semantic_audit.ae32c.source_scope_inventory import (
             _validate_portable_path,
         )
-        for path in ("src/trailing.", "src/trailing ", "src/CON.txt", "src/a:b.py"):
+        for path in (
+            "src/trailing.", "src/trailing ", "src/CON.txt", "src/a:b.py",
+            "src/e\u0301.py",
+        ):
             with self.subTest(path=path):
                 with self.assertRaises(SourceScopeInventoryError):
                     _validate_portable_path(path)
+
+    
+    def test_verified_scope_receipt_unlocks_only_matching_confirmed_assessment(self):
+        receipt = self._verify()
+        evaluation = self.candidates.evaluation
+        assessment_sha256 = "9" * 64
+        decision = "CONFIRMED_WITHIN_DECLARED_SCOPE"
+        authorization = VerifiedAssessmentAuthorization(
+            assessment_sha256=assessment_sha256,
+            claim_id=receipt.claim_id,
+            policy_id=receipt.policy_id,
+            policy_version="1",
+            policy_sha256=receipt.policy_sha256,
+            assessor_id="assessor-test",
+            signer_key_id="signer-test",
+            authority_id="authority-test",
+            rule_id=receipt.rule_id,
+            rule_version=evaluation["rule_version"],
+            rule_registry_sha256=evaluation["rule_registry_sha256"],
+            decision=decision,
+            scope_id=receipt.scope_id,
+            scope_version=receipt.scope_version,
+            scope_definition_sha256=receipt.scope_definition_sha256,
+            repository_id=receipt.repository_id,
+        )
+        assessment = VerifiedGraphRuleCandidateAssessment(
+            assessment_sha256=assessment_sha256,
+            candidate_id="candidate:test",
+            candidate_set_sha256=receipt.candidate_set_sha256,
+            claim_id=receipt.claim_id,
+            policy_id=receipt.policy_id,
+            rule_id=receipt.rule_id,
+            rule_version=evaluation["rule_version"],
+            rule_registry_sha256=evaluation["rule_registry_sha256"],
+            decision=decision,
+            scope_id=receipt.scope_id,
+            source_snapshot_id=receipt.source_snapshot_id,
+            graph_snapshot_v2_id=receipt.graph_snapshot_v2_id,
+            projection_verification_id=receipt.projection_verification_id,
+            coverage_manifest_id=evaluation["coverage_manifest_id"],
+            coverage_manifest_sha256=receipt.coverage_manifest_sha256,
+            coverage_registry_id=evaluation["coverage_registry_id"],
+            coverage_registry_sha256=evaluation["coverage_registry_sha256"],
+            rule_coverage_plan_sha256=receipt.rule_coverage_plan_sha256,
+            authorization=authorization,
+            epistemic_coverage=EpistemicCoverageResult(
+                claim_id=receipt.claim_id,
+                status=EpistemicCoverageStatus.EVIDENCE_COMPLETE_WITHIN_DECLARED_MANIFEST,
+                manifest_sha256=receipt.coverage_manifest_sha256,
+                expected_obligation_ids=("obligation:test",),
+                missing_obligation_ids=(),
+                unresolved_obligation_ids=(),
+                contested_obligation_ids=(),
+                freshness_results=(("evidence:test", "FRESH"),),
+                reasons=(),
+                ledger_consistent=True,
+            ),
+        )
+        admitted = evaluate_candidate_admission(
+            assessment, source_scope_receipt=receipt,
+        )
+        self.assertEqual(admitted.outcome, "ADMITTED_WITHIN_DECLARED_SCOPE")
+        self.assertTrue(admitted.source_scope_verified)
+        self.assertEqual(
+            admitted.source_scope_inventory_sha256,
+            receipt.in_scope_inventory_sha256,
+        )
+
+        tampered_receipt = dataclasses.replace(
+            receipt, scope_definition_sha256="0" * 64,
+        )
+        blocked = evaluate_candidate_admission(
+            assessment, source_scope_receipt=tampered_receipt,
+        )
+        self.assertEqual(blocked.outcome, "BLOCKED_PROVENANCE")
+        self.assertFalse(blocked.source_scope_verified)
 
 
 if __name__ == "__main__":
