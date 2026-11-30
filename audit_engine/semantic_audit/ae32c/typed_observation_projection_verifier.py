@@ -345,8 +345,9 @@ def verify_typed_observation_projection(
 ) -> TypedObservationProjectionVerification:
     """Verify graph additions independently; receipt claims are checked last."""
     tracked = (
-        envelope, base_graph_manifest, source_manifest, inventory,
-        execution_report, typed_observation_bundle, projection_manifest,
+        envelope, base_graph, base_graph_manifest, source_manifest, claim, plan,
+        coverage_manifest, inventory, execution_report, typed_observation_bundle,
+        projection_manifest,
     )
     before = copy.deepcopy(tracked)
     try:
@@ -397,6 +398,15 @@ def verify_typed_observation_projection(
     actual_added_edges, deleted_edges = _multiset_delta(base["edges"], projected["edges"])
     if deleted_edges:
         raise TypedObservationProjectionVerificationError("verifier_base_edge_deleted")
+    base_edges_by_identity = {}
+    for edge in base["edges"]:
+        edge_identity = (edge["source"], edge["target"], edge["relation"])
+        base_edges_by_identity.setdefault(edge_identity, []).append(edge)
+    for record in expected_edges.values():
+        edge_identity = (record["source"], record["target"], record["relation"])
+        existing = base_edges_by_identity.get(edge_identity, [])
+        if existing and (len(existing) != 1 or existing[0] != record):
+            raise TypedObservationProjectionVerificationError("verifier_existing_edge_identity_collision")
     expected_edge_records = {
         key: record for key, record in expected_edges.items()
         if not any(canonical_bytes(record) == canonical_bytes(edge) for edge in base["edges"])
