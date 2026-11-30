@@ -70,8 +70,16 @@ def _receipt_payload(
     reason_codes: tuple[str, ...],
     assessment: VerifiedGraphRuleCandidateAssessment | None,
 ) -> dict[str, Any]:
-    authorization = assessment.authorization if assessment is not None else None
-    coverage = assessment.epistemic_coverage if assessment is not None else None
+    authorization = (
+        assessment.authorization
+        if assessment is not None and isinstance(assessment.authorization, VerifiedAssessmentAuthorization)
+        else None
+    )
+    coverage = (
+        assessment.epistemic_coverage
+        if assessment is not None and isinstance(assessment.epistemic_coverage, EpistemicCoverageResult)
+        else None
+    )
     return {
         "schema": "ae32c/admission-evaluation/v1",
         "outcome": outcome,
