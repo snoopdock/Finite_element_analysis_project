@@ -151,6 +151,12 @@ def evaluate_candidate_admission(
             outcome = "BLOCKED_PROVENANCE"
             reasons = ("verified_epistemic_coverage_receipt_missing",)
         elif (
+            coverage.claim_id != assessment.claim_id
+            or coverage.manifest_sha256 != assessment.coverage_manifest_sha256
+        ):
+            outcome = "BLOCKED_PROVENANCE"
+            reasons = ("epistemic_coverage_receipt_identity_mismatch",)
+        elif (
             coverage.status is not EpistemicCoverageStatus.EVIDENCE_COMPLETE_WITHIN_DECLARED_MANIFEST
             or not coverage.ledger_consistent
         ):
