@@ -107,6 +107,7 @@ class AssessmentTrustPolicy:
     expires_at: int
     assessors: Mapping[str, Mapping[str, str]]
     grants: Mapping[tuple[str, str, str], AssessmentGrant]
+    raw: bytes
     scopes: Mapping[str, CanonicalAssessmentScope]
 
     def __post_init__(self) -> None:
@@ -273,7 +274,7 @@ def load_assessment_trust_policy(
         raise AssessmentTrustError("assessment_policy_assessor_has_no_grant")
     return AssessmentTrustPolicy(
         policy_id, policy_version, digest, trust_config.repository_id,
-        trust_config.repository_full_name, issued, expires, assessors, grants, scopes,
+        trust_config.repository_full_name, issued, expires, assessors, grants, scopes, raw,
     )
 
 
@@ -297,6 +298,8 @@ def verify_signed_assessment_authorization(
     independently verified claim scope and that coverage is complete.
     """
     if not isinstance(policy, AssessmentTrustPolicy) or not isinstance(trust_config, TrustConfiguration):
+    # Re-parse retained bytes against the root pin; ignore caller-constructed fields.
+    policy = load_assessment_trust_policy(policy.raw, trust_config=trust_config, now_epoch=now_epoch)
         raise AssessmentTrustError("verified_policy_and_root_trust_required")
     if (type(now_epoch) is not int or not trust_config.issued_at <= now_epoch < trust_config.expires_at
             or not policy.issued_at <= now_epoch < policy.expires_at):
