@@ -240,7 +240,7 @@ def load_assessment_trust_policy(
             hashlib.sha256(canonical_trust_json(scope_payload)).hexdigest(),
         )
 
-    grants: dict[tuple[str, str, str], AssessmentGrant] = {}
+    grants: dict[tuple[str, str, str, str], AssessmentGrant] = {}
     if not isinstance(value["grants"], list) or not value["grants"]:
         raise AssessmentTrustError("assessment_policy_grants_required")
     for item in value["grants"]:
@@ -259,7 +259,7 @@ def load_assessment_trust_policy(
         if rule.rule_version != rule_version:
             raise AssessmentTrustError("assessment_grant_rule_version_mismatch")
         rule_registry_sha256 = item["rule_registry_sha256"]
-        if (_HEX.fullmatch(rule_registry_sha256) is None
+        if (not isinstance(rule_registry_sha256, str) or _HEX.fullmatch(rule_registry_sha256) is None
                 or rule_registry_sha256 != graph_rule_registry_digest()):
             raise AssessmentTrustError("assessment_grant_rule_registry_digest_mismatch")
         decisions, scope_ids = item["decisions"], item["scope_ids"]
