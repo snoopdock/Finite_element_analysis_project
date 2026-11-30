@@ -74,7 +74,7 @@ class AdmissionEvaluation:
     source_scope_inventory_sha256: str | None
     source_scope_receipt_sha256: str | None
     admission_sha256: str
-    _verification_capability: object = field(repr=False, compare=False, default=None)
+    _verification_capability: object = field(repr=False, compare=False, init=False, default=None)
 
 
 def _admission_evaluation_payload(receipt: AdmissionEvaluation) -> dict[str, Any]:
@@ -300,7 +300,7 @@ def evaluate_candidate_admission(
         source_scope_verified,
     )
     digest = canonical_digest(payload)
-    return AdmissionEvaluation(
+    receipt = AdmissionEvaluation(
         outcome=outcome,
         reason_codes=reasons,
         candidate_id=payload["candidate_id"],
@@ -324,5 +324,8 @@ def evaluate_candidate_admission(
         source_scope_inventory_sha256=payload["source_scope_inventory_sha256"],
         source_scope_receipt_sha256=payload["source_scope_receipt_sha256"],
         admission_sha256=digest,
-        _verification_capability=_ADMISSION_EVALUATION_CAPABILITY,
     )
+    object.__setattr__(
+        receipt, "_verification_capability", _ADMISSION_EVALUATION_CAPABILITY,
+    )
+    return receipt
