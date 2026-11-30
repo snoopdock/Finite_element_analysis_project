@@ -178,6 +178,19 @@ class GraphRuleCandidateAssessmentTests(unittest.TestCase):
         )
         self.assertEqual(first["assessment_sha256"], second["assessment_sha256"])
 
+    def test_candidate_set_rejects_rebound_coverage_manifest_scope(self):
+        tampered_manifest = dataclasses.replace(
+            self.candidate_set.coverage_manifest, scope_id="wider-scope",
+        )
+        tampered_set = dataclasses.replace(
+            self.candidate_set, coverage_manifest=tampered_manifest,
+        )
+        with self.assertRaisesRegex(
+            GraphRuleCandidateAssessmentError,
+            "candidate_set_claim_scope_coverage_binding_invalid",
+        ):
+            self._assess(candidate_set=tampered_set)
+
     def test_assessment_scope_must_equal_the_verified_claim_scope(self):
         with self.assertRaisesRegex(
             GraphRuleCandidateAssessmentError,
