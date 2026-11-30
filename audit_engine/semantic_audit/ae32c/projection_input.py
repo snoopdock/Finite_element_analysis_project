@@ -114,6 +114,7 @@ class ProjectionInputEnvelopeError(ValueError):
 class ProjectionInputVerification:
     projection_input_id: str
     source_snapshot_id: str
+    base_graph_snapshot_id: str
     base_graph_content_sha256: str
     builder_descriptor_sha256: str
     typed_observation_bundle_sha256: str
@@ -282,6 +283,10 @@ def _validate_inputs(
     canonical_graph, graph_sha, builder = _verified_base_graph(
         base_graph, base_graph_manifest, source_manifest, source, source_inventory,
     )
+    _require(
+        plan.graph_snapshot_id == base_graph_manifest.get("graph_snapshot_id"),
+        "rule_coverage_plan_graph_snapshot_mismatch",
+    )
     if typed_observation_bundle.get("schema") != TYPED_BUNDLE_SCHEMA:
         raise ProjectionInputEnvelopeError("typed_bundle_schema_invalid")
     observations = typed_observation_bundle.get("observations")
@@ -351,6 +356,7 @@ def build_projection_input_envelope(
             "source_manifest_sha256": source_manifest["manifest_sha256"],
         },
         "base_graph": {
+            "graph_snapshot_id": base_graph_manifest["graph_snapshot_id"],
             "graph_schema_version": builder["graph_schema_version"],
             "builder_descriptor": builder,
             "builder_descriptor_sha256": canonical_digest(builder),
@@ -410,6 +416,7 @@ def verify_projection_input_envelope(
     return ProjectionInputVerification(
         projection_input_id=expected["projection_input_id"],
         source_snapshot_id=expected["source"]["source_snapshot_id"],
+        base_graph_snapshot_id=expected["base_graph"]["graph_snapshot_id"],
         base_graph_content_sha256=expected["base_graph"]["base_graph_content_sha256"],
         builder_descriptor_sha256=expected["base_graph"]["builder_descriptor_sha256"],
         typed_observation_bundle_sha256=expected["typed_observation_bundle"]["bundle_sha256"],
