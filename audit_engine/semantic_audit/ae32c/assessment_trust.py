@@ -325,8 +325,9 @@ def verify_signed_assessment_authorization(
         raise AssessmentTrustError("assessment_payload_invalid")
     required = {
         "schema", "decision", "candidate_id", "candidate_set_sha256", "rule_id",
-        "rule_version", "rule_registry_sha256", "assessor_id", "authority_id", "policy_version", "scope_id", "rule_registry_sha256", "rule_registry_sha256",
-        "source_snapshot_id", "graph_snapshot_v2_id", "assessment_sha256",
+        "rule_version", "rule_registry_sha256", "assessor_id", "authority_id",
+        "policy_version", "scope_id", "source_snapshot_id", "graph_snapshot_v2_id",
+        "assessment_sha256",
     }
     if not required.issubset(assessment):
         raise AssessmentTrustError("assessment_payload_fields_missing")
@@ -334,6 +335,11 @@ def verify_signed_assessment_authorization(
     calculated = canonical_digest(payload)
     if assessment.get("schema") != "ae32c/graph-rule-candidate-assessment/v1" or assessment.get("assessment_sha256") != calculated:
         raise AssessmentTrustError("assessment_payload_digest_mismatch")
+    for field in ("candidate_id", "candidate_set_sha256", "rule_id", "rule_version",
+                  "rule_registry_sha256", "assessor_id", "authority_id", "policy_version",
+                  "scope_id", "source_snapshot_id", "graph_snapshot_v2_id"):
+        if not isinstance(assessment.get(field), str) or not assessment[field].strip():
+            raise AssessmentTrustError("assessment_payload_identity_invalid")
     for field in ("candidate_id", "candidate_set_sha256", "rule_id", "rule_version",
                   "assessor_id", "authority_id", "policy_version", "scope_id",
                   "source_snapshot_id", "graph_snapshot_v2_id"):
