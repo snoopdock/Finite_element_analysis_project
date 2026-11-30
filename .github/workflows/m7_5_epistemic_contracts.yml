@@ -327,6 +327,10 @@ jobs:
             -p 'test_ae32c_graph_rule_candidate_assessment.py' \
             -v 2>&1 | tee reports/m75-49-candidate-assessment.log
 
+      - name: Install Ed25519 verification dependency
+        shell: bash
+        run: python -m pip install 'cryptography>=44.0.0,<47.0.0'
+
       - name: Run M7.5.50a signed assessment authorization and scope-policy tests
         shell: bash
         run: |
