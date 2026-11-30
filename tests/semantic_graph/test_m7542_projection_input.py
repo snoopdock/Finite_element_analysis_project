@@ -97,7 +97,7 @@ class ProjectionInputEnvelopeTests(unittest.TestCase):
         self.plan = derive_rule_coverage_plan(
             self.claim, source_snapshot_id=self.source["source_snapshot_id"],
             graph_snapshot_id=self.base_manifest["graph_snapshot_id"],
-            rule_ids=("AE32A-GRAPH-SERVICE-UNUSED",),
+            rule_ids=(rule_id,),
         )
         self.coverage_manifest = build_rule_derived_coverage_manifest(
             self.claim, self.plan,
@@ -211,7 +211,10 @@ class ProjectionInputEnvelopeTests(unittest.TestCase):
         ):
             build_projection_input_envelope(**args)
 
-    def _inputs_for_graph(self, graph, represented_paths, file_hashes):
+    def _inputs_for_graph(
+        self, graph, represented_paths, file_hashes,
+        rule_id="AE32A-GRAPH-SERVICE-UNUSED",
+    ):
         entry = self.source["source_inventory"]["entries"][0]
         evidence_report = {
             "audit": {"status": "complete", "scope_policy": {"extensions": [".py"]}},
@@ -283,6 +286,27 @@ class ProjectionInputEnvelopeTests(unittest.TestCase):
         self.assertIn("ExtractionOutcome", node_types)
         self.assertTrue(any(edge["relation"] == "LOCATED_AT" for edge in projected["edges"]))
         self.assertFalse(any(edge["relation"] in {"SUPPORTS", "PROVES", "SATISFIES"} for edge in projected["edges"]))
+
+    def test_unresolved_evidence_gap_is_projected_without_acceptance(self):
+        envelope, args = self._inputs_for_graph(
+            self.graph, {"src/graph.py"},
+            {"src/graph.py": hashlib.sha256(self.source_bytes).hexdigest()},
+            rule_id="AE32A-AE28-EXTERNAL-MODEL-INPUT",
+        )
+        self.assertEqual(args["typed_observation_bundle"]["observations"], [])
+        projection = project_typed_observations(envelope=envelope, **args)
+        graph = projection.graph.to_dict()
+        node_types = [node["type"] for node in graph["nodes"]]
+        relations = [edge["relation"] for edge in graph["edges"]]
+        self.assertIn("UnresolvedEvidenceGap", node_types)
+        self.assertIn("ProjectionSourceSnapshot", node_types)
+        self.assertIn("RuleObligation", node_types)
+        self.assertIn("HAS_UNRESOLVED_EVIDENCE_GAP", relations)
+        self.assertIn("GAP_FOR", relations)
+        self.assertEqual(
+            projection.manifest["epistemic_invariants"]["semantic_evidence_accepted_count"], 0
+        )
+        self.assertFalse(projection.manifest["epistemic_invariants"]["rule_obligations_satisfied"])
 
     def test_projection_rejects_existing_observation_identity_collision_without_mutation(self):
         observation = self.bundle["observations"][0]
