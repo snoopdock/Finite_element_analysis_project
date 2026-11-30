@@ -7,6 +7,7 @@ rule or a repository-wide absence.
 from __future__ import annotations
 
 import copy
+import math
 from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
@@ -162,11 +163,18 @@ def _validate_rule(rule: GraphRuleDefinition) -> None:
                 raise GraphRuleEvaluationError("graph_rule_attribute_key_invalid")
             if not (value is None or isinstance(value, (str, int, float, bool))):
                 raise GraphRuleEvaluationError("UNSUPPORTED_QUERY_SEMANTICS:non_scalar_attribute_predicate")
+            if isinstance(value, float) and not math.isfinite(value):
+                raise GraphRuleEvaluationError("graph_rule_attribute_float_must_be_finite")
         variables.add(variable)
     for pattern in edges:
         if not isinstance(pattern, Mapping) or set(pattern) != {"source", "relation", "target"}:
             raise GraphRuleEvaluationError("UNSUPPORTED_QUERY_SEMANTICS:edge_pattern")
-        if pattern.get("source") not in variables or pattern.get("target") not in variables:
+        source_variable = pattern.get("source")
+        target_variable = pattern.get("target")
+        if (
+            not isinstance(source_variable, str) or source_variable not in variables
+            or not isinstance(target_variable, str) or target_variable not in variables
+        ):
             raise GraphRuleEvaluationError("graph_rule_edge_variable_unbound")
         if not isinstance(pattern.get("relation"), str) or not pattern["relation"]:
             raise GraphRuleEvaluationError("graph_rule_relation_invalid")
@@ -394,16 +402,24 @@ def evaluate_graph_rule(
         "rule_version": rule.rule_version,
         "severity": rule.severity,
         "claim_polarity": rule.claim_polarity,
+        "required_evidence_kinds": list(rule.required_evidence_kinds),
+        "required_coverage_dimensions": list(rule.required_coverage_dimensions),
+        "positive_dependencies": {key: list(values) for key, values in rule.positive_dependencies.items()},
         "query_language_version": GRAPH_RULE_QUERY_LANGUAGE_VERSION,
         "evaluator_version": GRAPH_RULE_EVALUATOR_VERSION,
         "query_sha256": query_sha256,
         "rule_registry_sha256": registry_sha256,
         "source_snapshot_id": installation.source_manifest["source_snapshot_id"],
         "base_graph_snapshot_id": installation.base_graph_manifest["graph_snapshot_id"],
+        "parent_graph_snapshot_id": (installation.v2_manifest.get("parent") or {}).get("graph_snapshot_id"),
+        "graph_schema_version": graph_schema_version,
         "graph_snapshot_v2_id": installation.v2_manifest["graph_snapshot_id"],
         "projection_verification_id": installation.installation_verification["verification_id"],
         "graph_content_sha256": graph_content_sha256,
         "coverage_manifest_id": installation.coverage_manifest.manifest_id,
+        "coverage_registry_id": installation.coverage_manifest.registry_id,
+        "coverage_registry_sha256": installation.coverage_manifest.registry_sha256,
+        "rule_coverage_plan_sha256": installation.plan.plan_sha256,
         "source_coverage_status": coverage_status,
         "matches": matches,
         "unbound_predicates": unbound,
