@@ -92,3 +92,12 @@ Until that decision and trust material exist, M7.5.50b may implement only fail-c
 ## 7. Non-claims
 
 This audit does not establish that the existing trust configuration is suitable without modification, that any human assessor is currently provisioned, or that a canonical scope registry exists elsewhere in deployment. The inspected branch code does not expose such a graph-assessment registry or scope resolver.
+
+
+## 8. Subsequent implementation update
+
+After this audit, a separate signed-assessment trust-policy verifier was added in `audit_engine/semantic_audit/ae32c/assessment_trust.py`. It reuses the externally pinned decision-ledger trust configuration as the root trust source and requires a separately pinned assessment-policy document. The policy binds unique assessor IDs to Ed25519 signer keys and authority IDs, and defines exact rule/version/decision grants and canonical repository-relative scope definitions.
+
+The verifier returns a `VerifiedAssessmentAuthorization` receipt only after validating the signed assessment payload, current signer role/validity/revocation, exact grant, and scope identity. Its contract is recorded in [M7.5.50a Signed Assessment Trust-Policy Contract](AE-32C-M7.5.50a-Signed-Assessment-Trust-Policy-Contract.md).
+
+This is a material implementation advance, but it does not invalidate the original audit finding about the active assessment path: `assess_graph_rule_candidate` still constructs unsigned assessments, and the new verifier is not yet integrated into that consumer. The verifier also does not establish that the selected scope is equal to or narrower than the candidate's verified claim scope, nor does it independently verify the coverage manifest's obligation universe. Exact-source CI remains pending. Consequently, the disposition remains **no positive admission path**.
