@@ -2,7 +2,7 @@
 
 **Branch:** `stage1/section-uuids`  
 **Scope:** software and execution semantics only  
-**Status:** independent verifier implementation committed; initial CI passed; expanded adversarial validation pending  
+**Status:** initial independent verifier implementation and 13-test adversarial tranche passed CI; extended pre-snapshot-v2 verification matrix remains open  
 **Parent implementation:** M7.5.42u detached typed-observation projection  
 **Target module:** `audit_engine/semantic_audit/ae32c/typed_observation_projection_verifier.py`
 
@@ -14,7 +14,7 @@ The verifier compares the complete projected graph against the base graph and in
 
 Initial adversarial tests are in `tests/semantic_graph/test_m7542_projection_verifier.py`: exact replay acceptance, deterministic verification, forged receipt counts, unexplained node additions, base-node mutation, and missing expected observation. The M7.5 workflow now compiles the AE-32C package and runs this test module, with both logs uploaded as workflow artifacts. The suite has since been expanded to cover unexpected edges, semantic-acceptance promotion, duplicate node identity, input immutability, missing extractor-candidate/outcome/obligation nodes, and forged projection identity. An earlier run exposed a test-harness mistake: the immutability test compared a deep-copied source-reader object by identity. The test now compares only the mutable evidence and graph records; the verifier itself was not the cause of that failure.
 
-**Validation remains pending.** A successful commit trigger is not a pass. Acceptance requires the exact-source M7.5 workflow to complete successfully and the verifier test step to pass. The current test set is an initial adversarial tranche; further cases in Section 7 remain required before snapshot v2.
+**Initial validation passed.** Workflow run [46353968336](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46353968336) completed successfully on implementation-and-test commit `40226524dabcae1ae25179699985d24b710529f1`; the verifier suite ran 13 tests and reported `OK`. See `AE-32C-M7.5.42v-Validation-Record-46353968336.md` for the exact validation record. This accepts the initial verifier tranche only; the additional cases in Section 7 remain mandatory before snapshot v2.
 
 ## 1. Purpose
 
