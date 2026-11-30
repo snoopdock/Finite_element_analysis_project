@@ -126,4 +126,4 @@ This milestone does not authorize:
 
 ## 9. Current gate
 
-This is a contract-only design artifact. M7.5.42v implementation and its current verifier test tranche have passed CI, but the latest expanded failure-atomicity and unresolved-gap tests still require exact-source CI confirmation. No v2 code, schema migration or AE-32B constructor integration is authorized by this document.
+This is a contract-only design artifact. M7.5.42v implementation and its expanded 29-test verifier suite passed exact-source CI in [run 46354416743](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46354416743), on commit `9f2395dbababd1ce26560387a4b90c57d0f42783`. See `AE-32C-M7.5.42v-Validation-Record-46354416743.md`. This validates the current verifier tranche; it does not authorize v2 implementation, schema migration or AE-32B constructor integration. Those require the separate v2 builder/verifier and ledger-rebinding test gates defined above.
