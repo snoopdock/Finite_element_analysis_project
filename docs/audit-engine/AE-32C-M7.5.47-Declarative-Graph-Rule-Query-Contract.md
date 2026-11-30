@@ -1,7 +1,7 @@
 # M7.5.47 — Declarative graph-rule query contract
 
 **Branch:** `stage1/section-uuids`  
-**Status:** positive-pattern evaluator implemented; exact-source CI pending  
+**Status:** positive-pattern evaluator and 6-test conformance suite passed exact-source CI  
 **Prerequisites:** M7.5.42u/v projection, M7.5.43 v2 snapshots, M7.5.44 AE-32B installation, M7.5.45 investigator provenance, M7.5.46 orchestration
 
 ## 1. Purpose
@@ -58,7 +58,7 @@ The graph-query registry must bind to the existing coverage registry digest and 
 - **Incomplete scope:** return an explicit incomplete/unknown status when the source/graph coverage required by the rule is not complete.
 - **Absence claims:** remain disabled until a separate closed-world contract proves the relevant source universe, extraction completeness, relation coverage, query semantics and invalidation behavior.
 
-The v1 evaluator must not emit a negative finding, mark an obligation satisfied, or create truth/acceptance relations. The implementation is `audit_engine/semantic_audit/ae32c/graph_rule_engine.py`; its initial conformance suite is `tests/semantic_graph/test_ae32c_graph_rule_engine.py`.
+The v1 evaluator must not emit a negative finding, mark an obligation satisfied, or create truth/acceptance relations. The implementation is `audit_engine/semantic_audit/ae32c/graph_rule_engine.py`; its initial conformance suite is `tests/semantic_graph/test_ae32c_graph_rule_engine.py`. Exact-source CI passed in [run 46357985776](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46357985776), on commit `93960a42b6788dd4347868508b8d3fe449f552d5`; see `AE-32C-M7.5.47-Validation-Record-46357985776.md`.
 
 ## 5. Evaluation result and provenance
 
