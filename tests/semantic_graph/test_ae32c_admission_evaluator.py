@@ -34,6 +34,9 @@ def _assessment(decision, *, coverage=None, authorization_overrides=None):
         "scope_version": "1",
         "scope_definition_sha256": "d" * 64,
         "repository_id": 123,
+        "verified_at": 100,
+        "policy_expires_at": 200,
+        "trust_configuration_expires_at": 300,
         "_verification_capability": _VERIFIED_ASSESSMENT_AUTHORIZATION_CAPABILITY,
     }
     values.update(authorization_overrides or {})
@@ -77,9 +80,13 @@ def _complete_coverage():
     )
 
 
+def _evaluate(assessment, **kwargs):
+    return evaluate_candidate_admission(assessment, now_epoch=150, **kwargs)
+
+
 class AdmissionEvaluatorTests(unittest.TestCase):
     def test_missing_assessment_is_unassessed(self):
-        result = evaluate_candidate_admission(None)
+        result = _evaluate(None)
         self.assertEqual(result.outcome, "UNASSESSED")
         self.assertEqual(result.reason_codes, ("assessment_missing",))
 
@@ -92,19 +99,19 @@ class AdmissionEvaluatorTests(unittest.TestCase):
         )
         for decision, expected in cases:
             with self.subTest(decision=decision):
-                result = evaluate_candidate_admission(_assessment(decision))
+                result = _evaluate(_assessment(decision))
                 self.assertEqual(result.outcome, expected)
                 self.assertFalse(result.source_scope_verified)
 
     def test_confirmation_without_epistemic_receipt_is_blocked(self):
-        result = evaluate_candidate_admission(
+        result = _evaluate(
             _assessment("CONFIRMED_WITHIN_DECLARED_SCOPE"),
         )
         self.assertEqual(result.outcome, "BLOCKED_PROVENANCE")
         self.assertIn("verified_epistemic_coverage_receipt_missing", result.reason_codes)
 
     def test_confirmation_with_complete_coverage_still_waits_for_source_scope_receipt(self):
-        result = evaluate_candidate_admission(
+        result = _evaluate(
             _assessment("CONFIRMED_WITHIN_DECLARED_SCOPE", coverage=_complete_coverage()),
         )
         self.assertEqual(result.outcome, "BLOCKED_SCOPE_OR_COVERAGE")
@@ -115,7 +122,7 @@ class AdmissionEvaluatorTests(unittest.TestCase):
         mismatched = dataclasses.replace(
             _complete_coverage(), manifest_sha256="0" * 64,
         )
-        result = evaluate_candidate_admission(
+        result = _evaluate(
             _assessment("CONFIRMED_WITHIN_DECLARED_SCOPE", coverage=mismatched),
         )
         self.assertEqual(result.outcome, "BLOCKED_PROVENANCE")
@@ -127,7 +134,7 @@ class AdmissionEvaluatorTests(unittest.TestCase):
             status=EpistemicCoverageStatus.INCOMPLETE,
             ledger_consistent=False,
         )
-        result = evaluate_candidate_admission(
+        result = _evaluate(
             _assessment("CONFIRMED_WITHIN_DECLARED_SCOPE", coverage=incomplete),
         )
         self.assertEqual(result.outcome, "BLOCKED_SCOPE_OR_COVERAGE")
@@ -139,7 +146,19 @@ class AdmissionEvaluatorTests(unittest.TestCase):
             assessment.authorization, _verification_capability=None,
         )
         forged = dataclasses.replace(assessment, authorization=forged_authorization)
-        result = evaluate_candidate_admission(forged)
+        result = _evaluate(forged)
+        self.assertEqual(result.outcome, "BLOCKED_PROVENANCE")
+        self.assertIn("verified_authorization_receipt_mismatch", result.reason_codes)
+
+    def test_expired_assessment_policy_or_root_trust_blocks_admission(self):
+        assessment = _assessment("UNKNOWN")
+        expired = _evaluate(assessment, now_epoch=200)
+        self.assertEqual(expired.outcome, "BLOCKED_PROVENANCE")
+        self.assertIn("verified_authorization_receipt_mismatch", expired.reason_codes)
+
+    def test_missing_current_time_blocks_admission(self):
+        assessment = _assessment("UNKNOWN")
+        result = evaluate_candidate_admission(assessment)
         self.assertEqual(result.outcome, "BLOCKED_PROVENANCE")
         self.assertIn("verified_authorization_receipt_mismatch", result.reason_codes)
 
@@ -147,7 +166,7 @@ class AdmissionEvaluatorTests(unittest.TestCase):
         assessment = _assessment(
             "UNKNOWN", authorization_overrides={"scope_id": "scope:other"},
         )
-        result = evaluate_candidate_admission(assessment)
+        result = _evaluate(assessment)
         self.assertEqual(result.outcome, "BLOCKED_PROVENANCE")
         self.assertIn("verified_authorization_receipt_mismatch", result.reason_codes)
 
@@ -156,14 +175,14 @@ class AdmissionEvaluatorTests(unittest.TestCase):
             _assessment("CONFIRMED_WITHIN_DECLARED_SCOPE"),
             epistemic_coverage={"status": "complete"},
         )
-        result = evaluate_candidate_admission(assessment)
+        result = _evaluate(assessment)
         self.assertEqual(result.outcome, "BLOCKED_PROVENANCE")
         self.assertIsNone(result.epistemic_coverage_status)
 
     def test_receipt_digest_is_deterministic(self):
         assessment = _assessment("UNKNOWN")
-        first = evaluate_candidate_admission(assessment)
-        second = evaluate_candidate_admission(assessment)
+        first = _evaluate(assessment)
+        second = _evaluate(assessment)
         self.assertEqual(first.admission_sha256, second.admission_sha256)
         self.assertEqual(first, second)
 
@@ -171,11 +190,11 @@ class AdmissionEvaluatorTests(unittest.TestCase):
         with self.assertRaisesRegex(
             AdmissionEvaluationError, "verified_candidate_assessment_required",
         ):
-            evaluate_candidate_admission({"decision": "CONFIRMED_WITHIN_DECLARED_SCOPE"})
+            _evaluate({"decision": "CONFIRMED_WITHIN_DECLARED_SCOPE"})
 
     def test_positive_admission_requires_a_matching_source_scope_receipt(self):
         self.assertNotEqual(
-            evaluate_candidate_admission(
+            _evaluate(
                 _assessment("CONFIRMED_WITHIN_DECLARED_SCOPE", coverage=_complete_coverage()),
             ).outcome,
             "ADMITTED_WITHIN_DECLARED_SCOPE",
