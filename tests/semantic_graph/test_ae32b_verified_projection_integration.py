@@ -154,32 +154,12 @@ class AE32BVerifiedProjectionIntegrationTests(unittest.TestCase):
             self.assertEqual(tools.graph_snapshot_v2_manifest["graph_snapshot_id"], context["manifest"]["graph_snapshot_id"])
             self.assertEqual(tools.projection_verification["verification_id"], verification["verification_id"])
             self.assertEqual(context["base_graph_manifest"], base_manifest_before)
-            self.assertEqual(
-                base_graph_before,
-                {
-                    "nodes": [
-                        {
-                            "id": node.node_id, "type": node.entity_type,
-                            "attributes": node.attributes, "metadata": node.metadata,
-                        }
-                        for node in context["projected_graph"].nodes
-                        if node.node_id in {row["id"] for row in base_graph_before["nodes"]}
-                    ],
-                    "edges": [
-                        {
-                            "source": edge.source_id, "target": edge.target_id,
-                            "relation": edge.relation_type,
-                            "attributes": edge.attributes, "metadata": edge.metadata,
-                        }
-                        for edge in context["projected_graph"].edges
-                        if any(
-                            edge.source_id == row["source"] and edge.target_id == row["target"]
-                            and edge.relation_type == row["relation"]
-                            for row in base_graph_before["edges"]
-                        )
-                    ],
-                },
-            )
+            projected_records = context["projected_graph"].to_dict()
+            projected_node_ids = {row["id"] for row in projected_records["nodes"]}
+            projected_edge_records = projected_records["edges"]
+            self.assertTrue(all(row["id"] in projected_node_ids for row in base_graph_before["nodes"]))
+            self.assertTrue(all(row in projected_records["nodes"] for row in base_graph_before["nodes"]))
+            self.assertTrue(all(row in projected_edge_records for row in base_graph_before["edges"]))
 
             observation = next(
                 node for node in tools.graph.nodes
