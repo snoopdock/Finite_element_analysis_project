@@ -122,7 +122,7 @@ class GraphRuleCandidateAssessmentTests(unittest.TestCase):
         evidence = self.candidate["source_references"][0]
         with self.assertRaisesRegex(
             GraphRuleCandidateAssessmentError,
-            "confirmation_requires_complete_declared_scope|confirmation_requires_complete_source_coverage",
+            "confirmation_requires_complete_declared_scope|confirmation_requires_complete_source_coverage|confirmation_requires_complete_epistemic_coverage",
         ):
             self._assess(
                 decision="CONFIRMED_WITHIN_DECLARED_SCOPE",
@@ -177,6 +177,40 @@ class GraphRuleCandidateAssessmentTests(unittest.TestCase):
             rationale="The matched pattern is not relevant under the declared policy.",
         )
         self.assertEqual(first["assessment_sha256"], second["assessment_sha256"])
+
+    def test_assessment_scope_must_equal_the_verified_claim_scope(self):
+        with self.assertRaisesRegex(
+            GraphRuleCandidateAssessmentError,
+            "assessment_scope_mismatch_with_candidate_claim",
+        ):
+            self._assess(scope_id="wider-repository-scope")
+
+    def test_signed_assessment_rejects_source_paths_outside_canonical_scope(self):
+        private_key, trust, _policy, policy_raw = assessment_trust_fixtures(
+            scope_paths=["other"],
+        )
+        assessment = self._assess(
+            assessor_id="assessor-0001",
+            authority_id="authority-team-0001",
+            policy_version="1",
+            scope_id="scope:repo",
+        )
+        signature = private_key.sign(
+            ASSESSMENT_SIGNATURE_DOMAIN + canonical_trust_json(assessment),
+        )
+        envelope = {
+            "assessment": assessment,
+            "signer_key_id": "assessor-key-0001",
+            "signature_ed25519": base64.b64encode(signature).decode("ascii"),
+        }
+        with self.assertRaisesRegex(
+            GraphRuleCandidateAssessmentError,
+            "candidate_source_reference_outside_authorized_scope",
+        ):
+            verify_signed_graph_rule_candidate_assessment(
+                self.candidate_set, envelope, policy_raw=policy_raw,
+                trust_config=trust, now_epoch=NOW,
+            )
 
     def test_signed_assessment_consumer_binds_signature_to_exact_candidate_set(self):
         private_key, trust, _policy, policy_raw = assessment_trust_fixtures()
