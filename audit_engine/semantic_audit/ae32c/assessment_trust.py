@@ -19,8 +19,8 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 from audit_engine.decision_ledger.trust_config import TrustConfiguration, canonical_trust_json
 from audit_engine.semantic_audit.ae32c.projection_input import canonical_digest
-from audit_engine.semantic_audit.ae32c.rule_contracts import (
-    RuleContractError, resolve_rule,
+from audit_engine.semantic_audit.ae32c.graph_rule_engine import (
+    GraphRuleEvaluationError, get_graph_rule_definition, graph_rule_registry_digest,
 )
 
 ASSESSMENT_TRUST_SCHEMA = "ae32c/assessment-trust-policy/v1"
@@ -31,6 +31,7 @@ _ALLOWED_DECISIONS = frozenset({
     "REJECTED", "NEEDS_REVIEW",
 })
 _ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$")
+_HEX = re.compile(r"^[0-9a-f]{64}$")
 _MAX_POLICY_BYTES = 128_000
 
 
@@ -103,7 +104,7 @@ class AssessmentTrustPolicy:
     issued_at: int
     expires_at: int
     assessors: Mapping[str, Mapping[str, str]]
-    grants: Mapping[tuple[str, str, str], AssessmentGrant]
+    grants: Mapping[tuple[str, str, str, str], AssessmentGrant]
     scopes: Mapping[str, CanonicalAssessmentScope]
     raw: bytes
 
@@ -243,7 +244,7 @@ def load_assessment_trust_policy(
         raise AssessmentTrustError("assessment_policy_grants_required")
     for item in value["grants"]:
         item = _exact_object(item, {
-            "authority_id", "rule_id", "rule_version", "decisions", "scope_ids",
+            "authority_id", "rule_id", "rule_version", "rule_registry_sha256", "decisions", "scope_ids",
         }, "assessment_policy_grant_fields_invalid")
         authority = _text(item["authority_id"], "assessment_grant_authority_invalid", 128)
         if _ID.fullmatch(authority) is None:
@@ -251,11 +252,15 @@ def load_assessment_trust_policy(
         rule_id = _text(item["rule_id"], "assessment_grant_rule_id_invalid", 128)
         rule_version = _text(item["rule_version"], "assessment_grant_rule_version_invalid", 64)
         try:
-            rule = resolve_rule(rule_id)
-        except RuleContractError as exc:
+            rule = get_graph_rule_definition(rule_id)
+        except GraphRuleEvaluationError as exc:
             raise AssessmentTrustError("assessment_grant_rule_unknown") from exc
-        if rule.get("version") != rule_version:
+        if rule.rule_version != rule_version:
             raise AssessmentTrustError("assessment_grant_rule_version_mismatch")
+        rule_registry_sha256 = item["rule_registry_sha256"]
+        if (_HEX.fullmatch(rule_registry_sha256) is None
+                or rule_registry_sha256 != graph_rule_registry_digest()):
+            raise AssessmentTrustError("assessment_grant_rule_registry_digest_mismatch")
         decisions, scope_ids = item["decisions"], item["scope_ids"]
         if (not isinstance(decisions, list) or not decisions
                 or any(not isinstance(x, str) or x not in _ALLOWED_DECISIONS for x in decisions)
@@ -265,11 +270,11 @@ def load_assessment_trust_policy(
                 or any(not isinstance(x, str) or x not in scopes for x in scope_ids)
                 or len(set(scope_ids)) != len(scope_ids)):
             raise AssessmentTrustError("assessment_grant_scopes_invalid")
-        key = (authority, rule_id, rule_version)
+        key = (authority, rule_id, rule_version, rule_registry_sha256)
         if key in grants:
             raise AssessmentTrustError("assessment_grant_duplicate")
         grants[key] = AssessmentGrant(
-            authority, rule_id, rule_version, tuple(sorted(decisions)), tuple(sorted(scope_ids)),
+            authority, rule_id, rule_version, rule_registry_sha256, tuple(sorted(decisions)), tuple(sorted(scope_ids)),
         )
 
     if any(item["authority_id"] not in {g.authority_id for g in grants.values()}
@@ -319,7 +324,7 @@ def verify_signed_assessment_authorization(
         raise AssessmentTrustError("assessment_payload_invalid")
     required = {
         "schema", "decision", "candidate_id", "candidate_set_sha256", "rule_id",
-        "rule_version", "assessor_id", "authority_id", "policy_version", "scope_id",
+        "rule_version", "rule_registry_sha256", "assessor_id", "authority_id", "policy_version", "scope_id", "rule_registry_sha256",
         "source_snapshot_id", "graph_snapshot_v2_id", "assessment_sha256",
     }
     if not required.issubset(assessment):
@@ -345,7 +350,7 @@ def verify_signed_assessment_authorization(
     if key is None or not key.is_valid_for(ASSESSMENT_ROLE, now_epoch):
         raise AssessmentTrustError("assessment_signer_not_currently_authorized")
     grant = policy.grants.get((
-        assessment["authority_id"], assessment["rule_id"], assessment["rule_version"],
+        assessment["authority_id"], assessment["rule_id"], assessment["rule_version"], assessment["rule_registry_sha256"],
     ))
     if grant is None:
         raise AssessmentTrustError("assessment_rule_authority_grant_missing")
