@@ -174,11 +174,11 @@ def evaluate_candidate_admission(
     """Map a verified assessment to a fail-closed admission outcome.
 
     No caller-supplied booleans or free-form authority labels are accepted.
-    This implementation never returns ADMITTED_WITHIN_DECLARED_SCOPE: the
-    trusted source-scope inventory verifier is not yet available.
+    Positive admission is possible only when the exact verified Git source-scope
+    inventory receipt matches the signed assessment and persisted coverage.
     """
     source_scope_verified = (
-        assessment is not None
+        isinstance(assessment, VerifiedGraphRuleCandidateAssessment)
         and _verified_authorization_matches(assessment)
         and _source_scope_receipt_matches(assessment, source_scope_receipt)
     )
