@@ -335,6 +335,11 @@ def verify_signed_graph_rule_candidate_assessment(
     if any(not isinstance(assessment.get(key), str) or not assessment[key].strip()
            for key in required):
         raise GraphRuleCandidateAssessmentError("signed_assessment_payload_fields_invalid")
+    if assessment["decision"] == "CONFIRMED_WITHIN_DECLARED_SCOPE" and (
+        not isinstance(assurance_store, AssuranceStore)
+        or not isinstance(epistemic_store, EpistemicStore)
+    ):
+        raise GraphRuleCandidateAssessmentError("assessment_persisted_coverage_stores_required")
     evidence_refs = assessment.get("evidence_refs", [])
     conflicting_refs = assessment.get("conflicting_evidence_refs", [])
     unresolved_gaps = assessment.get("unresolved_gaps", [])
