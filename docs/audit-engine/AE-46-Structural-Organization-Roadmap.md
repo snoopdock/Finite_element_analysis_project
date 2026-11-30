@@ -332,3 +332,19 @@ Confirmed structural findings:
 - Existing provider modules live in top-level `providers/`; their exact consumer scope must be established before moving or duplicating them. They are not Graph Engine dependencies.
 
 **S0 status:** baseline established; no source code, imports, tests, or folders changed. The Graphify snapshot is complete for the code-only pass except for one YAML decision specification that Graphify reported as an incomplete source. Per-module consumer mapping and classification of mixed RDF/domain modules remain explicit S1/S2 work. Graphify findings are navigation evidence, not execution proof.
+
+
+## 13. S1 execution record (2026-11-30)
+
+S1 has been opened as a finite, documentation-first work unit. The execution contract and acceptance criteria are recorded in [AE-46 S1 — Ownership and Dependency Map](AE-46-S1-Ownership-and-Dependency-Map.md).
+
+The initial branch-tree inspection reconfirmed that:
+- the standalone top-level `graph_engine/` exists but is not yet the runtime owner;
+- the graph runtime remains under `audit_engine/semantic_audit/graph/`;
+- the canonical graph model remains under `audit_engine/semantic_audit/core/`;
+- the graph runtime is split into generic candidates and mixed domain/consumer integrations;
+- the graph analysis memory dependency and mixed RDF/OWL/domain modules remain unresolved ownership items.
+
+**S1 status:** IN PROGRESS. The initial package-level map is documented. Exact-HEAD refresh and module-by-module import/call-site/test/workflow/script tracing remain mandatory. No runtime source, imports, package metadata, tests, workflows, or directory layout have been changed in S1.
+
+**Next action:** execute S1.1–S1.5 against one exact branch HEAD, then record the minimal target layout and compatibility map in S1.6. No source move is authorized until all S1 acceptance criteria pass.
