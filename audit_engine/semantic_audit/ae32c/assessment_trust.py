@@ -301,7 +301,6 @@ def verify_signed_assessment_authorization(
         raise AssessmentTrustError("verified_policy_and_root_trust_required")
     # Re-parse retained bytes against the root pin; ignore caller-constructed fields.
     policy = load_assessment_trust_policy(policy.raw, trust_config=trust_config, now_epoch=now_epoch)
-        raise AssessmentTrustError("verified_policy_and_root_trust_required")
     if (type(now_epoch) is not int or not trust_config.issued_at <= now_epoch < trust_config.expires_at
             or not policy.issued_at <= now_epoch < policy.expires_at):
         raise AssessmentTrustError("assessment_authorization_policy_not_current")
