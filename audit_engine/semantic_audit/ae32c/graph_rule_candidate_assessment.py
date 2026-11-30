@@ -269,7 +269,6 @@ def assess_graph_rule_candidate(
         "assessor_id": assessor_id,
         "authority_id": authority_id,
         "policy_id": policy_id,
-        "policy_id": policy_id,
         "policy_version": policy_version,
         "scope_id": scope_id,
         "rationale": rationale,
