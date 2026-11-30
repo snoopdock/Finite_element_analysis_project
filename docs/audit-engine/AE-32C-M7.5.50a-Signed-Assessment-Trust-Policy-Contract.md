@@ -64,10 +64,11 @@ Each grant has exactly:
 - `authority_id`
 - `rule_id`
 - `rule_version`
+- `rule_registry_sha256`
 - `decisions`
 - `scope_ids`
 
-Rule IDs must resolve uniquely in the built-in versioned AE-32C rule registry, and the supplied version must match the resolved contract. Decisions are selected from the fixed assessment vocabulary. Scope IDs must resolve to canonical scopes in the same policy. Duplicate grants are rejected.
+Rule IDs must resolve uniquely in the built-in `GRAPH_RULE_REGISTRY`; the supplied version must match the resolved `GraphRuleDefinition`, and `rule_registry_sha256` must match the digest of that exact built-in registry. This intentionally rejects caller-selected/custom rule registries until a separately pinned registry contract exists. Decisions are selected from the fixed assessment vocabulary. Scope IDs must resolve to canonical scopes in the same policy. Duplicate grants are rejected.
 
 Grants are exact matches; this version has no wildcard rule grants, implicit role inheritance, parent-scope inheritance, or default authority.
 
@@ -120,7 +121,7 @@ No failure defaults to `UNKNOWN` as an authorization result, and no failure yiel
 
 The current `assess_graph_rule_candidate` function still constructs an unsigned assessment and accepts string labels. The new verifier is not yet called by that function or by a decision-frame admission evaluator. Therefore the mere existence of this module does not make current assessments authenticated.
 
-Before M7.5.50b may enable any positive admission path, a consumer must:
+An exact-candidate consumer now reconstructs the assessment from the supplied candidate set, rejects any payload that differs from that reconstruction, then verifies the pinned policy and signature. This consumer is `verify_signed_graph_rule_candidate_assessment`. Before M7.5.50b may enable any positive admission path, a consumer must:
 
 1. obtain root trust configuration and policy bytes only from deployment-controlled, externally pinned sources;
 2. require the signed envelope, not bare assessor/authority/scope strings;
