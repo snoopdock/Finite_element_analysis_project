@@ -51,19 +51,24 @@ def _tool_action(tool, arguments):
     return json.dumps({"action": "tool_call", "tool": tool, "arguments": arguments, "reason": "inspect the projected observation"})
 
 
-def _final_action(evidence_id):
+def _final_action(evidence_id, source_path, source_sha256):
+    source_reference = {
+        "evidence_id": evidence_id, "path": source_path,
+        "line": 1, "source_sha256": source_sha256,
+    }
     return json.dumps({
         "action": "final",
         "diagnosis": {
             "summary": "The typed observation is connected to its source occurrence.",
             "root_cause": {
-                "statement": "The graph query confirms a structural source-occurrence relation.",
-                "confidence": "medium", "evidence_refs": [evidence_id], "source_references": [],
+                "statement": "The graph query and direct source read confirm the structural source-occurrence relation.",
+                "confidence": "medium", "evidence_refs": [evidence_id],
+                "source_references": [source_reference],
             },
             "claims": [{
                 "statement": "A typed structural observation has a source occurrence.",
                 "kind": "observation", "confidence": "high",
-                "evidence_refs": [evidence_id], "source_references": [],
+                "evidence_refs": [evidence_id], "source_references": [source_reference],
             }],
             "proposed_corrective_action": "Inspect the source occurrence before making semantic conclusions.",
             "limitations": ["A structural observation does not establish semantic acceptance."],
@@ -270,7 +275,15 @@ class AE32BVerifiedProjectionIntegrationTests(unittest.TestCase):
                     "max_depth": 1,
                     "relation_types": ["HAS_SOURCE_OCCURRENCE"],
                 }),
-                _final_action("E0001"),
+                _tool_action("read_source_file", {
+                    "path": self.fixture.source["source_inventory"]["entries"][0]["path"],
+                    "start_line": 1, "end_line": 1,
+                }),
+                _final_action(
+                    "E0002",
+                    self.fixture.source["source_inventory"]["entries"][0]["path"],
+                    self.fixture.source["source_inventory"]["entries"][0]["content_sha256"],
+                ),
             ])
             investigator = RepositoryInvestigator(
                 self.fixture.root, provider, evidence_tools=tools,
