@@ -160,7 +160,7 @@ class AssessmentTrustTests(unittest.TestCase):
         self.assertEqual(policy.policy_id, "assessment-policy-0001")
         self.assertEqual(policy.scopes["scope:repo"].include_paths, ("src",))
         self.assertEqual(policy.scopes["scope:repo"].exclude_paths, ())
-        self.assertTrue(policy.scopes["source-scope-0001"].definition_sha256)
+        self.assertTrue(policy.scopes["scope:repo"].definition_sha256)
         self.assertTrue(trust.signers["assessor-key-0001"].is_valid_for(ASSESSMENT_ROLE, NOW))
 
     def test_verifies_signed_assessment_authorization_receipt(self):
@@ -172,7 +172,7 @@ class AssessmentTrustTests(unittest.TestCase):
         self.assertEqual(receipt.signer_key_id, "assessor-key-0001")
         self.assertEqual(receipt.rule_id, RULE_ID)
         self.assertEqual(receipt.scope_id, "scope:repo")
-        self.assertEqual(receipt.scope_definition_sha256, policy.scopes["source-scope-0001"].definition_sha256)
+        self.assertEqual(receipt.scope_definition_sha256, policy.scopes["scope:repo"].definition_sha256)
         self.assertTrue(receipt.assessment_sha256)
 
     def test_rejects_policy_bytes_not_pinned_by_root_configuration(self):
