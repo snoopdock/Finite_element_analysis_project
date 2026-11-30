@@ -6,6 +6,7 @@ from audit_engine.semantic_audit.ae32c.admission_evaluator import (
 )
 from audit_engine.semantic_audit.ae32c.assessment_trust import (
     VerifiedAssessmentAuthorization,
+    _VERIFIED_ASSESSMENT_AUTHORIZATION_CAPABILITY,
 )
 from audit_engine.semantic_audit.ae32c.graph_rule_candidate_assessment import (
     VerifiedGraphRuleCandidateAssessment,
@@ -33,6 +34,7 @@ def _assessment(decision, *, coverage=None, authorization_overrides=None):
         "scope_version": "1",
         "scope_definition_sha256": "d" * 64,
         "repository_id": 123,
+        "_verification_capability": _VERIFIED_ASSESSMENT_AUTHORIZATION_CAPABILITY,
     }
     values.update(authorization_overrides or {})
     authorization = VerifiedAssessmentAuthorization(**values)
@@ -130,6 +132,16 @@ class AdmissionEvaluatorTests(unittest.TestCase):
         )
         self.assertEqual(result.outcome, "BLOCKED_SCOPE_OR_COVERAGE")
         self.assertIn("epistemic_coverage_incomplete_or_inconsistent", result.reason_codes)
+
+    def test_caller_constructed_authorization_without_verifier_capability_is_blocked(self):
+        assessment = _assessment("UNKNOWN")
+        forged_authorization = dataclasses.replace(
+            assessment.authorization, _verification_capability=None,
+        )
+        forged = dataclasses.replace(assessment, authorization=forged_authorization)
+        result = evaluate_candidate_admission(forged)
+        self.assertEqual(result.outcome, "BLOCKED_PROVENANCE")
+        self.assertIn("verified_authorization_receipt_mismatch", result.reason_codes)
 
     def test_authorization_receipt_mismatch_blocks_provenance(self):
         assessment = _assessment(
