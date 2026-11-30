@@ -247,9 +247,6 @@ def verify_source_scope_inventory(
         raise SourceScopeInventoryError("verified_git_source_identity_mismatch")
     if installation.claim.scope_id != scope.scope_id:
         raise SourceScopeInventoryError("claim_scope_does_not_match_canonical_scope")
-    if scope.repository_id != getattr(tools, "repository_id", scope.repository_id):
-        raise SourceScopeInventoryError("scope_repository_identity_mismatch")
-
     if candidate_set.claim != installation.claim:
         raise SourceScopeInventoryError("candidate_set_claim_mismatch")
     if candidate_set.coverage_plan != installation.plan:
@@ -321,12 +318,15 @@ def verify_source_scope_inventory(
     graph_coverage = graph_manifest.get("coverage")
     if (
         base_manifest.get("source_snapshot_id") != source_manifest.get("source_snapshot_id")
-        or base_manifest.get("source_inventory_sha256") != source_inventory.get("sha256")
+        or (base_manifest.get("source") or {}).get("source_inventory_sha256") != source_inventory.get("sha256")
         or (graph_manifest.get("source") or {}).get("source_inventory_sha256") != source_inventory.get("sha256")
         or (graph_manifest.get("identity") or {}).get("source_inventory_sha256") != source_inventory.get("sha256")
         or not isinstance(graph_coverage, Mapping)
         or graph_manifest.get("coverage_sha256") != canonical_digest(dict(graph_coverage))
-        or graph_coverage.get("status") != "COMPLETE"
+        or graph_coverage.get("status") != "COMPLETE_WITH_DECLARED_EXCLUSIONS"
+        or graph_coverage.get("source_unit_count") != len(source_reader.entries)
+        or graph_coverage.get("unaccounted_count") != 0
+        or base_manifest.get("coverage_sha256") != graph_manifest.get("coverage_sha256")
         or graph_manifest.get("authority", {}).get("source_coverage_denominator_preserved") is not True
     ):
         raise SourceScopeInventoryError("graph_source_coverage_denominator_not_verified")
@@ -358,6 +358,14 @@ def verify_source_scope_inventory(
 
     base_files = _file_nodes(installation.base_graph, scope)
     child_files = _file_nodes(tools.graph, scope)
+    base_coverage_units = graph_coverage.get("source_units")
+    if not isinstance(base_coverage_units, list):
+        raise SourceScopeInventoryError("graph_source_coverage_units_missing")
+    coverage_by_path = {
+        row.get("path"): row for row in base_coverage_units if isinstance(row, Mapping)
+    }
+    if len(coverage_by_path) != len(base_coverage_units):
+        raise SourceScopeInventoryError("graph_source_coverage_path_ambiguous")
     in_scope_units: list[tuple[str, str, str, str, str, str]] = []
     for entry, disposition in classified:
         path = entry["path"]
@@ -372,6 +380,17 @@ def verify_source_scope_inventory(
             continue
         if entry.get("object_type") != "blob" or entry.get("mode") not in {"100644", "100755"}:
             raise SourceScopeInventoryError("in_scope_source_entry_not_regular_blob:" + path)
+        coverage_unit = coverage_by_path.get(path)
+        if not isinstance(coverage_unit, Mapping):
+            raise SourceScopeInventoryError("in_scope_source_unit_missing_graph_coverage:" + path)
+        if (
+            coverage_unit.get("mode") != entry.get("mode")
+            or coverage_unit.get("object_type") != entry.get("object_type")
+            or coverage_unit.get("git_object_oid") != entry.get("git_object_oid")
+            or coverage_unit.get("source_content_sha256") != entry.get("content_sha256")
+            or coverage_unit.get("status") != "represented"
+        ):
+            raise SourceScopeInventoryError("in_scope_graph_coverage_unit_not_represented:" + path)
         try:
             prefix, _size = source_reader.read_entry_prefix(path, max_bytes=128)
         except Exception as exc:
