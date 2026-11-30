@@ -219,6 +219,7 @@ def _source_scope_receipt_matches(
         and receipt.policy_id == auth.policy_id
         and receipt.policy_sha256 == auth.policy_sha256
         and receipt.scope_id == assessment.scope_id
+        and receipt.scope_version == auth.scope_version
         and receipt.scope_definition_sha256 == auth.scope_definition_sha256
         and receipt.repository_id == auth.repository_id
         and receipt.source_scope_verified is True
