@@ -258,11 +258,11 @@ def load_assessment_trust_policy(
             raise AssessmentTrustError("assessment_grant_rule_version_mismatch")
         decisions, scope_ids = item["decisions"], item["scope_ids"]
         if (not isinstance(decisions, list) or not decisions
-                or any(x not in _ALLOWED_DECISIONS for x in decisions)
+                or any(not isinstance(x, str) or x not in _ALLOWED_DECISIONS for x in decisions)
                 or len(set(decisions)) != len(decisions)):
             raise AssessmentTrustError("assessment_grant_decisions_invalid")
         if (not isinstance(scope_ids, list) or not scope_ids
-                or any(x not in scopes for x in scope_ids)
+                or any(not isinstance(x, str) or x not in scopes for x in scope_ids)
                 or len(set(scope_ids)) != len(scope_ids)):
             raise AssessmentTrustError("assessment_grant_scopes_invalid")
         key = (authority, rule_id, rule_version)
