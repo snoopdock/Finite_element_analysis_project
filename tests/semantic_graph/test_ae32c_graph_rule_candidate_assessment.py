@@ -80,7 +80,8 @@ class GraphRuleCandidateAssessmentTests(unittest.TestCase):
             "assessor_id": "reviewer-001",
             "authority_id": "repository-audit-policy",
             "policy_version": "1.0.0",
-            "scope_id": "source-snapshot-scope",
+            "policy_id": "assessment-policy-0001",
+            "scope_id": self.candidate["scope_id"],
             "rationale": "Coverage is not complete for this rule's declared dimensions.",
             "unresolved_gaps": ("declared_source_coverage_incomplete",),
         }
@@ -183,7 +184,7 @@ class GraphRuleCandidateAssessmentTests(unittest.TestCase):
             assessor_id="assessor-0001",
             authority_id="authority-team-0001",
             policy_version="1",
-            scope_id="source-scope-0001",
+            scope_id="scope:repo",
         )
         signature = private_key.sign(
             ASSESSMENT_SIGNATURE_DOMAIN + canonical_trust_json(assessment),
@@ -201,7 +202,7 @@ class GraphRuleCandidateAssessmentTests(unittest.TestCase):
         self.assertEqual(receipt.candidate_set_sha256, self.candidate_set.candidate_set_sha256)
         self.assertEqual(receipt.rule_id, self.candidate["rule_id"])
         self.assertEqual(receipt.authorization.assessor_id, "assessor-0001")
-        self.assertEqual(receipt.authorization.scope_id, "source-scope-0001")
+        self.assertEqual(receipt.authorization.scope_id, "scope:repo")
 
     def test_signed_assessment_cannot_rebind_candidate_set_identity(self):
         private_key, trust, _policy, policy_raw = assessment_trust_fixtures()
