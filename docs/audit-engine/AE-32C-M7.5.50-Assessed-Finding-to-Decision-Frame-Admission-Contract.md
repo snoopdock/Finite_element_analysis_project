@@ -1,7 +1,7 @@
 # M7.5.50 — Assessed-finding to decision-frame admission contract
 
 **Branch:** `stage1/section-uuids`  
-**Status:** architecture and admission contract; no decision-frame implementation or remediation authority enabled  
+**Status:** architecture and admission contract; M7.5.50a coverage identity binding implemented, exact-source validation pending; no decision-frame implementation or remediation authority enabled  
 **Prerequisites:** M7.5.47 positive graph-rule evaluation; M7.5.48 non-authoritative candidate materialization; M7.5.49 explicit candidate assessment
 
 ## 1. Purpose and strict state boundary
@@ -72,7 +72,9 @@ The admission input must bind, and independently verify where applicable:
 
 All components must refer to the same compatible source and graph snapshot lineage. A valid digest proves identity of the encoded payload, not truth, authority, freshness or compatibility; each of those properties requires its own check.
 
-**Known M7.5.49 provenance gap to resolve:** the current assessment implementation visibly copies candidate/evaluation/snapshot and projection-verification identities, but its returned assessment payload does not visibly include the coverage-manifest ID/digest or coverage-registry digest described by the M7.5.49 contract. The implementation must not infer those values from a free-form scope label. M7.5.50 implementation must either extend the assessment contract to bind the exact verified coverage receipt or require a separate immutable admission evidence bundle that binds it. The chosen route must be explicit, tested and documented.
+**M7.5.50a implementation update — coverage receipt binding:** the graph-rule evaluation receipt now carries the exact `coverage_manifest_id`, `coverage_manifest_sha256`, `coverage_registry_id`, `coverage_registry_sha256`, and `rule_coverage_plan_sha256` from the installed projection. The evaluation receipt digest covers these fields. Receipt validation rejects missing identifiers and malformed digest fields. The candidate assessment copies all five values from that digest-verified evaluation receipt into its own canonical payload, so `assessment_sha256` now commits to the coverage identity and registry provenance. A focused test checks exact field equality between the evaluation and assessment receipts.
+
+This closes the **identity-binding omission** in the M7.5.49 assessment payload; it does not yet independently re-open and verify the coverage manifest against the underlying obligation records, validate an authority policy, or resolve a canonical scope definition. A digest establishes payload identity, not truth, authority, freshness, or completeness. M7.5.50b must verify those properties against their trusted sources before admission.
 
 ### 3.4 Scope and coverage
 
