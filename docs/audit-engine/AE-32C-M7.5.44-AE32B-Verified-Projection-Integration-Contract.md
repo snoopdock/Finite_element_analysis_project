@@ -67,7 +67,7 @@ A separate orchestrator/factory is preferred over embedding M7.5 domain construc
 - The final graph remains the existing `SemanticGraph` model.
 - Projection is additive and detached; it must not delete or mutate base nodes/edges.
 - Graph fingerprinting occurs only after the selected final graph has been established.
-- `SemanticGraphAnalysisService` is constructed only after final graph selection; it must never retain the pre-projection graph accidentally.
+- `SemanticGraphAnalysisService` is constructed only after final graph selection; it must never retain the pre-projection graph accidentally. The service's engine retains the exact supplied graph as its caller-graph mutation witness; the reference traversal backend may then make its own canonical deep copy under the existing G3 immutability contract.
 - Backend selection remains trusted configuration. Libraries remain alternative computation backends selected by relevance to the query/analysis, not performance competitors.
 - The backend-neutral graph query contract and parity verification remain unchanged.
 - Query handlers must not treat `EvidenceObservation`, `SourceOccurrence`, `ExtractorCandidate`, `ExtractionOutcome`, `RuleObligation` or `UnresolvedEvidenceGap` as accepted truth.
