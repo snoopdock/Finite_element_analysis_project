@@ -7,7 +7,7 @@ or authorize repairs.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from audit_engine.semantic_audit.ae32c.assessment_trust import (
@@ -46,6 +46,9 @@ ADMISSION_OUTCOMES = frozenset({
 })
 
 
+_ADMISSION_EVALUATION_CAPABILITY = object()
+
+
 @dataclass(frozen=True)
 class AdmissionEvaluation:
     outcome: str
@@ -71,6 +74,56 @@ class AdmissionEvaluation:
     source_scope_inventory_sha256: str | None
     source_scope_receipt_sha256: str | None
     admission_sha256: str
+    _verification_capability: object = field(repr=False, compare=False, default=None)
+
+
+def _admission_evaluation_payload(receipt: AdmissionEvaluation) -> dict[str, Any]:
+    return {
+        "schema": "ae32c/admission-evaluation/v1",
+        "outcome": receipt.outcome,
+        "reason_codes": list(receipt.reason_codes),
+        "candidate_id": receipt.candidate_id,
+        "claim_id": receipt.claim_id,
+        "assessment_sha256": receipt.assessment_sha256,
+        "candidate_set_sha256": receipt.candidate_set_sha256,
+        "policy_id": receipt.policy_id,
+        "policy_sha256": receipt.policy_sha256,
+        "scope_id": receipt.scope_id,
+        "scope_definition_sha256": receipt.scope_definition_sha256,
+        "source_snapshot_id": receipt.source_snapshot_id,
+        "graph_snapshot_v2_id": receipt.graph_snapshot_v2_id,
+        "coverage_manifest_id": receipt.coverage_manifest_id,
+        "coverage_manifest_sha256": receipt.coverage_manifest_sha256,
+        "coverage_registry_id": receipt.coverage_registry_id,
+        "coverage_registry_sha256": receipt.coverage_registry_sha256,
+        "rule_coverage_plan_sha256": receipt.rule_coverage_plan_sha256,
+        "projection_verification_id": receipt.projection_verification_id,
+        "epistemic_coverage_status": receipt.epistemic_coverage_status,
+        "source_scope_verified": receipt.source_scope_verified,
+        "source_scope_inventory_sha256": receipt.source_scope_inventory_sha256,
+        "source_scope_receipt_sha256": receipt.source_scope_receipt_sha256,
+    }
+
+
+def verify_admission_evaluation(receipt: AdmissionEvaluation) -> bool:
+    """Accept only an evaluator-issued, internally consistent admission receipt."""
+    if (
+        not isinstance(receipt, AdmissionEvaluation)
+        or receipt._verification_capability is not _ADMISSION_EVALUATION_CAPABILITY
+        or receipt.outcome not in ADMISSION_OUTCOMES
+    ):
+        return False
+    if receipt.outcome == "ADMITTED_WITHIN_DECLARED_SCOPE" and (
+        receipt.source_scope_verified is not True
+        or not receipt.source_scope_inventory_sha256
+        or not receipt.source_scope_receipt_sha256
+        or not receipt.assessment_sha256
+        or not receipt.candidate_set_sha256
+        or not receipt.policy_sha256
+        or not receipt.scope_definition_sha256
+    ):
+        return False
+    return canonical_digest(_admission_evaluation_payload(receipt)) == receipt.admission_sha256
 
 
 def _receipt_payload(
@@ -271,4 +324,5 @@ def evaluate_candidate_admission(
         source_scope_inventory_sha256=payload["source_scope_inventory_sha256"],
         source_scope_receipt_sha256=payload["source_scope_receipt_sha256"],
         admission_sha256=digest,
+        _verification_capability=_ADMISSION_EVALUATION_CAPABILITY,
     )
