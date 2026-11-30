@@ -122,6 +122,8 @@ def _build_desired_projection(
         candidate_records, outcome_records, observations, unresolved,
     )):
         raise TypedObservationProjectionError("projection_input_collections_invalid")
+    if inventory.get("source_snapshot_id") != source_snapshot_id:
+        raise TypedObservationProjectionError("projection_inventory_source_snapshot_mismatch")
 
     candidate_by_id = {item.get("candidate_id"): item for item in candidate_records}
     outcome_by_candidate = {item.get("candidate_id"): item for item in outcome_records}
@@ -226,8 +228,7 @@ def _build_desired_projection(
             if outcome.get("outcome_id") != outcome_id:
                 raise TypedObservationProjectionError("projection_outcome_identity_mismatch")
             if (
-                candidate.get("source_snapshot_id") != source_snapshot_id
-                or candidate.get("source_path") != source_path
+                candidate.get("source_path") != source_path
                 or candidate.get("source_content_sha256") != source_hash
                 or candidate.get("extractor_id") != observation.get("extractor_id")
                 or candidate.get("extractor_version") != observation.get("extractor_version")
