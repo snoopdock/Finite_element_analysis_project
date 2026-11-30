@@ -109,6 +109,16 @@ class AdmissionEvaluatorTests(unittest.TestCase):
         self.assertIn("verified_source_scope_inventory_receipt_missing", result.reason_codes)
         self.assertFalse(result.source_scope_verified)
 
+    def test_coverage_receipt_must_bind_exact_claim_and_manifest(self):
+        mismatched = dataclasses.replace(
+            _complete_coverage(), manifest_sha256="0" * 64,
+        )
+        result = evaluate_candidate_admission(
+            _assessment("CONFIRMED_WITHIN_DECLARED_SCOPE", coverage=mismatched),
+        )
+        self.assertEqual(result.outcome, "BLOCKED_PROVENANCE")
+        self.assertIn("epistemic_coverage_receipt_identity_mismatch", result.reason_codes)
+
     def test_incomplete_or_inconsistent_coverage_is_blocked(self):
         incomplete = dataclasses.replace(
             _complete_coverage(),
