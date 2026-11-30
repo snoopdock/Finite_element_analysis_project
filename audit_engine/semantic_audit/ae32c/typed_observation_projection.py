@@ -114,7 +114,7 @@ def _build_desired_projection(
     plan: RuleCoveragePlan, inventory: Mapping[str, Any],
     execution_report: Mapping[str, Any], typed_observation_bundle: Mapping[str, Any],
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, int]]:
-    policy = PROJECTION_POLICY["attribute_policy"]
+    attribute_policy = PROJECTION_POLICY["attribute_policy"]
     base_nodes = {item["id"]: item for item in base_graph["nodes"]}
     candidate_records = inventory.get("extractor_candidates")
     outcome_records = execution_report.get("outcomes")
@@ -206,6 +206,7 @@ def _build_desired_projection(
                 raise TypedObservationProjectionError("projection_source_line_hash_without_line")
             occurrence_identity = {
                 "source_snapshot_id": source_snapshot_id,
+                "evidence_observation_id": observation_digest,
                 "source_path": source_path,
                 "source_content_sha256": source_hash,
                 "source_line": line,
@@ -314,12 +315,20 @@ def _build_desired_projection(
         counts["unresolved_gaps"] += 1
 
     # Validate that every emitted node and relation is inside the versioned policy.
-    if set(desired_nodes.values()) and any(
+    if desired_nodes and any(
         item["type"] not in PROJECTION_POLICY["node_types"] for item in desired_nodes.values()
     ):
         raise TypedObservationProjectionError("projection_node_type_outside_policy")
     if any(item["relation"] in PROJECTION_POLICY["prohibited_relations"] for item in desired_edges.values()):
         raise TypedObservationProjectionError("projection_prohibited_relation")
+    counts = {
+        "observations": sum(item["type"] == "EvidenceObservation" for item in desired_nodes.values()),
+        "source_occurrences": sum(item["type"] == "SourceOccurrence" for item in desired_nodes.values()),
+        "candidates": sum(item["type"] == "ExtractorCandidate" for item in desired_nodes.values()),
+        "outcomes": sum(item["type"] == "ExtractionOutcome" for item in desired_nodes.values()),
+        "rule_obligations": sum(item["type"] == "RuleObligation" for item in desired_nodes.values()),
+        "unresolved_gaps": sum(item["type"] == "UnresolvedEvidenceGap" for item in desired_nodes.values()),
+    }
     return list(desired_nodes.values()), list(desired_edges.values()), counts
 
 
@@ -372,7 +381,6 @@ def project_typed_observations(
             copy.deepcopy(item.get("metadata", {})),
         ))
 
-    base_node_ids = {item["id"] for item in canonical_base["nodes"]}
     base_edge_by_identity: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
     for item in canonical_base["edges"]:
         base_edge_by_identity.setdefault(
