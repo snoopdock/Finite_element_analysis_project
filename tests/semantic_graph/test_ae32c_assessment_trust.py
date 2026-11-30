@@ -34,7 +34,7 @@ def _public_bytes(private_key):
     )
 
 
-def _policy_body(*, decision_values=None, scope_paths=None, exclude_paths=None):
+def _policy_body(*, decision_values=None, scope_paths=None, exclude_paths=None, rule_registry_sha256=RULE_REGISTRY_SHA256):
     return {
         "schema_version": ASSESSMENT_TRUST_SCHEMA,
         "policy_id": "assessment-policy-0001",
@@ -51,7 +51,7 @@ def _policy_body(*, decision_values=None, scope_paths=None, exclude_paths=None):
             "authority_id": "authority-team-0001",
             "rule_id": RULE_ID,
             "rule_version": RULE_VERSION,
-            "rule_registry_sha256": RULE_REGISTRY_SHA256,
+            "rule_registry_sha256": rule_registry_sha256,
             "decisions": decision_values or [
                 "CONFIRMED_WITHIN_DECLARED_SCOPE", "NEEDS_REVIEW", "UNKNOWN",
             ],
@@ -68,7 +68,7 @@ def _policy_body(*, decision_values=None, scope_paths=None, exclude_paths=None):
 
 
 def _fixtures(*, revoked_at=None, not_after=1_900_000_000, decision_values=None,
-              scope_paths=None, exclude_paths=None, load_policy=True, signer_roles=None):
+              scope_paths=None, exclude_paths=None, load_policy=True, signer_roles=None,\n              rule_registry_sha256=RULE_REGISTRY_SHA256):
     private_key = Ed25519PrivateKey.from_private_bytes(b"k" * 32)
     public_key = _public_bytes(private_key)
     policy_raw = canonical_trust_json(_policy_body(
@@ -175,6 +175,15 @@ class AssessmentTrustTests(unittest.TestCase):
         changed = canonical_trust_json(_policy_body(decision_values=["UNKNOWN"]))
         with self.assertRaisesRegex(AssessmentTrustError, "assessment_policy_not_in_external_trust_configuration"):
             load_assessment_trust_policy(changed, trust_config=trust, now_epoch=NOW)
+
+    def test_rejects_unpinned_graph_rule_registry_digest(self):
+        _, trust, _, raw = _fixtures(
+            rule_registry_sha256="f" * 64, load_policy=False,
+        )
+        with self.assertRaisesRegex(
+            AssessmentTrustError, "assessment_grant_rule_registry_digest_mismatch",
+        ):
+            load_assessment_trust_policy(raw, trust_config=trust, now_epoch=NOW)
 
     def test_rejects_decisions_outside_exact_authority_grant(self):
         private_key, trust, policy, _ = _fixtures()
