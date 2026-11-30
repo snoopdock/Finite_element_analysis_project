@@ -258,6 +258,11 @@ class RepositoryInvestigator:
         )
         self._expected_manifest_sha256 = getattr(self.evidence_tools, "manifest_sha256", None)
         self._expected_graph_fingerprint = getattr(self.evidence_tools, "graph_fingerprint", None)
+        initial_v2_manifest = getattr(self.evidence_tools, "graph_snapshot_v2_manifest", None)
+        self._expected_graph_snapshot_v2_id = (initial_v2_manifest or {}).get("graph_snapshot_id")
+        self._expected_parent_graph_snapshot_id = ((initial_v2_manifest or {}).get("parent") or {}).get("graph_snapshot_id")
+        initial_projection_verification = getattr(self.evidence_tools, "projection_verification", None)
+        self._expected_projection_verification_id = (initial_projection_verification or {}).get("verification_id")
         initial_rows = getattr(self.evidence_tools, "manifest_rows", {})
         self._expected_manifest_rows = {
             str(path): {"size": row.get("size"), "sha256": row.get("sha256")}
@@ -842,7 +847,7 @@ class RepositoryInvestigator:
             "summary": entry.summary if self._graph_derived_tools_enabled else self._tool_summary(self._model_response_view(entry)),
             "provenance": self._safe_value(entry.provenance) if self._graph_derived_tools_enabled else {
                 key: value for key, value in self._safe_value(entry.provenance).items()
-                if key not in {"graph_fingerprint", "graph_projection_version"}
+                if key not in {"graph_fingerprint", "graph_projection_version", "graph_snapshot_v2_id", "parent_graph_snapshot_id", "projection_verification_id"}
             },
         })
         return entry
@@ -862,7 +867,7 @@ class RepositoryInvestigator:
         if not self._source_provenance:
             self._source_provenance = dict(entry.provenance)
             return
-        for key in ("source_manifest_sha256", "graph_fingerprint", "graph_projection_version"):
+        for key in ("source_manifest_sha256", "graph_fingerprint", "graph_projection_version", "graph_snapshot_v2_id", "parent_graph_snapshot_id", "projection_verification_id"):
             expected = self._source_provenance.get(key)
             actual = entry.provenance.get(key)
             if expected is not None and actual != expected:
@@ -1123,7 +1128,7 @@ class RepositoryInvestigator:
             "response": response_view,
             "provenance": {
                 key: entry.provenance.get(key)
-                for key in ("source_manifest_sha256", "graph_fingerprint", "graph_projection_version")
+                for key in ("source_manifest_sha256", "graph_fingerprint", "graph_projection_version", "graph_snapshot_v2_id", "parent_graph_snapshot_id", "projection_verification_id")
                 if isinstance(entry.provenance, Mapping) and entry.provenance.get(key) is not None
             },
         }
