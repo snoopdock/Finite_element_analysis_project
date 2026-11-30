@@ -2,8 +2,17 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from dataclasses import dataclass
 from typing import Any
 
+from audit_engine.decision_ledger.trust_config import TrustConfiguration
+from audit_engine.semantic_audit.ae32c.assessment_trust import (
+    AssessmentTrustPolicy, VerifiedAssessmentAuthorization,
+    load_assessment_trust_policy, verify_signed_assessment_authorization,
+)
+from audit_engine.semantic_audit.ae32c.graph_rule_engine import (
+    GraphRuleEvaluationError, get_graph_rule_definition, graph_rule_registry_digest,
+)
 from audit_engine.semantic_audit.ae32c.projection_input import canonical_digest
 from audit_engine.semantic_audit.ae32c.graph_rule_finding_candidates import (
     GraphRuleCandidateError, GraphRuleCandidateSet, _verify_evaluation_receipt,
@@ -36,6 +45,21 @@ def _candidate_set_payload(candidate_set: GraphRuleCandidateSet) -> dict[str, An
     }
 
 
+@dataclass(frozen=True)
+class VerifiedGraphRuleCandidateAssessment:
+    """Candidate-bound signed assessment plus its separately verified authorization."""
+
+    assessment_sha256: str
+    candidate_id: str
+    candidate_set_sha256: str
+    rule_id: str
+    rule_version: str
+    rule_registry_sha256: str
+    decision: str
+    scope_id: str
+    authorization: VerifiedAssessmentAuthorization
+
+
 def _verify_candidate_set(candidate_set: GraphRuleCandidateSet) -> None:
     if not isinstance(candidate_set, GraphRuleCandidateSet):
         raise GraphRuleCandidateAssessmentError("candidate_set_required")
@@ -45,8 +69,17 @@ def _verify_candidate_set(candidate_set: GraphRuleCandidateSet) -> None:
         raise GraphRuleCandidateAssessmentError(str(exc)) from exc
     if candidate_set.candidate_set_sha256 != canonical_digest(_candidate_set_payload(candidate_set)):
         raise GraphRuleCandidateAssessmentError("candidate_set_digest_mismatch")
+    evaluation = candidate_set.evaluation
+    try:
+        trusted_rule = get_graph_rule_definition(evaluation.get("rule_id"))
+    except GraphRuleEvaluationError as exc:
+        raise GraphRuleCandidateAssessmentError("candidate_rule_not_in_trusted_registry") from exc
+    trusted_registry_sha256 = graph_rule_registry_digest()
+    if (evaluation.get("rule_version") != trusted_rule.rule_version
+            or evaluation.get("rule_registry_sha256") != trusted_registry_sha256):
+        raise GraphRuleCandidateAssessmentError("candidate_rule_registry_binding_invalid")
     evaluation_match_ids = {
-        row.get("match_id") for row in candidate_set.evaluation.get("matches", [])
+        row.get("match_id") for row in evaluation.get("matches", [])
     }
     for candidate in candidate_set.candidates:
         payload = {
@@ -57,6 +90,10 @@ def _verify_candidate_set(candidate_set: GraphRuleCandidateSet) -> None:
             raise GraphRuleCandidateAssessmentError("candidate_identity_mismatch")
         if candidate.get("evaluation_sha256") != candidate_set.evaluation.get("evaluation_sha256"):
             raise GraphRuleCandidateAssessmentError("candidate_evaluation_binding_mismatch")
+        if (candidate.get("rule_id") != evaluation.get("rule_id")
+                or candidate.get("rule_version") != evaluation.get("rule_version")
+                or candidate.get("rule_registry_sha256") != evaluation.get("rule_registry_sha256")):
+            raise GraphRuleCandidateAssessmentError("candidate_rule_registry_binding_invalid")
         if candidate.get("match_id") not in evaluation_match_ids:
             raise GraphRuleCandidateAssessmentError("candidate_match_binding_mismatch")
         if (
@@ -183,3 +220,68 @@ def assess_graph_rule_candidate(
         **payload,
         "assessment_sha256": canonical_digest(payload),
     }
+
+
+def verify_signed_graph_rule_candidate_assessment(
+    candidate_set: GraphRuleCandidateSet,
+    envelope: Mapping[str, Any],
+    *,
+    policy_raw: bytes,
+    trust_config: TrustConfiguration,
+    now_epoch: int,
+) -> VerifiedGraphRuleCandidateAssessment:
+    """Verify that a signed assessment is exactly the assessment of this candidate set.
+
+    This is an authorization/identity receipt only. It is not a decision-frame
+    admission and does not establish candidate-scope equality or coverage truth.
+    """
+    if not isinstance(envelope, Mapping) or set(envelope) != {
+        "assessment", "signer_key_id", "signature_ed25519",
+    }:
+        raise GraphRuleCandidateAssessmentError("signed_assessment_envelope_invalid")
+    assessment = envelope.get("assessment")
+    if not isinstance(assessment, Mapping):
+        raise GraphRuleCandidateAssessmentError("signed_assessment_payload_invalid")
+    required = (
+        "candidate_id", "decision", "assessor_id", "authority_id",
+        "policy_version", "scope_id", "rationale",
+    )
+    if any(not isinstance(assessment.get(key), str) or not assessment[key].strip()
+           for key in required):
+        raise GraphRuleCandidateAssessmentError("signed_assessment_payload_fields_invalid")
+    evidence_refs = assessment.get("evidence_refs", [])
+    conflicting_refs = assessment.get("conflicting_evidence_refs", [])
+    unresolved_gaps = assessment.get("unresolved_gaps", [])
+    if not isinstance(evidence_refs, (list, tuple)):
+        raise GraphRuleCandidateAssessmentError("signed_assessment_evidence_references_invalid")
+    if not isinstance(conflicting_refs, (list, tuple)) or not isinstance(unresolved_gaps, (list, tuple)):
+        raise GraphRuleCandidateAssessmentError("signed_assessment_gap_references_invalid")
+    expected = assess_graph_rule_candidate(
+        candidate_set,
+        candidate_id=assessment["candidate_id"],
+        decision=assessment["decision"],
+        assessor_id=assessment["assessor_id"],
+        authority_id=assessment["authority_id"],
+        policy_version=assessment["policy_version"],
+        scope_id=assessment["scope_id"],
+        rationale=assessment["rationale"],
+        evidence_refs=tuple(evidence_refs),
+        conflicting_evidence_refs=tuple(conflicting_refs),
+        unresolved_gaps=tuple(unresolved_gaps),
+    )
+    if dict(assessment) != expected:
+        raise GraphRuleCandidateAssessmentError("signed_assessment_does_not_match_candidate_set")
+    policy = load_assessment_trust_policy(
+        policy_raw, trust_config=trust_config, now_epoch=now_epoch,
+    )
+    authorization = verify_signed_assessment_authorization(
+        envelope, policy=policy, trust_config=trust_config, now_epoch=now_epoch,
+    )
+    if authorization.assessment_sha256 != expected["assessment_sha256"]:
+        raise GraphRuleCandidateAssessmentError("signed_assessment_authorization_digest_mismatch")
+    return VerifiedGraphRuleCandidateAssessment(
+        expected["assessment_sha256"], expected["candidate_id"],
+        expected["candidate_set_sha256"], expected["rule_id"],
+        expected["rule_version"], expected["rule_registry_sha256"],
+        expected["decision"], expected["scope_id"], authorization,
+    )
