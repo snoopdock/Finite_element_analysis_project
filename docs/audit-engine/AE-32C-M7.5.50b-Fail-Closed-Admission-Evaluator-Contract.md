@@ -1,7 +1,7 @@
 # AE-32C M7.5.50b — fail-closed admission evaluator contract
 
 **Branch:** stage1/section-uuids  
-**Status:** implementation added; exact-source CI pending. Positive admission is deliberately unavailable.
+**Status:** implementation validated in run 46405813371 (262 tests across 23 invocations). Positive admission is deliberately unavailable.
 
 ## 1. Purpose
 
@@ -72,6 +72,8 @@ This evaluator is a pure state-mapping operation. It does not:
 - write to Git or modify source files.
 
 The next stage must preserve these boundaries. Admission is not remediation authorization.
+
+Exact-source evidence is recorded in [M7.5.50b Validation Record 46405813371](AE-32C-M7.5.50b-Validation-Record-46405813371.md).
 
 ## 6. Non-claims
 
