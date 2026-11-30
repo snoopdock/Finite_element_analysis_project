@@ -3,7 +3,7 @@ from __future__ import annotations
 import dataclasses
 import unittest
 
-from test_ae32c_source_scope_inventory import SourceScopeInventoryTests
+import test_ae32c_source_scope_inventory as source_scope_fixture
 from audit_engine.semantic_audit.ae32c.admission_evaluator import evaluate_candidate_admission
 from audit_engine.semantic_audit.ae32c.assessment_trust import (
     VerifiedAssessmentAuthorization,
@@ -28,7 +28,7 @@ from audit_engine.semantic_audit.epistemic.coverage import (
 
 class DecisionFrameTests(unittest.TestCase):
     def setUp(self):
-        self.source = SourceScopeInventoryTests()
+        self.source = source_scope_fixture.SourceScopeInventoryTests()
         self.source.setUp()
         self.addCleanup(self.source.tearDown)
 
@@ -160,6 +160,10 @@ class DecisionFrameTests(unittest.TestCase):
         frame = build_decision_frame(
             admission, assessment, self.source.candidates, receipt, now_epoch=150,
         )
+        replayed_frame = build_decision_frame(
+            admission, assessment, self.source.candidates, receipt, now_epoch=150,
+        )
+        self.assertEqual(frame.decision_frame_id, replayed_frame.decision_frame_id)
         self.assertTrue(verify_decision_frame(frame))
         payload = frame.payload()
         self.assertEqual(payload["decision_objective"], "UNSPECIFIED")
@@ -188,6 +192,14 @@ class DecisionFrameTests(unittest.TestCase):
         with self.assertRaisesRegex(DecisionFrameError, "assessment_authorization_not_current"):
             build_decision_frame(
                 admission, assessment, self.source.candidates, receipt, now_epoch=200,
+            )
+
+        rebound_candidates = dataclasses.replace(
+            self.source.candidates, candidate_set_sha256="0" * 64,
+        )
+        with self.assertRaisesRegex(DecisionFrameError, "candidate_set_verification_failed"):
+            build_decision_frame(
+                admission, assessment, rebound_candidates, receipt, now_epoch=150,
             )
 
 
