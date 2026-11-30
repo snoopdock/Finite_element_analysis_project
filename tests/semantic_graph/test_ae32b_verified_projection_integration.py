@@ -321,6 +321,13 @@ class AE32BVerifiedProjectionIntegrationTests(unittest.TestCase):
                 row.get("tool") == "read_source_file" and row.get("status") == "ok"
                 for row in report["evidence_ledger"]
             ))
+            graph_coverage = report["graph_interaction_coverage"]
+            self.assertEqual(graph_coverage["status"], "complete", msg=json.dumps(graph_coverage, default=str))
+            self.assertTrue(graph_coverage["graph_follow_through_complete"])
+            self.assertIn(
+                self.fixture.source["source_inventory"]["entries"][0]["path"],
+                graph_coverage["graph_derived_verified_read_paths"],
+            )
             serialized_requests = json.dumps(provider.messages, sort_keys=True)
             self.assertIn(context["manifest"]["graph_snapshot_id"], serialized_requests)
         finally:
