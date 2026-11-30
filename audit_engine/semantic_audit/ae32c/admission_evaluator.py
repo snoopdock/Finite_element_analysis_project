@@ -249,7 +249,7 @@ def evaluate_candidate_admission(
         reasons = ("assessment_missing",)
     elif not isinstance(assessment, VerifiedGraphRuleCandidateAssessment):
         raise AdmissionEvaluationError("verified_candidate_assessment_required")
-    elif not _verified_authorization_matches(assessment):
+    elif not _verified_authorization_matches(assessment, now_epoch=now_epoch):
         outcome = "BLOCKED_PROVENANCE"
         reasons = ("verified_authorization_receipt_mismatch",)
     elif assessment.decision == "DISPUTED":
