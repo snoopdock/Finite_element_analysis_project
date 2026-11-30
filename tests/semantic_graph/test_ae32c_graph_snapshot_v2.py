@@ -266,6 +266,47 @@ class GraphSnapshotV2Tests(unittest.TestCase):
             "evidence_report": evidence,
         }
         self.assertEqual(after, before)
+    def test_evidence_finding_set_drift_is_rejected(self):
+        evidence, args, envelope, projection = self._case()
+        child = self._build(evidence, args, envelope, projection)
+        changed_evidence = copy.deepcopy(evidence)
+        changed_evidence["findings"].append({
+            "id": "AE32A-GRAPH-SERVICE-UNUSED",
+            "severity": "LOW", "title": "Injected finding",
+            "statement": "A finding was injected after the parent snapshot.",
+            "limitation": "Test-only adversarial record.", "evidence": [],
+        })
+        with self.assertRaises(GraphSnapshotV2VerificationError):
+            self._verify(child, changed_evidence, args, envelope, projection)
+
+    def test_projection_verification_receipt_tampering_is_rejected(self):
+        evidence, args, envelope, projection = self._case()
+        child = self._build(evidence, args, envelope, projection)
+        forged = copy.deepcopy(child)
+        forged["projection_verification"]["verification_id"] = "0" * 64
+        with self.assertRaises(GraphSnapshotV2VerificationError):
+            self._verify(forged, evidence, args, envelope, projection)
+
+    def test_recomputed_forged_parent_identity_is_rejected(self):
+        from audit_engine.semantic_audit.ae32c.projection_input import canonical_digest
+        evidence, args, envelope, projection = self._case()
+        child = self._build(evidence, args, envelope, projection)
+        forged = copy.deepcopy(child)
+        forged["identity"]["parent_graph_snapshot_id"] = "f" * 64
+        forged["graph_snapshot_id"] = canonical_digest(forged["identity"])
+        forged["manifest_sha256"] = canonical_digest({
+            key: value for key, value in forged.items() if key != "manifest_sha256"
+        })
+        with self.assertRaises(GraphSnapshotV2VerificationError):
+            self._verify(forged, evidence, args, envelope, projection)
+
+    def test_finding_ledger_rebinding_record_tampering_is_rejected(self):
+        evidence, args, envelope, projection = self._case()
+        child = self._build(evidence, args, envelope, projection)
+        forged = copy.deepcopy(child)
+        forged["finding_ledger_rebinding"]["child_graph_snapshot_id"] = "f" * 64
+        with self.assertRaises(GraphSnapshotV2VerificationError):
+            self._verify(forged, evidence, args, envelope, projection)
 
 
 if __name__ == "__main__":
