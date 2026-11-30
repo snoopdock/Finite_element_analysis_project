@@ -1,7 +1,7 @@
 # M7.5.43 — Graph snapshot v2 identity and finding-ledger rebinding contract
 
 **Branch:** `stage1/section-uuids`  
-**Status:** contract recorded; isolated v2 builder/verifier implementation added; CI validation pending; no migration or integration authorized  
+**Status:** isolated v2 builder/verifier and 11-test initial tranche passed CI; extended adversarial review remains open; no migration or integration authorized  
 **Predecessors:** M7.5.42u detached typed-observation projection; M7.5.42v independent projection-delta verifier  
 **Scope:** software/execution structural semantics only
 
@@ -126,4 +126,4 @@ This milestone does not authorize:
 
 ## 9. Current gate
 
-M7.5.42v implementation and its expanded 29-test verifier suite passed exact-source CI in [run 46354416743](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46354416743), on commit `9f2395dbababd1ce26560387a4b90c57d0f42783`. See `AE-32C-M7.5.42v-Validation-Record-46354416743.md`. The isolated v2 builder and independent v2 verifier modules have now been added, together with a dedicated test module and workflow step. Their CI validation is pending. This does not authorize v1 mutation, schema migration, persistence, or AE-32B constructor integration.
+M7.5.42v implementation and its expanded 29-test verifier suite passed exact-source CI in [run 46354416743](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46354416743), on commit `9f2395dbababd1ce26560387a4b90c57d0f42783`. See `AE-32C-M7.5.42v-Validation-Record-46354416743.md`. The isolated v2 builder and independent v2 verifier modules, dedicated test module and workflow step have passed exact-source CI in [run 46354810658](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46354810658), on commit `c160d55c6eee0b6f70a0b687efc96160d8503cde`. The v2 suite ran 11 tests. See `AE-32C-M7.5.43-Validation-Record-46354810658.md`. This is an initial implementation tranche only. Extended adversarial tests and review remain required before any consumer integration. No v1 mutation, schema migration, persistence, or AE-32B constructor integration has been performed.
