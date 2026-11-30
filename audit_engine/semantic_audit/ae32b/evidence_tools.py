@@ -1719,6 +1719,9 @@ class RepositoryEvidenceTools:
                 "The v2 graph snapshot failed independent verification or atomic installation",
             ) from exc
 
+        # Prepare every published value before the atomic state transition.
+        snapshot_manifest_copy = copy.deepcopy(dict(manifest))
+        verification_copy = copy.deepcopy(dict(verification.manifest))
         # Publish the new in-memory graph state only after verification,
         # canonicalization, metadata indexing, fingerprinting and service
         # construction have all succeeded.
@@ -1726,8 +1729,8 @@ class RepositoryEvidenceTools:
         self.node_metadata = new_node_metadata
         self.graph_fingerprint = fingerprint
         self.graph_service = service
-        self.graph_snapshot_v2_manifest = copy.deepcopy(dict(manifest))
-        self.projection_verification = copy.deepcopy(dict(verification.manifest))
+        self.graph_snapshot_v2_manifest = snapshot_manifest_copy
+        self.projection_verification = verification_copy
         self._defer_graph_service = False
         return copy.deepcopy(dict(verification.manifest))
 
@@ -1737,16 +1740,13 @@ class RepositoryEvidenceTools:
         return graph_fingerprint(self.graph)
 
     def _provenance(self) -> dict[str, Any]:
-        return {
+        value = {
             "source_revision": self.source_revision,
             "source_revision_status": "caller_asserted_not_git_verified" if self.source_revision else "not_provided",
             "runner_revision": self.runner_revision,
             "runner_revision_status": "caller_asserted_not_git_verified" if self.runner_revision else "not_provided",
             "source_manifest_sha256": self.manifest_sha256,
             "graph_fingerprint": self.graph_fingerprint,
-            "graph_snapshot_v2_id": (self.graph_snapshot_v2_manifest or {}).get("graph_snapshot_id"),
-            "parent_graph_snapshot_id": ((self.graph_snapshot_v2_manifest or {}).get("parent") or {}).get("graph_snapshot_id"),
-            "projection_verification_id": (self.projection_verification or {}).get("verification_id"),
             "graph_projection_version": GRAPH_PROJECTION_VERSION,
             "source_snapshot_status": self.report.get("audit", {}).get("status", "unknown"),
             "evidence_index_status": self.evidence_index_status,
@@ -1754,6 +1754,13 @@ class RepositoryEvidenceTools:
             "structured_record_issue_count": self.structured_record_issue_count,
             "module_identity_issue_count": len(self.module_identity_issues),
         }
+        if self.graph_snapshot_v2_manifest is not None:
+            value.update({
+                "graph_snapshot_v2_id": self.graph_snapshot_v2_manifest.get("graph_snapshot_id"),
+                "parent_graph_snapshot_id": (self.graph_snapshot_v2_manifest.get("parent") or {}).get("graph_snapshot_id"),
+                "projection_verification_id": (self.projection_verification or {}).get("verification_id"),
+            })
+        return value
 
     def _envelope(self, tool: str, status: str, result: dict[str, Any] | None = None,
                   error: dict[str, str] | None = None) -> dict[str, Any]:
