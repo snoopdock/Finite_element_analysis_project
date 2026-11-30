@@ -7,7 +7,7 @@ from typing import Any
 
 from audit_engine.decision_ledger.trust_config import TrustConfiguration
 from audit_engine.semantic_audit.ae32c.assessment_trust import (
-    AssessmentTrustPolicy, VerifiedAssessmentAuthorization,
+    VerifiedAssessmentAuthorization,
     load_assessment_trust_policy, verify_signed_assessment_authorization,
 )
 from audit_engine.semantic_audit.ae32c.graph_rule_engine import (
