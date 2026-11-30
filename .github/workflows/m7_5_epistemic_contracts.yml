@@ -18,6 +18,9 @@ on:
       - "audit_engine/semantic_audit/ae32c/ae32b_projection_orchestrator.py"
       - "audit_engine/semantic_audit/ae32c/graph_rule_engine.py"
       - "audit_engine/semantic_audit/ae32c/graph_rule_finding_candidates.py"
+      - "audit_engine/semantic_audit/ae32c/graph_rule_candidate_assessment.py"
+      - "tests/semantic_graph/test_ae32c_graph_rule_candidate_assessment.py"
+      - "docs/audit-engine/AE-32C-M7.5.49-Finding-Candidate-Assessment-Contract.md"
       - "tests/semantic_graph/test_ae32c_graph_rule_finding_candidates.py"
       - "docs/audit-engine/AE-32C-M7.5.48-Graph-Derived-Finding-and-Remediation-Decision-Contract.md"
       - "tests/semantic_graph/test_ae32c_graph_rule_engine.py"
@@ -308,6 +311,16 @@ jobs:
             -p 'test_ae32c_graph_rule_finding_candidates.py' \
             -v 2>&1 | tee reports/m75-48-graph-rule-candidates.log
 
+      - name: Run M7.5.49 graph-rule candidate assessment tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          python -m unittest discover \
+            -s tests/semantic_graph \
+            -p 'test_ae32c_graph_rule_candidate_assessment.py' \
+            -v 2>&1 | tee reports/m75-49-candidate-assessment.log
+
       - name: Upload exact-source validation logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -336,6 +349,7 @@ jobs:
             reports/m75-46-ae32b-projection-orchestrator.log
             reports/m75-47-graph-rule-engine.log
             reports/m75-48-graph-rule-candidates.log
+            reports/m75-49-candidate-assessment.log
           if-no-files-found: warn
           retention-days: 30
 
