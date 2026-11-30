@@ -1744,6 +1744,9 @@ class RepositoryEvidenceTools:
             "runner_revision_status": "caller_asserted_not_git_verified" if self.runner_revision else "not_provided",
             "source_manifest_sha256": self.manifest_sha256,
             "graph_fingerprint": self.graph_fingerprint,
+            "graph_snapshot_v2_id": (self.graph_snapshot_v2_manifest or {}).get("graph_snapshot_id"),
+            "parent_graph_snapshot_id": ((self.graph_snapshot_v2_manifest or {}).get("parent") or {}).get("graph_snapshot_id"),
+            "projection_verification_id": (self.projection_verification or {}).get("verification_id"),
             "graph_projection_version": GRAPH_PROJECTION_VERSION,
             "source_snapshot_status": self.report.get("audit", {}).get("status", "unknown"),
             "evidence_index_status": self.evidence_index_status,
@@ -1795,6 +1798,12 @@ class RepositoryEvidenceTools:
 
     def invoke(self, tool_name: str, arguments: Mapping[str, Any] | None = None) -> dict[str, Any]:
         """Invoke an approved tool and return detached, redacted strict JSON data."""
+        if self.graph_service is None:
+            response = self._envelope(str(tool_name)[:100], "error", error={
+                "code": "graph_service_not_initialized",
+                "message": "A deferred graph service must receive a verified graph snapshot before tools can run",
+            })
+            return self._finalize_response(response)
         if not isinstance(tool_name, str) or tool_name not in self._handlers:
             response = self._envelope(str(tool_name)[:100], "error", error={
                 "code": "unknown_tool", "message": "Tool name is not in the approved AE-32B registry",
@@ -1865,6 +1874,8 @@ class RepositoryEvidenceTools:
 
     def graph_runtime_report(self) -> dict[str, Any]:
         """Return the actual query backend and its observed execution counters."""
+        if self.graph_service is None:
+            raise EvidenceToolError("graph_service_not_initialized", "Verified graph installation is required before runtime inspection")
         engine = self.graph_service.engine.traversal_engine
         runtime = engine.runtime_report()
         active_backend = runtime.get("active_computation_backend")
@@ -1894,6 +1905,8 @@ class RepositoryEvidenceTools:
         closed explicitly by long-lived repository tools and conformance
         runners rather than relying on interpreter-shutdown finalizers.
         """
+        if self.graph_service is None:
+            return
         engine = self.graph_service.engine.traversal_engine
         adapter = getattr(engine, "adapter", None)
         close = getattr(adapter, "close", None)
