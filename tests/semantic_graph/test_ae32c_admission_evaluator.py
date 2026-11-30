@@ -3,7 +3,7 @@ import unittest
 
 from audit_engine.semantic_audit.ae32c.admission_evaluator import (
     AdmissionEvaluationError, evaluate_candidate_admission,
-    verify_admission_evaluation,
+    verify_admission_evaluation, _ADMISSION_EVALUATION_CAPABILITY,
 )
 from audit_engine.semantic_audit.ae32c.assessment_trust import (
     VerifiedAssessmentAuthorization,
@@ -39,11 +39,14 @@ def _assessment(decision, *, coverage=None, authorization_overrides=None):
         "verified_at": 100,
         "policy_expires_at": 200,
         "trust_configuration_expires_at": 300,
-        "_verification_capability": _VERIFIED_ASSESSMENT_AUTHORIZATION_CAPABILITY,
     }
     values.update(authorization_overrides or {})
     authorization = VerifiedAssessmentAuthorization(**values)
-    return VerifiedGraphRuleCandidateAssessment(
+    object.__setattr__(
+        authorization, "_verification_capability",
+        _VERIFIED_ASSESSMENT_AUTHORIZATION_CAPABILITY,
+    )
+    verified = VerifiedGraphRuleCandidateAssessment(
         assessment_sha256="a" * 64,
         candidate_id="candidate:sample",
         candidate_set_sha256="e" * 64,
@@ -64,8 +67,12 @@ def _assessment(decision, *, coverage=None, authorization_overrides=None):
         rule_coverage_plan_sha256="2" * 64,
         authorization=authorization,
         epistemic_coverage=coverage,
-        _verification_capability=_VERIFIED_GRAPH_RULE_ASSESSMENT_CAPABILITY,
     )
+    object.__setattr__(
+        verified, "_verification_capability",
+        _VERIFIED_GRAPH_RULE_ASSESSMENT_CAPABILITY,
+    )
+    return verified
 
 
 def _complete_coverage():
@@ -196,10 +203,11 @@ class AdmissionEvaluatorTests(unittest.TestCase):
         receipt = _evaluate(assessment)
         self.assertTrue(verify_admission_evaluation(receipt))
 
-        forged = dataclasses.replace(receipt, _verification_capability=None)
+        forged = dataclasses.replace(receipt)
         self.assertFalse(verify_admission_evaluation(forged))
 
         tampered = dataclasses.replace(receipt, outcome="ADMITTED_WITHIN_DECLARED_SCOPE")
+        object.__setattr__(tampered, "_verification_capability", _ADMISSION_EVALUATION_CAPABILITY)
         self.assertFalse(verify_admission_evaluation(tampered))
 
     def test_receipt_digest_is_deterministic(self):
