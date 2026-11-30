@@ -26,7 +26,6 @@ from audit_engine.semantic_audit.epistemic.coverage import EpistemicCoverageMani
 from audit_engine.semantic_audit.epistemic.rule_coverage import (
     RuleCoveragePlan, derive_rule_coverage_plan,
 )
-from audit_engine.semantic_audit.epistemic.source_reader import SourceReader
 from audit_engine.semantic_audit.epistemic.source_inventory import (
     build_source_extractor_inventory,
 )
@@ -49,7 +48,7 @@ class AE32BProjectionPreparation:
     tools: Any
     base_graph: Any
     source_manifest: Mapping[str, Any]
-    source_reader: SourceReader
+    source_reader: Any
     claim: AssuranceClaim
     rule_ids: tuple[str, ...]
     python_runtime: str
