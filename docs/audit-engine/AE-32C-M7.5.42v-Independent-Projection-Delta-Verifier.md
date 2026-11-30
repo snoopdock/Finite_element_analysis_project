@@ -2,7 +2,7 @@
 
 **Branch:** `stage1/section-uuids`  
 **Scope:** software and execution semantics only  
-**Status:** independent verifier and 25-test adversarial tranche passed CI; pre-snapshot-v2 review gate remains open  
+**Status:** independent verifier and 29-test adversarial tranche passed CI; graph snapshot v2 is now a separate contract-only milestone  
 **Parent implementation:** M7.5.42u detached typed-observation projection  
 **Target module:** `audit_engine/semantic_audit/ae32c/typed_observation_projection_verifier.py`
 
@@ -14,7 +14,7 @@ The verifier compares the complete projected graph against the base graph and in
 
 Initial adversarial tests are in `tests/semantic_graph/test_m7542_projection_verifier.py`: exact replay acceptance, deterministic verification, forged receipt counts, unexplained node additions, base-node mutation, and missing expected observation. The M7.5 workflow now compiles the AE-32C package and runs this test module, with both logs uploaded as workflow artifacts. The suite has since been expanded to cover unexpected edges, semantic-acceptance promotion, duplicate node identity, input immutability, missing extractor-candidate/outcome/obligation nodes, and forged projection identity. An earlier run exposed a test-harness mistake: the immutability test compared a deep-copied source-reader object by identity. The test now compares only the mutable evidence and graph records; the verifier itself was not the cause of that failure.
 
-**Extended validation passed.** Workflow run [46354345047](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46354345047) completed successfully on implementation-and-test commit `ab1635f4b96386b14cf0f56a01a9451766e3a354`; the verifier suite contains 25 tests and the combined projection-input/verifier execution reported 37 tests. See `AE-32C-M7.5.42v-Validation-Record-46354345047.md` for the exact validation record. This accepts the current verifier tranche only. Graph snapshot v2 remains blocked pending a final review of the remaining adversarial edge cases and the snapshot-identity/finding-ledger rebinding contract.
+**Extended validation passed.** Workflow run [46354416743](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46354416743) completed successfully on implementation-and-test commit `9f2395dbababd1ce26560387a4b90c57d0f42783`; the verifier suite contains 29 tests and the combined projection-input/verifier execution reported 41 tests. See `AE-32C-M7.5.42v-Validation-Record-46354416743.md` for the exact validation record. This accepts the current verifier tranche. Graph snapshot v2 identity and finding-ledger rebinding are specified separately in `AE-32C-M7.5.43-Graph-Snapshot-v2-and-Finding-Ledger-Rebinding-Contract.md`; that document is design-only and no v2 implementation or AE-32B integration has been started.
 
 ## 1. Purpose
 
