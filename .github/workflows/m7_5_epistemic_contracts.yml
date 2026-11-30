@@ -13,6 +13,9 @@ on:
       - "audit_engine/semantic_audit/ae32c/projection_input.py"
       - "audit_engine/semantic_audit/ae32c/typed_observation_projection.py"
       - "audit_engine/semantic_audit/ae32c/typed_observation_projection_verifier.py"
+      - "audit_engine/semantic_audit/ae32c/graph_snapshot_v2.py"
+      - "audit_engine/semantic_audit/ae32c/graph_snapshot_v2_verifier.py"
+      - "docs/audit-engine/AE-32C-M7.5.43-Graph-Snapshot-v2-and-Finding-Ledger-Rebinding-Contract.md"
       - "docs/audit-engine/AE-32C-M7.5.42v-Independent-Projection-Delta-Verifier.md"
       - "docs/audit-engine/AE-32C-M7.5.42u-Detached-Typed-Observation-Projection.md"
       - "tests/semantic_graph/test_m75_epistemic_contracts.py"
@@ -29,6 +32,7 @@ on:
       - "tests/semantic_graph/test_m7513_git_object_source_integration.py"
       - "tests/semantic_graph/test_m7542_projection_input.py"
       - "tests/semantic_graph/test_m7542_projection_verifier.py"
+      - "tests/semantic_graph/test_ae32c_graph_snapshot_v2.py"
       - "audit_engine/semantic_audit/ae32c/rule_contracts.py"
       - "audit_engine/semantic_audit/ae32c/__init__.py"
       - "docs/audit-engine/AE-32C-M7.5.9-Trusted-Rule-Derived-Coverage-Registry.md"
@@ -223,6 +227,16 @@ jobs:
             -p 'test_m7542_projection_verifier.py' \
             -v 2>&1 | tee reports/m75-42-projection-verifier.log
 
+      - name: Run M7.5.43 graph snapshot v2 and finding-ledger rebinding tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          python -m unittest discover \
+            -s tests/semantic_graph \
+            -p 'test_ae32c_graph_snapshot_v2.py' \
+            -v 2>&1 | tee reports/m75-43-graph-snapshot-v2.log
+
       - name: Upload exact-source validation logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -245,6 +259,7 @@ jobs:
             reports/m75-42-projection-input.log
             reports/m75-42-projection-compile.log
             reports/m75-42-projection-verifier.log
+            reports/m75-43-graph-snapshot-v2.log
           if-no-files-found: warn
           retention-days: 30
 
