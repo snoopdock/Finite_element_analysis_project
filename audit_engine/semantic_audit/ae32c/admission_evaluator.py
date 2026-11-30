@@ -54,7 +54,12 @@ class AdmissionEvaluation:
     scope_definition_sha256: str | None
     source_snapshot_id: str | None
     graph_snapshot_v2_id: str | None
+    coverage_manifest_id: str | None
     coverage_manifest_sha256: str | None
+    coverage_registry_id: str | None
+    coverage_registry_sha256: str | None
+    rule_coverage_plan_sha256: str | None
+    projection_verification_id: str | None
     epistemic_coverage_status: str | None
     source_scope_verified: bool
     admission_sha256: str
@@ -81,7 +86,12 @@ def _receipt_payload(
         "scope_definition_sha256": authorization.scope_definition_sha256 if authorization else None,
         "source_snapshot_id": assessment.source_snapshot_id if assessment else None,
         "graph_snapshot_v2_id": assessment.graph_snapshot_v2_id if assessment else None,
+        "coverage_manifest_id": assessment.coverage_manifest_id if assessment else None,
         "coverage_manifest_sha256": assessment.coverage_manifest_sha256 if assessment else None,
+        "coverage_registry_id": assessment.coverage_registry_id if assessment else None,
+        "coverage_registry_sha256": assessment.coverage_registry_sha256 if assessment else None,
+        "rule_coverage_plan_sha256": assessment.rule_coverage_plan_sha256 if assessment else None,
+        "projection_verification_id": assessment.projection_verification_id if assessment else None,
         "epistemic_coverage_status": coverage.status.value if coverage else None,
         "source_scope_verified": False,
     }
@@ -168,7 +178,12 @@ def evaluate_candidate_admission(
         scope_definition_sha256=payload["scope_definition_sha256"],
         source_snapshot_id=payload["source_snapshot_id"],
         graph_snapshot_v2_id=payload["graph_snapshot_v2_id"],
+        coverage_manifest_id=payload["coverage_manifest_id"],
         coverage_manifest_sha256=payload["coverage_manifest_sha256"],
+        coverage_registry_id=payload["coverage_registry_id"],
+        coverage_registry_sha256=payload["coverage_registry_sha256"],
+        rule_coverage_plan_sha256=payload["rule_coverage_plan_sha256"],
+        projection_verification_id=payload["projection_verification_id"],
         epistemic_coverage_status=payload["epistemic_coverage_status"],
         source_scope_verified=False,
         admission_sha256=digest,
