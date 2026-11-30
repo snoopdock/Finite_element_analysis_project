@@ -57,7 +57,7 @@ The unsigned `assess_graph_rule_candidate` function remains a payload constructo
 
 ## 4. Disposition
 
-<badge>Validated implementation; admission blocked</badge>
+**Disposition: VALIDATED IMPLEMENTATION; ADMISSION BLOCKED**
 
 The signed-assessment trust-policy loader, authorization verifier, exact candidate-set consumer, built-in graph-rule registry binding and adversarial tests passed exact-source CI. The next safe milestone is canonical scope binding to the verified claim/coverage manifest and independent coverage verification. Only after those are closed should the admission evaluator be implemented.
 
