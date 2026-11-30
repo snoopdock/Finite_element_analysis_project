@@ -340,11 +340,6 @@ def verify_signed_assessment_authorization(
                   "scope_id", "source_snapshot_id", "graph_snapshot_v2_id"):
         if not isinstance(assessment.get(field), str) or not assessment[field].strip():
             raise AssessmentTrustError("assessment_payload_identity_invalid")
-    for field in ("candidate_id", "candidate_set_sha256", "rule_id", "rule_version",
-                  "assessor_id", "authority_id", "policy_version", "scope_id",
-                  "source_snapshot_id", "graph_snapshot_v2_id"):
-        if not isinstance(assessment.get(field), str) or not assessment[field].strip():
-            raise AssessmentTrustError("assessment_payload_identity_invalid")
     if assessment["policy_version"] != policy.policy_version:
         raise AssessmentTrustError("assessment_policy_version_mismatch")
     assessor = policy.assessors.get(assessment["assessor_id"])
