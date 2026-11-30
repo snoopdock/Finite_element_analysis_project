@@ -85,9 +85,13 @@ All failures must produce typed non-admission results. No test fixture identity 
 
 ## 6. Implementation decision
 
-Do not begin a positive ADMITTED_WITHIN_DECLARED_SCOPE evaluator path yet. First decide whether the existing externally pinned decision-ledger trust configuration should be extended with graph-assessment roles and canonical scope grants, or whether a separate assessment trust configuration is warranted. That decision must preserve the current trust root: expected digests and trusted public keys come from deployment-controlled configuration, never from the candidate, assessment, graph, or source bundle.
+The implementation decision is to reuse the existing externally pinned decision-ledger trust configuration as the root of trust and add a separate immutable assessment-policy artifact. This is implemented in `assessment_trust.py` and integrated with the candidate-assessment consumer.
 
-Until that decision and trust material exist, M7.5.50b may implement only fail-closed outcomes and structural input validation. It must not accept caller-supplied authority/scope strings as proof.
+The assessment policy is not trusted because it is present in the repository or candidate bundle. Its exact canonical bytes must match the policy digest pinned by the deployment-controlled trust configuration. The signed assessment additionally binds the policy digest and the canonical scope-definition digest, preventing replay under a same-ID/same-version policy repin that changes scope semantics.
+
+The repository does not contain a production assessor enrollment or deployment-provisioned assessment-policy artifact. Test fixtures prove the verification contract, not that any live human assessor is authorized.
+
+M7.5.50b may implement a fail-closed admission evaluator and the missing source-inventory scope verification. It must not produce a positive admission until a complete-source candidate with real persisted evidence and fresh provenance dependencies passes the integrated verification path.
 
 ## 7. Non-claims
 
