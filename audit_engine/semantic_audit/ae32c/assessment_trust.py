@@ -18,7 +18,6 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 from audit_engine.decision_ledger.trust_config import (
-    TrustConfiguration, TrustConfigurationError, canonical_trust_json,
 )
 from audit_engine.semantic_audit.ae32c.projection_input import canonical_digest
 from audit_engine.semantic_audit.ae32c.rule_contracts import (
@@ -32,7 +31,6 @@ _ALLOWED_DECISIONS = frozenset({
     "CONFIRMED_WITHIN_DECLARED_SCOPE", "DISPUTED", "UNKNOWN",
     "REJECTED", "NEEDS_REVIEW",
 })
-_HEX = re.compile(r"^[0-9a-f]{64}$")
 _ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$")
 _MAX_POLICY_BYTES = 128_000
 
@@ -183,6 +181,7 @@ def load_assessment_trust_policy(
         raise AssessmentTrustError("assessment_policy_repository_mismatch")
 
     assessors: dict[str, Mapping[str, str]] = {}
+    assessor_key_ids: set[str] = set()
     if not isinstance(value["assessors"], list) or not value["assessors"]:
         raise AssessmentTrustError("assessment_policy_assessors_required")
     for item in value["assessors"]:
@@ -192,6 +191,9 @@ def load_assessment_trust_policy(
         key_id = _text(item["key_id"], "assessment_policy_key_id_invalid", 128)
         authority_id = _text(item["authority_id"], "assessment_policy_authority_id_invalid", 128)
         if _ID.fullmatch(assessor_id) is None or assessor_id in assessors:
+        if key_id in assessor_key_ids:
+            raise AssessmentTrustError("assessment_policy_signer_bound_to_multiple_assessors")
+        assessor_key_ids.add(key_id)
             raise AssessmentTrustError("assessment_policy_assessor_duplicate_or_invalid")
         if _ID.fullmatch(authority_id) is None or key_id not in trust_config.signers:
             raise AssessmentTrustError("assessment_policy_assessor_key_or_authority_unknown")
@@ -245,6 +247,8 @@ def load_assessment_trust_policy(
             "authority_id", "rule_id", "rule_version", "decisions", "scope_ids",
         }, "assessment_policy_grant_fields_invalid")
         authority = _text(item["authority_id"], "assessment_grant_authority_invalid", 128)
+        if _ID.fullmatch(authority) is None:
+            raise AssessmentTrustError("assessment_grant_authority_invalid")
         rule_id = _text(item["rule_id"], "assessment_grant_rule_id_invalid", 128)
         rule_version = _text(item["rule_version"], "assessment_grant_rule_version_invalid", 64)
         try:
@@ -272,6 +276,9 @@ def load_assessment_trust_policy(
     if any(item["authority_id"] not in {g.authority_id for g in grants.values()}
            for item in assessors.values()):
         raise AssessmentTrustError("assessment_policy_assessor_has_no_grant")
+    assessor_authorities = {item["authority_id"] for item in assessors.values()}
+    if any(grant.authority_id not in assessor_authorities for grant in grants.values()):
+        raise AssessmentTrustError("assessment_policy_grant_has_no_assessor")
     return AssessmentTrustPolicy(
         policy_id, policy_version, digest, trust_config.repository_id,
         trust_config.repository_full_name, issued, expires, assessors, grants, scopes, raw,
