@@ -65,7 +65,7 @@ def _policy_body(*, decision_values=None, scope_paths=None, exclude_paths=None):
 
 
 def _fixtures(*, revoked_at=None, not_after=1_900_000_000, decision_values=None,
-              scope_paths=None, exclude_paths=None, load_policy=True):
+              scope_paths=None, exclude_paths=None, load_policy=True, signer_roles=None):
     private_key = Ed25519PrivateKey.from_private_bytes(b"k" * 32)
     public_key = _public_bytes(private_key)
     policy_raw = canonical_trust_json(_policy_body(
@@ -93,12 +93,12 @@ def _fixtures(*, revoked_at=None, not_after=1_900_000_000, decision_values=None,
         "signers": [{
             "key_id": "assessor-key-0001",
             "public_key_ed25519": base64.b64encode(public_key).decode("ascii"),
-            "roles": [ASSESSMENT_ROLE],
+            "roles": signer_roles or [ASSESSMENT_ROLE],
             "not_before": 1_700_000_000,
             "not_after": not_after,
             "revoked_at": revoked_at,
         }],
-        "event_roles": {"approval_issued": [ASSESSMENT_ROLE]},
+        "event_roles": {"approval_issued": signer_roles or [ASSESSMENT_ROLE]},
         "quorums": {"approval_issued": 1},
         "ledger": {
             "repository": REPOSITORY,
@@ -244,6 +244,30 @@ class AssessmentTrustTests(unittest.TestCase):
                 )
                 with self.assertRaisesRegex(AssessmentTrustError, code):
                     load_assessment_trust_policy(raw, trust_config=trust, now_epoch=NOW)
+
+    def test_rejects_signer_without_assessment_role(self):
+        _, trust, _, raw = _fixtures(
+            signer_roles=["ledger_approver"], load_policy=False,
+        )
+        with self.assertRaisesRegex(AssessmentTrustError, "assessment_policy_signer_lacks_assessment_role"):
+            load_assessment_trust_policy(raw, trust_config=trust, now_epoch=NOW)
+
+    def test_rejects_unknown_assessor_and_authority_substitution(self):
+        private_key, trust, policy, _ = _fixtures()
+        envelope = _envelope(private_key)
+        payload = dict(envelope["assessment"])
+        payload["assessor_id"] = "unknown-assessor-0001"
+        payload["assessment_sha256"] = canonical_digest({
+            key: value for key, value in payload.items() if key != "assessment_sha256"
+        })
+        envelope["assessment"] = payload
+        envelope["signature_ed25519"] = base64.b64encode(private_key.sign(
+            ASSESSMENT_SIGNATURE_DOMAIN + canonical_trust_json(payload),
+        )).decode("ascii")
+        with self.assertRaisesRegex(AssessmentTrustError, "assessment_assessor_or_authority_not_authorized"):
+            verify_signed_assessment_authorization(
+                envelope, policy=policy, trust_config=trust, now_epoch=NOW,
+            )
 
     def test_verifier_reloads_policy_bytes_instead_of_trusting_mutable_object_fields(self):
         private_key, trust, policy, _ = _fixtures()
