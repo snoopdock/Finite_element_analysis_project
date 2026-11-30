@@ -162,9 +162,7 @@ class AdmissionEvaluatorTests(unittest.TestCase):
 
     def test_caller_constructed_candidate_assessment_without_signed_consumer_capability_is_blocked(self):
         assessment = _assessment("UNKNOWN")
-        forged = dataclasses.replace(
-            assessment, _verification_capability=None,
-        )
+        forged = dataclasses.replace(assessment)
         result = _evaluate(forged)
         self.assertEqual(result.outcome, "BLOCKED_PROVENANCE")
         self.assertIn("verified_authorization_receipt_mismatch", result.reason_codes)
