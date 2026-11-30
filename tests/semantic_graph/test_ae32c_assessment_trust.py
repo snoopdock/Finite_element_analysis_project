@@ -122,7 +122,7 @@ def _fixtures(*, revoked_at=None, not_after=1_900_000_000, decision_values=None,
     return private_key, trust, policy, policy_raw
 
 
-def _envelope(private_key, *, decision="CONFIRMED_WITHIN_DECLARED_SCOPE",
+def _envelope(private_key, policy, *, decision="CONFIRMED_WITHIN_DECLARED_SCOPE",
               scope_id="scope:repo", rule_id=RULE_ID, rule_version=RULE_VERSION):
     payload = {
         "schema": "ae32c/graph-rule-candidate-assessment/v1",
@@ -139,7 +139,11 @@ def _envelope(private_key, *, decision="CONFIRMED_WITHIN_DECLARED_SCOPE",
         "assessor_id": "assessor-0001",
         "authority_id": "authority-team-0001",
         "policy_version": "1",
+        "policy_sha256": policy.digest,
         "scope_id": scope_id,
+        "scope_definition_sha256": (
+            policy.scopes[scope_id].definition_sha256 if scope_id in policy.scopes else "0" * 64
+        ),
         "source_snapshot_id": "source-snapshot-0001",
         "graph_snapshot_v2_id": "graph-snapshot-0001",
     }
@@ -166,7 +170,7 @@ class AssessmentTrustTests(unittest.TestCase):
     def test_verifies_signed_assessment_authorization_receipt(self):
         private_key, trust, policy, _ = _fixtures()
         receipt = verify_signed_assessment_authorization(
-            _envelope(private_key), policy=policy, trust_config=trust, now_epoch=NOW,
+            _envelope(private_key, policy), policy=policy, trust_config=trust, now_epoch=NOW,
         )
         self.assertEqual(receipt.assessor_id, "assessor-0001")
         self.assertEqual(receipt.signer_key_id, "assessor-key-0001")
@@ -174,6 +178,19 @@ class AssessmentTrustTests(unittest.TestCase):
         self.assertEqual(receipt.scope_id, "scope:repo")
         self.assertEqual(receipt.scope_definition_sha256, policy.scopes["scope:repo"].definition_sha256)
         self.assertTrue(receipt.assessment_sha256)
+        self.assertEqual(receipt.policy_sha256, policy.digest)
+        self.assertEqual(receipt.claim_id, "claim:demo")
+
+    def test_signed_assessment_cannot_be_replayed_under_re_pinned_same_version_policy(self):
+        private_key, _old_trust, old_policy, _ = _fixtures()
+        envelope = _envelope(private_key, old_policy)
+        _, new_trust, new_policy, _ = _fixtures(scope_paths=["other"])
+        self.assertEqual(old_policy.policy_version, new_policy.policy_version)
+        self.assertNotEqual(old_policy.digest, new_policy.digest)
+        with self.assertRaisesRegex(AssessmentTrustError, "assessment_policy_digest_mismatch"):
+            verify_signed_assessment_authorization(
+                envelope, policy=new_policy, trust_config=new_trust, now_epoch=NOW,
+            )
 
     def test_rejects_policy_bytes_not_pinned_by_root_configuration(self):
         _, trust, _, _ = _fixtures()
@@ -215,13 +232,13 @@ class AssessmentTrustTests(unittest.TestCase):
 
     def test_rejects_signer_substitution_and_signature_tampering(self):
         private_key, trust, policy, _ = _fixtures()
-        envelope = _envelope(private_key)
+        envelope = _envelope(private_key, policy)
         envelope["signer_key_id"] = "different-key-0001"
         with self.assertRaisesRegex(AssessmentTrustError, "assessment_signer_does_not_match_assessor"):
             verify_signed_assessment_authorization(
                 envelope, policy=policy, trust_config=trust, now_epoch=NOW,
             )
-        envelope = _envelope(private_key)
+        envelope = _envelope(private_key, policy)
         envelope["signature_ed25519"] = base64.b64encode(b"x" * 64).decode("ascii")
         with self.assertRaisesRegex(AssessmentTrustError, "assessment_signature_verification_failed"):
             verify_signed_assessment_authorization(
@@ -230,7 +247,7 @@ class AssessmentTrustTests(unittest.TestCase):
 
     def test_rejects_tampered_assessment_payload(self):
         private_key, trust, policy, _ = _fixtures()
-        envelope = _envelope(private_key)
+        envelope = _envelope(private_key, policy)
         envelope["assessment"]["decision"] = "UNKNOWN"
         with self.assertRaisesRegex(AssessmentTrustError, "assessment_payload_digest_mismatch"):
             verify_signed_assessment_authorization(
@@ -241,12 +258,12 @@ class AssessmentTrustTests(unittest.TestCase):
         private_key, trust, policy, _ = _fixtures(revoked_at=NOW - 1)
         with self.assertRaisesRegex(AssessmentTrustError, "assessment_signer_not_currently_authorized"):
             verify_signed_assessment_authorization(
-                _envelope(private_key), policy=policy, trust_config=trust, now_epoch=NOW,
+                _envelope(private_key, policy), policy=policy, trust_config=trust, now_epoch=NOW,
             )
         private_key, trust, policy, _ = _fixtures(not_after=NOW - 1)
         with self.assertRaisesRegex(AssessmentTrustError, "assessment_signer_not_currently_authorized"):
             verify_signed_assessment_authorization(
-                _envelope(private_key), policy=policy, trust_config=trust, now_epoch=NOW,
+                _envelope(private_key, policy), policy=policy, trust_config=trust, now_epoch=NOW,
             )
 
     def test_rejects_noncanonical_scope_path_sets(self):
@@ -272,7 +289,7 @@ class AssessmentTrustTests(unittest.TestCase):
 
     def test_rejects_unknown_assessor_and_authority_substitution(self):
         private_key, trust, policy, _ = _fixtures()
-        envelope = _envelope(private_key)
+        envelope = _envelope(private_key, policy)
         payload = dict(envelope["assessment"])
         payload["assessor_id"] = "unknown-assessor-0001"
         payload["assessment_sha256"] = canonical_digest({
@@ -291,7 +308,7 @@ class AssessmentTrustTests(unittest.TestCase):
         private_key, trust, policy, _ = _fixtures()
         forged = replace(policy, grants={})
         receipt = verify_signed_assessment_authorization(
-            _envelope(private_key), policy=forged, trust_config=trust, now_epoch=NOW,
+            _envelope(private_key, policy), policy=forged, trust_config=trust, now_epoch=NOW,
         )
         self.assertEqual(receipt.authority_id, "authority-team-0001")
 
