@@ -253,6 +253,39 @@ class TypedObservationProjectionVerifierTests(unittest.TestCase):
         occurrence["attributes"]["source_content_sha256"] = "f" * 64
         with self.assertRaises(TypedObservationProjectionVerificationError):
             self._verify(projected_graph=changed)
+    def test_duplicate_projected_edge_identity_is_rejected(self):
+        changed = copy.deepcopy(self.projection.graph.to_dict())
+        edge = next(
+            edge for edge in changed["edges"]
+            if edge["relation"] == "HAS_SOURCE_OCCURRENCE"
+        )
+        changed["edges"].append(copy.deepcopy(edge))
+        with self.assertRaisesRegex(
+            TypedObservationProjectionVerificationError,
+            "verifier_edge_delta_mismatch",
+        ):
+            self._verify(projected_graph=changed)
+
+    def test_extraction_outcome_cross_binding_tampering_is_rejected(self):
+        changed = copy.deepcopy(self.projection.graph.to_dict())
+        outcome = next(
+            node for node in changed["nodes"]
+            if node["type"] == "ExtractionOutcome"
+        )
+        outcome["attributes"]["candidate_id"] = "different-candidate"
+        with self.assertRaises(TypedObservationProjectionVerificationError):
+            self._verify(projected_graph=changed)
+
+    def test_base_edge_metadata_mutation_is_rejected(self):
+        envelope, args, projection = self._projection_with_base_edge()
+        changed = copy.deepcopy(projection.graph.to_dict())
+        edge = next(edge for edge in changed["edges"] if edge["relation"] == "CALLS")
+        edge["metadata"]["provenance"] = "tampered"
+        with self.assertRaisesRegex(
+            TypedObservationProjectionVerificationError,
+            "verifier_base_edge_deleted",
+        ):
+            self._verify_alternate(envelope, args, projection, changed)
     def test_prohibited_truth_relation_injection_is_rejected(self):
         changed = copy.deepcopy(self.projection.graph.to_dict())
         observation = next(
