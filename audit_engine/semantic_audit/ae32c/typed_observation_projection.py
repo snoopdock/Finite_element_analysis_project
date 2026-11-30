@@ -8,7 +8,6 @@ bundle. Structural observations remain explicitly non-semantic.
 from __future__ import annotations
 
 import copy
-import hashlib
 import re
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -114,7 +113,6 @@ def _build_desired_projection(
     plan: RuleCoveragePlan, inventory: Mapping[str, Any],
     execution_report: Mapping[str, Any], typed_observation_bundle: Mapping[str, Any],
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, int]]:
-    attribute_policy = PROJECTION_POLICY["attribute_policy"]
     base_nodes = {item["id"]: item for item in base_graph["nodes"]}
     candidate_records = inventory.get("extractor_candidates")
     outcome_records = execution_report.get("outcomes")
@@ -133,11 +131,6 @@ def _build_desired_projection(
     expected_obligations = set(plan.expected_obligation_ids)
     desired_nodes: dict[str, dict[str, Any]] = {}
     desired_edges: dict[tuple[str, str, str], dict[str, Any]] = {}
-    counts = {
-        "observations": 0, "source_occurrences": 0, "candidates": 0,
-        "outcomes": 0, "rule_obligations": 0, "unresolved_gaps": 0,
-    }
-
     def add_node(record: dict[str, Any]) -> str:
         node_id = record["id"]
         existing = desired_nodes.get(node_id)
@@ -177,7 +170,6 @@ def _build_desired_projection(
             "EvidenceObservation",
             {key: copy.deepcopy(observation.get(key)) for key in policy["observation"]},
         ))
-        counts["observations"] += 1
 
         source_path = observation.get("source_path")
         source_hash = observation.get("source_content_sha256")
@@ -219,7 +211,6 @@ def _build_desired_projection(
             ))
             add_edge(_edge(observation_id, occurrence_id, "HAS_SOURCE_OCCURRENCE"))
             add_edge(_edge(occurrence_id, file_id, "LOCATED_AT"))
-            counts["source_occurrences"] += 1
 
         candidate_id = observation.get("candidate_id")
         outcome_id = observation.get("outcome_id")
@@ -267,15 +258,12 @@ def _build_desired_projection(
             add_edge(_edge(observation_id, candidate_node_id, "PRODUCED_FROM"))
             add_edge(_edge(observation_id, outcome_node_id, "EMITTED_BY"))
             add_edge(_edge(outcome_node_id, candidate_node_id, "PRODUCED_FROM"))
-            counts["candidates"] += 1
-            counts["outcomes"] += 1
         elif outcome_id is not None:
             raise TypedObservationProjectionError("projection_outcome_without_candidate")
 
         for obligation_id in sorted(set(obligation_ids)):
             obligation_node_id = add_node(_obligation_node(plan, obligation_id))
             add_edge(_edge(observation_id, obligation_node_id, "RELEVANT_TO"))
-            counts["rule_obligations"] += 1
 
     if unresolved:
         snapshot_node_id = add_node(_node(
@@ -311,8 +299,6 @@ def _build_desired_projection(
         ):
             obligation_node_id = add_node(_obligation_node(plan, obligation_id))
             add_edge(_edge(gap_node_id, obligation_node_id, "GAP_FOR"))
-            counts["rule_obligations"] += 1
-        counts["unresolved_gaps"] += 1
 
     # Validate that every emitted node and relation is inside the versioned policy.
     if desired_nodes and any(
