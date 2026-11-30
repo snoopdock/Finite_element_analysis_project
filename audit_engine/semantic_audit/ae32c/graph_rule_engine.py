@@ -417,6 +417,7 @@ def evaluate_graph_rule(
         "projection_verification_id": installation.installation_verification["verification_id"],
         "graph_content_sha256": graph_content_sha256,
         "coverage_manifest_id": installation.coverage_manifest.manifest_id,
+        "coverage_manifest_sha256": installation.coverage_manifest.manifest_sha256,
         "coverage_registry_id": installation.coverage_manifest.registry_id,
         "coverage_registry_sha256": installation.coverage_manifest.registry_sha256,
         "rule_coverage_plan_sha256": installation.plan.plan_sha256,
