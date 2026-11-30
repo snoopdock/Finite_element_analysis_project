@@ -33,7 +33,9 @@ from audit_engine.semantic_audit.ae32c.graph_rule_finding_candidates import (
 from audit_engine.semantic_audit.ae32c.source_scope_inventory import (
     SourceScopeInventoryError,
     verify_source_scope_inventory,
+    verify_source_scope_receipt,
 )
+from audit_engine.semantic_audit.ae32c.projection_input import canonical_digest
 from audit_engine.semantic_audit.epistemic.rule_coverage import (
     build_rule_derived_coverage_manifest,
 )
@@ -174,6 +176,18 @@ class SourceScopeInventoryTests(unittest.TestCase):
                     _validate_portable_path(path)
 
     
+    def test_receipt_rehash_cannot_hide_source_unit_inventory_tampering(self):
+        receipt = self._verify()
+        original = receipt.source_units[0]
+        changed = ("src/other.py",) + original[1:]
+        tampered = dataclasses.replace(
+            receipt, source_units=(changed,), receipt_sha256="",
+        )
+        tampered = dataclasses.replace(
+            tampered, receipt_sha256=canonical_digest(tampered.payload()),
+        )
+        self.assertFalse(verify_source_scope_receipt(tampered))
+
     def test_verified_scope_receipt_unlocks_only_matching_confirmed_assessment(self):
         receipt = self._verify()
         evaluation = self.candidates.evaluation
