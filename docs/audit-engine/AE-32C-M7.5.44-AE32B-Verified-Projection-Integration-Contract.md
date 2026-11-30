@@ -1,7 +1,7 @@
 # M7.5.44 — AE-32B opt-in verified-projection integration contract
 
 **Branch:** `stage1/section-uuids`  
-**Status:** lifecycle review and integration contract only; AE-32B source is not modified  
+**Status:** opt-in deferred initialization and verified installation implemented; 4 integration tests passed CI; default activation remains disabled  
 **Prerequisites:** M7.5.42u/v and initial M7.5.43 v2 builder/verifier CI validation  
 **Scope:** software/execution structural semantics only
 
@@ -104,4 +104,4 @@ Before enabling the opt-in path, add tests proving:
 
 ## 8. Current state
 
-The v2 builder/verifier initial tranche passed exact-source CI in [run 46354901214](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46354901214), on commit `ad91657bbd42d04748a56da09680289828d1ff01`. This contract is the next review artifact. AE-32B integration has not started, and the current constructor/query-service lifecycle remains unchanged.
+The v2 builder/verifier initial tranche passed exact-source CI in [run 46354901214](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46354901214), on commit `ad91657bbd42d04748a56da09680289828d1ff01`. The opt-in integration was implemented and validated in [run 46355435418](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/46355435418), on commit `d5f6fc6f20c7a5def32f4b49ef3a28e6aacf8d5a`; see `AE-32C-M7.5.44-Validation-Record-46355435418.md`. The default constructor path remains unchanged in behavior. Projection is still disabled by default; callers must explicitly defer service initialization and install a v2-verified graph before query tools become available.
