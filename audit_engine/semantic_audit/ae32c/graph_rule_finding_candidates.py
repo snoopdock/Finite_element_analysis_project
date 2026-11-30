@@ -43,6 +43,22 @@ def _verify_evaluation_receipt(evaluation: Mapping[str, Any]) -> None:
         or evaluation.get("obligations_satisfied") != 0
     ):
         raise GraphRuleCandidateError("graph_rule_evaluation_authority_boundary_invalid")
+    for field in (
+        "coverage_manifest_id", "coverage_registry_id",
+    ):
+        value = evaluation.get(field)
+        if not isinstance(value, str) or not value.strip():
+            raise GraphRuleCandidateError("graph_rule_evaluation_coverage_provenance_missing")
+    for field in (
+        "coverage_manifest_sha256", "coverage_registry_sha256",
+        "rule_coverage_plan_sha256",
+    ):
+        value = evaluation.get(field)
+        if (
+            not isinstance(value, str) or len(value) != 64
+            or any(character not in "0123456789abcdef" for character in value)
+        ):
+            raise GraphRuleCandidateError("graph_rule_evaluation_coverage_digest_invalid")
 
 
 def _candidate_from_match(
