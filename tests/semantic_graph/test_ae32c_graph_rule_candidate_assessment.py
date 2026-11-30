@@ -22,12 +22,6 @@ from audit_engine.semantic_audit.ae32c.graph_rule_candidate_assessment import (
 from audit_engine.semantic_audit.ae32c.assessment_trust import ASSESSMENT_SIGNATURE_DOMAIN
 from audit_engine.decision_ledger.trust_config import canonical_trust_json
 from test_ae32c_assessment_trust import NOW, _fixtures as assessment_trust_fixtures
-from audit_engine.semantic_audit.epistemic.coverage import (
-    CoverageObligation, ObligationDisposition,
-)
-from audit_engine.semantic_audit.epistemic.rule_coverage import (
-    build_rule_derived_coverage_manifest,
-)
 
 
 class GraphRuleCandidateAssessmentTests(unittest.TestCase):
