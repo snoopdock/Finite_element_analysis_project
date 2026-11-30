@@ -8,6 +8,8 @@ from tools.ae32c_graph_snapshot import build_graph_snapshot
 from audit_engine.semantic_audit.ae32b.evidence_tools import (
     EvidenceToolError, RepositoryEvidenceTools,
 )
+from audit_engine.semantic_audit.ae32c.investigator import RepositoryInvestigator
+import tests.semantic_audit.test_ae32c_investigator as investigator_fixtures
 from audit_engine.semantic_audit.ae32c.lfs_payload_verifier import verify_lfs_payloads
 from audit_engine.semantic_audit.ae32c.projection_input import build_projection_input_envelope
 from audit_engine.semantic_audit.ae32c.graph_canonicalization import canonicalize_graph
@@ -202,6 +204,58 @@ class AE32BVerifiedProjectionIntegrationTests(unittest.TestCase):
             self.assertIsNone(tools.graph_service)
             self.assertIsNone(tools.graph_fingerprint)
             self.assertIsNone(tools.graph_snapshot_v2_manifest)
+        finally:
+            tools.close()
+    def test_interactive_investigator_queries_v2_graph_end_to_end(self):
+        tools = self._base_tools(deferred=True)
+        try:
+            context = self._projection_context(tools)
+            tools.install_verified_graph_snapshot_v2(**context)
+            observation = next(
+                node for node in tools.graph.nodes
+                if node.entity_type == "EvidenceObservation"
+            )
+            provider = investigator_fixtures.FakeProvider([
+                investigator_fixtures.action_tool(
+                    "graph_neighbors", {
+                        "node": observation.node_id,
+                        "direction": "outgoing",
+                        "max_depth": 1,
+                        "relation_types": ["HAS_SOURCE_OCCURRENCE"],
+                    },
+                ),
+                investigator_fixtures.final_action(
+                    evidence_id="E0001", source_reference=False,
+                    summary="The typed observation is connected to its source occurrence.",
+                ),
+            ])
+            investigator = RepositoryInvestigator(
+                self.fixture.root, provider, evidence_tools=tools,
+                require_graph_interaction=True,
+                required_graph_target=observation.node_id,
+                required_graph_relation_types=("HAS_SOURCE_OCCURRENCE",),
+                required_graph_direction="outgoing",
+                id_factory=lambda: "m7545-v2-e2e-investigation",
+            )
+            report = investigator.run(
+                "Inspect the typed observation and its source occurrence."
+            )
+            self.assertIsNotNone(report["diagnosis"])
+            self.assertEqual(report["snapshot_check_status"], "verified")
+            self.assertEqual(
+                report["provenance"]["graph_snapshot_v2_id"],
+                context["manifest"]["graph_snapshot_id"],
+            )
+            self.assertEqual(
+                report["provenance"]["projection_verification_id"],
+                tools.projection_verification["verification_id"],
+            )
+            self.assertTrue(any(
+                row.get("tool") == "graph_neighbors" and row.get("status") == "ok"
+                for row in report["tool_trace"]
+            ))
+            serialized_requests = json.dumps(provider.messages, sort_keys=True)
+            self.assertIn(context["manifest"]["graph_snapshot_id"], serialized_requests)
         finally:
             tools.close()
 
