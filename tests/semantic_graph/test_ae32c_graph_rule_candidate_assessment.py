@@ -96,6 +96,20 @@ class GraphRuleCandidateAssessmentTests(unittest.TestCase):
             self.tools.graph_snapshot_v2_manifest["finding_ledger"], ledger_before,
         )
 
+    def test_assessment_binds_exact_coverage_manifest_and_registry_receipt(self):
+        evaluation = self.candidate_set.evaluation
+        assessment = self._assess()
+        for field in (
+            "coverage_manifest_id",
+            "coverage_manifest_sha256",
+            "coverage_registry_id",
+            "coverage_registry_sha256",
+            "rule_coverage_plan_sha256",
+        ):
+            self.assertEqual(assessment[field], evaluation[field])
+        self.assertEqual(len(assessment["coverage_manifest_sha256"]), 64)
+        self.assertEqual(len(assessment["coverage_registry_sha256"]), 64)
+
     def test_confirmation_is_rejected_when_candidate_coverage_is_incomplete(self):
         evidence = self.candidate["source_references"][0]
         with self.assertRaisesRegex(
