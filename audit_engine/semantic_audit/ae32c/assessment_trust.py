@@ -146,17 +146,34 @@ class VerifiedAssessmentAuthorization:
     scope_version: str
     scope_definition_sha256: str
     repository_id: int
+    verified_at: int
+    policy_expires_at: int
+    trust_configuration_expires_at: int
     _verification_capability: object = field(repr=False, compare=False)
 
 
 def verify_assessment_authorization_capability(
     authorization: VerifiedAssessmentAuthorization,
+    *,
+    now_epoch: int | None,
 ) -> bool:
-    """Return true only for receipts issued by the signature verifier in this process."""
+    """Check verifier issuance and current policy/root-trust validity."""
+    if (
+        not isinstance(authorization, VerifiedAssessmentAuthorization)
+        or authorization._verification_capability
+        is not _VERIFIED_ASSESSMENT_AUTHORIZATION_CAPABILITY
+        or type(now_epoch) is not int
+        or type(authorization.verified_at) is not int
+        or type(authorization.policy_expires_at) is not int
+        or type(authorization.trust_configuration_expires_at) is not int
+    ):
+        return False
     return (
-        isinstance(authorization, VerifiedAssessmentAuthorization)
-        and authorization._verification_capability
-        is _VERIFIED_ASSESSMENT_AUTHORIZATION_CAPABILITY
+        authorization.verified_at <= now_epoch
+        < min(
+            authorization.policy_expires_at,
+            authorization.trust_configuration_expires_at,
+        )
     )
 
 
@@ -417,5 +434,6 @@ def verify_signed_assessment_authorization(
         assessment["rule_id"], assessment["rule_version"], assessment["rule_registry_sha256"],
         assessment["decision"],
         scope.scope_id, scope.scope_version, scope.definition_sha256, policy.repository_id,
+        now_epoch, policy.expires_at, trust_config.expires_at,
         _VERIFIED_ASSESSMENT_AUTHORIZATION_CAPABILITY,
     )
