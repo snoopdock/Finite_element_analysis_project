@@ -374,8 +374,6 @@ jobs:
           set -euo pipefail
           mkdir -p reports
           python -m pytest -q tests/semantic_graph/test_m7_5_38_a4_trust_configuration.py 2>&1 | tee reports/m75-50a-root-trust.log
-            reports/m75-50b-admission-evaluator.log
-            reports/m75-50c-source-scope-inventory.log
 
       - name: Upload exact-source validation logs
         if: always()
@@ -408,6 +406,8 @@ jobs:
             reports/m75-49-candidate-assessment.log
             reports/m75-50a-assessment-trust.log
             reports/m75-50a-root-trust.log
+            reports/m75-50b-admission-evaluator.log
+            reports/m75-50c-source-scope-inventory.log
           if-no-files-found: warn
           retention-days: 30
 
