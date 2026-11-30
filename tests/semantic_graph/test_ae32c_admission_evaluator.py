@@ -152,10 +152,12 @@ class AdmissionEvaluatorTests(unittest.TestCase):
 
     def test_caller_constructed_authorization_without_verifier_capability_is_blocked(self):
         assessment = _assessment("UNKNOWN")
-        forged_authorization = dataclasses.replace(
-            assessment.authorization, _verification_capability=None,
-        )
+        forged_authorization = dataclasses.replace(assessment.authorization)
         forged = dataclasses.replace(assessment, authorization=forged_authorization)
+        object.__setattr__(
+            forged, "_verification_capability",
+            _VERIFIED_GRAPH_RULE_ASSESSMENT_CAPABILITY,
+        )
         result = _evaluate(forged)
         self.assertEqual(result.outcome, "BLOCKED_PROVENANCE")
         self.assertIn("verified_authorization_receipt_mismatch", result.reason_codes)
