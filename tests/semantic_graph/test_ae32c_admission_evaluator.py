@@ -80,8 +80,8 @@ def _complete_coverage():
     )
 
 
-def _evaluate(assessment, **kwargs):
-    return evaluate_candidate_admission(assessment, now_epoch=150, **kwargs)
+def _evaluate(assessment, *, now_epoch=150, **kwargs):
+    return evaluate_candidate_admission(assessment, now_epoch=now_epoch, **kwargs)
 
 
 class AdmissionEvaluatorTests(unittest.TestCase):
