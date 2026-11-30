@@ -69,6 +69,14 @@ class VerifiedGraphRuleCandidateAssessment:
     rule_registry_sha256: str
     decision: str
     scope_id: str
+    source_snapshot_id: str
+    graph_snapshot_v2_id: str
+    projection_verification_id: str
+    coverage_manifest_id: str
+    coverage_manifest_sha256: str
+    coverage_registry_id: str
+    coverage_registry_sha256: str
+    rule_coverage_plan_sha256: str
     authorization: VerifiedAssessmentAuthorization
     epistemic_coverage: EpistemicCoverageResult | None = None
 
@@ -397,5 +405,9 @@ def verify_signed_graph_rule_candidate_assessment(
         expected["assessment_sha256"], expected["candidate_id"],
         expected["candidate_set_sha256"], expected["claim_id"], expected["policy_id"], expected["rule_id"],
         expected["rule_version"], expected["rule_registry_sha256"],
-        expected["decision"], expected["scope_id"], authorization, epistemic_coverage,
+        expected["decision"], expected["scope_id"], expected["source_snapshot_id"],
+        expected["graph_snapshot_v2_id"], expected["projection_verification_id"],
+        expected["coverage_manifest_id"], expected["coverage_manifest_sha256"],
+        expected["coverage_registry_id"], expected["coverage_registry_sha256"],
+        expected["rule_coverage_plan_sha256"], authorization, epistemic_coverage,
     )
