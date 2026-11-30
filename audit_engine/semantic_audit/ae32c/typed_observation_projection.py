@@ -204,10 +204,14 @@ def _build_desired_projection(
                 "source_line": line,
                 "source_line_sha256": line_hash,
             }
+            occurrence_attributes = {
+                key: value for key, value in occurrence_identity.items()
+                if key != "evidence_observation_id"
+            }
             occurrence_id = add_node(_node(
                 _node_id("source-occurrence", occurrence_identity),
                 "SourceOccurrence",
-                occurrence_identity,
+                occurrence_attributes,
             ))
             add_edge(_edge(observation_id, occurrence_id, "HAS_SOURCE_OCCURRENCE"))
             add_edge(_edge(occurrence_id, file_id, "LOCATED_AT"))
