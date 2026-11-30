@@ -192,6 +192,10 @@ class AdmissionEvaluatorTests(unittest.TestCase):
             _assessment("CONFIRMED_WITHIN_DECLARED_SCOPE"),
             epistemic_coverage={"status": "complete"},
         )
+        object.__setattr__(
+            assessment, "_verification_capability",
+            _VERIFIED_GRAPH_RULE_ASSESSMENT_CAPABILITY,
+        )
         result = _evaluate(assessment)
         self.assertEqual(result.outcome, "BLOCKED_PROVENANCE")
         self.assertIsNone(result.epistemic_coverage_status)
