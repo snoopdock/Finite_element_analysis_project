@@ -3,7 +3,7 @@ from __future__ import annotations
 import copy
 import unittest
 
-from test_m7542_projection_input import ProjectionInputEnvelopeTests
+import test_m7542_projection_input as projection_fixture
 from tools.ae32c_graph_snapshot import build_graph_snapshot
 from audit_engine.semantic_audit.ae32c.projection_input import build_projection_input_envelope
 from audit_engine.semantic_audit.ae32c.typed_observation_projection import project_typed_observations
@@ -24,7 +24,7 @@ from audit_engine.semantic_audit.epistemic.typed_evidence import derive_typed_ev
 
 class GraphSnapshotV2Tests(unittest.TestCase):
     def setUp(self):
-        self.fixture = ProjectionInputEnvelopeTests()
+        self.fixture = projection_fixture.ProjectionInputEnvelopeTests()
         self.fixture.setUp()
 
     def tearDown(self):
