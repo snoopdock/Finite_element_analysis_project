@@ -82,6 +82,7 @@ class SourceScopeInventoryTests(unittest.TestCase):
             rule_ids=("AE32A-GRAPH-SERVICE-UNUSED",),
             python_runtime="3.11.test",
         )
+        self.preparation = preparation
         assessments = {
             obligation_id: CoverageObligation(
                 obligation_id, ObligationDisposition.UNKNOWN,
