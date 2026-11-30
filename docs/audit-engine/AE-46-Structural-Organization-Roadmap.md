@@ -1,0 +1,272 @@
+# AE-46 — Audit Engine and Graph Engine Structural Simplification Roadmap
+
+**Status:** Proposed execution baseline; documentation-only at creation  
+**Target branch:** `stage1/section-uuids`  
+**Branch policy:** implementation and documentation remain on this branch; do not modify `main` or create a new branch  
+**Scope:** package boundaries, folder organization, module cohesion, duplication, dependency direction, and maintainability  
+**Out of scope:** new audit capabilities, new graph algorithms, new backend libraries, FEM-content auditing, broad rewrites, performance contests, and speculative framework layers
+
+## 1. Purpose
+
+Make the Audit Engine and Graph Engine easier to understand, test, maintain, and extend without increasing the complexity of the repository's folder structure.
+
+“Cleanup” means architectural organization: establish clear ownership, remove accidental duplication, consolidate competing paths, make dependencies visible, and retire obsolete code only when its lack of use is demonstrated. It does not mean cosmetic renaming or moving files for appearance.
+
+The desired end state is a small, stable directory structure with cohesive modules and explicit interfaces. A future contributor should be able to locate the owner of a responsibility and understand its dependencies without tracing many parallel implementations.
+
+## 2. Binding constraints
+
+1. **Inventory before edits.** No source move, deletion, rename, or new abstraction until the affected implementation, imports, tests, workflows, scripts, documentation, and public entry points have been inventoried.
+2. **No folder growth by default.** Prefer existing directories. A new directory is allowed only when it represents a stable ownership boundary that cannot reasonably live in an existing package. Empty placeholder directories are prohibited.
+3. **Replace, do not accumulate.** When two paths serve the same purpose, select one canonical path, migrate consumers, prove parity, and retire the redundant path. Do not preserve parallel implementations indefinitely for convenience.
+4. **No feature expansion.** Do not add a capability, adapter, dependency, service, registry, orchestration layer, or abstraction unless it replaces an existing mechanism or is required to make an existing responsibility correct and maintainable.
+5. **Preserve semantics.** Refactoring must not silently change audit outcomes, graph identities, evidence/provenance, failure states, backend behavior, serialization, or public contracts.
+6. **Keep the system boundary.** The Audit Engine audits code and operational machinery. FEM/scientific-content auditing belongs to the separately scoped future Supervisor.
+7. **Graph libraries are alternatives, not competitors.** Select a backend according to the operation and its evidence-supported suitability. Do not rank libraries by a universal performance score or add automatic selection as a cleanup side effect.
+8. **Finite trials only.** Each milestone has a bounded target, explicit evidence, pass/fail criteria, and a stop condition. No milestone may silently expand into a general rewrite.
+9. **One implementation branch.** Work only on `stage1/section-uuids`; keep `main` untouched.
+10. **Documentation is the control record.** Update this roadmap and the relevant existing decision/status record when a milestone changes scope, ownership, or completion status. Do not create a new document for every tiny code edit.
+
+## 3. Current structural observations
+
+These are observations from the inspected `stage1/section-uuids` tree and existing branch documentation. They are an initial inventory, not yet a complete dependency census.
+
+### 3.1 Audit Engine
+
+- The top-level `audit_engine/` contains a small legacy-looking shell (`analyzers/`, `core/`, `decision_ledger/`, `runner.py`) alongside `semantic_audit/`.
+- `audit_engine/semantic_audit/` contains both responsibility-oriented directories (such as `graph/`, `epistemic/`, `extractors/`, `orchestration/`, `rules/`, `verification/`) and a large sequence of milestone-labelled packages (`ae01` through `ae32c`).
+- The milestone packages are not automatically wrong: some may be historical, compatibility, evaluation, or active implementation boundaries. Their status must be established by consumer and workflow evidence before any consolidation.
+- The branch-specific M7.5.42a inventory identified three oversized mixed-responsibility modules: AE-32A `audit.py` (about 90 KB), AE-32B `evidence_tools.py` (about 165 KB in the currently inspected tree), and AE-32C `investigator.py` (about 366 KB in the currently inspected tree). Their internal responsibility clusters and consumers require a fresh exact-HEAD audit before changes.
+- The existing canonical graph primitive is `core/semantic_graph.py` according to M7.5.42a. It must be preserved unless a source-level audit proves that the documented identity is incorrect. Do not introduce a second semantic graph class.
+
+### 3.2 Graph Engine
+
+- The top-level `graph_engine/` currently contains `impact_schema.json` and `impact_profiles/`; it does not appear to contain the main graph runtime.
+- The substantial graph implementation is currently under `audit_engine/semantic_audit/graph/`, including backend, analysis, query, builder, service, serializer, and graph-interoperability modules.
+- This split makes ownership unclear: the folder named `graph_engine` is small while the graph runtime is nested inside the Audit Engine package.
+- Do not immediately move the runtime. First establish which components are generic graph infrastructure, which are audit-specific graph consumers, which are domain integrations, and which are historical or experimental paths.
+
+### 3.3 Existing Graphify evidence
+
+The report `Graphify-Branch-Backend-Status-Assessment-2026-11-26.md` records a successful Graphify workflow and a Stage1 snapshot pinned to source SHA `2efb8b44e69a0f3a4512f8164668c41af4127d75`. It is useful structural evidence but is not assumed to describe the current branch tip. Refresh Graphify and bind all new findings to the exact source SHA before using it as the current baseline.
+
+Graphify is a navigation and relationship-discovery aid, not proof of runtime behavior, active imports, backend activation, or semantic correctness. Confirm its findings against source, tests, workflows, and execution evidence.
+
+### 3.4 Existing architecture records
+
+This roadmap must be read with:
+- `M7.5.42-unified-semantic-engine-architecture-and-pipeline-ownership.md`;
+- `M7.5.42a-current-module-decomposition-and-consumer-inventory.md`;
+- `M7.5.42s-projection-envelope-verifier-preimplementation-contract-audit.md`;
+- `Graphify-Branch-Backend-Status-Assessment-2026-11-26.md`;
+- the accepted graph architecture ADRs in `docs/decisions/`.
+
+The target directory tree in M7.5.42 is an architectural vocabulary, not authorization to create every proposed directory. This roadmap narrows that interpretation: retain the existing package structure wherever possible and realize only the minimum number of stable ownership boundaries. Existing ADR semantics remain in force unless a separately reviewed ADR explicitly supersedes them.
+
+## 4. Target ownership model
+
+The intended logical boundaries are:
+
+| Responsibility | Owner must be established as | Must not become |
+|---|---|---|
+| Audit lifecycle, policy, findings, report | Audit Engine | A graph backend concern |
+| Canonical semantic graph, identity, provenance, serialization | One canonical graph model | A backend-specific graph object |
+| Graph queries and analysis services | One graph query/analysis boundary | Repeated traversal code in each consumer |
+| Native computation libraries | Backend adapters | Sources of semantic truth or audit policy |
+| Repository/source snapshot and extraction | One source-bound extraction path | Duplicated file scanners/builders |
+| LLM/provider interaction | Existing bounded provider/investigation boundary | An autonomous planner or evidence authority |
+| Evaluation, fixtures, and detached verification | Evaluation/validation boundary | Production runtime dependencies |
+
+The physical package location for each row is a decision to be made by Milestone S1. Do not assume that logical separation requires a separate top-level folder.
+
+## 5. Execution roadmap
+
+Each milestone is a finite trial. A milestone closes only when its evidence is recorded. If a criterion fails, stop, document the failure, and revise the same milestone; do not proceed on an unverified assumption.
+
+### S0 — Exact-HEAD baseline and structural inventory
+
+**Goal:** establish what actually exists and is active on the current Stage1 tip.
+
+**Bounded work:**
+- Record exact branch HEAD and working source revision.
+- Refresh Graphify for Stage1 and retain its run ID, source SHA, tool version, graph/report artifact identities, and limitations.
+- Inventory top-level and nested directories for Audit Engine and Graph Engine.
+- Inventory Python modules, package entry points, imports, workflow invocations, CLI/script consumers, tests, and documentation references for both engines.
+- Mark each relevant component as active, compatibility, experimental, historical, duplicate, or unresolved. Status requires evidence; directory names alone are not evidence.
+
+**Acceptance:**
+- Every in-scope package and directory has a stated responsibility or an explicit unresolved status.
+- The canonical graph model, backend adapters, query services, audit entry points, and active consumers are identified.
+- Graphify findings are checked against source/import/workflow evidence.
+- No source code or folder layout changes.
+
+**Stop condition:** any relevant consumer or entry point cannot be accounted for. Resolve the inventory gap before S1.
+
+### S1 — Ownership and dependency map
+
+**Goal:** remove ambiguity about which engine owns each responsibility without moving code.
+
+**Bounded work:**
+- Produce one dependency map for Audit Engine -> Graph Engine -> backend adapters -> source/evidence inputs.
+- Identify cycles, direct backend imports from audit consumers, duplicate query paths, duplicate graph builders, and cross-package imports that bypass public interfaces.
+- Decide whether top-level `graph_engine/` is the canonical home for generic graph runtime, a configuration-only package, or an obsolete/partial shell. Base the decision on actual consumers and dependency direction.
+- Decide which existing Audit Engine package is canonical; do not create a new root package.
+
+**Acceptance:**
+- Every in-scope responsibility has one owner.
+- Every cross-boundary dependency has a documented reason and direction.
+- A minimal target layout is recorded using existing folders wherever feasible.
+- No code movement and no new directories.
+
+**Stop condition:** ownership cannot be decided without a semantic/API decision. Record that decision separately before any migration.
+
+### S2 — Canonical-path and duplication register
+
+**Goal:** identify what can be consolidated or retired safely.
+
+**Bounded work:**
+- Compare legacy and current audit entry points, extractors, graph builders, serializers, query implementations, adapter factories, and result models.
+- For each overlap, record canonical path, alternate path, active consumers, behavioral differences, migration cost, and retirement evidence.
+- Classify each candidate as keep, merge, replace, deprecate, or retain pending evidence.
+
+**Acceptance:**
+- Every proposed deletion or replacement has a consumer inventory and compatibility plan.
+- No component is declared dead solely because it is old, oddly named, or absent from Graphify's most prominent paths.
+- No source change until the register is reviewed and the first bounded replacement is selected.
+
+**Stop condition:** behavior or consumer status is uncertain. Retain the component and resolve the uncertainty.
+
+### S3 — First bounded consolidation trial
+
+**Goal:** prove that the repository can simplify one real boundary without changing behavior.
+
+**Selection rule:** choose the smallest high-confidence duplicate or ownership defect from S2, not automatically the largest module.
+
+**Bounded work:**
+- Change one responsibility/path at a time.
+- Reuse existing directories.
+- Keep a compatibility shim only when a real consumer needs it; give it a removal condition.
+- Do not change unrelated interfaces, dependencies, or algorithms.
+
+**Acceptance:**
+- Before/after import and consumer maps show the intended simplification.
+- Targeted behavior tests and affected regression tests pass.
+- Structural tests show one canonical implementation and no forbidden bypass.
+- Public entry points and serialized outputs remain compatible, or an explicitly approved migration is tested.
+- No unplanned folder or dependency growth.
+
+**Stop condition:** the change requires a broad rewrite, unrelated behavior changes, or new abstraction layers. Revert or narrow the trial.
+
+### S4 — Large-module decomposition, only where justified
+
+**Goal:** reduce cognitive load in oversized modules without producing a forest of tiny files.
+
+**Candidate order:** AE-32A, AE-32B, and AE-32C, based on the fresh S0/S1 dependency map and the current consumer census. Size alone does not determine priority.
+
+**Rules:**
+- Extract only cohesive responsibility clusters with multiple independent reasons to change or test.
+- Prefer existing modules and packages. Add a module only when it creates a stable, testable responsibility boundary.
+- Avoid one-class-per-file, generic utility dumping grounds, mirrored package trees, and pass-through wrappers.
+- Keep orchestration/state transitions in one obvious owner; decomposition must not create additional planners or control planes.
+
+**Acceptance:**
+- Each extracted unit has a narrow responsibility and direct tests.
+- The original module becomes materially smaller or is retired; wrappers do not simply preserve the same complexity.
+- Import graph and public API remain understandable.
+- Full affected regression and repository integration checks pass.
+
+**Stop condition:** decomposition increases file count and cross-imports without reducing responsibility coupling. Consolidate instead.
+
+### S5 — Graph Engine boundary consolidation
+
+**Goal:** make graph ownership obvious and preserve backend independence.
+
+**Bounded work:**
+- Establish the canonical location for semantic graph model, query/analysis services, adapters, and graph-specific configuration.
+- Distinguish generic graph infrastructure from audit-specific integration and domain-specific RDF/OWL or scientific/document modules.
+- Remove direct backend-specific calls from audit consumers where a canonical query contract already exists.
+- Reconcile top-level `graph_engine/` with `audit_engine/semantic_audit/graph/`; move only the minimum required files and only after import/workflow/serialization consumers are mapped.
+- Keep backend selection operation-specific; do not introduce library rankings or a universal performance selector.
+
+**Acceptance:**
+- One canonical graph model and one canonical query/analysis entry path.
+- Adapters remain replaceable and preserve identity, multiplicity, attributes, and provenance under their declared contracts.
+- Native-operation telemetry and backend conformance evidence remain valid.
+- No duplicated graph builder, query engine, or semantic source of truth.
+- Folder count does not increase unless a documented stable ownership boundary requires it.
+
+**Stop condition:** a proposed move changes graph identity, provenance, semantics, or native operation evidence. Resolve the contract first.
+
+### S6 — Legacy retirement and folder closure
+
+**Goal:** remove proven dead structure and finish with a stable, comprehensible package map.
+
+**Bounded work:**
+- Retire only paths whose consumers have migrated and whose compatibility obligations are tested.
+- Remove empty directories, obsolete wrappers, duplicate documentation pointers, and stale package entry points.
+- Update package documentation, architecture map, and tests to reflect the final canonical layout.
+
+**Acceptance:**
+- No unexplained in-scope directories or parallel implementations remain.
+- No active imports, workflow commands, tests, scripts, or documented public examples reference retired paths.
+- Clean test discovery and repository workflows pass.
+- The final folder map is smaller or no more complex than baseline, with every retained boundary justified.
+
+**Stop condition:** any unresolved external/public consumer remains. Keep a documented compatibility boundary rather than breaking it.
+
+## 6. Required test evidence for every source-changing trial
+
+Tests must establish more than input/output examples.
+
+1. **Structure:** canonical module ownership, allowed import direction, absence of duplicate implementation, no forbidden direct backend access.
+2. **Behavior:** existing semantic outputs, identities, relation multiplicity, ordering guarantees where contractual, and error/abstention semantics.
+3. **Native interaction:** prove that the selected adapter performs the declared native operation; dependency presence or adapter construction is not enough.
+4. **Lifecycle and faults:** initialization, repeated use, empty inputs, malformed/stale snapshots, backend errors, resource limits, cleanup, and fallback behavior.
+5. **Repository integration:** package imports, CLI/API entry points, workflows, artifacts, serialization, and downstream consumers.
+6. **Regression:** targeted tests first, then the agreed full regression profile (including G9.42 where applicable).
+
+Record the exact source SHA, commands/workflow run IDs, test counts, failures, and artifacts. Do not report a milestone complete from a test result that belongs to a different source revision.
+
+## 7. Change budget and trial discipline
+
+For each source-changing trial:
+- One primary architectural claim.
+- One bounded responsibility or consumer set.
+- One implementation change set.
+- One targeted validation pass, followed by required regression/integration validation.
+- One short result record in this roadmap or the existing milestone record.
+
+A trial must not combine folder moves, API redesign, dependency upgrades, algorithm changes, and feature work. If more than one of those is needed, split the work.
+
+A milestone may end as **PASS**, **FAIL**, or **BLOCKED**. BLOCKED is a valid result and must state the missing evidence. Do not silently convert BLOCKED into PASS by weakening acceptance criteria.
+
+## 8. Explicit non-goals and prohibited drift
+
+The following do not belong in this cleanup:
+- new graph backends or new graph algorithms;
+- universal backend performance ranking or automatic selection;
+- new orchestration/planning agents;
+- a second semantic graph, graph builder, evidence store, or query framework;
+- speculative service, plugin, registry, cache, or abstraction layers;
+- broad package renaming for aesthetics;
+- moving every responsibility into the large conceptual directory tree proposed by earlier architecture notes;
+- adding FEM scientific-content audit behavior to the Audit Engine;
+- changing audit policy or evidence authority as a side effect of refactoring.
+
+A feature is eligible only when it replaces an existing mechanism, removes complexity, and has a measurable net reduction in maintenance burden. Otherwise it is deferred.
+
+## 9. Immediate next action
+
+Start with **S0 only**. Refresh Graphify against the exact current `stage1/section-uuids` HEAD, complete the source/import/workflow/test inventory, and publish the resulting ownership map. Do not move or rewrite source files during S0.
+
+The next milestone must be selected from S0 evidence, not from assumptions in this roadmap.
+
+## 10. Completion definition
+
+This roadmap is complete when:
+- Audit Engine and Graph Engine responsibilities have clear, non-overlapping ownership;
+- each has one understandable public path into its core behavior;
+- duplicate and legacy paths are either retired or explicitly justified;
+- graph backends remain replaceable computation options;
+- future maintenance normally changes an existing module or a small number of cohesive modules rather than adding new folders;
+- all structural and behavioral claims are backed by exact-revision tests and repository evidence.
