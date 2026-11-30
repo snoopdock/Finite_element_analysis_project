@@ -17,12 +17,14 @@ from audit_engine.semantic_audit.ae32c.assessment_trust import (
     verify_signed_assessment_authorization,
 )
 from audit_engine.semantic_audit.ae32c.projection_input import canonical_digest
+from audit_engine.semantic_audit.ae32c.graph_rule_engine import graph_rule_registry_digest
 
 NOW = 1_800_000_000
 REPOSITORY_ID = 1346375418
 REPOSITORY = "snoopdock/Finite_element_analysis_project"
-RULE_ID = "AE32A-NO-TOOL-LOOP"
+RULE_ID = "AE32C-GRAPH-IMPORT-OBSERVATION-SOURCE-TRACE"
 RULE_VERSION = "1.0.0"
+RULE_REGISTRY_SHA256 = graph_rule_registry_digest()
 
 
 def _public_bytes(private_key):
