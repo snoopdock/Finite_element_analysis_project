@@ -62,6 +62,11 @@ class AE32BProjectionInstallation:
     base_graph_manifest: Mapping[str, Any]
     plan: RuleCoveragePlan
     coverage_manifest: EpistemicCoverageManifest
+    source_manifest: Mapping[str, Any]
+    source_reader: Any
+    claim: AssuranceClaim
+    base_graph: Any
+    envelope: Mapping[str, Any]
     inventory: Mapping[str, Any]
     execution_report: Mapping[str, Any]
     typed_observation_bundle: Mapping[str, Any]
@@ -264,6 +269,11 @@ def install_prepared_ae32b_projection(
         base_graph_manifest=preparation.base_graph_manifest,
         plan=preparation.plan,
         coverage_manifest=coverage_manifest,
+        source_manifest=preparation.source_manifest,
+        source_reader=preparation.source_reader,
+        claim=preparation.claim,
+        base_graph=preparation.base_graph,
+        envelope=envelope,
         inventory=inventory,
         execution_report=execution_report,
         typed_observation_bundle=typed_bundle,
