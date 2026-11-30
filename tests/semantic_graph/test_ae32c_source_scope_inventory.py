@@ -300,6 +300,41 @@ class SourceScopeInventoryTests(unittest.TestCase):
         self.assertEqual(blocked.outcome, "BLOCKED_PROVENANCE")
         self.assertFalse(blocked.source_scope_verified)
 
+        changed_scope_payload = {
+            "schema": "ae32c/canonical-source-scope-inventory/v1",
+            "source_snapshot_id": receipt.source_snapshot_id,
+            "source_inventory_sha256": receipt.source_inventory_sha256,
+            "scope_id": receipt.scope_id,
+            "scope_version": "2",
+            "scope_definition_sha256": receipt.scope_definition_sha256,
+            "counts": {
+                "source_entry_count": receipt.source_entry_count,
+                "in_scope_source_count": receipt.in_scope_source_count,
+                "excluded_source_count": receipt.excluded_source_count,
+                "out_of_scope_source_count": receipt.out_of_scope_source_count,
+            },
+            "source_units": [list(row) for row in receipt.source_units],
+        }
+        changed_scope = dataclasses.replace(
+            receipt,
+            scope_version="2",
+            in_scope_inventory_sha256=canonical_digest(changed_scope_payload),
+            receipt_sha256="",
+        )
+        changed_scope = dataclasses.replace(
+            changed_scope,
+            receipt_sha256=canonical_digest(changed_scope.payload()),
+        )
+        object.__setattr__(
+            changed_scope, "_verification_capability",
+            _SOURCE_SCOPE_VERIFICATION_CAPABILITY,
+        )
+        self.assertTrue(verify_source_scope_receipt(changed_scope))
+        blocked_scope_version = evaluate_candidate_admission(
+            assessment, source_scope_receipt=changed_scope, now_epoch=150,
+        )
+        self.assertEqual(blocked_scope_version.outcome, "BLOCKED_PROVENANCE")
+
         mismatched_plan = dataclasses.replace(
             receipt, rule_coverage_plan_sha256="0" * 64, receipt_sha256="",
         )
