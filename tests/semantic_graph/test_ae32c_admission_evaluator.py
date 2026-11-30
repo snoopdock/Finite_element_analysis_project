@@ -10,6 +10,7 @@ from audit_engine.semantic_audit.ae32c.assessment_trust import (
 )
 from audit_engine.semantic_audit.ae32c.graph_rule_candidate_assessment import (
     VerifiedGraphRuleCandidateAssessment,
+    _VERIFIED_GRAPH_RULE_ASSESSMENT_CAPABILITY,
 )
 from audit_engine.semantic_audit.epistemic.coverage import (
     EpistemicCoverageResult, EpistemicCoverageStatus,
@@ -62,6 +63,7 @@ def _assessment(decision, *, coverage=None, authorization_overrides=None):
         rule_coverage_plan_sha256="2" * 64,
         authorization=authorization,
         epistemic_coverage=coverage,
+        _verification_capability=_VERIFIED_GRAPH_RULE_ASSESSMENT_CAPABILITY,
     )
 
 
