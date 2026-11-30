@@ -104,6 +104,7 @@ def _verify_candidate_set(candidate_set: GraphRuleCandidateSet) -> None:
         or manifest.subject_id != evaluation.get("subject_id")
         or manifest.scope_id != evaluation.get("scope_id")
         or manifest.source_snapshot_id != evaluation.get("source_snapshot_id")
+        or manifest.manifest_id != "rule-derived:" + plan.plan_sha256
         or manifest.manifest_id != evaluation.get("coverage_manifest_id")
         or manifest.manifest_sha256 != evaluation.get("coverage_manifest_sha256")
         or manifest.registry_id != evaluation.get("coverage_registry_id")
