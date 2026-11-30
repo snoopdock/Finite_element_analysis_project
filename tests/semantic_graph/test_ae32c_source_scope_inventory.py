@@ -194,12 +194,12 @@ class SourceScopeInventoryTests(unittest.TestCase):
         tampered = dataclasses.replace(
             receipt, source_units=(changed,), receipt_sha256="",
         )
+        tampered = dataclasses.replace(
+            tampered, receipt_sha256=canonical_digest(tampered.payload()),
+        )
         object.__setattr__(
             tampered, "_verification_capability",
             _SOURCE_SCOPE_VERIFICATION_CAPABILITY,
-        )
-        tampered = dataclasses.replace(
-            tampered, receipt_sha256=canonical_digest(tampered.payload()),
         )
         self.assertFalse(verify_source_scope_receipt(tampered))
 
@@ -296,13 +296,13 @@ class SourceScopeInventoryTests(unittest.TestCase):
         mismatched_plan = dataclasses.replace(
             receipt, rule_coverage_plan_sha256="0" * 64, receipt_sha256="",
         )
-        object.__setattr__(
-            mismatched_plan, "_verification_capability",
-            _SOURCE_SCOPE_VERIFICATION_CAPABILITY,
-        )
         mismatched_plan = dataclasses.replace(
             mismatched_plan,
             receipt_sha256=canonical_digest(mismatched_plan.payload()),
+        )
+        object.__setattr__(
+            mismatched_plan, "_verification_capability",
+            _SOURCE_SCOPE_VERIFICATION_CAPABILITY,
         )
         blocked_plan = evaluate_candidate_admission(
             assessment, source_scope_receipt=mismatched_plan, now_epoch=150,
