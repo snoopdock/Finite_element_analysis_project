@@ -36,6 +36,7 @@ from audit_engine.semantic_audit.ae32c.source_scope_inventory import (
     SourceScopeInventoryError,
     verify_source_scope_inventory,
     verify_source_scope_receipt,
+    _SOURCE_SCOPE_VERIFICATION_CAPABILITY,
 )
 from audit_engine.semantic_audit.ae32c.projection_input import canonical_digest
 from audit_engine.semantic_audit.epistemic.rule_coverage import (
@@ -180,9 +181,7 @@ class SourceScopeInventoryTests(unittest.TestCase):
     
     def test_caller_constructed_receipt_cannot_claim_verifier_execution(self):
         receipt = self._verify()
-        forged = dataclasses.replace(
-            receipt, _verification_capability=None, receipt_sha256="",
-        )
+        forged = dataclasses.replace(receipt, receipt_sha256="")
         forged = dataclasses.replace(
             forged, receipt_sha256=canonical_digest(forged.payload()),
         )
@@ -194,6 +193,10 @@ class SourceScopeInventoryTests(unittest.TestCase):
         changed = ("src/other.py",) + original[1:]
         tampered = dataclasses.replace(
             receipt, source_units=(changed,), receipt_sha256="",
+        )
+        object.__setattr__(
+            tampered, "_verification_capability",
+            _SOURCE_SCOPE_VERIFICATION_CAPABILITY,
         )
         tampered = dataclasses.replace(
             tampered, receipt_sha256=canonical_digest(tampered.payload()),
@@ -225,7 +228,10 @@ class SourceScopeInventoryTests(unittest.TestCase):
             verified_at=100,
             policy_expires_at=200,
             trust_configuration_expires_at=300,
-            _verification_capability=_VERIFIED_ASSESSMENT_AUTHORIZATION_CAPABILITY,
+        )
+        object.__setattr__(
+            authorization, "_verification_capability",
+            _VERIFIED_ASSESSMENT_AUTHORIZATION_CAPABILITY,
         )
         assessment = VerifiedGraphRuleCandidateAssessment(
             assessment_sha256=assessment_sha256,
@@ -259,7 +265,10 @@ class SourceScopeInventoryTests(unittest.TestCase):
                 reasons=(),
                 ledger_consistent=True,
             ),
-            _verification_capability=_VERIFIED_GRAPH_RULE_ASSESSMENT_CAPABILITY,
+        )
+        object.__setattr__(
+            assessment, "_verification_capability",
+            _VERIFIED_GRAPH_RULE_ASSESSMENT_CAPABILITY,
         )
         admitted = evaluate_candidate_admission(
             assessment, source_scope_receipt=receipt, now_epoch=150,
@@ -274,6 +283,10 @@ class SourceScopeInventoryTests(unittest.TestCase):
         tampered_receipt = dataclasses.replace(
             receipt, scope_definition_sha256="0" * 64,
         )
+        object.__setattr__(
+            tampered_receipt, "_verification_capability",
+            _SOURCE_SCOPE_VERIFICATION_CAPABILITY,
+        )
         blocked = evaluate_candidate_admission(
             assessment, source_scope_receipt=tampered_receipt, now_epoch=150,
         )
@@ -282,6 +295,10 @@ class SourceScopeInventoryTests(unittest.TestCase):
 
         mismatched_plan = dataclasses.replace(
             receipt, rule_coverage_plan_sha256="0" * 64, receipt_sha256="",
+        )
+        object.__setattr__(
+            mismatched_plan, "_verification_capability",
+            _SOURCE_SCOPE_VERIFICATION_CAPABILITY,
         )
         mismatched_plan = dataclasses.replace(
             mismatched_plan,
