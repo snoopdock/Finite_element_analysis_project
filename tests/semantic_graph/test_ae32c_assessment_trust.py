@@ -159,7 +159,7 @@ class AssessmentTrustTests(unittest.TestCase):
         private_key, trust, policy, _ = _fixtures()
         self.assertEqual(policy.policy_id, "assessment-policy-0001")
         self.assertEqual(policy.scopes["scope:repo"].include_paths, ("src",))
-        self.assertEqual(policy.scopes["source-scope-0001"].exclude_paths, ())
+        self.assertEqual(policy.scopes["scope:repo"].exclude_paths, ())
         self.assertTrue(policy.scopes["source-scope-0001"].definition_sha256)
         self.assertTrue(trust.signers["assessor-key-0001"].is_valid_for(ASSESSMENT_ROLE, NOW))
 
