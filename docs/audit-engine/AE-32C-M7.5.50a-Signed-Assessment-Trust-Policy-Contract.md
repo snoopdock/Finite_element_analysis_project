@@ -2,7 +2,7 @@
 
 **Branch:** stage1/section-uuids  
 **Implementation base:** 0b8a25a9bd071817133f63ea8d954bd087fa8f99 and subsequent hardening commits  
-**Status:** root-pinned signed-assessment verifier, exact candidate-set consumer, claim/scope/coverage binding and persisted-store gate implemented; exact-source CI passed in run 46404290475 (251 tests across 22 invocations). A positive end-to-end CONFIRMED path with complete source coverage and persisted evidence remains unproven. No admission or remediation authority is enabled.
+**Status:** root-pinned signed-assessment verifier, exact candidate-set consumer, claim/scope/coverage binding and persisted-store gate implemented; the trust-policy and admission suites passed exact-source CI in run 46405813371 (262 tests across 23 invocations). A positive end-to-end CONFIRMED path with complete source coverage and persisted evidence remains unproven. No admission or remediation authority is enabled.
 
 ## 1. Purpose and boundary
 
