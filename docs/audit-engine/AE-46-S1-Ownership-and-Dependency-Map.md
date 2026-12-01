@@ -824,3 +824,53 @@ The following exact-branch test/configuration files were opened after the implem
 | `requirements.txt` | Base requirements currently include RDFLib, NetworkX, SciPy and igraph | Treat base-install behavior as a migration constraint; do not alter dependency groups during S1. |
 
 The fake-module tests are intentional structural/behavioral fixtures: they prove that optional backend registration remains lazy and that selected adapter paths are actually exercised under controlled test doubles. They are not proof that every native library is installed or operational in every deployment environment. Existing backend selection remains operation/capability-oriented; this record does not rank libraries by universal performance.
+
+
+## 26. S1.3 continuation — additional AE-32C and adjacent consumers (2026-12-01)
+
+### 26.1 Inspection anchor and limits
+
+- Branch/source inspection anchor: `aeff03de29cdef61860416d8d97dee4d4839eacc`.
+- Recursive tree SHA: same as the commit; complete (`truncated=false)); 2,363 blobs, 1,294 Python files and 580 Markdown files.
+- This pass opened 21 additional Python implementation files across AE-32C, AE-25/26/27/28/29, and selected graph-focused tests/configuration in the preceding section. It is a targeted consumer pass; it is not a claim that every Python file has been scanned.
+- The previous section's 36 graph-runtime modules and the current consumer pass are separate inspection sets. Do not add their file counts as a unique repository-wide count without deduplicating paths.
+
+### 26.2 Additional direct consumers of shared graph APIs
+
+| Consumer module | Direct graph dependency | Classification / treatment |
+|---|---|---|
+| `audit_engine/semantic_audit/ae32c/graph_rule_engine.py` | Imports `graph_fingerprint` from `audit_engine.semantic_audit.graph.analysis.identity` | Audit-specific deterministic graph-rule evaluator. Keep in Audit Engine; update/compatibly route the identity import when the shared identity module moves. |
+| `audit_engine/semantic_audit/ae32c/investigator.py` | Lazy import of `graph_fingerprint` from the old analysis identity path | Audit investigation consumer. Lazy import behavior and import-time side effects are compatibility obligations. |
+| `audit_engine/semantic_audit/ae32c/typed_observation_projection.py` | Imports canonical `SemanticGraph`, `SemanticNode`, and `SemanticEdge` | Audit evidence-to-graph projection. Keep the projection policy in Audit Engine; depend on the future neutral graph model through a stable API. |
+| `audit_engine/semantic_audit/ae32c/typed_observation_projection_verifier.py` | Imports canonical graph model types | Audit-specific verifier; keep in Audit Engine and preserve canonical model semantics. |
+| `audit_engine/semantic_audit/ae25/reasoner.py` | Imports `graph_fingerprint` from the old analysis identity path | Audit-specific reasoning consumer; keep reasoning policy in Audit Engine and preserve fingerprint compatibility. |
+
+These findings add five directly verified consumer modules to the previously recorded twelve. They demonstrate that the dependency surface extends beyond the earlier AE-01 through AE-24 consumers into AE-25 and AE-32C. This is still not an exhaustive count of all consumers.
+
+### 26.3 Related files that describe or consume graph evidence without importing the shared graph API
+
+The following must not be misclassified as direct Graph Engine imports solely because their names or payloads mention a graph:
+
+- `ae32c/runtime_architecture.py` checks optional module discoverability using `importlib.util.find_spec` and emits a `graph_engine` architecture descriptor containing names such as `SemanticGraph` and `SemanticGraphAnalysisService`. This is a runtime capability/architecture descriptor, not a direct import of those APIs.
+- `ae32c/graph_utilization.py` reads a `graph_engine` section from runtime-architecture data and interprets graph evidence metadata. It is an Audit Engine evidence consumer, not Graph Engine implementation.
+- `ae32c/machine_verification.py` validates graph fingerprint and source-manifest provenance fields in evidence records; the inspected module does not import the canonical graph API.
+- `ae32c/graph_pilot.py` obtains repository evidence through its evidence-tool interface and processes graph provenance fields; the inspected module does not directly import the shared graph service/model.
+- `ae32c/graph_snapshot_v2.py`, `graph_snapshot_v2_verifier.py`, and `graph_canonicalization.py` concern the AE-32C repository snapshot/projection representation. Their graph terminology alone does not establish that they belong in the neutral Graph Engine package.
+
+Disposition: keep these in the Audit Engine domain unless a later responsibility-level review proves a genuinely reusable, domain-neutral primitive. In particular, do not conflate the Audit Engine's repository snapshot graph with the Graph Engine's generic attributed graph model.
+
+### 26.4 Consumer matrix update
+
+The current verified consumer list now includes the twelve modules recorded in §24 plus the five direct consumers in §26.2. The compatibility matrix therefore must cover at least:
+- canonical model imports (`SemanticGraph`, `SemanticNode`, `SemanticEdge`);
+- identity/fingerprint imports (`graph_fingerprint`);
+- graph analysis/service/query imports already recorded in §24;
+- lazy imports from Audit Engine consumers;
+- audit-specific projections, verifiers and graph-rule evaluators that must remain in Audit Engine;
+- graph runtime/architecture payload schemas that refer to Graph Engine by string rather than importing it.
+
+This minimum set is evidence-backed, not complete. Static imports, lazy imports, dynamically assembled strings, monkeypatch targets, test discovery paths, command entry points and serialization identifiers still need repository-wide reconciliation.
+
+### 26.5 Status
+
+**S1.3 remains SUBSTANTIAL PARTIAL.** This pass strengthens the direct-consumer map but does not close the all-source census or full documentation/configuration sweep. S1.4 remains a prerequisite because `AuditWorkingMemory` is still an Audit-owned default in the graph engine/service path. S1.6 remains candidate only. No runtime source, tests, workflows, package metadata, dependencies or directories were changed; no migration is authorized.
