@@ -4,7 +4,7 @@
 **Target branch:** `stage1/section-uuids`  
 **Governing roadmap:** [AE-46 Structural Organization Roadmap](AE-46-Structural-Organization-Roadmap.md)  
 **Scope:** Audit Engine and shared Graph Engine only  
-**Inspected HEAD:** `3dcbf4414ab9b1de0b44625d570edb83a54e728c` (2026-11-30). The source tree is unchanged from S0 source snapshot `bda7ed221b30e55257891d2b87f7d20d76b4a7e4`; all intervening commits through this HEAD changed only the two AE-46 Markdown records.
+**Latest verified branch tip:** `2876701898c220c89c50ce58ff11cebbcf1c1cf7` (2026-12-01). The source baseline remains `bda7ed221b30e55257891d2b87f7d20d76b4a7e4`. The ten commits after `22d645998c0e43a88e99bec6869ceecf796aee66` changed only these two AE-46 Markdown records; no runtime source, tests, workflows, package metadata, dependency declarations or directory paths changed.
 
 ## 1. S1 objective
 
@@ -670,3 +670,77 @@ Disposition: keep persistent scientific state, scientific integration, RDF/OWL m
 **S1.4 status: DECISION RECORDED, IMPLEMENTATION PENDING.** Neutral Graph Engine memory remains a prerequisite for moving the shared analysis service. The current service and engine must not acquire an Audit Engine dependency in the extracted package.
 
 **S1.6 status: CANDIDATE RESPONSIBILITY MAP UPDATED, NOT APPROVED.** No source move, package creation, import rewrite, dependency change or test/workflow modification is authorized by this inspection.
+
+
+## 24. S1.3 legacy Audit Engine consumer reconciliation (2026-12-01)
+
+### 24.1 Exact revision and evidence boundary
+
+- Branch: `stage1/section-uuids`.
+- Latest verified branch tip: `2876701898c220c89c50ce58ff11cebbcf1c1cf7`.
+- The branch comparison from `22d645998c0e43a88e99bec6869ceecf796aee66` to this tip reports ten commits and changes only the two existing AE-46 Markdown records.
+- The source baseline remains `bda7ed221b30e55257891d2b87f7d20d76b4a7e4`; no runtime, test, workflow, packaging, dependency or directory change occurred in that interval.
+- The recursive tree contains 2,363 blob paths and 580 Markdown files; GitHub reports the tree as untruncated.
+
+### 24.2 Additional direct consumers in earlier Audit Engine packages
+
+The repository artifact `artifacts/audit_engine/ae32a/architecture_wiring_report.md` is a useful discovery lead: it reports 62 source files and 92 import occurrences for graph-analysis APIs, and lists twelve earlier Audit Engine modules. However, the artifact does not supply the inspected source revision. Its aggregate count is therefore **not** accepted as an exact-HEAD census or as proof of runtime reachability.
+
+The following twelve source modules were independently opened at the exact branch tip above. Their graph imports are present in current source:
+
+| Audit Engine consumer | Current graph dependency | Compatibility treatment |
+|---|---|---|
+| `ae01/pipeline.py` | Canonical graph model, public graph service, query contracts, graph/edge identity functions | Retain AE-01 pipeline ownership; update shared API imports during extraction. |
+| `ae01/publication.py` | Lazy imports of the canonical model and graph/edge fingerprints inside report verification | Preserve the late-import boundary and update the shared identity/model paths. |
+| `ae09/investigate.py` | Canonical model, graph fingerprint, `GraphAnalysisEngine`, query contracts | Retain log-correlation/investigation ownership; update shared imports. |
+| `ae10/science.py` | Canonical model, graph fingerprint, public graph service and query contracts | Retain current scientific-audit consumer; do not move its scientific policy into Graph Engine. |
+| `ae11/numerics.py` | Canonical model, graph fingerprint, public graph service and query contracts | Retain current FEM numerical-evidence consumer; future Supervisor ownership is a separate decision. |
+| `ae12/analyze.py` | `GraphAnalysisEngine` and query contracts | Retain code-failure-mode analysis; update shared imports. |
+| `ae13/admission.py` | Canonical model and graph fingerprint | Retain admission/validation policy in AE-13; update shared model/identity imports. |
+| `ae13/bindings.py` | Analysis result/status contracts, identity helpers, graph service/query contracts, canonical edge model | Retain observation/evidence binding and verification policy; update only shared imports. |
+| `ae15/flow.py` | Canonical graph model and graph fingerprint | Retain bounded source-flow analysis; update shared model/identity imports. |
+| `ae15/publication.py` | Canonical graph model and graph fingerprint | Retain AE-15 publication and observation-seal behavior; update shared imports. |
+| `ae16/operations.py` | Canonical graph model and graph fingerprint | Retain operational-evidence ledger behavior; update shared imports. |
+| `ae24/contracts.py` | Canonical model, AE-13 graph admission, graph fingerprint | Retain semantic-contract admission; keep AE-13 validation as a consumer-owned dependency and update only the shared graph imports. |
+
+These are real source-level import edges, not merely references in historical documentation. Their import presence does not by itself prove that every module is invoked in production; the corresponding test/CLI and workflow consumers must remain separately classified.
+
+### 24.3 Test and validation compatibility obligations
+
+The exact-HEAD tree and selected test files establish additional obligations beyond AE-32B/AE-32C:
+
+- `tests/ae01/test_vertical_slice.py` imports the graph analysis model contract.
+- `tests/semantic_audit/test_ae09_investigation.py`, `test_ae10_science.py`, `test_ae11_fem.py`, and `test_ae12_code_failures.py` exercise the corresponding consumer pipelines.
+- `test_ae13_legacy_adapter.py` uses the canonical graph model; `test_ae13_many_to_many.py` directly constructs `SemanticGraphAnalysisService` with `GraphQuery`/`QueryType` and consumes analysis contracts.
+- `test_ae15_flow.py` consumes graph fingerprints; `test_ae16_operations.py` exercises the operations ledger; `test_ae24_semantic_contracts.py` consumes graph identity.
+- Existing `tools/check_ae09_patch.py` through `check_ae16_patch.py`, plus `run_ae15_flow.py` and `run_ae16_operations.py`, are Audit Engine validation/operator entry points. They do not become Graph Engine runtime modules because they test or invoke a graph-consuming audit feature.
+
+These tests, tools, and their workflow selection remain in their current ownership locations unless a separate test/tool reorganization is justified. The test directory must not be moved wholesale with the shared runtime.
+
+### 24.4 Boundary and migration implications
+
+The compatibility matrix must account for at least these old import surfaces:
+
+| Existing import surface | Candidate shared import | Consumer-side responsibility |
+|---|---|---|
+| `audit_engine.semantic_audit.core.semantic_graph` | `graph_engine.semantic_graph` | Audit Engine consumers retain their own domain logic and import the shared model. |
+| `audit_engine.semantic_audit.graph.analysis.identity` | `graph_engine.analysis.identity` | Preserve deterministic graph/edge identity semantics and serialized fingerprints. |
+| `audit_engine.semantic_audit.graph.analysis.engine` | `graph_engine.analysis.engine` | Preserve bounded query execution and traversal routing; keep consumer policy outside. |
+| `audit_engine.semantic_audit.graph.analysis` | `graph_engine.analysis` | Preserve public analysis type exports and versioned result contracts. |
+| `audit_engine.semantic_audit.graph` / `.service` | `graph_engine` / `graph_engine.service` | Preserve the service facade while removing the Audit-specific memory default before extraction. |
+| `audit_engine.semantic_audit.graph.queries` | `graph_engine.queries` | Move query/result/validation contracts as one dependency-closed unit. |
+
+The old consumer modules listed in §24.2 must remain in Audit Engine during the first Graph Engine extraction. Only their imports of neutral model/query/analysis/service contracts should change. AE-10/AE-11 scientific and FEM semantics are not Graph Engine responsibilities; whether those consumers later belong under the future Supervisor is outside this S1 migration decision.
+
+The previously recorded dynamic factory path, lazy traversal imports, SNAP worker selection, and monkeypatched fully qualified module strings remain separate compatibility obligations (§§16–17 and §23). They are not replaced by this additional consumer list.
+
+### 24.5 Remaining limits and S1 status
+
+- The twelve source modules above are individually confirmed at the exact tip. This is not a full scan of all 1,294 Python files.
+- The architecture-wiring artifact's 62-file/92-occurrence count remains a lead only because its source revision is unspecified.
+- The full documentation/configuration census and all-source literal/dynamic reference scan remain open. The 580 Markdown files are not all closed by the 98-file graph-focused subset or the separate 275-file targeted scan.
+- No consumer is declared unused; no source, test, workflow, package metadata, dependency or folder is changed by this record.
+
+**S1.3 remains SUBSTANTIAL PARTIAL.** The compatibility matrix now includes twelve additional current-source consumer modules and their identified test obligations. Full source-wide reconciliation and the remaining documentation/configuration sweep are still required.
+
+**S1.6 remains CANDIDATE ONLY.** The target layout is not approved for file movement.
