@@ -376,3 +376,183 @@ def test_profile_selects_real_paths_with_complete_regression():
     assert all((root/p).is_file() for p in profile['target_tests'])
     assert 'tests/semantic_audit/test_ae02_evolution.py' in profile['target_tests']
     assert 'tests/ae01/test_vertical_slice.py' in profile['target_tests']
+
+
+# AE-46 S1.20A.3 Q04/Q05: v1 persistence compatibility controls.
+def _legacy_identity(namespace, payload, length=24):
+    """Independent oracle for the v1 serialized identity recipe.
+
+    Do not call the production deterministic_id or make_analysis_id helper:
+    the point is to retain the old binding even if an intent ID is added.
+    """
+    encoded = json.dumps(
+        payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")
+    return namespace + ":" + hashlib.sha256(encoded).hexdigest()[:length]
+
+
+def test_q04_historical_generation_preserves_v1_analysis_receipt_bindings(tmp_path):
+    from audit_engine.semantic_audit.ae01.projection import project_imports
+    from audit_engine.semantic_audit.ae02.service import _graph_snapshot
+    from audit_engine.semantic_audit.core.semantic_graph import (
+        SemanticGraph, SemanticNode, SemanticEdge,
+    )
+    from audit_engine.semantic_audit.graph import SemanticGraphAnalysisService
+    from audit_engine.semantic_audit.graph.queries import GraphQuery, QueryType
+    from audit_engine.semantic_audit.verification.immutable_payload import thaw
+
+    root = source(tmp_path, **{
+        "prod.py": "import exp\n", "exp.py": "", "stable.py": "",
+    })
+    output = tmp_path / "out"
+    lifecycle = {"prod": "production", "exp": "experimental", "stable": "stable"}
+    old_report = audit(root, output, lifecycle)
+    old_id = old_report["run_id"]
+    assert len(old_report["findings"]) == 1
+    old_folder = output / "generations" / old_id
+    old_bytes = {p.name: p.read_bytes() for p in old_folder.iterdir()}
+    (root / "prod.py").write_text("import stable\n", encoding="utf-8")
+    new_report = audit(root, output, lifecycle)
+    assert new_report["run_id"] != old_id
+    assert new_report["verified_compliance"]
+    assert load_generation(output).snapshot.generation_id == new_report["run_id"]
+
+    # Read the sealed historical generation, not the current source or LATEST.
+    generation = load_generation(output, old_id)
+    assert generation.snapshot.generation_id == old_id
+    rows = thaw(generation.executions)
+    assert rows == json.loads(old_bytes["rule_executions.json"])
+    assert len(rows) == 1
+    row = rows[0]
+    assert row["source_module"] == "prod"
+    restored = thaw(generation.policy_graph)
+    graph = SemanticGraph(
+        nodes=[SemanticNode(n["id"], n["type"], n["attributes"], n["metadata"])
+               for n in restored["nodes"]],
+        edges=[SemanticEdge(e["source"], e["target"], e["relation"],
+                            e["attributes"], e["metadata"]) for e in restored["edges"]],
+    )
+    scoped = project_imports(graph, "module:prod")
+    result = SemanticGraphAnalysisService(scoped).analyze(GraphQuery(
+        "ae01-imports:prod", QueryType.DEPENDENCY, ["module:prod"],
+        {"max_depth": 1, "relation_types": ["IMPORTS"]},
+    ))
+    assert result.discovered_entities == ("module:exp",)
+    context = {
+        "schema_version": "semantic_context/v1",
+        "graph_schema_version": "semantic_graph/v1",
+        "relationship_vocabulary_version": "open-vocabulary/v1",
+        "projection_contract_version": None,
+        "analysis_contract_version": "semantic_graph_analysis_contract/v2",
+    }
+    context_id = _legacy_identity("semantic-context", context)
+    assert result.semantic_context.to_dict() == context
+    assert _graph_snapshot(generation).semantic_context_fingerprint == context_id
+    assert result.graph_fingerprint == row["source_projection_fingerprint"]
+    expected_analysis = _legacy_identity("analysis", {
+        "analysis_type": "dependency",
+        "query_id": "ae01-imports:prod",
+        "graph_fingerprint": row["source_projection_fingerprint"],
+        "parameters": {
+            "relation_types": ["IMPORTS"], "direction": "outgoing", "max_depth": 1,
+        },
+        "semantic_context_fingerprint": context_id,
+    })
+    assert result.analysis_id == row["analysis_id"] == expected_analysis
+
+    execution = row["rule_execution"]
+    assert len(execution["obligations"]) == len(execution["receipts"]) == 1
+    obligation = execution["obligations"][0]
+    receipt = execution["receipts"][0]
+    for item in (obligation, receipt):
+        assert item["source_analysis_id"] == expected_analysis
+        assert item["graph_fingerprint"] == row["source_projection_fingerprint"]
+        assert item["semantic_context_fingerprint"] == context_id
+    assert obligation["observation_ids"] == [o.observation_id for o in result.observations]
+    assert obligation["evidence_ids"] == [e.evidence_id for e in result.evidence]
+    obligation_payload = {
+        key: obligation[key] for key in (
+            "obligation_type", "source_analysis_id", "graph_fingerprint",
+            "semantic_context_fingerprint", "requested_verifier_ids", "parameters",
+        )
+    }
+    obligation_payload["observation_ids"] = sorted(obligation["observation_ids"])
+    obligation_payload["evidence_ids"] = sorted(obligation["evidence_ids"])
+    assert obligation["obligation_id"] == _legacy_identity("obligation", obligation_payload)
+    assert receipt["schema_version"] == "semantic_verification_receipt/v1"
+    assert receipt["obligation_id"] == obligation["obligation_id"]
+    receipt_payload = {
+        key: receipt[key] for key in (
+            "attempt_id", "obligation_id", "source_analysis_id", "verifier_id",
+            "verifier_version", "decision", "evidence_state", "evidence_ids",
+            "graph_fingerprint", "semantic_context_fingerprint", "details", "error",
+        )
+    }
+    assert receipt["receipt_id"] == _legacy_identity("verification-receipt", receipt_payload)
+    finding = thaw(generation.report)["findings"][0]["finding"]
+    assert finding["receipt_id"] == receipt["receipt_id"]
+    assert finding["evidence_ids"] == receipt["evidence_ids"]
+    assert receipt["decision"] == "confirmed"
+    assert receipt["evidence_state"] == "validated"
+
+    comparison = compare_generations(
+        output, output, before_generation=old_id,
+        after_generation=new_report["run_id"],
+    )
+    assert comparison["delta"]["source_changed"]
+    assert comparison["finding_evolution"][0]["previous_receipt_id"] == receipt["receipt_id"]
+    assert {p.name: p.read_bytes() for p in old_folder.iterdir()} == old_bytes
+
+
+def test_q05_policy_change_is_not_semantic_context_change(tmp_path):
+    from dataclasses import replace
+    from audit_engine.semantic_audit.ae02.service import _graph_snapshot
+    from audit_engine.semantic_audit.core.semantic_graph import (
+        SemanticGraph, SemanticNode, SemanticEdge,
+    )
+    from audit_engine.semantic_audit.evolution import GraphSnapshot
+    from audit_engine.semantic_audit.evolution.delta import compare_snapshots as graph_delta
+    from audit_engine.semantic_audit.graph.analysis import SemanticContext
+    from audit_engine.semantic_audit.verification.immutable_payload import thaw
+
+    files = {"prod.py": "import dep\n", "dep.py": ""}
+    _, _, record = pair(
+        tmp_path, files, files,
+        {"prod": "production", "dep": "stable"},
+        {"prod": "production", "dep": "experimental"},
+    )
+    old = load_generation(tmp_path / "old")
+    new = load_generation(tmp_path / "new")
+    before = _graph_snapshot(old)
+    after = _graph_snapshot(new)
+    assert before.semantic_context == after.semantic_context == SemanticContext()
+    assert record["delta"]["policy_changed"]
+    assert not record["delta"]["source_changed"]
+    assert record["existing_evolution_graph_delta"]["semantic_context_delta"] == {
+        "changed": False, "changed_fields": [],
+    }
+    assert not record["interpretation"]["policy_comparable"]
+
+    # The generic GraphSnapshot contract does represent context-only changes
+    # when the actual context is supplied. This is a separate, controlled
+    # construction, not a claim that AE-01 persists nondefault context.
+    data = thaw(new.policy_graph)
+    graph = SemanticGraph(
+        nodes=[SemanticNode(n["id"], n["type"], n["attributes"], n["metadata"])
+               for n in data["nodes"]],
+        edges=[SemanticEdge(e["source"], e["target"], e["relation"],
+                            e["attributes"], e["metadata"]) for e in data["edges"]],
+    )
+    explicit_default = GraphSnapshot.capture(graph, semantic_context=SemanticContext())
+    assert explicit_default.to_dict() == after.to_dict()
+    changed = replace(after.semantic_context, relationship_vocabulary_version="test-relations/v2")
+    other = GraphSnapshot.capture(graph, semantic_context=changed)
+    assert other.graph_fingerprint == after.graph_fingerprint
+    assert other.snapshot_id != after.snapshot_id
+    delta = graph_delta(after, other)
+    assert not delta.is_noop
+    assert not (delta.added_nodes or delta.removed_nodes or delta.modified_nodes
+                or delta.added_edges or delta.removed_edges)
+    assert delta.semantic_context_delta.changed_fields == (
+        ("relationship_vocabulary_version", "open-vocabulary/v1", "test-relations/v2"),
+    )
