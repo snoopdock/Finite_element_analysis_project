@@ -440,3 +440,14 @@ The verified direct consumer list now contains the twelve modules previously rec
 
 
 The follow-on test inspection confirms the downstream boundary: AE-32C runtime architecture tests assert available-versus-active backend status, query-path wiring, execution and parity counts; investigator tests preserve graph runtime reporting and stop on provenance mismatch; M7.5.42 projection tests exercise source-bound typed-observation projection and independent verification; AE-32C graph-rule tests exercise Audit-specific rule semantics. These tests are Audit Engine consumer contracts, not reasons to place projection, evidence admission, graph-rule policy or reporting inside Graph Engine. No tests were changed or run.
+
+
+## S1.3 status update — consumer map closed with explicit evidence bounds (2026-12-01)
+
+**S1.3: CLOSED FOR MIGRATION PLANNING.** The ownership map now contains the module-level consumer matrix and compatibility obligations for the canonical model, query/analysis contracts, backend adapters and dynamic loading, Audit Engine callers, tests, scripts, tools, workflows, documentation and packaging surfaces. Exact paths and responsibility dispositions are recorded in §§20–27 of [AE-46 S1 — Ownership and Dependency Map](AE-46-S1-Ownership-and-Dependency-Map.md).
+
+This is a bounded evidence closure, not a claim that every file in the repository has been exhaustively searched. The 482 Markdown files outside the 98-file graph-focused subset and the full 1,294-file Python corpus were not individually opened in this continuation. No module is declared unused on the basis of an absent match. A branch-pinned whole-repository search for legacy imports, dynamic loader strings, monkeypatch targets, command paths, serialized identifiers and workflow filters is mandatory immediately before any source move; unresolved hits block that move.
+
+The current exact branch HEAD before this documentation update was `8bdd6ef98730b2859586192cd46023103f879c52`. The recursive tree was complete (2,363 blobs; 1,294 Python files; 580 Markdown files). The twelve commits since `2876701898c220c89c50ce58ff11cebbcf1c1cf7` changed only the two AE-46 Markdown records; no runtime source or test/workflow/package/dependency structure changed.
+
+**S1 overall remains IN PROGRESS.** S1.4 still requires a neutral `GraphAnalysisMemory` contract and proof that shared analysis services can initialize and execute without Audit Engine imports. S1.5 mixed-domain classification and S1.6 target-layout/compatibility planning remain open. S1.3 closure does not authorize file movement, package creation or runtime changes.
