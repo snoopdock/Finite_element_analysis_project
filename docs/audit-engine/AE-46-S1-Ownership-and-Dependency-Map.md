@@ -744,3 +744,65 @@ The previously recorded dynamic factory path, lazy traversal imports, SNAP worke
 **S1.3 remains SUBSTANTIAL PARTIAL.** The compatibility matrix now includes twelve additional current-source consumer modules and their identified test obligations. Full source-wide reconciliation and the remaining documentation/configuration sweep are still required.
 
 **S1.6 remains CANDIDATE ONLY.** The target layout is not approved for file movement.
+
+
+## 25. S1.3 continuation — graph-runtime loader and integration boundary inspection (2026-12-01)
+
+### 25.1 Revision and scope
+
+- Branch tip at the time of this record: `54974198fe78ad84545c4df8fb11d82a4e3c6898`.
+- Exact source inspection base for implementation files: `2876701898c220c89c50ce58ff11cebbcf1c1cf7`. The commits from that source base to the recorded branch tip changed only the two existing AE-46 Markdown records; the recursive tree SHA is `d4b9a2092dbd15506f8d948f7329ee4be463f6d8`.
+- The recursive tree is complete (`truncated=false)): 2,363 blob paths, 1,294 Python files and 580 Markdown files.
+- This pass opened 36 graph-runtime implementation modules across the canonical model, query/analysis, service, backend factory/pipeline, native adapters, traversal loaders, provenance, SNAP, and domain/RDF integration. It is a targeted inspection, not an exhaustive scan of all 1,294 Python files.
+
+### 25.2 Confirmed dynamic and lazy loading edges
+
+| Location | Observed behavior | Migration obligation |
+|---|---|---|
+| `graph/analysis/engine.py` | Lazily imports NetworkX and native-adapter traversal engines from the old Audit Engine package namespace | Preserve lazy loading and avoid importing optional libraries merely by importing Graph Engine's core/query package. |
+| `graph/backend/backend_factory.py` | Builds `audit_engine.semantic_audit.graph.backend.` + selected module name and calls `importlib.import_module`; SNAP selects `snap_worker_adapter` when `AE32C_SNAP_WORKER_IMAGE` is configured | Move factory and adapter modules as one dependency-closed unit; replace the constructed path and preserve the environment-driven SNAP worker branch. |
+| `graph/backend/optional_backend_support.py` | Uses `importlib.util.find_spec` for availability checks, then `importlib.import_module` for actual loading; SciPy additionally imports `scipy.sparse`; SNAP checks for `TNEANet` | Preserve the distinction between discoverability and successful import/contract validation. Do not equate an installed distribution with a usable backend. |
+| `graph/backend/adapter_traversal.py` | Uses `importlib.metadata.version` for distribution metadata and `__import__` to validate native module imports; builds backend execution through the factory/pipeline | Include these dynamic native-library loads in structural tests and migration scans; preserve backend-specific import and version reporting. |
+| `graph/backend/networkx_traversal.py` | Builds NetworkX traversal through the shared backend factory/pipeline and retains a canonical snapshot for identity/evidence checks | Preserve snapshot ownership, edge occurrence identity, and provenance behavior while moving the package paths. |
+| `graph/backend/snap_worker_adapter.py` | Runs SNAP through a separate worker/container protocol; the project interpreter does not import the SNAP native module; protocol and image selection are environment/configuration dependent | Treat the worker protocol, Docker lifecycle, environment variables, and SNAP-specific tests as compatibility surfaces, not as ordinary in-process adapter imports. |
+
+The loader path is layered: module discovery, actual native import, adapter construction, operation execution, and provenance reporting are distinct states. A migration or structural test must not collapse them into a single “backend available” assertion.
+
+### 25.3 Graph service and memory coupling reconfirmed
+
+- `graph/analysis/engine.py` imports `AuditWorkingMemory` and creates it when no memory argument is supplied.
+- `graph/service.py` also imports and defaults to `AuditWorkingMemory`.
+- The memory implementation is an in-process analysis-result registry with graph-fingerprint staleness/collision behavior; this pass did not establish persistence in that implementation.
+- The default constructor path therefore still imports an Audit-named type from the shared analysis package. Its apparently generic behavior does not erase the package-boundary dependency.
+
+Disposition: S1.4 remains a prerequisite. Define the smallest neutral memory/workspace contract and ownership before extraction; preserve a compatibility path for current Audit Engine callers. Do not introduce a broader memory framework.
+
+### 25.4 Mixed domain integrations and model boundary
+
+- `core/semantic_graph.py` remains a generic attributed graph model. Its RDF references are comments describing possible representation mappings; they do not themselves establish an RDFLib runtime dependency.
+- `graph/domain_integration.py` is not generic core: it imports `core.knowledge_graph`, graph identity and `SemanticGraphAnalysisService`, and constructs scientific-knowledge and generated-text-audit views with domain validation and source-bound constraints.
+- `graph/rdf_interoperability.py` imports RDFLib and implements a read-only, source-bound interoperability/round-trip audit. Its module path is part of the existing RDF integration surface.
+- OWL/RDF, scientific projection, persistent domain state, and document reasoning remain consumer/domain integrations pending a separately evidenced split of any genuinely generic serialization mechanics.
+
+Disposition: preserve these old module paths during the first shared-core extraction. Do not transfer `domain_integration.py`, RDF/OWL command surfaces, or scientific/domain policy into Graph Engine merely because they currently reside under `graph/`. Their callers, instruction references, tests, and CLI entry points must be reconciled before any later relocation.
+
+### 25.5 Compatibility matrix additions
+
+| Existing surface | Classification | Required treatment |
+|---|---|---|
+| `BackendFactory` constructed module path | Dynamic runtime import | Update exact string and preserve factory/adapter co-migration. |
+| `find_spec` + `import_module` backend checks | Dynamic runtime/native dependency | Preserve two-stage availability semantics and contract checks. |
+| `__import__` in adapter traversal | Dynamic runtime/native dependency | Include in source-wide dynamic-import scan and import-boundary tests. |
+| SNAP image/environment worker switch and worker protocol | Runtime/configuration compatibility | Preserve environment names, protocol schema, isolated worker lifecycle and monkeypatch targets. |
+| `AuditWorkingMemory` default in engine/service | Internal API/package coupling | Resolve before Graph Engine package extraction; retain an explicit compatibility route for Audit callers. |
+| `domain_integration.py`, RDF/OWL and scientific modules | Domain integration and existing import/CLI surface | Keep in place during initial extraction; migrate only neutral imports, not ownership. |
+
+### 25.6 Remaining work and status
+
+This inspection does not close the all-source census. The following remain open:
+- scan all 1,294 Python files for literal imports, string-built module paths, `__import__`, `importlib`, `runpy`, monkeypatch strings, package entry points and serialization identifiers;
+- reconcile all 580 Markdown files and remaining non-Markdown configuration/documentation surfaces, not only the 98-file graph-focused subset and 275-file targeted set already recorded;
+- classify each reference as runtime, validation, compatibility, active instruction, historical evidence or unresolved;
+- finish the consumer-to-module matrix and verify each proposed old-to-new path against every consumer class.
+
+**S1.3 remains SUBSTANTIAL PARTIAL. S1.4 remains DECISION PENDING IMPLEMENTATION. S1.6 remains CANDIDATE ONLY.** No source, tests, workflows, package metadata, dependencies or directories were changed; no migration is authorized.
