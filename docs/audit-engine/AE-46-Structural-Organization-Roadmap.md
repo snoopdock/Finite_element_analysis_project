@@ -1045,3 +1045,12 @@ S1.19 is recorded in `AE-46-S1.19-Compatibility-Ledger-and-Extraction-Gate.md`.
 **S1.20 is not accepted as complete.** The full contents-level repository scan, all-workflow selector matrix, all contract/profile/artifact/persisted-identifier scans, provenance caller graph, packaging execution evidence and external-consumer closure remain required. Source extraction remains unauthorized.
 
 **Next action:** continue the bounded S1.20 closure pass and re-pin every candidate/consumer to the then-current Stage1 HEAD before a separate extraction authorization review.
+
+
+### S1.20 workflow census addendum
+
+A subsequent pass fetched all 54 tracked GitHub Actions workflow YAML files and extracted their test selectors, path filters, source-ref handling, Python/backend environments, tool invocations and artifact paths. This closes the workflow-file discovery portion of S1.20, but not the complete per-test/per-job migration matrix.
+
+The 05–19 validation workflows and AE-32C/AE-32D workflows repeatedly select broad historical test directories that contain Audit evidence, verification, source-snapshot, orchestration and solver tests. The E.8.5/M7.4 workflows contain the genuine native-adapter conformance slice, but also include repository-backed Audit task/evidence acceptance. M7.5.10–M7.5.30 and M7.5.38 selectors primarily protect Audit evidence, provenance, qualification, replay, decision-ledger and trust responsibilities. None of these directory-wide selectors can be transferred wholesale to Graph Engine.
+
+The detailed findings are appended to the S1.20 report. No workflow was changed or executed. S1.20 remains BLOCKED by the uncompleted repository content scans, per-file test classification, schema/profile/artifact/persisted-identifier reconciliation, provenance writer call graph, packaging execution evidence and external-consumer closure.
