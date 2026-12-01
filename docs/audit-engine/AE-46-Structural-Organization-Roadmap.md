@@ -871,3 +871,10 @@ The current top-level graph_engine/ directory contains only two GE-03 metadata f
 **S1.10-B11: BOUNDED GE DOMAIN/EVOLUTION-SEAM BATCH COMPLETE.** Only documentation changed. Tests were inspected, not executed. Whole-repository preflight remains open; no extraction or API implementation is authorized.
 
 **Next finite batch:** correct the B10 v2-builder path inventory; then inspect all callers of SemanticGraphEvolutionService and the full neutral snapshot/delta/topology service contract. Use those callers to define a Graph Engine evolution API plus Audit compatibility facade before authorizing any move.
+
+
+### 44. B10 v2-builder inventory correction — 2026-12-01
+
+The B10 snapshot record has been corrected after a deeper branch-pinned path inventory. The AE32C v1 source-bound manifest builder remains tools/ae32c_graph_snapshot.py. The opt-in v2 detached child-snapshot builder is audit_engine/semantic_audit/ae32c/graph_snapshot_v2.py, paired with graph_snapshot_v2_verifier.py and tests/semantic_graph/test_ae32c_graph_snapshot_v2.py. The previously tested candidate path graph_snapshot_v2_builder.py does not exist. The v2 builder explicitly leaves the v1 builder/base manifest untouched.
+
+This correction changes documentation only; no source or test behavior changed. It reinforces the separation between the G3.2 semantic graph evolution snapshots and the AE32C source-bound v1/v2 manifest lineage.
