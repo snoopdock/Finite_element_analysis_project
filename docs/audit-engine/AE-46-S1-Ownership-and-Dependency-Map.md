@@ -874,3 +874,19 @@ This minimum set is evidence-backed, not complete. Static imports, lazy imports,
 ### 26.5 Status
 
 **S1.3 remains SUBSTANTIAL PARTIAL.** This pass strengthens the direct-consumer map but does not close the all-source census or full documentation/configuration sweep. S1.4 remains a prerequisite because `AuditWorkingMemory` is still an Audit-owned default in the graph engine/service path. S1.6 remains candidate only. No runtime source, tests, workflows, package metadata, dependencies or directories were changed; no migration is authorized.
+
+
+### 26.6 Test-level confirmation of the Audit Engine boundary
+
+Additional test files were opened to distinguish source imports from behavioral/contract consumers:
+
+| Test surface | What the test asserts | Boundary implication |
+|---|---|---|
+| `tests/semantic_audit/test_ae32c_runtime_architecture.py` | Runtime architecture report distinguishes available libraries from the active backend and asserts the canonical model, active algorithm, active adapter, query-path wiring, execution counts and parity counts | The architecture descriptor is an Audit Engine reporting contract. Preserve its schema/field meanings and active-vs-available distinction when changing package ownership. |
+| `tests/semantic_audit/test_ae32c_investigator.py` | Investigation report retains graph runtime architecture and checks the active NetworkX query path; provenance mismatch stops investigation | Preserve report compatibility and provenance consistency gates in Audit Engine. |
+| `tests/semantic_graph/test_m7542_projection_input.py` | Builds the AE-32C projection input and invokes typed-observation projection from source/coverage/execution evidence | This is an Audit Engine projection workflow, not a reason to move its policy into Graph Engine. |
+| `tests/semantic_graph/test_m7542_projection_verifier.py` | Independently verifies typed-observation projection, determinism, base-graph preservation and rejection of provenance tampering | Keep projection verification and evidence-admission rules in Audit Engine; Graph Engine should supply neutral graph primitives only. |
+| `tests/semantic_graph/test_ae32c_graph_rule_engine.py` | Exercises AE-32C graph-rule evaluation over a prepared repository projection | Graph-rule registry, repository-specific rule semantics and evaluation remain Audit Engine responsibilities. |
+| `tests/semantic_audit/test_ae25_semantic_reasoning.py` | Tests AE-25 reasoning/admission/report semantics; no direct Graph Engine import was found in the inspected portion | Do not infer direct graph dependency from the AE-25 test name or domain alone; the production reasoner’s fingerprint import is the verified dependency. |
+
+These tests add validation obligations, but the inspected tests do not all import Graph Engine directly. Their value is to preserve the downstream Audit Engine behavior and serialized report contracts while the neutral model/identity API is extracted. No tests were modified or executed.
