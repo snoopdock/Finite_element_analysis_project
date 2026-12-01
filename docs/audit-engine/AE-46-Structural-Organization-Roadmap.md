@@ -546,7 +546,7 @@ Combining these operations into one large commit would make regressions difficul
 ### 17.7 Current position and next finite work
 
 - S1.3 is closed for migration planning with explicit evidence bounds; it is not a claim that the complete codebase has been digested.
-- S1.4 has a first implementation checkpoint: neutral memory ownership/default wiring and focused structural tests are committed; independent execution without the current `audit_engine.*` package imports remains an open exit gate. S1.5 is first-pass complete with mixed integration ownership decisions recorded; S1.6 remains active.
+- S1.4 has a first implementation checkpoint: neutral memory ownership/default wiring and focused structural tests are committed; independent execution without the current `audit_engine.*` package imports remains an open exit gate. S1.5 is first-pass complete with mixed integration ownership decisions recorded; S1.6 has a candidate responsibility-based target tree and compatibility plan recorded, but its boundary blockers and migration preflight remain open.
 - After S1 is complete, P0/P1 must establish a complete file-level digestion ledger for the entire in-scope Audit Engine and Graph Engine implementation. Existing inventories and ownership notes are inputs to this ledger, not substitutes for it.
 - The first digestion batches should follow dependency cohesion rather than milestone chronology. The canonical graph model, query contracts, analysis contracts and backend execution contracts are natural early candidates, while their Audit Engine consumers are inspected alongside them.
 - No broad migration or functional rewrite begins until the complete digestion and responsibility maps establish what is being reorganized.
@@ -586,3 +586,35 @@ Key decisions:
 **S1.5: FIRST-PASS COMPLETE.** No source files, tests, workflows, package metadata, dependencies or directories were changed for this ownership review. This is not a claim of exhaustive repository-wide lexical search and does not authorize movement.
 
 **Next finite work: S1.6.** Reconcile S1.1–S1.5 decisions into the minimum responsibility-based target tree and a complete old-to-new import/compatibility matrix. The target must keep scientific/document integration outside Graph Engine, preserve Audit Engine's software-impact and repository-investigation ownership, and provide Graph Engine as a separate consumer-neutral package. Any unresolved serializer or low-level RDF reuse question must remain explicitly retained/unresolved rather than being forced into the target tree.
+
+
+## 20. S1.6 target-tree and compatibility checkpoint — 2026-12-01
+
+A candidate responsibility-based target tree and first-pass old-to-new compatibility map are recorded in §29 of `AE-46-S1-Ownership-and-Dependency-Map.md`.
+
+The proposed top-level Graph Engine package separates:
+- the canonical graph model;
+- traversal/query contracts;
+- graph query models and validation;
+- neutral graph analysis and result memory;
+- backend adapters for optional computation libraries;
+- backend traversal, discovery, selection, execution and provenance responsibilities;
+- the public graph-analysis service.
+
+Audit Engine repository projection and software-impact policy remain outside Graph Engine. GE scientific projection/persistence/impact, RDF/OWL/RDFLib, document review and G7 scientific reasoning remain domain integrations for a future Supervisor or other domain consumer; no Supervisor package is created in this phase.
+
+The compatibility plan explicitly preserves old import paths as temporary shims where required, accounts for dynamic backend imports and SNAP worker configuration, distinguishes backend capability from acceptance/approval, and requires coordinated updates to tests, workflows, scripts, docs and package discovery.
+
+**Important boundary blockers are recorded, not silently designed away:**
+1. The shared analysis engine still imports/registers Audit-specific `ImpactAnalyzer`.
+2. Backend adapter contracts import traversal vocabulary from the analysis package.
+3. Backend factory/task configuration retains AE-32-specific names and environment assumptions.
+4. Capability discovery is mixed with conformance/production-approval state.
+5. The basic graph serializer and provenance-artifact lifecycle remain unresolved.
+6. Whole-repository import/dynamic-string/workflow preflight remains mandatory.
+
+**S1.6: TARGET TREE AND FIRST-PASS COMPATIBILITY PLAN RECORDED; NOT CLOSED.** No source files, directories, package metadata, dependencies, tests, or workflows were changed in this checkpoint.
+
+**S1 status:** S1.3 is closed for migration planning with explicit evidence bounds; S1.4 is partially implemented pending independent execution after extraction; S1.5 is first-pass complete with the impact-dispatch caveat; S1.6 has its candidate target architecture recorded but still has finite boundary/preflight work. No source extraction is authorized yet.
+
+**Next finite step:** resolve the Audit impact-dispatch seam without adding a broad plugin framework, then settle the neutral traversal contract and backend capability/acceptance split. After those decisions, complete the migration preflight and dependency-closed batch/rollback plan before any file move.
