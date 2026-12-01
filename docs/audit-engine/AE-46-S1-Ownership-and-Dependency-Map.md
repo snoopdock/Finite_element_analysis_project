@@ -117,7 +117,7 @@ S1 is complete only when:
 5. The `AuditWorkingMemory` coupling has a concrete resolution.
 6. Mixed RDF/OWL/scientific/SAT/document modules have explicit ownership decisions.
 7. A minimal target folder layout and import-compatibility plan are recorded.
-8. No runtime source, imports, package metadata, tests, workflows or folders have been changed during S1.
+8. No source files or folders are moved during S1; no broad import migration, package-discovery/dependency change, workflow rewrite or functional rework is performed. The narrowly scoped S1.4 neutral-memory implementation and its focused tests are the only authorized source/test changes in S1. Any additional code change requires an explicit, bounded S1 decision and must not be presented as a structural migration.
 
 ## 7. Current status and stop condition
 
@@ -1017,3 +1017,168 @@ Open items carried forward:
 - Complete the whole-repository migration preflight before the first source move.
 
 S1.5 closure does not claim that every repository file or every incidental reference has been exhaustively searched, and it does not authorize file movement.
+
+
+## 29. S1.6 — candidate target architecture and compatibility plan (2026-12-01)
+
+### 29.1 Exact source inventory anchor
+
+- Branch: `stage1/section-uuids`.
+- Inspected source anchor: `e070c4f8ba5b5e1bad87cb517ba72f9433bb0b51`.
+- Recursive tree: 2,582 paths, `truncated=false`.
+- The current nested runtime contains 63 Python files under `audit_engine/semantic_audit/graph/`, plus the canonical graph model `audit_engine/semantic_audit/core/semantic_graph.py`.
+- The current top-level `graph_engine/` contains only `impact_schema.json` and `impact_profiles/GE-03.yaml`; neither file is accepted as a generic runtime contract.
+
+### 29.2 Candidate responsibility-based Graph Engine tree
+
+This is a target proposal, not a directory creation or move authorization. It deliberately avoids milestone names and keeps the graph-library adapters in a dedicated subpackage.
+
+```text
+graph_engine/
+    __init__.py
+    model/
+        __init__.py
+        semantic_graph.py
+    contracts/
+        __init__.py
+        traversal.py
+    queries/
+        __init__.py
+        models.py
+        results.py
+        validation.py
+    analysis/
+        __init__.py
+        context.py
+        dependency.py
+        engine.py
+        evidence.py
+        helpers.py
+        identity.py
+        memory.py
+        observations.py
+        path.py
+        results.py
+        serialization.py
+        structural.py
+        traversal.py
+    backend/
+        __init__.py
+        adapters/
+            __init__.py
+            interface.py
+            graph_tool.py
+            igraph.py
+            networkx.py
+            scipy.py
+            snap.py
+            snap_worker.py
+        traversal/
+            __init__.py
+            native_adapter.py
+            networkx.py
+        discovery/
+            __init__.py
+            capabilities.py
+            optional_support.py
+        selection/
+            __init__.py
+            factory.py
+            selector.py
+        execution/
+            __init__.py
+            context.py
+            pipeline.py
+            result.py
+        provenance/
+            __init__.py
+            models.py
+            artifact.py
+            metadata.py
+            serializer.py
+    service.py
+```
+
+The proposed `contracts/traversal.py` is a narrow home for `TraversalDirection` (and only other proven cross-layer traversal vocabulary). This resolves the current inversion in which `backend/adapter_interface.py` imports `TraversalDirection` from `analysis.models`. It must not become a general-purpose contracts dumping ground.
+
+The tree intentionally does **not** contain:
+- Audit-specific `ImpactAnalyzer`, repository graph builder or repository investigation.
+- GE scientific projections, GE-02 persistence, GE-03/GE-04 review, RDF/OWL/RDFLib, or G7 scientific reasoning.
+- LLM/provider integration, formal solvers, remediation policy or publication.
+- Backend benchmark/campaign code as runtime.
+- A speculative Supervisor package.
+- The unresolved basic graph serializer until its callers and persisted-format obligations are known.
+
+### 29.3 Source-module disposition matrix
+
+| Current source path | Candidate destination/owner | Migration condition |
+|---|---|---|
+| `audit_engine/semantic_audit/core/semantic_graph.py` | `graph_engine/model/semantic_graph.py` | Move the canonical model once; old path becomes a compatibility re-export until all consumers are migrated. |
+| `graph/queries/{__init__,models,results,validation}.py` | `graph_engine/queries/` | Preserve query/result schemas and validation behavior; migrate imports and serialized contracts together. |
+| `graph/analysis/{context,dependency,evidence,helpers,identity,memory,models,observations,path,results,serialization,structural,traversal}.py` | `graph_engine/analysis/`, except shared traversal vocabulary may move to `contracts/traversal.py` | Verify each file's imports and public exports; keep `AuditWorkingMemory` as a compatibility alias during the agreed window. |
+| `graph/analysis/engine.py`, `graph/service.py` | `graph_engine/analysis/engine.py`, `graph_engine/service.py` | Resolve the Audit-specific impact-dispatch coupling in §29.4 before extraction. |
+| `graph/backend/adapter_interface.py` | `graph_engine/backend/adapters/interface.py` | Move the traversal-direction contract out of analysis or otherwise establish a neutral dependency direction. |
+| `graph/backend/{graph_tool,igraph,networkx,scipy,snap}_adapter.py`, `snap_worker_adapter.py` | `graph_engine/backend/adapters/` | Preserve each adapter's actual native operations, identity/parallel-edge occurrence semantics, optionality and worker protocol. |
+| `graph/backend/adapter_traversal.py`, `networkx_traversal.py` | `graph_engine/backend/traversal/` | Keep native-adjacency execution separate from library adapter representation; preserve reference parity and mutation/projection checks. |
+| `graph/backend/{optional_backend_support,capability_registry}.py` | `graph_engine/backend/discovery/` | Separate library discoverability/capabilities from conformance and production-approval evidence. |
+| `graph/backend/{backend_factory,backend_selector}.py` | `graph_engine/backend/selection/` | Replace embedded old package dynamic-import roots; preserve selection semantics and explicit user preference behavior. |
+| `graph/backend/{execution_context,backend_pipeline,execution_result}.py` | `graph_engine/backend/execution/` | Preserve task context, execution output, loss assessment and error semantics. |
+| `graph/backend/{provenance,provenance_serializer,provenance_artifact,artifact_metadata}.py` | `graph_engine/backend/provenance/` | Confirm direct consumers and artifact schema/lifecycle; no serializer or writer is deleted merely for lack of an observed caller. |
+| `graph/analysis/impact.py` | Audit Engine repository-graph responsibility; candidate path `audit_engine/repository_graph/impact.py` | Resolve dispatch boundary and decide whether any low-level traversal mechanics can be reused without carrying software-specific relation policy. |
+| `graph/builder.py` | Audit Engine repository-graph responsibility; candidate path `audit_engine/repository_graph/builder.py` | Preserve repository extraction/model semantics and callers. |
+| `graph/domain_integration.py`, `persistent_domain_state.py`, `native_impact_analysis.py`, `section_impact_integration.py` | Domain integration, future scientific-content Supervisor ownership | No move until that consumer's package and contracts are deliberately designed; keep outside Graph Engine. |
+| `graph/rdf_export.py`, `rdf_interoperability.py`, `owl_ontology.py`, `owl_constraints.py`, `rdflib_query_layer.py`, `rdflib_scientific_index.py`, `rdflib_provenance_audit.py`, `rdflib_production_integration.py`, `rdflib_interoperability_campaign.py` | Scientific RDF/OWL interoperability and validation integration | Do not move into Graph Engine; any low-level reusable RDF primitive requires a separately evidenced neutral contract and independent consumer. |
+| `graph/structural_reasoning.py`, `reasoning_change_review.py`, `reasoning_document_review.py` | Scientific reasoning/document-review integration, future Supervisor ownership | Preserve G7 rule semantics, source witnesses, state bindings and editorial review contracts. |
+| `graph/serializer.py` | Unresolved | No destination until callers, schema versioning and overlap with `SemanticGraph.to_dict()` and analysis artifact serialization are resolved. |
+| `graph/backend/backend_benchmark.py`, `backend_benchmark_campaign.py` | Validation/tooling boundary, outside runtime | Current benchmark imports scientific persistent state; split or rehome only after P1 establishes tool/runtime dependencies and purpose. |
+| `graph_engine/impact_schema.json`, `graph_engine/impact_profiles/GE-03.yaml` | Scientific/domain impact configuration, not Graph Engine core | Rehome only with the future domain consumer; do not make these the Graph Engine public API. |
+| `audit_engine/semantic_audit/core/models.py` | Remains Audit Engine | Contains `ImportReference`, `SymbolUsage`, `SemanticFinding` and `AuditReport`; it is not the graph model and must not be moved with `semantic_graph.py`. |
+
+### 29.4 Blocking boundary seams discovered during target-tree review
+
+These are concrete blockers to a safe source extraction, not reasons to abandon the target architecture:
+
+1. **Audit impact is still wired into the nominally shared analysis engine.** `GraphAnalysisEngine` imports and registers `ImpactAnalyzer` for `QueryType.IMPACT`, while `ImpactAnalyzer` hard-codes software-repository relation and ownership vocabularies and builds audit-oriented candidate metadata. S1.5 assigns that policy to Audit Engine, but the current dispatch path crosses the boundary. Before moving either file, P1/P4 must choose and test one explicit seam: (a) a narrow analyzer-injection contract, (b) a separate Audit Engine impact facade over shared traversal, or (c) a demonstrated generic algorithm with domain policy supplied explicitly. Do not silently leave the import in Graph Engine or invent a broad plugin framework.
+2. **Traversal vocabulary currently points the wrong way.** `backend/adapter_interface.py` imports `TraversalDirection` from `analysis.models`. A neutral contract location is proposed in §29.2; its exact contents and import compatibility must be established before moving adapters.
+3. **Audit-specific backend configuration leaks into shared execution.** `BackendFactory` builds module names under `audit_engine.semantic_audit.graph.backend` and switches SNAP worker behavior using `AE32C_SNAP_WORKER_IMAGE`. `NativeAdapterGraphTraversalEngine` currently labels execution as `ae32b_semantic_traversal`. The migration must replace package-root assumptions and decide how to preserve old environment-variable/configuration compatibility without making Graph Engine depend on AE-32 policy.
+4. **Capability and acceptance state are currently mixed.** `BackendCapabilityRegistry` reports availability/capability values alongside `api_compatibility`, conformance, repository conformance and `production_approval`. Graph Engine may report observed capabilities; Audit Engine owns acceptance/approval policy. The neutral registry contract must distinguish those facts before the registry is moved.
+5. **Compatibility is wider than import statements.** Dynamic `importlib` paths, SNAP worker selection, monkeypatch targets, test imports, CLI entry points, serialized artifact schemas, workflow path filters and documentation all require a branch-pinned preflight and coordinated migration. Existing old-path imports must not be broken by a directory move.
+6. **Package discovery is incomplete.** Current `pyproject.toml` discovers `audit_engine*` but not `graph_engine*`. The top-level package cannot be treated as installable until package discovery and optional dependency groups are updated in the same controlled migration batch. No dependency change is authorized by this S1 plan.
+
+### 29.5 Compatibility and migration rules
+
+| Old API/path family | Canonical target | Compatibility plan |
+|---|---|---|
+| `audit_engine.semantic_audit.core.semantic_graph` | `graph_engine.model.semantic_graph` | Old module becomes a temporary re-export shim; do not maintain a second model implementation. |
+| `audit_engine.semantic_audit.graph.queries.*` | `graph_engine.queries.*` | Keep old package-level and direct-module shims for known consumers until preflight proves each path is migrated. |
+| `audit_engine.semantic_audit.graph.analysis.*` | `graph_engine.analysis.*` for neutral contracts; Audit impact is split/retained separately | Preserve `AuditWorkingMemory` alias and public exports during the compatibility period; no duplicate implementation. |
+| `audit_engine.semantic_audit.graph.backend.*` | `graph_engine.backend.*` | Update the dynamic factory root and retain import shims for direct adapter imports and test monkeypatch paths until all consumers are accounted for. |
+| `audit_engine.semantic_audit.graph.service.SemanticGraphAnalysisService` | `graph_engine.service` | Old facade re-exports the canonical Graph Engine service; domain integration modules remain outside Graph Engine. |
+
+Compatibility shims are temporary migration devices, not permanent dual ownership. A shim may be retired only after the whole-repository preflight, public API registry, tests, scripts, workflows and serialized artifact consumers show no remaining obligation.
+
+### 29.6 Test, workflow, documentation and packaging migration map
+
+- **Graph Engine tests:** move the model, query, neutral analysis, traversal and adapter contract tests from the mixed `tests/semantic_graph/` directory into a responsibility-oriented `tests/graph_engine/` tree. Candidate families include model/query validation, structural/dependency/path analysis, identity/serialization, reference traversal, native adapter conformance, backend selection, SNAP worker protocol and Graph Engine boundary tests.
+- **Audit Engine tests:** retain AE-32 repository projection, software-impact, investigation, remediation, evidence and publication tests under Audit Engine test ownership. `test_e84_graph_impact_analysis.py` follows Audit impact policy unless the generic-impact seam is proven.
+- **Scientific/domain tests:** GE-01–GE-04, G4/G5, RI-01–RI-04 and G7.1–G7.3 tests remain domain integration tests. They may be relocated only when a future Supervisor/domain package is designed; do not move them into Graph Engine.
+- **Mixed test directory:** do not move `tests/semantic_graph/` wholesale. Each test is classified by the behavior and owner it verifies. Preserve shared fixtures only after their dependency surface is understood.
+- **Workflows:** workflow `05_semantic_graph_analysis_validation.yml`, workflow `07_semantic_domain_verification_validation.yml`, the manual validation dispatcher and E85/M7.4 path filters/test selectors are migration obligations. Update path filters and test paths in the same batch as the corresponding code/test move; preserve the ability to select `stage1/section-uuids`.
+- **Tools/scripts:** validation and campaign tools remain outside runtime. Update old import strings and file paths only after their responsibilities and execution environments are recorded.
+- **Documentation:** Graph Engine contracts and backend adapter documentation should ultimately live under `docs/graph-engine/`; Audit-specific architecture remains under `docs/audit-engine/`; scientific/document integration records remain domain-owned until a Supervisor structure exists. Historical milestone records are evidence and are not bulk-renamed.
+- **Packaging:** add `graph_engine*` package discovery and define minimal/base versus optional backend dependencies during migration. Do not make NetworkX, SciPy, igraph, graph-tool, SNAP, RDFLib or Oxigraph universally mandatory merely because their adapters or integration tests exist.
+
+### 29.7 S1.6 disposition and remaining exit work
+
+**S1.6: TARGET TREE AND FIRST-PASS COMPATIBILITY PLAN RECORDED; NOT CLOSED.**
+
+The candidate layout is responsibility-based and keeps Graph Engine separate from Audit Engine and future scientific/document integrations. The following finite items remain before S1.6 can close:
+
+1. Resolve the Audit impact-dispatch seam in §29.4 and update the public query/analyzer contract decision.
+2. Decide the exact neutral location and compatibility path for traversal-direction vocabulary.
+3. Define the backend capability-versus-acceptance boundary and neutralize AE-32-specific worker/task configuration.
+4. Complete the branch-pinned whole-repository old-path/dynamic-import/monkeypatch/serialized-schema/workflow preflight required by §27.3.
+5. Resolve `serializer.py` and backend provenance-artifact lifecycle obligations through P1/P4 digestion.
+6. Produce a dependency-closed batch order and rollback matrix for the first source extraction; verify package discovery and optional dependency design without applying them yet.
+
+No source files or directories are moved by S1.6. The target tree remains a reviewed candidate until each blocker is resolved. S1.4 remains partially implemented pending independent Graph Engine execution after extraction; S1.5 is first-pass complete with the impact-dispatch caveat above.
