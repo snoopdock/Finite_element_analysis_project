@@ -836,3 +836,19 @@ Findings:
 **S1.10-B9: BOUNDED IMPACT/PLANNING/EXECUTION BATCH COMPLETE.** Only documentation changed. Tests were inspected, not executed. Whole-repository preflight remains open; no extraction or API implementation is authorized.
 
 **Next finite batch:** enumerate all production and test callers of SemanticGraphEvolutionService, GraphSnapshot, GraphDelta, IncrementalReverificationService, IncrementalReverificationExecutor, audit memory and their serialized schemas. Then reconcile the Graph Engine target tree to explicitly decide the home for neutral snapshot/delta/topology primitives.
+
+
+### 42. S1.10-B10 snapshot systems and canonicalization preflight — 2026-12-01
+
+The bounded snapshot/canonicalization review is recorded in [AE-46-S1.10-B10-Snapshot-Systems-and-Canonicalization-Preflight.md](AE-46-S1.10-B10-Snapshot-Systems-and-Canonicalization-Preflight.md).
+
+A critical naming distinction is now recorded:
+- G3.2 GraphSnapshot (semantic_graph_snapshot/v1) is an immutable SemanticGraph + SemanticContext snapshot used by graph evolution and Audit artifact invalidation.
+- AE32C graph-snapshot-manifest v1/v2 is a source-bound repository evidence/projection/publication artifact containing source revision/inventory, coverage, LFS attestation and AE32A finding ledger bindings.
+- These are separate systems and must not be merged because they share the word GraphSnapshot.
+
+Canonicalization also has two overlapping but non-byte-compatible implementations: AE32C graph_canonicalization canonical bytes/golden manifest format, and G3 graph/analysis/identity fingerprint format. Both are migration contracts. A neutral Graph Engine canonicalization layer is a candidate only if it preserves explicitly named profiles and historical digests; no silent hash/byte changes are acceptable.
+
+**S1.10-B10: BOUNDED SNAPSHOT/CANONICALIZATION BATCH COMPLETE.** Only documentation changed. Tests were inspected, not executed. Whole-repository preflight remains open; no extraction or API implementation is authorized.
+
+**Next finite batch:** inventory all callers and persisted consumers of AE32C snapshot v1/v2, canonicalize_graph/canonical_bytes and G3 graph_fingerprint/deterministic_id. Reconcile this with the neutral G3.2 snapshot/delta/topology candidate before proposing a shared Graph Engine canonicalization API.
