@@ -463,3 +463,76 @@ This is source revalidation, not a new consumer census. It does not close the ou
 **Next finite action:** close the remaining old-path reference sweep over the unscanned documentation/configuration surfaces and reconcile every hit against the S1.3 consumer matrix. Keep historical evidence records unchanged unless they are active instructions. Do not start source movement, package creation, import rewrites, or S2 until the S1 acceptance criteria are met.
 
 **Change boundary:** this continuation records documentation only. No runtime source, tests, workflows, package metadata, dependencies or folders are changed.
+
+
+## 20. S1.3 continuation — workflow, packaging and documentation reference reconciliation (2026-12-01)
+
+### 20.1 Exact inspected revision
+
+- Branch: `stage1/section-uuids`.
+- Inspected HEAD before this documentation update: `bb5b1df09e44ca9eae57655620fc121d5506a0ed`.
+- Recursive Git tree: 2,582 paths; GitHub reported `truncated=false`.
+- Source baseline remains `bda7ed221b30e55257891d2b87f7d20d76b4a7e4`.
+- The 54 YAML workflow files under `.github/workflows/` (including the archived orchestration workflow) were opened and searched for graph runtime paths, graph test paths, backend conformance tools and package names. The five directly relevant current workflow families are described below.
+- A targeted 78-file unique documentation subset was opened from the graph/semantic architecture, Audit Engine graph records, ADRs and graph wiki records. This is not the full 580-file Markdown corpus: 20 additional files in the 98-path graph-focused filename set and the remaining unrelated Markdown/configuration surfaces are not yet closed. The earlier 275-file targeted sweep remains bounded evidence, not an exhaustive documentation census.
+
+### 20.2 Workflow reference classes
+
+The workflow scan establishes four distinct kinds of reference. They must not be handled as one global path rewrite.
+
+| Workflow/reference family | Current references | Classification and migration treatment |
+|---|---|---|
+| `e85-native-graph-backend-conformance.yml` | Path filters on `audit_engine/semantic_audit/graph/backend/**`; tests under `tests/semantic_graph/`; `tools/gb03_native_backend_conformance.py` and `tools/gb04_repository_backend_conformance.py` | Direct backend-runtime validation consumer. Update runtime path filters and tool imports atomically with the backend package move; retain the tests/tools as validation surfaces. |
+| `m7_4_backend_task_acceptance.yml` | Path filter on `audit_engine/semantic_audit/graph/**`; M7.4 tests under `tests/semantic_graph/` | Direct broad graph-runtime path filter plus Audit task-acceptance tests. Narrow the filter to actual moved paths during migration; do not move all M7.4 tests into Graph Engine. |
+| `m7_1_manual_native_backend_smoke.yml` | Backend benchmark tool and its test under `tests/semantic_graph/` | Benchmark/measurement validation, not runtime ownership. Keep the tool/test outside Graph Engine and update only imports if they consume moved model/adapter contracts. |
+| `m7_4_detached_e85_e88_dossier.yml`, `m7_4_source_snapshot_integrity_cost.yml`, `ae32c_source_snapshot_manifest.yml` | Test selections and commands under `tests/semantic_graph/`, including graph snapshot, source integrity, LFS/submodule and detached dossier tests | Mixed Audit Engine evidence and validation workflows. Preserve their current responsibilities; update only direct imports of moved graph contracts and any path filters that explicitly name moved runtime files. |
+| `05`–`19` semantic validation workflows and archived orchestration workflow | Broad `tests/semantic_graph` suite selections | Test-directory coupling, not proof that each workflow consumes the graph runtime. Preserve suite behavior; do not classify every test selected by these workflows as Graph Engine-owned. |
+| M7.5.10–M7.5.30 and M7.5.38 workflow families | Repeated test discovery under `tests/semantic_graph/`, generally scoped to AE-32C epistemic, source, provenance, ledger and evidence tests | Audit Engine test organization. The directory name is historical/convenient grouping, not a package-ownership signal. No broad test relocation is authorized. |
+| Other inspected workflows | No direct graph-runtime import, command, or path-filter hit in the scan patterns | No graph package migration action identified; retain their existing purpose. |
+
+### 20.3 Packaging and dependency constraints revalidated
+
+- `pyproject.toml` package discovery includes `audit_engine*`, `core*`, `providers*`, `formal*` and other packages, but omits `graph_engine*`. The top-level `graph_engine/` currently has no Python package entry point. A package extraction therefore requires a coordinated package-discovery change and a built/installed-package import test; source-tree imports alone are insufficient.
+- `pyproject.toml` declares `graph-core` with NetworkX, SciPy and igraph, and separately declares `graph-igraph`; `requirements.txt` also installs NetworkX, SciPy, igraph and RDFLib in the base environment. This is an optionality inconsistency to resolve in a bounded packaging decision. It does not justify ranking libraries or changing backend selection policy.
+- `.github/environments/e85-graph-tool.yml` is an environment selector, not a runtime import surface. SNAP's separate Python 3.9 environment and worker requirements remain an adapter deployment concern; do not fold the SNAP worker into the Graph Engine core package merely because its adapter is shared.
+- `graph_engine/impact_schema.json` and `graph_engine/impact_profiles/GE-03.yaml` are not imported by the graph runtime in the inspected source. The profile points to `tests/semantic_graph/test_ge03_impact_analysis.py`; that reference is a test/profile linkage, not evidence that the files implement or define the generic Graph Engine contract.
+
+### 20.4 Documentation findings and active command compatibility
+
+The opened graph-specific documentation subset confirms these reference classes:
+
+1. **Active domain command paths:** RDF export/interoperability, OWL ontology build/verify, and scientific domain integration are documented with `python -m audit_engine.semantic_audit.graph.*` commands. These modules remain outside the shared Graph Engine candidate. Their command paths must remain valid during the first extraction.
+2. **Canonical model path:** adapter documentation still names `audit_engine.semantic_audit.core.semantic_graph.SemanticGraph` as the source of truth. This is an active architecture/API reference and must be revised with the model migration, or explicitly documented as a temporary compatibility import.
+3. **Active Audit consumer documentation:** AE-32B documents the graph service as an Audit Engine evidence-tool dependency. AE-32C backend records document the adapter factory and selected traversal path. These describe consumer behavior, not ownership of the shared implementation.
+4. **Structural/runtime records:** G3.0 and AE-46 records name the nested graph package paths and should be updated as current architecture records after a migration; historical validation reports should remain immutable evidence.
+5. **Architecture decisions:** ADR-032/033 and related graph ADRs define semantic graph source-of-truth, adapter and query boundaries. Their design constraints remain applicable; they do not themselves authorize a physical move.
+
+The targeted documentation scan is not a full-text census of all 580 Markdown files. No claim is made that every old-path string has been found.
+
+### 20.5 Unresolved module and artifact closure
+
+The current source review reinforces these decisions:
+
+- `graph/serializer.py` serializes `SemanticGraph.to_dict()` to a file. It is separate from `analysis/serialization.py`, which serializes versioned `GraphAnalysisResult` artifacts. No direct production consumer has yet been established for the former. Keep it unresolved; do not merge or delete based on apparent overlap.
+- `backend/provenance.py`, `provenance_serializer.py`, `provenance_artifact.py` and `artifact_metadata.py` form a plausible generic backend-provenance group, but the inspected direct consumer map does not establish a production call chain. Keep them out of the approved move set until a complete symbol/reference scan proves their callers and artifact schema obligations.
+- `backend_benchmark.py` and `backend_benchmark_campaign.py` are measurement tools, not runtime adapters. The benchmark imports `PersistentDomainGraphStore`, which is a domain-state dependency. Keep benchmark/campaign modules outside Graph Engine; do not treat their results as backend promotion or universal performance ranking.
+- The analysis artifact serializer is distinct from graph-model serialization and is a shared candidate because its schema is tied to `GraphAnalysisResult`; preserve its schema/version compatibility.
+- The GE-03 impact schema/profile remain unresolved consumer-level artifacts. They are not part of the generic Graph Engine core by default.
+
+### 20.6 Reconciliation and remaining closure
+
+The workflow and selected-document evidence now supports the following refinements to the migration matrix:
+
+- Workflow path filters and CLI module invocations must be tracked separately from Python import consumers.
+- `tests/semantic_graph/` is a mixed test collection spanning generic graph contracts, Audit Engine integration, scientific/RDF/OWL domain features, backend validation, and AE-32C epistemic/evidence workflows. It must not be moved wholesale with the runtime.
+- The first migration should leave all consumer/domain modules and their command paths in place. It should move only the verified generic model/query/analysis/backend subset and update its direct consumers.
+- Package discovery, optional dependency declarations, workflow path filters, and old import compatibility are separate acceptance checks within the later migration trial.
+- The full documentation/configuration scan, remaining 20 graph-focused documentation files, non-obvious dynamically constructed references, and a one-to-one consumer-to-module reconciliation remain open. The serializer/provenance/artifact/profile decisions above remain unresolved rather than being marked unused.
+
+**S1.3 status: SUBSTANTIAL PARTIAL — expanded.** All 54 workflow YAML files have now been inspected for graph-runtime and graph-test references, and the selected graph-focused documentation subset has been expanded. This materially improves the workflow and command compatibility map but does not close the all-documentation or all-consumer acceptance criterion.
+
+**S1.6 status: CANDIDATE MAP RECORDED, NOT APPROVED.** Package discovery, optional dependency consistency, mixed test ownership and artifact consumers remain migration obligations.
+
+**Next finite action:** finish the remaining graph-focused documentation files and perform a source-wide symbol/reference reconciliation for the serializer, provenance writer, artifact metadata, benchmark entry points and GE-03 profile. Then update the consumer-to-module matrix with explicit active, validation-only, documentation-only, historical and unresolved classifications. Do not start source movement or package creation before this closure.
+
+**Change boundary:** this continuation records evidence and decisions only. No runtime source, tests, workflows, package metadata, dependencies or folders are changed.
