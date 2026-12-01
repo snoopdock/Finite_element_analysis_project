@@ -36,3 +36,21 @@ def test_analysis_layer_does_not_import_audit_findings_or_reports():
         if any(value in text for value in forbidden_text):
             violations.append(str(path))
     assert violations == []
+
+
+def test_analysis_memory_implementation_has_no_audit_engine_imports():
+    memory_path = Path("audit_engine/semantic_audit/graph/analysis/memory.py")
+    assert "audit_engine" not in _imports(memory_path)
+
+
+def test_analysis_orchestration_uses_neutral_memory_name():
+    paths = (
+        Path("audit_engine/semantic_audit/graph/analysis/engine.py"),
+        Path("audit_engine/semantic_audit/graph/service.py"),
+    )
+    violations = {
+        str(path): "AuditWorkingMemory"
+        for path in paths
+        if "AuditWorkingMemory" in path.read_text(encoding="utf-8")
+    }
+    assert violations == {}
