@@ -1224,3 +1224,25 @@ The review also confirms:
 - `pyproject.toml` does not yet discover `graph_engine*`.
 
 **S1.7: BOUNDED FIRST PASS RECORDED; NOT COMPLETE P1 DIGESTION.** Tests were inspected but not executed. No source, tests, package metadata, dependencies, workflows or directories changed. Whole-repository caller/configuration/schema preflight remains open. No source extraction is authorized.
+
+
+### 31. S1.8 canonical model and analysis contract digestion — 2026-12-01
+
+Detailed bounded digestion: [AE-46-S1.8-Canonical-Model-and-Analysis-Contract-Digestion.md](AE-46-S1.8-Canonical-Model-and-Analysis-Contract-Digestion.md).
+
+The canonical `SemanticGraph` model is confirmed as a shared Graph Engine responsibility. Its directed attributed multigraph invariants and existing `to_dict()` shape are compatibility obligations. Audit `ImportReference`, `SymbolUsage`, `SemanticFinding` and `AuditReport` remain outside the shared model.
+
+The core query and analysis contracts are suitable shared candidates, but several seams are unresolved:
+- Generic query validation currently embeds IMPACT-specific 25-source and duplicate-source constraints.
+- Dependency analysis defaults to software relations `IMPORTS` and `DEPENDS_ON`; the shared contract must be neutral while Audit preserves its profile.
+- `TraversalDirection` belongs in neutral contracts rather than analysis models.
+- `VerificationStatus` contains a broader lifecycle vocabulary than graph-edge observation alone; separate factual observation from domain adjudication/approval.
+- Identical parallel edges currently share the same edge fingerprint/evidence ID; decide whether that is intended before changing identity semantics.
+- `graph_fingerprint` is imported by the AE32C graph-rule engine from the analysis package; move the low-level utility to a neutral support layer or provide a neutral canonical import.
+- Query/analysis enum values and public package exports are compatibility obligations pending complete consumer search.
+- Analysis result schema `semantic_graph_analysis/v1`, semantic-context fingerprint, analysis identity and memory stale/collision behavior form a linked contract.
+- JSON-compatibility constraints for graph attributes/metadata need explicit definition.
+
+Consumer review covered the G3 service/tests/validator and selected AE32C graph-rule/snapshot modules. It did not establish a complete repository-wide caller inventory. Tests were inspected, not executed.
+
+**S1.8: BOUNDED CONTRACT DIGESTION COMPLETE; CONSUMER INVENTORY PARTIAL; NOT EXTRACTION AUTHORIZATION.** No source, tests, package metadata, dependencies, workflows or directories changed. Complete P1 caller/compatibility preflight remains open.
