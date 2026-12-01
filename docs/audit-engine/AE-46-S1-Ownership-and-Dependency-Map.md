@@ -213,11 +213,11 @@ The current `AuditWorkingMemory` implementation in `graph/analysis/memory.py`:
 
 The implementation is therefore a **generic graph-analysis result workspace**, not intrinsically Audit Engine policy/state. Its current class name and docstring incorrectly imply an audit-only owner. Both `GraphAnalysisEngine` and `SemanticGraphAnalysisService` construct it by default.
 
-**Decision:** the shared Graph Engine should own a neutral name and contract, provisionally `GraphAnalysisMemory` (or `AnalysisResultMemory` after naming review). The default graph service must use that neutral implementation. An old `AuditWorkingMemory` import may remain as a narrowly scoped compatibility alias only if the consumer census proves an external or public compatibility obligation; it must not remain the semantic owner or the default type. Do not introduce a persistence layer or generic memory framework.
+**Decision:** the shared Graph Engine owns the neutral `GraphAnalysisMemory` contract and its in-memory implementation. The default graph service and analysis engine use that neutral implementation. The former `AuditWorkingMemory` name is retained only as a compatibility alias because it was already exported from the analysis package's public `__all__`; it is not the semantic owner or the default type. The alias remains provisional until the migration preflight and external-consumer obligations are reconciled. No persistence layer or generic memory framework is introduced.
 
-The existing `tests/semantic_graph/test_analysis_engine_service.py` checks explicit memory injection, deterministic analysis identity, stale-result suppression and stale-ID reporting. These behaviors must be preserved under the neutral contract. No code change is authorized by this decision alone.
+The existing `tests/semantic_graph/test_analysis_engine_service.py` covers explicit memory injection, deterministic analysis identity, stale-result suppression and stale-ID reporting. The implementation preserves these semantics and adds assertions for neutral defaults and the compatibility alias.
 
-**S1.4: decision reached; migration and compatibility proof pending.**
+**S1.4 implementation checkpoint:** neutral naming/default wiring and focused structural tests have been committed. Independent execution without `audit_engine.*` imports remains an open gate because the graph runtime, canonical model and query contracts are still physically nested under `audit_engine/semantic_audit/`; satisfying that gate requires the separately planned package-boundary migration. Do not claim S1.4 closed until that independent-import test can run against the top-level Graph Engine package.
 
 ## 13. S1.5 mixed integration ownership decisions
 
@@ -935,3 +935,28 @@ These limits do not invalidate the responsibility map or the identified direct-c
 **S1.3: CLOSED FOR MIGRATION PLANNING, WITH THE ABOVE EVIDENCE BOUNDS.** The required consumer-to-module matrix and compatibility obligations are recorded with exact paths. The residual whole-repository lexical search is retained as a mandatory migration-preflight control, not represented as completed work. This closure does not assert that every incidental documentation string has been discovered, and it does not authorize source movement.
 
 S1.4 remains open until the neutral graph-analysis memory contract is implemented and proven independent of Audit Engine imports. S1.5 and S1.6 remain subject to their own exit evidence. No runtime source, tests, workflows, package metadata, dependencies or directories were changed in S1.3.
+
+
+### 12.1 S1.4 implementation checkpoint — 2026-12-01
+
+**Branch:** `stage1/section-uuids`
+
+**Implementation commits:**
+- `44e232ecc3d4c68eed8a722e729743da056a56b0` — introduce `GraphAnalysisMemory`; retain `AuditWorkingMemory` as a compatibility alias.
+- `854be3cb3fa69a3c7189628ce04573fe86fb9a11` — use the neutral type as the direct `GraphAnalysisEngine` default and annotation.
+- `a357652e5f989ba42acfe1ace1064878894e7ee9` — use the neutral type as the `SemanticGraphAnalysisService` default and annotation.
+- `a66f0b089e89debe641ca702f79774efcd62b571` — export `GraphAnalysisMemory` from the analysis package.
+- `6f8180c675379d6c7fdcec1ef86c4926f639c89b` — extend service tests for neutral defaults, direct engine defaults and alias identity.
+- `c134147f0ee10255385c3c12905018ad9ccbcf18` — add structural checks for the neutral memory module and orchestration references.
+
+**Behavior preserved:** in-memory result storage keyed by `analysis_id`; idempotent recording of identical content; collision rejection for different content under the same ID; optional stale-result suppression by graph fingerprint; sorted stale-ID reporting; no persistence or audit policy.
+
+**Compatibility:** `AuditWorkingMemory` remains an identity alias to `GraphAnalysisMemory`, not a subclass or second implementation. The existing public import path therefore resolves to the same implementation. The analysis engine and service no longer import or instantiate the Audit-named alias.
+
+**Tests added/updated, not yet executed in this session:**
+- Existing service behavior tests now instantiate `GraphAnalysisMemory`.
+- Tests assert the service and direct engine defaults are exactly `GraphAnalysisMemory`.
+- Test asserts `AuditWorkingMemory is GraphAnalysisMemory`.
+- Structural test asserts the memory implementation has no absolute `audit_engine` import and that engine/service orchestration no longer references `AuditWorkingMemory`.
+
+**Remaining gate:** these tests establish neutral memory ownership and remove the Audit-specific memory dependency, but they do not prove that the complete graph-analysis runtime can initialize and execute in an environment where `audit_engine` is unavailable. The engine still imports the canonical graph model and query contracts through the current `audit_engine.*` package paths. That independent-execution proof is deferred to the dependency-closed package extraction and must be completed before S1.4 can be marked closed. No files or directories were moved, and no package metadata or dependencies were changed.
