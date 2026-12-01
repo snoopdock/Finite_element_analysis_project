@@ -683,3 +683,20 @@ The adapter protocol currently depends on `TraversalDirection` in analysis model
 **S1.9 disposition:** bounded execution/adapter contract review complete; recommended interface not implemented. Tests were inspected, not executed. Whole-repository caller/monkeypatch/dynamic-import preflight and backend execution digestion remain open. No source extraction is authorized.
 
 **Next finite step:** perform the whole-repository consumer and compatibility preflight for the S1.8/S1.9 contract set: public import paths, service/engine constructors and direct attribute access, query/enum references, analyzer construction, traversal-direction imports, dynamic imports, monkeypatch targets, tools, workflow selectors and serialized result consumers. Record exact matches and unresolved references before authorizing any behavior implementation or extraction batch.
+
+
+## 24. S1.10 consumer and compatibility preflight — 2026-12-01
+
+The bounded first pass is documented in [AE-46-S1.10-Consumer-and-Compatibility-Preflight.md](AE-46-S1.10-Consumer-and-Compatibility-Preflight.md) and summarized in §33 of the Ownership Map.
+
+The first branch-pinned caller evidence confirms several migration blockers:
+- AE32B directly consumes the graph service and issues IMPACT queries, so the Audit facade must supply the ImpactAnalyzer through the agreed per-call factory/context seam before the shared engine's default Audit analyzer is removed.
+- AE32C consumes `graph_fingerprint` from the analysis package.
+- Adapter interfaces and implementations import `TraversalDirection` from analysis models.
+- Tests rely on old dotted module paths, monkeypatch targets, fake optional modules in `sys.modules`, and the `AuditWorkingMemory` identity alias.
+- BackendFactory module roots, `ae32b_semantic_traversal`, SNAP image/timeout/protocol variables, workflow path filters, test/tool paths and package discovery are compatibility obligations.
+- `pyproject.toml` currently does not discover `graph_engine*`.
+
+**S1.10 remains incomplete.** The recursive tree is complete, but this pass did not open and scan the full Python, test, tools, scripts, docs, workflow, configuration and serialized-artifact corpus. Search-index results are not commit-pinned and were used only to discover candidate paths. No absence claims can be made from this bounded sample.
+
+**Disposition:** record the confirmed blockers; do not begin source extraction or API implementation. Continue the branch-pinned caller/compatibility inventory until all required source classes and persisted references are covered. Tests were inspected, not executed.
