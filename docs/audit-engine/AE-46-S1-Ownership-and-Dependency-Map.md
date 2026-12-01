@@ -1269,3 +1269,22 @@ Mutation guards are boundary fingerprint checks, not locks: they do not prove ab
 The direct adapter protocol currently imports `TraversalDirection` from analysis models. Move the enum to neutral Graph Engine contracts and retain an old-path re-export. Preserve exact native edge occurrence, self-loop, projection-integrity, no-fallback and parity behavior.
 
 **S1.9: BOUNDED EXECUTION/ADAPTER CONTRACT REVIEW COMPLETE.** The protocol is recommended, not implemented. Full caller/monkeypatch/dynamic-import inventory remains open; tests were inspected, not run. No source or directory move is authorized.
+
+
+### 33. S1.10 consumer and compatibility preflight — 2026-12-01
+
+The bounded first pass is recorded in [AE-46-S1.10-Consumer-and-Compatibility-Preflight.md](AE-46-S1.10-Consumer-and-Compatibility-Preflight.md).
+
+Branch-pinned inspection confirms that:
+- AE32B constructs `SemanticGraphAnalysisService`, uses dependency/path queries, and issues IMPACT change-set queries. It must supply the Audit-owned per-call analyzer before the shared engine's direct `ImpactAnalyzer` registration can be removed.
+- AE32C imports the analysis-layer `graph_fingerprint` helper to validate its graph snapshot. Preserve this import through a neutral canonical helper and compatibility re-export.
+- `TraversalDirection` is imported by adapter-facing code from analysis models; neutralize this dependency and preserve the old path.
+- `GraphAnalysisMemory` and the identity alias `AuditWorkingMemory` are exercised by focused tests; preserve alias identity during migration.
+- BackendFactory dynamically loads adapters from the old `audit_engine.semantic_audit.graph.backend` root. SNAP image selection, worker timeout variables, worker protocol, and task label `ae32b_semantic_traversal` are compatibility obligations.
+- Test suites patch dotted old module paths, inject optional backend modules through `sys.modules`, and exercise adapter methods by monkeypatch. Those are migration obligations in addition to production imports.
+- Selected workflows contain path filters and test/tool invocations tied to the current source and test locations.
+- `pyproject.toml` discovers `audit_engine*` but not `graph_engine*`; graph libraries remain optional extras, not mandatory dependencies.
+
+This is not a complete caller inventory. The recursive tree is complete, but only a bounded set of branch-pinned files was opened. GitHub code search was not treated as authoritative because its index is not commit-pinned and produced paths absent from this tree. Full Python/test/tool/script/docs/config/workflow/dynamic-import/monkeypatch/serialized-artifact scanning remains open.
+
+**S1.10: BOUNDED FIRST PASS RECORDED; WHOLE-REPOSITORY PREFLIGHT OPEN.** Tests were inspected, not executed. No source, tests, workflows, package metadata, dependencies or directories changed. No extraction or API implementation is authorized.
