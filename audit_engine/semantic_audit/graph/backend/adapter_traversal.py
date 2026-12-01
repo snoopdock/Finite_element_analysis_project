@@ -331,6 +331,11 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
             self._metrics["queries_failed"] += 1
             raise
 
+    def native_execution_counter_snapshot(self) -> dict[str, int] | None:
+        if not self._uses_native_local_adjacency:
+            return None
+        return {key: self._metrics[key] for key in self.NATIVE_EXECUTION_COUNTER_KEYS}
+
     def result_metadata(self) -> dict:
         metadata = {
             "computation_backend": self._backend_name,

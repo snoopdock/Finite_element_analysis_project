@@ -229,11 +229,7 @@ def test_graph_neighbors_schema_advertises_bounded_change_set(tmp_path):
 
 @pytest.mark.parametrize("backend", ["networkx", "scipy"])
 def test_n01a_characterize_impact_native_execution_scopes(backend, monkeypatch):
-    """Distinguish native operation counts from the legacy last-walk field.
-
-    Characterization, not acceptance of whole-analysis telemetry completeness.
-    Preserve this legacy field's meaning when a whole-analysis record is added.
-    """
+    """Check all-walk telemetry against real calls; preserve the legacy field."""
     graph = change_set_graph()
     engine = GraphAnalysisEngine(
         graph, traversal_backend=backend, verify_backend_parity=True
@@ -346,6 +342,25 @@ def test_n01a_characterize_impact_native_execution_scopes(backend, monkeypatch):
     # Existing public result field describes the final walk only.
     assert result.metadata["backend_native_query_metrics"] == walks[-1]
     assert result.metadata["backend_native_query_metrics"] != totals
+    expected_execution = {
+        "schema_version": "graph_analysis_execution/v1",
+        "scope": "all_traversal_walks_in_analysis",
+        "analysis_status": "completed",
+        "walks_attempted": len(walks),
+        "walks_succeeded": len(walks),
+        "walks_failed": 0,
+        "parity_verified_walks": len(walks),
+        "parity_failures": 0,
+        **totals,
+        "canonical_cycle_scan": {
+            "computation_backend": "python_canonical",
+            "status": "complete",
+            "edge_count": len(graph.edges),
+        },
+    }
+    assert result.metadata["backend_analysis_execution"] == expected_execution
+    assert result.to_dict()["metadata"]["backend_analysis_execution"] == expected_execution
+    assert "backend_analysis_execution" not in reference.metadata
 
     # Next query deliberately has a zero-depth traversal, so it performs
     # no local adjacency lookup. It must not inherit the impact counters.
@@ -370,5 +385,89 @@ def test_n01a_characterize_impact_native_execution_scopes(backend, monkeypatch):
     }
     for key in totals:
         assert delta(after, final, key) == 0
+    assert next_result.metadata["backend_analysis_execution"] == {
+        "schema_version": "graph_analysis_execution/v1",
+        "scope": "all_traversal_walks_in_analysis",
+        "analysis_status": "no_match",
+        "walks_attempted": 1,
+        "walks_succeeded": 1,
+        "walks_failed": 0,
+        "parity_verified_walks": 1,
+        "parity_failures": 0,
+        "native_adjacency_lookups": 0,
+        "native_edge_occurrences_read": 0,
+    }
     # A subsequent query must not mutate the prior result's metadata.
     assert result.metadata["backend_native_query_metrics"] == walks[walk_count - 1]
+    assert result.metadata["backend_analysis_execution"] == expected_execution
+
+    # Repeating the same semantic query on the same workspace must remain
+    # idempotent despite larger cumulative counters.
+    repeated = engine.execute(query())
+    assert repeated.to_dict() == result.to_dict()
+    assert len(engine.memory) == 2
+
+
+@pytest.mark.parametrize("backend", ["networkx", "scipy"])
+def test_n01b_incomplete_impact_reports_measured_work_not_complete_coverage(backend, monkeypatch):
+    graph = change_set_graph()
+    engine = GraphAnalysisEngine(graph, traversal_backend=backend)
+    traversal = engine.traversal_engine
+    from audit_engine.semantic_audit.graph.analysis.impact import ImpactAnalyzer
+    monkeypatch.setattr(ImpactAnalyzer, "MAX_CYCLE_SCAN_EDGES", 1)
+    before = traversal.native_execution_counter_snapshot()
+
+    def forbid_runtime_report():
+        raise AssertionError("analysis telemetry must not execute a runtime report")
+
+    monkeypatch.setattr(traversal, "runtime_report", forbid_runtime_report)
+    result = engine.execute(query(max_visited_nodes=2, max_traversal_steps=2))
+    after = traversal.native_execution_counter_snapshot()
+    record = result.metadata["backend_analysis_execution"]
+    assert result.status is AnalysisStatus.INCOMPLETE
+    assert record["analysis_status"] == "incomplete"
+    assert record["walks_attempted"] > 0
+    assert record["walks_attempted"] == record["walks_succeeded"]
+    assert record["walks_failed"] == 0
+    assert record["parity_verified_walks"] == record["walks_succeeded"]
+    assert record["canonical_cycle_scan"] == {
+        "computation_backend": "python_canonical",
+        "status": "incomplete_edge_limit",
+        "edge_count": 0,
+    }
+    for field in ("native_adjacency_lookups", "native_edge_occurrences_read"):
+        assert record[field] == after[field] - before[field]
+    assert record["walks_attempted"] == after["queries_attempted"] - before["queries_attempted"]
+
+
+@pytest.mark.parametrize("backend", ["networkx", "scipy"])
+def test_n01b_failed_walk_is_not_published_or_counted_in_next_analysis(backend, monkeypatch):
+    graph = change_set_graph()
+    engine = GraphAnalysisEngine(graph, traversal_backend=backend)
+    traversal = engine.traversal_engine
+    request = GraphQuery("n01b-recovery", QueryType.DEPENDENCY, ["module:app"])
+    before = traversal.native_execution_counter_snapshot()
+    with monkeypatch.context() as patch:
+        # Force an incorrect native adjacency result while preserving the
+        # canonical projection, so the real reference parity check fails.
+        patch.setattr(traversal.adapter, "iter_adjacent_edge_occurrences", lambda *args: ())
+        with pytest.raises(RuntimeError, match="parity_mismatch"):
+            engine.execute(request)
+    failed = traversal.native_execution_counter_snapshot()
+    assert len(engine.memory) == 0
+    assert failed["queries_attempted"] - before["queries_attempted"] == 1
+    assert failed["queries_failed"] - before["queries_failed"] == 1
+    assert failed["parity_failures"] - before["parity_failures"] == 1
+    assert failed["native_adjacency_lookups"] > before["native_adjacency_lookups"]
+
+    result = engine.execute(request)
+    after = traversal.native_execution_counter_snapshot()
+    record = result.metadata["backend_analysis_execution"]
+    assert result.status is AnalysisStatus.COMPLETED
+    assert result.discovered_entities == ("module:lib",)
+    assert record["walks_attempted"] == record["walks_succeeded"] == 1
+    assert record["walks_failed"] == record["parity_failures"] == 0
+    assert record["parity_verified_walks"] == 1
+    for field in ("native_adjacency_lookups", "native_edge_occurrences_read"):
+        assert record[field] == after[field] - failed[field]
+    assert len(engine.memory) == 1

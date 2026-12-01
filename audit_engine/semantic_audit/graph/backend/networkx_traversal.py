@@ -396,6 +396,9 @@ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
             }
             raise
 
+    def native_execution_counter_snapshot(self) -> dict[str, int]:
+        return {key: self._metrics[key] for key in self.NATIVE_EXECUTION_COUNTER_KEYS}
+
     def result_metadata(self) -> dict:
         return {
             "computation_backend": "networkx",

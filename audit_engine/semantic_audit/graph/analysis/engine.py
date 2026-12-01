@@ -94,7 +94,49 @@ class GraphAnalysisEngine:
         if graph_fingerprint(self._caller_graph) != self._source_fingerprint:
             raise RuntimeError(f"canonical_graph_changed:{boundary}")
 
+    def _analysis_execution_metadata(
+        self,
+        before: dict[str, int] | None,
+        result: GraphAnalysisResult,
+    ) -> dict | None:
+        after = self.traversal_engine.native_execution_counter_snapshot()
+        if before is None and after is None:
+            return None
+        if before is None or after is None or before.keys() != after.keys():
+            raise RuntimeError("native_execution_counter_scope_changed")
+        delta = {key: after[key] - before[key] for key in before}
+        if any(value < 0 for value in delta.values()):
+            raise RuntimeError("native_execution_counter_regressed")
+
+        # Counts describe the executed walks, not a proof of semantic
+        # completeness. A bounded walk can succeed and return partial evidence.
+        # Neither projection audits nor reference parity work is counted as
+        # native adjacency. This is a per-analysis delta, not a run identity.
+        record = {
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "analysis_status": result.status.value,
+            "walks_attempted": delta["queries_attempted"],
+            "walks_succeeded": delta["queries_succeeded"],
+            "walks_failed": delta["queries_failed"],
+            "parity_verified_walks": delta["parity_verified_queries"],
+            "parity_failures": delta["parity_failures"],
+            "native_adjacency_lookups": delta["native_adjacency_lookups"],
+            "native_edge_occurrences_read": delta["native_edge_occurrences_read"],
+        }
+        if "cycle_analysis_status" in result.metadata:
+            # The existing impact analyzer computes SCCs by scanning canonical
+            # edges, independently of native traversal. This is descriptive
+            # scope/status, not a claim that the scan completed.
+            record["canonical_cycle_scan"] = {
+                "computation_backend": "python_canonical",
+                "status": result.metadata["cycle_analysis_status"],
+                "edge_count": result.metadata["cycle_scan_edge_count"],
+            }
+        return record
+
     def execute(self, query: GraphQuery) -> GraphAnalysisResult:
+        """Execute one synchronous analysis; do not interleave engine calls."""
         self._assert_snapshot_unchanged("before_analysis")
         validate_query(query, self.graph)
 
@@ -104,10 +146,14 @@ class GraphAnalysisEngine:
                 f"No G3 analyzer is registered for {query.query_type.value!r}."
             )
 
+        counter_before = self.traversal_engine.native_execution_counter_snapshot()
         primitive_result = analyzer.analyze(query)
         self._assert_snapshot_unchanged("after_analysis")
+        execution_metadata = self._analysis_execution_metadata(counter_before, primitive_result)
         result_metadata = dict(primitive_result.metadata)
         result_metadata.update(self.traversal_engine.result_metadata())
+        if execution_metadata is not None:
+            result_metadata["backend_analysis_execution"] = execution_metadata
         result = replace(
             primitive_result,
             metadata=result_metadata,

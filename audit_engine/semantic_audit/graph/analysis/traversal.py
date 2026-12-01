@@ -83,6 +83,14 @@ class GraphTraversalEngine:
 
     ALGORITHM = "deterministic_breadth_first_search"
 
+    # Monotonic traversal counters only. Projection gauges, library-specific
+    # diagnostics, and cumulative context-tool counters are deliberately absent.
+    NATIVE_EXECUTION_COUNTER_KEYS = (
+        "queries_attempted", "queries_succeeded", "queries_failed",
+        "parity_verified_queries", "parity_failures",
+        "native_adjacency_lookups", "native_edge_occurrences_read",
+    )
+
     def __init__(self, graph: SemanticGraph):
         self.graph = graph
 
@@ -98,6 +106,15 @@ class GraphTraversalEngine:
             "computation_algorithm": self.ALGORITHM,
             "backend_parity_status": "reference_implementation",
         }
+
+    def native_execution_counter_snapshot(self) -> dict[str, int] | None:
+        """Return detached native traversal counters, or None if unmeasured.
+
+        This lightweight hook must not execute graph operations or call the
+        richer runtime report. Reference traversal does not measure these
+        counters; absence is distinct from a measured zero.
+        """
+        return None
 
     def runtime_report(self) -> dict:
         """Static backend identity; concrete adapters may add execution counters."""
