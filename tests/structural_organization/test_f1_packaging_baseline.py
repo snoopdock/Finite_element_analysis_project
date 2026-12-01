@@ -1,0 +1,286 @@
+"""F1 packaging baseline: trusted pinned source, disposable builds and installs.
+
+No production configuration changes, no dependency downloads, no checkout builds.
+This is a baseline experiment, not evidence that the proposed GE package exists.
+"""
+from __future__ import annotations
+
+import ast
+import hashlib
+import importlib.metadata
+import json
+import os
+from pathlib import Path, PurePosixPath
+import shutil
+import subprocess
+import sys
+import tarfile
+import tomllib
+import zipfile
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+MODEL = "audit_engine/semantic_audit/core/semantic_graph.py"
+ENUM = "audit_engine/semantic_audit/graph/analysis/models.py"
+SCHEMAS = {
+    "audit_engine/decision_ledger/schemas/" + name
+    for name in ("ledger-event-v1.schema.json", "evidence-bundle-v1.schema.json",
+                 "trust-configuration-v1.schema.json")
+}
+DOMAIN_DATA = {"graph_engine/impact_schema.json", "graph_engine/impact_profiles/GE-03.yaml"}
+REQUIRED = {MODEL, ENUM} | SCHEMAS
+MAX_BYTES = 128 * 1024 * 1024
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def command(args, cwd, timeout=180):
+    env = {k: v for k, v in os.environ.items()
+           if k not in {"PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP"} and not k.startswith("PIP_")}
+    env.update(PIP_NO_INDEX="1", PIP_DISABLE_PIP_VERSION_CHECK="1",
+               PYTHONNOUSERSITE="1", PYTHONDONTWRITEBYTECODE="1")
+    p = subprocess.run([str(x) for x in args], cwd=cwd, env=env, capture_output=True,
+                       timeout=timeout, check=False)
+    assert p.returncode == 0, (
+        f"{args[:4]} failed ({p.returncode}):\n"
+        + (p.stdout + b"\n" + p.stderr).decode("utf-8", "replace")[-8000:]
+    )
+    return p.stdout
+
+
+def git(*args):
+    return command(["git", "-C", ROOT, *args], ROOT)
+
+
+def safe_name(name):
+    p = PurePosixPath(name)
+    if not name or p.is_absolute() or "\\" in name or ".." in p.parts or not p.parts:
+        raise ValueError(f"unsafe archive member: {name!r}")
+    return p
+
+
+def unpack_tar(archive, target):
+    """Extract only ordinary file/dir entries, never links/devices."""
+    target.mkdir()
+    with tarfile.open(archive, "r:*") as stream:
+        seen = set()
+        total = 0
+        for member in stream:
+            path = safe_name(member.name)
+            if path in seen:
+                raise ValueError(f"duplicate archive path: {path}")
+            seen.add(path)
+            destination = target.joinpath(*path.parts)
+            if member.isdir():
+                destination.mkdir(parents=True, exist_ok=True)
+            elif member.isfile():
+                total += member.size
+                if total > MAX_BYTES:
+                    raise ValueError("archive byte budget exceeded")
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                source = stream.extractfile(member)
+                if source is None:
+                    raise ValueError(f"unreadable archive member: {path}")
+                with source, destination.open("xb") as out:
+                    shutil.copyfileobj(source, out)
+            else:
+                raise ValueError(f"nonregular archive member: {path}")
+        return sorted(str(p) for p in seen)
+
+
+def stdlib_import_violations(source):
+    """Narrow static guard for the standalone model/enum source files only."""
+    violations = []
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Import):
+            modules = [alias.name for alias in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            if node.level:
+                violations.append((node.lineno, "relative import"))
+                continue
+            modules = [node.module or ""]
+        else:
+            continue
+        for module in modules:
+            if module.split(".")[0] not in sys.stdlib_module_names:
+                violations.append((node.lineno, module))
+    return sorted(violations)
+
+
+def test_f1_narrow_stdlib_boundary_with_negative_controls():
+    assert stdlib_import_violations("from dataclasses import dataclass\nimport enum") == []
+    assert stdlib_import_violations("import audit_engine\nfrom networkx import Graph") == [
+        (1, "audit_engine"), (2, "networkx"),
+    ]
+    assert stdlib_import_violations("from .other import X") == [(1, "relative import")]
+    for rel in (MODEL, ENUM):
+        assert stdlib_import_violations(git("show", "HEAD:" + rel).decode("utf-8")) == []
+
+
+@pytest.mark.parametrize("name", ["../outside", "/absolute", "a/../../outside", "a\\b"])
+def test_f1_archive_path_guard(name):
+    with pytest.raises(ValueError):
+        safe_name(name)
+
+
+def test_f1_existing_package_configuration_is_characterized():
+    config = tomllib.loads(git("show", "HEAD:pyproject.toml").decode())
+    packages = config["tool"]["setuptools"]["packages"]["find"]
+    assert packages["namespaces"] is True
+    assert "audit_engine*" in packages["include"]
+    assert not any(p.startswith("graph_engine") for p in packages["include"])
+    assert "graph-core" in config["project"]["optional-dependencies"]
+    assert "graph-igraph" in config["project"]["optional-dependencies"]
+    manifest = git("show", "HEAD:MANIFEST.in").decode()
+    assert "include audit_engine/decision_ledger/schemas/*.json" in manifest
+    assert "prune audit_engine/decision_ledger/records" in manifest
+    for path in DOMAIN_DATA:
+        assert git("show", "HEAD:" + path)
+
+
+def build(source, output, kind):
+    output.mkdir()
+    code = (
+        "import sys; from setuptools import build_meta; "
+        "getattr(build_meta, sys.argv[1])(sys.argv[2])"
+    )
+    command([sys.executable, "-I", "-c", code, kind, output], source, timeout=240)
+    files = list(output.iterdir())
+    assert len(files) == 1, [p.name for p in files]
+    return files[0]
+
+
+def wheel_manifest(path, expected):
+    with zipfile.ZipFile(path) as archive:
+        members = archive.infolist()
+        names = [str(safe_name(m.filename)) for m in members if not m.is_dir()]
+        assert len(names) == len(set(names))
+        assert sum(m.file_size for m in members) <= MAX_BYTES
+        assert archive.testzip() is None
+        check_members(names)
+        for rel, content in expected.items():
+            assert archive.read(rel) == content, rel
+        metadata = [n for n in names if n.endswith(".dist-info/METADATA")]
+        assert len(metadata) == 1
+        data = archive.read(metadata[0]).decode("utf-8")
+        assert "Provides-Extra: graph-core" in data
+        assert "Provides-Extra: graph-igraph" in data
+        # The dependency contract is recorded rather than inferring it from installed libs.
+        return {"sha256": digest(path), "members": sorted(names),
+                "metadata_requirements": [s for s in data.splitlines()
+                                          if s.startswith(("Requires-Dist:", "Provides-Extra:", "Requires-Python:"))],
+                "compiled_or_cache_members": [n for n in names if n.endswith(".pyc") or "/__pycache__/" in n]}
+
+
+def check_members(names):
+    names = set(names)
+    assert REQUIRED <= names, sorted(REQUIRED - names)
+    assert not any(n.startswith("audit_engine/decision_ledger/records/") for n in names)
+    assert not any(n.startswith("graph_engine/") for n in names), (
+        "baseline distribution unexpectedly includes Graph Engine paths"
+    )
+
+
+INSTALL_PROBE = r"""
+import importlib.metadata
+import importlib.util
+import json
+from pathlib import Path
+import pickle
+import sys
+assert sys.prefix != sys.base_prefix
+for name in ("networkx", "scipy", "igraph", "graph_tool", "snap", "rdflib"):
+    assert importlib.util.find_spec(name) is None, name
+assert importlib.util.find_spec("graph_engine") is None
+from audit_engine.semantic_audit.core.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge
+from audit_engine.semantic_audit.graph.analysis.models import TraversalDirection, VerificationStatus
+from audit_engine.semantic_audit.graph.analysis import TraversalDirection as PublicDirection
+assert PublicDirection is TraversalDirection
+assert TraversalDirection("both") is TraversalDirection.BOTH
+assert VerificationStatus.OBSERVED.value == "observed"
+graph = SemanticGraph()
+graph.add_node(SemanticNode("a", "T"))
+graph.add_edge(SemanticEdge("a", "a", "R"))
+assert graph.to_dict() == {"nodes": [{"id": "a", "type": "T", "attributes": {}, "metadata": {}}],
+                           "edges": [{"source": "a", "target": "a", "relation": "R",
+                                      "attributes": {}, "metadata": {}}]}
+assert pickle.loads(b"caudit_engine.semantic_audit.core.semantic_graph\nSemanticGraph\n.") is SemanticGraph
+assert pickle.loads(b"caudit_engine.semantic_audit.graph.analysis.models\nTraversalDirection\n.") is TraversalDirection
+for cls in (SemanticGraph, SemanticNode, SemanticEdge, TraversalDirection):
+    module = sys.modules[cls.__module__]
+    assert Path(module.__file__).resolve().is_relative_to(Path(sys.prefix).resolve()), module.__file__
+assert not ({"networkx", "scipy", "igraph", "graph_tool", "snap", "rdflib"} & set(sys.modules))
+print(json.dumps({"distribution": importlib.metadata.version("fea_pipeline"),
+                  "defining_modules": {cls.__name__: cls.__module__ for cls in
+                                       (SemanticGraph, SemanticNode, SemanticEdge, TraversalDirection)},
+                  "optional_backends_absent": True, "legacy_imports": "passed"}, sort_keys=True))
+"""
+
+
+def install_probe(wheel, temp, label):
+    environment = temp / ("venv-" + label)
+    outside = temp / ("outside-" + label)
+    outside.mkdir()
+    command([sys.executable, "-I", "-m", "venv", environment], outside)
+    python = environment / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    command([python, "-I", "-m", "pip", "--isolated", "install", "--no-index",
+             "--no-deps", "--no-compile", wheel], outside)
+    return json.loads(command([python, "-I", "-c", INSTALL_PROBE], outside).decode())
+
+
+def test_f1_clean_distribution_baseline(tmp_path, record_testsuite_property):
+    # Reconstruct the exact tracked source, not a mutable checkout or cached build.
+    commit = git("rev-parse", "HEAD").decode().strip()
+    expected = {p: git("show", commit + ":" + p) for p in REQUIRED}
+    record_testsuite_property("f1_package_builder", json.dumps({
+        "commit": commit, "python": sys.version,
+        "setuptools": importlib.metadata.version("setuptools"),
+        "pip": importlib.metadata.version("pip"),
+        "wheel": next((d.version for d in importlib.metadata.distributions()
+                       if d.metadata["Name"].lower() == "wheel"), None),
+        "build_isolation": False, "dependency_downloads": False,
+    }, sort_keys=True))
+    archive = tmp_path / "source.tar"
+    archive.write_bytes(git("archive", "--format=tar", commit))
+    first = tmp_path / "source-for-sdist"
+    second = tmp_path / "source-for-wheel"
+    unpack_tar(archive, first)
+    unpack_tar(archive, second)
+    for source in (first, second):
+        for p, content in expected.items():
+            assert (source / p).read_bytes() == content
+        for p in DOMAIN_DATA:
+            assert (source / p).is_file()
+    sdist = build(first, tmp_path / "sdist", "build_sdist")
+    direct_wheel = build(second, tmp_path / "direct-wheel", "build_wheel")
+    expanded = tmp_path / "expanded-sdist"
+    unpack_tar(sdist, expanded)
+    roots = list(expanded.iterdir())
+    assert len(roots) == 1 and roots[0].is_dir()
+    source = roots[0]
+    names = sorted(p.relative_to(source).as_posix() for p in source.rglob("*") if p.is_file())
+    check_members(names)
+    for p, content in expected.items():
+        assert (source / p).read_bytes() == content
+    rebuilt = build(source, tmp_path / "rebuilt-wheel", "build_wheel")
+    direct = wheel_manifest(direct_wheel, expected)
+    indirect = wheel_manifest(rebuilt, expected)
+    report = {
+        "commit": commit, "source_archive_sha256": digest(archive),
+        "sdist": {"sha256": digest(sdist), "members": names,
+                  "compiled_or_cache_members": [n for n in names if n.endswith(".pyc") or "/__pycache__/" in n]},
+        "direct_wheel": direct, "sdist_rebuilt_wheel": indirect,
+        "wheel_member_difference": {
+            "direct_only": sorted(set(direct["members"]) - set(indirect["members"])),
+            "rebuilt_only": sorted(set(indirect["members"]) - set(direct["members"])),
+        },
+        "direct_install": install_probe(direct_wheel, tmp_path, "direct"),
+        "sdist_rebuilt_install": install_probe(rebuilt, tmp_path, "rebuilt"),
+    }
+    record_testsuite_property("f1_distribution_baseline", json.dumps(report, sort_keys=True))
+    assert direct["metadata_requirements"] == indirect["metadata_requirements"]
+    # This experiment intentionally does not equate archive bytes or assert
+    # whole-repository installation correctness from four import probes.

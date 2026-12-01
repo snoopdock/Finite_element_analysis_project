@@ -1,0 +1,11 @@
+id: G3.0.2
+name: AE-46 F1 residual compatibility and clean distribution baseline
+# Explicit foundational profile, does not supersede G9.42.
+# Builds are disposable and offline with respect to package indexes.
+target_tests:
+  - tests/structural_organization/test_f1_residual_compatibility.py
+  - tests/structural_organization/test_f1_packaging_baseline.py
+  - tests/semantic_graph/test_f1_baseline_characterization.py
+regression:
+  enabled: false
+  path: tests/
