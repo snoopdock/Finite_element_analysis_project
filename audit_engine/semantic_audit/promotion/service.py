@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+
 from audit_engine.semantic_audit.core.semantic_graph import SemanticEdge, SemanticGraph
 from audit_engine.semantic_audit.graph.analysis.identity import edge_fingerprint, graph_fingerprint
 from audit_engine.semantic_audit.graph.analysis.models import VerificationStatus
@@ -11,6 +13,8 @@ from audit_engine.semantic_audit.verification import (
     VerificationObligation,
     VerificationReceipt,
 )
+
+from audit_engine.semantic_audit.verification.integrity import validate_receipt_identity
 
 from .models import CandidatePromotionPolicy, CandidatePromotionResult
 
@@ -28,22 +32,81 @@ class CandidatePromotionService:
 
     The service mutates only the target canonical graph supplied by the caller.
     It never promotes from a model response directly and never infers missing
-    semantic identities.
+    semantic identities. The supported admission proof is a full-triple
+    observation-contract v1.0.0 receipt from the trusted verification service,
+    with one selected matching observation and its associated evidence.
+    Digest validation is integrity checking, not author authentication or
+    current-source freshness validation; callers retain those responsibilities.
     """
 
     @staticmethod
     def _binding_matches(candidate: CandidateKnowledge, obligation: VerificationObligation) -> bool:
         params = obligation.parameters
-        candidate_id = params.get("candidate_id")
-        if candidate_id is not None and str(candidate_id) != candidate.candidate_id:
-            return False
+        expected = {
+            "candidate_id": candidate.candidate_id,
+            "subject_id": candidate.subject_id,
+            "predicate": candidate.predicate,
+            "object_id": candidate.object_id,
+        }
+        return all(
+            params.get(key) is not None and str(params[key]) == value
+            for key, value in expected.items()
+        )
+
+    @staticmethod
+    def _relation_proof_refusal(
+        candidate: CandidateKnowledge,
+        obligation: VerificationObligation,
+        receipt: VerificationReceipt,
+    ) -> str | None:
+        # Admit only the understood v1.0.0 observation-contract property.
+        # An allowlist restricts verifier eligibility; it does not turn a
+        # provenance or other property confirmation into a relation proof.
+        if (
+            obligation.obligation_type != "observation_contract"
+            or receipt.verifier_id != "observation-contract"
+            or receipt.verifier_version != "1.0.0"
+            or (
+                obligation.requested_verifier_ids
+                and receipt.verifier_id not in obligation.requested_verifier_ids
+            )
+        ):
+            return "relationship_verification_scope_unsupported"
+
         expected = {
             "subject_id": candidate.subject_id,
             "predicate": candidate.predicate,
             "object_id": candidate.object_id,
         }
-        supplied = {key: params.get(key) for key in expected if params.get(key) is not None}
-        return bool(supplied) and all(str(supplied[key]) == expected[key] for key in supplied)
+        actual = receipt.details.get("expected")
+        if not isinstance(actual, Mapping):
+            return "relationship_verification_scope_unsupported"
+        if set(actual) != set(expected) or any(
+            str(actual[key]) != value for key, value in expected.items()
+        ):
+            return "relationship_verification_scope_unsupported"
+
+        # The existing verifier confirms any matching observation and returns
+        # the selected evidence union. For a single selected matching
+        # observation the existing service validates the witness association.
+        # Multiple observations require separate association-bound proofs;
+        # do not infer which witness belongs to the match from the union.
+        matched = receipt.details.get("matched_observation_ids")
+        if (
+            len(obligation.observation_ids) != 1
+            or not isinstance(matched, (list, tuple))
+            or tuple(matched) != obligation.observation_ids
+        ):
+            return "relationship_witness_scope_ambiguous"
+
+        if (
+            not candidate.evidence_ids
+            or not receipt.evidence_ids
+            or not set(candidate.evidence_ids).issubset(receipt.evidence_ids)
+            or set(receipt.evidence_ids) != set(obligation.evidence_ids)
+        ):
+            return "candidate_evidence_not_verified"
+        return None
 
     def promote(
         self,
@@ -59,6 +122,10 @@ class CandidatePromotionService:
             return CandidatePromotionResult(candidate.candidate_id, False, "candidate_not_proposed")
         if receipt.obligation_id != obligation.obligation_id:
             return CandidatePromotionResult(candidate.candidate_id, False, "receipt_obligation_mismatch")
+        try:
+            validate_receipt_identity(receipt, obligation)
+        except (ValueError, TypeError, AttributeError):
+            return CandidatePromotionResult(candidate.candidate_id, False, "receipt_integrity_invalid")
         if receipt.decision is not VerificationDecision.CONFIRMED:
             return CandidatePromotionResult(candidate.candidate_id, False, "verification_not_confirmed")
         actual_rank = _STATE_RANK.get(receipt.evidence_state, -1)
@@ -69,6 +136,9 @@ class CandidatePromotionService:
             return CandidatePromotionResult(candidate.candidate_id, False, "verifier_not_allowed")
         if not self._binding_matches(candidate, obligation):
             return CandidatePromotionResult(candidate.candidate_id, False, "candidate_binding_mismatch")
+        refusal = self._relation_proof_refusal(candidate, obligation, receipt)
+        if refusal is not None:
+            return CandidatePromotionResult(candidate.candidate_id, False, refusal)
         if not target_graph.has_node(candidate.subject_id) or not target_graph.has_node(candidate.object_id):
             return CandidatePromotionResult(candidate.candidate_id, False, "canonical_endpoint_missing")
 

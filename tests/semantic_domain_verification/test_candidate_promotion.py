@@ -1,6 +1,5 @@
 from copy import deepcopy
-
-import pytest
+from dataclasses import replace
 
 from audit_engine.semantic_audit.graph.analysis.identity import graph_fingerprint
 from audit_engine.semantic_audit.verification.integrity import validate_receipt_identity
@@ -153,14 +152,8 @@ def test_promotion_policy_can_require_validated_evidence(dependency_result, veri
     ).promoted
 
 
-# AE-46 S1.20A.3: P01-P03. These are normative refusal tests, not tests
-# endorsing the currently predicted behavior. Only the exact unsupported
-# admission with its observed mutation is quarantined. Setup, verification,
-# integrity and unrelated mutation failures must remain ordinary failures.
-class UnsupportedCandidateAdmission(AssertionError):
-    """The specific source-predicted admission gap was reproduced."""
-
-
+# AE-46 S1.20A.3: P01-P03 reproduced on run 46709850915.
+# These are now unconditional normative refusal tests.
 def _observation(result, subject, predicate, object_id):
     matches = [
         item for item in result.observations
@@ -193,7 +186,7 @@ def _verified_receipt(service, result, obligation, verifier_id, source_graph):
     return receipt
 
 
-def _assert_refused_without_mutation(candidate, obligation, receipt, *, case):
+def _assert_refused_without_mutation(candidate, obligation, receipt, *, reason):
     graph = target_graph()
     before = deepcopy(graph.to_dict())
     fingerprint_before = graph_fingerprint(graph)
@@ -214,40 +207,12 @@ def _assert_refused_without_mutation(candidate, obligation, receipt, *, case):
         policy=policy,
     )
     assert result.candidate_id == candidate.candidate_id
-    if result.promoted:
-        # Quarantine only the precise predicted outcome. An accepted result
-        # without the matching insertion, or an unrelated mutation, is a real
-        # failure rather than an expected failure.
-        assert receipt.decision is VerificationDecision.CONFIRMED
-        assert receipt.evidence_state is VerificationStatus.VALIDATED
-        assert result.reason == "promoted"
-        assert result.graph_fingerprint_before == fingerprint_before
-        assert result.graph_fingerprint_after == graph_fingerprint(graph)
-        assert result.graph_fingerprint_after != fingerprint_before
-        assert graph.to_dict()["nodes"] == before["nodes"]
-        assert len(graph.edges) == 1
-        edge = graph.edges[0]
-        assert (edge.source_id, edge.relation_type, edge.target_id) == (
-            candidate.subject_id, candidate.predicate, candidate.object_id
-        )
-        assert edge.metadata["promotion"]["receipt_id"] == receipt.receipt_id
-        assert edge.metadata["promotion"]["candidate_id"] == candidate.candidate_id
-        raise UnsupportedCandidateAdmission(
-            f"{case}: confirmed {obligation.obligation_type} receipt admitted "
-            f"unsupported {candidate.subject_id} {candidate.predicate} "
-            f"{candidate.object_id} into the target graph"
-        )
-
-    assert result.reason and result.reason != "promoted"
+    assert not result.promoted
+    assert result.reason == reason
     assert graph.to_dict() == before
     assert graph_fingerprint(graph) == fingerprint_before
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=UnsupportedCandidateAdmission,
-    reason="AE-46 P01: partial predicate proof may admit a reversed relation",
-)
 def test_p01_predicate_only_receipt_cannot_admit_reversed_relation(
     domain_graph, dependency_result, verification_service
 ):
@@ -280,14 +245,9 @@ def test_p01_predicate_only_receipt_cannot_admit_reversed_relation(
     assert tuple(receipt.details["matched_observation_ids"]) == (
         observed.observation_id,
     )
-    _assert_refused_without_mutation(candidate, obligation, receipt, case="P01")
+    _assert_refused_without_mutation(candidate, obligation, receipt, reason="candidate_binding_mismatch")
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=UnsupportedCandidateAdmission,
-    reason="AE-46 P02: selected witness may belong only to a nonmatching observation",
-)
 def test_p02_unrelated_selected_witness_cannot_justify_candidate(
     domain_graph, dependency_result, verification_service
 ):
@@ -321,23 +281,20 @@ def test_p02_unrelated_selected_witness_cannot_justify_candidate(
         verification_service, dependency_result, obligation,
         "observation-contract", domain_graph,
     )
-    # A corrected verifier may refuse confirmation earlier; in that case
-    # admission must still refuse. If it confirms, prove the exact mismatch.
-    if receipt.decision is VerificationDecision.CONFIRMED:
-        assert receipt.evidence_state is VerificationStatus.VALIDATED
-        assert tuple(receipt.details["matched_observation_ids"]) == (
-            matched.observation_id,
-        )
-        assert set(receipt.evidence_ids) == set(other.evidence_ids)
-        assert set(receipt.evidence_ids).isdisjoint(matched.evidence_ids)
-    _assert_refused_without_mutation(candidate, obligation, receipt, case="P02")
+    # The general verifier still confirms its stated existential contract.
+    # Admission must not use a union of witnesses as a single-relation proof.
+    assert receipt.decision is VerificationDecision.CONFIRMED
+    assert receipt.evidence_state is VerificationStatus.VALIDATED
+    assert tuple(receipt.details["matched_observation_ids"]) == (
+        matched.observation_id,
+    )
+    assert set(receipt.evidence_ids) == set(other.evidence_ids)
+    assert set(receipt.evidence_ids).isdisjoint(matched.evidence_ids)
+    _assert_refused_without_mutation(
+        candidate, obligation, receipt, reason="relationship_witness_scope_ambiguous"
+    )
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=UnsupportedCandidateAdmission,
-    reason="AE-46 P03: provenance-completeness proof may substitute for relation proof",
-)
 def test_p03_provenance_receipt_cannot_admit_unproved_relation(
     domain_graph, dependency_result, verification_service
 ):
@@ -371,4 +328,44 @@ def test_p03_provenance_receipt_cannot_admit_unproved_relation(
     assert receipt.evidence_state is VerificationStatus.VALIDATED
     assert tuple(receipt.details["required_paths"]) == ("edge_metadata.source_id",)
     assert not receipt.details["missing_by_evidence"]
-    _assert_refused_without_mutation(candidate, obligation, receipt, case="P03")
+    _assert_refused_without_mutation(candidate, obligation, receipt, reason="relationship_verification_scope_unsupported")
+
+
+def test_p04_altered_receipt_cannot_authorize_admission(
+    dependency_result, verification_service
+):
+    candidate, obligation, receipt = _verified_candidate(
+        dependency_result, verification_service
+    )
+    altered = replace(receipt, graph_fingerprint="graph:altered")
+    _assert_refused_without_mutation(
+        candidate, obligation, altered, reason="receipt_integrity_invalid"
+    )
+
+
+def test_single_observation_proof_must_cover_candidate_evidence(
+    domain_graph, dependency_result, verification_service
+):
+    matched = _observation(dependency_result, "prod", "DEPENDS_ON", "exp")
+    other = _observation(dependency_result, "prod", "DEPENDS_ON", "stable")
+    assert set(matched.evidence_ids).isdisjoint(other.evidence_ids)
+    candidate = CandidateKnowledge.create(
+        subject_id="prod", predicate="DEPENDS_ON", object_id="exp",
+        evidence_ids=other.evidence_ids,
+    )
+    obligation = VerificationObligation.from_analysis_result(
+        dependency_result,
+        obligation_type="observation_contract",
+        observation_ids=[matched.observation_id],
+        evidence_ids=matched.evidence_ids,
+        requested_verifier_ids=["observation-contract"],
+        parameters=_candidate_parameters(candidate),
+    )
+    receipt = _verified_receipt(
+        verification_service, dependency_result, obligation,
+        "observation-contract", domain_graph,
+    )
+    assert receipt.decision is VerificationDecision.CONFIRMED
+    _assert_refused_without_mutation(
+        candidate, obligation, receipt, reason="candidate_evidence_not_verified"
+    )
