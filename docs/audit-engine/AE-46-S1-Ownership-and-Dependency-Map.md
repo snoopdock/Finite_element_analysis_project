@@ -4,7 +4,7 @@
 **Target branch:** `stage1/section-uuids`  
 **Governing roadmap:** [AE-46 Structural Organization Roadmap](AE-46-Structural-Organization-Roadmap.md)  
 **Scope:** Audit Engine and shared Graph Engine only  
-**Latest verified branch tip:** `2876701898c220c89c50ce58ff11cebbcf1c1cf7` (2026-12-01). The source baseline remains `bda7ed221b30e55257891d2b87f7d20d76b4a7e4`. The ten commits after `22d645998c0e43a88e99bec6869ceecf796aee66` changed only these two AE-46 Markdown records; no runtime source, tests, workflows, package metadata, dependency declarations or directory paths changed.
+**Source inspection base:** `2876701898c220c89c50ce58ff11cebbcf1c1cf7` (2026-12-01). The source baseline remains `bda7ed221b30e55257891d2b87f7d20d76b4a7e4`. The ten commits after `22d645998c0e43a88e99bec6869ceecf796aee66` and the subsequent AE-46 documentation updates changed only these two Markdown records; no runtime source, tests, workflows, package metadata, dependency declarations or directory paths changed.
 
 ## 1. S1 objective
 
@@ -677,7 +677,7 @@ Disposition: keep persistent scientific state, scientific integration, RDF/OWL m
 ### 24.1 Exact revision and evidence boundary
 
 - Branch: `stage1/section-uuids`.
-- Latest verified branch tip: `2876701898c220c89c50ce58ff11cebbcf1c1cf7`.
+- Source inspection base: `2876701898c220c89c50ce58ff11cebbcf1c1cf7`.
 - The branch comparison from `22d645998c0e43a88e99bec6869ceecf796aee66` to this tip reports ten commits and changes only the two existing AE-46 Markdown records.
 - The source baseline remains `bda7ed221b30e55257891d2b87f7d20d76b4a7e4`; no runtime, test, workflow, packaging, dependency or directory change occurred in that interval.
 - The recursive tree contains 2,363 blob paths and 580 Markdown files; GitHub reports the tree as untruncated.
