@@ -224,3 +224,139 @@ def test_graph_neighbors_schema_advertises_bounded_change_set(tmp_path):
     schema = definition["function"]["parameters"]
     assert schema["properties"]["changed_nodes"]["maxItems"] == 24
     assert "node" in schema["required"]
+
+
+@pytest.mark.parametrize("backend", ["networkx", "scipy"])
+def test_n01a_characterize_impact_native_execution_scopes(backend, monkeypatch):
+    """Distinguish native operation counts from the legacy last-walk field.
+
+    Characterization, not acceptance of whole-analysis telemetry completeness.
+    Preserve this legacy field's meaning when a whole-analysis record is added.
+    """
+    graph = change_set_graph()
+    engine = GraphAnalysisEngine(
+        graph, traversal_backend=backend, verify_backend_parity=True
+    )
+    traversal = engine.traversal_engine
+    real_adjacency = traversal.adapter.iter_adjacent_edge_occurrences
+    real_walk = traversal.walk
+    impact = engine._analyzers[QueryType.IMPACT]
+    real_cycles = impact._dependency_cycles
+
+    # Measure actual adapter calls and returned occurrence counts, rather
+    # than deriving the oracle from the metadata under examination.
+    adjacency_reads = []
+    walks = []
+    cycle_scans = []
+
+    def counted_adjacency(node_id, direction):
+        records = real_adjacency(node_id, direction)
+        adjacency_reads.append((node_id, direction, len(records)))
+        return records
+
+    def counted_walk(*args, **kwargs):
+        start = len(adjacency_reads)
+        result = real_walk(*args, **kwargs)
+        reads = adjacency_reads[start:]
+        walks.append({
+            "native_adjacency_lookups": len(reads),
+            "native_edge_occurrences_read": sum(item[2] for item in reads),
+        })
+        return result
+
+    def counted_cycles(*args, **kwargs):
+        start = len(adjacency_reads)
+        walk_start = len(walks)
+        result = real_cycles(*args, **kwargs)
+        # This SCC implementation scans canonical edges. It must not be
+        # counted as native adjacency or as a separate native walk.
+        assert len(adjacency_reads) == start
+        assert len(walks) == walk_start
+        cycle_scans.append(result[-1])
+        return result
+
+    monkeypatch.setattr(
+        traversal.adapter, "iter_adjacent_edge_occurrences", counted_adjacency
+    )
+    monkeypatch.setattr(traversal, "walk", counted_walk)
+    monkeypatch.setattr(impact, "_dependency_cycles", counted_cycles)
+
+    def counters():
+        return dict(traversal.runtime_report()["backend_execution"])
+
+    def delta(before, after, key):
+        return after[key] - before[key]
+
+    before = counters()
+    result = engine.execute(query())
+    after = counters()
+
+    # Independent semantic controls for the existing fixture, as well as
+    # reference comparison. Counters alone cannot establish useful output.
+    assert result.status is AnalysisStatus.COMPLETED
+    candidates = {
+        item["node_id"]: item for item in result.metadata["impact_candidates"]
+    }
+    assert candidates["module:consumer"]["affected_by"] == [
+        "file:src/app.py", "file:src/lib.py"
+    ]
+    assert result.metadata["cycle_analysis_status"] == "complete"
+    assert len(result.metadata["dependency_cycles"]) == 1
+    assert result.metadata["dependency_cycles"][0]["node_ids"] == [
+        "module:app", "module:lib"
+    ]
+    assert cycle_scans == [len(graph.edges)]
+    assert result.metadata["cycle_scan_edge_count"] == len(graph.edges)
+
+    reference = GraphAnalysisEngine(graph).execute(query())
+    assert result.discovered_entities == reference.discovered_entities
+    assert result.observations == reference.observations
+    assert result.evidence == reference.evidence
+    assert result.metadata["impact_candidates"] == reference.metadata["impact_candidates"]
+
+    assert result.metadata["computation_backend"] == backend
+    assert len(walks) > 1
+    assert delta(before, after, "queries_attempted") == len(walks)
+    assert delta(before, after, "queries_succeeded") == len(walks)
+    assert delta(before, after, "parity_verified_queries") == len(walks)
+    assert delta(before, after, "queries_failed") == 0
+    assert delta(before, after, "parity_failures") == 0
+
+    totals = {
+        "native_adjacency_lookups": len(adjacency_reads),
+        "native_edge_occurrences_read": sum(item[2] for item in adjacency_reads),
+    }
+    for key, total in totals.items():
+        assert total == sum(item[key] for item in walks)
+        assert delta(before, after, key) == total
+    assert totals["native_adjacency_lookups"] > walks[-1]["native_adjacency_lookups"]
+    assert totals["native_edge_occurrences_read"] > 0
+    # Existing public result field describes the final walk only.
+    assert result.metadata["backend_native_query_metrics"] == walks[-1]
+    assert result.metadata["backend_native_query_metrics"] != totals
+
+    # Next query deliberately has a zero-depth traversal, so it performs
+    # no local adjacency lookup. It must not inherit the impact counters.
+    read_count, walk_count = len(adjacency_reads), len(walks)
+    next_result = engine.execute(GraphQuery(
+        "n01a-zero-depth", QueryType.DEPENDENCY, ["module:app"],
+        {"max_depth": 0},
+    ))
+    final = counters()
+    assert next_result.status is AnalysisStatus.NO_MATCH
+    assert not next_result.discovered_entities
+    assert not next_result.observations
+    assert not next_result.evidence
+    assert len(adjacency_reads) == read_count
+    assert len(walks) == walk_count + 1
+    assert delta(after, final, "queries_attempted") == 1
+    assert delta(after, final, "queries_succeeded") == 1
+    assert delta(after, final, "parity_verified_queries") == 1
+    assert next_result.metadata["backend_native_query_metrics"] == {
+        "native_adjacency_lookups": 0,
+        "native_edge_occurrences_read": 0,
+    }
+    for key in totals:
+        assert delta(after, final, key) == 0
+    # A subsequent query must not mutate the prior result's metadata.
+    assert result.metadata["backend_native_query_metrics"] == walks[walk_count - 1]
