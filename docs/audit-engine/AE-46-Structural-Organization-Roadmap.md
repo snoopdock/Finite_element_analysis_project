@@ -546,9 +546,25 @@ Combining these operations into one large commit would make regressions difficul
 ### 17.7 Current position and next finite work
 
 - S1.3 is closed for migration planning with explicit evidence bounds; it is not a claim that the complete codebase has been digested.
-- S1.4, S1.5 and S1.6 remain the active S1 tasks.
+- S1.4 has a first implementation checkpoint: neutral memory ownership/default wiring and focused structural tests are committed; independent execution without the current `audit_engine.*` package imports remains an open exit gate. S1.5 and S1.6 remain active.
 - After S1 is complete, P0/P1 must establish a complete file-level digestion ledger for the entire in-scope Audit Engine and Graph Engine implementation. Existing inventories and ownership notes are inputs to this ledger, not substitutes for it.
 - The first digestion batches should follow dependency cohesion rather than milestone chronology. The canonical graph model, query contracts, analysis contracts and backend execution contracts are natural early candidates, while their Audit Engine consumers are inspected alongside them.
 - No broad migration or functional rewrite begins until the complete digestion and responsibility maps establish what is being reorganized.
 
 **Governing rule:** understand → classify → contract → group → migrate → verify. Repeat in finite batches until the full in-scope implementation has a defensible owner, location, contract and verification basis.
+
+
+## 18. S1.4 implementation checkpoint — 2026-12-01
+
+S1.4 has progressed from a recorded ownership decision to a bounded source implementation on `stage1/section-uuids`.
+
+- `GraphAnalysisMemory` is now the canonical in-memory graph-analysis workspace.
+- `GraphAnalysisEngine` and `SemanticGraphAnalysisService` use it as their default and type contract.
+- `AuditWorkingMemory` remains only as an identity compatibility alias for the previously exported name; there is no duplicate implementation.
+- Existing storage, collision, staleness and stale-ID semantics are preserved.
+- Focused tests cover neutral defaults, direct-engine construction, compatibility identity and the absence of an Audit Engine import from the memory implementation.
+- No source file was moved; no package metadata, dependencies, workflows or directories were changed.
+
+The exact implementation and test commits, along with the remaining proof boundary, are recorded in §12.1 of the S1 Ownership and Dependency Map.
+
+**S1.4 is PARTIALLY IMPLEMENTED, NOT CLOSED.** The current graph runtime still lives under `audit_engine/semantic_audit/graph/` and imports the canonical graph model and query contracts through `audit_engine.*` paths. Therefore, a test claiming the complete Graph Engine initializes and executes without Audit Engine imports would be false at this stage. The remaining independent-execution test must be completed after the dependency-closed extraction into the top-level `graph_engine/` package. This is a package-boundary prerequisite, not a reason to create a parallel memory framework or prematurely move files during S1.
