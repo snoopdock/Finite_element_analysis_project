@@ -820,3 +820,19 @@ Findings:
 **S1.10-B8: BOUNDED EVOLUTION MEMORY/REPLAY BATCH COMPLETE.** Only documentation changed. Tests were inspected, not executed. Whole-repository preflight remains open; no extraction or API implementation is authorized.
 
 **Next finite batch:** inspect the large re-verification execution module and the remaining evolution impact/invalidation/propagation/planning modules, then complete their callers and contract schema inventory. Decide whether neutral snapshots/deltas/topology should be Graph Engine primitives and keep all Audit artifact orchestration in Audit Engine.
+
+
+### 41. S1.10-B9 impact, planning and execution contracts — 2026-12-01
+
+The bounded G3.2 policy/execution review is recorded in [AE-46-S1.10-B9-Impact-Planning-and-Execution-Contracts.md](AE-46-S1.10-B9-Impact-Planning-and-Execution-Contracts.md).
+
+Findings:
+- Impact profiles, invalidation and propagation operate over Audit artifact types (GraphAnalysisResult, VerificationReceipt, AuditFinding) and encode Audit evidence policy; keep them in Audit Engine.
+- Re-verification planning is policy-versioned triage, not a generic scheduler. Priority order is user-facing and prerequisites remain explicit.
+- The 466-line executor calls Graph Engine for analysis replay but also owns Audit verification obligations, VerificationService, RuleEvaluator, FindingFactory and reconciliation; it must remain Audit-owned.
+- Execution is explicit and non-persistent; the separate execution-memory recorder persists outputs. Per-task failures are represented rather than silently discarded.
+- The package-specific test inventory has no dedicated test_execution.py. This is a bounded test-coverage gap, not proof no execution tests exist elsewhere. Add/locate structural and behavioral tests before migrating this executor.
+
+**S1.10-B9: BOUNDED IMPACT/PLANNING/EXECUTION BATCH COMPLETE.** Only documentation changed. Tests were inspected, not executed. Whole-repository preflight remains open; no extraction or API implementation is authorized.
+
+**Next finite batch:** enumerate all production and test callers of SemanticGraphEvolutionService, GraphSnapshot, GraphDelta, IncrementalReverificationService, IncrementalReverificationExecutor, audit memory and their serialized schemas. Then reconcile the Graph Engine target tree to explicitly decide the home for neutral snapshot/delta/topology primitives.
