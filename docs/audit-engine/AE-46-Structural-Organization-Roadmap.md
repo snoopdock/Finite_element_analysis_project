@@ -364,3 +364,17 @@ The S1 consumer map now records the bounded reference scan and its limits in [AE
 The S1 ownership record was revalidated against branch HEAD `22d645998c0e43a88e99bec6869ceecf796aee66`. The two commits after the previously recorded S1 HEAD changed only the AE-46 S1 and roadmap Markdown records; the source baseline remains `bda7ed221b30e55257891d2b87f7d20d76b4a7e4`, with no intervening runtime, test, workflow, packaging, dependency or directory changes.
 
 The complete graph-runtime path inventory was rechecked. The shared runtime remains under `audit_engine/semantic_audit/graph/`, the canonical graph model remains under `audit_engine/semantic_audit/core/`, and top-level `graph_engine/` remains a configuration-only shell. The existing S1 ownership decisions are unchanged. S1.3 remains open because the remaining documentation/configuration reference sweep and final consumer reconciliation have not been completed. No source movement or package creation is authorized.
+
+
+## S1 continuation — workflow and packaging census refresh (2026-12-01)
+
+S1.3 now includes a complete inspection of the 54 workflow YAML files present under `.github/workflows/` at branch HEAD `bb5b1df09e44ca9eae57655620fc121d5506a0ed`, plus an expanded but still bounded graph-focused documentation scan. The evidence is recorded in section 20 of [AE-46 S1 — Ownership and Dependency Map](AE-46-S1-Ownership-and-Dependency-Map.md).
+
+Key structural implications:
+- The E85 and M7.4 backend workflows have direct old-runtime path filters that must change atomically with any later package move.
+- Many other workflows select tests from `tests/semantic_graph/` for AE-32C evidence, provenance, source-snapshot and epistemic work. This directory is a mixed test collection and must not be moved wholesale into Graph Engine.
+- Domain command modules for RDF/OWL and scientific integration remain Audit/domain-owned and must keep their current module entry points during the first shared-runtime extraction.
+- `pyproject.toml` omits `graph_engine*` from package discovery, while `requirements.txt` installs several graph libraries in the base environment despite graph optional extras. Both are migration constraints, not changes to make during S1.
+- Graph-level JSON serialization, backend provenance artifacts, benchmark/campaign modules and the GE-03 impact profile remain unresolved or validation/domain-owned; they are not automatically part of the shared runtime.
+
+**Status remains S1 IN PROGRESS.** The workflow census is complete, but the full documentation/configuration and source-wide symbol/reference reconciliation is not. No source move, package creation, import rewrite, dependency change or test/workflow modification is authorized.
