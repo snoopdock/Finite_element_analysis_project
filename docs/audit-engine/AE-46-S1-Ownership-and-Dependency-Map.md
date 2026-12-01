@@ -545,3 +545,44 @@ A reconciliation of the documentation scan ledger against the branch tree identi
 This closes the **98-file graph-focused filename-selected subset**, not the repository-wide documentation census. The exact branch tree contains 580 Markdown files; 482 files outside this selected subset have not been exhaustively scanned in this continuation. Some may contain incidental graph references even though their filenames do not identify them as graph-focused. The previous 275-file targeted documentation/configuration scan remains a separate bounded scan; its overlap with this 98-file set is not summed or treated as additional unique coverage.
 
 **S1.3 remains SUBSTANTIAL PARTIAL.** The 54 workflow YAML files and 98-file graph-focused documentation subset are now checked, but source-wide symbol/reference reconciliation and the full documentation/configuration census remain open. No source move is authorized.
+
+
+## 22. S1.3 focused source-consumer reconciliation — serializers, provenance and backend tests (2026-12-01)
+
+A focused follow-up opened the relevant implementation modules and 20 test/tool candidates selected by serializer, provenance, artifact, benchmark, impact and backend-conformance responsibilities.
+
+### 22.1 Confirmed test consumers
+
+| Consumer | Exact dependency found | Ownership implication |
+|---|---|---|
+| `tests/semantic_graph/test_analysis_serialization.py` | Imports and exercises `AnalysisArtifactSerializer` from the graph analysis package | Direct test consumer of the versioned analysis-result serializer; retain as a Graph Engine contract test after import migration. |
+| `tests/semantic_graph/test_analysis_engine_service.py` | Imports `SemanticGraphAnalysisService`, `GraphQuery`, `QueryType`, and `AuditWorkingMemory`; explicitly constructs the current memory type | Direct service/memory compatibility test. It must be rewritten to assert the neutral Graph Engine memory contract and prove the service no longer needs Audit Engine imports. |
+| `tests/semantic_graph/test_g3_models.py`, `test_analysis_identity.py` | Import public analysis and query package exports | Public package re-export compatibility obligations. |
+| `tests/semantic_graph/test_gb01_optional_native_backends.py` | Imports canonical model, `BackendFactory`, selector, capability registry, execution context, pipeline and optional-backend support | Direct backend contract and factory tests; move imports with the backend package, preserving optional-library behavior. |
+| `tests/semantic_graph/test_m1_adapter_protocol_networkx.py` | Imports canonical model, traversal vocabulary, reference traversal, adapter interface, NetworkX adapter and NetworkX traversal engine | Direct adapter protocol and native traversal consumers. |
+| `tests/semantic_graph/test_gb011_snap_python39_compat.py` | Imports canonical model, factory, execution context and projection support; asserts SNAP factory registry entry | SNAP adapter registration and Python-version compatibility obligation. |
+| `tests/semantic_graph/test_snap_worker_adapter.py`, `test_snap_worker_docker_lifecycle.py` | Import the SNAP worker adapter and monkeypatch fully qualified old module paths such as `audit_engine.semantic_audit.graph.backend.snap_worker_adapter.subprocess.run` | Migration must update monkeypatch target strings as well as ordinary imports. A source-only import rewrite is insufficient. |
+| `tests/semantic_graph/test_g6_backend_benchmark.py`, `test_g62_backend_benchmark_campaign.py` | Import benchmark and campaign modules from `graph.backend` | Benchmark tests validate tooling, not Graph Engine runtime ownership. Keep benchmark/campaign outside the shared runtime and decide their Audit-owned tooling destination separately. |
+| `tests/semantic_graph/test_ge03_native_impact_analysis.py`, `test_ri03_rdflib_provenance_audit.py` | Exercise `PersistentDomainGraphStore` and scientific graph state | Domain-state consumers; do not move these tests or their implementation into Graph Engine. |
+
+The focused scan also inspected `tools/gb05_native_backend_performance_benchmark.py`, `tools/gb06_source_snapshot_integrity_benchmark.py`, and selected AE-32D validation tools. Their responsibility remains validation/campaign tooling rather than Graph Engine runtime.
+
+### 22.2 Serializer and provenance disposition
+
+- `analysis/serialization.py` exposes `AnalysisArtifactSerializer` for `GraphAnalysisResult`; the direct test consumer above confirms this is an established analysis artifact contract and a shared Graph Engine candidate.
+- `graph/serializer.py` exposes `serialize_graph()` and writes `SemanticGraph.to_dict()`. No direct caller was identified in the focused test/tool set. Keep unresolved; do not merge it with analysis serialization or delete it without a broader reference scan.
+- `backend/provenance.py`, `provenance_serializer.py`, `provenance_artifact.py` and `artifact_metadata.py` are structurally plausible backend provenance utilities. No direct production call chain or focused test consumer was identified in the files inspected here. Keep unresolved and outside the approved move set pending a complete symbol scan.
+- `backend_benchmark.py` imports `PersistentDomainGraphStore` as well as NetworkX/SciPy and the canonical model. This confirms it is not a clean, domain-neutral runtime adapter. Keep it outside Graph Engine runtime and separate benchmark evidence from backend capability/selection authority.
+
+### 22.3 Remaining proof obligations
+
+The scan is deliberately scoped to likely consumers; it does not prove that the serializer or provenance artifact writer is unused. Before any retirement or move decision, search every Python source, test, script and configuration surface for:
+- `serialize_graph`;
+- `ProvenanceArtifactWriter`, `ProvenanceSerializer`, `ArtifactMetadata`;
+- `ProvenanceRecord`, `TransformationRecord`, `LossAssessment`;
+- benchmark module imports and module invocations;
+- `PersistentDomainGraphStore` imports outside its domain integration/test boundary.
+
+Also preserve string-based monkeypatch paths and dynamic module loaders in the final compatibility inventory.
+
+**S1.3 remains SUBSTANTIAL PARTIAL.** This focused source-consumer reconciliation identifies concrete test obligations and sharpens the unresolved artifact decisions; it does not close the full source-wide symbol/reference census or authorize source movement.
