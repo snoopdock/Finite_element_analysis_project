@@ -803,3 +803,20 @@ The inspected AE32A/AE32B/AE32C/AE32D tests outside tests/semantic_graph/ are Au
 **S1.10-B7: BOUNDED EXTERNAL-TEST/EVOLUTION BATCH COMPLETE.** Only documentation changed. Tests were inspected, not executed. Whole-repository preflight remains open; no extraction or API implementation is authorized.
 
 **Next finite batch:** finish the evolution package's persistence/execution lifecycle and caller inventory; inspect remaining graph-related external test modules; then use the complete recursive tree as the basis for the static path/reference ledger and schema/fixture inventory. Do not start migration until the candidate architecture is reconciled with the neutral snapshot/delta/topology layer and the Audit-only reverification layer.
+
+
+### 40. S1.10-B8 evolution memory and replay contracts — 2026-12-01
+
+The bounded G3.2 memory/replay lifecycle review is recorded in [AE-46-S1.10-B8-Evolution-Memory-and-Replay-Contracts.md](AE-46-S1.10-B8-Evolution-Memory-and-Replay-Contracts.md).
+
+Findings:
+- AuditLongTermMemory is an append-only, deterministic, collision-checked, frozen-payload record store with schema semantic_audit_memory/v1. Its module explicitly forbids promotion, finding validation and canonical graph mutation; it remains Audit-owned.
+- AuditMemoryQueryService provides deterministic, read-only, AND-combined queries over Audit artifact/snapshot/receipt/rule fields; it remains Audit-owned.
+- ReverificationExecutionMemoryRecorder performs explicit persistence and binds records to the execution after-snapshot; execution does not persist implicitly.
+- Replay and obligation rebasing invoke Graph Engine service contracts but remain Audit workflows because they manage verification obligations and evidence selection.
+- Artifact reconciliation is explicitly Audit-specific and non-destructive; its schema is semantic_artifact_reconciliation/v1.
+- The small evolution JSON helper has unresolved callers and must not be conflated with graph or analysis serializers.
+
+**S1.10-B8: BOUNDED EVOLUTION MEMORY/REPLAY BATCH COMPLETE.** Only documentation changed. Tests were inspected, not executed. Whole-repository preflight remains open; no extraction or API implementation is authorized.
+
+**Next finite batch:** inspect the large re-verification execution module and the remaining evolution impact/invalidation/propagation/planning modules, then complete their callers and contract schema inventory. Decide whether neutral snapshots/deltas/topology should be Graph Engine primitives and keep all Audit artifact orchestration in Audit Engine.
