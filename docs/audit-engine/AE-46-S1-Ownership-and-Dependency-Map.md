@@ -1138,7 +1138,7 @@ The tree intentionally does **not** contain:
 
 These are concrete blockers to a safe source extraction, not reasons to abandon the target architecture:
 
-1. **Audit impact is still wired into the nominally shared analysis engine.** `GraphAnalysisEngine` imports and registers `ImpactAnalyzer` for `QueryType.IMPACT`, while `ImpactAnalyzer` hard-codes software-repository relation and ownership vocabularies and builds audit-oriented candidate metadata. S1.5 assigns that policy to Audit Engine, but the current dispatch path crosses the boundary. Before moving either file, P1/P4 must choose and test one explicit seam: (a) a narrow analyzer-injection contract, (b) a separate Audit Engine impact facade over shared traversal, or (c) a demonstrated generic algorithm with domain policy supplied explicitly. Do not silently leave the import in Graph Engine or invent a broad plugin framework.
+1. **Audit impact is still wired into the nominally shared analysis engine.** `GraphAnalysisEngine` imports and registers `ImpactAnalyzer` for `QueryType.IMPACT`, while `ImpactAnalyzer` hard-codes software-repository relation and ownership vocabularies and builds audit-oriented candidate metadata. S1.5 assigns that policy to Audit Engine, but the current dispatch path crosses the boundary. The preferred minimal seam is an optional per-call analyzer argument on the Graph Engine engine/service (one analyzer supplied for one query, no global registry or discovery framework). The Audit Engine facade constructs its own `ImpactAnalyzer` using the shared engine's graph/traversal context and supplies it only for `QueryType.IMPACT`. Graph Engine retains generic query validation, snapshot guards, result identity/context enrichment and memory publication; it has no import or default registration of the Audit analyzer. Confirm this contract and its behavior tests during P1/P4 before implementing it. Do not silently leave the import in Graph Engine or build a broad plugin framework.
 2. **Traversal vocabulary currently points the wrong way.** `backend/adapter_interface.py` imports `TraversalDirection` from `analysis.models`. A neutral contract location is proposed in §29.2; its exact contents and import compatibility must be established before moving adapters.
 3. **Audit-specific backend configuration leaks into shared execution.** `BackendFactory` builds module names under `audit_engine.semantic_audit.graph.backend` and switches SNAP worker behavior using `AE32C_SNAP_WORKER_IMAGE`. `NativeAdapterGraphTraversalEngine` currently labels execution as `ae32b_semantic_traversal`. The migration must replace package-root assumptions and decide how to preserve old environment-variable/configuration compatibility without making Graph Engine depend on AE-32 policy.
 4. **Capability and acceptance state are currently mixed.** `BackendCapabilityRegistry` reports availability/capability values alongside `api_compatibility`, conformance, repository conformance and `production_approval`. Graph Engine may report observed capabilities; Audit Engine owns acceptance/approval policy. The neutral registry contract must distinguish those facts before the registry is moved.
@@ -1174,7 +1174,7 @@ Compatibility shims are temporary migration devices, not permanent dual ownershi
 
 The candidate layout is responsibility-based and keeps Graph Engine separate from Audit Engine and future scientific/document integrations. The following finite items remain before S1.6 can close:
 
-1. Resolve the Audit impact-dispatch seam in §29.4 and update the public query/analyzer contract decision.
+1. Confirm and test the preferred per-call analyzer seam in §29.4; keep Audit impact ownership in the Audit facade and avoid a global plugin registry.
 2. Decide the exact neutral location and compatibility path for traversal-direction vocabulary.
 3. Define the backend capability-versus-acceptance boundary and neutralize AE-32-specific worker/task configuration.
 4. Complete the branch-pinned whole-repository old-path/dynamic-import/monkeypatch/serialized-schema/workflow preflight required by §27.3.
@@ -1182,3 +1182,25 @@ The candidate layout is responsibility-based and keeps Graph Engine separate fro
 6. Produce a dependency-closed batch order and rollback matrix for the first source extraction; verify package discovery and optional dependency design without applying them yet.
 
 No source files or directories are moved by S1.6. The target tree remains a reviewed candidate until each blocker is resolved. S1.4 remains partially implemented pending independent Graph Engine execution after extraction; S1.5 is first-pass complete with the impact-dispatch caveat above.
+
+
+### 29.8 Preferred minimal Audit-impact dispatch contract
+
+The source and test review supports the following narrow contract as the best fit for the current design:
+
+- `GraphAnalysisEngine` owns the shared lifecycle: graph snapshot guards, query validation, traversal context, result metadata/identity enrichment, and `GraphAnalysisMemory` publication.
+- The shared engine's built-in analyzer map contains only domain-neutral structural, dependency and path analysis. It does not import or instantiate `ImpactAnalyzer`.
+- The engine/service may accept an optional analyzer for a single execution. The analyzer implements the already-observed `analyze(GraphQuery) -> GraphAnalysisResult` behavior; no registry, auto-discovery, plugin package or backend-specific extension framework is introduced.
+- The Audit Engine's existing public facade remains the compatibility entry point for repository-audit callers. It owns and constructs `ImpactAnalyzer`, passes it only when the query type is `IMPACT`, and delegates the shared execution lifecycle to Graph Engine.
+- A direct Graph Engine `IMPACT` request without a supplied analyzer returns the existing unsupported-query failure rather than silently invoking Audit policy.
+- Keep `QueryType.IMPACT` and `AnalysisType.IMPACT` only if P1/P4 confirms they are neutral request/result vocabulary. Their current maximum change-set constraints and validation must be checked for domain neutrality; otherwise separate Audit-specific query constraints without changing the serialized contract silently.
+
+**Required behavior tests before accepting this seam:**
+1. Graph Engine can be imported and initialized without importing `audit_engine.*`.
+2. Graph Engine default structural/dependency/path behavior and result identity, snapshot guards and memory semantics remain unchanged.
+3. Graph Engine does not load or instantiate the Audit `ImpactAnalyzer`; unsupported `IMPACT` without an analyzer fails deterministically.
+4. The Audit facade supplies the existing analyzer for `IMPACT`, preserving all current E84 outcomes, multi-source budgets, ownership resolution, cycle evidence, selected-backend parity and report metadata.
+5. The supplied analyzer uses the same canonical graph snapshot and traversal backend as the shared engine; mutation guards and memory publication still apply.
+6. A second non-Audit analyzer can be supplied in a focused contract test without adding any Supervisor implementation or policy.
+
+This is a preferred design recorded for review, not an implemented code change. The implementation belongs in a separately bounded contract/behavior step after the relevant engine, analyzer, query and consumer files have been fully digested.
