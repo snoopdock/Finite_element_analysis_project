@@ -878,3 +878,24 @@ The current top-level graph_engine/ directory contains only two GE-03 metadata f
 The B10 snapshot record has been corrected after a deeper branch-pinned path inventory. The AE32C v1 source-bound manifest builder remains tools/ae32c_graph_snapshot.py. The opt-in v2 detached child-snapshot builder is audit_engine/semantic_audit/ae32c/graph_snapshot_v2.py, paired with graph_snapshot_v2_verifier.py and tests/semantic_graph/test_ae32c_graph_snapshot_v2.py. The previously tested candidate path graph_snapshot_v2_builder.py does not exist. The v2 builder explicitly leaves the v1 builder/base manifest untouched.
 
 This correction changes documentation only; no source or test behavior changed. It reinforces the separation between the G3.2 semantic graph evolution snapshots and the AE32C source-bound v1/v2 manifest lineage.
+
+
+### 45. S1.11 evolution caller inventory and neutral API split — 2026-12-01
+
+The bounded caller/API review is recorded in [AE-46-S1.11-Evolution-Caller-Inventory-and-Neutral-API-Split.md](AE-46-S1.11-Evolution-Caller-Inventory-and-Neutral-API-Split.md).
+
+Confirmed consumers:
+- GE-02 scientific persistent store calls the current Audit-namespaced SemanticGraphEvolutionService but consumes only graph_delta and topology_delta. This proves the need for a neutral GraphEvolutionService/GraphEvolution result.
+- AE-02 verified source-generation comparison has its own AuditSnapshot/VerifiedGeneration and AuditDelta, but derives canonical SemanticGraph projections and directly reuses G3 GraphSnapshot/GraphDelta. Keep its source evidence and impact plan in Audit Engine.
+- G3.2 IncrementalReverificationService, replay, reconciliation, verification and execution remain Audit-owned.
+- Validation tools 08/09/10 and their workflows are explicit path/command migration obligations.
+
+The recommended split is a neutral Graph Engine GraphEvolutionService/GraphEvolution result containing before/after snapshots, graph delta and descriptive topology only. Keep the existing Audit GraphEvolutionResult and SemanticGraphEvolutionService as a compatibility facade that adds invalidation_report and preserves semantic_graph_evolution_result/v1. Do not introduce a colliding GraphEvolutionResult class name in the new package.
+
+Contract finding: GraphDelta.to_dict() emits fully_removed_edge_fingerprints, but specs/schemas/semantic_graph_delta.schema.json omits this property while additionalProperties=false. Existing tests parse the schema but do not validate actual serialized GraphDelta instances. Correct this in a separate schema/test batch before extraction. No JSON Schemas were found for topology summary/delta, GraphEvolutionResult or IncrementalReverificationResult.
+
+The 14-file semantic_graph_evolution test package is separate from the 9-file semantic_reverification_execution suite. The latter includes test_execution.py with 10 tests. **B9 has been corrected**: the absence of a test_execution.py applied only to the former package, not the repository-wide executor test inventory.
+
+**S1.11: BOUNDED CALLER/API-SPLIT BATCH COMPLETE.** Only documentation changed. Tests inspected, not executed. Whole-repository caller preflight remains open; no extraction or API implementation is authorized.
+
+**Next finite batch:** inspect every workflow/tool/test consumer and remaining module references to GraphSnapshot, GraphDelta, TopologySummary/Delta and GraphEvolutionResult. Then resolve the GraphDelta schema-instance mismatch and decide the missing topology/evolution JSON schemas in an isolated contract change. Do not combine contract repair with source extraction.
