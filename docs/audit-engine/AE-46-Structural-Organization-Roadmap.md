@@ -451,3 +451,104 @@ This is a bounded evidence closure, not a claim that every file in the repositor
 The current exact branch HEAD before this documentation update was `8bdd6ef98730b2859586192cd46023103f879c52`. The recursive tree was complete (2,363 blobs; 1,294 Python files; 580 Markdown files). The twelve commits since `2876701898c220c89c50ce58ff11cebbcf1c1cf7` changed only the two AE-46 Markdown records; no runtime source or test/workflow/package/dependency structure changed.
 
 **S1 overall remains IN PROGRESS.** S1.4 still requires a neutral `GraphAnalysisMemory` contract and proof that shared analysis services can initialize and execute without Audit Engine imports. S1.5 mixed-domain classification and S1.6 target-layout/compatibility planning remain open. S1.3 closure does not authorize file movement, package creation or runtime changes.
+
+
+## 17. Governing method — complete digestion and bottom-up restructuring
+
+### 17.1 Objective
+
+The objective is not a cosmetic directory cleanup. It is to digest the complete in-scope Audit Engine and Graph Engine implementation, establish what every file and responsibility actually does, and then reorganize and rework that implementation into a coherent, testable structure that can be developed further without carrying forward accidental coupling or duplicated responsibilities.
+
+The user's defragmentation / merge-sort analogy is adopted as a planning principle:
+
+1. **Inventory before rearrangement.** Establish the complete set of files and their relationships before moving anything.
+2. **Understand small units first.** Digest modules and their contracts in finite batches, starting with dependencies and cohesive package groups.
+3. **Group by responsibility, not historical milestone.** Form small, internally coherent units; then combine those units into larger packages only where their contracts and dependencies justify it.
+4. **Preserve semantics while restructuring.** A file move, a responsibility split, a behavior change and a deletion are separate operations and require separate evidence.
+5. **Verify each merge.** Every restructuring batch must preserve or deliberately replace its public behavior, callers, data contracts and tests before the next batch begins.
+6. **Do not carry unresolved fragments forward.** Ambiguous ownership, unexplained imports, undocumented side effects or unverified behavior block the affected merge.
+
+The analogy does not mean mechanically merging files or reducing the number of files. A cohesive module may remain separate; a mixed module may need to be split; duplicate implementations may need one canonical owner; and some existing functionality may need to remain domain-specific.
+
+### 17.2 Scope boundary
+
+The digestion scope is:
+
+- All implementation files under `audit_engine/`, not only `audit_engine/semantic_audit/graph/`.
+- The existing top-level `graph_engine/` contents and the intended shared Graph Engine runtime responsibilities currently nested under Audit Engine.
+- Internal and external callers that establish behavior or compatibility: tests, scripts, tools, CLI entry points, workflows, package metadata, configuration, schemas and relevant documentation.
+- Third-party graph libraries and adapters only to the extent needed to establish their actual role, contracts, optionality and use by Graph Engine.
+
+The scope is not a license to absorb every graph-adjacent subsystem into Graph Engine. Audit-specific solvers, LLM/provider integration, repository investigation, evidence policy, remediation decisions and publication remain Audit Engine responsibilities unless an individual abstraction is demonstrated to be domain-neutral. A future scientific-content Supervisor is a separate consumer of shared Graph Engine capabilities; it is not a reason to duplicate Audit Engine or to move Audit-specific policy into Graph Engine.
+
+### 17.3 Finite roadmap and exit gates
+
+| Phase | Work unit | Required output | Exit gate |
+|---|---|---|---|
+| P0 — Baseline and scope lock | Pin branch/HEAD; enumerate in-scope trees and external consumers; record exclusions | Immutable inventory baseline and scope register | Every in-scope path has an inventory entry or an explicitly recorded exclusion |
+| P1 — Complete code digestion | Inspect every in-scope implementation file in bounded batches; record purpose, symbols, inputs/outputs, imports, callers, side effects, persistence, tests and unresolved questions | File-level digestion ledger with exact path and source anchor | 100% of in-scope implementation files classified; no unexplained file or implicit omission |
+| P2 — Responsibility clustering | Group digested modules by demonstrated responsibility and cohesion; identify mixed, duplicate, orphan-candidate and cross-cutting modules | Responsibility map and module-to-responsibility matrix | Every module has one primary owner, or a documented split/exception |
+| P3 — Dependency and behavior reconstruction | Trace static/dynamic imports, runtime call paths, data flow, state lifecycle, serialization, plugin/backend loading and error behavior | Dependency graph, execution-path map and behavior contracts | Critical runtime paths and dependency direction are understood; unresolved edges are isolated |
+| P4 — Contract and duplication resolution | Compare overlapping APIs, models, serializers, memories, factories and adapters; select canonical contracts or specify deliberate coexistence | Canonical API registry, deprecation/compatibility decisions and duplicate-resolution ledger | Every overlap has a decision; no silent API replacement |
+| P5 — Target architecture and tree | Design responsibility-based folders for Graph Engine and Audit Engine; specify public package exports and dependency direction | Reviewed target tree, package boundaries and import migration matrix | Every source module maps to a target location, split plan, retained location or retirement proposal |
+| P6 — Incremental structural migration | Move or split one dependency-closed responsibility group at a time; update imports, package discovery, workflow paths and compatibility shims in the same controlled unit | Small, reviewable migration commits and updated path ledger | Each batch passes import, structure, contract and regression checks before the next batch |
+| P7 — Functional rework | Repair or complete behavior only after ownership and contracts are stable; separate behavior changes from pure moves | Responsibility-level implementations and explicit behavior-change records | Each reworked function has tests for structure, behavior, failure modes and relevant invariants |
+| P8 — Integration and architecture verification | Verify Graph Engine independently, Audit Engine as a consumer, optional backends, and later-consumer neutrality | Conformance reports, dependency-direction checks and integration evidence | Graph Engine works without Audit Engine policy imports; Audit Engine consumes it through documented contracts |
+| P9 — Stabilized development baseline | Remove only proven obsolete compatibility paths; document remaining limitations and extension points | Stable responsibility-based tree, architecture guide and next-development backlog | No unresolved migration blocker; future work can target owned modules and contracts |
+
+No phase is considered complete merely because its document or directory exists. Its exit gate must be supported by repository evidence.
+
+### 17.4 File digestion record
+
+Every implementation file must receive a consistent record. At minimum:
+
+- Exact repository path, source branch and inspected commit.
+- Primary responsibility in one sentence.
+- Public classes, functions, constants and package exports.
+- Inputs, outputs, data models and serialized formats.
+- Internal imports, third-party imports and dynamic loading.
+- Known production callers, test callers, scripts/tools and workflow references.
+- Side effects, I/O, persistence, environment variables, subprocesses and network access.
+- State ownership, lifecycle and error/failure behavior.
+- Existing tests and the behaviors they actually establish.
+- Classification: shared Graph Engine, Audit Engine, domain integration, tooling/test support, mixed, duplicate candidate, historical or unresolved.
+- Proposed action: retain, move, split, merge, rewrite, wrap, deprecate or investigate further.
+- Evidence gaps and the exact condition needed to resolve them.
+
+A module is not "digested" merely because it was opened or its imports were listed. Its behavior and responsibility must be understood well enough to make a defensible ownership and migration decision. If behavior cannot be established from source and tests, mark it unresolved and create a finite investigation task.
+
+### 17.5 Batch protocol
+
+Work proceeds in small, dependency-aware batches. Each batch has a declared path range or cohesive package, a finite inspection checklist, a ledger update and a review checkpoint. The batch closes with:
+
+1. Files inspected and files deliberately deferred.
+2. Responsibility and dependency findings.
+3. Public API and caller impact.
+4. Tests and behavior evidence reviewed.
+5. Unresolved questions with named next actions.
+6. Whether the batch changes documentation only, structure only, or behavior.
+7. Exact commit and branch verification.
+
+Do not start a later batch while the current batch contains an unexplained dependency or an unrecorded ownership decision that affects it. A batch may be marked partially complete, but its incomplete items must remain visible.
+
+### 17.6 Separation of change types
+
+The following operations must be tracked separately:
+
+- **Inventory:** discover and record; no source changes.
+- **Structural move:** change path/package ownership without intentionally changing behavior.
+- **Responsibility split/merge:** change module boundaries and imports; requires contract mapping.
+- **Functional rework:** alter implementation behavior; requires behavior-specific tests and rationale.
+- **Retirement:** remove code only after all callers, compatibility obligations and persisted artifacts have been reconciled.
+
+Combining these operations into one large commit would make regressions difficult to locate and rollback difficult to perform. Prefer small commits that isolate one responsibility group and one class of change.
+
+### 17.7 Current position and next finite work
+
+- S1.3 is closed for migration planning with explicit evidence bounds; it is not a claim that the complete codebase has been digested.
+- S1.4, S1.5 and S1.6 remain the active S1 tasks.
+- After S1 is complete, P0/P1 must establish a complete file-level digestion ledger for the entire in-scope Audit Engine and Graph Engine implementation. Existing inventories and ownership notes are inputs to this ledger, not substitutes for it.
+- The first digestion batches should follow dependency cohesion rather than milestone chronology. The canonical graph model, query contracts, analysis contracts and backend execution contracts are natural early candidates, while their Audit Engine consumers are inspected alongside them.
+- No broad migration or functional rewrite begins until the complete digestion and responsibility maps establish what is being reorganized.
+
+**Governing rule:** understand → classify → contract → group → migrate → verify. Repeat in finite batches until the full in-scope implementation has a defensible owner, location, contract and verification basis.
