@@ -1246,3 +1246,26 @@ The core query and analysis contracts are suitable shared candidates, but severa
 Consumer review covered the G3 service/tests/validator and selected AE32C graph-rule/snapshot modules. It did not establish a complete repository-wide caller inventory. Tests were inspected, not executed.
 
 **S1.8: BOUNDED CONTRACT DIGESTION COMPLETE; CONSUMER INVENTORY PARTIAL; NOT EXTRACTION AUTHORIZATION.** No source, tests, package metadata, dependencies, workflows or directories changed. Complete P1 caller/compatibility preflight remains open.
+
+
+### 32. S1.9 analysis execution and adapter contract — 2026-12-01
+
+Detailed review: [AE-46-S1.9-Analysis-Execution-and-Adapter-Contract.md](AE-46-S1.9-Analysis-Execution-and-Adapter-Contract.md).
+
+The engine lifecycle is confirmed: caller graph fingerprint → owned canonical snapshot → analyzers bound to that snapshot/traversal → pre-analysis guard → generic query validation → analyzer execution → post-analysis guard → backend metadata/context/final identity enrichment → pre-publication guard → memory publication.
+
+The accepted ImpactAnalyzer boundary is refined to a **per-call analyzer factory/context**:
+- Graph Engine defines the neutral analyzer protocol and a narrow execution context.
+- The engine supplies its exact owned graph and traversal engine to the factory for that call.
+- Audit constructs ImpactAnalyzer from that context and passes it only for IMPACT.
+- No default Audit analyzer, global registry, auto-discovery or general plugin framework.
+- IMPACT without a supplied analyzer fails closed.
+- The shared engine validates result type, query identity, graph fingerprint, analysis type and source identity before publication.
+
+This is preferred over requiring Audit callers to reach into `service.engine` to construct a graph-bound analyzer. Existing `analyze(query)` remains valid; a keyword-only optional per-call provider is the compatibility-preserving extension.
+
+Mutation guards are boundary fingerprint checks, not locks: they do not prove absence of transient mutation reverted between checks or serialize concurrent mutation. Preserve the existing checks and do not overstate their guarantees.
+
+The direct adapter protocol currently imports `TraversalDirection` from analysis models. Move the enum to neutral Graph Engine contracts and retain an old-path re-export. Preserve exact native edge occurrence, self-loop, projection-integrity, no-fallback and parity behavior.
+
+**S1.9: BOUNDED EXECUTION/ADAPTER CONTRACT REVIEW COMPLETE.** The protocol is recommended, not implemented. Full caller/monkeypatch/dynamic-import inventory remains open; tests were inspected, not run. No source or directory move is authorized.
