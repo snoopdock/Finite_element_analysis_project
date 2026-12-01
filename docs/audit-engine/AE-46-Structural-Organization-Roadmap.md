@@ -1089,3 +1089,21 @@ Graph Engine is part of this repository. Do not create standalone distribution m
 ### Planning consequence
 
 This clarification refines the target architecture but does not authorize source movement or implementation. S1.20 remains PARTIAL / BLOCKED. Complete compatibility closure and the review of the forthcoming wiki entries are prerequisites to finalizing Graph Engine's internal module structure and extraction boundary. The pure-Python core and consumer-independence principles are accepted direction; detailed neurosymbolic capability decomposition remains open.
+
+
+## S1.20 historical wiki review — semantic meaning and G3 program
+
+**Review basis:** the project owner provided thirteen original GitHub wiki URLs on 2026-12-01. The connector rejected GitHub `/wiki/` fetches; public indexed mirror content was available for a substantial subset, but the complete current body and exact revision of every page were not independently verified. The detailed source link register, recovered design principles, source-access limits, and open verification tasks are recorded in [AE-46 S1.20, §12](AE-46-S1.20-Compatibility-Closure-and-Contract-Test-Specification.md).
+
+**Recovered historical thread:** original dependency/architecture checking for LLM-generated code → a canonical library-independent semantic graph with external graph libraries as computation adapters → semantic integrity and projection preservation → G3 primitive structural observations and provenance → explicit evidence verification, audit decisions and, conditionally, learned/neurosymbolic assistance. The historical *Semantic Graph Architecture Decision* explicitly treats extension to scientific reasoning as an ambition with distinct semantic requirements, not proof that code and science share one domain ontology.
+
+**Architectural invariants reinforced by the wiki:**
+- Representation, identity, ownership, vocabulary, semantic context and projection/loss determine whether a graph computation is meaningful.
+- Graph edges and paths, learned candidate relations, and structural metrics do not become verified semantic truths or Audit findings by themselves.
+- Preserve the distinction between canonical graph knowledge, graph/learned observations and consumer-specific verification/promotion/decision.
+- Preserve graph and semantic-context fingerprints for reproducibility and invalidation; backend-native identifiers do not become domain identities.
+- Keep RDF export, OWL reasoning, rule queries, PROV-O interoperability and potential formal methods as distinct choices rather than one mandatory stack.
+- The pure-Python canonical Graph Engine serves Audit and the future Scientific Supervisor as peer consumers; consumer vocabularies and policies remain with their owning domains.
+- Solver development remains deferred until the relevant consumer has concrete, validated decision cases.
+
+**Disposition:** This is documentation-level historical reconciliation, not proof of current runtime behavior. The thirteen wiki pages must still be revisited in authoritative full form where inaccessible, and their claims reconciled with branch-pinned source/contracts/tests. S1.20 remains **PARTIAL / BLOCKED**; no extraction authorization, source edit, runtime test or build was made by this review.
