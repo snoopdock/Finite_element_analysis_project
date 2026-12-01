@@ -766,3 +766,20 @@ Findings:
 **S1.10-B5: BOUNDED CORE-ANALYSIS TEST BATCH COMPLETE.** Only documentation changed. Tests were inspected, not executed. Whole-repository preflight remains open; no extraction or API implementation is authorized.
 
 **Next finite batch:** inspect the remaining test tree and fixture inventory, with priority on graph-related tests outside tests/semantic_graph/, direct service.engine access, GraphQueryResult, graph serializer and provenance serializer consumers. Then finish dynamic import, environment-variable, monkeypatch and serialized-artifact scanning.
+
+
+### 38. S1.10-B6 service exposure and serializer preflight — 2026-12-01
+
+The bounded caller/serializer batch is recorded in [AE-46-S1.10-B6-Service-Exposure-and-Serializer-Preflight.md](AE-46-S1.10-B6-Service-Exposure-and-Serializer-Preflight.md).
+
+A confirmed compatibility blocker is now recorded: AE32B directly accesses service.engine.traversal_engine in graph_runtime_report() and close(). The first bounded caller sample had not found these lines; this positive branch-pinned evidence supersedes the earlier provisional statement. Before privatizing internals, introduce stable service-level runtime-report and lifecycle-close operations, then retain compatibility bridges until the complete caller scan and tests confirm migration.
+
+The review also distinguishes:
+- GraphQueryResult as a public lightweight query projection whose direct runtime consumers remain unconfirmed;
+- AnalysisArtifactSerializer for GraphAnalysisResult bundles;
+- serialize_graph() for canonical graph JSON export, with caller/ownership unresolved and RDF/OWL framing in its module documentation;
+- backend ProvenanceRecord/TransformationRecord/LossAssessment in the current single module backend/provenance.py, not a nested provenance package.
+
+**S1.10-B6: BOUNDED SERVICE-EXPOSURE/SERIALIZER BATCH COMPLETE.** Only documentation changed. Tests were inspected, not executed. Whole-repository preflight remains open; no extraction or API implementation is authorized.
+
+**Next finite batch:** inspect the remaining tests outside tests/semantic_graph/ and fixtures, then perform a branch-pinned static reference scan for direct .engine/.traversal_engine use, GraphQueryResult, serialize_graph/semantic_graph.json, provenance model construction, dynamic imports, monkeypatch strings, environment variables and serialized schemas. Every reported absence must be bounded to a complete enumerated corpus.
