@@ -1028,3 +1028,20 @@ S1.19 is recorded in `AE-46-S1.19-Compatibility-Ledger-and-Extraction-Gate.md`.
 - No source, tests, workflows, schemas, dependencies, package metadata, or directories changed. Tests were not run.
 
 **Next step:** S1.20 — Compatibility Closure and Contract Test Specification. No source extraction is authorized until the remaining dependency closure is complete and re-pinned to the exact Stage1 HEAD.
+
+
+## S1.20 result — Compatibility closure and contract-test specification
+
+**Result:** PARTIAL / BLOCKED. The exact-HEAD inventory and first compatibility/contract-specification pass are recorded in [AE-46 S1.20 — Compatibility Closure and Contract Test Specification](AE-46-S1.20-Compatibility-Closure-and-Contract-Test-Specification.md), pinned to source HEAD `990ce9ba8784e295786ded0dc09c1185a08e9a24`.
+
+- The recursive Stage1 tree is complete and non-truncated: 2,386 blobs, including 1,294 Python files, 603 Markdown files, 197 YAML files, 55 YML files, 168 JSON files and 54 workflow YAML files.
+- The intended top-level `graph_engine/` currently contains only two data files, no Python runtime package, and is omitted from setuptools package discovery. The package/distribution decision and wheel/sdist acceptance tests are now explicit blockers.
+- The current `semantic_graph_analysis/v1` output couples graph observations to Audit `EvidenceRecord`, `VerificationStatus` and `verification_summary`. S1.20 specifies a graph-only v2 result, Audit-owned evidence projection and a v1 compatibility reader/facade; no serialized contract was changed.
+- Adapter/native/snapshot identity is specified as three distinct layers with a required explicit occurrence mapping and a conformance test suite for parallel edges, read-back, local adjacency, native telemetry and SNAP worker lifecycle.
+- The selected test ownership matrix and four representative workflow selectors were inspected. The full per-file/per-job matrix for all test files and 54 workflows remains open.
+- Scientific/SAT domain projection and its present RDF/OWL integration remain consumer-owned, not shared Graph Engine infrastructure. Provenance artifact writer/serializer caller tracing and external consumers remain unresolved.
+- No tests or builds were executed. No runtime source, tests, workflows, schemas, dependencies, package metadata or directories changed.
+
+**S1.20 is not accepted as complete.** The full contents-level repository scan, all-workflow selector matrix, all contract/profile/artifact/persisted-identifier scans, provenance caller graph, packaging execution evidence and external-consumer closure remain required. Source extraction remains unauthorized.
+
+**Next action:** continue the bounded S1.20 closure pass and re-pin every candidate/consumer to the then-current Stage1 HEAD before a separate extraction authorization review.
