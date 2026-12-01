@@ -934,7 +934,7 @@ These limits do not invalidate the responsibility map or the identified direct-c
 
 **S1.3: CLOSED FOR MIGRATION PLANNING, WITH THE ABOVE EVIDENCE BOUNDS.** The required consumer-to-module matrix and compatibility obligations are recorded with exact paths. The residual whole-repository lexical search is retained as a mandatory migration-preflight control, not represented as completed work. This closure does not assert that every incidental documentation string has been discovered, and it does not authorize source movement.
 
-S1.4 remains open until the neutral graph-analysis memory contract is implemented and proven independent of Audit Engine imports. S1.5 and S1.6 remain subject to their own exit evidence. No runtime source, tests, workflows, package metadata, dependencies or directories were changed in S1.3.
+S1.4 now has a neutral memory implementation and focused structural/behavioral tests, but remains open until the complete graph-analysis runtime can initialize and execute without Audit Engine imports after package-boundary extraction. S1.5 and S1.6 remain subject to their own exit evidence. This statement describes the current status; the preceding S1.3 closure remains a historical record of its documentation-only scope.
 
 
 ### 12.1 S1.4 implementation checkpoint — 2026-12-01
