@@ -852,3 +852,22 @@ Canonicalization also has two overlapping but non-byte-compatible implementation
 **S1.10-B10: BOUNDED SNAPSHOT/CANONICALIZATION BATCH COMPLETE.** Only documentation changed. Tests were inspected, not executed. Whole-repository preflight remains open; no extraction or API implementation is authorized.
 
 **Next finite batch:** inventory all callers and persisted consumers of AE32C snapshot v1/v2, canonicalize_graph/canonical_bytes and G3 graph_fingerprint/deterministic_id. Reconcile this with the neutral G3.2 snapshot/delta/topology candidate before proposing a shared Graph Engine canonicalization API.
+
+
+### 43. S1.10-B11 GE domain integration and shared evolution seam — 2026-12-01
+
+The bounded GE-01/02/03 reconciliation is recorded in [AE-46-S1.10-B11-GE-Domain-Integration-and-Shared-Evolution-Seam.md](AE-46-S1.10-B11-GE-Domain-Integration-and-Shared-Evolution-Seam.md).
+
+The review clarifies that the existing GE-01/02/03 track is scientific/domain integration, not the reusable Graph Engine runtime:
+- GE-01 maps scientific concepts/propositions/sources and verified G3.5 records into read-only GraphDomainView projections. This belongs to the future Supervisor/domain layer.
+- GE-02 persists those domain views in .graph-state/scientific with immutable CAS objects/commits/transitions, atomic HEAD, lock and expected-HEAD checks. It is domain persistence, not generic Graph Engine storage.
+- GE-03 emits review-only scientific dependency candidates using its own relation allowlist. It must not move into Graph Engine.
+- core/graph_state.py is a mutable legacy scientific knowledge-graph adapter, not the canonical Graph Engine model.
+
+A key extraction requirement is confirmed: GE-02 uses SemanticGraphEvolutionService only for graph_delta and topology_delta, not Audit artifact invalidation. The shared Graph Engine should therefore own neutral snapshot/delta/topology computation and a neutral graph-evolution service. Audit Engine retains SemanticGraphEvolutionService as a compatibility facade that adds Audit artifact invalidation. The future Supervisor/GE-02 store should consume the neutral service directly after equivalence is verified.
+
+The current top-level graph_engine/ directory contains only two GE-03 metadata files, not a Python runtime package. GE-03 profile metadata targets a stub test_ge03_impact_analysis.py, while validation/profiles/G4.3.yaml targets the substantive test_ge03_native_impact_analysis.py. Preserve this mismatch as a dedicated selector cleanup item; do not treat these metadata files as the future runtime package.
+
+**S1.10-B11: BOUNDED GE DOMAIN/EVOLUTION-SEAM BATCH COMPLETE.** Only documentation changed. Tests were inspected, not executed. Whole-repository preflight remains open; no extraction or API implementation is authorized.
+
+**Next finite batch:** correct the B10 v2-builder path inventory; then inspect all callers of SemanticGraphEvolutionService and the full neutral snapshot/delta/topology service contract. Use those callers to define a Graph Engine evolution API plus Audit compatibility facade before authorizing any move.
