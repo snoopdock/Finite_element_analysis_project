@@ -749,3 +749,20 @@ Findings:
 **S1.10-B4: BOUNDED SNAP/OPTIONAL-BACKEND TEST BATCH COMPLETE.** Only documentation changed. Tests were inspected, not executed. Whole-repository preflight remains open; no extraction or API implementation is authorized.
 
 **Next finite batch:** inspect the remaining graph test families (query validation, identity, result serialization, dependency/path/structural analysis, traversal and any remaining backend conformance tests), then inspect tests outside tests/semantic_graph/ for graph imports, static path references, monkeypatch targets and fixtures.
+
+
+### 37. S1.10-B5 core analysis test preflight — 2026-12-01
+
+The bounded core-analysis test batch is recorded in [AE-46-S1.10-B5-Core-Analysis-Test-Preflight.md](AE-46-S1.10-B5-Core-Analysis-Test-Preflight.md).
+
+Findings:
+- Fingerprint tests establish deterministic, insertion-order-independent graph identity and metadata-sensitive edge identity, but do not settle identical parallel edge occurrence identity.
+- Analysis bundle serialization tests concern GraphAnalysisResult artifacts and must not be conflated with the separate graph serializer.
+- Dependency tests exercise software-oriented default relations; a neutral relation-profile contract remains necessary.
+- Path, generic query validation and reference traversal tests are Graph Engine candidates; IMPACT-specific validation/policy remains Audit-owned.
+- Traversal tests cover direction, filters, cycles, bounds, evidence metadata and distinct parallel edges with different relations.
+- The candidate test_structural_analysis.py path does not exist at this inspected branch ref and is not a migration obligation.
+
+**S1.10-B5: BOUNDED CORE-ANALYSIS TEST BATCH COMPLETE.** Only documentation changed. Tests were inspected, not executed. Whole-repository preflight remains open; no extraction or API implementation is authorized.
+
+**Next finite batch:** inspect the remaining test tree and fixture inventory, with priority on graph-related tests outside tests/semantic_graph/, direct service.engine access, GraphQueryResult, graph serializer and provenance serializer consumers. Then finish dynamic import, environment-variable, monkeypatch and serialized-artifact scanning.
