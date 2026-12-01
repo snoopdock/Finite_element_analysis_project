@@ -1107,3 +1107,18 @@ This clarification refines the target architecture but does not authorize source
 - Solver development remains deferred until the relevant consumer has concrete, validated decision cases.
 
 **Disposition:** This is documentation-level historical reconciliation, not proof of current runtime behavior. The thirteen wiki pages must still be revisited in authoritative full form where inaccessible, and their claims reconciled with branch-pinned source/contracts/tests. S1.20 remains **PARTIAL / BLOCKED**; no extraction authorization, source edit, runtime test or build was made by this review.
+
+
+## S1.20A — Architectural intent reconciliation (in progress)
+
+**Baseline:** `99917aa047d348e5cfeddd2d69c46b4268adce4d`; **record:** [S1.20A architectural intent reconciliation](AE-46-S1.20A-Architectural-Intent-Reconciliation.md).
+
+The project owner's supplied wiki bodies and October Audit Engine charter now form a historical design basis alongside accepted ADRs, AE-33, AE-42 and the current owner direction. The initial ledger records 26 semantic/architectural invariants and distinguishes binding direction, historical design objectives and exploratory ideas. It retains the five Audit operating modes and C01–C15 historical acceptance corpus as traceability questions, not evidence that every requirement is either met or unmet. The current Audit Engine remains an externally activated, goal-directed repository-software investigator; Supervisor and scientific-content acceptance remain separate and deferred.
+
+- **A.1:** initial architectural intent ledger completed.
+- **A.2:** bounded initial source/concept reconnaissance started; 18 fetched files, including current graph/context/analysis/candidate models and relevant test-source assertions. Separate scientific and Audit candidate lifecycles require producer, verifier, authority and consumer tracing before any common contract is proposed.
+- **A.3:** implementation reconciliation OPEN.
+- **A.4:** authority/ownership reconciliation OPEN.
+- **A.5:** responsibility-based specification and bounded extraction plan OPEN.
+
+**Next action:** complete A.2 on a fresh Stage1 baseline, tracing concepts and actual five-mode entrypoints rather than relying on directory names. Then establish evidence-tiered implementation status and authority boundaries before finalizing Graph Engine structure. Existing S1.20 compatibility obligations remain open; S1.20A is IN PROGRESS and S1.20 is BLOCKED. No extraction, package/runtime edits, tests, builds, workflow changes, new branch, solver expansion or Supervisor implementation authorized by this record.
