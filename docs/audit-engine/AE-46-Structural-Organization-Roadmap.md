@@ -937,7 +937,7 @@ The review reconfirmed the public evolution package exports and exact source res
 
 The selected test set confirms distinct coverage for snapshot/delta/topology primitives, Audit incremental assessment/execution, and GE-02 persistence. The existing snapshot schema and GraphDelta schema are present; topology summary/delta and Audit composite evolution/incremental schemas remain absent. Existing YAML contracts already state that topology is descriptive and incremental reverification is Audit orchestration.
 
-**S1.14 bounded reconciliation complete; S1 overall remains IN PROGRESS.** The branch tree is complete (2,380 blobs; 1,294 Python files; 359 under `audit_engine/`), but this batch did not inspect all 1,294 files or all non-Python consumers. No “no other callers” conclusion is justified. GitHub code search remains default-branch indexed and was not used to establish Stage1 findings. No source, tests, workflows, schemas, package metadata, dependencies or directories changed; no extraction is authorized.
+**S1.14 bounded reconciliation complete; S1 overall remains IN PROGRESS.** The branch tree is complete (2,381 blobs; 1,294 Python files; 359 under `audit_engine/`), but this batch did not inspect all 1,294 files or all non-Python consumers. No “no other callers” conclusion is justified. GitHub code search remains default-branch indexed and was not used to establish Stage1 findings. No source, tests, workflows, schemas, package metadata, dependencies or directories changed; no extraction is authorized.
 
 
 ## S1.15 — Graph integration and compatibility-boundary preflight (2026-12-01)
@@ -973,4 +973,4 @@ Key findings:
 - SNAP worker protocol, request identity, timeout, container/process cleanup, environment variables and old dotted test monkeypatch paths are compatibility-critical.
 - Provenance serialization may be neutral, but direct artifact file writing and its schema/consumers remain unresolved.
 
-**S1.16 bounded preflight complete; S1 overall remains IN PROGRESS.** The branch tree is complete (2,601 blobs); this batch inspected a selected source/test slice only. No source, tests, workflows, schemas, package metadata, dependencies or directories changed; no extraction is authorized.
+**S1.16 bounded preflight complete; S1 overall remains IN PROGRESS.** The branch tree is complete (2,382 blobs); this batch inspected a selected source/test slice only. No source, tests, workflows, schemas, package metadata, dependencies or directories changed; no extraction is authorized.
