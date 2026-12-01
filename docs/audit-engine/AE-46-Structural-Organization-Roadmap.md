@@ -668,3 +668,18 @@ The reviewed consumer set includes G3 tests and validation tooling plus selected
 **S1.8 disposition:** bounded contract digestion complete; consumer inventory partial. No source or directory move is authorized.
 
 **Next finite step:** digest the backend-independent analysis engine/service integration and the direct backend adapter contract as a single dependency seam, focusing on the agreed per-call analyzer protocol, snapshot ownership/mutation guards, result publication, and traversal-direction inversion. Continue to defer backend package movement until these contracts and all relevant callers are recorded.
+
+
+## 23. S1.9 analysis execution and adapter contract — 2026-12-01
+
+The bounded review is recorded in `AE-46-S1.9-Analysis-Execution-and-Adapter-Contract.md` and summarized in §32 of the Ownership Map.
+
+The shared engine owns canonical snapshot creation, query validation, mutation guards, analyzer lifecycle, result enrichment, final identity and memory publication. The accepted Audit ImpactAnalyzer boundary is refined to a per-call analyzer factory/context: Graph Engine supplies the exact owned graph and traversal engine; Audit constructs its analyzer for that execution. No global registry or auto-discovery is introduced. Missing IMPACT analyzer fails closed.
+
+The review also confirms that fingerprint checks are operation-boundary mutation witnesses, not locks or proof against transient mutation reverted between checks. Preserve their current placement and document their limits.
+
+The adapter protocol currently depends on `TraversalDirection` in analysis models. Move the enum into neutral contracts and retain the old import as a compatibility re-export. Preserve native edge-occurrence semantics, projection revalidation, parity and explicit no-fallback behavior.
+
+**S1.9 disposition:** bounded execution/adapter contract review complete; recommended interface not implemented. Tests were inspected, not executed. Whole-repository caller/monkeypatch/dynamic-import preflight and backend execution digestion remain open. No source extraction is authorized.
+
+**Next finite step:** perform the whole-repository consumer and compatibility preflight for the S1.8/S1.9 contract set: public import paths, service/engine constructors and direct attribute access, query/enum references, analyzer construction, traversal-direction imports, dynamic imports, monkeypatch targets, tools, workflow selectors and serialized result consumers. Record exact matches and unresolved references before authorizing any behavior implementation or extraction batch.
