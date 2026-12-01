@@ -420,3 +420,46 @@ These are not all shared Graph Engine consumers. The RDF/domain command paths ar
 The scan above is deliberately reported as bounded, not exhaustive. The repository has 580 Markdown files and 543 files under `docs/`; only the 275-file targeted set described above was scanned in this pass. The complete documentation sweep, non-obvious string-built import paths outside the scanned patterns, and a final one-to-one reconciliation of every live consumer against the migration matrix remain open. No module is declared unused based on the bounded scan.
 
 **S1.3 remains SUBSTANTIAL PARTIAL.** This evidence improves the consumer map but does not satisfy the all-consumer acceptance criterion. No source move is authorized.
+
+
+## 19. S1 continuation — exact current HEAD and source revalidation (2026-12-01)
+
+### 19.1 Branch freshness
+
+- Branch: `stage1/section-uuids`.
+- Exact inspected HEAD before this documentation update: `22d645998c0e43a88e99bec6869ceecf796aee66`.
+- Compared with the prior recorded S1 inspection HEAD `3dcbf4414ab9b1de0b44625d570edb83a54e728c`, the two intervening commits changed only:
+  - this S1 ownership/dependency map;
+  - the AE-46 structural organization roadmap.
+- No runtime source, tests, workflows, package metadata, dependency declarations or directory paths changed in that interval.
+- The recursive tree at the current HEAD contains 2,582 paths and is not truncated.
+- The source baseline remains `bda7ed221b30e55257891d2b87f7d20d76b4a7e4`.
+
+### 19.2 Revalidation of the ownership boundary
+
+The current branch source was re-opened for the canonical model, graph service, graph analysis, backend contract, native adapter implementations, domain integration, and the complete 63-file graph-runtime path inventory.
+
+This revalidation confirms:
+
+- `graph_engine/` remains a configuration shell containing `impact_schema.json` and `impact_profiles/GE-03.yaml`; it is not yet a Python runtime package.
+- The canonical `SemanticGraph` remains at `audit_engine/semantic_audit/core/semantic_graph.py`. Its implementation remains library-independent and permits domain-neutral node and relation vocabularies.
+- The graph query, analysis and backend modules remain physically nested under `audit_engine/semantic_audit/graph/`.
+- Generic analysis modules still import the canonical model through `audit_engine.semantic_audit.core.semantic_graph`; the backend adapter contract still imports traversal vocabulary through the Audit Engine namespace.
+- The backend factory and analysis engine retain dynamic/lazy imports rooted at `audit_engine.semantic_audit.graph.backend`. These must be migrated atomically with the backend package, not treated as ordinary static-import replacements.
+- The analysis service still defaults to `AuditWorkingMemory`; the S1.4 decision to replace that ownership/name with a neutral graph-analysis result workspace remains unimplemented.
+- Scientific/RDF/OWL/document-domain integration remains in the same nested directory and must remain outside a wholesale shared-runtime move.
+
+This is source revalidation, not a new consumer census. It does not close the outstanding documentation/configuration reference sweep or prove that any module is unused.
+
+### 19.3 S1 disposition
+
+- S1.1 remains PASS; its recorded source baseline is unchanged.
+- S1.2 remains FIRST-PASS COMPLETE; current source revalidation found no structural change to the 63-file graph runtime.
+- S1.3 remains SUBSTANTIAL PARTIAL. The full all-documentation reference sweep, dynamic/string-built reference reconciliation, and one-to-one consumer-to-module closure are still outstanding.
+- S1.4 remains DECISION RECORDED, implementation and compatibility proof pending.
+- S1.5 remains FIRST-PASS COMPLETE, with consumer evidence and any future generic RDF extraction still unresolved.
+- S1.6 remains a candidate layout only; no source movement is authorized.
+
+**Next finite action:** close the remaining old-path reference sweep over the unscanned documentation/configuration surfaces and reconcile every hit against the S1.3 consumer matrix. Keep historical evidence records unchanged unless they are active instructions. Do not start source movement, package creation, import rewrites, or S2 until the S1 acceptance criteria are met.
+
+**Change boundary:** this continuation records documentation only. No runtime source, tests, workflows, package metadata, dependencies or folders are changed.
