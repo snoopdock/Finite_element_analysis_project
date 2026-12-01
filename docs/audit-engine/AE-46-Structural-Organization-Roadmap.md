@@ -398,3 +398,14 @@ The main consequences are:
 - Existing Audit Engine consumers include AE-32B evidence tools, AE-32C investigation/rule code and Audit Engine evolution services. They remain consumers, not Graph Engine ownership.
 
 **S1 remains IN PROGRESS.** The current source scan is targeted and evidence-backed, not an exhaustive grep across all 1,294 Python files. Full source-wide references, string-built imports and non-Python configuration references still need closure. See section 23 of the S1 ownership map. No source migration is authorized.
+
+
+## 14. S1 continuation — legacy consumer reconciliation (2026-12-01)
+
+The current branch tip is `2876701898c220c89c50ce58ff11cebbcf1c1cf7`; the source baseline remains `bda7ed221b30e55257891d2b87f7d20d76b4a7e4`. The ten commits after the previously supplied `22d645998c0e43a88e99bec6869ceecf796aee66` changed only the two AE-46 records.
+
+The S1 ownership map now records twelve additional current-source graph consumers in AE-01, AE-09, AE-10, AE-11, AE-12, AE-13, AE-15, AE-16 and AE-24. Their corresponding tests and operator tools are compatibility consumers, not Graph Engine runtime ownership. In particular, scientific/FEM audit semantics remain outside Graph Engine; any later Supervisor transfer is a separate decision.
+
+This expands the old-to-new import compatibility matrix but does not close the all-source census. The repository's architecture-wiring artifact reports 62 files/92 graph import occurrences but has no source revision, so it is treated as a discovery lead, not exact-HEAD evidence. The 580-file Markdown corpus and all 1,294 Python files have not been exhaustively scanned.
+
+**S1 remains IN PROGRESS.** The next finite work remains: continue the source-wide literal/dynamic import and documentation/configuration reference reconciliation, classify each result by runtime, validation, compatibility, active instruction, historical evidence or unresolved status, and then finalize the consumer matrix. No source migration, package creation, import rewrite, dependency change, test/workflow change or directory creation is authorized.
