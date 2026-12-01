@@ -645,3 +645,26 @@ The review identified additional seams that must be resolved before extraction:
 **S1.7 is a bounded first pass, not complete P1 digestion.** The review did not execute tests and did not complete whole-repository caller, dynamic-import, monkeypatch, schema or workflow preflight. No source or directory move is authorized.
 
 **Next finite work:** continue P1 digestion in dependency order, beginning with the complete canonical model/query/neutral-analysis contract group and its actual consumers. Record every file and caller before selecting the first extraction batch.
+
+
+## 22. S1.8 canonical model and analysis contract digestion — 2026-12-01
+
+The bounded contract digestion is recorded in `AE-46-S1.8-Canonical-Model-and-Analysis-Contract-Digestion.md` and summarized in §31 of the Ownership Map.
+
+The canonical graph model is confirmed as a shared responsibility. Query contracts, analysis identity/context, evidence/observations/results, memory, traversal and structural/path analysis are shared candidates. Audit report/finding models and ImpactAnalyzer remain Audit-owned.
+
+The digestion identified contract questions that must be resolved before extraction:
+- move IMPACT-specific validation out of generic query validation;
+- replace the shared dependency analyzer's software-oriented default relation profile with a neutral contract while preserving Audit defaults at its facade;
+- move TraversalDirection into a neutral contract module;
+- distinguish graph-edge observation from verification/adjudication lifecycle states;
+- decide evidence identity for identical parallel edge occurrences;
+- move low-level graph fingerprinting out of analysis orchestration dependency paths;
+- define JSON-compatible graph attribute/metadata behavior;
+- preserve enum values, public imports, semantic-context and analysis-result schema, and memory identity/staleness behavior.
+
+The reviewed consumer set includes G3 tests and validation tooling plus selected AE32C graph-rule/snapshot modules. It is not a complete repository-wide caller inventory. Tests were not executed.
+
+**S1.8 disposition:** bounded contract digestion complete; consumer inventory partial. No source or directory move is authorized.
+
+**Next finite step:** digest the backend-independent analysis engine/service integration and the direct backend adapter contract as a single dependency seam, focusing on the agreed per-call analyzer protocol, snapshot ownership/mutation guards, result publication, and traversal-direction inversion. Continue to defer backend package movement until these contracts and all relevant callers are recorded.
