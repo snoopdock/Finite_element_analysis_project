@@ -402,7 +402,7 @@ The main consequences are:
 
 ## 14. S1 continuation — legacy consumer reconciliation (2026-12-01)
 
-The current branch tip is `2876701898c220c89c50ce58ff11cebbcf1c1cf7`; the source baseline remains `bda7ed221b30e55257891d2b87f7d20d76b4a7e4`. The ten commits after the previously supplied `22d645998c0e43a88e99bec6869ceecf796aee66` changed only the two AE-46 records.
+The source inspection was pinned to `2876701898c220c89c50ce58ff11cebbcf1c1cf7`; the source baseline remains `bda7ed221b30e55257891d2b87f7d20d76b4a7e4`. The ten commits after the previously supplied `22d645998c0e43a88e99bec6869ceecf796aee66` and the subsequent AE-46 updates changed only the two existing documentation records.
 
 The S1 ownership map now records twelve additional current-source graph consumers in AE-01, AE-09, AE-10, AE-11, AE-12, AE-13, AE-15, AE-16 and AE-24. Their corresponding tests and operator tools are compatibility consumers, not Graph Engine runtime ownership. In particular, scientific/FEM audit semantics remain outside Graph Engine; any later Supervisor transfer is a separate decision.
 
