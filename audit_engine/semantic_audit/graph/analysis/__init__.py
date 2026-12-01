@@ -4,7 +4,7 @@ from .engine import GraphAnalysisEngine, UnsupportedGraphQueryError
 from .evidence import EvidenceRecord
 from .identity import edge_fingerprint, graph_fingerprint
 from .impact import ImpactAnalyzer
-from .memory import AnalysisMemoryEntry, AuditWorkingMemory
+from .memory import AnalysisMemoryEntry, AuditWorkingMemory, GraphAnalysisMemory
 from .models import (
     AnalysisStatus,
     AnalysisType,
@@ -34,6 +34,7 @@ __all__ = [
     "DependencyAnalyzer",
     "EvidenceRecord",
     "GraphAnalysisEngine",
+    "GraphAnalysisMemory",
     "GraphAnalysisResult",
     "GraphTraversalEngine",
     "ImpactAnalyzer",
