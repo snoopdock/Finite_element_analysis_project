@@ -546,7 +546,7 @@ Combining these operations into one large commit would make regressions difficul
 ### 17.7 Current position and next finite work
 
 - S1.3 is closed for migration planning with explicit evidence bounds; it is not a claim that the complete codebase has been digested.
-- S1.4 has a first implementation checkpoint: neutral memory ownership/default wiring and focused structural tests are committed; independent execution without the current `audit_engine.*` package imports remains an open exit gate. S1.5 and S1.6 remain active.
+- S1.4 has a first implementation checkpoint: neutral memory ownership/default wiring and focused structural tests are committed; independent execution without the current `audit_engine.*` package imports remains an open exit gate. S1.5 is first-pass complete with mixed integration ownership decisions recorded; S1.6 remains active.
 - After S1 is complete, P0/P1 must establish a complete file-level digestion ledger for the entire in-scope Audit Engine and Graph Engine implementation. Existing inventories and ownership notes are inputs to this ledger, not substitutes for it.
 - The first digestion batches should follow dependency cohesion rather than milestone chronology. The canonical graph model, query contracts, analysis contracts and backend execution contracts are natural early candidates, while their Audit Engine consumers are inspected alongside them.
 - No broad migration or functional rewrite begins until the complete digestion and responsibility maps establish what is being reorganized.
@@ -568,3 +568,21 @@ S1.4 has progressed from a recorded ownership decision to a bounded source imple
 The exact implementation and test commits, along with the remaining proof boundary, are recorded in §12.1 of the S1 Ownership and Dependency Map.
 
 **S1.4 is PARTIALLY IMPLEMENTED, NOT CLOSED.** The current graph runtime still lives under `audit_engine/semantic_audit/graph/` and imports the canonical graph model and query contracts through `audit_engine.*` paths. Therefore, a test claiming the complete Graph Engine initializes and executes without Audit Engine imports would be false at this stage. The remaining independent-execution test must be completed after the dependency-closed extraction into the top-level `graph_engine/` package. This is a package-boundary prerequisite, not a reason to create a parallel memory framework or prematurely move files during S1.
+
+
+## 19. S1.5 mixed integration ownership checkpoint — 2026-12-01
+
+S1.5 has a first-pass evidence-backed disposition for the mixed domain integration families. The detailed module/consumer matrix is in §28 of `AE-46-S1-Ownership-and-Dependency-Map.md`.
+
+Key decisions:
+
+- GE-01–GE-04 are scientific graph projection, persistence, impact and document-review integrations. They are not shared Graph Engine runtime.
+- G4/G5 and RI-01–RI-04 are project/domain-specific RDF publication, verification, ontology vocabulary, bounded querying, scientific indexing and provenance/report integration. RDFLib and Oxigraph remain representation/verification tools for those workflows, not canonical graph backends.
+- G7.1–G7.3 are explicit scientific-domain structural rules and their graph-transition/document-review lifecycle. They remain domain integration, not generic Graph Engine reasoning.
+- G3 `ImpactAnalyzer` remains Audit Engine software-repository impact policy; it is distinct from GE-03 scientific graph impact and GE-04 document-section review.
+- `builder.py` remains an Audit Engine repository projection. `serializer.py` remains unresolved pending caller and persisted-schema digestion.
+- No generic RDF/OWL/reasoning subsystem is established by the inspected contracts. Any future extraction requires a demonstrated neutral API and more than one independent consumer.
+
+**S1.5: FIRST-PASS COMPLETE.** No source files, tests, workflows, package metadata, dependencies or directories were changed for this ownership review. This is not a claim of exhaustive repository-wide lexical search and does not authorize movement.
+
+**Next finite work: S1.6.** Reconcile S1.1–S1.5 decisions into the minimum responsibility-based target tree and a complete old-to-new import/compatibility matrix. The target must keep scientific/document integration outside Graph Engine, preserve Audit Engine's software-impact and repository-investigation ownership, and provide Graph Engine as a separate consumer-neutral package. Any unresolved serializer or low-level RDF reuse question must remain explicitly retained/unresolved rather than being forced into the target tree.
