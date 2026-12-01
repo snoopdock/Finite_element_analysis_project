@@ -1054,3 +1054,38 @@ A subsequent pass fetched all 54 tracked GitHub Actions workflow YAML files and 
 The 05–19 validation workflows and AE-32C/AE-32D workflows repeatedly select broad historical test directories that contain Audit evidence, verification, source-snapshot, orchestration and solver tests. The E.8.5/M7.4 workflows contain the genuine native-adapter conformance slice, but also include repository-backed Audit task/evidence acceptance. M7.5.10–M7.5.30 and M7.5.38 selectors primarily protect Audit evidence, provenance, qualification, replay, decision-ledger and trust responsibilities. None of these directory-wide selectors can be transferred wholesale to Graph Engine.
 
 The detailed findings are appended to the S1.20 report. No workflow was changed or executed. S1.20 remains BLOCKED by the uncompleted repository content scans, per-file test classification, schema/profile/artifact/persisted-identifier reconciliation, provenance writer call graph, packaging execution evidence and external-consumer closure.
+
+
+## S1.20 architectural clarification — repository-owned Semantic Graph and Neurosymbolic Engine
+
+**Recorded:** 2026-12-01  
+**Authority:** project-owner clarification in the active planning conversation  
+**Related evidence:** [AE-46 S1.20 — Compatibility Closure and Contract Test Specification](AE-46-S1.20-Compatibility-Closure-and-Contract-Test-Specification.md), §11
+
+The intended Graph Engine is a repository-owned **Semantic Graph and Neurosymbolic Computing Engine**. It is not an independently published product, a thin wrapper around third-party graph libraries, or merely a utility package for Audit Engine.
+
+The architecture direction is:
+
+- **Canonical foundation:** a pure-Python implementation defines the canonical semantic graph structures, identity rules and reference behavior. This is the authoritative semantic baseline, not just a fallback used when optional libraries are unavailable.
+- **Optional computation providers:** adapters expose established graph libraries as alternative computation options. Selection is driven by the operation's requirements, backend capabilities and semantic suitability—not a universal performance ranking. Adapters must preserve canonical identity/semantics or explicitly report unsupported operations and transformations.
+- **Shared repository building block:** Graph Engine is intended for use throughout the repository, including by Audit Engine and the future Scientific Supervisor.
+- **Peer consumers:** Audit Engine and Scientific Supervisor depend on Graph Engine; neither is its parent or source of its foundational graph semantics. Each consumer owns its domain vocabulary, projections, policies, acceptance criteria and decision formulation.
+- **Neurosymbolic scope:** semantic graphs and neurosymbolic topics in computer science are in scope. The exact conceptual taxonomy and module responsibilities are intentionally not frozen until the project owner supplies the relevant wiki entries. Do not infer neural frameworks, embeddings, ontologies, classifiers, planners or solver stacks from the label alone.
+
+### Domain ownership
+
+Graph Engine owns domain-neutral semantic graph foundations and any neurosymbolic capabilities proven to be shared infrastructure. Audit Engine retains audit-specific evidence lifecycle, verification, remediation, impact policy, orchestration and audit decisions. The future Scientific Supervisor owns scientific-content compilation/management semantics, source interpretation and scientific acceptance policy. Consumer-specific extensions must not leak into the shared core.
+
+### Solver work remains deferred
+
+Solver-related ideas are exploratory. Some future decisions may be formulated as optimization, SAT/SMT, constraint, classification, planning or other computational problems, but the Audit Engine has not yet matured enough to establish which methods are actually required. Therefore no solver-development milestone or general solver framework is authorized now. Keep decision formulation, constraints, objectives and acceptance criteria with the relevant consumer. Revisit reusable solver interfaces only when concrete use cases establish a stable shared contract.
+
+Existing solver tests and workflow selectors remain part of the compatibility census; deferring solver architecture does not permit deleting or changing those compatibility surfaces.
+
+### Packaging interpretation
+
+Graph Engine is part of this repository. Do not create standalone distribution metadata or a separate published-version dependency model. When its Python runtime is introduced, include it in the repository's existing build artifact where applicable, with package-data and importability tests. The S1.20 package-discovery finding is a repository build-inclusion issue, not a decision to distribute Graph Engine independently.
+
+### Planning consequence
+
+This clarification refines the target architecture but does not authorize source movement or implementation. S1.20 remains PARTIAL / BLOCKED. Complete compatibility closure and the review of the forthcoming wiki entries are prerequisites to finalizing Graph Engine's internal module structure and extraction boundary. The pure-Python core and consumer-independence principles are accepted direction; detailed neurosymbolic capability decomposition remains open.
