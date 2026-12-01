@@ -536,3 +536,12 @@ The workflow and selected-document evidence now supports the following refinemen
 **Next finite action:** finish the remaining graph-focused documentation files and perform a source-wide symbol/reference reconciliation for the serializer, provenance writer, artifact metadata, benchmark entry points and GE-03 profile. Then update the consumer-to-module matrix with explicit active, validation-only, documentation-only, historical and unresolved classifications. Do not start source movement or package creation before this closure.
 
 **Change boundary:** this continuation records evidence and decisions only. No runtime source, tests, workflows, package metadata, dependencies or folders are changed.
+
+
+## 21. S1.3 documentation subset closure correction (2026-12-01)
+
+A reconciliation of the documentation scan ledger against the branch tree identified 98 unique Markdown paths selected by graph/semantic/AE-46 filename patterns. All 98 were opened and checked for old graph-runtime paths, graph module commands, key service/factory symbols and candidate `graph_engine.*` references. The final 12 files (AE-32C coverage/evidence records and ADR-037/038) contained no matching old runtime path or direct Graph Engine import/command references.
+
+This closes the **98-file graph-focused filename-selected subset**, not the repository-wide documentation census. The exact branch tree contains 580 Markdown files; 482 files outside this selected subset have not been exhaustively scanned in this continuation. Some may contain incidental graph references even though their filenames do not identify them as graph-focused. The previous 275-file targeted documentation/configuration scan remains a separate bounded scan; its overlap with this 98-file set is not summed or treated as additional unique coverage.
+
+**S1.3 remains SUBSTANTIAL PARTIAL.** The 54 workflow YAML files and 98-file graph-focused documentation subset are now checked, but source-wide symbol/reference reconciliation and the full documentation/configuration census remain open. No source move is authorized.
