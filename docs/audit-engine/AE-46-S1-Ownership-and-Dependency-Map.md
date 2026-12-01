@@ -948,6 +948,7 @@ S1.4 remains open until the neutral graph-analysis memory contract is implemente
 - `a66f0b089e89debe641ca702f79774efcd62b571` — export `GraphAnalysisMemory` from the analysis package.
 - `6f8180c675379d6c7fdcec1ef86c4926f639c89b` — extend service tests for neutral defaults, direct engine defaults and alias identity.
 - `c134147f0ee10255385c3c12905018ad9ccbcf18` — add structural checks for the neutral memory module and orchestration references.
+- `d0d7b8478432e2d2146c6cb10061cf20ab5259d2` — cover idempotent recording, identity-collision rejection and explicit stale-result retrieval.
 
 **Behavior preserved:** in-memory result storage keyed by `analysis_id`; idempotent recording of identical content; collision rejection for different content under the same ID; optional stale-result suppression by graph fingerprint; sorted stale-ID reporting; no persistence or audit policy.
 
@@ -955,7 +956,7 @@ S1.4 remains open until the neutral graph-analysis memory contract is implemente
 
 **Tests added/updated, not yet executed in this session:**
 - Existing service behavior tests now instantiate `GraphAnalysisMemory`.
-- Tests assert the service and direct engine defaults are exactly `GraphAnalysisMemory`.
+- Tests assert the service and direct engine defaults are exactly `GraphAnalysisMemory`, and exercise idempotent recording, conflicting-ID rejection and the explicit `allow_stale` override.
 - Test asserts `AuditWorkingMemory is GraphAnalysisMemory`.
 - Structural test asserts the memory implementation has no absolute `audit_engine` import and that engine/service orchestration no longer references `AuditWorkingMemory`.
 
