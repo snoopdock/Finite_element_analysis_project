@@ -237,3 +237,99 @@ def test_q03_context_only_change_coexists_but_memory_freshness_is_graph_only(
     assert old_entry == first
     assert old_entry.semantic_context.fingerprint != second.semantic_context.fingerprint
     assert memory.get(second.analysis_id) == second
+
+
+def test_q06_context_aware_memory_retrieval_preserves_legacy_and_historical_access(
+    software_graph
+):
+    memory = GraphAnalysisMemory()
+    request = GraphQuery("q06-context", QueryType.DEPENDENCY, ["app.py"])
+    context_a = SemanticContext(relationship_vocabulary_version="relations/v1")
+    context_b = SemanticContext(relationship_vocabulary_version="relations/v2")
+    first = SemanticGraphAnalysisService(
+        software_graph, memory=memory, semantic_context=context_a,
+    ).analyze(request)
+    second = SemanticGraphAnalysisService(
+        software_graph, memory=memory, semantic_context=context_b,
+    ).analyze(request)
+    graph_id = second.graph_fingerprint
+    assert first.graph_fingerprint == graph_id
+    assert first.analysis_id != second.analysis_id
+    originals = {r.analysis_id: deepcopy(r.to_dict()) for r in (first, second)}
+
+    # Graph-only freshness remains the original documented contract.
+    assert memory.get(first.analysis_id, current_graph_fingerprint=graph_id) == first
+    assert memory.stale_analysis_ids(graph_id) == ()
+    # Explicit interpretation freshness, independent of topology.
+    assert memory.get(
+        first.analysis_id, current_semantic_context_fingerprint=context_b.fingerprint,
+    ) is None
+    assert memory.get(
+        first.analysis_id, current_graph_fingerprint=graph_id,
+        current_semantic_context_fingerprint=context_b.fingerprint,
+    ) is None
+    assert memory.get(
+        second.analysis_id, current_graph_fingerprint=graph_id,
+        current_semantic_context_fingerprint=context_b.fingerprint,
+    ) == second
+    assert memory.stale_analysis_ids(
+        graph_id, semantic_context_fingerprint=context_b.fingerprint,
+    ) == (first.analysis_id,)
+    assert memory.stale_analysis_ids(
+        graph_id, semantic_context_fingerprint=context_a.fingerprint,
+    ) == (second.analysis_id,)
+    # Explicit historical access does not mutate or remove the stale entry.
+    assert memory.get(
+        first.analysis_id, current_graph_fingerprint=graph_id,
+        current_semantic_context_fingerprint=context_b.fingerprint, allow_stale=True,
+    ) == first
+    assert memory.get(
+        "analysis:unknown", current_semantic_context_fingerprint=context_b.fingerprint,
+        allow_stale=True,
+    ) is None
+    assert len(memory) == 2
+    assert {key: memory.get(key).to_dict() for key in originals} == originals
+
+
+def test_q06_graph_and_context_freshness_are_independent(software_graph):
+    memory = GraphAnalysisMemory()
+    request = GraphQuery("q06-graph", QueryType.DEPENDENCY, ["app.py"])
+    old_context = SemanticContext(relationship_vocabulary_version="relations/v1")
+    new_context = SemanticContext(relationship_vocabulary_version="relations/v2")
+    first = SemanticGraphAnalysisService(
+        software_graph, memory=memory, semantic_context=old_context,
+    ).analyze(request)
+    software_graph.edges[0].metadata["line"] = 77
+    second = SemanticGraphAnalysisService(
+        software_graph, memory=memory, semantic_context=old_context,
+    ).analyze(request)
+    third = SemanticGraphAnalysisService(
+        software_graph, memory=memory, semantic_context=new_context,
+    ).analyze(request)
+    assert first.graph_fingerprint != second.graph_fingerprint == third.graph_fingerprint
+    assert first.semantic_context == second.semantic_context != third.semantic_context
+    assert len({first.analysis_id, second.analysis_id, third.analysis_id}) == 3
+    graph_id = third.graph_fingerprint
+    context_id = new_context.fingerprint
+    assert memory.stale_analysis_ids(graph_id) == (first.analysis_id,)
+    assert memory.stale_analysis_ids(
+        graph_id, semantic_context_fingerprint=context_id,
+    ) == tuple(sorted((first.analysis_id, second.analysis_id)))
+    for stale in (first, second):
+        assert memory.get(
+            stale.analysis_id, current_graph_fingerprint=graph_id,
+            current_semantic_context_fingerprint=context_id,
+        ) is None
+        assert memory.get(
+            stale.analysis_id, current_graph_fingerprint=graph_id,
+            current_semantic_context_fingerprint=context_id, allow_stale=True,
+        ) == stale
+    assert memory.get(
+        third.analysis_id, current_graph_fingerprint=graph_id,
+        current_semantic_context_fingerprint=context_id,
+    ) == third
+    # Context-only freshness must not imply graph freshness.
+    assert memory.get(
+        first.analysis_id, current_semantic_context_fingerprint=old_context.fingerprint,
+    ) == first
+    assert len(memory) == 3

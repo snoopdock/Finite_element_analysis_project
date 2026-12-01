@@ -2,7 +2,7 @@
 
 The workspace is deliberately limited to task-local analysis artifacts. It does
 not provide durable storage, audit policy, repository state, or lifecycle
-management beyond graph-fingerprint staleness checks.
+management beyond graph-fingerprint and optional semantic-context staleness checks.
 """
 
 from __future__ import annotations
@@ -18,8 +18,20 @@ class AnalysisMemoryEntry:
 
     result: GraphAnalysisResult
 
-    def is_stale_for(self, graph_fingerprint: str) -> bool:
-        return self.result.graph_fingerprint != graph_fingerprint
+    def is_stale_for(
+        self,
+        graph_fingerprint: str | None,
+        *,
+        semantic_context_fingerprint: str | None = None,
+    ) -> bool:
+        """Compare only the explicitly supplied freshness dimensions."""
+        return (
+            graph_fingerprint is not None
+            and self.result.graph_fingerprint != graph_fingerprint
+        ) or (
+            semantic_context_fingerprint is not None
+            and self.result.semantic_context.fingerprint != semantic_context_fingerprint
+        )
 
 
 class GraphAnalysisMemory:
@@ -43,26 +55,39 @@ class GraphAnalysisMemory:
         *,
         current_graph_fingerprint: str | None = None,
         allow_stale: bool = False,
+        current_semantic_context_fingerprint: str | None = None,
     ) -> GraphAnalysisResult | None:
-        """Return a result unless it is stale relative to the supplied snapshot."""
+        """Return a result unless a supplied freshness dimension differs.
+
+        Omitting context retains legacy graph-only retrieval. Supplying both
+        fingerprints requires both to match; allow_stale explicitly bypasses
+        both checks for historical inspection, not verification or admission.
+        """
         entry = self._entries.get(analysis_id)
         if entry is None:
             return None
-        if (
-            current_graph_fingerprint is not None
-            and entry.is_stale_for(current_graph_fingerprint)
-            and not allow_stale
+        if not allow_stale and entry.is_stale_for(
+            current_graph_fingerprint,
+            semantic_context_fingerprint=current_semantic_context_fingerprint,
         ):
             return None
         return entry.result
 
-    def stale_analysis_ids(self, graph_fingerprint: str) -> tuple[str, ...]:
-        """Return sorted IDs whose results belong to a different graph snapshot."""
+    def stale_analysis_ids(
+        self,
+        graph_fingerprint: str,
+        *,
+        semantic_context_fingerprint: str | None = None,
+    ) -> tuple[str, ...]:
+        """Return sorted IDs differing from either supplied fingerprint."""
         return tuple(
             sorted(
                 analysis_id
                 for analysis_id, entry in self._entries.items()
-                if entry.is_stale_for(graph_fingerprint)
+                if entry.is_stale_for(
+                    graph_fingerprint,
+                    semantic_context_fingerprint=semantic_context_fingerprint,
+                )
             )
         )
 
