@@ -586,3 +586,87 @@ The scan is deliberately scoped to likely consumers; it does not prove that the 
 Also preserve string-based monkeypatch paths and dynamic module loaders in the final compatibility inventory.
 
 **S1.3 remains SUBSTANTIAL PARTIAL.** This focused source-consumer reconciliation identifies concrete test obligations and sharpens the unresolved artifact decisions; it does not close the full source-wide symbol/reference census or authorize source movement.
+
+
+## 23. S1.3 focused runtime-symbol reconciliation — confirmed import and ownership edges (2026-12-01)
+
+This section records a branch-pinned inspection of the named implementation, adapter, test and tool files at the current S1 baseline. It is a targeted consumer reconciliation, not a claim that every Python file in the repository has been exhaustively searched.
+
+### 23.1 Confirmed direct runtime consumers
+
+| Consumer | Confirmed graph dependency | Required migration treatment |
+|---|---|---|
+| `audit_engine/semantic_audit/ae32b/evidence_tools.py` | Imports `SemanticContext`, `GraphQuery`, `QueryType`, `SemanticGraphAnalysisService`; also lazily imports graph/edge fingerprints | Audit Engine consumer. Keep in Audit Engine; update imports and preserve lazy-import behavior when the shared contracts move. |
+| `audit_engine/semantic_audit/ae32c/graph_rule_engine.py` | Imports `graph_fingerprint` | Audit rule-engine consumer; update the one direct import. |
+| `audit_engine/semantic_audit/ae32c/investigator.py` | Imports `graph_fingerprint` in the investigation path | Audit investigation consumer; preserve the lazy/late import boundary. |
+| `audit_engine/semantic_audit/evolution/impact.py` | Imports `AnalysisType` and `GraphAnalysisResult` | Audit Engine evolution consumer of shared analysis contracts; update import paths, but keep evolution policy and orchestration in Audit Engine. |
+| `audit_engine/semantic_audit/evolution/service.py` | Imports `SemanticContext` and `GraphAnalysisResult` | Same boundary: retain Audit Engine service, migrate only shared contract imports. |
+| `audit_engine/semantic_audit/evolution/memory.py` | Imports `deterministic_id` | Retain Audit Engine memory implementation; migrate the shared identity helper import. |
+| `audit_engine/semantic_audit/graph/domain_integration.py` | Imports graph identity and `SemanticGraphAnalysisService` | This module is a domain bridge, not neutral graph infrastructure; retain in Audit Engine/domain integration and update only shared imports. |
+| `audit_engine/semantic_audit/graph/analysis/impact.py` | Implements `ImpactAnalyzer` with repository/software-specific relation vocabulary (`IMPORTS`, `DEPENDS_ON`, `CALLS`, `INVOKES`, `TESTS`, ownership relations), bounded change-set semantics and repository evidence fields | Do not move unchanged into the generic Graph Engine. Extract generic traversal/impact mechanics only if a separate domain-neutral contract can be demonstrated; retain software-audit semantics in Audit Engine. |
+| `audit_engine/semantic_audit/graph/service.py` and `analysis/engine.py` | Default to `AuditWorkingMemory` | Shared service cannot retain this Audit-specific default. S1.4 still requires a neutral memory contract/implementation, with an explicit compatibility adapter for existing Audit callers. |
+
+### 23.2 Backend provenance: implementation exists, but its artifact lifecycle is incomplete
+
+The focused inspection establishes a real internal producer chain:
+
+`BackendPipeline.execute()` creates `BackendExecutionResult` with `ProvenanceRecord`, `TransformationRecord` and `LossAssessment`. The pipeline is directly exercised by `tests/semantic_graph/test_gb01_optional_native_backends.py` (including NetworkX and SciPy cases). These three record models and the execution-result contract are therefore not dead code; they belong with the shared backend execution contract unless later schema analysis finds domain coupling.
+
+The downstream artifact path is less complete:
+
+- `ProvenanceSerializer` converts a `BackendExecutionResult` into a dictionary/JSON document.
+- `ProvenanceArtifactWriter` wraps that serialized result with `ArtifactMetadata` and writes a JSON file.
+- The inspected adapter, pipeline, test and tool files show no caller of `ProvenanceArtifactWriter`; the selected test/tool corpus contains no direct test of the writer or `ArtifactMetadata`.
+- No direct adapter use of `BackendExecutionContext.provenance_tracking` was found in the adapter files inspected. The pipeline currently emits provenance records unconditionally rather than gating them on that flag.
+
+Disposition: retain `BackendExecutionResult` and the three record types as an active backend contract; classify serializer/writer/metadata as implemented but without an established production artifact lifecycle. Do not delete them or claim they are unused repository-wide. Before migration, decide whether to complete a versioned backend-execution artifact contract or explicitly mark the writer as optional tooling; preserve its import/API only if a consumer is established.
+
+### 23.3 Graph-model serialization
+
+`graph/serializer.py` exposes `serialize_graph(SemanticGraph, output_path)` and writes `SemanticGraph.to_dict()`. It is distinct from `analysis/serialization.py`, which serializes versioned `GraphAnalysisResult` objects. No direct caller or dedicated test for `serialize_graph` was identified in the inspected implementation, tests and tools. Keep it unresolved pending the full reference scan; do not merge it with analysis-result serialization.
+
+### 23.4 Domain-owned persistent graph state and GE-03 artifacts
+
+The GE-03 implementation is explicitly scientific-domain state, not generic backend infrastructure:
+
+- `graph/persistent_domain_state.py` defines `PersistentDomainGraphStore` and imports the scientific `domain_integration` layer.
+- `graph/native_impact_analysis.py` consumes that store, verifies scientific-knowledge domain state and produces review-candidate-only impact reports.
+- `tests/semantic_graph/test_ge03_native_impact_analysis.py` exercises scientific concepts/propositions, persistent generations, verified transitions, read-only candidate analysis and negative authority assertions.
+- `tests/semantic_graph/test_ri03_rdflib_provenance_audit.py` also imports the persistent store and scientific graph integration.
+- `backend/backend_benchmark.py` imports the persistent scientific store to construct a persisted benchmark source. This is a domain coupling inside a benchmark tool, not a reason to move the store into the shared Graph Engine.
+- The top-level `graph_engine/impact_schema.json` contains only four required report keys. `graph_engine/impact_profiles/GE-03.yaml` points to `tests/semantic_graph/test_ge03_impact_analysis.py`, whose current test only checks a small report-shaped dictionary. The actual GE-03 behavior is exercised by the separate native scientific integration test above. These two files are therefore profile/schema/test-fixture artifacts, not evidence that the top-level `graph_engine/` is already a runtime package or that its GE-03 profile defines the shared engine contract.
+
+Disposition: keep persistent scientific state, scientific integration, RDF/OWL modules and GE-03 domain impact logic outside the shared Graph Engine. The benchmark's persisted-source dependency should be removed or isolated before that benchmark is considered a portable Graph Engine validation tool.
+
+### 23.5 Dynamic import and test-string compatibility obligations
+
+- `BackendFactory.create()` constructs the module path string `audit_engine.semantic_audit.graph.backend.` plus the selected adapter module. It also switches SNAP to `snap_worker_adapter` based on `AE32C_SNAP_WORKER_IMAGE`. This is a dynamic import edge and must migrate with the factory/backend package as one unit.
+- `analysis/engine.py` imports query validation and traversal implementations through the old package namespace.
+- `backend/adapter_interface.py` imports `TraversalDirection` from the analysis package; moving backend adapters independently of the traversal vocabulary would create a dependency inversion.
+- SNAP worker tests monkeypatch fully qualified old module paths, so the migration compatibility layer must cover string-based patch targets.
+- Tools `gb02_backend_traversal_smoke.py`, `gb03_native_backend_conformance.py`, `gb05_native_backend_performance_benchmark.py` and `validate_semantic_graph_analysis.py` import graph runtime contracts directly. Keep these tools outside the runtime package and update only their contract imports. `gb05` is a benchmark, not an adapter implementation or a backend-selection authority.
+- `tests/semantic_graph/test_gb01_optional_native_backends.py` is a direct backend-pipeline/factory consumer. The G6/G6.2 benchmark tests are consumers of benchmark tooling. The GE-03/RDF tests are consumers of domain integration. These test responsibilities must remain distinct during test reorganization.
+
+### 23.6 Updated responsibility disposition
+
+| Responsibility/module group | S1 disposition |
+|---|---|
+| Canonical `SemanticGraph` model | Shared Graph Engine core candidate; preserve canonical identity and serialization contract. |
+| Query models, validation and results | Shared Graph Engine query contract candidate. |
+| Generic traversal, graph identity/fingerprints and analysis result models | Shared Graph Engine analysis candidate. |
+| Backend adapter interface, native adapters, capability registry, selector, factory, execution context/result and pipeline | Shared Graph Engine backend candidate; migrate as a dependency-closed unit. |
+| `ProvenanceRecord`, `TransformationRecord`, `LossAssessment` | Active backend execution contract; retain with backend pipeline. |
+| `ProvenanceSerializer`, `ProvenanceArtifactWriter`, `ArtifactMetadata` | Implemented artifact path, but production lifecycle/test consumer not established; unresolved. |
+| `AnalysisArtifactSerializer` | Active versioned analysis-result contract; shared candidate. |
+| `serialize_graph` | No direct consumer found in inspected scope; unresolved, separate from analysis serializer. |
+| `ImpactAnalyzer` | Audit/software-domain policy semantics; do not move unchanged. |
+| Repository builder, domain integration, persistent scientific store, native GE-03, RDF/OWL, document reasoning | Audit/scientific-domain-owned; retain outside shared Graph Engine. |
+| Benchmark and campaign modules | Validation/tooling; keep outside runtime. Remove or isolate scientific-store coupling before treating as portable. |
+| AE-32C investigation/rule/evidence modules and evolution services | Audit Engine consumers; retain and update shared imports. |
+| Tests, workflows and validation tools | Keep with their current responsibilities; update references, not ownership wholesale. |
+
+**S1.3 status: SUBSTANTIAL PARTIAL — source-consumer map materially expanded.** The listed direct consumers, dynamic import edge, pipeline provenance producer and domain-specific GE-03 dependencies are now evidenced. A complete all-source reference scan remains outstanding; no absence claim beyond the inspected files is made.
+
+**S1.4 status: DECISION RECORDED, IMPLEMENTATION PENDING.** Neutral Graph Engine memory remains a prerequisite for moving the shared analysis service. The current service and engine must not acquire an Audit Engine dependency in the extracted package.
+
+**S1.6 status: CANDIDATE RESPONSIBILITY MAP UPDATED, NOT APPROVED.** No source move, package creation, import rewrite, dependency change or test/workflow modification is authorized by this inspection.
