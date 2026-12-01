@@ -974,3 +974,24 @@ Key findings:
 - Provenance serialization may be neutral, but direct artifact file writing and its schema/consumers remain unresolved.
 
 **S1.16 bounded preflight complete; S1 overall remains IN PROGRESS.** The branch tree is complete (2,382 blobs); this batch inspected a selected source/test slice only. No source, tests, workflows, schemas, package metadata, dependencies or directories changed; no extraction is authorized.
+
+
+## S1.17 — Repository compatibility census, part 1 (2026-12-01)
+
+The branch-pinned evidence record is [AE-46 S1.17 — Repository Compatibility Census, Part 1](AE-46-S1.17-Repository-Compatibility-Census-Part-1.md), based on source HEAD `a5d54da2819d0229453d0b3086b3b08650ea1156`.
+
+The pass traced AE-32B's direct dependency on the graph service, nested runtime-report and adapter-close access; AE-32A's static scanner of old graph package paths; AE-32C's graph-fingerprint verification; dynamic backend factory imports; SNAP worker test monkeypatch paths; packaging discovery and dependency declarations; selected workflows, validation profiles and backend environments.
+
+Key findings:
+- AE-32B directly accesses `graph_service.engine.traversal_engine.runtime_report()` and `graph_service.engine.traversal_engine.adapter.close()`. These are current compatibility obligations, including deterministic SNAP worker teardown.
+- AE-32A statically recognizes the old graph package prefix; update its source scanner alongside production imports.
+- AE-32C imports the existing graph fingerprint helper for snapshot identity verification; preserve exact behavior and old-path compatibility.
+- The backend factory uses dynamic imports under the current Audit package and an environment-controlled SNAP worker switch. Preserve import strings/class resolution or provide shims.
+- SNAP tests monkeypatch `subprocess.run`, `subprocess.Popen` and `shutil.which` through the old module path. A class-only re-export is insufficient if it does not preserve module attribute patching.
+- `pyproject.toml` does not discover `graph_engine*`; `requirements.txt` installs NetworkX/SciPy/igraph while project metadata presents a graph-core extra. graph-tool and SNAP remain separate environment boundaries.
+- E.8.5 workflow path filters omit the canonical model, analysis, queries and service source paths; M7.4 has a broader graph path filter. This needs controlled workflow coverage correction.
+- G6 benchmark code imports GE-02 persistent domain state. Keep benchmark orchestration outside Graph Engine, and honor the user's direction that backend choice is task-relevance-driven rather than a performance competition.
+
+**Tree-count correction:** the Git Trees API count previously recorded as “blobs” included tree entries. The corrected S1.15/S1.16 reports and this census distinguish total tree entries from blobs. At S1.17 source HEAD: 2,602 tree entries, 2,383 blobs, 1,294 Python files and 341 Python files under `audit_engine/semantic_audit/`.
+
+**S1.17 bounded census part 1 complete; S1 overall remains IN PROGRESS.** The full consumer census remains open. No runtime source, tests, workflows, schemas, package metadata, dependencies or directories changed; no source extraction is authorized.
