@@ -733,3 +733,19 @@ Findings:
 **S1.10-B3: BOUNDED WORKFLOW-TEST BATCH COMPLETE.** Only documentation changed. Tests were inspected, not executed. Whole-repository preflight remains open; no extraction or API implementation is authorized.
 
 **Next finite batch:** inspect SNAP worker adapter and Docker lifecycle tests plus optional backend discovery/fake-module and NetworkX adapter protocol tests. Record exact dotted monkeypatch paths, fake sys.modules entries, worker subprocess behavior, environment/timeouts, serialization/protocol contracts and failure/no-late-publication guarantees.
+
+
+### 36. S1.10-B4 SNAP and optional-backend test preflight — 2026-12-01
+
+The bounded SNAP/optional-backend test batch is recorded in [AE-46-S1.10-B4-SNAP-and-Optional-Backend-Test-Preflight.md](AE-46-S1.10-B4-SNAP-and-Optional-Backend-Test-Preflight.md).
+
+Findings:
+- The typed adapter contract is tested for exact native local adjacency, parallel edge occurrences, self-loops, isolated/unknown nodes, no query-time full-scan fallback and explicit unsupported operations.
+- SNAP worker tests pin the JSON protocol schema, request/response behavior, timeout validation, bounded I/O, process failure and cleanup. Dotted monkeypatch targets use the old snap_worker_adapter module path and need module-identity-compatible shims if relocated.
+- Optional backend tests inject fake igraph/graph_tool/snap modules through sys.modules and assert lazy imports; these structural tests must remain part of the backend discovery contract.
+- Python 3.9 compatibility tests assert the ordinary in-process SNAP adapter mapping, which must be reconciled with the separate SNAP worker mode selected by environment configuration.
+- Discoverability, importability, projection conformance, task acceptance and production approval remain distinct states.
+
+**S1.10-B4: BOUNDED SNAP/OPTIONAL-BACKEND TEST BATCH COMPLETE.** Only documentation changed. Tests were inspected, not executed. Whole-repository preflight remains open; no extraction or API implementation is authorized.
+
+**Next finite batch:** inspect the remaining graph test families (query validation, identity, result serialization, dependency/path/structural analysis, traversal and any remaining backend conformance tests), then inspect tests outside tests/semantic_graph/ for graph imports, static path references, monkeypatch targets and fixtures.
