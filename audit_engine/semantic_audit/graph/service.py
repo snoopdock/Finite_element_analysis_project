@@ -6,7 +6,7 @@ from __future__ import annotations
 from audit_engine.semantic_audit.core.semantic_graph import SemanticGraph
 
 from .analysis import (
-    AuditWorkingMemory,
+    GraphAnalysisMemory,
     GraphAnalysisEngine,
     GraphAnalysisResult,
     SemanticContext,
@@ -21,12 +21,12 @@ class SemanticGraphAnalysisService:
         self,
         graph: SemanticGraph,
         *,
-        memory: AuditWorkingMemory | None = None,
+        memory: GraphAnalysisMemory | None = None,
         semantic_context: SemanticContext | None = None,
         traversal_backend: str = "reference",
         verify_backend_parity: bool = True,
     ) -> None:
-        self.memory = memory if memory is not None else AuditWorkingMemory()
+        self.memory = memory if memory is not None else GraphAnalysisMemory()
         self.engine = GraphAnalysisEngine(
             graph,
             memory=self.memory,
