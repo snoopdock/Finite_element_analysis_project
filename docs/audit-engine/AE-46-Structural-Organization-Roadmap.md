@@ -899,3 +899,14 @@ The 14-file semantic_graph_evolution test package is separate from the 9-file se
 **S1.11: BOUNDED CALLER/API-SPLIT BATCH COMPLETE.** Only documentation changed. Tests inspected, not executed. Whole-repository caller preflight remains open; no extraction or API implementation is authorized.
 
 **Next finite batch:** inspect every workflow/tool/test consumer and remaining module references to GraphSnapshot, GraphDelta, TopologySummary/Delta and GraphEvolutionResult. Then resolve the GraphDelta schema-instance mismatch and decide the missing topology/evolution JSON schemas in an isolated contract change. Do not combine contract repair with source extraction.
+
+
+### 46. S1.12 GraphDelta schema conformance correction — 2026-12-01
+
+The isolated contract correction is recorded in [AE-46-S1.12-GraphDelta-Schema-Conformance-Correction.md](AE-46-S1.12-GraphDelta-Schema-Conformance-Correction.md).
+
+Confirmed mismatch repaired: GraphDelta.to_dict() emitted fully_removed_edge_fingerprints, but semantic_graph_delta.schema.json omitted it while additionalProperties=false. The field is now required and declared as an array of non-empty strings. The semantic_graph_delta/v1 version and runtime payload remain unchanged.
+
+A structural contract test now builds a real before/after GraphDelta payload and checks that every serialized key is declared, all required keys are emitted, and the added field has the expected item constraint. It does not introduce a jsonschema dependency or claim full JSON Schema validation.
+
+**S1.12: BOUNDED SCHEMA CORRECTION APPLIED; VALIDATION PENDING.** Test was added and inspected, not executed. Run the existing 08 semantic graph evolution workflow or its test command before marking this correction validated. Missing topology/evolution JSON schemas remain an open separate decision. No extraction or API implementation is authorized.
