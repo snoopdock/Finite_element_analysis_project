@@ -1,10 +1,10 @@
 # AE-46 S1 — Ownership and Dependency Map
 
-**Status:** IN PROGRESS — initial package-level map established; module-level consumer census remains open  
+**Status:** IN PROGRESS — module ownership map and bounded consumer census recorded; full documentation/configuration sweep and final S1 closure remain open  
 **Target branch:** `stage1/section-uuids`  
 **Governing roadmap:** [AE-46 Structural Organization Roadmap](AE-46-Structural-Organization-Roadmap.md)  
 **Scope:** Audit Engine and shared Graph Engine only  
-**Inspected HEAD:** `ccb063a6db4a949c26b33ae4525ad328bc4a8fd5` (2026-11-30). The source tree is unchanged from S0 source snapshot `bda7ed221b30e55257891d2b87f7d20d76b4a7e4`; the three intervening commits changed only AE-46 documentation.
+**Inspected HEAD:** `3dcbf4414ab9b1de0b44625d570edb83a54e728c` (2026-11-30). The source tree is unchanged from S0 source snapshot `bda7ed221b30e55257891d2b87f7d20d76b4a7e4`; all intervening commits through this HEAD changed only the two AE-46 Markdown records.
 
 ## 1. S1 objective
 
@@ -384,3 +384,39 @@ This map is a migration plan only; it is not an instruction to move files during
 **S1.3 status:** SUBSTANTIAL PARTIAL. The primary runtime consumers, direct validation tools, principal test families, graph-related workflows, selected architecture/API documents, dynamic imports, module invocations and package metadata are now mapped. The remaining closure work is a complete import/reference scan of all 123 `tests/semantic_graph/` files, all scripts/tools and all Markdown/configuration references at this exact branch SHA, followed by classifying every old-path hit. No module is declared unused.
 
 **S1.6 status:** CANDIDATE MAP RECORDED, NOT APPROVED FOR MOVEMENT. The candidate target layout and compatibility rules above are sufficient to plan a small migration after S1.3 closure; they are not yet a source-change authorization.
+
+
+## 18. S1.3 bounded reference-sweep update (2026-11-30)
+
+### 18.1 Exact branch and source identity
+
+- Branch: `stage1/section-uuids`.
+- Inspected HEAD: `3dcbf4414ab9b1de0b44625d570edb83a54e728c`.
+- Recursive tree: 2,582 paths; GitHub reported `truncated=false`.
+- Source baseline: `bda7ed221b30e55257891d2b87f7d20d76b4a7e4`.
+- Comparison from the earlier recorded S1 HEAD `ccb063a6db4a949c26b33ae4525ad328bc4a8fd5` to this HEAD reports four documentation commits and changes only these two files: this S1 map and the AE-46 roadmap. No runtime source, tests, workflows, package metadata, dependencies or folder paths changed in that interval.
+
+### 18.2 Scanned source-reference surfaces
+
+| Surface | Files scanned at exact HEAD | Scope and interpretation |
+|---|---:|---|
+| `tests/semantic_graph/` | 123 Python files | Graph model, query, analysis, backend adapter, conformance, domain integration and campaign test families; references must be migrated or retained as compatibility tests according to ownership |
+| `tools/` | 87 Python files | Graph validation, backend conformance, repository campaign, dossier and snapshot tooling; these are validation/operational consumers, not Graph Engine runtime modules |
+| `scripts/` | 163 Python files | Repository automation and graph/audit scripts; preserve supported entry points and distinguish active scripts from historical helpers |
+| `.github/workflows/` | 54 YAML files | Workflow commands, path filters and validation entry points; workflow references must be updated atomically with any moved runtime package |
+| Targeted Markdown/configuration set | 275 files | Graph/backend/semantic architecture and audit-engine records, README files, decision specs, and packaging/configuration manifests; not a full scan of all Markdown or all documentation |
+
+The targeted documentation scan confirmed legacy module-path references in active architecture instructions, including:
+
+- `docs/architecture/G4_RDF_interoperability_structural_round_trip.md`: `python -m audit_engine.semantic_audit.graph.rdf_export` and `...rdf_interoperability`;
+- `docs/architecture/GE-01_graph_identity_and_domain_integration.md`: `python -m audit_engine.semantic_audit.graph.domain_integration`;
+- `docs/architecture/GB-01_igraph_graph_tool_SNAP_adapters.md`: the canonical model path `audit_engine.semantic_audit.core.semantic_graph.SemanticGraph`;
+- the AE-46 S0/S1 records: documented dynamic imports, lazy imports, and old-to-new compatibility mapping.
+
+These are not all shared Graph Engine consumers. The RDF/domain command paths are explicitly retained as consumer/domain-owned modules in the current migration boundary. The canonical model reference and generic runtime paths require a coordinated import migration and a deliberate compatibility decision.
+
+### 18.3 Remaining census limits
+
+The scan above is deliberately reported as bounded, not exhaustive. The repository has 580 Markdown files and 543 files under `docs/`; only the 275-file targeted set described above was scanned in this pass. The complete documentation sweep, non-obvious string-built import paths outside the scanned patterns, and a final one-to-one reconciliation of every live consumer against the migration matrix remain open. No module is declared unused based on the bounded scan.
+
+**S1.3 remains SUBSTANTIAL PARTIAL.** This evidence improves the consumer map but does not satisfy the all-consumer acceptance criterion. No source move is authorized.
