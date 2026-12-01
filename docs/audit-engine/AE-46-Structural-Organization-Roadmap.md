@@ -617,4 +617,11 @@ The compatibility plan explicitly preserves old import paths as temporary shims 
 
 **S1 status:** S1.3 is closed for migration planning with explicit evidence bounds; S1.4 is partially implemented pending independent execution after extraction; S1.5 is first-pass complete with the impact-dispatch caveat; S1.6 has its candidate target architecture recorded but still has finite boundary/preflight work. No source extraction is authorized yet.
 
-**Next finite step:** resolve the Audit impact-dispatch seam without adding a broad plugin framework, then settle the neutral traversal contract and backend capability/acceptance split. After those decisions, complete the migration preflight and dependency-closed batch/rollback plan before any file move.
+**Next finite step:** confirm the preferred minimal per-call analyzer seam recorded in §29.8 of the Ownership Map. The shared engine should own query validation, snapshot guards, result enrichment and memory publication; the Audit facade supplies its software-specific ImpactAnalyzer only for IMPACT queries. No global plugin registry is proposed. Then settle the neutral traversal contract and backend capability/acceptance split. After those decisions, complete the migration preflight and dependency-closed batch/rollback plan before any file move.
+
+
+### 20.1 Audit-impact boundary decision to carry into P1/P4
+
+The current `GraphAnalysisEngine` imports and registers the software-oriented `ImpactAnalyzer`. This is a real dependency-direction violation relative to the S1.5 ownership decision. The preferred repair is a narrow per-call analyzer argument, not a global plugin system: Graph Engine owns shared execution lifecycle and neutral analyzers; the Audit Engine facade supplies its own impact analyzer for impact requests. The exact contract and tests are specified in §29.8 of the Ownership Map.
+
+Do not move `impact.py` until this seam is implemented and the existing E84 behavior is preserved, including multi-source budgets, ownership resolution, cycle evidence, backend parity, metadata and result-memory publication.
