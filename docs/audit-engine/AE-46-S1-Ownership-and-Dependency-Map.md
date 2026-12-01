@@ -806,3 +806,21 @@ This inspection does not close the all-source census. The following remain open:
 - finish the consumer-to-module matrix and verify each proposed old-to-new path against every consumer class.
 
 **S1.3 remains SUBSTANTIAL PARTIAL. S1.4 remains DECISION PENDING IMPLEMENTATION. S1.6 remains CANDIDATE ONLY.** No source, tests, workflows, package metadata, dependencies or directories were changed; no migration is authorized.
+
+
+### 25.7 Test and packaging compatibility evidence
+
+The following exact-branch test/configuration files were opened after the implementation inspection:
+
+| Surface | Evidence observed | Migration consequence |
+|---|---|---|
+| `tests/semantic_graph/test_gb01_optional_native_backends.py` | Imports the old model/factory/selector/registry/context/pipeline/support paths; installs fake native modules in `sys.modules`; checks optional registration does not eagerly import libraries; tests missing/wrong SNAP behavior and backend policy | Update imports and retain tests for lazy registration, import failure, wrong-package rejection, and native factory execution. |
+| `tests/semantic_graph/test_snap_worker_adapter.py` | Uses string-based monkeypatch targets such as `audit_engine.semantic_audit.graph.backend.snap_worker_adapter.subprocess.Popen`; sets worker image and timeout environment variables; checks protocol and bounded lifecycle | Preserve temporary compatibility paths or update all monkeypatch strings atomically; keep worker protocol/lifecycle tests in the appropriate consumer validation suite. |
+| `tests/semantic_graph/test_e82_networkx_traversal_backend.py` | Compares NetworkX results with reference traversal; asserts MultiDiGraph edge multiplicity, canonical graph immutability and fail-closed behavior after source mutation | Preserve parity, parallel-edge occurrence identity, snapshot ownership and mutation-detection contracts. |
+| `tests/semantic_graph/test_e83_multi_backend_traversal.py` | Exercises SciPy and optional native adapters through live query paths, with fake igraph/graph-tool/SNAP modules | Keep these as backend behavior/conformance tests; do not reduce validation to importability or adapter construction. |
+| `tests/semantic_graph/test_e85_native_backend_conformance.py` | Dedicated native backend conformance test surface | Keep workflow/test path compatibility during migration. |
+| `tests/semantic_graph/test_g3_architecture_boundaries.py` | Existing import-boundary test covers third-party imports and selected audit terms in analysis; it does not yet assert the stronger package rule that shared Graph Engine imports no `audit_engine.*` | Extend structural assertions only in a later approved implementation trial; no test was changed in S1. |
+| `pyproject.toml` | Setuptools package discovery includes `audit_engine*` but not `graph_engine*`; optional extras define `graph-core` (NetworkX, SciPy, igraph) and `graph-igraph` | Package discovery must be updated atomically with a future package move; optional dependency policy requires a separate explicit decision. |
+| `requirements.txt` | Base requirements currently include RDFLib, NetworkX, SciPy and igraph | Treat base-install behavior as a migration constraint; do not alter dependency groups during S1. |
+
+The fake-module tests are intentional structural/behavioral fixtures: they prove that optional backend registration remains lazy and that selected adapter paths are actually exercised under controlled test doubles. They are not proof that every native library is installed or operational in every deployment environment. Existing backend selection remains operation/capability-oriented; this record does not rank libraries by universal performance.
