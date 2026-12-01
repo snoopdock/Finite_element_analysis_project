@@ -378,3 +378,8 @@ Key structural implications:
 - Graph-level JSON serialization, backend provenance artifacts, benchmark/campaign modules and the GE-03 impact profile remain unresolved or validation/domain-owned; they are not automatically part of the shared runtime.
 
 **Status remains S1 IN PROGRESS.** The workflow census is complete, but the full documentation/configuration and source-wide symbol/reference reconciliation is not. No source move, package creation, import rewrite, dependency change or test/workflow modification is authorized.
+
+
+### Documentation subset closure (2026-12-01)
+
+The filename-selected graph-focused documentation set has now been reconciled to 98 unique Markdown files, and all 98 have been opened and checked for old runtime paths, module commands and key graph API references. This closes that bounded subset only; the repository contains 580 Markdown files, and the remaining 482 files plus non-Markdown documentation/configuration surfaces have not been exhaustively scanned. The 54 workflow YAML files have been inspected separately. S1.3 remains open for source-wide symbol/reference reconciliation and the full repository documentation/configuration census. See sections 20–21 of the S1 ownership map.
