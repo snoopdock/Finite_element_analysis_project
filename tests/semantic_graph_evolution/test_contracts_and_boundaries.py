@@ -4,6 +4,8 @@ from pathlib import Path
 
 import yaml
 
+from audit_engine.semantic_audit.evolution import GraphSnapshot, compare_snapshots
+
 
 ROOT = Path(__file__).resolve().parents[2]
 EVOLUTION = ROOT / 'audit_engine' / 'semantic_audit' / 'evolution'
@@ -63,3 +65,23 @@ def test_g320_json_schemas_are_parseable():
     for name in names:
         payload = json.loads((ROOT / 'specs' / 'schemas' / name).read_text(encoding='utf-8'))
         assert payload['$schema']
+
+
+def test_graph_delta_schema_declares_all_serialized_fields(base_graph, base_context, copy_graph):
+    before = GraphSnapshot.capture(base_graph, semantic_context=base_context)
+    after_graph = copy_graph(base_graph)
+    after_graph.add_edge(
+        __import__("audit_engine.semantic_audit.core.semantic_graph", fromlist=["SemanticEdge"]).SemanticEdge(
+            "b", "c", "CALLS"
+        )
+    )
+    after = GraphSnapshot.capture(after_graph, semantic_context=base_context)
+    payload = compare_snapshots(before, after).to_dict()
+    schema = json.loads((ROOT / "specs" / "schemas" / "semantic_graph_delta.schema.json").read_text(encoding="utf-8"))
+
+    assert set(payload) <= set(schema["properties"])
+    assert set(schema["required"]) <= set(payload)
+    assert schema["properties"]["fully_removed_edge_fingerprints"] == {
+        "type": "array",
+        "items": {"type": "string", "minLength": 1},
+    }
