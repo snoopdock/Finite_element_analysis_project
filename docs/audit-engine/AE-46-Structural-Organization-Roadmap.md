@@ -700,3 +700,20 @@ The first branch-pinned caller evidence confirms several migration blockers:
 **S1.10 remains incomplete.** The recursive tree is complete, but this pass did not open and scan the full Python, test, tools, scripts, docs, workflow, configuration and serialized-artifact corpus. Search-index results are not commit-pinned and were used only to discover candidate paths. No absence claims can be made from this bounded sample.
 
 **Disposition:** record the confirmed blockers; do not begin source extraction or API implementation. Continue the branch-pinned caller/compatibility inventory until all required source classes and persisted references are covered. Tests were inspected, not executed.
+
+
+### 34. S1.10-B2 tools and workflow selector preflight — 2026-12-01
+
+The bounded tool/workflow batch is recorded in [AE-46-S1.10-B2-Tools-and-Workflow-Selector-Preflight.md](AE-46-S1.10-B2-Tools-and-Workflow-Selector-Preflight.md).
+
+Branch-pinned inspection establishes:
+- GB03 is a graph-backend conformance tool over an in-memory adversarial multigraph; it imports current graph model, traversal and backend paths and emits versioned probe/conformance reports.
+- GB04 directly consumes AE32B RepositoryEvidenceTools; it is Audit integration tooling, not a generic Graph Engine runtime module.
+- GB05 is a parity-gated benchmark tool over the GB03 fixture. Its report explicitly disclaims backend auto-selection, performance-winner, production-approval and scientific-approval authority.
+- E85, M7.1, M7.4 and detached dossier workflows contain path filters, test/tool selectors, immutable source revision checks and historical artifact identities that must be migrated as a coordinated set.
+- The detached dossier consumes exact historical manifest/artifact names; those evidence identities must remain stable.
+- Tool imports still use the old audit_engine.semantic_audit.* package paths, including TraversalDirection; dynamic __import__ usage in GB05 also belongs in the compatibility inventory.
+
+**S1.10-B2: BOUNDED TOOL/WORKFLOW BATCH COMPLETE.** Only documentation changed. Source, tests, workflows, package metadata and dependencies were not modified. Tests were inspected, not executed. Whole-repository preflight remains open; no extraction or API implementation is authorized.
+
+**Next finite batch:** enumerate and inspect workflow-referenced M7.4/M7.1 tests, remaining backend/SNAP tests, and tests outside tests/semantic_graph/. Classify imports, dotted monkeypatch targets, fake-module injection, fixture dependencies, test selectors and responsibility ownership. Continue to treat code-search results as candidate discovery only; every finding must be verified by a branch-pinned read.
