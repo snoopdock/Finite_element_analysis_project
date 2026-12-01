@@ -938,3 +938,20 @@ The review reconfirmed the public evolution package exports and exact source res
 The selected test set confirms distinct coverage for snapshot/delta/topology primitives, Audit incremental assessment/execution, and GE-02 persistence. The existing snapshot schema and GraphDelta schema are present; topology summary/delta and Audit composite evolution/incremental schemas remain absent. Existing YAML contracts already state that topology is descriptive and incremental reverification is Audit orchestration.
 
 **S1.14 bounded reconciliation complete; S1 overall remains IN PROGRESS.** The branch tree is complete (2,380 blobs; 1,294 Python files; 359 under `audit_engine/`), but this batch did not inspect all 1,294 files or all non-Python consumers. No “no other callers” conclusion is justified. GitHub code search remains default-branch indexed and was not used to establish Stage1 findings. No source, tests, workflows, schemas, package metadata, dependencies or directories changed; no extraction is authorized.
+
+
+## S1.15 — Graph integration and compatibility-boundary preflight (2026-12-01)
+
+The bounded S1.15 evidence record is [AE-46 S1.15 — Graph Integration and Compatibility-Boundary Preflight](AE-46-S1.15-Graph-Integration-and-Compatibility-Boundary-Preflight.md), pinned to `1b4ebc7f903332f8378b4236e315055a09d3dd44`.
+
+The pass inspected the canonical graph model, public graph-analysis facade, analysis exports/engine, identity helper, backend factory/selector, graph serializer, GE-01/02/03 integrations, AE-32C canonicalization and v2 snapshot builder/verifier, and AE-29 handoff bridge.
+
+Key findings:
+- The canonical `SemanticGraph` is a strong neutral Graph Engine candidate (directed attributed multigraph, parallel edges/self-loops, endpoint and duplicate-node invariants); preserve the old import path and exact serialization.
+- `GraphAnalysisEngine` still unconditionally installs Audit's `ImpactAnalyzer`. This is a confirmed functional boundary defect to correct separately through an explicit analyzer seam; do not relocate it during structural migration.
+- Backend factory uses dynamic dotted imports under the current Audit package and an environment-controlled SNAP worker switch; preserve module/class/env compatibility while migrating.
+- GE-01/02/03 remain domain consumers and keep their own scientific projection, persistent state and review-only policy. GE-03 directly validates and consumes the serialized `semantic_graph_delta/v1` fields.
+- AE-32C graph snapshot v2 and AE-29 handoff are separate source/coverage/finding-ledger contracts, not the G3 snapshot/delta system.
+- `graph/serializer.py` is distinct from analysis artifact serialization; its callers and format contract remain unresolved.
+
+**S1.15 bounded preflight complete; S1 overall remains IN PROGRESS.** The branch tree has 2,380 blobs, 1,294 Python files and 341 Python files under `audit_engine/semantic_audit/`; only a selected integration slice was inspected. No source, tests, workflows, schemas, package metadata, dependencies or directories changed; no extraction is authorized.
