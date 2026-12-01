@@ -549,7 +549,7 @@ This closes the **98-file graph-focused filename-selected subset**, not the repo
 
 ## 22. S1.3 focused source-consumer reconciliation — serializers, provenance and backend tests (2026-12-01)
 
-A focused follow-up opened the relevant implementation modules and 20 test/tool candidates selected by serializer, provenance, artifact, benchmark, impact and backend-conformance responsibilities.
+A focused follow-up opened the relevant implementation modules and 28 unique test/tool candidates selected by serializer, provenance, artifact, benchmark, impact and backend-conformance responsibilities.
 
 ### 22.1 Confirmed test consumers
 
