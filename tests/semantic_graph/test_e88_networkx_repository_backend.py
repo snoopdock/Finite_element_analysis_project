@@ -6,7 +6,10 @@ import pytest
 
 from audit_engine.semantic_audit.ae32b.evidence_tools import RepositoryEvidenceTools
 from audit_engine.semantic_audit.graph.analysis import GraphTraversalEngine, TraversalDirection
-from audit_engine.semantic_audit.graph.backend.networkx_traversal import NetworkXGraphTraversalEngine
+from audit_engine.semantic_audit.graph.backend.networkx_traversal import (
+    BackendProjectionError,
+    NetworkXGraphTraversalEngine,
+)
 from audit_engine.semantic_audit.core.semantic_graph import SemanticEdge, SemanticGraph, SemanticNode
 
 FIXTURE = Path(__file__).resolve().parents[1] / "semantic_audit" / "fixtures" / "ae32c_provider_interface_incident"
@@ -22,30 +25,131 @@ def _graph() -> SemanticGraph:
     return graph
 
 
-def test_networkx_query_uses_native_successor_predecessor_adjacency(monkeypatch):
+@pytest.mark.parametrize(
+    ("direction", "expected_reads", "expected_steps"),
+    [
+        (
+            TraversalDirection.OUTGOING,
+            [("a", "outgoing", [("a", "b", "CALLS")]),
+             ("b", "outgoing", [("b", "c", "IMPORTS")])],
+            [("a", "b", "CALLS")],
+        ),
+        (
+            TraversalDirection.INCOMING,
+            [("a", "incoming", [("c", "a", "CALLS")]),
+             ("c", "incoming", [("b", "c", "IMPORTS")])],
+            [("c", "a", "CALLS")],
+        ),
+    ],
+)
+def test_networkx_query_uses_native_successor_predecessor_adjacency(
+    monkeypatch, direction, expected_reads, expected_steps
+):
     graph = _graph()
     engine = NetworkXGraphTraversalEngine(graph, verify_parity=True)
     expected = GraphTraversalEngine(graph).walk(
-        "a", direction=TraversalDirection.OUTGOING, relation_types=("CALLS",), max_depth=2
+        "a", direction=direction, relation_types=("CALLS",), max_depth=2
     )
 
-    # The full native projection was checked at construction. Query execution
-    # must use per-node succ/pred adjacency and must not rescan graph.edges.
+    # Full native projection validation is required before and after a walk.
+    # Reject full edge enumeration outside that explicit integrity boundary,
+    # including any attempt to use it instead of native local adjacency.
     import networkx as nx
 
-    def forbidden_edges(_self, *args, **kwargs):
-        raise AssertionError("full_native_edge_scan_during_query")
+    native_edges = engine.native_graph.edges
+    real_verify = engine._verify_projection
+    real_adjacency = engine.adapter.iter_adjacent_edge_occurrences
+    audit_active = False
+    events = []
+    adjacency_reads = []
 
-    monkeypatch.setattr(nx.MultiDiGraph, "edges", property(forbidden_edges))
+    def observed_verify():
+        nonlocal audit_active
+        assert not audit_active
+        events.append("audit_start")
+        audit_active = True
+        try:
+            real_verify()
+        finally:
+            audit_active = False
+        events.append("audit_end")
+
+    def guarded_edges(native_graph):
+        assert native_graph is engine.native_graph
+        assert audit_active, "full_native_edge_scan_outside_projection_integrity_check"
+        events.append("full_edge_view")
+        return native_edges
+
+    def observed_adjacency(node_id, requested_direction):
+        assert not audit_active
+        records = tuple(real_adjacency(node_id, requested_direction))
+        adjacency_reads.append((
+            node_id, requested_direction.value,
+            [(record.source_id, record.target_id, record.relation_type) for record in records],
+        ))
+        events.append("local_adjacency")
+        return iter(records)
+
+    monkeypatch.setattr(engine, "_verify_projection", observed_verify)
+    monkeypatch.setattr(nx.MultiDiGraph, "edges", property(guarded_edges))
+    monkeypatch.setattr(engine.adapter, "iter_adjacent_edge_occurrences", observed_adjacency)
     result = engine.walk(
-        "a", direction=TraversalDirection.OUTGOING, relation_types=("CALLS",), max_depth=2
+        "a", direction=direction, relation_types=("CALLS",), max_depth=2
     )
     assert result == expected
+    assert [(step.source_id, step.target_id, step.relation_type) for step in result.steps] == expected_steps
+    assert adjacency_reads == expected_reads
+    assert events == [
+        "audit_start", "full_edge_view", "audit_end",
+        "local_adjacency", "local_adjacency",
+        "audit_start", "full_edge_view", "audit_end",
+    ]
     runtime = engine.runtime_report()
     assert runtime["backend_native_query_mode"] == "networkx_successor_predecessor_adjacency"
-    assert runtime["backend_execution"]["native_adjacency_lookups"] >= 1
-    assert runtime["backend_execution"]["native_edge_occurrences_read"] >= 1
+    assert runtime["backend_execution"]["native_adjacency_lookups"] == 2
+    assert runtime["backend_execution"]["native_edge_occurrences_read"] == 2
     assert runtime["backend_execution"]["parity_verified_queries"] == 1
+    assert runtime["backend_execution"]["projection_validation_edge_occurrences"] == len(graph.edges)
+
+
+@pytest.mark.parametrize("when", ["before_walk", "during_adjacency"])
+def test_networkx_projection_integrity_rejects_unvisited_edge_corruption(monkeypatch, when):
+    graph = _graph()
+    graph.add_node(SemanticNode("d", "Module"))
+    graph.add_node(SemanticNode("e", "Module"))
+    graph.add_edge(SemanticEdge("d", "e", "CALLS", {}, {"line": 7}))
+    engine = NetworkXGraphTraversalEngine(graph, verify_parity=True)
+    real_adjacency = engine.adapter.iter_adjacent_edge_occurrences
+    calls = []
+
+    def corrupt_remote_edge():
+        # This component is not reachable by the query. Local traversal and
+        # its parity oracle cannot establish integrity of the entire projection.
+        engine.native_graph.get_edge_data("d", "e", 0)["metadata"]["line"] = 99
+
+    def observed_adjacency(node_id, direction):
+        records = real_adjacency(node_id, direction)
+        calls.append(node_id)
+        if when == "during_adjacency" and len(calls) == 1:
+            corrupt_remote_edge()
+        return records
+
+    monkeypatch.setattr(engine.adapter, "iter_adjacent_edge_occurrences", observed_adjacency)
+    if when == "before_walk":
+        corrupt_remote_edge()
+
+    with pytest.raises(BackendProjectionError, match="networkx_projection_semantic_payload_mismatch"):
+        engine.walk(
+            "a", direction=TraversalDirection.OUTGOING,
+            relation_types=("CALLS",), max_depth=2,
+        )
+    assert calls == ([] if when == "before_walk" else ["a", "b"])
+    assert graph.edges[-1].metadata == {"line": 7}
+    runtime = engine.runtime_report()["backend_execution"]
+    assert runtime["queries_attempted"] == 1
+    assert runtime["queries_failed"] == 1
+    assert runtime["queries_succeeded"] == 0
+    assert runtime["parity_verified_queries"] == (0 if when == "before_walk" else 1)
 
 
 def test_repository_backend_query_surfaces_and_reads_hash_bound_source_files():
