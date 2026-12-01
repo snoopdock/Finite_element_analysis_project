@@ -910,3 +910,18 @@ Confirmed mismatch repaired: GraphDelta.to_dict() emitted fully_removed_edge_fin
 A structural contract test now builds a real before/after GraphDelta payload and checks that every serialized key is declared, all required keys are emitted, and the added field has the expected item constraint. It does not introduce a jsonschema dependency or claim full JSON Schema validation.
 
 **S1.12: BOUNDED SCHEMA CORRECTION APPLIED; VALIDATION PENDING.** Test was added and inspected, not executed. Run the existing 08 semantic graph evolution workflow or its test command before marking this correction validated. Missing topology/evolution JSON schemas remain an open separate decision. No extraction or API implementation is authorized.
+
+
+## S1.13 — Evolution workflow, tool and serialized-contract preflight (2026-12-01)
+
+The bounded S1.13 evidence record is maintained in [AE-46 S1.13 — Evolution Workflow, Tool and Serialized-Contract Preflight](AE-46-S1.13-Evolution-Workflow-Tool-and-Serialized-Contract-Preflight.md). It is pinned to branch HEAD `124c3c61881b55de3b44ce3c24cc1de25405f9b9`.
+
+The pass opened the three dedicated G3.2 workflows (08–10), their three validation tools, the composite evolution/incremental/execution serializers, graph delta/topology implementations and selected GE-02, evolution and execution tests. These establish path/command/artifact compatibility obligations and reconfirm that the existing `GraphEvolutionResult`, incremental impact/re-verification and execution results are Audit-owned. GE-02 remains a concrete non-Audit consumer of neutral graph delta/topology facts.
+
+Contract decisions:
+- Add explicit JSON Schemas for `semantic_topology_summary/v1` and `semantic_topology_delta/v1`, with serializer-conformance tests and the descriptive-only interpretation boundary.
+- Add Audit-owned schemas for the existing `semantic_graph_evolution_result/v1` composite (including invalidation) and `semantic_incremental_reverification/v1` result.
+- Treat the existing re-verification execution schema as present but shallow in nested item definitions; review strengthening separately after nested serializer/caller inventory.
+- Keep the three validation-wrapper artifacts in the validation/evaluation contract layer, not Graph Engine.
+
+**S1.13 bounded preflight is complete; S1 overall remains IN PROGRESS.** The branch tree is complete (2,379 blobs; 1,294 Python files; 55 workflows), but this batch did not open all callers or all workflow files. Whole-repository source references, dynamic imports, test consumers, serialized artifact consumers and non-Python selectors remain to be reconciled. No source, tests, workflows, package metadata, dependencies or directories changed; no extraction is authorized.
