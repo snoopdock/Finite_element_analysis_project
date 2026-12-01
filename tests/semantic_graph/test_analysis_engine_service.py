@@ -1,10 +1,14 @@
 from audit_engine.semantic_audit.graph import SemanticGraphAnalysisService
-from audit_engine.semantic_audit.graph.analysis import AuditWorkingMemory
+from audit_engine.semantic_audit.graph.analysis import (
+    AuditWorkingMemory,
+    GraphAnalysisEngine,
+    GraphAnalysisMemory,
+)
 from audit_engine.semantic_audit.graph.queries import GraphQuery, QueryType
 
 
 def test_service_routes_dependency_query(software_graph):
-    memory = AuditWorkingMemory()
+    memory = GraphAnalysisMemory()
     service = SemanticGraphAnalysisService(software_graph, memory=memory)
     result = service.analyze(GraphQuery("q", QueryType.DEPENDENCY, ["app.py"]))
 
@@ -40,3 +44,21 @@ def test_working_memory_detects_stale_results(software_graph):
     assert service.memory.stale_analysis_ids(new_result.graph_fingerprint) == (
         result.analysis_id,
     )
+
+
+
+def test_service_defaults_to_neutral_graph_analysis_memory(software_graph):
+    service = SemanticGraphAnalysisService(software_graph)
+
+    assert type(service.memory) is GraphAnalysisMemory
+    assert service.engine.memory is service.memory
+
+
+def test_engine_defaults_to_neutral_graph_analysis_memory(software_graph):
+    engine = GraphAnalysisEngine(software_graph)
+
+    assert type(engine.memory) is GraphAnalysisMemory
+
+
+def test_audit_working_memory_name_is_compatibility_alias():
+    assert AuditWorkingMemory is GraphAnalysisMemory
