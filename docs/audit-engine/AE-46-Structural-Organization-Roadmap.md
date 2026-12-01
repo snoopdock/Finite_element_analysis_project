@@ -625,3 +625,23 @@ The compatibility plan explicitly preserves old import paths as temporary shims 
 The current `GraphAnalysisEngine` imports and registers the software-oriented `ImpactAnalyzer`. This is a real dependency-direction violation relative to the S1.5 ownership decision. The preferred repair is a narrow per-call analyzer argument, not a global plugin system: Graph Engine owns shared execution lifecycle and neutral analyzers; the Audit Engine facade supplies its own impact analyzer for impact requests. The exact contract and tests are specified in §29.8 of the Ownership Map.
 
 Do not move `impact.py` until this seam is implemented and the existing E84 behavior is preserved, including multi-source budgets, ownership resolution, cycle evidence, backend parity, metadata and result-memory publication.
+
+
+## 21. S1.7 architectural dependency audit — 2026-12-01
+
+The first bounded dependency pass is recorded in `AE-46-S1.7-Graph-Engine-Architectural-Dependency-Audit.md` and summarized in §30 of the S1 Ownership and Dependency Map.
+
+The shared Graph Engine dependency direction is now explicit: model/contracts → queries → neutral analysis → backend execution → service. Audit Engine consumes Graph Engine and supplies repository-specific graph construction and the per-call software-impact analyzer. A future Supervisor may independently consume Graph Engine.
+
+The review identified additional seams that must be resolved before extraction:
+- move IMPACT-specific source-count/uniqueness constraints out of generic query validation;
+- settle a neutral dependency relation-profile contract instead of embedding the current software-oriented `IMPORTS`/`DEPENDS_ON` defaults in shared analysis;
+- place traversal-direction vocabulary in a neutral contracts module;
+- neutralize AE-32-specific backend dynamic-import roots, task labels and SNAP worker configuration while preserving compatibility;
+- separate backend capability/discoverability from conformance and production approval;
+- resolve serializer/provenance caller and schema obligations;
+- add `graph_engine*` package discovery in the controlled extraction batch.
+
+**S1.7 is a bounded first pass, not complete P1 digestion.** The review did not execute tests and did not complete whole-repository caller, dynamic-import, monkeypatch, schema or workflow preflight. No source or directory move is authorized.
+
+**Next finite work:** continue P1 digestion in dependency order, beginning with the complete canonical model/query/neutral-analysis contract group and its actual consumers. Record every file and caller before selecting the first extraction batch.
