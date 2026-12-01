@@ -890,3 +890,48 @@ Additional test files were opened to distinguish source imports from behavioral/
 | `tests/semantic_audit/test_ae25_semantic_reasoning.py` | Tests AE-25 reasoning/admission/report semantics; no direct Graph Engine import was found in the inspected portion | Do not infer direct graph dependency from the AE-25 test name or domain alone; the production reasoner’s fingerprint import is the verified dependency. |
 
 These tests add validation obligations, but the inspected tests do not all import Graph Engine directly. Their value is to preserve the downstream Audit Engine behavior and serialized report contracts while the neutral model/identity API is extracted. No tests were modified or executed.
+
+
+## 27. S1.3 completion — migration-critical consumer map (2026-12-01)
+
+### 27.1 Exact branch anchor and source freshness
+
+- Branch: `stage1/section-uuids`.
+- Exact branch HEAD at this review: `8bdd6ef98730b2859586192cd46023103f879c52`.
+- The recursive Git tree is complete (`truncated=false)): 2,363 blobs, 1,294 Python files and 580 Markdown files.
+- Comparing the previously recorded documentation checkpoint `2876701898c220c89c50ce58ff11cebbcf1c1cf7` with this HEAD shows twelve commits, but the changed-file set contains only this ownership map and the structural organization roadmap. No runtime source, tests, scripts, workflows, package metadata, dependency declarations or directory paths changed in that interval.
+- The current source conclusions therefore remain tied to the previously recorded source inspection anchors; this HEAD refresh does not imply that every source file was reopened.
+
+### 27.2 S1.3 exit-evidence reconciliation
+
+S1.3 asks for the Audit Engine consumer trace and a consumer-to-module matrix with exact paths. The evidence accumulated in §§20–26 now covers the migration-critical consumer classes as follows:
+
+| Consumer class | Evidence recorded | Classification and migration obligation |
+|---|---|---|
+| Graph runtime and canonical model | Complete graph-runtime path inventory; canonical model path; module ownership/import map; generic versus domain-owned responsibilities | Shared candidates are explicitly identified; mixed and Audit-specific modules remain in place. |
+| Direct Audit Engine callers | Exact direct consumers across AE-01–AE-32C, including service/query/model, fingerprint, lazy-import, projection and evolution dependencies | Keep callers in Audit Engine; update imports or temporary compatibility routes only as part of a coordinated migration. |
+| Backend dynamic loading | Factory-built module path, lazy/native discovery and import behavior, traversal `__import__`, SNAP worker environment switch/protocol | Factory, adapters, traversal vocabulary and worker compatibility must migrate as a dependency-closed unit. |
+| Tests | All 123 `tests/semantic_graph/` Python files were included in the recorded bounded test census, plus focused tests under `tests/semantic_audit/` and additional backend/projection/provenance cases | Preserve behavior and public import contracts; tests remain with their current consumer responsibilities. No test is declared redundant. |
+| Tools and scripts | All 87 `tools/` Python files and all 163 `scripts/` Python files were included in the recorded bounded command/tool census | Keep validation, campaign and operator tools outside Graph Engine runtime; update their imports and path assumptions during migration. |
+| Workflows | All 54 workflow YAML files under `.github/workflows/` inspected | E85/M7.4 direct runtime path filters and test-selection paths are migration obligations; mixed workflow/test directories must not be moved wholesale. |
+| Documentation and architecture records | 275-file targeted documentation/configuration set and 98 unique graph-focused Markdown subset inspected and reconciled | Active architecture/API references are distinguished from historical evidence; old-path references require coordinated updates. |
+| Packaging and dependency surfaces | `pyproject.toml`, optional graph extras and `requirements.txt` inspected | Package discovery and dependency grouping require a separate migration decision; no package/dependency change is part of S1. |
+
+The exact module-level consumers, path strings, test obligations, workflow references and responsibility dispositions are recorded in §§20–26. In particular, the current evidence establishes that the Audit Engine consumes the shared model/analysis/backend capabilities, while repository projection, investigation, remediation policy, scientific/RDF/OWL state and document reasoning remain Audit/domain responsibilities.
+
+### 27.3 Explicit limits — no false absence claims
+
+This is a **migration-critical consumer map**, not a claim that every repository file has undergone a full lexical scan. The following limits remain explicit:
+
+- The 482 Markdown files outside the 98-file graph-focused subset were not exhaustively opened in this continuation.
+- The full 1,294-file Python corpus was not individually opened in this continuation. The 123-file `tests/semantic_graph/`, 87-file `tools/` and 163-file `scripts/` scans are bounded inventories; focused source/test inspections supplement them.
+- Non-Markdown documentation/configuration outside the targeted set may contain incidental path strings.
+- No module is classified as unused solely because a caller was not found in the inspected corpus.
+
+These limits do not invalidate the responsibility map or the identified direct-consumer matrix, but they do impose a mandatory migration preflight: before the first source move, run a branch-pinned repository-wide search for old package paths, public symbols, dynamic module strings, `__import__`/importlib loaders, monkeypatch targets, command entry points, serialized identifiers and workflow path filters. Reconcile every hit against this map and update the compatibility ledger. If any hit is unresolved, do not move the affected module.
+
+### 27.4 S1.3 disposition
+
+**S1.3: CLOSED FOR MIGRATION PLANNING, WITH THE ABOVE EVIDENCE BOUNDS.** The required consumer-to-module matrix and compatibility obligations are recorded with exact paths. The residual whole-repository lexical search is retained as a mandatory migration-preflight control, not represented as completed work. This closure does not assert that every incidental documentation string has been discovered, and it does not authorize source movement.
+
+S1.4 remains open until the neutral graph-analysis memory contract is implemented and proven independent of Audit Engine imports. S1.5 and S1.6 remain subject to their own exit evidence. No runtime source, tests, workflows, package metadata, dependencies or directories were changed in S1.3.
