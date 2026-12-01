@@ -955,3 +955,22 @@ Key findings:
 - `graph/serializer.py` is distinct from analysis artifact serialization; its callers and format contract remain unresolved.
 
 **S1.15 bounded preflight complete; S1 overall remains IN PROGRESS.** The branch tree has 2,380 blobs, 1,294 Python files and 341 Python files under `audit_engine/semantic_audit/`; only a selected integration slice was inspected. No source, tests, workflows, schemas, package metadata, dependencies or directories changed; no extraction is authorized.
+
+
+## S1.16 — Query, traversal, adapter and worker contract preflight (2026-12-01)
+
+The bounded S1.16 evidence record is [AE-46 S1.16 — Query, Traversal, Adapter and Worker Contract Preflight](AE-46-S1.16-Query-Traversal-Adapter-and-Worker-Contract-Preflight.md), pinned to `a8deb5f77a23e8ee56d9b15d5b9dd521305b969b`.
+
+The pass inspected the query model/validator, analysis vocabulary and semantic context, reference traversal, typed adapter interface, NetworkX/SciPy/igraph/graph-tool/SNAP adapters, isolated SNAP worker, backend factory/selector/pipeline/capability registry, execution result/context and provenance serialization/writer. Selected tests covered query/traversal behavior, adapter occurrence identity, multi-backend live query paths, native conformance, SNAP protocol/lifecycle and AE-32B runtime configuration.
+
+Key findings:
+- `TraversalDirection` is a neutral contract trapped in a mixed Audit analysis module; move it to Graph Engine contracts and retain the old import path. Keep evidence/adjudication lifecycle vocabulary out of the neutral contract unless separately justified.
+- IMPACT's 25-source and duplicate-source validation is Audit policy embedded in neutral query validation. Separate it without silently changing existing behavior.
+- The adapter interface is a typed occurrence-preserving local-adjacency contract, not merely a graph export API. Preserve BOTH/self-loop, parallel occurrence, isolated/unknown-node and fail-closed semantics.
+- NetworkX uses a distinct traversal engine; SciPy is a connectivity-plus-side-channel hybrid; igraph and graph-tool use native incident-edge access; in-process SNAP lacks native local adjacency while SNAP worker supplies it across a separate Python/container boundary.
+- Backend capability declarations are not conformance or production approval. The selector checks availability/declared capabilities; Audit retains authorization and workload acceptance.
+- Per-query parity checks and full projection integrity audits are correctness controls, not evidence of backend performance superiority. Backend selection remains relevance/configuration-driven, not a performance competition.
+- SNAP worker protocol, request identity, timeout, container/process cleanup, environment variables and old dotted test monkeypatch paths are compatibility-critical.
+- Provenance serialization may be neutral, but direct artifact file writing and its schema/consumers remain unresolved.
+
+**S1.16 bounded preflight complete; S1 overall remains IN PROGRESS.** The branch tree is complete (2,601 blobs); this batch inspected a selected source/test slice only. No source, tests, workflows, schemas, package metadata, dependencies or directories changed; no extraction is authorized.
