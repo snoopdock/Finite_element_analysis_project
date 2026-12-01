@@ -1219,3 +1219,7 @@ Run [46709850915](https://github.com/snoopdock/Finite_element_analysis_project/a
 ### S1.20A.5.3 — F1 dependency census and pre-extraction characterization
 
 [Specification and validation instructions](AE-46-S1.20A.5.3-F1-Dependency-and-Characterization.md), baseline `3e3306d025e3f142271d18a29ca37bccbe297042`. Test-only preparation: pinned Git-object/AST compatibility census, independent scanner controls, known-answer graph/model/enum characterization, explicit `G3.0.1` foundational profile using existing main dispatcher. No production changes, no workflow or package changes, no new branch; A.5.3 runtime evidence PENDING, caller/contract closure PARTIAL, S1.20 extraction BLOCKED. Next inspect user-run verified artifact and reconcile F1 gates before any source relocation.
+
+#### A.5.3 execution record — G3.0.1
+
+[Run 46735769033 evidence reconciliation](AE-46-S1.20A.5.3-Validation-Record-46735769033.md): source `05f089ebf10bd57f00372b11fd7e0043e0ec681c`; 131/131 targeted tests passed, zero skips; 53 engine tests passed; downloaded artifact/report/bundle hashes independently checked. Census 2,399 tracked blobs, 2,350 text scanned, 49 explicitly excluded; 1,297/1,297 Python parsed, 127 explicit symbol-import candidate files, 546 conservative possible dependents. Baseline accepted within scope; F1 closure PARTIAL and extraction BLOCKED. Proposed A.5.4 focused dynamic/qualified-name/selector/exclusion reconciliation and package/install baseline preparation. No full regression, wheel/sdist or independent rerun claimed.
