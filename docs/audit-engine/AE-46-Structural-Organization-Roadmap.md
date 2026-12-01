@@ -357,3 +357,10 @@ S1 has advanced beyond the initial package-level map:
 ### S1.3 bounded scan update
 
 The S1 consumer map now records the bounded reference scan and its limits in [AE-46 S1 — Ownership and Dependency Map](AE-46-S1-Ownership-and-Dependency-Map.md). It distinguishes active architecture command references from historical validation records and retains RDF/OWL/domain integration entry points outside the shared Graph Engine migration. S1 remains substantial partial; no runtime source or package structure has changed, and no migration is authorized yet.
+
+
+### S1 continuation — source baseline refresh (2026-12-01)
+
+The S1 ownership record was revalidated against branch HEAD `22d645998c0e43a88e99bec6869ceecf796aee66`. The two commits after the previously recorded S1 HEAD changed only the AE-46 S1 and roadmap Markdown records; the source baseline remains `bda7ed221b30e55257891d2b87f7d20d76b4a7e4`, with no intervening runtime, test, workflow, packaging, dependency or directory changes.
+
+The complete graph-runtime path inventory was rechecked. The shared runtime remains under `audit_engine/semantic_audit/graph/`, the canonical graph model remains under `audit_engine/semantic_audit/core/`, and top-level `graph_engine/` remains a configuration-only shell. The existing S1 ownership decisions are unchanged. S1.3 remains open because the remaining documentation/configuration reference sweep and final consumer reconciliation have not been completed. No source movement or package creation is authorized.
