@@ -1,3 +1,7 @@
+from dataclasses import replace
+
+import pytest
+
 from audit_engine.semantic_audit.graph import SemanticGraphAnalysisService
 from audit_engine.semantic_audit.graph.analysis import (
     AuditWorkingMemory,
@@ -44,6 +48,11 @@ def test_working_memory_detects_stale_results(software_graph):
     assert service.memory.stale_analysis_ids(new_result.graph_fingerprint) == (
         result.analysis_id,
     )
+    assert service.memory.get(
+        result.analysis_id,
+        current_graph_fingerprint=new_result.graph_fingerprint,
+        allow_stale=True,
+    ) == result
 
 
 
@@ -62,3 +71,18 @@ def test_engine_defaults_to_neutral_graph_analysis_memory(software_graph):
 
 def test_audit_working_memory_name_is_compatibility_alias():
     assert AuditWorkingMemory is GraphAnalysisMemory
+
+
+
+def test_graph_analysis_memory_is_idempotent_and_rejects_identity_collisions(software_graph):
+    service = SemanticGraphAnalysisService(software_graph)
+    result = service.analyze(GraphQuery("q", QueryType.DEPENDENCY, ["app.py"]))
+    memory = GraphAnalysisMemory()
+
+    memory.record(result)
+    memory.record(result)
+    assert len(memory) == 1
+
+    conflicting = replace(result, metadata={**result.metadata, "conflict": True})
+    with pytest.raises(ValueError, match="Analysis identity collision"):
+        memory.record(conflicting)
