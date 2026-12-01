@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Iterator, Sized
 from pathlib import Path
 
 import pytest
@@ -251,7 +252,18 @@ def test_n01a_characterize_impact_native_execution_scopes(backend, monkeypatch):
 
     def counted_adjacency(node_id, direction):
         records = real_adjacency(node_id, direction)
-        adjacency_reads.append((node_id, direction, len(records)))
+        # The adapter contract is Iterable, not Sized. NetworkX returns an
+        # iterator; SciPy returns a tuple. Count unsized iterables once and
+        # replay the identical records in their original order, preserving
+        # iterator semantics for the NetworkX traversal consumer.
+        if isinstance(records, Sized):
+            count = len(records)
+        else:
+            was_iterator = isinstance(records, Iterator)
+            materialized = tuple(records)
+            count = len(materialized)
+            records = iter(materialized) if was_iterator else materialized
+        adjacency_reads.append((node_id, direction, count))
         return records
 
     def counted_walk(*args, **kwargs):
