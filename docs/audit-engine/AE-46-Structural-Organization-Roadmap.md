@@ -717,3 +717,19 @@ Branch-pinned inspection establishes:
 **S1.10-B2: BOUNDED TOOL/WORKFLOW BATCH COMPLETE.** Only documentation changed. Source, tests, workflows, package metadata and dependencies were not modified. Tests were inspected, not executed. Whole-repository preflight remains open; no extraction or API implementation is authorized.
 
 **Next finite batch:** enumerate and inspect workflow-referenced M7.4/M7.1 tests, remaining backend/SNAP tests, and tests outside tests/semantic_graph/. Classify imports, dotted monkeypatch targets, fake-module injection, fixture dependencies, test selectors and responsibility ownership. Continue to treat code-search results as candidate discovery only; every finding must be verified by a branch-pinned read.
+
+
+### 35. S1.10-B3 workflow-referenced test consumer preflight — 2026-12-01
+
+The bounded M7.4/M7.1 test batch is recorded in [AE-46-S1.10-B3-Workflow-Test-Consumer-Preflight.md](AE-46-S1.10-B3-Workflow-Test-Consumer-Preflight.md).
+
+Findings:
+- M7.4 task suitability and full-repository campaign tests are Audit/Graph Engine integration tests. They directly import AE32B RepositoryEvidenceTools and Audit ImpactAnalyzer behavior; they must not be moved wholesale into Graph Engine.
+- Snapshot mutation integrity tests exercise shared Graph Engine canonical/native projection guards, adapter method contracts, reference parity, module-level fingerprint patch points and SNAP worker audit RPCs. These are Graph Engine conformance tests, with worker-specific cases kept near the backend boundary.
+- Repository side-effect tests primarily verify AE32B filesystem evidence snapshot security; private source-reader monkeypatches belong to Audit tests even when graph backend execution is involved.
+- M7.1 benchmark tests and detached E85/E88 dossier tests belong to tooling/evidence verification, not Graph Engine runtime.
+- M7.4 tests depend on AE32C_M74_BACKEND and SNAP image/image-ID environment variables, and on old SNAP protocol import paths.
+
+**S1.10-B3: BOUNDED WORKFLOW-TEST BATCH COMPLETE.** Only documentation changed. Tests were inspected, not executed. Whole-repository preflight remains open; no extraction or API implementation is authorized.
+
+**Next finite batch:** inspect SNAP worker adapter and Docker lifecycle tests plus optional backend discovery/fake-module and NetworkX adapter protocol tests. Record exact dotted monkeypatch paths, fake sys.modules entries, worker subprocess behavior, environment/timeouts, serialization/protocol contracts and failure/no-late-publication guarantees.
