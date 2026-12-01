@@ -995,3 +995,22 @@ Key findings:
 **Tree-count correction:** the Git Trees API count previously recorded as “blobs” included tree entries. The corrected S1.15/S1.16 reports and this census distinguish total tree entries from blobs. At S1.17 source HEAD: 2,602 tree entries, 2,383 blobs, 1,294 Python files and 341 Python files under `audit_engine/semantic_audit/`.
 
 **S1.17 bounded census part 1 complete; S1 overall remains IN PROGRESS.** The full consumer census remains open. No runtime source, tests, workflows, schemas, package metadata, dependencies or directories changed; no source extraction is authorized.
+
+
+## S1.18 — Extended consumer and validation census (2026-12-01)
+
+The branch-pinned evidence record is [AE-46 S1.18 — Extended Consumer and Validation Census](AE-46-S1.18-Extended-Consumer-and-Validation-Census.md), based on source HEAD `0614a7773ed7ceadb834b50ab8910b15a57e86b8`.
+
+The census inspected all 278 Python modules under `audit_engine/semantic_audit/` outside the graph package, 208 Python files in selected Audit/evolution/verification/orchestration test families, 39 AE-32/graph-related tools, all 54 workflow YAML files, 15 selected contracts/schemas/profiles and three relevant historical scripts.
+
+Key findings:
+- Graph Engine contracts are consumed by AE-01, AE-09–AE-16, AE-24–AE-28, AE-32, evolution/reverification, high-assurance verification, orchestration, promotion, domain rules and findings. These remain Audit consumers; do not move their policy and orchestration layers into Graph Engine.
+- `VerificationStatus` is Audit evidence/adjudication vocabulary imported by high-assurance, verification, orchestration, promotion and rules. Its Audit-owned home and compatibility re-export must be designed before extraction.
+- The evolution package uses graph identity/results, snapshots, deltas and topology types. Split neutral graph primitives from Audit impact, invalidation, propagation, memory, replay and reverification policy; do not move `evolution/` wholesale.
+- The graph-delta JSON Schema requires `semantic_graph_delta/v1` fields including `fully_removed_edge_fingerprints`, while the evolution contract describes parallel edges as lacking canonical occurrence identity. Reconcile this with the newer adapter occurrence-identity contract before changing either contract.
+- AE-32A architecture tests contain old package paths as test data; preserve those fixtures until legacy-path detection is retired deliberately.
+- Direct tools include GB-02/03/04/05 and graph/evolution/verification validators. Benchmarks remain tooling, not Graph Engine policy.
+- Many workflows and validation profiles select tests by their historical `tests/semantic_graph/` location. This directory is not a reliable ownership boundary; test moves require a dedicated selector migration.
+- The selected scan found no direct textual caller references to the provenance writer/serializer names, but this is not evidence that they are unused.
+
+**S1.18 bounded census complete; S1 remains IN PROGRESS.** The remaining full-repository consumer, artifact, documentation and dynamic-import census is open. No runtime source, tests, workflows, schemas, package metadata, dependencies or directories changed; no source extraction is authorized.
