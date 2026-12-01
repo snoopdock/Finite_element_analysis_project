@@ -383,3 +383,18 @@ Key structural implications:
 ### Documentation subset closure (2026-12-01)
 
 The filename-selected graph-focused documentation set has now been reconciled to 98 unique Markdown files, and all 98 have been opened and checked for old runtime paths, module commands and key graph API references. This closes that bounded subset only; the repository contains 580 Markdown files, and the remaining 482 files plus non-Markdown documentation/configuration surfaces have not been exhaustively scanned. The 54 workflow YAML files have been inspected separately. S1.3 remains open for source-wide symbol/reference reconciliation and the full repository documentation/configuration census. See sections 20–21 of the S1 ownership map.
+
+
+### Runtime-symbol reconciliation update (2026-12-01)
+
+The S1 ownership map now records a focused consumer reconciliation for the canonical model, query/analysis contracts, backend pipeline, provenance records, dynamic backend factory, Audit Engine evolution consumers, and scientific GE-03 state.
+
+The main consequences are:
+- Backend execution provenance records are active: `BackendPipeline` creates them and the GB-01 backend test exercises the pipeline.
+- The provenance JSON writer/metadata wrapper has no established production consumer in the inspected source/test/tool set; retain as unresolved rather than treating it as active end-to-end functionality or deleting it.
+- `ImpactAnalyzer` contains repository/software-specific relation vocabulary and should not move unchanged into the shared engine.
+- `PersistentDomainGraphStore`, native GE-03 impact analysis, RDF/OWL and scientific integration remain domain-owned.
+- `BackendFactory` uses a dynamically assembled old package path; migration must move the factory and adapters together and preserve SNAP worker switching.
+- Existing Audit Engine consumers include AE-32B evidence tools, AE-32C investigation/rule code and Audit Engine evolution services. They remain consumers, not Graph Engine ownership.
+
+**S1 remains IN PROGRESS.** The current source scan is targeted and evidence-backed, not an exhaustive grep across all 1,294 Python files. Full source-wide references, string-built imports and non-Python configuration references still need closure. See section 23 of the S1 ownership map. No source migration is authorized.
