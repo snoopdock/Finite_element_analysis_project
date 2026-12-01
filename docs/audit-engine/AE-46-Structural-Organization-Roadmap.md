@@ -338,7 +338,7 @@ Confirmed structural findings:
 
 The detailed source-backed record is maintained in [AE-46 S1 — Ownership and Dependency Map](AE-46-S1-Ownership-and-Dependency-Map.md).
 
-Inspected HEAD: `ccb063a6db4a949c26b33ae4525ad328bc4a8fd5`. Its recursive tree contains 2,582 paths and is not truncated. The three commits after S0 changed only AE-46 Markdown records; the source baseline remains `bda7ed221b30e55257891d2b87f7d20d76b4a7e4`.
+Inspected HEAD before this update: `3dcbf4414ab9b1de0b44625d570edb83a54e728c`. Its recursive tree contains 2,582 paths and is not truncated. The source baseline remains `bda7ed221b30e55257891d2b87f7d20d76b4a7e4`; intervening commits through that HEAD changed only AE-46 Markdown records.
 
 S1 has advanced beyond the initial package-level map:
 - all 63 Python files under `audit_engine/semantic_audit/graph/` have been enumerated and first-pass ownership/import classifications recorded;
@@ -349,6 +349,11 @@ S1 has advanced beyond the initial package-level map:
 - scientific/SAT projection, RDF/OWL, persistent domain state and document reasoning are classified as consumer/domain integrations rather than code to move wholesale;
 - package discovery in `pyproject.toml` currently omits `graph_engine*`, and the top-level folder has no Python package entry point.
 
-**S1 status: IN PROGRESS.** The first full module classification and expanded consumer/compatibility map are recorded in the S1 report. Primary AE-32B/AE-32C consumers, direct validation tools, principal test families, graph workflows, selected architecture/API documents, dynamic imports, module invocations and packaging constraints have been traced. A complete all-file reference sweep remains open, especially across all 123 `tests/semantic_graph/` files, the wider tools/scripts set, and hundreds of Markdown/configuration references. The minimal target layout is a candidate, not an approved migration plan. No runtime source, imports, tests, workflows, package metadata, dependencies or folders have been changed.
+**S1 status: IN PROGRESS.** The first full module classification and expanded consumer/compatibility map are recorded in the S1 report. Primary AE-32B/AE-32C consumers, direct validation tools, principal test families, graph workflows, selected architecture/API documents, dynamic imports, module invocations and packaging constraints have been traced. The bounded consumer scan now covers all 123 `tests/semantic_graph/` Python files, all 87 `tools/` Python files, all 163 `scripts/` Python files, all 54 workflow YAML files, and a targeted 275-file documentation/configuration set. The full Markdown/documentation sweep remains open (the repository has 580 Markdown files and 543 files under `docs/`); the targeted documentation scan is not represented as exhaustive. The minimal target layout is a candidate, not an approved migration plan. No runtime source, imports, tests, workflows, package metadata, dependencies or folders have been changed.
 
 **Next action:** close the remaining all-file old-path reference sweep and classify every hit as active runtime, validation, compatibility, documentation, historical evidence or unresolved. Then finalize the import compatibility matrix and target layout. Do not begin source movement until the S1 acceptance criteria pass.
+
+
+### S1.3 bounded scan update
+
+The S1 consumer map now records the bounded reference scan and its limits in [AE-46 S1 — Ownership and Dependency Map](AE-46-S1-Ownership-and-Dependency-Map.md). It distinguishes active architecture command references from historical validation records and retains RDF/OWL/domain integration entry points outside the shared Graph Engine migration. S1 remains substantial partial; no runtime source or package structure has changed, and no migration is authorized yet.
