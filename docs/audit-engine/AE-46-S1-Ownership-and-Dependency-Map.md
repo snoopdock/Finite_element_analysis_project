@@ -1204,3 +1204,23 @@ The source and test review supports the following narrow contract as the best fi
 6. A second non-Audit analyzer can be supplied in a focused contract test without adding any Supervisor implementation or policy.
 
 This is a preferred design recorded for review, not an implemented code change. The implementation belongs in a separately bounded contract/behavior step after the relevant engine, analyzer, query and consumer files have been fully digested.
+
+
+### 30. S1.7 architectural dependency audit — 2026-12-01
+
+The bounded first-pass dependency audit is recorded in [AE-46-S1.7-Graph-Engine-Architectural-Dependency-Audit.md](AE-46-S1.7-Graph-Engine-Architectural-Dependency-Audit.md).
+
+It confirms the agreed dependency direction and adds two important policy findings beyond the accepted ImpactAnalyzer seam:
+
+1. `queries.validation` embeds IMPACT-specific source-count and duplicate-source constraints; these belong with the Audit-owned analyzer/facade, not the generic Graph Engine validator.
+2. `DependencyAnalyzer` defaults to `IMPORTS` and `DEPENDS_ON`, which is a software-repository vocabulary despite the analyzer's observation-only behavior. The shared API must settle a neutral relation-profile contract while Audit preserves its current default where required.
+
+The review also confirms:
+- the canonical graph model is suitable for the shared model layer, but its current `audit_engine.*` import path prevents independent package use;
+- `TraversalDirection` belongs in a narrow neutral contract module rather than analysis models;
+- backend execution can be shared, but AE-32 dynamic import roots, SNAP environment/protocol names and task labels must be neutralized with compatibility bridges;
+- capability/discoverability facts must be separated from conformance and production approval;
+- graph serialization, analysis-result serialization and backend provenance artifacts are distinct contracts pending caller/schema digestion;
+- `pyproject.toml` does not yet discover `graph_engine*`.
+
+**S1.7: BOUNDED FIRST PASS RECORDED; NOT COMPLETE P1 DIGESTION.** Tests were inspected but not executed. No source, tests, package metadata, dependencies, workflows or directories changed. Whole-repository caller/configuration/schema preflight remains open. No source extraction is authorized.
