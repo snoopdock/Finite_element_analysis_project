@@ -14,7 +14,7 @@ from .dependency import DependencyAnalyzer
 from .helpers import make_analysis_id
 from .impact import ImpactAnalyzer
 from .identity import graph_fingerprint
-from .memory import AuditWorkingMemory
+from .memory import GraphAnalysisMemory
 from .path import PathAnalyzer
 from .results import GraphAnalysisResult
 from .structural import StructuralAnalyzer
@@ -57,14 +57,14 @@ class GraphAnalysisEngine:
         self,
         graph: SemanticGraph,
         *,
-        memory: AuditWorkingMemory | None = None,
+        memory: GraphAnalysisMemory | None = None,
         semantic_context: SemanticContext | None = None,
         traversal_backend: str = "reference",
         verify_backend_parity: bool = True,
     ) -> None:
         self._caller_graph = graph
         self._source_fingerprint = graph_fingerprint(graph)
-        self.memory = memory if memory is not None else AuditWorkingMemory()
+        self.memory = memory if memory is not None else GraphAnalysisMemory()
         self.semantic_context = semantic_context or SemanticContext()
         self.traversal_backend = str(traversal_backend)
 
