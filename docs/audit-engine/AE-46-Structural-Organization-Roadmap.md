@@ -409,3 +409,20 @@ The S1 ownership map now records twelve additional current-source graph consumer
 This expands the old-to-new import compatibility matrix but does not close the all-source census. The repository's architecture-wiring artifact reports 62 files/92 graph import occurrences but has no source revision, so it is treated as a discovery lead, not exact-HEAD evidence. The 580-file Markdown corpus and all 1,294 Python files have not been exhaustively scanned.
 
 **S1 remains IN PROGRESS.** The next finite work remains: continue the source-wide literal/dynamic import and documentation/configuration reference reconciliation, classify each result by runtime, validation, compatibility, active instruction, historical evidence or unresolved status, and then finalize the consumer matrix. No source migration, package creation, import rewrite, dependency change, test/workflow change or directory creation is authorized.
+
+
+
+## 15. S1 continuation — dynamic loader and domain integration boundary (2026-12-01)
+
+The S1 ownership record now includes a targeted inspection of 36 graph-runtime implementation modules at source inspection base `2876701898c220c89c50ce58ff11cebbcf1c1cf7`. The branch tip when the record was written was `54974198fe78ad84545c4df8fb11d82a4e3c6898`; the intervening changes were documentation-only. The complete recursive tree contains 2,363 blob paths, 1,294 Python files and 580 Markdown files.
+
+Newly reconfirmed migration constraints:
+- The backend factory constructs a module path dynamically; optional backend support distinguishes module discoverability from successful import and contract validation.
+- Traversal loading also uses `__import__` and distribution metadata lookup. These dynamic native-library paths must be included in the eventual compatibility and structural-test matrix.
+- SNAP has a distinct isolated worker/container path selected through environment configuration. Its protocol, lifecycle, image selection and monkeypatch targets must be preserved.
+- Both graph analysis engine and service default to `AuditWorkingMemory`; this remains a concrete Audit-named package dependency to resolve before extracting the shared service.
+- Scientific `domain_integration.py`, RDFLib interoperability, and OWL/RDF/scientific/document modules remain domain integrations. Preserve their current paths during the initial Graph Engine extraction; do not move them wholesale.
+
+This is a targeted 36-module inspection, not an exhaustive source-wide census. The remaining 1,294-file Python reference scan, full 580-file Markdown/documentation sweep, non-Markdown configuration reconciliation, and final consumer matrix remain open.
+
+**S1 remains IN PROGRESS.** S1.3 is still substantial partial; S1.4 has a concrete dependency defect to resolve; S1.6 remains a candidate only. No source, tests, workflows, package metadata, dependencies or directories were changed, and no migration is authorized.
