@@ -1014,3 +1014,17 @@ Key findings:
 - The selected scan found no direct textual caller references to the provenance writer/serializer names, but this is not evidence that they are unused.
 
 **S1.18 bounded census complete; S1 remains IN PROGRESS.** The remaining full-repository consumer, artifact, documentation and dynamic-import census is open. No runtime source, tests, workflows, schemas, package metadata, dependencies or directories changed; no source extraction is authorized.
+
+## S1.19 result — Compatibility ledger reconciliation
+
+**Result:** bounded compatibility reconciliation complete; extraction gate **BLOCKED**.
+
+S1.19 is recorded in `AE-46-S1.19-Compatibility-Ledger-and-Extraction-Gate.md`.
+
+- Reaffirmed `VerificationStatus` as Audit-owned evidence/verification lifecycle vocabulary. Its move must be coupled to the `EvidenceRecord` / `GraphAnalysisResult` boundary and a versioned analysis-contract compatibility plan; an enum-only move is insufficient.
+- Distinguished canonical semantic edge payload identity, snapshot-scoped occurrence identity, and adapter/native occurrence mapping. The v1 delta schema emits `fully_removed_edge_fingerprints`; the evolution contract's report list must be reconciled, without silently changing v1.
+- Consolidated the inspected source consumers, tests, tools, workflows, schemas, profiles, and compatibility obligations into the S1.19 ledger.
+- Remaining repository-wide scans, external consumers, artifact-writer callers, complete selector closure, and contract test specification are still open.
+- No source, tests, workflows, schemas, dependencies, package metadata, or directories changed. Tests were not run.
+
+**Next step:** S1.20 — Compatibility Closure and Contract Test Specification. No source extraction is authorized until the remaining dependency closure is complete and re-pinned to the exact Stage1 HEAD.
