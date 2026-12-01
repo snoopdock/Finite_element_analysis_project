@@ -783,3 +783,23 @@ The review also distinguishes:
 **S1.10-B6: BOUNDED SERVICE-EXPOSURE/SERIALIZER BATCH COMPLETE.** Only documentation changed. Tests were inspected, not executed. Whole-repository preflight remains open; no extraction or API implementation is authorized.
 
 **Next finite batch:** inspect the remaining tests outside tests/semantic_graph/ and fixtures, then perform a branch-pinned static reference scan for direct .engine/.traversal_engine use, GraphQueryResult, serialize_graph/semantic_graph.json, provenance model construction, dynamic imports, monkeypatch strings, environment variables and serialized schemas. Every reported absence must be bounded to a complete enumerated corpus.
+
+
+### 39. S1.10-B7 external tests and evolution boundary — 2026-12-01
+
+The bounded external-test and semantic-graph-evolution review is recorded in [AE-46-S1.10-B7-External-Test-and-Evolution-Boundary-Preflight.md](AE-46-S1.10-B7-External-Test-and-Evolution-Boundary-Preflight.md).
+
+A complete, non-truncated recursive tree at commit 0241298702c3ca89362cbed5b09f389eb6cced7c establishes 2,591 entries, 467 Python files under tests/, 393 test_*.py modules, and 271 test modules outside tests/semantic_graph/. Only a bounded graph-related subset of the external modules has been read; do not imply all 271 have been reviewed.
+
+The 18-module audit/semantic_graph/evolution package and 14-file test package have now been inventoried. Its boundary is important:
+- GraphSnapshot, GraphDelta and descriptive topology summaries are neutral graph-state primitives and are candidates for a future Graph Engine evolution layer after complete caller/schema review.
+- Audit artifact dependency indexing, invalidation, impact propagation, reverification planning, replay, reconciliation, rule/verification/finding execution and long-term audit memory remain Audit Engine responsibilities.
+- SemanticGraphEvolutionService currently composes neutral graph-state comparison with Audit artifact invalidation, so it is a mixed facade that may need a deliberate split.
+- Existing contract tests explicitly forbid backend imports in the evolution package and keep topology/snapshot/delta layers free of Audit findings/rules/verification dependencies. Preserve those boundaries.
+- Snapshot/delta/evolution and Audit memory schemas are persisted v1 contracts; topology is explicitly descriptive, not semantic judgment.
+
+The inspected AE32A/AE32B/AE32C/AE32D tests outside tests/semantic_graph/ are Audit integration/static-inspection tests, not Graph Engine unit tests. The top-level publication graph boundary is scientific/domain publication behavior, not the repository graph runtime.
+
+**S1.10-B7: BOUNDED EXTERNAL-TEST/EVOLUTION BATCH COMPLETE.** Only documentation changed. Tests were inspected, not executed. Whole-repository preflight remains open; no extraction or API implementation is authorized.
+
+**Next finite batch:** finish the evolution package's persistence/execution lifecycle and caller inventory; inspect remaining graph-related external test modules; then use the complete recursive tree as the basis for the static path/reference ledger and schema/fixture inventory. Do not start migration until the candidate architecture is reconciled with the neutral snapshot/delta/topology layer and the Audit-only reverification layer.
