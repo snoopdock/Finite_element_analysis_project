@@ -123,3 +123,82 @@ def test_snap_worker_timeout_force_removes_a_real_docker_container(
             check=False,
             timeout=15,
         )
+
+
+def test_snap_native_attribute_read_allocation_experiment():
+    """Controlled read-path experiment; report rather than assume a binding leak.
+
+    Every fresh container constructs exactly the same topology and attributes.
+    Only the repeated getter changes. This is diagnostic, not native conformance
+    or a performance ranking. No repository graph or credentials enter it.
+    """
+    import json
+    import os
+    image = os.environ.get("AE32C_SNAP_WORKER_IMAGE")
+    if not image:
+        pytest.skip("native SNAP worker image is not configured")
+    docker = shutil.which("docker")
+    assert docker, "configured native worker requires Docker"
+    probe = r"""
+import gc, json, resource, sys
+import snap
+mode = sys.argv[1]
+n, sweeps = 8192, 8
+payloads = tuple(str(i).zfill(8) + "x" * 504 for i in range(n))
+g = snap.TNEANet.New()
+g.AddIntAttrE("record")
+g.AddStrAttrE("payload")
+g.AddNode(0)
+g.AddNode(1)
+ids = []
+for i in range(n):
+    e = int(g.AddEdge(0, 1))
+    ids.append(e)
+    g.AddIntAttrDatE(e, i, "record")
+    g.AddStrAttrDatE(e, payloads[i], "payload")
+def sample():
+    gc.collect()
+    rss = {}
+    with open("/proc/self/status", encoding="ascii") as f:
+        for line in f:
+            p = line.split()
+            if p and p[0] in ("VmRSS:", "RssAnon:", "VmHWM:"):
+                rss[p[0][:-1]] = int(p[1]) * 1024
+    rss["peak_rss_bytes"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
+    assert rss["peak_rss_bytes"] < 384 * 1024 * 1024
+    return rss
+samples = [sample()]
+for j in range(sweeps):
+    for i, e in enumerate(ids):
+        if mode == "string":
+            assert g.GetStrAttrDatE(e, "payload") == payloads[i]
+        elif mode == "integer":
+            assert int(g.GetIntAttrDatE(e, "record")) == i
+        else:
+            assert len(payloads[i]) == 512
+    samples.append(sample())
+print(json.dumps({"mode": mode, "edges": n, "sweeps": sweeps,
+                  "payload_bytes_per_sweep": n * 512, "samples": samples,
+                  "python": sys.version.split()[0]}, sort_keys=True))
+"""
+    results = {}
+    for mode in ("python", "integer", "string"):
+        name = "ae32c-snap-memory-probe-" + uuid.uuid4().hex[:12]
+        try:
+            completed = subprocess.run(
+                [docker, "run", "--rm", "--pull=never", "--name", name,
+                 "--network=none", "--ipc=none", "--read-only",
+                 "--cap-drop=ALL", "--security-opt=no-new-privileges",
+                 "--pids-limit=64", "--memory=512m", "--memory-swap=512m",
+                 "--cpus=1", "--user=65534:65534", "--entrypoint", "python",
+                 image, "-I", "-B", "-c", probe, mode],
+                capture_output=True, text=True, timeout=90, check=False)
+            assert completed.returncode == 0, completed.stderr[-2000:]
+            result = json.loads(completed.stdout.splitlines()[-1])
+            assert result["mode"] == mode and len(result["samples"]) == 9
+            assert result["edges"] == 8192 and result["sweeps"] == 8
+            results[mode] = result
+        finally:
+            subprocess.run([docker, "rm", "--force", name], capture_output=True,
+                           timeout=5, check=False)
+    print("SNAP_NATIVE_READ_ALLOCATION_EXPERIMENT " + json.dumps(results, sort_keys=True), flush=True)

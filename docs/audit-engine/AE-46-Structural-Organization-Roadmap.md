@@ -1251,3 +1251,7 @@ Run [46709850915](https://github.com/snoopdock/Finite_element_analysis_project/a
 #### M74-R01 first validation and memory diagnosis
 
 [G3.0.4 and native results](AE-46-M74-R01-Validation-and-Memory-Diagnosis-46808741523.md): 225/225 targeted, E85/E88 all five pass, M7.4 selected full-source SNAP fails at audit request 99 during impact with worker_memory_guard_exceeded. No limit changes; added bounded failure-path memory evidence and phase measurements with two deterministic controls. Repeat exact-source validation; M74-R01 and F1b held.
+
+#### M74-R01 measured audit growth and composite projection
+
+[Diagnostic evidence and v3 intervention](AE-46-M74-R01-Audit-Memory-and-Composite-Projection.md): G3.0.4 run 46810798336 227/227; E85/E88 green; M7.4 selected SNAP fails during eighth audit after successful 27 MiB initialization (66 batches), measured ~29.5 MiB peak-RSS growth per audit. Explicit native integer-slot + sealed worker JSON projection avoids native string retrieval while preserving native topology, full readback/parity and unchanged resource ceilings. Controlled real-wheel getter experiment plus negative integrity controls and actual full-source validation pending. M74-R01 open; F1b held.

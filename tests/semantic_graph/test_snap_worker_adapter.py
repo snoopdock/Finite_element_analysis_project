@@ -39,6 +39,7 @@ class _FakeStdin:
                 "max_snapshot_bytes": SNAPWorkerAdapter.MAX_SNAPSHOT_BYTES,
                 "max_batch_records": SNAPWorkerAdapter.MAX_BATCH_RECORDS,
                 "max_result_bytes": SNAPWorkerAdapter.MAX_RESULT_BYTES,
+                "payload_representation": SNAPWorkerAdapter.PAYLOAD_REPRESENTATION,
             }
         elif operation == "append":
             kind = request["kind"]
@@ -66,6 +67,7 @@ class _FakeStdin:
                 "payload_bytes": self.owner.bytes_received,
                 "payload_sha256": digest.hexdigest(),
                 "initialization_batches": self.owner.batches,
+                "payload_representation": SNAPWorkerAdapter.PAYLOAD_REPRESENTATION,
                 "snap_version": "6.0.0-test-double",
                 "python_version": "3.9.test-double",
                 "platform": "isolated-test",
@@ -252,6 +254,9 @@ def test_snap_worker_adapter_uses_restricted_container_and_versioned_protocol(mo
 
     adapter = SNAPWorkerAdapter(_graph())
     assert adapter.worker_info["snap_version"] == "6.0.0-test-double"
+    assert adapter.worker_info["payload_representation"] == SNAPWorkerAdapter.PAYLOAD_REPRESENTATION
+    assert adapter.capabilities()["attributes_stored_in_native_string_columns"] is False
+    assert "native_integer_slots_to_sealed_canonical_json_bytes" in adapter.loss_report()["transformed"]
     assert adapter.is_isolated_worker is True
     nodes = list(adapter.iter_native_nodes())
     edges = list(adapter.iter_native_edges())

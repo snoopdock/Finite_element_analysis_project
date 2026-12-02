@@ -12,7 +12,8 @@ import json
 import platform
 import sys
 
-PROTOCOL = "ae32c/snap-worker/v2"
+PROTOCOL = "ae32c/snap-worker/v3"
+PAYLOAD_REPRESENTATION = "native_integer_record_slots_and_sealed_json_bytes"
 MIB = 1024 * 1024
 MAX_LINE_BYTES = 16 * MIB  # includes the LF
 TARGET_FRAME_BYTES = MIB
@@ -37,7 +38,9 @@ _NODE_ID_TO_NATIVE = {}
 _NATIVE_TO_NODE_ID = {}
 _EDGE_ID_TO_OCCURRENCE = {}
 _OCCURRENCE_TO_EDGE_ID = {}
-# Retain fixed-size record commitments, not a second decoded attribute graph.
+# Lossless composite projection: native topology and integer record slots,
+# plus worker-owned canonical bytes and independent record commitments.
+# Build as lists, seal as tuples of (immutable bytes, immutable SHA-256).
 _NODES = []
 _EDGES = []
 _GRAPH_FINGERPRINT = None
@@ -161,11 +164,9 @@ def _init(message):
     _guard_memory()
     import snap
     graph = snap.TNEANet.New()
-    for name in ("semantic_id", "entity_type", "attributes_json", "metadata_json"):
-        graph.AddStrAttrN(name)
-    for name in ("relation", "attributes_json", "metadata_json"):
-        graph.AddStrAttrE(name)
+    graph.AddIntAttrN("semantic_record")
     graph.AddIntAttrE("semantic_occurrence")
+    graph.AddIntAttrE("semantic_record")
     _BUILD_GRAPH = graph
     _DECLARED = counts + (message["payload_sha256"],)
     _GRAPH_FINGERPRINT = fingerprint
@@ -174,6 +175,7 @@ def _init(message):
             "max_snapshot_bytes": MAX_SNAPSHOT_BYTES,
             "max_batch_records": MAX_BATCH_RECORDS,
             "max_result_bytes": MAX_RESULT_BYTES,
+            "payload_representation": PAYLOAD_REPRESENTATION,
             "memory": _guard_memory()}
 
 
@@ -218,12 +220,7 @@ def _append(message):
             graph.AddNode(index)
             _NODE_ID_TO_NATIVE[ident] = index
             _NATIVE_TO_NODE_ID[index] = ident
-            graph.AddStrAttrDatN(index, ident, "semantic_id")
-            graph.AddStrAttrDatN(index, record["type"], "entity_type")
-            graph.AddStrAttrDatN(index, _json_value(record["attributes"], "node_attributes"),
-                                 "attributes_json")
-            graph.AddStrAttrDatN(index, _json_value(record["metadata"], "node_metadata"),
-                                 "metadata_json")
+            graph.AddIntAttrDatN(index, index, "semantic_record")
         else:
             if set(record) != {"source", "target", "relation", "attributes", "metadata", "occurrence"}:
                 _fail("snapshot_edge_schema_invalid")
@@ -241,13 +238,9 @@ def _append(message):
                 _fail("native_edge_identity_duplicate")
             _EDGE_ID_TO_OCCURRENCE[native_id] = occurrence
             _OCCURRENCE_TO_EDGE_ID[occurrence] = native_id
-            graph.AddStrAttrDatE(native_id, record["relation"], "relation")
-            graph.AddStrAttrDatE(native_id, _json_value(record["attributes"], "edge_attributes"),
-                                 "attributes_json")
-            graph.AddStrAttrDatE(native_id, _json_value(record["metadata"], "edge_metadata"),
-                                 "metadata_json")
             graph.AddIntAttrDatE(native_id, occurrence, "semantic_occurrence")
-        target.append(hashlib.sha256(raw).digest())
+            graph.AddIntAttrDatE(native_id, occurrence, "semantic_record")
+        target.append((raw, hashlib.sha256(raw).digest()))
         _PAYLOAD_HASH.update((b"N" if kind == "nodes" else b"E") + raw + b"\n")
         _PAYLOAD_BYTES += len(raw)
     _INIT_BATCHES += 1
@@ -256,7 +249,7 @@ def _append(message):
 
 
 def _seal():
-    global _GRAPH, _BUILD_GRAPH
+    global _GRAPH, _BUILD_GRAPH, _NODES, _EDGES
     if _BUILD_GRAPH is None or _GRAPH is not None:
         _fail("worker_not_building")
     if (len(_NODES), len(_EDGES), _PAYLOAD_BYTES, _PAYLOAD_HASH.hexdigest()) != _DECLARED:
@@ -268,6 +261,7 @@ def _seal():
         node = graph.GetNI(0)
         if not callable(getattr(node, "GetOutEId", None)) or not callable(getattr(node, "GetInEId", None)):
             _fail("snap_python_tneanet_native_edge_id_accessors_unavailable")
+    _NODES, _EDGES = tuple(_NODES), tuple(_EDGES)
     memory = _diagnostic_memory(_guard_memory())
     _GRAPH, _BUILD_GRAPH = graph, None
     try:
@@ -279,8 +273,18 @@ def _seal():
             "node_count": len(_NODES), "edge_occurrence_count": len(_EDGES),
             "payload_bytes": _PAYLOAD_BYTES, "payload_sha256": _PAYLOAD_HASH.hexdigest(),
             "initialization_batches": _INIT_BATCHES, "memory": memory,
+            "payload_representation": PAYLOAD_REPRESENTATION,
             "snap_version": snap_version, "python_version": sys.version.split()[0],
             "platform": platform.platform()}
+
+
+def _sealed_record(table, slot, kind):
+    if not isinstance(table, tuple) or not 0 <= slot < len(table):
+        _fail("native_" + kind + "_record_slot_invalid")
+    raw, commitment = table[slot]
+    if hashlib.sha256(raw).digest() != commitment:
+        _fail("native_" + kind + "_payload_commitment_mismatch")
+    return json.loads(raw)
 
 
 def _edge_record(native_edge_id):
@@ -290,20 +294,21 @@ def _edge_record(native_edge_id):
     occurrence = _EDGE_ID_TO_OCCURRENCE[native_edge_id]
     if int(_GRAPH.GetIntAttrDatE(native_edge_id, "semantic_occurrence")) != occurrence:
         _fail("native_edge_occurrence_attribute_mismatch")
+    slot = int(_GRAPH.GetIntAttrDatE(native_edge_id, "semantic_record"))
+    if slot != occurrence or _OCCURRENCE_TO_EDGE_ID.get(slot) != native_edge_id:
+        _fail("native_edge_record_slot_mismatch")
     edge = _GRAPH.GetEI(native_edge_id)
     source_native = int(edge.GetSrcNId())
     target_native = int(edge.GetDstNId())
     if source_native not in _NATIVE_TO_NODE_ID or target_native not in _NATIVE_TO_NODE_ID:
         _fail("native_edge_endpoint_unknown")
-    record = {
-        "occurrence": occurrence,
-        "source": _NATIVE_TO_NODE_ID[source_native],
-        "target": _NATIVE_TO_NODE_ID[target_native],
-        "relation": _GRAPH.GetStrAttrDatE(native_edge_id, "relation"),
-        "attributes": json.loads(_GRAPH.GetStrAttrDatE(native_edge_id, "attributes_json")),
-        "metadata": json.loads(_GRAPH.GetStrAttrDatE(native_edge_id, "metadata_json")),
-    }
-    if hashlib.sha256(_record_bytes(record)).digest() != _EDGES[occurrence]:
+    # Read actual native endpoints and occurrence first, then resolve the
+    # actual native slot to sealed payload bytes; do not substitute a host
+    # edge or infer a native edge from the sidecar.
+    record = _sealed_record(_EDGES, slot, "edge")
+    if (record["occurrence"] != occurrence
+            or record["source"] != _NATIVE_TO_NODE_ID[source_native]
+            or record["target"] != _NATIVE_TO_NODE_ID[target_native]):
         _fail("native_edge_payload_mismatch")
     return dict(record, native_edge_id=native_edge_id)
 
@@ -313,13 +318,12 @@ def _audit_nodes():
         native_id = int(node.GetId())
         if native_id not in _NATIVE_TO_NODE_ID:
             _fail("audit_unknown_native_node")
-        record = {
-            "id": _GRAPH.GetStrAttrDatN(native_id, "semantic_id"),
-            "type": _GRAPH.GetStrAttrDatN(native_id, "entity_type"),
-            "attributes": json.loads(_GRAPH.GetStrAttrDatN(native_id, "attributes_json")),
-            "metadata": json.loads(_GRAPH.GetStrAttrDatN(native_id, "metadata_json")),
-        }
-        if hashlib.sha256(_record_bytes(record)).digest() != _NODES[native_id]:
+        slot = int(_GRAPH.GetIntAttrDatN(native_id, "semantic_record"))
+        if slot != native_id:
+            _fail("native_node_record_slot_mismatch")
+        record = _sealed_record(_NODES, slot, "node")
+        if (record["id"] != _NATIVE_TO_NODE_ID[native_id]
+                or _NODE_ID_TO_NATIVE.get(record["id"]) != native_id):
             _fail("native_node_payload_mismatch")
         yield record
 

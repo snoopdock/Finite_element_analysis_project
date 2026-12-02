@@ -1,4 +1,4 @@
-"""Worker-side v2 state/framing tests without a native SNAP dependency.
+"""Worker-side v3 state/framing tests without a native SNAP dependency.
 
 A minimal TNEANet test double checks protocol sequencing; real native graph
 semantics are qualified independently by E85/E88 and M7.4.
@@ -12,33 +12,45 @@ import sys
 import pytest
 
 WORKER = Path(__file__).resolve().parents[2] / "tools" / "snap_worker.py"
-PROTOCOL = "ae32c/snap-worker/v2"
+PROTOCOL = "ae32c/snap-worker/v3"
 FP = "graph:" + "0" * 32
 
 STUB = r"""
 import runpy, sys, types
 class Node:
-    def __init__(self, ident): self.ident = ident
+    def __init__(self, graph, ident): self.graph = graph; self.ident = ident
     def GetId(self): return self.ident
-    def GetOutEId(self, index): return 0
-    def GetInEId(self, index): return 0
+    def out(self): return [i for i, e in self.graph.edges.items() if e[0] == self.ident]
+    def incoming(self): return [i for i, e in self.graph.edges.items() if e[1] == self.ident]
+    def GetOutDeg(self): return len(self.out())
+    def GetInDeg(self): return len(self.incoming())
+    def GetOutEId(self, index): return self.out()[index]
+    def GetInEId(self, index): return self.incoming()[index]
+class Edge:
+    def __init__(self, graph, ident): self.graph = graph; self.ident = ident
+    def GetId(self): return self.ident
+    def GetSrcNId(self): return self.graph.edges[self.ident][0]
+    def GetDstNId(self): return self.graph.edges[self.ident][1]
 class Graph:
     def __init__(self): self.nodes = {}; self.edges = {}
-    def AddStrAttrN(self, name): pass
-    def AddStrAttrE(self, name): pass
+    def AddIntAttrN(self, name): pass
     def AddIntAttrE(self, name): pass
     def AddNode(self, ident): self.nodes[ident] = {}
     def AddEdge(self, source, target):
-        ident = len(self.edges); self.edges[ident] = {}; return ident
-    def AddStrAttrDatN(self, ident, value, name): self.nodes[ident][name] = value
-    def AddStrAttrDatE(self, ident, value, name): self.edges[ident][name] = value
-    def AddIntAttrDatE(self, ident, value, name): self.edges[ident][name] = value
+        ident = len(self.edges) + 17
+        self.edges[ident] = [source, target, {}]
+        return ident
+    def AddIntAttrDatN(self, ident, value, name): self.nodes[ident][name] = value
+    def AddIntAttrDatE(self, ident, value, name): self.edges[ident][2][name] = value
+    def GetIntAttrDatN(self, ident, name): return self.nodes[ident][name]
+    def GetIntAttrDatE(self, ident, name): return self.edges[ident][2][name]
     def GetNodes(self): return len(self.nodes)
     def GetEdges(self): return len(self.edges)
-    def GetNI(self, ident): return Node(ident)
-    def Nodes(self): return (Node(ident) for ident in self.nodes)
-    def Edges(self): return iter(())
-    def GetStrAttrDatN(self, ident, name): return self.nodes[ident][name]
+    def GetNI(self, ident): return Node(self, ident)
+    def GetEI(self, ident): return Edge(self, ident)
+    def Nodes(self): return (Node(self, ident) for ident in self.nodes)
+    def Edges(self): return (Edge(self, ident) for ident in self.edges)
+    # No native string methods at all: a string-column regression fails.
 sys.modules["snap"] = types.SimpleNamespace(TNEANet=types.SimpleNamespace(New=Graph))
 module = runpy.run_path(sys.argv[1])
 # Small batches force streaming on a tiny graph; actual 16 MiB regression
@@ -46,6 +58,24 @@ module = runpy.run_path(sys.argv[1])
 state = module["main"].__globals__
 state["MAX_BATCH_RECORDS"] = 1
 state["_guard_memory"] = lambda: {"test_double": True}
+original = state["_handle"]
+def handle(message):
+    if message["operation"] == "audit":
+        fault = sys.argv[2]
+        graph = state["_GRAPH"]
+        if fault == "node_slot":
+            graph.nodes[0]["semantic_record"] = 1
+        elif fault == "edge_slot":
+            graph.edges[17][2]["semantic_record"] = 1
+        elif fault == "edge_occurrence":
+            graph.edges[17][2]["semantic_occurrence"] = 1
+        elif fault == "edge_endpoint":
+            graph.edges[17][1] = 1
+        elif fault == "payload_bytes":
+            raw, digest = state["_NODES"][0]
+            state["_NODES"] = ((raw + b" ", digest),) + state["_NODES"][1:]
+    return original(message)
+state["_handle"] = handle
 raise SystemExit(module["main"]())
 """
 
@@ -72,9 +102,9 @@ def fixture():
     return rows, header
 
 
-def run_frames(frames):
+def run_frames(frames, fault="none"):
     data = b"".join(wire(frame) + b"\n" for frame in frames)
-    completed = subprocess.run([sys.executable, "-I", "-c", STUB, str(WORKER)],
+    completed = subprocess.run([sys.executable, "-I", "-c", STUB, str(WORKER), fault],
                                input=data, capture_output=True, timeout=30, check=False)
     assert completed.returncode == 0, completed.stderr.decode("utf-8", "replace")
     return [json.loads(line) for line in completed.stdout.splitlines()]
@@ -174,3 +204,63 @@ except ValueError as exc:
     assert frame["error_code"] == "worker_memory_guard_exceeded"
     assert frame["memory"]["peak_rss_bytes"] == 384 * 1024 * 1024
     assert frame["memory"]["cgroup_events"] == {"oom_kill": 0}
+
+
+def composite_fixture():
+    rows, header = fixture()
+    edges = [
+        {"source": "b", "target": "b", "relation": "R", "attributes": {"雪": [True, None]},
+         "metadata": {"line": 7}, "occurrence": i} for i in range(2)
+    ]
+    edges.append({"source": "b", "target": "a", "relation": "S",
+                  "attributes": {}, "metadata": {}, "occurrence": 2})
+    digest = hashlib.sha256()
+    for prefix, records in ((b"N", rows), (b"E", edges)):
+        for record in records:
+            digest.update(prefix + wire(record) + b"\n")
+    header.update(edge_occurrence_count=len(edges),
+                  payload_bytes=sum(len(wire(r)) for r in rows + edges),
+                  payload_sha256=digest.hexdigest())
+    frames = [header]
+    for kind, records in (("nodes", rows), ("edges", edges)):
+        for offset, record in enumerate(records):
+            frames.append(request("append", len(frames) + 1, kind=kind,
+                                  offset=offset, records=[record]))
+    frames.append(request("seal", len(frames) + 1))
+    return rows, edges, frames
+
+
+def test_composite_projection_exact_native_slots_and_adjacency():
+    rows, edges, frames = composite_fixture()
+    frames += [request("audit", 20),
+               request("adjacency", 21, node_id="b", direction="both"),
+               request("adjacency", 22, node_id="b", direction="incoming"),
+               request("close", 23)]
+    response = run_frames(frames)
+    assert response[len(rows) + len(edges) + 1]["result"]["payload_representation"] == (
+        "native_integer_record_slots_and_sealed_json_bytes")
+    audit = [r["result"] for r in response if r["request_id"] == "20" and r["status"] == "page"]
+    assert [p["records"][0] for p in audit if p["kind"] == "nodes"] == rows
+    recovered = [dict(r, native_edge_id=17 + i) for i, r in enumerate(edges)]
+    assert [p["records"][0] for p in audit if p["kind"] == "edges"] == recovered
+    for ident, expected in (("21", recovered), ("22", recovered[:2])):
+        records = [r["result"]["records"][0] for r in response
+                   if r["request_id"] == ident and r["status"] == "page"]
+        assert records == expected  # parallel loops retained, BOTH not duplicated
+    assert response[-1]["status"] == "ok"
+
+
+@pytest.mark.parametrize("fault,reason", [
+    ("node_slot", "native_node_record_slot_mismatch"),
+    ("edge_slot", "native_edge_record_slot_mismatch"),
+    ("edge_occurrence", "native_edge_occurrence_attribute_mismatch"),
+    ("edge_endpoint", "native_edge_payload_mismatch"),
+    ("payload_bytes", "native_node_payload_commitment_mismatch"),
+])
+def test_composite_projection_rejects_native_or_sealed_payload_corruption(fault, reason):
+    _, _, frames = composite_fixture()
+    frames.extend([request("audit", 20), request("metrics", 21)])
+    response = run_frames(frames, fault)
+    assert response[-1]["status"] == "error"
+    assert response[-1]["error_code"] == reason
+    assert not any(r["request_id"] == "21" for r in response)

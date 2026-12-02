@@ -282,7 +282,9 @@ def test_m74_full_repository_source_derived_task_campaign(backend):
         if backend == "snap":
             info = service.engine.traversal_engine.adapter.worker_info
             transport = info["transport"]
-            assert transport["protocol"] == "ae32c/snap-worker/v2"
+            assert transport["protocol"] == "ae32c/snap-worker/v3"
+            assert transport["payload_representation"] == "native_integer_record_slots_and_sealed_json_bytes"
+            assert info["payload_representation"] == transport["payload_representation"]
             assert transport["node_count"] == len(graph.nodes)
             assert transport["edge_occurrence_count"] == len(graph.edges)
             assert transport["payload_bytes"] == info["payload_bytes"]
@@ -299,7 +301,11 @@ def test_m74_full_repository_source_derived_task_campaign(backend):
             assert 0 < memory["peak_rss_bytes"] < memory["guard_bytes"] < memory["container_memory_bytes"]
             if memory["cgroup_current_bytes"] is not None:
                 assert memory["cgroup_current_bytes"] < memory["guard_bytes"]
+            audit_stats = info["audit_memory"]
+            assert audit_stats["completed"] >= 1 + 2 * runtime["queries_attempted"]
+            assert audit_stats["completed"] >= 8  # cross the previous failure point
             transport_evidence = {"snap_transport": transport, "snap_init_memory": info["memory"],
+                                  "snap_audit_memory": audit_stats,
                                   "snap_final_memory": memory,
                                   "snap_initialization_batches": info["initialization_batches"]}
         print({
