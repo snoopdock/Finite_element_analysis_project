@@ -135,7 +135,21 @@ F2E1_ADDITIONS = {
     "validation/profiles/G3.0.17.yaml",
 }
 F2D5_ACCEPTED_TREE = "f57ba0b95d98aeeeb74fb6d976127c699bd220e9"
-EXPECTED_ENTRY_COUNT = 2479
+F2E2_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "f793b5a9a8c6d4886d87b5603133ce7831ad02f4",
+    "tests/structural_organization/test_f2d1_query_boundary.py": "3fbd95dfc4dc0e93998f6ddb40687d1397abf5e7",
+    "tests/structural_organization/test_f2e1_identity_boundary.py": "3c7c574eb799515bf09ce67011272fdf8386bc23",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "f08cf2c10354b5f1bf73e7473574d3e7b1c3daee",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "b896d4cc8ae68ca93a5ce031bff90cc82cd520dc",
+    "docs/audit-engine/AE-46-S1.20-F2e.1-Identity-and-Computational-Boundary-Reconciliation.md": "16022935ed200753ac1ae16b7bd436155b4c2c28",
+}
+F2E2_ADDITIONS = {
+    "docs/audit-engine/AE-46-S1.20-F2e.2-Identity-Contract-and-Consumer-Ledger.md",
+    "tests/structural_organization/test_f2e2_identity_contract.py",
+    "validation/profiles/G3.0.18.yaml",
+}
+F2E1_TESTED_TREE = "6e8472d370122b582fa2f488d46d3dc60331749d"
+EXPECTED_ENTRY_COUNT = 2482
 
 
 def blob_id(data):
@@ -207,7 +221,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    accepted_f2d5 = restore_rows(rows, F2E1_ORIGINALS, F2E1_ADDITIONS)
+    accepted_f2e1 = restore_rows(rows, F2E2_ORIGINALS, F2E2_ADDITIONS)
+    assert git_tree(accepted_f2e1) == F2E1_TESTED_TREE
+    record_testsuite_property("f2e2_reconstructed_f2e1_tested_tree", F2E1_TESTED_TREE)
+    accepted_f2d5 = restore_rows(accepted_f2e1, F2E1_ORIGINALS, F2E1_ADDITIONS)
     assert git_tree(accepted_f2d5) == F2D5_ACCEPTED_TREE
     record_testsuite_property("f2e1_reconstructed_accepted_f2d5_tree", F2D5_ACCEPTED_TREE)
     accepted_tested = restore_rows(accepted_f2d5, F2D5_ACCEPTANCE_ORIGINALS, set())
@@ -312,6 +329,10 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert identity["id"] == "G3.0.17" and identity["regression"] == extraction["regression"]
     assert identity["target_tests"] == extraction["target_tests"] + ["tests/structural_organization/test_f2e1_identity_boundary.py"]
     assert len(set(identity["target_tests"])) == 54
+    contracts = profile("G3.0.18")
+    assert contracts["id"] == "G3.0.18" and contracts["regression"] == identity["regression"]
+    assert contracts["target_tests"] == identity["target_tests"] + ["tests/structural_organization/test_f2e2_identity_contract.py"]
+    assert len(set(contracts["target_tests"])) == 55
 
 
 def test_exact_runtime_relocation_and_dependency_direction():
