@@ -14,6 +14,8 @@ on:
       - "tests/semantic_graph/test_m74_full_repository_task_campaign.py"
       - "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py"
       - "tests/semantic_graph/test_m74_repository_side_effects.py"
+      - "tests/semantic_graph/test_snap_worker_adapter.py"
+      - "tests/semantic_graph/test_snap_worker_stream_protocol.py"
       - ".github/environments/e85-graph-tool.yml"
       - ".github/environments/e85-snap-python39-requirements.txt"
       - ".github/snap-worker/Dockerfile"

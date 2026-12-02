@@ -75,7 +75,10 @@ state["MAX_BATCH_RECORDS"] = 1
 state["_guard_memory"] = lambda: {"test_double": True}
 original = state["_handle"]
 def handle(message):
-    if message["operation"] == "audit":
+    # An unsealed audit must reach the real protocol state guard, not
+    # the test double's post-seal instrumentation. Keep the lookup and
+    # corruption checks for every audit of an actually sealed graph.
+    if message["operation"] == "audit" and state["_GRAPH"] is not None:
         fault = sys.argv[2]
         graph = state["_GRAPH"]
         assert len(graph.lookups) == 3
