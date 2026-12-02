@@ -116,6 +116,13 @@ F2D5_CORRECTION_ORIGINALS = {
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "cbe62c695d6deff8bfb91001cdf5b3fb96d16f05",
 }
 F2D5_FAILED_TREE = "addb60b7a884535779be9cef0b7a02f10c615301"
+F2D5_ACCEPTANCE_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "f166b148f21a136d5724b8b328f0c405d81374b1",
+    "docs/audit-engine/AE-46-S1.20-F2d.5-Membership-Extraction.md": "fbc04d4d65195cbb2a5ad2a5d9c9923f736a0769",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "3db9fbd772a92586ed09c8cd737ef4e6b3321e66",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "f9313e7d5f49be594f6b6520d2df1ac2c63ae5bf",
+}
+F2D5_TESTED_TREE = "3249e282b58a31c91ff1cd04c6c73871edf0ab47"
 EXPECTED_ENTRY_COUNT = 2476
 
 
@@ -188,7 +195,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    failed_candidate = restore_rows(rows, F2D5_CORRECTION_ORIGINALS, set())
+    accepted_tested = restore_rows(rows, F2D5_ACCEPTANCE_ORIGINALS, set())
+    assert git_tree(accepted_tested) == F2D5_TESTED_TREE
+    record_testsuite_property("f2d5_reconstructed_accepted_tested_tree", F2D5_TESTED_TREE)
+    failed_candidate = restore_rows(accepted_tested, F2D5_CORRECTION_ORIGINALS, set())
     assert git_tree(failed_candidate) == F2D5_FAILED_TREE
     record_testsuite_property("f2d5_reconstructed_failed_candidate_tree", F2D5_FAILED_TREE)
     f2d4 = restore_rows(failed_candidate, F2D5_ORIGINALS, F2D5_ADDITIONS)
