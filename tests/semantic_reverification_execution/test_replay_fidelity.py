@@ -3,6 +3,8 @@
 Positive controls have hand-defined expected graph results. Characterization
 tests deliberately assert the observed legacy defect, while the existing
 normative wildcard-invalidation regression remains unchanged in G3.0.8.
+Run 46869968735 refuted the original narrowing hypothesis; the replacement
+experiment distinguishes necessary wildcard rechecks from conservative empty-filter rechecks.
 Future corrective changes must revise the defect characterizations explicitly.
 """
 from __future__ import annotations
@@ -362,19 +364,36 @@ def test_evidence_only_semantic_reselection_preserves_exact_evidence_or_refuses(
     assert changed.reason.startswith("selected_evidence_absent:")
 
 
-def test_legacy_frontier_profile_misses_new_relation_type_for_unrestricted_query():
+@pytest.mark.parametrize("constraints,old_hits,new_hits,expected_disposition", [
+    ({}, ("b",), ("b", "c"), ReconciliationDisposition.ANALYSIS_CHANGED),
+    ({"relation_types": []}, (), (), ReconciliationDisposition.ANALYSIS_EQUIVALENT),
+], ids=["unrestricted-recheck-required", "empty-filter-conservative-recheck"])
+def test_legacy_frontier_conservatively_rechecks_both_filter_modes(
+    constraints, old_hits, new_hits, expected_disposition,
+):
     before = graph(edges=[("a", "b", "DEPENDS_ON")])
     after = deepcopy(before)
     after.add_edge(SemanticEdge("a", "c", "SUPPORTED_BY"))
-    old = analyze(before, "structural")
-    assert old.discovered_entities == ("b",)
+    old = analyze(before, "structural", constraints)
+    assert old.discovered_entities == old_hits
     assert old.parameters["relation_types"] == []
-    assert profile_analysis(old).relation_types == ("DEPENDS_ON",)
+    # The profile uses configured relation parameters, NOT observed predicates.
+    # An empty tuple is interpreted conservatively as unrestricted.
+    assert profile_analysis(old).relation_types == ()
     _, assessment = build_transition(before, after, old.semantic_context, [old])
-    # Characterization of current defect; not a desirable contract.
-    assert assessment.impact_report.by_id(old.analysis_id).validity is ArtifactValidity.CURRENT
-    assert assessment.reverification_plan.tasks == ()
-    assert analyze(after, "structural").discovered_entities == ("b", "c")
+    impact = assessment.impact_report.by_id(old.analysis_id)
+    assert impact.validity is ArtifactValidity.RECHECK_REQUIRED
+    assert "relevant_neighborhood_changed" in impact.reasons
+    tasks = assessment.reverification_plan.tasks
+    assert len(tasks) == 1
+    assert tasks[0].artifact_id == old.analysis_id
+    assert tasks[0].action is ReverificationAction.RERUN_ANALYSIS
+    fresh = analyze(after, "structural", constraints)
+    assert fresh.discovered_entities == new_hits
+    # Fresh computation, not replay, is the comparison oracle. In the empty
+    # case the selected semantic projection is unchanged despite the recheck.
+    # This is conservative over-invalidation, not a false-negative result.
+    assert reconcile_analysis(old, fresh).disposition is expected_disposition
 
 
 def test_executor_completion_can_publish_a_different_computation(verification_service):
