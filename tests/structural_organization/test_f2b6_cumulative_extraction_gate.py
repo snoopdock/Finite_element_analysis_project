@@ -40,7 +40,23 @@ ORIGINALS = {
 }
 ADDITIONS = set(["graph_engine/queries/results.py","graph_engine/queries/__init__.py","docs/audit-engine/AE-46-S1.20-F2c-Neutral-Query-Result-Extraction.md","validation/profiles/G3.0.13.yaml"])
 NEW_TEST = "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py"
-EXPECTED_ENTRY_COUNT = 2461
+# F2d.1 is an investigation-only extension. Recover accepted F2c HEAD,
+# then its tested tree, then the original pre-relocation tree.
+F2D_BASE = "a9dc8064fc3a46bde944345a2973e9eb3e430931"
+F2D_BASE_TREE = "66a45b3f8786f8108c9d8353c6dd8c31095bf466"
+F2D_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "aa7acb05fc365c2ea2064e1ac8ad2c953d5298df",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "0cb911473085d60ca1114605d6d9b337481e76e2",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "93a048aa28b422bf332b448accf73694612d36fb"
+}
+F2D_ADDITIONS = set(["tests/structural_organization/test_f2d1_query_boundary.py","docs/audit-engine/AE-46-S1.20-F2d.1-Query-Intent-and-Admission-Boundary-Investigation.md","validation/profiles/G3.0.14.yaml"])
+F2C_ACCEPTANCE_ORIGINALS = {
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "02c6579e4297ddf43d366515f1c3c7bd8b893866",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "752ecde0a2b1d8910f8e120103543d030ccdc853",
+}
+F2C_ACCEPTANCE_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2c-Validation-Acceptance-46895233503.md"}
+F2C_TESTED_TREE = "26da705560c1ab427d239058e2a4a2a02650747d"
+EXPECTED_ENTRY_COUNT = 2465
 
 
 def blob_id(data):
@@ -88,7 +104,7 @@ def tree_rows():
     return sorted(rows)
 
 
-def reconstruct(rows, originals, additions, expected_tree):
+def restore_rows(rows, originals, additions):
     by_path = {r[0]: r for r in rows}
     assert len(by_path) == len(rows)
     assert set(originals) | additions <= set(by_path)
@@ -100,7 +116,11 @@ def reconstruct(rows, originals, additions, expected_tree):
         by_path[path] = [path, "100644", oid]
     for path in additions:
         del by_path[path]
-    result = git_tree(by_path.values())
+    return sorted(by_path.values())
+
+
+def reconstruct(rows, originals, additions, expected_tree):
+    result = git_tree(restore_rows(rows, originals, additions))
     assert result == expected_tree
     return result
 
@@ -108,7 +128,18 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    assert reconstruct(rows, ORIGINALS, ADDITIONS, BASELINE_TREE) == BASELINE_TREE
+    assert reconstruct(rows, F2D_ORIGINALS, F2D_ADDITIONS, F2D_BASE_TREE) == F2D_BASE_TREE
+    accepted = restore_rows(rows, F2D_ORIGINALS, F2D_ADDITIONS)
+    assert reconstruct(accepted, F2C_ACCEPTANCE_ORIGINALS, F2C_ACCEPTANCE_ADDITIONS,
+                       F2C_TESTED_TREE) == F2C_TESTED_TREE
+    tested = restore_rows(accepted, F2C_ACCEPTANCE_ORIGINALS, F2C_ACCEPTANCE_ADDITIONS)
+    assert reconstruct(tested, ORIGINALS, ADDITIONS, BASELINE_TREE) == BASELINE_TREE
+    record_testsuite_property("f2d1_protected_delta", json.dumps({
+        "baseline": F2D_BASE, "baseline_tree": F2D_BASE_TREE,
+        "modified": F2D_ORIGINALS, "added": sorted(F2D_ADDITIONS),
+        "reconstructed_f2c_tested_tree": F2C_TESTED_TREE,
+        "reconstructed_pre_f2c_tree": BASELINE_TREE,
+    }, sort_keys=True))
     actual = git(ROOT, "rev-parse", "HEAD^{tree}").decode().strip()
     assert git_tree(rows) == actual
     assert {r[0] for r in rows if r[0].startswith("graph_engine/queries/")} == {
@@ -116,7 +147,10 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     record_testsuite_property("f2c_authorized_tree_delta", json.dumps({
         "baseline": BASELINE, "baseline_tree": BASELINE_TREE, "tree": actual,
         "head": git(ROOT, "rev-parse", "HEAD").decode().strip(),
-        "modified": ORIGINALS, "added": sorted(ADDITIONS), "entry_count": len(rows),
+        "f2c_tested_tree": F2C_TESTED_TREE,
+        "historical_f2c_modified": ORIGINALS, "historical_f2c_added": sorted(ADDITIONS),
+        "f2d1_current_entry_count": len(rows),
+        "historical_f2c_entry_count": len(tested),
         "reconstructed_baseline_tree": BASELINE_TREE,
     }, sort_keys=True))
 
@@ -158,6 +192,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert len(current["target_tests"]) == len(set(current["target_tests"])) == 50
     assert set(current["target_tests"]) <= {row[0] for row in tree_rows()}
     assert current["regression"] == previous["regression"] == {"enabled": False, "path": "tests/"}
+    next_profile = profile("G3.0.14")
+    assert next_profile["id"] == "G3.0.14"
+    assert next_profile["target_tests"] == current["target_tests"] + ["tests/structural_organization/test_f2d1_query_boundary.py"]
+    assert len(set(next_profile["target_tests"])) == len(next_profile["target_tests"]) == 51
+    assert next_profile["regression"] == current["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

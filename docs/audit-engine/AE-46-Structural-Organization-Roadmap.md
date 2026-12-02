@@ -1299,3 +1299,8 @@ Run [46709850915](https://github.com/snoopdock/Finite_element_analysis_project/a
 ### S1.20 F2c — bounded extraction accepted
 
 [Acceptance run 46895233503](AE-46-S1.20-F2c-Validation-Acceptance-46895233503.md): 644/644 targeted and 53/53 independent, exact authorized repository and distribution deltas, all twelve installed probes, unchanged earlier analysis/replay payloads, and trusted historical-to-new reader checks passed. GraphQueryResult now canonically resides in graph_engine/queries/results.py; both old imports retained. Reverse historical-reader direction unsupported in tested fixture. No wider S1.20 closure, authority expansion, or OI remediation. Subsequent contract relocation requires separately reviewed scope and delta qualification.
+
+
+### S1.20 F2d — remaining query representation and admission boundary
+
+Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE-46-S1.20-F2d.1-Query-Intent-and-Admission-Boundary-Investigation.md): source/consumer and admission reconciliation, then F2d.2 responsibility/policy specification, F2d.3 effective-intent/compatibility contracts, F2d.4 experimental qualification, F2d.5 bounded extraction if justified. F2d.1 G3.0.14 pending, cumulative 51 modules, no production move. OI-08/09/10/11/12/13/14 remain open; separately scope any necessary repairs. A.5.1 extraction order preserved.
