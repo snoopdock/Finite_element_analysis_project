@@ -284,6 +284,9 @@ if order == "neutral-first":
     from graph_engine.queries import GraphQueryResult as First
     from graph_engine.queries.results import GraphQueryResult as Leaf
     assert First is Leaf
+    from graph_engine.queries.membership import missing_node_ids
+    assert missing_node_ids(type("Graph", (), {"has_node": lambda self, n: n == "a"})(),
+                            ["a", " a ", " a "]) == [" a ", " a "]
     assert not ({n.split(".")[0] for n in sys.modules} & forbidden)
     sys.meta_path.remove(guard)
 elif order == "leaf-first":
@@ -302,6 +305,11 @@ assert First is GraphQueryResult is results.GraphQueryResult is NeutralPublic is
 assert GraphQuery is models.GraphQuery and QueryType is models.QueryType
 assert GraphQueryValidationError is validation.GraphQueryValidationError
 assert validate_query is validation.validate_query
+from graph_engine.queries.membership import missing_node_ids
+assert validation.missing_node_ids is missing_node_ids
+assert Path(sys.modules[missing_node_ids.__module__].__file__).resolve().is_relative_to(prefix)
+assert missing_node_ids(type("Graph", (), {"has_node": lambda self, n: n == "a"})(),
+                        ["a", " a ", " a "]) == [" a ", " a "]
 assert GraphQueryResult.__module__ == "graph_engine.queries.results"
 assert pickle.loads(b"caudit_engine.semantic_audit.graph.queries.results\nGraphQueryResult\n.") is GraphQueryResult
 historical = {}
@@ -620,22 +628,27 @@ def test_f2b3_clean_installed_query_and_replay_distributions(tmp_path, record_te
         assert rel in pristine and sha(pristine[rel]) == digest, rel
     for members in (direct["members"], indirect["members"]):
         assert REQUIRED <= set(members) and not (REPOSITORY_ONLY & set(members))
+    # Only the explicitly authorized Graph Engine additions may be removed
+    # when reconstructing the unchanged historical member manifests.
+    additions = f1.F2C_FILES | f1.F2D5_FILES
+    assert len(additions) == 3 and not (f1.F2C_FILES & f1.F2D5_FILES)
     report = {
         "commit": commit, "sdist": {"sha256": f1.digest(sdist), "members": names},
         "direct_wheel": direct, "sdist_rebuilt_wheel": indirect,
         "runtime_sha256": runtime, "wheel_record_verified": ["direct", "rebuilt"],
         "repository_only": sorted(REPOSITORY_ONLY),
         "historical_members": BASELINE,
-        "authorized_member_additions": sorted(f1.F2C_FILES),
+        "authorized_member_additions": sorted(additions),
     }
     record_testsuite_property("f2b3_distribution_manifest", json.dumps(report, sort_keys=True))
-    assert f1.F2C_FILES <= set(names)
-    assert len(names) == 665
-    old_members = set(names) - f1.F2C_FILES
+    assert additions <= set(names)
+    assert len(names) == BASELINE["sdist"][0] + len(additions)
+    old_members = set(names) - additions
     assert (len(old_members), f1.member_digest(old_members)) == BASELINE["sdist"]
     for wheel in (direct, indirect):
-        assert f1.F2C_FILES <= set(wheel["members"]) and len(wheel["members"]) == 591
-        old_members = set(wheel["members"]) - f1.F2C_FILES
+        assert additions <= set(wheel["members"])
+        assert len(wheel["members"]) == BASELINE["wheel"][0] + len(additions)
+        old_members = set(wheel["members"]) - additions
         assert (len(old_members), f1.member_digest(old_members)) == BASELINE["wheel"]
     assert direct["metadata_requirements"] == indirect["metadata_requirements"]
     assert canonicalize_name(direct_meta["Name"]) == canonicalize_name(indirect_meta["Name"]) == "fea-pipeline"
