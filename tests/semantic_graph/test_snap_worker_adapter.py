@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import threading
@@ -29,52 +30,70 @@ class _FakeStdin:
         if self.owner.block_flush_operation == operation:
             self.owner.flush_entered.set()
             self.owner.release_io.wait(timeout=3)
+        self.owner.requests.append((operation, len(self.owner.pending)))
+        pages = []
         if operation == "init":
+            self.owner.header = request
             result = {
-                "graph_fingerprint": request["graph_fingerprint"],
-                "node_count": len(request["nodes"]),
-                "edge_occurrence_count": len(request["edges"]),
+                "accepted": True, "max_line_bytes": SNAPWorkerAdapter.MAX_LINE_BYTES,
+                "max_snapshot_bytes": SNAPWorkerAdapter.MAX_SNAPSHOT_BYTES,
+                "max_batch_records": SNAPWorkerAdapter.MAX_BATCH_RECORDS,
+                "max_result_bytes": SNAPWorkerAdapter.MAX_RESULT_BYTES,
+            }
+        elif operation == "append":
+            kind = request["kind"]
+            rows = self.owner.rows[kind]
+            assert request["offset"] == len(rows)
+            rows.extend(request["records"])
+            self.owner.bytes_received += sum(len(SNAPWorkerAdapter._json_bytes(r))
+                                             for r in request["records"])
+            self.owner.batches += 1
+            result = {"kind": kind, "next_offset": len(rows),
+                      "payload_bytes": self.owner.bytes_received}
+            if self.owner.bad_ack:
+                result["next_offset"] += 1
+        elif operation == "seal":
+            header = self.owner.header
+            digest = hashlib.sha256()
+            for kind in ("nodes", "edges"):
+                for r in self.owner.rows[kind]:
+                    digest.update((b"N" if kind == "nodes" else b"E")
+                                  + SNAPWorkerAdapter._json_bytes(r) + b"\n")
+            result = {
+                "graph_fingerprint": header["graph_fingerprint"],
+                "node_count": len(self.owner.rows["nodes"]),
+                "edge_occurrence_count": len(self.owner.rows["edges"]),
+                "payload_bytes": self.owner.bytes_received,
+                "payload_sha256": digest.hexdigest(),
+                "initialization_batches": self.owner.batches,
                 "snap_version": "6.0.0-test-double",
                 "python_version": "3.9.test-double",
                 "platform": "isolated-test",
             }
+            if self.owner.bad_seal:
+                result["payload_sha256"] = "0" * 64
         elif operation == "audit":
-            nodes = request.get("nodes")
-            # The fixture is deterministic and the fake process represents
-            # the SNAP worker's native round-trip, not native acceptance.
-            result = {
-                "nodes": [
-                    {"id": "a", "type": "Module", "attributes": {"path": "a.py"}, "metadata": {}},
-                    {"id": "b", "type": "Module", "attributes": {"path": "b.py"}, "metadata": {}},
-                ],
-                "edges": [{
-                    "native_edge_id": 17,
-                    "occurrence": 0,
-                    "source": "a",
-                    "target": "b",
-                    "relation": "CALLS",
-                    "attributes": {"weight": 1},
-                    "metadata": {"line": 3},
-                }],
-            }
+            # Fake transport peer only; native acceptance comes from real CI.
+            nodes = self.owner.rows["nodes"]
+            edges = [dict(r, native_edge_id=17 + i)
+                     for i, r in enumerate(self.owner.rows["edges"])]
+            for kind, records in (("nodes", nodes), ("edges", edges)):
+                for offset, record in enumerate(records):
+                    pages.append({"kind": kind, "offset": offset, "records": [record]})
+            result = {"counts": {"nodes": len(nodes), "edges": len(edges)}}
+            if self.owner.bad_page and pages:
+                pages[0]["offset"] += 1
         elif operation == "adjacency":
-            result = {
-                "records": [{
-                    "native_edge_id": 17,
-                    "occurrence": 0,
-                    "source": "a",
-                    "target": "b",
-                    "relation": "CALLS",
-                    "attributes": {"weight": 1},
-                    "metadata": {"line": 3},
-                }],
-                "metrics": {
-                    "native_adjacency_lookups": 1,
-                    "outgoing_native_edge_id_lookups": 1,
-                    "incoming_native_edge_id_lookups": 0,
-                    "native_edge_occurrences_read": 1,
-                },
-            }
+            records = [dict(r, native_edge_id=17 + i)
+                       for i, r in enumerate(self.owner.rows["edges"])]
+            pages = [{"kind": "records", "offset": i, "records": [r]}
+                     for i, r in enumerate(records)]
+            result = {"counts": {"records": len(records)}, "metrics": {
+                "native_adjacency_lookups": 1,
+                "outgoing_native_edge_id_lookups": 1,
+                "incoming_native_edge_id_lookups": 0,
+                "native_edge_occurrences_read": len(records),
+            }}
         elif operation == "metrics":
             result = {"metrics": {
                 "native_adjacency_lookups": 1,
@@ -86,12 +105,15 @@ class _FakeStdin:
             result = {"closed": True}
         else:
             raise AssertionError(operation)
-        self.owner.output = json.dumps({
-            "schema_version": "ae32c/snap-worker/v1",
-            "request_id": request["request_id"],
-            "status": "ok",
-            "result": result,
-        }) + "\n"
+
+        def frame(status, payload):
+            return SNAPWorkerAdapter._json_bytes({
+                "schema_version": SNAPWorkerAdapter.PROTOCOL,
+                "request_id": request["request_id"],
+                "status": status, "result": payload,
+            }) + b"\n"
+
+        self.owner.output = [frame("page", p) for p in pages] + [frame("ok", result)]
 
     def close(self):
         self.owner.stdin_closed = True
@@ -101,13 +123,14 @@ class _FakeStdout:
     def __init__(self, owner):
         self.owner = owner
 
-    def readline(self):
+    def readline(self, size=-1):
         if self.owner.block_read_operation == self.owner.last_operation:
             self.owner.read_entered.set()
             self.owner.release_io.wait(timeout=3)
-        result = self.owner.output
-        self.owner.output = ""
-        return result
+        if not self.owner.output:
+            return b""
+        result = self.owner.output.pop(0)
+        return result if size < 0 else result[:size]
 
     def close(self):
         self.owner.stdout_closed = True
@@ -117,8 +140,13 @@ class _FakeProcess:
     def __init__(self, command, **kwargs):
         self.command = command
         self.kwargs = kwargs
-        self.pending = ""
-        self.output = ""
+        self.pending = b""
+        self.output = []
+        self.requests = []
+        self.rows = {"nodes": [], "edges": []}
+        self.bytes_received = 0
+        self.batches = 0
+        self.bad_ack = self.bad_seal = self.bad_page = False
         self.stdin = _FakeStdin(self)
         self.stdout = _FakeStdout(self)
         self.returncode = None
@@ -170,7 +198,7 @@ def test_snap_worker_protocol_rejects_unexposed_mutation_operation():
 
     worker = Path(__file__).resolve().parents[2] / "tools" / "snap_worker.py"
     request = {
-        "schema_version": "ae32c/snap-worker/v1",
+        "schema_version": SNAPWorkerAdapter.PROTOCOL,
         "request_id": "mutation-probe",
         "operation": "mutate",
         "graph_fingerprint": "graph:" + "0" * 32,
@@ -240,6 +268,8 @@ def test_snap_worker_adapter_uses_restricted_container_and_versioned_protocol(mo
 
     process = captured["process"]
     command = process.command
+    assert "--memory=512m" in command
+    assert "--memory-swap=512m" in command
     assert "--network=none" in command
     assert "--ipc=none" in command
     assert "--read-only" in command
@@ -359,3 +389,69 @@ def test_snap_worker_timeout_configuration_is_finite_and_bounded(monkeypatch):
     monkeypatch.setenv("AE32C_SNAP_WORKER_REQUEST_TIMEOUT_SECONDS", "601")
     with pytest.raises(ValueError, match="snap_worker_request_timeout_out_of_range"):
         SNAPWorkerAdapter(_graph())
+
+
+def test_snap_worker_streams_snapshot_larger_than_original_frame(monkeypatch):
+    captured = {}
+    _patch_fake_worker(monkeypatch, captured)
+    graph = SemanticGraph()
+    # UTF-8 bytes, not character count, cross the real historical 16 MiB limit.
+    for i in range(18):
+        graph.add_node(SemanticNode(str(i), "T", {"text": "雪" * 350000}, {}))
+    graph.add_edge(SemanticEdge("0", "0", "R", {}, {"line": 1}))
+    graph.add_edge(SemanticEdge("0", "0", "R", {}, {"line": 1}))
+    adapter = SNAPWorkerAdapter(graph)
+    try:
+        transport = adapter.worker_info["transport"]
+        assert transport["legacy_init_frame_bytes"] > 16 * 1024 * 1024
+        assert transport["payload_bytes"] > 16 * 1024 * 1024
+        assert adapter.worker_info["initialization_batches"] > 1
+        assert captured["process"].requests[0][0] == "init"
+        assert captured["process"].requests[-1][0] == "seal"
+        assert max(n for _, n in captured["process"].requests) <= SNAPWorkerAdapter.MAX_LINE_BYTES
+        assert list(adapter.iter_native_nodes()) == sorted(
+            graph.to_dict()["nodes"], key=lambda n: n["id"])
+        edges = list(adapter.iter_native_edges())
+        assert len(edges) == 2 and edges[0]["occurrence"] == 0 and edges[1]["occurrence"] == 1
+        assert transport["metrics"]["max_response_stream_bytes"] > SNAPWorkerAdapter.MAX_LINE_BYTES
+        assert transport["metrics"]["max_response_frame_bytes"] <= SNAPWorkerAdapter.MAX_LINE_BYTES
+    finally:
+        adapter.close()
+
+
+def test_snap_worker_rejects_aggregate_over_budget_before_docker(monkeypatch):
+    captured = {}
+    _patch_fake_worker(monkeypatch, captured)
+    monkeypatch.setattr(SNAPWorkerAdapter, "MAX_SNAPSHOT_BYTES", 100)
+    with pytest.raises(SNAPWorkerProtocolError, match="snapshot_exceeds_total_budget"):
+        SNAPWorkerAdapter(_graph())
+    assert "process" not in captured
+
+
+def test_snap_worker_rejects_bad_page_and_discards_worker(monkeypatch):
+    captured = {}
+    _patch_fake_worker(monkeypatch, captured)
+    adapter = SNAPWorkerAdapter(_graph())
+    captured["process"].bad_page = True
+    with pytest.raises(SNAPWorkerProtocolError, match="response_page_invalid"):
+        adapter.refresh_native_audit()
+    assert adapter._process is None
+
+
+@pytest.mark.parametrize("fault,reason", [
+    ("bad_ack", "batch_acknowledgement_mismatch"),
+    ("bad_seal", "snapshot_commitment_mismatch"),
+])
+def test_snap_worker_rejects_wrong_snapshot_commitment(monkeypatch, fault, reason):
+    captured = {}
+    _patch_fake_worker(monkeypatch, captured)
+    original = _FakeProcess.__init__
+
+    def broken_init(self, *args, **kwargs):
+        original(self, *args, **kwargs)
+        setattr(self, fault, True)
+
+    monkeypatch.setattr(_FakeProcess, "__init__", broken_init)
+    with pytest.raises(SNAPWorkerProtocolError, match=reason):
+        SNAPWorkerAdapter(_graph())
+    assert captured["process"].poll() is not None

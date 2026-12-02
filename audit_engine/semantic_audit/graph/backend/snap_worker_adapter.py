@@ -7,6 +7,7 @@ read-only root filesystem and no Linux capabilities.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
@@ -15,6 +16,7 @@ import shutil
 import subprocess
 import tempfile
 import threading
+import time
 from copy import deepcopy
 from typing import Any
 
@@ -44,7 +46,19 @@ class SNAPWorkerAdapter(NativeAdapterMixin, SemanticGraphAdapter):
 
     backend_name = "snap"
     is_isolated_worker = True
-    PROTOCOL = "ae32c/snap-worker/v1"
+    PROTOCOL = "ae32c/snap-worker/v2"
+    MIB = 1024 * 1024
+    MAX_LINE_BYTES = 16 * MIB
+    TARGET_FRAME_BYTES = MIB
+    FRAME_RESERVE_BYTES = 4096
+    MAX_RECORD_BYTES = MAX_LINE_BYTES - FRAME_RESERVE_BYTES
+    MAX_BATCH_RECORDS = 1024
+    MAX_SNAPSHOT_BYTES = 64 * MIB
+    MAX_RESULT_BYTES = 96 * MIB
+    MAX_RESULT_FRAMES = 4096
+    MAX_NODES = 200000
+    MAX_EDGES = 1000000
+    MAX_ADJACENCY_OCCURRENCES = 100000
     REQUEST_TIMEOUT_ENV = "AE32C_SNAP_WORKER_REQUEST_TIMEOUT_SECONDS"
     DEFAULT_REQUEST_TIMEOUT_SECONDS = 120.0
     MAX_REQUEST_TIMEOUT_SECONDS = 600.0
@@ -93,6 +107,11 @@ class SNAPWorkerAdapter(NativeAdapterMixin, SemanticGraphAdapter):
         }
         self.worker_image = image
         self.worker_info: dict[str, Any] = {}
+        self._transport_metrics = {
+            "max_request_frame_bytes": 0, "max_response_frame_bytes": 0,
+            "max_response_stream_bytes": 0, "response_pages": 0,
+        }
+        plan = self._snapshot_plan()  # measure and admit before launching Docker
         host_env = {
             "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
             "HOME": "/nonexistent",
@@ -109,7 +128,7 @@ class SNAPWorkerAdapter(NativeAdapterMixin, SemanticGraphAdapter):
             "--init", "-i",
             "--network=none", "--ipc=none", "--read-only",
             "--cap-drop=ALL", "--security-opt=no-new-privileges",
-            "--pids-limit=64", "--memory=512m", "--cpus=1",
+            "--pids-limit=64", "--memory=512m", "--memory-swap=512m", "--cpus=1",
             "--user=65534:65534",
             "--env", "HOME=/tmp",
             "--env", "PYTHONDONTWRITEBYTECODE=1",
@@ -122,9 +141,7 @@ class SNAPWorkerAdapter(NativeAdapterMixin, SemanticGraphAdapter):
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.DEVNULL,
-                text=True,
-                encoding="utf-8",
-                bufsize=1,
+                bufsize=-1,  # binary buffered pipes: enforce actual UTF-8 bytes
                 cwd=tempfile.gettempdir(),
                 env=host_env,
                 close_fds=True,
@@ -132,40 +149,17 @@ class SNAPWorkerAdapter(NativeAdapterMixin, SemanticGraphAdapter):
         except Exception:
             shutil.rmtree(self._container_state_dir, ignore_errors=True)
             raise
-        snapshot_nodes = [
-            {
-                "id": item["id"],
-                "type": item["type"],
-                "attributes": item["attributes"],
-                "metadata": item["metadata"],
-            }
-            for item in self._projection.nodes
-        ]
-        snapshot_edges = [
-            {
-                "source": item["source"],
-                "target": item["target"],
-                "relation": item["relation"],
-                "attributes": item["attributes"],
-                "metadata": item["metadata"],
-                "occurrence": item["occurrence"],
-            }
-            for item in self._projection.edges
-        ]
         try:
-            response = self._request(
-                "init",
-                nodes=snapshot_nodes,
-                edges=snapshot_edges,
-                graph_fingerprint=self._fingerprint,
-            )
-            if response.get("graph_fingerprint") != self._fingerprint:
-                raise SNAPWorkerProtocolError("snap_worker_graph_fingerprint_mismatch")
-            if response.get("node_count") != len(snapshot_nodes):
-                raise SNAPWorkerProtocolError("snap_worker_node_count_mismatch")
-            if response.get("edge_occurrence_count") != len(snapshot_edges):
-                raise SNAPWorkerProtocolError("snap_worker_edge_count_mismatch")
-            self.worker_info = response
+            self.worker_info = self._initialize_snapshot(plan)
+            self.worker_info["transport"] = {
+                **plan,
+                "protocol": self.PROTOCOL,
+                "max_frame_bytes": self.MAX_LINE_BYTES,
+                "target_frame_bytes": self.TARGET_FRAME_BYTES,
+                "max_snapshot_bytes": self.MAX_SNAPSHOT_BYTES,
+                "max_result_bytes": self.MAX_RESULT_BYTES,
+                "metrics": self._transport_metrics,
+            }
             self.worker_info["request_timeout_seconds"] = self._request_timeout_seconds
             self.worker_info["request_timeout_enforced"] = True
             self.worker_info["container_image"] = image
@@ -181,12 +175,187 @@ class SNAPWorkerAdapter(NativeAdapterMixin, SemanticGraphAdapter):
                 "repository_mount": False,
                 "provider_credentials_passed": False,
                 "memory_limit": "512m",
+                "memory_swap_limit": "512m",
                 "cpu_limit": 1,
                 "pid_limit": 64,
             }
         except Exception:
             self.close()
             raise
+
+    @staticmethod
+    def _json_bytes(value: Any) -> bytes:
+        try:
+            return json.dumps(value, ensure_ascii=False, sort_keys=True,
+                              separators=(",", ":"), allow_nan=False).encode("utf-8")
+        except (TypeError, ValueError, UnicodeError) as exc:
+            raise SNAPWorkerProtocolError("snap_worker_request_not_json_serializable") from exc
+
+    def _records(self, kind: str):
+        if kind == "nodes":
+            for item in self._projection.nodes:
+                yield {k: item[k] for k in ("id", "type", "attributes", "metadata")}
+        else:
+            for item in self._projection.edges:
+                yield {k: item[k] for k in ("source", "target", "relation", "attributes",
+                                           "metadata", "occurrence")}
+
+    def _snapshot_plan(self) -> dict[str, Any]:
+        counts = {"node_count": len(self._projection.nodes),
+                  "edge_occurrence_count": len(self._projection.edges)}
+        if counts["node_count"] > self.MAX_NODES or counts["edge_occurrence_count"] > self.MAX_EDGES:
+            raise SNAPWorkerProtocolError("snap_worker_snapshot_count_limit")
+        digest = hashlib.sha256()
+        total = largest = 0
+        for kind in ("nodes", "edges"):
+            for record in self._records(kind):
+                raw = self._json_bytes(record)
+                largest = max(largest, len(raw))
+                total += len(raw)
+                if largest > self.MAX_RECORD_BYTES:
+                    raise SNAPWorkerProtocolError("snap_worker_snapshot_record_exceeds_frame_limit")
+                if total > self.MAX_SNAPSHOT_BYTES:
+                    raise SNAPWorkerProtocolError("snap_worker_snapshot_exceeds_total_budget")
+                digest.update((b"N" if kind == "nodes" else b"E") + raw + b"\n")
+        # Exact byte length the old v1 single-frame initialization would have
+        # required, without ever constructing that giant string.
+        empty_v1 = {"schema_version": "ae32c/snap-worker/v1", "request_id": "1",
+                    "operation": "init", "graph_fingerprint": self._fingerprint,
+                    "nodes": [], "edges": []}
+        old_bytes = (len(self._json_bytes(empty_v1)) + 1 + total
+                     + max(0, counts["node_count"] - 1)
+                     + max(0, counts["edge_occurrence_count"] - 1))
+        return {**counts, "payload_bytes": total, "payload_sha256": digest.hexdigest(),
+                "largest_record_bytes": largest, "legacy_init_frame_bytes": old_bytes}
+
+    def _batches(self, kind: str):
+        batch, size = [], 0
+        for record in self._records(kind):
+            n = len(self._json_bytes(record)) + 1
+            if batch and (len(batch) >= self.MAX_BATCH_RECORDS
+                          or size + n > self.TARGET_FRAME_BYTES - self.FRAME_RESERVE_BYTES):
+                yield batch, size - len(batch)
+                batch, size = [], 0
+            batch.append(record)
+            size += n
+        if batch:
+            yield batch, size - len(batch)
+
+    def _initialize_snapshot(self, plan: dict[str, Any]) -> dict[str, Any]:
+        # One shared deadline for the entire transfer, not one full timeout
+        # multiplied by an unbounded number of frames.
+        deadline = time.monotonic() + self._request_timeout_seconds
+
+        def request(operation, **payload):
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise SNAPWorkerTimeoutError("snap_worker_initialization_deadline_exceeded")
+            return self._request(operation, timeout_seconds=remaining, **payload)
+
+        header = {k: plan[k] for k in ("node_count", "edge_occurrence_count",
+                                       "payload_bytes", "payload_sha256")}
+        ack = request("init", **header)
+        if (ack.get("accepted") is not True
+                or ack.get("max_line_bytes") != self.MAX_LINE_BYTES
+                or ack.get("max_snapshot_bytes") != self.MAX_SNAPSHOT_BYTES
+                or ack.get("max_batch_records") != self.MAX_BATCH_RECORDS
+                or ack.get("max_result_bytes") != self.MAX_RESULT_BYTES):
+            raise SNAPWorkerProtocolError("snap_worker_transport_contract_mismatch")
+        total = batches = 0
+        for kind in ("nodes", "edges"):
+            offset = 0
+            for records, size in self._batches(kind):
+                response = request("append", kind=kind, offset=offset, records=records)
+                offset += len(records)
+                total += size
+                batches += 1
+                if (response.get("kind") != kind or response.get("next_offset") != offset
+                        or response.get("payload_bytes") != total):
+                    raise SNAPWorkerProtocolError("snap_worker_batch_acknowledgement_mismatch")
+        response = request("seal")
+        expected = {**header, "graph_fingerprint": self._fingerprint,
+                    "initialization_batches": batches}
+        if total != plan["payload_bytes"] or any(response.get(k) != v for k, v in expected.items()):
+            raise SNAPWorkerProtocolError("snap_worker_snapshot_commitment_mismatch")
+        return response
+
+    def _read_result(self, process, operation: str, request_id: str) -> dict[str, Any]:
+        """Read a single RPC result with strict byte, sequence and count bounds."""
+        expected = None
+        if operation == "audit":
+            expected = {"nodes": len(self._projection.nodes), "edges": len(self._projection.edges)}
+        elif operation == "adjacency":
+            expected = {"records": self.MAX_ADJACENCY_OCCURRENCES}
+        collected = {k: [] for k in expected} if expected is not None else {}
+        total = frames = 0
+        edge_phase = False
+        while True:
+            raw = process.stdout.readline(self.MAX_LINE_BYTES + 1)
+            if not raw:
+                raise SNAPWorkerProtocolError(
+                    f"snap_worker_terminated_without_response:{process.poll()}"
+                )
+            if len(raw) > self.MAX_LINE_BYTES or not raw.endswith(b"\n"):
+                raise SNAPWorkerProtocolError("snap_worker_response_frame_exceeds_size_or_incomplete")
+            total += len(raw)
+            frames += 1
+            if total > self.MAX_RESULT_BYTES or frames > self.MAX_RESULT_FRAMES:
+                raise SNAPWorkerProtocolError("snap_worker_response_stream_exceeds_budget")
+            self._transport_metrics["max_response_frame_bytes"] = max(
+                self._transport_metrics["max_response_frame_bytes"], len(raw))
+            try:
+                response = json.loads(raw)
+            except (UnicodeError, ValueError) as exc:
+                raise SNAPWorkerProtocolError("snap_worker_response_not_valid_json") from exc
+            if not isinstance(response, dict):
+                raise SNAPWorkerProtocolError("snap_worker_response_not_object")
+            if response.get("schema_version") != self.PROTOCOL:
+                raise SNAPWorkerProtocolError("snap_worker_response_protocol_mismatch")
+            if response.get("request_id") != request_id:
+                raise SNAPWorkerProtocolError("snap_worker_response_id_mismatch")
+            status = response.get("status")
+            if status == "error":
+                raise SNAPWorkerProtocolError(
+                    f"snap_worker_error:{response.get('error_code', 'unknown_worker_error')}"
+                )
+            result = response.get("result")
+            if not isinstance(result, dict):
+                raise SNAPWorkerProtocolError("snap_worker_result_not_object")
+            if status == "page":
+                kind, offset, records = result.get("kind"), result.get("offset"), result.get("records")
+                if (expected is None or not isinstance(kind, str) or kind not in collected
+                        or type(offset) is not int or offset != len(collected[kind])
+                        or not isinstance(records, list) or not 1 <= len(records) <= self.MAX_BATCH_RECORDS
+                        or len(collected[kind]) + len(records) > expected[kind]
+                        or any(not isinstance(record, dict) for record in records)):
+                    raise SNAPWorkerProtocolError("snap_worker_response_page_invalid")
+                if operation == "audit":
+                    if kind == "edges":
+                        if len(collected["nodes"]) != expected["nodes"]:
+                            raise SNAPWorkerProtocolError("snap_worker_response_page_order_invalid")
+                        edge_phase = True
+                    elif edge_phase:
+                        raise SNAPWorkerProtocolError("snap_worker_response_page_order_invalid")
+                collected[kind].extend(records)
+                self._transport_metrics["response_pages"] += 1
+                continue
+            if status != "ok":
+                raise SNAPWorkerProtocolError("snap_worker_response_status_invalid")
+            if expected is not None:
+                counts = {k: len(v) for k, v in collected.items()}
+                reported = result.get("counts")
+                if (not isinstance(reported, dict) or set(reported) != set(counts)
+                        or any(type(reported[k]) is not int or reported[k] != v
+                               for k, v in counts.items())
+                        or (operation == "audit" and counts != expected)):
+                    raise SNAPWorkerProtocolError("snap_worker_response_count_commitment_mismatch")
+                if operation == "audit":
+                    collected["nodes"].sort(key=lambda item: item["id"])
+                    collected["edges"].sort(key=lambda item: item["occurrence"])
+                result = {**result, **collected}
+            self._transport_metrics["max_response_stream_bytes"] = max(
+                self._transport_metrics["max_response_stream_bytes"], total)
+            return result
 
     def _force_remove_container(self) -> bool:
         """Force-remove the exact worker container recorded by Docker."""
@@ -310,19 +479,11 @@ class SNAPWorkerAdapter(NativeAdapterMixin, SemanticGraphAdapter):
                 "graph_fingerprint": self._fingerprint,
                 **payload,
             }
-            try:
-                encoded = json.dumps(
-                    request, ensure_ascii=False, sort_keys=True,
-                    separators=(",", ":"), allow_nan=False,
-                )
-            except (TypeError, ValueError) as exc:
-                raise SNAPWorkerProtocolError(
-                    "snap_worker_request_not_json_serializable"
-                ) from exc
-            if len(encoded.encode("utf-8")) > 16 * 1024 * 1024:
-                raise SNAPWorkerProtocolError(
-                    "snap_worker_request_exceeds_size_limit"
-                )
+            encoded = self._json_bytes(request) + b"\n"
+            if len(encoded) > self.MAX_LINE_BYTES:
+                raise SNAPWorkerProtocolError("snap_worker_request_exceeds_size_limit")
+            self._transport_metrics["max_request_frame_bytes"] = max(
+                self._transport_metrics["max_request_frame_bytes"], len(encoded))
             if process.stdin is None or process.stdout is None:
                 raise SNAPWorkerProtocolError(
                     "snap_worker_protocol_stream_unavailable"
@@ -332,10 +493,10 @@ class SNAPWorkerAdapter(NativeAdapterMixin, SemanticGraphAdapter):
 
             def exchange() -> None:
                 try:
-                    process.stdin.write(encoded + "\n")
+                    process.stdin.write(encoded)
                     process.stdin.flush()
-                    line = process.stdout.readline()
-                    outcome.put(("response", line))
+                    result = self._read_result(process, operation, request_id)
+                    outcome.put(("response", result))
                 except BaseException as exc:
                     outcome.put(("error", exc))
 
@@ -356,42 +517,14 @@ class SNAPWorkerAdapter(NativeAdapterMixin, SemanticGraphAdapter):
 
             if kind == "error":
                 self._stop_process(process, exchange_thread)
+                if isinstance(value, SNAPWorkerProtocolError):
+                    raise value
                 raise SNAPWorkerProtocolError(
                     f"snap_worker_request_io_failed:{operation}"
                 ) from value
-
-            line = value
-            if not line:
-                self._stop_process(process, exchange_thread)
-                raise SNAPWorkerProtocolError(
-                    f"snap_worker_terminated_without_response:{process.poll()}"
-                )
-            try:
-                response = json.loads(line)
-            except json.JSONDecodeError as exc:
-                self._stop_process(process, exchange_thread)
-                raise SNAPWorkerProtocolError(
-                    "snap_worker_response_not_valid_json"
-                ) from exc
-            if not isinstance(response, dict):
-                self._stop_process(process, exchange_thread)
-                raise SNAPWorkerProtocolError("snap_worker_response_not_object")
-            if response.get("schema_version") != self.PROTOCOL:
-                self._stop_process(process, exchange_thread)
-                raise SNAPWorkerProtocolError(
-                    "snap_worker_response_protocol_mismatch"
-                )
-            if response.get("request_id") != request_id:
-                self._stop_process(process, exchange_thread)
-                raise SNAPWorkerProtocolError("snap_worker_response_id_mismatch")
-            if response.get("status") != "ok":
-                code = response.get("error_code", "unknown_worker_error")
-                raise SNAPWorkerProtocolError(f"snap_worker_error:{code}")
-            result = response.get("result")
-            if not isinstance(result, dict):
-                self._stop_process(process, exchange_thread)
-                raise SNAPWorkerProtocolError("snap_worker_result_not_object")
-            return result
+            if isinstance(value.get("memory"), dict):
+                self.worker_info["last_memory"] = value["memory"]
+            return value
 
     def _ensure_audit(self, *, refresh: bool = False) -> dict[str, Any]:
         if refresh:
@@ -412,13 +545,15 @@ class SNAPWorkerAdapter(NativeAdapterMixin, SemanticGraphAdapter):
             audited_map = {
                 item["occurrence"]: item["native_edge_id"] for item in edges
             }
+            if (any(type(v) is not int for v in audited_map.values())
+                    or len(set(audited_map.values())) != len(audited_map)):
+                raise SNAPWorkerProtocolError("snap_worker_native_edge_id_invalid_or_duplicate")
             if set(audited_map) != set(range(len(self._projection.edges))):
                 raise SNAPWorkerProtocolError("snap_worker_edge_identity_map_incomplete")
             self._edge_ids = audited_map
-            self._audit_cache = {
-                "nodes": deepcopy(nodes),
-                "edges": deepcopy(edges),
-            }
+            # The response is owned by this adapter. Public read APIs still
+            # return independent copies, avoiding one redundant full-graph copy.
+            self._audit_cache = {"nodes": nodes, "edges": edges}
         return self._audit_cache
 
     def refresh_native_audit(self) -> None:
@@ -467,7 +602,9 @@ class SNAPWorkerAdapter(NativeAdapterMixin, SemanticGraphAdapter):
             if not isinstance(item, dict):
                 raise SNAPWorkerProtocolError("snap_worker_edge_record_invalid")
             occurrence = item.get("occurrence")
-            if type(occurrence) is not int or occurrence in seen:
+            if (type(occurrence) is not int or occurrence in seen
+                    or not 0 <= occurrence < len(self._projection.edges)):
+
                 raise SNAPWorkerProtocolError("snap_worker_edge_occurrence_invalid_or_duplicate")
             seen.add(occurrence)
             output.append(NativeEdgeOccurrence(
@@ -520,6 +657,7 @@ class SNAPWorkerAdapter(NativeAdapterMixin, SemanticGraphAdapter):
         return {
             "backend": "snap",
             "transport": "versioned_json_lines",
+            "protocol": self.PROTOCOL,
             "worker_image": self.worker_image,
             "graph_fingerprint": self._fingerprint,
             "request_timeout_seconds": self._request_timeout_seconds,

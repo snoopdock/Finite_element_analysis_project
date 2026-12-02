@@ -1,37 +1,50 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""Restricted JSON-lines worker for Stanford SNAP 6.0 / CPython 3.9.
+"""Restricted, bounded streaming JSON-lines worker for SNAP 6.0 / CPython 3.9.
 
-The worker accepts only an immutable semantic graph snapshot and bounded
-adjacency requests. It has no repository imports or file/provider APIs.
-Container policy (network=none, read-only root, no capabilities) is enforced
-by the orchestrator when it launches this process.
+A single immutable snapshot is built incrementally, then sealed. Readback and
+adjacency results are streamed in bounded frames; no repository/provider APIs.
 """
 from __future__ import print_function
 
+import hashlib
 import json
 import platform
 import sys
 
-PROTOCOL = "ae32c/snap-worker/v1"
-MAX_LINE_BYTES = 16 * 1024 * 1024
+PROTOCOL = "ae32c/snap-worker/v2"
+MIB = 1024 * 1024
+MAX_LINE_BYTES = 16 * MIB  # includes the LF
+TARGET_FRAME_BYTES = MIB
+FRAME_RESERVE_BYTES = 4096
+MAX_RECORD_BYTES = MAX_LINE_BYTES - FRAME_RESERVE_BYTES
+MAX_BATCH_RECORDS = 1024
+MAX_SNAPSHOT_BYTES = 64 * MIB  # sum of canonical record UTF-8 sizes
+MAX_RESULT_BYTES = 96 * MIB  # all response frames including envelope/LF
+MAX_RESULT_FRAMES = 4096
 MAX_NODES = 200000
 MAX_EDGES = 1000000
 MAX_ADJACENCY_OCCURRENCES = 100000
+CONTAINER_MEMORY_BYTES = 512 * MIB
+MEMORY_GUARD_BYTES = 384 * MIB
 
-# Reserve stdout exclusively for protocol frames. Native-library diagnostics
-# must never corrupt the JSON-lines channel.
-_PROTOCOL_OUT = sys.stdout
+_PROTOCOL_OUT = sys.stdout.buffer
 sys.stdout = sys.stderr
 
 _GRAPH = None
+_BUILD_GRAPH = None
 _NODE_ID_TO_NATIVE = {}
 _NATIVE_TO_NODE_ID = {}
 _EDGE_ID_TO_OCCURRENCE = {}
 _OCCURRENCE_TO_EDGE_ID = {}
+# Retain fixed-size record commitments, not a second decoded attribute graph.
 _NODES = []
 _EDGES = []
 _GRAPH_FINGERPRINT = None
+_DECLARED = None
+_PAYLOAD_HASH = None
+_PAYLOAD_BYTES = 0
+_INIT_BATCHES = 0
 _METRICS = {
     "native_adjacency_lookups": 0,
     "outgoing_native_edge_id_lookups": 0,
@@ -52,58 +65,68 @@ def _json_value(value, label):
         _fail(label + "_not_json_serializable")
 
 
-def _init(message):
-    global _GRAPH, _NODE_ID_TO_NATIVE, _NATIVE_TO_NODE_ID
-    global _EDGE_ID_TO_OCCURRENCE, _OCCURRENCE_TO_EDGE_ID
-    global _NODES, _EDGES, _GRAPH_FINGERPRINT, _METRICS
+def _record_bytes(value):
+    return _json_value(value, "record").encode("utf-8")
 
-    if _GRAPH is not None:
-        _fail("worker_already_initialized")
-    nodes = message.get("nodes")
-    edges = message.get("edges")
-    fingerprint = message.get("graph_fingerprint")
-    if not isinstance(nodes, list) or not isinstance(edges, list):
-        _fail("snapshot_nodes_or_edges_invalid")
-    if len(nodes) > MAX_NODES or len(edges) > MAX_EDGES:
-        _fail("snapshot_exceeds_worker_limits")
-    if (
-        not isinstance(fingerprint, str)
-        or len(fingerprint) != 38
-        or not fingerprint.startswith("graph:")
-        or any(character not in "0123456789abcdef" for character in fingerprint[6:])
+
+def _memory_report():
+    # Linux ru_maxrss is KiB. Only use a cgroup reading if its limit matches
+    # the worker's declared Docker envelope (avoid treating host usage as ours).
+    rss = None
+    if sys.platform.startswith("linux"):
+        import resource
+        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
+    current = None
+    for limit_path, current_path in (
+        ("/sys/fs/cgroup/memory.max", "/sys/fs/cgroup/memory.current"),
+        ("/sys/fs/cgroup/memory/memory.limit_in_bytes",
+         "/sys/fs/cgroup/memory/memory.usage_in_bytes"),
     ):
+        try:
+            with open(limit_path, encoding="ascii") as handle:
+                limit = int(handle.read().strip())
+            if limit != CONTAINER_MEMORY_BYTES:
+                continue
+            with open(current_path, encoding="ascii") as handle:
+                current = int(handle.read().strip())
+            break
+        except (OSError, ValueError):
+            continue
+    return {"peak_rss_bytes": rss, "cgroup_current_bytes": current,
+            "guard_bytes": MEMORY_GUARD_BYTES,
+            "container_memory_bytes": CONTAINER_MEMORY_BYTES}
+
+
+def _guard_memory():
+    report = _memory_report()
+    if any(value is not None and value >= MEMORY_GUARD_BYTES
+           for value in (report["peak_rss_bytes"], report["cgroup_current_bytes"])):
+        _fail("worker_memory_guard_exceeded")
+    return report
+
+
+def _valid_hex(value, length):
+    return (isinstance(value, str) and len(value) == length
+            and all(c in "0123456789abcdef" for c in value))
+
+
+def _init(message):
+    global _BUILD_GRAPH, _DECLARED, _GRAPH_FINGERPRINT, _PAYLOAD_HASH
+    if _DECLARED is not None or _GRAPH is not None:
+        _fail("worker_already_initialized")
+    counts = (message["node_count"], message["edge_occurrence_count"], message["payload_bytes"])
+    if any(type(n) is not int or n < 0 for n in counts):
+        _fail("snapshot_counts_invalid")
+    if any(n > limit for n, limit in zip(counts, (MAX_NODES, MAX_EDGES, MAX_SNAPSHOT_BYTES))):
+        _fail("snapshot_exceeds_worker_limits")
+    fingerprint = message["graph_fingerprint"]
+    if (not isinstance(fingerprint, str) or not fingerprint.startswith("graph:")
+            or not _valid_hex(fingerprint[6:], 32)):
         _fail("graph_fingerprint_invalid")
+    if not _valid_hex(message["payload_sha256"], 64):
+        _fail("snapshot_digest_invalid")
 
-    node_ids = set()
-    for node in nodes:
-        if not isinstance(node, dict):
-            _fail("snapshot_node_invalid")
-        ident = node.get("id")
-        if not isinstance(ident, str) or not ident or ident in node_ids:
-            _fail("snapshot_node_identity_invalid")
-        if not isinstance(node.get("type"), str) or not node.get("type"):
-            _fail("snapshot_node_type_invalid")
-        _json_value(node.get("attributes"), "node_attributes")
-        _json_value(node.get("metadata"), "node_metadata")
-        node_ids.add(ident)
-
-    occurrences = set()
-    for index, edge in enumerate(edges):
-        if not isinstance(edge, dict):
-            _fail("snapshot_edge_invalid")
-        if edge.get("source") not in node_ids or edge.get("target") not in node_ids:
-            _fail("snapshot_edge_endpoint_invalid")
-        if type(edge.get("occurrence")) is not int or edge.get("occurrence") != index:
-            _fail("snapshot_edge_occurrence_invalid")
-        if edge["occurrence"] in occurrences:
-            _fail("snapshot_edge_occurrence_duplicate")
-        occurrences.add(edge["occurrence"])
-        if not isinstance(edge.get("relation"), str) or not edge.get("relation"):
-            _fail("snapshot_edge_relation_invalid")
-        _json_value(edge.get("attributes"), "edge_attributes")
-        _json_value(edge.get("metadata"), "edge_metadata")
-
-    # Import SNAP only inside the isolated worker runtime.
+    _guard_memory()
     import snap
     graph = snap.TNEANet.New()
     for name in ("semantic_id", "entity_type", "attributes_json", "metadata_json"):
@@ -111,72 +134,121 @@ def _init(message):
     for name in ("relation", "attributes_json", "metadata_json"):
         graph.AddStrAttrE(name)
     graph.AddIntAttrE("semantic_occurrence")
-
-    node_to_native = {}
-    native_to_node = {}
-    for index, node in enumerate(nodes):
-        graph.AddNode(index)
-        node_to_native[node["id"]] = index
-        native_to_node[index] = node["id"]
-        graph.AddStrAttrDatN(index, node["id"], "semantic_id")
-        graph.AddStrAttrDatN(index, node["type"], "entity_type")
-        graph.AddStrAttrDatN(index, _json_value(node["attributes"], "node_attributes"),
-                             "attributes_json")
-        graph.AddStrAttrDatN(index, _json_value(node["metadata"], "node_metadata"),
-                             "metadata_json")
-
-    edge_to_occurrence = {}
-    occurrence_to_edge = {}
-    for edge in edges:
-        native_id = int(graph.AddEdge(node_to_native[edge["source"]],
-                                      node_to_native[edge["target"]]))
-        occurrence = edge["occurrence"]
-        if native_id in edge_to_occurrence or occurrence in occurrence_to_edge:
-            _fail("native_edge_identity_duplicate")
-        edge_to_occurrence[native_id] = occurrence
-        occurrence_to_edge[occurrence] = native_id
-        graph.AddStrAttrDatE(native_id, edge["relation"], "relation")
-        graph.AddStrAttrDatE(native_id, _json_value(edge["attributes"], "edge_attributes"),
-                             "attributes_json")
-        graph.AddStrAttrDatE(native_id, _json_value(edge["metadata"], "edge_metadata"),
-                             "metadata_json")
-        graph.AddIntAttrDatE(native_id, occurrence, "semantic_occurrence")
-
-    if int(graph.GetNodes()) != len(nodes) or int(graph.GetEdges()) != len(edges):
-        _fail("native_projection_count_mismatch")
-    _GRAPH = graph
-    if nodes:
-        probe_node = graph.GetNI(0)
-        if not callable(getattr(probe_node, "GetOutEId", None)) or not callable(
-            getattr(probe_node, "GetInEId", None)
-        ):
-            _fail("snap_python_tneanet_native_edge_id_accessors_unavailable")
-    _NODE_ID_TO_NATIVE = node_to_native
-    _NATIVE_TO_NODE_ID = native_to_node
-    _EDGE_ID_TO_OCCURRENCE = edge_to_occurrence
-    _OCCURRENCE_TO_EDGE_ID = occurrence_to_edge
-    _NODES = nodes
-    _EDGES = edges
+    _BUILD_GRAPH = graph
+    _DECLARED = counts + (message["payload_sha256"],)
     _GRAPH_FINGERPRINT = fingerprint
-    _METRICS = {
-        "native_adjacency_lookups": 0,
-        "outgoing_native_edge_id_lookups": 0,
-        "incoming_native_edge_id_lookups": 0,
-        "native_edge_occurrences_read": 0,
-    }
+    _PAYLOAD_HASH = hashlib.sha256()
+    return {"accepted": True, "max_line_bytes": MAX_LINE_BYTES,
+            "max_snapshot_bytes": MAX_SNAPSHOT_BYTES,
+            "max_batch_records": MAX_BATCH_RECORDS,
+            "max_result_bytes": MAX_RESULT_BYTES,
+            "memory": _guard_memory()}
+
+
+def _append(message):
+    global _PAYLOAD_BYTES, _INIT_BATCHES
+    if _BUILD_GRAPH is None or _GRAPH is not None:
+        _fail("worker_not_building")
+    kind, offset, records = message["kind"], message["offset"], message["records"]
+    if kind not in ("nodes", "edges"):
+        _fail("snapshot_batch_kind_invalid")
+    target = _NODES if kind == "nodes" else _EDGES
+    limit = _DECLARED[0 if kind == "nodes" else 1]
+    if type(offset) is not int or offset != len(target):
+        _fail("snapshot_batch_offset_mismatch")
+    if not isinstance(records, list) or not 1 <= len(records) <= MAX_BATCH_RECORDS:
+        _fail("snapshot_batch_records_invalid")
+    if len(target) + len(records) > limit:
+        _fail("snapshot_batch_count_exceeded")
+    if kind == "edges" and len(_NODES) != _DECLARED[0]:
+        _fail("snapshot_nodes_not_complete")
+    if kind == "nodes" and _EDGES:
+        _fail("snapshot_nodes_after_edges")
+    graph = _BUILD_GRAPH
+    _guard_memory()
+    for record in records:
+        raw = _record_bytes(record)
+        if len(raw) > MAX_RECORD_BYTES:
+            _fail("snapshot_record_exceeds_frame_limit")
+        if _PAYLOAD_BYTES + len(raw) > _DECLARED[2]:
+            _fail("snapshot_payload_bytes_exceeded")
+        if not isinstance(record, dict):
+            _fail("snapshot_record_invalid")
+        if kind == "nodes":
+            if set(record) != {"id", "type", "attributes", "metadata"}:
+                _fail("snapshot_node_schema_invalid")
+            ident = record["id"]
+            if not isinstance(ident, str) or not ident or ident in _NODE_ID_TO_NATIVE:
+                _fail("snapshot_node_identity_invalid")
+            if not isinstance(record["type"], str) or not record["type"]:
+                _fail("snapshot_node_type_invalid")
+            index = len(_NODES)
+            graph.AddNode(index)
+            _NODE_ID_TO_NATIVE[ident] = index
+            _NATIVE_TO_NODE_ID[index] = ident
+            graph.AddStrAttrDatN(index, ident, "semantic_id")
+            graph.AddStrAttrDatN(index, record["type"], "entity_type")
+            graph.AddStrAttrDatN(index, _json_value(record["attributes"], "node_attributes"),
+                                 "attributes_json")
+            graph.AddStrAttrDatN(index, _json_value(record["metadata"], "node_metadata"),
+                                 "metadata_json")
+        else:
+            if set(record) != {"source", "target", "relation", "attributes", "metadata", "occurrence"}:
+                _fail("snapshot_edge_schema_invalid")
+            if (record["source"] not in _NODE_ID_TO_NATIVE
+                    or record["target"] not in _NODE_ID_TO_NATIVE):
+                _fail("snapshot_edge_endpoint_invalid")
+            occurrence = record["occurrence"]
+            if type(occurrence) is not int or occurrence != len(_EDGES):
+                _fail("snapshot_edge_occurrence_invalid")
+            if not isinstance(record["relation"], str) or not record["relation"]:
+                _fail("snapshot_edge_relation_invalid")
+            native_id = int(graph.AddEdge(_NODE_ID_TO_NATIVE[record["source"]],
+                                          _NODE_ID_TO_NATIVE[record["target"]]))
+            if native_id in _EDGE_ID_TO_OCCURRENCE:
+                _fail("native_edge_identity_duplicate")
+            _EDGE_ID_TO_OCCURRENCE[native_id] = occurrence
+            _OCCURRENCE_TO_EDGE_ID[occurrence] = native_id
+            graph.AddStrAttrDatE(native_id, record["relation"], "relation")
+            graph.AddStrAttrDatE(native_id, _json_value(record["attributes"], "edge_attributes"),
+                                 "attributes_json")
+            graph.AddStrAttrDatE(native_id, _json_value(record["metadata"], "edge_metadata"),
+                                 "metadata_json")
+            graph.AddIntAttrDatE(native_id, occurrence, "semantic_occurrence")
+        target.append(hashlib.sha256(raw).digest())
+        _PAYLOAD_HASH.update((b"N" if kind == "nodes" else b"E") + raw + b"\n")
+        _PAYLOAD_BYTES += len(raw)
+    _INIT_BATCHES += 1
+    return {"kind": kind, "next_offset": len(target), "payload_bytes": _PAYLOAD_BYTES,
+            "memory": _guard_memory()}
+
+
+def _seal():
+    global _GRAPH, _BUILD_GRAPH
+    if _BUILD_GRAPH is None or _GRAPH is not None:
+        _fail("worker_not_building")
+    if (len(_NODES), len(_EDGES), _PAYLOAD_BYTES, _PAYLOAD_HASH.hexdigest()) != _DECLARED:
+        _fail("snapshot_commitment_mismatch")
+    graph = _BUILD_GRAPH
+    if int(graph.GetNodes()) != len(_NODES) or int(graph.GetEdges()) != len(_EDGES):
+        _fail("native_projection_count_mismatch")
+    if _NODES:
+        node = graph.GetNI(0)
+        if not callable(getattr(node, "GetOutEId", None)) or not callable(getattr(node, "GetInEId", None)):
+            _fail("snap_python_tneanet_native_edge_id_accessors_unavailable")
+    memory = _guard_memory()
+    _GRAPH, _BUILD_GRAPH = graph, None
     try:
         import importlib.metadata as metadata
         snap_version = metadata.version("snap-stanford")
     except Exception:
         snap_version = "unknown"
-    return {
-        "graph_fingerprint": fingerprint,
-        "node_count": len(nodes),
-        "edge_occurrence_count": len(edges),
-        "snap_version": snap_version,
-        "python_version": sys.version.split()[0],
-        "platform": platform.platform(),
-    }
+    return {"graph_fingerprint": _GRAPH_FINGERPRINT,
+            "node_count": len(_NODES), "edge_occurrence_count": len(_EDGES),
+            "payload_bytes": _PAYLOAD_BYTES, "payload_sha256": _PAYLOAD_HASH.hexdigest(),
+            "initialization_batches": _INIT_BATCHES, "memory": memory,
+            "snap_version": snap_version, "python_version": sys.version.split()[0],
+            "platform": platform.platform()}
 
 
 def _edge_record(native_edge_id):
@@ -191,51 +263,42 @@ def _edge_record(native_edge_id):
     target_native = int(edge.GetDstNId())
     if source_native not in _NATIVE_TO_NODE_ID or target_native not in _NATIVE_TO_NODE_ID:
         _fail("native_edge_endpoint_unknown")
-    source = _NATIVE_TO_NODE_ID[source_native]
-    target = _NATIVE_TO_NODE_ID[target_native]
-    relation = _GRAPH.GetStrAttrDatE(native_edge_id, "relation")
-    attributes = json.loads(_GRAPH.GetStrAttrDatE(native_edge_id, "attributes_json"))
-    metadata = json.loads(_GRAPH.GetStrAttrDatE(native_edge_id, "metadata_json"))
-    canonical = _EDGES[occurrence]
-    if (source != canonical["source"] or target != canonical["target"]
-            or relation != canonical["relation"]
-            or attributes != canonical["attributes"]
-            or metadata != canonical["metadata"]):
-        _fail("native_edge_payload_mismatch")
-    return {
-        "native_edge_id": native_edge_id,
+    record = {
         "occurrence": occurrence,
-        "source": source,
-        "target": target,
-        "relation": relation,
-        "attributes": attributes,
-        "metadata": metadata,
+        "source": _NATIVE_TO_NODE_ID[source_native],
+        "target": _NATIVE_TO_NODE_ID[target_native],
+        "relation": _GRAPH.GetStrAttrDatE(native_edge_id, "relation"),
+        "attributes": json.loads(_GRAPH.GetStrAttrDatE(native_edge_id, "attributes_json")),
+        "metadata": json.loads(_GRAPH.GetStrAttrDatE(native_edge_id, "metadata_json")),
     }
+    if hashlib.sha256(_record_bytes(record)).digest() != _EDGES[occurrence]:
+        _fail("native_edge_payload_mismatch")
+    return dict(record, native_edge_id=native_edge_id)
 
 
-def _audit():
-    observed_nodes = []
+def _audit_nodes():
     for node in _GRAPH.Nodes():
         native_id = int(node.GetId())
         if native_id not in _NATIVE_TO_NODE_ID:
             _fail("audit_unknown_native_node")
-        observed_nodes.append({
+        record = {
             "id": _GRAPH.GetStrAttrDatN(native_id, "semantic_id"),
             "type": _GRAPH.GetStrAttrDatN(native_id, "entity_type"),
             "attributes": json.loads(_GRAPH.GetStrAttrDatN(native_id, "attributes_json")),
             "metadata": json.loads(_GRAPH.GetStrAttrDatN(native_id, "metadata_json")),
-        })
-    observed_edges = []
+        }
+        if hashlib.sha256(_record_bytes(record)).digest() != _NODES[native_id]:
+            _fail("native_node_payload_mismatch")
+        yield record
+
+
+def _audit_edges():
     for edge in _GRAPH.Edges():
-        observed_edges.append(_edge_record(int(edge.GetId())))
-    observed_nodes.sort(key=lambda item: item["id"])
-    observed_edges.sort(key=lambda item: item["occurrence"])
-    return {"nodes": observed_nodes, "edges": observed_edges}
+        yield _edge_record(int(edge.GetId()))
 
 
-def _adjacency(message):
-    node_id = message.get("node_id")
-    direction = message.get("direction")
+def _adjacency_ids(message):
+    node_id, direction = message["node_id"], message["direction"]
     if node_id not in _NODE_ID_TO_NATIVE:
         _fail("unknown_semantic_node_id")
     if direction not in ("outgoing", "incoming", "both"):
@@ -247,15 +310,75 @@ def _adjacency(message):
         _METRICS["outgoing_native_edge_id_lookups"] += 1
         for index in range(int(node.GetOutDeg())):
             edge_ids.add(int(node.GetOutEId(index)))
+            if len(edge_ids) > MAX_ADJACENCY_OCCURRENCES:
+                _fail("adjacency_result_exceeds_worker_limit")
     if direction in ("incoming", "both"):
         _METRICS["incoming_native_edge_id_lookups"] += 1
         for index in range(int(node.GetInDeg())):
             edge_ids.add(int(node.GetInEId(index)))
-    if len(edge_ids) > MAX_ADJACENCY_OCCURRENCES:
-        _fail("adjacency_result_exceeds_worker_limit")
-    records = [_edge_record(edge_id) for edge_id in sorted(edge_ids)]
-    _METRICS["native_edge_occurrences_read"] += len(records)
-    return {"records": records, "metrics": dict(_METRICS)}
+            if len(edge_ids) > MAX_ADJACENCY_OCCURRENCES:
+                _fail("adjacency_result_exceeds_worker_limit")
+    return sorted(edge_ids)
+
+
+def _frame(request_id, status, result=None, error=None):
+    value = {"schema_version": PROTOCOL, "request_id": request_id, "status": status}
+    if error is not None:
+        value["error_code"] = str(error)[:300]
+        value["error_type"] = type(error).__name__
+    else:
+        value["result"] = result
+    raw = _record_bytes(value) + b"\n"
+    if len(raw) > MAX_LINE_BYTES:
+        _fail("response_frame_exceeds_size_limit")
+    return raw
+
+
+def _write(raw):
+    _PROTOCOL_OUT.write(raw)
+    _PROTOCOL_OUT.flush()
+
+
+def _stream(request_id, streams, metrics=None):
+    """Emit native records in bounded pages, then an exact count commitment."""
+    total_bytes = frames = 0
+    counts = {}
+    for kind, records in streams:
+        offset = size = 0
+        batch = []
+
+        def send(rows):
+            nonlocal total_bytes, frames, offset
+            raw = _frame(request_id, "page", {"kind": kind, "offset": offset, "records": rows})
+            total_bytes += len(raw)
+            frames += 1
+            if total_bytes > MAX_RESULT_BYTES - FRAME_RESERVE_BYTES or frames >= MAX_RESULT_FRAMES:
+                _fail("response_stream_exceeds_budget")
+            _guard_memory()
+            _write(raw)
+            offset += len(rows)
+
+        for record in records:
+            n = len(_record_bytes(record)) + 1
+            if n > MAX_LINE_BYTES - FRAME_RESERVE_BYTES:
+                _fail("response_record_exceeds_size_limit")
+            if batch and (len(batch) >= MAX_BATCH_RECORDS
+                          or size + n > TARGET_FRAME_BYTES - FRAME_RESERVE_BYTES):
+                send(batch)
+                batch, size = [], 0
+            batch.append(record)
+            size += n
+        if batch:
+            send(batch)
+        counts[kind] = offset
+    result = {"counts": counts, "memory": _guard_memory()}
+    if metrics is not None:
+        _METRICS["native_edge_occurrences_read"] += counts["records"]
+        result["metrics"] = dict(_METRICS)
+    raw = _frame(request_id, "ok", result)
+    if total_bytes + len(raw) > MAX_RESULT_BYTES:
+        _fail("response_stream_exceeds_budget")
+    _write(raw)
 
 
 def _handle(message):
@@ -263,12 +386,15 @@ def _handle(message):
         _fail("request_not_object")
     if message.get("schema_version") != PROTOCOL:
         _fail("protocol_version_mismatch")
-    if not isinstance(message.get("request_id"), str) or not message.get("request_id"):
+    request_id = message.get("request_id")
+    if not isinstance(request_id, str) or not 1 <= len(request_id) <= 64:
         _fail("request_id_invalid")
     operation = message.get("operation")
     common = {"schema_version", "request_id", "operation", "graph_fingerprint"}
     allowed = {
-        "init": common | {"nodes", "edges"},
+        "init": common | {"node_count", "edge_occurrence_count", "payload_bytes", "payload_sha256"},
+        "append": common | {"kind", "offset", "records"},
+        "seal": common,
         "audit": common,
         "adjacency": common | {"node_id", "direction"},
         "metrics": common,
@@ -278,53 +404,52 @@ def _handle(message):
         _fail("request_schema_invalid")
     if operation == "init":
         return _init(message)
-    if _GRAPH is None:
-        _fail("worker_not_initialized")
     if message.get("graph_fingerprint") != _GRAPH_FINGERPRINT:
         _fail("graph_fingerprint_mismatch")
-    if operation == "audit":
-        return _audit()
-    if operation == "adjacency":
-        return _adjacency(message)
-    if operation == "metrics":
-        return {"metrics": dict(_METRICS)}
     if operation == "close":
         return {"closed": True}
+    if operation == "append":
+        return _append(message)
+    if operation == "seal":
+        return _seal()
+    if _GRAPH is None:
+        _fail("worker_not_initialized")
+    if operation == "audit":
+        _stream(request_id, (("nodes", _audit_nodes()), ("edges", _audit_edges())))
+        return None
+    if operation == "adjacency":
+        ids = _adjacency_ids(message)
+        _stream(request_id, (("records", (_edge_record(i) for i in ids)),), metrics=True)
+        return None
+    if operation == "metrics":
+        return {"metrics": dict(_METRICS), "memory": _guard_memory()}
     _fail("operation_not_allowed")
 
 
 def main():
     while True:
-        raw = sys.stdin.readline(MAX_LINE_BYTES + 1)
+        raw = sys.stdin.buffer.readline(MAX_LINE_BYTES + 1)
         if not raw:
             break
+        if len(raw) > MAX_LINE_BYTES or not raw.endswith(b"\n"):
+            _write(_frame(None, "error", error=ValueError("request_too_large_or_incomplete")))
+            break  # never interpret the remainder of an oversized line as a new request
         request = None
-        if len(raw.encode("utf-8")) > MAX_LINE_BYTES:
-            response = {"status": "error", "error_code": "request_too_large"}
-        else:
-            try:
-                request = json.loads(raw)
-                request_id = request.get("request_id") if isinstance(request, dict) else None
-                result = _handle(request)
-                response = {
-                    "schema_version": PROTOCOL,
-                    "request_id": request_id,
-                    "status": "ok",
-                    "result": result,
-                }
-            except Exception as exc:
-                response = {
-                    "schema_version": PROTOCOL,
-                    "request_id": request.get("request_id") if isinstance(request, dict) else None,
-                    "status": "error",
-                    "error_code": str(exc)[:300],
-                    "error_type": type(exc).__name__,
-                }
-        _PROTOCOL_OUT.write(json.dumps(response, ensure_ascii=False, sort_keys=True,
-                                       separators=(",", ":"), allow_nan=False) + "\n")
-        _PROTOCOL_OUT.flush()
-        if response.get("status") == "ok" and isinstance(request, dict) and request.get("operation") == "close":
-            return 0
+        try:
+            request = json.loads(raw)
+            result = _handle(request)
+            if result is not None:
+                _write(_frame(request["request_id"], "ok", result))
+            if request["operation"] == "close":
+                break
+        except Exception as exc:
+            ident = request.get("request_id") if isinstance(request, dict) else None
+            if not isinstance(ident, str) or len(ident) > 64:
+                ident = None
+            _write(_frame(ident, "error", error=exc))
+            # A partially initialized graph or incomplete streamed result is
+            # never reusable, even if a peer tries another operation.
+            break
     return 0
 
 

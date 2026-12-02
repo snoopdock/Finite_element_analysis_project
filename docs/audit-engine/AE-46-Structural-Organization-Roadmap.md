@@ -1243,3 +1243,7 @@ Run [46709850915](https://github.com/snoopdock/Finite_element_analysis_project/a
 #### F1a final acceptance — M7.4 completed
 
 [Final campaign reconciliation](AE-46-S1.20-F1a-Final-M7.4-Acceptance-46801552734.md): run 46801552734, exact extraction SHA `ffb45b4bdc16c4ca3e5c1e7fe360a9c1ded8c085`, five backend jobs and summary success. All five artifact hashes and JUnit/logs examined; 226 passing matrix case instances, zero failures/errors. Four executed full-source workloads (19 parity-verified native queries each, 61 incomplete impact candidates); SNAP full-source skipped at explicit 16 MiB initialization limit, 46 selected smaller task/integrity cases passed. M74-R01 remains open; no universal SNAP suitability or full regression claim. F1a accepted within declared scope, F1b eligible for separate authorization. No production changes.
+
+### M74-R01 — SNAP bounded streaming transport (before F1b)
+
+[Transport redesign and resource-budget specification](AE-46-M74-R01-SNAP-Bounded-Streaming-Transport.md): retains 16 MiB individual UTF-8 frame bound, introduces provisional 64 MiB aggregate snapshot/96 MiB response envelope under existing 512 MiB container and 384 MiB observed-memory guard, staged native construction with ordered content commitment and streamed native audit/adjacency. Removes selected SNAP full-source size-limit skip and requires executed JUnit case. G3.0.4 plus exact-source E85/M7.4 validation pending; measure actual bytes and memory, no universal capacity claim. F1b held. No main writes or new branch.

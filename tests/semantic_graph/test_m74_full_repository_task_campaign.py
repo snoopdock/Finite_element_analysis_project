@@ -14,7 +14,6 @@ import pytest
 from audit_engine.semantic_audit.ae32b.evidence_tools import RepositoryEvidenceTools
 from audit_engine.semantic_audit.graph.queries.models import GraphQuery, QueryType
 from audit_engine.semantic_audit.graph.service import SemanticGraphAnalysisService
-from audit_engine.semantic_audit.graph.backend.snap_worker_adapter import SNAPWorkerProtocolError
 from audit_engine.semantic_audit.graph.analysis import AnalysisStatus
 
 
@@ -213,18 +212,11 @@ def test_m74_full_repository_source_derived_task_campaign(backend):
             ),
         )
 
-        try:
-            service = SemanticGraphAnalysisService(
-                graph, traversal_backend=backend, verify_backend_parity=True,
-            )
-        except SNAPWorkerProtocolError as exc:
-            if backend == "snap" and str(exc) == "snap_worker_request_exceeds_size_limit":
-                pytest.skip(
-                    "SNAP full-repository workload not executed: the isolated worker's "
-                    "16 MiB JSON-lines initialization limit is below this graph payload; "
-                    "this is a bounded transport limitation, not a suitability pass"
-                )
-            raise
+        # M74-R01: the selected full-source SNAP workload must execute.
+        # Resource refusal is a visible failed acceptance test, not a skip.
+        service = SemanticGraphAnalysisService(
+            graph, traversal_backend=backend, verify_backend_parity=True,
+        )
         reference = SemanticGraphAnalysisService(
             graph, traversal_backend="reference", verify_backend_parity=True,
         )
@@ -273,6 +265,30 @@ def test_m74_full_repository_source_derived_task_campaign(backend):
         assert graph.to_dict() == before
         report = tools.graph_runtime_report()
         assert report["source_files_modified"] is False
+        transport_evidence = {}
+        if backend == "snap":
+            info = service.engine.traversal_engine.adapter.worker_info
+            transport = info["transport"]
+            assert transport["protocol"] == "ae32c/snap-worker/v2"
+            assert transport["node_count"] == len(graph.nodes)
+            assert transport["edge_occurrence_count"] == len(graph.edges)
+            assert transport["payload_bytes"] == info["payload_bytes"]
+            assert transport["payload_sha256"] == info["payload_sha256"]
+            assert info["initialization_batches"] > 0
+            if transport["legacy_init_frame_bytes"] > transport["max_frame_bytes"]:
+                assert info["initialization_batches"] > 1
+            counters = transport["metrics"]
+            assert 0 < counters["max_request_frame_bytes"] <= transport["max_frame_bytes"]
+            assert 0 < counters["max_response_frame_bytes"] <= transport["max_frame_bytes"]
+            assert 0 < counters["max_response_stream_bytes"] <= transport["max_result_bytes"]
+            assert counters["response_pages"] > 0
+            memory = info["last_memory"]
+            assert 0 < memory["peak_rss_bytes"] < memory["guard_bytes"] < memory["container_memory_bytes"]
+            if memory["cgroup_current_bytes"] is not None:
+                assert memory["cgroup_current_bytes"] < memory["guard_bytes"]
+            transport_evidence = {"snap_transport": transport, "snap_init_memory": info["memory"],
+                                  "snap_final_memory": memory,
+                                  "snap_initialization_batches": info["initialization_batches"]}
         print({
             "backend": backend,
             "repository_files": len(tools.file_nodes),
@@ -286,6 +302,7 @@ def test_m74_full_repository_source_derived_task_campaign(backend):
             "impact_status": impact.status.value,
             "impact_candidates": len(impact.discovered_entities),
             "native_queries_attempted": runtime["queries_attempted"],
+            **transport_evidence,
         })
     finally:
         if service is not None:

@@ -252,6 +252,19 @@ jobs:
             source/tests/semantic_graph/test_m74_full_repository_task_campaign.py \
             --junitxml=reports/m74-full-repository-snap-junit.xml \
             2>&1 | tee reports/m74-full-repository-snap-tests.log
+      - name: Require actual selected SNAP full-repository execution
+        shell: bash
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse("reports/m74-full-repository-snap-junit.xml").getroot()
+          cases = root.findall(".//testcase")
+          selected = [c for c in cases if c.get("name", "").endswith("[snap]")]
+          assert len(selected) == 1, "selected SNAP workload missing or duplicated"
+          assert not any(selected[0].find(k) is not None for k in ("skipped", "failure", "error")), "selected SNAP workload did not pass"
+          assert len(cases) == 5 and sum(c.find("skipped") is not None for c in cases) == 4, "unexpected matrix collection"
+          print("Selected SNAP full-repository workload executed and passed")
+          PY
       - name: Upload SNAP M7.4 evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -285,7 +298,7 @@ jobs:
             echo "- SNAP isolated worker: $SNAP"
             echo "- Passing establishes only the tested G4 and task envelopes."
             echo "- No library ranking, automatic selection, scientific approval, or production approval is established."
-            echo "- Full-repository workload: NetworkX, SciPy, igraph and graph-tool must execute; SNAP may be explicitly skipped when its isolated 16 MiB initialization envelope is exceeded. That skip is not a SNAP suitability pass."
+            echo "- Full-repository workload: all five backends must execute; selected SNAP JUnit case must pass. No permitted size-limit skip."
           } >> "$GITHUB_STEP_SUMMARY"
           if [[ "$SOURCE" != success || "$PIP_BACKENDS" != success || \
                 "$GRAPH_TOOL" != success || "$SNAP" != success ]]; then
