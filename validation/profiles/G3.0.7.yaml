@@ -1,0 +1,17 @@
+id: G3.0.7
+name: AE-46 F2b.1 specification reconciliation and conformance
+target_tests:
+  - tests/structural_organization/test_f2b1_specification_conformance.py
+  - tests/structural_organization/test_f2a_query_contract_census.py
+  - tests/semantic_graph/test_f1_compatibility_inventory.py
+  - tests/semantic_graph/test_g3_models.py
+  - tests/semantic_graph/test_query_validation.py
+  - tests/semantic_graph/test_analysis_identity.py
+  - tests/semantic_graph/test_analysis_serialization.py
+  - tests/semantic_graph/test_analysis_engine_service.py
+  - tests/semantic_graph/test_g3_architecture_boundaries.py
+  - tests/semantic_graph/test_traversal.py
+  - tests/semantic_graph/test_e86_change_set_impact.py
+regression:
+  enabled: false
+  path: tests/

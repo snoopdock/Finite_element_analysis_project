@@ -1,6 +1,15 @@
 
 version: 2
+documentation_revision: 1
 milestone: G3.1.0-compatible
+revision_record:
+  intervention: AE-46-S1.20-F2b.1
+  previous_blob: 731a2132a6521f3835f6ffe88dd8c3e304b16671
+  source_baseline: 33baba639d05f88834c5ca4fb9016e22c8bd73b2
+  interpretation_identifier: semantic_graph_analysis_contract/v2
+  change_kind: specification_reconciliation_only
+  qualification: pending_g3_0_7
+  # The documentation revision is not a new semantic interpretation or wire version.
 purpose: >-
   Define the contract for backend-independent semantic graph primitive analysis,
   with explicit evidence, provenance, semantic interpretation context,
@@ -8,6 +17,7 @@ purpose: >-
 
 source_of_truth:
   graph: audit_engine.semantic_audit.core.semantic_graph.SemanticGraph
+  canonical_definition: graph_engine.model.semantic_graph.SemanticGraph
   rule: >-
     Analysis consumes the canonical SemanticGraph and must not redefine semantic
     identity, entity meaning, or relationship meaning.
@@ -19,6 +29,14 @@ semantic_context:
     - relationship_vocabulary_version
     - analysis_contract_version
   optional_fields:
+    - projection_contract_version
+  serialized_required_fields:
+    - schema_version
+    - graph_schema_version
+    - relationship_vocabulary_version
+    - projection_contract_version
+    - analysis_contract_version
+  nullable_serialized_fields:
     - projection_contract_version
   invariant: >-
     Analysis identity and downstream verification must be bound to semantic
@@ -33,14 +51,61 @@ query_contract:
     - structural
     - dependency
     - path
+    - impact
+  serialized_required_fields:
+    - query_id
+    - query_type
+    - source_entities
+    - constraints
+  constructor_defaults:
+    source_entities: []
+    constraints: {}
+  normalization:
+    query_id: string_conversion_and_strip_nonempty
+    query_type: enum_value_conversion
+    source_entities: string_conversion_strip_drop_empty_preserve_order_and_duplicates
+    constraints: shallow_mapping_copy
+  validation:
+    generic_order:
+      - nonempty_sources
+      - all_sources_exist
+      - impact_count_then_uniqueness
+      - path_nonempty_target_then_target_exists
+    path_target_constraint: target_entity
+    # Single-source restrictions are enforced by the concrete analyzers.
+    source_cardinality:
+      structural: {minimum: 1, maximum: 1}
+      dependency: {minimum: 1, maximum: 1}
+      path: {minimum: 1, maximum: 1}
+      impact: {minimum: 1, maximum: 25, unique: true}
   invariants:
     - source_entities_are_semantic_ids
     - backend_identifiers_are_forbidden_in_public_results
     - query_intent_is_separate_from_algorithm_choice
 
+# A lightweight query projection, not the output of the G3 analysis service.
+query_result_contract:
+  serialized_required_fields: [query_id, entities, relationships, provenance]
+  defaults: {entities: [], relationships: [], provenance: {}}
+  provenance_serialization: shallow_mapping_copy
+  interchangeable_with_analysis_result: false
+
 analysis_result_contract:
   schema_version: semantic_graph_analysis/v1
+  schema_path: docs/schemas/semantic_graph_analysis_schema.json
+  supported_types: [structural, traversal, dependency, path, centrality, impact]
+  statuses: [completed, no_match, incomplete]
+  bundle_required_fields: [schema_version, result_count, results]
+  observation_required_fields:
+    - observation_id
+    - subject_id
+    - predicate
+    - object_id
+    - evidence_ids
+    - depth
+    - metadata
   required_fields:
+    - schema_version
     - analysis_id
     - query_id
     - analysis_type
@@ -55,6 +120,15 @@ analysis_result_contract:
     - evidence
     - verification_summary
     - parameters
+    - metadata
+  identity:
+    engine_inputs: [analysis_type, query_id, graph_fingerprint, parameters, semantic_context_fingerprint]
+    intent_injectivity_guaranteed: false
+    known_collisions:
+      - reused_query_id_distinct_sources_structural_or_dependency
+      - structural_absent_vs_empty_relation_filter
+      - distinct_backend_execution_metadata
+    conflicting_memory_publication: reject
   invariants:
     - analysis_id_is_deterministic_for_same_query_graph_parameters_and_semantic_context
     - graph_fingerprint_identifies_the_analyzed_semantic_snapshot
@@ -66,13 +140,64 @@ analysis_result_contract:
 primitive_analysis:
   structural:
     semantics: one-hop graph structure observation
+    default_direction: outgoing
+    default_depth: 1
+    default_relationships: null
+    recognized_constraints: [direction, relation_types]
+    ownership: neutral_operation_candidate
   dependency:
     semantics: typed direct or transitive reachability observation
+    default_direction: outgoing
+    default_depth: 1
     default_relationships:
       - IMPORTS
       - DEPENDS_ON
+    recognized_constraints: [direction, relation_types, max_depth, max_visited_nodes, max_traversal_steps]
+    ownership: neutral_reachability_candidate_with_audit_owned_defaults
   path:
     semantics: shortest observed semantic path under query constraints
+    default_direction: outgoing
+    default_depth: 10
+    default_relationships: null
+    required_constraints: [target_entity]
+    recognized_constraints: [target_entity, direction, relation_types, max_depth, max_visited_nodes, max_traversal_steps]
+    ownership: neutral_operation_candidate
+  impact:
+    semantics: bounded reverse dependency candidates with ownership resolution, source attribution and cycle observations
+    ownership: audit_policy
+    default_direction: incoming
+    default_depth: 3
+    depth_range: [1, 5]
+    default_relationships: [IMPORTS, DEPENDS_ON, CALLS, INVOKES, TESTS]
+    ownership_relationships: [IMPLEMENTS, IMPLEMENTED_BY, DEFINES, MEMBER_OF]
+    cycle_relationships: [IMPORTS, DEPENDS_ON]
+    recognized_constraints: [relation_types, max_depth, max_visited_nodes, max_traversal_steps]
+    source_limit: 25
+    additional_tool_selectors_limit: 24
+    resource_policy:
+      max_visited_nodes: {default: 500, minimum: source_count, maximum: 2000}
+      max_traversal_steps: {default: 3000, minimum: source_count, maximum: 10000}
+      max_cycle_nodes: 2000
+      max_cycle_scan_edges: 50000
+      allocation: sorted_sources_integer_division_with_remainder
+    empty_relation_filter: rejected
+    source_order_in_result: sorted
+    interpretation_limit: structural_candidates_not_severity_or_runtime_execution
+    deferred_policy_review: OI-08
+# Recognized keys describe current analyzer consumption, not a closed
+# constraints schema: GraphQuery permits unknown keys and analyzers may ignore them.
+shared_filter_semantics:
+  directions: [outgoing, incoming, both]
+  absent_or_null: use_analyzer_default
+  explicit_empty: match_no_edges_except_impact_rejects
+  normalized_values: string_conversion_strip_order_preserving_deduplication
+  depth_unbounded_token: unbounded
+  depth_unbounded_applies_to: [dependency, path]
+replay_boundary:
+  query_reconstruction_supported_types: [structural, dependency, path]
+  query_reconstruction_rejected_types: [traversal, centrality, impact]
+  reconstruction_is_lossless: not_established
+  follow_up: F2b.2
 
 provenance:
   minimum_evidence_fields:
@@ -91,9 +216,10 @@ memory:
   working_memory:
     role: retain task-local intermediate analysis artifacts
     invalidation_rule: >-
-      A stored result is stale when its graph_fingerprint differs from the current
-      graph fingerprint. G3.1 verification additionally invalidates on semantic
-      context mismatch.
+      A stored result is stale when its graph_fingerprint differs from the supplied
+      current graph fingerprint or its semantic context fingerprint differs from
+      the supplied current context fingerprint. Omitted dimensions are not checked;
+      explicit allow_stale is historical inspection, not verification or admission.
   long_term_memory:
     status: deferred
 
