@@ -56,7 +56,18 @@ F2C_ACCEPTANCE_ORIGINALS = {
 }
 F2C_ACCEPTANCE_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2c-Validation-Acceptance-46895233503.md"}
 F2C_TESTED_TREE = "26da705560c1ab427d239058e2a4a2a02650747d"
-EXPECTED_ENTRY_COUNT = 2465
+F2D1_TESTED_TREE = "d1031f89f86c78117f6b034c64373bece7e0ade3"
+F2D2_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "7eb813c520d8fe6408fb74cfe1135e53d6752af6",
+    "tests/structural_organization/test_f2d1_query_boundary.py": "8ee09a7b4f0a488cf552cd0bc046c03c193ef8c4",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "d47c6d9712f268a296a3068879586e8e8a9bd02e",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "4c2cdee23a96b2a48707e83f2ac0e5ba64faa037",
+}
+F2D2_ADDITIONS = {
+    "docs/audit-engine/AE-46-S1.20-F2d.2-Responsibility-and-Policy-Separation.md",
+    "docs/audit-engine/AE-46-S1.20-F2d.1-Validation-Acceptance-46903634485.md",
+}
+EXPECTED_ENTRY_COUNT = 2467
 
 
 def blob_id(data):
@@ -128,8 +139,11 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    assert reconstruct(rows, F2D_ORIGINALS, F2D_ADDITIONS, F2D_BASE_TREE) == F2D_BASE_TREE
-    accepted = restore_rows(rows, F2D_ORIGINALS, F2D_ADDITIONS)
+    f2d1 = restore_rows(rows, F2D2_ORIGINALS, F2D2_ADDITIONS)
+    assert git_tree(f2d1) == F2D1_TESTED_TREE
+    record_testsuite_property("f2d2_reconstructed_f2d1_tree", F2D1_TESTED_TREE)
+    assert reconstruct(f2d1, F2D_ORIGINALS, F2D_ADDITIONS, F2D_BASE_TREE) == F2D_BASE_TREE
+    accepted = restore_rows(f2d1, F2D_ORIGINALS, F2D_ADDITIONS)
     assert reconstruct(accepted, F2C_ACCEPTANCE_ORIGINALS, F2C_ACCEPTANCE_ADDITIONS,
                        F2C_TESTED_TREE) == F2C_TESTED_TREE
     tested = restore_rows(accepted, F2C_ACCEPTANCE_ORIGINALS, F2C_ACCEPTANCE_ADDITIONS)
@@ -149,7 +163,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
         "head": git(ROOT, "rev-parse", "HEAD").decode().strip(),
         "f2c_tested_tree": F2C_TESTED_TREE,
         "historical_f2c_modified": ORIGINALS, "historical_f2c_added": sorted(ADDITIONS),
-        "f2d1_current_entry_count": len(rows),
+        "f2d1_current_entry_count": len(f2d1),
         "historical_f2c_entry_count": len(tested),
         "reconstructed_baseline_tree": BASELINE_TREE,
     }, sort_keys=True))
