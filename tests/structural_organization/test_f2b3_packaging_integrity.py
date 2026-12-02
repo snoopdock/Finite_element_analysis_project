@@ -449,6 +449,40 @@ print(json.dumps({"tier": tier, "order": order, "distribution": dist.version,
 """
 
 
+F2D4_READER_PROBE = r"""
+import json, runpy, sys
+from pathlib import Path
+from audit_engine.semantic_audit.graph import SemanticGraphAnalysisService
+from audit_engine.semantic_audit.graph.analysis import AnalysisArtifactSerializer
+from audit_engine.semantic_audit.graph.queries import GraphQuery
+from graph_engine.model.semantic_graph import SemanticGraph, SemanticNode
+
+assert sys.flags.isolated
+assert Path(sys.prefix).resolve() in Path(sys.modules[SemanticGraph.__module__].__file__).resolve().parents
+probe = runpy.run_path(sys.argv[1])
+g = SemanticGraph()
+g.add_node(SemanticNode("a", "Proposition"))
+rows = []
+for constraints in ({}, {"relation_types": []}):
+    old = SemanticGraphAnalysisService(g).analyze(GraphQuery("q", "structural", ["a"], constraints))
+    wire = json.dumps(AnalysisArtifactSerializer.bundle_to_dict([old])).encode()
+    assert probe["inspect_legacy_structural"](wire) == "ambiguous unrestricted or empty"
+    rows.append(wire)
+assert rows[0] == rows[1]
+plan, _ = probe["resolve"](dict(operation="neighborhood", sources=["a"], query_id="q"))
+wire = probe["canonical"]({"domain":"f2d3/plan/v1", "value":plan})
+assert probe["read_plan"](wire, probe["digest"]("plan", plan)) == plan
+try:
+    probe["inspect_legacy_structural"](wire)
+except ValueError as exc:
+    assert str(exc) == "v1 projection unavailable"
+else:
+    raise AssertionError("candidate record passed the v1 delivery guard")
+print(json.dumps({"installed_v1_predecessors":2, "distinct_bundles":1,
+                  "candidate_plan_roundtrip":True, "v1_delivery":"refused"}))
+"""
+
+
 def run_install(wheel, temp, label, tier, wheelhouse, manifest_path):
     environment = temp / ("venv-" + label + "-" + tier)
     outside = temp / ("outside-" + label + "-" + tier)
@@ -470,7 +504,12 @@ def run_install(wheel, temp, label, tier, wheelhouse, manifest_path):
         probes[order] = json.loads(f1.command(
             [python, "-I", "-B", "-c", PROBE, tier, order, manifest_path, ROOT, temp], outside
         ).decode())
-    return {"pip_check": check, "probes": probes,
+    fixture = outside / "candidate_reader.py"
+    fixture.write_bytes((Path(__file__).with_name("f2d4_experiment.py")).read_bytes())
+    reader = json.loads(f1.command(
+        [python, "-I", "-B", "-c", F2D4_READER_PROBE, fixture], outside
+    ).decode())
+    return {"pip_check": check, "probes": probes, "f2d4_reader": reader,
             "python": f1.command([python, "-I", "-V"], outside).decode().strip(),
             "pip": f1.command([python, "-I", "-m", "pip", "--version"], outside).decode().strip()}
 

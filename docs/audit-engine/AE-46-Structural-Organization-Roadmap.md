@@ -1308,3 +1308,5 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 [F2d.2 responsibility and policy specification](AE-46-S1.20-F2d.2-Responsibility-and-Policy-Separation.md) assigns graph-relative validation, computational capability and limit enforcement to the Graph Engine, and tool admission, IMPACT composition and evidence interpretation to consumers. F2d.3 takes up normalization, identity and compatibility. F2d.4 qualification precedes any F2d.5 extraction.
 
 [F2d.3 effective intent and reader contracts](AE-46-S1.20-F2d.3-Effective-Intent-and-Reader-Contracts.md) specifies the portable candidate grammar, request/plan/occurrence/publication identity, replay modes and reader refusals. F2d.4 must qualify the candidate against the pinned legacy counterexamples before any extraction.
+
+[F2d.4 experimental qualification](AE-46-S1.20-F2d.4-Experimental-Qualification.md) tests the single-source candidate against the actual reference route, installed legacy writer and controlled failure injections. General extraction remains on hold pending qualification of complete result binding and reader compatibility.

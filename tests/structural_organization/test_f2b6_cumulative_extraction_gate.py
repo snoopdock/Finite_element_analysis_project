@@ -77,7 +77,21 @@ F2D3_ORIGINALS = {
 F2D3_ADDITIONS = {
     "docs/audit-engine/AE-46-S1.20-F2d.3-Effective-Intent-and-Reader-Contracts.md",
 }
-EXPECTED_ENTRY_COUNT = 2468
+F2D3_TREE = "1228ad1d5053d6ccaca490acc0daad762e717f58"
+F2D4_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "38004aa97ba24458aa4337398326a914a1763d49",
+    "tests/structural_organization/test_f2d1_query_boundary.py": "3463bb08ca1ef1f26044dfd18ecb88f211510073",
+    "tests/structural_organization/test_f2b3_packaging_integrity.py": "def919c388d2497328125822b3a3e8c2038ed5fc",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "b8b802561d8da7e74c663a7184c8d8ea6288650b",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "064aefaebdbd0237a6b15ff272562ecc5b8e9b36",
+}
+F2D4_ADDITIONS = {
+    "docs/audit-engine/AE-46-S1.20-F2d.4-Experimental-Qualification.md",
+    "validation/profiles/G3.0.15.yaml",
+    "tests/structural_organization/test_f2d4_qualification.py",
+    "tests/structural_organization/f2d4_experiment.py",
+}
+EXPECTED_ENTRY_COUNT = 2472
 
 
 def blob_id(data):
@@ -149,7 +163,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    f2d2 = restore_rows(rows, F2D3_ORIGINALS, F2D3_ADDITIONS)
+    f2d3 = restore_rows(rows, F2D4_ORIGINALS, F2D4_ADDITIONS)
+    assert git_tree(f2d3) == F2D3_TREE
+    record_testsuite_property("f2d4_reconstructed_f2d3_tree", F2D3_TREE)
+    f2d2 = restore_rows(f2d3, F2D3_ORIGINALS, F2D3_ADDITIONS)
     assert git_tree(f2d2) == F2D2_TREE
     record_testsuite_property("f2d3_reconstructed_f2d2_tree", F2D2_TREE)
     f2d1 = restore_rows(f2d2, F2D2_ORIGINALS, F2D2_ADDITIONS)
@@ -224,6 +241,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert next_profile["target_tests"] == current["target_tests"] + ["tests/structural_organization/test_f2d1_query_boundary.py"]
     assert len(set(next_profile["target_tests"])) == len(next_profile["target_tests"]) == 51
     assert next_profile["regression"] == current["regression"]
+    campaign = profile("G3.0.15")
+    assert campaign["id"] == "G3.0.15" and campaign["regression"] == current["regression"]
+    assert campaign["target_tests"] == next_profile["target_tests"] + [
+        "tests/structural_organization/test_f2d4_qualification.py"
+    ]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():
