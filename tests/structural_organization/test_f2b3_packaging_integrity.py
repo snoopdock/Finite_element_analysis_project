@@ -1,0 +1,543 @@
+"""F2b.3 — installed distribution and query-consumer qualification.
+
+Build pinned source in disposable directories; acquire only the runner's
+declared base dependency closure as wheels, then install offline. This is
+not an all-platform, all-backend or reproducible-build certification.
+"""
+from __future__ import annotations
+
+import base64
+import csv
+from email.parser import BytesParser
+import hashlib
+import importlib.metadata
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tarfile
+import zipfile
+
+import pytest
+from packaging.requirements import Requirement
+from packaging.utils import canonicalize_name
+
+# Reuse the qualified F1 archive/build/install command helpers without moving
+# test paths or changing F1's independently executed historical assertions.
+_f1_spec = importlib.util.spec_from_file_location(
+    "ae46_f1_packaging_helpers", Path(__file__).with_name("test_f1_packaging_baseline.py")
+)
+assert _f1_spec is not None and _f1_spec.loader is not None
+f1 = importlib.util.module_from_spec(_f1_spec)
+_f1_spec.loader.exec_module(f1)
+ROOT = f1.ROOT
+
+QUERY = "audit_engine/semantic_audit/graph/queries/"
+QUERY_FILES = {QUERY + n for n in ("__init__.py", "models.py", "results.py", "validation.py")}
+REQUIRED = f1.REQUIRED | QUERY_FILES | {
+    "audit_engine/semantic_audit/graph/__init__.py",
+    "audit_engine/semantic_audit/graph/service.py",
+    "audit_engine/semantic_audit/graph/analysis/engine.py",
+    "audit_engine/semantic_audit/graph/analysis/results.py",
+    "audit_engine/semantic_audit/graph/analysis/serialization.py",
+    "audit_engine/semantic_audit/evolution/__init__.py",
+    "audit_engine/semantic_audit/evolution/replay.py",
+    "audit_engine/semantic_audit/rules/loader.py",
+    "audit_engine/semantic_audit/rules/domain_loader.py",
+}
+REPOSITORY_ONLY = f1.DOMAIN_DATA | {
+    "docs/schemas/semantic_graph_analysis_schema.json",
+    "specs/contracts/semantic_graph_analysis_contract.yaml",
+    "specs/contracts/semantic_replay_contract.yaml",
+}
+# F1b G3.0.5 run 46840406184 artifact 15583667165; hashes of full sorted
+# member lists, including the five authorized F1 graph_engine files.
+BASELINE = {
+    "sdist": (663, "6497452ee05e700d17c3cd666e54e40cd4938a2c97999390f1d572eaf3744e93"),
+    "wheel": (589, "7e204eccf94907468eaceb136c7fffb4efaea16140da058c70b169145aa8a0db"),
+}
+BASE_NAMES = {"requests", "pyyaml", "cryptography"}
+OPTIONAL = {"networkx", "scipy", "igraph", "graph_tool", "snap", "rdflib"}
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def record_digest(data):
+    return "sha256=" + base64.urlsafe_b64encode(hashlib.sha256(data).digest()).decode().rstrip("=")
+
+
+def validate_record(payload, record_name):
+    """Check all ordinary wheel files, not only selected query modules."""
+    assert record_name in payload
+    rows = list(csv.reader(io.StringIO(payload[record_name].decode("utf-8"), newline="")))
+    seen = set()
+    for row in rows:
+        assert len(row) == 3, row
+        path, digest, size = row
+        assert str(f1.safe_name(path)) == path
+        assert path not in seen and path in payload, path
+        seen.add(path)
+        if path == record_name:
+            assert digest == size == ""
+        else:
+            assert digest == record_digest(payload[path]), path
+            assert size == str(len(payload[path])), path
+    assert seen == set(payload), sorted(set(payload) - seen)
+
+
+def synthetic_record():
+    name = "sample-1.dist-info/RECORD"
+    data = b"query bytes"
+    return name, {
+        "sample.py": data,
+        name: ("sample.py," + record_digest(data) + "," + str(len(data)) + "\n"
+               + name + ",,\n").encode(),
+    }
+
+
+def test_f2b3_record_positive_control():
+    name, payload = synthetic_record()
+    validate_record(payload, name)
+
+
+@pytest.mark.parametrize("defect", ["missing", "duplicate", "changed_bytes", "wrong_size",
+                                    "extra_row", "record_self_hash"])
+def test_f2b3_record_negative_controls(defect):
+    name, payload = synthetic_record()
+    rows = payload[name].decode().splitlines()
+    if defect == "missing":
+        rows.pop(0)
+    elif defect == "duplicate":
+        rows.append(rows[0])
+    elif defect == "changed_bytes":
+        payload["sample.py"] += b"!"
+    elif defect == "wrong_size":
+        rows[0] = rows[0].rsplit(",", 1)[0] + ",999"
+    elif defect == "extra_row":
+        rows.append("nonexistent.py,,")
+    elif defect == "record_self_hash":
+        rows[1] = name + ",sha256=incorrect,0"
+    payload[name] = ("\n".join(rows) + "\n").encode()
+    with pytest.raises(AssertionError):
+        validate_record(payload, name)
+
+
+@pytest.mark.parametrize("name", ["models.py", "results.py"])
+def test_f2b3_leaf_source_stdlib_boundary(name):
+    # This proves narrow source imports, NOT independent public package
+    # initialization: the legacy graph __init__ still loads the service.
+    source = f1.git("show", "HEAD:" + QUERY + name).decode("utf-8")
+    assert f1.stdlib_import_violations(source) == []
+
+
+def wheel_payload(path):
+    with zipfile.ZipFile(path) as archive:
+        files = [m for m in archive.infolist() if not m.is_dir()]
+        assert sum(m.file_size for m in files) <= f1.MAX_BYTES
+        names = [str(f1.safe_name(m.filename)) for m in files]
+        assert len(names) == len(set(names))
+        assert archive.testzip() is None
+        payload = {m.filename: archive.read(m) for m in files}
+    records = [n for n in payload if n.endswith(".dist-info/RECORD")]
+    assert len(records) == 1
+    validate_record(payload, records[0])
+    meta = [n for n in payload if n.endswith(".dist-info/METADATA")]
+    assert len(meta) == 1
+    return payload, BytesParser().parsebytes(payload[meta[0]])
+
+
+def is_dist_info(path):
+    return path.split("/", 1)[0].endswith(".dist-info")
+
+
+def pinned_base_closure(metadata):
+    """Use actual runner versions, validate requirements and evaluate markers.
+
+    No optional extras requested. Fail explicitly if a future base dependency
+    requires extras or a direct URL; those require a revised qualification.
+    """
+    pending = [Requirement(r) for r in metadata.get_all("Requires-Dist", [])]
+    direct = [r for r in pending if r.marker is None or r.marker.evaluate({"extra": ""})]
+    assert {canonicalize_name(r.name) for r in direct} == BASE_NAMES
+    closure = {}
+    while pending:
+        req = pending.pop()
+        if req.marker is not None and not req.marker.evaluate({"extra": ""}):
+            continue
+        assert not req.extras and req.url is None, str(req)
+        name = canonicalize_name(req.name)
+        dist = importlib.metadata.distribution(name)
+        assert req.specifier.contains(dist.version, prereleases=True), (str(req), dist.version)
+        if name in closure:
+            assert closure[name] == dist.version
+            continue
+        closure[name] = dist.version
+        pending.extend(Requirement(r) for r in (dist.requires or []))
+    assert not (set(closure) & {canonicalize_name(n) for n in OPTIONAL})
+    return dict(sorted(closure.items()))
+
+
+def acquire_wheelhouse(closure, directory, cwd):
+    """Only this stage permits index access; no sdists or dependency resolution."""
+    directory.mkdir()
+    pins = [f"{name}=={version}" for name, version in closure.items()]
+    env = {k: v for k, v in os.environ.items()
+           if k not in {"PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP"} and not k.startswith("PIP_")}
+    env["PIP_CONFIG_FILE"] = os.devnull
+    args = [sys.executable, "-I", "-m", "pip", "--isolated", "--disable-pip-version-check",
+            "--no-cache-dir", "--retries", "2", "--timeout", "20", "download",
+            "--index-url", "https://pypi.org/simple", "--only-binary=:all:", "--no-deps",
+            "--dest", str(directory), *pins]
+    result = subprocess.run(args, cwd=cwd, env=env, capture_output=True, timeout=360, check=False)
+    assert result.returncode == 0, (result.stdout + result.stderr).decode("utf-8", "replace")[-8000:]
+    files = sorted(directory.iterdir())
+    assert len(files) == len(closure) and all(f.suffix == ".whl" and f.is_file() for f in files)
+    report = {}
+    for file in files:
+        with zipfile.ZipFile(file) as archive:
+            members = archive.infolist()
+            assert sum(m.file_size for m in members) <= f1.MAX_BYTES
+            assert archive.testzip() is None
+            names = [m.filename for m in members if m.filename.endswith(".dist-info/METADATA")]
+            assert len(names) == 1
+            metadata = BytesParser().parsebytes(archive.read(names[0]))
+        name = canonicalize_name(metadata["Name"])
+        assert name in closure and metadata["Version"] == closure[name] and name not in report
+        # Recheck the downloaded wheel's own metadata, not merely the
+        # runner's installed metadata. No direct URL/extra can escape the
+        # offline installation boundary.
+        for raw in metadata.get_all("Requires-Dist", []):
+            req = Requirement(raw)
+            if req.marker is not None and not req.marker.evaluate({"extra": ""}):
+                continue
+            assert not req.extras and req.url is None, str(req)
+            required_name = canonicalize_name(req.name)
+            assert required_name in closure, str(req)
+            assert req.specifier.contains(closure[required_name], prereleases=True), str(req)
+        report[name] = {"filename": file.name, "version": metadata["Version"],
+                        "sha256": f1.digest(file), "bytes": file.stat().st_size}
+    assert set(report) == set(closure)
+    return report
+
+
+PROBE = r"""
+from copy import deepcopy
+import hashlib
+import importlib
+import importlib.metadata
+import importlib.util
+import json
+from pathlib import Path
+import pickle
+import sys
+
+tier, order, manifest_path, source_root, build_root = sys.argv[1:]
+manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+prefix = Path(sys.prefix).resolve()
+assert sys.prefix != sys.base_prefix and sys.flags.isolated
+assert not Path.cwd().resolve().is_relative_to(Path(source_root).resolve())
+for entry in sys.path:
+    p = Path(entry).resolve()
+    assert not p.is_relative_to(Path(source_root).resolve()), entry
+    if p.is_relative_to(Path(build_root).resolve()):
+        assert p.is_relative_to(prefix), entry
+    if "site-packages" in p.parts or "dist-packages" in p.parts:
+        assert p.is_relative_to(prefix), entry
+for name in ("networkx", "scipy", "igraph", "graph_tool", "snap", "rdflib"):
+    assert importlib.util.find_spec(name) is None, name
+for name in ("requests", "yaml", "cryptography"):
+    assert (importlib.util.find_spec(name) is None) == (tier == "minimal"), name
+dist = importlib.metadata.distribution("fea_pipeline")
+assert dist.version == "1.0.0"
+for rel, expected in manifest["runtime_sha256"].items():
+    path = Path(dist.locate_file(rel)).resolve()
+    assert path.is_relative_to(prefix) and path.is_file(), rel
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, rel
+assert not any(str(f).startswith("graph_engine/queries/") for f in dist.files)
+if tier == "complete":
+    for name, version in manifest["base_closure"].items():
+        assert importlib.metadata.version(name) == version, name
+
+# Two truly cold public-import orders in separate subprocesses. In the
+# leaf-first case the legacy parent package still imports its service.
+if order == "leaf-first":
+    from audit_engine.semantic_audit.graph.queries.results import GraphQueryResult as First
+    assert "audit_engine.semantic_audit.graph.service" in sys.modules
+else:
+    assert order == "facade-first"
+    from audit_engine.semantic_audit.graph.queries import GraphQueryResult as First
+from audit_engine.semantic_audit.graph.queries import (
+    GraphQuery, GraphQueryResult, GraphQueryValidationError, QueryType, validate_query,
+)
+from audit_engine.semantic_audit.graph.queries import models, results, validation
+assert First is GraphQueryResult is results.GraphQueryResult
+assert GraphQuery is models.GraphQuery and QueryType is models.QueryType
+assert GraphQueryValidationError is validation.GraphQueryValidationError
+assert validate_query is validation.validate_query
+assert GraphQueryResult.__module__ == "audit_engine.semantic_audit.graph.queries.results"
+assert GraphQuery.__module__ == "audit_engine.semantic_audit.graph.queries.models"
+assert QueryType.__module__ == "audit_engine.semantic_audit.graph.queries.models"
+assert GraphQueryValidationError.__module__ == "audit_engine.semantic_audit.graph.queries.validation"
+for obj in (GraphQueryResult, GraphQuery, QueryType, GraphQueryValidationError):
+    # Trusted literal global references and self-produced instances only.
+    old_global = ("c" + obj.__module__ + "\n" + obj.__name__ + "\n.").encode("ascii")
+    assert pickle.loads(old_global) is obj
+
+from graph_engine.model.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge
+from audit_engine.semantic_audit.core.semantic_graph import SemanticGraph as LegacyGraph
+from graph_engine.contracts.traversal import TraversalDirection
+from audit_engine.semantic_audit.graph.analysis import (
+    TraversalDirection as LegacyDirection, AnalysisArtifactSerializer,
+    GraphAnalysisResult, AnalysisStatus,
+)
+from audit_engine.semantic_audit.graph import SemanticGraphAnalysisService
+assert LegacyGraph is SemanticGraph and LegacyDirection is TraversalDirection
+query = GraphQuery(" q ", "dependency", [" a "], {"relation_types": ["DEPENDS_ON"]})
+light = GraphQueryResult("q", ("b",), ("DEPENDS_ON",), {"source": "fixture"})
+assert query.to_dict() == {
+    "query_id": "q", "query_type": "dependency", "source_entities": ["a"],
+    "constraints": {"relation_types": ["DEPENDS_ON"]},
+}
+assert light.to_dict() == {
+    "query_id": "q", "entities": ["b"], "relationships": ["DEPENDS_ON"],
+    "provenance": {"source": "fixture"},
+}
+for obj in (query, light, QueryType.DEPENDENCY):
+    for protocol in (0, pickle.HIGHEST_PROTOCOL):
+        restored = pickle.loads(pickle.dumps(obj, protocol=protocol))
+        assert type(restored) is type(obj) and restored == obj
+
+g = SemanticGraph()
+for node in ("a", "b", "c", "d", "isolated"):
+    g.add_node(SemanticNode(node, "Module"))
+for source, target, rel in (
+    ("a", "b", "DEPENDS_ON"), ("a", "c", "SUPPORTED_BY"), ("d", "a", "DEPENDS_ON"),
+):
+    g.add_edge(SemanticEdge(source, target, rel, {"weight": 1}, {"line": 7}))
+snapshot = deepcopy(g.to_dict())
+service = SemanticGraphAnalysisService(g, traversal_backend="reference")
+answers = {}
+for kind, constraints, expected, triples in (
+    ("structural", {}, ("b", "c"), {("a", "DEPENDS_ON", "b"), ("a", "SUPPORTED_BY", "c")}),
+    ("dependency", {}, ("b",), {("a", "DEPENDS_ON", "b")}),
+    ("path", {"target_entity": "c"}, ("c",), {("a", "SUPPORTED_BY", "c")}),
+    ("impact", {}, ("d",), {("d", "DEPENDS_ON", "a")}),
+):
+    q = GraphQuery("installed-" + kind, kind, ["a"], constraints)
+    result = service.analyze(q)
+    assert type(result) is GraphAnalysisResult and result.status is AnalysisStatus.COMPLETED
+    assert result.discovered_entities == expected
+    assert {(e.subject_id, e.predicate, e.object_id) for e in result.evidence} == triples
+    assert all(e.verification_status.value == "observed" for e in result.evidence)
+    assert all(e.provenance == {"edge_attributes": {"weight": 1},
+                               "edge_metadata": {"line": 7}} for e in result.evidence)
+    assert all(o.evidence_ids and set(o.evidence_ids) <= {e.evidence_id for e in result.evidence}
+               for o in result.observations)
+    assert result.metadata["computation_backend"] == "python_reference_traversal"
+    bundle = AnalysisArtifactSerializer.bundle_to_dict([result])
+    assert bundle["schema_version"] == "semantic_graph_analysis/v1"
+    assert bundle["result_count"] == 1 and bundle["results"] == [result.to_dict()]
+    answers[kind] = bundle
+assert g.to_dict() == snapshot and len(service.memory) == 4
+for bad, message in (
+    (GraphQuery("invalid", "path", ["a"]), "PATH queries require constraints['target_entity']."),
+    (GraphQuery("invalid", "impact", ["a", "a"]), "IMPACT change sets must not contain duplicate source entities."),
+):
+    try:
+        service.analyze(bad)
+    except GraphQueryValidationError as exc:
+        assert type(exc) is GraphQueryValidationError and str(exc) == message
+    else:
+        raise AssertionError("invalid query was admitted")
+assert len(service.memory) == 4
+replay_report = None
+if tier == "complete":
+    from audit_engine.semantic_audit.evolution import (
+        ReplayStatus, graph_query_from_analysis, replay_analysis,
+    )
+    from audit_engine.semantic_audit.evolution.replay import graph_query_from_analysis as LeafReplay
+    assert LeafReplay is graph_query_from_analysis
+    original = service.analyze(query)
+    rebuilt = graph_query_from_analysis(original)
+    assert type(rebuilt) is GraphQuery and rebuilt.query_type is QueryType.DEPENDENCY
+    assert rebuilt.constraints["relation_types"] == ["DEPENDS_ON"]
+    same = replay_analysis(original, graph=g, semantic_context=original.semantic_context)
+    assert same.status is ReplayStatus.REPLAYED and same.analysis.to_dict() == original.to_dict()
+    after = deepcopy(g)
+    after.add_edge(SemanticEdge("a", "isolated", "DEPENDS_ON"))
+    changed = replay_analysis(original, graph=after, semantic_context=original.semantic_context)
+    assert changed.status is ReplayStatus.REPLAYED
+    assert changed.analysis.discovered_entities == ("b", "isolated")
+    assert changed.analysis.graph_fingerprint != original.graph_fingerprint
+    unrestricted = service.analyze(GraphQuery("legacy-filter", "structural", ["a"]))
+    divergence = replay_analysis(unrestricted, graph=g, semantic_context=unrestricted.semantic_context)
+    assert divergence.status is ReplayStatus.REPLAYED
+    assert unrestricted.discovered_entities == ("b", "c")
+    assert divergence.analysis.discovered_entities == ()
+    # Preserve the measured legacy defect, not a normative fidelity claim.
+    impact = service.analyze(GraphQuery("legacy-impact", "impact", ["a"]))
+    try:
+        graph_query_from_analysis(impact)
+    except ValueError as exc:
+        assert "Analysis type is not replayable" in str(exc)
+    else:
+        raise AssertionError("unsupported IMPACT reconstruction accepted")
+    replay_report = {"same_snapshot": same.analysis.to_dict(),
+                     "successor": changed.analysis.to_dict(),
+                     "legacy_filter_loss": True, "impact_rejected": True}
+    assert g.to_dict() == snapshot
+
+# Check all imported project modules, including namespace paths; no source
+# checkout or copied build tree can satisfy the runtime imports.
+project_roots = set(manifest["project_roots"])
+for name, module in tuple(sys.modules.items()):
+    if name.split(".", 1)[0] not in project_roots:
+        continue
+    origin = getattr(module, "__file__", None)
+    if origin is not None:
+        assert Path(origin).resolve().is_relative_to(prefix), (name, origin)
+    for path in getattr(module, "__path__", ()):
+        assert Path(path).resolve().is_relative_to(prefix), (name, path)
+assert not ({n.split(".", 1)[0] for n in sys.modules} &
+            {"networkx", "scipy", "igraph", "graph_tool", "snap", "rdflib"})
+print(json.dumps({"tier": tier, "order": order, "distribution": dist.version,
+                  "defining_modules": {c.__name__: c.__module__ for c in
+                      (GraphQuery, QueryType, GraphQueryResult, GraphQueryValidationError,
+                       SemanticGraph, TraversalDirection)},
+                  "runtime_files_verified": len(manifest["runtime_sha256"]),
+                  "answers": answers, "replay": replay_report}, sort_keys=True))
+"""
+
+
+def run_install(wheel, temp, label, tier, wheelhouse, manifest_path):
+    environment = temp / ("venv-" + label + "-" + tier)
+    outside = temp / ("outside-" + label + "-" + tier)
+    outside.mkdir()
+    f1.command([sys.executable, "-I", "-m", "venv", environment], outside)
+    python = environment / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    args = [python, "-I", "-m", "pip", "--isolated", "install", "--no-index",
+            "--no-compile"]
+    if tier == "minimal":
+        args += ["--no-deps"]
+    else:
+        args += ["--find-links", wheelhouse]
+    f1.command([*args, wheel], outside, timeout=240)
+    check = None
+    if tier == "complete":
+        check = f1.command([python, "-I", "-m", "pip", "--isolated", "check"], outside).decode().strip()
+    probes = {}
+    for order in ("leaf-first", "facade-first"):
+        probes[order] = json.loads(f1.command(
+            [python, "-I", "-B", "-c", PROBE, tier, order, manifest_path, ROOT, temp], outside
+        ).decode())
+    return {"pip_check": check, "probes": probes,
+            "python": f1.command([python, "-I", "-V"], outside).decode().strip(),
+            "pip": f1.command([python, "-I", "-m", "pip", "--version"], outside).decode().strip()}
+
+
+def test_f2b3_clean_installed_query_and_replay_distributions(tmp_path, record_testsuite_property):
+    commit = f1.git("rev-parse", "HEAD").decode().strip()
+    archive = tmp_path / "source.tar"
+    archive.write_bytes(f1.git("archive", "--format=tar", commit))
+    first, second = tmp_path / "source-for-sdist", tmp_path / "source-for-wheel"
+    f1.unpack_tar(archive, first)
+    f1.unpack_tar(archive, second)
+    # Capture pristine source before any build generates egg-info/build outputs.
+    with tarfile.open(archive, "r:*") as stream:
+        pristine = {}
+        for member in stream:
+            if member.isfile():
+                name = str(f1.safe_name(member.name))
+                handle = stream.extractfile(member)
+                assert handle is not None and name not in pristine
+                with handle:
+                    pristine[name] = handle.read()
+    assert REQUIRED <= set(pristine)
+    assert REPOSITORY_ONLY <= set(pristine)
+    expected = {p: pristine[p] for p in REQUIRED}
+    record_testsuite_property("f2b3_builder", json.dumps({
+        "commit": commit, "source_archive_sha256": f1.digest(archive), "python": sys.version,
+        "setuptools": importlib.metadata.version("setuptools"),
+        "pip": importlib.metadata.version("pip"), "build_isolation": False,
+        "dependency_acquisition": "pinned runner base closure, wheel-only PyPI download",
+        "install_index_access": False,
+    }, sort_keys=True))
+    sdist = f1.build(first, tmp_path / "sdist", "build_sdist")
+    direct_wheel = f1.build(second, tmp_path / "direct-wheel", "build_wheel")
+    expanded = tmp_path / "expanded-sdist"
+    f1.unpack_tar(sdist, expanded)
+    roots = list(expanded.iterdir())
+    assert len(roots) == 1 and roots[0].is_dir()
+    source = roots[0]
+    names = sorted(p.relative_to(source).as_posix() for p in source.rglob("*") if p.is_file())
+    f1.check_members(names)
+    assert REQUIRED <= set(names) and not (REPOSITORY_ONLY & set(names))
+    for rel in set(names) & set(pristine):
+        assert (source / rel).read_bytes() == pristine[rel], rel
+    rebuilt = f1.build(source, tmp_path / "rebuilt-wheel", "build_wheel")
+    direct = f1.wheel_manifest(direct_wheel, expected)
+    indirect = f1.wheel_manifest(rebuilt, expected)
+    direct_payload, direct_meta = wheel_payload(direct_wheel)
+    indirect_payload, indirect_meta = wheel_payload(rebuilt)
+    runtime = {k: sha(v) for k, v in direct_payload.items() if not is_dist_info(k)}
+    other = {k: sha(v) for k, v in indirect_payload.items() if not is_dist_info(k)}
+    assert runtime == other
+    for rel, digest in runtime.items():
+        assert rel in pristine and sha(pristine[rel]) == digest, rel
+    for members in (direct["members"], indirect["members"]):
+        assert REQUIRED <= set(members) and not (REPOSITORY_ONLY & set(members))
+    report = {
+        "commit": commit, "sdist": {"sha256": f1.digest(sdist), "members": names},
+        "direct_wheel": direct, "sdist_rebuilt_wheel": indirect,
+        "runtime_sha256": runtime, "wheel_record_verified": ["direct", "rebuilt"],
+        "repository_only": sorted(REPOSITORY_ONLY),
+        "historical_members": BASELINE,
+    }
+    record_testsuite_property("f2b3_distribution_manifest", json.dumps(report, sort_keys=True))
+    assert (len(names), f1.member_digest(names)) == BASELINE["sdist"]
+    for wheel in (direct, indirect):
+        assert (len(wheel["members"]), f1.member_digest(wheel["members"])) == BASELINE["wheel"]
+    assert direct["metadata_requirements"] == indirect["metadata_requirements"]
+    assert canonicalize_name(direct_meta["Name"]) == canonicalize_name(indirect_meta["Name"]) == "fea-pipeline"
+    assert direct_meta["Version"] == indirect_meta["Version"] == "1.0.0"
+    closure = pinned_base_closure(direct_meta)
+    assert pinned_base_closure(indirect_meta) == closure
+    manifest = tmp_path / "runtime-manifest.json"
+    manifest.write_text(json.dumps({
+        "runtime_sha256": runtime, "base_closure": closure,
+        "project_roots": sorted({p.split("/", 1)[0] for p in runtime if "/" in p}),
+    }, sort_keys=True), encoding="utf-8")
+    wheelhouse = tmp_path / "dependency-wheelhouse"
+    # Run minimal probes BEFORE acquisition: graph/query baseline must not
+    # depend on network availability or the declared base distributions.
+    outcomes = {}
+    for label, wheel in (("direct", direct_wheel), ("rebuilt", rebuilt)):
+        key = label + "_minimal"
+        outcomes[key] = run_install(wheel, tmp_path, label, "minimal", wheelhouse, manifest)
+        record_testsuite_property("f2b3_" + key, json.dumps(outcomes[key], sort_keys=True))
+    deps = acquire_wheelhouse(closure, wheelhouse, tmp_path)
+    record_testsuite_property("f2b3_dependency_wheelhouse", json.dumps(deps, sort_keys=True))
+    for label, wheel in (("direct", direct_wheel), ("rebuilt", rebuilt)):
+        key = label + "_complete"
+        for dep in deps.values():
+            assert f1.digest(wheelhouse / dep["filename"]) == dep["sha256"]
+        outcomes[key] = run_install(wheel, tmp_path, label, "complete", wheelhouse, manifest)
+        for dep in deps.values():
+            assert f1.digest(wheelhouse / dep["filename"]) == dep["sha256"]
+        record_testsuite_property("f2b3_" + key, json.dumps(outcomes[key], sort_keys=True))
+    # Compare all eight child process payloads (not just exit status); ignore
+    # execution-condition labels only. Full replay reports also must match.
+    all_probes = [p for run in outcomes.values() for p in run["probes"].values()]
+    baseline = all_probes[0]
+    for probe in all_probes:
+        for field in ("distribution", "defining_modules", "runtime_files_verified", "answers"):
+            assert probe[field] == baseline[field], field
+    complete = [p["replay"] for p in all_probes if p["tier"] == "complete"]
+    assert len(complete) == 4 and complete[0] is not None
+    assert all(p == complete[0] for p in complete)
+    assert all(p["replay"] is None for p in all_probes if p["tier"] == "minimal")
