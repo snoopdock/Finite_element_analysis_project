@@ -8,6 +8,7 @@ on:
       - ".github/workflows/m7_4_backend_task_acceptance.yml"
       - "audit_engine/semantic_audit/core/semantic_graph.py"
       - "audit_engine/semantic_audit/graph/**"
+      - "graph_engine/**"
       - "audit_engine/semantic_audit/ae32b/evidence_tools.py"
       - "tests/semantic_graph/test_m74_task_suitability_acceptance.py"
       - "tests/semantic_graph/test_m74_full_repository_task_campaign.py"

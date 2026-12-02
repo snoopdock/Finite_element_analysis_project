@@ -38,6 +38,8 @@ include = [
     "core*",
     "decision_memory*",
     "formal*",
+    "graph_engine",
+    "graph_engine.model",
     "processing*",
     "providers*",
     "research*",
@@ -53,3 +55,4 @@ namespaces = true
 
 [tool.setuptools.exclude-package-data]
 "audit_engine.decision_ledger" = ["records/*", "records/**/*"]
+"graph_engine" = ["impact_schema.json", "impact_profiles/*", "impact_profiles/**/*"]

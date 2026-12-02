@@ -1,2 +1,4 @@
 include audit_engine/decision_ledger/schemas/*.json
 prune audit_engine/decision_ledger/records
+exclude graph_engine/impact_schema.json
+prune graph_engine/impact_profiles

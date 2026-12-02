@@ -1,7 +1,7 @@
-"""F1 packaging baseline: trusted pinned source, disposable builds and installs.
+"""F1a post-relocation distribution contract, compared to G3.0.2 baseline.
 
-No production configuration changes, no dependency downloads, no checkout builds.
-This is a baseline experiment, not evidence that the proposed GE package exists.
+Trusted pinned source, disposable builds and installs, no dependency downloads.
+Historical absence-of-GE checks remain available at the G3.0.2 tested commit.
 """
 from __future__ import annotations
 
@@ -29,7 +29,18 @@ SCHEMAS = {
                  "trust-configuration-v1.schema.json")
 }
 DOMAIN_DATA = {"graph_engine/impact_schema.json", "graph_engine/impact_profiles/GE-03.yaml"}
-REQUIRED = {MODEL, ENUM} | SCHEMAS
+GE_FILES = {"graph_engine/__init__.py", "graph_engine/model/__init__.py",
+            "graph_engine/model/semantic_graph.py"}
+REQUIRED = {MODEL, ENUM} | SCHEMAS | GE_FILES
+# Sorted JSON member-list digests from verified G3.0.2 artifact 15565334736.
+BASELINE_WHEEL_MEMBERS = "6a2debdb0dda3159f9154f500ca4a2df00b548149ae5428dc79e640b4a1ef2e5"
+BASELINE_SDIST_MEMBERS = "e8bd0389a804898c50dbddb83428fbdafe463b1d4a894ec7d8bee4026aa20aa6"
+
+
+def member_digest(names):
+    return hashlib.sha256(json.dumps(sorted(names), separators=(",", ":"),
+                                     ensure_ascii=True).encode()).hexdigest()
+
 MAX_BYTES = 128 * 1024 * 1024
 
 
@@ -116,7 +127,7 @@ def test_f1_narrow_stdlib_boundary_with_negative_controls():
         (1, "audit_engine"), (2, "networkx"),
     ]
     assert stdlib_import_violations("from .other import X") == [(1, "relative import")]
-    for rel in (MODEL, ENUM):
+    for rel in sorted(GE_FILES | {ENUM}):
         assert stdlib_import_violations(git("show", "HEAD:" + rel).decode("utf-8")) == []
 
 
@@ -131,12 +142,19 @@ def test_f1_existing_package_configuration_is_characterized():
     packages = config["tool"]["setuptools"]["packages"]["find"]
     assert packages["namespaces"] is True
     assert "audit_engine*" in packages["include"]
-    assert not any(p.startswith("graph_engine") for p in packages["include"])
+    assert {p for p in packages["include"] if p.startswith("graph_engine")} == {
+        "graph_engine", "graph_engine.model"
+    }
+    assert config["tool"]["setuptools"]["exclude-package-data"]["graph_engine"] == [
+        "impact_schema.json", "impact_profiles/*", "impact_profiles/**/*"
+    ]
     assert "graph-core" in config["project"]["optional-dependencies"]
     assert "graph-igraph" in config["project"]["optional-dependencies"]
     manifest = git("show", "HEAD:MANIFEST.in").decode()
     assert "include audit_engine/decision_ledger/schemas/*.json" in manifest
     assert "prune audit_engine/decision_ledger/records" in manifest
+    assert "exclude graph_engine/impact_schema.json" in manifest
+    assert "prune graph_engine/impact_profiles" in manifest
     for path in DOMAIN_DATA:
         assert git("show", "HEAD:" + path)
 
@@ -179,9 +197,9 @@ def check_members(names):
     names = set(names)
     assert REQUIRED <= names, sorted(REQUIRED - names)
     assert not any(n.startswith("audit_engine/decision_ledger/records/") for n in names)
-    assert not any(n.startswith("graph_engine/") for n in names), (
-        "baseline distribution unexpectedly includes Graph Engine paths"
-    )
+    assert {n for n in names if n.startswith("graph_engine/")} == GE_FILES
+    assert not any(n.endswith(".pyc") or "/__pycache__/" in n for n in names)
+    assert not (DOMAIN_DATA & names)
 
 
 INSTALL_PROBE = r"""
@@ -194,8 +212,18 @@ import sys
 assert sys.prefix != sys.base_prefix
 for name in ("networkx", "scipy", "igraph", "graph_tool", "snap", "rdflib"):
     assert importlib.util.find_spec(name) is None, name
-assert importlib.util.find_spec("graph_engine") is None
-from audit_engine.semantic_audit.core.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge
+order = sys.argv[1]
+if order == "new-first":
+    from graph_engine.model.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge
+    assert not any(n == "audit_engine" or n.startswith("audit_engine.") for n in sys.modules)
+    from audit_engine.semantic_audit.core import semantic_graph as legacy
+else:
+    assert order == "old-first"
+    from audit_engine.semantic_audit.core import semantic_graph as legacy
+    from graph_engine.model.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge
+for cls in (SemanticGraph, SemanticNode, SemanticEdge):
+    assert getattr(legacy, cls.__name__) is cls
+    assert cls.__module__ == "graph_engine.model.semantic_graph"
 from audit_engine.semantic_audit.graph.analysis.models import TraversalDirection, VerificationStatus
 from audit_engine.semantic_audit.graph.analysis import TraversalDirection as PublicDirection
 assert PublicDirection is TraversalDirection
@@ -228,7 +256,8 @@ def install_probe(wheel, temp, label):
     python = environment / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     command([python, "-I", "-m", "pip", "--isolated", "install", "--no-index",
              "--no-deps", "--no-compile", wheel], outside)
-    return json.loads(command([python, "-I", "-c", INSTALL_PROBE], outside).decode())
+    return {order: json.loads(command([python, "-I", "-c", INSTALL_PROBE, order], outside).decode())
+            for order in ("new-first", "old-first")}
 
 
 def test_f1_clean_distribution_baseline(tmp_path, record_testsuite_property):
@@ -282,5 +311,18 @@ def test_f1_clean_distribution_baseline(tmp_path, record_testsuite_property):
     }
     record_testsuite_property("f1_distribution_baseline", json.dumps(report, sort_keys=True))
     assert direct["metadata_requirements"] == indirect["metadata_requirements"]
+    # Compare exact old membership after removing the three authorized additions.
+    # Builder/metadata layout drift is a reviewable failure, not silently normalized.
+    assert member_digest(set(names) - GE_FILES) == BASELINE_SDIST_MEMBERS
+    for wheel in (direct, indirect):
+        assert member_digest(set(wheel["members"]) - GE_FILES) == BASELINE_WHEEL_MEMBERS
+    baseline_config = ["Requires-Python: >=3.11", "Requires-Dist: requests<3.0.0,>=2.31.0",
+                       "Requires-Dist: pyyaml<7.0.0,>=6.0.0", "Requires-Dist: cryptography<47.0.0,>=44.0.0",
+                       "Provides-Extra: dev", 'Requires-Dist: pytest>=7.0.0; extra == "dev"',
+                       "Provides-Extra: graph-core", 'Requires-Dist: networkx<4.0,>=3.2; extra == "graph-core"',
+                       'Requires-Dist: scipy<2.0,>=1.11; extra == "graph-core"',
+                       'Requires-Dist: igraph<2.0,>=0.11; extra == "graph-core"',
+                       "Provides-Extra: graph-igraph", 'Requires-Dist: igraph<2.0,>=0.11; extra == "graph-igraph"']
+    assert sorted(direct["metadata_requirements"]) == sorted(baseline_config)
     # This experiment intentionally does not equate archive bytes or assert
     # whole-repository installation correctness from four import probes.

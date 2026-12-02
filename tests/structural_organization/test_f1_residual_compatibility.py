@@ -250,3 +250,7 @@ def test_f1_residual_repository_evidence(record_testsuite_property):
     m74 = by_path[".github/workflows/m7_4_backend_task_acceptance.yml"]
     assert "audit_engine/semantic_audit/graph/backend/**" in e85["triggers"]["push"]["paths"]
     assert "audit_engine/semantic_audit/core/semantic_graph.py" in m74["triggers"]["push"]["paths"]
+    for workflow in (e85, m74):
+        filters = workflow["triggers"]["push"]["paths"]
+        assert "graph_engine/**" in filters
+        assert "audit_engine/semantic_audit/core/semantic_graph.py" in filters

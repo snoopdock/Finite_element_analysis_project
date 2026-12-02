@@ -11,6 +11,8 @@ on:
       - ".github/snap-worker/**"
       - ".github/environments/e85-snap-python39-requirements.txt"
       - "audit_engine/semantic_audit/graph/backend/**"
+      - "graph_engine/**"
+      - "audit_engine/semantic_audit/core/semantic_graph.py"
       - "audit_engine/semantic_audit/ae32b/evidence_tools.py"
       - "tools/gb03_native_backend_conformance.py"
       - "tools/gb04_repository_backend_conformance.py"

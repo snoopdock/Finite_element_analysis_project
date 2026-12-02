@@ -1,4 +1,6 @@
-"""Independent scanner controls and pinned-tree census for the F1 baseline."""
+"""Independent scanner controls and current F1a pinned-tree census.
+Historical baseline evidence remains at the G3.0.1 tested revision.
+"""
 import json
 from pathlib import Path
 import subprocess
@@ -65,13 +67,18 @@ def test_f1_pinned_repository_inventory(record_testsuite_property):
     ))
     assert len(rows) == report["entry_count"] == sum(report["statuses"].values())
     assert not any(r["status"] == "pending" for r in rows.values())
-    graph = "audit_engine/semantic_audit/core/semantic_graph.py"
+    legacy = "audit_engine/semantic_audit/core/semantic_graph.py"
+    graph = "graph_engine/model/semantic_graph.py"
     models = "audit_engine/semantic_audit/graph/analysis/models.py"
     assert rows[graph]["blob"] == "b174b838bec42b8a34f721afc0b52ee8824dd975"
     assert rows[models]["blob"] == "bc26e77adb702ff141ff253cea6ec1497e9f9a4a"
-    assert {x["name"] for x in rows[graph]["symbol_definitions"]} == {
-        "SemanticGraph", "SemanticNode", "SemanticEdge"
-    }
+    expected = {"SemanticGraph", "SemanticNode", "SemanticEdge"}
+    assert {x["name"] for x in rows[graph]["symbol_definitions"]} == expected
+    assert rows[legacy]["symbol_definitions"] == []
+    for name in expected:
+        definitions = [(r["path"], x["line"]) for r in rows.values()
+                       for x in r.get("symbol_definitions", []) if x["name"] == name]
+        assert len(definitions) == 1 and definitions[0][0] == graph, definitions
     assert {x["name"] for x in rows[models]["symbol_definitions"]} == {"TraversalDirection"}
     # All tracked regular Python source must be read; AST failures remain
     # separately recorded and require review (some fixtures may be malformed).
@@ -79,5 +86,6 @@ def test_f1_pinned_repository_inventory(record_testsuite_property):
               if r["path"].endswith((".py", ".pyi")) and r["status"] != "scanned"]
     assert unread == [], f"Python scan incomplete: {unread}"
     assert report["ast_statuses"].get("parsed", 0) > 0
+    assert legacy in report["possible_python_dependents"]
     assert graph in report["possible_python_dependents"]
     assert models in report["possible_python_dependents"]
