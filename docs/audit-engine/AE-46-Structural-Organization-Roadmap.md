@@ -1294,3 +1294,8 @@ Run [46709850915](https://github.com/snoopdock/Finite_element_analysis_project/a
 ### S1.20 F2c — neutral lightweight query-result extraction (pending)
 
 [Bounded F2c implementation and qualification](AE-46-S1.20-F2c-Neutral-Query-Result-Extraction.md), baseline 9887337fb2b5339ad2faf9532e31af211f9b6211. Canonical GraphQueryResult body moves unchanged to graph_engine/queries/results.py, legacy alias retained, explicit package entry. Four location-sensitive test modules updated with exact post-move delta controls; G3.0.13 retains all 50 prior module selectors. No broader query/analysis/evidence/replay extraction or OI remediation; qualification pending. Overall S1.20 remains partial.
+
+
+### S1.20 F2c — bounded extraction accepted
+
+[Acceptance run 46895233503](AE-46-S1.20-F2c-Validation-Acceptance-46895233503.md): 644/644 targeted and 53/53 independent, exact authorized repository and distribution deltas, all twelve installed probes, unchanged earlier analysis/replay payloads, and trusted historical-to-new reader checks passed. GraphQueryResult now canonically resides in graph_engine/queries/results.py; both old imports retained. Reverse historical-reader direction unsupported in tested fixture. No wider S1.20 closure, authority expansion, or OI remediation. Subsequent contract relocation requires separately reviewed scope and delta qualification.
