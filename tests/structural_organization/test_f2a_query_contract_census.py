@@ -153,7 +153,6 @@ def test_f2a_pinned_repository_census(record_testsuite_property, capsys):
                if r["path"].endswith((".py", ".pyi")))
     expected_anchors = {
         "models.py": "1495b70f881f8c2251fbdf3d7b4399eb3b5aee22",
-        "results.py": "1f8999a867e9cafa2e61477866f356462d99a1b3",
         "validation.py": "f6da1a2c0bfd315d364d4182a5de2034fa4458ba",
         "__init__.py": "9dcc4f58713ee202a9bdcaa6ca9ea89a215b29a6",
     }
@@ -163,8 +162,14 @@ def test_f2a_pinned_repository_census(record_testsuite_property, capsys):
         assert row["blob"] == oid and row["ast_status"] == "parsed"
     assert {"GraphQuery", "QueryType"} == {
         d["name"] for d in rows[path_prefix + "models.py"]["symbol_definitions"]}
-    assert {"GraphQueryResult"} == {
-        d["name"] for d in rows[path_prefix + "results.py"]["symbol_definitions"]}
+    canonical = rows["graph_engine/queries/results.py"]
+    assert canonical["blob"] == "1f8999a867e9cafa2e61477866f356462d99a1b3"
+    assert canonical["ast_status"] == "parsed"
+    assert {"GraphQueryResult"} == {d["name"] for d in canonical["symbol_definitions"]}
+    legacy = rows[path_prefix + "results.py"]
+    assert legacy["ast_status"] == "parsed" and legacy["symbol_definitions"] == []
+    assert legacy["target_imports"] == [{"line": 3, "module": "graph_engine.queries.results",
+                                          "symbol": "GraphQueryResult", "alias": None}]
     assert {"validate_query", "GraphQueryValidationError"} == {
         d["name"] for d in rows[path_prefix + "validation.py"]["symbol_definitions"]}
     assert {"GraphQuery", "QueryType", "GraphQueryResult", "validate_query",

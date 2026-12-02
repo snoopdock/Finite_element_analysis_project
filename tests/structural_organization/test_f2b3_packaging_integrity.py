@@ -26,7 +26,7 @@ from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
 
 # Reuse the qualified F1 archive/build/install command helpers without moving
-# test paths or changing F1's independently executed historical assertions.
+# test paths. F2c permits only the explicitly reviewed two-file member delta.
 _f1_spec = importlib.util.spec_from_file_location(
     "ae46_f1_packaging_helpers", Path(__file__).with_name("test_f1_packaging_baseline.py")
 )
@@ -131,7 +131,8 @@ def test_f2b3_record_negative_controls(defect):
 def test_f2b3_leaf_source_stdlib_boundary(name):
     # This proves narrow source imports, NOT independent public package
     # initialization: the legacy graph __init__ still loads the service.
-    source = f1.git("show", "HEAD:" + QUERY + name).decode("utf-8")
+    path = "graph_engine/queries/results.py" if name == "results.py" else QUERY + name
+    source = f1.git("show", "HEAD:" + path).decode("utf-8")
     assert f1.stdlib_import_violations(source) == []
 
 
@@ -234,6 +235,7 @@ import importlib.util
 import json
 from pathlib import Path
 import pickle
+import base64
 import sys
 
 tier, order, manifest_path, source_root, build_root = sys.argv[1:]
@@ -258,14 +260,32 @@ for rel, expected in manifest["runtime_sha256"].items():
     path = Path(dist.locate_file(rel)).resolve()
     assert path.is_relative_to(prefix) and path.is_file(), rel
     assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, rel
-assert not any(str(f).startswith("graph_engine/queries/") for f in dist.files)
+assert {str(f) for f in dist.files if str(f).startswith("graph_engine/queries/")} == {
+    "graph_engine/queries/__init__.py", "graph_engine/queries/results.py",
+}
 if tier == "complete":
     for name, version in manifest["base_closure"].items():
         assert importlib.metadata.version(name) == version, name
 
-# Two truly cold public-import orders in separate subprocesses. In the
-# leaf-first case the legacy parent package still imports its service.
-if order == "leaf-first":
+# Three cold orders. Block reverse dependencies during neutral import,
+# then remove the guard before deliberately entering the legacy facade.
+if order == "neutral-first":
+    forbidden = {"audit_engine", "core", "formal", "providers", "decision_memory",
+                 "networkx", "scipy", "igraph", "graph_tool", "snap", "rdflib",
+                 "requests", "yaml", "cryptography"}
+    class Guard:
+        def find_spec(self, fullname, path=None, target=None):
+            if fullname.split(".")[0] in forbidden:
+                raise AssertionError("forbidden neutral import: " + fullname)
+            return None
+    guard = Guard()
+    sys.meta_path.insert(0, guard)
+    from graph_engine.queries import GraphQueryResult as First
+    from graph_engine.queries.results import GraphQueryResult as Leaf
+    assert First is Leaf
+    assert not ({n.split(".")[0] for n in sys.modules} & forbidden)
+    sys.meta_path.remove(guard)
+elif order == "leaf-first":
     from audit_engine.semantic_audit.graph.queries.results import GraphQueryResult as First
     assert "audit_engine.semantic_audit.graph.service" in sys.modules
 else:
@@ -275,11 +295,24 @@ from audit_engine.semantic_audit.graph.queries import (
     GraphQuery, GraphQueryResult, GraphQueryValidationError, QueryType, validate_query,
 )
 from audit_engine.semantic_audit.graph.queries import models, results, validation
-assert First is GraphQueryResult is results.GraphQueryResult
+from graph_engine.queries import GraphQueryResult as NeutralPublic
+from graph_engine.queries.results import GraphQueryResult as NeutralLeaf
+assert First is GraphQueryResult is results.GraphQueryResult is NeutralPublic is NeutralLeaf
 assert GraphQuery is models.GraphQuery and QueryType is models.QueryType
 assert GraphQueryValidationError is validation.GraphQueryValidationError
 assert validate_query is validation.validate_query
-assert GraphQueryResult.__module__ == "audit_engine.semantic_audit.graph.queries.results"
+assert GraphQueryResult.__module__ == "graph_engine.queries.results"
+assert pickle.loads(b"caudit_engine.semantic_audit.graph.queries.results\nGraphQueryResult\n.") is GraphQueryResult
+historical = {}
+for protocol, item in manifest["historical_pickles"].items():
+    data = base64.b64decode(item["base64"], validate=True)
+    assert hashlib.sha256(data).hexdigest() == item["sha256"]
+    restored = pickle.loads(data)  # solely the controlled, self-generated fixture
+    assert type(restored) is GraphQueryResult
+    assert restored.to_dict() == {"query_id": "é", "entities": [" a ", "a"],
+                                  "relationships": ["R", "R"], "provenance": {"nested": ["old"]}}
+    assert restored.entities == (" a ", "a") and restored.relationships == ("R", "R")
+    historical[protocol] = item["sha256"]
 assert GraphQuery.__module__ == "audit_engine.semantic_audit.graph.queries.models"
 assert QueryType.__module__ == "audit_engine.semantic_audit.graph.queries.models"
 assert GraphQueryValidationError.__module__ == "audit_engine.semantic_audit.graph.queries.validation"
@@ -410,7 +443,9 @@ print(json.dumps({"tier": tier, "order": order, "distribution": dist.version,
                       (GraphQuery, QueryType, GraphQueryResult, GraphQueryValidationError,
                        SemanticGraph, TraversalDirection)},
                   "runtime_files_verified": len(manifest["runtime_sha256"]),
-                  "answers": answers, "replay": replay_report}, sort_keys=True))
+                  "answers": answers, "replay": replay_report,
+                  "historical_pickles": historical,
+                  "canonical_pickle": base64.b64encode(pickle.dumps(light, protocol=4)).decode("ascii")}, sort_keys=True))
 """
 
 
@@ -431,13 +466,67 @@ def run_install(wheel, temp, label, tier, wheelhouse, manifest_path):
     if tier == "complete":
         check = f1.command([python, "-I", "-m", "pip", "--isolated", "check"], outside).decode().strip()
     probes = {}
-    for order in ("leaf-first", "facade-first"):
+    for order in ("leaf-first", "facade-first", "neutral-first"):
         probes[order] = json.loads(f1.command(
             [python, "-I", "-B", "-c", PROBE, tier, order, manifest_path, ROOT, temp], outside
         ).decode())
     return {"pip_check": check, "probes": probes,
             "python": f1.command([python, "-I", "-V"], outside).decode().strip(),
             "pip": f1.command([python, "-I", "-m", "pip", "--version"], outside).decode().strip()}
+
+
+
+# Exact old class bytes under its historical name, in an isolated source
+# fixture with inert package parents. Not a historical full wheel.
+OLD_WRITER = r"""
+import base64, hashlib, json, pickle, sys
+sys.path.insert(0, sys.argv[1])
+from audit_engine.semantic_audit.graph.queries.results import GraphQueryResult
+assert GraphQueryResult.__module__ == "audit_engine.semantic_audit.graph.queries.results"
+value = GraphQueryResult("é", (" a ", "a"), ("R", "R"), {"nested": ["old"]})
+report = {}
+for protocol in (0, 4, pickle.HIGHEST_PROTOCOL):
+    data = pickle.dumps(value, protocol=protocol)
+    report[str(protocol)] = {"sha256": hashlib.sha256(data).hexdigest(),
+                             "base64": base64.b64encode(data).decode("ascii")}
+print(json.dumps(report, sort_keys=True))
+"""
+
+OLD_READER = r"""
+import base64, json, pickle, sys
+sys.path.insert(0, sys.argv[1])
+from audit_engine.semantic_audit.graph.queries.results import GraphQueryResult
+data = base64.b64decode(sys.argv[2], validate=True)
+try:
+    pickle.loads(data)
+except ModuleNotFoundError as exc:
+    assert exc.name == "graph_engine.queries", exc.name
+    print(json.dumps({"unsupported_new_to_old": exc.name}))
+else:
+    raise AssertionError("new canonical pickle unexpectedly readable in old fixture")
+"""
+
+
+def historical_fixture(pristine, temp):
+    old_root = temp / "trusted-historical-source"
+    legacy = old_root / (QUERY + "results.py")
+    legacy.parent.mkdir(parents=True)
+    raw = pristine["graph_engine/queries/results.py"]
+    assert hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest() == (
+        "1f8999a867e9cafa2e61477866f356462d99a1b3")
+    legacy.write_bytes(raw)
+    for folder in legacy.parents:
+        if folder == old_root:
+            break
+        (folder / "__init__.py").write_text("", encoding="utf-8")
+    (old_root / "graph_engine").mkdir()
+    (old_root / "graph_engine/__init__.py").write_bytes(pristine["graph_engine/__init__.py"])
+    outside = temp / "historical-outside"
+    outside.mkdir()
+    report = json.loads(f1.command([sys.executable, "-I", "-S", "-B", "-c",
+                                    OLD_WRITER, old_root], outside).decode())
+    assert set(report) == {"0", "4", "5"}  # dispatcher CPython 3.11
+    return old_root, outside, report
 
 
 def test_f2b3_clean_installed_query_and_replay_distributions(tmp_path, record_testsuite_property):
@@ -497,19 +586,27 @@ def test_f2b3_clean_installed_query_and_replay_distributions(tmp_path, record_te
         "runtime_sha256": runtime, "wheel_record_verified": ["direct", "rebuilt"],
         "repository_only": sorted(REPOSITORY_ONLY),
         "historical_members": BASELINE,
+        "authorized_member_additions": sorted(f1.F2C_FILES),
     }
     record_testsuite_property("f2b3_distribution_manifest", json.dumps(report, sort_keys=True))
-    assert (len(names), f1.member_digest(names)) == BASELINE["sdist"]
+    assert f1.F2C_FILES <= set(names)
+    assert len(names) == 665
+    old_members = set(names) - f1.F2C_FILES
+    assert (len(old_members), f1.member_digest(old_members)) == BASELINE["sdist"]
     for wheel in (direct, indirect):
-        assert (len(wheel["members"]), f1.member_digest(wheel["members"])) == BASELINE["wheel"]
+        assert f1.F2C_FILES <= set(wheel["members"]) and len(wheel["members"]) == 591
+        old_members = set(wheel["members"]) - f1.F2C_FILES
+        assert (len(old_members), f1.member_digest(old_members)) == BASELINE["wheel"]
     assert direct["metadata_requirements"] == indirect["metadata_requirements"]
     assert canonicalize_name(direct_meta["Name"]) == canonicalize_name(indirect_meta["Name"]) == "fea-pipeline"
     assert direct_meta["Version"] == indirect_meta["Version"] == "1.0.0"
     closure = pinned_base_closure(direct_meta)
     assert pinned_base_closure(indirect_meta) == closure
+    old_root, old_outside, historical = historical_fixture(pristine, tmp_path)
+    record_testsuite_property("f2c_trusted_historical_pickles", json.dumps(historical, sort_keys=True))
     manifest = tmp_path / "runtime-manifest.json"
     manifest.write_text(json.dumps({
-        "runtime_sha256": runtime, "base_closure": closure,
+        "runtime_sha256": runtime, "base_closure": closure, "historical_pickles": historical,
         "project_roots": sorted({p.split("/", 1)[0] for p in runtime if "/" in p}),
     }, sort_keys=True), encoding="utf-8")
     wheelhouse = tmp_path / "dependency-wheelhouse"
@@ -530,14 +627,20 @@ def test_f2b3_clean_installed_query_and_replay_distributions(tmp_path, record_te
         for dep in deps.values():
             assert f1.digest(wheelhouse / dep["filename"]) == dep["sha256"]
         record_testsuite_property("f2b3_" + key, json.dumps(outcomes[key], sort_keys=True))
-    # Compare all eight child process payloads (not just exit status); ignore
+    # Compare all twelve child process payloads (not just exit status); ignore
     # execution-condition labels only. Full replay reports also must match.
     all_probes = [p for run in outcomes.values() for p in run["probes"].values()]
+    assert len(all_probes) == 12
     baseline = all_probes[0]
     for probe in all_probes:
-        for field in ("distribution", "defining_modules", "runtime_files_verified", "answers"):
+        for field in ("distribution", "defining_modules", "runtime_files_verified", "answers",
+                      "historical_pickles", "canonical_pickle"):
             assert probe[field] == baseline[field], field
     complete = [p["replay"] for p in all_probes if p["tier"] == "complete"]
-    assert len(complete) == 4 and complete[0] is not None
+    assert len(complete) == 6 and complete[0] is not None
     assert all(p == complete[0] for p in complete)
     assert all(p["replay"] is None for p in all_probes if p["tier"] == "minimal")
+    reverse = json.loads(f1.command([sys.executable, "-I", "-S", "-B", "-c", OLD_READER,
+                                    old_root, baseline["canonical_pickle"]], old_outside).decode())
+    assert reverse == {"unsupported_new_to_old": "graph_engine.queries"}
+    record_testsuite_property("f2c_historical_reader_boundary", json.dumps(reverse, sort_keys=True))

@@ -1,8 +1,8 @@
-"""F2b.6 — cumulative, pre-extraction qualification.
+"""F2c successor to the exact F2b.6 pre-move gate (G3.0.12).
 
-This deliberately pins the pre-move tree. A future authorized relocation
-must explicitly replace this gate with a reviewed post-move delta contract;
-never weaken the pinned assertions merely to obtain a green run.
+Reconstruct the pre-extraction Git tree from the authorized delta without
+depending on parent objects in shallow CI. Historical pre-move assertions
+remain at 7ae94bca8c32ce2e67b284361ceb76359305d29b.
 """
 from __future__ import annotations
 
@@ -20,30 +20,58 @@ import yaml
 from tools.scan_f1_compatibility import git, scan
 
 ROOT = Path(__file__).resolve().parents[2]
-BASELINE = "0428295d5060e0c5d98094fa531eb930215d6ed6"
-BASELINE_TREE = "0e47c5ce256d7c046882713c65a1906a97235a59"
+BASELINE = "9887337fb2b5339ad2faf9532e31af211f9b6211"
+BASELINE_TREE = "a293381b445e8508bf7f2c0760e3de3595a83bc5"
 LEGACY = "audit_engine/semantic_audit/graph/queries/results.py"
 LEGACY_MODULE = "audit_engine.semantic_audit.graph.queries.results"
 LEGACY_PACKAGE = "audit_engine.semantic_audit.graph.queries"
+NEUTRAL = "graph_engine/queries/results.py"
+NEUTRAL_MODULE = "graph_engine.queries.results"
 RESULT_BLOB = "1f8999a867e9cafa2e61477866f356462d99a1b3"
-# Independently reconstructed from verified G3.0.11 census and its exact
-# two-file acceptance diff. All rows except these exact intervention paths.
-EXCLUDED = {
-    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md",
-    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md",
-    "docs/audit-engine/AE-46-S1.20-F2b.6-Cumulative-Qualification-and-Extraction-Gate.md",
-    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py",
-    "validation/profiles/G3.0.12.yaml",
+ORIGINALS = {
+    "audit_engine/semantic_audit/graph/queries/results.py": "1f8999a867e9cafa2e61477866f356462d99a1b3",
+    "pyproject.toml": "547fd8fc01499b65abc862261aa54909a211a65e",
+    "tests/structural_organization/test_f1_packaging_baseline.py": "d160bc04070477e1ad5faa4dfd58c0eb524be0cb",
+    "tests/structural_organization/test_f2a_query_contract_census.py": "592b1ce5aced5219fabad790a233988f537db301",
+    "tests/structural_organization/test_f2b3_packaging_integrity.py": "7d60cdf3cc2e94cf6fc45d628c50e9e97bce1bfb",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "6d8bdcdc572761d6b0b5d71cb15461f9713229e7",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "711e2ecd87c4f13303ac0699fc8c3b1f0af50c2e",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "45b93f0f2eb8123a9ec1769ef6e5cb7191e1b786"
 }
-EXPECTED_PROTECTED_COUNT = 2451
-EXPECTED_PROTECTED_DIGEST = "240965f361bced3df4dda6b6cadda1d596c12c49783139f4048da6d2fe73f573"
-EXTRA_CONSUMERS = ["tests/semantic_graph/test_dependency_analysis.py","tests/semantic_graph/test_path_analysis.py","tests/semantic_graph/test_e82_networkx_traversal_backend.py","tests/semantic_graph/test_e84_graph_impact_analysis.py","tests/semantic_audit/test_ae02_evolution.py","tests/semantic_audit/test_ae131_protected_contracts.py","tests/semantic_audit/test_ae13_many_to_many.py","tests/semantic_domain_verification/test_domain_rule_execution.py","tests/semantic_domain_verification/test_domain_verifiers.py","tests/semantic_verification/test_semantic_context.py"]
+ADDITIONS = set(["graph_engine/queries/results.py","graph_engine/queries/__init__.py","docs/audit-engine/AE-46-S1.20-F2c-Neutral-Query-Result-Extraction.md","validation/profiles/G3.0.13.yaml"])
 NEW_TEST = "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py"
+EXPECTED_ENTRY_COUNT = 2461
 
 
-def digest(value):
-    return hashlib.sha256(json.dumps(value, ensure_ascii=True, separators=(",", ":"),
-                                     sort_keys=True).encode("ascii")).hexdigest()
+def blob_id(data):
+    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+
+
+def git_tree(rows):
+    """Independent Git tree serialization of regular tracked paths."""
+    root = {}
+    seen = set()
+    for path, mode, oid in rows:
+        assert path not in seen and mode in {"100644", "100755"}
+        seen.add(path)
+        parts = path.split("/")
+        assert all(parts) and len(oid) == 40
+        folder = root
+        for part in parts[:-1]:
+            folder = folder.setdefault(part, {})
+            assert isinstance(folder, dict)
+        assert parts[-1] not in folder
+        folder[parts[-1]] = (mode, oid)
+    def hash_folder(folder):
+        payload = bytearray()
+        for name, value in sorted(folder.items(), key=lambda item:
+                                  item[0].encode("utf-8", "surrogateescape") +
+                                  (b"/" if isinstance(item[1], dict) else b"")):
+            mode, oid = ("40000", hash_folder(value)) if isinstance(value, dict) else value
+            payload.extend(mode.encode("ascii") + b" " + name.encode("utf-8", "surrogateescape")
+                           + b"\0" + bytes.fromhex(oid))
+        return hashlib.sha1(b"tree " + str(len(payload)).encode("ascii") + b"\0" + payload).hexdigest()
+    return hash_folder(root)
 
 
 def tree_rows():
@@ -60,42 +88,51 @@ def tree_rows():
     return sorted(rows)
 
 
-def protected(rows):
-    return sorted(row for row in rows if row[0] not in EXCLUDED)
-
-
-def check_protected(rows, count, expected):
-    value = protected(rows)
-    assert len(value) == count
-    assert digest(value) == expected
-    return value
+def reconstruct(rows, originals, additions, expected_tree):
+    by_path = {r[0]: r for r in rows}
+    assert len(by_path) == len(rows)
+    assert set(originals) | additions <= set(by_path)
+    assert not (set(originals) & additions)
+    for path in set(originals) | additions:
+        assert by_path[path][1] == "100644", path
+    for path, oid in originals.items():
+        assert by_path[path][2] != oid, path
+        by_path[path] = [path, "100644", oid]
+    for path in additions:
+        del by_path[path]
+    result = git_tree(by_path.values())
+    assert result == expected_tree
+    return result
 
 
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
-    paths = {r[0] for r in rows}
-    assert EXCLUDED <= paths
-    value = check_protected(rows, EXPECTED_PROTECTED_COUNT, EXPECTED_PROTECTED_DIGEST)
-    assert len(rows) == 2456
-    assert not any(p.startswith("graph_engine/queries/") for p in paths)
-    record_testsuite_property("f2b6_protected_tree", json.dumps({
-        "baseline": BASELINE, "baseline_tree": BASELINE_TREE,
+    assert len(rows) == EXPECTED_ENTRY_COUNT
+    assert reconstruct(rows, ORIGINALS, ADDITIONS, BASELINE_TREE) == BASELINE_TREE
+    actual = git(ROOT, "rev-parse", "HEAD^{tree}").decode().strip()
+    assert git_tree(rows) == actual
+    assert {r[0] for r in rows if r[0].startswith("graph_engine/queries/")} == {
+        NEUTRAL, "graph_engine/queries/__init__.py"}
+    record_testsuite_property("f2c_authorized_tree_delta", json.dumps({
+        "baseline": BASELINE, "baseline_tree": BASELINE_TREE, "tree": actual,
         "head": git(ROOT, "rev-parse", "HEAD").decode().strip(),
-        "tree": git(ROOT, "rev-parse", "HEAD^{tree}").decode().strip(),
-        "protected_count": len(value), "protected_digest": digest(value),
-        "excluded": sorted(EXCLUDED), "entries": len(rows),
+        "modified": ORIGINALS, "added": sorted(ADDITIONS), "entry_count": len(rows),
+        "reconstructed_baseline_tree": BASELINE_TREE,
     }, sort_keys=True))
 
 
 @pytest.mark.parametrize("change", ["blob", "mode", "path", "extra", "removed"])
 def test_protected_manifest_negative_controls(change):
-    rows = [["runtime/a.py", "100644", "a" * 40], ["runtime/b.py", "100644", "b" * 40]]
-    expected = digest(rows)
-    assert check_protected(rows, 2, expected) == rows
-    # Deliberately changing a permitted intervention path does not change
-    # this baseline; arbitrary files under docs/tests are NOT excluded.
-    assert check_protected(rows + [[NEW_TEST, "100644", "c" * 40]], 2, expected) == rows
-    changed = [r[:] for r in rows]
+    original = [["runtime/a.py", "100644", "a" * 40], ["runtime/b.py", "100644", "b" * 40],
+                ["allowed.py", "100644", "c" * 40]]
+    tree = git_tree(original)
+    modifications = {"allowed.py": "c" * 40}
+    additions = {"new.py"}
+    current = [r[:] for r in original]
+    current[2][2] = "d" * 40
+    current.append(["new.py", "100644", "e" * 40])
+    assert reconstruct(current, modifications, additions, tree) == tree
+    changed = [r[:] for r in current]
     if change == "blob":
         changed[0][2] = "d" * 40
     elif change == "mode":
@@ -105,22 +142,48 @@ def test_protected_manifest_negative_controls(change):
     elif change == "extra":
         changed.append(["docs/unreviewed.md", "100644", "e" * 40])
     else:
-        changed.pop()
+        changed.pop(0)
     with pytest.raises(AssertionError):
-        check_protected(changed, 2, expected)
+        reconstruct(changed, modifications, additions, tree)
 
 
 def test_cumulative_profile_is_exact_ordered_superset():
     def profile(name):
         return yaml.safe_load(git(ROOT, "show", "HEAD:validation/profiles/" + name + ".yaml"))
-    previous = profile("G3.0.11")
-    current = profile("G3.0.12")
-    assert previous["id"] == "G3.0.11" and current["id"] == "G3.0.12"
-    assert len(previous["target_tests"]) == 39
-    assert current["target_tests"] == previous["target_tests"] + EXTRA_CONSUMERS + [NEW_TEST]
+    previous = profile("G3.0.12")
+    current = profile("G3.0.13")
+    assert previous["id"] == "G3.0.12" and current["id"] == "G3.0.13"
+    assert len(previous["target_tests"]) == 50
+    assert current["target_tests"] == previous["target_tests"]
     assert len(current["target_tests"]) == len(set(current["target_tests"])) == 50
     assert set(current["target_tests"]) <= {row[0] for row in tree_rows()}
     assert current["regression"] == previous["regression"] == {"enabled": False, "path": "tests/"}
+
+
+def test_exact_runtime_relocation_and_dependency_direction():
+    raw = git(ROOT, "show", "HEAD:" + NEUTRAL)
+    assert blob_id(raw) == RESULT_BLOB
+    syntax = ast.parse(raw)
+    assert {(n.module, n.level) for n in ast.walk(syntax) if isinstance(n, ast.ImportFrom)} == {
+        ("dataclasses", 0), ("typing", 0)}
+    assert not any(isinstance(n, ast.Import) for n in ast.walk(syntax))
+    for path, expected_module, expected_level in (
+        (LEGACY, NEUTRAL_MODULE, 0), ("graph_engine/queries/__init__.py", "results", 1),
+    ):
+        parsed = ast.parse(git(ROOT, "show", "HEAD:" + path))
+        assert len(parsed.body) == 3 and ast.get_docstring(parsed)
+        imported = parsed.body[1]
+        assert isinstance(imported, ast.ImportFrom)
+        assert imported.module == expected_module and imported.level == expected_level
+        assert [(a.name, a.asname) for a in imported.names] == [("GraphQueryResult", None)]
+        exported = parsed.body[2]
+        assert isinstance(exported, ast.Assign)
+        assert len(exported.targets) == 1 and isinstance(exported.targets[0], ast.Name)
+        assert exported.targets[0].id == "__all__" and ast.literal_eval(exported.value) == ["GraphQueryResult"]
+    config = git(ROOT, "show", "HEAD:pyproject.toml")
+    entry = b'    "graph_engine.queries",\n'
+    assert config.count(entry) == 1
+    assert blob_id(config.replace(entry, b"")) == ORIGINALS["pyproject.toml"]
 
 
 def test_result_specific_static_census(record_testsuite_property):
@@ -130,24 +193,26 @@ def test_result_specific_static_census(record_testsuite_property):
     report = scan(ROOT, symbols=("GraphQueryResult",),
                   anchors={LEGACY_PACKAGE, LEGACY_MODULE, "graph_engine.queries", "graph_engine.queries.results"},
                   token=token, dotted=dotted, all_regular=True,
-                  schema="ae46/f2b6-result-specific-census/v1")
+                  schema="ae46/f2c-result-specific-census/v1")
     rows = report["rows"]
     assert report["commit"] == git(ROOT, "rev-parse", "HEAD").decode().strip()
-    assert len(rows) == 2456
+    assert len(rows) == EXPECTED_ENTRY_COUNT
     assert all(r["status"] in {"scanned", "excluded_opaque_format"} for r in rows)
     assert not any(r.get("ast_status") == "parse_error" or r.get("unresolved_relative") for r in rows)
     opaque = [r for r in rows if r["status"] != "scanned"]
     assert len(opaque) == 13
     definitions = [(r["path"], d["line"]) for r in rows for d in r.get("symbol_definitions", [])
                    if d["name"] == "GraphQueryResult"]
-    assert definitions == [(LEGACY, 12)]
-    assert next(r for r in rows if r["path"] == LEGACY)["blob"] == RESULT_BLOB
+    assert definitions == [(NEUTRAL, 12)]
+    assert next(r for r in rows if r["path"] == NEUTRAL)["blob"] == RESULT_BLOB
     imports = [(r["path"], i["module"], i["symbol"], i["alias"])
                for r in rows for i in r.get("target_imports", [])]
     # AST imports from actual Python code, not imports embedded in child
     # scripts or discovery strings. New test below uses strings deliberately.
     assert sorted(imports) == sorted([
         ("audit_engine/semantic_audit/graph/queries/__init__.py", LEGACY_MODULE, "GraphQueryResult", None),
+        (LEGACY, NEUTRAL_MODULE, "GraphQueryResult", None),
+        ("graph_engine/queries/__init__.py", NEUTRAL_MODULE, "GraphQueryResult", None),
         ("tests/structural_organization/test_f2b1_specification_conformance.py", LEGACY_PACKAGE, "GraphQueryResult", None),
         ("tests/structural_organization/test_f2b4_query_characterization.py", LEGACY_PACKAGE, "GraphQueryResult", None),
     ])
@@ -164,7 +229,7 @@ def test_result_specific_static_census(record_testsuite_property):
     # signal is not proof of a runtime consumer, nor safe to discard.
     assert any(h["path"] == "audit_engine/semantic_audit/ae32a/audit.py" and h["symbol_lines"] for h in hits)
     assert any(h["path"] == "tests/structural_organization/test_f2b3_packaging_integrity.py" for h in hits)
-    record_testsuite_property("f2b6_result_specific_census", json.dumps({
+    record_testsuite_property("f2c_result_specific_census", json.dumps({
         "commit": report["commit"], "tree": report["tree"], "entries": report["entry_count"],
         "statuses": report["statuses"], "ast_statuses": report["ast_statuses"],
         "definitions": definitions, "imports": imports, "candidates": hits,
@@ -172,6 +237,7 @@ def test_result_specific_static_census(record_testsuite_property):
         "possible_python_dependents": report["possible_python_dependents"],
         "interpretation": "static screening only; not resolved calls, binary or external closure",
     }, sort_keys=True))
+
 
 
 # These child scripts deliberately use literal module names rather than
@@ -188,7 +254,7 @@ root, mode = sys.argv[1:]
 sys.path.insert(0, root)
 legacy = "audit_engine.semantic_audit.graph.queries.results"
 neutral = "graph_engine.queries.results"
-if mode == "neutral-prototype":
+if mode == "neutral-first":
     class NoAudit:
         def find_spec(self, fullname, path=None, target=None):
             if fullname.split(".")[0] in {"audit_engine", "networkx", "scipy", "igraph", "graph_tool", "snap", "core", "formal", "providers"}:
@@ -202,7 +268,7 @@ else:
     package = importlib.import_module("audit_engine.semantic_audit.graph.queries")
 cls = module.GraphQueryResult
 assert package.GraphQueryResult is cls
-assert cls.__module__ == (neutral if mode == "neutral-prototype" else legacy)
+assert cls.__module__ == neutral
 assert [f.name for f in fields(cls)] == ["query_id", "entities", "relationships", "provenance"]
 assert list(inspect.signature(cls).parameters) == ["query_id", "entities", "relationships", "provenance"]
 empty = cls("q")
@@ -233,11 +299,18 @@ for protocol in (0, 4, pickle.HIGHEST_PROTOCOL):
 # Trusted constant protocol-0 GLOBAL reference, not an arbitrary pickle.
 global_ref = ("c" + cls.__module__ + "\nGraphQueryResult\n.").encode("ascii")
 assert pickle.loads(global_ref) is cls
-if mode == "neutral-prototype":
+if mode == "neutral-first":
     assert not any(n.split(".")[0] in {"audit_engine", "networkx", "scipy", "igraph", "graph_tool", "snap", "core", "formal", "providers"} for n in sys.modules)
     assert Path(module.__file__).resolve().is_relative_to(Path(root).resolve())
 else:
     assert "audit_engine.semantic_audit.graph.service" in sys.modules
+if mode == "neutral-first":
+    sys.meta_path.pop(0)
+assert importlib.import_module(legacy).GraphQueryResult is cls
+assert importlib.import_module("audit_engine.semantic_audit.graph.queries").GraphQueryResult is cls
+assert importlib.import_module(neutral).GraphQueryResult is cls
+assert importlib.import_module("graph_engine.queries").GraphQueryResult is cls
+assert pickle.loads(b"caudit_engine.semantic_audit.graph.queries.results\nGraphQueryResult\n.") is cls
 print(json.dumps({"module": cls.__module__, "signature_fields": list(inspect.signature(cls).parameters),
                   "empty": other.to_dict(), "instance": instance.to_dict(),
                   "shallow_alias_preserved": True, "pickle_roundtrip": True}, sort_keys=True, ensure_ascii=True))
@@ -251,32 +324,14 @@ def run_probe(root, mode, outside):
     return json.loads(call.stdout.decode("utf-8"))
 
 
-def test_unmoved_candidate_and_detached_neutral_prototype(tmp_path, record_testsuite_property):
-    # Copy the exact pinned leaf bytes only; this is a temporary proof of
-    # source-level portability, NOT a repository package or installed wheel.
-    source = git(ROOT, "show", "HEAD:" + LEGACY)
-    oid = hashlib.sha1(b"blob " + str(len(source)).encode("ascii") + b"\0" + source).hexdigest()
-    assert oid == RESULT_BLOB
-    syntax = ast.parse(source)
-    imports = {(n.module, n.level) for n in ast.walk(syntax) if isinstance(n, ast.ImportFrom)}
-    assert imports == {("dataclasses", 0), ("typing", 0)}
-    assert not any(isinstance(n, ast.Import) for n in ast.walk(syntax))
-    prototype = tmp_path / "prototype"
-    package = prototype / "graph_engine" / "queries"
-    package.mkdir(parents=True)
-    (prototype / "graph_engine" / "__init__.py").write_text("", encoding="utf-8")
-    (package / "__init__.py").write_text("from .results import GraphQueryResult\n", encoding="utf-8")
-    (package / "results.py").write_bytes(source)
+def test_actual_neutral_and_legacy_source_import_orders(tmp_path, record_testsuite_property):
     outside = tmp_path / "outside"
     outside.mkdir()
-    baseline = run_probe(ROOT, "legacy-source", outside)
-    candidate = run_probe(prototype, "neutral-prototype", outside)
-    assert baseline.pop("module") == LEGACY_MODULE
-    assert candidate.pop("module") == "graph_engine.queries.results"
-    assert candidate == baseline
-    record_testsuite_property("f2b6_detached_candidate_probe", json.dumps({
-        "source_blob": oid, "source_sha256": hashlib.sha256(source).hexdigest(),
-        "legacy_module": LEGACY_MODULE, "prototype_module": "graph_engine.queries.results",
-        "equal_selected_behavior": candidate, "prototype_only": True,
-        "old_reader_new_pickle_compatibility": "not established",
+    legacy = run_probe(ROOT, "legacy-source", outside)
+    neutral = run_probe(ROOT, "neutral-first", outside)
+    assert legacy == neutral
+    assert neutral["module"] == NEUTRAL_MODULE
+    record_testsuite_property("f2c_source_import_identity", json.dumps({
+        "selected_behavior": neutral, "neutral_first_guard": True,
+        "legacy_first_identity": True, "source_blob": RESULT_BLOB,
     }, sort_keys=True))

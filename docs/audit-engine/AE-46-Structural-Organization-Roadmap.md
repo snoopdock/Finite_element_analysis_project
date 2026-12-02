@@ -1289,3 +1289,8 @@ Run [46709850915](https://github.com/snoopdock/Finite_element_analysis_project/a
 ### S1.20 F2b.6 — cumulative characterization accepted
 
 [Acceptance and bounded extraction readiness, run 46890520428](AE-46-S1.20-F2b.6-Validation-Acceptance-46890520428.md): 643/643 targeted and 53/53 independent tests, all 497 prior cases retained, protected manifest and detached prototype pass, 23 narrow census candidate paths classified. Recommend separately authorized GraphQueryResult-only F2c with exact post-move delta and installed/legacy compatibility qualification. No production move, no broader S1.20 closure or debt remediation; OI-08–14 remain open. The pre-extraction gate remains pinned to the tested revision; subsequent documentation and relocation require explicit delta controls.
+
+
+### S1.20 F2c — neutral lightweight query-result extraction (pending)
+
+[Bounded F2c implementation and qualification](AE-46-S1.20-F2c-Neutral-Query-Result-Extraction.md), baseline 9887337fb2b5339ad2faf9532e31af211f9b6211. Canonical GraphQueryResult body moves unchanged to graph_engine/queries/results.py, legacy alias retained, explicit package entry. Four location-sensitive test modules updated with exact post-move delta controls; G3.0.13 retains all 50 prior module selectors. No broader query/analysis/evidence/replay extraction or OI remediation; qualification pending. Overall S1.20 remains partial.
