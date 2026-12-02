@@ -1255,3 +1255,7 @@ Run [46709850915](https://github.com/snoopdock/Finite_element_analysis_project/a
 #### M74-R01 measured audit growth and composite projection
 
 [Diagnostic evidence and v3 intervention](AE-46-M74-R01-Audit-Memory-and-Composite-Projection.md): G3.0.4 run 46810798336 227/227; E85/E88 green; M7.4 selected SNAP fails during eighth audit after successful 27 MiB initialization (66 batches), measured ~29.5 MiB peak-RSS growth per audit. Explicit native integer-slot + sealed worker JSON projection avoids native string retrieval while preserving native topology, full readback/parity and unchanged resource ceilings. Controlled real-wheel getter experiment plus negative integrity controls and actual full-source validation pending. M74-R01 open; F1b held.
+
+#### M74-R01 v3 controlled experiment and v4 indexed access
+
+[Named versus indexed native attribute access](AE-46-M74-R01-Indexed-Native-Attribute-Access.md): G3.0.4 233/233 on v3, E85/E88 pass, M7.4 selected SNAP still guard-fails. Native named string and integer getters both grow anonymous RSS by 7,278,592 bytes over 65,536 reads; Python control unchanged. v3 lowers seal RSS and audit growth but shared named access remains suspect. v4 resolves native column indices once, reads indexed integer columns without dropping integrity checks, expands controlled native experiment and adds finite-campaign post-warmup RSS drift gate. No resource ceiling increase. Exact-source validation pending; F1b held.

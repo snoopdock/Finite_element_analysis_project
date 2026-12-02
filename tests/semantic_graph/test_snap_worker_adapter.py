@@ -40,6 +40,7 @@ class _FakeStdin:
                 "max_batch_records": SNAPWorkerAdapter.MAX_BATCH_RECORDS,
                 "max_result_bytes": SNAPWorkerAdapter.MAX_RESULT_BYTES,
                 "payload_representation": SNAPWorkerAdapter.PAYLOAD_REPRESENTATION,
+                "native_attribute_access": SNAPWorkerAdapter.NATIVE_ATTRIBUTE_ACCESS,
             }
         elif operation == "append":
             kind = request["kind"]
@@ -67,7 +68,9 @@ class _FakeStdin:
                 "payload_bytes": self.owner.bytes_received,
                 "payload_sha256": digest.hexdigest(),
                 "initialization_batches": self.owner.batches,
+                "native_attribute_columns": {"node_record": 5, "edge_occurrence": 9, "edge_record": 2},
                 "payload_representation": SNAPWorkerAdapter.PAYLOAD_REPRESENTATION,
+                "native_attribute_access": SNAPWorkerAdapter.NATIVE_ATTRIBUTE_ACCESS,
                 "snap_version": "6.0.0-test-double",
                 "python_version": "3.9.test-double",
                 "platform": "isolated-test",
@@ -255,6 +258,8 @@ def test_snap_worker_adapter_uses_restricted_container_and_versioned_protocol(mo
     adapter = SNAPWorkerAdapter(_graph())
     assert adapter.worker_info["snap_version"] == "6.0.0-test-double"
     assert adapter.worker_info["payload_representation"] == SNAPWorkerAdapter.PAYLOAD_REPRESENTATION
+    assert adapter.worker_info["native_attribute_access"] == SNAPWorkerAdapter.NATIVE_ATTRIBUTE_ACCESS
+    assert adapter.capabilities()["native_attribute_access"] == SNAPWorkerAdapter.NATIVE_ATTRIBUTE_ACCESS
     assert adapter.capabilities()["attributes_stored_in_native_string_columns"] is False
     assert "native_integer_slots_to_sealed_canonical_json_bytes" in adapter.loss_report()["transformed"]
     assert adapter.is_isolated_worker is True
@@ -488,3 +493,28 @@ def test_snap_worker_preserves_guard_failure_evidence_and_discards_worker(monkey
     assert evidence["memory"]["peak_rss_bytes"] == 384 * 1024 * 1024
     assert "peak_rss_bytes" in str(exc.value)
     assert adapter._process is None
+
+
+@pytest.mark.parametrize("stage", ["init", "seal", "columns"])
+def test_snap_worker_rejects_unqualified_native_access_contract(monkeypatch, stage):
+    captured = {}
+    _patch_fake_worker(monkeypatch, captured)
+    original = _FakeStdin.flush
+
+    def modified_flush(self):
+        original(self)
+        request = json.loads(self.owner.pending)
+        if request["operation"] == ("seal" if stage == "columns" else stage):
+            frame = json.loads(self.owner.output[0])
+            if stage == "columns":
+                frame["result"]["native_attribute_columns"]["edge_record"] = 9
+            else:
+                frame["result"]["native_attribute_access"] = "named"
+            self.owner.output[0] = SNAPWorkerAdapter._json_bytes(frame) + b"\n"
+
+    monkeypatch.setattr(_FakeStdin, "flush", modified_flush)
+    with pytest.raises(SNAPWorkerProtocolError, match=(
+        "transport_contract_mismatch|snapshot_commitment_mismatch|native_attribute_columns_invalid"
+    )):
+        SNAPWorkerAdapter(_graph())
+    assert captured["process"].poll() is not None

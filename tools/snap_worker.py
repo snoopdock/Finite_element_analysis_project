@@ -12,8 +12,9 @@ import json
 import platform
 import sys
 
-PROTOCOL = "ae32c/snap-worker/v3"
+PROTOCOL = "ae32c/snap-worker/v4"
 PAYLOAD_REPRESENTATION = "native_integer_record_slots_and_sealed_json_bytes"
+NATIVE_ATTRIBUTE_ACCESS = "resolved_integer_column_indices"
 MIB = 1024 * 1024
 MAX_LINE_BYTES = 16 * MIB  # includes the LF
 TARGET_FRAME_BYTES = MIB
@@ -44,6 +45,9 @@ _OCCURRENCE_TO_EDGE_ID = {}
 _NODES = []
 _EDGES = []
 _GRAPH_FINGERPRINT = None
+_NODE_RECORD_COLUMN = None
+_EDGE_OCCURRENCE_COLUMN = None
+_EDGE_RECORD_COLUMN = None
 _DECLARED = None
 _PAYLOAD_HASH = None
 _PAYLOAD_BYTES = 0
@@ -167,6 +171,9 @@ def _init(message):
     graph.AddIntAttrN("semantic_record")
     graph.AddIntAttrE("semantic_occurrence")
     graph.AddIntAttrE("semantic_record")
+    for accessor in ("GetAttrIndN", "GetAttrIndE", "GetIntAttrIndDatN", "GetIntAttrIndDatE"):
+        if not callable(getattr(graph, accessor, None)):
+            _fail("snap_python_indexed_attribute_accessor_unavailable:" + accessor)
     _BUILD_GRAPH = graph
     _DECLARED = counts + (message["payload_sha256"],)
     _GRAPH_FINGERPRINT = fingerprint
@@ -176,6 +183,7 @@ def _init(message):
             "max_batch_records": MAX_BATCH_RECORDS,
             "max_result_bytes": MAX_RESULT_BYTES,
             "payload_representation": PAYLOAD_REPRESENTATION,
+            "native_attribute_access": NATIVE_ATTRIBUTE_ACCESS,
             "memory": _guard_memory()}
 
 
@@ -250,6 +258,7 @@ def _append(message):
 
 def _seal():
     global _GRAPH, _BUILD_GRAPH, _NODES, _EDGES
+    global _NODE_RECORD_COLUMN, _EDGE_OCCURRENCE_COLUMN, _EDGE_RECORD_COLUMN
     if _BUILD_GRAPH is None or _GRAPH is not None:
         _fail("worker_not_building")
     if (len(_NODES), len(_EDGES), _PAYLOAD_BYTES, _PAYLOAD_HASH.hexdigest()) != _DECLARED:
@@ -261,6 +270,26 @@ def _seal():
         node = graph.GetNI(0)
         if not callable(getattr(node, "GetOutEId", None)) or not callable(getattr(node, "GetInEId", None)):
             _fail("snap_python_tneanet_native_edge_id_accessors_unavailable")
+    # Resolve names once after construction. The schema is immutable after
+    # sealing; no name-to-TStr conversion is needed in the read hot path.
+    columns = (int(graph.GetAttrIndN("semantic_record")),
+               int(graph.GetAttrIndE("semantic_occurrence")),
+               int(graph.GetAttrIndE("semantic_record")))
+    if min(columns) < 0 or columns[1] == columns[2]:
+        _fail("native_integer_column_indices_invalid")
+    _NODE_RECORD_COLUMN, _EDGE_OCCURRENCE_COLUMN, _EDGE_RECORD_COLUMN = columns
+    # A nonzero slot is essential to catch default-zero/incorrect-index
+    # behavior. Full independent readback remains mandatory after sealing.
+    if _NODES:
+        slot = len(_NODES) - 1
+        if int(graph.GetIntAttrIndDatN(slot, _NODE_RECORD_COLUMN)) != slot:
+            _fail("native_indexed_node_accessor_probe_mismatch")
+    if _EDGES:
+        slot = len(_EDGES) - 1
+        edge_id = _OCCURRENCE_TO_EDGE_ID[slot]
+        if (int(graph.GetIntAttrIndDatE(edge_id, _EDGE_OCCURRENCE_COLUMN)) != slot
+                or int(graph.GetIntAttrIndDatE(edge_id, _EDGE_RECORD_COLUMN)) != slot):
+            _fail("native_indexed_edge_accessor_probe_mismatch")
     _NODES, _EDGES = tuple(_NODES), tuple(_EDGES)
     memory = _diagnostic_memory(_guard_memory())
     _GRAPH, _BUILD_GRAPH = graph, None
@@ -274,6 +303,10 @@ def _seal():
             "payload_bytes": _PAYLOAD_BYTES, "payload_sha256": _PAYLOAD_HASH.hexdigest(),
             "initialization_batches": _INIT_BATCHES, "memory": memory,
             "payload_representation": PAYLOAD_REPRESENTATION,
+            "native_attribute_access": NATIVE_ATTRIBUTE_ACCESS,
+            "native_attribute_columns": {"node_record": _NODE_RECORD_COLUMN,
+                                         "edge_occurrence": _EDGE_OCCURRENCE_COLUMN,
+                                         "edge_record": _EDGE_RECORD_COLUMN},
             "snap_version": snap_version, "python_version": sys.version.split()[0],
             "platform": platform.platform()}
 
@@ -292,9 +325,9 @@ def _edge_record(native_edge_id):
     if native_edge_id not in _EDGE_ID_TO_OCCURRENCE:
         _fail("native_adjacency_returned_unknown_edge_id")
     occurrence = _EDGE_ID_TO_OCCURRENCE[native_edge_id]
-    if int(_GRAPH.GetIntAttrDatE(native_edge_id, "semantic_occurrence")) != occurrence:
+    if int(_GRAPH.GetIntAttrIndDatE(native_edge_id, _EDGE_OCCURRENCE_COLUMN)) != occurrence:
         _fail("native_edge_occurrence_attribute_mismatch")
-    slot = int(_GRAPH.GetIntAttrDatE(native_edge_id, "semantic_record"))
+    slot = int(_GRAPH.GetIntAttrIndDatE(native_edge_id, _EDGE_RECORD_COLUMN))
     if slot != occurrence or _OCCURRENCE_TO_EDGE_ID.get(slot) != native_edge_id:
         _fail("native_edge_record_slot_mismatch")
     edge = _GRAPH.GetEI(native_edge_id)
@@ -318,7 +351,7 @@ def _audit_nodes():
         native_id = int(node.GetId())
         if native_id not in _NATIVE_TO_NODE_ID:
             _fail("audit_unknown_native_node")
-        slot = int(_GRAPH.GetIntAttrDatN(native_id, "semantic_record"))
+        slot = int(_GRAPH.GetIntAttrIndDatN(native_id, _NODE_RECORD_COLUMN))
         if slot != native_id:
             _fail("native_node_record_slot_mismatch")
         record = _sealed_record(_NODES, slot, "node")

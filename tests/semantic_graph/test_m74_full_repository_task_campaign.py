@@ -282,7 +282,9 @@ def test_m74_full_repository_source_derived_task_campaign(backend):
         if backend == "snap":
             info = service.engine.traversal_engine.adapter.worker_info
             transport = info["transport"]
-            assert transport["protocol"] == "ae32c/snap-worker/v3"
+            assert transport["protocol"] == "ae32c/snap-worker/v4"
+            assert transport["native_attribute_access"] == "resolved_integer_column_indices"
+            assert info["native_attribute_access"] == transport["native_attribute_access"]
             assert transport["payload_representation"] == "native_integer_record_slots_and_sealed_json_bytes"
             assert info["payload_representation"] == transport["payload_representation"]
             assert transport["node_count"] == len(graph.nodes)
@@ -303,7 +305,16 @@ def test_m74_full_repository_source_derived_task_campaign(backend):
                 assert memory["cgroup_current_bytes"] < memory["guard_bytes"]
             audit_stats = info["audit_memory"]
             assert audit_stats["completed"] >= 1 + 2 * runtime["queries_attempted"]
-            assert audit_stats["completed"] >= 8  # cross the previous failure point
+            assert audit_stats["completed"] >= 20  # cross both previous failure points
+            anchor = audit_stats["warmup_anchor"]["rss_anon_kib"]
+            high = audit_stats["post_warmup_max_rss_anon_kib"]
+            # Finite-campaign retention budget: 1/8 of the existing 128 MiB
+            # safety headroom, after three warmup audits; no universal leak proof.
+            allowance_kib = 16 * 1024
+            print({"snap_post_warmup_anon_growth_kib": high - anchor,
+                   "allowance_kib": allowance_kib,
+                   "completed_audits": audit_stats["completed"]}, flush=True)
+            assert 0 <= high - anchor <= allowance_kib, "snap_repeated_audit_retention_budget_exceeded"
             transport_evidence = {"snap_transport": transport, "snap_init_memory": info["memory"],
                                   "snap_audit_memory": audit_stats,
                                   "snap_final_memory": memory,

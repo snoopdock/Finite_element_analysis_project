@@ -156,6 +156,11 @@ for i in range(n):
     ids.append(e)
     g.AddIntAttrDatE(e, i, "record")
     g.AddStrAttrDatE(e, payloads[i], "payload")
+int_column = int(g.GetAttrIndE("record"))
+str_column = int(g.GetAttrIndE("payload"))
+assert min(int_column, str_column) >= 0
+assert int(g.GetIntAttrIndDatE(ids[-1], int_column)) == n - 1
+assert g.GetStrAttrIndDatE(ids[-1], str_column) == payloads[-1]
 def sample():
     gc.collect()
     rss = {}
@@ -174,6 +179,13 @@ for j in range(sweeps):
             assert g.GetStrAttrDatE(e, "payload") == payloads[i]
         elif mode == "integer":
             assert int(g.GetIntAttrDatE(e, "record")) == i
+        elif mode == "indexed_integer":
+            assert int(g.GetIntAttrIndDatE(e, int_column)) == i
+        elif mode == "indexed_string":
+            assert g.GetStrAttrIndDatE(e, str_column) == payloads[i]
+        elif mode == "topology":
+            edge = g.GetEI(e)
+            assert int(edge.GetId()) == e and int(edge.GetSrcNId()) == 0 and int(edge.GetDstNId()) == 1
         else:
             assert len(payloads[i]) == 512
     samples.append(sample())
@@ -182,7 +194,7 @@ print(json.dumps({"mode": mode, "edges": n, "sweeps": sweeps,
                   "python": sys.version.split()[0]}, sort_keys=True))
 """
     results = {}
-    for mode in ("python", "integer", "string"):
+    for mode in ("python", "integer", "string", "indexed_integer", "indexed_string", "topology"):
         name = "ae32c-snap-memory-probe-" + uuid.uuid4().hex[:12]
         try:
             completed = subprocess.run(

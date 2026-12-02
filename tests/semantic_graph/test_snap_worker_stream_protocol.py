@@ -1,4 +1,4 @@
-"""Worker-side v3 state/framing tests without a native SNAP dependency.
+"""Worker-side v4 state/framing tests without a native SNAP dependency.
 
 A minimal TNEANet test double checks protocol sequencing; real native graph
 semantics are qualified independently by E85/E88 and M7.4.
@@ -12,7 +12,7 @@ import sys
 import pytest
 
 WORKER = Path(__file__).resolve().parents[2] / "tools" / "snap_worker.py"
-PROTOCOL = "ae32c/snap-worker/v3"
+PROTOCOL = "ae32c/snap-worker/v4"
 FP = "graph:" + "0" * 32
 
 STUB = r"""
@@ -32,7 +32,7 @@ class Edge:
     def GetSrcNId(self): return self.graph.edges[self.ident][0]
     def GetDstNId(self): return self.graph.edges[self.ident][1]
 class Graph:
-    def __init__(self): self.nodes = {}; self.edges = {}
+    def __init__(self): self.nodes = {}; self.edges = {}; self.lookups = []
     def AddIntAttrN(self, name): pass
     def AddIntAttrE(self, name): pass
     def AddNode(self, ident): self.nodes[ident] = {}
@@ -42,8 +42,23 @@ class Graph:
         return ident
     def AddIntAttrDatN(self, ident, value, name): self.nodes[ident][name] = value
     def AddIntAttrDatE(self, ident, value, name): self.edges[ident][2][name] = value
-    def GetIntAttrDatN(self, ident, name): return self.nodes[ident][name]
-    def GetIntAttrDatE(self, ident, name): return self.edges[ident][2][name]
+    # Nontrivial column indices: they must be obtained from the native
+    # schema, never guessed. Named getters are deliberately absent.
+    def GetAttrIndN(self, name):
+        self.lookups.append(("node", name))
+        assert len(self.lookups) <= 3
+        return {"semantic_record": 5}[name]
+    def GetAttrIndE(self, name):
+        self.lookups.append(("edge", name))
+        assert len(self.lookups) <= 3
+        if sys.argv[2] == "duplicate_column": return 9
+        return {"semantic_occurrence": 9, "semantic_record": 2}[name]
+    def GetIntAttrIndDatN(self, ident, index):
+        assert type(index) is int
+        return self.nodes[ident][{5: "semantic_record"}[index]]
+    def GetIntAttrIndDatE(self, ident, index):
+        assert type(index) is int
+        return self.edges[ident][2][{9: "semantic_occurrence", 2: "semantic_record"}[index]]
     def GetNodes(self): return len(self.nodes)
     def GetEdges(self): return len(self.edges)
     def GetNI(self, ident): return Node(self, ident)
@@ -63,6 +78,7 @@ def handle(message):
     if message["operation"] == "audit":
         fault = sys.argv[2]
         graph = state["_GRAPH"]
+        assert len(graph.lookups) == 3
         if fault == "node_slot":
             graph.nodes[0]["semantic_record"] = 1
         elif fault == "edge_slot":
@@ -239,6 +255,9 @@ def test_composite_projection_exact_native_slots_and_adjacency():
     response = run_frames(frames)
     assert response[len(rows) + len(edges) + 1]["result"]["payload_representation"] == (
         "native_integer_record_slots_and_sealed_json_bytes")
+    seal = response[len(rows) + len(edges) + 1]["result"]
+    assert seal["native_attribute_access"] == "resolved_integer_column_indices"
+    assert seal["native_attribute_columns"] == {"node_record": 5, "edge_occurrence": 9, "edge_record": 2}
     audit = [r["result"] for r in response if r["request_id"] == "20" and r["status"] == "page"]
     assert [p["records"][0] for p in audit if p["kind"] == "nodes"] == rows
     recovered = [dict(r, native_edge_id=17 + i) for i, r in enumerate(edges)]
@@ -264,3 +283,11 @@ def test_composite_projection_rejects_native_or_sealed_payload_corruption(fault,
     assert response[-1]["status"] == "error"
     assert response[-1]["error_code"] == reason
     assert not any(r["request_id"] == "21" for r in response)
+
+
+def test_worker_rejects_ambiguous_native_column_mapping_before_seal():
+    _, _, frames = composite_fixture()
+    frames.append(request("audit", 20))
+    response = run_frames(frames, "duplicate_column")
+    assert response[-1]["error_code"] == "native_integer_column_indices_invalid"
+    assert not any(r["request_id"] == "20" for r in response)

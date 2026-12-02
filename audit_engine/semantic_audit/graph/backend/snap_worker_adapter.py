@@ -46,8 +46,9 @@ class SNAPWorkerAdapter(NativeAdapterMixin, SemanticGraphAdapter):
 
     backend_name = "snap"
     is_isolated_worker = True
-    PROTOCOL = "ae32c/snap-worker/v3"
+    PROTOCOL = "ae32c/snap-worker/v4"
     PAYLOAD_REPRESENTATION = "native_integer_record_slots_and_sealed_json_bytes"
+    NATIVE_ATTRIBUTE_ACCESS = "resolved_integer_column_indices"
     MIB = 1024 * 1024
     MAX_LINE_BYTES = 16 * MIB
     TARGET_FRAME_BYTES = MIB
@@ -156,6 +157,7 @@ class SNAPWorkerAdapter(NativeAdapterMixin, SemanticGraphAdapter):
                 **plan,
                 "protocol": self.PROTOCOL,
                 "payload_representation": self.PAYLOAD_REPRESENTATION,
+                "native_attribute_access": self.NATIVE_ATTRIBUTE_ACCESS,
                 "max_frame_bytes": self.MAX_LINE_BYTES,
                 "target_frame_bytes": self.TARGET_FRAME_BYTES,
                 "max_snapshot_bytes": self.MAX_SNAPSHOT_BYTES,
@@ -262,7 +264,8 @@ class SNAPWorkerAdapter(NativeAdapterMixin, SemanticGraphAdapter):
                 or ack.get("max_snapshot_bytes") != self.MAX_SNAPSHOT_BYTES
                 or ack.get("max_batch_records") != self.MAX_BATCH_RECORDS
                 or ack.get("max_result_bytes") != self.MAX_RESULT_BYTES
-                or ack.get("payload_representation") != self.PAYLOAD_REPRESENTATION):
+                or ack.get("payload_representation") != self.PAYLOAD_REPRESENTATION
+                or ack.get("native_attribute_access") != self.NATIVE_ATTRIBUTE_ACCESS):
             raise SNAPWorkerProtocolError("snap_worker_transport_contract_mismatch")
         total = batches = 0
         for kind in ("nodes", "edges"):
@@ -278,9 +281,16 @@ class SNAPWorkerAdapter(NativeAdapterMixin, SemanticGraphAdapter):
         response = request("seal")
         expected = {**header, "graph_fingerprint": self._fingerprint,
                     "initialization_batches": batches,
-                    "payload_representation": self.PAYLOAD_REPRESENTATION}
+                    "payload_representation": self.PAYLOAD_REPRESENTATION,
+                    "native_attribute_access": self.NATIVE_ATTRIBUTE_ACCESS}
         if total != plan["payload_bytes"] or any(response.get(k) != v for k, v in expected.items()):
             raise SNAPWorkerProtocolError("snap_worker_snapshot_commitment_mismatch")
+        columns = response.get("native_attribute_columns")
+        if (not isinstance(columns, dict)
+                or set(columns) != {"node_record", "edge_occurrence", "edge_record"}
+                or any(type(v) is not int or v < 0 for v in columns.values())
+                or columns["edge_occurrence"] == columns["edge_record"]):
+            raise SNAPWorkerProtocolError("snap_worker_native_attribute_columns_invalid")
         return response
 
     def _read_result(self, process, operation: str, request_id: str) -> dict[str, Any]:
@@ -561,6 +571,11 @@ class SNAPWorkerAdapter(NativeAdapterMixin, SemanticGraphAdapter):
                     # A bounded recent history is enough to observe slope.
                     stats["samples"].append(sample)
                     del stats["samples"][:-64]
+                    if stats["completed"] == 3:
+                        stats["warmup_anchor"] = dict(sample)
+                    if stats["completed"] >= 3 and type(sample["rss_anon_kib"]) is int:
+                        stats["post_warmup_max_rss_anon_kib"] = max(
+                            stats.get("post_warmup_max_rss_anon_kib", 0), sample["rss_anon_kib"])
             return value
 
     def _ensure_audit(self, *, refresh: bool = False) -> dict[str, Any]:
@@ -677,6 +692,7 @@ class SNAPWorkerAdapter(NativeAdapterMixin, SemanticGraphAdapter):
             "attributes_stored_as_canonical_json": True,
             "attributes_stored_in_native_string_columns": False,
             "payload_representation": self.PAYLOAD_REPRESENTATION,
+            "native_attribute_access": self.NATIVE_ATTRIBUTE_ACCESS,
             "native_adjacency": "TNEANetNodeI.GetOutEId/GetInEId",
             "request_timeout_seconds": self._request_timeout_seconds,
             "request_timeout_enforced": True,
@@ -699,6 +715,7 @@ class SNAPWorkerAdapter(NativeAdapterMixin, SemanticGraphAdapter):
             "transport": "versioned_json_lines",
             "protocol": self.PROTOCOL,
             "payload_representation": self.PAYLOAD_REPRESENTATION,
+            "native_attribute_access": self.NATIVE_ATTRIBUTE_ACCESS,
             "worker_image": self.worker_image,
             "graph_fingerprint": self._fingerprint,
             "request_timeout_seconds": self._request_timeout_seconds,
