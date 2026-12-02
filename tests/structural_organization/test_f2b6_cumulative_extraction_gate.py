@@ -67,7 +67,17 @@ F2D2_ADDITIONS = {
     "docs/audit-engine/AE-46-S1.20-F2d.2-Responsibility-and-Policy-Separation.md",
     "docs/audit-engine/AE-46-S1.20-F2d.1-Validation-Acceptance-46903634485.md",
 }
-EXPECTED_ENTRY_COUNT = 2467
+F2D2_TREE = "e9a0359477add31c8f18fa2126b46d77d49ca1a1"
+F2D3_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "7a35f2345ab0f768468bfa0d7339707dd56b19a0",
+    "tests/structural_organization/test_f2d1_query_boundary.py": "9ef4b7de1051e4db167834260c4edb108f827928",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "87f2419c47ddb020a8b6916334098437212a629a",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "b46a07bec2edbd7b4d3b3f158ea93452d705f2a2",
+}
+F2D3_ADDITIONS = {
+    "docs/audit-engine/AE-46-S1.20-F2d.3-Effective-Intent-and-Reader-Contracts.md",
+}
+EXPECTED_ENTRY_COUNT = 2468
 
 
 def blob_id(data):
@@ -139,7 +149,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    f2d1 = restore_rows(rows, F2D2_ORIGINALS, F2D2_ADDITIONS)
+    f2d2 = restore_rows(rows, F2D3_ORIGINALS, F2D3_ADDITIONS)
+    assert git_tree(f2d2) == F2D2_TREE
+    record_testsuite_property("f2d3_reconstructed_f2d2_tree", F2D2_TREE)
+    f2d1 = restore_rows(f2d2, F2D2_ORIGINALS, F2D2_ADDITIONS)
     assert git_tree(f2d1) == F2D1_TESTED_TREE
     record_testsuite_property("f2d2_reconstructed_f2d1_tree", F2D1_TESTED_TREE)
     assert reconstruct(f2d1, F2D_ORIGINALS, F2D_ADDITIONS, F2D_BASE_TREE) == F2D_BASE_TREE
