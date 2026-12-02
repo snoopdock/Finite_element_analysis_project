@@ -1,0 +1,8 @@
+id: G3.0.6
+name: AE-46 F2a pinned query contract dependency census
+target_tests:
+  - tests/semantic_graph/test_f1_compatibility_inventory.py
+  - tests/structural_organization/test_f2a_query_contract_census.py
+regression:
+  enabled: false
+  path: tests/

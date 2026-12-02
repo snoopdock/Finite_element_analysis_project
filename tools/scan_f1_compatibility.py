@@ -58,7 +58,7 @@ def module_name(path: str) -> str | None:
     return ".".join(parts) if parts and all(x.isidentifier() for x in parts) else None
 
 
-def imports_from(text: str, path: str) -> dict:
+def imports_from(text: str, path: str, *, symbols=SYMBOLS, anchors=ANCHORS) -> dict:
     """Conservative syntax-level import candidates, including conditional imports."""
     try:
         tree = ast.parse(text, filename=path)
@@ -86,8 +86,8 @@ def imports_from(text: str, path: str) -> dict:
             for alias in node.names:
                 imports.append({"line": node.lineno, "module": mod + "." + alias.name,
                                 "alias": alias.asname})
-                if alias.name in SYMBOLS or alias.name == "*" and (
-                    mod in ANCHORS or mod == "audit_engine.semantic_audit.graph.analysis"
+                if alias.name in symbols or alias.name == "*" and (
+                    mod in anchors or mod == "audit_engine.semantic_audit.graph.analysis"
                 ):
                     direct.append({"line": node.lineno, "module": mod,
                                    "symbol": alias.name, "alias": alias.asname})
@@ -100,7 +100,7 @@ def imports_from(text: str, path: str) -> dict:
                 dynamic.append({"line": node.lineno, "call": spelling,
                                 "literal_first_arg": bool(node.args and isinstance(node.args[0], ast.Constant)
                                                           and isinstance(node.args[0].value, str))})
-        elif isinstance(node, ast.ClassDef) and node.name in SYMBOLS:
+        elif isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and node.name in symbols:
             definitions.append({"line": node.lineno, "name": node.name})
     return {"ast_status": "parsed", "imports": sorted(imports, key=lambda x: (x["line"], x["module"])),
             "target_imports": sorted(direct, key=lambda x: (x["line"], x["symbol"])),
@@ -109,11 +109,12 @@ def imports_from(text: str, path: str) -> dict:
             "symbol_definitions": sorted(definitions, key=lambda x: (x["line"], x["name"]))}
 
 
-def text_signals(text: str) -> dict:
-    signals = {"symbol_lines": [], "dotted_lines": [], "dynamic_lines": []}
+def text_signals(text: str, *, token=TOKEN, dotted=DOTTED, extra_signals=None) -> dict:
+    patterns = {"symbol_lines": token, "dotted_lines": dotted, "dynamic_lines": DYNAMIC}
+    patterns.update(extra_signals or {})
+    signals = {field: [] for field in patterns}
     for number, line in enumerate(text.splitlines(), 1):
-        for field, regex in (("symbol_lines", TOKEN), ("dotted_lines", DOTTED),
-                             ("dynamic_lines", DYNAMIC)):
+        for field, regex in patterns.items():
             if regex.search(line):
                 signals[field].append(number)
     return signals
@@ -153,7 +154,9 @@ def candidate_closure(rows: list[dict]) -> list[str]:
     return sorted(seen)
 
 
-def scan(root: Path, revision: str = "HEAD") -> dict:
+def scan(root: Path, revision: str = "HEAD", *, symbols=SYMBOLS, anchors=ANCHORS,
+         token=TOKEN, dotted=DOTTED, extra_signals=None, all_regular=False,
+         schema="ae46/f1-static-census/v1") -> dict:
     root = root.resolve()
     commit = git(root, "rev-parse", "--verify", revision + "^{commit}").decode("ascii").strip()
     tree = git(root, "rev-parse", commit + "^{tree}").decode("ascii").strip()
@@ -179,7 +182,7 @@ def scan(root: Path, revision: str = "HEAD") -> dict:
         p = PurePosixPath(path)
         if row["kind"] != "blob" or mode not in {"100644", "100755"}:
             row["status"] = "excluded_nonregular"
-        elif not (p.suffix.lower() in TEXT_EXTS or p.name.lower() in
+        elif not all_regular and not (p.suffix.lower() in TEXT_EXTS or p.name.lower() in
                   {"makefile", "dockerfile", "license", "readme", ".gitignore",
                    ".gitattributes", ".gitmodules", ".dockerignore", ".env"}):
             row["status"] = "excluded_unclassified_extension"
@@ -218,6 +221,15 @@ def scan(root: Path, revision: str = "HEAD") -> dict:
             continue
         raw = objects[row["blob"]]
         path = row["path"]
+        if all_regular:
+            # Lossless one-byte decoding for ASCII tokens in opaque blobs.
+            # These are screening signals only, not decoded semantics.
+            row["raw_ascii_signals"] = {k: v for k, v in text_signals(
+                raw.decode("latin-1"), token=token, dotted=dotted,
+                extra_signals=extra_signals).items() if v}
+            if PurePosixPath(path).suffix.lower() in {".pyc", ".bin"}:
+                row["status"] = "excluded_opaque_format"
+                continue
         if raw.startswith(b"version https://git-lfs.github.com/spec/v1\n"):
             row["status"] = "excluded_lfs_pointer"
             continue
@@ -234,9 +246,9 @@ def scan(root: Path, revision: str = "HEAD") -> dict:
             row["status"] = "excluded_nul_content"
             continue
         row["status"] = "scanned"
-        row.update(text_signals(text))
+        row.update(text_signals(text, token=token, dotted=dotted, extra_signals=extra_signals))
         if path.endswith((".py", ".pyi")):
-            row.update(imports_from(text, path))
+            row.update(imports_from(text, path, symbols=symbols, anchors=anchors))
     rows.sort(key=lambda r: r["path"])
     statuses = defaultdict(int)
     ast_statuses = defaultdict(int)
@@ -248,7 +260,7 @@ def scan(root: Path, revision: str = "HEAD") -> dict:
     # to tracked module candidates for evidence; keep exact target imports and
     # all dynamic/relative signals. The CLI report includes full imports.
     candidates = candidate_closure(rows)
-    return {"schema": "ae46/f1-static-census/v1", "commit": commit, "tree": tree,
+    return {"schema": schema, "commit": commit, "tree": tree,
             "limits": {"blob_bytes": MAX_BLOB, "total_bytes": MAX_TOTAL, "entries": MAX_ENTRIES},
             "read_unique_blob_bytes": total, "entry_count": len(rows),
             "statuses": dict(sorted(statuses.items())), "ast_statuses": dict(sorted(ast_statuses.items())),
