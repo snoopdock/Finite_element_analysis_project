@@ -123,7 +123,19 @@ F2D5_ACCEPTANCE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "f9313e7d5f49be594f6b6520d2df1ac2c63ae5bf",
 }
 F2D5_TESTED_TREE = "3249e282b58a31c91ff1cd04c6c73871edf0ab47"
-EXPECTED_ENTRY_COUNT = 2476
+F2E1_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "1da13f343c809cad7d10ea7e57140a52c7798634",
+    "tests/structural_organization/test_f2d1_query_boundary.py": "1963cccf0a408ac875aeee4fec1383ab9baa2827",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "5494cd5ef72edd2b25624da195536bb1676c090c",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "b9f5e895429355711c740a86561159e558979887",
+}
+F2E1_ADDITIONS = {
+    "docs/audit-engine/AE-46-S1.20-F2e.1-Identity-and-Computational-Boundary-Reconciliation.md",
+    "tests/structural_organization/test_f2e1_identity_boundary.py",
+    "validation/profiles/G3.0.17.yaml",
+}
+F2D5_ACCEPTED_TREE = "f57ba0b95d98aeeeb74fb6d976127c699bd220e9"
+EXPECTED_ENTRY_COUNT = 2479
 
 
 def blob_id(data):
@@ -195,7 +207,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    accepted_tested = restore_rows(rows, F2D5_ACCEPTANCE_ORIGINALS, set())
+    accepted_f2d5 = restore_rows(rows, F2E1_ORIGINALS, F2E1_ADDITIONS)
+    assert git_tree(accepted_f2d5) == F2D5_ACCEPTED_TREE
+    record_testsuite_property("f2e1_reconstructed_accepted_f2d5_tree", F2D5_ACCEPTED_TREE)
+    accepted_tested = restore_rows(accepted_f2d5, F2D5_ACCEPTANCE_ORIGINALS, set())
     assert git_tree(accepted_tested) == F2D5_TESTED_TREE
     record_testsuite_property("f2d5_reconstructed_accepted_tested_tree", F2D5_TESTED_TREE)
     failed_candidate = restore_rows(accepted_tested, F2D5_CORRECTION_ORIGINALS, set())
@@ -293,6 +308,10 @@ def test_cumulative_profile_is_exact_ordered_superset():
         "tests/structural_organization/test_f2d5_membership.py"
     ]
     assert len(set(extraction["target_tests"])) == 53
+    identity = profile("G3.0.17")
+    assert identity["id"] == "G3.0.17" and identity["regression"] == extraction["regression"]
+    assert identity["target_tests"] == extraction["target_tests"] + ["tests/structural_organization/test_f2e1_identity_boundary.py"]
+    assert len(set(identity["target_tests"])) == 54
 
 
 def test_exact_runtime_relocation_and_dependency_direction():
