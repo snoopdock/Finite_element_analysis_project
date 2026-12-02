@@ -262,6 +262,7 @@ for rel, expected in manifest["runtime_sha256"].items():
     assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, rel
 assert {str(f) for f in dist.files if str(f).startswith("graph_engine/queries/")} == {
     "graph_engine/queries/__init__.py", "graph_engine/queries/results.py",
+    "graph_engine/queries/membership.py",
 }
 if tier == "complete":
     for name, version in manifest["base_closure"].items():

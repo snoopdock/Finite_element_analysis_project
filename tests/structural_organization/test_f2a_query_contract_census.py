@@ -153,7 +153,7 @@ def test_f2a_pinned_repository_census(record_testsuite_property, capsys):
                if r["path"].endswith((".py", ".pyi")))
     expected_anchors = {
         "models.py": "1495b70f881f8c2251fbdf3d7b4399eb3b5aee22",
-        "validation.py": "f6da1a2c0bfd315d364d4182a5de2034fa4458ba",
+        "validation.py": "92ea62399c043552c0e9c525e98683361de52633",
         "__init__.py": "9dcc4f58713ee202a9bdcaa6ca9ea89a215b29a6",
     }
     path_prefix = "audit_engine/semantic_audit/graph/queries/"

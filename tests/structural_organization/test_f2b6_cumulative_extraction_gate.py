@@ -91,7 +91,25 @@ F2D4_ADDITIONS = {
     "tests/structural_organization/test_f2d4_qualification.py",
     "tests/structural_organization/f2d4_experiment.py",
 }
-EXPECTED_ENTRY_COUNT = 2472
+F2D5_ORIGINALS = {
+    "audit_engine/semantic_audit/graph/queries/validation.py": "f6da1a2c0bfd315d364d4182a5de2034fa4458ba",
+    "audit_engine/semantic_audit/evolution/replay.py": "cd3ab948fcb2a8aad5de01f786f2b164ae828e2a",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "34b779a078fe7abe8825c9570bbb7d48a53b0541",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "af60956cdc6d95a3f2a7f5914de2da5b06fca796",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "9e5a3ca792e4cfe42e63d3eeca691c5e444100ff",
+    "tests/structural_organization/test_f2a_query_contract_census.py": "d50c6244bd4de2118320efe542e96653f7b1c66d",
+    "tests/structural_organization/test_f2d1_query_boundary.py": "259ec6a8bd25aa0c14c6af5a533effbf14944fc0",
+    "tests/structural_organization/test_f1_packaging_baseline.py": "9cd26ea40a7fb9396f3afdc9526aa8b92d742013",
+    "tests/structural_organization/test_f2b3_packaging_integrity.py": "bbc4dd28404164294b637434434f44cbe8a5537d",
+}
+F2D5_ADDITIONS = {
+    "graph_engine/queries/membership.py",
+    "tests/structural_organization/test_f2d5_membership.py",
+    "validation/profiles/G3.0.16.yaml",
+    "docs/audit-engine/AE-46-S1.20-F2d.5-Membership-Extraction.md",
+}
+F2D4_TREE = "9184dc58b8cf644f68faf4f94896b8a5f65785bd"
+EXPECTED_ENTRY_COUNT = 2476
 
 
 def blob_id(data):
@@ -163,7 +181,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    f2d3 = restore_rows(rows, F2D4_ORIGINALS, F2D4_ADDITIONS)
+    f2d4 = restore_rows(rows, F2D5_ORIGINALS, F2D5_ADDITIONS)
+    assert git_tree(f2d4) == F2D4_TREE
+    record_testsuite_property("f2d5_reconstructed_f2d4_tree", F2D4_TREE)
+    f2d3 = restore_rows(f2d4, F2D4_ORIGINALS, F2D4_ADDITIONS)
     assert git_tree(f2d3) == F2D3_TREE
     record_testsuite_property("f2d4_reconstructed_f2d3_tree", F2D3_TREE)
     f2d2 = restore_rows(f2d3, F2D3_ORIGINALS, F2D3_ADDITIONS)
@@ -187,7 +208,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     actual = git(ROOT, "rev-parse", "HEAD^{tree}").decode().strip()
     assert git_tree(rows) == actual
     assert {r[0] for r in rows if r[0].startswith("graph_engine/queries/")} == {
-        NEUTRAL, "graph_engine/queries/__init__.py"}
+        NEUTRAL, "graph_engine/queries/__init__.py", "graph_engine/queries/membership.py"}
     record_testsuite_property("f2c_authorized_tree_delta", json.dumps({
         "baseline": BASELINE, "baseline_tree": BASELINE_TREE, "tree": actual,
         "head": git(ROOT, "rev-parse", "HEAD").decode().strip(),
@@ -246,6 +267,12 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert campaign["target_tests"] == next_profile["target_tests"] + [
         "tests/structural_organization/test_f2d4_qualification.py"
     ]
+    extraction = profile("G3.0.16")
+    assert extraction["id"] == "G3.0.16" and extraction["regression"] == campaign["regression"]
+    assert extraction["target_tests"] == campaign["target_tests"] + [
+        "tests/structural_organization/test_f2d5_membership.py"
+    ]
+    assert len(set(extraction["target_tests"])) == 53
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

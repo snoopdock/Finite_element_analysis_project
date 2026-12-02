@@ -10,6 +10,8 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Iterable
 
+from graph_engine.queries.membership import missing_node_ids
+
 from audit_engine.semantic_audit.core.semantic_graph import SemanticGraph
 from audit_engine.semantic_audit.graph import SemanticGraphAnalysisService
 from audit_engine.semantic_audit.graph.analysis import GraphAnalysisResult, SemanticContext
@@ -91,7 +93,7 @@ def replay_analysis(
     graph: SemanticGraph,
     semantic_context: SemanticContext,
 ) -> AnalysisReplayResult:
-    missing_sources = [node_id for node_id in predecessor.source_entities if not graph.has_node(node_id)]
+    missing_sources = missing_node_ids(graph, predecessor.source_entities)
     if missing_sources:
         return AnalysisReplayResult(
             ReplayStatus.SOURCE_NO_LONGER_PRESENT,

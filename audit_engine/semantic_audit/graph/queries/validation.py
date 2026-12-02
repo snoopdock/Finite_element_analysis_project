@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from graph_engine.queries.membership import missing_node_ids
+
 from audit_engine.semantic_audit.core.semantic_graph import SemanticGraph
 
 from .models import GraphQuery, QueryType
@@ -19,11 +21,7 @@ def validate_query(query: GraphQuery, graph: SemanticGraph) -> None:
             "A semantic graph query requires at least one source entity."
         )
 
-    missing = [
-        entity_id
-        for entity_id in query.source_entities
-        if not graph.has_node(entity_id)
-    ]
+    missing = missing_node_ids(graph, query.source_entities)
     if missing:
         raise GraphQueryValidationError(
             "Query references semantic node(s) absent from the graph: "
