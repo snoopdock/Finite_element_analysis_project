@@ -1279,3 +1279,8 @@ Run [46709850915](https://github.com/snoopdock/Finite_element_analysis_project/a
 #### F1b final bounded acceptance — ACCEPTED
 
 [Final acceptance record](AE-46-S1.20-F1b-Final-Acceptance-46840406184.md): exact source `2b75ca4066c04bf5ec2dcdb1e92bd236ac75035a`; G3.0.5 46840406184 246/246 targeted and 53/53 engine tests, nine new cases, zero skips/errors/failures. Historical enum/residual source reconstructed exactly, unique canonical ownership, 1307 Python AST parses, clean source/wheel/rebuilt wheel membership 663/589/589 (exactly two new GE Python paths), four cold installed probes pass. E85/E88 46832922069 and M7.4 46832921972 all five native backends pass, selected SNAP 39 audits and 19 traversals, peak RSS 122.53 MiB, post-warmup drift 512 KiB vs 16 MiB allowance. Eleven evidence archive hashes verified; acceptance scope and residual limitations retained. F1b accepted; next extraction subject to separate bounded authorization/specification. No production changes.
+
+
+### S1.20 F2b.6 — cumulative qualification (pending)
+
+[Pre-extraction qualification and bounded gate](AE-46-S1.20-F2b.6-Cumulative-Qualification-and-Extraction-Gate.md), based on accepted F2b.5 HEAD `0428295d5060e0c5d98094fa531eb930215d6ed6`. G3.0.12 repeats all prior F2b controls, pins the pre-move tree, extends consumer coverage and tests the lightweight result leaf in a disposable neutral prototype. No runtime relocation or broader S1.20 closure. Only GraphQueryResult is proposed for a separate, evidence-adjudicated F2c authorization; Audit validation, v1/v2 projection, analyzers, evidence, replay and memory remain in place. OI-08–14 remain open as applicable. Current status: pending CI and candidate review.
