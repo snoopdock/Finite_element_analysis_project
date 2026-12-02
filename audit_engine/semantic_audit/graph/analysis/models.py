@@ -3,6 +3,8 @@
 
 from enum import Enum
 
+from graph_engine.contracts.traversal import TraversalDirection
+
 
 class AnalysisType(str, Enum):
     STRUCTURAL = "structural"
@@ -35,9 +37,3 @@ class VerificationStatus(str, Enum):
     REJECTED = "rejected"
     INCONCLUSIVE = "inconclusive"
     STALE = "stale"
-
-
-class TraversalDirection(str, Enum):
-    OUTGOING = "outgoing"
-    INCOMING = "incoming"
-    BOTH = "both"

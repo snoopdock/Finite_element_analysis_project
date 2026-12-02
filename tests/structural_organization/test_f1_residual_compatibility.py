@@ -254,3 +254,5 @@ def test_f1_residual_repository_evidence(record_testsuite_property):
         filters = workflow["triggers"]["push"]["paths"]
         assert "graph_engine/**" in filters
         assert "audit_engine/semantic_audit/core/semantic_graph.py" in filters
+    assert "audit_engine/semantic_audit/graph/analysis/models.py" in e85["triggers"]["push"]["paths"]
+    assert "audit_engine/semantic_audit/graph/**" in m74["triggers"]["push"]["paths"]

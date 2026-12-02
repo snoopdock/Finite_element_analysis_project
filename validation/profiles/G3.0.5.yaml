@@ -1,0 +1,27 @@
+id: G3.0.5
+name: AE-46 F1b neutral traversal direction extraction and cumulative regression
+# Exact source qualification; native execution is independently verified in E85/M7.4.
+target_tests:
+  - tests/semantic_graph/test_f1_baseline_characterization.py
+  - tests/semantic_graph/test_f1_compatibility_inventory.py
+  - tests/semantic_graph/test_g3_models.py
+  - tests/semantic_graph/test_traversal.py
+  - tests/semantic_graph/test_analysis_identity.py
+  - tests/semantic_graph/test_query_validation.py
+  - tests/semantic_graph/test_g3_architecture_boundaries.py
+  - tests/semantic_graph/test_analysis_engine_service.py
+  - tests/semantic_graph/test_m1_adapter_protocol_networkx.py
+  - tests/semantic_audit/test_ae131_protected_contracts.py
+  - tests/semantic_audit/test_ae24_semantic_contracts.py
+  - tests/semantic_graph_evolution/test_snapshots.py
+  - tests/structural_organization/test_f1_packaging_baseline.py
+  - tests/structural_organization/test_f1_residual_compatibility.py
+  - tests/structural_organization/test_f1a_model_relocation.py
+  - tests/structural_organization/test_f1b_traversal_contract.py
+  - tests/semantic_audit/test_ae32a_architecture_wiring_audit.py
+  - tests/semantic_graph/test_ge01_domain_integration.py
+  - tests/semantic_graph/test_snap_worker_adapter.py
+  - tests/semantic_graph/test_snap_worker_stream_protocol.py
+regression:
+  enabled: false
+  path: tests/

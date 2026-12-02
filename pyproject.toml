@@ -40,6 +40,7 @@ include = [
     "formal*",
     "graph_engine",
     "graph_engine.model",
+    "graph_engine.contracts",
     "processing*",
     "providers*",
     "research*",

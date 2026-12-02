@@ -1,4 +1,4 @@
-"""Independent scanner controls and current F1a pinned-tree census.
+"""Independent scanner controls and current F1b pinned-tree census.
 Historical baseline evidence remains at the G3.0.1 tested revision.
 """
 import json
@@ -71,7 +71,7 @@ def test_f1_pinned_repository_inventory(record_testsuite_property):
     graph = "graph_engine/model/semantic_graph.py"
     models = "audit_engine/semantic_audit/graph/analysis/models.py"
     assert rows[graph]["blob"] == "b174b838bec42b8a34f721afc0b52ee8824dd975"
-    assert rows[models]["blob"] == "bc26e77adb702ff141ff253cea6ec1497e9f9a4a"
+    direction = "graph_engine/contracts/traversal.py"
     expected = {"SemanticGraph", "SemanticNode", "SemanticEdge"}
     assert {x["name"] for x in rows[graph]["symbol_definitions"]} == expected
     assert rows[legacy]["symbol_definitions"] == []
@@ -79,7 +79,14 @@ def test_f1_pinned_repository_inventory(record_testsuite_property):
         definitions = [(r["path"], x["line"]) for r in rows.values()
                        for x in r.get("symbol_definitions", []) if x["name"] == name]
         assert len(definitions) == 1 and definitions[0][0] == graph, definitions
-    assert {x["name"] for x in rows[models]["symbol_definitions"]} == {"TraversalDirection"}
+    assert rows[models]["symbol_definitions"] == []
+    definitions = [(r["path"], x["line"]) for r in rows.values()
+                   for x in r.get("symbol_definitions", []) if x["name"] == "TraversalDirection"]
+    assert len(definitions) == 1 and definitions[0][0] == direction, definitions
+    assert {x["name"] for x in rows[direction]["symbol_definitions"]} == {"TraversalDirection"}
+    assert any(x["module"] == "graph_engine.contracts.traversal"
+               and x["symbol"] == "TraversalDirection" and x["alias"] is None
+               for x in rows[models]["target_imports"])
     # All tracked regular Python source must be read; AST failures remain
     # separately recorded and require review (some fixtures may be malformed).
     unread = [r["path"] for r in rows.values()
@@ -89,3 +96,4 @@ def test_f1_pinned_repository_inventory(record_testsuite_property):
     assert legacy in report["possible_python_dependents"]
     assert graph in report["possible_python_dependents"]
     assert models in report["possible_python_dependents"]
+    assert direction in report["possible_python_dependents"]

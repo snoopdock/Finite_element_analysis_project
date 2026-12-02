@@ -1,4 +1,4 @@
-"""F1a post-relocation distribution contract, compared to G3.0.2 baseline.
+"""F1b post-relocation distribution contract, compared to G3.0.2 baseline.
 
 Trusted pinned source, disposable builds and installs, no dependency downloads.
 Historical absence-of-GE checks remain available at the G3.0.2 tested commit.
@@ -30,7 +30,8 @@ SCHEMAS = {
 }
 DOMAIN_DATA = {"graph_engine/impact_schema.json", "graph_engine/impact_profiles/GE-03.yaml"}
 GE_FILES = {"graph_engine/__init__.py", "graph_engine/model/__init__.py",
-            "graph_engine/model/semantic_graph.py"}
+            "graph_engine/model/semantic_graph.py", "graph_engine/contracts/__init__.py",
+            "graph_engine/contracts/traversal.py"}
 REQUIRED = {MODEL, ENUM} | SCHEMAS | GE_FILES
 # Sorted JSON member-list digests from verified G3.0.2 artifact 15565334736.
 BASELINE_WHEEL_MEMBERS = "6a2debdb0dda3159f9154f500ca4a2df00b548149ae5428dc79e640b4a1ef2e5"
@@ -127,7 +128,7 @@ def test_f1_narrow_stdlib_boundary_with_negative_controls():
         (1, "audit_engine"), (2, "networkx"),
     ]
     assert stdlib_import_violations("from .other import X") == [(1, "relative import")]
-    for rel in sorted(GE_FILES | {ENUM}):
+    for rel in sorted(GE_FILES):
         assert stdlib_import_violations(git("show", "HEAD:" + rel).decode("utf-8")) == []
 
 
@@ -143,7 +144,7 @@ def test_f1_existing_package_configuration_is_characterized():
     assert packages["namespaces"] is True
     assert "audit_engine*" in packages["include"]
     assert {p for p in packages["include"] if p.startswith("graph_engine")} == {
-        "graph_engine", "graph_engine.model"
+        "graph_engine", "graph_engine.model", "graph_engine.contracts"
     }
     assert config["tool"]["setuptools"]["exclude-package-data"]["graph_engine"] == [
         "impact_schema.json", "impact_profiles/*", "impact_profiles/**/*"
@@ -214,11 +215,16 @@ for name in ("networkx", "scipy", "igraph", "graph_tool", "snap", "rdflib"):
     assert importlib.util.find_spec(name) is None, name
 order = sys.argv[1]
 if order == "new-first":
+    from graph_engine.contracts.traversal import TraversalDirection as CanonicalDirection
+    assert not any(n == "audit_engine" or n.startswith("audit_engine.") for n in sys.modules)
     from graph_engine.model.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge
     assert not any(n == "audit_engine" or n.startswith("audit_engine.") for n in sys.modules)
     from audit_engine.semantic_audit.core import semantic_graph as legacy
 else:
     assert order == "old-first"
+    from audit_engine.semantic_audit.graph.analysis.models import TraversalDirection as OldDirection
+    from graph_engine.contracts.traversal import TraversalDirection as CanonicalDirection
+    assert OldDirection is CanonicalDirection
     from audit_engine.semantic_audit.core import semantic_graph as legacy
     from graph_engine.model.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge
 for cls in (SemanticGraph, SemanticNode, SemanticEdge):
@@ -226,7 +232,10 @@ for cls in (SemanticGraph, SemanticNode, SemanticEdge):
     assert cls.__module__ == "graph_engine.model.semantic_graph"
 from audit_engine.semantic_audit.graph.analysis.models import TraversalDirection, VerificationStatus
 from audit_engine.semantic_audit.graph.analysis import TraversalDirection as PublicDirection
-assert PublicDirection is TraversalDirection
+assert PublicDirection is TraversalDirection is CanonicalDirection
+assert CanonicalDirection.__module__ == "graph_engine.contracts.traversal"
+assert [x.value for x in CanonicalDirection] == ["outgoing", "incoming", "both"]
+assert json.dumps(CanonicalDirection.BOTH) == '"both"'
 assert TraversalDirection("both") is TraversalDirection.BOTH
 assert VerificationStatus.OBSERVED.value == "observed"
 graph = SemanticGraph()
@@ -311,7 +320,7 @@ def test_f1_clean_distribution_baseline(tmp_path, record_testsuite_property):
     }
     record_testsuite_property("f1_distribution_baseline", json.dumps(report, sort_keys=True))
     assert direct["metadata_requirements"] == indirect["metadata_requirements"]
-    # Compare exact old membership after removing the three authorized additions.
+    # Compare exact old membership after removing the five authorized GE additions.
     # Builder/metadata layout drift is a reviewable failure, not silently normalized.
     assert member_digest(set(names) - GE_FILES) == BASELINE_SDIST_MEMBERS
     for wheel in (direct, indirect):

@@ -39,7 +39,16 @@ def isolated(code, *args, cwd):
 def test_f1a_exact_relocation_and_unchanged_domain_data():
     assert blob_id(git_blob(MODEL_PATH)) == MODEL_BLOB
     assert (ROOT / MODEL_PATH).read_bytes() == git_blob(MODEL_PATH)
-    assert blob_id(git_blob("audit_engine/semantic_audit/graph/analysis/models.py")) == ENUM_BLOB
+    # F1b advances the enum-location invariant without discarding the
+    # historical F1a baseline: reconstruct the exact old source and hash it.
+    legacy = git_blob("audit_engine/semantic_audit/graph/analysis/models.py")
+    neutral = git_blob("graph_engine/contracts/traversal.py")
+    alias = b"\nfrom graph_engine.contracts.traversal import TraversalDirection\n"
+    assert legacy.count(alias) == 1
+    marker = b"class TraversalDirection(str, Enum):\n"
+    assert neutral.count(marker) == 1
+    reconstructed = legacy.replace(alias, b"", 1) + b"\n\n" + neutral[neutral.index(marker):]
+    assert blob_id(reconstructed) == ENUM_BLOB
     assert blob_id(git_blob("graph_engine/impact_schema.json")) == "1954e8e3849a18c7c5139f2cee0ceaf19df9dc59"
     assert blob_id(git_blob("graph_engine/impact_profiles/GE-03.yaml")) == "5402c2bd9281e696475de1142487a84d2969d1be"
 
