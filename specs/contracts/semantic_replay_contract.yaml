@@ -1,4 +1,10 @@
 schema_version: semantic_replay_contract/v1
+documentation_revision: 1
+revision_record:
+  intervention: AE-46-S1.20-F2b.2
+  previous_blob: 412d6d3e9ebf529f194f9ee4fcdc446e49e4b1fe
+  source_baseline: 74d130851ed17539866ccd144a70244e861a2b7f
+  qualification: pending_g3_0_8
 contract:
   authority: semantic_audit_replay_boundary
   purpose: Reconstruct explicit prior analysis and verification intent against a new graph state.
@@ -7,7 +13,23 @@ analysis_replay:
     - structural
     - dependency
     - path
-  source_absence: target_no_longer_present
+  source_absence: source_no_longer_present
+  path_target_absence: target_no_longer_present
+  unsupported_types: [traversal, centrality, impact]
+  unsupported_when_sources_present: raises_value_error
+  evaluation_order: [source_absence, path_target_absence, query_reconstruction, execution]
+  current_backend: reference
+  replayed_status_meaning: successor_analysis_produced_not_fidelity_or_semantic_validation
+  fidelity:
+    exact_intent_reconstruction: not_guaranteed
+    known_information_loss:
+      - unrestricted_vs_empty_relation_filter_structural_and_path
+      - unbounded_depth_dependency_and_path
+    historical_execution_reproduction: not_established
+    remediation: OI-09
+  incremental_reassessment:
+    qualification: not_established_for_all_query_frontiers
+    remediation: OI-10
 verification_replay_modes:
   exact_ids:
     meaning: Preserve exact prior observation and evidence identities.
@@ -16,8 +38,16 @@ verification_replay_modes:
   analysis_scope:
     meaning: Re-select the complete successor analysis.
 requirements:
+  # Normative requirement: the caller records the intended scope. The current
+  # API/catalog default is exact_ids; this is not evidence that intent was recorded.
   explicit_selection_mode: true
+  current_default_selection_mode: exact_ids
   hidden_scope_inference: false
+  # Current implementation observations to characterize, not newly authorized semantics.
+  observation_semantics_current_scope:
+    match_key: [subject_id, predicate, object_id]
+    all_matching_successor_observations: true
+    mixed_selection_independent_evidence_preservation: not_guaranteed
   backend_specific_query_state: false
 forbidden:
   - guessing_prior_selector_scope
