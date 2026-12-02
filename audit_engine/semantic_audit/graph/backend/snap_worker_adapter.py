@@ -315,9 +315,26 @@ class SNAPWorkerAdapter(NativeAdapterMixin, SemanticGraphAdapter):
                 raise SNAPWorkerProtocolError("snap_worker_response_id_mismatch")
             status = response.get("status")
             if status == "error":
-                raise SNAPWorkerProtocolError(
-                    f"snap_worker_error:{response.get('error_code', 'unknown_worker_error')}"
-                )
+                code = response.get("error_code", "unknown_worker_error")
+                if code == "worker_memory_guard_exceeded":
+                    # Preserve failure-path evidence before process disposal.
+                    # Worker telemetry is diagnostic, not trusted graph data.
+                    evidence = {
+                        "operation": operation, "request_id": request_id,
+                        "response_frames_before_error": frames - 1,
+                        "response_bytes_including_error": total,
+                        "records_received": {k: len(v) for k, v in collected.items()},
+                        "memory": response.get("memory"),
+                        "last_completed_memory": self.worker_info.get("last_memory"),
+                        "snapshot": {k: self.worker_info.get(k) for k in (
+                            "node_count", "edge_occurrence_count", "payload_bytes",
+                            "initialization_batches")},
+                    }
+                    self.worker_info["memory_guard_failure"] = evidence
+                    raise SNAPWorkerProtocolError(
+                        f"snap_worker_error:{code}:" + json.dumps(evidence, sort_keys=True)
+                    )
+                raise SNAPWorkerProtocolError(f"snap_worker_error:{code}")
             result = response.get("result")
             if not isinstance(result, dict):
                 raise SNAPWorkerProtocolError("snap_worker_result_not_object")
@@ -524,6 +541,15 @@ class SNAPWorkerAdapter(NativeAdapterMixin, SemanticGraphAdapter):
                 ) from value
             if isinstance(value.get("memory"), dict):
                 self.worker_info["last_memory"] = value["memory"]
+                # Count completed audits and preserve latest and maximum memory
+                # observations, without retaining an unbounded history.
+                if operation == "audit":
+                    stats = self.worker_info.setdefault("audit_memory", {"completed": 0, "max": {}})
+                    stats["completed"] += 1
+                    for key in ("peak_rss_bytes", "cgroup_current_bytes", "cgroup_peak_bytes"):
+                        observed = value["memory"].get(key)
+                        if type(observed) is int:
+                            stats["max"][key] = max(stats["max"].get(key, 0), observed)
             return value
 
     def _ensure_audit(self, *, refresh: bool = False) -> dict[str, Any]:

@@ -1247,3 +1247,7 @@ Run [46709850915](https://github.com/snoopdock/Finite_element_analysis_project/a
 ### M74-R01 — SNAP bounded streaming transport (before F1b)
 
 [Transport redesign and resource-budget specification](AE-46-M74-R01-SNAP-Bounded-Streaming-Transport.md): retains 16 MiB individual UTF-8 frame bound, introduces provisional 64 MiB aggregate snapshot/96 MiB response envelope under existing 512 MiB container and 384 MiB observed-memory guard, staged native construction with ordered content commitment and streamed native audit/adjacency. Removes selected SNAP full-source size-limit skip and requires executed JUnit case. G3.0.4 plus exact-source E85/M7.4 validation pending; measure actual bytes and memory, no universal capacity claim. F1b held. No main writes or new branch.
+
+#### M74-R01 first validation and memory diagnosis
+
+[G3.0.4 and native results](AE-46-M74-R01-Validation-and-Memory-Diagnosis-46808741523.md): 225/225 targeted, E85/E88 all five pass, M7.4 selected full-source SNAP fails at audit request 99 during impact with worker_memory_guard_exceeded. No limit changes; added bounded failure-path memory evidence and phase measurements with two deterministic controls. Repeat exact-source validation; M74-R01 and F1b held.

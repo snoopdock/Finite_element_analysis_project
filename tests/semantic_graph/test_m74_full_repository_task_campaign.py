@@ -221,8 +221,21 @@ def test_m74_full_repository_source_derived_task_campaign(backend):
             graph, traversal_backend="reference", verify_backend_parity=True,
         )
         results = {}
+        if backend == "snap":
+            info = service.engine.traversal_engine.adapter.worker_info
+            print({"snap_phase": "initialized", "transport": info["transport"],
+                   "init_memory": info["memory"], "last_memory": info.get("last_memory"),
+                   "audit_memory": info.get("audit_memory")}, flush=True)
         for query in queries:
+            if backend == "snap":
+                print({"snap_phase": "query_start", "query": query.query_id,
+                       "last_memory": info.get("last_memory"),
+                       "audit_memory": info.get("audit_memory")}, flush=True)
             actual = service.analyze(query)
+            if backend == "snap":
+                print({"snap_phase": "query_complete", "query": query.query_id,
+                       "last_memory": info.get("last_memory"),
+                       "audit_memory": info.get("audit_memory")}, flush=True)
             expected = reference.analyze(query)
             _assert_same_semantics(actual, expected)
             assert actual.metadata["computation_backend"] == backend

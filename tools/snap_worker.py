@@ -97,11 +97,43 @@ def _memory_report():
             "container_memory_bytes": CONTAINER_MEMORY_BYTES}
 
 
+def _diagnostic_memory(report):
+    """Bounded numeric evidence only; never expose graph or environment contents."""
+    result = dict(report)
+    for path, key, selected in (
+        ("/proc/self/status", "process_kib", {"VmRSS:", "VmHWM:", "RssAnon:", "RssFile:"}),
+        ("/sys/fs/cgroup/memory.stat", "cgroup_stat_bytes", {"anon", "file", "kernel", "slab"}),
+        ("/sys/fs/cgroup/memory.events", "cgroup_events", {"low", "high", "max", "oom", "oom_kill"}),
+    ):
+        values = {}
+        try:
+            with open(path, encoding="ascii") as handle:
+                for line in handle:
+                    parts = line.split()
+                    if len(parts) >= 2 and parts[0] in selected:
+                        values[parts[0].rstrip(":")] = int(parts[1])
+        except (OSError, ValueError):
+            pass
+        result[key] = values
+    try:
+        with open("/sys/fs/cgroup/memory.peak", encoding="ascii") as handle:
+            result["cgroup_peak_bytes"] = int(handle.read().strip())
+    except (OSError, ValueError):
+        result["cgroup_peak_bytes"] = None
+    return result
+
+
+class MemoryGuardError(ValueError):
+    def __init__(self, report):
+        super().__init__("worker_memory_guard_exceeded")
+        self.memory = _diagnostic_memory(report)
+
+
 def _guard_memory():
     report = _memory_report()
     if any(value is not None and value >= MEMORY_GUARD_BYTES
            for value in (report["peak_rss_bytes"], report["cgroup_current_bytes"])):
-        _fail("worker_memory_guard_exceeded")
+        raise MemoryGuardError(report)
     return report
 
 
@@ -236,7 +268,7 @@ def _seal():
         node = graph.GetNI(0)
         if not callable(getattr(node, "GetOutEId", None)) or not callable(getattr(node, "GetInEId", None)):
             _fail("snap_python_tneanet_native_edge_id_accessors_unavailable")
-    memory = _guard_memory()
+    memory = _diagnostic_memory(_guard_memory())
     _GRAPH, _BUILD_GRAPH = graph, None
     try:
         import importlib.metadata as metadata
@@ -326,6 +358,8 @@ def _frame(request_id, status, result=None, error=None):
     if error is not None:
         value["error_code"] = str(error)[:300]
         value["error_type"] = type(error).__name__
+        if isinstance(error, MemoryGuardError):
+            value["memory"] = error.memory
     else:
         value["result"] = result
     raw = _record_bytes(value) + b"\n"
@@ -371,7 +405,7 @@ def _stream(request_id, streams, metrics=None):
         if batch:
             send(batch)
         counts[kind] = offset
-    result = {"counts": counts, "memory": _guard_memory()}
+    result = {"counts": counts, "memory": _diagnostic_memory(_guard_memory())}
     if metrics is not None:
         _METRICS["native_edge_occurrences_read"] += counts["records"]
         result["metrics"] = dict(_METRICS)

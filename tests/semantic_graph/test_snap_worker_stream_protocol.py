@@ -147,3 +147,30 @@ def test_worker_advertised_budget_rejects_oversized_snapshot_before_native_impor
     assert completed.returncode == 0
     response = json.loads(completed.stdout)
     assert response["error_code"] == "snapshot_exceeds_worker_limits"
+
+
+def test_worker_guard_error_preserves_numeric_memory_evidence():
+    # Invoke the exact guard and frame encoder in a subprocess, with a
+    # deterministic counter injection; no native SNAP import is needed.
+    code = r"""
+import runpy, sys
+m = runpy.run_path(sys.argv[1])
+g = m["_guard_memory"].__globals__
+g["_memory_report"] = lambda: {
+    "peak_rss_bytes": 384 * 1024 * 1024,
+    "cgroup_current_bytes": 123,
+    "guard_bytes": 384 * 1024 * 1024,
+    "container_memory_bytes": 512 * 1024 * 1024,
+}
+g["_diagnostic_memory"] = lambda report: dict(report, cgroup_events={"oom_kill": 0})
+try:
+    m["_guard_memory"]()
+except ValueError as exc:
+    m["_write"](m["_frame"]("test", "error", error=exc))
+"""
+    p = subprocess.run([sys.executable, "-I", "-c", code, str(WORKER)],
+                       capture_output=True, timeout=10, check=True)
+    frame = json.loads(p.stdout)
+    assert frame["error_code"] == "worker_memory_guard_exceeded"
+    assert frame["memory"]["peak_rss_bytes"] == 384 * 1024 * 1024
+    assert frame["memory"]["cgroup_events"] == {"oom_kill": 0}

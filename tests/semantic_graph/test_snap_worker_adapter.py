@@ -455,3 +455,31 @@ def test_snap_worker_rejects_wrong_snapshot_commitment(monkeypatch, fault, reaso
     with pytest.raises(SNAPWorkerProtocolError, match=reason):
         SNAPWorkerAdapter(_graph())
     assert captured["process"].poll() is not None
+
+
+def test_snap_worker_preserves_guard_failure_evidence_and_discards_worker(monkeypatch):
+    captured = {}
+    _patch_fake_worker(monkeypatch, captured)
+    adapter = SNAPWorkerAdapter(_graph())
+    process = captured["process"]
+    original = process.stdin.flush
+
+    def guarded_flush():
+        original()
+        request = json.loads(process.pending)
+        if request["operation"] == "audit":
+            process.output = [adapter._json_bytes({
+                "schema_version": adapter.PROTOCOL, "request_id": request["request_id"],
+                "status": "error", "error_code": "worker_memory_guard_exceeded",
+                "memory": {"peak_rss_bytes": 384 * 1024 * 1024,
+                           "cgroup_current_bytes": 256 * 1024 * 1024},
+            }) + b"\n"]
+
+    monkeypatch.setattr(process.stdin, "flush", guarded_flush)
+    with pytest.raises(SNAPWorkerProtocolError, match="worker_memory_guard_exceeded") as exc:
+        adapter.refresh_native_audit()
+    evidence = adapter.worker_info["memory_guard_failure"]
+    assert evidence["operation"] == "audit"
+    assert evidence["memory"]["peak_rss_bytes"] == 384 * 1024 * 1024
+    assert "peak_rss_bytes" in str(exc.value)
+    assert adapter._process is None
