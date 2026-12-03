@@ -233,11 +233,20 @@ F2F1_ORIGINALS = {
     "tests/structural_organization/test_f2e2_identity_contract.py": "c92ffaff6385c4470d899248c54815dbb3f208fe",
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "b447202ac79d0201ee018f41f4a5ade201bc5905",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "5c5e62630a6fc6f440273ea7e7bc440fb09ab51f",
+}
 F2F1_ADDITIONS = {
     "docs/audit-engine/AE-46-S1.20-F2f.1-Context-Witness-and-Evidence-Boundary.md",
     "tests/structural_organization/test_f2f1_witness_boundary.py",
     "validation/profiles/G3.0.21.yaml",
+}
 F2E5_ACCEPTED_TREE = "db4d02dec8bb295b4f631b7248ce07ca44a2c26a"
+F2F1_CORRECTION_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "e88acb0b3e806c2cd446b98ccfaa4f41825ffb00",
+    "docs/audit-engine/AE-46-S1.20-F2f.1-Context-Witness-and-Evidence-Boundary.md": "b7e99c8eaf9833e3222475df2e323d3094804a4d",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "d8401ccd5c089a94fae3944eadb3c5a926786bd2",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "c2baff87c04b394e61b9fd6ccd8a63af801575a6"
+}
+F2F1_FAILED_TREE = "59790314c0683613cbbb3acd04eeba01348339dc"
 EXPECTED_ENTRY_COUNT = 2493
 
 
@@ -310,7 +319,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    accepted_f2e5_record = restore_rows(rows, F2F1_ORIGINALS, F2F1_ADDITIONS)
+    failed_f2f1 = restore_rows(rows, F2F1_CORRECTION_ORIGINALS, set())
+    assert git_tree(failed_f2f1) == F2F1_FAILED_TREE
+    record_testsuite_property("f2f1_reconstructed_failed_tree", F2F1_FAILED_TREE)
+    accepted_f2e5_record = restore_rows(failed_f2f1, F2F1_ORIGINALS, F2F1_ADDITIONS)
     assert git_tree(accepted_f2e5_record) == F2E5_ACCEPTED_TREE
     record_testsuite_property("f2f1_reconstructed_f2e5_acceptance_tree", F2E5_ACCEPTED_TREE)
     accepted_f2e4_record = restore_rows(accepted_f2e5_record, F2E5_ORIGINALS, set())

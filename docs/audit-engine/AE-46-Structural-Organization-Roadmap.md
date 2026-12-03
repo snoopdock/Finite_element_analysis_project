@@ -1354,3 +1354,7 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 ### S1.20 F2f.1 — Context, witness and evidence boundary (pending)
 
 [Investigation and finite sequence](AE-46-S1.20-F2f.1-Context-Witness-and-Evidence-Boundary.md), baseline 1ed4c6a9651db44a81af302ff5249a855c28f8c0. Source anchors and tracked candidate census, eight characterization cases for occurrence loss, orientation, examined vs discovered, path existence vs coverage, context binding, schema vs association, nested ownership. G3.0.21 (58 modules) pending; no source relocation, schema or authority change. F2f.2 measured classification and specification before detached F2f.3, conditional F2f.4 and F2f.5 acceptance; F2g binding follows. General F2d hold, S1.20 partial, OI remain open.
+
+#### F2f.1 — Collection failure and correction pending
+
+[Run 47069630232 and correction](AE-46-S1.20-F2f.1-Context-Witness-and-Evidence-Boundary.md#5-run-47069630232--collection-failure-and-correction-2026-12-03): 53/53 independent, target collection aborted by two missing closing braces in cumulative inverse-tree constants. No targeted witness qualification. Restore exact intended declarations, preserve failed tree and previous tree anchors; G3.0.21 unchanged, 818 expected. OI-11 syntax preflight residual recorded. F2f.1 pending, F2f.2 held. No production change.
