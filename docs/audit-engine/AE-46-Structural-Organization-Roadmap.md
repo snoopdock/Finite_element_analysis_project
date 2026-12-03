@@ -1406,3 +1406,11 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 #### F2g.2 — Second failure and historical reference correction pending
 
 [Run 47152032371](AE-46-S1.20-F2g.2-Per-Call-Analyzer-Binding-Contract.md#6-run-47152032371--second-failure-historical-object-reference-correction-2026-12-03), source 2947b250b4b05c49867421d69b846461b37c618a: 963/966, 53/53 independent, all 960 prior identities retained and six new passed; measured 62 exact imports and 268 binding candidates. Three historical reader/refusal tests failed during fixture acquisition: unintended 2494 -> 2497 substitution inside OBJECT hash. Actual historical blob unchanged. Restore exact validated literal, preserve both failed trees, no lowered assertions or production change. G3.0.26 unchanged; F2g.2 pending, F2g.3 held, OI-11/12 updated.
+
+#### F2g.2 — Corrected scoped acceptance
+
+[Run 47153805071](AE-46-S1.20-F2g.2-Per-Call-Analyzer-Binding-Contract.md#7-run-47153805071--corrected-scoped-acceptance-2026-12-03), source b8ccfa19a7fd0145cc33b7c79893251154645b00: 966/966 targeted, 53/53 independent, exact 960+6 identities, both failed-tree anchors, all three historical cases recovered and historical property identical, 588 runtime hashes unchanged. Measured 62 direct imports, 268 candidates, five Python binding/patch intersection paths; no external caller closure. F2g.2 accepted within contract/characterization scope, broader editing/import preflight open.
+
+### F2g.3 — Detached analyzer-binding qualification (pending)
+
+[Finite experimental campaign](AE-46-S1.20-F2g.3-Detached-Analyzer-Binding-Qualification.md): B1–B9 restricted reference scope, fresh bound analyzers, independently checked witness and actual legacy projection/real traversal, owned call receipt and terminal machine dispositions. Seven positive, fifteen fault, five admission and two lifecycle cases; G3.0.27 (64 selectors, expected 995). No production change, native or IMPACT candidate admission, no mandatory human approval. F2g.4 conditional, S1.20 partial and OI open.
