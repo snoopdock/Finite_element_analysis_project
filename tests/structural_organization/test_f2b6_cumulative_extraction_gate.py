@@ -149,6 +149,13 @@ F2E2_ADDITIONS = {
     "validation/profiles/G3.0.18.yaml",
 }
 F2E1_TESTED_TREE = "6e8472d370122b582fa2f488d46d3dc60331749d"
+F2E2_ACCEPTANCE_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "dba9fc1bde375747f33477987b65ec1f18e72c40",
+    "docs/audit-engine/AE-46-S1.20-F2e.2-Identity-Contract-and-Consumer-Ledger.md": "48d4f5bbcb6bca3cb39e693ea0100d51f24c2ee5",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "2da4eff24f7eb9a07e369c22a3c132c153ce2136",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "550198533ce52fc639a1552f755393297ce32ca9",
+}
+F2E2_TESTED_TREE = "269d4c9b53ffcf4f71ebf349e0fbfebd55d28ef1"
 EXPECTED_ENTRY_COUNT = 2482
 
 
@@ -221,7 +228,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    accepted_f2e1 = restore_rows(rows, F2E2_ORIGINALS, F2E2_ADDITIONS)
+    accepted_f2e2 = restore_rows(rows, F2E2_ACCEPTANCE_ORIGINALS, set())
+    assert git_tree(accepted_f2e2) == F2E2_TESTED_TREE
+    record_testsuite_property("f2e2_reconstructed_accepted_tested_tree", F2E2_TESTED_TREE)
+    accepted_f2e1 = restore_rows(accepted_f2e2, F2E2_ORIGINALS, F2E2_ADDITIONS)
     assert git_tree(accepted_f2e1) == F2E1_TESTED_TREE
     record_testsuite_property("f2e2_reconstructed_f2e1_tested_tree", F2E1_TESTED_TREE)
     accepted_f2d5 = restore_rows(accepted_f2e1, F2E1_ORIGINALS, F2E1_ADDITIONS)
