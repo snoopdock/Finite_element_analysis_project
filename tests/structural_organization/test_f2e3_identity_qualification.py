@@ -113,8 +113,58 @@ def test_value_domain_discrimination_and_permutation():
 
 @pytest.mark.parametrize("namespace", ["", "Graph", "a:b", "a\x00b", "é", "a"*65, 1])
 def test_namespace_refusal(namespace):
-    with pytest.raises(Refusal, match="namespace"):
-        identify(namespace, None)
+    # All public namespace-bearing boundaries must reject the same input
+    # before inspecting an independently inadmissible payload or claim.
+    for call in (lambda: frame(namespace, object()),
+                 lambda: identify(namespace, None),
+                 lambda: identify(namespace, object()),
+                 lambda: read_verified(b"not-json", namespace, None)):
+        with pytest.raises(Refusal, match="^namespace$"):
+            call()
+
+
+def test_namespace_refusal_precedes_formatting_encoding_and_hashing(monkeypatch):
+    module = importlib.import_module("f2e3_experiment")
+    calls = []
+
+    class Hostile:
+        def __radd__(self, other):
+            calls.append("concat")
+            raise AssertionError("invalid namespace used in concatenation")
+
+        def __str__(self):
+            calls.append("str")
+            raise AssertionError("invalid namespace coerced")
+
+    class StringSubclass(str):
+        def __radd__(self, other):
+            calls.append("concat")
+            raise AssertionError("namespace subclass used in concatenation")
+
+    def unexpected(*args, **kwargs):
+        calls.append("encoding-or-hash")
+        raise AssertionError("invalid namespace reached computation")
+
+    with monkeypatch.context() as m:
+        m.setattr(module, "canonical", unexpected)
+        # Replace the fixture's module binding, not shared hashlib state.
+        m.setattr(module, "hashlib", types.SimpleNamespace(sha256=unexpected))
+        for namespace in (Hostile(), StringSubclass("graph"), None, True, 1, b"graph"):
+            for call in (lambda: frame(namespace, None),
+                         lambda: identify(namespace, None),
+                         lambda: read_verified(b"null", namespace, None)):
+                with pytest.raises(Refusal, match="^namespace$"):
+                    call()
+    assert calls == []
+
+
+def test_namespace_inclusive_boundaries_and_preimage():
+    for name in ("a", "a" + "-" * 63, "a0-9"):
+        raw = b"null"
+        assert frame(name, None) == b"ae46-id-exp/v1\0" + name.encode("ascii") + b"\0" + raw
+        claim = expected(name, raw)
+        assert identify(name, None) == claim
+        assert read_verified(raw, name, claim) is None
 
 
 def test_reader_version_namespace_and_payload_binding():

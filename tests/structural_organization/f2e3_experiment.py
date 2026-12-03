@@ -173,7 +173,11 @@ def frame(namespace, value):
 
 
 def identify(namespace, value):
-    return VERSION + ":" + namespace + ":" + hashlib.sha256(frame(namespace, value)).hexdigest()
+    # Establish admission before formatting the caller-supplied namespace.
+    # frame validates the exact namespace type/grammar before payload encoding.
+    preimage = frame(namespace, value)
+    digest = hashlib.sha256(preimage).hexdigest()
+    return VERSION + ":" + namespace + ":" + digest
 
 
 def read_verified(raw, namespace, claimed_id):

@@ -178,6 +178,15 @@ F2E3_REFINEMENT_ORIGINALS = {
     "docs/audit-engine/AE-46-S1.20-F2e.3-Experimental-Identity-Qualification.md": "d431537d7c672625c13f02f937b12628e0ba2c63",
 }
 F2E3_PRE_REFINEMENT_TREE = "dc7e75143cb16a11628c2e69141fec8a9be3c47f"
+F2E3_CORRECTION_ORIGINALS = {
+    "tests/structural_organization/f2e3_experiment.py": "5f9594859455e68c0456b43d1d5001f6f0f7ae14",
+    "tests/structural_organization/test_f2e3_identity_qualification.py": "0e0944c0302ef868716a11c69b9be9039a14a507",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "aa8b373d3a7c7b82b4e0615a15ce846c563bcad4",
+    "docs/audit-engine/AE-46-S1.20-F2e.3-Experimental-Identity-Qualification.md": "47081e7d1000fffda194360a2496e532cd1e1f8a",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "778985af8dc2788b6f467a477dd9bfcf2b3eb0ea",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "76f8785802e3c86b651fbba83211e010777ce513",
+}
+F2E3_FAILED_TREE = "13d9e955714cdfb47824dbfec13f19cac5ba9346"
 EXPECTED_ENTRY_COUNT = 2486
 
 
@@ -250,7 +259,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    pre_refinement = restore_rows(rows, F2E3_REFINEMENT_ORIGINALS, set())
+    failed_f2e3 = restore_rows(rows, F2E3_CORRECTION_ORIGINALS, set())
+    assert git_tree(failed_f2e3) == F2E3_FAILED_TREE
+    record_testsuite_property("f2e3_reconstructed_failed_tree", F2E3_FAILED_TREE)
+    pre_refinement = restore_rows(failed_f2e3, F2E3_REFINEMENT_ORIGINALS, set())
     assert git_tree(pre_refinement) == F2E3_PRE_REFINEMENT_TREE
     record_testsuite_property("f2e3_reconstructed_pre_refinement_tree", F2E3_PRE_REFINEMENT_TREE)
     accepted_f2e2_record = restore_rows(pre_refinement, F2E3_ORIGINALS, F2E3_ADDITIONS)

@@ -1330,3 +1330,7 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 ### S1.20 F2e.3 — Detached experimental identity qualification (pending)
 
 [Experimental specification and controls](AE-46-S1.20-F2e.3-Experimental-Identity-Qualification.md), baseline 3f948e4ab4aa675ec60164c9df516e6ee291ab9a. Fixed versioned namespace frame and bounded restricted JSON value/wire grammar; independent literal vectors, refusal and limit controls, exact legacy global binding counterexample, trusted pickle and four installed comparison probes with two actual historical-store refusals. G3.0.19 (56 selectors) pending. Candidate stays outside production distribution; no codec migration or identity relocation. F2e.4 depends on measured evidence and explicit old-global compatibility decision. General F2d hold, S1.20 partial, OI-08–14 open.
+
+#### F2e.3 initial execution — correction pending
+
+[Run 47030998823 and bounded correction](AE-46-S1.20-F2e.3-Experimental-Identity-Qualification.md#4-run-47030998823--failure-evidence-and-bounded-correction-2026-12-03): 802/803 targeted, 53/53 independent, all 744 prior cases retained; one experimental namespace validation-order TypeError. Global binding counterexample and four installed comparison probes passed, including two same-content historical reader refusal pairs. Correct admission before formatting/hash; extend original refusal cases and two new behavioral controls; expected 805 targeted using G3.0.19. No production or profile changes; F2e.3 unaccepted, F2e.4 held.
