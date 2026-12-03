@@ -1398,3 +1398,7 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 ### F2g.2 — Per-call binding and publication contract (pending)
 
 [Measured import inventory and B1–B9 specification](AE-46-S1.20-F2g.2-Per-Call-Analyzer-Binding-Contract.md): preserve module-local and persistent-instance patch behavior, explicit consumer factory mapping, owned call scope, operation/source/graph/context/intent correspondence, accounting, machine-only refusal and prepublication verification. Six controls, G3.0.26 (63 selectors, 966 expected). No runtime move; F2g.3 conditional on measured candidate ledger and patch classification, general F2d hold and S1.20 partial.
+
+#### F2g.2 — Collection failure and correction pending
+
+[Run 47148266546 and correction](AE-46-S1.20-F2g.2-Per-Call-Analyzer-Binding-Contract.md#5-run-47148266546--collection-incident-and-bounded-correction-2026-12-03), source 310e284ae2d462d8266eb5f9820f27517f22dc25: 53/53 independent, targeted collection failed on misspelled helper import, no targeted cases executed. Correct module name only; preserve all six controls and exact historical ledger independently reconfirmed from G3.0.25 artifact, failed tree and inverse chain. G3.0.26 unchanged, 966 expected; no production/main change. F2g.3 held, OI-11/12 updated.

@@ -346,6 +346,14 @@ F2G2_ADDITIONS = set([
     "tests/structural_organization/test_f2g2_binding_contract.py",
     "validation/profiles/G3.0.26.yaml"
 ])
+F2G2_FAILED_TREE = "0858b7197215a25924e6264a6cd46b04ca757513"
+F2G2_CORRECTION_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "53e16491044bd8f665c967089b933298d5f4ca94",
+    "tests/structural_organization/test_f2g2_binding_contract.py": "fb84d9655a0b3639786ec14e378de220caccf4f8",
+    "docs/audit-engine/AE-46-S1.20-F2g.2-Per-Call-Analyzer-Binding-Contract.md": "d85488e5ec391b48bfc8a91a99836cf79e2f6332",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "b5b8a1f1f1a57dca479dc9d54c7c1e6c37aeb063",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "2993c5e55cdf9e148cdeb9e611b4cd3db48b50bd"
+}
 EXPECTED_ENTRY_COUNT = 2510
 
 
@@ -418,7 +426,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    tested_f2g1 = restore_rows(rows, F2G2_ORIGINALS, F2G2_ADDITIONS)
+    failed_f2g2 = restore_rows(rows, F2G2_CORRECTION_ORIGINALS, set())
+    assert git_tree(failed_f2g2) == F2G2_FAILED_TREE
+    record_testsuite_property("f2g2_reconstructed_failed_tree", F2G2_FAILED_TREE)
+    tested_f2g1 = restore_rows(failed_f2g2, F2G2_ORIGINALS, F2G2_ADDITIONS)
     assert git_tree(tested_f2g1) == F2G1_TESTED_TREE
     record_testsuite_property("f2g2_reconstructed_f2g1_tested_tree", F2G1_TESTED_TREE)
     tested_f2f4 = restore_rows(tested_f2g1, F2G1_ORIGINALS, F2G1_ADDITIONS)

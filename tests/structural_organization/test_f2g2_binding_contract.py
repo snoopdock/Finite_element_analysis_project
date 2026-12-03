@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 from unittest.mock import patch
 
-import f2g1_analyzer_binding as prior
+import test_f2g1_analyzer_binding as prior
 from tools.scan_f1_compatibility import scan
 
 ROOT = Path(__file__).resolve().parents[2]
