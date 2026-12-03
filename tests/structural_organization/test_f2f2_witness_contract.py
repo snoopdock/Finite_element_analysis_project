@@ -41,6 +41,7 @@ EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2g.1-Analyzer-Binding-and-Auton
 EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2g.2-Per-Call-Analyzer-Binding-Contract.md","tests/structural_organization/test_f2g2_binding_contract.py","validation/profiles/G3.0.26.yaml"])
 EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2g.3-Detached-Analyzer-Binding-Qualification.md","tests/structural_organization/test_f2g3_detached_binding.py","validation/profiles/G3.0.27.yaml"])
 EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2g.3-R2-Technical-Review-and-Verification-Boundary.md","tests/structural_organization/test_f2g3_r2_verification_boundary.py","validation/profiles/G3.0.28.yaml"])
+EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2g.3-R3-Recoverable-Evidence-Bundle.md","tests/structural_organization/test_f2g3_r3_evidence_bundle.py","validation/profiles/G3.0.29.yaml"])
 REVIEWED = {
     "audit_engine/semantic_audit/ae13/bindings.py": "bd8dac0890d886267eea5056bb327053f84886f1",
     "audit_engine/semantic_audit/ae13/admission.py": "137d3c2cd49560f94b012245c286062d1fcf91a9",
@@ -100,7 +101,7 @@ def test_measured_f2f1_consumer_ledger(record_testsuite_property):
                        token=token,dotted=dotted,extra_signals={"witness_fields":field},
                        all_regular=True,schema="ae46/f2f2-consumer-ledger/v1")
     rows = {r["path"]:r for r in report["rows"]}
-    assert len(rows)==2516 and report["statuses"]=={"excluded_opaque_format":13,"scanned":2503}
+    assert len(rows)==2519 and report["statuses"]=={"excluded_opaque_format":13,"scanned":2506}
     for path,sha in REVIEWED.items():
         assert rows[path]["blob"]==sha
     direct = {p:sorted({i["symbol"] for i in row.get("target_imports",[])

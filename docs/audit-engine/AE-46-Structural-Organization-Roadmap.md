@@ -1422,3 +1422,11 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 #### F2g.3-R2 — Verification-boundary correction (pending)
 
 [Technical/literature review and finite correction](AE-46-S1.20-F2g.3-R2-Technical-Review-and-Verification-Boundary.md): preserve original candidate intact; paired old accept/new refuse for nine source-derived gaps, seven exact positive projections, two accounting controls. G3.0.28, 65 selectors, 1013 expected. R3 recoverable evidence bundle and R4 independent experimental expansion before F2g.4 conditional minimal integration; no production modification. OI extensions recorded; S1.20 partial, F2d hold.
+
+#### F2g.3-R2 — Finite verification-boundary acceptance
+
+[Run 47175750905](AE-46-S1.20-F2g.3-R2-Technical-Review-and-Verification-Boundary.md#6-run-47175750905--r2-finite-qualification-accepted-2026-12-03): 1013/1013, 53/53 independent, exact 995+18 identities, nine original-accept/corrected-refuse faults, seven identical positive receipts, two accounting controls. Runtime unchanged. Accepted within finite reference scope.
+
+#### F2g.3-R3 — Recoverable evidence bundle (pending)
+
+[Protocol and finite experiment](AE-46-S1.20-F2g.3-R3-Recoverable-Evidence-Bundle.md): six immutable parts, domain-separated manifest, fresh semantic reader and capacity/refusal controls. 32 new cases, G3.0.29 expected 1045, no production or persistence migration. R4 then conditional F2g.4; no native, IMPACT, crash-durability or protected-checker claim.
