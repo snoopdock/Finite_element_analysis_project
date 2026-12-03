@@ -1334,3 +1334,7 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 #### F2e.3 initial execution — correction pending
 
 [Run 47030998823 and bounded correction](AE-46-S1.20-F2e.3-Experimental-Identity-Qualification.md#4-run-47030998823--failure-evidence-and-bounded-correction-2026-12-03): 802/803 targeted, 53/53 independent, all 744 prior cases retained; one experimental namespace validation-order TypeError. Global binding counterexample and four installed comparison probes passed, including two same-content historical reader refusal pairs. Correct admission before formatting/hash; extend original refusal cases and two new behavioral controls; expected 805 targeted using G3.0.19. No production or profile changes; F2e.3 unaccepted, F2e.4 held.
+
+#### F2e.3 — scoped experimental acceptance
+
+[Run 47035039267](AE-46-S1.20-F2e.3-Experimental-Identity-Qualification.md#5-run-47035039267--scoped-acceptance-2026-12-03), tested 9284c2e34c22e2843dea219584bded7353ca5431: 805/805 targeted, 53/53 independent, 61/61 new experimental cases, all 803 prior identities preserved plus two, four installed comparisons and twelve prior probes. Namespace refusal incident resolved; global-binding and same-content reader incompatibility counterexamples reproduced. F2e.4 eligible for bounded adjudication of compatibility-preserving minimal extraction or explicit hold, not automatic relocation. Wholesale alias relocation and unversioned codec substitution refused; general F2d hold, S1.20 partial, residual OI open. No production/main changes.
