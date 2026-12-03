@@ -36,7 +36,7 @@ def test_query_intent_and_admission_consumer_census(record_testsuite_property):
                   all_regular=True, schema="ae46/f2d1-query-boundary-census/v1")
     rows = report["rows"]
     assert report["commit"] == git(ROOT, "rev-parse", "HEAD").decode().strip()
-    assert len(rows) == 2490
+    assert len(rows) == 2493
     assert all(r["status"] in {"scanned", "excluded_opaque_format"} for r in rows)
     assert not any(r.get("ast_status") == "parse_error" or r.get("unresolved_relative") for r in rows)
     assert sum(r["status"] == "excluded_opaque_format" for r in rows) == 13

@@ -226,7 +226,19 @@ F2E5_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "9d9f39f29076b8b7a53fa6584817b65a9df46d83",
 }
 F2E4_ACCEPTED_TREE = "8197c690dd69064008e681401a07c15500648026"
-EXPECTED_ENTRY_COUNT = 2490
+F2F1_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "e58c5fcf9db1e05581be45db69d033950db1d462",
+    "tests/structural_organization/test_f2d1_query_boundary.py": "5a5a0dafc07d9121dbce9f00f2fb1601e87306c4",
+    "tests/structural_organization/test_f2e1_identity_boundary.py": "b3a05effa4c15d7821ea216a5deb28dba0f02e89",
+    "tests/structural_organization/test_f2e2_identity_contract.py": "c92ffaff6385c4470d899248c54815dbb3f208fe",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "b447202ac79d0201ee018f41f4a5ade201bc5905",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "5c5e62630a6fc6f440273ea7e7bc440fb09ab51f",
+F2F1_ADDITIONS = {
+    "docs/audit-engine/AE-46-S1.20-F2f.1-Context-Witness-and-Evidence-Boundary.md",
+    "tests/structural_organization/test_f2f1_witness_boundary.py",
+    "validation/profiles/G3.0.21.yaml",
+F2E5_ACCEPTED_TREE = "db4d02dec8bb295b4f631b7248ce07ca44a2c26a"
+EXPECTED_ENTRY_COUNT = 2493
 
 
 def blob_id(data):
@@ -298,7 +310,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    accepted_f2e4_record = restore_rows(rows, F2E5_ORIGINALS, set())
+    accepted_f2e5_record = restore_rows(rows, F2F1_ORIGINALS, F2F1_ADDITIONS)
+    assert git_tree(accepted_f2e5_record) == F2E5_ACCEPTED_TREE
+    record_testsuite_property("f2f1_reconstructed_f2e5_acceptance_tree", F2E5_ACCEPTED_TREE)
+    accepted_f2e4_record = restore_rows(accepted_f2e5_record, F2E5_ORIGINALS, set())
     assert git_tree(accepted_f2e4_record) == F2E4_ACCEPTED_TREE
     record_testsuite_property("f2e5_reconstructed_f2e4_acceptance_tree", F2E4_ACCEPTED_TREE)
     accepted_f2e4 = restore_rows(accepted_f2e4_record, F2E4_ACCEPTANCE_ORIGINALS, set())
@@ -442,6 +457,10 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert projection["id"] == "G3.0.20" and projection["regression"] == experimental["regression"]
     assert projection["target_tests"] == experimental["target_tests"] + ["tests/structural_organization/test_f2e4_edge_projection.py"]
     assert len(set(projection["target_tests"])) == 57
+    witness = profile("G3.0.21")
+    assert witness["id"] == "G3.0.21" and witness["regression"] == projection["regression"]
+    assert witness["target_tests"] == projection["target_tests"] + ["tests/structural_organization/test_f2f1_witness_boundary.py"]
+    assert len(set(witness["target_tests"])) == 58
 
 
 def test_exact_runtime_relocation_and_dependency_direction():
