@@ -109,8 +109,8 @@ def census():
     report = scan(ROOT, symbols=SYMBOLS, anchors=ANCHORS, token=token,
                   dotted=dotted, all_regular=True, schema="ae46/f2e2-identity-census/v1")
     rows = {r["path"]: r for r in report["rows"]}
-    assert len(rows) == 2493 and report["entry_count"] == 2493
-    assert report["statuses"] == {"excluded_opaque_format": 13, "scanned": 2480}
+    assert len(rows) == 2496 and report["entry_count"] == 2496
+    assert report["statuses"] == {"excluded_opaque_format": 13, "scanned": 2483}
     direct = {p: sorted({i["symbol"] for i in r.get("target_imports", [])
                          if i["module"] in ANCHORS}) for p, r in rows.items()}
     direct = {p: names for p, names in direct.items() if names}
@@ -148,8 +148,9 @@ def test_measured_f2e1_candidate_inventory_and_classification(census, record_tes
         "tests/structural_organization/test_f2f1_witness_boundary.py",
         "validation/profiles/G3.0.21.yaml",
     }
+    f2f2_intervention = set(["docs/audit-engine/AE-46-S1.20-F2f.2-Neutral-Witness-and-Consumer-Projection-Specification.md","tests/structural_organization/test_f2f2_witness_contract.py","validation/profiles/G3.0.22.yaml"])
     unchanged = {p: sha for p, sha in candidates.items()
-                 if p not in INTERVENTION | f2e3_intervention | f2e4_intervention | f2f1_intervention}
+                 if p not in INTERVENTION | f2e3_intervention | f2e4_intervention | f2f1_intervention | f2f2_intervention}
     # The exact prior identity blob is restored by the inverse tree gate.
     unchanged["audit_engine/semantic_audit/graph/analysis/identity.py"] = "cba61758a5727d24f7494b79c1616b9947c2fa0a"
     # Packaging probe was a measured historical candidate; restore its exact
