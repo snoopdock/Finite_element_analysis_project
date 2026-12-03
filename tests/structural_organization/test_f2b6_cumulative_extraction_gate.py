@@ -172,6 +172,12 @@ F2E3_ADDITIONS = {
     "validation/profiles/G3.0.19.yaml",
 }
 F2E2_ACCEPTED_TREE = "f96da34940c4875840c618fd9d7c381af485502e"
+F2E3_REFINEMENT_ORIGINALS = {
+    "tests/structural_organization/test_f2b3_packaging_integrity.py": "8f7e2fc0404f6d8c5a6b00e771e0f6f1e3545c1f",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "73648844766a1ede4d7993ff5d73ac3d4a1cd01b",
+    "docs/audit-engine/AE-46-S1.20-F2e.3-Experimental-Identity-Qualification.md": "d431537d7c672625c13f02f937b12628e0ba2c63",
+}
+F2E3_PRE_REFINEMENT_TREE = "dc7e75143cb16a11628c2e69141fec8a9be3c47f"
 EXPECTED_ENTRY_COUNT = 2486
 
 
@@ -244,7 +250,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    accepted_f2e2_record = restore_rows(rows, F2E3_ORIGINALS, F2E3_ADDITIONS)
+    pre_refinement = restore_rows(rows, F2E3_REFINEMENT_ORIGINALS, set())
+    assert git_tree(pre_refinement) == F2E3_PRE_REFINEMENT_TREE
+    record_testsuite_property("f2e3_reconstructed_pre_refinement_tree", F2E3_PRE_REFINEMENT_TREE)
+    accepted_f2e2_record = restore_rows(pre_refinement, F2E3_ORIGINALS, F2E3_ADDITIONS)
     assert git_tree(accepted_f2e2_record) == F2E2_ACCEPTED_TREE
     record_testsuite_property("f2e3_reconstructed_f2e2_acceptance_tree", F2E2_ACCEPTED_TREE)
     accepted_f2e2 = restore_rows(accepted_f2e2_record, F2E2_ACCEPTANCE_ORIGINALS, set())

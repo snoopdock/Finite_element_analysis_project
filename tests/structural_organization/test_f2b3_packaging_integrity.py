@@ -527,7 +527,26 @@ if sys.argv[2] == "complete":
     result["historical_store"] = verified["graph_fingerprint"]
     head = json.loads((root/"HEAD.json").read_bytes())
     receipt = json.loads((root/"commits"/(head["receipt_sha256"]+".json")).read_bytes())
-    receipt["graph_fingerprint"] = known
+    # Use the same historical graph content, not the unrelated small oracle.
+    # This discriminates a codec change from a changed graph.
+    view = store.current_view()
+    assert legacy.graph_fingerprint(view.graph) == verified["graph_fingerprint"]
+    payload = view.graph.to_dict()
+    payload["nodes"] = sorted(payload["nodes"], key=lambda x: (
+        x["id"], x["type"], legacy._canonical_json(x)))
+    payload["edges"] = sorted(payload["edges"], key=lambda x: (
+        x["source"], x["target"], x["relation"], legacy._canonical_json(x)))
+    graph_id = probe["identify"]("graph", payload)
+    graph_wire = probe["canonical"](payload)
+    assert probe["read_verified"](graph_wire,"graph",graph_id) == payload
+    try:
+        probe["read_verified"](graph_wire,"graph",verified["graph_fingerprint"])
+    except probe["Refusal"]:
+        pass
+    else:
+        raise AssertionError("historical graph label passed experimental reader")
+    result["same_content_experimental_graph"] = graph_id
+    receipt["graph_fingerprint"] = graph_id
     def wire(value):
         return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":"),allow_nan=False).encode()+b"\n"
     blob = wire(receipt)
@@ -764,6 +783,9 @@ def test_f2b3_clean_installed_query_and_replay_distributions(tmp_path, record_te
     assert all(p["legacy_function_pickles"] == 4 and p["old_to_experimental"] == "refused" for p in identity)
     assert sum(p["new_to_old"] == "refused" for p in identity) == 2
     assert sum(p["historical_store"] is not None for p in identity) == 2
+    historical_ids = [p["same_content_experimental_graph"] for p in identity
+                      if p["historical_store"] is not None]
+    assert len(historical_ids) == 2 and len(set(historical_ids)) == 1
     record_testsuite_property("f2e3_installed_identity_readers", json.dumps(identity, sort_keys=True))
     complete = [p["replay"] for p in all_probes if p["tier"] == "complete"]
     assert len(complete) == 6 and complete[0] is not None
