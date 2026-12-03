@@ -295,7 +295,24 @@ F2F3_ADDITIONS = set([
     "docs/audit-engine/AE-46-S1.20-F2f.3-Detached-Witness-Qualification.md",
     "validation/profiles/G3.0.23.yaml"
 ])
-EXPECTED_ENTRY_COUNT = 2501
+F2F3_TESTED_TREE = "8925a8699db3d8b34bc5546b91a188e2897a3d73"
+F2F4_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "274b592ec27d49ac5e11d4bd576ab03d1ed721bd",
+    "tests/structural_organization/test_f2d1_query_boundary.py": "8192debc3c1b8b4e385ded5360d867f5d5551073",
+    "tests/structural_organization/test_f2e1_identity_boundary.py": "3547dc6f696792bfb71a7a2b78f110699b29e8e9",
+    "tests/structural_organization/test_f2e2_identity_contract.py": "f877a58dc0d20c254a235d477dfd76e3c8928fe5",
+    "tests/structural_organization/test_f2f1_witness_boundary.py": "077b37fbe85b37d801bb2414d074279a46aebb58",
+    "tests/structural_organization/test_f2f2_witness_contract.py": "3c63db9823c8fa0fdee0dc2f333345c54b8075c8",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "3124751cb9a0674f7a517850ee7570d5bce51e1d",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "cbe3376c696cfb1ac5d4c39965fb07e851de73b7",
+    "docs/audit-engine/AE-46-S1.20-F2f.3-Detached-Witness-Qualification.md": "3c2329607b3a789e251d0b48b81c0ce351f8f9cd"
+}
+F2F4_ADDITIONS = set([
+    "docs/audit-engine/AE-46-S1.20-F2f.4-Witness-Extraction-Adjudication.md",
+    "tests/structural_organization/test_f2f4_extraction_boundary.py",
+    "validation/profiles/G3.0.24.yaml"
+])
+EXPECTED_ENTRY_COUNT = 2504
 
 
 def blob_id(data):
@@ -367,7 +384,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    accepted_f2f2 = restore_rows(rows, F2F3_ORIGINALS, F2F3_ADDITIONS)
+    tested_f2f3 = restore_rows(rows, F2F4_ORIGINALS, F2F4_ADDITIONS)
+    assert git_tree(tested_f2f3) == F2F3_TESTED_TREE
+    record_testsuite_property("f2f4_reconstructed_f2f3_tested_tree", F2F3_TESTED_TREE)
+    accepted_f2f2 = restore_rows(tested_f2f3, F2F3_ORIGINALS, F2F3_ADDITIONS)
     assert git_tree(accepted_f2f2) == F2F2_ACCEPTED_TREE
     record_testsuite_property("f2f3_reconstructed_f2f2_acceptance_tree", F2F2_ACCEPTED_TREE)
     tested_f2f2 = restore_rows(accepted_f2f2, F2F2_ACCEPTANCE_ORIGINALS, set())
@@ -541,6 +561,10 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert witness_experiment["id"] == "G3.0.23" and witness_experiment["regression"] == contract["regression"]
     assert witness_experiment["target_tests"] == contract["target_tests"] + ["tests/structural_organization/test_f2f3_witness_qualification.py"]
     assert len(set(witness_experiment["target_tests"])) == 60
+    adjudication = profile("G3.0.24")
+    assert adjudication["id"] == "G3.0.24" and adjudication["regression"] == witness_experiment["regression"]
+    assert adjudication["target_tests"] == witness_experiment["target_tests"] + ["tests/structural_organization/test_f2f4_extraction_boundary.py"]
+    assert len(set(adjudication["target_tests"])) == 61
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

@@ -1374,3 +1374,11 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 ### S1.20 F2f.3 — Detached witness experimental qualification (pending)
 
 [Specification and finite experimental campaign](AE-46-S1.20-F2f.3-Detached-Witness-Qualification.md): baseline ad2eebd9f4170c45903fea9839567ed67f255be4, test-only W1–W8 restricted candidate, 81 independent finite oracle cells, literal and adversarial controls, current actual writer/consumer comparisons and four clean installed probes. G3.0.23, 60 selectors, expected 947 targeted and 53 independent. No runtime migration or extraction; F2f.4 conditional on measured evidence, general F2d hold and S1.20 partial.
+
+#### F2f.3 — Scoped detached experimental acceptance
+
+[Run 47140981565](AE-46-S1.20-F2f.3-Detached-Witness-Qualification.md#5-run-47140981565--scoped-acceptance-2026-12-03), source 5aa2d10d094843e507ab29d0eef4776a4b161f5d: 947/947 targeted, 53/53 independent, 122/122 new and all 825 prior identities retained; exact historical ledger, 588 runtime hashes and distribution memberships unchanged. 81 finite oracle cases, actual writer/projection, four installed comparison environments (36 cases), non-injective pair and refusal reproduced. W1–W8 scoped to detached fixtures, not runtime substitutability. F2f.4 eligible for explicit move/refusal adjudication.
+
+#### F2f.4 — Conditional extraction adjudication (pending)
+
+[Source-specific adjudication](AE-46-S1.20-F2f.4-Witness-Extraction-Adjudication.md): refuse runtime witness/class relocation on current evidence, preserve legacy context, coupled result and evidence lifecycle, native bindings and A.5.1 order. Five paired actual legacy/candidate boundary controls, G3.0.24 (61 selectors, 952 expected). No production or main change. F2f.5 formal reconciliation after measured validation; F2g per-call analyzer binding follows, S1.20 partial, general F2d hold and OI open.
