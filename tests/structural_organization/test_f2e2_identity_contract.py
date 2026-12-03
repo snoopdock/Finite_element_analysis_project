@@ -109,8 +109,8 @@ def census():
     report = scan(ROOT, symbols=SYMBOLS, anchors=ANCHORS, token=token,
                   dotted=dotted, all_regular=True, schema="ae46/f2e2-identity-census/v1")
     rows = {r["path"]: r for r in report["rows"]}
-    assert len(rows) == 2482 and report["entry_count"] == 2482
-    assert report["statuses"] == {"excluded_opaque_format": 13, "scanned": 2469}
+    assert len(rows) == 2486 and report["entry_count"] == 2486
+    assert report["statuses"] == {"excluded_opaque_format": 13, "scanned": 2473}
     direct = {p: sorted({i["symbol"] for i in r.get("target_imports", [])
                          if i["module"] in ANCHORS}) for p, r in rows.items()}
     direct = {p: names for p, names in direct.items() if names}
@@ -128,7 +128,18 @@ def test_measured_f2e1_candidate_inventory_and_classification(census, record_tes
     # Current source is protected by the independent exact inverse-tree gate.
     # Restore measured candidate membership using explicit intervention paths,
     # not a historical Git checkout (the dispatcher can be shallow).
-    unchanged = {p: sha for p, sha in candidates.items() if p not in INTERVENTION}
+    f2e3_intervention = {
+        "tests/structural_organization/test_f2b3_packaging_integrity.py",
+        "docs/audit-engine/AE-46-S1.20-F2e.3-Experimental-Identity-Qualification.md",
+        "tests/structural_organization/test_f2e3_identity_qualification.py",
+        "tests/structural_organization/f2e3_experiment.py",
+        "validation/profiles/G3.0.19.yaml",
+    }
+    unchanged = {p: sha for p, sha in candidates.items()
+                 if p not in INTERVENTION | f2e3_intervention}
+    # Packaging probe was a measured historical candidate; restore its exact
+    # original blob, already enforced by the cumulative inverse tree gate.
+    unchanged["tests/structural_organization/test_f2b3_packaging_integrity.py"] = "1191bd53ae7f944e6272b54938d772b2723badaa"
     assert len(unchanged) == 201
     assert digest(sorted(unchanged.items())) == "d82c0175257f2bb047e9b43468c6624130ea8e973e7f568b657673aa6de790c8"
     measured = {**unchanged, **MEASURED_EDITED}

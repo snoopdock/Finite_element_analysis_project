@@ -492,6 +492,61 @@ print(json.dumps({"installed_v1_predecessors":2, "distinct_bundles":1,
 """
 
 
+F2E3_PROBE = r"""
+import importlib, json, pickle, runpy, sys, hashlib
+from pathlib import Path
+legacy = importlib.import_module("audit_engine.semantic_audit.graph.analysis.identity")
+assert sys.flags.isolated
+assert Path(legacy.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
+probe = runpy.run_path(sys.argv[1])
+raw = b'{"x":1}'
+known = "ae46-id-exp-v1:graph:" + hashlib.sha256(b"ae46-id-exp/v1\0graph\0"+raw).hexdigest()
+assert probe["identify"]("graph",{"x":1}) == known
+assert probe["read_verified"](raw,"graph",known) == {"x":1}
+old = legacy.deterministic_id("graph",{"x":1},length=32)
+try:
+    probe["read_verified"](raw,"graph",old)
+except probe["Refusal"]:
+    pass
+else:
+    raise AssertionError("legacy identifier passed experimental reader")
+for name in ("deterministic_id","edge_payload","edge_fingerprint","graph_fingerprint"):
+    f = getattr(legacy,name)
+    assert pickle.loads(("c"+legacy.__name__+"\n"+name+"\n.").encode()) is f
+    assert pickle.loads(pickle.dumps(f,protocol=4)) is f
+# Only the complete base dependency tier claims actual GE-02 reader execution.
+result = {"legacy_function_pickles":4,"old_to_experimental":"refused",
+          "experimental_id":known,"historical_store":None,"new_to_old":None}
+if sys.argv[2] == "complete":
+    from audit_engine.semantic_audit.graph.persistent_domain_state import PersistentDomainGraphStore, GraphStoreError
+    root = Path(sys.argv[3])
+    store = PersistentDomainGraphStore(root)
+    verified = store.verify()
+    assert verified["status"] == "verified"
+    assert verified["graph_fingerprint"] == "graph:f171ca9d4f1eb9be4a4f35f1fcc555c1"
+    result["historical_store"] = verified["graph_fingerprint"]
+    head = json.loads((root/"HEAD.json").read_bytes())
+    receipt = json.loads((root/"commits"/(head["receipt_sha256"]+".json")).read_bytes())
+    receipt["graph_fingerprint"] = known
+    def wire(value):
+        return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":"),allow_nan=False).encode()+b"\n"
+    blob = wire(receipt)
+    digest = hashlib.sha256(blob).hexdigest()
+    (root/"commits"/(digest+".json")).write_bytes(blob)
+    head = {"schema_version":"ge02-state-head/v1","receipt_sha256":digest}
+    head["head_sha256"] = hashlib.sha256(wire(head)).hexdigest()
+    (root/"HEAD.json").write_bytes(wire(head))
+    try:
+        store.verify()
+    except GraphStoreError as exc:
+        assert str(exc) == "Graph receipt and snapshot mismatch"
+        result["new_to_old"] = "refused"
+    else:
+        raise AssertionError("old store accepted experimental fingerprint")
+print(json.dumps(result,sort_keys=True))
+"""
+
+
 def run_install(wheel, temp, label, tier, wheelhouse, manifest_path):
     environment = temp / ("venv-" + label + "-" + tier)
     outside = temp / ("outside-" + label + "-" + tier)
@@ -518,7 +573,21 @@ def run_install(wheel, temp, label, tier, wheelhouse, manifest_path):
     reader = json.loads(f1.command(
         [python, "-I", "-B", "-c", F2D4_READER_PROBE, fixture], outside
     ).decode())
+    identity_fixture = outside / "identity_experiment.py"
+    identity_fixture.write_bytes(Path(__file__).with_name("f2e3_experiment.py").read_bytes())
+    state = outside / "scientific"
+    if tier == "complete":
+        for rel in ("HEAD.json",
+                    "commits/1196f2b4619d9c4624bc154cd958cdc5f1c14b1d90abbc6ee26e56c004400771.json",
+                    "objects/b8d639fc22229c8861249483273b28d569dc268e77e22268472aa3ffbbaf9aa6.json"):
+            path = state / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(f1.git("show", "HEAD:.graph-state/scientific/" + rel))
+    identity_reader = json.loads(f1.command(
+        [python, "-I", "-B", "-c", F2E3_PROBE, identity_fixture, tier, state], outside
+    ).decode())
     return {"pip_check": check, "probes": probes, "f2d4_reader": reader,
+            "f2e3_reader": identity_reader,
             "python": f1.command([python, "-I", "-V"], outside).decode().strip(),
             "pip": f1.command([python, "-I", "-m", "pip", "--version"], outside).decode().strip()}
 
@@ -689,6 +758,13 @@ def test_f2b3_clean_installed_query_and_replay_distributions(tmp_path, record_te
         for field in ("distribution", "defining_modules", "runtime_files_verified", "answers",
                       "historical_pickles", "canonical_pickle"):
             assert probe[field] == baseline[field], field
+    identity = [r["f2e3_reader"] for r in outcomes.values()]
+    assert len(identity) == 4
+    assert len({p["experimental_id"] for p in identity}) == 1
+    assert all(p["legacy_function_pickles"] == 4 and p["old_to_experimental"] == "refused" for p in identity)
+    assert sum(p["new_to_old"] == "refused" for p in identity) == 2
+    assert sum(p["historical_store"] is not None for p in identity) == 2
+    record_testsuite_property("f2e3_installed_identity_readers", json.dumps(identity, sort_keys=True))
     complete = [p["replay"] for p in all_probes if p["tier"] == "complete"]
     assert len(complete) == 6 and complete[0] is not None
     assert all(p == complete[0] for p in complete)

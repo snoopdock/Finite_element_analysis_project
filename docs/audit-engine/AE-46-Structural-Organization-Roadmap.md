@@ -1326,3 +1326,7 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 ### S1.20 F2e.2 — scoped acceptance
 
 [Run 47019561205 acceptance](AE-46-S1.20-F2e.2-Identity-Contract-and-Consumer-Ledger.md#7-run-47019561205--scoped-acceptance-2026-12-03), tested 306aa44a674fdf4f3dd71f4013517af5c7bb8111: 744/744 targeted, all 739 prior identities retained, 53/53 independent, 12/12 installed probes. Exact 205 historical candidates and 58 imports reconciled, 41 literal sites/36 namespaces measured, actual historical scientific-store reader and both rehashed-inconsistency refusal controls passed. F2e.3 eligible for separately bounded experimental qualification only; no extraction or codec migration. S1.20 partial, OI and external/dynamic/full-regression limitations remain. No production or main change.
+
+### S1.20 F2e.3 — Detached experimental identity qualification (pending)
+
+[Experimental specification and controls](AE-46-S1.20-F2e.3-Experimental-Identity-Qualification.md), baseline 3f948e4ab4aa675ec60164c9df516e6ee291ab9a. Fixed versioned namespace frame and bounded restricted JSON value/wire grammar; independent literal vectors, refusal and limit controls, exact legacy global binding counterexample, trusted pickle and four installed comparison probes with two actual historical-store refusals. G3.0.19 (56 selectors) pending. Candidate stays outside production distribution; no codec migration or identity relocation. F2e.4 depends on measured evidence and explicit old-global compatibility decision. General F2d hold, S1.20 partial, OI-08–14 open.
