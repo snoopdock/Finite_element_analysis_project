@@ -1414,3 +1414,11 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 ### F2g.3 — Detached analyzer-binding qualification (pending)
 
 [Finite experimental campaign](AE-46-S1.20-F2g.3-Detached-Analyzer-Binding-Qualification.md): B1–B9 restricted reference scope, fresh bound analyzers, independently checked witness and actual legacy projection/real traversal, owned call receipt and terminal machine dispositions. Seven positive, fifteen fault, five admission and two lifecycle cases; G3.0.27 (64 selectors, expected 995). No production change, native or IMPACT candidate admission, no mandatory human approval. F2g.4 conditional, S1.20 partial and OI open.
+
+#### F2g.3-R1 — Original campaign accepted
+
+[Run 47156101736](AE-46-S1.20-F2g.3-Detached-Analyzer-Binding-Qualification.md#5-r1--run-47156101736-original-bounded-campaign-accepted-2026-12-03), source 73ff2e25e6e11b8286b8d0d14aab19282e057c21: 995/995 targeted, 53/53 independent, 966+29 exact identities, seven projection receipts, historical ledgers and 588 runtime hashes unchanged. Accepted original bounded campaign only; post-review obligations not covered.
+
+#### F2g.3-R2 — Verification-boundary correction (pending)
+
+[Technical/literature review and finite correction](AE-46-S1.20-F2g.3-R2-Technical-Review-and-Verification-Boundary.md): preserve original candidate intact; paired old accept/new refuse for nine source-derived gaps, seven exact positive projections, two accounting controls. G3.0.28, 65 selectors, 1013 expected. R3 recoverable evidence bundle and R4 independent experimental expansion before F2g.4 conditional minimal integration; no production modification. OI extensions recorded; S1.20 partial, F2d hold.
