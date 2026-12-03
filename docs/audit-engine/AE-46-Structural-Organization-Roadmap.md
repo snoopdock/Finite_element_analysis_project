@@ -1382,3 +1382,11 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 #### F2f.4 — Conditional extraction adjudication (pending)
 
 [Source-specific adjudication](AE-46-S1.20-F2f.4-Witness-Extraction-Adjudication.md): refuse runtime witness/class relocation on current evidence, preserve legacy context, coupled result and evidence lifecycle, native bindings and A.5.1 order. Five paired actual legacy/candidate boundary controls, G3.0.24 (61 selectors, 952 expected). No production or main change. F2f.5 formal reconciliation after measured validation; F2g per-call analyzer binding follows, S1.20 partial, general F2d hold and OI open.
+
+#### F2f.5 — Final scoped witness-boundary reconciliation
+
+[Run 47144672686 and F2f.5](AE-46-S1.20-F2f.4-Witness-Extraction-Adjudication.md#5-run-47144672686--f2f4-measured-acceptance-and-f2f5-formal-reconciliation-2026-12-03), source 250228c50a0afb0390a2cc8606365ae97f0683de: 952/952 targeted, 53/53 independent, all 947 preceding identities retained, five paired controls passed, 588 runtime hashes and exact distribution memberships unchanged, source/installed witness evidence identical. F2f investigation complete within restricted detached witness and explicit extraction deferral; no production witness relocation, S1.20 PARTIAL, OI open and general F2d hold remain.
+
+### S1.20 F2g.1 — Per-call analyzer binding and operational autonomy (pending)
+
+[Source investigation and governing autonomy invariant](AE-46-S1.20-F2g.1-Analyzer-Binding-and-Autonomy-Boundary.md): CT-GE-02 follows A.5.1 order. AE-AUTO-01 records owner direction that an active authorized Audit Engine cycle requires no human review/approval/confirmation; witnesses are machine-generated data, machine verification and terminal outcomes, exceptional external governance only. No unbounded goals or protected-kernel changes. Eight source-bound characterization controls, G3.0.25 (62 selectors, expected 960), no new runtime/authority. F2g.2 contract after measured evidence, then detached qualification, conditional integration and reconciliation.

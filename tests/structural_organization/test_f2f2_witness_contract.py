@@ -37,6 +37,7 @@ EXCLUDED = set([
 ])
 EXCLUDED.update(["tests/structural_organization/f2f3_experiment.py","tests/structural_organization/f2f3_legacy_probe.py","tests/structural_organization/test_f2f3_witness_qualification.py","docs/audit-engine/AE-46-S1.20-F2f.3-Detached-Witness-Qualification.md","validation/profiles/G3.0.23.yaml","tests/structural_organization/test_f2b3_packaging_integrity.py"])
 EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2f.4-Witness-Extraction-Adjudication.md","tests/structural_organization/test_f2f4_extraction_boundary.py","validation/profiles/G3.0.24.yaml"])
+EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2g.1-Analyzer-Binding-and-Autonomy-Boundary.md","tests/structural_organization/test_f2g1_analyzer_binding.py","validation/profiles/G3.0.25.yaml"])
 REVIEWED = {
     "audit_engine/semantic_audit/ae13/bindings.py": "bd8dac0890d886267eea5056bb327053f84886f1",
     "audit_engine/semantic_audit/ae13/admission.py": "137d3c2cd49560f94b012245c286062d1fcf91a9",
@@ -96,7 +97,7 @@ def test_measured_f2f1_consumer_ledger(record_testsuite_property):
                        token=token,dotted=dotted,extra_signals={"witness_fields":field},
                        all_regular=True,schema="ae46/f2f2-consumer-ledger/v1")
     rows = {r["path"]:r for r in report["rows"]}
-    assert len(rows)==2504 and report["statuses"]=={"excluded_opaque_format":13,"scanned":2491}
+    assert len(rows)==2507 and report["statuses"]=={"excluded_opaque_format":13,"scanned":2494}
     for path,sha in REVIEWED.items():
         assert rows[path]["blob"]==sha
     direct = {p:sorted({i["symbol"] for i in row.get("target_imports",[])
