@@ -1358,3 +1358,7 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 #### F2f.1 — Collection failure and correction pending
 
 [Run 47069630232 and correction](AE-46-S1.20-F2f.1-Context-Witness-and-Evidence-Boundary.md#5-run-47069630232--collection-failure-and-correction-2026-12-03): 53/53 independent, target collection aborted by two missing closing braces in cumulative inverse-tree constants. No targeted witness qualification. Restore exact intended declarations, preserve failed tree and previous tree anchors; G3.0.21 unchanged, 818 expected. OI-11 syntax preflight residual recorded. F2f.1 pending, F2f.2 held. No production change.
+
+#### F2f.1 — Scoped characterization acceptance
+
+[Run 47071229111](AE-46-S1.20-F2f.1-Context-Witness-and-Evidence-Boundary.md#6-run-47071229111--scoped-acceptance-2026-12-03), tested 64792dd403daae902c4962c9366db1347e4ed219: 818/818 targeted, 53/53 independent, all 810 prior identities plus eight, verified catalog and exact failed/predecessor tree reconstruction. Measured 276 candidate files, 118 direct anchor-import files, 563 possible dependents. Occurrence loss, orientation identity, examined/discovered distinction, completed path/truncated coverage, context binding, schema/association distinction and metadata aliasing characterized. F2f.2 eligible for measured consumer/field/authority and legacy-reader specification only. No source relocation, broader F2d hold remains, S1.20 partial and OI open.
