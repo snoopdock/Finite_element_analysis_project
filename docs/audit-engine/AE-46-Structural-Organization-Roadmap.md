@@ -1370,3 +1370,7 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 #### F2f.2 — Scoped specification and characterization acceptance
 
 [Run 47131978330](AE-46-S1.20-F2f.2-Neutral-Witness-and-Consumer-Projection-Specification.md#6-run-47131978330--scoped-acceptance-2026-12-03), source 7bd5df3d57d4e1032a1cfb3978228ffa50adee45: 825/825 targeted, 53/53 independent, all 818 prior identities retained plus seven new, exact measured 276 candidate path/blob and 118 direct-import inventories reconciled; 16 reviewed anchors, exact 667/593 distribution memberships and 588 runtime hashes unchanged, 12 installed probes and four prior comparisons. Actual registry, rebasing, reconciliation, verification lifecycle and v1 writer limitations reproduced. F2f.3 detached W1–W8 qualification eligible, no extraction authorization. OI open; general F2d hold and S1.20 partial. No production/main change.
+
+### S1.20 F2f.3 — Detached witness experimental qualification (pending)
+
+[Specification and finite experimental campaign](AE-46-S1.20-F2f.3-Detached-Witness-Qualification.md): baseline ad2eebd9f4170c45903fea9839567ed67f255be4, test-only W1–W8 restricted candidate, 81 independent finite oracle cells, literal and adversarial controls, current actual writer/consumer comparisons and four clean installed probes. G3.0.23, 60 selectors, expected 947 targeted and 53 independent. No runtime migration or extraction; F2f.4 conditional on measured evidence, general F2d hold and S1.20 partial.

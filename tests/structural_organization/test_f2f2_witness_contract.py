@@ -16,6 +16,7 @@ from audit_engine.semantic_audit.verification.contract_verifier import Observati
 from audit_engine.semantic_audit.verification.receipts import VerificationReceipt
 
 HISTORICAL = {
+    "tests/structural_organization/test_f2b3_packaging_integrity.py": "e16c31e8264e3799335406cc60127694aa7d2f76",
     "docs/audit-engine/AE-46-S1.20-F2f.1-Context-Witness-and-Evidence-Boundary.md": "7a9878c0cfdba40ce9e3497c39f66e75e7f3a358",
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "e960c507f95d0838aefec8ba05ccf109fb5e496c",
     "tests/structural_organization/test_f2e1_identity_boundary.py": "3b2db07d727df8323b25b4d2e493cc0668e3e7d7",
@@ -34,6 +35,7 @@ EXCLUDED = set([
     "validation/profiles/G3.0.22.yaml",
     "docs/audit-engine/AE-46-S1.20-F2f.1-Context-Witness-and-Evidence-Boundary.md"
 ])
+EXCLUDED.update(["tests/structural_organization/f2f3_experiment.py","tests/structural_organization/f2f3_legacy_probe.py","tests/structural_organization/test_f2f3_witness_qualification.py","docs/audit-engine/AE-46-S1.20-F2f.3-Detached-Witness-Qualification.md","validation/profiles/G3.0.23.yaml","tests/structural_organization/test_f2b3_packaging_integrity.py"])
 REVIEWED = {
     "audit_engine/semantic_audit/ae13/bindings.py": "bd8dac0890d886267eea5056bb327053f84886f1",
     "audit_engine/semantic_audit/ae13/admission.py": "137d3c2cd49560f94b012245c286062d1fcf91a9",
@@ -93,19 +95,19 @@ def test_measured_f2f1_consumer_ledger(record_testsuite_property):
                        token=token,dotted=dotted,extra_signals={"witness_fields":field},
                        all_regular=True,schema="ae46/f2f2-consumer-ledger/v1")
     rows = {r["path"]:r for r in report["rows"]}
-    assert len(rows)==2496 and report["statuses"]=={"excluded_opaque_format":13,"scanned":2483}
+    assert len(rows)==2501 and report["statuses"]=={"excluded_opaque_format":13,"scanned":2488}
     for path,sha in REVIEWED.items():
         assert rows[path]["blob"]==sha
     direct = {p:sorted({i["symbol"] for i in row.get("target_imports",[])
                         if i["module"] in prior.ANCHORS}) for p,row in rows.items()}
-    direct = {p:v for p,v in direct.items() if v and p!=NEW_TEST}
+    direct = {p:v for p,v in direct.items() if v and p not in {NEW_TEST, "tests/structural_organization/test_f2f3_witness_qualification.py", "tests/structural_organization/f2f3_legacy_probe.py", "tests/structural_organization/f2f3_experiment.py"}}
     measured = {}
     for p,row in rows.items():
         raw = row.get("raw_ascii_signals",{})
         if p not in EXCLUDED and any(row.get(k) or raw.get(k) for k in
                 ("symbol_lines","dotted_lines","witness_fields","target_imports")):
             measured[p]=row["blob"]
-    assert len(measured)==272
+    assert len(measured)==271
     measured.update(HISTORICAL)
     assert len(measured)==276
     assert digest(sorted(measured.items()))=="699f3cda4a5ab6198b63e77d557a74002901b4b1cb3e652c27aec28ff6f15c0c"

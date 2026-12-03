@@ -627,7 +627,15 @@ def run_install(wheel, temp, label, tier, wheelhouse, manifest_path):
     identity_reader = json.loads(f1.command(
         [python, "-I", "-B", "-c", F2E3_PROBE, identity_fixture, tier, state], outside
     ).decode())
+    for name in ("f2e3_experiment.py", "f2f3_experiment.py", "f2f3_legacy_probe.py"):
+        (outside / name).write_bytes(Path(__file__).with_name(name).read_bytes())
+    witness_probe = json.loads(f1.command(
+        [python, "-I", "-B", "-c",
+         "import sys,json; sys.path.insert(0,sys.argv[1]); from f2f3_legacy_probe import qualify; print(json.dumps(qualify(sys.argv[2],association=sys.argv[3]=='complete',installed=True),sort_keys=True))",
+         outside, outside / "witness-projection", tier], outside
+    ).decode())
     return {"pip_check": check, "probes": probes, "f2d4_reader": reader,
+            "f2f3_reader": witness_probe,
             "f2e3_reader": identity_reader,
             "python": f1.command([python, "-I", "-V"], outside).decode().strip(),
             "pip": f1.command([python, "-I", "-m", "pip", "--version"], outside).decode().strip()}
@@ -810,6 +818,15 @@ def test_f2b3_clean_installed_query_and_replay_distributions(tmp_path, record_te
                       if p["historical_store"] is not None]
     assert len(historical_ids) == 2 and len(set(historical_ids)) == 1
     record_testsuite_property("f2e3_installed_identity_readers", json.dumps(identity, sort_keys=True))
+    witness = [r["f2f3_reader"] for r in outcomes.values()]
+    assert len(witness) == 4 and all(len(r["cases"]) == 7 for r in witness)
+    assert all(r["reconstruction"] == r["reflexive"] == "refused" for r in witness)
+    assert sum(all(c["association"] for c in r["cases"]) for r in witness) == 2
+    for r in witness[1:]:
+        for a,b in zip(witness[0]["cases"] + witness[0]["noninjective_pair"],
+                       r["cases"] + r["noninjective_pair"]):
+            assert {k:v for k,v in a.items() if k != "association"} == {k:v for k,v in b.items() if k != "association"}
+    record_testsuite_property("f2f3_installed_witness_readers", json.dumps(witness,sort_keys=True))
     complete = [p["replay"] for p in all_probes if p["tier"] == "complete"]
     assert len(complete) == 6 and complete[0] is not None
     assert all(p == complete[0] for p in complete)
