@@ -75,7 +75,7 @@ NAMESPACE_SITES = {
 }
 STATE = ".graph-state/scientific/"
 RECEIPT = "1196f2b4619d9c4624bc154cd958cdc5f1c14b1d90abbc6ee26e56c004400771"
-OBJECT = "b8d639fc22229c8861249483273b28d569dc268e77e22268472aa3ffbbaf9aa6"
+OBJECT = "b8d639fc22229c8861249783273b28d569dc268e77e22268472aa3ffbbaf9aa6"
 FINGERPRINT = "graph:f171ca9d4f1eb9be4a4f35f1fcc555c1"
 
 
@@ -109,8 +109,8 @@ def census():
     report = scan(ROOT, symbols=SYMBOLS, anchors=ANCHORS, token=token,
                   dotted=dotted, all_regular=True, schema="ae46/f2e2-identity-census/v1")
     rows = {r["path"]: r for r in report["rows"]}
-    assert len(rows) == 2507 and report["entry_count"] == 2507
-    assert report["statuses"] == {"excluded_opaque_format": 13, "scanned": 2494}
+    assert len(rows) == 2510 and report["entry_count"] == 2510
+    assert report["statuses"] == {"excluded_opaque_format": 13, "scanned": 2497}
     direct = {p: sorted({i["symbol"] for i in r.get("target_imports", [])
                          if i["module"] in ANCHORS}) for p, r in rows.items()}
     direct = {p: names for p, names in direct.items() if names}
@@ -152,8 +152,9 @@ def test_measured_f2e1_candidate_inventory_and_classification(census, record_tes
     f2f3_intervention = set(["tests/structural_organization/f2f3_experiment.py","tests/structural_organization/f2f3_legacy_probe.py","tests/structural_organization/test_f2f3_witness_qualification.py","docs/audit-engine/AE-46-S1.20-F2f.3-Detached-Witness-Qualification.md","validation/profiles/G3.0.23.yaml"])
     f2f4_intervention = set(["docs/audit-engine/AE-46-S1.20-F2f.4-Witness-Extraction-Adjudication.md","tests/structural_organization/test_f2f4_extraction_boundary.py","validation/profiles/G3.0.24.yaml"])
     f2g1_intervention = set(["docs/audit-engine/AE-46-S1.20-F2g.1-Analyzer-Binding-and-Autonomy-Boundary.md","tests/structural_organization/test_f2g1_analyzer_binding.py","validation/profiles/G3.0.25.yaml"])
+    f2g2_intervention = set(["docs/audit-engine/AE-46-S1.20-F2g.2-Per-Call-Analyzer-Binding-Contract.md","tests/structural_organization/test_f2g2_binding_contract.py","validation/profiles/G3.0.26.yaml"])
     unchanged = {p: sha for p, sha in candidates.items()
-                 if p not in INTERVENTION | f2e3_intervention | f2e4_intervention | f2f1_intervention | f2f2_intervention | f2f3_intervention | f2f4_intervention | f2g1_intervention}
+                 if p not in INTERVENTION | f2e3_intervention | f2e4_intervention | f2f1_intervention | f2f2_intervention | f2f3_intervention | f2f4_intervention | f2g1_intervention | f2g2_intervention}
     # The exact prior identity blob is restored by the inverse tree gate.
     unchanged["audit_engine/semantic_audit/graph/analysis/identity.py"] = "cba61758a5727d24f7494b79c1616b9947c2fa0a"
     # Packaging probe was a measured historical candidate; restore its exact

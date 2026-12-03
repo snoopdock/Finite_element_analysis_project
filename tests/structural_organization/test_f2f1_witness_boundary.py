@@ -63,9 +63,9 @@ def test_context_witness_consumer_census(record_testsuite_property):
                   dotted=dotted, extra_signals={"witness_fields": field},
                   all_regular=True, schema="ae46/f2f1-witness-census/v1")
     rows = {r["path"]: r for r in report["rows"]}
-    assert len(rows) == report["entry_count"] == 2507
+    assert len(rows) == report["entry_count"] == 2510
     assert report["commit"] == git(ROOT,"rev-parse","HEAD").decode().strip()
-    assert report["statuses"] == {"excluded_opaque_format":13,"scanned":2494}
+    assert report["statuses"] == {"excluded_opaque_format":13,"scanned":2497}
     assert not any(r.get("ast_status") == "parse_error" or r.get("unresolved_relative")
                    for r in rows.values())
     for path, digest in PINS.items():

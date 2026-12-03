@@ -1390,3 +1390,11 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 ### S1.20 F2g.1 — Per-call analyzer binding and operational autonomy (pending)
 
 [Source investigation and governing autonomy invariant](AE-46-S1.20-F2g.1-Analyzer-Binding-and-Autonomy-Boundary.md): CT-GE-02 follows A.5.1 order. AE-AUTO-01 records owner direction that an active authorized Audit Engine cycle requires no human review/approval/confirmation; witnesses are machine-generated data, machine verification and terminal outcomes, exceptional external governance only. No unbounded goals or protected-kernel changes. Eight source-bound characterization controls, G3.0.25 (62 selectors, expected 960), no new runtime/authority. F2g.2 contract after measured evidence, then detached qualification, conditional integration and reconciliation.
+
+#### F2g.1 — Scoped characterization acceptance
+
+[Run 47146300550](AE-46-S1.20-F2g.1-Analyzer-Binding-and-Autonomy-Boundary.md#5-run-47146300550--scoped-characterization-acceptance-2026-12-03), source fe199c2a05e37cf2364f44fc040746fdf3d246e7: 960/960 targeted, 53/53 independent, exact 952 retained and eight new, 588 runtime hashes and historical witness ledger/projections unchanged. Internal injected foreign graph/query results and mid-analysis context drift published; missing route, invalid request, analyzer exception, graph mutation and counter-scope change refused. AE-AUTO-01 normative, not whole-engine proof. Recovered exact 62 direct named import files from measured census.
+
+### F2g.2 — Per-call binding and publication contract (pending)
+
+[Measured import inventory and B1–B9 specification](AE-46-S1.20-F2g.2-Per-Call-Analyzer-Binding-Contract.md): preserve module-local and persistent-instance patch behavior, explicit consumer factory mapping, owned call scope, operation/source/graph/context/intent correspondence, accounting, machine-only refusal and prepublication verification. Six controls, G3.0.26 (63 selectors, 966 expected). No runtime move; F2g.3 conditional on measured candidate ledger and patch classification, general F2d hold and S1.20 partial.
