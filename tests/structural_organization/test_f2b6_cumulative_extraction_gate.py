@@ -354,6 +354,14 @@ F2G2_CORRECTION_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "b5b8a1f1f1a57dca479dc9d54c7c1e6c37aeb063",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "2993c5e55cdf9e148cdeb9e611b4cd3db48b50bd"
 }
+F2G2_SECOND_FAILED_TREE = "99c7304c4f3dae2556d578863ce4c249d932b242"
+F2G2_SECOND_CORRECTION_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "8e2cb28922e05c6cdebaa316ba6c76d7d4967bc5",
+    "tests/structural_organization/test_f2e2_identity_contract.py": "67beb8d86be97225d79d557ef5f283d2519bdc62",
+    "docs/audit-engine/AE-46-S1.20-F2g.2-Per-Call-Analyzer-Binding-Contract.md": "73987c5b39f58b0fed969e037da4dcf1498912b3",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "b403e0c84d83b7e4ddd6cfdb626efbb93ea20f39",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "ca93ee755b324598e2a65f91293bb00740b63579"
+}
 EXPECTED_ENTRY_COUNT = 2510
 
 
@@ -426,7 +434,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    failed_f2g2 = restore_rows(rows, F2G2_CORRECTION_ORIGINALS, set())
+    second_failed_f2g2 = restore_rows(rows, F2G2_SECOND_CORRECTION_ORIGINALS, set())
+    assert git_tree(second_failed_f2g2) == F2G2_SECOND_FAILED_TREE
+    record_testsuite_property("f2g2_reconstructed_second_failed_tree", F2G2_SECOND_FAILED_TREE)
+    failed_f2g2 = restore_rows(second_failed_f2g2, F2G2_CORRECTION_ORIGINALS, set())
     assert git_tree(failed_f2g2) == F2G2_FAILED_TREE
     record_testsuite_property("f2g2_reconstructed_failed_tree", F2G2_FAILED_TREE)
     tested_f2g1 = restore_rows(failed_f2g2, F2G2_ORIGINALS, F2G2_ADDITIONS)
