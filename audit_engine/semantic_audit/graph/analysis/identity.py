@@ -6,6 +6,8 @@ import hashlib
 import json
 from typing import Any
 
+from graph_engine.model.edge_projection import project_edge_record
+
 from audit_engine.semantic_audit.core.semantic_graph import (
     SemanticEdge,
     SemanticGraph,
@@ -27,13 +29,7 @@ def deterministic_id(namespace: str, payload: Any, length: int = 20) -> str:
 
 
 def edge_payload(edge: SemanticEdge) -> dict[str, Any]:
-    return {
-        "source": edge.source_id,
-        "target": edge.target_id,
-        "relation": edge.relation_type,
-        "attributes": edge.attributes,
-        "metadata": edge.metadata,
-    }
+    return project_edge_record(edge)
 
 
 def edge_fingerprint(edge: SemanticEdge) -> str:

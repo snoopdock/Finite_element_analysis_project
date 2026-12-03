@@ -26,7 +26,7 @@ SYMBOLS = ("deterministic_id", "edge_payload", "edge_fingerprint", "graph_finger
 ANCHORS = {IDENTITY, PREFIX}
 IDENTITY_PATH = IDENTITY.replace(".", "/") + ".py"
 SOURCE_HASHES = {
-    IDENTITY_PATH: "cba61758a5727d24f7494b79c1616b9947c2fa0a",
+    IDENTITY_PATH: "6f6e9c5599ecf0cd1523c3b2eebe645d924fbac8",
     PREFIX.replace(".", "/") + "/context.py": "5dc0f205aa77ebc51808a3d1be49e1ba9f4a779b",
     PREFIX.replace(".", "/") + "/observations.py": "9081a6ab6ae7a09bb86be16b597bbd8bf63821fb",
     PREFIX.replace(".", "/") + "/evidence.py": "0f3ad4ed9a9ea29af99c6e71bfa1a36f5bba0ee2",
@@ -58,7 +58,7 @@ def test_identity_census_and_pinned_source_anchors(record_testsuite_property):
                   dotted=dotted, all_regular=True, schema="ae46/f2e1-identity-census/v1")
     rows = {r["path"]: r for r in report["rows"]}
     assert report["commit"] == git(ROOT, "rev-parse", "HEAD").decode().strip()
-    assert len(rows) == report["entry_count"] == 2486
+    assert len(rows) == report["entry_count"] == 2490
     assert all(r["status"] in {"scanned", "excluded_opaque_format"} for r in rows.values())
     assert sum(r["status"] == "excluded_opaque_format" for r in rows.values()) == 13
     assert not any(r.get("ast_status") == "parse_error" or r.get("unresolved_relative")

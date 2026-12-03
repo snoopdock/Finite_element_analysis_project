@@ -498,6 +498,27 @@ from pathlib import Path
 legacy = importlib.import_module("audit_engine.semantic_audit.graph.analysis.identity")
 assert sys.flags.isolated
 assert Path(legacy.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
+from graph_engine.model.edge_projection import project_edge_record
+from graph_engine.model.semantic_graph import SemanticEdge
+assert Path(sys.modules[project_edge_record.__module__].__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
+assert legacy.project_edge_record is project_edge_record
+edge = SemanticEdge("a", "é", "R", {"n": 1}, {"m": "x"})
+record = project_edge_record(edge)
+assert legacy.edge_payload(edge) == record
+assert record["attributes"] is edge.attributes and record["metadata"] is edge.metadata
+wire_edge = '{"attributes":{"n":1},"metadata":{"m":"x"},"relation":"R","source":"a","target":"é"}'
+assert legacy.edge_fingerprint(edge) == "edge:" + hashlib.sha256(wire_edge.encode()).hexdigest()[:24]
+old = legacy.project_edge_record
+calls = []
+def spy(e):
+    calls.append(e)
+    return old(e)
+legacy.project_edge_record = spy
+try:
+    assert legacy.edge_fingerprint(edge) == "edge:" + hashlib.sha256(wire_edge.encode()).hexdigest()[:24]
+    assert len(calls) == 1 and calls[0] is edge
+finally:
+    legacy.project_edge_record = old
 probe = runpy.run_path(sys.argv[1])
 raw = b'{"x":1}'
 known = "ae46-id-exp-v1:graph:" + hashlib.sha256(b"ae46-id-exp/v1\0graph\0"+raw).hexdigest()
@@ -516,7 +537,8 @@ for name in ("deterministic_id","edge_payload","edge_fingerprint","graph_fingerp
     assert pickle.loads(pickle.dumps(f,protocol=4)) is f
 # Only the complete base dependency tier claims actual GE-02 reader execution.
 result = {"legacy_function_pickles":4,"old_to_experimental":"refused",
-          "experimental_id":known,"historical_store":None,"new_to_old":None}
+          "experimental_id":known,"historical_store":None,"new_to_old":None,
+          "edge_projection_wiring":True}
 if sys.argv[2] == "complete":
     from audit_engine.semantic_audit.graph.persistent_domain_state import PersistentDomainGraphStore, GraphStoreError
     root = Path(sys.argv[3])
@@ -718,8 +740,8 @@ def test_f2b3_clean_installed_query_and_replay_distributions(tmp_path, record_te
         assert REQUIRED <= set(members) and not (REPOSITORY_ONLY & set(members))
     # Only the explicitly authorized Graph Engine additions may be removed
     # when reconstructing the unchanged historical member manifests.
-    additions = f1.F2C_FILES | f1.F2D5_FILES
-    assert len(additions) == 3 and not (f1.F2C_FILES & f1.F2D5_FILES)
+    additions = f1.F2C_FILES | f1.F2D5_FILES | f1.F2E4_FILES
+    assert len(additions) == 4 == sum(map(len, (f1.F2C_FILES, f1.F2D5_FILES, f1.F2E4_FILES)))
     report = {
         "commit": commit, "sdist": {"sha256": f1.digest(sdist), "members": names},
         "direct_wheel": direct, "sdist_rebuilt_wheel": indirect,
@@ -779,6 +801,7 @@ def test_f2b3_clean_installed_query_and_replay_distributions(tmp_path, record_te
             assert probe[field] == baseline[field], field
     identity = [r["f2e3_reader"] for r in outcomes.values()]
     assert len(identity) == 4
+    assert all(p["edge_projection_wiring"] is True for p in identity)
     assert len({p["experimental_id"] for p in identity}) == 1
     assert all(p["legacy_function_pickles"] == 4 and p["old_to_experimental"] == "refused" for p in identity)
     assert sum(p["new_to_old"] == "refused" for p in identity) == 2

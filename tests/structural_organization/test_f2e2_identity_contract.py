@@ -109,8 +109,8 @@ def census():
     report = scan(ROOT, symbols=SYMBOLS, anchors=ANCHORS, token=token,
                   dotted=dotted, all_regular=True, schema="ae46/f2e2-identity-census/v1")
     rows = {r["path"]: r for r in report["rows"]}
-    assert len(rows) == 2486 and report["entry_count"] == 2486
-    assert report["statuses"] == {"excluded_opaque_format": 13, "scanned": 2473}
+    assert len(rows) == 2490 and report["entry_count"] == 2490
+    assert report["statuses"] == {"excluded_opaque_format": 13, "scanned": 2477}
     direct = {p: sorted({i["symbol"] for i in r.get("target_imports", [])
                          if i["module"] in ANCHORS}) for p, r in rows.items()}
     direct = {p: names for p, names in direct.items() if names}
@@ -135,8 +135,18 @@ def test_measured_f2e1_candidate_inventory_and_classification(census, record_tes
         "tests/structural_organization/f2e3_experiment.py",
         "validation/profiles/G3.0.19.yaml",
     }
+    f2e4_intervention = {
+        "audit_engine/semantic_audit/graph/analysis/identity.py",
+        "tests/structural_organization/test_f1_packaging_baseline.py",
+        "graph_engine/model/edge_projection.py",
+        "docs/audit-engine/AE-46-S1.20-F2e.4-Edge-Projection-Extraction.md",
+        "tests/structural_organization/test_f2e4_edge_projection.py",
+        "validation/profiles/G3.0.20.yaml",
+    }
     unchanged = {p: sha for p, sha in candidates.items()
-                 if p not in INTERVENTION | f2e3_intervention}
+                 if p not in INTERVENTION | f2e3_intervention | f2e4_intervention}
+    # The exact prior identity blob is restored by the inverse tree gate.
+    unchanged["audit_engine/semantic_audit/graph/analysis/identity.py"] = "cba61758a5727d24f7494b79c1616b9947c2fa0a"
     # Packaging probe was a measured historical candidate; restore its exact
     # original blob, already enforced by the cumulative inverse tree gate.
     unchanged["tests/structural_organization/test_f2b3_packaging_integrity.py"] = "1191bd53ae7f944e6272b54938d772b2723badaa"

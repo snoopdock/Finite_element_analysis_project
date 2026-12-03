@@ -194,7 +194,25 @@ F2E3_ACCEPTANCE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "4dbf4dbeb6095e00646e64908c5f3fcea79f5d16",
 }
 F2E3_TESTED_TREE = "112d40501a78dae0c861065542cbf8e7bfd79e80"
-EXPECTED_ENTRY_COUNT = 2486
+F2E4_ORIGINALS = {
+    "audit_engine/semantic_audit/graph/analysis/identity.py": "cba61758a5727d24f7494b79c1616b9947c2fa0a",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "58bc4654adc46ffd45408092a27d7acebcd72da0",
+    "tests/structural_organization/test_f2d1_query_boundary.py": "7b2835ab53a176a6d50ed50b03a763ecca32bbf0",
+    "tests/structural_organization/test_f2e1_identity_boundary.py": "cf67894242a8426ec49afe375ca9ea07dd3e78c7",
+    "tests/structural_organization/test_f2e2_identity_contract.py": "9065c66db77dedd2b1877f45dc57d4b832785728",
+    "tests/structural_organization/test_f1_packaging_baseline.py": "bc74a5f2aeb5d03d9e1f2e98e531106245dd6c28",
+    "tests/structural_organization/test_f2b3_packaging_integrity.py": "d905310058a70bbcd571b072fd117c3a99c16115",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "2d858e088f75833b913426262e723b80180b2b68",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "adef87685b3299080bfa5967fb1f27bbde06386c",
+}
+F2E4_ADDITIONS = {
+    "graph_engine/model/edge_projection.py",
+    "docs/audit-engine/AE-46-S1.20-F2e.4-Edge-Projection-Extraction.md",
+    "tests/structural_organization/test_f2e4_edge_projection.py",
+    "validation/profiles/G3.0.20.yaml",
+}
+F2E3_ACCEPTED_TREE = "135aace47297f56730376e379bef9130bc8e687e"
+EXPECTED_ENTRY_COUNT = 2490
 
 
 def blob_id(data):
@@ -266,7 +284,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    accepted_f2e3 = restore_rows(rows, F2E3_ACCEPTANCE_ORIGINALS, set())
+    accepted_f2e3_record = restore_rows(rows, F2E4_ORIGINALS, F2E4_ADDITIONS)
+    assert git_tree(accepted_f2e3_record) == F2E3_ACCEPTED_TREE
+    record_testsuite_property("f2e4_reconstructed_f2e3_acceptance_tree", F2E3_ACCEPTED_TREE)
+    accepted_f2e3 = restore_rows(accepted_f2e3_record, F2E3_ACCEPTANCE_ORIGINALS, set())
     assert git_tree(accepted_f2e3) == F2E3_TESTED_TREE
     record_testsuite_property("f2e3_reconstructed_accepted_tested_tree", F2E3_TESTED_TREE)
     failed_f2e3 = restore_rows(accepted_f2e3, F2E3_CORRECTION_ORIGINALS, set())
@@ -397,6 +418,10 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert experimental["id"] == "G3.0.19" and experimental["regression"] == contracts["regression"]
     assert experimental["target_tests"] == contracts["target_tests"] + ["tests/structural_organization/test_f2e3_identity_qualification.py"]
     assert len(set(experimental["target_tests"])) == 56
+    projection = profile("G3.0.20")
+    assert projection["id"] == "G3.0.20" and projection["regression"] == experimental["regression"]
+    assert projection["target_tests"] == experimental["target_tests"] + ["tests/structural_organization/test_f2e4_edge_projection.py"]
+    assert len(set(projection["target_tests"])) == 57
 
 
 def test_exact_runtime_relocation_and_dependency_direction():
