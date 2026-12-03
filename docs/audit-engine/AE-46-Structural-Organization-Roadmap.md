@@ -1342,3 +1342,7 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 #### F2e.4 — Minimal neutral edge projection (pending qualification)
 
 [Decision and extraction](AE-46-S1.20-F2e.4-Edge-Projection-Extraction.md): transfer only shallow edge record projection to graph_engine/model, retain old identity functions and global bindings, no codec change. G3.0.20 (57 modules) pending; exact single runtime addition and inverse tree gate. Separate E.8.5/E.8.8 native conformance on candidate SHA required before final acceptance; no general identity/query extraction. OI remains open.
+
+#### F2e.4 — Bounded projection acceptance; additional M7.4 pending
+
+[Qualification record](AE-46-S1.20-F2e.4-Edge-Projection-Extraction.md#measured-qualification-and-bounded-acceptance--2026-12-03): G3.0.20 run 47037387475 810/810 targeted, 53/53 independent, 12 cold installed probes, four installed live identity comparisons, exact 805 prior cases retained; E.8.5/E.8.8 run 47036215602 all five native backends passed, 285/285 parity-verified query executions with positive actual native operations and exact source revision ac8ccdb52c6355f00a6ddadbe61f214d0b320196. The narrowly specified extraction gates pass. Additional M7.4 run 47036215669 still has NetworkX full-repository task campaign in progress, four backend jobs passed. F2e.5 reconcile that outstanding evidence and ownership boundary before closing the F2e sequence; no general identity migration/extraction or S1.20 closure. No production change in acceptance record.
