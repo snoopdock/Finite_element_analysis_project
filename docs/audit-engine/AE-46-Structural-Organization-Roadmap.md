@@ -1434,3 +1434,11 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 #### F2g.3-R3 — First campaign correction
 
 [Run 47250490962](AE-46-S1.20-F2g.3-R3-Recoverable-Evidence-Bundle.md#5-run-47250490962--failed-witness-mutation-fixture-bounded-correction-2026-12-04): 1044/1045 targeted, 53/53 independent; 31/32 R3 cases. Witness mutation failed before reader invocation (empty events); cause of empty fixture not established by retained evidence. Dedicated one-edge known-answer precondition and rehashed receipt/witness/manifest, preserve exact failed tree and test identity. Same G3.0.29 rerun required; R4 held. No production modification.
+
+#### F2g.3-R3 — Corrected finite acceptance
+
+[Run 47252428402](AE-46-S1.20-F2g.3-R3-Recoverable-Evidence-Bundle.md#6-run-47252428402--corrected-finite-r3-acceptance-2026-12-04): 1045/1045, 53/53, exact 1013+32, six rehashed contradictions including corrected witness occurrence, seven unchanged positive properties, 588 runtime hashes identical. Historical empty-event cause unresolved; acceptance limited to finite reference evidence recovery.
+
+#### F2g.3-R4 — Independent and metamorphic qualification (pending)
+
+[Experiment and oracle dependency ledger](AE-46-S1.20-F2g.3-R4-Independent-and-Metamorphic-Qualification.md): 41 cases, independent simple-path enumeration and certificate checks, seven transformation pairs, four literal budget boundaries, three checker negatives. G3.0.30 expected 1086 targeted, 53 independent. No production change. F2g.4 conditional after measured qualification.
