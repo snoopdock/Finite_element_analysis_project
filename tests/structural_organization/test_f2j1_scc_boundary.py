@@ -7,6 +7,8 @@ from copy import deepcopy
 import hashlib
 import importlib
 import json
+import ast
+from functools import lru_cache
 from pathlib import Path
 import subprocess
 import sys
@@ -19,8 +21,51 @@ impact_module = importlib.import_module(PREFIX + "analysis.impact")
 model = importlib.import_module("graph_engine.model.semantic_graph")
 service_module = importlib.import_module(PREFIX + "service")
 queries = importlib.import_module(PREFIX + "queries")
+OLD_IMPACT_BLOB = "b75f2185d1f8776be644c8a6d84d54f166d80ef7"
+CURRENT_IMPACT_BLOB = "9a82c241e4dbfa12cd0b06159079e65dbe15cda6"
+LEAF_BLOB = "20cba3839d4555f589523febc86adc9eb715e609"
+LEAF_PATH = "graph_engine/algorithms/strong_components.py"
+CALLER_PATH = "audit_engine/semantic_audit/graph/analysis/impact.py"
+IMPORT = "from graph_engine.algorithms.strong_components import strongly_connected_components\n\n"
+CALL = "        components = strongly_connected_components(nodes, relevant)\n\n"
+
+
+def blob_id(raw):
+    return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+
+
+@lru_cache(maxsize=1)
+def inverse_source():
+    caller = (ROOT / CALLER_PATH).read_bytes()
+    leaf = (ROOT / LEAF_PATH).read_bytes()
+    assert blob_id(caller) == CURRENT_IMPACT_BLOB
+    assert blob_id(leaf) == LEAF_BLOB
+    start = leaf.index(b"    adjacency: dict[str, set[str]]")
+    end = leaf.index(b"    return components\n", start)
+    block = b"".join(b"    " + line if line.strip() else line
+                     for line in leaf[start:end].splitlines(keepends=True))
+    block = block.replace(b"for edge in edges:", b"for edge in relevant:", 1)
+    assert caller.count(CALL.encode()) == caller.count(IMPORT.encode()) == 1
+    original = caller.replace(IMPORT.encode(), b"", 1).replace(CALL.encode(), block, 1)
+    assert blob_id(original) == OLD_IMPACT_BLOB
+    return original
+
+
+@lru_cache(maxsize=1)
+def original_method():
+    source = inverse_source()
+    tree = ast.parse(source)
+    cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "ImpactAnalyzer")
+    fn = next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == "_dependency_cycles")
+    local = {}
+    exec(compile(ast.Module(body=[fn], type_ignores=[]), "<f2j4-inverse>", "exec"),
+         vars(impact_module), local)
+    return local[fn.name]
+
+
 PINS = {
-    "audit_engine/semantic_audit/graph/analysis/impact.py": "b75f2185d1f8776be644c8a6d84d54f166d80ef7",
+    "audit_engine/semantic_audit/graph/analysis/impact.py": "9a82c241e4dbfa12cd0b06159079e65dbe15cda6",
+    LEAF_PATH: LEAF_BLOB,
     "audit_engine/semantic_audit/graph/analysis/engine.py": "ffd87a826eb67fe40f6a9a25d2b501410bc38511",
     "audit_engine/semantic_audit/graph/service.py": "835eb3eaebe64135cc2bd3d9938598241e4e8b33",
     "tests/semantic_graph/test_e86_change_set_impact.py": "2b9a657a9bbd3d1f0719399a29c4a84ba2e4a83f",
@@ -53,7 +98,8 @@ def test_source_and_literal_consumer_ledger(record_testsuite_property):
         treeish, path, number, _ = line.split(":", 3)
         assert treeish == "HEAD"
         ledger.setdefault(path, []).append(int(number))
-    assert 226 in ledger["audit_engine/semantic_audit/graph/analysis/impact.py"]
+    assert blob_id(inverse_source()) == OLD_IMPACT_BLOB
+    assert 228 in ledger["audit_engine/semantic_audit/graph/analysis/impact.py"]
     assert "tests/semantic_graph/test_e86_change_set_impact.py" in ledger
     emit(record_testsuite_property, "source_ledger", {
         "commit": git("rev-parse", "HEAD").strip(), "pins": PINS,

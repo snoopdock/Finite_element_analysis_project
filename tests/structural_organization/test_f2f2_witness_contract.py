@@ -52,6 +52,7 @@ EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2i.2-Neutral-Selector-Preparati
 EXCLUDED.update(["graph_engine/contracts/selector_preparation.py","tests/structural_organization/test_f2i3a_selector_extraction.py","docs/audit-engine/AE-46-S1.20-F2i.3A-Neutral-Selector-Extraction.md","validation/profiles/G3.0.37.yaml"])
 EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2j.1-SCC-Computational-Boundary.md","tests/structural_organization/test_f2j1_scc_boundary.py","validation/profiles/G3.0.38.yaml"])
 EXCLUDED.update(["tests/structural_organization/test_f2j3_scc_qualification.py","validation/profiles/G3.0.39.yaml"])
+EXCLUDED.update(["graph_engine/algorithms/__init__.py","graph_engine/algorithms/strong_components.py","tests/structural_organization/test_f2j4_scc_extraction.py","validation/profiles/G3.0.40.yaml"])
 REVIEWED = {
     "audit_engine/semantic_audit/ae13/bindings.py": "bd8dac0890d886267eea5056bb327053f84886f1",
     "audit_engine/semantic_audit/ae13/admission.py": "137d3c2cd49560f94b012245c286062d1fcf91a9",
@@ -61,7 +62,7 @@ REVIEWED = {
     "audit_engine/semantic_audit/evolution/replay.py": "eb0728eb67e8ff1a7c1831d7076e65bc3a61602e",
     "audit_engine/semantic_audit/evolution/reconciliation.py": "9c5d69f505d7b9edb5f836e3337fe712cfce7edf",
     "audit_engine/semantic_audit/evolution/snapshots.py": "aba4fa4576d0b75a364e0a0d48508cdd08194abc",
-    "audit_engine/semantic_audit/graph/analysis/impact.py": "b75f2185d1f8776be644c8a6d84d54f166d80ef7",
+    "audit_engine/semantic_audit/graph/analysis/impact.py": "9a82c241e4dbfa12cd0b06159079e65dbe15cda6",
     "audit_engine/semantic_audit/graph/service.py": "835eb3eaebe64135cc2bd3d9938598241e4e8b33",
     "audit_engine/semantic_audit/findings/factory.py": "d37c2a09dacd02ebeee25ea7db28e5723ec4aa86",
     "audit_engine/semantic_audit/ae32c/typed_observation_projection.py": "a5866f80667204b1105c014d9a69938f2d9107e6",
@@ -111,7 +112,7 @@ def test_measured_f2f1_consumer_ledger(record_testsuite_property):
                        token=token,dotted=dotted,extra_signals={"witness_fields":field},
                        all_regular=True,schema="ae46/f2f2-consumer-ledger/v1")
     rows = {r["path"]:r for r in report["rows"]}
-    assert len(rows)==2549 and report["statuses"]=={"excluded_opaque_format":13,"scanned":2536}
+    assert len(rows)==2553 and report["statuses"]=={"excluded_opaque_format":13,"scanned":2540}
     for path,sha in REVIEWED.items():
         assert rows[path]["blob"]==sha
     direct = {p:sorted({i["symbol"] for i in row.get("target_imports",[])
@@ -126,6 +127,7 @@ def test_measured_f2f1_consumer_ledger(record_testsuite_property):
     # Keep historical candidate membership and hashes; inverse gate verifies exact prior tree.
     measured["audit_engine/semantic_audit/graph/analysis/traversal.py"] = "48e136af7a14f1a3217d4202a6319c4b158912b1"
     measured["tests/structural_organization/test_f1_packaging_baseline.py"] = "0939f5d1e5baebd19c2c4a959a1b6ff9e305065f"
+    measured["audit_engine/semantic_audit/graph/analysis/impact.py"] = "b75f2185d1f8776be644c8a6d84d54f166d80ef7"
     assert len(measured)==271
     measured.update(HISTORICAL)
     assert len(measured)==276

@@ -694,7 +694,28 @@ F2J3_ACCEPTANCE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "2e28063cfeab3c162d303f7e89420505d8b722ee",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "baeb2fd171903adf716bcffcc4739107ba251e0c"
 }
-EXPECTED_ENTRY_COUNT = 2549
+F2J4_BASE_TREE = "f2c24d5871283f76f7a128aac96f7a0fd8f5689e"
+F2J4_ORIGINALS = {
+    "audit_engine/semantic_audit/graph/analysis/impact.py": "b75f2185d1f8776be644c8a6d84d54f166d80ef7",
+    "pyproject.toml": "602fff2dd7b8162858ec52e8e3a048de85b17620",
+    "tests/structural_organization/test_f2d1_query_boundary.py": "35e5df8dad3974146c7aab421e8f85c7e2dae6ab",
+    "tests/structural_organization/test_f2e1_identity_boundary.py": "ee66119f4dfee33ce73675d36dabb71bcd30698b",
+    "tests/structural_organization/test_f2e2_identity_contract.py": "58932ed8b282ea785d0b69d62953962a63db0ae6",
+    "tests/structural_organization/test_f2f1_witness_boundary.py": "d18515474079437d1ca1e7dba99eea340c576aef",
+    "tests/structural_organization/test_f2f2_witness_contract.py": "56933292ac294b365b3e9e03ac5c11c9ca3bda35",
+    "tests/structural_organization/test_f2g2_binding_contract.py": "56d5e5277253fae59cb4d53e193acb799b80e127",
+    "tests/structural_organization/test_f2i1_shared_walk_admission.py": "b97bf47a29dc3a7a1a1c99e7f7244505cdb6c63a",
+    "tests/structural_organization/test_f1_packaging_baseline.py": "4ccd5e34477937c2fdc968d603f609777623da8f",
+    "tests/structural_organization/test_f2b3_packaging_integrity.py": "160b2fc65e00e161cb23f9b8fe578224a1c25efe",
+    "tests/structural_organization/test_f2j1_scc_boundary.py": "dfefbcf2727663989535fced64dce5c4100c6460",
+    "tests/structural_organization/test_f2j3_scc_qualification.py": "120278b91ffc8ec6bf8d67f6b4a445caa728c5ed",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "aefa621894a4bded6440612418970bdc17466e9f",
+    "docs/audit-engine/AE-46-S1.20-F2j.1-SCC-Computational-Boundary.md": "7c698c758285a82ac7a834449121ab5f04fb0997",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "260dbbee2685a4c824987a50a87893c73f6d26f3",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "4e8debc6f895eaf4377cb0b71a51575819848d30"
+}
+F2J4_ADDITIONS = set(["graph_engine/algorithms/__init__.py","graph_engine/algorithms/strong_components.py","tests/structural_organization/test_f2j4_scc_extraction.py","validation/profiles/G3.0.40.yaml"])
+EXPECTED_ENTRY_COUNT = 2553
 
 
 def blob_id(data):
@@ -766,7 +787,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    tested_f2j3 = restore_rows(rows, F2J3_ACCEPTANCE_ORIGINALS, set())
+    accepted_f2j3 = restore_rows(rows, F2J4_ORIGINALS, F2J4_ADDITIONS)
+    assert git_tree(accepted_f2j3) == F2J4_BASE_TREE
+    record_testsuite_property("f2j4_reconstructed_accepted_f2j3_tree", F2J4_BASE_TREE)
+    tested_f2j3 = restore_rows(accepted_f2j3, F2J3_ACCEPTANCE_ORIGINALS, set())
     assert git_tree(tested_f2j3) == F2J3_TESTED_TREE
     record_testsuite_property("f2j3_reconstructed_tested_tree", F2J3_TESTED_TREE)
     extended_f2j2 = restore_rows(tested_f2j3, F2J3_ORIGINALS, F2J3_ADDITIONS)
@@ -1096,6 +1120,15 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert extraction_selector["target_tests"] == selector_preparation["target_tests"] + ["tests/structural_organization/test_f2i3a_selector_extraction.py"]
     assert len(set(extraction_selector["target_tests"])) == 74
     assert extraction_selector["regression"] == {"enabled": True, "path": "tests/"}
+    characterization = profile("G3.0.38")
+    qualification = profile("G3.0.39")
+    scc_cut = profile("G3.0.40")
+    assert characterization["target_tests"] == extraction_selector["target_tests"] + ["tests/structural_organization/test_f2j1_scc_boundary.py"]
+    assert qualification["target_tests"] == characterization["target_tests"] + ["tests/structural_organization/test_f2j3_scc_qualification.py"]
+    assert scc_cut["target_tests"] == qualification["target_tests"] + ["tests/structural_organization/test_f2j4_scc_extraction.py"]
+    assert len(set(scc_cut["target_tests"])) == 77
+    assert characterization["regression"] == qualification["regression"] == {"enabled": False, "path": "tests/"}
+    assert scc_cut["regression"] == {"enabled": True, "path": "tests/"}
 
 
 def test_exact_runtime_relocation_and_dependency_direction():
@@ -1121,7 +1154,10 @@ def test_exact_runtime_relocation_and_dependency_direction():
     config = git(ROOT, "show", "HEAD:pyproject.toml")
     entry = b'    "graph_engine.queries",\n'
     assert config.count(entry) == 1
-    assert blob_id(config.replace(entry, b"")) == ORIGINALS["pyproject.toml"]
+    algorithm_entry = b'    "graph_engine.algorithms",\n'
+    assert config.count(algorithm_entry) == 1
+    assert blob_id(config.replace(algorithm_entry, b"")) == F2J4_ORIGINALS["pyproject.toml"]
+    assert blob_id(config.replace(algorithm_entry, b"").replace(entry, b"")) == ORIGINALS["pyproject.toml"]
 
 
 def test_result_specific_static_census(record_testsuite_property):

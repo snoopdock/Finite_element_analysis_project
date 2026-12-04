@@ -1566,3 +1566,7 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 #### F2j.3 — Measured finite qualification accepted
 
 [Measured acceptance §13](AE-46-S1.20-F2j.1-SCC-Computational-Boundary.md#13-f2j3--measured-acceptance-run-47395433727-2026-12-04). Run 47395433727 at d78c6ae4944ce3f4ae5188841b17d4915553d0fa: 1262/1262 and 53/53, all 1233 prior identities retained plus 29; 348 prior properties retained (329 identical), 32 new; exact 589 runtime hashes and distribution member lists unchanged. 531 actual method calls, 2595 checker candidates, 5 reached mutants, all prescribed finite controls passed. F2j.4 next, no production extraction yet; full regression not run, D1–D8 and native/installed/full-source qualification remain open. Exact tested-tree inverse recorded.
+
+#### F2j.4 — Exact SCC computational relocation candidate
+
+[Section 14: production cut and validation obligations](AE-46-S1.20-F2j.1-SCC-Computational-Boundary.md#14-f2j4--actual-reversible-s3-extraction-candidate-2026-12-04). Iterative S3 moved unchanged into graph_engine/algorithms/strong_components.py, AE caller retains all admission and reporting. Exact old blob inverse, differential full returns, reached helper and mutation tests, fresh source/installed guards, G3.0.40 expected 1268/53/77, full regression enabled; required fresh M7.4 all five backends and source task evidence. Pending measured acceptance; F2j.5 conditional, no OI closure or main change.

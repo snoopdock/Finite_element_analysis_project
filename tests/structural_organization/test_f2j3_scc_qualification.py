@@ -12,10 +12,13 @@ from types import MethodType
 
 import pytest
 
+import test_f2j1_scc_boundary as baseline
+
 ROOT = Path(__file__).resolve().parents[2]
 impact = importlib.import_module("audit_engine.semantic_audit.graph.analysis.impact")
 model = importlib.import_module("graph_engine.model.semantic_graph")
 PIN = "b75f2185d1f8776be644c8a6d84d54f166d80ef7"
+leaf = importlib.import_module("graph_engine.algorithms.strong_components")
 REL = {"IMPORTS", "DEPENDS_ON"}
 
 
@@ -116,11 +119,15 @@ def graph(nodes, edges):
     return g
 
 
-def observe(method, scope, on_line=None):
+def observe(method, scope, on_line=None, trace_code=None):
     code = method.__func__.__code__
     captures = []
 
     def trace(frame, event, arg):
+        if trace_code is not None and frame.f_code is trace_code:
+            if event == "line" and on_line is not None:
+                on_line(frame)
+            return trace
         if frame.f_code is not code:
             # Python 3.11 executes the projection comprehension in a child
             # code object; 3.12+ may inline it. Observe only exact direct
@@ -131,7 +138,7 @@ def observe(method, scope, on_line=None):
                 return trace
             return None
         if event == "call":
-            frame.f_trace_lines = on_line is not None
+            frame.f_trace_lines = on_line is not None and trace_code is None
         elif event == "line" and on_line is not None:
             on_line(frame)
         elif event == "return":
@@ -184,7 +191,18 @@ def verify(nodes, edges, scope=None, on_line=None):
     pairs = support(edges, v)
     expected = closure_partition(v, pairs)
     before = deepcopy(g.to_dict())
-    result, raw = observe(impact.ImpactAnalyzer(g)._dependency_cycles, v, on_line)
+    analyzer = impact.ImpactAnalyzer(g)
+    result, raw = observe(analyzer._dependency_cycles, v, on_line,
+                          leaf.strongly_connected_components.__code__ if on_line else None)
+    previous, previous_raw = observe(MethodType(baseline.original_method(), analyzer), v)
+    assert previous_raw == raw
+    assert previous == result
+    def wire(value):
+        rows, status, evidence, observations, scanned = value
+        return json.dumps([rows, status, [e.to_dict() for e in evidence],
+                           [o.to_dict() for o in observations], scanned],
+                          ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+    assert wire(previous) == wire(result)
     assert g.to_dict() == before
     if not v:
         assert raw is None and result == ([], "complete", (), (), 0)
@@ -214,9 +232,12 @@ def verify(nodes, edges, scope=None, on_line=None):
 def test_pinned_actual_source(record_testsuite_property):
     path = ROOT / "audit_engine/semantic_audit/graph/analysis/impact.py"
     raw = path.read_bytes()
-    assert hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == PIN
+    assert baseline.blob_id(raw) == baseline.CURRENT_IMPACT_BLOB
+    assert baseline.blob_id(baseline.inverse_source()) == PIN
+    assert baseline.blob_id((ROOT / baseline.LEAF_PATH).read_bytes()) == baseline.LEAF_BLOB
     assert Path(inspect.getsourcefile(impact.ImpactAnalyzer._dependency_cycles)).resolve() == path
-    emit(record_testsuite_property, "source", {"blob": PIN, "method": "_dependency_cycles"})
+    emit(record_testsuite_property, "source", {"historical_blob": PIN, "caller_blob": baseline.CURRENT_IMPACT_BLOB,
+                                            "leaf_blob": baseline.LEAF_BLOB, "method": "_dependency_cycles"})
 
 
 @pytest.mark.parametrize("n,expected_checks", [(0, 1), (1, 2), (2, 32), (3, 2560)])
@@ -323,7 +344,7 @@ def test_actual_stable_boundaries(seed, record_testsuite_property):
     nodes, edges, scope = fixtures[seed]
     pairs = support(edges, scope)
     true = closure_partition(sorted(scope), pairs)
-    src, start = inspect.getsourcelines(impact.ImpactAnalyzer._dependency_cycles)
+    src, start = inspect.getsourcelines(leaf.strongly_connected_components)
     def anchors(s):
         return [start+i for i, line in enumerate(src) if line.strip() == s]
     first, second = anchors("while stack:")
@@ -392,21 +413,28 @@ def test_actual_stable_boundaries(seed, record_testsuite_property):
      "assigned.add(neighbor)\n                if neighbor not in assigned:",
      list("ab"), [("a","b","IMPORTS"),("b","a","IMPORTS")]),
 ], ids=["wrong_reverse","wrong_finish","skip_root","omit_projection","premature_assign"])
-def test_reached_non_equivalent_mutants(name, old, new, nodes, edges, record_testsuite_property):
+def test_reached_non_equivalent_mutants(name, old, new, nodes, edges, monkeypatch, record_testsuite_property):
     _, baseline, expected = verify(nodes, edges)
-    real = impact.ImpactAnalyzer._dependency_cycles
+    projection = name == "omit_projection"
+    real = impact.ImpactAnalyzer._dependency_cycles if projection else leaf.strongly_connected_components
     source = textwrap.dedent(inspect.getsource(real))
     assert source.count(old) == 1
     modified = source.replace(old,new,1)
     target = next(i+1 for i,(a,b) in enumerate(zip(source.splitlines(),modified.splitlines())) if a!=b)
     local = {}
     exec(compile(modified, "<f2j3:" + name + ">", "exec"), real.__globals__, local)
-    mutant = MethodType(local[real.__name__], impact.ImpactAnalyzer(graph(nodes,edges)))
+    analyzer = impact.ImpactAnalyzer(graph(nodes,edges))
+    changed = local[real.__name__]
+    if projection:
+        mutant = MethodType(changed, analyzer)
+    else:
+        monkeypatch.setattr(impact, "strongly_connected_components", changed)
+        mutant = analyzer._dependency_cycles
     hits = []
     def line(frame):
         if frame.f_lineno == target:
             hits.append(target)
-    result, raw = observe(mutant, nodes, line)
+    result, raw = observe(mutant, nodes, line, None if projection else changed.__code__)
     assert hits and result[1] == "complete"
     pairs = support(edges,nodes)
     assert structural_check(nodes,pairs,baseline)

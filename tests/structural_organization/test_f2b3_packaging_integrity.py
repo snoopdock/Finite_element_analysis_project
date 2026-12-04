@@ -293,6 +293,11 @@ if order == "neutral-first":
     assert type(prepare_relation_types(())) is set
     assert prepare_relation_types(" AB ") == {"A", "B"}
     assert not ({n.split(".")[0] for n in sys.modules} & forbidden)
+    from graph_engine.algorithms.strong_components import strongly_connected_components
+    from graph_engine.model.semantic_graph import SemanticEdge
+    assert strongly_connected_components(["a", "b", "c"], [SemanticEdge("a", "b", "R"), SemanticEdge("b", "a", "R")]) == [["c"], ["a", "b"]]
+    assert not ({n.split(".")[0] for n in sys.modules} & forbidden)
+    assert Path(sys.modules[strongly_connected_components.__module__].__file__).resolve().is_relative_to(prefix)
     sys.meta_path.remove(guard)
 elif order == "leaf-first":
     from audit_engine.semantic_audit.graph.queries.results import GraphQueryResult as First
@@ -389,6 +394,23 @@ assert unrestricted.visited_nodes == ("b", "c") and empty.visited_nodes == ()
 selector_preparation = {"helper_calls": prepare.call_count, "conversion_effects": selector_effects,
                         "selected": selected.visited_nodes, "all": unrestricted.visited_nodes,
                         "empty": empty.visited_nodes}
+from graph_engine.algorithms.strong_components import strongly_connected_components
+impact_module = importlib.import_module("audit_engine.semantic_audit.graph.analysis.impact")
+assert impact_module.strongly_connected_components is strongly_connected_components
+cycle_graph = SemanticGraph()
+for node in ("a", "b"):
+    cycle_graph.add_node(SemanticNode(node, "Module"))
+for u, v in (("a", "b"), ("b", "a")):
+    cycle_graph.add_edge(SemanticEdge(u, v, "DEPENDS_ON"))
+cycle_service = SemanticGraphAnalysisService(cycle_graph, traversal_backend="reference")
+with patch.object(impact_module, "strongly_connected_components", wraps=strongly_connected_components) as scc:
+    cycle_result = cycle_service.analyze(GraphQuery("installed-scc", "impact", ["a"]))
+assert scc.call_count == 1
+assert cycle_result.metadata["dependency_cycles"][0]["node_ids"] == ["a", "b"]
+assert cycle_result.metadata["cycle_analysis_status"] == "complete"
+assert Path(sys.modules[strongly_connected_components.__module__].__file__).resolve().is_relative_to(prefix)
+scc_qualification = {"helper_calls": scc.call_count, "rows": cycle_result.metadata["dependency_cycles"],
+                     "status": cycle_result.metadata["cycle_analysis_status"]}
 answers = {}
 for kind, constraints, expected, triples in (
     ("structural", {}, ("b", "c"), {("a", "DEPENDS_ON", "b"), ("a", "SUPPORTED_BY", "c")}),
@@ -479,7 +501,7 @@ print(json.dumps({"tier": tier, "order": order, "distribution": dist.version,
                        SemanticGraph, TraversalDirection)},
                   "runtime_files_verified": len(manifest["runtime_sha256"]),
                   "answers": answers, "replay": replay_report,
-                  "selector_preparation": selector_preparation,
+                  "selector_preparation": selector_preparation, "scc_qualification": scc_qualification,
                   "historical_pickles": historical,
                   "canonical_pickle": base64.b64encode(pickle.dumps(light, protocol=4)).decode("ascii")}, sort_keys=True))
 """
@@ -775,8 +797,8 @@ def test_f2b3_clean_installed_query_and_replay_distributions(tmp_path, record_te
         assert REQUIRED <= set(members) and not (REPOSITORY_ONLY & set(members))
     # Only the explicitly authorized Graph Engine additions may be removed
     # when reconstructing the unchanged historical member manifests.
-    additions = f1.F2C_FILES | f1.F2D5_FILES | f1.F2E4_FILES | f1.F2I3A_FILES
-    assert len(additions) == 5 == sum(map(len, (f1.F2C_FILES, f1.F2D5_FILES, f1.F2E4_FILES, f1.F2I3A_FILES)))
+    additions = f1.F2C_FILES | f1.F2D5_FILES | f1.F2E4_FILES | f1.F2I3A_FILES | f1.F2J4_FILES
+    assert len(additions) == 7 == sum(map(len, (f1.F2C_FILES, f1.F2D5_FILES, f1.F2E4_FILES, f1.F2I3A_FILES, f1.F2J4_FILES)))
     report = {
         "commit": commit, "sdist": {"sha256": f1.digest(sdist), "members": names},
         "direct_wheel": direct, "sdist_rebuilt_wheel": indirect,
@@ -832,7 +854,7 @@ def test_f2b3_clean_installed_query_and_replay_distributions(tmp_path, record_te
     baseline = all_probes[0]
     for probe in all_probes:
         for field in ("distribution", "defining_modules", "runtime_files_verified", "answers",
-                      "historical_pickles", "canonical_pickle", "selector_preparation"):
+                      "historical_pickles", "canonical_pickle", "selector_preparation", "scc_qualification"):
             assert probe[field] == baseline[field], field
     identity = [r["f2e3_reader"] for r in outcomes.values()]
     assert len(identity) == 4

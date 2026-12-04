@@ -42,6 +42,7 @@ include = [
     "graph_engine.model",
     "graph_engine.contracts",
     "graph_engine.queries",
+    "graph_engine.algorithms",
     "processing*",
     "providers*",
     "research*",

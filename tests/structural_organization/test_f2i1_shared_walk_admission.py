@@ -24,7 +24,7 @@ KNOWN = {
     PREFIX+"analysis/structural.py": ("audit_one_hop", [32]),
     PREFIX+"analysis/dependency.py": ("audit_dependency", [48]),
     PREFIX+"analysis/path.py": ("audit_path", [38]),
-    PREFIX+"analysis/impact.py": ("audit_adaptive_policy", [566,618]),
+    PREFIX+"analysis/impact.py": ("audit_adaptive_policy", [525,577]),
     PREFIX+"backend/networkx_traversal.py": ("native_and_reference_parity", [370,373]),
     PREFIX+"backend/adapter_traversal.py": ("native_and_reference_parity", [303,306]),
     "tests/semantic_graph/test_traversal.py": ("direct_reference_tests", [11,21,30,40,49,55,59,83]),
@@ -40,7 +40,7 @@ KNOWN_BLOBS = {
     "audit_engine/semantic_audit/graph/analysis/structural.py": "f056140e633d6df41e6fa2f10d18e588e2d3f93f",
     "audit_engine/semantic_audit/graph/analysis/dependency.py": "516f0dc2eaaea40b46573d2df74554a40811df87",
     "audit_engine/semantic_audit/graph/analysis/path.py": "66baeaa9a651c99ccf106de4dd67caef2a364d6a",
-    "audit_engine/semantic_audit/graph/analysis/impact.py": "b75f2185d1f8776be644c8a6d84d54f166d80ef7",
+    "audit_engine/semantic_audit/graph/analysis/impact.py": "9a82c241e4dbfa12cd0b06159079e65dbe15cda6",
     "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "4d790feecd44f45d0b12141c02723b4bf030a75d",
     "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "7abf3a93e397db94ec80ad1024cc28c38566d85a",
     "tests/semantic_graph/test_traversal.py": "901ef478b6c536858492c75029a35fe1b2a76219",
@@ -74,8 +74,8 @@ def test_pinned_direct_walk_candidate_ledger(record_testsuite_property):
                 extra_signals={"patch_lines":re.compile(r"\b(?:patch|monkeypatch|setattr|getattr)\b")},
                 all_regular=True,schema="ae46/f2i1-direct-walk-census/v2")
     assert result["commit"]==current_commit and result["tree"]==current_tree
-    assert result["entry_count"]==2549
-    assert result["statuses"]=={"excluded_opaque_format":13,"scanned":2536}
+    assert result["entry_count"]==2553
+    assert result["statuses"]=={"excluded_opaque_format":13,"scanned":2540}
     assert set(KNOWN_BLOBS)==set(KNOWN)
     assert not any(r.get("ast_status")=="parse_error" or r.get("unresolved_relative")
                    for r in result["rows"])
