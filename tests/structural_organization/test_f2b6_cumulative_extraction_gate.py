@@ -644,7 +644,21 @@ F2I4_CLOSURE_RECORD_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "f18ea19c0174f0138a312c02195bf1794324f3da",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "94af4297507ccdedcabda6e9bddfac9b9ddc6286"
 }
-EXPECTED_ENTRY_COUNT = 2544
+F2J1_BASE_TREE = "5495f2e9c7f75cbc2e62e318cbd54582f52c9014"
+F2J1_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "ae41c7bb9d506d0efc7de8aeb3d1d9d8e9db6174",
+    "tests/structural_organization/test_f2d1_query_boundary.py": "feb51bf692f579a07b4b00c431ded0a1d00508e0",
+    "tests/structural_organization/test_f2e1_identity_boundary.py": "1e9ae70617accf753c658c790cee648a7fea3c2b",
+    "tests/structural_organization/test_f2e2_identity_contract.py": "786b51f368ed6a7e5641f13f1271149ec4843568",
+    "tests/structural_organization/test_f2f1_witness_boundary.py": "a1eaf1e6a24ba069673dc363d431f11081cd0d7d",
+    "tests/structural_organization/test_f2f2_witness_contract.py": "5fbf416f587cfb7f0222dc808f00790877041b1f",
+    "tests/structural_organization/test_f2g2_binding_contract.py": "0e25d77c424a1fa423e49d1624e3dd5e28de489f",
+    "tests/structural_organization/test_f2i1_shared_walk_admission.py": "55fadcec7033b474f1f7f60925967ebac19534db",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "d7bd2e35b82bf92a7b46fbb71c67108a0dea69bb",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "9769547e3f46e67a421c6cacfbe7de6905ce41b6"
+}
+F2J1_ADDITIONS = set(["docs/audit-engine/AE-46-S1.20-F2j.1-SCC-Computational-Boundary.md","tests/structural_organization/test_f2j1_scc_boundary.py","validation/profiles/G3.0.38.yaml"])
+EXPECTED_ENTRY_COUNT = 2547
 
 
 def blob_id(data):
@@ -716,7 +730,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    tested_f2i4 = restore_rows(rows, F2I4_CLOSURE_RECORD_ORIGINALS, set())
+    pre_f2j1 = restore_rows(rows, F2J1_ORIGINALS, F2J1_ADDITIONS)
+    assert git_tree(pre_f2j1) == F2J1_BASE_TREE
+    record_testsuite_property("f2j1_reconstructed_base_tree", F2J1_BASE_TREE)
+    tested_f2i4 = restore_rows(pre_f2j1, F2I4_CLOSURE_RECORD_ORIGINALS, set())
     assert git_tree(tested_f2i4) == F2I4_TESTED_TREE
     record_testsuite_property("f2i4_reconstructed_tested_tree", F2I4_TESTED_TREE)
     prior_contract = restore_rows(tested_f2i4, F2I4_RECONCILIATION_ORIGINALS, set())
