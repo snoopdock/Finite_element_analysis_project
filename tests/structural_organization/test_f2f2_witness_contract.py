@@ -51,6 +51,7 @@ EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2i.1-Shared-Traversal-Admission
 EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2i.2-Neutral-Selector-Preparation-Specification.md","tests/structural_organization/test_f2i2_selector_preparation_contract.py","validation/profiles/G3.0.36.yaml"])
 EXCLUDED.update(["graph_engine/contracts/selector_preparation.py","tests/structural_organization/test_f2i3a_selector_extraction.py","docs/audit-engine/AE-46-S1.20-F2i.3A-Neutral-Selector-Extraction.md","validation/profiles/G3.0.37.yaml"])
 EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2j.1-SCC-Computational-Boundary.md","tests/structural_organization/test_f2j1_scc_boundary.py","validation/profiles/G3.0.38.yaml"])
+EXCLUDED.update(["tests/structural_organization/test_f2j3_scc_qualification.py","validation/profiles/G3.0.39.yaml"])
 REVIEWED = {
     "audit_engine/semantic_audit/ae13/bindings.py": "bd8dac0890d886267eea5056bb327053f84886f1",
     "audit_engine/semantic_audit/ae13/admission.py": "137d3c2cd49560f94b012245c286062d1fcf91a9",
@@ -110,7 +111,7 @@ def test_measured_f2f1_consumer_ledger(record_testsuite_property):
                        token=token,dotted=dotted,extra_signals={"witness_fields":field},
                        all_regular=True,schema="ae46/f2f2-consumer-ledger/v1")
     rows = {r["path"]:r for r in report["rows"]}
-    assert len(rows)==2547 and report["statuses"]=={"excluded_opaque_format":13,"scanned":2534}
+    assert len(rows)==2549 and report["statuses"]=={"excluded_opaque_format":13,"scanned":2536}
     for path,sha in REVIEWED.items():
         assert rows[path]["blob"]==sha
     direct = {p:sorted({i["symbol"] for i in row.get("target_imports",[])

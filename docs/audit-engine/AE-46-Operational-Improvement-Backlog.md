@@ -430,3 +430,7 @@ When operational improvements are authorized, first review OI-01 if allocation s
 Do not reopen the accepted M74-R01 scope just because deferred items exist. Do not quietly reinterpret finite acceptance as universal correctness, increase ceilings to hide accumulating allocations, choose an unsupported backend silently, or drop integrity checks. Each new investigation should identify its hypothesis, evidence, exact source/configuration, acceptance scope, result and remaining limitations.
 
 This record is documentation only. No production code, tests, validation profiles, workflows, resource policies or main branch changes; no local tests needed. F1b remains unblocked.
+
+## F2j.3 — Owner-endorsed GE portfolio and independent qualification candidate (2026-12-04)
+
+Retain long-term representation/algorithm/checker/provenance separation under OI-05/06/07/09/10/13/14; static Kosaraju/Tarjan/Gabow/Pearce and native/dynamic alternatives by task relevance, not performance competition. OI-02/03/06/09/14: one-pass occurrence grouping separate from mathematical partition, later exact ID/ordering/fault/evidence equivalence. OI-09/11/12/13/14: actual reader prefix-before-filter test using controlled query seam; coverage of full ingestion and external readers still open. F2j.3 candidate bounded tests only; no local or CI result, no runtime changes, no OI closure/new ID or regression waiver. See section 12 of SCC computational boundary.

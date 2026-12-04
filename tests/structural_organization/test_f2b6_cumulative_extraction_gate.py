@@ -672,7 +672,22 @@ F2J2_EXTENDED_RESEARCH_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "494f2899910c76c4e861af9150911f0bc16208b1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "49626013a73ccf7f95b874ce4feb50e1d5b8f739"
 }
-EXPECTED_ENTRY_COUNT = 2547
+F2J3_BASE_TREE = "03276c2af810798d5ba2bae78ef9ad564830b284"
+F2J3_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "241d30171d9fdf370ec9a5dfc71d093ea02e96d1",
+    "tests/structural_organization/test_f2d1_query_boundary.py": "483f5a975a20bd05d1d9963d976d1176268de65b",
+    "tests/structural_organization/test_f2e1_identity_boundary.py": "06ba208d6814cf1477c5f107d1f80e0d0629fce9",
+    "tests/structural_organization/test_f2e2_identity_contract.py": "f97ab59b4298dc11709388ccc52ceba6538bbeb6",
+    "tests/structural_organization/test_f2f1_witness_boundary.py": "22611a12a3c166eb46e5ab8c8842626343b3e10a",
+    "tests/structural_organization/test_f2f2_witness_contract.py": "e5728a1c8823a8db5258b42764f5a1e736c2a4a2",
+    "tests/structural_organization/test_f2g2_binding_contract.py": "9191935d68113d7cb23d80d281bf2124442930be",
+    "tests/structural_organization/test_f2i1_shared_walk_admission.py": "a768aa2a7c27d843c191e7a973002cb9033dcf4c",
+    "docs/audit-engine/AE-46-S1.20-F2j.1-SCC-Computational-Boundary.md": "379490a909869a50385e62aca139a0857df5bba6",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "c1656131bfe2b09ca79306f88f26ddad66c9f162",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "0bfe9a46cb020a7f36b5865dbb72bbc98c543523"
+}
+F2J3_ADDITIONS = set(["tests/structural_organization/test_f2j3_scc_qualification.py","validation/profiles/G3.0.39.yaml"])
+EXPECTED_ENTRY_COUNT = 2549
 
 
 def blob_id(data):
@@ -744,7 +759,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    prior_f2j2 = restore_rows(rows, F2J2_EXTENDED_RESEARCH_ORIGINALS, set())
+    extended_f2j2 = restore_rows(rows, F2J3_ORIGINALS, F2J3_ADDITIONS)
+    assert git_tree(extended_f2j2) == F2J3_BASE_TREE
+    record_testsuite_property("f2j3_reconstructed_extended_research_tree", F2J3_BASE_TREE)
+    prior_f2j2 = restore_rows(extended_f2j2, F2J2_EXTENDED_RESEARCH_ORIGINALS, set())
     assert git_tree(prior_f2j2) == F2J2_FIRST_RESEARCH_TREE
     record_testsuite_property("f2j2_reconstructed_first_research_tree", F2J2_FIRST_RESEARCH_TREE)
     tested_f2j1 = restore_rows(prior_f2j2, F2J2_RESEARCH_ORIGINALS, set())
