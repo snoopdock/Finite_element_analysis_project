@@ -65,10 +65,15 @@ def test_actual_consumer_delegates_once_and_uses_return(monkeypatch, record_test
     assert len(calls) == 1 and calls[0][0] == ["a","b"]
     assert len(calls[0][1]) == 3
     assert all(any(e is original_edge for original_edge in g.edges) for e in calls[0][1])
-    assert partition == raw == [["a","b"]] and actual == original
+    assert partition == raw == {
+        "components": [["a", "b"]], "relevant_count": 3, "scanned_count": 5,
+    }
+    assert actual == original
     monkeypatch.setattr(impact,"strongly_connected_components",lambda nodes,edges: [["a"],["b"]])
     changed, p = prior.observe(analyzer._dependency_cycles, {"a","b"})
-    assert p == [["a"],["b"]]
+    assert p == {
+        "components": [["a"], ["b"]], "relevant_count": 3, "scanned_count": 5,
+    }
     assert changed == ([], "complete", (), (), len(g.edges))
     assert original[0] != changed[0]
     emit(record_testsuite_property,"actual_delegation",{"calls":len(calls),
