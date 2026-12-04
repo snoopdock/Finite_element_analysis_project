@@ -1,4 +1,5 @@
 """F2g.3-R3 finite evidence retention/readback; no production persistence API."""
+from copy import deepcopy
 from dataclasses import dataclass, replace
 import hashlib
 import json
@@ -214,7 +215,8 @@ class R3Runner(r2.R2Runner):
 
 
 def published(index=0):
-    kind, p, _ = baseline.CASES[index]
+    kind, original_plan, _ = baseline.CASES[index]
+    p = deepcopy(original_plan)  # Each publication owns a fresh caller fixture.
     g = old.fixture()
     runner = R3Runner(baseline.factories())
     outcome = runner.execute(g, p, kind, "bundle")

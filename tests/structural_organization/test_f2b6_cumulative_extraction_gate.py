@@ -519,7 +519,31 @@ F2H3_ADDITIONS = set([
     "tests/structural_organization/test_f2h3_operation_bridge.py",
     "validation/profiles/G3.0.34.yaml"
 ])
-EXPECTED_ENTRY_COUNT = 2534
+F2H3_TESTED_TREE = "19a28c3b15df30dfbfb124b57aec3fc31b50083b"
+F2H5_CLOSURE_TREE = "b419c93348ea98fcb124ad3c648610a797a94068"
+F2H5_CLOSURE_ORIGINALS = {
+    "docs/audit-engine/AE-46-S1.20-F2h.3-Actual-Consumer-Operation-Bridge-Qualification.md": "9dc49ce171b126178ffc9cdcd0292e0d942c56a2",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "524cc2d26ac193f84b72fdc4752dcfca1bb788bd",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "178f02dba9702bb81a5dd55f95701708d17a9a0d"
+}
+F2I1_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "37ad153bac0aa62681f9a97cb0099cc517f0ebb8",
+    "tests/structural_organization/test_f2d1_query_boundary.py": "3bca1d57c05601e411ec372fad011d7aacf2564e",
+    "tests/structural_organization/test_f2e1_identity_boundary.py": "29fb0101205f1b2926a80e0e42f06ae50a69aa7d",
+    "tests/structural_organization/test_f2e2_identity_contract.py": "77e18eb9dbca92929c5f7af4df63d0a27d5c5f4c",
+    "tests/structural_organization/test_f2f1_witness_boundary.py": "77b0823ec7ef360edcc8c1276515da77b236ce85",
+    "tests/structural_organization/test_f2f2_witness_contract.py": "468333f558c7250b409b42eeac174d3a79a9a605",
+    "tests/structural_organization/test_f2g2_binding_contract.py": "0f052d0c1b606792588d067a2ef5f7aba0e6d116",
+    "tests/structural_organization/test_f2g3_r3_evidence_bundle.py": "2dbfcafdf7b342311b97a2eb92928639072eb112",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "da20b59881a285c79a77df079b76d09b9b420b20",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "bef945820a1c9c55b9cc304d78419404d7c54546"
+}
+F2I1_ADDITIONS = set([
+    "docs/audit-engine/AE-46-S1.20-F2i.1-Shared-Traversal-Admission-Characterization.md",
+    "tests/structural_organization/test_f2i1_shared_walk_admission.py",
+    "validation/profiles/G3.0.35.yaml"
+])
+EXPECTED_ENTRY_COUNT = 2537
 
 
 def blob_id(data):
@@ -591,7 +615,13 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    tested_f2h2 = restore_rows(rows, F2H3_ORIGINALS, F2H3_ADDITIONS)
+    closed_f2h5 = restore_rows(rows, F2I1_ORIGINALS, F2I1_ADDITIONS)
+    assert git_tree(closed_f2h5) == F2H5_CLOSURE_TREE
+    record_testsuite_property("f2i1_reconstructed_closure_tree", F2H5_CLOSURE_TREE)
+    tested_f2h3 = restore_rows(closed_f2h5, F2H5_CLOSURE_ORIGINALS, set())
+    assert git_tree(tested_f2h3) == F2H3_TESTED_TREE
+    record_testsuite_property("f2i1_reconstructed_tested_tree", F2H3_TESTED_TREE)
+    tested_f2h2 = restore_rows(tested_f2h3, F2H3_ORIGINALS, F2H3_ADDITIONS)
     assert git_tree(tested_f2h2) == F2H2_TESTED_TREE
     record_testsuite_property("f2h3_reconstructed_tested_tree", F2H2_TESTED_TREE)
     tested_f2h1 = restore_rows(tested_f2h2, F2H2_ORIGINALS, F2H2_ADDITIONS)
@@ -854,6 +884,10 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert bridge["id"] == "G3.0.34" and bridge["regression"] == operation_contract["regression"]
     assert bridge["target_tests"] == operation_contract["target_tests"] + ["tests/structural_organization/test_f2h3_operation_bridge.py"]
     assert len(set(bridge["target_tests"])) == 71
+    admission = profile("G3.0.35")
+    assert admission["id"] == "G3.0.35" and admission["regression"] == bridge["regression"]
+    assert admission["target_tests"] == bridge["target_tests"] + ["tests/structural_organization/test_f2i1_shared_walk_admission.py"]
+    assert len(set(admission["target_tests"])) == 72
 
 
 def test_exact_runtime_relocation_and_dependency_direction():
