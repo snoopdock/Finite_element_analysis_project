@@ -442,7 +442,25 @@ F2G3R4_ADDITIONS = set([
     "tests/structural_organization/test_f2g3_r4_independent_qualification.py",
     "validation/profiles/G3.0.30.yaml"
 ])
-EXPECTED_ENTRY_COUNT = 2522
+F2G3R4_TESTED_TREE = "8d80e0c6e4b5625e16de5ca2462309fb7192b24e"
+F2G4_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "6a34b0570faddc97b05f8b1192ce7ca0d3243499",
+    "tests/structural_organization/test_f2d1_query_boundary.py": "fdead89f83d8f8c660c7e52369a51c0039ebfc4a",
+    "tests/structural_organization/test_f2e1_identity_boundary.py": "a84429afeaec48a0a1ec13c88959776c78ce69c2",
+    "tests/structural_organization/test_f2e2_identity_contract.py": "1ca51400e865c390e2dfc8973e3c57d61c09e43f",
+    "tests/structural_organization/test_f2f1_witness_boundary.py": "b23aa14aa08f212007e4b131bdaf3d4eb2630bf7",
+    "tests/structural_organization/test_f2f2_witness_contract.py": "c226654e03433447040a5a3d27123d8f220d4fbf",
+    "tests/structural_organization/test_f2g2_binding_contract.py": "a6336b9f03189e5d464aa54cff3f4c887f8faed2",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "f2fb4640ed53a09d4fe888ef5faa4eb393a6a8f5",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "b689e4bf094063e65f676fc463354ac6b31d13e8",
+    "docs/audit-engine/AE-46-S1.20-F2g.3-R4-Independent-and-Metamorphic-Qualification.md": "e8fde425126438238bbcdf104ffea8f6b391946d"
+}
+F2G4_ADDITIONS = set([
+    "docs/audit-engine/AE-46-S1.20-F2g.4-Integration-Adjudication.md",
+    "tests/structural_organization/test_f2g4_integration_boundary.py",
+    "validation/profiles/G3.0.31.yaml"
+])
+EXPECTED_ENTRY_COUNT = 2525
 
 
 def blob_id(data):
@@ -514,7 +532,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    tested_f2g3r3 = restore_rows(rows, F2G3R4_ORIGINALS, F2G3R4_ADDITIONS)
+    tested_f2g3r4 = restore_rows(rows, F2G4_ORIGINALS, F2G4_ADDITIONS)
+    assert git_tree(tested_f2g3r4) == F2G3R4_TESTED_TREE
+    record_testsuite_property("f2g4_reconstructed_tested_tree", F2G3R4_TESTED_TREE)
+    tested_f2g3r3 = restore_rows(tested_f2g3r4, F2G3R4_ORIGINALS, F2G3R4_ADDITIONS)
     assert git_tree(tested_f2g3r3) == F2G3R3_TESTED_TREE
     record_testsuite_property("f2g3_r4_reconstructed_tested_tree", F2G3R3_TESTED_TREE)
     failed_f2g3r3 = restore_rows(tested_f2g3r3, F2G3R3_CORRECTION_ORIGINALS, set())
@@ -746,6 +767,10 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert independent_binding["id"] == "G3.0.30" and independent_binding["regression"] == evidence_binding["regression"]
     assert independent_binding["target_tests"] == evidence_binding["target_tests"] + ["tests/structural_organization/test_f2g3_r4_independent_qualification.py"]
     assert len(set(independent_binding["target_tests"])) == 67
+    adjudication = profile("G3.0.31")
+    assert adjudication["id"] == "G3.0.31" and adjudication["regression"] == independent_binding["regression"]
+    assert adjudication["target_tests"] == independent_binding["target_tests"] + ["tests/structural_organization/test_f2g4_integration_boundary.py"]
+    assert len(set(adjudication["target_tests"])) == 68
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

@@ -1442,3 +1442,11 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 #### F2g.3-R4 — Independent and metamorphic qualification (pending)
 
 [Experiment and oracle dependency ledger](AE-46-S1.20-F2g.3-R4-Independent-and-Metamorphic-Qualification.md): 41 cases, independent simple-path enumeration and certificate checks, seven transformation pairs, four literal budget boundaries, three checker negatives. G3.0.30 expected 1086 targeted, 53 independent. No production change. F2g.4 conditional after measured qualification.
+
+#### F2g.3-R4 — Finite acceptance
+
+[Run 47255806437](AE-46-S1.20-F2g.3-R4-Independent-and-Metamorphic-Qualification.md#5-run-47255806437--finite-r4-acceptance-2026-12-04): 1086/1086, 53/53, exact 1045+41, 27 oracle cells, seven metamorphic pairs, four budget controls and three checker negatives. 588 runtime hashes identical. R1–R4 accepted within finite scopes.
+
+#### F2g.4 — Conditional integration adjudication (pending)
+
+[Adjudication](AE-46-S1.20-F2g.4-Integration-Adjudication.md): explicit no production extraction, seven paired legacy/candidate scope controls on public identity, memory, retention, persistent bindings, actual IMPACT, NetworkX telemetry, context. G3.0.31 expected 1093 targeted and 53 independent. No runtime change. F2g.5 formal reconciliation after measured qualification; CT-GE-02 and general F2d hold remain.
