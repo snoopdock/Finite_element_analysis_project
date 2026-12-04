@@ -551,7 +551,26 @@ F2I1_CORRECTION_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "f8464342fa02c3001328b8b612ee00ee6264ab2a",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "b9c96a3742b8a467518417d8143a15a5b49cadfe"
 }
-EXPECTED_ENTRY_COUNT = 2537
+F2I1_TESTED_TREE = "0c2684379fb86afa3aca5b4b954b38995d0d15f8"
+F2I2_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "3c29a4f9749a6d383bc932160266bd347dff15c9",
+    "tests/structural_organization/test_f2d1_query_boundary.py": "7b0bc5eb3796a5c0922b78e1470d3f406a8a29c4",
+    "tests/structural_organization/test_f2e1_identity_boundary.py": "34964be2d4b6596ac2e82a6113891c8de9b7cb53",
+    "tests/structural_organization/test_f2e2_identity_contract.py": "1fb2ab1ab63f31d854f9faf16fce10dc33955f81",
+    "tests/structural_organization/test_f2f1_witness_boundary.py": "6178960b4f2ef11fb843b870fc407f60d57e47cf",
+    "tests/structural_organization/test_f2f2_witness_contract.py": "b6404855e24c61cc242dcdf0978317b4a53c183b",
+    "tests/structural_organization/test_f2g2_binding_contract.py": "4f10a1fae85dea42a6901311e6bd33bf38f1e1c3",
+    "tests/structural_organization/test_f2i1_shared_walk_admission.py": "0b05872caa7fcfcc80f3da8eb3c289c10f3aacf9",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "937c047bd96e93ea0be3a5f24eb005b51d9226dd",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "8ff5d70b713989fa4ce0ea0b739d59987b0ff488",
+    "docs/audit-engine/AE-46-S1.20-F2i.1-Shared-Traversal-Admission-Characterization.md": "e21917c63e1f6eaf6b733c39bf96cb91fd0ccd3d"
+}
+F2I2_ADDITIONS = set([
+    "docs/audit-engine/AE-46-S1.20-F2i.2-Neutral-Selector-Preparation-Specification.md",
+    "tests/structural_organization/test_f2i2_selector_preparation_contract.py",
+    "validation/profiles/G3.0.36.yaml"
+])
+EXPECTED_ENTRY_COUNT = 2540
 
 
 def blob_id(data):
@@ -623,7 +642,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    failed_f2i1 = restore_rows(rows, F2I1_CORRECTION_ORIGINALS, set())
+    tested_f2i1 = restore_rows(rows, F2I2_ORIGINALS, F2I2_ADDITIONS)
+    assert git_tree(tested_f2i1) == F2I1_TESTED_TREE
+    record_testsuite_property("f2i2_reconstructed_tested_tree", F2I1_TESTED_TREE)
+    failed_f2i1 = restore_rows(tested_f2i1, F2I1_CORRECTION_ORIGINALS, set())
     assert git_tree(failed_f2i1) == F2I1_FAILED_TREE
     record_testsuite_property("f2i1_reconstructed_failed_tree", F2I1_FAILED_TREE)
     closed_f2h5 = restore_rows(failed_f2i1, F2I1_ORIGINALS, F2I1_ADDITIONS)
@@ -899,6 +921,10 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert admission["id"] == "G3.0.35" and admission["regression"] == bridge["regression"]
     assert admission["target_tests"] == bridge["target_tests"] + ["tests/structural_organization/test_f2i1_shared_walk_admission.py"]
     assert len(set(admission["target_tests"])) == 72
+    selector_preparation = profile("G3.0.36")
+    assert selector_preparation["id"] == "G3.0.36" and selector_preparation["regression"] == admission["regression"]
+    assert selector_preparation["target_tests"] == admission["target_tests"] + ["tests/structural_organization/test_f2i2_selector_preparation_contract.py"]
+    assert len(set(selector_preparation["target_tests"])) == 73
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

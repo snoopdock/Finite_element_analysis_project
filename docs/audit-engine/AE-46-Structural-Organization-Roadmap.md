@@ -1494,3 +1494,11 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 #### F2i.1 — G3.0.35 corrective campaign (pending)
 
 [Run 47275288555](AE-46-S1.20-F2i.1-Shared-Traversal-Admission-Characterization.md#run-47275288555--failed-gate-measured-controls-and-corrective-action): 1169/1170 targeted, 53/53 independent, 25/26 new controls; R3 fixture isolation and native one-shot parity mismatch confirmed, seven R3 properties unchanged. Sole failure ancestor commit unavailable in depth-one checkout; correction scans tested HEAD with exact 11 reviewed historical blob/line anchors and independently reconstructs failed/closure/tested trees. Same profile/count, no workflow or runtime changes. F2i.2 remains gated.
+
+#### F2i.1 — Corrected acceptance
+
+[Run 47276861589](AE-46-S1.20-F2i.1-Shared-Traversal-Admission-Characterization.md#corrected-run-47276861589--f2i1-acceptance-2026-12-04), 1170/1170, 53/53, exact 1144+26; all 25 failed-run positive properties and seven R3 positive properties identical; shallow checkout census now 101 candidate paths/259 attribute call sites, 11 reviewed exact blob/line anchors, 90 unresolved. 588 runtime hashes unchanged. Corrected fixture controls requalified. F2i.2 eligible.
+
+### F2i.2 — Literature-driven neutral selector preparation specification (pending)
+
+[Review, phase contract P0–P6, alternatives and finite examples](AE-46-S1.20-F2i.2-Neutral-Selector-Preparation-Specification.md): targeted scholarly discovery and primary technical docs, 10 scholarly/industrial research works plus 9 technical source groups, bounded access levels, exact existing shared walk semantics. Selected actual neutral selector normalization at existing P3 after adjacency for F2i.3A preservation; no strict pre-call wrapper, no broader move or dormant type. F2i.3B separate explicit repair decision for common effective parity input (not raw iterable replay or renormalization). Twelve additional finite examples; G3.0.36 expected 1182/53/73, 2540 paths, unchanged runtime. F2i.1 census refreshed current HEAD count only; historical anchors/tested tree retained. F2i.3 gates actual installed/native/all affected backends/full regression and precise compatibility adjudication. S1.20 partial, F2d hold, OI open.
