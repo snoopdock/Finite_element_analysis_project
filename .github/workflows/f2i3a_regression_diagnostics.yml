@@ -1,0 +1,321 @@
+name: AE-46 F2i.3A Paired Regression Diagnostics
+
+on:
+  workflow_dispatch:
+    inputs:
+      baseline_sha:
+        description: Exact pre-extraction commit SHA
+        type: string
+        required: true
+        default: "584ba145238b080c358afaa2c65caa9bd45c888c"
+      candidate_sha:
+        description: Exact corrected candidate commit SHA
+        type: string
+        required: true
+        default: "18114e1dbf80edd70c665e0a6104e0eda4beff7c"
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    name: Diagnostic - ${{ matrix.role }} shard ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        role: [baseline, candidate]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      DIAG_ROLE: ${{ matrix.role }}
+      DIAG_SHARD: ${{ matrix.shard }}
+      DIAG_SHA: ${{ matrix.role == 'baseline' && inputs.baseline_sha || inputs.candidate_sha }}
+    steps:
+      - name: Validate immutable source input
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$DIAG_SHA" =~ ^[0-9a-f]{40}$ ]]
+      - name: Checkout exact source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.DIAG_SHA }}
+          path: source
+          persist-credentials: false
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install same declared dependencies as manual dispatcher
+        run: |
+          set -euo pipefail
+          python -m pip install -r source/requirements.txt
+          python -m pip install 'jsonschema>=4.20,<5'
+      - name: Record source, environment and observer
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/evidence" "$RUNNER_TEMP/f2i3a-observer"
+          export DIAG_OUT="$GITHUB_WORKSPACE/evidence"
+          python - <<'PY'
+          import hashlib, json, os, pathlib, platform, subprocess, sys
+          out = pathlib.Path(os.environ["DIAG_OUT"])
+          actual = subprocess.check_output(["git", "-C", "source", "rev-parse", "HEAD"], text=True).strip()
+          assert actual == os.environ["DIAG_SHA"], (actual, os.environ["DIAG_SHA"])
+          deps = json.loads(subprocess.check_output([sys.executable, "-m", "pip", "list", "--format=json"], text=True))
+          record = {
+              "schema": "ae46/f2i3a-regression-diagnostic/v1",
+              "role": os.environ["DIAG_ROLE"], "shard": int(os.environ["DIAG_SHARD"]),
+              "shard_count": 8, "source_sha": actual,
+              "workflow_sha": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "python": platform.python_version(), "platform": platform.platform(),
+              "runner_image": os.environ.get("ImageVersion"),
+              "requirements_sha256": hashlib.sha256(pathlib.Path("source/requirements.txt").read_bytes()).hexdigest(),
+              "packages": sorted(deps, key=lambda x: x["name"].lower()),
+              "timeout_seconds": 1500,
+          }
+          (out / "metadata.json").write_text(json.dumps(record, sort_keys=True, indent=2), encoding="utf-8")
+          PY
+          cat > "$RUNNER_TEMP/f2i3a-observer/f2i3a_diag.py" <<'PY'
+          """Diagnostic only: collect the whole suite, select whole files and stream phase facts."""
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import pytest
+
+          OUT = Path(os.environ["DIAG_OUT"])
+          SHARD = int(os.environ["DIAG_SHARD"])
+          COUNT = 8
+
+          def append(event):
+              with (OUT / "events.jsonl").open("a", encoding="utf-8") as stream:
+                  stream.write(json.dumps(event, sort_keys=True) + "\n")
+                  stream.flush()
+
+          def owner(nodeid):
+              path = nodeid.split("::", 1)[0]
+              return int.from_bytes(hashlib.sha256(path.encode("utf-8")).digest()[:8], "big") % COUNT
+
+          @pytest.hookimpl(trylast=True)
+          def pytest_collection_modifyitems(config, items):
+              all_ids = [item.nodeid for item in items]
+              if len(set(all_ids)) != len(all_ids):
+                  append({"kind": "inventory_error", "reason": "duplicate collected nodeid"})
+                  raise pytest.UsageError("duplicate collected nodeid; diagnostic partition is ambiguous")
+              selected = [item for item in items if owner(item.nodeid) == SHARD]
+              excluded = [item for item in items if owner(item.nodeid) != SHARD]
+              (OUT / "collection.json").write_text(json.dumps({
+                  "all": all_ids, "selected": [item.nodeid for item in selected]
+              }, sort_keys=True), encoding="utf-8")
+              config.hook.pytest_deselected(items=excluded)
+              items[:] = selected
+
+          def pytest_collectreport(report):
+              if not report.passed:
+                  append({"kind": "collection_report", "nodeid": report.nodeid,
+                          "outcome": report.outcome, "detail": str(report.longrepr)[:12000]})
+
+          def pytest_runtest_logstart(nodeid, location):
+              append({"kind": "start", "nodeid": nodeid})
+
+          def pytest_runtest_logreport(report):
+              event = {"kind": "phase", "nodeid": report.nodeid, "phase": report.when,
+                       "outcome": report.outcome, "duration": report.duration,
+                       "wasxfail": getattr(report, "wasxfail", None)}
+              if report.failed or report.skipped:
+                  detail = report.longreprtext
+                  event.update(detail=detail[:12000], detail_truncated=len(detail) > 12000)
+              append(event)
+
+          def pytest_runtest_logfinish(nodeid, location):
+              append({"kind": "finish", "nodeid": nodeid})
+
+          def pytest_sessionfinish(session, exitstatus):
+              append({"kind": "session_finish", "exitstatus": int(exitstatus)})
+          PY
+          cp "$RUNNER_TEMP/f2i3a-observer/f2i3a_diag.py" "$DIAG_OUT/observer.py"
+          python -m py_compile "$RUNNER_TEMP/f2i3a-observer/f2i3a_diag.py"
+      - name: Run bounded shard and retain live per-test evidence
+        shell: bash
+        working-directory: source
+        run: |
+          set -euo pipefail
+          export DIAG_OUT="$GITHUB_WORKSPACE/evidence"
+          export PYTHONPATH="$RUNNER_TEMP/f2i3a-observer"
+          set +e
+          timeout --signal=TERM --kill-after=20s 1500s \
+            python -u -m pytest tests/ -p f2i3a_diag -vv -ra --durations=25 \
+            --junitxml="$DIAG_OUT/regression.xml" 2>&1 | tee "$DIAG_OUT/regression.log"
+          results=("${PIPESTATUS[@]}")
+          set -e
+          python - "${results[0]}" "${results[1]}" <<'PY'
+          import json, os, pathlib, sys
+          p = pathlib.Path(os.environ["DIAG_OUT"]) / "exit.json"
+          p.write_text(json.dumps({"pytest_or_timeout": int(sys.argv[1]), "tee": int(sys.argv[2])}), encoding="utf-8")
+          PY
+          if [[ "${results[1]}" != 0 ]]; then exit "${results[1]}"; fi
+          exit "${results[0]}"
+      - name: Upload diagnostics even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f2i3a-regression-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.role }}-${{ matrix.shard }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30
+
+  compare:
+    name: Reconcile paired diagnostic evidence (not acceptance)
+    needs: diagnose
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      BASELINE_SHA: ${{ inputs.baseline_sha }}
+      CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+    steps:
+      - name: Download shard evidence
+        uses: actions/download-artifact@v4
+        with:
+          pattern: f2i3a-regression-${{ github.run_id }}-${{ github.run_attempt }}-*
+          path: diagnostics
+      - name: Compare exact node IDs, coverage and phase outcomes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p comparison
+          python - <<'PY'
+          import collections, hashlib, json, os
+          from pathlib import Path
+
+          def read(path):
+              return json.loads(path.read_text(encoding="utf-8"))
+
+          def owner(node):
+              return int.from_bytes(hashlib.sha256(node.split("::", 1)[0].encode("utf-8")).digest()[:8], "big") % 8
+
+          issues, roles, environments = [], {}, {}
+          for role, expected in (("baseline", os.environ["BASELINE_SHA"]),
+                                 ("candidate", os.environ["CANDIDATE_SHA"])):
+              inventories, selected, cases, exits, collection_reports = [], [], {}, {}, []
+              for shard in range(8):
+                  prefix = "f2i3a-regression-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"]
+                  root = Path("diagnostics") / f"{prefix}-{role}-{shard}"
+                  tag = f"{role}/{shard}"
+                  try:
+                      meta = read(root / "metadata.json")
+                      assert (meta["role"], meta["shard"], meta["source_sha"], meta["shard_count"]) == (role, shard, expected, 8)
+                      assert meta["run_id"] == os.environ["GITHUB_RUN_ID"]
+                      assert meta["run_attempt"] == os.environ["GITHUB_RUN_ATTEMPT"]
+                      assert meta["workflow_sha"] == os.environ["GITHUB_SHA"]
+                      environments[tag] = {k: meta[k] for k in ("python", "runner_image", "requirements_sha256", "packages")}
+                      environments[tag]["observer_sha256"] = hashlib.sha256((root / "observer.py").read_bytes()).hexdigest()
+                  except (OSError, ValueError, KeyError, AssertionError) as exc:
+                      environments.pop(tag, None)
+                      issues.append(f"{tag}: metadata unavailable or mismatched: {exc}")
+                  try:
+                      inv = read(root / "collection.json")
+                      all_ids, ids = inv["all"], inv["selected"]
+                      if len(set(all_ids)) != len(all_ids) or ids != [n for n in all_ids if owner(n) == shard]:
+                          issues.append(f"{tag}: invalid partition")
+                      inventories.append(all_ids)
+                      selected.extend(ids)
+                  except (OSError, ValueError, KeyError) as exc:
+                      issues.append(f"{tag}: collection unavailable: {exc}")
+                      ids = []
+                  try:
+                      exits[str(shard)] = read(root / "exit.json")
+                  except (OSError, ValueError) as exc:
+                      issues.append(f"{tag}: exit evidence unavailable: {exc}")
+                  per_case = collections.defaultdict(list)
+                  try:
+                      for line_number, line in enumerate((root / "events.jsonl").read_text(encoding="utf-8").splitlines(), 1):
+                          try:
+                              event = json.loads(line)
+                          except ValueError:
+                              issues.append(f"{tag}: malformed event line {line_number}")
+                              continue
+                          if event.get("kind") == "collection_report":
+                              collection_reports.append({"shard": shard, **event})
+                          if event.get("kind") in ("start", "phase", "finish"):
+                              per_case[event["nodeid"]].append(event)
+                  except OSError as exc:
+                      issues.append(f"{tag}: events unavailable: {exc}")
+                  if set(per_case) - set(ids):
+                      issues.append(f"{tag}: events outside selection")
+                  for node in ids:
+                      events = per_case[node]
+                      phases = [e for e in events if e["kind"] == "phase"]
+                      finished = (sum(e["kind"] == "start" for e in events) == 1
+                                  and sum(e["kind"] == "finish" for e in events) == 1)
+                      phase_counts = collections.Counter(e["phase"] for e in phases)
+                      if not finished or any(v != 1 for v in phase_counts.values()):
+                          state = "incomplete"
+                      elif any(e["outcome"] == "failed" for e in phases):
+                          state = "failed"
+                      elif any(e["outcome"] == "skipped" for e in phases):
+                          state = "skipped"
+                      elif {e["phase"] for e in phases if e["outcome"] == "passed"} == {"setup", "call", "teardown"}:
+                          state = "passed"
+                      else:
+                          state = "incomplete"
+                      if node in cases:
+                          issues.append(f"{tag}: duplicate execution identity {node}")
+                      cases[node] = {"state": state, "shard": shard, "phases": [
+                          {"phase": e["phase"], "outcome": e["outcome"], "wasxfail": e.get("wasxfail")}
+                          for e in phases]}
+              reference = inventories[0] if inventories else []
+              partition_ok = (len(inventories) == 8 and all(inv == reference for inv in inventories)
+                              and collections.Counter(selected) == collections.Counter(reference))
+              counts = dict(collections.Counter(v["state"] for v in cases.values()))
+              complete = (partition_ok and bool(reference) and len(exits) == 8
+                          and all(v["pytest_or_timeout"] in (0, 1) and v["tee"] == 0 for v in exits.values())
+                          and not counts.get("incomplete", 0)
+                          and not any(e["outcome"] == "failed" for e in collection_reports))
+              roles[role] = {"source_sha": expected, "inventory_count": len(reference),
+                             "partition_ok": partition_ok, "coverage_complete": complete,
+                             "counts": counts, "exits": exits, "collection_reports": collection_reports,
+                             "cases": cases}
+
+          compatible = len(environments) == 16 and len({json.dumps(x, sort_keys=True) for x in environments.values()}) == 1
+          before, after = roles["baseline"]["cases"], roles["candidate"]["cases"]
+          differences = {
+              "common_failures": sorted(n for n in before.keys() & after.keys()
+                                       if before[n]["state"] == after[n]["state"] == "failed"),
+              "candidate_failures_after_baseline_pass": sorted(n for n in before.keys() & after.keys()
+                                       if before[n]["state"] == "passed" and after[n]["state"] == "failed"),
+              "other_state_changes": {n: [before[n]["state"], after[n]["state"]] for n in sorted(before.keys() & after.keys())
+                                      if before[n]["state"] != after[n]["state"]
+                                      and not (before[n]["state"] == "passed" and after[n]["state"] == "failed")},
+              "baseline_only": sorted(before.keys() - after.keys()),
+              "candidate_only": sorted(after.keys() - before.keys()),
+              "incomplete_baseline": sorted(n for n, v in before.items() if v["state"] == "incomplete"),
+              "incomplete_candidate": sorted(n for n, v in after.items() if v["state"] == "incomplete"),
+          }
+          report = {"schema": "ae46/f2i3a-paired-regression-diagnostic/v1",
+                    "diagnostic_only": True, "environment_match": compatible,
+                    "environments": environments, "issues": issues, "roles": roles, "differences": differences}
+          Path("comparison/comparison.json").write_text(json.dumps(report, indent=2, sort_keys=True), encoding="utf-8")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
+              stream.write("## Paired regression diagnostic (not a release gate)\n\n")
+              stream.write(f"Environment match: {compatible}\n\n")
+              for role, data in roles.items():
+                  stream.write(f"- {role}: inventory {data['inventory_count']}; complete {data['coverage_complete']}; states {data['counts']}\n")
+              stream.write(f"\nCommon observed failures: {len(differences['common_failures'])}\n\n")
+              stream.write(f"Candidate failed after baseline passed: {len(differences['candidate_failures_after_baseline_pass'])}\n\n")
+              stream.write(f"Evidence issues: {len(issues)}. Shards change cross-file order; differences require investigation.\n")
+          if issues or not compatible or not all(v["coverage_complete"] for v in roles.values()):
+              raise SystemExit(1)
+          PY
+      - name: Upload comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f2i3a-regression-comparison-${{ github.run_id }}-${{ github.run_attempt }}
+          path: comparison/
+          if-no-files-found: warn
+          retention-days: 30
