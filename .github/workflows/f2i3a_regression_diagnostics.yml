@@ -14,10 +14,10 @@ on:
         required: true
         default: "18114e1dbf80edd70c665e0a6104e0eda4beff7c"
       scope:
-        description: Full inventory, residual recheck, or AE-32D pinned-source qualification
+        description: Full, residual, pinned-source, or remaining contract diagnostics
         type: choice
         required: true
-        options: [full, residual, pinned]
+        options: [full, residual, pinned, contracts]
         default: full
 
 permissions:
@@ -33,7 +33,7 @@ jobs:
       max-parallel: 4
       matrix:
         role: [baseline, candidate]
-        shard: ${{ fromJSON(inputs.scope == 'pinned' && '[0]' || inputs.scope == 'residual' && '[2,7]' || '[0,1,2,3,4,5,6,7]') }}
+        shard: ${{ fromJSON((inputs.scope == 'pinned' || inputs.scope == 'contracts') && '[0]' || inputs.scope == 'residual' && '[2,7]' || '[0,1,2,3,4,5,6,7]') }}
     env:
       DIAG_ROLE: ${{ matrix.role }}
       DIAG_SHARD: ${{ matrix.shard }}
@@ -52,7 +52,7 @@ jobs:
           path: source
           persist-credentials: false
       - name: Checkout pinned AE-32D candidate fixture
-        if: inputs.scope == 'pinned'
+        if: inputs.scope == 'pinned' || inputs.scope == 'contracts'
         uses: actions/checkout@v4
         with:
           ref: "afcb1cba064de6f3d680f6be3085a365c6687c7b"
@@ -60,7 +60,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
       - name: Checkout pinned AE-32D case fixture
-        if: inputs.scope == 'pinned'
+        if: inputs.scope == 'pinned' || inputs.scope == 'contracts'
         uses: actions/checkout@v4
         with:
           ref: "dd80be6e7a3e0a912beace92ce0fac446ea6ed61"
@@ -68,7 +68,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
       - name: Checkout pinned AE-32D extended fixture
-        if: inputs.scope == 'pinned'
+        if: inputs.scope == 'pinned' || inputs.scope == 'contracts'
         uses: actions/checkout@v4
         with:
           ref: "c0d700c0a2599aabda8957f54e750a812ea2ef5d"
@@ -97,14 +97,14 @@ jobs:
           assert actual == os.environ["DIAG_SHA"], (actual, os.environ["DIAG_SHA"])
           deps = json.loads(subprocess.check_output([sys.executable, "-m", "pip", "list", "--format=json"], text=True))
           fixtures = {}
-          if os.environ["DIAG_SCOPE"] == "pinned":
+          if os.environ["DIAG_SCOPE"] in ("pinned", "contracts"):
               for name, expected in [["candidate","afcb1cba064de6f3d680f6be3085a365c6687c7b"],["case","dd80be6e7a3e0a912beace92ce0fac446ea6ed61"],["extended","c0d700c0a2599aabda8957f54e750a812ea2ef5d"]]:
                   actual_fixture = subprocess.check_output(
                       ["git", "-C", f".ae32d-{name}-source", "rev-parse", "HEAD"], text=True).strip()
                   assert actual_fixture == expected, (name, actual_fixture, expected)
                   fixtures[name] = actual_fixture
           record = {
-              "schema": "ae46/f2i3a-regression-diagnostic/v3",
+              "schema": "ae46/f2i3a-regression-diagnostic/v4",
               "fixture_shas": fixtures,
               "role": os.environ["DIAG_ROLE"], "shard": int(os.environ["DIAG_SHARD"]),
               "shard_count": 8, "source_sha": actual, "scope": os.environ["DIAG_SCOPE"],
@@ -137,14 +137,19 @@ jobs:
                   stream.flush()
 
           def owner(nodeid):
-              if os.environ["DIAG_SCOPE"] == "pinned":
+              if os.environ["DIAG_SCOPE"] in ("pinned", "contracts"):
                   return 0
               path = nodeid.split("::", 1)[0]
               return int.from_bytes(hashlib.sha256(path.encode("utf-8")).digest()[:8], "big") % COUNT
 
+          CONTRACT_NODES = ["tests/semantic_audit/test_ae32d_c3_budget_stress.py::test_candidate_runtime_profile_fails_closed_when_recovery_context_cannot_fit","tests/semantic_audit/test_ae32c_graph_pilot.py::test_ae32c_core_profile_builds_bounded_real_repository_scope","tests/semantic_audit/test_ae32c_investigator.py::test_live_prefetch_uses_incoming_calls_and_requires_model_source_follow_through","tests/semantic_audit/test_ae32c_patch4_incident_evaluation.py::test_controlled_incident_drives_real_evidence_tools_over_multiple_rounds","tests/semantic_audit/test_ae32c_patch4_incident_evaluation.py::test_strict_context_contract_rejects_early_final_then_requires_trace_and_candidate_reads","tests/semantic_graph/test_ae32c_decision_frame.py::DecisionFrameTests::test_frame_rejects_copied_admission_expired_authorization_and_candidate_rebinding","tests/semantic_graph/test_ae32c_decision_frame.py::DecisionFrameTests::test_real_signed_persisted_admission_builds_canonical_decision_frame"]
+          BUDGET_NODE = CONTRACT_NODES[0]
+
           def in_scope(nodeid, scope):
               if scope == "full":
                   return True
+              if scope == "contracts":
+                  return nodeid in CONTRACT_NODES
               if scope == "pinned":
                   return nodeid.split("::", 1)[0] in ["tests/semantic_audit/test_ae32d_c3_budget_stress.py","tests/semantic_audit/test_ae32d_c_preflight.py","tests/semantic_audit/test_ae32d_c_request.py","tests/semantic_audit/test_ae32d_c_snapshot.py","tests/semantic_audit/test_ae32d_deterministic_audit.py","tests/semantic_audit/test_ae32d_graph_assisted_audit.py","tests/semantic_audit/test_ae32d_pinned_rule_fixtures.py"]
               if scope != "residual":
@@ -166,6 +171,8 @@ jobs:
               excluded = [item for item in items if not (owner(item.nodeid) == SHARD and in_scope(item.nodeid, scope))]
               if scope == "pinned" and len(selected) != 35:
                   raise pytest.UsageError(f"expected exactly 35 pinned diagnostic identities, got {len(selected)}")
+              if scope == "contracts" and set(item.nodeid for item in selected) != set(CONTRACT_NODES):
+                  raise pytest.UsageError("remaining contract diagnostic identities changed")
               (OUT / "collection.json").write_text(json.dumps({
                   "all": all_ids, "selected": [item.nodeid for item in selected]
               }, sort_keys=True), encoding="utf-8")
@@ -192,6 +199,72 @@ jobs:
                   event.update(detail=detail[:12000], detail_truncated=len(detail) > 12000)
               append(event)
 
+          def scalar_fields(value, keys):
+              # Never serialize messages, source evidence, credentials, or arbitrary locals.
+              if not isinstance(value, dict):
+                  return {}
+              return {k: value[k] for k in keys if k in value and
+                      (value[k] is None or type(value[k]) in (int, float, bool) or
+                       (type(value[k]) is str and len(value[k]) <= 96))}
+
+          def pytest_exception_interact(node, call, report):
+              if (os.environ["DIAG_SCOPE"] != "contracts" or
+                      getattr(node, "nodeid", None) != BUDGET_NODE or
+                      getattr(report, "when", None) != "call" or not report.failed):
+                  return
+              observation = {"schema": "ae46/budget-observation/v1", "nodeid": BUDGET_NODE,
+                             "status": "unavailable"}
+              try:
+                  target_name = BUDGET_NODE.split("::")[-1]
+                  frame = next(e.frame for e in reversed(call.excinfo.traceback)
+                               if e.frame.code.name == target_name)
+                  result = frame.f_locals.get("report")
+                  if not isinstance(result, dict):
+                      raise ValueError("report unavailable at assertion")
+                  budget = result["budget"]
+                  budget_keys = ("max_rounds", "model_rounds_used", "provider_requests_attempted",
+                                 "provider_responses_received", "finalization_start_round",
+                                 "finalization_rounds_used", "finalization_rejections_used",
+                                 "finalization_context_rebuilds", "finalization_context_estimated_tokens",
+                                 "finalization_context_target_tokens", "finalization_context_future_reserve_tokens",
+                                 "finalization_context_response_reservation",
+                                 "finalization_context_safety_margin_tokens", "finalization_context_fit",
+                                 "max_total_tokens", "reserved_token_estimate", "provider_reported_tokens",
+                                 "total_prompt_chars", "max_total_prompt_chars", "max_cost_usd",
+                                 "estimated_cost_usd_reserved")
+                  reservation_keys = ("decision", "reason", "prompt_chars_this_call",
+                                      "estimated_prompt_tokens", "response_tokens_reserved",
+                                      "requested_reservation_tokens", "reserved_before_tokens",
+                                      "projected_reserved_tokens", "protected_finalization_reserve_tokens",
+                                      "max_total_tokens", "prompt_chars_before",
+                                      "projected_total_prompt_chars", "max_total_prompt_chars")
+                  event_names = {"finalization_context_compacted", "finalization_context_budget_unavailable",
+                                 "invalid_json_recovery_offered", "invalid_json_recovery_exhausted"}
+                  event_keys = ("event", "round", "phase", "remaining_tokens", "estimated_prompt_tokens_after",
+                                "target_prompt_tokens_for_remaining_budget", "target_prompt_tokens",
+                                "smallest_attempted_prompt_tokens", "prompt_token_budget_shortfall",
+                                "response_tokens_reserved", "future_finalization_reserve_tokens",
+                                "safety_margin_tokens", "budget_fit", "target_exceeded", "detail_level",
+                                "evidence_items_retained", "source_reference_candidates_retained",
+                                "recovery_attempt")
+                  observation.update(
+                      status="captured",
+                      outcome=scalar_fields(result, ("status", "stop_reason")),
+                      provider_calls=int(frame.f_locals["provider"].calls),
+                      budget=scalar_fields(budget, budget_keys),
+                      last_reservation=scalar_fields(budget.get("last_provider_reservation_check"), reservation_keys),
+                      events=[scalar_fields(e, event_keys) for e in result.get("errors", [])
+                              if isinstance(e, dict) and e.get("event") in event_names],
+                      source_coverage=scalar_fields(result.get("required_source_coverage"), ("status",)),
+                      context_contract=scalar_fields(result.get("investigation_context_coverage", {}).get("required_context_contract"), ("status",)),
+                      graph_coverage=scalar_fields(result.get("graph_interaction_coverage"), ("graph_follow_through_complete",)),
+                  )
+              except Exception as exc:
+                  observation = {"schema": "ae46/budget-observation/v1", "nodeid": BUDGET_NODE,
+                                 "status": "unavailable", "reason_type": type(exc).__name__}
+              (OUT / "budget-observation.json").write_text(json.dumps(observation, sort_keys=True, indent=2, allow_nan=False),
+                                                           encoding="utf-8")
+
           def pytest_runtest_logfinish(nodeid, location):
               append({"kind": "finish", "nodeid": nodeid})
 
@@ -207,7 +280,7 @@ jobs:
           set -euo pipefail
           export DIAG_OUT="$GITHUB_WORKSPACE/evidence"
           export PYTHONPATH="$RUNNER_TEMP/f2i3a-observer"
-          if [[ "$DIAG_SCOPE" == pinned ]]; then
+          if [[ "$DIAG_SCOPE" == pinned || "$DIAG_SCOPE" == contracts ]]; then
             export AE32D_CANDIDATE_SOURCE_ROOT="$GITHUB_WORKSPACE/.ae32d-candidate-source"
             export AE32D_CASE_SOURCE_ROOT="$GITHUB_WORKSPACE/.ae32d-case-source"
             export AE32D_EXTENDED_SOURCE_ROOT="$GITHUB_WORKSPACE/.ae32d-extended-source"
@@ -263,13 +336,18 @@ jobs:
               return json.loads(path.read_text(encoding="utf-8"))
 
           def owner(node):
-              if os.environ["DIAG_SCOPE"] == "pinned":
+              if os.environ["DIAG_SCOPE"] in ("pinned", "contracts"):
                   return 0
               return int.from_bytes(hashlib.sha256(node.split("::", 1)[0].encode("utf-8")).digest()[:8], "big") % 8
+
+          CONTRACT_NODES = ["tests/semantic_audit/test_ae32d_c3_budget_stress.py::test_candidate_runtime_profile_fails_closed_when_recovery_context_cannot_fit","tests/semantic_audit/test_ae32c_graph_pilot.py::test_ae32c_core_profile_builds_bounded_real_repository_scope","tests/semantic_audit/test_ae32c_investigator.py::test_live_prefetch_uses_incoming_calls_and_requires_model_source_follow_through","tests/semantic_audit/test_ae32c_patch4_incident_evaluation.py::test_controlled_incident_drives_real_evidence_tools_over_multiple_rounds","tests/semantic_audit/test_ae32c_patch4_incident_evaluation.py::test_strict_context_contract_rejects_early_final_then_requires_trace_and_candidate_reads","tests/semantic_graph/test_ae32c_decision_frame.py::DecisionFrameTests::test_frame_rejects_copied_admission_expired_authorization_and_candidate_rebinding","tests/semantic_graph/test_ae32c_decision_frame.py::DecisionFrameTests::test_real_signed_persisted_admission_builds_canonical_decision_frame"]
+          BUDGET_NODE = CONTRACT_NODES[0]
 
           def in_scope(nodeid, scope):
               if scope == "full":
                   return True
+              if scope == "contracts":
+                  return nodeid in CONTRACT_NODES
               if scope == "pinned":
                   return nodeid.split("::", 1)[0] in ["tests/semantic_audit/test_ae32d_c3_budget_stress.py","tests/semantic_audit/test_ae32d_c_preflight.py","tests/semantic_audit/test_ae32d_c_request.py","tests/semantic_audit/test_ae32d_c_snapshot.py","tests/semantic_audit/test_ae32d_deterministic_audit.py","tests/semantic_audit/test_ae32d_graph_assisted_audit.py","tests/semantic_audit/test_ae32d_pinned_rule_fixtures.py"]
               if scope != "residual":
@@ -324,12 +402,12 @@ jobs:
           assert classify([start, phase("setup", "failed"), teardown, finish]) == ("failed", True)
           assert classify([start, phase("setup", "skipped"), teardown, finish]) == ("skipped", False)
           scope = os.environ["DIAG_SCOPE"]
-          assert scope in ("full", "residual", "pinned")
+          assert scope in ("full", "residual", "pinned", "contracts")
           shards = tuple(range(8)) if scope == "full" else (2, 7) if scope == "residual" else (0,)
           fixture_shas = {"candidate":"afcb1cba064de6f3d680f6be3085a365c6687c7b","case":"dd80be6e7a3e0a912beace92ce0fac446ea6ed61","extended":"c0d700c0a2599aabda8957f54e750a812ea2ef5d"}
-          expected_fixtures = fixture_shas if scope == "pinned" else {}
+          expected_fixtures = fixture_shas if scope in ("pinned", "contracts") else {}
 
-          issues, roles, environments = [], {}, {}
+          issues, roles, environments, budget_observations = [], {}, {}, {}
           for role, expected in (("baseline", os.environ["BASELINE_SHA"]),
                                  ("candidate", os.environ["CANDIDATE_SHA"])):
               inventories, selected, cases, exits, collection_reports = [], [], {}, {}, []
@@ -391,10 +469,26 @@ jobs:
                           {"phase": e["phase"], "outcome": e["outcome"], "report_kind": e.get("report_kind"),
                            "wasxfail": e.get("wasxfail")}
                           for e in phases]}
+              if scope == "contracts":
+                  if cases.get(BUDGET_NODE, {}).get("state") == "failed":
+                      try:
+                          observation = read(root / "budget-observation.json")
+                          assert observation["nodeid"] == BUDGET_NODE
+                          assert observation["schema"] == "ae46/budget-observation/v1"
+                          budget_observations[role] = observation
+                          if observation["status"] != "captured":
+                              issues.append(f"{role}: failed budget test lacks captured measurements")
+                      except (OSError, ValueError, KeyError, AssertionError) as exc:
+                          issues.append(f"{role}: budget observation unavailable or mismatched: {type(exc).__name__}")
+                  else:
+                      budget_observations[role] = {"status": "no_failed_budget_assertion",
+                                                   "node_state": cases.get(BUDGET_NODE, {}).get("state")}
               reference = inventories[0] if inventories else []
               scoped = [n for n in reference if in_scope(n, scope)]
               if scope == "pinned" and len(scoped) != 35:
                   issues.append(f"{role}: expected 35 pinned identities, got {len(scoped)}")
+              if scope == "contracts" and set(scoped) != set(CONTRACT_NODES):
+                  issues.append(f"{role}: contract scope identity mismatch")
               partition_ok = (len(inventories) == len(shards) and all(inv == reference for inv in inventories)
                               and collections.Counter(selected) == collections.Counter(scoped))
               counts = dict(collections.Counter(v["state"] for v in cases.values()))
@@ -424,9 +518,10 @@ jobs:
               "incomplete_baseline": sorted(n for n, v in before.items() if v["state"] == "incomplete"),
               "incomplete_candidate": sorted(n for n, v in after.items() if v["state"] == "incomplete"),
           }
-          report = {"schema": "ae46/f2i3a-paired-regression-diagnostic/v3",
+          report = {"schema": "ae46/f2i3a-paired-regression-diagnostic/v4",
                     "diagnostic_only": True, "scope": scope, "environment_match": compatible,
-                    "environments": environments, "issues": issues, "roles": roles, "differences": differences}
+                    "environments": environments, "issues": issues, "roles": roles, "differences": differences,
+                    "budget_observations": budget_observations}
           Path("comparison/comparison.json").write_text(json.dumps(report, indent=2, sort_keys=True), encoding="utf-8")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
               stream.write("## Paired regression diagnostic (not a release gate)\n\n")
