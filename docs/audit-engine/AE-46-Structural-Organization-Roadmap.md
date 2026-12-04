@@ -1430,3 +1430,7 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 #### F2g.3-R3 — Recoverable evidence bundle (pending)
 
 [Protocol and finite experiment](AE-46-S1.20-F2g.3-R3-Recoverable-Evidence-Bundle.md): six immutable parts, domain-separated manifest, fresh semantic reader and capacity/refusal controls. 32 new cases, G3.0.29 expected 1045, no production or persistence migration. R4 then conditional F2g.4; no native, IMPACT, crash-durability or protected-checker claim.
+
+#### F2g.3-R3 — First campaign correction
+
+[Run 47250490962](AE-46-S1.20-F2g.3-R3-Recoverable-Evidence-Bundle.md#5-run-47250490962--failed-witness-mutation-fixture-bounded-correction-2026-12-04): 1044/1045 targeted, 53/53 independent; 31/32 R3 cases. Witness mutation failed before reader invocation (empty events); cause of empty fixture not established by retained evidence. Dedicated one-edge known-answer precondition and rehashed receipt/witness/manifest, preserve exact failed tree and test identity. Same G3.0.29 rerun required; R4 held. No production modification.

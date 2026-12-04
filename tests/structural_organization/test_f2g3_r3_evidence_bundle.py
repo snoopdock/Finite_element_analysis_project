@@ -266,7 +266,23 @@ def test_missing_or_changed_component_refused(index, mode, reason):
     (4, "result correspondence"), (5, "receipt correspondence"),
 ], ids=NAMES)
 def test_consistently_rehashed_contradictions_refused(index, reason):
-    _, bundle, kind, p, g, _ = published()
+    if index == 3:
+        # A dedicated one-edge known-answer instance, not a positional CASES
+        # fixture. Establish the mutation precondition before fault injection.
+        kind = "structural"
+        g = {"nodes": [old.node("a"), old.node("b")],
+             "edges": [old.edge("a", "b")]}
+        p = old.plan(source="a", direction="outgoing", depth=1)
+        runner = R3Runner(baseline.factories())
+        outcome = runner.execute(g, p, kind, "bundle")
+        assert outcome.status == "completed", outcome
+        bundle = runner.evidence("bundle")
+        assert verify_bundle(bundle, bundle_id(bundle), "bundle", kind) == bundle.parts[4]
+        events = w.opened(bundle.parts[3])["events"]
+        assert [(e["occurrence"], e["from"], e["to"], e["disposition"])
+                for e in events] == [(0, "a", "b", "DISCOVERED")]
+    else:
+        _, bundle, kind, p, g, _ = published()
     parts = list(bundle.parts)
     if index == 0:
         value = json.loads(parts[index])
@@ -281,6 +297,11 @@ def test_consistently_rehashed_contradictions_refused(index, reason):
         value = w.opened(parts[index])
         value["events"][0]["occurrence"] = 99
         parts[index] = w.canonical(value)
+        # Bind the receipt to the forged witness too, not only the manifest.
+        receipt = json.loads(parts[5])
+        receipt["witness_id"] = w.identify("computational-witness", value)
+        parts[5] = wire(receipt)
+        assert w.opened(parts[index])["events"][0]["occurrence"] == 99
     elif index == 4:
         value = json.loads(parts[index])
         value["metadata"]["computation_backend"] = "forged_native"
