@@ -1562,3 +1562,7 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 #### F2j.3 — Independent qualification candidate; owner-endorsed long-term GE architecture
 
 [Candidate scope and decision](AE-46-S1.20-F2j.1-SCC-Computational-Boundary.md#12-f2j3--candidate-independent-qualification-and-owner-endorsed-architecture-2026-12-04). One cumulative G3.0.39, expected 1262/53/76; 531 actual calls, 2595 partition checker evaluations, raw cover, oracle, mutation/metamorphic and stable-boundary traces, fingerprint precedence, actual first-50 reader with controlled query boundary. Pending measured acceptance. Long-term neutral representations, algorithm portfolio, independent checker and result provenance retained; no production change or OI closure, F2j.4 conditional on gate.
+
+#### F2j.3 — Measured finite qualification accepted
+
+[Measured acceptance §13](AE-46-S1.20-F2j.1-SCC-Computational-Boundary.md#13-f2j3--measured-acceptance-run-47395433727-2026-12-04). Run 47395433727 at d78c6ae4944ce3f4ae5188841b17d4915553d0fa: 1262/1262 and 53/53, all 1233 prior identities retained plus 29; 348 prior properties retained (329 identical), 32 new; exact 589 runtime hashes and distribution member lists unchanged. 531 actual method calls, 2595 checker candidates, 5 reached mutants, all prescribed finite controls passed. F2j.4 next, no production extraction yet; full regression not run, D1–D8 and native/installed/full-source qualification remain open. Exact tested-tree inverse recorded.
