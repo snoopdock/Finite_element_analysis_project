@@ -91,7 +91,7 @@ def error_record(exc):
 
 
 def observe(name, *, previous=False, depth=1, adjacency_failure=False,
-            invalid=False, replacement=None, override_walk=None):
+            invalid=False, replacement=None, override_source=None):
     engine = spec.actual_engine()
     trace, selectors, preparations = [], [], []
     real_adj, real_edges = engine._build_adjacency, engine._candidate_edges
@@ -119,8 +119,11 @@ def observe(name, *, previous=False, depth=1, adjacency_failure=False,
         stack.enter_context(patch.object(engine, "_build_adjacency", side_effect=adjacency))
         stack.enter_context(patch.object(engine, "_candidate_edges", side_effect=candidates))
         stack.enter_context(patch.object(legacy, "prepare_relation_types", side_effect=preparation))
-        if previous or override_walk is not None:
-            method = historical_walk() if previous else override_walk
+        if previous or override_source is not None:
+            # historical_walk copies the defining module globals. Compile the
+            # deliberate mutant only after the actual helper observer is bound,
+            # otherwise the mutant captures the uninstrumented helper.
+            method = historical_walk() if previous else historical_walk(override_source)
             stack.enter_context(patch.object(engine_type, "walk", method))
         try:
             result = engine.walk("a", relation_types=raw, max_depth=depth,
@@ -233,17 +236,21 @@ def test_reached_fault_discriminator(name, mutation, discriminator, record_tests
     record_testsuite_property("f2i3a_fault_" + name, discriminator)
 
 
-def test_moved_before_adjacency_fault():
+def test_moved_before_adjacency_fault(record_testsuite_property):
     source = SOURCE.read_text(encoding="utf-8")
     preceding = "        outgoing, incoming = self._build_adjacency()\n\n"
     assert source.count(preceding + NEW_BLOCK) == 1
     moved = source.replace(preceding + NEW_BLOCK, NEW_BLOCK + "\n" + preceding)
     normal = observe("one-shot", adjacency_failure=True)
     mutant = observe("one-shot", adjacency_failure=True,
-                     override_walk=historical_walk(moved))
+                     override_source=moved)
     assert normal[0] == ["adjacency"] and normal[4] == []
     assert mutant[0] == ["iterate", "exhausted", "adjacency"] and mutant[4] == [0]
     assert mutant[3] == normal[3] and mutant[1] == []
+    record_testsuite_property("f2i3a_fault_reordered_adjacency", json.dumps({
+        "normal_trace": normal[0], "normal_helper_positions": normal[4],
+        "mutant_trace": mutant[0], "mutant_helper_positions": mutant[4],
+        "exception": mutant[3][1], "candidate_calls": len(mutant[1])}, sort_keys=True))
 
 
 @pytest.mark.parametrize("backend", ["networkx", "scipy"])
