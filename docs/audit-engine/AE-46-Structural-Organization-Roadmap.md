@@ -1462,3 +1462,11 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 ### F2h.1 — Actual public request and effective operation boundary (pending)
 
 [Source ledger and campaign](AE-46-S1.20-F2h.1-Public-Request-and-Effective-Operation-Boundary.md): owner-authorized continuation from F2g.5 4e2694161520a8acbb01282d8be00b8537522379. Actual public service and persistent analyzers, 12 normalization/operation cases, 8 refusal/precedence cases, 2 IMPACT dynamic sequences, 2 real NetworkX counter intervals/failure, 1 legacy replay intent loss. 25 new tests, G3.0.32 expected 1118 targeted/53 independent/69 selectors. Preserve closure and exact G3.0.31 tested tree before inverse chain. No production modification; F2h.2 gated on measured evidence. S1.20 PARTIAL, F2d hold, OI remain open.
+
+#### F2h.1 — Measured acceptance
+
+[Run 47262645383](AE-46-S1.20-F2h.1-Public-Request-and-Effective-Operation-Boundary.md#6-run-47262645383--measured-f2h1-acceptance-2026-12-04): 1118/1118, 53/53 independent, exact 1093+25, all public argument/refusal/dynamic IMPACT/native/replay predictions confirmed. Same legacy analysis ID for ALL vs empty, different discovered entities/status; identity-preimage loss, not cryptographic collision. Native four-walk interval and failed attempt without publication measured. 588 runtime hashes and prior properties identical; accepted characterization only.
+
+### F2h.2 — Minimal computational operation contract (pending)
+
+[H1–H8 and executable examples](AE-46-S1.20-F2h.2-Minimal-Computational-Operation-Contract.md): individual typed effective walk arguments, request/operation/attempt/projection identities distinguished, explicit ALL vs SET/ordered relations/bounds, consumer-owned adaptive sequence and failure/authority scope. Test-only value examples, no runner or runtime modification. 12 new tests, G3.0.33 expected 1130 targeted/53 independent/70 modules. F2h.3 real-consumer bridge qualification gated. S1.20 partial, general F2d hold, OI open.

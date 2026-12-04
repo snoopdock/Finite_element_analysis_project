@@ -45,6 +45,7 @@ EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2g.3-R3-Recoverable-Evidence-Bu
 EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2g.3-R4-Independent-and-Metamorphic-Qualification.md","tests/structural_organization/test_f2g3_r4_independent_qualification.py","validation/profiles/G3.0.30.yaml"])
 EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2g.4-Integration-Adjudication.md","tests/structural_organization/test_f2g4_integration_boundary.py","validation/profiles/G3.0.31.yaml"])
 EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2h.1-Public-Request-and-Effective-Operation-Boundary.md","tests/structural_organization/test_f2h1_public_operation_boundary.py","validation/profiles/G3.0.32.yaml"])
+EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2h.2-Minimal-Computational-Operation-Contract.md","tests/structural_organization/test_f2h2_operation_contract.py","validation/profiles/G3.0.33.yaml"])
 REVIEWED = {
     "audit_engine/semantic_audit/ae13/bindings.py": "bd8dac0890d886267eea5056bb327053f84886f1",
     "audit_engine/semantic_audit/ae13/admission.py": "137d3c2cd49560f94b012245c286062d1fcf91a9",
@@ -104,7 +105,7 @@ def test_measured_f2f1_consumer_ledger(record_testsuite_property):
                        token=token,dotted=dotted,extra_signals={"witness_fields":field},
                        all_regular=True,schema="ae46/f2f2-consumer-ledger/v1")
     rows = {r["path"]:r for r in report["rows"]}
-    assert len(rows)==2528 and report["statuses"]=={"excluded_opaque_format":13,"scanned":2515}
+    assert len(rows)==2531 and report["statuses"]=={"excluded_opaque_format":13,"scanned":2518}
     for path,sha in REVIEWED.items():
         assert rows[path]["blob"]==sha
     direct = {p:sorted({i["symbol"] for i in row.get("target_imports",[])
