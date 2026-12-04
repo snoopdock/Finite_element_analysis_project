@@ -109,8 +109,8 @@ def census():
     report = scan(ROOT, symbols=SYMBOLS, anchors=ANCHORS, token=token,
                   dotted=dotted, all_regular=True, schema="ae46/f2e2-identity-census/v1")
     rows = {r["path"]: r for r in report["rows"]}
-    assert len(rows) == 2525 and report["entry_count"] == 2525
-    assert report["statuses"] == {"excluded_opaque_format": 13, "scanned": 2512}
+    assert len(rows) == 2528 and report["entry_count"] == 2528
+    assert report["statuses"] == {"excluded_opaque_format": 13, "scanned": 2515}
     direct = {p: sorted({i["symbol"] for i in r.get("target_imports", [])
                          if i["module"] in ANCHORS}) for p, r in rows.items()}
     direct = {p: names for p, names in direct.items() if names}
@@ -158,8 +158,9 @@ def test_measured_f2e1_candidate_inventory_and_classification(census, record_tes
     f2g3r3_intervention = set(["docs/audit-engine/AE-46-S1.20-F2g.3-R3-Recoverable-Evidence-Bundle.md","tests/structural_organization/test_f2g3_r3_evidence_bundle.py","validation/profiles/G3.0.29.yaml"])
     f2g3r4_intervention = set(["docs/audit-engine/AE-46-S1.20-F2g.3-R4-Independent-and-Metamorphic-Qualification.md","tests/structural_organization/test_f2g3_r4_independent_qualification.py","validation/profiles/G3.0.30.yaml"])
     f2g4_intervention = set(["docs/audit-engine/AE-46-S1.20-F2g.4-Integration-Adjudication.md","tests/structural_organization/test_f2g4_integration_boundary.py","validation/profiles/G3.0.31.yaml"])
+    f2h1_intervention = set(["docs/audit-engine/AE-46-S1.20-F2h.1-Public-Request-and-Effective-Operation-Boundary.md","tests/structural_organization/test_f2h1_public_operation_boundary.py","validation/profiles/G3.0.32.yaml"])
     unchanged = {p: sha for p, sha in candidates.items()
-                 if p not in INTERVENTION | f2e3_intervention | f2e4_intervention | f2f1_intervention | f2f2_intervention | f2f3_intervention | f2f4_intervention | f2g1_intervention | f2g2_intervention | f2g3_intervention | f2g3r2_intervention | f2g3r3_intervention | f2g3r4_intervention | f2g4_intervention}
+                 if p not in INTERVENTION | f2e3_intervention | f2e4_intervention | f2f1_intervention | f2f2_intervention | f2f3_intervention | f2f4_intervention | f2g1_intervention | f2g2_intervention | f2g3_intervention | f2g3r2_intervention | f2g3r3_intervention | f2g3r4_intervention | f2g4_intervention | f2h1_intervention}
     # The exact prior identity blob is restored by the inverse tree gate.
     unchanged["audit_engine/semantic_audit/graph/analysis/identity.py"] = "cba61758a5727d24f7494b79c1616b9947c2fa0a"
     # Packaging probe was a measured historical candidate; restore its exact

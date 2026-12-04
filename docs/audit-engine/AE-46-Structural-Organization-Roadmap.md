@@ -1458,3 +1458,7 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 #### Proposed F2h — Public request to computational operation boundary
 
 [Finite prerequisite proposal](AE-46-S1.20-F2g.4-Integration-Adjudication.md#63-next-finite-extraction-prerequisite-proposal-f2h): actual public normalization and effective walk arguments, explicit bridge contract, scoped real-consumer/native/IMPACT qualification, conditional minimal intervention, reconciliation. Preserve existing legacy identity, context, persistent instrumentation and Audit policy. Avoid another replacement runner or trivial lookup relocation. No implementation authorized by this record alone.
+
+### F2h.1 — Actual public request and effective operation boundary (pending)
+
+[Source ledger and campaign](AE-46-S1.20-F2h.1-Public-Request-and-Effective-Operation-Boundary.md): owner-authorized continuation from F2g.5 4e2694161520a8acbb01282d8be00b8537522379. Actual public service and persistent analyzers, 12 normalization/operation cases, 8 refusal/precedence cases, 2 IMPACT dynamic sequences, 2 real NetworkX counter intervals/failure, 1 legacy replay intent loss. 25 new tests, G3.0.32 expected 1118 targeted/53 independent/69 selectors. Preserve closure and exact G3.0.31 tested tree before inverse chain. No production modification; F2h.2 gated on measured evidence. S1.20 PARTIAL, F2d hold, OI remain open.
