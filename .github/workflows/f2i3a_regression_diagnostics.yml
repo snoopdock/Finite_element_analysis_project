@@ -13,6 +13,12 @@ on:
         type: string
         required: true
         default: "18114e1dbf80edd70c665e0a6104e0eda4beff7c"
+      scope:
+        description: Full inventory or focused shard 2 continuation and Docker preflight recheck
+        type: choice
+        required: true
+        options: [full, residual]
+        default: full
 
 permissions:
   contents: read
@@ -27,10 +33,11 @@ jobs:
       max-parallel: 4
       matrix:
         role: [baseline, candidate]
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: ${{ fromJSON(inputs.scope == 'residual' && '[2,7]' || '[0,1,2,3,4,5,6,7]') }}
     env:
       DIAG_ROLE: ${{ matrix.role }}
       DIAG_SHARD: ${{ matrix.shard }}
+      DIAG_SCOPE: ${{ inputs.scope }}
       DIAG_SHA: ${{ matrix.role == 'baseline' && inputs.baseline_sha || inputs.candidate_sha }}
     steps:
       - name: Validate immutable source input
@@ -66,9 +73,9 @@ jobs:
           assert actual == os.environ["DIAG_SHA"], (actual, os.environ["DIAG_SHA"])
           deps = json.loads(subprocess.check_output([sys.executable, "-m", "pip", "list", "--format=json"], text=True))
           record = {
-              "schema": "ae46/f2i3a-regression-diagnostic/v1",
+              "schema": "ae46/f2i3a-regression-diagnostic/v2",
               "role": os.environ["DIAG_ROLE"], "shard": int(os.environ["DIAG_SHARD"]),
-              "shard_count": 8, "source_sha": actual,
+              "shard_count": 8, "source_sha": actual, "scope": os.environ["DIAG_SCOPE"],
               "workflow_sha": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],
               "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
               "python": platform.python_version(), "platform": platform.platform(),
@@ -86,6 +93,7 @@ jobs:
           import os
           from pathlib import Path
           import pytest
+          from _pytest.subtests import SubtestReport
 
           OUT = Path(os.environ["DIAG_OUT"])
           SHARD = int(os.environ["DIAG_SHARD"])
@@ -100,14 +108,26 @@ jobs:
               path = nodeid.split("::", 1)[0]
               return int.from_bytes(hashlib.sha256(path.encode("utf-8")).digest()[:8], "big") % COUNT
 
+          def in_scope(nodeid, scope):
+              if scope == "full":
+                  return True
+              if scope != "residual":
+                  raise ValueError(f"unknown diagnostic scope: {scope}")
+              # Only the previous shard-2 non-M74-file scope and the exact
+              # Docker preflight failure. No skipped M74 test is a pass.
+              return (owner(nodeid) == 2 and
+                      nodeid.split("::", 1)[0] != "tests/semantic_graph/test_m74_full_repository_task_campaign.py"
+                      or nodeid == "tests/semantic_graph/test_snap_worker_docker_lifecycle.py::test_snap_worker_timeout_force_removes_a_real_docker_container")
+
           @pytest.hookimpl(trylast=True)
           def pytest_collection_modifyitems(config, items):
               all_ids = [item.nodeid for item in items]
               if len(set(all_ids)) != len(all_ids):
                   append({"kind": "inventory_error", "reason": "duplicate collected nodeid"})
                   raise pytest.UsageError("duplicate collected nodeid; diagnostic partition is ambiguous")
-              selected = [item for item in items if owner(item.nodeid) == SHARD]
-              excluded = [item for item in items if owner(item.nodeid) != SHARD]
+              scope = os.environ["DIAG_SCOPE"]
+              selected = [item for item in items if owner(item.nodeid) == SHARD and in_scope(item.nodeid, scope)]
+              excluded = [item for item in items if not (owner(item.nodeid) == SHARD and in_scope(item.nodeid, scope))]
               (OUT / "collection.json").write_text(json.dumps({
                   "all": all_ids, "selected": [item.nodeid for item in selected]
               }, sort_keys=True), encoding="utf-8")
@@ -123,7 +143,10 @@ jobs:
               append({"kind": "start", "nodeid": nodeid})
 
           def pytest_runtest_logreport(report):
+              report_kind = ("subtest" if isinstance(report, SubtestReport)
+                             else "parent" if type(report) is pytest.TestReport else "unknown")
               event = {"kind": "phase", "nodeid": report.nodeid, "phase": report.when,
+                       "report_kind": report_kind,
                        "outcome": report.outcome, "duration": report.duration,
                        "wasxfail": getattr(report, "wasxfail", None)}
               if report.failed or report.skipped:
@@ -177,6 +200,7 @@ jobs:
     env:
       BASELINE_SHA: ${{ inputs.baseline_sha }}
       CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+      DIAG_SCOPE: ${{ inputs.scope }}
     steps:
       - name: Download shard evidence
         uses: actions/download-artifact@v4
@@ -198,11 +222,69 @@ jobs:
           def owner(node):
               return int.from_bytes(hashlib.sha256(node.split("::", 1)[0].encode("utf-8")).digest()[:8], "big") % 8
 
+          def in_scope(nodeid, scope):
+              if scope == "full":
+                  return True
+              if scope != "residual":
+                  raise ValueError(f"unknown diagnostic scope: {scope}")
+              # Only the previous shard-2 non-M74-file scope and the exact
+              # Docker preflight failure. No skipped M74 test is a pass.
+              return (owner(nodeid) == 2 and
+                      nodeid.split("::", 1)[0] != "tests/semantic_graph/test_m74_full_repository_task_campaign.py"
+                      or nodeid == "tests/semantic_graph/test_snap_worker_docker_lifecycle.py::test_snap_worker_timeout_force_removes_a_real_docker_container")
+
+          def classify(events):
+              phases = [e for e in events if e["kind"] == "phase"]
+              observed_failure = any(e["outcome"] == "failed" for e in phases)
+              parents = [e for e in phases if e.get("report_kind") == "parent"]
+              children = [e for e in phases if e.get("report_kind") == "subtest"]
+              framed = (bool(events) and events[0]["kind"] == "start" and
+                        events[-1]["kind"] == "finish" and
+                        sum(e["kind"] == "start" for e in events) == 1 and
+                        sum(e["kind"] == "finish" for e in events) == 1)
+              if not framed:
+                  return "incomplete", observed_failure
+              # Any observed failure is decisive for a completed parent case.
+              # A parent passed report cannot overwrite a failed subtest.
+              if observed_failure:
+                  return "failed", True
+              if len(parents) + len(children) != len(phases):
+                  return "incomplete", False
+              parent_names = [e["phase"] for e in parents]
+              if (parent_names not in (["setup", "call", "teardown"], ["setup", "teardown"])
+                      or any(e["phase"] != "call" for e in children)):
+                  return "incomplete", False
+              if any(e["outcome"] == "skipped" for e in phases):
+                  return "skipped", False
+              if parent_names == ["setup", "call", "teardown"] and all(e["outcome"] == "passed" for e in phases):
+                  return "passed", False
+              return "incomplete", False
+
+          # Finite reducer controls. Deliberately separate parent and subtest
+          # reports, and make unknown reports/repeated parents fail closed.
+          def phase(name, outcome="passed", report_kind="parent"):
+              return {"kind": "phase", "phase": name, "outcome": outcome, "report_kind": report_kind}
+          start, finish = {"kind": "start"}, {"kind": "finish"}
+          setup, call, teardown = (phase(n) for n in ("setup", "call", "teardown"))
+          good = phase("call", report_kind="subtest")
+          bad = phase("call", "failed", "subtest")
+          assert classify([start, setup, call, teardown, finish]) == ("passed", False)
+          assert classify([start, setup, good, good, call, teardown, finish]) == ("passed", False)
+          assert classify([start, setup, bad, call, teardown, finish]) == ("failed", True)
+          assert classify([start, setup, bad]) == ("incomplete", True)
+          assert classify([start, setup, call, call, teardown, finish]) == ("incomplete", False)
+          assert classify([start, setup, phase("call", report_kind="unknown"), call, teardown, finish]) == ("incomplete", False)
+          assert classify([start, phase("setup", "failed"), teardown, finish]) == ("failed", True)
+          assert classify([start, phase("setup", "skipped"), teardown, finish]) == ("skipped", False)
+          scope = os.environ["DIAG_SCOPE"]
+          assert scope in ("full", "residual")
+          shards = tuple(range(8)) if scope == "full" else (2, 7)
+
           issues, roles, environments = [], {}, {}
           for role, expected in (("baseline", os.environ["BASELINE_SHA"]),
                                  ("candidate", os.environ["CANDIDATE_SHA"])):
               inventories, selected, cases, exits, collection_reports = [], [], {}, {}, []
-              for shard in range(8):
+              for shard in shards:
                   prefix = "f2i3a-regression-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"]
                   root = Path("diagnostics") / f"{prefix}-{role}-{shard}"
                   tag = f"{role}/{shard}"
@@ -212,6 +294,7 @@ jobs:
                       assert meta["run_id"] == os.environ["GITHUB_RUN_ID"]
                       assert meta["run_attempt"] == os.environ["GITHUB_RUN_ATTEMPT"]
                       assert meta["workflow_sha"] == os.environ["GITHUB_SHA"]
+                      assert meta["scope"] == scope
                       environments[tag] = {k: meta[k] for k in ("python", "runner_image", "requirements_sha256", "packages")}
                       environments[tag]["observer_sha256"] = hashlib.sha256((root / "observer.py").read_bytes()).hexdigest()
                   except (OSError, ValueError, KeyError, AssertionError) as exc:
@@ -220,7 +303,7 @@ jobs:
                   try:
                       inv = read(root / "collection.json")
                       all_ids, ids = inv["all"], inv["selected"]
-                      if len(set(all_ids)) != len(all_ids) or ids != [n for n in all_ids if owner(n) == shard]:
+                      if len(set(all_ids)) != len(all_ids) or ids != [n for n in all_ids if owner(n) == shard and in_scope(n, scope)]:
                           issues.append(f"{tag}: invalid partition")
                       inventories.append(all_ids)
                       selected.extend(ids)
@@ -250,38 +333,30 @@ jobs:
                   for node in ids:
                       events = per_case[node]
                       phases = [e for e in events if e["kind"] == "phase"]
-                      finished = (sum(e["kind"] == "start" for e in events) == 1
-                                  and sum(e["kind"] == "finish" for e in events) == 1)
-                      phase_counts = collections.Counter(e["phase"] for e in phases)
-                      if not finished or any(v != 1 for v in phase_counts.values()):
-                          state = "incomplete"
-                      elif any(e["outcome"] == "failed" for e in phases):
-                          state = "failed"
-                      elif any(e["outcome"] == "skipped" for e in phases):
-                          state = "skipped"
-                      elif {e["phase"] for e in phases if e["outcome"] == "passed"} == {"setup", "call", "teardown"}:
-                          state = "passed"
-                      else:
-                          state = "incomplete"
+                      state, failure_observed = classify(events)
                       if node in cases:
                           issues.append(f"{tag}: duplicate execution identity {node}")
-                      cases[node] = {"state": state, "shard": shard, "phases": [
-                          {"phase": e["phase"], "outcome": e["outcome"], "wasxfail": e.get("wasxfail")}
+                      cases[node] = {"state": state, "shard": shard, "failure_observed": failure_observed, "phases": [
+                          {"phase": e["phase"], "outcome": e["outcome"], "report_kind": e.get("report_kind"),
+                           "wasxfail": e.get("wasxfail")}
                           for e in phases]}
               reference = inventories[0] if inventories else []
-              partition_ok = (len(inventories) == 8 and all(inv == reference for inv in inventories)
-                              and collections.Counter(selected) == collections.Counter(reference))
+              scoped = [n for n in reference if in_scope(n, scope)]
+              partition_ok = (len(inventories) == len(shards) and all(inv == reference for inv in inventories)
+                              and collections.Counter(selected) == collections.Counter(scoped))
               counts = dict(collections.Counter(v["state"] for v in cases.values()))
-              complete = (partition_ok and bool(reference) and len(exits) == 8
+              complete = (partition_ok and bool(scoped) and len(exits) == len(shards)
                           and all(v["pytest_or_timeout"] in (0, 1) and v["tee"] == 0 for v in exits.values())
                           and not counts.get("incomplete", 0)
                           and not any(e["outcome"] == "failed" for e in collection_reports))
               roles[role] = {"source_sha": expected, "inventory_count": len(reference),
+                             "scope_inventory_count": len(scoped), "outside_scope_count": len(reference) - len(scoped),
                              "partition_ok": partition_ok, "coverage_complete": complete,
+                             "full_inventory_coverage_complete": scope == "full" and complete,
                              "counts": counts, "exits": exits, "collection_reports": collection_reports,
                              "cases": cases}
 
-          compatible = len(environments) == 16 and len({json.dumps(x, sort_keys=True) for x in environments.values()}) == 1
+          compatible = len(environments) == 2 * len(shards) and len({json.dumps(x, sort_keys=True) for x in environments.values()}) == 1
           before, after = roles["baseline"]["cases"], roles["candidate"]["cases"]
           differences = {
               "common_failures": sorted(n for n in before.keys() & after.keys()
@@ -296,15 +371,15 @@ jobs:
               "incomplete_baseline": sorted(n for n, v in before.items() if v["state"] == "incomplete"),
               "incomplete_candidate": sorted(n for n, v in after.items() if v["state"] == "incomplete"),
           }
-          report = {"schema": "ae46/f2i3a-paired-regression-diagnostic/v1",
-                    "diagnostic_only": True, "environment_match": compatible,
+          report = {"schema": "ae46/f2i3a-paired-regression-diagnostic/v2",
+                    "diagnostic_only": True, "scope": scope, "environment_match": compatible,
                     "environments": environments, "issues": issues, "roles": roles, "differences": differences}
           Path("comparison/comparison.json").write_text(json.dumps(report, indent=2, sort_keys=True), encoding="utf-8")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
               stream.write("## Paired regression diagnostic (not a release gate)\n\n")
-              stream.write(f"Environment match: {compatible}\n\n")
+              stream.write(f"Scope: {scope}; environment match: {compatible}\n\n")
               for role, data in roles.items():
-                  stream.write(f"- {role}: inventory {data['inventory_count']}; complete {data['coverage_complete']}; states {data['counts']}\n")
+                  stream.write(f"- {role}: full inventory {data['inventory_count']}; scoped {data['scope_inventory_count']}; scope complete {data['coverage_complete']}; states {data['counts']}\n")
               stream.write(f"\nCommon observed failures: {len(differences['common_failures'])}\n\n")
               stream.write(f"Candidate failed after baseline passed: {len(differences['candidate_failures_after_baseline_pass'])}\n\n")
               stream.write(f"Evidence issues: {len(issues)}. Shards change cross-file order; differences require investigation.\n")
