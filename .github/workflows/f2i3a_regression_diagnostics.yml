@@ -14,10 +14,10 @@ on:
         required: true
         default: "18114e1dbf80edd70c665e0a6104e0eda4beff7c"
       scope:
-        description: Full inventory or focused shard 2 continuation and Docker preflight recheck
+        description: Full inventory, residual recheck, or AE-32D pinned-source qualification
         type: choice
         required: true
-        options: [full, residual]
+        options: [full, residual, pinned]
         default: full
 
 permissions:
@@ -33,7 +33,7 @@ jobs:
       max-parallel: 4
       matrix:
         role: [baseline, candidate]
-        shard: ${{ fromJSON(inputs.scope == 'residual' && '[2,7]' || '[0,1,2,3,4,5,6,7]') }}
+        shard: ${{ fromJSON(inputs.scope == 'pinned' && '[0]' || inputs.scope == 'residual' && '[2,7]' || '[0,1,2,3,4,5,6,7]') }}
     env:
       DIAG_ROLE: ${{ matrix.role }}
       DIAG_SHARD: ${{ matrix.shard }}
@@ -50,6 +50,30 @@ jobs:
         with:
           ref: ${{ env.DIAG_SHA }}
           path: source
+          persist-credentials: false
+      - name: Checkout pinned AE-32D candidate fixture
+        if: inputs.scope == 'pinned'
+        uses: actions/checkout@v4
+        with:
+          ref: "afcb1cba064de6f3d680f6be3085a365c6687c7b"
+          path: .ae32d-candidate-source
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Checkout pinned AE-32D case fixture
+        if: inputs.scope == 'pinned'
+        uses: actions/checkout@v4
+        with:
+          ref: "dd80be6e7a3e0a912beace92ce0fac446ea6ed61"
+          path: .ae32d-case-source
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Checkout pinned AE-32D extended fixture
+        if: inputs.scope == 'pinned'
+        uses: actions/checkout@v4
+        with:
+          ref: "c0d700c0a2599aabda8957f54e750a812ea2ef5d"
+          path: .ae32d-extended-source
+          fetch-depth: 1
           persist-credentials: false
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -72,8 +96,16 @@ jobs:
           actual = subprocess.check_output(["git", "-C", "source", "rev-parse", "HEAD"], text=True).strip()
           assert actual == os.environ["DIAG_SHA"], (actual, os.environ["DIAG_SHA"])
           deps = json.loads(subprocess.check_output([sys.executable, "-m", "pip", "list", "--format=json"], text=True))
+          fixtures = {}
+          if os.environ["DIAG_SCOPE"] == "pinned":
+              for name, expected in [["candidate","afcb1cba064de6f3d680f6be3085a365c6687c7b"],["case","dd80be6e7a3e0a912beace92ce0fac446ea6ed61"],["extended","c0d700c0a2599aabda8957f54e750a812ea2ef5d"]]:
+                  actual_fixture = subprocess.check_output(
+                      ["git", "-C", f".ae32d-{name}-source", "rev-parse", "HEAD"], text=True).strip()
+                  assert actual_fixture == expected, (name, actual_fixture, expected)
+                  fixtures[name] = actual_fixture
           record = {
-              "schema": "ae46/f2i3a-regression-diagnostic/v2",
+              "schema": "ae46/f2i3a-regression-diagnostic/v3",
+              "fixture_shas": fixtures,
               "role": os.environ["DIAG_ROLE"], "shard": int(os.environ["DIAG_SHARD"]),
               "shard_count": 8, "source_sha": actual, "scope": os.environ["DIAG_SCOPE"],
               "workflow_sha": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],
@@ -105,12 +137,16 @@ jobs:
                   stream.flush()
 
           def owner(nodeid):
+              if os.environ["DIAG_SCOPE"] == "pinned":
+                  return 0
               path = nodeid.split("::", 1)[0]
               return int.from_bytes(hashlib.sha256(path.encode("utf-8")).digest()[:8], "big") % COUNT
 
           def in_scope(nodeid, scope):
               if scope == "full":
                   return True
+              if scope == "pinned":
+                  return nodeid.split("::", 1)[0] in ["tests/semantic_audit/test_ae32d_c3_budget_stress.py","tests/semantic_audit/test_ae32d_c_preflight.py","tests/semantic_audit/test_ae32d_c_request.py","tests/semantic_audit/test_ae32d_c_snapshot.py","tests/semantic_audit/test_ae32d_deterministic_audit.py","tests/semantic_audit/test_ae32d_graph_assisted_audit.py","tests/semantic_audit/test_ae32d_pinned_rule_fixtures.py"]
               if scope != "residual":
                   raise ValueError(f"unknown diagnostic scope: {scope}")
               # Only the previous shard-2 non-M74-file scope and the exact
@@ -128,6 +164,8 @@ jobs:
               scope = os.environ["DIAG_SCOPE"]
               selected = [item for item in items if owner(item.nodeid) == SHARD and in_scope(item.nodeid, scope)]
               excluded = [item for item in items if not (owner(item.nodeid) == SHARD and in_scope(item.nodeid, scope))]
+              if scope == "pinned" and len(selected) != 35:
+                  raise pytest.UsageError(f"expected exactly 35 pinned diagnostic identities, got {len(selected)}")
               (OUT / "collection.json").write_text(json.dumps({
                   "all": all_ids, "selected": [item.nodeid for item in selected]
               }, sort_keys=True), encoding="utf-8")
@@ -169,6 +207,11 @@ jobs:
           set -euo pipefail
           export DIAG_OUT="$GITHUB_WORKSPACE/evidence"
           export PYTHONPATH="$RUNNER_TEMP/f2i3a-observer"
+          if [[ "$DIAG_SCOPE" == pinned ]]; then
+            export AE32D_CANDIDATE_SOURCE_ROOT="$GITHUB_WORKSPACE/.ae32d-candidate-source"
+            export AE32D_CASE_SOURCE_ROOT="$GITHUB_WORKSPACE/.ae32d-case-source"
+            export AE32D_EXTENDED_SOURCE_ROOT="$GITHUB_WORKSPACE/.ae32d-extended-source"
+          fi
           set +e
           timeout --signal=TERM --kill-after=20s 1500s \
             python -u -m pytest tests/ -p f2i3a_diag -vv -ra --durations=25 \
@@ -220,11 +263,15 @@ jobs:
               return json.loads(path.read_text(encoding="utf-8"))
 
           def owner(node):
+              if os.environ["DIAG_SCOPE"] == "pinned":
+                  return 0
               return int.from_bytes(hashlib.sha256(node.split("::", 1)[0].encode("utf-8")).digest()[:8], "big") % 8
 
           def in_scope(nodeid, scope):
               if scope == "full":
                   return True
+              if scope == "pinned":
+                  return nodeid.split("::", 1)[0] in ["tests/semantic_audit/test_ae32d_c3_budget_stress.py","tests/semantic_audit/test_ae32d_c_preflight.py","tests/semantic_audit/test_ae32d_c_request.py","tests/semantic_audit/test_ae32d_c_snapshot.py","tests/semantic_audit/test_ae32d_deterministic_audit.py","tests/semantic_audit/test_ae32d_graph_assisted_audit.py","tests/semantic_audit/test_ae32d_pinned_rule_fixtures.py"]
               if scope != "residual":
                   raise ValueError(f"unknown diagnostic scope: {scope}")
               # Only the previous shard-2 non-M74-file scope and the exact
@@ -277,8 +324,10 @@ jobs:
           assert classify([start, phase("setup", "failed"), teardown, finish]) == ("failed", True)
           assert classify([start, phase("setup", "skipped"), teardown, finish]) == ("skipped", False)
           scope = os.environ["DIAG_SCOPE"]
-          assert scope in ("full", "residual")
-          shards = tuple(range(8)) if scope == "full" else (2, 7)
+          assert scope in ("full", "residual", "pinned")
+          shards = tuple(range(8)) if scope == "full" else (2, 7) if scope == "residual" else (0,)
+          fixture_shas = {"candidate":"afcb1cba064de6f3d680f6be3085a365c6687c7b","case":"dd80be6e7a3e0a912beace92ce0fac446ea6ed61","extended":"c0d700c0a2599aabda8957f54e750a812ea2ef5d"}
+          expected_fixtures = fixture_shas if scope == "pinned" else {}
 
           issues, roles, environments = [], {}, {}
           for role, expected in (("baseline", os.environ["BASELINE_SHA"]),
@@ -295,7 +344,9 @@ jobs:
                       assert meta["run_attempt"] == os.environ["GITHUB_RUN_ATTEMPT"]
                       assert meta["workflow_sha"] == os.environ["GITHUB_SHA"]
                       assert meta["scope"] == scope
+                      assert meta["fixture_shas"] == expected_fixtures
                       environments[tag] = {k: meta[k] for k in ("python", "runner_image", "requirements_sha256", "packages")}
+                      environments[tag]["fixture_shas"] = meta["fixture_shas"]
                       environments[tag]["observer_sha256"] = hashlib.sha256((root / "observer.py").read_bytes()).hexdigest()
                   except (OSError, ValueError, KeyError, AssertionError) as exc:
                       environments.pop(tag, None)
@@ -342,6 +393,8 @@ jobs:
                           for e in phases]}
               reference = inventories[0] if inventories else []
               scoped = [n for n in reference if in_scope(n, scope)]
+              if scope == "pinned" and len(scoped) != 35:
+                  issues.append(f"{role}: expected 35 pinned identities, got {len(scoped)}")
               partition_ok = (len(inventories) == len(shards) and all(inv == reference for inv in inventories)
                               and collections.Counter(selected) == collections.Counter(scoped))
               counts = dict(collections.Counter(v["state"] for v in cases.values()))
@@ -371,7 +424,7 @@ jobs:
               "incomplete_baseline": sorted(n for n, v in before.items() if v["state"] == "incomplete"),
               "incomplete_candidate": sorted(n for n, v in after.items() if v["state"] == "incomplete"),
           }
-          report = {"schema": "ae46/f2i3a-paired-regression-diagnostic/v2",
+          report = {"schema": "ae46/f2i3a-paired-regression-diagnostic/v3",
                     "diagnostic_only": True, "scope": scope, "environment_match": compatible,
                     "environments": environments, "issues": issues, "roles": roles, "differences": differences}
           Path("comparison/comparison.json").write_text(json.dumps(report, indent=2, sort_keys=True), encoding="utf-8")
