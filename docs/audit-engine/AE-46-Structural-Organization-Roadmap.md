@@ -1490,3 +1490,7 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 ### F2i.1 — Shared traversal admission characterization (pending)
 
 [Source-bound ledger, technical-debt review and campaign](AE-46-S1.20-F2i.1-Shared-Traversal-Admission-Characterization.md): owner-authorized F2i after F2h closure a2594ae472ebb6718dbf45178712b8b6bc5a2724; 26 new controls covering direct caller AST ledger, precedence, broader direct depth/selector domain, native one-shot iterator parity, invalid attempts and R3 fixture isolation. R3 shared-case mutation source mechanism identified, test-only deepcopy correction included and affected controls require requalification. Preserve exact historical tested tree/closure/R3 bytes via inverse chain. G3.0.35 expected 1170 targeted/53 independent/72 modules. No production modification; F2i.2 gated. S1.20 partial, CT-GE-02 and general F2d hold, OI remain open.
+
+#### F2i.1 — G3.0.35 corrective campaign (pending)
+
+[Run 47275288555](AE-46-S1.20-F2i.1-Shared-Traversal-Admission-Characterization.md#run-47275288555--failed-gate-measured-controls-and-corrective-action): 1169/1170 targeted, 53/53 independent, 25/26 new controls; R3 fixture isolation and native one-shot parity mismatch confirmed, seven R3 properties unchanged. Sole failure ancestor commit unavailable in depth-one checkout; correction scans tested HEAD with exact 11 reviewed historical blob/line anchors and independently reconstructs failed/closure/tested trees. Same profile/count, no workflow or runtime changes. F2i.2 remains gated.

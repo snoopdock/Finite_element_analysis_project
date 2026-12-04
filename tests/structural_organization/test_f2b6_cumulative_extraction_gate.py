@@ -543,6 +543,14 @@ F2I1_ADDITIONS = set([
     "tests/structural_organization/test_f2i1_shared_walk_admission.py",
     "validation/profiles/G3.0.35.yaml"
 ])
+F2I1_FAILED_TREE = "390d5d40ac6fa6267301cfa2ece974c943b0da45"
+F2I1_CORRECTION_ORIGINALS = {
+    "tests/structural_organization/test_f2i1_shared_walk_admission.py": "00bde357aa3b27c2611c4d53d35e35991f7e3a8e",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "4645ba5fc0105687e323a558b998af0f62c4e0ab",
+    "docs/audit-engine/AE-46-S1.20-F2i.1-Shared-Traversal-Admission-Characterization.md": "e30c4cc88b8bd447e16f01c2831a6bfd689a9c05",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "f8464342fa02c3001328b8b612ee00ee6264ab2a",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "b9c96a3742b8a467518417d8143a15a5b49cadfe"
+}
 EXPECTED_ENTRY_COUNT = 2537
 
 
@@ -615,7 +623,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    closed_f2h5 = restore_rows(rows, F2I1_ORIGINALS, F2I1_ADDITIONS)
+    failed_f2i1 = restore_rows(rows, F2I1_CORRECTION_ORIGINALS, set())
+    assert git_tree(failed_f2i1) == F2I1_FAILED_TREE
+    record_testsuite_property("f2i1_reconstructed_failed_tree", F2I1_FAILED_TREE)
+    closed_f2h5 = restore_rows(failed_f2i1, F2I1_ORIGINALS, F2I1_ADDITIONS)
     assert git_tree(closed_f2h5) == F2H5_CLOSURE_TREE
     record_testsuite_property("f2i1_reconstructed_closure_tree", F2H5_CLOSURE_TREE)
     tested_f2h3 = restore_rows(closed_f2h5, F2H5_CLOSURE_ORIGINALS, set())

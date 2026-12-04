@@ -36,27 +36,47 @@ KNOWN = {
 }
 
 
+KNOWN_BLOBS = {
+    "audit_engine/semantic_audit/graph/analysis/structural.py": "f056140e633d6df41e6fa2f10d18e588e2d3f93f",
+    "audit_engine/semantic_audit/graph/analysis/dependency.py": "516f0dc2eaaea40b46573d2df74554a40811df87",
+    "audit_engine/semantic_audit/graph/analysis/path.py": "66baeaa9a651c99ccf106de4dd67caef2a364d6a",
+    "audit_engine/semantic_audit/graph/analysis/impact.py": "b75f2185d1f8776be644c8a6d84d54f166d80ef7",
+    "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "4d790feecd44f45d0b12141c02723b4bf030a75d",
+    "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "7abf3a93e397db94ec80ad1024cc28c38566d85a",
+    "tests/semantic_graph/test_traversal.py": "901ef478b6c536858492c75029a35fe1b2a76219",
+    "tests/semantic_graph/test_e82_networkx_traversal_backend.py": "e499dd49e725b45ecbdf437e1fd4488a20bc1434",
+    "tests/semantic_graph/test_e83_multi_backend_traversal.py": "bfe6404e6e17e3bc009486db7435cc3321ba1030",
+    "tools/gb03_native_backend_conformance.py": "b21bbf5a5468681577fb9d5e57306291b7e96dd3",
+    "tools/gb05_native_backend_performance_benchmark.py": "84bfd42deb8436673a7bd151ea8e481cc854744e"
+}
+
+
 def report(record_testsuite_property, name, value):
     record_testsuite_property("f2i1_"+name,json.dumps(value,sort_keys=True,allow_nan=False))
 
 
 def test_pinned_direct_walk_candidate_ledger(record_testsuite_property):
-    # All regular tracked blobs are screened on the accepted pre-closure tree.
+    # CI intentionally has a depth-one checkout. Screen the exact tested HEAD;
+    # the historical tree is reconstructed independently by the cumulative gate.
+    # Pin every reviewed caller blob to the historical source, not a local ref.
     # AST attribute calls are syntax evidence, not resolved call targets.
     symbols=("GraphTraversalEngine","NetworkXGraphTraversalEngine",
              "NativeAdapterGraphTraversalEngine","GraphTraversalError")
     token=re.compile(r"\b(?:walk|"+"|".join(symbols)+r")\b")
-    result=scan(ROOT,BASE,symbols=symbols,
+    current_commit = git(ROOT, "rev-parse", "--verify", "HEAD^{commit}").decode("ascii").strip()
+    current_tree = git(ROOT, "rev-parse", "HEAD^{tree}").decode("ascii").strip()
+    result=scan(ROOT,current_commit,symbols=symbols,
                 anchors={"audit_engine.semantic_audit.graph.analysis",
                          "audit_engine.semantic_audit.graph.analysis.traversal",
                          "audit_engine.semantic_audit.graph.backend.networkx_traversal",
                          "audit_engine.semantic_audit.graph.backend.adapter_traversal"},
                 token=token,dotted=re.compile(r"\b(?:_build_adjacency|_candidate_edges|native_execution_counter_snapshot)\b"),
                 extra_signals={"patch_lines":re.compile(r"\b(?:patch|monkeypatch|setattr|getattr)\b")},
-                all_regular=True,schema="ae46/f2i1-direct-walk-census/v1")
-    assert result["commit"]==BASE and result["tree"]==BASE_TREE
-    assert result["entry_count"]==2534
-    assert result["statuses"]=={"excluded_opaque_format":13,"scanned":2521}
+                all_regular=True,schema="ae46/f2i1-direct-walk-census/v2")
+    assert result["commit"]==current_commit and result["tree"]==current_tree
+    assert result["entry_count"]==2537
+    assert result["statuses"]=={"excluded_opaque_format":13,"scanned":2524}
+    assert set(KNOWN_BLOBS)==set(KNOWN)
     assert not any(r.get("ast_status")=="parse_error" or r.get("unresolved_relative")
                    for r in result["rows"])
     ledger=[]
@@ -75,6 +95,7 @@ def test_pinned_direct_walk_candidate_ledger(record_testsuite_property):
                      and n.func.attr=="walk")
         if path in KNOWN:
             role,lines=KNOWN[path]
+            assert row["blob"]==KNOWN_BLOBS[path],path
             assert [c[0] for c in calls]==lines,path
             seen.add(path)
         else:
@@ -87,7 +108,9 @@ def test_pinned_direct_walk_candidate_ledger(record_testsuite_property):
                            "dynamic_calls":row.get("dynamic_calls",[])})
     assert seen==set(KNOWN)
     report(record_testsuite_property,"direct_walk_ledger",{
-        "commit":BASE,"tree":BASE_TREE,"statuses":result["statuses"],
+        "schema":result["schema"],"commit":current_commit,"tree":current_tree,
+        "reviewed_baseline_commit":BASE,"reviewed_baseline_tree":BASE_TREE,
+        "statuses":result["statuses"],
         "classified_paths":len(seen),"candidate_paths":len(ledger),
         "attribute_calls":sum(len(r["calls"]) for r in ledger),"entries":ledger,
         "limitation":"syntax candidates; aliases, dynamic targets, opaque/external callers unresolved"})
