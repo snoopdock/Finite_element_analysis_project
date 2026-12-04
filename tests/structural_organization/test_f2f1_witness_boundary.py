@@ -37,7 +37,7 @@ PINS = {
     "audit_engine/semantic_audit/graph/analysis/context.py": "5dc0f205aa77ebc51808a3d1be49e1ba9f4a779b",
     "audit_engine/semantic_audit/graph/analysis/observations.py": "9081a6ab6ae7a09bb86be16b597bbd8bf63821fb",
     "audit_engine/semantic_audit/graph/analysis/evidence.py": "0f3ad4ed9a9ea29af99c6e71bfa1a36f5bba0ee2",
-    "audit_engine/semantic_audit/graph/analysis/traversal.py": "48e136af7a14f1a3217d4202a6319c4b158912b1",
+    "audit_engine/semantic_audit/graph/analysis/traversal.py": "76b32561681fbc2d65ede06e3d9a3fab984bda7c",
     "audit_engine/semantic_audit/graph/analysis/helpers.py": "303bf586465d173cbce01104303d396c64bcb57a",
     "audit_engine/semantic_audit/graph/analysis/results.py": "ddbfebe12ef4519afb25f17559ef6432862ccddc",
     "audit_engine/semantic_audit/graph/analysis/serialization.py": "7c260855ce25be31faa6d24498a47e9a24181ccd",
@@ -63,9 +63,9 @@ def test_context_witness_consumer_census(record_testsuite_property):
                   dotted=dotted, extra_signals={"witness_fields": field},
                   all_regular=True, schema="ae46/f2f1-witness-census/v1")
     rows = {r["path"]: r for r in report["rows"]}
-    assert len(rows) == report["entry_count"] == 2540
+    assert len(rows) == report["entry_count"] == 2544
     assert report["commit"] == git(ROOT,"rev-parse","HEAD").decode().strip()
-    assert report["statuses"] == {"excluded_opaque_format":13,"scanned":2527}
+    assert report["statuses"] == {"excluded_opaque_format":13,"scanned":2531}
     assert not any(r.get("ast_status") == "parse_error" or r.get("unresolved_relative")
                    for r in rows.values())
     for path, digest in PINS.items():

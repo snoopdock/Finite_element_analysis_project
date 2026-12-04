@@ -30,7 +30,7 @@ SOURCE_HASHES = {
     PREFIX.replace(".", "/") + "/context.py": "5dc0f205aa77ebc51808a3d1be49e1ba9f4a779b",
     PREFIX.replace(".", "/") + "/observations.py": "9081a6ab6ae7a09bb86be16b597bbd8bf63821fb",
     PREFIX.replace(".", "/") + "/evidence.py": "0f3ad4ed9a9ea29af99c6e71bfa1a36f5bba0ee2",
-    PREFIX.replace(".", "/") + "/traversal.py": "48e136af7a14f1a3217d4202a6319c4b158912b1",
+    PREFIX.replace(".", "/") + "/traversal.py": "76b32561681fbc2d65ede06e3d9a3fab984bda7c",
     "audit_engine/semantic_audit/evolution/snapshots.py": "aba4fa4576d0b75a364e0a0d48508cdd08194abc",
     "audit_engine/semantic_audit/evolution/_freeze.py": "9a4d62eca0f81cb75d287008da83e50317903b30",
 }
@@ -58,7 +58,7 @@ def test_identity_census_and_pinned_source_anchors(record_testsuite_property):
                   dotted=dotted, all_regular=True, schema="ae46/f2e1-identity-census/v1")
     rows = {r["path"]: r for r in report["rows"]}
     assert report["commit"] == git(ROOT, "rev-parse", "HEAD").decode().strip()
-    assert len(rows) == report["entry_count"] == 2540
+    assert len(rows) == report["entry_count"] == 2544
     assert all(r["status"] in {"scanned", "excluded_opaque_format"} for r in rows.values())
     assert sum(r["status"] == "excluded_opaque_format" for r in rows.values()) == 13
     assert not any(r.get("ast_status") == "parse_error" or r.get("unresolved_relative")

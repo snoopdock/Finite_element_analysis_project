@@ -49,6 +49,7 @@ EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2h.2-Minimal-Computational-Oper
 EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2h.3-Actual-Consumer-Operation-Bridge-Qualification.md","tests/structural_organization/test_f2h3_operation_bridge.py","validation/profiles/G3.0.34.yaml"])
 EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2i.1-Shared-Traversal-Admission-Characterization.md","tests/structural_organization/test_f2i1_shared_walk_admission.py","validation/profiles/G3.0.35.yaml"])
 EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2i.2-Neutral-Selector-Preparation-Specification.md","tests/structural_organization/test_f2i2_selector_preparation_contract.py","validation/profiles/G3.0.36.yaml"])
+EXCLUDED.update(["graph_engine/contracts/selector_preparation.py","tests/structural_organization/test_f2i3a_selector_extraction.py","docs/audit-engine/AE-46-S1.20-F2i.3A-Neutral-Selector-Extraction.md","validation/profiles/G3.0.37.yaml"])
 REVIEWED = {
     "audit_engine/semantic_audit/ae13/bindings.py": "bd8dac0890d886267eea5056bb327053f84886f1",
     "audit_engine/semantic_audit/ae13/admission.py": "137d3c2cd49560f94b012245c286062d1fcf91a9",
@@ -108,7 +109,7 @@ def test_measured_f2f1_consumer_ledger(record_testsuite_property):
                        token=token,dotted=dotted,extra_signals={"witness_fields":field},
                        all_regular=True,schema="ae46/f2f2-consumer-ledger/v1")
     rows = {r["path"]:r for r in report["rows"]}
-    assert len(rows)==2540 and report["statuses"]=={"excluded_opaque_format":13,"scanned":2527}
+    assert len(rows)==2544 and report["statuses"]=={"excluded_opaque_format":13,"scanned":2531}
     for path,sha in REVIEWED.items():
         assert rows[path]["blob"]==sha
     direct = {p:sorted({i["symbol"] for i in row.get("target_imports",[])
@@ -120,6 +121,9 @@ def test_measured_f2f1_consumer_ledger(record_testsuite_property):
         if p not in EXCLUDED and any(row.get(k) or raw.get(k) for k in
                 ("symbol_lines","dotted_lines","witness_fields","target_imports")):
             measured[p]=row["blob"]
+    # Keep historical candidate membership and hashes; inverse gate verifies exact prior tree.
+    measured["audit_engine/semantic_audit/graph/analysis/traversal.py"] = "48e136af7a14f1a3217d4202a6319c4b158912b1"
+    measured["tests/structural_organization/test_f1_packaging_baseline.py"] = "0939f5d1e5baebd19c2c4a959a1b6ff9e305065f"
     assert len(measured)==271
     measured.update(HISTORICAL)
     assert len(measured)==276

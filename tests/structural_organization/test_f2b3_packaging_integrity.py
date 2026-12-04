@@ -288,6 +288,11 @@ if order == "neutral-first":
     assert missing_node_ids(type("Graph", (), {"has_node": lambda self, n: n == "a"})(),
                             ["a", " a ", " a "]) == [" a ", " a "]
     assert not ({n.split(".")[0] for n in sys.modules} & forbidden)
+    from graph_engine.contracts.selector_preparation import prepare_relation_types
+    assert prepare_relation_types(None) is None
+    assert type(prepare_relation_types(())) is set
+    assert prepare_relation_types(" AB ") == {"A", "B"}
+    assert not ({n.split(".")[0] for n in sys.modules} & forbidden)
     sys.meta_path.remove(guard)
 elif order == "leaf-first":
     from audit_engine.semantic_audit.graph.queries.results import GraphQueryResult as First
@@ -363,6 +368,27 @@ for source, target, rel in (
     g.add_edge(SemanticEdge(source, target, rel, {"weight": 1}, {"line": 7}))
 snapshot = deepcopy(g.to_dict())
 service = SemanticGraphAnalysisService(g, traversal_backend="reference")
+from unittest.mock import patch
+from graph_engine.contracts.selector_preparation import prepare_relation_types
+traversal_module = importlib.import_module("audit_engine.semantic_audit.graph.analysis.traversal")
+assert traversal_module.prepare_relation_types is prepare_relation_types
+assert Path(sys.modules[prepare_relation_types.__module__].__file__).resolve().is_relative_to(prefix)
+selector_effects = []
+class ChangingLabel:
+    def __str__(self):
+        selector_effects.append("str")
+        return "SUPPORTED_BY" if len(selector_effects) == 1 else "DEPENDS_ON"
+walker = service.engine.traversal_engine
+with patch.object(traversal_module, "prepare_relation_types", wraps=prepare_relation_types) as prepare:
+    selected = walker.walk("a", relation_types=(ChangingLabel(),))
+    unrestricted = walker.walk("a", relation_types=None)
+    empty = walker.walk("a", relation_types=())
+assert prepare.call_count == 3 and selector_effects == ["str", "str"]
+assert selected.visited_nodes == ("b",) and selected.examined_edges == 1
+assert unrestricted.visited_nodes == ("b", "c") and empty.visited_nodes == ()
+selector_preparation = {"helper_calls": prepare.call_count, "conversion_effects": selector_effects,
+                        "selected": selected.visited_nodes, "all": unrestricted.visited_nodes,
+                        "empty": empty.visited_nodes}
 answers = {}
 for kind, constraints, expected, triples in (
     ("structural", {}, ("b", "c"), {("a", "DEPENDS_ON", "b"), ("a", "SUPPORTED_BY", "c")}),
@@ -453,6 +479,7 @@ print(json.dumps({"tier": tier, "order": order, "distribution": dist.version,
                        SemanticGraph, TraversalDirection)},
                   "runtime_files_verified": len(manifest["runtime_sha256"]),
                   "answers": answers, "replay": replay_report,
+                  "selector_preparation": selector_preparation,
                   "historical_pickles": historical,
                   "canonical_pickle": base64.b64encode(pickle.dumps(light, protocol=4)).decode("ascii")}, sort_keys=True))
 """
@@ -748,8 +775,8 @@ def test_f2b3_clean_installed_query_and_replay_distributions(tmp_path, record_te
         assert REQUIRED <= set(members) and not (REPOSITORY_ONLY & set(members))
     # Only the explicitly authorized Graph Engine additions may be removed
     # when reconstructing the unchanged historical member manifests.
-    additions = f1.F2C_FILES | f1.F2D5_FILES | f1.F2E4_FILES
-    assert len(additions) == 4 == sum(map(len, (f1.F2C_FILES, f1.F2D5_FILES, f1.F2E4_FILES)))
+    additions = f1.F2C_FILES | f1.F2D5_FILES | f1.F2E4_FILES | f1.F2I3A_FILES
+    assert len(additions) == 5 == sum(map(len, (f1.F2C_FILES, f1.F2D5_FILES, f1.F2E4_FILES, f1.F2I3A_FILES)))
     report = {
         "commit": commit, "sdist": {"sha256": f1.digest(sdist), "members": names},
         "direct_wheel": direct, "sdist_rebuilt_wheel": indirect,
@@ -805,7 +832,7 @@ def test_f2b3_clean_installed_query_and_replay_distributions(tmp_path, record_te
     baseline = all_probes[0]
     for probe in all_probes:
         for field in ("distribution", "defining_modules", "runtime_files_verified", "answers",
-                      "historical_pickles", "canonical_pickle"):
+                      "historical_pickles", "canonical_pickle", "selector_preparation"):
             assert probe[field] == baseline[field], field
     identity = [r["f2e3_reader"] for r in outcomes.values()]
     assert len(identity) == 4

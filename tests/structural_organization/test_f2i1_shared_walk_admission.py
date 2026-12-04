@@ -74,12 +74,13 @@ def test_pinned_direct_walk_candidate_ledger(record_testsuite_property):
                 extra_signals={"patch_lines":re.compile(r"\b(?:patch|monkeypatch|setattr|getattr)\b")},
                 all_regular=True,schema="ae46/f2i1-direct-walk-census/v2")
     assert result["commit"]==current_commit and result["tree"]==current_tree
-    assert result["entry_count"]==2540
-    assert result["statuses"]=={"excluded_opaque_format":13,"scanned":2527}
+    assert result["entry_count"]==2544
+    assert result["statuses"]=={"excluded_opaque_format":13,"scanned":2531}
     assert set(KNOWN_BLOBS)==set(KNOWN)
     assert not any(r.get("ast_status")=="parse_error" or r.get("unresolved_relative")
                    for r in result["rows"])
     ledger=[]
+    selector_review=[]
     seen=set()
     for row in result["rows"]:
         path=row["path"]
@@ -100,13 +101,50 @@ def test_pinned_direct_walk_candidate_ledger(record_testsuite_property):
             seen.add(path)
         else:
             role="unresolved_syntax_candidate"
+        # Finite syntax triage of every candidate, including patch/override
+        # signals. A dynamically resolved external target is not established.
+        patch_signals = []
+        explicit_global_patches = []
+        for n in ast.walk(syntax):
+            if isinstance(n, ast.Call):
+                fn = ast.unparse(n.func)
+                if fn.split(".")[-1] in {"patch", "object", "setattr", "delattr"}:
+                    literals = [v.value for v in ast.walk(n)
+                                if isinstance(v, ast.Constant) and isinstance(v.value, str)]
+                    if any(v == "str" or v.endswith(".str") for v in literals):
+                        patch_signals.append([n.lineno, fn])
+                        if any(v == PREFIX.replace("/", ".") + "analysis.traversal.str"
+                               for v in literals):
+                            explicit_global_patches.append(n.lineno)
+                        elif any(v == "str" for v in literals) and n.args and (
+                                "traversal" in ast.unparse(n.args[0]).lower()):
+                            explicit_global_patches.append(n.lineno)
+            if isinstance(n, ast.Attribute) and n.attr == "str" and isinstance(n.ctx, (ast.Store, ast.Del)):
+                if "traversal" in ast.unparse(n.value).lower():
+                    explicit_global_patches.append(n.lineno)
+        assert not explicit_global_patches, (path, explicit_global_patches)
         if calls or row.get("dotted_lines") or row.get("target_imports") or row.get("dynamic_calls"):
+            independent_walk = bool(calls) and all(c[1] in {"ast.walk", "os.walk"} for c in calls)
+            selector_role = ("reviewed_anchor" if path in KNOWN else
+                             "shared_producer" if path == PREFIX + "analysis/traversal.py" else
+                             "non_graph_walk_syntax" if independent_walk and not row.get("target_imports")
+                             and not row.get("dotted_lines") else
+                             "binding_or_dynamic_candidate")
+            selector_review.append({"path": path, "blob": row["blob"], "role": selector_role,
+                                    "calls": calls, "str_patch_signals": patch_signals,
+                                    "override_definitions": sorted([n.lineno, n.name] for n in ast.walk(syntax)
+                                        if isinstance(n, ast.FunctionDef) and n.name in
+                                        {"walk", "_build_adjacency", "_candidate_edges"})})
             ledger.append({"path":path,"blob":row["blob"],"role":role,"calls":calls,
                            "target_imports":row.get("target_imports",[]),
                            "binding_lines":row.get("dotted_lines",[]),
                            "patch_lines":row.get("patch_lines",[]),
                            "dynamic_calls":row.get("dynamic_calls",[])})
     assert seen==set(KNOWN)
+    record_testsuite_property("f2i3a_selector_source_review", json.dumps({
+        "commit":current_commit, "tree":current_tree, "entries":selector_review,
+        "limitation":"literal patch screening and path roles only; dynamic/external names, reflection and opaque files unresolved"
+    },sort_keys=True))
     report(record_testsuite_property,"direct_walk_ledger",{
         "schema":result["schema"],"commit":current_commit,"tree":current_tree,
         "reviewed_baseline_commit":BASE,"reviewed_baseline_tree":BASE_TREE,

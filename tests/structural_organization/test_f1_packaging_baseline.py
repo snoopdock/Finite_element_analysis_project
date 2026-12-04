@@ -35,7 +35,8 @@ GE_FILES = {"graph_engine/__init__.py", "graph_engine/model/__init__.py",
 F2C_FILES = {"graph_engine/queries/__init__.py", "graph_engine/queries/results.py"}
 F2D5_FILES = {"graph_engine/queries/membership.py"}
 F2E4_FILES = {"graph_engine/model/edge_projection.py"}
-REQUIRED = {MODEL, ENUM} | SCHEMAS | GE_FILES | F2C_FILES | F2D5_FILES | F2E4_FILES
+F2I3A_FILES = {"graph_engine/contracts/selector_preparation.py"}
+REQUIRED = {MODEL, ENUM} | SCHEMAS | GE_FILES | F2C_FILES | F2D5_FILES | F2E4_FILES | F2I3A_FILES
 # Sorted JSON member-list digests from verified G3.0.2 artifact 15565334736.
 BASELINE_WHEEL_MEMBERS = "6a2debdb0dda3159f9154f500ca4a2df00b548149ae5428dc79e640b4a1ef2e5"
 BASELINE_SDIST_MEMBERS = "e8bd0389a804898c50dbddb83428fbdafe463b1d4a894ec7d8bee4026aa20aa6"
@@ -131,7 +132,7 @@ def test_f1_narrow_stdlib_boundary_with_negative_controls():
         (1, "audit_engine"), (2, "networkx"),
     ]
     assert stdlib_import_violations("from .other import X") == [(1, "relative import")]
-    for rel in sorted(GE_FILES | F2D5_FILES | F2E4_FILES | {"graph_engine/queries/results.py"}):
+    for rel in sorted(GE_FILES | F2D5_FILES | F2E4_FILES | F2I3A_FILES | {"graph_engine/queries/results.py"}):
         assert stdlib_import_violations(git("show", "HEAD:" + rel).decode("utf-8")) == []
 
 
@@ -201,7 +202,7 @@ def check_members(names):
     names = set(names)
     assert REQUIRED <= names, sorted(REQUIRED - names)
     assert not any(n.startswith("audit_engine/decision_ledger/records/") for n in names)
-    assert {n for n in names if n.startswith("graph_engine/")} == GE_FILES | F2C_FILES | F2D5_FILES | F2E4_FILES
+    assert {n for n in names if n.startswith("graph_engine/")} == GE_FILES | F2C_FILES | F2D5_FILES | F2E4_FILES | F2I3A_FILES
     assert not any(n.endswith(".pyc") or "/__pycache__/" in n for n in names)
     assert not (DOMAIN_DATA & names)
 
@@ -332,9 +333,9 @@ def test_f1_clean_distribution_baseline(tmp_path, record_testsuite_property):
     assert direct["metadata_requirements"] == indirect["metadata_requirements"]
     # Compare exact old membership after removing the five F1 and two F2c additions.
     # Builder/metadata layout drift is a reviewable failure, not silently normalized.
-    assert member_digest(set(names) - GE_FILES - F2C_FILES - F2D5_FILES - F2E4_FILES) == BASELINE_SDIST_MEMBERS
+    assert member_digest(set(names) - GE_FILES - F2C_FILES - F2D5_FILES - F2E4_FILES - F2I3A_FILES) == BASELINE_SDIST_MEMBERS
     for wheel in (direct, indirect):
-        assert member_digest(set(wheel["members"]) - GE_FILES - F2C_FILES - F2D5_FILES - F2E4_FILES) == BASELINE_WHEEL_MEMBERS
+        assert member_digest(set(wheel["members"]) - GE_FILES - F2C_FILES - F2D5_FILES - F2E4_FILES - F2I3A_FILES) == BASELINE_WHEEL_MEMBERS
     baseline_config = ["Requires-Python: >=3.11", "Requires-Dist: requests<3.0.0,>=2.31.0",
                        "Requires-Dist: pyyaml<7.0.0,>=6.0.0", "Requires-Dist: cryptography<47.0.0,>=44.0.0",
                        "Provides-Extra: dev", 'Requires-Dist: pytest>=7.0.0; extra == "dev"',

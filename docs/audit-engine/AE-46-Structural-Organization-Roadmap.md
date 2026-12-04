@@ -1510,3 +1510,11 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 #### F2i.2 — Three-question bounded verification follow-up
 
 [Certificate, proof-tool and termination study](AE-46-S1.20-F2i.2-Neutral-Selector-Preparation-Specification.md#8-bounded-follow-up-certificate-predicates-proof-tool-suitability-and-termination-2026-12-04): explicit graph-relative exhaustive parent/closure/distance predicate and proof sketch; prefix/stop and actual occurrence binding separate; role-based Isabelle/HOL/Lean, Why3 and SMT assessment, no adoption; conditional finite-loop termination vs enforceable aggregate resource stop and objective convergence. Scope unchanged: G3.0.36 1182/53/73 pending; F2i.3A only after acceptance, fresh production qualification, F2i.4 reconciliation. C1–C5 checker, proof pilot, F2i.3B and controller/identity obligations deferred to existing OI. No new profiles, tests or production changes. Research follow-up complete; next action run G3.0.36.
+
+### F2i.2 — Accepted baseline
+
+[Run 47287734463](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/47287734463): 1182 targeted/53 independent/73 modules, exact tested source 9fac2c06f5e85471991491c16d38aaf024c00567, 588 unchanged runtime hashes. F2i.3A eligible.
+
+### F2i.3A — Neutral selector preparation extraction (qualification pending)
+
+[Production cut, compatibility scope, inverse and qualification](AE-46-S1.20-F2i.3A-Neutral-Selector-Extraction.md): actual shared walk delegates the original P3 comprehension after adjacency to graph_engine/contracts/selector_preparation.py. No parity repair or new traversal. G3.0.37 expected 1217 targeted/53 independent/74 modules; full regression enabled and fresh five-backend E.8.5/E.8.8 required. Exact historical inverse, installed source/runtime/member delta, original exceptions/effects and native attempts/counters. OI-12 dynamic/global rebinding residual explicit. F2i.3B deferred separately; F2i.4 gated on measured qualification, S1.20 partial, CT-GE-02/general F2d hold, all OI remain open.

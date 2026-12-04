@@ -11,6 +11,8 @@ from collections import deque
 from dataclasses import dataclass, field
 from typing import Iterable
 
+from graph_engine.contracts.selector_preparation import prepare_relation_types
+
 from audit_engine.semantic_audit.core.semantic_graph import (
     SemanticEdge,
     SemanticGraph,
@@ -225,13 +227,7 @@ class GraphTraversalEngine:
         # and evidence contract below.
         outgoing, incoming = self._build_adjacency()
 
-        normalized_relations = None
-        if relation_types is not None:
-            normalized_relations = {
-                str(value).strip()
-                for value in relation_types
-                if str(value).strip()
-            }
+        normalized_relations = prepare_relation_types(relation_types)
 
         queue = deque([(start_node, 0, tuple())])
         visited = {start_node}

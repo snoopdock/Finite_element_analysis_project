@@ -570,7 +570,31 @@ F2I2_ADDITIONS = set([
     "tests/structural_organization/test_f2i2_selector_preparation_contract.py",
     "validation/profiles/G3.0.36.yaml"
 ])
-EXPECTED_ENTRY_COUNT = 2540
+F2I3A_ORIGINALS = {
+    "audit_engine/semantic_audit/graph/analysis/traversal.py": "48e136af7a14f1a3217d4202a6319c4b158912b1",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "99fc4ca32cb55af5c8c7113059ab5b5f461b3b19",
+    "tests/structural_organization/test_f1_packaging_baseline.py": "0939f5d1e5baebd19c2c4a959a1b6ff9e305065f",
+    "tests/structural_organization/test_f2b3_packaging_integrity.py": "abb562845541cbeb5146291aba5b9053b1c7f516",
+    "tests/structural_organization/test_f2d1_query_boundary.py": "b1ca03d1c72c07e3d8a172d2d2a47451c1a945f1",
+    "tests/structural_organization/test_f2e1_identity_boundary.py": "3110f6e5676880ff9e1136a936a6bb51a70baf0d",
+    "tests/structural_organization/test_f2e2_identity_contract.py": "cf9208f6ec414011b6c3cd1fb4dc7463b6c7ccc3",
+    "tests/structural_organization/test_f2f1_witness_boundary.py": "5087c78b6559e4007eac8c441df5e015fc17753b",
+    "tests/structural_organization/test_f2f2_witness_contract.py": "914c693f01be18d9de450ca539488abae8eaf6eb",
+    "tests/structural_organization/test_f2g2_binding_contract.py": "f8aeac754ce6cc31c6bc9d68f6b141ecbcfb1f98",
+    "tests/structural_organization/test_f2i1_shared_walk_admission.py": "0ba678f6b29cf43f7b5d51dbde2586c0ee59c45e",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "ae7582786756649de83ead6f5e9151350cdba6c2",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "bdaa443c956ea704ac3508938327fd4e9becc36e"
+}
+F2I3A_ADDITIONS = set([
+    "graph_engine/contracts/selector_preparation.py",
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "validation/profiles/G3.0.37.yaml",
+    "docs/audit-engine/AE-46-S1.20-F2i.3A-Neutral-Selector-Extraction.md"
+])
+F2I3A_BASE_TREE = "83fabe49af1948999000d7bdc358c65215a4473b"
+F2I2_TESTED_TREE = "798bdb7930403173a111c89abca38d1ce165b6e1"
+F2I2_TESTED_BACKLOG = {"docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "180f1f1ab95ebff92a9a74b0d72a4c665dff79f7"}
+EXPECTED_ENTRY_COUNT = 2544
 
 
 def blob_id(data):
@@ -642,7 +666,13 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    tested_f2i1 = restore_rows(rows, F2I2_ORIGINALS, F2I2_ADDITIONS)
+    pre_f2i3a = restore_rows(rows, F2I3A_ORIGINALS, F2I3A_ADDITIONS)
+    assert git_tree(pre_f2i3a) == F2I3A_BASE_TREE
+    record_testsuite_property("f2i3a_reconstructed_parent_tree", F2I3A_BASE_TREE)
+    tested_f2i2 = restore_rows(pre_f2i3a, F2I2_TESTED_BACKLOG, set())
+    assert git_tree(tested_f2i2) == F2I2_TESTED_TREE
+    record_testsuite_property("f2i3a_reconstructed_f2i2_tested_tree", F2I2_TESTED_TREE)
+    tested_f2i1 = restore_rows(tested_f2i2, F2I2_ORIGINALS, F2I2_ADDITIONS)
     assert git_tree(tested_f2i1) == F2I1_TESTED_TREE
     record_testsuite_property("f2i2_reconstructed_tested_tree", F2I1_TESTED_TREE)
     failed_f2i1 = restore_rows(tested_f2i1, F2I1_CORRECTION_ORIGINALS, set())
@@ -925,6 +955,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert selector_preparation["id"] == "G3.0.36" and selector_preparation["regression"] == admission["regression"]
     assert selector_preparation["target_tests"] == admission["target_tests"] + ["tests/structural_organization/test_f2i2_selector_preparation_contract.py"]
     assert len(set(selector_preparation["target_tests"])) == 73
+    extraction_selector = profile("G3.0.37")
+    assert extraction_selector["id"] == "G3.0.37"
+    assert extraction_selector["target_tests"] == selector_preparation["target_tests"] + ["tests/structural_organization/test_f2i3a_selector_extraction.py"]
+    assert len(set(extraction_selector["target_tests"])) == 74
+    assert extraction_selector["regression"] == {"enabled": True, "path": "tests/"}
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

@@ -109,8 +109,8 @@ def census():
     report = scan(ROOT, symbols=SYMBOLS, anchors=ANCHORS, token=token,
                   dotted=dotted, all_regular=True, schema="ae46/f2e2-identity-census/v1")
     rows = {r["path"]: r for r in report["rows"]}
-    assert len(rows) == 2540 and report["entry_count"] == 2540
-    assert report["statuses"] == {"excluded_opaque_format": 13, "scanned": 2527}
+    assert len(rows) == 2544 and report["entry_count"] == 2544
+    assert report["statuses"] == {"excluded_opaque_format": 13, "scanned": 2531}
     direct = {p: sorted({i["symbol"] for i in r.get("target_imports", [])
                          if i["module"] in ANCHORS}) for p, r in rows.items()}
     direct = {p: names for p, names in direct.items() if names}
@@ -163,13 +163,16 @@ def test_measured_f2e1_candidate_inventory_and_classification(census, record_tes
     f2h3_intervention = set(["docs/audit-engine/AE-46-S1.20-F2h.3-Actual-Consumer-Operation-Bridge-Qualification.md","tests/structural_organization/test_f2h3_operation_bridge.py","validation/profiles/G3.0.34.yaml"])
     f2i1_intervention = set(["docs/audit-engine/AE-46-S1.20-F2i.1-Shared-Traversal-Admission-Characterization.md","tests/structural_organization/test_f2i1_shared_walk_admission.py","validation/profiles/G3.0.35.yaml"])
     f2i2_intervention = set(["docs/audit-engine/AE-46-S1.20-F2i.2-Neutral-Selector-Preparation-Specification.md","tests/structural_organization/test_f2i2_selector_preparation_contract.py","validation/profiles/G3.0.36.yaml"])
+    f2i3a_intervention = set(["graph_engine/contracts/selector_preparation.py","tests/structural_organization/test_f2i3a_selector_extraction.py","docs/audit-engine/AE-46-S1.20-F2i.3A-Neutral-Selector-Extraction.md","validation/profiles/G3.0.37.yaml"])
     unchanged = {p: sha for p, sha in candidates.items()
-                 if p not in INTERVENTION | f2e3_intervention | f2e4_intervention | f2f1_intervention | f2f2_intervention | f2f3_intervention | f2f4_intervention | f2g1_intervention | f2g2_intervention | f2g3_intervention | f2g3r2_intervention | f2g3r3_intervention | f2g3r4_intervention | f2g4_intervention | f2h1_intervention | f2h2_intervention | f2h3_intervention | f2i1_intervention | f2i2_intervention}
+                 if p not in INTERVENTION | f2e3_intervention | f2e4_intervention | f2f1_intervention | f2f2_intervention | f2f3_intervention | f2f4_intervention | f2g1_intervention | f2g2_intervention | f2g3_intervention | f2g3r2_intervention | f2g3r3_intervention | f2g3r4_intervention | f2g4_intervention | f2h1_intervention | f2h2_intervention | f2h3_intervention | f2i1_intervention | f2i2_intervention | f2i3a_intervention}
     # The exact prior identity blob is restored by the inverse tree gate.
     unchanged["audit_engine/semantic_audit/graph/analysis/identity.py"] = "cba61758a5727d24f7494b79c1616b9947c2fa0a"
     # Packaging probe was a measured historical candidate; restore its exact
     # original blob, already enforced by the cumulative inverse tree gate.
     unchanged["tests/structural_organization/test_f2b3_packaging_integrity.py"] = "1191bd53ae7f944e6272b54938d772b2723badaa"
+    # Historical traversal bytes are recovered by the F2i.3A inverse gate.
+    unchanged["audit_engine/semantic_audit/graph/analysis/traversal.py"] = "48e136af7a14f1a3217d4202a6319c4b158912b1"
     assert len(unchanged) == 201
     assert digest(sorted(unchanged.items())) == "d82c0175257f2bb047e9b43468c6624130ea8e973e7f568b657673aa6de790c8"
     measured = {**unchanged, **MEASURED_EDITED}
