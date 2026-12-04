@@ -637,6 +637,13 @@ F2I4_RECONCILIATION_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "bddaee6af3ec817cdab7c4adbe4e2eabba9333a1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "e3cca0c5fd5a6e9f56e797e6c8c6c6832884f826"
 }
+F2I4_TESTED_TREE = "a7947b7c38d2e6d8aec67e65c51d079b6aad8b21"
+F2I4_CLOSURE_RECORD_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "ed8d2ef377abc556a7e075bc548812b380f9e90b",
+    "docs/audit-engine/AE-46-S1.20-F2i.3A-Neutral-Selector-Extraction.md": "ddebe3d7b9ac1cd8a62530b7c1683d58227c66f8",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "f18ea19c0174f0138a312c02195bf1794324f3da",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "94af4297507ccdedcabda6e9bddfac9b9ddc6286"
+}
 EXPECTED_ENTRY_COUNT = 2544
 
 
@@ -709,7 +716,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    prior_contract = restore_rows(rows, F2I4_RECONCILIATION_ORIGINALS, set())
+    tested_f2i4 = restore_rows(rows, F2I4_CLOSURE_RECORD_ORIGINALS, set())
+    assert git_tree(tested_f2i4) == F2I4_TESTED_TREE
+    record_testsuite_property("f2i4_reconstructed_tested_tree", F2I4_TESTED_TREE)
+    prior_contract = restore_rows(tested_f2i4, F2I4_RECONCILIATION_ORIGINALS, set())
     assert git_tree(prior_contract) == F2I3A_PRIOR_CONTRACT_TREE
     record_testsuite_property("f2i4_reconstructed_prior_contract_tree", F2I3A_PRIOR_CONTRACT_TREE)
     prior_pinned = restore_rows(prior_contract, F2I3A_CONTRACT_RECORD_ORIGINALS, set())
