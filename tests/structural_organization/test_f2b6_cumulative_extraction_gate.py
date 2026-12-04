@@ -501,7 +501,25 @@ F2H2_ADDITIONS = set([
     "tests/structural_organization/test_f2h2_operation_contract.py",
     "validation/profiles/G3.0.33.yaml"
 ])
-EXPECTED_ENTRY_COUNT = 2531
+F2H2_TESTED_TREE = "2882bc6f8c831b1fa196dd8145137b9a9b9a923f"
+F2H3_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "8577f491db02629a1e475e57b45d7d2704a3b1ee",
+    "tests/structural_organization/test_f2d1_query_boundary.py": "8ccfd73b7a9d93f11e3eb39da9f239a88b156bf2",
+    "tests/structural_organization/test_f2e1_identity_boundary.py": "77c8bdebd3f5321f82bb883d56437290e04007a3",
+    "tests/structural_organization/test_f2e2_identity_contract.py": "343152b929229689fc0b9fb1ea0df18291788d62",
+    "tests/structural_organization/test_f2f1_witness_boundary.py": "f6beba538b2a9a94bf1e8c81854bee915a491d42",
+    "tests/structural_organization/test_f2f2_witness_contract.py": "cd3c5422afb1d04480966729cd331de3558e901b",
+    "tests/structural_organization/test_f2g2_binding_contract.py": "110bec63c51a759d94bbc9eb0a5797575aa9da9d",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "89e71ca34d0a4c07db0fa01c4bca56b506c22b4f",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "f0b336174da70560ea73c7728fa298a961ff583d",
+    "docs/audit-engine/AE-46-S1.20-F2h.2-Minimal-Computational-Operation-Contract.md": "f9578bb251d93d0fdfe0f17b457a195ab8054533"
+}
+F2H3_ADDITIONS = set([
+    "docs/audit-engine/AE-46-S1.20-F2h.3-Actual-Consumer-Operation-Bridge-Qualification.md",
+    "tests/structural_organization/test_f2h3_operation_bridge.py",
+    "validation/profiles/G3.0.34.yaml"
+])
+EXPECTED_ENTRY_COUNT = 2534
 
 
 def blob_id(data):
@@ -573,7 +591,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    tested_f2h1 = restore_rows(rows, F2H2_ORIGINALS, F2H2_ADDITIONS)
+    tested_f2h2 = restore_rows(rows, F2H3_ORIGINALS, F2H3_ADDITIONS)
+    assert git_tree(tested_f2h2) == F2H2_TESTED_TREE
+    record_testsuite_property("f2h3_reconstructed_tested_tree", F2H2_TESTED_TREE)
+    tested_f2h1 = restore_rows(tested_f2h2, F2H2_ORIGINALS, F2H2_ADDITIONS)
     assert git_tree(tested_f2h1) == F2H1_TESTED_TREE
     record_testsuite_property("f2h2_reconstructed_tested_tree", F2H1_TESTED_TREE)
     closed_f2g5 = restore_rows(tested_f2h1, F2H1_ORIGINALS, F2H1_ADDITIONS)
@@ -829,6 +850,10 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert operation_contract["id"] == "G3.0.33" and operation_contract["regression"] == public_boundary["regression"]
     assert operation_contract["target_tests"] == public_boundary["target_tests"] + ["tests/structural_organization/test_f2h2_operation_contract.py"]
     assert len(set(operation_contract["target_tests"])) == 70
+    bridge = profile("G3.0.34")
+    assert bridge["id"] == "G3.0.34" and bridge["regression"] == operation_contract["regression"]
+    assert bridge["target_tests"] == operation_contract["target_tests"] + ["tests/structural_organization/test_f2h3_operation_bridge.py"]
+    assert len(set(bridge["target_tests"])) == 71
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

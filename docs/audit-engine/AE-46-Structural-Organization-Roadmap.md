@@ -1470,3 +1470,11 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 ### F2h.2 — Minimal computational operation contract (pending)
 
 [H1–H8 and executable examples](AE-46-S1.20-F2h.2-Minimal-Computational-Operation-Contract.md): individual typed effective walk arguments, request/operation/attempt/projection identities distinguished, explicit ALL vs SET/ordered relations/bounds, consumer-owned adaptive sequence and failure/authority scope. Test-only value examples, no runner or runtime modification. 12 new tests, G3.0.33 expected 1130 targeted/53 independent/70 modules. F2h.3 real-consumer bridge qualification gated. S1.20 partial, general F2d hold, OI open.
+
+#### F2h.2 — Finite acceptance
+
+[Run 47268712781](AE-46-S1.20-F2h.2-Minimal-Computational-Operation-Contract.md#5-run-47268712781--finite-f2h2-acceptance-2026-12-04): 1130/1130, 53/53 independent, exact 1118+12, selector/order/identity/depth and adaptive/failure controls passed. 588 runtime hashes unchanged; H1–H8 finite specification/examples accepted, no operational promotion.
+
+### F2h.3 — Actual consumer operation bridge qualification (pending)
+
+[Pre-execution typed roundtrip](AE-46-S1.20-F2h.3-Actual-Consumer-Operation-Bridge-Qualification.md): existing actual persistent analyzer and traversal delegate, exact legacy wire and explicit keyword/enum preservation; eight source pairs, two native adaptive pairs, three boundary controls, one isolated direct-wheel reader/writer comparison. Strict pre-call refusal vs existing invalid native accounting is an explicit negative compatibility control, no silent fallback. G3.0.34 expected 1144 targeted/53 independent/71 modules. No production changes. F2h.4 conditional meaningful minimal intervention or documented deferral.
