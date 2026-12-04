@@ -1450,3 +1450,11 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 #### F2g.4 — Conditional integration adjudication (pending)
 
 [Adjudication](AE-46-S1.20-F2g.4-Integration-Adjudication.md): explicit no production extraction, seven paired legacy/candidate scope controls on public identity, memory, retention, persistent bindings, actual IMPACT, NetworkX telemetry, context. G3.0.31 expected 1093 targeted and 53 independent. No runtime change. F2g.5 formal reconciliation after measured qualification; CT-GE-02 and general F2d hold remain.
+
+#### F2g.4 / F2g.5 — Final bounded analyzer-binding acceptance
+
+[Run 47258510398 and formal reconciliation](AE-46-S1.20-F2g.4-Integration-Adjudication.md#6-f2g5--final-scoped-analyzer-binding-reconciliation): 1093/1093 targeted, 53/53 independent, exact 1086+7, all seven scope boundaries confirmed, 588 runtime hashes and R1–R4 properties unchanged. Actual IMPACT four walks and actual NetworkX native counters, historical M7.4 archive and JUnit hashes reconfirmed (not a new matrix). F2g COMPLETE WITH BOUNDED EXPERIMENTAL ACCEPTANCE, no production extraction. AE-AUTO-01 normative, CT-GE-02 open, general F2d hold and S1.20 PARTIAL. OI open. Documentation-only closure; preserve tested parent and three-file restoration ledger in next cumulative gate.
+
+#### Proposed F2h — Public request to computational operation boundary
+
+[Finite prerequisite proposal](AE-46-S1.20-F2g.4-Integration-Adjudication.md#63-next-finite-extraction-prerequisite-proposal-f2h): actual public normalization and effective walk arguments, explicit bridge contract, scoped real-consumer/native/IMPACT qualification, conditional minimal intervention, reconciliation. Preserve existing legacy identity, context, persistent instrumentation and Audit policy. Avoid another replacement runner or trivial lookup relocation. No implementation authorized by this record alone.
