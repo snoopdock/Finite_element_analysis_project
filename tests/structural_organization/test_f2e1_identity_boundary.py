@@ -58,7 +58,7 @@ def test_identity_census_and_pinned_source_anchors(record_testsuite_property):
                   dotted=dotted, all_regular=True, schema="ae46/f2e1-identity-census/v1")
     rows = {r["path"]: r for r in report["rows"]}
     assert report["commit"] == git(ROOT, "rev-parse", "HEAD").decode().strip()
-    assert len(rows) == report["entry_count"] == 2556
+    assert len(rows) == report["entry_count"] == 2558
     assert all(r["status"] in {"scanned", "excluded_opaque_format"} for r in rows.values())
     assert sum(r["status"] == "excluded_opaque_format" for r in rows.values()) == 13
     assert not any(r.get("ast_status") == "parse_error" or r.get("unresolved_relative")

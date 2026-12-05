@@ -785,6 +785,21 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+F2K5A_ORIGINALS = {
+    "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "e893b28b995d773c8c498cd1bcc8482278e55152",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "c353218646e3c45fd9bad0edc62f6272961f1197",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "59ea16f78bf4ec3271689a1dee78218bc72c8491",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "0574e30d9f69c5376b178c266bd9d801d2fbed21",
+    "tests/structural_organization/test_f2d1_query_boundary.py": "2f3bfe1e0f01932f5f133213b0cfc54ff6a46997",
+    "tests/structural_organization/test_f2e1_identity_boundary.py": "d4d8368db6cd03aae4b010057bad8ac4b1b8efd7",
+    "tests/structural_organization/test_f2e2_identity_contract.py": "1987ae86bdbd29c08cf367dcfeb03b6a40b093d9",
+    "tests/structural_organization/test_f2f1_witness_boundary.py": "4b0cdaef80fd201b05444ea5aa2d999f8ac9d872",
+    "tests/structural_organization/test_f2f2_witness_contract.py": "677204705cd754c2d7b66593c03aad85bdbc812a",
+    "tests/structural_organization/test_f2g2_binding_contract.py": "d3f5f938b9df200a12436eddb5aa896abe624a61",
+    "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8e90e19648edbe990caf2343892edcb4bf952d3e",
+}
+F2K5A_ADDITIONS = {"tests/structural_organization/test_f2k5a_reference_qualification.py", "validation/profiles/G3.0.42.yaml"}
+F2K4_PLAN_TREE = "fdf01b337125fc42f69fb414bc56c38584d6f730"
 F2K4_PLAN_ORIGINALS = {
     "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "f844f5926cf6d2fa54926c25fd1bf1db342b1376",
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "0b6334fe6b3f7cd9b2d3794d8ffacf0f5a1391b0",
@@ -820,7 +835,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2556
+EXPECTED_ENTRY_COUNT = 2558
 
 
 def blob_id(data):
@@ -892,7 +907,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    reviewed_f2k3 = restore_rows(rows, F2K4_PLAN_ORIGINALS, set())
+    planned_f2k4 = restore_rows(rows, F2K5A_ORIGINALS, F2K5A_ADDITIONS)
+    assert git_tree(planned_f2k4) == F2K4_PLAN_TREE
+    record_testsuite_property("f2k5a_reconstructed_f2k4_plan_tree", F2K4_PLAN_TREE)
+    reviewed_f2k3 = restore_rows(planned_f2k4, F2K4_PLAN_ORIGINALS, set())
     assert git_tree(reviewed_f2k3) == F2K3_REVIEW_TREE
     record_testsuite_property("f2k4_reconstructed_f2k3_review_tree", F2K3_REVIEW_TREE)
     reviewed_f2k2 = restore_rows(reviewed_f2k3, F2K3_REVIEW_ORIGINALS, set())
@@ -1281,6 +1299,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert traversal_characterization["target_tests"] == scc_cut["target_tests"] + ["tests/structural_organization/test_f2k1_traversal_boundary.py"]
     assert len(set(traversal_characterization["target_tests"])) == 78
     assert traversal_characterization["regression"] == {"enabled": False, "path": "tests/"}
+    traversal_qualification = profile("G3.0.42")
+    assert traversal_qualification["id"] == "G3.0.42"
+    assert traversal_qualification["target_tests"] == traversal_characterization["target_tests"] + ["tests/structural_organization/test_f2k5a_reference_qualification.py"]
+    assert len(set(traversal_qualification["target_tests"])) == 79
+    assert traversal_qualification["regression"] == traversal_characterization["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

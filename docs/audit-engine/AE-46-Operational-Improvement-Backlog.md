@@ -540,3 +540,14 @@ Review access limitations and citation evidence levels recorded in §11.1. No fr
 - OI-02/03/06/08/14 (D8/D6): finite shard manifests, trace volume, phase-specific resource and exception accounting, no unchanged diagnostic repetition. R28/Note 006: transition bounds not CPU/RSS or whole-analysis deadline. If incomplete, shard exact same input manifest rather than weaken it. Operational envelope/cancellation remains deferred; no new limit or observer subsystem.
 
 F2k.5a–e next. Documentation only plus exact inverse ledger; 71 cumulative receipts pending before next intervention. All D1–D8 open, no R or production approval.
+
+## F2k.5a — Independent reference qualification candidate
+
+[§13 and actual test module](AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md): G3.0.42 manual gate pending, 29,160 finite core IDs, 23 shards, 9 pair/6 distinction/12 offline checker controls, independent A/A_partial and layer-batch B. No new measured results. R1–R9/R18–R27 support result/prefix and checker obligations; no formal implementation proof.
+
+- OI-05/07/10/13/14 (D6): separate immutable case-input set-image oracle, positional incidence and layer-batch prefix spec, actual forwarding candidate/evidence-return instrumentation. Validate completed manifest and reject offline corrupted result/trace; not reached source mutations, not C. Shared language/data assumptions and static guard limitations explicitly documented. Required later actual native/consumer observation, adverse operation controls and reached mutations/faults before architectural selection.
+- OI-09/13/14 (D5/D7): reference fixture distinct-object assertion makes positional mapping valid only within declared domain; alias and native token mapping remain F2k.5b, no new admission restriction. Raw reference index vs filtered candidate distinction, tie/parent and graph fingerprint controls. Preserve F2i.3B and legacy order, no new identity contract.
+- OI-02/03/06/08/14 (D8/D6): finite manifest and sharding, counts of actual candidate/effect events, examinations and discoveries, no CPU/RSS bound or backend ranking; incomplete campaign requires exact-domain continuation, not reduction. Observer forwarding is scoped synchronous test harness, no production observation or fault/cancellation guarantee.
+- OI-04/06/11/12/14 (D1/D6/D7): no B/E prototype or extraction before independent baseline and later observation/mutation gates; actual existing class preserved, no new dependency/API. Exact historical inverse and prior target/installed evidence obligations retained.
+
+No OI ID or closure; all D1–D8 open. F2k.5a pending manual evidence, no R/E/D package acceptance.
