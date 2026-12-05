@@ -744,6 +744,12 @@ F2J4_RESIDUAL_RECORD_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "85b902ed64329e1b28fa47f540314e67ef69e015",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "9d29b409b074d69af9b6dc6cdcab8bcf23d23004"
 }
+F2J4_PRE_ORCHESTRATION_DECISION_TREE = "ab9e203f001d7a919cf571c986e92ecada302a00"
+F2J4_ORCHESTRATION_DECISION_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "79cf26b1a8f2d52d0e27e7d898659a1dad1a79e1",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "cadfb6791484ac6d3b6c7151692845b4201324f6",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "9f4999f652579afc9d88f0c2a8e7f19d5b1ca65b"
+}
 EXPECTED_ENTRY_COUNT = 2553
 
 
@@ -816,7 +822,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    pre_residual_f2j4 = restore_rows(rows, F2J4_RESIDUAL_RECORD_ORIGINALS, set())
+    pre_orchestration_f2j4 = restore_rows(rows, F2J4_ORCHESTRATION_DECISION_ORIGINALS, set())
+    assert git_tree(pre_orchestration_f2j4) == F2J4_PRE_ORCHESTRATION_DECISION_TREE
+    record_testsuite_property("f2j4_reconstructed_pre_orchestration_decision_tree", F2J4_PRE_ORCHESTRATION_DECISION_TREE)
+    pre_residual_f2j4 = restore_rows(pre_orchestration_f2j4, F2J4_RESIDUAL_RECORD_ORIGINALS, set())
     assert git_tree(pre_residual_f2j4) == F2J4_PRE_RESIDUAL_RECORD_TREE
     record_testsuite_property("f2j4_reconstructed_pre_residual_record_tree", F2J4_PRE_RESIDUAL_RECORD_TREE)
     pre_paired_f2j4 = restore_rows(pre_residual_f2j4, F2J4_PAIRED_RECORD_ORIGINALS, set())
