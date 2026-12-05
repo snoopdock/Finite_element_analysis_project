@@ -74,8 +74,8 @@ def test_pinned_direct_walk_candidate_ledger(record_testsuite_property):
                 extra_signals={"patch_lines":re.compile(r"\b(?:patch|monkeypatch|setattr|getattr)\b")},
                 all_regular=True,schema="ae46/f2i1-direct-walk-census/v2")
     assert result["commit"]==current_commit and result["tree"]==current_tree
-    assert result["entry_count"]==2565
-    assert result["statuses"]=={"excluded_opaque_format":13,"scanned":2552}
+    assert result["entry_count"]==2567
+    assert result["statuses"]=={"excluded_opaque_format":13,"scanned":2554}
     assert set(KNOWN_BLOBS)==set(KNOWN)
     assert not any(r.get("ast_status")=="parse_error" or r.get("unresolved_relative")
                    for r in result["rows"])

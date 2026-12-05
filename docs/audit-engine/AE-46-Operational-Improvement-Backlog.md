@@ -610,3 +610,10 @@ All D1–D8 open. F2k.5d next; no E/R/D or architecture promotion.
 - OI-02/03/06/08/14 (D8/D6): shared finite state, eager retrieval and synchronous fault order retained as hypothesis. New position lane O(E), paired sorting temporary and examination/path-projection allocation costs, existing quadratic path baseline; no guaranteed time/RSS/allocation-failure equivalence, no performance competition, no retries. Standalone subprocess timeout test-only. G6 operational review still conditional.
  
 No selection, E/R/D package promotion or extraction authorization. D1–D8 open; precise deferral retained. All planned until measured evidence.
+
+
+### F2k.5e continuation — 2026-12-05 (open observations)
+
+* CI maintenance: G3.0.45 run 47543634323 reported Node.js 20 deprecation/forced Node.js 24 execution for checkout v4, setup-python v5 and upload-artifact v4, plus punycode/url.parse warnings. No observed failure. Review supported action versions, pinned revisions and dispatcher compatibility in separately scoped CI work; do not modify main in the traversal experiment.
+* Shared neutral reducer and same independent specification introduce common-mode limits in B/E comparison. Full P1–P4 finite coverage is not universal proof; raw native C remains scoped to focused experiments. Preserve independent oracle, reached mutations, and explicit coverage rather than counting correlated agreement as independent assurance.
+* Finite campaign additional execution cost (58380 candidate walks plus cumulative reference and focused tests); measure actual runner duration and classify timeout/incomplete separately. No inferred resource ceiling, timing equivalence, or native library competition. Existing sidecar, untagged provider, arbitrary subclass and installation obligations remain open.
