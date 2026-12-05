@@ -785,6 +785,13 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+F2K5B_ACCEPTANCE_ORIGINALS = {
+    "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "5688520c76b5c1254bf9c7f0d7b291effdc6e90b",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "32cf53e8a0d8a769225f5e02877ef664b8d47134",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "ad9524632eca6bf07597d9d6bb143f66e0cc5b0e",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "8f6c86a7c443dc6126f81da00e74c1d80275521b",
+}
+F2K5B_TESTED_TREE = "f05a3afd52c6a3e6db4d46838cf3fe565421b463"
 F2K5B_ORIGINALS = {
     "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "7cd89ed0320d9b39378cf5f8193c25aa45c133f1",
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "d930613d33e20162ec2a26f18ca70af6f04b050f",
@@ -929,7 +936,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    accepted_f2k5a = restore_rows(rows, F2K5B_ORIGINALS, F2K5B_ADDITIONS)
+    tested_f2k5b = restore_rows(rows, F2K5B_ACCEPTANCE_ORIGINALS, set())
+    assert git_tree(tested_f2k5b) == F2K5B_TESTED_TREE
+    record_testsuite_property("f2k5b_acceptance_reconstructed_tested_tree", F2K5B_TESTED_TREE)
+    accepted_f2k5a = restore_rows(tested_f2k5b, F2K5B_ORIGINALS, F2K5B_ADDITIONS)
     assert git_tree(accepted_f2k5a) == F2K5A_ACCEPTANCE_TREE
     record_testsuite_property("f2k5b_reconstructed_f2k5a_acceptance_tree", F2K5A_ACCEPTANCE_TREE)
     tested_f2k5a = restore_rows(accepted_f2k5a, F2K5A_ACCEPTANCE_ORIGINALS, set())

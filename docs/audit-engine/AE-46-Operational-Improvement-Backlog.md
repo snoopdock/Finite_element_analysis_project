@@ -566,3 +566,14 @@ No OI ID or closure; all D1–D8 open. F2k.5a pending manual evidence, no R/E/D 
 - OI-02/03/06/08/14 (D8/D6): separate actual raw hook counts, normalized retrieved records, candidate/effect and public terminal; no time/RSS bound or backend ranking; incomplete observation not valid stop. Native parity refusal distinguished from base walk return. P8 failure/interrupt/reached mutation probes remain F2k.5c; no new operational timeout.
 
 No new OI ID, closure or remediation. All D1–D8 open. F2k.5b pending measured manual evidence; no E/R/D or architecture promotion.
+
+## F2k.5b — Measured occurrence and observation discovery accepted
+
+[§16 measured source, raw observation and artifact reconciliation](AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md), run 47532650195, fd8eb06266c90a1060c1e87be31875684e1660dd, G3.0.43. No new OI ID, closure or remediation.
+
+- OI-09/13/14 (D5/D7): actual reference direct and service-owned aliases produce two exams/one content record but [0,1] position group at both candidate/effect events, inconclusive exact token; native clones yield distinct uniquely mapped positions. Actual equal payload, tie reversal, BOTH and selector controls passed. F2k.5d investigate source-position token propagation as bounded B/E feasibility obligation, preserve admitted input and public/legacy behavior; no arbitrary resolution or production repair. F2i.3B observed parity failure preserved.
+- OI-05/07/10/13/14 (D6): all 24 paired executions equal scoped results/counters; actual NX 30 keyed encounters and SciPy 22 pair joins in selected instrumented tranche, both 27 normalized returned and 17 examined. Raw/normalized/eligible/exam distinction empirically established. Four reached bypass/ignored perturbed-return controls A/B accept C rejects; offline binding/key rejects and missing end/batch inconclusive. No claim for observationally identical substitution, private transitions or malicious runtime. Remaining full native environments and worker protocol, P8 reached faults/mutations.
+- OI-04/06/11/12/14 (D1/D6/D7): 12 actual public analyses, 15 selected walks and separate parity, context positive/omission refusal; test-only observer no general timing/concurrency theorem. B/E conditional, alias and effect-order compatibility mandatory, no dormant runner.
+- OI-02/03/06/08/14 (D8/D6): measured duplicate projection failure before successful candidate/effect return vs omission and one-shot outer parity refusal after base return, no false outer success. Raw-hook operation counts differ in units; not operational envelope, time bound or library ranking.
+
+All D1–D8 open, no R/E/D or extraction approval. F2k.5c next.
