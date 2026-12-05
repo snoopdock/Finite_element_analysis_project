@@ -577,3 +577,14 @@ No new OI ID, closure or remediation. All D1–D8 open. F2k.5b pending measured 
 - OI-02/03/06/08/14 (D8/D6): measured duplicate projection failure before successful candidate/effect return vs omission and one-shot outer parity refusal after base return, no false outer success. Raw-hook operation counts differ in units; not operational envelope, time bound or library ranking.
 
 All D1–D8 open, no R/E/D or extraction approval. F2k.5c next.
+
+## F2k.5c — Reached mutation, fault-phase and functional exclusion candidate
+
+[§17 test-only P8 and Alt-C/D specification](AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md), pending G3.0.44. No new measured facts or new OI ID.
+
+- OI-05/07/10/13/14 (D6): eight exact source-local mutant controls, marker at altered transition, original and restored A/B pass, independent checker rejection with explicit inequivalence, edited source digest/diff. A expected to reject three and B all eight; valid A acceptance is not a failed kill. No setup-error kills, broad mutation score, native execution authenticity or formal proof. Shared-runtime and fixture assumptions retained. Correct checker/test only if required discrimination fails, no silent runtime correction.
+- OI-04/06/11/12/14 (D1/D6/D7): actual synchronous fault phases, final guard after successful parity, actual service memory collision refusal. Alt-C delayed projection test contrasts equal total-effect result with unequal fault phase; Alt-D actual NetworkX tree-only BFS exact support distances do not establish occurrence-prefix compatibility. These concrete falsifiers constrain candidate feasibility, not blanket library exclusions or new consumer policy.
+- OI-02/03/06/08/14 (D8/D6): native retrieval and evidence failures, final fingerprint/integrity rejection, no false outer success. Legitimate parity-verified count before later integrity refusal, do not treat as success. Frame-local fault observations test-only synchronous and CPython scoped, no transaction/durable publication, timing/concurrency/resource envelope or broad cancellation guarantee.
+- OI-09/13/14 (D5/D7): prior measured alias ambiguity, order/identity and selector debt remain. Mutants only use distinct-object reference fixtures; no alias-policy narrowing or F2i.3B repair. Require positional mapping, phase-order and actual consumer/native seams in B/E feasibility; no extraction yet.
+
+All D1–D8 open; no new OI closure, remediation or E/R/D package promotion.

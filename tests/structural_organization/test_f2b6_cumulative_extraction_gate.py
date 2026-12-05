@@ -785,6 +785,21 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+F2K5C_ORIGINALS = {
+    "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "54fbc260aa3d0f5398b7d55d92ed533f9d3444de",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "06c3067fe8a135274b827509318cb4ab72840410",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "cd25cf5f27082e20a3c5076f915b54db330bdaab",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "268b6d18da6623158b09bf51139a4ffd8bc12df0",
+    "tests/structural_organization/test_f2d1_query_boundary.py": "3ae7611beafd7f68c6850c4bec6986fa636ab760",
+    "tests/structural_organization/test_f2e1_identity_boundary.py": "8c0d5d287c8dc4c0e8ed154daa7f399ff5bd0ec0",
+    "tests/structural_organization/test_f2e2_identity_contract.py": "d995a7ebfd40b1f5c22b6fd475887d7dfe75030f",
+    "tests/structural_organization/test_f2f1_witness_boundary.py": "5ea9a726b3f8d140d125537379886450bab0e2a2",
+    "tests/structural_organization/test_f2f2_witness_contract.py": "69670ceabdd913276c8cd84a7ef17e8dcc791dfe",
+    "tests/structural_organization/test_f2g2_binding_contract.py": "88591a9a96e8ef6795f9c190577c731f060f6dbe",
+    "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8d223773b546489442137e1f47374255aaa460b9",
+}
+F2K5C_ADDITIONS = {"tests/structural_organization/test_f2k5c_mutation_and_exclusion.py", "validation/profiles/G3.0.44.yaml"}
+F2K5B_ACCEPTANCE_TREE = "57729a60f204af56e44a862b5313178967ad5b13"
 F2K5B_ACCEPTANCE_ORIGINALS = {
     "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "5688520c76b5c1254bf9c7f0d7b291effdc6e90b",
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "32cf53e8a0d8a769225f5e02877ef664b8d47134",
@@ -864,7 +879,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2560
+EXPECTED_ENTRY_COUNT = 2562
 
 
 def blob_id(data):
@@ -936,7 +951,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    tested_f2k5b = restore_rows(rows, F2K5B_ACCEPTANCE_ORIGINALS, set())
+    accepted_f2k5b = restore_rows(rows, F2K5C_ORIGINALS, F2K5C_ADDITIONS)
+    assert git_tree(accepted_f2k5b) == F2K5B_ACCEPTANCE_TREE
+    record_testsuite_property("f2k5c_reconstructed_f2k5b_acceptance_tree", F2K5B_ACCEPTANCE_TREE)
+    tested_f2k5b = restore_rows(accepted_f2k5b, F2K5B_ACCEPTANCE_ORIGINALS, set())
     assert git_tree(tested_f2k5b) == F2K5B_TESTED_TREE
     record_testsuite_property("f2k5b_acceptance_reconstructed_tested_tree", F2K5B_TESTED_TREE)
     accepted_f2k5a = restore_rows(tested_f2k5b, F2K5B_ORIGINALS, F2K5B_ADDITIONS)
@@ -1347,6 +1365,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert occurrence_qualification["target_tests"] == traversal_qualification["target_tests"] + ["tests/structural_organization/test_f2k5b_occurrence_observation.py"]
     assert len(set(occurrence_qualification["target_tests"])) == 80
     assert occurrence_qualification["regression"] == traversal_qualification["regression"]
+    mutation_qualification = profile("G3.0.44")
+    assert mutation_qualification["id"] == "G3.0.44"
+    assert mutation_qualification["target_tests"] == occurrence_qualification["target_tests"] + ["tests/structural_organization/test_f2k5c_mutation_and_exclusion.py"]
+    assert len(set(mutation_qualification["target_tests"])) == 81
+    assert mutation_qualification["regression"] == occurrence_qualification["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

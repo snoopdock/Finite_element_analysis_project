@@ -56,6 +56,7 @@ EXCLUDED.update(["graph_engine/algorithms/__init__.py","graph_engine/algorithms/
 EXCLUDED.update(["docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "tests/structural_organization/test_f2k1_traversal_boundary.py", "validation/profiles/G3.0.41.yaml"])
 EXCLUDED.update(["tests/structural_organization/test_f2k5a_reference_qualification.py", "validation/profiles/G3.0.42.yaml"])
 EXCLUDED.update(["tests/structural_organization/test_f2k5b_occurrence_observation.py", "validation/profiles/G3.0.43.yaml"])
+EXCLUDED.update(["tests/structural_organization/test_f2k5c_mutation_and_exclusion.py", "validation/profiles/G3.0.44.yaml"])
 REVIEWED = {
     "audit_engine/semantic_audit/ae13/bindings.py": "bd8dac0890d886267eea5056bb327053f84886f1",
     "audit_engine/semantic_audit/ae13/admission.py": "137d3c2cd49560f94b012245c286062d1fcf91a9",
@@ -115,7 +116,7 @@ def test_measured_f2f1_consumer_ledger(record_testsuite_property):
                        token=token,dotted=dotted,extra_signals={"witness_fields":field},
                        all_regular=True,schema="ae46/f2f2-consumer-ledger/v1")
     rows = {r["path"]:r for r in report["rows"]}
-    assert len(rows)==2560 and report["statuses"]=={"excluded_opaque_format":13,"scanned":2547}
+    assert len(rows)==2562 and report["statuses"]=={"excluded_opaque_format":13,"scanned":2549}
     for path,sha in REVIEWED.items():
         assert rows[path]["blob"]==sha
     direct = {p:sorted({i["symbol"] for i in row.get("target_imports",[])
