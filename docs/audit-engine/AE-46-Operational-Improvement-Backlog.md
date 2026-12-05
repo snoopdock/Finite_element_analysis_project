@@ -450,3 +450,7 @@ Run 47408511587 1267/1268, 53/53, all prior identities and four exhaustive outpu
 ## F2j.4 — Corrected targeted evidence and paired regression handoff (2026-12-04)
 
 Run 47416037046 corrected all 1268 target identities, 53 independent, 531 actual cases and 2595 checker candidates, exact original/corrected 591 runtime hash map, actual delegation counterfactual and installed execution. OI-11/12/14: targeted observation defect corrected and failed-tree evidence retained; OI-03/06/11/12 D1: full regression still open, reuse existing main F2i.3A paired diagnostic with exact pre-extraction/corrected SHAs and full scope, live phase evidence and explicit incomplete/skip/environment distinction. Original exact-SHA native/G4 evidence not fresh corrected-SHA attestation. No policy waiver, new OI ID or closure. See §16.
+
+## F2j.4 — Paired full-scope diagnosis (2026-12-05)
+
+Run 47469924796 correct exact source pair; all 46 failed IDs shared: 34 missing AE32D roots, six AE32C contract, six unavailable optional backends. OI-03/06/11/12 D1: both shard-2 M74 cumulative 1500s deadlines exhausted, 329/335 non-M74 nodes unstarted, SciPy pass->incomplete only shared change; run same pair residual scope 552/558, retain M74 omissions, skips, exact source/env constraints. OI-05/07/13/14 D3/D4 retain separate budget/scope/scheduling/admission investigations. D2 Docker cleanup test passed on both in this run; prior readiness observations preserved. No performance inference, no OI ID added or closed, no full-regression waiver. See SCC boundary §17.

@@ -730,6 +730,13 @@ F2J4_MEASURED_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "e8c27f11b2b0edc04e473d465ea62def46b3e985",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "a0b3544f98e408f82c7b76015568d59ca608cba7"
 }
+F2J4_PRE_PAIRED_RECORD_TREE = "2692a08c981857837c844dd4bc17fd07c6e15601"
+F2J4_PAIRED_RECORD_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "cd2202445061d00a93720ac29722a7f642aa230f",
+    "docs/audit-engine/AE-46-S1.20-F2j.1-SCC-Computational-Boundary.md": "10259da4de22b5af37f98274611b89d2de917fb8",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "067cab0ab1e56e010b72c179beb788d2c6f54a14",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "7e30cae6c5b14664147ae8041e3b1f4360da5dcc"
+}
 EXPECTED_ENTRY_COUNT = 2553
 
 
@@ -802,7 +809,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    corrected_f2j4 = restore_rows(rows, F2J4_MEASURED_ORIGINALS, set())
+    pre_paired_f2j4 = restore_rows(rows, F2J4_PAIRED_RECORD_ORIGINALS, set())
+    assert git_tree(pre_paired_f2j4) == F2J4_PRE_PAIRED_RECORD_TREE
+    record_testsuite_property("f2j4_reconstructed_pre_paired_record_tree", F2J4_PRE_PAIRED_RECORD_TREE)
+    corrected_f2j4 = restore_rows(pre_paired_f2j4, F2J4_MEASURED_ORIGINALS, set())
     assert git_tree(corrected_f2j4) == F2J4_CORRECTED_TESTED_TREE
     record_testsuite_property("f2j4_reconstructed_corrected_tested_tree", F2J4_CORRECTED_TESTED_TREE)
     failed_f2j4 = restore_rows(corrected_f2j4, F2J4_CORRECTION_ORIGINALS, set())
