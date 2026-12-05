@@ -1,15 +1,15 @@
-# Graph Report - main  (2026-12-04)
+# Graph Report - main  (2026-12-05)
 
 ## Corpus Check
 - cluster-only mode — file stats not available
 
 ## Summary
-- 6030 nodes · 10114 edges · 450 communities (391 shown, 59 thin omitted)
+- 6115 nodes · 10224 edges · 449 communities (396 shown, 53 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 219 edges (avg confidence: 0.9)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3b48cc17`
+- Built from commit: `7a1fcdde`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -88,10 +88,10 @@
 - Community 71
 - Community 72
 - Community 73
+- Community 74
 - Community 75
 - Community 76
 - Community 77
-- Community 78
 - Community 79
 - Community 80
 - Community 81
@@ -145,7 +145,6 @@
 - Community 129
 - Community 130
 - Community 131
-- Community 132
 - Community 133
 - Community 134
 - Community 135
@@ -230,6 +229,7 @@
 - Community 214
 - Community 215
 - Community 216
+- Community 217
 - Community 218
 - Community 219
 - Community 220
@@ -283,7 +283,6 @@
 - Community 268
 - Community 269
 - Community 270
-- Community 271
 - Community 272
 - Community 273
 - Community 274
@@ -358,7 +357,6 @@
 - Community 343
 - Community 344
 - Community 345
-- Community 346
 - Community 347
 - Community 348
 - Community 349
@@ -409,7 +407,6 @@
 - Community 394
 - Community 395
 - Community 396
-- Community 397
 - Community 398
 - Community 399
 - Community 400
@@ -425,12 +422,12 @@
 - Community 410
 - Community 411
 - Community 412
+- Community 413
 - Community 414
+- Community 415
 - Community 416
 - Community 417
-- Community 418
-- Community 419
-- Community 443
+- Community 442
 
 ## God Nodes (most connected - your core abstractions)
 1. `RepositoryEvidenceTools` - 61 edges
@@ -445,141 +442,141 @@
 10. `env` - 30 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `validate_publication_artifact()` --uses--> `GraphSnapshotError`  [INFERRED]
-  audit_engine/semantic_audit/ae32c/trusted_artifact.py → tools/ae32c_graph_snapshot.py
-- `CloudflareProvider` --uses--> `LLMResponseExtractionError`  [INFERRED]
-  providers/cloudflare.py → processing/response_extractor.py
-- `CloudflareProvider` --uses--> `LLMResponseExtractor`  [INFERRED]
-  providers/cloudflare.py → processing/response_extractor.py
-- `test_cloudflare_factory_requires_only_cloudflare_credentials()` --uses--> `CloudflareProvider`  [INFERRED]
-  tests/test_provider_factory.py → providers/cloudflare.py
-- `main()` --uses--> `TrustedArtifactError`  [INFERRED]
-  tools/ae32c_trusted_publisher.py → audit_engine/semantic_audit/ae32c/trusted_artifact.py
+- `test_http_error_report_keeps_safe_category_and_request_id_only()` --calls--> `RepositoryInvestigator`  [INFERRED]
+  tests/semantic_audit/test_ae32c_g942_investigator_contract_regressions.py → audit_engine/semantic_audit/ae32c/investigator.py
+- `test_nararouter_guidance_explicitly_does_not_assume_json_mode()` --calls--> `RepositoryInvestigator`  [INFERRED]
+  tests/semantic_audit/test_ae32c_g942_investigator_contract_regressions.py → audit_engine/semantic_audit/ae32c/investigator.py
+- `test_nararouter_invalid_json_recovery_includes_explicit_non_assumed_json_mode_contract()` --calls--> `RepositoryInvestigator`  [INFERRED]
+  tests/semantic_audit/test_ae32c_g942_investigator_contract_regressions.py → audit_engine/semantic_audit/ae32c/investigator.py
+- `test_non_nararouter_guidance_does_not_include_nararouter_specific_rule()` --calls--> `RepositoryInvestigator`  [INFERRED]
+  tests/semantic_audit/test_ae32c_g942_investigator_contract_regressions.py → audit_engine/semantic_audit/ae32c/investigator.py
+- `test_protocol_guidance_declares_exact_action_envelopes_and_concise_rule()` --calls--> `RepositoryInvestigator`  [INFERRED]
+  tests/semantic_audit/test_ae32c_g942_investigator_contract_regressions.py → audit_engine/semantic_audit/ae32c/investigator.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (450 total, 59 thin omitted)
+## Communities (449 total, 53 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.06
 Nodes (24): GitHubAPIError, GitHubRefCASStore, GitHubRESTTransport, compact_history(), verify_archive_chain(), verify_archive_segment(), _verify_entry(), _atomic_write() (+16 more)
 
 ### Community 1 - "Community 1"
+Cohesion: 0.06
+Nodes (25): canonical_bytes(), digest(), parse_artifact_archive(), parse_manifest(), _reject_constant(), _require_hex(), TrustedArtifactError, _unique_object() (+17 more)
+
+### Community 2 - "Community 2"
+Cohesion: 0.07
+Nodes (26): _extract_text_from_pdf_bytes(), search_archive_org(), _cache_full_text(), _extract_text_from_pdf_bytes(), search_arxiv(), cleanup_cache(), ensure_cache_dir(), get_cache_path() (+18 more)
+
+### Community 3 - "Community 3"
+Cohesion: 0.06
+Nodes (29): check_budget(), call_llm_json(), _normalize_source_ids(), phase_assemble(), phase_extract(), validate_extraction(), _counter_delta(), finalize_provider_diagnostics() (+21 more)
+
+### Community 4 - "Community 4"
 Cohesion: 0.09
 Nodes (26): build_finding_ledger(), canonical_bytes(), _coverage_by_path(), digest(), _matches(), resolve_rule(), rule_registry(), RuleContractError (+18 more)
 
-### Community 2 - "Community 2"
-Cohesion: 0.08
-Nodes (24): _extract_text_from_pdf_bytes(), search_archive_org(), _cache_full_text(), _extract_text_from_pdf_bytes(), search_arxiv(), cleanup_cache(), ensure_cache_dir(), get_cache_path() (+16 more)
+### Community 5 - "Community 5"
+Cohesion: 0.06
+Nodes (30): phase_research(), _detect_section_type(), get_reading_progress(), get_unread_sections(), split_article_into_sections(), select_diverse_evidence(), _values(), _aggregate_provider_status() (+22 more)
 
-### Community 3 - "Community 3"
-Cohesion: 0.05
-Nodes (25): call_llm_json(), _normalize_source_ids(), phase_extract(), phase_research(), phase_write(), validate_extraction(), _detect_section_type(), get_reading_progress() (+17 more)
+### Community 6 - "Community 6"
+Cohesion: 0.07
+Nodes (22): _citation_ids(), review_document_claims(), attach_feedback(), build_section_feedback(), classify_review(), _normalize_text(), _parse_verifier_response(), select_source_passages() (+14 more)
 
-### Community 4 - "Community 4"
+### Community 7 - "Community 7"
 Cohesion: 0.10
 Nodes (32): ae29_compatible_snapshot(), _build_prompt(), _build_prompt_context(), call_cloudflare(), call_nararouter(), call_openrouter(), canonical_json_bytes(), _cross_provider_comparison() (+24 more)
 
-### Community 5 - "Community 5"
+### Community 8 - "Community 8"
+Cohesion: 0.08
+Nodes (13): _section_identity(), ensure_section_id(), get_section_id(), make_child_section(), make_merged_section(), new_section_id(), normalize_parent_ids(), normalize_sections() (+5 more)
+
+### Community 9 - "Community 9"
 Cohesion: 0.10
 Nodes (32): _atomic_write(), audit_repository(), _build_findings(), _build_mermaid(), _call_name(), _canonical_json(), _component_for_path(), _component_inventory() (+24 more)
 
-### Community 6 - "Community 6"
-Cohesion: 0.08
-Nodes (21): extract_citation_ids(), _source_text(), validate_document_citations(), validate_section_citations(), _citation_ids(), review_document_claims(), lexical_support_score(), _ngrams() (+13 more)
-
-### Community 7 - "Community 7"
+### Community 10 - "Community 10"
 Cohesion: 0.04
 Nodes (48): env, name, runs-on, steps, timeout-minutes, default, description, required (+40 more)
 
-### Community 8 - "Community 8"
+### Community 11 - "Community 11"
 Cohesion: 0.04
 Nodes (48): default, description, required, type, env, name, runs-on, steps (+40 more)
 
-### Community 9 - "Community 9"
+### Community 12 - "Community 12"
 Cohesion: 0.04
 Nodes (47): default, description, required, type, EXPECTED_BRANCH, REGRESSION_MODE, TARGET_BRANCH, TARGET_PROFILE (+39 more)
 
-### Community 10 - "Community 10"
+### Community 13 - "Community 13"
 Cohesion: 0.04
 Nodes (47): default, description, required, type, concurrency, cancel-in-progress, group, FIXTURE_PATH (+39 more)
 
-### Community 11 - "Community 11"
+### Community 14 - "Community 14"
 Cohesion: 0.12
 Nodes (17): CatalogTests, create_sample(), canonical(), catalog_paths(), CatalogError, committed_field(), create_catalog(), detached() (+9 more)
 
-### Community 12 - "Community 12"
+### Community 15 - "Community 15"
 Cohesion: 0.09
 Nodes (20): attach_evidence_scope(), characterize_source(), _clean(), _clean_list(), _clean(), _clean_passages(), extract_evidence_characterization(), normalize_evidence_characterization() (+12 more)
 
-### Community 13 - "Community 13"
+### Community 16 - "Community 16"
 Cohesion: 0.09
 Nodes (20): _clean(), evidence_location_id(), make_evidence_location(), normalize_evidence_location(), evidence_relation_state(), is_verification_assertion(), validate_evidence_relation_for_retention(), _clean() (+12 more)
 
-### Community 14 - "Community 14"
-Cohesion: 0.04
-Nodes (45): default, description, required, type, EXPORT_MODE, KNOWLEDGE_GRAPH_PATH, PYTHONPATH, default (+37 more)
-
-### Community 15 - "Community 15"
-Cohesion: 0.04
-Nodes (45): default, description, required, type, EXPORT_MODE, KNOWLEDGE_GRAPH_PATH, PYTHONPATH, default (+37 more)
-
-### Community 16 - "Community 16"
-Cohesion: 0.04
-Nodes (45): default, description, required, type, GRAPH_PATH, PYTHONPATH, SOURCE_MODE, branch (+37 more)
-
 ### Community 17 - "Community 17"
 Cohesion: 0.04
-Nodes (45): default, description, required, type, GRAPH_PATH, PYTHONPATH, SOURCE_MODE, branch (+37 more)
+Nodes (45): default, description, required, type, EXPORT_MODE, KNOWLEDGE_GRAPH_PATH, PYTHONPATH, default (+37 more)
 
 ### Community 18 - "Community 18"
 Cohesion: 0.04
-Nodes (45): default, description, required, type, CANDIDATE_GRAPH, IMPACT_MODE, PYTHONPATH, name (+37 more)
+Nodes (45): default, description, required, type, EXPORT_MODE, KNOWLEDGE_GRAPH_PATH, PYTHONPATH, default (+37 more)
 
 ### Community 19 - "Community 19"
-Cohesion: 0.12
-Nodes (15): canonical_bytes(), digest(), parse_artifact_archive(), parse_manifest(), _reject_constant(), _require_hex(), TrustedArtifactError, _unique_object() (+7 more)
+Cohesion: 0.04
+Nodes (45): default, description, required, type, GRAPH_PATH, PYTHONPATH, SOURCE_MODE, branch (+37 more)
 
 ### Community 20 - "Community 20"
 Cohesion: 0.04
-Nodes (44): default, description, required, type, GRAPH_PATH, PYTHONPATH, SOURCE_MODE, branch (+36 more)
+Nodes (45): default, description, required, type, GRAPH_PATH, PYTHONPATH, SOURCE_MODE, branch (+37 more)
 
 ### Community 21 - "Community 21"
 Cohesion: 0.04
-Nodes (44): default, description, required, type, GRAPH_PATH, PYTHONPATH, REVIEW_MODE, branch (+36 more)
+Nodes (45): default, description, required, type, CANDIDATE_GRAPH, IMPACT_MODE, PYTHONPATH, name (+37 more)
 
 ### Community 22 - "Community 22"
 Cohesion: 0.04
-Nodes (44): identity_field, purpose, identity, optional_fields, provenance_fields, required_fields, semantic_rule, appears_to_contradict (+36 more)
+Nodes (44): default, description, required, type, GRAPH_PATH, PYTHONPATH, SOURCE_MODE, branch (+36 more)
 
 ### Community 23 - "Community 23"
+Cohesion: 0.04
+Nodes (44): default, description, required, type, GRAPH_PATH, PYTHONPATH, REVIEW_MODE, branch (+36 more)
+
+### Community 24 - "Community 24"
+Cohesion: 0.04
+Nodes (44): identity_field, purpose, identity, optional_fields, provenance_fields, required_fields, semantic_rule, appears_to_contradict (+36 more)
+
+### Community 25 - "Community 25"
 Cohesion: 0.05
 Nodes (43): default, description, required, type, MEMORY_LIMIT, MEMORY_QUERY, PYTHONDONTWRITEBYTECODE, branch (+35 more)
 
-### Community 24 - "Community 24"
-Cohesion: 0.12
-Nodes (20): check(), main(), build_summary(), _count_report_errors(), _file_record(), main(), _read_json(), render_markdown() (+12 more)
-
-### Community 25 - "Community 25"
-Cohesion: 0.11
-Nodes (7): SemanticEdge, EvidenceRecord, _canonical_json(), deterministic_id(), edge_fingerprint(), edge_payload(), graph_fingerprint()
-
 ### Community 26 - "Community 26"
 Cohesion: 0.09
-Nodes (10): SemanticGraph, SemanticContext, DependencyAnalyzer, _create_traversal_engine(), GraphAnalysisEngine, UnsupportedGraphQueryError, AuditWorkingMemory, PathAnalyzer (+2 more)
+Nodes (9): WritingIndicator, phase_write(), TestDynamicWriterUtils, kb_to_prompt_text(), calculate_word_overlap(), DynamicWriter, _extract_citations(), _extract_equations() (+1 more)
 
 ### Community 27 - "Community 27"
+Cohesion: 0.12
+Nodes (19): check(), main(), build_summary(), _count_report_errors(), _file_record(), main(), _read_json(), render_markdown() (+11 more)
+
+### Community 28 - "Community 28"
 Cohesion: 0.05
 Nodes (38): concurrency, cancel-in-progress, group, AE32C_APP_CLIENT_ID_PRESENT, AE32C_APP_PRIVATE_KEY_PRESENT, AE32C_PUBLISHER_APP_ID, GITHUB_TOKEN, PREFLIGHT_READ_TOKEN (+30 more)
 
-### Community 28 - "Community 28"
+### Community 29 - "Community 29"
 Cohesion: 0.14
 Nodes (18): SourceSnapshotManifestTests, _atomic_write(), _blob_content_digests(), _build_snapshot(), _canonical_bytes(), capture_manifest(), _event_context(), _git() (+10 more)
-
-### Community 29 - "Community 29"
-Cohesion: 0.18
-Nodes (4): EvidenceToolError, _redact_text(), _safe_relative_path(), _source_lines()
 
 ### Community 30 - "Community 30"
 Cohesion: 0.06
@@ -594,150 +591,158 @@ Cohesion: 0.05
 Nodes (37): default, description, options, required, type, default, description, required (+29 more)
 
 ### Community 33 - "Community 33"
+Cohesion: 0.13
+Nodes (18): upsert_concept(), upsert_proposition(), upsert_relationship(), _bounded_float(), ensure_graph_id(), new_graph_id(), normalize_concept(), _normalize_context_view() (+10 more)
+
+### Community 34 - "Community 34"
 Cohesion: 0.05
 Nodes (36): concurrency, cancel-in-progress, group, AE32C_EVENT_NAME, AE32C_REF, AE32C_REPOSITORY, AE32C_SOURCE_REVISION, jobs (+28 more)
 
-### Community 34 - "Community 34"
-Cohesion: 0.10
-Nodes (9): rank_knowledge_items(), TestDynamicWriterUtils, kb_to_prompt_text(), calculate_word_overlap(), DynamicWriter, _extract_citations(), _extract_equations(), _strip_bad_citations() (+1 more)
-
 ### Community 35 - "Community 35"
-Cohesion: 0.11
-Nodes (16): _default_state(), initialize_state(), _migrate_state(), _migrate_v1_to_v2(), _migrate_v2_to_v3(), _migrate_v3_to_v4(), _migrate_v4_to_v5(), _normalize_iteration_history() (+8 more)
+Cohesion: 0.10
+Nodes (15): apply_explicit_membership(), _explicit_ids(), _normalize(), ensure_graph_state(), graph_summary(), _fingerprint(), record_proposition_history(), check() (+7 more)
 
-### Community 37 - "Community 37"
+### Community 36 - "Community 36"
 Cohesion: 0.11
 Nodes (15): enrich_extraction_context(), _read_cached_text(), _statement(), _clean_list(), _clean_parameters(), _clean_text(), context_difference(), extract_context() (+7 more)
+
+### Community 37 - "Community 37"
+Cohesion: 0.13
+Nodes (7): AnalysisMemoryEntry, AuditWorkingMemory, AnalysisStatus, AnalysisType, VerificationStatus, GraphAnalysisResult, AnalysisArtifactSerializer
 
 ### Community 38 - "Community 38"
 Cohesion: 0.06
 Nodes (33): runs-on, steps, timeout-minutes, TARGET_BRANCH, target_branch, jobs, architecture-wiring-audit, name (+25 more)
 
-### Community 39 - "Community 39"
-Cohesion: 0.13
-Nodes (10): _section_identity(), ensure_section_id(), get_section_id(), make_child_section(), make_merged_section(), new_section_id(), normalize_parent_ids(), normalize_sections() (+2 more)
-
 ### Community 40 - "Community 40"
 Cohesion: 0.06
 Nodes (32): semantic_verification, concept_relationship_enabled, concept_relationship_max_records, concept_relationship_max_tokens, concept_relationship_model, context_enrichment_enabled, context_model, correction_enabled (+24 more)
 
-### Community 42 - "Community 42"
-Cohesion: 0.11
-Nodes (14): _contains_identifier_reference(), _file_kind(), _is_sensitive_path(), _read_snapshot_file(), _read_snapshot_file_with_identity(), _read_windows_snapshot_file_with_identity(), _sha256(), _snapshot_stat_identity() (+6 more)
+### Community 41 - "Community 41"
+Cohesion: 0.17
+Nodes (12): environment(), protection(), PublisherPreflightTests, ruleset(), api_get(), _check(), evaluate(), may_apply_to_publication_ref() (+4 more)
 
 ### Community 43 - "Community 43"
-Cohesion: 0.11
-Nodes (13): empty_graph(), ensure_graph_state(), graph_summary(), _fingerprint(), record_proposition_history(), check(), check(), main() (+5 more)
-
-### Community 44 - "Community 44"
-Cohesion: 0.15
-Nodes (15): _bounded_float(), ensure_graph_id(), normalize_concept(), _normalize_context_view(), normalize_graph(), normalize_id_list(), _normalize_opaque_list(), normalize_proposition() (+7 more)
-
-### Community 45 - "Community 45"
-Cohesion: 0.13
-Nodes (9): TrustedPublisherMetadataTests, _api_json(), build_expected_metadata(), _download_artifact(), main(), prepare(), publish_prepared(), PublisherError (+1 more)
-
-### Community 46 - "Community 46"
 Cohesion: 0.06
 Nodes (30): concurrency, cancel-in-progress, group, jobs, map-branches, name, runs-on, steps (+22 more)
 
-### Community 47 - "Community 47"
+### Community 45 - "Community 45"
 Cohesion: 0.15
-Nodes (13): _extract_content(), _int_env(), OpenAICompatibleProvider, FakeResponse, success_payload(), test_benchmark_mode_forces_requested_token_ceiling(), test_logical_call_budget_is_enforced(), test_missing_choices_is_reported_with_http_status_without_response_dump() (+5 more)
+Nodes (7): SemanticEdge, EvidenceRecord, _canonical_json(), deterministic_id(), edge_fingerprint(), edge_payload(), graph_fingerprint()
+
+### Community 46 - "Community 46"
+Cohesion: 0.14
+Nodes (8): SemanticGraph, DependencyAnalyzer, _create_traversal_engine(), GraphAnalysisEngine, ImpactAnalyzer, PathAnalyzer, StructuralAnalyzer, GraphTraversalEngine
+
+### Community 47 - "Community 47"
+Cohesion: 0.10
+Nodes (6): UnsupportedGraphQueryError, GraphQuery, QueryType, GraphQueryResult, GraphQueryValidationError, validate_query()
 
 ### Community 48 - "Community 48"
 Cohesion: 0.11
-Nodes (8): check_budget(), ConvergenceDetector, phase_assemble(), _integrate_research_planning(), main(), ensure_base_dirs(), save_text(), utcnow()
-
-### Community 49 - "Community 49"
-Cohesion: 0.11
 Nodes (4): _CallGraphVisitor, _canonical_json(), _dotted_ast_name(), _SymbolVisitor
 
+### Community 49 - "Community 49"
+Cohesion: 0.12
+Nodes (12): _contains_identifier_reference(), _is_sensitive_path(), _read_snapshot_file(), _read_snapshot_file_with_identity(), _read_windows_snapshot_file_with_identity(), _sha256(), _snapshot_stat_identity(), _validate_revision() (+4 more)
+
 ### Community 50 - "Community 50"
-Cohesion: 0.16
-Nodes (7): make_analysis_id(), observations_from_traversal(), parse_direction(), parse_max_depth(), parse_relation_types(), SemanticObservation, GraphQuery
+Cohesion: 0.10
+Nodes (5): build_tool_definitions(), create_tool_server(), RepositoryEvidenceTools, _tool(), main()
 
 ### Community 51 - "Community 51"
+Cohesion: 0.26
+Nodes (4): EvidenceToolError, _redact_text(), _safe_relative_path(), _source_lines()
+
+### Community 52 - "Community 52"
 Cohesion: 0.07
 Nodes (29): BENCHMARK_MAX_CALLS, BENCHMARK_MAX_TOKENS, BENCHMARK_MODEL, BENCHMARK_PROVIDER, BENCHMARK_TARGET_BRANCH, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, CONFIRM_HIGH_BUDGET (+21 more)
 
-### Community 52 - "Community 52"
+### Community 53 - "Community 53"
+Cohesion: 0.15
+Nodes (13): _extract_content(), _int_env(), OpenAICompatibleProvider, FakeResponse, success_payload(), test_benchmark_mode_forces_requested_token_ceiling(), test_logical_call_budget_is_enforced(), test_missing_choices_is_reported_with_http_status_without_response_dump() (+5 more)
+
+### Community 54 - "Community 54"
 Cohesion: 0.13
 Nodes (10): _clean_ids(), deduplicate_evidence_relations(), evidence_relation_id(), normalize_evidence_relation_identity(), _clean_ids(), validate_evidence_relation(), validate_graph_evidence_relations(), main() (+2 more)
 
-### Community 53 - "Community 53"
-Cohesion: 0.11
-Nodes (4): build_tool_definitions(), create_tool_server(), RepositoryEvidenceTools, main()
-
-### Community 54 - "Community 54"
-Cohesion: 0.16
-Nodes (6): AnalysisMemoryEntry, AnalysisStatus, AnalysisType, VerificationStatus, GraphAnalysisResult, AnalysisArtifactSerializer
-
 ### Community 55 - "Community 55"
-Cohesion: 0.07
-Nodes (28): BASELINE_ROOT, BASELINE_RUN_ID, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, CLOUDFLARE_DIAGNOSTIC_MODEL, CLOUDFLARE_MODEL, CONFIRMED, CURRENT_ROOT (+20 more)
+Cohesion: 0.11
+Nodes (3): _file_kind(), _module_name(), SemanticNode
 
 ### Community 56 - "Community 56"
 Cohesion: 0.07
-Nodes (28): ARTIFACT_ROOT, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, CONFIRM_LIVE_CALLS, EXPECTED_REPOSITORY, FEA_LLM_CONNECT_TIMEOUT_SECONDS, FEA_LLM_MODEL, FEA_LLM_PROVIDER (+20 more)
+Nodes (28): BASELINE_ROOT, BASELINE_RUN_ID, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, CLOUDFLARE_DIAGNOSTIC_MODEL, CLOUDFLARE_MODEL, CONFIRMED, CURRENT_ROOT (+20 more)
 
 ### Community 57 - "Community 57"
-Cohesion: 0.12
-Nodes (12): select_diverse_evidence(), _values(), get_next_unread_content(), merge_evidence(), _assert(), _assert(), main(), _assert() (+4 more)
+Cohesion: 0.07
+Nodes (28): ARTIFACT_ROOT, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, CONFIRM_LIVE_CALLS, EXPECTED_REPOSITORY, FEA_LLM_CONNECT_TIMEOUT_SECONDS, FEA_LLM_MODEL, FEA_LLM_PROVIDER (+20 more)
 
 ### Community 58 - "Community 58"
-Cohesion: 0.10
-Nodes (7): ImpactAnalyzer, TraversalDirection, GraphTraversalEngine, GraphTraversalError, TraversalHit, TraversalResult, TraversalStep
+Cohesion: 0.17
+Nodes (18): empty_graph(), validate_graph_references(), _default_state(), initialize_state(), _migrate_state(), _migrate_v1_to_v2(), _migrate_v2_to_v3(), _migrate_v3_to_v4() (+10 more)
 
 ### Community 59 - "Community 59"
 Cohesion: 0.08
 Nodes (25): name, runs-on, steps, timeout-minutes, concurrency, cancel-in-progress, group, jobs (+17 more)
 
 ### Community 60 - "Community 60"
-Cohesion: 0.13
-Nodes (4): InvestigationError, _markdown_safe(), render_markdown_report(), write_report_artifacts()
+Cohesion: 0.14
+Nodes (12): CloudflareProvider, apply_runtime_overrides(), _bounded_env_int(), build_provider(), test_benchmark_budget_bounds_reject_excessive_values(), test_cloudflare_factory_requires_only_cloudflare_credentials(), test_cloudflare_honors_benchmark_token_cap(), test_nararouter_factory_uses_user_model_and_key() (+4 more)
 
 ### Community 61 - "Community 61"
-Cohesion: 0.08
-Nodes (24): BATCH_ROOT, BATCH_ROUNDS, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, CONFIRMED, EVENT_NAME, EXPECTED_REPOSITORY, EXPECTED_SHA (+16 more)
+Cohesion: 0.20
+Nodes (6): make_analysis_id(), observations_from_traversal(), parse_direction(), parse_max_depth(), parse_relation_types(), SemanticObservation
 
 ### Community 62 - "Community 62"
 Cohesion: 0.08
-Nodes (23): default, description, required, branch, test_path, jobs, validate, name (+15 more)
+Nodes (24): BATCH_ROOT, BATCH_ROUNDS, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, CONFIRMED, EVENT_NAME, EXPECTED_REPOSITORY, EXPECTED_SHA (+16 more)
 
 ### Community 63 - "Community 63"
+Cohesion: 0.08
+Nodes (23): default, description, required, branch, test_path, jobs, validate, name (+15 more)
+
+### Community 64 - "Community 64"
+Cohesion: 0.12
+Nodes (12): BranchGraphifyTests, test_boolean_is_not_accepted_as_integer_count(), test_dispatch_denominator_mismatch_is_rejected(), test_each_provider_must_pass_each_metric_for_every_round(), test_missing_trial_is_rejected_even_if_other_counts_claim_success(), test_partial_graph_evidence_fails_closed_even_if_pass_flag_is_true(), test_partial_overall_acceptance_fails_closed(), test_provider_breakdown_must_match_all_three_dispatched_providers() (+4 more)
+
+### Community 65 - "Community 65"
 Cohesion: 0.13
 Nodes (9): build_latex_document(), _escape(), render_concept_graph(), render_perspective_table(), TestLatexUtils, balanced_braces(), escape_latex(), fix_latex_math() (+1 more)
 
-### Community 64 - "Community 64"
+### Community 66 - "Community 66"
 Cohesion: 0.15
 Nodes (9): record_comparison(), record_comparisons(), find_comparison(), normalize_comparison_record(), upsert_comparison(), _assert(), main(), _assert() (+1 more)
 
-### Community 65 - "Community 65"
+### Community 67 - "Community 67"
 Cohesion: 0.09
 Nodes (23): ARTIFACT_ROOT, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, CONFIRM_LIVE_CALLS, EXPECTED_REPOSITORY, FEA_LLM_CONNECT_TIMEOUT_SECONDS, FEA_LLM_MODEL, FEA_LLM_PROVIDER (+15 more)
 
-### Community 66 - "Community 66"
+### Community 68 - "Community 68"
 Cohesion: 0.09
 Nodes (23): CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, CONFIRMED, EVENT_NAME, EXPECTED_REPOSITORY, EXPECTED_SHA, FEA_LLM_MODEL, FEA_LLM_PROVIDER (+15 more)
 
-### Community 67 - "Community 67"
+### Community 69 - "Community 69"
+Cohesion: 0.09
+Nodes (3): main(), main(), _source_call_names()
+
+### Community 70 - "Community 70"
 Cohesion: 0.16
 Nodes (10): analyze_concept_relationship(), _clean(), _clean_ids(), normalize_relationship_proposal(), check(), main(), StubParser, StubProvider (+2 more)
 
-### Community 68 - "Community 68"
+### Community 71 - "Community 71"
 Cohesion: 0.14
 Nodes (9): record_perspective_jobs(), _target_ids_from_job(), _terms(), _assert(), main(), _Parser, _Provider, check() (+1 more)
 
-### Community 71 - "Community 71"
+### Community 72 - "Community 72"
 Cohesion: 0.09
 Nodes (21): full_text, abstract_is_not_full_text, full_text_path_is_a_local_cache_locator, missing_full_text_must_not_be_treated_as_readable_article_content, identity, primary_key, rule, invariants (+13 more)
 
-### Community 72 - "Community 72"
+### Community 73 - "Community 73"
 Cohesion: 0.17
 Nodes (9): _clean_ids(), normalize_verification(), verify_candidate_relationship(), check(), main(), make_state(), run(), StubParser (+1 more)
 
-### Community 73 - "Community 73"
+### Community 74 - "Community 74"
 Cohesion: 0.20
 Nodes (12): _clean(), _clean_list(), compare_propositions(), _comparison_id(), normalize_comparison(), _source_ids(), _assert(), _assert() (+4 more)
 
@@ -746,40 +751,32 @@ Cohesion: 0.17
 Nodes (9): assess_evidence_relevance(), _clean(), _clean_indices(), normalize_evidence_relevance(), check(), main(), proposition(), StubParser (+1 more)
 
 ### Community 76 - "Community 76"
-Cohesion: 0.22
-Nodes (9): _counter_delta(), finalize_provider_diagnostics(), get_provider_call_count(), provider_snapshot(), record_provider_phase(), redact_runtime_text(), safe_provider_stats(), _sanitize() (+1 more)
+Cohesion: 0.17
+Nodes (5): AdjustmentDecision, AdjustmentScore, OAAActionPolicy, _assert(), main()
 
-### Community 77 - "Community 77"
+### Community 79 - "Community 79"
+Cohesion: 0.24
+Nodes (14): canonical_json(), discover_profile(), emit_report(), file_record(), _is_safe_regular_file(), junit_counts(), load_profile(), main() (+6 more)
+
+### Community 80 - "Community 80"
 Cohesion: 0.10
 Nodes (19): context, approximation, assumptions, boundary_conditions, conditions, definitions, domain_of_validity, framework (+11 more)
 
-### Community 78 - "Community 78"
-Cohesion: 0.32
-Nodes (8): environment(), protection(), PublisherPreflightTests, ruleset(), evaluate(), may_apply_to_publication_ref(), pattern_definitely_matches(), pattern_may_match()
+### Community 81 - "Community 81"
+Cohesion: 0.15
+Nodes (8): extract_citation_ids(), _source_text(), validate_document_citations(), validate_section_citations(), lexical_support_score(), _ngrams(), support_for_citations(), _tokens()
 
-### Community 79 - "Community 79"
+### Community 82 - "Community 82"
 Cohesion: 0.17
 Nodes (8): compare_graph_propositions(), _record_graph_relationship(), _source_ids(), _targeted_pairs(), _assert(), main(), _Parser, _Provider
 
-### Community 80 - "Community 80"
-Cohesion: 0.16
-Nodes (4): QueryType, GraphQueryResult, GraphQueryValidationError, validate_query()
-
-### Community 81 - "Community 81"
-Cohesion: 0.21
-Nodes (10): lexical_score(), _normalize_weights(), _quality_for_value(), rank_items(), rank_items_for_queries(), section_relevance_score(), source_quality_score(), tokenize() (+2 more)
-
-### Community 82 - "Community 82"
+### Community 83 - "Community 83"
 Cohesion: 0.11
 Nodes (18): budget, max_llm_calls_per_run, max_tokens_per_call, cache, max_size_mb, cloudflare_models, daily_limits, max_evidence_items (+10 more)
 
-### Community 83 - "Community 83"
+### Community 84 - "Community 84"
 Cohesion: 0.15
 Nodes (7): refresh_branch_view(), concept_branches(), visit(), check(), main(), check(), main()
-
-### Community 84 - "Community 84"
-Cohesion: 0.21
-Nodes (10): upsert_concept(), upsert_proposition(), upsert_relationship(), new_graph_id(), validate_graph_references(), _audit_graph(), _load_state(), main() (+2 more)
 
 ### Community 85 - "Community 85"
 Cohesion: 0.11
@@ -798,20 +795,24 @@ Cohesion: 0.11
 Nodes (19): ALLOW_UNPRICED, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, CONDITION_ORDER, CONFIRM_LIVE_CALLS, EXPECTED_REPOSITORY, GH_TOKEN, MAX_COST_USD (+11 more)
 
 ### Community 89 - "Community 89"
-Cohesion: 0.26
-Nodes (14): canonical_json(), discover_profile(), emit_report(), file_record(), _is_safe_regular_file(), junit_counts(), load_profile(), main() (+6 more)
+Cohesion: 0.22
+Nodes (11): lexical_score(), _normalize_weights(), _quality_for_value(), rank_items(), rank_items_for_queries(), rank_knowledge_items(), section_relevance_score(), source_quality_score() (+3 more)
 
 ### Community 91 - "Community 91"
-Cohesion: 0.18
-Nodes (7): _allowed_source_ids(), rewrite_paragraph(), _sanitize_citations(), _source_passages(), validate_paragraph(), validate_section_structure(), WritingValidationError
-
-### Community 92 - "Community 92"
 Cohesion: 0.20
 Nodes (9): _clean_ids(), proposal_id(), record_proposal(), record_proposals(), check(), main(), check(), main() (+1 more)
 
+### Community 92 - "Community 92"
+Cohesion: 0.11
+Nodes (17): default, required, branch, jobs, validate, name, on, workflow_dispatch (+9 more)
+
+### Community 93 - "Community 93"
+Cohesion: 0.11
+Nodes (17): default, required, branch, jobs, validate, name, on, workflow_dispatch (+9 more)
+
 ### Community 94 - "Community 94"
-Cohesion: 0.18
-Nodes (5): AdjustmentDecision, AdjustmentScore, OAAActionPolicy, _assert(), main()
+Cohesion: 0.11
+Nodes (17): default, required, branch, jobs, validate, name, on, workflow_dispatch (+9 more)
 
 ### Community 95 - "Community 95"
 Cohesion: 0.11
@@ -819,15 +820,15 @@ Nodes (17): default, required, branch, jobs, validate, name, on, workflow_dispat
 
 ### Community 96 - "Community 96"
 Cohesion: 0.11
-Nodes (17): default, required, branch, jobs, validate, name, on, workflow_dispatch (+9 more)
+Nodes (17): jobs, validate, name, on, workflow_dispatch, permissions, contents, name (+9 more)
 
 ### Community 97 - "Community 97"
 Cohesion: 0.11
-Nodes (17): default, required, branch, jobs, validate, name, on, workflow_dispatch (+9 more)
+Nodes (17): jobs, validate, name, on, workflow_dispatch, permissions, contents, name (+9 more)
 
 ### Community 98 - "Community 98"
 Cohesion: 0.11
-Nodes (17): default, required, branch, jobs, validate, name, on, workflow_dispatch (+9 more)
+Nodes (17): jobs, validate, name, on, workflow_dispatch, permissions, contents, name (+9 more)
 
 ### Community 99 - "Community 99"
 Cohesion: 0.11
@@ -851,75 +852,71 @@ Nodes (17): jobs, validate, name, on, workflow_dispatch, permissions, contents, 
 
 ### Community 104 - "Community 104"
 Cohesion: 0.11
-Nodes (17): jobs, validate, name, on, workflow_dispatch, permissions, contents, name (+9 more)
-
-### Community 105 - "Community 105"
-Cohesion: 0.11
-Nodes (17): jobs, validate, name, on, workflow_dispatch, permissions, contents, name (+9 more)
-
-### Community 106 - "Community 106"
-Cohesion: 0.11
-Nodes (17): jobs, validate, name, on, workflow_dispatch, permissions, contents, name (+9 more)
-
-### Community 107 - "Community 107"
-Cohesion: 0.11
 Nodes (17): jobs, latex-audit, runs-on, steps, name, on, push, workflow_dispatch (+9 more)
 
-### Community 108 - "Community 108"
-Cohesion: 0.28
-Nodes (11): analyze_branch(), git(), graph_collections(), graphify_command(), graphify_version(), main(), render_report(), resolve_ref() (+3 more)
+### Community 105 - "Community 105"
+Cohesion: 0.17
+Nodes (4): SectionDecision, _assert(), _Indicator, main()
 
-### Community 110 - "Community 110"
+### Community 106 - "Community 106"
 Cohesion: 0.12
 Nodes (17): default, description, required, type, default, description, required, type (+9 more)
 
-### Community 111 - "Community 111"
+### Community 107 - "Community 107"
 Cohesion: 0.12
 Nodes (17): default, description, required, type, confirm_live_provider_calls, model, validation_run_id, default (+9 more)
 
-### Community 112 - "Community 112"
+### Community 108 - "Community 108"
 Cohesion: 0.12
 Nodes (16): concurrency, cancel-in-progress, group, name, needs, runs-on, timeout-minutes, jobs (+8 more)
 
-### Community 113 - "Community 113"
+### Community 109 - "Community 109"
+Cohesion: 0.29
+Nodes (11): analyze_branch(), git(), graph_collections(), graphify_command(), graphify_version(), main(), render_report(), resolve_ref() (+3 more)
+
+### Community 111 - "Community 111"
 Cohesion: 0.23
 Nodes (9): _context_from_item(), _ensure_concept(), _find_concept(), _find_proposition(), _norm_name(), _source_signature(), sync_legacy_knowledge_base(), _assert() (+1 more)
 
-### Community 114 - "Community 114"
+### Community 112 - "Community 112"
 Cohesion: 0.12
 Nodes (15): jobs, validate, name, on, workflow_dispatch, name, run, uses (+7 more)
 
-### Community 115 - "Community 115"
+### Community 113 - "Community 113"
 Cohesion: 0.12
 Nodes (16): default, description, required, type, confirm_live_provider_calls, model, validation_run_id, default (+8 more)
 
-### Community 116 - "Community 116"
+### Community 114 - "Community 114"
 Cohesion: 0.12
 Nodes (16): CONFIRMED, EVENT_NAME, EXPECTED_REPOSITORY, FEA_LLM_REQUEST_TIMEOUT_SECONDS, FEA_LLM_RETRY_ATTEMPTS, FEA_NARAROUTER_JSON_OBJECT_MODE, GH_TOKEN, MODEL (+8 more)
 
-### Community 117 - "Community 117"
+### Community 115 - "Community 115"
 Cohesion: 0.12
 Nodes (15): concurrency, cancel-in-progress, group, jobs, lint, summary, name, runs-on (+7 more)
 
-### Community 118 - "Community 118"
-Cohesion: 0.21
-Nodes (10): apply_runtime_overrides(), _bounded_env_int(), build_provider(), test_benchmark_budget_bounds_reject_excessive_values(), test_cloudflare_factory_requires_only_cloudflare_credentials(), test_nararouter_factory_uses_user_model_and_key(), test_openrouter_factory_requires_only_openrouter_secret(), test_provider_selection_applies_large_benchmark_budgets_and_model() (+2 more)
-
-### Community 119 - "Community 119"
+### Community 116 - "Community 116"
 Cohesion: 0.23
 Nodes (6): promote_verified_result(), verification_to_promotion_record(), check(), main(), make_state(), result()
 
-### Community 120 - "Community 120"
+### Community 117 - "Community 117"
 Cohesion: 0.18
 Nodes (5): run_stage7_relationship_cycle(), check(), main(), StubParser, StubProvider
 
-### Community 121 - "Community 121"
+### Community 118 - "Community 118"
 Cohesion: 0.16
 Nodes (7): InvestigationLimits, _initial_payload(), test_http_error_report_keeps_safe_category_and_request_id_only(), test_nararouter_guidance_explicitly_does_not_assume_json_mode(), test_nararouter_invalid_json_recovery_includes_explicit_non_assumed_json_mode_contract(), test_non_nararouter_guidance_does_not_include_nararouter_specific_rule(), test_protocol_guidance_declares_exact_action_envelopes_and_concise_rule()
 
-### Community 122 - "Community 122"
+### Community 119 - "Community 119"
+Cohesion: 0.16
+Nodes (4): InvestigationError, _markdown_safe(), render_markdown_report(), write_report_artifacts()
+
+### Community 121 - "Community 121"
 Cohesion: 0.28
 Nodes (7): append_decision_history(), _bounded_float(), decision_fingerprint(), _nonnegative_float(), normalize_decision(), _assert(), main()
+
+### Community 122 - "Community 122"
+Cohesion: 0.13
+Nodes (14): jobs, validate, name, on, workflow_dispatch, name, run, uses (+6 more)
 
 ### Community 123 - "Community 123"
 Cohesion: 0.13
@@ -934,88 +931,88 @@ Cohesion: 0.13
 Nodes (14): jobs, validate, name, on, workflow_dispatch, name, run, uses (+6 more)
 
 ### Community 126 - "Community 126"
-Cohesion: 0.13
-Nodes (14): jobs, validate, name, on, workflow_dispatch, name, run, uses (+6 more)
-
-### Community 127 - "Community 127"
-Cohesion: 0.18
-Nodes (9): _aggregate_provider_status(), get_last_retrieval_report(), get_retrieval_provider_registry(), retrieve_evidence_parallel(), _run_provider_search(), test_active_retrieval_does_not_call_semantic_scholar(), test_historical_semantic_scholar_evidence_is_preserved_by_merge(), test_retirement_metadata_does_not_count_as_active_provider_failure() (+1 more)
-
-### Community 129 - "Community 129"
-Cohesion: 0.41
+Cohesion: 0.42
 Nodes (11): _check_argv(), _check_file_record(), _check_stage(), _checked_out_profile(), _counts_from_junit(), _git_commit(), main(), _regular_file() (+3 more)
 
-### Community 130 - "Community 130"
+### Community 128 - "Community 128"
 Cohesion: 0.20
 Nodes (6): run_autonomous_relationship_cycle(), check(), main(), make_state(), StubParser, StubProvider
 
-### Community 131 - "Community 131"
+### Community 129 - "Community 129"
 Cohesion: 0.20
 Nodes (6): run_verification_cycle(), check(), main(), make_state(), StubParser, StubProvider
 
-### Community 132 - "Community 132"
+### Community 130 - "Community 130"
 Cohesion: 0.21
 Nodes (5): _enabled(), run_concept_relationship_analysis(), check(), main(), NoCallProvider
 
-### Community 133 - "Community 133"
+### Community 131 - "Community 131"
 Cohesion: 0.18
 Nodes (5): _normalize_record_value(), _redact_then_truncate(), safe_review_field(), _sanitize_output_value(), _StructuredRecordError
 
-### Community 134 - "Community 134"
+### Community 133 - "Community 133"
 Cohesion: 0.14
 Nodes (14): length_imbalance, merge_candidate, missing_transition, repetition, too_simple, oaa, action_confidence_threshold, cost_weight (+6 more)
 
-### Community 135 - "Community 135"
+### Community 134 - "Community 134"
 Cohesion: 0.14
 Nodes (13): concurrency, cancel-in-progress, group, name, runs-on, timeout-minutes, jobs, guard (+5 more)
 
-### Community 136 - "Community 136"
+### Community 135 - "Community 135"
 Cohesion: 0.14
 Nodes (14): default, description, required, type, confirm_high_budget, target_branch, on, workflow_dispatch (+6 more)
 
-### Community 137 - "Community 137"
+### Community 136 - "Community 136"
 Cohesion: 0.14
 Nodes (14): repeats, source_ref, on, workflow_dispatch, default, description, options, required (+6 more)
+
+### Community 137 - "Community 137"
+Cohesion: 0.14
+Nodes (14): with, cache, cache-environment, environment-file, environment-name, go-version, if-no-files-found, init-shell (+6 more)
 
 ### Community 138 - "Community 138"
 Cohesion: 0.14
-Nodes (14): with, cache, cache-environment, environment-file, environment-name, go-version, if-no-files-found, init-shell (+6 more)
+Nodes (14): repeats, source_ref, on, workflow_dispatch, default, description, options, required (+6 more)
 
 ### Community 139 - "Community 139"
 Cohesion: 0.14
-Nodes (14): repeats, source_ref, on, workflow_dispatch, default, description, options, required (+6 more)
+Nodes (14): with, cache, cache-environment, environment-file, environment-name, go-version, if-no-files-found, init-shell (+6 more)
 
 ### Community 140 - "Community 140"
 Cohesion: 0.14
-Nodes (14): with, cache, cache-environment, environment-file, environment-name, go-version, if-no-files-found, init-shell (+6 more)
-
-### Community 141 - "Community 141"
-Cohesion: 0.14
 Nodes (14): with, cache, github-token, go-version, if-no-files-found, merge-multiple, name, path (+6 more)
 
-### Community 143 - "Community 143"
+### Community 141 - "Community 141"
 Cohesion: 0.21
 Nodes (5): analyze_candidate_concepts(), check(), main(), StubParser, StubProvider
 
-### Community 144 - "Community 144"
+### Community 142 - "Community 142"
 Cohesion: 0.26
 Nodes (7): _bounded_confidence(), build_perspective_job(), build_rewrite_job(), build_targeted_query(), plan_corrections(), _proposition_ids(), _terms()
 
-### Community 146 - "Community 146"
-Cohesion: 0.22
-Nodes (5): PolicyAwareOAALoop, _assert(), main(), _Merger, _Splitter
+### Community 144 - "Community 144"
+Cohesion: 0.18
+Nodes (5): TraversalDirection, GraphTraversalError, TraversalHit, TraversalResult, TraversalStep
 
-### Community 147 - "Community 147"
-Cohesion: 0.21
-Nodes (4): SectionDecision, _assert(), _Indicator, main()
-
-### Community 148 - "Community 148"
+### Community 145 - "Community 145"
 Cohesion: 0.15
 Nodes (13): high_eta_model_index, low_eta_model_index, writing, max_decision_history, max_paragraphs_per_section, max_retries_per_paragraph, model_selection, tau (+5 more)
 
-### Community 149 - "Community 149"
+### Community 146 - "Community 146"
 Cohesion: 0.15
 Nodes (12): concurrency, cancel-in-progress, group, name, runs-on, timeout-minutes, jobs, guard (+4 more)
+
+### Community 147 - "Community 147"
+Cohesion: 0.15
+Nodes (12): concurrency, cancel-in-progress, group, name, runs-on, timeout-minutes, jobs, guard (+4 more)
+
+### Community 148 - "Community 148"
+Cohesion: 0.15
+Nodes (12): concurrency, cancel-in-progress, group, name, runs-on, timeout-minutes, jobs, guard (+4 more)
+
+### Community 149 - "Community 149"
+Cohesion: 0.15
+Nodes (13): request_profile, validation_run_id, on, workflow_dispatch, default, description, options, required (+5 more)
 
 ### Community 150 - "Community 150"
 Cohesion: 0.15
@@ -1027,35 +1024,31 @@ Nodes (12): concurrency, cancel-in-progress, group, name, runs-on, timeout-minut
 
 ### Community 152 - "Community 152"
 Cohesion: 0.15
-Nodes (13): request_profile, validation_run_id, on, workflow_dispatch, default, description, options, required (+5 more)
+Nodes (12): concurrency, cancel-in-progress, group, name, runs-on, timeout-minutes, jobs, guard (+4 more)
 
 ### Community 153 - "Community 153"
-Cohesion: 0.15
-Nodes (12): concurrency, cancel-in-progress, group, name, runs-on, timeout-minutes, jobs, guard (+4 more)
-
-### Community 154 - "Community 154"
-Cohesion: 0.15
-Nodes (12): concurrency, cancel-in-progress, group, name, runs-on, timeout-minutes, jobs, guard (+4 more)
-
-### Community 155 - "Community 155"
-Cohesion: 0.15
-Nodes (12): concurrency, cancel-in-progress, group, name, runs-on, timeout-minutes, jobs, guard (+4 more)
-
-### Community 156 - "Community 156"
 Cohesion: 0.17
 Nodes (12): concurrency, cancel-in-progress, group, jobs, persist, name, permissions, contents (+4 more)
 
+### Community 154 - "Community 154"
+Cohesion: 0.15
+Nodes (12): if, name, needs, runs-on, concurrency, cancel-in-progress, group, jobs (+4 more)
+
+### Community 155 - "Community 155"
+Cohesion: 0.24
+Nodes (5): PolicyAwareOAALoop, _assert(), main(), _Merger, _Splitter
+
 ### Community 157 - "Community 157"
-Cohesion: 0.28
-Nodes (11): test_boolean_is_not_accepted_as_integer_count(), test_dispatch_denominator_mismatch_is_rejected(), test_each_provider_must_pass_each_metric_for_every_round(), test_missing_trial_is_rejected_even_if_other_counts_claim_success(), test_partial_graph_evidence_fails_closed_even_if_pass_flag_is_true(), test_partial_overall_acceptance_fails_closed(), test_provider_breakdown_must_match_all_three_dispatched_providers(), test_v2_or_missing_schema_is_rejected() (+3 more)
+Cohesion: 0.17
+Nodes (12): validation-gate, source_commit_sha, validation_bundle_sha256, validation_engine_commit_sha, validation_report_sha256, validation_run_attempt, validation_run_id, name (+4 more)
 
 ### Community 158 - "Community 158"
-Cohesion: 0.21
-Nodes (4): api_get(), _check(), main(), run()
+Cohesion: 0.17
+Nodes (12): validation-gate, source_commit_sha, validation_bundle_sha256, validation_engine_commit_sha, validation_report_sha256, validation_run_attempt, validation_run_id, name (+4 more)
 
 ### Community 159 - "Community 159"
 Cohesion: 0.17
-Nodes (12): validation-gate, source_commit_sha, validation_bundle_sha256, validation_engine_commit_sha, validation_report_sha256, validation_run_attempt, validation_run_id, name (+4 more)
+Nodes (12): default, description, required, type, confirm_live_provider_calls, validation_run_id, on, workflow_dispatch (+4 more)
 
 ### Community 160 - "Community 160"
 Cohesion: 0.17
@@ -1079,50 +1072,54 @@ Nodes (12): validation-gate, source_commit_sha, validation_bundle_sha256, valida
 
 ### Community 165 - "Community 165"
 Cohesion: 0.17
-Nodes (12): default, description, required, type, confirm_live_provider_calls, validation_run_id, on, workflow_dispatch (+4 more)
+Nodes (12): with, cache, cache-environment, environment-file, environment-name, if-no-files-found, init-shell, name (+4 more)
 
 ### Community 166 - "Community 166"
 Cohesion: 0.17
-Nodes (12): validation-gate, source_commit_sha, validation_bundle_sha256, validation_engine_commit_sha, validation_report_sha256, validation_run_attempt, validation_run_id, name (+4 more)
+Nodes (11): runs-on, timeout-minutes, jobs, guard, validate-source, name, permissions, contents (+3 more)
 
 ### Community 167 - "Community 167"
 Cohesion: 0.17
-Nodes (12): with, cache, cache-environment, environment-file, environment-name, if-no-files-found, init-shell, name (+4 more)
-
-### Community 168 - "Community 168"
-Cohesion: 0.17
-Nodes (11): runs-on, timeout-minutes, jobs, guard, validate-source, name, permissions, contents (+3 more)
-
-### Community 169 - "Community 169"
-Cohesion: 0.17
 Nodes (12): with, cache, cache-dependency-path, fetch-depth, if-no-files-found, name, path, persist-credentials (+4 more)
 
-### Community 170 - "Community 170"
+### Community 168 - "Community 168"
 Cohesion: 0.39
 Nodes (12): steps, steps, steps, steps, steps, id, if, name (+4 more)
 
-### Community 172 - "Community 172"
+### Community 169 - "Community 169"
+Cohesion: 0.17
+Nodes (12): with, cache-environment, environment-file, environment-name, if-no-files-found, init-shell, name, path (+4 more)
+
+### Community 170 - "Community 170"
 Cohesion: 0.23
 Nodes (5): check(), main(), make_state(), StubParser, StubProvider
 
-### Community 173 - "Community 173"
+### Community 171 - "Community 171"
 Cohesion: 0.25
 Nodes (3): candidate_concept_pairs(), check(), main()
 
-### Community 174 - "Community 174"
+### Community 172 - "Community 172"
 Cohesion: 0.29
 Nodes (5): candidate_pairs(), _overlap(), _tokens(), _assert(), main()
 
-### Community 175 - "Community 175"
+### Community 173 - "Community 173"
 Cohesion: 0.33
 Nodes (5): _aliases(), candidate_concept_links(), _normalize(), check(), main()
 
-### Community 176 - "Community 176"
+### Community 174 - "Community 174"
+Cohesion: 0.27
+Nodes (6): normalize_graph(), _audit_graph(), _load_state(), main(), check(), main()
+
+### Community 175 - "Community 175"
 Cohesion: 0.29
 Nodes (5): _clean_ids(), promote_candidate(), check(), main(), state()
 
-### Community 177 - "Community 177"
+### Community 176 - "Community 176"
 Cohesion: 0.31
+Nodes (11): steps, steps, continue-on-error, id, if, name, run, shell (+3 more)
+
+### Community 177 - "Community 177"
+Cohesion: 0.29
 Nodes (11): steps, steps, continue-on-error, id, if, name, run, shell (+3 more)
 
 ### Community 178 - "Community 178"
@@ -1134,46 +1131,50 @@ Cohesion: 0.29
 Nodes (11): steps, steps, continue-on-error, id, if, name, run, shell (+3 more)
 
 ### Community 180 - "Community 180"
-Cohesion: 0.29
-Nodes (11): steps, steps, continue-on-error, id, if, name, run, shell (+3 more)
-
-### Community 181 - "Community 181"
 Cohesion: 0.18
 Nodes (10): concurrency, cancel-in-progress, group, jobs, name, on, workflow_dispatch, permissions (+2 more)
 
-### Community 182 - "Community 182"
+### Community 181 - "Community 181"
 Cohesion: 0.18
 Nodes (10): if, name, needs, runs-on, timeout-minutes, jobs, compare, name (+2 more)
 
-### Community 183 - "Community 183"
+### Community 182 - "Community 182"
 Cohesion: 0.25
 Nodes (11): KNOWLEDGE_GRAPH, PYTHONPATH, TARGET_BRANCH, steps, steps, env, if, name (+3 more)
 
-### Community 184 - "Community 184"
+### Community 183 - "Community 183"
 Cohesion: 0.18
 Nodes (11): BACKEND, GRAPH_TOOL, PIP_BACKENDS, PYTHONPATH, REPEATS, REQUESTED_REF, SNAP, SOURCE_RESOLUTION (+3 more)
 
-### Community 185 - "Community 185"
+### Community 184 - "Community 184"
 Cohesion: 0.18
 Nodes (11): env, name, needs, runs-on, strategy, timeout-minutes, AE32C_SNAP_WORKER_IMAGE, campaign (+3 more)
 
-### Community 186 - "Community 186"
+### Community 185 - "Community 185"
 Cohesion: 0.18
 Nodes (11): BACKEND, CAMPAIGN_RESULT, PYTHONPATH, REPEATS, REQUESTED_REF, RESOLVE_RESULT, SEEDS, SOURCE_SHA (+3 more)
 
-### Community 187 - "Community 187"
+### Community 186 - "Community 186"
 Cohesion: 0.18
 Nodes (11): default, description, required, type, campaign_source_sha, on, push, workflow_dispatch (+3 more)
 
+### Community 187 - "Community 187"
+Cohesion: 0.42
+Nodes (11): steps, steps, steps, steps, steps, id, if, name (+3 more)
+
 ### Community 188 - "Community 188"
-Cohesion: 0.25
-Nodes (5): _assert(), _Indicator, main(), _Merger, _Splitter
+Cohesion: 0.18
+Nodes (11): BACKEND, EXPECTED_SHA, GRAPH_TOOL, PIP_BACKENDS, PYTHONPATH, REQUESTED_SHA, SELECTED_BACKEND, SNAP (+3 more)
 
 ### Community 189 - "Community 189"
 Cohesion: 0.25
-Nodes (5): check(), graph_state(), main(), StubParser, StubProvider
+Nodes (5): _assert(), _Indicator, main(), _Merger, _Splitter
 
 ### Community 190 - "Community 190"
+Cohesion: 0.25
+Nodes (5): check(), graph_state(), main(), StubParser, StubProvider
+
+### Community 191 - "Community 191"
 Cohesion: 0.18
 Nodes (10): central_invariant, error_handling, rules, name, objective, status, title, verification (+2 more)
 
@@ -1269,25 +1270,33 @@ Nodes (3): propositions_for_concept_pair(), check(), main()
 Cohesion: 0.31
 Nodes (3): verification_queue(), check(), main()
 
-### Community 218 - "Community 218"
+### Community 216 - "Community 216"
 Cohesion: 0.22
 Nodes (8): semantic_verification, enabled, max_claims_per_cycle, max_passage_chars, max_passages_per_source, max_sources_per_claim, max_tokens_per_claim, model
 
-### Community 219 - "Community 219"
+### Community 217 - "Community 217"
 Cohesion: 0.22
 Nodes (9): name, runs-on, steps, timeout-minutes, annotate, if, name, run (+1 more)
 
-### Community 220 - "Community 220"
+### Community 218 - "Community 218"
 Cohesion: 0.22
 Nodes (9): with, fetch-depth, if-no-files-found, name, path, persist-credentials, python-version, ref (+1 more)
 
-### Community 221 - "Community 221"
+### Community 219 - "Community 219"
 Cohesion: 0.22
 Nodes (9): run, defaults, name, needs, runs-on, timeout-minutes, focused-diagnostic, shell (+1 more)
 
-### Community 222 - "Community 222"
+### Community 220 - "Community 220"
 Cohesion: 0.22
 Nodes (9): run, live-evaluation, defaults, name, needs, runs-on, timeout-minutes, shell (+1 more)
+
+### Community 221 - "Community 221"
+Cohesion: 0.22
+Nodes (9): with, fetch-depth, if-no-files-found, name, path, persist-credentials, python-version, ref (+1 more)
+
+### Community 222 - "Community 222"
+Cohesion: 0.22
+Nodes (9): run, defaults, name, needs, runs-on, timeout-minutes, graph-pilot, shell (+1 more)
 
 ### Community 223 - "Community 223"
 Cohesion: 0.22
@@ -1295,7 +1304,7 @@ Nodes (9): with, fetch-depth, if-no-files-found, name, path, persist-credentials
 
 ### Community 224 - "Community 224"
 Cohesion: 0.22
-Nodes (9): run, defaults, name, needs, runs-on, timeout-minutes, graph-pilot, shell (+1 more)
+Nodes (9): run, nararouter-json-probe, defaults, name, needs, runs-on, timeout-minutes, shell (+1 more)
 
 ### Community 225 - "Community 225"
 Cohesion: 0.22
@@ -1303,7 +1312,7 @@ Nodes (9): with, fetch-depth, if-no-files-found, name, path, persist-credentials
 
 ### Community 226 - "Community 226"
 Cohesion: 0.22
-Nodes (9): run, nararouter-json-probe, defaults, name, needs, runs-on, timeout-minutes, shell (+1 more)
+Nodes (9): run, preflight, defaults, name, needs, runs-on, timeout-minutes, shell (+1 more)
 
 ### Community 227 - "Community 227"
 Cohesion: 0.22
@@ -1311,7 +1320,7 @@ Nodes (9): with, fetch-depth, if-no-files-found, name, path, persist-credentials
 
 ### Community 228 - "Community 228"
 Cohesion: 0.22
-Nodes (9): run, preflight, defaults, name, needs, runs-on, timeout-minutes, shell (+1 more)
+Nodes (9): run, round-robin-evaluation, defaults, name, needs, runs-on, timeout-minutes, shell (+1 more)
 
 ### Community 229 - "Community 229"
 Cohesion: 0.22
@@ -1319,39 +1328,39 @@ Nodes (9): with, fetch-depth, if-no-files-found, name, path, persist-credentials
 
 ### Community 230 - "Community 230"
 Cohesion: 0.22
-Nodes (9): run, round-robin-evaluation, defaults, name, needs, runs-on, timeout-minutes, shell (+1 more)
+Nodes (9): run, second-incident, shell, defaults, name, needs, runs-on, timeout-minutes (+1 more)
 
 ### Community 231 - "Community 231"
 Cohesion: 0.22
 Nodes (9): with, fetch-depth, if-no-files-found, name, path, persist-credentials, python-version, ref (+1 more)
 
 ### Community 232 - "Community 232"
-Cohesion: 0.22
-Nodes (9): run, second-incident, shell, defaults, name, needs, runs-on, timeout-minutes (+1 more)
-
-### Community 233 - "Community 233"
-Cohesion: 0.22
-Nodes (9): with, fetch-depth, if-no-files-found, name, path, persist-credentials, python-version, ref (+1 more)
-
-### Community 234 - "Community 234"
 Cohesion: 0.47
 Nodes (9): steps, steps, steps, steps, if, name, run, shell (+1 more)
 
-### Community 235 - "Community 235"
+### Community 233 - "Community 233"
 Cohesion: 0.22
 Nodes (8): runs-on, timeout-minutes, jobs, graph-backend-benchmark, name, on, permissions, contents
 
-### Community 236 - "Community 236"
+### Community 234 - "Community 234"
 Cohesion: 0.22
 Nodes (8): runs-on, timeout-minutes, jobs, backend-benchmark-acceptance, name, on, permissions, contents
 
-### Community 237 - "Community 237"
+### Community 235 - "Community 235"
 Cohesion: 0.22
 Nodes (8): jobs, reasoning-document-acceptance, name, on, permissions, contents, runs-on, timeout-minutes
 
-### Community 238 - "Community 238"
+### Community 236 - "Community 236"
 Cohesion: 0.22
 Nodes (9): with, fetch-depth, if-no-files-found, name, path, persist-credentials, python-version, ref (+1 more)
+
+### Community 237 - "Community 237"
+Cohesion: 0.22
+Nodes (9): pip-native-backends, backend, name, needs, runs-on, strategy, timeout-minutes, fail-fast (+1 more)
+
+### Community 238 - "Community 238"
+Cohesion: 0.22
+Nodes (9): AE32C_M74_BACKEND, CONDA_OVERRIDE_ARCHSPEC, env, name, needs, runs-on, timeout-minutes, graph-tool-native (+1 more)
 
 ### Community 239 - "Community 239"
 Cohesion: 0.22
@@ -1365,61 +1374,69 @@ Nodes (8): jobs, rdflib-query, name, on, permissions, contents, runs-on, timeout
 Cohesion: 0.22
 Nodes (8): jobs, verified-scientific-index, name, on, permissions, contents, runs-on, timeout-minutes
 
-### Community 244 - "Community 244"
+### Community 242 - "Community 242"
 Cohesion: 0.25
 Nodes (3): classify_knowledge_type(), get_type_description(), get_type_latex_label()
 
-### Community 245 - "Community 245"
+### Community 243 - "Community 243"
 Cohesion: 0.32
 Nodes (5): _excerpt_patterns(), _numbered_excerpt(), display_line(), estimated_size(), render()
 
-### Community 246 - "Community 246"
+### Community 244 - "Community 244"
 Cohesion: 0.25
 Nodes (7): concurrency, cancel-in-progress, group, jobs, name, permissions, contents
 
-### Community 247 - "Community 247"
+### Community 245 - "Community 245"
 Cohesion: 0.25
 Nodes (8): target_branch, on, workflow_dispatch, default, description, required, type, inputs
 
+### Community 246 - "Community 246"
+Cohesion: 0.25
+Nodes (8): with, if-no-files-found, name, path, persist-credentials, python-version, ref, retention-days
+
+### Community 247 - "Community 247"
+Cohesion: 0.25
+Nodes (8): with, if-no-files-found, name, path, persist-credentials, python-version, ref, retention-days
+
 ### Community 248 - "Community 248"
-Cohesion: 0.25
-Nodes (8): with, if-no-files-found, name, path, persist-credentials, python-version, ref, retention-days
-
-### Community 249 - "Community 249"
-Cohesion: 0.25
-Nodes (8): with, if-no-files-found, name, path, persist-credentials, python-version, ref, retention-days
-
-### Community 250 - "Community 250"
 Cohesion: 0.25
 Nodes (8): default, description, required, type, cloudflare_model, on, workflow_dispatch, inputs
 
-### Community 251 - "Community 251"
+### Community 249 - "Community 249"
 Cohesion: 0.25
 Nodes (8): CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, CLOUDFLARE_MODEL, NARAROUTER_API_KEY, NARAROUTER_MODEL, OPENROUTER_TOKEN, TARGET_BRANCH, env
 
+### Community 250 - "Community 250"
+Cohesion: 0.25
+Nodes (8): validation-gate, source_commit_sha, validation_engine_commit_sha, name, needs, outputs, runs-on, timeout-minutes
+
+### Community 251 - "Community 251"
+Cohesion: 0.25
+Nodes (8): validation-gate, source_commit_sha, validation_engine_commit_sha, name, needs, outputs, runs-on, timeout-minutes
+
 ### Community 252 - "Community 252"
-Cohesion: 0.25
-Nodes (8): validation-gate, source_commit_sha, validation_engine_commit_sha, name, needs, outputs, runs-on, timeout-minutes
-
-### Community 253 - "Community 253"
-Cohesion: 0.25
-Nodes (8): validation-gate, source_commit_sha, validation_engine_commit_sha, name, needs, outputs, runs-on, timeout-minutes
-
-### Community 254 - "Community 254"
 Cohesion: 0.25
 Nodes (8): pip-native-backends, backend, name, runs-on, strategy, timeout-minutes, fail-fast, matrix
 
-### Community 255 - "Community 255"
+### Community 253 - "Community 253"
 Cohesion: 0.25
 Nodes (8): default, description, required, type, baseline_sha, on, workflow_dispatch, inputs
 
-### Community 256 - "Community 256"
+### Community 254 - "Community 254"
 Cohesion: 0.25
 Nodes (8): env, env, BASELINE_SHA, CANDIDATE_SHA, DIAG_ROLE, DIAG_SCOPE, DIAG_SHA, DIAG_SHARD
 
-### Community 257 - "Community 257"
+### Community 255 - "Community 255"
 Cohesion: 0.39
 Nodes (8): steps, steps, if, name, run, shell, uses, working-directory
+
+### Community 256 - "Community 256"
+Cohesion: 0.25
+Nodes (8): with, if-no-files-found, name, path, persist-credentials, python-version, ref, retention-days
+
+### Community 257 - "Community 257"
+Cohesion: 0.25
+Nodes (8): with, if-no-files-found, name, path, persist-credentials, python-version, ref, retention-days
 
 ### Community 258 - "Community 258"
 Cohesion: 0.25
@@ -1427,7 +1444,7 @@ Nodes (8): with, if-no-files-found, name, path, persist-credentials, python-vers
 
 ### Community 259 - "Community 259"
 Cohesion: 0.25
-Nodes (8): with, if-no-files-found, name, path, persist-credentials, python-version, ref, retention-days
+Nodes (8): persist_state, on, workflow_dispatch, default, description, required, type, inputs
 
 ### Community 260 - "Community 260"
 Cohesion: 0.25
@@ -1435,15 +1452,15 @@ Nodes (8): with, if-no-files-found, name, path, persist-credentials, python-vers
 
 ### Community 261 - "Community 261"
 Cohesion: 0.25
-Nodes (8): persist_state, on, workflow_dispatch, default, description, required, type, inputs
+Nodes (7): concurrency, cancel-in-progress, group, name, permissions, actions, contents
 
 ### Community 262 - "Community 262"
 Cohesion: 0.25
-Nodes (8): with, if-no-files-found, name, path, persist-credentials, python-version, ref, retention-days
+Nodes (8): source_sha, on, workflow_dispatch, default, description, required, type, inputs
 
 ### Community 263 - "Community 263"
 Cohesion: 0.25
-Nodes (7): concurrency, cancel-in-progress, group, name, permissions, actions, contents
+Nodes (8): with, if-no-files-found, name, path, persist-credentials, python-version, ref, retention-days
 
 ### Community 264 - "Community 264"
 Cohesion: 0.25
@@ -1451,21 +1468,17 @@ Nodes (8): with, if-no-files-found, name, path, persist-credentials, python-vers
 
 ### Community 265 - "Community 265"
 Cohesion: 0.25
-Nodes (8): with, if-no-files-found, name, path, persist-credentials, python-version, ref, retention-days
+Nodes (8): ARGUMENT, GRAPH_PATH, LIMIT, MODE, PYTHONPATH, QUERY, REPEATS, env
 
 ### Community 266 - "Community 266"
 Cohesion: 0.25
-Nodes (8): ARGUMENT, GRAPH_PATH, LIMIT, MODE, PYTHONPATH, QUERY, REPEATS, env
+Nodes (8): with, if-no-files-found, name, path, persist-credentials, python-version, ref, retention-days
 
 ### Community 267 - "Community 267"
 Cohesion: 0.25
-Nodes (8): with, if-no-files-found, name, path, persist-credentials, python-version, ref, retention-days
-
-### Community 268 - "Community 268"
-Cohesion: 0.25
 Nodes (8): BINDINGS, DOC, GRAPH, PYTHONPATH, REPEATS, SEEDS, SIZES, env
 
-### Community 269 - "Community 269"
+### Community 268 - "Community 268"
 Cohesion: 0.25
 Nodes (8): with, if-no-files-found, name, path, persist-credentials, python-version, ref, retention-days
 
@@ -1473,13 +1486,9 @@ Nodes (8): with, if-no-files-found, name, path, persist-credentials, python-vers
 Cohesion: 0.25
 Nodes (8): closure_criteria, ambiguity, closure_rule, implementation, invariants, ownership, responsibilities, verification
 
-### Community 271 - "Community 271"
+### Community 272 - "Community 272"
 Cohesion: 0.29
 Nodes (7): convergence, eta_variance_threshold, evidence_path, minimum_citation_coverage_percent, minimum_lexical_support_coverage_percent, minimum_reading_coverage_percent, window
-
-### Community 272 - "Community 272"
-Cohesion: 0.48
-Nodes (3): apply_explicit_membership(), _explicit_ids(), _normalize()
 
 ### Community 274 - "Community 274"
 Cohesion: 0.29
@@ -1539,7 +1548,7 @@ Nodes (7): steps, id, if, name, run, uses, steps
 
 ### Community 288 - "Community 288"
 Cohesion: 0.29
-Nodes (7): default, description, required, type, argument, workflow_dispatch, inputs
+Nodes (7): AE32C_SNAP_WORKER_IMAGE, snap-isolated-worker, env, name, needs, runs-on, timeout-minutes
 
 ### Community 289 - "Community 289"
 Cohesion: 0.29
@@ -1547,163 +1556,163 @@ Nodes (7): default, description, required, type, argument, workflow_dispatch, in
 
 ### Community 290 - "Community 290"
 Cohesion: 0.29
-Nodes (7): CANDIDATE_FILE, PYTHONPATH, QUERY_ARGUMENT, QUERY_ID, QUERY_LIMIT, SOURCE_MODE, env
+Nodes (7): default, description, required, type, argument, workflow_dispatch, inputs
 
 ### Community 291 - "Community 291"
 Cohesion: 0.29
-Nodes (7): default, description, required, type, argument, workflow_dispatch, inputs
+Nodes (7): CANDIDATE_FILE, PYTHONPATH, QUERY_ARGUMENT, QUERY_ID, QUERY_LIMIT, SOURCE_MODE, env
 
 ### Community 292 - "Community 292"
 Cohesion: 0.29
-Nodes (7): seeds, workflow_dispatch, default, description, required, type, inputs
+Nodes (7): default, description, required, type, argument, workflow_dispatch, inputs
 
 ### Community 293 - "Community 293"
+Cohesion: 0.29
+Nodes (7): seeds, workflow_dispatch, default, description, required, type, inputs
+
+### Community 294 - "Community 294"
 Cohesion: 0.43
 Nodes (3): main(), stamp_report(), update_markdown()
 
-### Community 294 - "Community 294"
+### Community 295 - "Community 295"
 Cohesion: 0.33
 Nodes (6): severity_weights, length_imbalance, merge_candidate, missing_transition, repetition, too_simple
 
-### Community 295 - "Community 295"
+### Community 296 - "Community 296"
 Cohesion: 0.33
 Nodes (6): section_leverage, Introduction and Scope of the Finite Element Method, Mathematical Foundation: Strong Form, Weak Form, and Galerkin Method, Rules for Modeling Physical Phenomena with FEM, The Finite Element Procedure, Verification, Validation, and Best Practices
 
-### Community 297 - "Community 297"
+### Community 298 - "Community 298"
 Cohesion: 0.33
 Nodes (6): FULL_REGRESSION, PROFILE, REQUESTED_REF, VALIDATED_SHA, VALIDATION_PROFILE, env
 
-### Community 298 - "Community 298"
+### Community 299 - "Community 299"
 Cohesion: 0.33
 Nodes (6): milestone, default, description, options, required, type
 
-### Community 299 - "Community 299"
+### Community 300 - "Community 300"
 Cohesion: 0.33
 Nodes (6): id, if, name, run, uses, steps
 
-### Community 300 - "Community 300"
+### Community 301 - "Community 301"
 Cohesion: 0.33
 Nodes (6): description, required, type, expected_commit, workflow_dispatch, inputs
 
-### Community 301 - "Community 301"
+### Community 302 - "Community 302"
 Cohesion: 0.33
 Nodes (5): jobs, name, on, permissions, contents
 
-### Community 302 - "Community 302"
+### Community 303 - "Community 303"
 Cohesion: 0.33
 Nodes (6): max_results, default, description, options, required, type
 
-### Community 303 - "Community 303"
-Cohesion: 0.33
-Nodes (6): nararouter_model, default, description, options, required, type
-
 ### Community 304 - "Community 304"
 Cohesion: 0.33
-Nodes (6): default, description, options, required, type, cloudflare_model
+Nodes (6): nararouter_model, default, description, options, required, type
 
 ### Community 305 - "Community 305"
 Cohesion: 0.33
-Nodes (6): default, description, options, required, type, diagnostic_mode
+Nodes (6): default, description, options, required, type, cloudflare_model
 
 ### Community 306 - "Community 306"
 Cohesion: 0.33
-Nodes (6): nararouter_model, default, description, options, required, type
+Nodes (6): default, description, options, required, type, diagnostic_mode
 
 ### Community 307 - "Community 307"
 Cohesion: 0.33
-Nodes (6): provider, default, description, options, required, type
+Nodes (6): nararouter_model, default, description, options, required, type
 
 ### Community 308 - "Community 308"
 Cohesion: 0.33
-Nodes (6): default, description, options, required, type, condition_order
+Nodes (6): provider, default, description, options, required, type
 
 ### Community 309 - "Community 309"
 Cohesion: 0.33
-Nodes (6): profile, default, description, options, required, type
+Nodes (6): default, description, options, required, type, condition_order
 
 ### Community 310 - "Community 310"
 Cohesion: 0.33
-Nodes (6): nararouter_model, default, description, options, required, type
+Nodes (6): profile, default, description, options, required, type
 
 ### Community 311 - "Community 311"
 Cohesion: 0.33
-Nodes (6): provider, default, description, options, required, type
+Nodes (6): nararouter_model, default, description, options, required, type
 
 ### Community 312 - "Community 312"
 Cohesion: 0.33
-Nodes (6): pause_seconds, default, description, options, required, type
+Nodes (6): provider, default, description, options, required, type
 
 ### Community 313 - "Community 313"
 Cohesion: 0.33
-Nodes (6): rounds, default, description, options, required, type
+Nodes (6): pause_seconds, default, description, options, required, type
 
 ### Community 314 - "Community 314"
 Cohesion: 0.33
-Nodes (6): AE32C_SNAP_WORKER_IMAGE, snap-isolated-worker-conformance, env, name, runs-on, timeout-minutes
+Nodes (6): rounds, default, description, options, required, type
 
 ### Community 315 - "Community 315"
 Cohesion: 0.33
-Nodes (6): GRAPH_TOOL, PIP_BACKENDS, SNAP_JOB, SNAP_NATIVE, SOURCE_REF, env
+Nodes (6): AE32C_SNAP_WORKER_IMAGE, snap-isolated-worker-conformance, env, name, runs-on, timeout-minutes
 
 ### Community 316 - "Community 316"
 Cohesion: 0.33
-Nodes (6): scope, default, description, options, required, type
+Nodes (6): GRAPH_TOOL, PIP_BACKENDS, SNAP_JOB, SNAP_NATIVE, SOURCE_REF, env
 
 ### Community 317 - "Community 317"
 Cohesion: 0.33
-Nodes (6): max_llm_calls, default, description, options, required, type
+Nodes (6): scope, default, description, options, required, type
 
 ### Community 318 - "Community 318"
 Cohesion: 0.33
-Nodes (6): max_tokens_per_call, default, description, options, required, type
+Nodes (6): max_llm_calls, default, description, options, required, type
 
 ### Community 319 - "Community 319"
 Cohesion: 0.33
-Nodes (6): timeout_minutes, default, description, options, required, type
+Nodes (6): max_tokens_per_call, default, description, options, required, type
 
 ### Community 320 - "Community 320"
 Cohesion: 0.33
-Nodes (6): steps, if, name, run, shell, uses
+Nodes (6): timeout_minutes, default, description, options, required, type
 
 ### Community 321 - "Community 321"
 Cohesion: 0.33
-Nodes (6): profile, default, description, options, required, type
+Nodes (6): steps, if, name, run, shell, uses
 
 ### Community 322 - "Community 322"
 Cohesion: 0.33
-Nodes (6): steps, if, name, run, shell, uses
+Nodes (6): profile, default, description, options, required, type
 
 ### Community 323 - "Community 323"
 Cohesion: 0.33
-Nodes (6): BENCH_PROFILE, BENCH_REPEATS, BENCH_SEEDS, INCLUDE_PERSISTED, PYTHONPATH, env
+Nodes (6): steps, if, name, run, shell, uses
 
 ### Community 324 - "Community 324"
 Cohesion: 0.33
-Nodes (6): profile, default, description, options, required, type
+Nodes (6): BENCH_PROFILE, BENCH_REPEATS, BENCH_SEEDS, INCLUDE_PERSISTED, PYTHONPATH, env
 
 ### Community 325 - "Community 325"
 Cohesion: 0.33
-Nodes (6): mode, default, description, options, required, type
+Nodes (6): profile, default, description, options, required, type
 
 ### Community 326 - "Community 326"
 Cohesion: 0.33
-Nodes (6): steps, if, name, run, shell, uses
+Nodes (6): mode, default, description, options, required, type
 
 ### Community 327 - "Community 327"
 Cohesion: 0.33
-Nodes (6): BINDINGS_PATH, DOCUMENT_PATH, IMPACT_MODE, KNOWLEDGE_GRAPH_PATH, PYTHONPATH, env
+Nodes (6): steps, if, name, run, shell, uses
 
 ### Community 328 - "Community 328"
 Cohesion: 0.33
-Nodes (6): mode, default, description, options, required, type
+Nodes (6): BINDINGS_PATH, DOCUMENT_PATH, IMPACT_MODE, KNOWLEDGE_GRAPH_PATH, PYTHONPATH, env
 
 ### Community 329 - "Community 329"
 Cohesion: 0.33
-Nodes (6): steps, if, name, run, shell, uses
+Nodes (6): mode, default, description, options, required, type
 
 ### Community 330 - "Community 330"
 Cohesion: 0.33
-Nodes (6): warmup, default, description, options, required, type
+Nodes (6): steps, if, name, run, shell, uses
 
 ### Community 331 - "Community 331"
 Cohesion: 0.33
@@ -1711,49 +1720,53 @@ Nodes (6): warmup, default, description, options, required, type
 
 ### Community 332 - "Community 332"
 Cohesion: 0.33
-Nodes (6): resolve, source_sha, name, needs, outputs, runs-on
+Nodes (6): warmup, default, description, options, required, type
 
 ### Community 333 - "Community 333"
 Cohesion: 0.33
-Nodes (6): KNOWLEDGE_GRAPH_PATH, PYTHONPATH, QUERY_ARG, QUERY_ID, SOURCE_MODE, env
+Nodes (6): resolve, source_sha, name, needs, outputs, runs-on
 
 ### Community 334 - "Community 334"
 Cohesion: 0.33
-Nodes (6): query, default, description, options, required, type
+Nodes (6): KNOWLEDGE_GRAPH_PATH, PYTHONPATH, QUERY_ARG, QUERY_ID, SOURCE_MODE, env
 
 ### Community 335 - "Community 335"
 Cohesion: 0.33
-Nodes (6): source_mode, default, description, options, required, type
+Nodes (6): query, default, description, options, required, type
 
 ### Community 336 - "Community 336"
 Cohesion: 0.33
-Nodes (6): steps, if, name, run, shell, uses
+Nodes (6): source_mode, default, description, options, required, type
 
 ### Community 337 - "Community 337"
 Cohesion: 0.33
-Nodes (6): query, default, description, options, required, type
+Nodes (6): steps, if, name, run, shell, uses
 
 ### Community 338 - "Community 338"
 Cohesion: 0.33
-Nodes (6): source_mode, default, description, options, required, type
+Nodes (6): query, default, description, options, required, type
 
 ### Community 339 - "Community 339"
 Cohesion: 0.33
-Nodes (6): if, name, run, shell, uses, steps
+Nodes (6): source_mode, default, description, options, required, type
 
 ### Community 340 - "Community 340"
 Cohesion: 0.33
-Nodes (6): query, default, description, options, required, type
+Nodes (6): if, name, run, shell, uses, steps
 
 ### Community 341 - "Community 341"
 Cohesion: 0.33
-Nodes (6): source_mode, default, description, options, required, type
+Nodes (6): query, default, description, options, required, type
 
 ### Community 342 - "Community 342"
 Cohesion: 0.33
-Nodes (6): steps, if, name, run, shell, uses
+Nodes (6): source_mode, default, description, options, required, type
 
 ### Community 343 - "Community 343"
+Cohesion: 0.33
+Nodes (6): steps, if, name, run, shell, uses
+
+### Community 344 - "Community 344"
 Cohesion: 0.33
 Nodes (6): steps, if, name, run, shell, uses
 
@@ -1895,101 +1908,105 @@ Nodes (5): verifier_ref, default, description, required, type
 
 ### Community 381 - "Community 381"
 Cohesion: 0.40
-Nodes (5): default, description, required, type, branch
+Nodes (5): resolve-source, source_sha, name, outputs, runs-on
 
 ### Community 382 - "Community 382"
 Cohesion: 0.40
-Nodes (5): knowledge_graph_path, default, description, required, type
+Nodes (5): default, description, required, type, branch
 
 ### Community 383 - "Community 383"
 Cohesion: 0.40
-Nodes (5): default, description, required, type, branch
+Nodes (5): knowledge_graph_path, default, description, required, type
 
 ### Community 384 - "Community 384"
 Cohesion: 0.40
-Nodes (5): knowledge_graph_path, default, description, required, type
+Nodes (5): default, description, required, type, branch
 
 ### Community 385 - "Community 385"
 Cohesion: 0.40
-Nodes (5): limit, default, description, required, type
+Nodes (5): knowledge_graph_path, default, description, required, type
 
 ### Community 386 - "Community 386"
 Cohesion: 0.40
-Nodes (5): default, description, required, type, branch
+Nodes (5): limit, default, description, required, type
 
 ### Community 387 - "Community 387"
 Cohesion: 0.40
-Nodes (5): knowledge_graph_path, default, description, required, type
+Nodes (5): default, description, required, type, branch
 
 ### Community 388 - "Community 388"
 Cohesion: 0.40
-Nodes (5): limit, default, description, required, type
+Nodes (5): knowledge_graph_path, default, description, required, type
 
 ### Community 389 - "Community 389"
 Cohesion: 0.40
-Nodes (5): repeats, default, description, required, type
+Nodes (5): limit, default, description, required, type
 
 ### Community 390 - "Community 390"
 Cohesion: 0.40
-Nodes (5): default, description, required, type, branch
+Nodes (5): repeats, default, description, required, type
 
 ### Community 391 - "Community 391"
 Cohesion: 0.40
-Nodes (5): default, description, required, type, document_path
+Nodes (5): default, description, required, type, branch
 
 ### Community 392 - "Community 392"
 Cohesion: 0.40
-Nodes (5): default, description, required, type, inference_bindings_path
+Nodes (5): default, description, required, type, document_path
 
 ### Community 393 - "Community 393"
 Cohesion: 0.40
-Nodes (5): knowledge_graph_path, default, description, required, type
+Nodes (5): default, description, required, type, inference_bindings_path
 
 ### Community 394 - "Community 394"
 Cohesion: 0.40
-Nodes (5): repeats, default, description, required, type
+Nodes (5): knowledge_graph_path, default, description, required, type
 
 ### Community 395 - "Community 395"
 Cohesion: 0.40
+Nodes (5): repeats, default, description, required, type
+
+### Community 396 - "Community 396"
+Cohesion: 0.40
 Nodes (5): sizes, default, description, required, type
 
-### Community 397 - "Community 397"
+### Community 399 - "Community 399"
 Cohesion: 0.40
 Nodes (5): output_contract, application_storage, owner, representation, request_behavior
 
-### Community 400 - "Community 400"
+### Community 401 - "Community 401"
 Cohesion: 0.50
 Nodes (4): splitting, max_subsections, min_concept_coverage, min_word_count
 
-### Community 401 - "Community 401"
+### Community 402 - "Community 402"
 Cohesion: 0.50
 Nodes (4): description, required, type, expected_profile
 
-### Community 402 - "Community 402"
+### Community 403 - "Community 403"
 Cohesion: 0.50
 Nodes (4): source_run_id, description, required, type
 
-### Community 403 - "Community 403"
+### Community 404 - "Community 404"
 Cohesion: 0.50
 Nodes (4): retrieve, name, runs-on, timeout-minutes
 
-### Community 404 - "Community 404"
+### Community 405 - "Community 405"
 Cohesion: 0.50
 Nodes (4): query, description, required, type
 
-### Community 405 - "Community 405"
+### Community 406 - "Community 406"
 Cohesion: 0.50
 Nodes (4): runs-on, timeout-minutes, jobs, diagnose
 
-### Community 406 - "Community 406"
+### Community 407 - "Community 407"
 Cohesion: 0.50
 Nodes (4): name, runs-on, timeout-minutes, graph-tool-native
 
-### Community 407 - "Community 407"
+### Community 408 - "Community 408"
 Cohesion: 0.50
 Nodes (4): preview, if, name, runs-on
 
-### Community 408 - "Community 408"
+### Community 409 - "Community 409"
 Cohesion: 0.50
 Nodes (4): description, required, type, campaign_run_id
 
@@ -2005,45 +2022,45 @@ Nodes (4): input_contract, cardinality, rule, source
 Cohesion: 0.50
 Nodes (4): integration_point, first_step, prerequisite, rule
 
-### Community 414 - "Community 414"
+### Community 413 - "Community 413"
 Cohesion: 0.50
 Nodes (3): id, name, target_tests
 
-### Community 416 - "Community 416"
+### Community 414 - "Community 414"
 Cohesion: 0.67
 Nodes (3): merging, max_sections, merge_similarity_threshold
 
-### Community 417 - "Community 417"
+### Community 415 - "Community 415"
 Cohesion: 0.67
 Nodes (3): integration_scope, excluded, included
 
-### Community 418 - "Community 418"
+### Community 416 - "Community 416"
 Cohesion: 0.67
 Nodes (3): provenance, prohibited, rule
 
-### Community 419 - "Community 419"
+### Community 417 - "Community 417"
 Cohesion: 0.67
 Nodes (3): scope_guard, excluded, included
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `fea_pipeline`
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 3297 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **59 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 3350 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **53 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `RepositoryEvidenceTools` connect `Community 53` to `Community 1`, `Community 133`, `Community 70`, `Community 42`, `Community 109`, `Community 49`, `Community 25`, `Community 26`, `Community 60`, `Community 29`?**
-  _High betweenness centrality (0.017) - this node is a cross-community bridge._
+- **Why does `RepositoryInvestigator` connect `Community 120` to `Community 132`, `Community 110`, `Community 271`, `Community 78`, `Community 400`, `Community 50`, `Community 118`, `Community 119`, `Community 346`?**
+  _High betweenness centrality (0.013) - this node is a cross-community bridge._
 - **What connects `fea_pipeline` to the rest of the system?**
   _1 weakly-connected nodes found - possible missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.05648625429553265 - nodes in this community are weakly interconnected._
-- **Why does `RepositoryInvestigator` connect `Community 70` to `Community 121`, `Community 217`, `Community 74`, `Community 399`, `Community 53`, `Community 216`, `Community 25`, `Community 60`, `Community 415`?**
-  _High betweenness centrality (0.010) - this node is a cross-community bridge._
-- **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.08928571428571429 - nodes in this community are weakly interconnected._
-- **Why does `_SymbolVisitor` connect `Community 49` to `Community 42`, `Community 109`?**
+  _Cohesion score 0.05554386703134862 - nodes in this community are weakly interconnected._
+- **Why does `SemanticGraph` connect `Community 46` to `Community 37`, `Community 45`, `Community 47`, `Community 49`, `Community 50`, `Community 55`, `Community 156`, `Community 61`?**
   _High betweenness centrality (0.007) - this node is a cross-community bridge._
+- **Should `Community 1` be split into smaller, more focused modules?**
+  _Cohesion score 0.060191518467852256 - nodes in this community are weakly interconnected._
+- **Why does `_CallGraphVisitor` connect `Community 48` to `Community 49`, `Community 55`?**
+  _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Should `Community 2` be split into smaller, more focused modules?**
-  _Cohesion score 0.07688492063492064 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06773211567732115 - nodes in this community are weakly interconnected._
