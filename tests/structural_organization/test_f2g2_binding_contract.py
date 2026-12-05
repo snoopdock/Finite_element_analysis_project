@@ -39,8 +39,8 @@ def test_measured_analyzer_import_ledger_and_patch_candidate_census(record_tests
                       "patch_lines": patch_signals}, all_regular=True,
                   schema="ae46/f2g2-binding-census/v1")
     rows = report["rows"]
-    assert len(rows) == report["entry_count"] == 2562
-    assert report["statuses"] == {"excluded_opaque_format": 13, "scanned": 2549}
+    assert len(rows) == report["entry_count"] == 2565
+    assert report["statuses"] == {"excluded_opaque_format": 13, "scanned": 2552}
     assert not any(r.get("ast_status") == "parse_error" or r.get("unresolved_relative")
                    for r in rows)
     measured = []

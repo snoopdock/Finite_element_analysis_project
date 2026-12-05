@@ -599,3 +599,14 @@ All D1–D8 open; no new OI closure, remediation or E/R/D package promotion.
 - OI-09/13/14 (D5/D7): prior alias-position ambiguity and F2i.3B remain held, no repair. Comparative B/E source-position preservation mandatory without admission or legacy-shape changes; A/precise deferral available.
 
 All D1–D8 open. F2k.5d next; no E/R/D or architecture promotion.
+
+## F2k.5d — B/E comparative feasibility candidates
+
+[§19 source-bound responsibilities and comparative campaign](AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md), pending G3.0.45. No new measured facts, OI ID or closure.
+
+- OI-09/13/14 (D5/D7): actual reference index enumeration and existing native record occurrence IDs carried through parallel token lane to actual neutral pending/exam; test direct/owned reference aliases and both native clones, equal output, exact observed positional order, deliberate alias swap discriminator. No content or object-identity guess. Plain legacy override remains accepted computationally but C inconclusive. IndexedRows changes exact private list type and mutable lane can be corrupted by independent mutation; arbitrary override compatibility unestablished. Do not treat this experimental sidecar as selected production interface. F2i.3B preserved including parity refusal.
+- OI-04/06/11/12/14 (D1/D6/D7): shared State owns all authoritative admitted computational transition rules, B neutral driver vs E consumer orchestration. Audit retains admission, provider, effect, final result/guard/parity/publication. Six source methods patched only within synchronous tests, real class closure/globals, actual consumers/context and serialized report/replay/pickle; candidate standalone source subprocess with Audit blocked. No reverse dependency, no runtime API. Installed/other native environments and arbitrary private override/fallback still pending.
+- OI-05/07/10/13/14 (D6): explicit-token observer augments actual raw/normalized .5b native hooks, not expected token reconstruction; 24 P6 pairs/candidate and Alt-A comparisons, P7 actual and offline, alias swap, eight reached new owning-method mutants and nine fault cases per candidate, Alt-C/D controls retained. Trusted synchronous observer, no hostile attestation or universal cause/phase guarantee. Require candidate actual reach and measured gates, no numerical architecture score.
+- OI-02/03/06/08/14 (D8/D6): shared finite state, eager retrieval and synchronous fault order retained as hypothesis. New position lane O(E), paired sorting temporary and examination/path-projection allocation costs, existing quadratic path baseline; no guaranteed time/RSS/allocation-failure equivalence, no performance competition, no retries. Standalone subprocess timeout test-only. G6 operational review still conditional.
+ 
+No selection, E/R/D package promotion or extraction authorization. D1–D8 open; precise deferral retained. All planned until measured evidence.
