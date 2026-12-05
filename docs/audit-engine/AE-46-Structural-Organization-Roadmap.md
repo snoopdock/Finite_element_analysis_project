@@ -1582,3 +1582,7 @@ Owner approved F2d continuation. [F2d.1 investigation and finite F2d roadmap](AE
 #### F2j.4 — Paired full-scope regression evidence and residual diagnostic
 
 [Measured paired run §17](AE-46-S1.20-F2j.1-SCC-Computational-Boundary.md#17-f2j4--paired-full-scope-regression-diagnosis-residual-handoff-2026-12-05). Correct SHA pair run 47469924796: baseline 5438/46/88/332 of 5904, candidate 5437/46/88/339 of 5910 (pass/fail/skip/incomplete). All 46 failures shared, none baseline-pass to candidate-fail; six new tests unstarted in shard but passed targeted. Shard 2 M74 timed out both; SciPy baseline pass/candidate incomplete, not failed. Exact 16 raw artifacts and comparison verified. Same pair scope residual next (552/558). Full regression not established, D1–D8 open, no F2j.5 acceptance.
+
+#### F2j.4 — Residual coverage complete; pinned-fixture diagnostic next
+
+[Measured residual §18](AE-46-S1.20-F2j.1-SCC-Computational-Boundary.md#18-f2j4--residual-regression-evidence-and-pinned-fixture-handoff-2026-12-05). Run 47476041876 536/10/6/0 of 552 baseline, 542/10/6/0 of 558 candidate; all six new tests pass, all ten failures shared missing AE32D roots. Exact combined full+residual inventory 5763/46/92/3 of 5904 and 5768/46/92/4 of 5910; no candidate-specific failed ID, only remaining shared change SciPy pass->incomplete. Same exact SHA pair, scope pinned next (35/35 planned). Full regression not established; no F2j.5 acceptance, D1–D8 remain open.
