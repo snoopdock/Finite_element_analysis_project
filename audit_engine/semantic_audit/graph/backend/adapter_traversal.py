@@ -6,6 +6,8 @@ interpretation. Every query is compared with the pure-Python reference engine.
 """
 from __future__ import annotations
 
+from graph_engine.algorithms import bounded_traversal as _traversal_kernel
+
 from collections import defaultdict
 from importlib import metadata as importlib_metadata
 from typing import Any
@@ -207,8 +209,8 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
 
         # Native-adjacency backends need a complete audit, not a duplicate
         # Python adjacency index. Keep the latter only for a non-native path.
-        outgoing = defaultdict(list) if not self._uses_native_local_adjacency else None
-        incoming = defaultdict(list) if not self._uses_native_local_adjacency else None
+        outgoing = defaultdict(_traversal_kernel.IndexedRows) if not self._uses_native_local_adjacency else None
+        incoming = defaultdict(_traversal_kernel.IndexedRows) if not self._uses_native_local_adjacency else None
         seen: set[int] = set()
         native_edges = list(self.adapter.iter_native_edges())
         self._metrics["native_projection_reads"] += len(native_nodes) + len(native_edges)
@@ -232,8 +234,8 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
             ):
                 raise NativeAdapterProjectionError("native_edge_projection_semantic_mismatch")
             if outgoing is not None and incoming is not None:
-                outgoing[edge.source_id].append(edge)
-                incoming[edge.target_id].append(edge)
+                outgoing[edge.source_id].append_indexed(edge, occurrence)
+                incoming[edge.target_id].append_indexed(edge, occurrence)
 
         if len(seen) != len(self._edge_occurrences):
             raise NativeAdapterProjectionError("native_edge_projection_occurrence_count_mismatch")
@@ -267,7 +269,7 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
         except ValueError as exc:
             raise NativeAdapterProjectionError(str(exc)) from exc
         self._metrics["native_edge_occurrences_read"] += len(records)
-        candidates = []
+        candidates = _traversal_kernel.IndexedRows()
         seen = set()
         for record in records:
             occurrence = record.occurrence_id
@@ -288,7 +290,7 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
             if relation_types is not None and edge.relation_type not in relation_types:
                 continue
             neighbor = edge.target_id if edge.source_id == node_id else edge.source_id
-            candidates.append((edge, neighbor))
+            candidates.append_indexed((edge, neighbor), occurrence)
         candidates.sort(key=lambda item: (
             item[1], item[0].relation_type, item[0].source_id, item[0].target_id,
         ))

@@ -298,6 +298,21 @@ if order == "neutral-first":
     assert strongly_connected_components(["a", "b", "c"], [SemanticEdge("a", "b", "R"), SemanticEdge("b", "a", "R")]) == [["c"], ["a", "b"]]
     assert not ({n.split(".")[0] for n in sys.modules} & forbidden)
     assert Path(sys.modules[strongly_connected_components.__module__].__file__).resolve().is_relative_to(prefix)
+    from graph_engine.algorithms import bounded_traversal as neutral_walk
+    def scientific_rows(node):
+        rows = neutral_walk.IndexedRows()
+        for token, neighbor, coefficient in {"x": [(0, "eq", 2), (1, "eq", 3)],
+                                             "eq": [(2, "y", 1)], "y": []}[node]:
+            rows.append_indexed((coefficient, neighbor), token)
+        return rows
+    scientific = neutral_walk.drive("x", None, None, None, scientific_rows, lambda p, edge: edge)
+    assert scientific.examined == 3 and not scientific.stopped
+    assert [(h.node, h.depth, [e.incidence.token for e in h.path]) for h in scientific.hits] == [
+        ("eq", 1, [0]), ("y", 2, [0, 2])]
+    bounded = neutral_walk.drive("x", None, 1, None, scientific_rows, lambda p, edge: edge)
+    assert bounded.examined == 1 and bounded.stop_reason == "max_traversal_steps"
+    assert not ({n.split(".")[0] for n in sys.modules} & forbidden)
+    assert Path(neutral_walk.__file__).resolve().is_relative_to(prefix)
     sys.meta_path.remove(guard)
 elif order == "leaf-first":
     from audit_engine.semantic_audit.graph.queries.results import GraphQueryResult as First
@@ -384,16 +399,25 @@ class ChangingLabel:
         selector_effects.append("str")
         return "SUPPORTED_BY" if len(selector_effects) == 1 else "DEPENDS_ON"
 walker = service.engine.traversal_engine
-with patch.object(traversal_module, "prepare_relation_types", wraps=prepare_relation_types) as prepare:
+from graph_engine.algorithms import bounded_traversal as neutral_walk
+assert traversal_module._traversal_kernel is neutral_walk
+assert Path(neutral_walk.__file__).resolve().is_relative_to(prefix)
+with patch.object(neutral_walk, "drive", wraps=neutral_walk.drive) as actual_driver, patch.object(
+        traversal_module, "prepare_relation_types", wraps=prepare_relation_types) as prepare:
     selected = walker.walk("a", relation_types=(ChangingLabel(),))
     unrestricted = walker.walk("a", relation_types=None)
     empty = walker.walk("a", relation_types=())
+assert actual_driver.call_count == 3
 assert prepare.call_count == 3 and selector_effects == ["str", "str"]
 assert selected.visited_nodes == ("b",) and selected.examined_edges == 1
 assert unrestricted.visited_nodes == ("b", "c") and empty.visited_nodes == ()
 selector_preparation = {"helper_calls": prepare.call_count, "conversion_effects": selector_effects,
                         "selected": selected.visited_nodes, "all": unrestricted.visited_nodes,
                         "empty": empty.visited_nodes}
+traversal_qualification = {"driver_calls": actual_driver.call_count,
+                           "kernel_module": neutral_walk.__name__,
+                           "source_is_installed": True,
+                           "scientific_without_audit": True if order == "neutral-first" else None}
 from graph_engine.algorithms.strong_components import strongly_connected_components
 impact_module = importlib.import_module("audit_engine.semantic_audit.graph.analysis.impact")
 assert impact_module.strongly_connected_components is strongly_connected_components
@@ -502,6 +526,7 @@ print(json.dumps({"tier": tier, "order": order, "distribution": dist.version,
                   "runtime_files_verified": len(manifest["runtime_sha256"]),
                   "answers": answers, "replay": replay_report,
                   "selector_preparation": selector_preparation, "scc_qualification": scc_qualification,
+                  "traversal_qualification": traversal_qualification,
                   "historical_pickles": historical,
                   "canonical_pickle": base64.b64encode(pickle.dumps(light, protocol=4)).decode("ascii")}, sort_keys=True))
 """
@@ -797,8 +822,8 @@ def test_f2b3_clean_installed_query_and_replay_distributions(tmp_path, record_te
         assert REQUIRED <= set(members) and not (REPOSITORY_ONLY & set(members))
     # Only the explicitly authorized Graph Engine additions may be removed
     # when reconstructing the unchanged historical member manifests.
-    additions = f1.F2C_FILES | f1.F2D5_FILES | f1.F2E4_FILES | f1.F2I3A_FILES | f1.F2J4_FILES
-    assert len(additions) == 7 == sum(map(len, (f1.F2C_FILES, f1.F2D5_FILES, f1.F2E4_FILES, f1.F2I3A_FILES, f1.F2J4_FILES)))
+    additions = f1.F2C_FILES | f1.F2D5_FILES | f1.F2E4_FILES | f1.F2I3A_FILES | f1.F2J4_FILES | f1.F2K6_FILES
+    assert len(additions) == 8 == sum(map(len, (f1.F2C_FILES, f1.F2D5_FILES, f1.F2E4_FILES, f1.F2I3A_FILES, f1.F2J4_FILES, f1.F2K6_FILES)))
     report = {
         "commit": commit, "sdist": {"sha256": f1.digest(sdist), "members": names},
         "direct_wheel": direct, "sdist_rebuilt_wheel": indirect,
@@ -856,6 +881,11 @@ def test_f2b3_clean_installed_query_and_replay_distributions(tmp_path, record_te
         for field in ("distribution", "defining_modules", "runtime_files_verified", "answers",
                       "historical_pickles", "canonical_pickle", "selector_preparation", "scc_qualification"):
             assert probe[field] == baseline[field], field
+    traversal_probes = [p["traversal_qualification"] for p in all_probes]
+    assert len(traversal_probes) == 12
+    assert all(p["driver_calls"] == 3 and p["source_is_installed"] and
+               p["kernel_module"] == "graph_engine.algorithms.bounded_traversal" for p in traversal_probes)
+    assert sum(p["scientific_without_audit"] is True for p in traversal_probes) == 4
     identity = [r["f2e3_reader"] for r in outcomes.values()]
     assert len(identity) == 4
     assert all(p["edge_projection_wiring"] is True for p in identity)

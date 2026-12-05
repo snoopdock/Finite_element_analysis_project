@@ -1659,3 +1659,8 @@ Owner agreed 2026-12-05 to generalized regression orchestration and complementar
 ### F2k.5e checkpoint — 2026-12-05
 
 G3.0.45 run 47543634323 passed (1690 targeted, 53 independent; exact tested source and artifact verified). F2k.5d accepted within source-feasibility scope; B/E both eligible. F2k.5e implements the full predeclared P1–P4 candidate campaign, with exact measured variant IDs, measured reference receipt hashes and per-call reached state/driver/examination accounting. G3.0.46 manual evidence pending. No candidate selection, no production extraction. See traversal computational boundary section 20 for responsibility comparison and conditional non-compensatory adjudication. F2k.6 remains held.
+
+
+### F2k.6A production extraction checkpoint — 2026-12-05
+
+G3.0.46 run 47547851178 accepted within declared scope, 1766 targeted, 53 independent, 58380 candidate logical calls. Owner authorized Alternative B after comparative adjudication. Exact measured B method bodies are now in three existing Audit modules, with neutral drive/state in graph_engine/algorithms/bounded_traversal.py. F2k.6A production qualification G3.0.47 pending. Scoped profile includes actual full P1–P4, prior focused P5–P8 procedures, real igraph local reads, package installs and 49 retained targets. Explicit 34-module historical/current structural migration remains; no full regression or all-native claim. F2k.6 completion, F2k.7 and F2k.8 held on measured evidence and residual obligations; see section 21 of traversal technical record.

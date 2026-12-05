@@ -7,6 +7,8 @@ Python reference traversal before its result is accepted.
 """
 from __future__ import annotations
 
+from graph_engine.algorithms import bounded_traversal as _traversal_kernel
+
 from collections import defaultdict
 from typing import Any
 
@@ -255,7 +257,7 @@ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
         self._metrics["native_edge_occurrences_read"] += len(records)
         self._metrics["native_edge_occurrences_returned"] += len(records)
 
-        candidates: list[tuple[SemanticEdge, str]] = []
+        candidates = _traversal_kernel.IndexedRows()
         seen_occurrences: set[int] = set()
         for record in records:
             occurrence = record.occurrence_id
@@ -277,7 +279,7 @@ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
             if relation_types is not None and edge.relation_type not in relation_types:
                 continue
             neighbor = edge.target_id if edge.source_id == node_id else edge.source_id
-            candidates.append((edge, neighbor))
+            candidates.append_indexed((edge, neighbor), occurrence)
 
         candidates.sort(
             key=lambda item: (

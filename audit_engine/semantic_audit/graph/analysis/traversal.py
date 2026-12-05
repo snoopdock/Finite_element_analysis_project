@@ -7,6 +7,8 @@ with this implementation serving as a correctness oracle for contract tests.
 
 from __future__ import annotations
 
+from graph_engine.algorithms import bounded_traversal as _traversal_kernel
+
 from collections import deque
 from dataclasses import dataclass, field
 from typing import Iterable
@@ -144,9 +146,9 @@ class GraphTraversalEngine:
         """Build the reference adjacency indexes from canonical semantic edges."""
         outgoing: dict[str, list[SemanticEdge]] = {}
         incoming: dict[str, list[SemanticEdge]] = {}
-        for edge in self.graph.edges:
-            outgoing.setdefault(edge.source_id, []).append(edge)
-            incoming.setdefault(edge.target_id, []).append(edge)
+        for occurrence, edge in enumerate(self.graph.edges):
+            outgoing.setdefault(edge.source_id, _traversal_kernel.IndexedRows()).append_indexed(edge, occurrence)
+            incoming.setdefault(edge.target_id, _traversal_kernel.IndexedRows()).append_indexed(edge, occurrence)
         for values in (*outgoing.values(), *incoming.values()):
             values.sort(
                 key=lambda edge: (
@@ -164,21 +166,19 @@ class GraphTraversalEngine:
         outgoing: dict[str, list[SemanticEdge]],
         incoming: dict[str, list[SemanticEdge]],
     ) -> list[tuple[SemanticEdge, str]]:
-        candidates: list[tuple[SemanticEdge, str]] = []
+        candidates = _traversal_kernel.IndexedRows()
         if direction in (TraversalDirection.OUTGOING, TraversalDirection.BOTH):
-            candidates.extend((edge, edge.target_id) for edge in outgoing.get(node_id, [])
-                              if relation_types is None or edge.relation_type in relation_types)
+            rows = outgoing.get(node_id, [])
+            for index, edge in enumerate(rows):
+                if relation_types is None or edge.relation_type in relation_types:
+                    candidates.append_indexed((edge, edge.target_id), _traversal_kernel.token_at(rows, index))
         if direction in (TraversalDirection.INCOMING, TraversalDirection.BOTH):
-            candidates.extend(
-                (edge, edge.source_id)
-                for edge in incoming.get(node_id, [])
-                if not (
-                    direction is TraversalDirection.BOTH
-                    and edge.source_id == node_id
-                    and edge.target_id == node_id
-                )
-                and (relation_types is None or edge.relation_type in relation_types)
-            )
+            rows = incoming.get(node_id, [])
+            for index, edge in enumerate(rows):
+                if direction is TraversalDirection.BOTH and edge.source_id == node_id and edge.target_id == node_id:
+                    continue
+                if relation_types is None or edge.relation_type in relation_types:
+                    candidates.append_indexed((edge, edge.source_id), _traversal_kernel.token_at(rows, index))
         candidates.sort(
             key=lambda item: (
                 item[1], item[0].relation_type, item[0].source_id,
@@ -229,67 +229,34 @@ class GraphTraversalEngine:
 
         normalized_relations = prepare_relation_types(relation_types)
 
-        queue = deque([(start_node, 0, tuple())])
-        visited = {start_node}
-        hits: list[TraversalHit] = []
-        steps: list[TraversalStep] = []
         evidence_by_id: dict[str, EvidenceRecord] = {}
 
-        truncated = False
-        stop_reason: str | None = None
-        examined_edges = 0
-        stop = False
-        while queue and not stop:
-            current, depth, path = queue.popleft()
-            if max_depth is not None and depth >= max_depth:
-                continue
-
-            for edge, neighbor in self._candidate_edges(
+        def provider(current):
+            return self._candidate_edges(
                 current,
                 direction=direction,
                 relation_types=normalized_relations,
                 outgoing=outgoing,
                 incoming=incoming,
-            ):
-                if max_steps is not None and examined_edges >= max_steps:
-                    truncated = True
-                    stop_reason = "max_traversal_steps"
-                    stop = True
-                    break
-                examined_edges += 1
-                evidence = EvidenceRecord.from_edge(edge)
-                evidence_by_id[evidence.evidence_id] = evidence
+            )
 
-                step = TraversalStep(
-                    source_id=edge.source_id,
-                    target_id=edge.target_id,
-                    relation_type=edge.relation_type,
-                    traversed_from=current,
-                    traversed_to=neighbor,
-                    evidence_id=evidence.evidence_id,
-                    depth=depth + 1,
-                )
-                steps.append(step)
+        def project(pending,edge):
+            evidence = EvidenceRecord.from_edge(edge)
+            evidence_by_id[evidence.evidence_id] = evidence
+            return TraversalStep(
+                source_id=edge.source_id,
+                target_id=edge.target_id,
+                relation_type=edge.relation_type,
+                traversed_from=pending.current,
+                traversed_to=pending.neighbor,
+                evidence_id=evidence.evidence_id,
+                depth=pending.depth,
+            )
 
-                if neighbor in visited:
-                    continue
-                if max_visited_nodes is not None and len(visited) >= max_visited_nodes:
-                    truncated = True
-                    stop_reason = "max_visited_nodes"
-                    stop = True
-                    break
-
-                visited.add(neighbor)
-                next_path = path + (step,)
-                hit = TraversalHit(
-                    node_id=neighbor,
-                    depth=depth + 1,
-                    path=next_path,
-                )
-                hits.append(hit)
-                queue.append((neighbor, depth + 1, next_path))
-
-        hits.sort(key=lambda hit: (hit.depth, hit.node_id))
+        state = _traversal_kernel.drive(start_node,max_depth,max_steps,max_visited_nodes,provider,project)
+        hits = tuple(TraversalHit(node_id=hit.node,depth=hit.depth,
+                      path=tuple(exam.value for exam in hit.path)) for hit in state.hits)
+        steps = tuple(exam.value for exam in state.steps)
         evidence = tuple(
             evidence_by_id[key]
             for key in sorted(evidence_by_id)
@@ -299,10 +266,10 @@ class GraphTraversalEngine:
             start_node=start_node,
             direction=direction,
             graph_fingerprint=graph_fingerprint(self.graph),
-            hits=tuple(hits),
-            steps=tuple(steps),
+            hits=hits,
+            steps=steps,
             evidence=evidence,
-            truncated=truncated,
-            stop_reason=stop_reason,
-            examined_edges=examined_edges,
+            truncated=state.stopped,
+            stop_reason=state.stop_reason,
+            examined_edges=state.examined,
         )
