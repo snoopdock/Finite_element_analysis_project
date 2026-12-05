@@ -785,6 +785,14 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+F2K6B_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "dce542e561d1e3ca0e5f19d8ca4f01a2a48bc80c",
+    "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "9624d646090e8df0cd8f5073aeb7b8ea02adc7a3",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "b7bc7e11486773769d44437a64ca033b69fcf0c1",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "7270aea1339bfda5318a8cac69c94a8e2d48fe7e",
+}
+F2K6B_ADDITIONS = {"tests/structural_organization/test_f2k6b_occurrence_compatibility.py", "validation/profiles/G3.0.48.yaml"}
+F2K6A_TESTED_TREE = "06f7203ceac10af4b659eb513b97ae4556d30cec"
 F2K6_ORIGINALS = {
     "tests/structural_organization/test_f1_packaging_baseline.py": "c589ed3905307fb1b694fd3bc6571ea0d3a75703",
     "tests/structural_organization/test_f2b3_packaging_integrity.py": "0f8e01d0bb01cbf48215d04fca55f90c5869f7c1",
@@ -929,7 +937,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2571
+EXPECTED_ENTRY_COUNT = 2573
 
 
 def blob_id(data):
@@ -1001,7 +1009,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    tested_f2k5e = restore_rows(rows, F2K6_ORIGINALS, F2K6_ADDITIONS)
+    tested_f2k6a = restore_rows(rows, F2K6B_ORIGINALS, F2K6B_ADDITIONS)
+    assert git_tree(tested_f2k6a) == F2K6A_TESTED_TREE
+    record_testsuite_property("f2k6b_reconstructed_f2k6a_tested_tree", F2K6A_TESTED_TREE)
+    tested_f2k5e = restore_rows(tested_f2k6a, F2K6_ORIGINALS, F2K6_ADDITIONS)
     assert git_tree(tested_f2k5e) == F2K5E_TESTED_TREE
     record_testsuite_property("f2k6_reconstructed_f2k5e_tested_tree", F2K5E_TESTED_TREE)
     tested_f2k5d = restore_rows(tested_f2k5e, F2K5E_ORIGINALS, F2K5E_ADDITIONS)
@@ -1455,6 +1466,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert len(set(production["target_tests"])) == 50
     assert len(set(finite_qualification["target_tests"]) - set(retained)) == 34
     assert production["regression"] == finite_qualification["regression"]
+    occurrence_compatibility = profile("G3.0.48")
+    assert occurrence_compatibility["id"] == "G3.0.48"
+    assert occurrence_compatibility["target_tests"] == production["target_tests"] + ["tests/structural_organization/test_f2k6b_occurrence_compatibility.py"]
+    assert len(set(occurrence_compatibility["target_tests"])) == 51
+    assert occurrence_compatibility["regression"] == production["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

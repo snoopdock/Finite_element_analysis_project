@@ -1664,3 +1664,8 @@ G3.0.45 run 47543634323 passed (1690 targeted, 53 independent; exact tested sour
 ### F2k.6A production extraction checkpoint — 2026-12-05
 
 G3.0.46 run 47547851178 accepted within declared scope, 1766 targeted, 53 independent, 58380 candidate logical calls. Owner authorized Alternative B after comparative adjudication. Exact measured B method bodies are now in three existing Audit modules, with neutral drive/state in graph_engine/algorithms/bounded_traversal.py. F2k.6A production qualification G3.0.47 pending. Scoped profile includes actual full P1–P4, prior focused P5–P8 procedures, real igraph local reads, package installs and 49 retained targets. Explicit 34-module historical/current structural migration remains; no full regression or all-native claim. F2k.6 completion, F2k.7 and F2k.8 held on measured evidence and residual obligations; see section 21 of traversal technical record.
+
+
+### F2k.6B.1 occurrence representation checkpoint — 2026-12-06
+
+G3.0.47 run 47570825049 passed 630 targeted, 53 independent, 29190 actual finite-domain walks, 12 installed probes and 8 real igraph experiments. F2k.6A accepted within measured scope. F2k.6B begins with source-bound census and adverse characterization of ordinary list mutation, private subclass compatibility, alias reversals, untagged providers and exception order. G3.0.48 extends all 50 production targets by one module; 675 expected targeted, 80 inverse receipts. No production modification; choose any correction only after measured evidence. F2k.6B.2 correction/qualification conditional; F2k.6C migration, F2k.6D remaining native/operational work, F2k.7 and F2k.8 pending.

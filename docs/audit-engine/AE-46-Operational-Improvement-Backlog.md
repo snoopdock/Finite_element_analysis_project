@@ -626,3 +626,10 @@ No selection, E/R/D package promotion or extraction authorization. D1–D8 open;
 * Native environment coverage: real NetworkX/SciPy/igraph targeted in new profile; graph-tool and SNAP detached worker/environment qualification still required, with actual occurrence and effect boundaries. Separate package/native acceptance from source feasibility. No speed ranking.
 * Resource limits: exact B carries O(E) positional lane and additional examination/path projection allocations. Timing and allocation failure semantics remain unqualified; preserve synchronous effect ordering and characterize limits before broader operational claims.
 * Neutral State and stop reasons are internal computational representation, not a stabilized public Graph Engine contract; future scientific consumer schedule requirements must be independently specified. No new reverse dependency accepted.
+
+
+### F2k.6B.1 occurrence representation investigation — 2026-12-06 (open)
+
+* Independent mutable lane may desynchronize under ordinary inherited list mutation. Count-preserving permutation is not detected by length checks; aliased objects defeat inference from equality/identity. Growth can introduce a new IndexError before a step-cap refusal or before first effect at the adjacency seam. These are source-derived hypotheses with explicit synthetic subclass controls, not claims of a discovered deployed consumer incident. G3.0.48 measures them; a passing adverse characterization is not acceptance of the defect.
+* Private exact-list assumptions, CPython sort callback visibility, base-class mutator bypass and provenance loss on untagged conversions need separate dispositions. No general arbitrary-subclass or hostile-runtime attestation. Do not equate public computational equality with C. Correction candidates and their respective limitations are recorded in section 22.
+* Accounting correction: G3.0.47 has 79 actual inverse-tree properties, not 80; earlier count included a non-tree replay reconstruction property. Preserve measured historical identity and exact inverse. G3.0.48 extends scoped profile only, not the 34-module outstanding migration.
