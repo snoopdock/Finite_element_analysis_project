@@ -588,3 +588,14 @@ All D1–D8 open, no R/E/D or extraction approval. F2k.5c next.
 - OI-09/13/14 (D5/D7): prior measured alias ambiguity, order/identity and selector debt remain. Mutants only use distinct-object reference fixtures; no alias-policy narrowing or F2i.3B repair. Require positional mapping, phase-order and actual consumer/native seams in B/E feasibility; no extraction yet.
 
 All D1–D8 open; no new OI closure, remediation or E/R/D package promotion.
+
+## F2k.5c — Measured mutation and fault-phase qualification accepted
+
+[§18 measured evidence](AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md), run 47535359933, 95fe373c6a65d31272b084f9f2be451d9e74d833, G3.0.44. No new OI ID or closure.
+
+- OI-05/07/10/13/14 (D6): all eight named reached non-equivalent variants detected by B, three by A, original/restored passed. Seven B ordered-event rejections and one terminal rejection. Mutation receipt diagnostics may include process addresses; retain stable structural disposition, source and event evidence separately from ephemeral pytest rendering when comparing future artifacts. No generalized mutation score or proof.
+- OI-04/06/11/12/14 (D1/D6/D7): actual effect fault at examined=1, steps=0, hits=0, stop=None even full cap; late effect advances steps/discoveries/stop before fault despite total-result equality. Alt-C excluded as generic compatible design. Actual native bfs_edges exact support distances but two tree edges vs five legacy exams; K1 loop vs tree discovery; Alt-D tree-only default excluded. Actual memory collision retains prior record. B/E must preserve legacy phase/occurrence contract and actual consumer paths.
+- OI-02/03/06/08/14 (D8/D6): native retrieval faults before delivery, effect faults after retrieval, and final integrity refusal after successful parity; measured queries_failed=1, parity_verified=1, queries_succeeded=0 in final native fault. Not physical library failure, universal rollback, interruption or resource assurance. Frame-local observation CPython-scoped.
+- OI-09/13/14 (D5/D7): prior alias-position ambiguity and F2i.3B remain held, no repair. Comparative B/E source-position preservation mandatory without admission or legacy-shape changes; A/precise deferral available.
+
+All D1–D8 open. F2k.5d next; no E/R/D or architecture promotion.
