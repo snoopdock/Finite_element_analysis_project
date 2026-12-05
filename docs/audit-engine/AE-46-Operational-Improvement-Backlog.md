@@ -551,3 +551,7 @@ F2k.5a–e next. Documentation only plus exact inverse ledger; 71 cumulative rec
 - OI-04/06/11/12/14 (D1/D6/D7): no B/E prototype or extraction before independent baseline and later observation/mutation gates; actual existing class preserved, no new dependency/API. Exact historical inverse and prior target/installed evidence obligations retained.
 
 No OI ID or closure; all D1–D8 open. F2k.5a pending manual evidence, no R/E/D package acceptance.
+
+## F2k.5a — Measured finite reference qualification accepted
+
+[§14 measured source and artifact reconciliation](AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md), run 47530594981, a9780edf6bfdd85b175117b8061baa4587e786a1, G3.0.42. P1–P3 complete 29160/29160, A 27120/A_partial 2040/B projected 29160, 23 manifest digests independently matched, 9 pair/6 distinction/12 offline checker controls passed. OI-05/07/10/13/14 gain bounded independent reference evidence, not actual native C or reached mutations; OI-09/13/14 alias/native correspondence and effective selector still held; OI-02/03/06/08/14 aggregate successful-return event counts not resource envelope; OI-04/06/11/12/14 B/E feasibility still pending. No new OI ID, closure or remediation. All D1–D8, F2i.3B, CT-GE-02/general F2d remain. F2k.5b next; no full regression waiver.
