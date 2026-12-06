@@ -1669,3 +1669,8 @@ G3.0.46 run 47547851178 accepted within declared scope, 1766 targeted, 53 indepe
 ### F2k.6B.1 occurrence representation checkpoint — 2026-12-06
 
 G3.0.47 run 47570825049 passed 630 targeted, 53 independent, 29190 actual finite-domain walks, 12 installed probes and 8 real igraph experiments. F2k.6A accepted within measured scope. F2k.6B begins with source-bound census and adverse characterization of ordinary list mutation, private subclass compatibility, alias reversals, untagged providers and exception order. G3.0.48 extends all 50 production targets by one module; 675 expected targeted, 80 inverse receipts. No production modification; choose any correction only after measured evidence. F2k.6B.2 correction/qualification conditional; F2k.6C migration, F2k.6D remaining native/operational work, F2k.7 and F2k.8 pending.
+
+
+### F2k.6B.2a-c correction comparison — 2026-12-06
+
+G3.0.48 run 47598918325 accepted characterization: 675 targeted, 45 new, confirmed stale tokens, incorrect exception precedence and private extension compatibility differences. Owner authorized continuation. Isolated S (guarded sidecar) and P (sealed paired rows) share explicit legacy ordinary-list boundary; 170 candidate cases, G3.0.49 cumulative 845 expected, 52 modules, 53 independent. No production modification; full correction qualification 2d and justified selection/cut 2e held. Remaining migration/native/operational work unchanged.
