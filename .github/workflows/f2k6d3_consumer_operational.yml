@@ -61,6 +61,7 @@ jobs:
           PACKAGE="$(grep 'graph-tool-base-' reports/f2k6d3/conda-explicit.txt | tail -n 1)"
           case "$PACKAGE" in *"_100.conda") ;; *) echo "Unexpected graph-tool build: $PACKAGE"; exit 1;; esac
           python -m pip install 'setuptools>=61' wheel
+          python -m pip freeze --all > reports/f2k6d3/pip-freeze.txt
           python -m pytest -q -ra --junitxml=reports/f2k6d3/targeted.xml tests/structural_organization/test_f2k6d1_optional_native.py tests/structural_organization/test_f2k6d2_native_integrity.py tests/structural_organization/test_f2k6d3_consumer_operational.py | tee reports/f2k6d3/targeted.log
           python -m pip freeze --all > reports/f2k6d3/pip-freeze.txt
       - name: Set up SNAP host Python
@@ -85,6 +86,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install 'setuptools>=61' wheel
+          python -m pip freeze --all > reports/f2k6d3/pip-freeze.txt
           python -m pytest -q -ra --junitxml=reports/f2k6d3/targeted.xml tests/structural_organization/test_f2k6d1_optional_native.py tests/structural_organization/test_f2k6d2_native_integrity.py tests/structural_organization/test_f2k6d3_consumer_operational.py | tee reports/f2k6d3/targeted.log
       - name: Verify native campaign receipt completeness
         shell: bash
@@ -95,9 +97,9 @@ jobs:
           r=ET.parse("reports/f2k6d3/targeted.xml")
           cases=r.findall(".//testcase")
           extra=10 if os.environ["AE46_F2K6D1_BACKEND"]=="graph-tool" else 17
-          assert len(cases)==11+extra+15
+          assert len(cases)==11+extra+16
           assert all(not any(c.find(tag) is not None for tag in ("failure","error","skipped")) for c in cases)
-          for prefix,count in (("f2k6d1_",11),("f2k6d2_",extra),("f2k6d3_",15)):
+          for prefix,count in (("f2k6d1_",11),("f2k6d2_",extra),("f2k6d3_",16)):
               receipts=[p for p in r.findall(".//property") if p.attrib["name"].startswith(prefix)]
               assert len(receipts)==count and len({p.attrib["name"] for p in receipts})==count
           PY
