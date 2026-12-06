@@ -1184,3 +1184,219 @@ F2k.6D.3a: 6D.2 actual 1025-occurrence read/6152 native binding calls for one ex
 
 
 6D.3a measured failure: reusable observer coupled to eager historical procedure imports and unrelated jsonschema; corrected test-only boundary, original predicates retained. Future extract dependency-light shared observer module when historical gate permits; avoid duplication drift with source/AST pin. Historical evidence bridge positive verified; expiry and negative-control obligations remain open. No production modification or current milestone closure.
+
+
+### OI-15 research delta — Review XI: architectural consolidation and finite implementation programme (2026-12-06)
+
+**Disposition:** Research series I–XI consolidated; GLB roadmap revision 11 proposed. OI-15 and GLB-OI-01–79 remain OPEN / DEFERRED. No production implementation, new branch, workflow dispatch, dependency change, OI closure, or authority/policy change. C0–C11 below are delivery packages, not renumberings of GLB.0–GLB.11 or new F-series gates. They must be separately authorized; package closure does not automatically close an OI. Preserve earlier qualifications and pending F2k work; no GLB prerequisite retroactively imposed. Existing native campaign issues including eager reads, step cap vs actual resource use, native predecessor replay/backend selection, archive retention and observer coupling remain open. No new numbered OIs added merely for consolidation.
+
+#### 1. Research basis and architecture decision
+
+Source basis: actual OI-15 on Stage1 (read immediately before this append; blob 0d41834f7f87f347ce6ccbad240405c297dd934d), all 79 primary issue rows, ten preceding research records; project Notes 001, 003–006 examined in their relevant original and addendum sections; direct current directory inventory and selected repository contract documentation. ScholarGPT/OpenAlex queries: Parnas criteria decomposing systems modules; Saltzer Reed Clark end-to-end arguments; assurance cases assurance deficits epistemic uncertainty. Exact Saltzer DOI retrieved; Bloomfield et al. arXiv record retrieved. Targeted integration review, not exhaustive systematic review or re-reading every earlier paper. No separately exposed Deep Research execution available. Parnas full-text retrieval failed (publisher abstract and indexed excerpts only); Saltzer PDF screenshot retrieval failed, readable primary-text HTML mirror inspected; Assurance 2.0 author manuscript HTML §§1–4 inspected. No published benchmarks reproduced. One independent synthetic exhaustive path experiment executed below; no repository tests.
+
+- Parnas (1972), [On the Criteria to Be Used in Decomposing Systems into Modules](https://doi.org/10.1145/361598.361623): information-hiding decomposition rather than one module per procedural stage; abstract and indexed excerpts only, not a new full-text appraisal. Transfer: hide changeable implementation decisions behind cohesive contracts; do not create a module/folder for every GLB stage, every mathematical technique or every historical OI. Directory names are not authority boundaries. Modularity is not proof of semantic correctness.
+- Saltzer, Reed and Clark (1984), [End-to-End Arguments in System Design](https://doi.org/10.1145/357401.357402), [readable primary-text mirror](https://deepplum.com/Papers/EndtoEnd.html), careful file transfer, delivery acknowledgement, ordering and performance sections. Low-level reliability checks cannot establish an application-level obligation alone; read-back and commit checked at endpoints in their example. Transfer: retain native computation validation, but independently bind source, actual operation, result, obligation and finding at the consumer. Adapter delivery receipt, schema correctness or local success cannot establish end-to-end semantic assurance. Lower-level checks remain useful; this principle is not a mandate to duplicate all checks or eliminate resource controls.
+- Bloomfield, Netkachova and Rushby (2024), [Defeaters and Eliminative Argumentation in Assurance 2.0](https://arxiv.org/abs/2405.15800), SRI-CSL-2024-01 technical report, [HTML](https://arxiv.org/html/2405.15800v1), §§1–4. Distinguishes exploratory doubts/defeaters from exact negation; unsuccessful premise does not generally imply false conclusion; unresolved objection makes affected argument unsupported. §2.2 explicitly notes refutational reasoning not then supported in Clarissa/asce; do not infer implementation maturity or exhaustive defeater discovery. §4 warns about disjunctive decomposition when all possible operating cases need assurance. Transfer: explicit claim/obligation, argument, evidence and unresolved objections; positive evidence plus independent negative controls; no conclusion of truth merely from absence of registered objections. Existing M7.5.5 already provides typed defeater lifecycle; reuse before introducing new Dung calculus. Do not copy Assurance 2.0 default assumptions of narrative soundness into automatic authority gate. No global assurance claim or numerical confidence invented.
+
+**Architecture:** GLB is an Audit-owned bounded discovery/investigation capability over the neutral repository-owned Graph Engine. It is not a competing graph backend, universal proof assistant, independent policy engine or new autonomous system. Domain-neutral primitives may be reused by future Supervisor; software vocabulary, authorization and acceptance remain Audit-owned. Preserve ADR-036's directed evidence flow: canonical graph -> primitive analysis -> observation/evidence -> obligation -> verifier -> immutable receipt -> rule -> finding. Graph analysis cannot import verification/rules/findings; verifiers cannot create findings; rules consume receipts rather than substitute graph computations. Discovery proposes candidate obligations/templates to the appropriate authority; no bypass of this flow. Feedback is an orchestrated bounded research operation, not a reverse import dependency. AE-33 scope remains normative. Scientific Supervisor, scientific ontology and FEM acceptance are deferred.
+
+#### 2. Repository reuse reconciliation (targeted source inspection; not acceptance)
+
+| Existing source/record inspected | Reuse decision / unresolved obligation |
+| --- | --- |
+| `docs/decisions/ADR-036-semantic-verification-boundary.md` (8156c62b7e20c43623c876ca4e611255eb1d7232) | Binding directional evidence/verification/rule/finding separation. No new GLB direct analysis-to-finding path. |
+| AE-33 scope decision (c73ad54b77c3be5b83a8fd25aeebf9d1f631cf67) | Audit software and future Supervisor content are peer consumers; no shared domain acceptance or Supervisor implementation. |
+| AE-46-S1.20A.4 responsibility matrix (14f0e1a4546848e3c4e18b061f07cc84edbf9c94); A.5.1 package specification (523f9fe50a50354228d262a33915c2bdd5f8c3c0) | Adopt responsibility-based destinations and compatibility gates. No empty milestone directories or separate distribution. Exact new package paths deferred until caller/contract census. |
+| Current `pyproject.toml` (544652a120410c415c21924aa74bf6bd1e895661), directory listings `graph_engine/{model,contracts,queries,algorithms}`, `audit_engine/{core,analyzers,semantic_audit,decision_ledger}`, `formal/{sat,smt,cpsat,lean,certificates}` | Actual current layout includes neutral extraction and solver namespaces, not proof of behavior or complete compatibility; use current APIs after C0 inspection. Historical S1.20 root-only Graph Engine finding is historical, not current claim. No new packages or dependencies in this review. |
+| M7.5.3 scope-bound completeness (287fd9da86418de26707e69db9f80d032a2faec0) | Reuse predicate/subject/scope/source manifest and negative-claim admissibility. Explicit zero denominator distinct from supported nonvacuous claim. No new global closed-world policy. |
+| M7.5.5 assurance arguments/defeaters (8cd17bb22467dbf1940d87ba67137e1ea5d51c6a) | Reuse AssuranceClaim, ArgumentLink, Defeater and events, existing limited dispositions; no inference that closed defeaters prove truth. Optional advanced argumentation separate. |
+| M7.5.47 declarative graph-rule query (75ab66231addabcb6126db2a70991f85942c15da) | Positive typed pattern DSL, canonical set bindings, UNBOUND, unsupported and no-match semantics. Reuse versioned registry/coverage binding; do not replace with unrestricted Datalog/SPARQL or create parallel rule registry. |
+| M7.5.49 candidate assessment (addfe066fbf52156871d4ddb154ef5f965913eaa) | Reuse nonauthoritative candidate/assessment seam and scope/evidence thresholds; exact-source report does not imply authoritative finding materialization. Later admission documentation and current consumer APIs must be examined in C0, no duplicate assessment authority. |
+| F2k.1 traversal boundary (563dd8d5bc1d009f4ffa449767a23316c91f2af9), intervening F2k.6D observations in backlog | Reuse only qualified actual operation seam; preserve occurrence identity, competing fault precedence, requested/effective operation, bounds and native/host witness distinction. F2k investigation and extraction hold not closed here. |
+
+Existing records document historical scope and CI results; no fresh CI or complete runtime/code/consumer census performed. C0 pins actual implementation and reconciles interfaces and packaging before selecting reuse/extension/new. Directory listing is not caller completeness. No alternate authority ledger, graph store, verifier registry, evidence format or model adapter if existing compatible owner suffices. Where gap exists, extend narrow contract with compatibility tests; no migration as part of this research.
+
+#### 3. Consolidated responsibility and contract families
+
+Use six logical families, not six duplicate schemas. Names below group obligations; concrete types already existing take precedence pending C0 mapping. Common versioned immutable scope/identity/resource manifest referenced by all, with source snapshot, canonical graph identity, effective operation, declared semantic profile, rule/grammar/evaluator version, attempt/generation, authority and coverage references; distinguish stable finding family, occurrence, artifact content and verification receipt IDs.
+
+| Family | Earlier contracts reconciled | Owner / minimum |
+| --- | --- | --- |
+| A representation & correspondence | AbstractionContract, graph-cut profile, source inventory, predicate closure | Graph Engine owns neutral graph/operation types; Audit owns extraction/interpretation/scope. Exact finite subdomain first; no source absence from incomplete graph. |
+| B obligation & semantics | RuleSemanticContract, MetamorphicRelationContract, TemporalObligationContract, oracle template and instantiation | Domain semantic owner plus neutral operation contract. Typed statement, applicability, comparator, result semantics, scope, preconditions, proof/evidence requirement. Temporal/abstraction extensions gated. |
+| C bounded investigation | LearningProblemContract, SynthesisProblemContract, candidate grammar/frontier, proposal ingress (including LLMProposalEnvelope only if enabled) | Audit discovery orchestration; proposal is untrusted. Fixed inputs/spec, grammar, examples, budget, identity; no permission inferred. |
+| D verification & evidence | EvidenceCarryingFinding as proposal/receipt-backed handoff, ProvenanceSemanticsContract, existing evidence/obligation/verifier/receipt | Reuse existing record types; independently check proof/witness, exact statement, identity, correspondence and conjunctive vs alternate support. Distinguish reported solver status from verified proof. |
+| E execution & lifecycle | Resource, replay, cancellation, freshness, observer and publication obligations spread across prior notes | Crosscut protected harness; actual enforceable work/time/memory limits, cancellation/failure status, immutable history/currentness. No writer in first slice. |
+| F authority & evaluation | Note 003 ABSTAIN/HOLD, Note 004 hard constraints and decision provenance, Note 006 frozen gate/holdout, adjudication and benchmark | Existing Audit owner/authorized review. No automatic promotion, no score compensation, independent evaluation and safety evidence. |
+
+Layers are responsibilities, not 1:1 directories. Dependency direction of code: domain callers -> investigation orchestration -> existing neutral graph/solver interfaces and verification; verification consumes qualified observations/obligations and emits receipts; rule/assessment layer consumes receipts; Graph Engine has no Audit/Supervisor import. Explicitly prohibit verifier->finding and graph->policy. Dependency injection of typed neutral operation callable is acceptable only if no hidden authority callback. Note 001 source-realized repairs and incremental/full parity + independent controls; 003 default ABSTAIN/HOLD; 004 feasibility then preference and source transactions; 005 four layers (formalization, solver result, realization, postcondition); 006 protected gate and enforceable budget, distinct stop/termination/convergence/improvement. Do not conflate contract grouping with deletion of obligations.
+
+**Status model (orthogonal, reuse existing vocabulary via explicit mapping):** candidate origin/authority; applicability and coverage (known/partial/unknown/unsupported, zero separate); verification (not tested, established within scope, validated counterexample, unresolved, contested/invalid evidence); execution/stop (completed, error, resource limit, cancelled); freshness (current/stale/superseded); disposition (candidate/report-only, requires authorized review, existing authorized assessment). A failed proof is not negation; no-match not pass; stale result cannot be current. Positive finite witness may justify scoped claim when exact required evidence satisfied; negative requires scoped closure or proof. No generic boolean or numeric confidence overrides an axis. A candidate cannot manufacture its own authority. Fail closed on missing/corrupt/mismatched bindings.
+
+#### 4. Minimum deterministic vertical slice (MVS): exact bounded graph-operation investigation
+
+Goal: first end-to-end slice demonstrates **candidate generation**, not just predefined test execution, and independent discovery of a discrepancy for an applicable operation contract. Synthetic isolated fixtures first; no source mutation, autonomous decision, arbitrary graph extraction, full repository completeness or native-worker attestation claim. Initial profile: directed simple unweighted graphs, distinct labeled endpoints, exact edge membership, no self loops or parallel edges; canonical model remains richer, reject inputs outside profile instead of lossy conversion. Three vertices for exhaustive fixture suite; if supported operation not yet qualified in existing Graph Engine, record blocker and choose another equivalently bounded existing operation only via explicit scoped decision, not a new bypass. Reachability and integer shortest-path distance (or separately qualified neutral operation), tagged unreachable vs error/unknown, insertion and identity-preserving relabeling as initial transformations. No claim that current backend exposes distance or supports this exact profile until C0 inspection.
+
+Candidate generation enumerates a declared finite grammar over transformation, operation and typed comparison: e.g. edge insertion with distance <=, ==, >= and reachability monotonicity. Initial examples on unchanged distances leave multiple plausible candidates; challenge with admissible graphs, independently compute expectation, retain all consistent candidates and tested/refuted/unknown counts. Reference theorem for insertion distance nonincrease can be separately authorized and mathematically justified by old path remaining available. Candidate survival in 3-node suite alone yields bounded empirical support, not universal theorem or promotion. Do not label a candidate discovered from target behavior as normative; labels and known answers come from independent reference. To expose bug, register only independently qualified oracle in *test/research registry* or fixture; invoke real supported operation through existing qualified service, bind execution receipt and replay witness. In minimum detached scope produce reviewable evidence-carrying discrepancy/finding **candidate**, not authoritative AuditFinding. Repository claim requires actual source/graph/operation correspondence and existing adjudication later.
+
+**Executed independent synthetic experiment:** Python standard-library exhaustive enumeration, no graph library, no repository import. Vertices 0,1,2; edges ordered distinct pairs, 64 subsets; for each of 192 absent-edge insertions check six ordered distinct endpoint pairs = 1152 comparisons. Independent reference enumerates direct path and via sole remaining vertex, takes minimum length or infinity (different from Review X BFS). Three comparison candidates: nonincrease, equality, nondecrease. Results:
+| Model | Nonincrease violations | Equality violations | Nondecrease violations | Reachability monotonicity violations | Absolute distance mismatches / 384 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Reference | 0 | 288 | 288 | 0 | 0 |
+| Finite distance + edge count | 552 | 792 | 240 | 0 | 240 |
+| Ignore direction (symmetrize edges) | 0 | 264 | 264 | 0 | 126 |
+| Constant zero | 0 | 0 | 0 | 0 | 384 |
+| Constant infinity | 0 | 0 | 0 | 0 | 240 |
+
+This independently reproduces Review X counts with path enumeration, and adds oracle weakness controls. Neither distance nonincrease nor reachability monotonicity alone catches direction-ignoring or constant mutants. Absolute known-answer checks are necessary. Equality/nondecrease refuted by 288 valid insertions; no candidate generalization beyond finite domain without proof. Reference calculation and expected model share mathematical specification; independent production checker/test harness still needs qualification. Reproduction algorithm: itertools.permutations(range(3),2), bit masks 0..63, absent edges, ordered endpoints; enumerate paths (a,b) and (a,c,b) if each consecutive edge present; symmetrized mutant uses reverse-edge union; count all violations and absolute mismatches. Counts not bug rates, not live Graph Engine qualification. Reserve independent development vs locked evaluation cases for actual benchmark; this public exhaustive fixture is regression/qualification, not secret holdout.
+
+**Proposed finite campaign envelope to confirm in C0 (design defaults, not measured capacity):** at most 64 graphs, 192 insertion pairs, 1152 endpoint comparisons per profile/operation campaign, four initial candidate relation templates, bounded relabel cases separately manifest-counted, at most 5000 operation calls per initial campaign (including baseline and retries; preflight total required, split campaigns or refuse if over), one worker and no external LLM/solver/network. Wall clock and memory bounds must be declared after measuring qualified environment; no default hard deadline/memory guarantee claimed absent enforcement. Preflight all planned work, account eager extraction/native calls and output/checking, enforce cancellation at host/effect boundary; if unsupported/unbounded stage cannot be isolated, stop or refuse. No unbounded retries. Fixture enumeration finite does not guarantee call termination.
+
+**Acceptance gates C0–C5 (all proposed, no gate passed by this review):**
+
+| Gate | Deliverable and falsifiable closure requirement |
+| --- | --- |
+| C0 Scope and reuse | Pinned commit, source/consumer/call/packaging/API inventory for selected operation, authority and manifest mapping, explicit supported profile, independently curated requirements/expected results and budget enforcement plan. Resolve or declare blockers; no graph imports of Audit, no new branch/package until compatibility. Existing F2k holds respected. |
+| C1 Computation | Canonical fixture and supported actual operation, independent path enumerator, exact identity/membership/direction/result checks. 384/384 known-answer comparisons for accepted profile or manifest-accounted equivalent with declared coverage; no unsupported/error coerced to value. Refuse multiedge/loop/missing/invalid inputs explicitly; backend choice by capability. Record actual native evidence only if qualified and required; otherwise reference profile only. |
+| C2 Oracle | Independent theorem/finite validity check and typed instance checks; 1152/1152 correct reference insertion comparisons, deliberate equality/nondecrease refuted exactly 288 each, known-answer controls catch direction-ignore/constant/edge-count mutants, intended MR catches 552 edge-count cases, weak comparator does not pass as adequate. Positive and negative controls for malformed transform, wrong occurrence, wrong type, stale identity and unsupported inputs. No proof by agreement. |
+| C3 Evidence/lifecycle | Immutable versioned observations, obligation/receipt binding, independent witness replay, required conjuncts and alternate support; wrong statement, snapshot, rule/operation, incomplete scope, stale/cancelled result, inconsistent evidence, forged receipt rejected or unresolved. Show observer/operation boundary and actual effect scope. Cancellation prevents current authoritative publication; no production publisher in MVS, no claim of actual atomic source write. |
+| C4 Discovery | Enumerate exactly declared grammar; use independent examples, preserve candidates and limits, find at least one differentiating witness; separate descriptive and normative target, no automatic rule promotion. Zero opportunities/unknown reported; no pruning initially. Bounded replay produces same canonical candidate and evidence identities under same inputs; no claim of deterministic timings. |
+| C5 Evaluation/handoff | Report-only runner and existing Audit candidate/assessment seam, no production gate change. Compare known-rule baseline vs bounded discovery under matched scope and budget with protected independent labels, deliberate reached mutants, unique validated findings, false/unknown and coverage denominators. Reuse existing manual validation only after owner authorizes implementation; exact commit + actual behavior/structure/packaging/compatibility tests required. No mandated measured superiority; defer extension if no benefit. |
+
+Crosscut acceptance: no silent scope widening, stale proof or default success; failure injection, absence/vacuity, wrong identity, source mismatch, resource/timeout, cancellation, no automatic admission, no unqualified backend fallbacks. Structural tests: import DAG, no forbidden domain dependency, actual adapter invocation, compatibility payload/schema/consumer checks, no duplicate owner. Behavioral tests: deliberately reached mutations and actual effects; input/output tests alone insufficient. Evidence and proof soundness not established by hashes. A documented unsupported status is correct behavior, not computational conformance for unsupported profile. MVS closure is bounded research capability acceptance only; no GLB-wide or repository-wide correctness.
+
+#### 5. Delivery dependency graph and original roadmap crosswalk
+
+C0–C5 are proposed minimum sequence. C6–C7 independently qualified extensions after C5; C8 requires both for full ICE/CEGAR/synthesis bundle (can separately scope smaller non-temporal synthesis after qualification). C9 and C10 optional after C5; C10 additionally needs chosen proposal/oracle profile independently qualified and separate policy. C11 optional after C5 plus any selected extension's qualification, independent authority and source transaction gates; do not require all optional branches. All crosscut safety/authority/currentness/bounds apply from C0, even when primary OI placement later. C numbers are delivery identifiers, not new milestone folders. Historical GLB stage IDs retained; old revisions not silently superseded.
+
+| Delivery package | Responsibility | Phase | Direct prerequisites | Primary GLB-OI IDs (numeric suffix) |
+| --- | --- | --- | --- | --- |
+| C0 | Scope, reuse and protected contracts | minimum | None | 08, 11, 14, 70, 79 |
+| C1 | Canonical profile and computational correspondence | minimum | C0 | 01, 05, 12, 13, 18, 19, 24, 26, 32 |
+| C2 | Oracle qualification and deterministic execution | minimum | C1 | 06, 25, 27, 28, 30, 31, 72, 73, 74 |
+| C3 | Evidence, lifecycle and read-only findings | minimum | C1, C2 | 22, 38, 40, 61, 62, 63, 66, 67, 68 |
+| C4 | Bounded candidate discovery | minimum | C2, C3 | 02, 03, 04, 09, 10, 43, 44, 45, 46, 48, 51 |
+| C5 | Independent evaluation and report-only handoff | minimum | C4 | 50, 77 |
+| C6 | Temporal and behavioral verification | extension | C5 | 33, 34, 35, 36, 37, 39, 41, 42, 47, 49 |
+| C7 | Semantic abstraction and logical inference | extension | C5 | 07, 15, 16, 17, 20, 21, 23, 29, 56 |
+| C8 | Solver-backed synthesis and realizability | optional | C6, C7 | 52, 53, 54, 55, 57, 58, 60 |
+| C9 | Extended argumentation | optional | C5 | 64, 65 |
+| C10 | Separately authorized LLM research | optional | C5 | 71, 75, 76, 78 |
+| C11 | Controlled remediation and self-examination | optional | C5 | 59, 69 |
+
+| Original stage | Delivery mapping and scope |
+| --- | --- |
+| GLB.0 | C0 foundations, profile extensions C6–C11 as applicable |
+| GLB.1 | C1–C2 mathematical invariants and finite grammar; C4 bounded discovery grammar, C8 optional synthesis |
+| GLB.2 | C2 metamorphic tests; C6 temporal; C7 cuts; C8 synthesis checks |
+| GLB.3 | C1 and C2 actual qualified operation, native proof only in accepted backend scope |
+| GLB.4 | C7 property-specific abstractions/cuts, no cut in MVS |
+| GLB.5 | C1 and C3 existing graph/evidence views; C6–C9 richer views only when needed |
+| GLB.6 | C3 obligations, receipt and provenance; C7–C9 proof/argument extensions |
+| GLB.7 | C4 basic deterministic discovery; C6–C9 optional/richer investigation substages .1–.25 preserved |
+| GLB.8 | C10 optional model proposal with separate authority; no model required |
+| GLB.9 | C5 protected evaluation, repeated per qualified extension |
+| GLB.10 | C5 report-only handoff; authoritative integration separate owner decision after C0–C5 and applicable existing gates |
+| GLB.11 | C0/C3 bounded lifecycle from outset; C11 separately authorized self-exam/repair, distinct safety and improvement evidence |
+
+**Extension exit conditions (not prerequisites to MVS):**
+C6: correlated, independently observed event semantics and closed/prefix distinction; tiny transition model and trace fixtures, accepting-cycle and fairness qualification, actual effect/cancellation boundary; typed unknown and unsupported. No general liveness inference from logs.
+C7: restricted logical profile (positive finite rules, explicit closure, separately qualified negation/recursion); property-specific abstraction maps and polarity; graph cut preservation, lost bridge and spurious path controls; independent entailment/countermodel and proof/witness; bounded refinement; no ontology authority.
+C8: fixed typed grammar/specification, checked CEGIS/ICE feedback and expressibility, realizability/bounded exclusion vs unknown; actual solver encoding and witness/certificate checks; no automatic source repair or universal proof.
+C9: reuse typed defeaters; finite grounded semantics if useful, independent enumeration, no stable-extension vacuity; common-scope contradiction and retraction, no authority from accepted argument.
+C10: separately authorized offline research profile, model-free baseline, typed ingress, no egress/injection/privilege leakage, independent fidelity and template instantiation; captured-output replay, actual call/cost budget and late isolation; no operational policy change, no auto promotion.
+C11: bounded mutable proposals and independently protected TCB, separate authorization and improvement evidence, hard feasibility then declared optimization; actual source realization, composed repair, regression, rollback/transaction and currentness fence; only if independently authorized. Self-examination cannot rewrite own checker, policy or holdout.
+
+#### 6. Exhaustive OI crosswalk (79/79; no closure)
+
+Each issue has one primary delivery owner for traceability. The stated treatment is the minimum constraint or extension disposition, not a replacement for the original full description or closure evidence. Crosscut dependencies remain mandatory whenever applicable; refusal/deferment is not full issue resolution. Detailed original rows and research deltas preserved verbatim.
+
+| Issue | Primary package | Treatment / boundary |
+| --- | --- | --- |
+| GLB-OI-01 | C1 | Pin exact inventory and graph mapping; defer general extraction completeness. |
+| GLB-OI-02 | C4 | Separate descriptive candidates from authorized normative obligations in C4; no automatic promotion. |
+| GLB-OI-03 | C4 | Publish finite grammar and excluded cases; not a claim of exhaustive intent discovery. |
+| GLB-OI-04 | C4 | Count opportunities, including zero/unknown; no vacuous assurance. |
+| GLB-OI-05 | C1 | Declare direction/identity and supported path composition; no heterogeneous inference. |
+| GLB-OI-06 | C2 | Independent path enumerator and reached mutants; no backend consensus as truth. |
+| GLB-OI-07 | C7 | No concrete feasibility claim from static paths; add correlated source replay in C7. |
+| GLB-OI-08 | C0 | Explicit authority and unresolved intent; do not infer specification from behavior. |
+| GLB-OI-09 | C4 | Explicit domain/work/time limits from C0; complete enumeration only within stated cap. |
+| GLB-OI-10 | C4 | Hard requirements never discarded by frequency or score; retain rare negative controls. |
+| GLB-OI-11 | C0 | Report-only protected policy; no verifier creates finding or gate permission. |
+| GLB-OI-12 | C1 | Pin versions and invalidate on changes; C3 checks receipt currentness. |
+| GLB-OI-13 | C1 | Exact finite synthetic profile only; no unqualified abstraction or absence claim. |
+| GLB-OI-14 | C0 | Separate status axes from outset; unknown never false/pass. |
+| GLB-OI-15 | C7 | Reject unknown alias/summary identity; C7 qualifies correlations. |
+| GLB-OI-16 | C7 | Defer CEGAR; enforce bounded calls from C0; prove refinement separately. |
+| GLB-OI-17 | C7 | Version any mapping/proof, invalidate; advanced abstraction reuse deferred. |
+| GLB-OI-18 | C1 | Exact canonical identity and set/occurrence semantics; decline unsupported projections. |
+| GLB-OI-19 | C1 | Reuse scope-bound completeness; no repository-wide negative claim; check explicit scope. |
+| GLB-OI-20 | C7 | Check nonempty finite domain and simple rule overlap; full entailment in C7. |
+| GLB-OI-21 | C7 | No recursive or negated rule language in minimum; C7 separately qualifies. |
+| GLB-OI-22 | C3 | Bind evidence to source and dependencies; reuse currentness contracts; no recursion claim. |
+| GLB-OI-23 | C7 | No ontology witness as source evidence; defer ontology inference entirely. |
+| GLB-OI-24 | C1 | Finite profile correspondence and unsupported/limit status; no general query compilation. |
+| GLB-OI-25 | C2 | Known-answer path enumeration plus independent relation checks; strong negative controls. |
+| GLB-OI-26 | C1 | Simple directed unweighted path profile; refuse loops/parallel edges initially, no collapse. |
+| GLB-OI-27 | C2 | Explicit result type; no bag/set/aggregate transfer; C2 limited transformations. |
+| GLB-OI-28 | C2 | Validate each input/transform; no arbitrary composition; bound replay. |
+| GLB-OI-29 | C7 | No slicing in minimum; full graph under cap; later property-specific cuts. |
+| GLB-OI-30 | C2 | Immutable input/output snapshots; clean recompute; no incremental claims yet. |
+| GLB-OI-31 | C2 | Record eligible/reached/checked/refused counts and weak oracle controls. |
+| GLB-OI-32 | C1 | Tagged unreachable vs error; integer distance, no floating-point or nondeterministic tie claims. |
+| GLB-OI-33 | C6 | No general temporal logic in minimum; C6 distinguishes safety, liveness and trace semantics. |
+| GLB-OI-34 | C6 | Track applicability now; C6 qualifies event scope activation and delimiters. |
+| GLB-OI-35 | C6 | Bind attempt/generation/receipt now; C6 qualifies repeated/foreign events. |
+| GLB-OI-36 | C6 | No worker-internal attestation from RPC; C6 qualifies causal observation. |
+| GLB-OI-37 | C6 | Defer model checker and general temporal monitor; independent tiny reference before use. |
+| GLB-OI-38 | C3 | Minimum detached output has currentness/cancel fence; no production writer; actual atomic effect tests before integration. |
+| GLB-OI-39 | C6 | Operational bounds mandatory now; mathematical progress/fairness verification deferred to C6. |
+| GLB-OI-40 | C3 | End-to-end limits and actual stop cause from C0; distinguish local stop/remote effects. |
+| GLB-OI-41 | C6 | Minimum no streaming obligation monitor; never evict pending as success in C6. |
+| GLB-OI-42 | C6 | No trace slicing or hyperproperty claim; separate preservation contract later. |
+| GLB-OI-43 | C4 | Independent expected labels vs actual observations; conflict/unknown typed. |
+| GLB-OI-44 | C4 | Retain tied hypotheses and grammar limits; no simplicity-as-intent. |
+| GLB-OI-45 | C4 | Initially enumerate without pruning; prove pruning soundness before enablement. |
+| GLB-OI-46 | C4 | Generate only admissible finite fixtures, independently label and replay. |
+| GLB-OI-47 | C6 | Defer temporal mining; C6 qualifies binding, prefix and opportunity metrics. |
+| GLB-OI-48 | C4 | Classify descriptive refutation, actual violation, oracle fault and unresolved distinctly. |
+| GLB-OI-49 | C6 | No learned transition model in minimum; C6 qualifies state merge and exceptional traces. |
+| GLB-OI-50 | C5 | Separate development, locked evaluation, mutations and label provenance. |
+| GLB-OI-51 | C4 | Bound frontier and all calls; no stale sample-equivalence cache. |
+| GLB-OI-52 | C8 | Reuse fixed authorized specification and typed grammar; general synthesis deferred. |
+| GLB-OI-53 | C8 | Finite progress measure and replay; C8 CEGIS only after prerequisite models. |
+| GLB-OI-54 | C8 | Validate implication constraints, not arbitrary endpoint labels; C8 ICE. |
+| GLB-OI-55 | C8 | Finite exhaustive no-candidate result only; formal unrealizability deferred. |
+| GLB-OI-56 | C7 | Diagnose observation collision; C7 refines only with checked preservation. |
+| GLB-OI-57 | C8 | No permanent pruning by sample equality; C8 versioned proof and invalidation. |
+| GLB-OI-58 | C8 | No synthesized source edits; C8 candidate-only transforms and independent qualification. |
+| GLB-OI-59 | C11 | Hard feasibility before cost; no optimization in minimum; separate authorized repair. |
+| GLB-OI-60 | C8 | Independent encoding/teacher/checker controls; protected verifier from C0. |
+| GLB-OI-61 | C3 | Reified required-premise vs alternative records; no generic path as proof. |
+| GLB-OI-62 | C3 | Boolean finite lineage only initially; optional richer algebra/recursion deferred. |
+| GLB-OI-63 | C3 | Record shared roots and common-mode risks; no independence probability claim. |
+| GLB-OI-64 | C9 | Reuse existing typed defeaters now; C9 qualifies graph attack construction. |
+| GLB-OI-65 | C9 | Do not compute preferred/stable in minimum; C9 bounded grounded/extension semantics. |
+| GLB-OI-66 | C3 | Current vs historical status, alternative support; explicit invalidation and replay. |
+| GLB-OI-67 | C3 | Bind exact claim, artifact and evidence to existing obligation/receipt; no fabricated proof. |
+| GLB-OI-68 | C3 | Conflict/unresolved blocks authority; failed proof not negation. |
+| GLB-OI-69 | C11 | Protected checker/gate enforced from C0; advanced self-exam only C11. |
+| GLB-OI-70 | C0 | ABSTAIN/HOLD unchanged; optional offline discovery requires separate approval. |
+| GLB-OI-71 | C10 | Typed untrusted proposal and references only in C10; no raw execution. |
+| GLB-OI-72 | C2 | Minimum fixed typed template bindings; universal richer substitutions deferred. |
+| GLB-OI-73 | C2 | Check formal reference and scope independently; no weakened property substitute. |
+| GLB-OI-74 | C2 | Version oracle and dependent results; fail closed on invalidation before scaling. |
+| GLB-OI-75 | C10 | No model/no egress in minimum; explicit scoped remote policy in C10. |
+| GLB-OI-76 | C10 | Provider lifecycle not required in minimum; C10 bounded replay and cancellation. |
+| GLB-OI-77 | C5 | Blind/informed split and lineage-separated labels; no leakage proof by assertion. |
+| GLB-OI-78 | C10 | No model judge or consensus grants acceptance; C10 independent checking. |
+| GLB-OI-79 | C0 | Review incremental value at C5; defer capabilities without measured need. |
+
+**Structural verification performed on consolidation data:** parsed original 79 primary issue rows from OI-15; checked set equals integers 1..79 with no missing/duplicate; each assigned exactly once in packages above; treatment count 79; checked direct prerequisite references against earlier packages (acyclic topological ordering). This is documentation-level verification, not runtime conformance.
+
+#### 7. Go/no-go and research closure
+
+Research series complete as a documented proposal; implementation remains NOT AUTHORIZED / NOT STARTED by this review. Start with separately requested C0 only, not C1–C11, and preserve Stage1-only rule. C0 must inspect actual pinned code and current F-series status, select a qualified neutral operation and identify reuse vs extension vs blocked, resolve exact compatibility and budget/authority scope. If it cannot establish a supported operation/evidence seam without violating current extraction hold, keep GLB deferred or propose a detached qualification with explicit user approval; do not build a parallel production graph engine. Existing operational LLM ABSTAIN->HOLD policy unchanged; optional proactive research requires independent policy approval. No Supervisor content assurance, arbitrary agents, unrestricted solver/LLM or source mutation in initial slice. No automatic claims about optimal remediation, absence of bugs, global completeness or scientific truth. Reassess incremental value after C5; richer capabilities remain optional even after research approval. All 79 OIs remain available for later individually evidenced closure, with scope/version and any residual objections recorded.
+
+**Final research deliverable:** dependency-ordered finite programme, six consolidated contract families, 12 delivery packages with explicit minimum C0–C5, original 12-stage roadmap crosswalk, 79/79 issue allocation, targeted current architecture reconciliation, independent tiny reference fixture, test gates and extension non-goals. This document does not establish operational readiness. Review XI completes the planned literature-review sequence, not implementation milestones.
