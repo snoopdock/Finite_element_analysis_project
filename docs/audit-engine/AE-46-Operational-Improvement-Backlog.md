@@ -683,3 +683,6 @@ G3.0.55 confirms production U, resource and telemetry limitations; repeated ru_m
 
 
 F2k.6C.1 observation interference (2026-12-06): run 47644978750 exposed test-only iterator exhaustion (NetworkX iter(list) vs SciPy/igraph tuple). Preserve failed evidence; correct observer forwarding, completed-delivery lifecycle and add four calibration controls. No production defect inferred from this observer failure; broader observer transparency and native attestation remain open. Rerun pending; no OI closure. Node deprecation persists.
+
+
+F2k.6C.2 (2026-12-06): corrected observer passed G3.0.56; bounded iterator-observation correction accepted, broader transparent observation/low-level attestation still open. Restore 12 historical witness/binding/operation modules without rewriting predicates; 23 pending modules explicitly inventoried. Eight current-source reached mutations require actual changes and oracle discrimination; guarded Audit method replacements intentionally enter legacy policy, not trusted C evidence. Remaining resource governance, RSS accounting, cancellation, graph-tool/SNAP, clean dependency closure, Node deprecation and broad regression remain open. No production change or OI closure.

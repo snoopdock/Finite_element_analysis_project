@@ -785,6 +785,14 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+F2K6C2_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "184628c59f2ee10fb04794146a7e0dbe5f253f05",
+    "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "32e83ad8ccc14b05b2eaa5d445cd0eb8a42d23ca",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "f2d65576f5f9bfb47a66f5813430813dcf9368f2",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c5e03ed755180e8e535c03420a10e07b36358fd9",
+}
+F2K6C2_ADDITIONS = {"tests/structural_organization/test_f2k6c2_mutation_conformance.py", "validation/profiles/G3.0.57.yaml"}
+F2K6C1_TESTED_TREE = "0c6ce5e283b6b62d9984c93e4ae64ed30b5c8f64"
 F2K6C1_CORRECTION_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "13848b3c51f033eac7211838d8a2000886ad532a",
     "tests/structural_organization/test_f2k6c1_current_conformance.py": "9c843e88b24a21bacfa24705230aa4fff76d866d",
@@ -1028,7 +1036,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2589
+EXPECTED_ENTRY_COUNT = 2591
 
 
 def blob_id(data):
@@ -1100,7 +1108,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    failed_f2k6c1 = restore_rows(rows, F2K6C1_CORRECTION_ORIGINALS, set())
+    tested_f2k6c1 = restore_rows(rows, F2K6C2_ORIGINALS, F2K6C2_ADDITIONS)
+    assert git_tree(tested_f2k6c1) == F2K6C1_TESTED_TREE
+    record_testsuite_property("f2k6c2_reconstructed_f2k6c1_tested_tree", F2K6C1_TESTED_TREE)
+    failed_f2k6c1 = restore_rows(tested_f2k6c1, F2K6C1_CORRECTION_ORIGINALS, set())
     assert git_tree(failed_f2k6c1) == F2K6C1_FAILED_TREE
     record_testsuite_property("f2k6c1_correction_reconstructed_failed_tree", F2K6C1_FAILED_TREE)
     tested_f2k6b2e = restore_rows(failed_f2k6c1, F2K6C1_ORIGINALS, F2K6C1_ADDITIONS)
@@ -1633,6 +1644,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert conformance["target_tests"] == cut["target_tests"] + ["tests/structural_organization/test_f2b1_specification_conformance.py","tests/structural_organization/test_f2a_query_contract_census.py","tests/structural_organization/test_f2b4_query_characterization.py","tests/structural_organization/test_f2b5_computational_characterization.py","tests/structural_organization/test_f2d4_qualification.py","tests/structural_organization/test_f2d5_membership.py","tests/structural_organization/test_f2e3_identity_qualification.py","tests/structural_organization/test_f2k6c1_current_conformance.py"]
     assert len(set(conformance["target_tests"])) == 58
     assert conformance["regression"] == cut["regression"]
+    mutation_conformance = profile("G3.0.57")
+    assert mutation_conformance["id"] == "G3.0.57"
+    assert mutation_conformance["target_tests"] == conformance["target_tests"] + ["tests/structural_organization/test_f2e4_edge_projection.py","tests/structural_organization/test_f2f3_witness_qualification.py","tests/structural_organization/test_f2f4_extraction_boundary.py","tests/structural_organization/test_f2g1_analyzer_binding.py","tests/structural_organization/test_f2g3_detached_binding.py","tests/structural_organization/test_f2g3_r2_verification_boundary.py","tests/structural_organization/test_f2g3_r3_evidence_bundle.py","tests/structural_organization/test_f2g3_r4_independent_qualification.py","tests/structural_organization/test_f2g4_integration_boundary.py","tests/structural_organization/test_f2h1_public_operation_boundary.py","tests/structural_organization/test_f2h2_operation_contract.py","tests/structural_organization/test_f2h3_operation_bridge.py","tests/structural_organization/test_f2k6c2_mutation_conformance.py"]
+    assert len(set(mutation_conformance["target_tests"])) == 71
+    assert mutation_conformance["regression"] == conformance["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():
