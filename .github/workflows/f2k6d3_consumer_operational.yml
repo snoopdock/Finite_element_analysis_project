@@ -97,9 +97,9 @@ jobs:
           r=ET.parse("reports/f2k6d3/targeted.xml")
           cases=r.findall(".//testcase")
           extra=10 if os.environ["AE46_F2K6D1_BACKEND"]=="graph-tool" else 17
-          assert len(cases)==11+extra+16
+          assert len(cases)==11+extra+18
           assert all(not any(c.find(tag) is not None for tag in ("failure","error","skipped")) for c in cases)
-          for prefix,count in (("f2k6d1_",11),("f2k6d2_",extra),("f2k6d3_",16)):
+          for prefix,count in (("f2k6d1_",11),("f2k6d2_",extra),("f2k6d3_",18)):
               receipts=[p for p in r.findall(".//property") if p.attrib["name"].startswith(prefix)]
               assert len(receipts)==count and len({p.attrib["name"] for p in receipts})==count
           PY
