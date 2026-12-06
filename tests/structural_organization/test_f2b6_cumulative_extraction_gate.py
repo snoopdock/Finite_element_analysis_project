@@ -785,6 +785,14 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+OI09_R2B1_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "d8044b68819e7d4920ea14e0f3f6ed115892abe1",
+    "docs/audit-engine/AE-46-S1.20-OI-09-R2a-Detached-Intent-Qualification.md": "561e85f0820ece48f3934c004e283a4fd8fb1751",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "3a98ebcaf84d100ab826d3dfd38f048e08320562",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "2b4a7eeeb09155579a27f068399b7d0353cd1217"
+}
+OI09_R2B1_ADDITIONS = {"tests/structural_organization/test_oi09_r2b1_legacy_binding.py", "validation/profiles/G3.0.61.yaml", "docs/audit-engine/AE-46-S1.20-OI-09-R2b1-Legacy-Provenance-Qualification.md"}
+OI09_R2B1_MEASURED_TREE = "ecbd3cb8b3b6d1bd95a69ad88abd290676b082f4"
 OI09_R2A_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "b910a620fc86228cf29f63e5c0eb87eb97d0b483",
     "docs/audit-engine/AE-46-S1.20-OI-09-R1-Replay-Intent-Remediation-Contract.md": "405d4644ee4d635f5e64078557072785c2691639",
@@ -1155,7 +1163,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2608
+EXPECTED_ENTRY_COUNT = 2611
 
 
 def blob_id(data):
@@ -1227,7 +1235,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    measured_oi09_r1 = restore_rows(rows, OI09_R2A_ORIGINALS, OI09_R2A_ADDITIONS)
+    measured_oi09_r2a = restore_rows(rows, OI09_R2B1_ORIGINALS, OI09_R2B1_ADDITIONS)
+    assert git_tree(measured_oi09_r2a) == OI09_R2B1_MEASURED_TREE
+    record_testsuite_property("oi09_r2b1_reconstructed_measured_r2a_tree", OI09_R2B1_MEASURED_TREE)
+    measured_oi09_r1 = restore_rows(measured_oi09_r2a, OI09_R2A_ORIGINALS, OI09_R2A_ADDITIONS)
     assert git_tree(measured_oi09_r1) == OI09_R2A_MEASURED_TREE
     record_testsuite_property("oi09_r2a_reconstructed_measured_r1_tree", OI09_R2A_MEASURED_TREE)
     measured_f2k6d3b = restore_rows(measured_oi09_r1, OI09_R1_ORIGINALS, OI09_R1_ADDITIONS)
@@ -1840,6 +1851,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert intent_experiment["target_tests"] == final_conformance["target_tests"] + ["tests/structural_organization/test_oi09_r2a_intent_roundtrip.py"]
     assert len(set(intent_experiment["target_tests"])) == 75
     assert intent_experiment["regression"] == final_conformance["regression"]
+    legacy_binding = profile("G3.0.61")
+    assert legacy_binding["id"] == "G3.0.61"
+    assert legacy_binding["target_tests"] == intent_experiment["target_tests"] + ["tests/structural_organization/test_oi09_r2b1_legacy_binding.py"]
+    assert len(set(legacy_binding["target_tests"])) == 76
+    assert legacy_binding["regression"] == intent_experiment["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

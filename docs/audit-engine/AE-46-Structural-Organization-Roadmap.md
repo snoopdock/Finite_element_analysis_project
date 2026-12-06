@@ -1774,3 +1774,10 @@ R1 accepted: run 47688455329, 1468/1468, 53 independent, 110 reconstructions, 26
 #### OI-09 R2a — detached effective intent codec qualification
 
 Restricted test-only codec, reuse F2h.1 actual walk observation and F2h.2 typed arguments, 43 new controls (21 literal roundtrip, 2 distinguishing depth chains, 2 noninjective pairs, 3 request/identity/capture, 9 domain and 6 wire refusal), G3.0.60 expected 1511/1511 over 75 modules, 53 independent, 111 reconstructions and 2608 leaves. See [R2a](AE-46-S1.20-OI-09-R2a-Detached-Intent-Qualification.md). No runtime change; R2b legacy provenance, refusal propagation design and native/installed sidecar qualification remain pending. Further extraction HOLD.
+
+
+R2a scoped acceptance: run 47708971027, 1511/1511 including 43 new, 53 independent, 111 reconstructions, 2608 leaves; 1468 prior identities retained and archive/CAS correspondence independently checked. See R2a measured acceptance. No production change.
+
+#### OI-09 R2b.1 — detached legacy provenance and recovery qualification
+
+[Specification](AE-46-S1.20-OI-09-R2b1-Legacy-Provenance-Qualification.md): 24 new controls for pinned producer bytes, recoverable effective fields, ambiguous artifact-only refusal, joint request/result/snapshot/context fixture binding, reached negative controls and equal-artifact swapped joint captures. G3.0.61 expected 1535 tests/76 modules, 53 independent, 112 reconstructions, 2611 leaves. Trusted joint anchor is an experimental premise, not historical authentication. R2b.2 consumer status propagation and operational comparison remain gated; further extraction HOLD.
