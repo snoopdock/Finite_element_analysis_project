@@ -1760,3 +1760,10 @@ Pre-validation refinement §35.4: calibrate native graph type against actual ins
 #### F2k.6D.3b — current evidence reconciliation and residual disposition
 
 6D.3a corrected execution passed 85/85 native, 1468/1468 central, 53 independent, 108 reconstructions; historical identities retained. PATH selector/identity defect empirically confirmed, not repaired. §36.6 specifies current detached bridge and ten negative controls; 6D.3b validation pending (1468/53, 109 reconstructions). No production change, no broad regression or further extraction acceptance.
+
+
+6D.3b scoped acceptance: run 47685513279 10/10 exact bridge rejections, 4/4 input archives; run 47685580900 1468/1468 central, 53 independent, 109 reconstructions, 2604 leaves; archived evidence independently checked. See §36.7. Broad regression not run. Existing OI-09 remains open across STRUCTURAL/PATH relation filters and DEPENDENCY/PATH unbounded depth; native PATH evidence reconfirms, not newly discovers, the v1 limitation.
+
+#### OI-09 R1 — bounded replay-intent remediation contract (proposed)
+
+[Contract and finite implementation gates](AE-46-S1.20-OI-09-R1-Replay-Intent-Remediation-Contract.md): reconcile current results with earlier F2b.2 and F2h evidence, specify distinct effective selector/depth states, versioned intent identity and legacy refusal/migration. Scope is specification only, no new runtime representation yet. 1468 central/53 independent, 110 reconstructions, 2605 leaves expected. R2 detached contract qualification must precede any production reader/writer or lifecycle change. No further extraction or broad acceptance.

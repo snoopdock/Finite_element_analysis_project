@@ -785,6 +785,14 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+OI09_R1_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "eff4df81bebb7fae90f14aa5888c7fbc2a78cf67",
+    "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "a41aa560f1bd8bff957189383828d5f8e2f60dd8",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "45aa1130395f1d76110b7c82763fe6e86f2bfc36",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "4b8ab6275dcd3c2a8b14f173afdaa73f47986016"
+}
+OI09_R1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-OI-09-R1-Replay-Intent-Remediation-Contract.md"}
+OI09_R1_MEASURED_TREE = "00bba9a6ee3792da32c474544894f2f17ebf65e9"
 F2K6D3B_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "d6f8ce0f2885f8e1b38b83862486e495e65940d6",
     "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "90885bb4e8692149cebe1ae1272e51dc1e86b731",
@@ -1139,7 +1147,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2604
+EXPECTED_ENTRY_COUNT = 2605
 
 
 def blob_id(data):
@@ -1211,7 +1219,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    measured_f2k6d3a = restore_rows(rows, F2K6D3B_ORIGINALS, F2K6D3B_ADDITIONS)
+    measured_f2k6d3b = restore_rows(rows, OI09_R1_ORIGINALS, OI09_R1_ADDITIONS)
+    assert git_tree(measured_f2k6d3b) == OI09_R1_MEASURED_TREE
+    record_testsuite_property("oi09_r1_reconstructed_measured_f2k6d3b_tree", OI09_R1_MEASURED_TREE)
+    measured_f2k6d3a = restore_rows(measured_f2k6d3b, F2K6D3B_ORIGINALS, F2K6D3B_ADDITIONS)
     assert git_tree(measured_f2k6d3a) == F2K6D3B_MEASURED_TREE
     record_testsuite_property("f2k6d3b_reconstructed_measured_tree", F2K6D3B_MEASURED_TREE)
     second_correction_parent = restore_rows(measured_f2k6d3a, F2K6D3_SECOND_CORRECTION_ORIGINALS, set())
