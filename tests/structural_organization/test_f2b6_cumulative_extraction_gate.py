@@ -785,6 +785,14 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+F2K6B2D1_CORRECTION_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "8bab65a3b496592f8a0d75f23e8c653bc3eac117",
+    "tests/structural_organization/test_f2k6b2d_p_finite_qualification.py": "47a9c8340f1195d558a375407619074ec7a98282",
+    "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "cb7431f2249a476e1428ff7cca408cfc87ed03f2",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "fb2d76ada421d6b25e517b58f6ec74daab95e1f0",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "43069977070934a12b0981db89a3df1ffdcdd7d1",
+}
+F2K6B2D1_FAILED_TREE = "d30c694581e8157e5365407129cc80a9cbebbd40"
 F2K6B2D1_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "aa8010e91c1bfe6d73a74311ce99fcf8aad539ad",
     "tests/structural_organization/test_f2k6b_occurrence_compatibility.py": "f49d75338fe50d177c3e0cf206c2f4f8209f5464",
@@ -1027,7 +1035,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    tested_f2k6b2abc = restore_rows(rows, F2K6B2D1_ORIGINALS, F2K6B2D1_ADDITIONS)
+    failed_f2k6b2d1 = restore_rows(rows, F2K6B2D1_CORRECTION_ORIGINALS, set())
+    assert git_tree(failed_f2k6b2d1) == F2K6B2D1_FAILED_TREE
+    record_testsuite_property("f2k6b2d1_reconstructed_failed_tree", F2K6B2D1_FAILED_TREE)
+    tested_f2k6b2abc = restore_rows(failed_f2k6b2d1, F2K6B2D1_ORIGINALS, F2K6B2D1_ADDITIONS)
     assert git_tree(tested_f2k6b2abc) == F2K6B2ABC_TESTED_TREE
     record_testsuite_property("f2k6b2d1_reconstructed_f2k6b2abc_tested_tree", F2K6B2ABC_TESTED_TREE)
     tested_f2k6b1 = restore_rows(tested_f2k6b2abc, F2K6B2_ORIGINALS, F2K6B2_ADDITIONS)

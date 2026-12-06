@@ -645,3 +645,8 @@ No selection, E/R/D package promotion or extraction authorization. D1–D8 open;
 ### F2k.6B.2d.1 P selected — 2026-12-06 (open)
 
 G3.0.49 S fails R2 despite 85 characterization passes; P advances only to qualification. Sealed association cannot authenticate forged new records or hostile monkeypatching: negative observer experiment explicitly forges a new publication and tests discrimination. Exact receiver trust and duplicated producer bodies remain architectural review obligations, not approved production design. Current installed identity preservation is not candidate installation; isolated candidate distribution, independent neutral execution, additional failure/override and bounded allocation evidence held to 2d.2. No claim of arbitrary external compatibility or exhaustion bounds.
+
+
+### F2k.6B.2d.1 validation observer defect — 2026-12-06 (correction awaiting validation)
+
+Observed in run 47606299042: event branch compared singular "begin" against plural "begins", falsely reporting missing examination events in 37 tests. All source/candidate/production identities and oracle expectations preserved; corrected condition and three known-answer calibration cases. Record failed tree inverse and retain refusal of unsuccessful evidence catalog. Further OI: avoid string-key drift in future forwarding observer design (typed event binding or direct dedicated observer, independently tested); no broad observer refactor in current correction. Node.js 20 deprecation still present.

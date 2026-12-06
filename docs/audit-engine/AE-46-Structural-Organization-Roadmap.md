@@ -1679,3 +1679,6 @@ G3.0.48 run 47598918325 accepted characterization: 675 targeted, 45 new, confirm
 ### F2k.6B.2d.1 P qualification — 2026-12-06
 
 G3.0.49 845 passed; S rejected R2, P advanced with owner approval. G3.0.50 pins P material and extends ordered profile by 63 tests: full 29190 finite walks, actual carried correspondence, eight reached mutants, alias forged-publication discriminator, service/context and replay. Expected 908 targeted, 53 modules, 82 inverse receipts. 2d.2 further boundary/fault/installed candidate and operational evidence required; 2e production cut held. No production change.
+
+
+G3.0.50 run 47606299042 failed 37 finite observer assertions (871 passed, 53 independent); source counter identifier mismatch omitted successful begin events. All eight reached mutations, alias negative and 16 consumer/context/replay tests passed. Correct observer identifier and add three independent calibration cases; rerun same G3.0.50 at corrected commit, 911 expected tests, 83 inverse receipts. No production/candidate change, 2d.1 not accepted yet.

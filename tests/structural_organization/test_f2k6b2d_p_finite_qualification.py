@@ -65,7 +65,7 @@ def observed_p():
                     def forward(*args,**kwargs):
                         counts[k]+=1
                         result=fn(*args,**kwargs)
-                        if k=="begin" and result is not None:
+                        if k=="begins" and result is not None:
                             events.append(("effect",result.token,result.neighbor))
                         return result
                     return forward
@@ -291,3 +291,33 @@ def test_p_actual_replay(kind,record_testsuite_property):
         assert any(k.endswith(":trusted") for k in reach)
     emit(record_testsuite_property,"replay_"+kind,{"predecessor":predecessor.analysis_id,
         "successor":actual.to_dict(),"serialized_equal":True,"reach":reach})
+
+
+# Independent small known-answer checks for the forwarding observer itself.
+# These distinguish the exact original defect (missing begin events) from
+# valid empty traces and from cap-refused attempts that must not be recorded.
+@pytest.mark.parametrize("label,case,expected_events,expected_counts", (
+    ("self_loop", spec.Case("observer","self_loop",("0",),(("0","0","R",0),),"0"),
+     (("candidates","0",((0,"0"),)),("effect",0,"0")),
+     {"state":1,"driver":1,"begins":1,"commits":1}),
+    ("refusal", spec.Case("observer","refusal",("a","b"),
+        (("a","b","R",0),("a","b","R",0)),"a",K=1),
+     (("candidates","a",((0,"b"),(1,"b"))),("effect",0,"b")),
+     {"state":1,"driver":1,"begins":2,"commits":1}),
+    ("empty", spec.Case("observer","empty",("0",),(),"0"),
+     (("candidates","0",()),),{"state":1,"driver":1,"begins":0,"commits":0}),
+), ids=("self_loop","refusal","empty"))
+def test_p_forwarding_observer_known_answers(label,case,expected_events,expected_counts,
+                                             record_testsuite_property):
+    with observed_p() as (counts,events,reach):
+        result,trace,classification=spec.qualify(case)
+        assert tuple(events)==expected_events
+        assert counts==expected_counts
+        assert result.examined_edges==expected_counts["commits"]
+        assert result.stop_reason==("max_traversal_steps" if label=="refusal" else None)
+        assert sum(e[0]=="effect" for e in events)==counts["commits"]
+        if label=="refusal":
+            assert counts["begins"]==counts["commits"]+1
+    emit(record_testsuite_property,"observer_"+label,{"events":events,"counts":counts,
+        "stop":result.stop_reason,"known_answer_equal":True,
+        "scope":"forwarding observer calibration; not additional finite-domain membership"})
