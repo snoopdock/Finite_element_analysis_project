@@ -1767,3 +1767,10 @@ Pre-validation refinement §35.4: calibrate native graph type against actual ins
 #### OI-09 R1 — bounded replay-intent remediation contract (proposed)
 
 [Contract and finite implementation gates](AE-46-S1.20-OI-09-R1-Replay-Intent-Remediation-Contract.md): reconcile current results with earlier F2b.2 and F2h evidence, specify distinct effective selector/depth states, versioned intent identity and legacy refusal/migration. Scope is specification only, no new runtime representation yet. 1468 central/53 independent, 110 reconstructions, 2605 leaves expected. R2 detached contract qualification must precede any production reader/writer or lifecycle change. No further extraction or broad acceptance.
+
+
+R1 accepted: run 47688455329, 1468/1468, 53 independent, 110 reconstructions, 2605 leaves; source and evidence checked. See R1 §7.
+
+#### OI-09 R2a — detached effective intent codec qualification
+
+Restricted test-only codec, reuse F2h.1 actual walk observation and F2h.2 typed arguments, 43 new controls (21 literal roundtrip, 2 distinguishing depth chains, 2 noninjective pairs, 3 request/identity/capture, 9 domain and 6 wire refusal), G3.0.60 expected 1511/1511 over 75 modules, 53 independent, 111 reconstructions and 2608 leaves. See [R2a](AE-46-S1.20-OI-09-R2a-Detached-Intent-Qualification.md). No runtime change; R2b legacy provenance, refusal propagation design and native/installed sidecar qualification remain pending. Further extraction HOLD.
