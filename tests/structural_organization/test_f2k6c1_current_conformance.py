@@ -5,6 +5,7 @@ Seven whole modules are restored unchanged; the rest are explicitly held.
 Observe adapter delivery, admitted occurrences and actual pending effects
 without replacing any guarded producer or walk method.
 """
+from collections.abc import Iterator
 from contextlib import ExitStack
 from dataclasses import replace
 import hashlib
@@ -156,6 +157,85 @@ def delta(before,after):
     return None if before is None else {key:after[key]-value for key,value in before.items()}
 
 
+def observe_delivery(records, completed):
+    """Observe the actual delivery without draining a one-shot iterator.
+
+    NetworkX returns an iterator over an already materialized list. The
+    consumer still pulls each original record, once and in the original order.
+    Publish a completed batch only on exhaustion. Tuple returns keep identity.
+    """
+    if isinstance(records, Iterator):
+        def forward():
+            seen = []
+            for record in records:
+                seen.append(record)
+                yield record
+            completed(seen)
+        return forward()
+    completed(records)
+    return records
+
+
+def test_observer_iterator_single_pass_and_identity(record_testsuite_property):
+    items = [object(), object(), object()]
+    pulled, completed = [], []
+    def source():
+        for i, item in enumerate(items):
+            pulled.append(i)
+            yield item
+    original = source()
+    delivery = observe_delivery(original, lambda rows: completed.append(tuple(rows)))
+    assert isinstance(delivery, Iterator)
+    assert pulled == completed == []
+    received = list(delivery)
+    assert pulled == [0,1,2] and len(completed) == 1
+    assert len(received) == len(items) == len(completed[0])
+    assert all(a is b is c for a,b,c in zip(items,received,completed[0]))
+    assert list(delivery) == [] and list(original) == []
+    assert len(completed) == 1
+    emit(record_testsuite_property,"observer_iterator",{
+        "pulls":pulled,"completed_batches":len(completed),"same_objects":True})
+
+
+def test_observer_tuple_identity(record_testsuite_property):
+    original = (object(),object())
+    completed = []
+    delivery = observe_delivery(original,completed.append)
+    assert delivery is original and len(completed) == 1 and completed[0] is original
+    emit(record_testsuite_property,"observer_tuple",{"same_batch":True,"completed_batches":1})
+
+
+def test_observer_partial_delivery_not_completed(record_testsuite_property):
+    items = (object(),object())
+    pulled,completed = [],[]
+    def source():
+        for i,item in enumerate(items):
+            pulled.append(i)
+            yield item
+    original = source()
+    delivery = observe_delivery(original,completed.append)
+    assert next(delivery) is items[0] and pulled == [0] and not completed
+    delivery.close()
+    assert pulled == [0] and not completed
+    original.close()
+    emit(record_testsuite_property,"observer_partial",{"pulls":pulled,"completed_batches":0})
+
+
+def test_observer_iterator_fault_identity(record_testsuite_property):
+    marker = RuntimeError("native delivery sentinel")
+    item = object()
+    completed = []
+    def source():
+        yield item
+        raise marker
+    delivery = observe_delivery(source(),completed.append)
+    assert next(delivery) is item and not completed
+    with pytest.raises(RuntimeError) as caught:
+        next(delivery)
+    assert caught.value is marker and not completed
+    emit(record_testsuite_property,"observer_fault",{"exception_identity":True,"completed_batches":0})
+
+
 @pytest.mark.parametrize("backend",BACKENDS)
 @pytest.mark.parametrize("label,case",obs.CASES,ids=[label for label,_ in obs.CASES])
 def test_actual_trusted_delivery_and_effect(backend,label,case,record_testsuite_property):
@@ -206,26 +286,27 @@ def test_actual_trusted_delivery_and_effect(backend,label,case,record_testsuite_
                 assert w._binding_policy(engine)
                 records = local(node,direction)
                 assert obs.enum_value(direction) == case.direction
-                tokens = []
-                for record in records:
-                    t = record.occurrence_id
-                    assert type(t) is int and 0 <= t < len(case.edges)
-                    u,v,r,p = case.edges[t]
-                    assert (record.source_id,record.target_id,record.relation_type,
-                            record.attributes,record.metadata) == (u,v,r,{"variant":p},{})
-                    if backend == "networkx":
-                        assert record.backend_edge_ref == (u,v,sum(
-                            e[:2] == (u,v) for e in case.edges[:t]))
-                    elif backend == "scipy":
-                        assert record.backend_edge_ref == ("scipy",case.vertices.index(u),
-                            case.vertices.index(v),t)
-                    else:
-                        assert record.backend_edge_ref == ("igraph",t,t)
-                    tokens.append(t)
-                independent = tuple(t for t,_ in spec.incidences(replace(case,selector=None),node))
-                assert tuple(tokens) == (independent if backend == "networkx" else tuple(sorted(independent)))
-                batches.append((node,tuple(tokens)))
-                return records
+                def completed(delivered):
+                    tokens = []
+                    for record in delivered:
+                        t = record.occurrence_id
+                        assert type(t) is int and 0 <= t < len(case.edges)
+                        u,v,r,p = case.edges[t]
+                        assert (record.source_id,record.target_id,record.relation_type,
+                                record.attributes,record.metadata) == (u,v,r,{"variant":p},{})
+                        if backend == "networkx":
+                            assert record.backend_edge_ref == (u,v,sum(
+                                e[:2] == (u,v) for e in case.edges[:t]))
+                        elif backend == "scipy":
+                            assert record.backend_edge_ref == ("scipy",case.vertices.index(u),
+                                case.vertices.index(v),t)
+                        else:
+                            assert record.backend_edge_ref == ("igraph",t,t)
+                        tokens.append(t)
+                    independent = tuple(t for t,_ in spec.incidences(replace(case,selector=None),node))
+                    assert tuple(tokens) == (independent if backend == "networkx" else tuple(sorted(independent)))
+                    batches.append((node,tuple(tokens)))
+                return observe_delivery(records,completed)
             stack.enter_context(patch.object(engine.adapter,"iter_adjacent_edge_occurrences",deliver))
         result = obs.call(engine,case)
     assert not pending and w._binding_policy(engine)

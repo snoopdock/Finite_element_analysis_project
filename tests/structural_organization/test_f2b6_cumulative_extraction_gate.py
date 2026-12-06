@@ -785,6 +785,14 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+F2K6C1_CORRECTION_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "13848b3c51f033eac7211838d8a2000886ad532a",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py": "9c843e88b24a21bacfa24705230aa4fff76d866d",
+    "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "84c8e982c91a3f5609133d6f7aae3eac3a039ede",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "c6f57a4ee27682cbd8935d6c879384e67ade8b93",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "1bc988ca8b0dd5da78827556aa2cf899be6279fc",
+}
+F2K6C1_FAILED_TREE = "f3c19fd76c7c2702a2f3b6f5e3891060b3337c59"
 F2K6C1_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "0ebdb6941d2b65f2f5ba738dd526358b9e95585a",
     "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "4ef404828b9fc3deabe0cc60eaef1dee5de54024",
@@ -1092,7 +1100,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    tested_f2k6b2e = restore_rows(rows, F2K6C1_ORIGINALS, F2K6C1_ADDITIONS)
+    failed_f2k6c1 = restore_rows(rows, F2K6C1_CORRECTION_ORIGINALS, set())
+    assert git_tree(failed_f2k6c1) == F2K6C1_FAILED_TREE
+    record_testsuite_property("f2k6c1_correction_reconstructed_failed_tree", F2K6C1_FAILED_TREE)
+    tested_f2k6b2e = restore_rows(failed_f2k6c1, F2K6C1_ORIGINALS, F2K6C1_ADDITIONS)
     assert git_tree(tested_f2k6b2e) == F2K6B2E_TESTED_TREE
     record_testsuite_property("f2k6c1_reconstructed_f2k6b2e_tested_tree", F2K6B2E_TESTED_TREE)
     tested_f2k6b2d2d = restore_rows(tested_f2k6b2e, F2K6B2E_ORIGINALS, F2K6B2E_ADDITIONS)

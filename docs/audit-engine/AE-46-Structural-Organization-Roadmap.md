@@ -1712,3 +1712,6 @@ G3.0.54 accepted (47641083695, 1207/1207; 25 operational controls). Promote four
 #### F2k.6C.1 — first staged historical migration and actual U delivery/fault conformance
 
 G3.0.55 accepted (47643144324, 519/519; actual production U). Reconcile 42 historical modules, restore seven unchanged modules (372 historical identities), add 32 actual trusted delivery/pending-effect cells, seven reached fault controls and one inventory test. G3.0.56 planned 931 targets, 58 modules; 35 historical modules remain pending. See traversal boundary §30. No production changes, no final 6C or broad regression claim.
+
+
+G3.0.56 first run 47644978750 failed 7/931 due to observer draining NetworkX single-pass iterator; all 519 retained and 372 restored historical identities passed. Correct forwarding at consumer pull/exhaustion, preserve original oracle and all case identities; add four observer calibration controls. Same profile rerun expected 935 targeted, 90 inverse receipts; production unchanged. See §30.4. No 6C.1 acceptance pending rerun.

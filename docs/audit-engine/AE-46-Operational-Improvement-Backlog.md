@@ -680,3 +680,6 @@ G3.0.54 confirms 128 retrieved/64 eligible/1 examined occurrences for native cap
 ### F2k.6C.1 — historical migration ledger and observation scope (open, 2026-12-06)
 
 G3.0.55 confirms production U, resource and telemetry limitations; repeated ru_maxrss=166792 KiB at 64 MiB RLIMIT_AS reinforces lifecycle accounting OI, not an allocation inference. Node runtime lifecycle warning persists. Stage 42-module historical migration: seven unchanged modules restored, 35 pending with explicit inventory; source pins and historical experiments are not silently weakened or counted as current acceptance. New trusted observers do not replace guarded methods; adapter-delivery evidence is not low-level native instruction evidence. Remaining reached mutation/consumer migration, graph-tool/SNAP and dependency closure remain open. No OI closure or production change.
+
+
+F2k.6C.1 observation interference (2026-12-06): run 47644978750 exposed test-only iterator exhaustion (NetworkX iter(list) vs SciPy/igraph tuple). Preserve failed evidence; correct observer forwarding, completed-delivery lifecycle and add four calibration controls. No production defect inferred from this observer failure; broader observer transparency and native attestation remain open. Rerun pending; no OI closure. Node deprecation persists.
