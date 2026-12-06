@@ -691,3 +691,6 @@ F2k.6C.2 (2026-12-06): corrected observer passed G3.0.56; bounded iterator-obser
 
 
 F2k.6C.3 (2026-12-06): G3.0.57 accepted within bounded mutation scope, no OI closure. Historical fixed census/source pins frozen instead of rewritten; eight mixed modules selectively migrated, nine frozen source-specific cases and 14 untouched modules explicitly retained. New HEAD census is conservative static evidence, not resolved call graph; replay selector intent limitations, legacy observation routes and native operation attestation remain open. Resource/RSS, cancellation, graph-tool/SNAP, clean dependency closure, Node deprecation and broad regression remain open. No production modification.
+
+
+F2k.6C.4 (2026-12-06): historical source-specific tests require explicit collection handling before broad regression; frozen evidence remains tied to measured revisions, not a blanket skip/waiver. 14 historical module dispositions and nine frozen partial procedures inventoried, current controls added for remaining identified production boundaries. Unmatched detailed predicates, hostile/native attestation, resource/RSS accounting, cancellation, graph-tool/SNAP, clean dependency closure, Node deprecation and broad regression remain open. No OI closure, production changes or current acceptance pending rerun.

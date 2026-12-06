@@ -1727,3 +1727,8 @@ Pre-validation refinement §31.4: bind negative-control code to live module glob
 #### F2k.6C.3 — selective historical procedure migration, current census, consumers and native faults
 
 G3.0.57 accepted (47648026292, 1262/1262, 92 tree inverses, eight reached mutants). Restore unchanged F2i.2 (12 cases), select 91 historical behavior procedures/cases from eight mixed modules with explicit nine frozen source-dependent cases and remapped current identities; four new current census, 16 actual service, four replay, two context, six native fault controls and inventory. G3.0.58 expected 1398 targeted/73 modules, 93 inverse receipts. 14 untouched and eight partial modules remain to adjudicate; no production change or broad regression. See traversal boundary §32.
+
+
+#### F2k.6C.4 — historical disposition and production boundary gap controls
+
+G3.0.58 accepted (47649598924, 1398/1398, 93 inverse receipts). Reconcile all 42 historical modules: 20 fully restored, eight partial with nine frozen procedures, 14 historical-only modules (1263 cases). Preserve all originals and identify scope successor evidence; no blanket current equivalence. 70 current controls for legacy mutations, effective binding, alias positional discrimination, offline checker controls, final integrity/publication. G3.0.59 planned 1468 targeted/74 modules, 94 inverses. See §33; 6C adjudication pending validation; regression collection handling remains explicit.
