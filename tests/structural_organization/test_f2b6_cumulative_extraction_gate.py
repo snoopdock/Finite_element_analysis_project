@@ -785,6 +785,15 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+F2K6D3_CORRECTION_ORIGINALS = {
+    "tests/structural_organization/test_f2k6d3_consumer_operational.py": "0ef23036ff6c519eff51252a10511e420ec98d84",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "d11f2f9a5bb10d39d1eba061372a20a1785288d7",
+    "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "a53b28c92d254757c1174f2077983482f305602e",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "37ac79c8bded0df087070409965e6ec6713c879e",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "9107318e83fba9f8b6ed41672d0b13b1e0a4e3f1",
+    ".github/workflows/f2k6d3_consumer_operational.yml": "22f430f0d4191b0307d00ae124e829621c8834dc",
+}
+F2K6D3_FAILED_TREE = "679e5dcc1d19798240ae311dfd81ea9b37855a45"
 F2K6D3_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "a944323a081c468f65ec2c6d23dc5ef7cd16e8c2",
     "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "1726e7873eac23cb785d1ef26b455dd945305d3f",
@@ -1183,7 +1192,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    parent_f2k6d3 = restore_rows(rows, F2K6D3_ORIGINALS, F2K6D3_ADDITIONS)
+    failed_f2k6d3 = restore_rows(rows, F2K6D3_CORRECTION_ORIGINALS, set())
+    assert git_tree(failed_f2k6d3) == F2K6D3_FAILED_TREE
+    record_testsuite_property("f2k6d3_correction_reconstructed_failed_tree", F2K6D3_FAILED_TREE)
+    parent_f2k6d3 = restore_rows(failed_f2k6d3, F2K6D3_ORIGINALS, F2K6D3_ADDITIONS)
     assert git_tree(parent_f2k6d3) == F2K6D3_PARENT_TREE
     record_testsuite_property("f2k6d3_reconstructed_concurrent_parent_tree", F2K6D3_PARENT_TREE)
     central_f2k6d2 = restore_rows(parent_f2k6d3, F2K6D3_CENTRAL_OI_ORIGINAL, set())

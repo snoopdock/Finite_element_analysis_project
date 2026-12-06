@@ -1181,3 +1181,6 @@ B. Two derivations of a claim have Boolean lineage P=(r AND a) OR (r AND b)=r AN
 
 
 F2k.6D.3a: 6D.2 actual 1025-occurrence read/6152 native binding calls for one examination; eager native reads and full audit not constrained by step cap. Replay implementation chooses reference backend for native predecessor; backend selection preservation not established. Separate resource audit, effect-failure accounting, lifecycle and isolated installed-wheel controls added; full locked closure, cancellation/resource governance, host vs native timing, bridge/catalog integration and broader regression remain open. Bridge is typed linkage, not fabricated central run. Historical archive expiry/access is a new operational risk. No OI closure before live evidence.
+
+
+6D.3a measured failure: reusable observer coupled to eager historical procedure imports and unrelated jsonschema; corrected test-only boundary, original predicates retained. Future extract dependency-light shared observer module when historical gate permits; avoid duplication drift with source/AST pin. Historical evidence bridge positive verified; expiry and negative-control obligations remain open. No production modification or current milestone closure.

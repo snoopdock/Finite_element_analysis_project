@@ -3,7 +3,9 @@
 Selected and parity execution, projection audit, native delivery and effects
 remain distinct. Explicit environment paths do not imply locked closure.
 """
+import ast
 from contextlib import contextmanager, ExitStack
+import inspect
 from dataclasses import replace
 import gc
 import hashlib
@@ -19,7 +21,6 @@ import zipfile
 import pytest
 
 import test_f1_packaging_baseline as packaging
-import test_f2k6c3_consumer_conformance as consumer
 import test_f2k6d1_optional_native as prior
 import test_f2k6d2_native_integrity as operation
 
@@ -35,6 +36,78 @@ ARCHIVES={"central":"ca57ab56dd17360ca7a5f4d79941fc477b4ad7aa1c70e890c07a7614e36
 def emit(record,label,value):
     record("f2k6d3_"+label,spec.wire({"backend":BACKEND,"source":os.environ["AE46_SOURCE_SHA"],
         "baseline":BASE,"baseline_archives":ARCHIVES,**value}))
+
+
+# Verbatim 6C.3 observer and descriptor functions, without importing that
+# module's eager historical test-selection machinery.
+@contextmanager
+def observe_drives():
+    """Observe actual provider admission and synchronous projection per drive.
+
+    Separate actual native and parity-reference executions by receiver.
+    Retain the returned State, not a reconstructed substitute.
+    """
+    calls,active = [],[]
+    original_drive,original_admit = k.drive,w._binding_admit
+    def admit(receiver,node,rows):
+        assert active and w._binding_policy(receiver)
+        row = active[-1]
+        if row["receiver"] is None:
+            row["receiver"] = receiver
+        assert row["receiver"] is receiver
+        result = original_admit(receiver,node,rows)
+        assert result is rows and type(result) is k.SealedRows
+        tokens = tuple((k.token_at(rows,i),n) for i,(edge,n) in enumerate(rows))
+        assert all(type(t) is int and receiver.graph.edges[t] is edge
+                   for (t,_),(edge,_) in zip(tokens,rows))
+        row["events"].append(("candidates",node,tokens))
+        return result
+    def drive(root,depth_limit,step_limit,visited_limit,provider,effect):
+        row = {"root":root,"bounds":(depth_limit,step_limit,visited_limit),
+               "receiver":None,"events":[],"state":None}
+        calls.append(row)
+        active.append(row)
+        def project(pending,edge):
+            receiver = row["receiver"]
+            assert receiver is not None and w._binding_policy(receiver)
+            assert type(pending.token) is int and receiver.graph.edges[pending.token] is edge
+            value = effect(pending,edge)
+            row["events"].append(("effect",pending.token,value.evidence_id))
+            return value
+        try:
+            state = original_drive(root,depth_limit,step_limit,visited_limit,provider,project)
+            row["state"] = state
+            assert tuple((e.incidence.token,e.value.evidence_id) for e in state.steps) == tuple(
+                (event[1],event[2]) for event in row["events"] if event[0]=="effect")
+            return state
+        finally:
+            assert active.pop() is row
+    with patch.object(w,"_binding_admit",admit),patch.object(k,"drive",drive):
+        yield calls
+    assert not active
+
+
+def describe(row):
+    state = row["state"]
+    return {"receiver":None if row["receiver"] is None else type(row["receiver"]).__name__,
+        "root":row["root"],"bounds":row["bounds"],"events":row["events"],
+        "examined":None if state is None else state.examined,
+        "stop":None if state is None else state.stop_reason,
+        "hits":None if state is None else [(h.node,h.depth) for h in state.hits]}
+
+
+def test_observer_source_equivalence(record_testsuite_property):
+    path=ROOT/"tests/structural_organization/test_f2k6c3_consumer_conformance.py"
+    raw=path.read_bytes()
+    assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()=="a37689e97cb07430417f401028d3e6f62f6c65e2"
+    source=ast.parse(raw)
+    for function in (observe_drives,describe):
+        previous=[node for node in source.body if isinstance(node,ast.FunctionDef) and node.name==function.__name__]
+        assert len(previous)==1
+        assert ast.dump(ast.parse(inspect.getsource(function)).body[0])==ast.dump(previous[0])
+    assert "test_f2k6c3_consumer_conformance" not in sys.modules
+    emit(record_testsuite_property,"observer_equivalence",{"source_blob":"a37689e97cb07430417f401028d3e6f62f6c65e2",
+        "exact_ast":True,"historical_module_not_imported":True})
 
 
 @contextmanager
@@ -77,7 +150,7 @@ def test_actual_optional_native_service(kind,record_testsuite_property):
             rows=original(node,direction)
             delivered.append((node,obs.enum_value(direction),[r.occurrence_id for r in rows]))
             return rows
-        with patch.object(engine.adapter,"iter_adjacent_edge_occurrences",local),consumer.observe_drives() as calls:
+        with patch.object(engine.adapter,"iter_adjacent_edge_occurrences",local),observe_drives() as calls:
             answer=service.analyze(query)
         selected=[r for r in calls if r["receiver"] is engine]
         parity=[r for r in calls if r["receiver"] is not engine]
@@ -103,7 +176,7 @@ def test_actual_optional_native_service(kind,record_testsuite_property):
         assert answer.evidence and answer.analysis_type.value==kind.lower()
         if kind=="PATH":
             assert answer.discovered_entities==("b",) and answer.metadata["path_length"]==1
-        value={"selected":[consumer.describe(r) for r in selected],"parity":[consumer.describe(r) for r in parity],
+        value={"selected":[describe(r) for r in selected],"parity":[describe(r) for r in parity],
                 "delivered":delivered,"delta":counts,"analysis_execution":execution,
                 "projection_reads":projection,"report_sha256":hashlib.sha256(spec.wire(answer.to_dict()).encode()).hexdigest(),
                 "published":True,"unobserved_serialized_equal":True}
@@ -117,13 +190,13 @@ def test_native_predecessor_reference_replay(kind,record_testsuite_property):
         (("a","b","IMPORTS",0),("b","c","IMPORTS",0)),"a")
     query=query_for(kind,"f2k6d3-replay-"+kind)
     with service_for(case) as (service,engine):
-        with consumer.observe_drives() as before:
+        with observe_drives() as before:
             predecessor=service.analyze(query)
         assert len([r for r in before if r["receiver"] is engine])==1
         assert predecessor.metadata["computation_backend"]==BACKEND
     after=spec.build_graph(replace(case,edges=case.edges+(("a","c","IMPORTS",1),)))
     expected=replay.replay_analysis(predecessor,graph=after,semantic_context=predecessor.semantic_context)
-    with consumer.observe_drives() as calls:
+    with observe_drives() as calls:
         answer=replay.replay_analysis(predecessor,graph=after,semantic_context=predecessor.semantic_context)
     assert answer.status is replay.ReplayStatus.REPLAYED and answer.analysis is not None
     assert answer.to_dict()==expected.to_dict()
@@ -132,7 +205,7 @@ def test_native_predecessor_reference_replay(kind,record_testsuite_property):
     assert answer.analysis.metadata["computation_backend"]=="python_reference_traversal"
     emit(record_testsuite_property,"replay_"+kind,{"predecessor_backend":BACKEND,
         "successor_backend":"python_reference_traversal","backend_preserved":False,
-        "actual_drive":consumer.describe(calls[0]),"successor":answer.to_dict()})
+        "actual_drive":describe(calls[0]),"successor":answer.to_dict()})
 
 
 def test_service_native_refusal_before_publication(record_testsuite_property):
