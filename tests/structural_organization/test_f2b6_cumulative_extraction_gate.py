@@ -785,6 +785,14 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+F2K6C2_REFINEMENT_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "8c85759955d5d34c91232b358d8d81d1f032fdcf",
+    "tests/structural_organization/test_f2k6c2_mutation_conformance.py": "b8b65c05c2899b842eea170921792f619bb15480",
+    "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "c4d44dfec74c8a4a5276dd43e004f0f7491be026",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "8001562e73553afb5b28fe0a64fb6fc174c94380",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "be25e4a765bebb48ff767a11b5f1edafcba1a91f",
+}
+F2K6C2_DRAFT_TREE = "d6a118debbdf43f6782606557cb758543d9335d1"
 F2K6C2_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "184628c59f2ee10fb04794146a7e0dbe5f253f05",
     "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "32e83ad8ccc14b05b2eaa5d445cd0eb8a42d23ca",
@@ -1108,7 +1116,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    tested_f2k6c1 = restore_rows(rows, F2K6C2_ORIGINALS, F2K6C2_ADDITIONS)
+    draft_f2k6c2 = restore_rows(rows, F2K6C2_REFINEMENT_ORIGINALS, set())
+    assert git_tree(draft_f2k6c2) == F2K6C2_DRAFT_TREE
+    record_testsuite_property("f2k6c2_refinement_reconstructed_draft_tree", F2K6C2_DRAFT_TREE)
+    tested_f2k6c1 = restore_rows(draft_f2k6c2, F2K6C2_ORIGINALS, F2K6C2_ADDITIONS)
     assert git_tree(tested_f2k6c1) == F2K6C1_TESTED_TREE
     record_testsuite_property("f2k6c2_reconstructed_f2k6c1_tested_tree", F2K6C1_TESTED_TREE)
     failed_f2k6c1 = restore_rows(tested_f2k6c1, F2K6C1_CORRECTION_ORIGINALS, set())

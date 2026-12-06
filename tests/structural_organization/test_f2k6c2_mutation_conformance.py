@@ -9,6 +9,7 @@ from contextlib import ExitStack
 import difflib
 import hashlib
 from pathlib import Path
+from types import FunctionType
 from unittest.mock import patch
 
 import pytest
@@ -235,7 +236,7 @@ def compile_changed(path,methods,base,changed,reached):
         return {"outgoing":w.TraversalDirection.INCOMING,
                 "incoming":w.TraversalDirection.OUTGOING,
                 "both":w.TraversalDirection.BOTH}[direction.value]
-    namespace = dict(vars(module),_reach=mark,_reverse=reverse)
+    namespace = dict(vars(module))
     for name in methods:
         x = next(n for n in a.body if isinstance(n,ast.FunctionDef) and n.name == name)
         y = next(n for n in z.body if isinstance(n,ast.FunctionDef) and n.name == name)
@@ -245,11 +246,18 @@ def compile_changed(path,methods,base,changed,reached):
         future = [n for n in after.body if isinstance(n,ast.ImportFrom) and n.module == "__future__"]
         executable = ast.Module(body=future+[y],type_ignores=[])
         exec(compile(executable,"<f2k6c2:"+name+">","exec"),namespace)
-        variants[name] = namespace[name]
+        compiled = namespace[name]
+        # Execute with actual live module globals, including active observers.
+        variant = FunctionType(compiled.__code__, actual.__globals__, name,
+                               compiled.__defaults__, compiled.__closure__)
+        variant.__kwdefaults__ = compiled.__kwdefaults__
+        variant.__annotations__ = compiled.__annotations__
+        assert variant.__globals__ is actual.__globals__ is vars(module)
+        variants[name] = variant
         a.body.remove(x)
         z.body.remove(y)
     assert ast.dump(before) == ast.dump(after)
-    return cls,variants
+    return module,cls,variants,mark,reverse
 
 
 def observe(case, trusted):
@@ -288,6 +296,9 @@ def observe(case, trusted):
             k,"drive",wraps=k.drive) as driver:
         result = prior.obs.call(engine,case)
     assert driver.call_count == 1 and len(raw) == 2
+    # Every reached expansion must be observed; an empty batch still emits
+    # its admission event (including the reverse-direction mutant).
+    assert events and events[0][0] == "candidates"
     assert w._binding_policy(engine) is trusted
     return result,spec.Observation(tuple(events),*raw)
 
@@ -301,9 +312,11 @@ def test_reached_current_production_mutation(name,record_testsuite_property):
     spec.check_prefix(case,good,trace)
     path,methods,base,changed = mutation(name)
     reached = []
-    cls,variants = compile_changed(path,methods,base,changed,reached)
+    module,cls,variants,mark,reverse = compile_changed(path,methods,base,changed,reached)
     original = {method:getattr(cls,method) for method in methods}
     with ExitStack() as stack:
+        stack.enter_context(patch.object(module,"_reach",mark,create=True))
+        stack.enter_context(patch.object(module,"_reverse",reverse,create=True))
         for method,variant in variants.items():
             stack.enter_context(patch.object(cls,method,variant))
         bad,bad_trace = observe(case,path == NEUTRAL)
