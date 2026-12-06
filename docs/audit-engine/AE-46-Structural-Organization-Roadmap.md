@@ -1697,3 +1697,8 @@ G3.0.51 accepted U within measured scope, 1037 passed, 84 P/U controls, 38 measu
 #### F2k.6B.2d.2c — final-policy qualification and isolated extraction candidate
 
 G3.0.52 passed on 195ce226b4b60cf4ab96d7b11f2897c7baba3748 (run 47630590309; evidence and CAS catalog verified). Exact test count not independently inspected. G3.0.53 adds 38 finite T2+ comparisons, materialized candidate boundary and installed-wheel probes. Candidate source overlay only; Audit policy remains outside neutral GE; no production extraction acceptance. See traversal boundary §27. Operational qualification d.2d, production correction 2e and broad regression remain gated.
+
+
+#### F2k.6B.2d.2d — installed Candidate U operational qualification
+
+G3.0.53 accepted (run 47635464535, 1182/1182, 29190 final-policy walks, 38 trace comparisons, verified installed wheel). G3.0.54 adds 25 operational controls on the identical measured four-source overlay: exact shape/cap counts, traced Python allocations, selected object lifetime, injected faults, Linux child address-space exhaustion and recovery, Audit/native retrieval and fault telemetry. No backend performance contest or runtime resource policy. See traversal boundary §28. Production correction 2e, test migration, native dependency closure/graph-tool/SNAP and broad regression remain gated.
