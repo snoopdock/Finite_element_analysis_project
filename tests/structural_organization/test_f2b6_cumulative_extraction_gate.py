@@ -785,6 +785,14 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+F2K6C3_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "2a088cc8db03984425608016cef0c4eeeed6a637",
+    "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "94dbd4d540600fe855ff9ec199046204583bcab4",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "5b815aefba27714d523d8f0fe75fbc29c5761739",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "74f53068174bbebbd50c0049b29895c979496726",
+}
+F2K6C3_ADDITIONS = {"tests/structural_organization/test_f2k6c3_consumer_conformance.py", "validation/profiles/G3.0.58.yaml"}
+F2K6C2_TESTED_TREE = "66c9a7c37074d7a7f7bccf22d3630b8f3d58df9c"
 F2K6C2_REFINEMENT_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "8c85759955d5d34c91232b358d8d81d1f032fdcf",
     "tests/structural_organization/test_f2k6c2_mutation_conformance.py": "b8b65c05c2899b842eea170921792f619bb15480",
@@ -1044,7 +1052,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2591
+EXPECTED_ENTRY_COUNT = 2593
 
 
 def blob_id(data):
@@ -1116,7 +1124,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    draft_f2k6c2 = restore_rows(rows, F2K6C2_REFINEMENT_ORIGINALS, set())
+    tested_f2k6c2 = restore_rows(rows, F2K6C3_ORIGINALS, F2K6C3_ADDITIONS)
+    assert git_tree(tested_f2k6c2) == F2K6C2_TESTED_TREE
+    record_testsuite_property("f2k6c3_reconstructed_f2k6c2_tested_tree", F2K6C2_TESTED_TREE)
+    draft_f2k6c2 = restore_rows(tested_f2k6c2, F2K6C2_REFINEMENT_ORIGINALS, set())
     assert git_tree(draft_f2k6c2) == F2K6C2_DRAFT_TREE
     record_testsuite_property("f2k6c2_refinement_reconstructed_draft_tree", F2K6C2_DRAFT_TREE)
     tested_f2k6c1 = restore_rows(draft_f2k6c2, F2K6C2_ORIGINALS, F2K6C2_ADDITIONS)
@@ -1660,6 +1671,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert mutation_conformance["target_tests"] == conformance["target_tests"] + ["tests/structural_organization/test_f2e4_edge_projection.py","tests/structural_organization/test_f2f3_witness_qualification.py","tests/structural_organization/test_f2f4_extraction_boundary.py","tests/structural_organization/test_f2g1_analyzer_binding.py","tests/structural_organization/test_f2g3_detached_binding.py","tests/structural_organization/test_f2g3_r2_verification_boundary.py","tests/structural_organization/test_f2g3_r3_evidence_bundle.py","tests/structural_organization/test_f2g3_r4_independent_qualification.py","tests/structural_organization/test_f2g4_integration_boundary.py","tests/structural_organization/test_f2h1_public_operation_boundary.py","tests/structural_organization/test_f2h2_operation_contract.py","tests/structural_organization/test_f2h3_operation_bridge.py","tests/structural_organization/test_f2k6c2_mutation_conformance.py"]
     assert len(set(mutation_conformance["target_tests"])) == 71
     assert mutation_conformance["regression"] == conformance["regression"]
+    consumer_conformance = profile("G3.0.58")
+    assert consumer_conformance["id"] == "G3.0.58"
+    assert consumer_conformance["target_tests"] == mutation_conformance["target_tests"] + ["tests/structural_organization/test_f2i2_selector_preparation_contract.py","tests/structural_organization/test_f2k6c3_consumer_conformance.py"]
+    assert len(set(consumer_conformance["target_tests"])) == 73
+    assert consumer_conformance["regression"] == mutation_conformance["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

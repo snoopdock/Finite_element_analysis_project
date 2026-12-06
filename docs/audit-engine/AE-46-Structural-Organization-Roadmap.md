@@ -1722,3 +1722,8 @@ G3.0.56 first run 47644978750 failed 7/931 due to observer draining NetworkX sin
 Corrected G3.0.56 accepted (47645674629, 935/935, 90 tree inverses, 32/32 actual delivery, four calibration controls). Restore 12 more unchanged historical modules (318 measured historical cases) and eight reached actual-source computational mutants plus inventory. G3.0.57 expected 1262 targeted, 71 modules; 23 pending historical modules. See traversal boundary §31. Production unchanged; no final 6C or full regression claim.
 
 Pre-validation refinement §31.4: bind negative-control code to live module globals so the guarded direction mutant cannot bypass the admission observer. Preserve draft inverse; 92 expected receipts, 1262 tests unchanged.
+
+
+#### F2k.6C.3 — selective historical procedure migration, current census, consumers and native faults
+
+G3.0.57 accepted (47648026292, 1262/1262, 92 tree inverses, eight reached mutants). Restore unchanged F2i.2 (12 cases), select 91 historical behavior procedures/cases from eight mixed modules with explicit nine frozen source-dependent cases and remapped current identities; four new current census, 16 actual service, four replay, two context, six native fault controls and inventory. G3.0.58 expected 1398 targeted/73 modules, 93 inverse receipts. 14 untouched and eight partial modules remain to adjudicate; no production change or broad regression. See traversal boundary §32.
