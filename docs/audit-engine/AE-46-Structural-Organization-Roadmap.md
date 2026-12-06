@@ -1753,3 +1753,5 @@ Pre-validation refinement §35.4: calibrate native graph type against actual ins
 6D.2 accepted (49/49 native, 1468/1468 central, 102 reconstructions). 30 new native controls (15 each), retain 49; 79 total, plus typed bridge of exact prior archives to central CAS. 1468 central/105 reconstructions. See §36. 6D.3b verifies new live evidence and bridge negative controls, adjudicates residual scope. No production edits.
 
 6D.3a correction §36.4: historical bridge passed; both native jobs failed during collection (jsonschema via eager historical imports). Verbatim isolated observer with AST/source pin and no-import control; expected 81 native, 1468 central/106 reconstructions. No production or dependency expansion.
+
+6D.3a second correction §36.5: 75/81 native passed, central 1468/1468 with 106 reconstructions, historical bridge repeated successfully. Correct default-depth assumptions; characterize actual unrestricted PATH replay selector loss separately, add four cases. 85 native, 1468 central/108 reconstructions. Semantic replay defect remains open, no production changes or broad acceptance.

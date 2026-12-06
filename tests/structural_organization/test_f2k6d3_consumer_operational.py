@@ -189,6 +189,9 @@ def test_native_predecessor_reference_replay(kind,record_testsuite_property):
     case=spec.Case("P6D3","replay",("a","b","c"),
         (("a","b","IMPORTS",0),("b","c","IMPORTS",0)),"a")
     query=query_for(kind,"f2k6d3-replay-"+kind)
+    # Match the explicitly constrained 6C.3 successor experiment. Default
+    # intent is separately characterized below; it is not equivalent.
+    query=replace(query,constraints={**query.constraints,"relation_types":["IMPORTS"],"max_depth":2})
     with service_for(case) as (service,engine):
         with observe_drives() as before:
             predecessor=service.analyze(query)
@@ -199,13 +202,82 @@ def test_native_predecessor_reference_replay(kind,record_testsuite_property):
     with observe_drives() as calls:
         answer=replay.replay_analysis(predecessor,graph=after,semantic_context=predecessor.semantic_context)
     assert answer.status is replay.ReplayStatus.REPLAYED and answer.analysis is not None
-    assert answer.to_dict()==expected.to_dict()
+    assert answer.to_dict()==expected.to_dict() and answer.analysis.to_dict()==expected.analysis.to_dict()
     assert len(calls)==1 and type(calls[0]["receiver"]) is w.GraphTraversalEngine
-    assert calls[0]["state"].examined==3
+    row=calls[0]
+    assert row["bounds"]==(2,None,None) and row["state"].examined==3
+    assert [event[1] for event in row["events"] if event[0]=="effect"]==[0,2,1]
+    assert [(hit.node,hit.depth) for hit in row["state"].hits]==[("b",1),("c",1)]
+    assert answer.analysis.parameters["relation_types"]==["IMPORTS"]
     assert answer.analysis.metadata["computation_backend"]=="python_reference_traversal"
+    assert answer.analysis.discovered_entities==(("b",) if kind=="PATH" else ("b","c"))
     emit(record_testsuite_property,"replay_"+kind,{"predecessor_backend":BACKEND,
         "successor_backend":"python_reference_traversal","backend_preserved":False,
-        "actual_drive":describe(calls[0]),"successor":answer.to_dict()})
+        "actual_drive":describe(row),"successor":answer.to_dict(),"analysis":answer.analysis.to_dict(),
+        "scope":"explicit selector and depth; not default-intent replay equivalence"})
+
+
+@pytest.mark.parametrize("kind",("DEPENDENCY","PATH"))
+def test_native_default_intent_replay_characterization(kind,record_testsuite_property):
+    """Characterize defaults and a known semantic defect, not a waiver.
+
+    PATH absent selector means unrestricted; serialized [] means no relations
+    on replay. A passing characterization is evidence of this defect, not
+    successful intent-preserving replay. Separate remediation is required.
+    """
+    replay=importlib.import_module("audit_engine.semantic_audit.evolution.replay")
+    case=spec.Case("P6D3","replay-default",("a","b","c"),
+        (("a","b","IMPORTS",0),("b","c","IMPORTS",0)),"a")
+    query=query_for(kind,"f2k6d3-default-"+kind)
+    with service_for(case) as (service,engine):
+        with observe_drives() as prior_calls:
+            predecessor=service.analyze(query)
+        selected=[row for row in prior_calls if row["receiver"] is engine]
+        assert len(selected)==1
+        assert selected[0]["state"].examined==(1 if kind=="DEPENDENCY" else 2)
+        assert predecessor.metadata["computation_backend"]==BACKEND
+        assert predecessor.discovered_entities==("b",)
+        assert predecessor.parameters["relation_types"]==(["IMPORTS","DEPENDS_ON"] if kind=="DEPENDENCY" else [])
+    evolved=spec.build_graph(replace(case,edges=case.edges+(("a","c","IMPORTS",1),)))
+    direct_service=obs.service_module.SemanticGraphAnalysisService(evolved,semantic_context=predecessor.semantic_context)
+    with observe_drives() as direct_calls:
+        direct=direct_service.analyze(query)
+    with observe_drives() as replay_calls:
+        result=replay.replay_analysis(predecessor,graph=evolved,semantic_context=predecessor.semantic_context)
+    assert result.status is replay.ReplayStatus.REPLAYED and result.analysis is not None
+    assert len(direct_calls)==len(replay_calls)==1
+    assert all(type(row["receiver"]) is w.GraphTraversalEngine for row in (direct_calls[0],replay_calls[0]))
+    successor=result.analysis
+    assert successor.metadata["computation_backend"]=="python_reference_traversal"
+    reconstructed=replay.graph_query_from_analysis(predecessor)
+    assert dict(reconstructed.constraints)==predecessor.parameters
+    if kind=="DEPENDENCY":
+        assert direct_calls[0]["bounds"]==replay_calls[0]["bounds"]==(1,None,None)
+        assert direct_calls[0]["state"].examined==replay_calls[0]["state"].examined==2
+        assert direct_calls[0]["events"]==replay_calls[0]["events"]
+        assert direct.discovered_entities==successor.discovered_entities==("b","c")
+        assert direct.to_dict()==successor.to_dict()
+        preserved=True
+    else:
+        assert "relation_types" not in query.constraints and reconstructed.constraints["relation_types"]==[]
+        assert direct_calls[0]["bounds"]==replay_calls[0]["bounds"]==(10,None,None)
+        assert direct_calls[0]["state"].examined==3 and replay_calls[0]["state"].examined==0
+        assert direct.discovered_entities==("b",) and successor.discovered_entities==()
+        assert direct.status.value=="completed" and successor.status.value=="no_match"
+        assert direct.metadata["path_length"]==1 and successor.metadata["path_length"] is None
+        assert direct.evidence and not successor.evidence
+        assert direct.parameters==successor.parameters and direct.analysis_id==successor.analysis_id
+        assert direct.to_dict()!=successor.to_dict()
+        with pytest.raises(ValueError,match=r"^Analysis identity collision with different content:"):
+            direct_service.analyze(reconstructed)
+        assert direct_service.memory.get(direct.analysis_id)==direct and len(direct_service.memory)==1
+        preserved=False
+    emit(record_testsuite_property,"default_replay_"+kind,{"predecessor_backend":BACKEND,
+        "successor_backend":"python_reference_traversal","intent_preserved":preserved,
+        "known_selector_loss_defect":not preserved,"direct":direct.to_dict(),
+        "replay":successor.to_dict(),"direct_drive":describe(direct_calls[0]),
+        "replay_drive":describe(replay_calls[0]),"reconstructed_constraints":dict(reconstructed.constraints),
+        "qualification":"descriptive defect characterization, not semantic acceptance" if not preserved else "default depth preserved"})
 
 
 def test_service_native_refusal_before_publication(record_testsuite_property):
@@ -382,9 +454,14 @@ service=SemanticGraphAnalysisService(g,traversal_backend=backend)
 engine=service.engine.traversal_engine
 try:
     assert type(engine) is NativeAdapterGraphTraversalEngine and w._binding_policy(engine)
-    answer=engine.walk("a")
-    assert answer==w.GraphTraversalEngine(g).walk("a")
-    assert answer.examined_edges==3 and answer.visited_nodes==("b","c")
+    reference=w.GraphTraversalEngine(g)
+    default=engine.walk("a")
+    assert default==reference.walk("a")
+    assert default.examined_edges==2 and default.visited_nodes==("b",),(default.examined_edges,default.visited_nodes)
+    answer=engine.walk("a",max_depth=2)
+    assert answer==reference.walk("a",max_depth=2)
+    assert answer.examined_edges==3 and answer.visited_nodes==("b","c"),(answer.examined_edges,answer.visited_nodes)
+    assert [step.traversed_to for step in answer.steps]==["b","b","c"]
     report=service.analyze(GraphQuery("f2k6d3-installed",QueryType.DEPENDENCY,("a",),{}))
     assert report.metadata["computation_backend"]==backend and report.evidence
     assert service.memory.get(report.analysis_id)==report
@@ -409,9 +486,11 @@ try:
                 origins[name]=str(path)
             elif any(path.is_relative_to(Path(dep).resolve()) for dep in deps):
                 dependency_origins[name]=str(path)
-    assert origins and engine.native_execution_counter_snapshot()["queries_succeeded"]==2
+    assert origins and engine.native_execution_counter_snapshot()["queries_succeeded"]==3
     print(json.dumps({"backend":backend,"origins":origins,"explicit_dependency_paths":deps,
         "dependency_origins":dependency_origins,"native":native,"report":report.to_dict(),
+        "default_walk":{"examined":default.examined_edges,"visited":default.visited_nodes},
+        "depth_two_walk":{"examined":answer.examined_edges,"visited":answer.visited_nodes},
         "counters":engine.native_execution_counter_snapshot()},sort_keys=True))
 finally:
     if backend=="snap":
