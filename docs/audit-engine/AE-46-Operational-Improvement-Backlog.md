@@ -694,3 +694,5 @@ F2k.6C.3 (2026-12-06): G3.0.57 accepted within bounded mutation scope, no OI clo
 
 
 F2k.6C.4 (2026-12-06): historical source-specific tests require explicit collection handling before broad regression; frozen evidence remains tied to measured revisions, not a blanket skip/waiver. 14 historical module dispositions and nine frozen partial procedures inventoried, current controls added for remaining identified production boundaries. Unmatched detailed predicates, hostile/native attestation, resource/RSS accounting, cancellation, graph-tool/SNAP, clean dependency closure, Node deprecation and broad regression remain open. No OI closure, production changes or current acceptance pending rerun.
+
+6C.4 pre-validation review identified a stale current census count; bound it to cumulative exact HEAD count and retained measured and draft inverses. No OI closure or runtime modification.

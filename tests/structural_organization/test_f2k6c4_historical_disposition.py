@@ -134,7 +134,11 @@ def emit(record,label,value):
 
 def test_historical_disposition_inventory(record_testsuite_property):
     production.pin()
-    assert first.blob("tests/structural_organization/test_f2k6c3_consumer_conformance.py") == "247e405a5201fe24a1137e82dfb69eb60e9b93de"
+    # Current census source is a deliberate count refinement; exact inverse
+    # to the measured predecessor is checked by the cumulative tree gate.
+    from test_f2b6_cumulative_extraction_gate import F2K6C4_REFINEMENT_ORIGINALS
+    assert F2K6C4_REFINEMENT_ORIGINALS["tests/structural_organization/test_f2k6c3_consumer_conformance.py"] == "247e405a5201fe24a1137e82dfb69eb60e9b93de"
+    assert first.blob("tests/structural_organization/test_f2k6c3_consumer_conformance.py") == prior.git(ROOT,"rev-parse","HEAD:tests/structural_organization/test_f2k6c3_consumer_conformance.py").decode().strip()
     full = {row[0] for row in first.RESTORED+second.RESTORED}|{prior.WHOLE[0]}
     partial = {row[0] for row in prior.PARTIAL}
     frozen = {row[0] for row in DISPOSITIONS}

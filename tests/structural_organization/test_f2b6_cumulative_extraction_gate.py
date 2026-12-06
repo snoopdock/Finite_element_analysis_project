@@ -785,6 +785,15 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+F2K6C4_REFINEMENT_ORIGINALS = {
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py": "247e405a5201fe24a1137e82dfb69eb60e9b93de",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py": "8e43f00dd912ff373a0988789e526388013a00a4",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "886a18803a4f81e7007402a4cd972a801b1db85b",
+    "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "070fe79d9fccc41398354553d1f42af4aae74a51",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "8b1e923920b8da7a9f4cea3c300a94879384ae1e",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "60c7c24dfba708a0c9e4e59a9d14270aefe022ba",
+}
+F2K6C4_DRAFT_TREE = "3d1195b6786f300b71bb0ef6bbb345619f1e46cf"
 F2K6C4_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "f9c38b04f654cc6e5f3f964a5fac938274815195",
     "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "0e4d94f8ce987a1c3a064126a4cf70d2a0122cce",
@@ -1132,7 +1141,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    tested_f2k6c3 = restore_rows(rows, F2K6C4_ORIGINALS, F2K6C4_ADDITIONS)
+    draft_f2k6c4 = restore_rows(rows, F2K6C4_REFINEMENT_ORIGINALS, set())
+    assert git_tree(draft_f2k6c4) == F2K6C4_DRAFT_TREE
+    record_testsuite_property("f2k6c4_refinement_reconstructed_draft_tree", F2K6C4_DRAFT_TREE)
+    tested_f2k6c3 = restore_rows(draft_f2k6c4, F2K6C4_ORIGINALS, F2K6C4_ADDITIONS)
     assert git_tree(tested_f2k6c3) == F2K6C3_TESTED_TREE
     record_testsuite_property("f2k6c4_reconstructed_f2k6c3_tested_tree", F2K6C3_TESTED_TREE)
     tested_f2k6c2 = restore_rows(tested_f2k6c3, F2K6C3_ORIGINALS, F2K6C3_ADDITIONS)
