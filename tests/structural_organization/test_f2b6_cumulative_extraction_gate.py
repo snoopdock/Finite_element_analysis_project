@@ -785,6 +785,16 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+F2K6D1_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "241a3e156f122ead3b4c1f57adf23d0cc85ddc19",
+    "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "f69a6896d1e7f2514258f0170bf8992b350cc71c",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "689ec07b8a74e0a6243c9c9c07c958ff1c031f6f",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "1abe18ee00ac85cba3b586e7b7bfcbc79907f1b0",
+}
+F2K6D1_ADDITIONS = {"tests/structural_organization/test_f2k6d1_optional_native.py", ".github/workflows/f2k6d1_optional_native_conformance.yml"}
+F2K6D1_PARENT_TREE = "34766e9f55863eac45ec379745101e94d01f86f8"
+F2K6C4_TESTED_TREE = "8604b69ae3a0c35c734950325e9374eb5cfc24e3"
+F2K6D1_CONCURRENT_OI_ORIGINAL = {"docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "0b4b8da61f97980ba9193a5562a9460a4f538d6d"}
 F2K6C4_REFINEMENT_ORIGINALS = {
     "tests/structural_organization/test_f2k6c3_consumer_conformance.py": "247e405a5201fe24a1137e82dfb69eb60e9b93de",
     "tests/structural_organization/test_f2k6c4_historical_disposition.py": "8e43f00dd912ff373a0988789e526388013a00a4",
@@ -1069,7 +1079,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2595
+EXPECTED_ENTRY_COUNT = 2597
 
 
 def blob_id(data):
@@ -1141,7 +1151,13 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    draft_f2k6c4 = restore_rows(rows, F2K6C4_REFINEMENT_ORIGINALS, set())
+    parent_f2k6d1 = restore_rows(rows, F2K6D1_ORIGINALS, F2K6D1_ADDITIONS)
+    assert git_tree(parent_f2k6d1) == F2K6D1_PARENT_TREE
+    record_testsuite_property("f2k6d1_reconstructed_concurrent_parent_tree", F2K6D1_PARENT_TREE)
+    tested_f2k6c4 = restore_rows(parent_f2k6d1, F2K6D1_CONCURRENT_OI_ORIGINAL, set())
+    assert git_tree(tested_f2k6c4) == F2K6C4_TESTED_TREE
+    record_testsuite_property("f2k6d1_reconstructed_f2k6c4_tested_tree", F2K6C4_TESTED_TREE)
+    draft_f2k6c4 = restore_rows(tested_f2k6c4, F2K6C4_REFINEMENT_ORIGINALS, set())
     assert git_tree(draft_f2k6c4) == F2K6C4_DRAFT_TREE
     record_testsuite_property("f2k6c4_refinement_reconstructed_draft_tree", F2K6C4_DRAFT_TREE)
     tested_f2k6c3 = restore_rows(draft_f2k6c4, F2K6C4_ORIGINALS, F2K6C4_ADDITIONS)

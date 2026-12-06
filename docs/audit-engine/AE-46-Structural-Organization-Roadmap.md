@@ -1734,3 +1734,8 @@ G3.0.57 accepted (47648026292, 1262/1262, 92 tree inverses, eight reached mutant
 G3.0.58 accepted (47649598924, 1398/1398, 93 inverse receipts). Reconcile all 42 historical modules: 20 fully restored, eight partial with nine frozen procedures, 14 historical-only modules (1263 cases). Preserve all originals and identify scope successor evidence; no blanket current equivalence. 70 current controls for legacy mutations, effective binding, alias positional discrimination, offline checker controls, final integrity/publication. G3.0.59 planned 1468 targeted/74 modules, 94 inverses. See §33; 6C adjudication pending validation; regression collection handling remains explicit.
 
 Pre-validation refinement §33.4: current census uses cumulative exact tree count, old measured tree and unexecuted draft preserved. 95 inverse receipts, 1468 cases unchanged.
+
+
+#### F2k.6D.1 — separate optional-native execution qualification
+
+G3.0.59 accepted (47654638982, 1468/1468, 95 inverse receipts). Graph-tool Conda and isolated SNAP Docker jobs each require 11 live native cases and complete receipts; central G3.0.59 rerun with 97 inverse receipts including concurrent OI parent. §34 describes environment, evidence boundaries and follow-up. No backend performance contest or production edits.
