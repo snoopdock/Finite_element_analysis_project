@@ -785,6 +785,15 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+F2K6B2D2C_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "0f4c329aaca472cafa8148a63cfd84574978eb25",
+    "tests/structural_organization/test_f2k6b_occurrence_compatibility.py": "2d7d730dab516aed95d9747379035d1db2afcedd",
+    "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "a85efbe826e5964002d2ea5902089122be3198ce",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "d9019acae2641e395a7dd11034025f53b6fb410a",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "86a908e2cdaba8872e801736f85e112473810d9a",
+}
+F2K6B2D2C_ADDITIONS = {"tests/structural_organization/test_f2k6b2d2c_materialized_candidate.py", "validation/profiles/G3.0.53.yaml"}
+F2K6B2D2B_TESTED_TREE = "0f5ac28f20a7aedeb6f8db6b918d6ae563e1e2af"
 F2K6B2D2B_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "66d3fff73d9dd3b90914e3edc4ab50800cf19472",
     "tests/structural_organization/test_f2k6b_occurrence_compatibility.py": "57e30a570738128c5cd7afda6b1606c75b30c8b3",
@@ -981,7 +990,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2581
+EXPECTED_ENTRY_COUNT = 2583
 
 
 def blob_id(data):
@@ -1053,7 +1062,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    tested_f2k6b2d2a = restore_rows(rows, F2K6B2D2B_ORIGINALS, F2K6B2D2B_ADDITIONS)
+    tested_f2k6b2d2b = restore_rows(rows, F2K6B2D2C_ORIGINALS, F2K6B2D2C_ADDITIONS)
+    assert git_tree(tested_f2k6b2d2b) == F2K6B2D2B_TESTED_TREE
+    record_testsuite_property("f2k6b2d2c_reconstructed_f2k6b2d2b_tested_tree", F2K6B2D2B_TESTED_TREE)
+    tested_f2k6b2d2a = restore_rows(tested_f2k6b2d2b, F2K6B2D2B_ORIGINALS, F2K6B2D2B_ADDITIONS)
     assert git_tree(tested_f2k6b2d2a) == F2K6B2D2A_TESTED_TREE
     record_testsuite_property("f2k6b2d2b_reconstructed_f2k6b2d2a_tested_tree", F2K6B2D2A_TESTED_TREE)
     tested_f2k6b2d1 = restore_rows(tested_f2k6b2d2a, F2K6B2D2A_ORIGINALS, F2K6B2D2A_ADDITIONS)
@@ -1550,6 +1562,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert binding["target_tests"] == unified["target_tests"] + ["tests/structural_organization/test_f2k6b2d2b_effective_binding.py"]
     assert len(set(binding["target_tests"])) == 55
     assert binding["regression"] == unified["regression"]
+    materialized = profile("G3.0.53")
+    assert materialized["id"] == "G3.0.53"
+    assert materialized["target_tests"] == binding["target_tests"] + ["tests/structural_organization/test_f2k6b2d2c_materialized_candidate.py"]
+    assert len(set(materialized["target_tests"])) == 56
+    assert materialized["regression"] == binding["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

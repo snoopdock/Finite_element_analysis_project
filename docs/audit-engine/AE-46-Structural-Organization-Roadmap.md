@@ -1692,3 +1692,8 @@ G3.0.50 run 47608607762 accepted d.1: 911 passed, full 29190 P walks, 38 carried
 ### F2k.6B.2d.2b — effective binding and failure qualification (2026-12-06)
 
 G3.0.51 accepted U within measured scope, 1037 passed, 84 P/U controls, 38 measured P trace matches. Owner selected U. T2+ is a source-bound experimental refinement: static effective binding and lineage check plus downgrade of unqualified exact sealed provider returns, five U producer bodies unchanged, neutral driver unchanged. G3.0.52 expected 1142 tests (105 added), 55 modules, 53 independent, 85 inverse receipts. Old method-replacing observers deliberately legacy; new direct positive C and trusted faults. Further finite/installed and resource qualification d.2c/d held; 2e production held.
+
+
+#### F2k.6B.2d.2c — final-policy qualification and isolated extraction candidate
+
+G3.0.52 passed on 195ce226b4b60cf4ab96d7b11f2897c7baba3748 (run 47630590309; evidence and CAS catalog verified). Exact test count not independently inspected. G3.0.53 adds 38 finite T2+ comparisons, materialized candidate boundary and installed-wheel probes. Candidate source overlay only; Audit policy remains outside neutral GE; no production extraction acceptance. See traversal boundary §27. Operational qualification d.2d, production correction 2e and broad regression remain gated.
