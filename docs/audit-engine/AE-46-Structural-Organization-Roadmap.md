@@ -1687,3 +1687,8 @@ G3.0.50 run 47606299042 failed 37 finite observer assertions (871 passed, 53 ind
 ### F2k.6B.2d.2a authoritative producer — 2026-12-06
 
 G3.0.50 run 47608607762 accepted d.1: 911 passed, full 29190 P walks, 38 carried receipts, 8 reached mutations, 3 observer calibrations. Owner authorized continuation. U compares five single producer bodies with P's ten experiment bodies, same sealed representation/legacy compatibility and neutral driver. G3.0.51 adds 126 cases (84 exact live P/U procedure receipt comparisons, 38 full finite measured P trace comparisons, source and 3 boundary controls). Expected 1037 targeted/54 modules/84 inverse receipts. R6 still partial; d.2b-d and 2e held. No production changes.
+
+
+### F2k.6B.2d.2b — effective binding and failure qualification (2026-12-06)
+
+G3.0.51 accepted U within measured scope, 1037 passed, 84 P/U controls, 38 measured P trace matches. Owner selected U. T2+ is a source-bound experimental refinement: static effective binding and lineage check plus downgrade of unqualified exact sealed provider returns, five U producer bodies unchanged, neutral driver unchanged. G3.0.52 expected 1142 tests (105 added), 55 modules, 53 independent, 85 inverse receipts. Old method-replacing observers deliberately legacy; new direct positive C and trusted faults. Further finite/installed and resource qualification d.2c/d held; 2e production held.
