@@ -785,6 +785,14 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+F2K6D3B_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "d6f8ce0f2885f8e1b38b83862486e495e65940d6",
+    "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "90885bb4e8692149cebe1ae1272e51dc1e86b731",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "3ccfb0cd7ce9599e25d573a758975cc21b7f86c8",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "a2680cbbcc038fc1fb042ca37a170586c171004d"
+}
+F2K6D3B_ADDITIONS = {"tools/verify_f2k6d3b_current_provenance.py", ".github/workflows/f2k6d3b_current_provenance.yml"}
+F2K6D3B_MEASURED_TREE = "a35551e9f6949899ef33f4db83d7044c734d5240"
 F2K6D3_SECOND_CORRECTION_ORIGINALS = {
     "tests/structural_organization/test_f2k6d3_consumer_operational.py": "7767dd1ed577ef931aba62e37237179571a2adec",
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "e40f67d2378fca5b8542079a2bc37dce3a48f0f7",
@@ -1131,7 +1139,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2602
+EXPECTED_ENTRY_COUNT = 2604
 
 
 def blob_id(data):
@@ -1203,7 +1211,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    second_correction_parent = restore_rows(rows, F2K6D3_SECOND_CORRECTION_ORIGINALS, set())
+    measured_f2k6d3a = restore_rows(rows, F2K6D3B_ORIGINALS, F2K6D3B_ADDITIONS)
+    assert git_tree(measured_f2k6d3a) == F2K6D3B_MEASURED_TREE
+    record_testsuite_property("f2k6d3b_reconstructed_measured_tree", F2K6D3B_MEASURED_TREE)
+    second_correction_parent = restore_rows(measured_f2k6d3a, F2K6D3_SECOND_CORRECTION_ORIGINALS, set())
     assert git_tree(second_correction_parent) == F2K6D3_SECOND_CORRECTION_PARENT_TREE
     record_testsuite_property("f2k6d3_second_correction_reconstructed_parent_tree", F2K6D3_SECOND_CORRECTION_PARENT_TREE)
     first_corrected_f2k6d3 = restore_rows(second_correction_parent, F2K6D3_SECOND_CORRECTION_OI_ORIGINAL, set())

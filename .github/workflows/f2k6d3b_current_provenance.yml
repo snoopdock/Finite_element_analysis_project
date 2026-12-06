@@ -1,0 +1,59 @@
+name: AE-46 F2k.6D.3b Current Evidence Bridge and Negative Controls
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Exact Stage1 revision containing bridge qualification
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact requested Stage1 revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.expected_sha }}
+          persist-credentials: false
+      - name: Confirm source revision
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - name: Download exact evidence archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/f2k6d3b"
+          for entry in graph-tool:15998478873 snap:15998093046 central:15998489308 history:15998322309; do
+            name="${entry%%:*}"
+            id="${entry##*:}"
+            curl --fail --silent --show-error --location --max-time 120 \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" \
+              --output "$RUNNER_TEMP/f2k6d3b/$name.zip"
+          done
+      - name: Reconcile current evidence and execute negative controls
+        run: |
+          set -euo pipefail
+          python3 tools/verify_f2k6d3b_current_provenance.py \
+            --graph-tool "$RUNNER_TEMP/f2k6d3b/graph-tool.zip" \
+            --snap "$RUNNER_TEMP/f2k6d3b/snap.zip" \
+            --central "$RUNNER_TEMP/f2k6d3b/central.zip" \
+            --history "$RUNNER_TEMP/f2k6d3b/history.zip" \
+            --output reports/f2k6d3b
+          (cd reports/f2k6d3b && sha256sum -c index.sha256)
+      - name: Publish reconciled detached evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: f2k6d3b-current-bridge-${{ github.run_id }}
+          path: reports/f2k6d3b/
+          if-no-files-found: error
+          retention-days: 30
