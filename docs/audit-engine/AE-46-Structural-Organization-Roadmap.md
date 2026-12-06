@@ -1739,3 +1739,8 @@ Pre-validation refinement §33.4: current census uses cumulative exact tree coun
 #### F2k.6D.1 — separate optional-native execution qualification
 
 G3.0.59 accepted (47654638982, 1468/1468, 95 inverse receipts). Graph-tool Conda and isolated SNAP Docker jobs each require 11 live native cases and complete receipts; central G3.0.59 rerun with 97 inverse receipts including concurrent OI parent. §34 describes environment, evidence boundaries and follow-up. No backend performance contest or production edits.
+
+
+#### F2k.6D.2 — native operation and worker integrity
+
+6D.1 accepted (47658591246 22/22 native, 47658634282 1468/1468 central, 98 reconstruction-named properties). Actual forwarded graph-tool descriptors and isolated SNAP binding operations; two graph-tool native property faults, eight SNAP worker/native/protocol faults, actual 1025-occurrence multi-page response. Retain all 22 prior native tests; planned 49 (21 graph-tool, 28 SNAP), central 1468/100 reconstructions. See §35. No production modification; acceptance pending.
