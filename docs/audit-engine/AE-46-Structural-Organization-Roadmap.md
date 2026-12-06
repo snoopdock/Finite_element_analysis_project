@@ -1707,3 +1707,8 @@ G3.0.53 accepted (run 47635464535, 1182/1182, 29190 final-policy walks, 38 trace
 #### F2k.6B.2e — actual U production cut (validation pending)
 
 G3.0.54 accepted (47641083695, 1207/1207; 25 operational controls). Promote four exact measured candidate source files; migrate installed scientific fixture; G3.0.55 retains 49 current modules and adds actual U qualification (65 planned tests). Historical B/P/U experiments remain source-bound at measured revisions; 34 earlier modules plus eight removed current-target historical traversal modules require explicit disposition, not a claim of full regression. See traversal boundary §29. Post-cut conformance and broad regression pending.
+
+
+#### F2k.6C.1 — first staged historical migration and actual U delivery/fault conformance
+
+G3.0.55 accepted (47643144324, 519/519; actual production U). Reconcile 42 historical modules, restore seven unchanged modules (372 historical identities), add 32 actual trusted delivery/pending-effect cells, seven reached fault controls and one inventory test. G3.0.56 planned 931 targets, 58 modules; 35 historical modules remain pending. See traversal boundary §30. No production changes, no final 6C or broad regression claim.

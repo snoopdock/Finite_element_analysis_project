@@ -675,3 +675,8 @@ Source-derived obligations: full path copying retains quadratic path references 
 ### F2k.6B.2e — measured operational limitations and migration (open, 2026-12-06)
 
 G3.0.54 confirms 128 retrieved/64 eligible/1 examined occurrences for native cap-one; adapter stale failure gauges and interruption counter asymmetry persist. Actual address-space exhaustion recovered; ru_maxrss=186816 KiB exceeds configured 64 MiB RLIMIT_AS, so measurement lifecycle/child inheritance requires investigation; no constrained-traversal RSS inference. Preserve path-retention/resource governance, graph-tool/SNAP, complete dependency isolation and Node runtime lifecycle OIs. Production cut adopts measured bytes, not a remediation of these limitations. Historical source-bound profiles remain reproducible at measured revisions, while current-source test migration and full regression remain incomplete; do not treat unexecuted tests as passing.
+
+
+### F2k.6C.1 — historical migration ledger and observation scope (open, 2026-12-06)
+
+G3.0.55 confirms production U, resource and telemetry limitations; repeated ru_maxrss=166792 KiB at 64 MiB RLIMIT_AS reinforces lifecycle accounting OI, not an allocation inference. Node runtime lifecycle warning persists. Stage 42-module historical migration: seven unchanged modules restored, 35 pending with explicit inventory; source pins and historical experiments are not silently weakened or counted as current acceptance. New trusted observers do not replace guarded methods; adapter-delivery evidence is not low-level native instruction evidence. Remaining reached mutation/consumer migration, graph-tool/SNAP and dependency closure remain open. No OI closure or production change.

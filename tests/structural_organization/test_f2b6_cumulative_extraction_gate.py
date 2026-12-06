@@ -785,6 +785,14 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+F2K6C1_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "0ebdb6941d2b65f2f5ba738dd526358b9e95585a",
+    "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "4ef404828b9fc3deabe0cc60eaef1dee5de54024",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "2db76237a195c21f4cce9fff82757c323dbd1139",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "ee3087a7d4d0a8e6a2809474c64b606cf21a0308",
+}
+F2K6C1_ADDITIONS = {"tests/structural_organization/test_f2k6c1_current_conformance.py", "validation/profiles/G3.0.56.yaml"}
+F2K6B2E_TESTED_TREE = "703b041f0091cc42f61819fc0e4eab6c8bd624d6"
 F2K6B2E_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "f10608f3de96714ec5e208480221375ecc5733ed",
     "tests/structural_organization/test_f2b3_packaging_integrity.py": "80e3c7377080781c337c5f6077e0639809bd1e32",
@@ -1012,7 +1020,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2587
+EXPECTED_ENTRY_COUNT = 2589
 
 
 def blob_id(data):
@@ -1084,7 +1092,10 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    tested_f2k6b2d2d = restore_rows(rows, F2K6B2E_ORIGINALS, F2K6B2E_ADDITIONS)
+    tested_f2k6b2e = restore_rows(rows, F2K6C1_ORIGINALS, F2K6C1_ADDITIONS)
+    assert git_tree(tested_f2k6b2e) == F2K6B2E_TESTED_TREE
+    record_testsuite_property("f2k6c1_reconstructed_f2k6b2e_tested_tree", F2K6B2E_TESTED_TREE)
+    tested_f2k6b2d2d = restore_rows(tested_f2k6b2e, F2K6B2E_ORIGINALS, F2K6B2E_ADDITIONS)
     assert git_tree(tested_f2k6b2d2d) == F2K6B2D2D_TESTED_TREE
     record_testsuite_property("f2k6b2e_reconstructed_f2k6b2d2d_tested_tree", F2K6B2D2D_TESTED_TREE)
     tested_f2k6b2d2c = restore_rows(tested_f2k6b2d2d, F2K6B2D2D_ORIGINALS, F2K6B2D2D_ADDITIONS)
@@ -1606,6 +1617,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert operational["target_tests"][49:] == ["tests/structural_organization/test_f2k6_production_traversal.py","tests/structural_organization/test_f2k6b_occurrence_compatibility.py","tests/structural_organization/test_f2k6b2_correction_candidates.py","tests/structural_organization/test_f2k6b2d_p_finite_qualification.py","tests/structural_organization/test_f2k6b2d2a_unified_producer.py","tests/structural_organization/test_f2k6b2d2b_effective_binding.py","tests/structural_organization/test_f2k6b2d2c_materialized_candidate.py","tests/structural_organization/test_f2k6b2d2d_operational_qualification.py"]
     assert len(set(cut["target_tests"])) == 50
     assert cut["regression"] == operational["regression"]
+    conformance = profile("G3.0.56")
+    assert conformance["id"] == "G3.0.56"
+    assert conformance["target_tests"] == cut["target_tests"] + ["tests/structural_organization/test_f2b1_specification_conformance.py","tests/structural_organization/test_f2a_query_contract_census.py","tests/structural_organization/test_f2b4_query_characterization.py","tests/structural_organization/test_f2b5_computational_characterization.py","tests/structural_organization/test_f2d4_qualification.py","tests/structural_organization/test_f2d5_membership.py","tests/structural_organization/test_f2e3_identity_qualification.py","tests/structural_organization/test_f2k6c1_current_conformance.py"]
+    assert len(set(conformance["target_tests"])) == 58
+    assert conformance["regression"] == cut["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():
