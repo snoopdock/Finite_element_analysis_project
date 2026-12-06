@@ -1,0 +1,61 @@
+id: G3.0.50
+name: AE-46 F2k.6B.2d.1 P finite, mutation and consumer qualification
+# Source-bound pre-extraction profiles remain historical at their measured
+# commits. This scoped production profile is not an ordered cumulative superset.
+target_tests:
+  - tests/semantic_graph/test_f1_compatibility_inventory.py
+  - tests/semantic_graph/test_g3_models.py
+  - tests/semantic_graph/test_query_validation.py
+  - tests/semantic_graph/test_analysis_identity.py
+  - tests/semantic_graph/test_analysis_serialization.py
+  - tests/semantic_graph/test_analysis_engine_service.py
+  - tests/semantic_graph/test_g3_architecture_boundaries.py
+  - tests/semantic_graph/test_traversal.py
+  - tests/semantic_graph/test_e86_change_set_impact.py
+  - tests/semantic_reverification_execution/test_replay_fidelity.py
+  - tests/semantic_graph_evolution/test_contracts_and_boundaries.py
+  - tests/semantic_graph_evolution/test_delta.py
+  - tests/semantic_graph_evolution/test_g321_contracts_boundaries.py
+  - tests/semantic_graph_evolution/test_impact_profiles.py
+  - tests/semantic_graph_evolution/test_impact_propagation.py
+  - tests/semantic_graph_evolution/test_incremental_service.py
+  - tests/semantic_graph_evolution/test_invalidation.py
+  - tests/semantic_graph_evolution/test_memory.py
+  - tests/semantic_graph_evolution/test_memory_queries.py
+  - tests/semantic_graph_evolution/test_reverification_plan.py
+  - tests/semantic_graph_evolution/test_service.py
+  - tests/semantic_graph_evolution/test_snapshots.py
+  - tests/semantic_graph_evolution/test_topology.py
+  - tests/semantic_orchestration_integration/test_bridge_preparation.py
+  - tests/semantic_orchestration_integration/test_budget_aware_integration.py
+  - tests/semantic_orchestration_integration/test_contracts_boundaries.py
+  - tests/semantic_orchestration_integration/test_orchestration_memory.py
+  - tests/semantic_reverification_execution/test_architecture_boundaries.py
+  - tests/semantic_reverification_execution/test_catalog_and_memory.py
+  - tests/semantic_reverification_execution/test_contracts.py
+  - tests/semantic_reverification_execution/test_execution.py
+  - tests/semantic_reverification_execution/test_reconciliation.py
+  - tests/semantic_reverification_execution/test_replay.py
+  - tests/structural_organization/test_f1_packaging_baseline.py
+  - tests/structural_organization/test_f2b3_packaging_integrity.py
+  - tests/semantic_graph/test_dependency_analysis.py
+  - tests/semantic_graph/test_path_analysis.py
+  - tests/semantic_graph/test_e82_networkx_traversal_backend.py
+  - tests/semantic_graph/test_e84_graph_impact_analysis.py
+  - tests/semantic_audit/test_ae02_evolution.py
+  - tests/semantic_audit/test_ae131_protected_contracts.py
+  - tests/semantic_audit/test_ae13_many_to_many.py
+  - tests/semantic_domain_verification/test_domain_rule_execution.py
+  - tests/semantic_domain_verification/test_domain_verifiers.py
+  - tests/semantic_verification/test_semantic_context.py
+  - tests/structural_organization/test_f2b6_cumulative_extraction_gate.py
+  - tests/structural_organization/test_f2j1_scc_boundary.py
+  - tests/structural_organization/test_f2j3_scc_qualification.py
+  - tests/structural_organization/test_f2j4_scc_extraction.py
+  - tests/structural_organization/test_f2k6_production_traversal.py
+  - tests/structural_organization/test_f2k6b_occurrence_compatibility.py
+  - tests/structural_organization/test_f2k6b2_correction_candidates.py
+  - tests/structural_organization/test_f2k6b2d_p_finite_qualification.py
+regression:
+  enabled: false
+  path: tests/

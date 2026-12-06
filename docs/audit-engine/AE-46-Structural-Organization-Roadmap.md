@@ -1674,3 +1674,8 @@ G3.0.47 run 47570825049 passed 630 targeted, 53 independent, 29190 actual finite
 ### F2k.6B.2a-c correction comparison — 2026-12-06
 
 G3.0.48 run 47598918325 accepted characterization: 675 targeted, 45 new, confirmed stale tokens, incorrect exception precedence and private extension compatibility differences. Owner authorized continuation. Isolated S (guarded sidecar) and P (sealed paired rows) share explicit legacy ordinary-list boundary; 170 candidate cases, G3.0.49 cumulative 845 expected, 52 modules, 53 independent. No production modification; full correction qualification 2d and justified selection/cut 2e held. Remaining migration/native/operational work unchanged.
+
+
+### F2k.6B.2d.1 P qualification — 2026-12-06
+
+G3.0.49 845 passed; S rejected R2, P advanced with owner approval. G3.0.50 pins P material and extends ordered profile by 63 tests: full 29190 finite walks, actual carried correspondence, eight reached mutants, alias forged-publication discriminator, service/context and replay. Expected 908 targeted, 53 modules, 82 inverse receipts. 2d.2 further boundary/fault/installed candidate and operational evidence required; 2e production cut held. No production change.
