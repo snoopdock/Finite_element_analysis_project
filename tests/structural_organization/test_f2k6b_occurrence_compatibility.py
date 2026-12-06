@@ -114,8 +114,8 @@ def test_source_bound_occurrence_census(record_testsuite_property):
                   token=pattern, dotted=dotted, all_regular=True,
                   schema="ae46/f2k6b-occurrence-census/v1")
     rows = report["rows"]
-    assert report["entry_count"] == len(rows) == 2577
-    assert report["statuses"] == {"excluded_opaque_format": 13, "scanned": 2564}
+    assert report["entry_count"] == len(rows) == 2579
+    assert report["statuses"] == {"excluded_opaque_format": 13, "scanned": 2566}
     assert not any(r.get("ast_status") == "parse_error" or r.get("unresolved_relative")
                    for r in rows)
     candidates = []

@@ -650,3 +650,8 @@ G3.0.49 S fails R2 despite 85 characterization passes; P advances only to qualif
 ### F2k.6B.2d.1 validation observer defect — 2026-12-06 (correction awaiting validation)
 
 Observed in run 47606299042: event branch compared singular "begin" against plural "begins", falsely reporting missing examination events in 37 tests. All source/candidate/production identities and oracle expectations preserved; corrected condition and three known-answer calibration cases. Record failed tree inverse and retain refusal of unsuccessful evidence catalog. Further OI: avoid string-key drift in future forwarding observer design (typed event binding or direct dedicated observer, independently tested); no broad observer refactor in current correction. Node.js 20 deprecation still present.
+
+
+### F2k.6B.2d.2a — authoritative producer and trust (open, 2026-12-06)
+
+Potential duplicate authoritative rules in P test-only exact-class dispatch: ten bodies for five seams. U compares one producer body per seam and construction-only policy; no new native decision or audit ownership. Need measured proof rather than deducing semantic equivalence from smaller source. Exact receiver classification does not detect instance override mutating sealed rows; explicit adverse control measures P/U versus historical A, does not waive regression or assert known production use. Unknown receiver mixed input cannot acquire trusted token lane. Legacy generator-extend versus enumerated append may differ under exotic iterators/callbacks; not a universal private compatibility claim. Allocation/temporary builders, payload mutability, source-bound trust, installed materialization, fault phases and graph-tool/SNAP remain open. No broad refactor or production correction until qualification.

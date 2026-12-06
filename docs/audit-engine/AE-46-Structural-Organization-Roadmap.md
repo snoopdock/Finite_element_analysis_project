@@ -1682,3 +1682,8 @@ G3.0.49 845 passed; S rejected R2, P advanced with owner approval. G3.0.50 pins 
 
 
 G3.0.50 run 47606299042 failed 37 finite observer assertions (871 passed, 53 independent); source counter identifier mismatch omitted successful begin events. All eight reached mutations, alias negative and 16 consumer/context/replay tests passed. Correct observer identifier and add three independent calibration cases; rerun same G3.0.50 at corrected commit, 911 expected tests, 83 inverse receipts. No production/candidate change, 2d.1 not accepted yet.
+
+
+### F2k.6B.2d.2a authoritative producer — 2026-12-06
+
+G3.0.50 run 47608607762 accepted d.1: 911 passed, full 29190 P walks, 38 carried receipts, 8 reached mutations, 3 observer calibrations. Owner authorized continuation. U compares five single producer bodies with P's ten experiment bodies, same sealed representation/legacy compatibility and neutral driver. G3.0.51 adds 126 cases (84 exact live P/U procedure receipt comparisons, 38 full finite measured P trace comparisons, source and 3 boundary controls). Expected 1037 targeted/54 modules/84 inverse receipts. R6 still partial; d.2b-d and 2e held. No production changes.
