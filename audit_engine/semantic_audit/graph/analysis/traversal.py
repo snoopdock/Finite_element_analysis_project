@@ -147,15 +147,15 @@ class GraphTraversalEngine:
         outgoing: dict[str, list[SemanticEdge]] = {}
         incoming: dict[str, list[SemanticEdge]] = {}
         for occurrence, edge in enumerate(self.graph.edges):
-            outgoing.setdefault(edge.source_id, _traversal_kernel.IndexedRows()).append_indexed(edge, occurrence)
-            incoming.setdefault(edge.target_id, _traversal_kernel.IndexedRows()).append_indexed(edge, occurrence)
+            outgoing.setdefault(edge.source_id, _unified_builder(self)).append_indexed(edge, occurrence)
+            incoming.setdefault(edge.target_id, _unified_builder(self)).append_indexed(edge, occurrence)
         for values in (*outgoing.values(), *incoming.values()):
             values.sort(
                 key=lambda edge: (
                     edge.target_id, edge.relation_type, edge.source_id,
                 )
             )
-        return outgoing, incoming
+        return _f2k6b_finish_map(outgoing), _f2k6b_finish_map(incoming)
 
     def _candidate_edges(
         self,
@@ -166,26 +166,26 @@ class GraphTraversalEngine:
         outgoing: dict[str, list[SemanticEdge]],
         incoming: dict[str, list[SemanticEdge]],
     ) -> list[tuple[SemanticEdge, str]]:
-        candidates = _traversal_kernel.IndexedRows()
+        candidates = _unified_builder(self)
         if direction in (TraversalDirection.OUTGOING, TraversalDirection.BOTH):
             rows = outgoing.get(node_id, [])
             for index, edge in enumerate(rows):
                 if relation_types is None or edge.relation_type in relation_types:
-                    candidates.append_indexed((edge, edge.target_id), _traversal_kernel.token_at(rows, index))
+                    candidates.append_indexed((edge, edge.target_id), _unified_token(self, rows, index))
         if direction in (TraversalDirection.INCOMING, TraversalDirection.BOTH):
             rows = incoming.get(node_id, [])
             for index, edge in enumerate(rows):
                 if direction is TraversalDirection.BOTH and edge.source_id == node_id and edge.target_id == node_id:
                     continue
                 if relation_types is None or edge.relation_type in relation_types:
-                    candidates.append_indexed((edge, edge.source_id), _traversal_kernel.token_at(rows, index))
+                    candidates.append_indexed((edge, edge.source_id), _unified_token(self, rows, index))
         candidates.sort(
             key=lambda item: (
                 item[1], item[0].relation_type, item[0].source_id,
                 item[0].target_id,
             )
         )
-        return candidates
+        return _f2k6b_finish(candidates)
 
     def walk(
         self,
@@ -232,13 +232,14 @@ class GraphTraversalEngine:
         evidence_by_id: dict[str, EvidenceRecord] = {}
 
         def provider(current):
-            return self._candidate_edges(
+            rows = self._candidate_edges(
                 current,
                 direction=direction,
                 relation_types=normalized_relations,
                 outgoing=outgoing,
                 incoming=incoming,
             )
+            return _binding_admit(self, current, rows)
 
         def project(pending,edge):
             evidence = EvidenceRecord.from_edge(edge)
@@ -273,3 +274,60 @@ class GraphTraversalEngine:
             stop_reason=state.stop_reason,
             examined_edges=state.examined,
         )
+
+
+import inspect
+BINDINGS = ("walk", "_build_adjacency", "_candidate_edges", "context_edges",
+            "__getattribute__", "__getattr__")
+MISSING = object()
+
+class BindingPolicy:
+    """Static identity of selected effective bindings, not wrapper claims.
+
+    Capture the test candidate's installed class bodies once. No user callback
+    or descriptor is evaluated to classify the known ordinary receivers.
+    Recheck at each construction decision and at the provider return.
+    """
+    def __init__(self):
+        self.expected={}
+
+    def register(self, cls):
+        if cls in self.expected:
+            raise RuntimeError("duplicate receiver registration")
+        self.expected[cls] = {name: inspect.getattr_static(cls, name, MISSING)
+                              for name in BINDINGS}
+
+    def __call__(self,receiver):
+        cls=type(receiver)
+        if not any(cls is known for known in self.expected):
+            return False
+        # Exact known classes have ordinary instance dictionaries. Never
+        # classify unknown subclasses by inspecting their custom attributes.
+        if any(name in object.__getattribute__(receiver,"__dict__") for name in BINDINGS):
+            return False
+        for owner in cls.__mro__:
+            if owner not in self.expected:
+                continue
+            for name,expected in self.expected[owner].items():
+                if inspect.getattr_static(owner,name,MISSING) is not expected:
+                    return False
+        return True
+
+
+_binding_policy = BindingPolicy()
+_binding_policy.register(GraphTraversalEngine)
+_f2k6b_finish = _traversal_kernel.finish
+_f2k6b_finish_map = _traversal_kernel.finish_map
+
+def _unified_builder(receiver):
+    if _binding_policy(receiver):
+        return _traversal_kernel.PairBuilder()
+    return _traversal_kernel.LegacyBuilder()
+
+def _unified_token(receiver, rows, index):
+    return _traversal_kernel.paired_token(rows, index) if _binding_policy(receiver) else None
+
+def _binding_admit(receiver, current, rows):
+    if type(rows) is _traversal_kernel.SealedRows and not _binding_policy(receiver):
+        return list(rows)
+    return rows

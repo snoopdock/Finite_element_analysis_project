@@ -257,7 +257,7 @@ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
         self._metrics["native_edge_occurrences_read"] += len(records)
         self._metrics["native_edge_occurrences_returned"] += len(records)
 
-        candidates = _traversal_kernel.IndexedRows()
+        candidates = _unified_builder(self)
         seen_occurrences: set[int] = set()
         for record in records:
             occurrence = record.occurrence_id
@@ -287,7 +287,7 @@ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
                 item[0].target_id,
             )
         )
-        return candidates
+        return _f2k6b_finish(candidates)
 
     def context_edges(
         self,
@@ -445,3 +445,9 @@ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
                 for key, value in self._metrics["context_operation_telemetry"].items()
             },
         }
+
+from audit_engine.semantic_audit.graph.analysis.traversal import (
+    _binding_policy, _unified_builder, _unified_token, _f2k6b_finish,
+    _f2k6b_finish_map,
+)
+_binding_policy.register(NetworkXGraphTraversalEngine)

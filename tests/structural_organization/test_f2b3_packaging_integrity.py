@@ -300,11 +300,11 @@ if order == "neutral-first":
     assert Path(sys.modules[strongly_connected_components.__module__].__file__).resolve().is_relative_to(prefix)
     from graph_engine.algorithms import bounded_traversal as neutral_walk
     def scientific_rows(node):
-        rows = neutral_walk.IndexedRows()
+        rows = neutral_walk.PairBuilder()
         for token, neighbor, coefficient in {"x": [(0, "eq", 2), (1, "eq", 3)],
                                              "eq": [(2, "y", 1)], "y": []}[node]:
             rows.append_indexed((coefficient, neighbor), token)
-        return rows
+        return rows.finish()
     scientific = neutral_walk.drive("x", None, None, None, scientific_rows, lambda p, edge: edge)
     assert scientific.examined == 3 and not scientific.stopped
     assert [(h.node, h.depth, [e.incidence.token for e in h.path]) for h in scientific.hits] == [

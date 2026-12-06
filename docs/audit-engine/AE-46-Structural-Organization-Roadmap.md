@@ -1702,3 +1702,8 @@ G3.0.52 passed on 195ce226b4b60cf4ab96d7b11f2897c7baba3748 (run 47630590309; evi
 #### F2k.6B.2d.2d — installed Candidate U operational qualification
 
 G3.0.53 accepted (run 47635464535, 1182/1182, 29190 final-policy walks, 38 trace comparisons, verified installed wheel). G3.0.54 adds 25 operational controls on the identical measured four-source overlay: exact shape/cap counts, traced Python allocations, selected object lifetime, injected faults, Linux child address-space exhaustion and recovery, Audit/native retrieval and fault telemetry. No backend performance contest or runtime resource policy. See traversal boundary §28. Production correction 2e, test migration, native dependency closure/graph-tool/SNAP and broad regression remain gated.
+
+
+#### F2k.6B.2e — actual U production cut (validation pending)
+
+G3.0.54 accepted (47641083695, 1207/1207; 25 operational controls). Promote four exact measured candidate source files; migrate installed scientific fixture; G3.0.55 retains 49 current modules and adds actual U qualification (65 planned tests). Historical B/P/U experiments remain source-bound at measured revisions; 34 earlier modules plus eight removed current-target historical traversal modules require explicit disposition, not a claim of full regression. See traversal boundary §29. Post-cut conformance and broad regression pending.

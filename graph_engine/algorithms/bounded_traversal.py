@@ -9,34 +9,77 @@ from collections import deque
 from dataclasses import dataclass
 
 
-class IndexedRows(list):
-    """Legacy list of original objects/pairs plus a parallel positional lane.
+@dataclass(frozen=True)
+class OccurrenceRow:
+    value: object
+    token: object
 
-    Only construction-time append_indexed and sort are used by pinned seams.
-    Ordinary legacy providers may return plain lists; token_at then returns
-    None, not a guessed identity or a new admission refusal.
-    """
+
+@dataclass(frozen=True)
+class SealedRows:
+    """Immutable association/order, not a deep freeze of consumer payloads."""
+    records: tuple
+
+    def __iter__(self):
+        return (record.value for record in self.records)
+
+    def __len__(self):
+        return len(self.records)
+
+    def __getitem__(self, index):
+        if isinstance(index, slice):
+            # An ordinary list crosses into the untagged compatibility domain.
+            return [record.value for record in self.records[index]]
+        return self.records[index].value
+
+
+class PairBuilder:
+    """Only trusted construction; its mutable buffer never escapes as rows."""
     def __init__(self):
-        super().__init__()
-        self.tokens = []
+        self._records = []
 
     def append_indexed(self, value, token):
-        self.append(value)
-        self.tokens.append(token)
+        self._records.append(OccurrenceRow(value, token))
 
     def sort(self, *, key=None, reverse=False):
-        assert len(self)==len(self.tokens)
-        paired = list(zip(self,self.tokens))
-        paired.sort(key=(lambda item:key(item[0])) if key is not None
-                    else (lambda item:item[0]),reverse=reverse)
-        self[:] = [row for row,_ in paired]
-        self.tokens[:] = [token for _,token in paired]
+        self._records.sort(key=(lambda item: key(item.value)) if key is not None
+                           else (lambda item: item.value), reverse=reverse)
+
+    def finish(self):
+        return SealedRows(tuple(self._records))
+
+
+class LegacyBuilder:
+    """Construction policy only; publish the actual ordinary list."""
+    def __init__(self):
+        self._rows=[]
+
+    def append_indexed(self,value,token):
+        self._rows.append(value)
+
+    def sort(self,*,key=None,reverse=False):
+        self._rows.sort(key=key,reverse=reverse)
+
+    def finish(self):
+        return self._rows
+
+
+def paired_token(rows, index):
+    if type(rows) is SealedRows:
+        return rows.records[index].token
+    return None
+
+
+def finish(rows):
+    return rows.finish()
+
+
+def finish_map(mapping):
+    return {node: rows.finish() for node, rows in mapping.items()}
 
 
 def token_at(rows,index):
-    # Plain legacy providers are computationally usable; unknown correspondence
-    # is not positive C. This does not claim arbitrary subclass conformance.
-    return rows.tokens[index] if isinstance(rows,IndexedRows) else None
+    return paired_token(rows,index)
 
 
 @dataclass(frozen=True)

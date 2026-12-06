@@ -209,8 +209,8 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
 
         # Native-adjacency backends need a complete audit, not a duplicate
         # Python adjacency index. Keep the latter only for a non-native path.
-        outgoing = defaultdict(_traversal_kernel.IndexedRows) if not self._uses_native_local_adjacency else None
-        incoming = defaultdict(_traversal_kernel.IndexedRows) if not self._uses_native_local_adjacency else None
+        outgoing = defaultdict(lambda: _unified_builder(self)) if not self._uses_native_local_adjacency else None
+        incoming = defaultdict(lambda: _unified_builder(self)) if not self._uses_native_local_adjacency else None
         seen: set[int] = set()
         native_edges = list(self.adapter.iter_native_edges())
         self._metrics["native_projection_reads"] += len(native_nodes) + len(native_edges)
@@ -245,7 +245,7 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
         if self._uses_native_local_adjacency:
             self._projection_validated = True
             return {}, {}
-        return dict(outgoing or {}), dict(incoming or {})
+        return _f2k6b_finish_map(outgoing or {}), _f2k6b_finish_map(incoming or {})
 
     def _candidate_edges(
         self,
@@ -269,7 +269,7 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
         except ValueError as exc:
             raise NativeAdapterProjectionError(str(exc)) from exc
         self._metrics["native_edge_occurrences_read"] += len(records)
-        candidates = _traversal_kernel.IndexedRows()
+        candidates = _unified_builder(self)
         seen = set()
         for record in records:
             occurrence = record.occurrence_id
@@ -294,7 +294,7 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
         candidates.sort(key=lambda item: (
             item[1], item[0].relation_type, item[0].source_id, item[0].target_id,
         ))
-        return candidates
+        return _f2k6b_finish(candidates)
 
     def walk(self, *args: Any, **kwargs: Any) -> TraversalResult:
         self._metrics["queries_attempted"] += 1
@@ -418,3 +418,9 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
             ),
             "backend_execution": dict(self._metrics),
         }
+
+from audit_engine.semantic_audit.graph.analysis.traversal import (
+    _binding_policy, _unified_builder, _unified_token, _f2k6b_finish,
+    _f2k6b_finish_map,
+)
+_binding_policy.register(NativeAdapterGraphTraversalEngine)
