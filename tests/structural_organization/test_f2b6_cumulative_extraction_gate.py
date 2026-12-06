@@ -785,6 +785,16 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+F2K6D2_REFINEMENT_ORIGINALS = {
+    "tests/structural_organization/test_f2k6d2_native_integrity.py": "450bfd0e9992a099f66a6c5c46c1ac75264e6e2e",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "a69229cfe31234000c9b9e18750400b5275d49c8",
+    "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "e8c85e79ec7570901d201a33960507ec2e190025",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "1706e260f59aac893873d4d6856c4f362d26d20b",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "82e75e6868ab05fbf5840e6ff6c1c5e875ac3906",
+}
+F2K6D2_REFINEMENT_PARENT_TREE = "c9ba7368126cbbc5a2fecccbf7a569259cd192d4"
+F2K6D2_DRAFT_TREE = "f5b0299dfea588cb571c2cf3950e1dd0009d7975"
+F2K6D2_REFINEMENT_CONCURRENT_OI_ORIGINAL = {"docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "26d04d63d33b522251864dc0ef13b00f1ce6437a"}
 F2K6D2_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "8257807bdfe4dfffeaf03578def9c56ca75a9a3d",
     "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "e2b4ad5feacb88c2d0631999c1436062e40603ec",
@@ -1161,7 +1171,13 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    parent_f2k6d2 = restore_rows(rows, F2K6D2_ORIGINALS, F2K6D2_ADDITIONS)
+    refinement_parent_f2k6d2 = restore_rows(rows, F2K6D2_REFINEMENT_ORIGINALS, set())
+    assert git_tree(refinement_parent_f2k6d2) == F2K6D2_REFINEMENT_PARENT_TREE
+    record_testsuite_property("f2k6d2_refinement_reconstructed_concurrent_parent_tree", F2K6D2_REFINEMENT_PARENT_TREE)
+    draft_f2k6d2 = restore_rows(refinement_parent_f2k6d2, F2K6D2_REFINEMENT_CONCURRENT_OI_ORIGINAL, set())
+    assert git_tree(draft_f2k6d2) == F2K6D2_DRAFT_TREE
+    record_testsuite_property("f2k6d2_refinement_reconstructed_draft_tree", F2K6D2_DRAFT_TREE)
+    parent_f2k6d2 = restore_rows(draft_f2k6d2, F2K6D2_ORIGINALS, F2K6D2_ADDITIONS)
     assert git_tree(parent_f2k6d2) == F2K6D2_PARENT_TREE
     record_testsuite_property("f2k6d2_reconstructed_concurrent_parent_tree", F2K6D2_PARENT_TREE)
     tested_f2k6d1 = restore_rows(parent_f2k6d2, F2K6D2_CONCURRENT_OI_ORIGINAL, set())

@@ -41,12 +41,16 @@ module=runpy.run_path(path)
 state=module["main"].__globals__
 original_handle,original_write=state["_handle"],state["_write"]
 mode=os.environ.get("AE46_F2K6D2_MODE","observe")
+# SNAP may expose the graph through a native smart-pointer wrapper.
+# Calibrate against the real installed factory, not a class-name substring.
+native_type=type(snap.TNEANet.New())
 active=None
 def log(kind,**values):
     print("F2K6D2 "+json.dumps(dict(kind=kind,**values),sort_keys=True),
           file=sys.stderr,flush=True)
 log("identity",worker_sha256=hashlib.sha256(open(path,"rb").read()).hexdigest(),
-    version=version("snap-stanford"),python=sys.version.split()[0],mode=mode)
+    version=version("snap-stanford"),python=sys.version.split()[0],mode=mode,
+    factory_type=str(native_type))
 class Descriptor:
     def __init__(self,real,names):
         self.real,self.names=real,names
@@ -81,7 +85,7 @@ def handle(message):
     if message["operation"]!="adjacency":
         return original_handle(message)
     real=state["_GRAPH"]
-    assert real is not None and "TNEANet" in str(type(real))
+    assert real is not None and type(real) is native_type
     active={"request_id":message["request_id"],"node":message["node_id"],
             "direction":message["direction"],"calls":[],"pages":[],"native_type":str(type(real))}
     state["_GRAPH"]=Graph(real)
@@ -355,7 +359,7 @@ def snap_trace(case,image,trace_path):
         node,direction=batch["node"],batch["direction"]
         assert (row["request_id"],row["node"],row["direction"])==(batch["request_id"],node,direction)
         calls=row["calls"]
-        assert calls[0][0:2]==["GetNI",node_map[node]] and "TNEANet" in row["native_type"]
+        assert calls[0][0:2]==["GetNI",node_map[node]] and row["native_type"]==rows[0]["factory_type"]
         cursor=1
         directions=("outgoing","incoming") if direction=="both" else (direction,)
         for d in directions:

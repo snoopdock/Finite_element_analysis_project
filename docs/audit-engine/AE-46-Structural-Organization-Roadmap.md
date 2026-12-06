@@ -1744,3 +1744,5 @@ G3.0.59 accepted (47654638982, 1468/1468, 95 inverse receipts). Graph-tool Conda
 #### F2k.6D.2 — native operation and worker integrity
 
 6D.1 accepted (47658591246 22/22 native, 47658634282 1468/1468 central, 98 reconstruction-named properties). Actual forwarded graph-tool descriptors and isolated SNAP binding operations; two graph-tool native property faults, eight SNAP worker/native/protocol faults, actual 1025-occurrence multi-page response. Retain all 22 prior native tests; planned 49 (21 graph-tool, 28 SNAP), central 1468/100 reconstructions. See §35. No production modification; acceptance pending.
+
+Pre-validation refinement §35.4: calibrate native graph type against actual installed factory; preserve concurrent parent and draft inverses (102 expected reconstruction-named properties). Native and central test counts unchanged.
