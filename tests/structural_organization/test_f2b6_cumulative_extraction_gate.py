@@ -785,6 +785,18 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+F2K6D3_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "a944323a081c468f65ec2c6d23dc5ef7cd16e8c2",
+    "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md": "1726e7873eac23cb785d1ef26b455dd945305d3f",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "f7492b0ef01e893bfcffa2b4787ef82ab6f738b2",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "224f06f24278c5a66ee9d02a0e2b30cf4765a909",
+}
+F2K6D3_ADDITIONS = {"tests/structural_organization/test_f2k6d3_consumer_operational.py", ".github/workflows/f2k6d3_consumer_operational.yml", "tools/verify_f2k6d3_native_provenance.py"}
+F2K6D3_PARENT_TREE = "f394c7d22579dec1529d0d574a1a7239f458e3f7"
+F2K6D2_CENTRAL_TESTED_TREE = "e29bb3ad3e83a47749e35230a1e93202a8e92ca7"
+F2K6D2_NATIVE_TESTED_TREE = "25c8dad939c50fe54a5150e7aa0348ec83e37b72"
+F2K6D3_CENTRAL_OI_ORIGINAL = {"docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "d6f53db9fdf267ad1ffb8949eef8a38ad013830e"}
+F2K6D3_NATIVE_OI_ORIGINAL = {"docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "f0f50e90cfc0c2ecbc91216436c24bd7bc13c0d8"}
 F2K6D2_REFINEMENT_ORIGINALS = {
     "tests/structural_organization/test_f2k6d2_native_integrity.py": "450bfd0e9992a099f66a6c5c46c1ac75264e6e2e",
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "a69229cfe31234000c9b9e18750400b5275d49c8",
@@ -1099,7 +1111,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2599
+EXPECTED_ENTRY_COUNT = 2602
 
 
 def blob_id(data):
@@ -1171,7 +1183,16 @@ def reconstruct(rows, originals, additions, expected_tree):
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
-    refinement_parent_f2k6d2 = restore_rows(rows, F2K6D2_REFINEMENT_ORIGINALS, set())
+    parent_f2k6d3 = restore_rows(rows, F2K6D3_ORIGINALS, F2K6D3_ADDITIONS)
+    assert git_tree(parent_f2k6d3) == F2K6D3_PARENT_TREE
+    record_testsuite_property("f2k6d3_reconstructed_concurrent_parent_tree", F2K6D3_PARENT_TREE)
+    central_f2k6d2 = restore_rows(parent_f2k6d3, F2K6D3_CENTRAL_OI_ORIGINAL, set())
+    assert git_tree(central_f2k6d2) == F2K6D2_CENTRAL_TESTED_TREE
+    record_testsuite_property("f2k6d3_reconstructed_central_f2k6d2_tree", F2K6D2_CENTRAL_TESTED_TREE)
+    native_f2k6d2 = restore_rows(central_f2k6d2, F2K6D3_NATIVE_OI_ORIGINAL, set())
+    assert git_tree(native_f2k6d2) == F2K6D2_NATIVE_TESTED_TREE
+    record_testsuite_property("f2k6d3_reconstructed_native_f2k6d2_tree", F2K6D2_NATIVE_TESTED_TREE)
+    refinement_parent_f2k6d2 = restore_rows(native_f2k6d2, F2K6D2_REFINEMENT_ORIGINALS, set())
     assert git_tree(refinement_parent_f2k6d2) == F2K6D2_REFINEMENT_PARENT_TREE
     record_testsuite_property("f2k6d2_refinement_reconstructed_concurrent_parent_tree", F2K6D2_REFINEMENT_PARENT_TREE)
     draft_f2k6d2 = restore_rows(refinement_parent_f2k6d2, F2K6D2_REFINEMENT_CONCURRENT_OI_ORIGINAL, set())
