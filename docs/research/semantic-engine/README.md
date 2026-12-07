@@ -1,0 +1,40 @@
+# Semantic Engine — finite research-to-initiation roadmap (revision 1)
+
+**Status:** DEFERRED / research planning only. Recorded 2026-12-07 on main at user request. Activate only after Graph Engine work is explicitly accepted and a new source baseline is pinned. No production changes, no change to Audit gates, no new branch, no performance competition, no selection of ontology or backend. This is a targeted literature-to-backlog synthesis, not a systematic review or evidence of implemented functionality.
+
+## Why
+
+Build a shared semantic environment for software and scientific content, grounding LLM outputs in typed propositions, contextual interpretation, provenance and independently checked evidence while permitting discovery under an open-world assumption. Distinguish graph carrier, semantic interpretation, reasoning, and consumer authority. Unknown is a first-class outcome, not false; a finite investigation is compatible with an open universe. Derivation and emergence are core objectives: deduction is licensed by declared rules; induction/abduction/link prediction generate hypotheses, subject to independent review. Explicit negative support, lack of support, conflict, incomplete extraction, unexecuted query, timeout and policy HOLD are separate. No explosion from contradictory input; first pilot quarantines conflict rather than claiming a general paraconsistent calculus. Local closure only by explicit scoped completeness authority; not a global default.
+
+## Repository starting point
+
+Pinned Stage1 source 00f097dc64bb590354b9130e965cc4235f499fa5; main parent ebe103726c9d2512ef0a640f42136e60a5b010a9. [Canonical model](https://github.com/snoopdock/Finite_element_analysis_project/blob/00f097dc64bb590354b9130e965cc4235f499fa5/graph_engine/model/semantic_graph.py) is a directed attributed multigraph with open type vocabularies, unique node IDs, no dangling edges, allowed parallel edges/self-loops, JSON conversion. [Legacy audit import](https://github.com/snoopdock/Finite_element_analysis_project/blob/00f097dc64bb590354b9130e965cc4235f499fa5/audit_engine/semantic_audit/core/semantic_graph.py) re-exports the same classes. These are source observations, not proof of all callers or semantics. Do not rename, move or replace this model before a fresh census. Candidate design: Graph Engine owns neutral carrier and computation; shared semantic engine owns interpretation contracts/claim status/context/provenance; reasoning services evaluate or propose claims over this substrate; Audit and Supervisor own domain policy and acceptance. Shared reusable parts may remain in existing locations after review. Neither graph operations nor neural proposals automatically create truth.
+
+Read [AE-46 OI backlog](https://github.com/snoopdock/Finite_element_analysis_project/blob/00f097dc64bb590354b9130e965cc4235f499fa5/docs/audit-engine/AE-46-Operational-Improvement-Backlog.md), especially OI-05/07/09/10/12/13/14 and OI-15 Reviews IV, VII–XI. OI-15 already specifies GLB as Audit-owned discovery; this roadmap is complementary, not a competing GLB implementation, not a reopening of F-series, not new OI numbers. Existing ADR-036 flow as recorded in OI-15: canonical graph -> primitive analysis -> evidence -> obligation -> verifier -> receipt -> rule -> finding. Graph cannot import domain policy; semantic interpretation does not bypass verification or create findings. Reuse existing completeness, argument, defeater, candidate and formal solver contracts after fresh source/consumer verification. See [crosswalk](OI-crosswalk.md).
+
+## Finite delivery order (hybrid DAG)
+
+S00 is an activation gate, not a research expansion: owner acceptance of graph work; pin effective source revision; check OI and current ADRs, exact contracts/callers/packaging, supported graph operation, resources, protected evidence and domain owners. Refresh stale links and confirm these caps before work. If not ready mark BLOCKED and stop.
+
+- [S01 — Foundations of meaning](S01.md) — prerequisites: S00.
+- [S02 — Graph representations of meaning](S02.md) — prerequisites: S01.
+- [S03 — Formal semantics of relations and operations](S03.md) — prerequisites: S02,S08.
+- [S04 — Ontologies, constraints and semantic networks](S04.md) — prerequisites: S02,S08.
+- [S05 — Structural, operational and denotational semantics](S05.md) — prerequisites: S03.
+- [S06 — Emergent semantics, discovery and abduction](S06.md) — prerequisites: S03,S07,S08.
+- [S07 — Semantic identity, equivalence and context](S07.md) — prerequisites: S02.
+- [S08 — Open-world epistemic state and provenance](S08.md) — prerequisites: S01.
+- [S09 — LLM grounding and constrained inference](S09.md) — prerequisites: S03,S06,S07,S08.
+- [S10 — Neuro-symbolic reasoning integration](S10.md) — prerequisites: S06,S09.
+- [S11 — Unified software and scientific knowledge](S11.md) — prerequisites: S04,S05,S07,S08.
+- [S12 — Repository-specific architectural reconciliation](S12.md) — prerequisites: S01,S02,S03,S04,S05,S06,S07,S08,S09,S10,S11.
+
+S08 is deliberately early despite retained research numbering; recommended waves: S00 -> S01 -> S02 and S08 -> S03/S04/S07 -> S05/S06 -> S09/S11 -> S10 -> S12. Respect each dependency; S06 requires S07. Parallel work only where contracts are frozen and resources permit. S12 integrates, not an indefinite research cycle.
+
+## Common initiation and closure protocol
+
+Each packet specifies small fixed corpus (2–3 sources), context, reuse anchors, starting task, possible achievement and bounded fixtures. Entry requires predecessor dispositions and resolved relevant blockers, pinned code/source/evidence, declared semantic profile, fixture manifest, chosen owner and independently defined expected outputs. No implementation authorized by this commit. Before a packet's future implementation, complete critical reading of selected source sections where currently abstract-only, record assumptions and limitations, and freeze an acceptance matrix. No expanding bibliography except at most one documented replacement per packet if inaccessible; keep original evidence level. At most two candidate approaches and two design/review iterations per packet unless a tighter cap is specified. New problems go into a separately authorized follow-on backlog, not recursively added to this programme. Budget wall time, memory, operations, external calls and cancellation before execution; if cannot enforce, refuse or isolate. Fixture counts are proposed design bounds, not measured capacity. No unlimited retries; no late result acceptance. A completed packet is scoped evidence and decision, not general proof. Terminal dispositions: ACCEPTED_WITHIN_SCOPE, DEFERRED_WITH_REASON, BLOCKED_WITH_OWNER, REJECTED_WITH_EVIDENCE; distinguish implementation completion from research-initiation readiness. S12 closes revision after all 12 recorded dispositions and any admitted vertical slice passes required checks; if critical dependency blocked, record integration blocked and finish without forced success. Reopening or expanding needs explicit new revision and authorization.
+
+## Research method and limitations
+
+ScholarGPT/OpenAlex queries: knowledge graphs semantics open world reasoning (12 candidates); knowledge graphs Hogan semantics graph models (5); AnyBURL learning rules knowledge graph completion (5); scientific knowledge graph mathematical documents OpenMath (5). Supplemented with targeted public web searches, publisher/author/specification pages and selected primary HTML excerpts. Corpus deliberately selected by complementarity, transferability and tractability rather than citation ranking or latest-only. Evidence depth per packet; abstract/metadata are not full-text critique. No independent reproduction of cited empirical work; no separate Deep Research execution capability exposed in this chat. No code tests or CI runs. Project notes 001,003–006 inform architecture; OI-15 prior deeper appraisals are attributed to that record, not claimed as new readings. The implementation roadmap is proposed synthesis; not claims that cited research mandates these exact contracts or guarantees correctness.

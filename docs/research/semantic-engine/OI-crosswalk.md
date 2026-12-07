@@ -1,0 +1,18 @@
+# OI crosswalk and deferred semantic obligations
+
+Source: [AE-46 Operational Improvement Backlog, pinned Stage1](https://github.com/snoopdock/Finite_element_analysis_project/blob/00f097dc64bb590354b9130e965cc4235f499fa5/docs/audit-engine/AE-46-Operational-Improvement-Backlog.md). Read current record again at activation. Existing OIs remain OPEN/DEFERRED; this is a parallel research register, not edits to their status. Scope of GLB remains Audit-owned. Shared semantic contracts can be reused by GLB and Supervisor after mapping; not duplicate registries. 
+
+| Existing OI / research | Semantic packet | Reuse or unresolved question | Evidence required before closure |
+|---|---|---|---|
+| OI-05,07 | S01,S05,S08,S11 | source adequacy, scope, scientific truth vs computation | source inventory, explicit unsupported and independent correspondence fixtures |
+| OI-09,13,14 | S02,S03,S07,S12 | neutral intent, identity, actual ordered occurrence, canonical model | compatibility and occurrence-sensitive tests; no unqualified native witness |
+| OI-10 | S03,S08 | negative/aggregate/recursive invalidation | independent known-answer and rebuild equivalence; alternate support remains |
+| OI-12 | S07,S12 | consumer and static-discovery gaps | pin source/caller/export inventory, legacy import/class identity |
+| OI-15 R4.04–08, GLB-OI-22/23, C7 | S03,S04,S08 | scoped closure, rule profile, anonymous ontology witnesses | unknown vs false, consistent profile, no source-fact fabrication |
+| OI-15 Reviews VII–VIII, C4/C8 | S06,S10 | bounded induction, abduction, CEGAR candidates | grammar and budget, independent positive/negative/unknown examples |
+| OI-15 R9.01–06, GLB-OI-61/62/66, C3 | S02,S07,S08 | propositions vs evidence vs arguments; conjunctive/alternative lineage | reified premises, shared-root loss, currentness, separate authority |
+| OI-15 Review X, C10 | S09,S10 | LLM proposal and oracle separation | unsupported citation, adversarial input, missing knowledge and no gate bypass |
+| OI-15 Review XI C0–C11 | S12 | avoid competing graph model, verifier, discovery controller or authority | ADR reconciliation, read-only consumer handoff, structural and behavioral tests |
+| OI-02/03/06/08/11 | all | finite operational resource and backend/consumer qualification | enforced cancellation/limits, no performance contest, no unsupported success |
+
+New semantic *research questions* (local references, not official OI IDs): SE-Q1 interpretation-profile expressivity vs decidability (S01/03/04); SE-Q2 explicit unknown vs refutation vs conflict and closure authority (S08); SE-Q3 emergence of relations/rules vs vocabulary proposals and admission (S06); SE-Q4 shared representation across code and mathematics without semantic collapse (S11); SE-Q5 grounding versus graph path compliance and independent support (S09/10); SE-Q6 architectural ownership and source correspondence (S12). Each is disposed with its packet, not an unbounded programme. No new production defect claimed. Unknowns: current complete caller map, current authoritative branch at activation, exact ontology profile, live model access, and operational resource envelope. No OI closure inferred from this document.
