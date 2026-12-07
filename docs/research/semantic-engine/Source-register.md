@@ -64,3 +64,7 @@ Unrecorded hash prefixes deliberately omitted rather than guessed. Local invento
 | S12 | Parnas, Saltzer et al. | Responsibility/caller mapping, end-to-end admission, reuse existing contracts. |
 
 15 fixed reading units (12 main + 3 annex units); no requirement to read all 32 resources cover-to-cover or search comprehensively. A reference can be reused without rereading whole article. Prior corpus entries not selected here become background/reference-only, not silently deleted. At most one replacement per unit; document why. The review order is in README; S08-B revision/maintenance are one host packet, not new milestones.
+
+## Revision 4 source preservation
+
+[Source-review-R4.md](Source-review-R4.md) §0 records full verified SHA-256 fingerprints for the exact twelve latest chat uploads, including U03, U07 and U13 previously missing prefixes. R4 reopens those sources and records per-source critical reading and limits. U24 remains historical, U25 and U06 targeted reference, U30 core for maintenance unit. No source added or mandatory reading unit changed.

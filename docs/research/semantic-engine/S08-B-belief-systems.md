@@ -35,3 +35,9 @@ B3: compare two finite update policies on 4 fixed conflicts: suspend conflicting
 Primary source U21 is 1982 Alchourrón/Makinson, not 1985 AGM; both selected for revision reading unit. U27/U29/U30 maintenance unit; U28 image-only full memo reference. Distinguish choice vs partial meet, base vs closure, context switch vs revision, labels and nogoods; OUT ≠ false. Separate belief attitude/suspension from evidence signs, avoid logical omniscience (U22); U23/U25 qualitative/quantitative distinction, U26 draft deferred. Preserve B1–B3 caps and dependency order; no general nonmonotone/credal calculus.
 
 See [source register](Source-register.md) and [pre-review protocol](Pre-review-R3.md) for precise reading scope and termination. These are proposed research requirements, not results of full review.
+
+## Revision 4 — second-pass discriminators
+
+U21 finite base counterexample (same closure, different contraction) and meet collapse, U30 current context vs alternative environments and labels/nogoods. R4 §13 independently enumerates 16 environments and shows unsupported cycles. No claim of AGM or TMS implementation. Qualitative baseline, defer outlist/default and quantitative mechanisms.
+
+See [durable second-pass analysis](Source-review-R4.md) for precise source and scope. No added implementation or acceptance claim.

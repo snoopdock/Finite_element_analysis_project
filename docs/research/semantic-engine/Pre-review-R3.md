@@ -29,3 +29,7 @@ Proposed review waves (readiness, not runtime package ownership): S01 -> S02/S08
 ## C. OI disposition
 
 Cross-reference OI-05/07/09/10/12/13/14/15 and GLB-OI-22/23/61/62/66, C3/C7/C8/C10. Maintain existing authority flow (ADR-036 as recorded); no extra graph database, verifier, policy ledger or new official OI numbers. Research questions SE-Q9 expression/proposition/act/fact distinction; SE-Q10 schema side conditions and semantic form; SE-Q11 recovery vs discovery; SE-Q12 non-omniscient belief/context and positive/negative support; SE-Q13 neural evidence/use. Close each by its associated existing unit with a concrete decision, not a new stage. Implementation gates still require owner acceptance, fresh pinned source/caller census and explicit resource limits. Unknowns: issue number discrepancy, full text of selected non-uploaded papers, current packaging and solver interfaces, actual model access. No research or production gate claimed passed.
+
+## R4 refinement (controlling where more specific)
+
+Consult [Source-review-R4](Source-review-R4.md) §§1–12, 14–15. Explicit four-level semantic/epistemic/computational/pragmatic distinction, non-omniscience as a specification question (not just timeout), schema vs instance validation, consequence vs fixed-model truth-preserving rule, qualitative attitude vs confidence and entrenchment. B2/B3 and I1 fixture examples in R4 §13 were checked independently on finite synthetic profiles, not production gates. Replace equivalent fixture cases and keep budgets, no added research stages.

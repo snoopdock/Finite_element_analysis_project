@@ -43,3 +43,9 @@ I3: one software and one science mapping (reuse S11 cases) and one LLM typed pro
 Original U01 is now available: pp.74–75 summary verifies twelve senses plus additional refinements; first spread U02 reprint note cites Diálogos 25, PhilArchive 9(24), unresolved issue discrepancy. Prior access caveat superseded for original; full critical appraisal and reprint collation still pending. U09 same-form counterargument; U07 truth-vs-consequence preservation (abstract). U20 contrequence signed negations, aduction distinct from abduction. Preserve I1/I2/I3 and 20-case cap; substitute cases as described in pre-review protocol.
 
 See [source register](Source-register.md) and [pre-review protocol](Pre-review-R3.md) for precise reading scope and termination. These are proposed research requirements, not results of full review.
+
+## Revision 4 — second-pass discriminators
+
+U01 §§1–4 and summary read directly. Use independent p,q to distinguish tautological disjunction of material conditionals from independence and uncompleted search. U07 fixed intended model truth preservation not all-model consequence. U03 §9 implicature not logical implication. Keep historical claims and modern completeness qualification distinct.
+
+See [durable second-pass analysis](Source-review-R4.md) for precise source and scope. No added implementation or acceptance claim.
