@@ -1,7 +1,7 @@
 """Normative opt-in production capture, preserving measured R2 characterization."""
 import json
 from dataclasses import FrozenInstanceError, replace
-from unittest.mock import patch
+from unittest.mock import PropertyMock, patch
 
 import pytest
 
@@ -31,6 +31,12 @@ def read(capture):
                            "snapshot_sha256": receipt["snapshot_sha256"], "context": result["semantic_context"]}))
     assert receipt["instance_sha256"] == expected
     assert receipt["publication_authorized"] is receipt["producer_authenticated"] is False
+    actual, parity = {
+        "reference": ("python_reference_traversal", "reference_implementation"),
+        "networkx": ("networkx", "verified_against_reference_per_query"),
+    }[receipt["backend"]]
+    assert receipt["computation_backend"] == result["metadata"]["computation_backend"] == actual
+    assert receipt["backend_parity_status"] == result["metadata"]["backend_parity_status"] == parity
     return result, receipt, plan
 
 
@@ -259,3 +265,37 @@ def test_missing_walk_is_refused(record_testsuite_property):
         with pytest.raises(v2.IntentCaptureError,match="^walk_count$"):
             v2.capture_analysis(graph(),Q("same","structural",["a"],{}))
     emit(record_testsuite_property,"missing_walk",{"capture_returned":False})
+
+
+@pytest.mark.parametrize("backend,field,wrong,reason", [
+    ("reference", "computation_backend", "reference", "backend_scope"),
+    ("networkx", "computation_backend", "python_reference_traversal", "backend_scope"),
+    ("reference", "backend_parity_status", "not_checked", "backend_parity"),
+    ("networkx", "backend_parity_status", "not_checked", "backend_parity"),
+], ids=["selection-key-not-identity", "wrong-native-identity", "wrong-reference-parity", "unverified-native"])
+def test_backend_metadata_refusal(backend,field,wrong,reason,record_testsuite_property):
+    real=GraphAnalysisEngine.execute
+    observed=[]
+    def corrupt(self,query):
+        result=real(self,query)
+        observed.append(result.metadata[field])
+        assert observed[-1] != wrong
+        return replace(result,metadata={**result.metadata,field:wrong})
+    with patch.object(GraphAnalysisEngine,"execute",corrupt):
+        with pytest.raises(v2.IntentCaptureError,match="^"+reason+"$"):
+            v2.capture_analysis(graph(),Q("scope","structural",["a"],{}),backend=backend)
+    assert len(observed)==1
+    emit(record_testsuite_property,"backend_refusal_"+backend+"_"+field,
+         {"selected":backend,"field":field,"actual_before_corruption":observed[0],
+          "corruption":wrong,"reason":reason,"capture_returned":False})
+
+
+def test_backend_binding_refused_before_execution(record_testsuite_property):
+    with patch.object(GraphTraversalEngine,"backend_name",new_callable=PropertyMock,
+                      return_value="networkx"), \
+         patch.object(GraphAnalysisEngine,"execute",side_effect=AssertionError("unexpected execution")) as spy:
+        with pytest.raises(v2.IntentCaptureError,match="^backend_binding$"):
+            v2.capture_analysis(graph(),Q("scope","structural",["a"],{}))
+        assert spy.call_count==0
+    emit(record_testsuite_property,"backend_binding_refusal",
+         {"selected":"reference","reported":"networkx","execution_calls":0,"reason":"backend_binding"})

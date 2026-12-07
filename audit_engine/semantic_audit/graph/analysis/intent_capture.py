@@ -29,6 +29,12 @@ MAX_RELATIONS = 1024
 KINDS = ("structural", "dependency", "path")
 DEFAULTS = {"structural": 1, "dependency": 1, "path": 10}
 DEP = ("IMPORTS", "DEPENDS_ON")
+# Public selection keys and stable computation identities are different domains.
+# Literal mapping pinned to GraphAnalysisEngine's factory and actual metadata.
+_BACKEND_BINDINGS = {
+    "reference": ("python_reference_traversal", "reference_implementation"),
+    "networkx": ("networkx", "verified_against_reference_per_query"),
+}
 
 
 class IntentCaptureError(ValueError):
@@ -242,7 +248,8 @@ def capture_analysis(graph, query, *, semantic_context=None, backend="reference"
     Reference and parity-enabled NetworkX only in this tranche. Optional native
     activation, authenticated provenance and receipt persistence are later gates.
     """
-    _require(type(backend) is str and backend in ("reference", "networkx"), "backend_scope")
+    _require(type(backend) is str and backend in _BACKEND_BINDINGS, "backend_scope")
+    expected_backend, expected_parity = _BACKEND_BINDINGS[backend]
     _require(semantic_context is None or type(semantic_context) is SemanticContext, "context_scope")
     intent = seal_intent(query)
     rebuilt, plan = read_intent(intent, sha256(intent))
@@ -254,6 +261,8 @@ def capture_analysis(graph, query, *, semantic_context=None, backend="reference"
     attempt = uuid4().hex
     engine = GraphAnalysisEngine(graph, semantic_context=context, traversal_backend=backend,
                                  verify_backend_parity=True)
+    _require(engine.traversal_backend == backend and
+             engine.traversal_engine.backend_name == expected_backend, "backend_binding")
     analyzer = engine._analyzers.get(rebuilt.query_type)
     _require(analyzer is not None and analyzer.traversal is engine.traversal_engine and
              analyzer.graph is engine.graph, "analyzer_binding")
@@ -273,10 +282,10 @@ def capture_analysis(graph, query, *, semantic_context=None, backend="reference"
              result.source_entities == (plan.source,) and
              result.schema_version == "semantic_graph_analysis/v1" and
              _wire(result.parameters) == _wire(plan.legacy_parameters()), "result_scope")
-    _require(result.metadata.get("computation_backend") == backend, "backend_scope")
-    if backend == "networkx":
-        _require(result.metadata.get("backend_parity_status") ==
-                 "verified_against_reference_per_query", "backend_parity")
+    _require(engine.traversal_backend == backend and
+             engine.traversal_engine.backend_name == expected_backend, "backend_binding")
+    _require(result.metadata.get("computation_backend") == expected_backend, "backend_scope")
+    _require(result.metadata.get("backend_parity_status") == expected_parity, "backend_parity")
     _require(len(engine.memory) == 1 and engine.memory.get(result.analysis_id) is result,
              "private_memory_scope")
     instance = sha256(_wire({"schema": INSTANCE_SCHEMA, "intent_sha256": plan.intent_sha256,
@@ -287,7 +296,8 @@ def capture_analysis(graph, query, *, semantic_context=None, backend="reference"
                      "instance_sha256": instance, "snapshot_sha256": snapshot,
                      "context_sha256": sha256(_wire(context_value)), "legacy_analysis_id": result.analysis_id,
                      "legacy_graph_fingerprint": legacy_graph, "result_sha256": sha256(result_raw),
-                     "backend": backend, "python": platform.python_version(),
+                     "backend": backend, "computation_backend": expected_backend,
+                     "backend_parity_status": expected_parity, "python": platform.python_version(),
                      "observed_walk": checked.observed, "analysis_status": result.status.value,
                      "publication_authorized": False, "producer_authenticated": False})
     return AnalysisCapture(intent, result_raw, receipt)
