@@ -1829,3 +1829,10 @@ R3.2a accepted: 47805865477, 1645/1645, 37/37, 53 independent, 119 reconstructio
 #### OI-09 R3.2b — explicit historical binding and intent recovery
 
 [Specification](AE-46-S1.20-OI-09-R3.2b-Legacy-Intent-Recovery.md). New opt-in historical binding module for externally approved exact v1 reference artifacts of one qualified producer scope. Original available normalized request separately bound; otherwise restricted effective-only reconstruction, structural/path empty selector ambiguous and refused before absence. Shared admitted computational continuation extracted from v2 replay; separate legacy migration link, no fabricated predecessor attempt or implicit catalog admission. G3.0.65 adds 41 normative cases, expected 1686/53, 120 reconstruction-named, 80 modules, 2630 leaves. R3.2c orchestration/persistence pending. Further extraction HOLD.
+
+
+R3.2b accepted: 47815960875, 1686/1686, 41/41 new, 53 independent, 120 reconstructions, 2630 leaves. All prior identities and archive/CAS/catalog integrity verified. Four ambiguity controls, 18 provenance/unsupported controls, two swapped-anchor refusals, exact historical pin scope. No authority or coverage.
+
+#### OI-09 R3.2c1 — explicit executor integration
+
+[Specification](AE-46-S1.20-OI-09-R3.2c1-Explicit-Executor-Integration.md). Bounded single-chain adapter to existing scheduler; approved exact request includes source binding, plan, full snapshot digests, context and historical obligation/receipt/finding/rule and explicit selection. Strict typed replay and obligation dispositions; actual typed capture materialization and real verification/evaluation, no v1 fallback or automatic persistence. R3.2c2 durable reader/history qualification separate. G3.0.66 expected 1712 targeted (26 new), 53 independent, 121 reconstructions, 81 modules, 2634 leaves. No default activation; OI-10 negative frontier still open; extraction HOLD.
