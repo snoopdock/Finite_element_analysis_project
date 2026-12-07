@@ -32,3 +32,7 @@ U02, U04, U08–U12, U14–U20, U26–U29, U31–U32 (20 distinct file IDs). See
 ## Continuity
 
 Read this index, the relevant PE record, [source register](../Source-register.md) and [R4 manifest](../Source-review-R4.md), then reopen the source. Never treat a summary or stored hash as a substitute for primary text. Existing official OIs and roadmap decisions remain unchanged. Current progress: 6/12 Batch A, 0/20 Batch B. Next proposed PE-07. Stop at each record's terminal disposition; no background execution.
+
+## Mathematical foundation register (owner-directed)
+
+[Mathematical-foundation-register.md](Mathematical-foundation-register.md) retains all substantive mathematical developments, standard results, definitions, provisional proofs, counterexamples and formalizable conjectures from PE-01..06 as 58 stable grouped MF entries. Every entry remains pending independent qualification. Extend this same register after each subsequent PE; do not silently adopt pending results as implementation foundations. After both batches and the authorized literature review, perform a finite mathematical verification campaign with explicit proofs, references, countermodels, scope and dispositions. PE-07 remains pending until owner continuation. No S01–S12 restart or implementation authorization.

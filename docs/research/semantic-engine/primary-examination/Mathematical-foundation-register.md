@@ -1,0 +1,267 @@
+# Mathematical foundation register — PE-01 through PE-06
+
+**Revision 1 | 2026-12-07 | Owner-directed consolidation before PE-07.**
+
+Initial inventory: 58 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10), all qualification pending.
+
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the six primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-07 remains pending until explicitly authorized. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+
+## 0. Scope, evidence and lifecycle
+
+Extracted from the six complete committed PE records, reopened at repository revision 8dc28a62292ece8c37bd6e5d763429da561ad037, not from recollection alone. Source papers were examined in their respective PE turns; not re-read wholesale in this consolidation. The original PE files preserve page locators, full contextual arguments, source versions, prior computations and limitations. The register captures each substantive mathematical definition, result, counterexample, finite test and formalizable proposal from those records, grouping overlapping statements by shared obligations. It is exhaustive in intent for those six records, not a claim that every possible mathematical consequence has been enumerated. New formal precision and corrections here are explicitly identified; no attribution of our constructions to source authors.
+
+| Kind/status | Meaning |
+|---|---|
+| D | Candidate definition or formalization; check well-definedness and adequacy, not truth of a stipulation |
+| P | Proposition with a provisional analytic argument, including elementary or standard results; independent proof/review pending |
+| S | Standard or source-reported result whose exact statement, assumptions and published proof must be checked |
+| X | Counterexample to a specified unrestricted claim; retain witness and check admissibility |
+| F | Finite calculation or exhaustive check in a declared toy universe, executed in earlier PE turns; replay pending |
+| C | Conjecture, conditional design hypothesis or formalization problem; may require narrowing or rejection |
+
+Tags may coexist. Every numbered entry has qualification status PENDING, including P and F. Do not equate PENDING with mathematical falsity or an open problem in the literature. Neither citation metadata nor a passing toy experiment is a general proof. A conjecture is not a theorem; an engineering proposal may not yet be a well-posed mathematical proposition. A source attribution requires exact primary-source support; standard results are included even when already known. Source-reported philosophical statements may require conceptual rather than theorem verification.
+
+Each item records a stable MF identifier, provenance (PE section / source locator), mathematical statement, available argument/evidence, limitation and future verification task. Keep IDs stable; corrections append a new revision with old statement, reason and dependency impact. Never silently replace a false statement. Future records must add: exact formal statement/profile, assumptions and definitions, dependencies, proof reference or self-contained derivation, countermodels or finite check details where appropriate, independent review/checker result, reviewer/date, disposition and admitted scope. Acceptable terminal dispositions: VERIFIED_WITHIN_SCOPE, REVISED_AND_VERIFIED, REFUTED_WITH_WITNESS, DEFERRED_WITH_REASON, BLOCKED_WITH_OWNER, or DEFINITION_ACCEPTED_WITH_SCOPE (only for definitions). An externally proven theorem still needs correct statement and applicability checks. A conjecture that remains unresolved cannot be a required premise of accepted downstream development.
+
+### Notation and shared provisional assumptions
+
+L a declared language, Φ its well-formed formulas (sentences unless assignments explicitly carried); K a class of admissible models or model/assignment pairs; M* intended model; Γ, Δ, T premise sets or background theories; R proof calculus. Standard classical bivalent satisfaction is used in the elementary results unless otherwise stated. For factual or independence conclusions require satisfiable premise set within K, not just K nonempty. K may be finite in toy checks but open-world reasoning does not mean all domains are finite or closed. A semantic profile specifies logical and nonlogical vocabulary, fixed/varying symbols, interpretation, domains, admissible models, rules, binding, and scope/version. Terms "true", "known", "believed", "supported", "verified" and "admitted" are not interchangeable. Distinguish logical relation, actual proof artifact, verification activity and authorized conclusion. No general paraconsistent or modal logic is selected.
+
+For readability use ordinary Unicode mathematical notation and prose. Greek letters in source formula schemata are metavariables unless explicitly object-language symbols. In formulas involving open expressions, satisfaction includes a common admissible assignment. Unsubscripted entailment is classical and profile-relative; do not silently reuse result across different K or logics.
+
+## 1. PE-01 — implication, context, substitutions and information
+
+Source: [PE-01](PE-01-U01-meanings-of-implication.md), U01 Corcoran (1973), §§1–9, printed pp.59–76.
+
+### MF-01-01 — Material conditional, semantic consequence, derivability [D]
+v(A→B)=¬v(A)∨v(B); Γ⊨_K B iff every M∈K satisfying Γ satisfies B; Γ⊢_R B iff a finite correct proof exists under R from Γ. Distinguish object-language connective, semantic metarelation, proof-existence metarelation and actual checked proof event. Provenance PE-01 §2. Task: formalize syntax/satisfaction/proof judgment separately, verify language and assignment assumptions. A failed proof search, false premise in one model, and invalid submitted proof are not countermodels in general.
+
+### MF-01-02 — Information order via model sets [D,P]
+Mod_K(Γ)={M∈K:M⊨Γ}. Γ⊨_K B iff Mod_K(Γ)⊆Mod_K({B}); for sets Δ, Γ⊨Δ iff Mod_K(Γ)⊆Mod_K(Δ). Define Cn_K(Γ)={B:Γ⊨_K B}. Stronger information corresponds to a smaller model family in this extensional account. Γ⊨Δ and Δ⊨Γ iff model sets equal iff consequence sets equal (given same language and reflexive satisfaction). Proof sketch by subset definition; equivalence via reflexivity and cut. PE-01 §2 and chat model-set reconstruction; PE-06 §7. Task: verify order/preorder/quotient and monotonicity of Cn, without claiming complete account of intensional meaning. No numerical information measure selected.
+
+### MF-01-03 — Soundness, completeness and incompleteness qualifications [S]
+For sound R, Γ⊢_R B⇒Γ⊨_K B; completeness of R relative to K gives converse. Standard classical first-order completeness for all structures of a theory differs from effective axiomatizability of truths of intended arithmetic model. Even with soundness/completeness, search need not decide arbitrary entailment; invalid proof attempt doesn't refute theorem. PE-01 §2. Corcoran's proper-inclusion claim in §4 is not adopted universally. Task: retrieve exact soundness/completeness, compactness if needed, incompleteness and undecidability statements with their assumptions and proofs; distinguish sentence truth in N from theoremhood in effective theories. No historical Goldbach/Fermat claims promoted to results.
+
+### MF-01-04 — Conditional disjunction versus independence [P,X,F]
+For distinct independent propositional atoms p,q with all four valuations, (p→q)∨(p→¬q) is tautological; p⊭q (p=1,q=0), p⊭¬q (p=1,q=1). Both witnesses meet p. PE-01 §§3,10. Prior executed enumeration: four valuations; disjunction true four times. Task: truth-table proof and exact relation to MF-06-06; don't generalize independence to arbitrary p,q or other logics.
+
+### MF-01-05 — Premise smuggling and exact hypothesis contract [P,X]
+{A,A→B}⊨B; A alone does not generally entail B. For independent p,q, model p=1,q=0 disproves p⊨q. For sound proof with actual premise set Π, advertised Γ is sufficient if Γ⊨Π (in same profile); syntactic Π⊆Γ is a sufficient special case, not necessary. Extra premise may be independently derivable or discharged by valid rules; must audit undischarged assumptions, not every local hypothesis. PE-01 §§3–4,9–10; PE-04 §4. Task: prove under scoped proof calculus and specify local/undischarged premise accounting. Witness valid modus ponens proving different claim than advertised. Scientific control: square invertible K and Ku=f imply u=K⁻¹f; Ku=f alone need not imply invertibility.
+
+### MF-01-06 — Twelve-sense implication matrix [D]
+I1(A,B): intended-valuation truth of A→B; I2(A,B): A⊨_K B; I3(A,B): A⊢_R B. Let T(A) be actual truth in specified interpretation, C tacit background. For each i=1,2,3 record four readings:
+I_i(A,B); I_i(A∧C,B); T(A)∧I_i(A,B); T(A)∧I_i(A∧C,B).
+3×2×2=12 conceptual variants, not mutually exclusive and not exhaustive of §7. PE-01 §5, Corcoran §§1–6 summary. Task: check textual reconstruction and specify scopes for each relation and rule; compare compositional encoding vs independent types. Distinguish assertion of A true from actually established A true.
+
+### MF-01-07 — Factual-context gap; reflexivity [P,X]
+At one classical valuation T(A)∧I1(A,B) iff A∧B true; T(A)∧I1(A∧C,B) does not entail B (A=1,C=0,B=0). Likewise A∧C⊨B with A actually true does not license B unless C or other sufficient context established. For I2 use C=B, A=1,B=0 witness; I3 analogous in sound calculus. Nonfactual A implies A reflexive for classical material/semantic and reflexive proof relations; truth-presupposing variant can fail when A false. PE-01 §§4–5. Task: formalize admission requirements with support distinct from actual truth, verify conjunction cases and vacuous implication; no auto-admission from satisfiable or accepted premises.
+
+### MF-01-08 — Missing premise problem and trivial solutions [D,P,C]
+Seek C such that Γ∪{A,C}⊨B. Choosing C=B always satisfies entailment, as does C=A→B by modus ponens; inconsistent C also vacuously suffices. Logical sufficiency alone does not recover intended missing premise or explanation. PE-01 §4. Task: prove trivial witnesses; later specify admissible hypothesis grammar, consistency, relevance, nontriviality, evidential status and non-uniqueness. Conjecture/problem: bounded candidate-premise discovery with independent checking can preserve alternatives without promoting them as facts. Not a theorem of abduction or unique recovery; U11 information recovery reserved Batch B.
+
+### MF-01-09 — Domain variation and generalized expressions [D,P,X]
+Fixing subject s and object f in E(s,f)→L(s,f), quantifying subject only, object only, or both yields distinct formulas: ∀x(E(x,f)→L(x,f)), ∀y(E(s,y)→L(s,y)), ∀x∀y(E(x,y)→L(x,y)). The both-vary formula entails each restricted formula under standard denotation, converse not generally. ∃x∃y(x≠y) holds on every exactly-two-object domain with standard identity; singleton refutes unrestricted validity. PE-01 §6.1. Task: produce countermodels for restricted generalizations, distinguish fixed-domain substitutional truth vs varying-domain model consequence, inspect Russell/Tarski historical sources only later. No automatic universal claim over all source versions from snapshot closure.
+
+### MF-01-10 — Relative implication and substitution-family monotonicity [D,P]
+For fixed compatible interpretation and well-typed uniform substitutions F, define Rel_F(A,B) iff ∀σ∈F, Truth(σA)⇒Truth(σB). If F1⊆F2 then Rel_F2⇒Rel_F1 by restriction of universal quantifier. Rel_{id} equals material implication at fixed interpretation. If F empty, relation vacuous; symbol-set inclusion alone need not imply substitution-family inclusion under typing and constraints. PE-01 §6.2. Task: verify theorem and side conditions, uniform repeated bindings and admissible counterexample, source comparison with Bolzano; no independent endpoint replacements. Candidate generalization search is limited to declared families; samples cannot establish unrestricted property.
+
+### MF-01-11 — Cut, context union and heterogeneous relation composition [P,C]
+A⊨_K B, B⊨_K D⇒A⊨_K D. More generally Γ1∪{A}⊨B, Γ2∪{B}⊨D imply Γ1∪Γ2∪{A}⊨D, same K, bindings and language. Derive by satisfaction/cut; factual admission requires compatible, supported background. Material implication transitive under same valuation but not evidence of logical consequence. PE-01 §§6.3,9. Conjecture/design problem: typed relation composition system can license only justified mixed paths (evidence, cause, grounding, explanation, provenance, entailment). No blanket transitivity/symmetry/inverse. Task: prove pure cut and context composition, develop exact composition signature and soundness theorem later; construct adverse mixed-kind paths. Thermometer observation may ground judgment of temperature while physical cause direction reverse; not formal causal theorem.
+
+### MF-01-12 — Semantic relation and carrier realization [C]
+Proposed n-ary premise-set representation/reification preserving jointly sufficient premises, distinct consequence kinds, contexts, proof/countermodel and actual activity. A binary edge per premise must not imply independent sufficiency. PE-01 §§7,9; PE-02–04 extensions. Task: define graph encoding/decoding and prove preservation/reflection of typed argument identity, incidence and admitted inference under selected profile; counterexample to lossy edge flattening. Until formalized, not a general graph representation theorem.
+
+## 2. PE-02 — semantic entities, interpretation, identity and pragmatic logic
+
+Source: [PE-02](PE-02-U03-sentence-proposition-judgment-statement-fact.md), U03 Corcoran (2009), pp.71–103. Author's ontology is a recommended conceptual framework, not proved universal.
+
+### MF-02-01 — Sorts, acts and commitments [D,C]
+Candidate distinct sorts: expression type E, message M, coherent proposition P⊆M, referent O, world-state/fact representation, source instance, judgment/consideration event, assertion event, holder-specific commitment state and evidence. Proposed CommitmentUpdate(holder,p,prior,new,grounds,time) separate from assertion event. PE-02 §§1–4,7. Task: define typed signatures and relation domains/codomains, formalize time/context and provenance; demonstrate representation of multiple expressions and acts for one proposition. No theorem that graph data model captures human judgment or LLM internal beliefs; no adoption of metaphysical claims about eternal facts.
+
+### MF-02-02 — Contextual interpretation and hybrid expression [D,C]
+I⊆E×C×M, I(e,c)={m:(e,c,m)∈I}, h=(e,c,m,π,ρ), π profile, ρ provenance. Interpretation partial/multivalued; reference a distinct typed partial relation. If context does not capture occurrence-dependent meaning, include source-instance parameter. Empty candidate set does not establish incoherence or meaninglessness; singleton found is not proven unique without coverage. PE-02 §§4–5. Task: specify completeness/admission criteria for resolution, evidence of alternative interpretations, ambiguity vs incompleteness. Candidate schema not a formal algorithm for natural-language meaning.
+
+### MF-02-03 — Identity and equivalence lanes [D,C,X]
+Distinguish expression equality, binding identity, referent equality, logical equivalence in K, intensional proposition identity, token/occurrence and evidence identity. x=0 and 0=x equivalent under standard equality, yet no proof of identical intensional meaning; same string x=0 in different scopes may denote different variables. PE-02 §§5–6. Task: formalize identity criteria and equivalence relations, permissible substitution congruences, and counterexamples in opaque contexts; do not merge on string, embedding, hash, graph isomorphism or truth-value equivalence alone. Logical equivalence under same K is an equivalence relation; proof obligation included. No claim different surface expressions necessarily different proposition.
+
+### MF-02-04 — Coherence, contradiction and unknown [D,C]
+Candidate separate axes: syntax recognized, interpretation resolved, message category/coherence, truth evaluation, support signs, attitude and verification/authority. P∧¬P well-formed and classically unsatisfiable, while unknown well-formed P may be true or false. Ill-typed message under chosen profile is not automatically false or objectively meaningless. PE-02 §§3–4. Task: define partial interpretation and admissible evaluation, distinguish unresolved category, vagueness, ambiguity, conflict and explicit negation. No selected general paraconsistent or many-valued calculus.
+
+### MF-02-05 — Type–occurrence–token counting and preservation [D,P,F,C]
+For finite word type of length n, occurrence positions 1..n; character types distinct alphabet symbols present; m full represented copies give mn positions. In 'letter', 4 distinct character types, 6 positions, 2 t positions; 3 copies give 18 positions, 6 t. PE-02 §§6,10. Prior executed count. f(x,x) has two argument occurrences and shared expression type; shared binding requires scope evidence. Candidate representation (type, parent/path/role, snapshot/document/span/instance). Task: prove round-trip preservation of order, multiplicity, incidence and source identity for a specified encoding; distinguish parser tokens vs physical tokens; duplicate evidence not independent. Combinatorics elementary, graph-preservation conjecture unproved.
+
+### MF-02-06 — Affine quantity categories [P,F]
+Point conversion F(T)=9T/5+32; interval conversion ΔF=9ΔC/5 follows by subtraction F(T2)−F(T1). 10°C point=50°F; 10 Celsius-degree difference=18 Fahrenheit degrees; F(20)−F(10)=18. PE-02 §§2.3,10. Prior executed arithmetic. Task: verify affine-space point/displacement laws and typed scientific quantity operations, coordinate frames/origins, not just dimensional equality. Other scientific analogies (position/displacement, field/gradient) require separate formal type rules, not identical affine structure.
+
+### MF-02-07 — Graph path and transitivity counterexample [P,X,F]
+On three distinct vertices, loop-free simple directed graph has 6 possible ordered edges, 2^6=64 graphs; 2^4=16 contain a→b and b→c, 8 with a→c and 8 without. Prior executed enumeration PE-02 §§8.1,10. Therefore R(a,b),R(b,c) alone do not entail R(a,c) over arbitrary such relations. With separately admitted ∀x∀y∀z((R(x,y)∧R(y,z))→R(x,z)), shortcut follows. Task: verify count and model witness, qualify loops/multigraphs, distinguish positive-length reachability transitivity from direct adjacency. Related MF-01-11 and MF-04-04. Never infer transitivity of all semantic edges.
+
+### MF-02-08 — Affirmation, denial and implicature [D]
+For statement event s with coherent content P_s, define Aff(s)={q:P_s⊨q}, Den(s)={q:P_s⊨¬q}, J(s)=attributed implicatures; SD(s) iff J(s)∩Den(s)≠∅, SA(s) iff J(s)∩Aff(s)≠∅. PE-02 §8.2, source §9. These are our classical set reconstructions. Task: verify against source and refine contextual/deictic bindings and evidence for J. J is not automatically equal to Aff or independently true. Attribution not necessarily computable or decidable. Proposed closure of J under consequence is source convention, to examine not adopt universally.
+
+### MF-02-09 — Self-denial, correctness and half-truth [P,X,C]
+Define correctness: all affirmed and implicated propositions true in common evaluation; incorrect if any false. If SD(s), there is q∈J∩Den, hence P_s entails ¬q. Under sound bivalent semantics, if P_s true then q false; if P_s false, P_s itself affirmed by reflexivity. Thus SD⇒incorrect. If contradictory P_s and explosive classical consequence, Aff=Den=Φ; SD and SA both hold if J nonempty, neither follows for empty J. SA not sufficient for correctness (choose contradictory content and nonempty J, or contingent false content affirming true tautology implicated). Half-truth candidate: all affirmations true and some implicated proposition false; requires positive evidence for attribution and evaluations, not missing support. PE-02 §8.2. Task: formal proof under explicit common model, refute unrestricted generalization to arbitrary nonexplosive semantics, verify definitions in source. No claim about deception or intention.
+
+### MF-02-10 — Moore-style pragmatic conflict [P,X,F]
+Let b abbreviate B_a(p) as independent Boolean atom in toy abstraction. p∧¬b satisfiable at p=1,b=0; adding attributed implicature b makes conjunction unsatisfiable. Four valuations checked in PE-02 §§8.2,10. Content not contradictory by itself in abstraction; conclusion depends on pragmatic convention and actual logic of belief. ¬B_a(p) need not equal B_a(¬p); later prove under selected doxastic profiles (e.g. neither accepted). Task: separate pragmatic consistency from semantic consistency, formal belief countermodel after PE-07, no inference to internal model belief or human sincerity.
+
+### MF-02-11 — Source correspondence and causal/pragmatic relation licenses [C]
+Candidate separate typed mappings from source occurrence to expression/meaning, proposition to referent/world condition, and assertion or execution event to observed effect. Logical entailment not event causation; mention of function not call, call syntax not execution. PE-02 §§3,7–8. Task: formulate preservation/reflection properties for graph extraction and semantics, exact assumptions for composition (including stipulated J-closure), counterexample to treating quoted/hypothetical content as fact. Do not assert topology alone establishes causal or evidential semantics.
+
+## 3. PE-03 — schemata, substitution and binding
+
+Source: [PE-03](PE-03-U05-schema.md), U05 Corcoran and Hamid, SEP Schema, 2016 revision, §§1–4.
+
+### MF-03-01 — Schema, admissible bindings and instances [D]
+S=(T,C,L), where T template, C side conditions, L target language/profile. Bind(T,L) candidate bindings; Adm_S={σ∈Bind(T,L): instantiation defined and C(σ)}; Inst(S)={σ(T):σ∈Adm_S}. Instantiation may be typed partial operation with correlated positions, not raw string replacement. Side condition may not be decidable. PE-03 §1. Task: exact domains, substitution semantics, schema identity and version; empty Adm yields vacuous universal validity, not applicability. Separate template, instance type/token, argument denotation and actual inference.
+
+### MF-03-02 — Schema identity versus instance equivalence [P,C]
+Same T with different C can yield different or disjoint instance sets (one slot permits only p vs only q). Different T/C may yield same set (rename placeholder with bijection preserving constraints and output). If bijection f:Adm_S1→Adm_S2 and σ(T1)=f(σ)(T2), then instance sets equal by both inclusions. Converse not generally requires bijection (multiple bindings may instantiate same output). Same syntactic instance family not automatically same interpreted meaning across L. PE-03 §§1,3. Task: prove criterion and counterexamples, choose equivalence notions without conflation of intensional side conditions. Finite samples cannot decide arbitrary infinite family equality absent further assumptions.
+
+### MF-03-03 — Uniform replacement, excluded middle, modus ponens [P,X,F]
+Classical A∨¬A valid for every admissible repeated binding; A∨¬B can fail at A=0,B=1. MP schema A,A→B/B valid; p,r→q/q invalid at p=1,r=0,q=0. Prior eight-valuation enumeration PE-03 §§1,5. Task: formal proof, exact binding equality and role preservation, distinguish well-formed schema instance from independently valid inference. Correlated placeholders in naming/induction need defined transformations. No conclusion that premise is true merely from valid instance.
+
+### MF-03-04 — Free substitution and capture avoidance [P,X,F,S]
+φ(x)=∀y R(x,y); substitution x:=y naively produces ∀y R(y,y), capturing free y. Correct capture-avoiding replacement after fresh alpha-renaming yields ∀z R(y,z) or reject as not free-for per calculus. D={0,1}, R equality: correct formula false for each y, captured formula true. Prior finite check PE-03 §§2,5. Task: find/prove substitution lemma and alpha-equivalence preservation under selected grammar; prove implementation candidate only after exact binding semantics. No full substitution algorithm established here.
+
+### MF-03-05 — Generalization side condition [S,P,X]
+Under standard first-order semantics, validity of Φ→Ψ(x) permits validity of Φ→∀xΨ(x) if x not free in Φ, with compatible assignments and no additional x-dependent assumptions. Counterexample without condition: x=0→x=0 valid; x=0→∀x(x=0) false for assignment x=0 in domain {0,1}. PE-03 §2. Task: formal proof and exact deduction-rule conditions, distinguish theorem generalization from inference under open hypotheses. Do not infer correctness of unrestricted variable substitution.
+
+### MF-03-06 — Induction schema and second-order distinction [D,S]
+First-order induction instance for admissible formula P(x,parameters): [P(0)∧∀x(P(x)→P(s(x)))]→∀xP(x), with parameter closure as required, capture-safe substitutions. Infinitely many syntactic formula instances can be specified by one finite template/side-condition description. In full second-order formulation P genuinely quantified over predicates/subsets, not syntactic metavariable. Full second-order induction has stronger semantics than first-order scheme under appropriate shared arithmetic axioms; exact comparison and Henkin qualification pending. PE-03 §2, MF-04-03. Task: verify exact statement/strength (including categoricity only with appropriate full axioms), proof and scope, and finite description vs infinite instantiation. No general effective proof procedure for full second-order validity claimed. Original source formula punctuation issue retained in PE record.
+
+### MF-03-07 — Schematic coverage and rule licensing [D,C]
+Distinguish specified family Inst(S), generated instances, independently checked instances, observed source tokens, actual licensed applications. Finite enumeration subset cannot prove all instances valid without complete finite universe or uniform proof. Syntactic admissibility is not semantic soundness. PE-03 §§1–3. Task: prove scoped enumeration completeness/soundness for chosen finite fragment, formulate unknown/invalid/no-match distinction, verify rule using MF-04-01/02. Truth-schema naming and object-language use must remain distinct; Convention T is adequacy criterion (source claim to verify), not decision procedure for arbitrary truth. PE-05 refines this.
+
+### MF-03-08 — BARBARA distinctness and syllogism [P,F]
+M⊆P, S⊆M⇒S⊆P by inclusion transitivity. For three possible noun symbols, 3^3=27 uniform assignments to P,M,S; 3!=6 pairwise distinct assignments. Prior PE-03 §§4–5 computation. Repeated nouns may preserve logical soundness but violate stipulated original schema. Task: verify syllogistic reconstruction, counts and distinctness not logically necessary for inclusion argument; historical claims deferred. No inference from counts to semantic validity.
+
+### MF-03-09 — Schema instantiation and graph representation preservation [C]
+Template tokens are not schema instances; instance types may have multiple tokens. Candidate typed graph matcher/instantiator must preserve occurrence roles, uniform and correlated bindings, admissibility and source lineage. PE-03 §§1,3. Task: formalize instantiation mapping and prove soundness/reflection under explicit restrictions, plus coverage if finite; demonstrate counterexamples to raw string and edge matching. A compact representation can introduce validation obligations; no theorem of lower complexity or ontological economy.
+
+## 4. PE-04 — truth and consequence preservation
+
+Source: [PE-04](PE-04-U07-truth-and-consequence-preservation.md), U07 Corcoran (2014), one-page Bulletin abstract. Formal reconstruction ours.
+
+### MF-04-01 — Deduction-system preservation definitions [D,P]
+Let D contain allowed finite deduction records d=(Π_d,q_d), M*∈K. TP_M*(D) iff ∀d∈D, M*⊨Π_d⇒M*⊨q_d. CP_K(D) iff ∀d,Π_d⊨_K q_d. CP_context(D) iff ∀Γ,d, Γ⊨_K Π_d⇒Γ⊨_K q_d. CP_K iff CP_context: forward by cut, reverse Γ=Π_d using reflexivity. PE-04 §§1–2. Task: check source definitions and verify equivalence for declared consequence relation, finite premises and compatible assignments. Distinguish deduction-system property from single tested execution.
+
+### MF-04-02 — Relative truth preservation versus consequence [P,X,F]
+CP_K(D) iff ∀M∈K TP_M(D), hence CP_K⇒TP_M* if M*∈K. In singleton K equality holds. Converse for fixed M* fails: rule (p→p)/q preserves truth at valuation q=true, fails consequence over all four valuations; q=false gives two countermodels. Prior PE-04 §§2,7 computation. Task: proof quantifier order, scope membership and sample limitation. Standard truth preservation over all admissible models already equals CP, not contradiction of textbook soundness. No inference from finite sample of deductions to TP over infinite D.
+
+### MF-04-03 — Induction countermodel and theory dependence [P,X,F,S]
+In L={0,s,=}, P(x)=x=0∨∃y x=s(y). Base P(0) valid by reflexivity; step ∀x(P(x)→P(s(x))) valid by witness y=x for s(x)=s(y). Conclusion ∀xP(x) true in standard N but not pure FOL validity: D={0,1}, zero=0, s(0)=s(1)=0. Both premises true, P(1) false. On two elements four successor functions [0,0],[0,1],[1,0],[1,1] yield conclusion F,T,T,T, base/step T in each; prior executed check PE-04 §§3,7. This is not a PA model. With induction instance/theory PA, base+step entail conclusion. Task: verify explicit formulas and analytic validity independently of finite enumeration, verify relevant PA derivation and source interpretation of "tautological"; do not call induction unsound in PA. Connect MF-03-06.
+
+### MF-04-04 — Compositional consequence preservation [P,C]
+Finite proof sequence q1,...,qn with initial statements in or consequences of Γ and each step licensed Π_i⊨_K q_i, Π_i drawn from earlier verified statements, implies Γ⊨_K q_i for every i by induction and cut. If rule requires T_i, include union of used background theories, same profile and assignments; discharged assumptions require explicit calculus treatment. PE-04 §4. Task: formal proof for finite sequences/DAGs and exact hypothesis accounting; extension to graph proof encoding and cross-profile translation requires separate proof (conjecture). No automatic result for cyclic justification, invalid intermediate rule or incompatible semantic profiles.
+
+### MF-04-05 — Conditional proof versus factual admission; vacuity [P,C]
+Sound consequence with all premises true in actual admissible model ensures conclusion true in that model. If premises unknown, implication may hold without conclusion established. If Mod_K(Γ)=∅, every classical entailment Γ⊨_K q holds vacuously; not factual evidence. Enlarging Γ or narrowing K monotonically preserves existing consequence but may introduce vacuity. PE-04 §§4–6. Task: verify model inclusion and scope/consistency conditions, define admission and support contract separately, no automatic promotion from stored belief. Distinguish actual known truth vs merely asserted true; no adoption of unrestricted explosion for epistemic policy.
+
+### MF-04-06 — Rule qualification and independent verification [D,C]
+Candidate record R=(T,C,L,K,Γ,V): template, side conditions, language/interpretation, admissible models, theory, verification contract. PE-04 chat and §§6,8; shared MF-03-01. Task: state soundness contract for rule instances and proof checker; demonstrate actual proof step valid under exact theory, not merely correct final value. Independent oracle and corrupted receipt controls. Structural correctness, schema matching, consequence license and factual admission remain separate. Engineering hypothesis, not proof checker correctness result.
+
+## 5. PE-05 — truth schema, propositional skeleton and normalization
+
+Source: [PE-05](PE-05-U06-tarski-t-schema-tautology.md), U06 Zalta (2014), manuscript pp.1–8, DOI 10.1093/analys/ant099.
+
+### MF-05-01 — Relational lambda formation and conversion [D,S]
+For n≥0, [λ y1…yn φ] is n-place relation term; application to x1…xn yields formula. Conversion: [λ y1…yn φ]x1…xn ≡ φ[x1/y1,…,xn/yn] with permitted simultaneous capture-safe substitution. At n=0, [λφ] both zero-place term and formula, introduces no bound variables. Term denotes proposition; formula role truth attribution under source semantics. PE-05 §2, manuscript pp.1–3 n.1. Task: verify mutual recursive grammar, conversion rule and semantics, assignments for open φ, arity/type distinction. No identification with arbitrary functional programming lambda or unrestricted truth predicate.
+
+### MF-05-02 — Sentential vs propositional truth schema [D,S]
+Sentential Tr(⌜φ⌝)↔φ (name vs use), propositional [λφ]≡φ in source formalism. Convention T adequacy condition on truth definition not blanket proof of arbitrary content. PE-03 §2, PE-05 §§1–2,6. Task: retrieve/check exact Tarski language levels, definitions and assumptions; compare Zalta's formulation and Cook's sentential objection without assuming dispute settled. No diagonalization or self-reference result.
+
+### MF-05-03 — Prime/non-prime valuation structure and recursion [D,P]
+In Zalta's truth-functional decomposition, positive-arity relation applications, simple zero-place constants/variables and quantified formulas ∀αψ are primes (under chosen grammar); ¬,→ and complex zero-place [λψ] non-prime; ≡ derived or usual clause. Repeated identical prime shares valuation, k distinct primes give 2^k assignments. Define v:Σ→{0,1}; extend recursively by negation, material implication, biconditional equality and λ identity. Unique extension on finite well-founded decomposed trees by structural recursion, disjoint cases and assigned primes. PE-05 §3. Task: rigorous grammar/recursion proof and handling bound variable/equality syntax; no general acyclicity requirement for all graphs. Do not independently assign complex λ or inspect opaque quantifier internals under this skeleton.
+
+### MF-05-04 — Tautology versus full logical validity [P,X,S]
+Every truth-functional tautology valid in full interpretations respecting truth functions. Converse fails: ∀xP(x)→P(a) valid under standard first-order semantics with total denotation; skeleton A→B has countervaluation A=1,B=0 which no admissible first-order model realizes. PE-05 §§1,3. Task: prove abstraction valuation correspondence, conditions on full semantics and standard quantifier instantiation; distinguish SAT abstract countervaluation from genuine theory countermodel. General abstraction/refinement correctness not established by this example.
+
+### MF-05-05 — Zalta's propositional T-schema theorem and proof defect [P,S,X]
+Given identity valuation vbar([λφ])=vbar(φ), both implications [λφ]→φ, φ→[λφ] and biconditional [λφ]≡φ evaluate T for either Boolean value. General proof by arbitrary φ and valuation. PE-05 §4, manuscript pp.6–7. PE05-D1 printed false–false case says biconditional F; should T, local error visually confirmed previously in uploaded manuscript. Theorem under assumptions remains valid. Task: independently verify proof and scope, publisher version/erratum optional targeted future check, preserve original bad step and corrected proof. Do not claim original discovery or that publisher edition necessarily same. Distinguish theorem verification from trace verification.
+
+### MF-05-06 — Unique identity Boolean function [P,X,F]
+For any unary f:{0,1}→{0,1}, ∀b f(b)↔b=T iff f(0)=0 and f(1)=1. Four possible functions: constant 0, identity, negation, constant 1; only identity works. If λ content treated independently as atom t, p↔t false in (0,1),(1,0). Prior PE-05 §§5,8 enumeration. Task: verify necessary/sufficient condition and relation to fixed logical constants/substitution family MF-01-10; conditional theorem does not prove philosophical adequacy of the assumption. In nonclassical logic requires separate designated-value and connective analysis.
+
+### MF-05-07 — Truth-functional normalization [D,P,C]
+Define N(prime)=prime; N(¬A)=¬N(A); N(A→B)=N(A)→N(B); N([λA])=N(A). Extend derived connectives compositionally. For every finite decomposed formula A and common prime valuation v, vbar_λ(A)=vbar_0(N(A)). Provisional proof by structural induction; lambda case identity, other constructors preserve equality of child evaluations. PE-05 §5. Example N([λ(¬[λP]→Q)])=¬P→Q. Task: independently prove well-definedness, termination and preservation, then specify graph normalization with occurrence/provenance mapping. No full second-order conservativity theorem, no deletion inside opaque primes or belief/quotation/term contexts, no implication of intensional or epistemic identity.
+
+### MF-05-08 — Finite grammar counts and regression [P,F]
+For k=3 opaque distinct primes p,q,∀xP(x), two unary constructors ¬ and λ, one binary ordered →, grammar of trees depth≤d has F0=3, F(d+1)=3+2F(d)+F(d)^2 (disjoint root categories, no quotient by equivalence). F1=18,F2=363; 8 valuations each, 2,904 formula/valuation pairs. Previous JS evaluator found zero failures of equivalence or either implication; lambda branch returns child by definition. PE-05 §8. Task: prove counting recurrence, replay independent evaluator and corruption controls, distinguish identity-by-construction regression from proof of intended semantics. No quantifier evaluator or arbitrary second-order validity check.
+
+### MF-05-09 — Constraint knowledge without content knowledge [P,X]
+⊨_taut([λp]≡p) does not entail p or ¬p; both valuations p=0,1 satisfy schema. For K containing admissible models on both signs, biconditional true throughout while p independent. PE-05 §7. Task: verify relation to MF-06-06, separate relational knowledge from factual evaluation. Unconstrained truth attribute may disagree with content; if value unknown, no correspondence established merely by stored tag. No tautological truth schema supplies independent evidence for invertibility, etc.
+
+### MF-05-10 — Self-support and semantic transparency boundary [C]
+Candidate evidence maintenance must not admit p solely from True(p) if True(p) justified solely by p; transparent truth equivalence provides no independent seed. PE-05 §§7,9. Task: formalize support graph, seeded least fixed point and alternative justifications; prove no unsupported cyclic derivation under restricted rules, then compare TMS later. General cyclic graphs not automatically invalid; separate representational consistency and evidential sufficiency. No truth attribute itself self-certifies.
+
+## 6. PE-06 — epistemic growth, discovery and independence
+
+Source: [PE-06](PE-06-U13-surprises-in-logic.md), U13 Corcoran and Frank (2013), one-page abstract. Mathematical extensions below ours, not source's formal theory.
+
+### MF-06-01 — Holder-relative discovery and epistemic event [D,C]
+Candidate E_{a,t} explicit epistemic state, H_{a,t} recorded prior expectation when present, event e=(a,t,p,w,v) (holder, time, target, witness, verification) plus context/version and profile. Distinguish discovery, recognition, new hypothesis, verified counterexample, expectation mismatch, reinterpretation and revision. PE-06 §§3,10. Task: define typed event and novelty relative to a complete declared record scope; no inference to subjective surprise, no proof of objective novelty from absence of records, no single score. Open-world status and source identity required.
+
+### MF-06-02 — Necessity versus certainty [D,X,C]
+N_K(p) iff all M∈nonempty K satisfy p; Cert_{a,t}(p) represents recorded confidence/commitment (not factive knowledge unless explicitly defined). Neither Cert⇒N nor N⇒Cert follows without bridge axioms: confident contingent/false p, unrecognized tautology. PE-06 §4. Task: formalize attitude vs report vs verified knowledge; construct exact countermodels in chosen belief semantics after PE-07, qualify logical necessity vs modal metaphysical necessity. No assumption internal LLM confidence is observable or equivalent to certainty.
+
+### MF-06-03 — Definitions, criteria, soundness and completeness [D,P,C]
+For target property D(x) and total Boolean criterion C(x), C⇒D sufficient/sound, D⇒C necessary/complete, equivalence exact. If partial criterion returns PASS/FAIL/UNKNOWN, sound PASS⇒D; sound FAIL⇒¬D only if separately licensed; UNKNOWN licenses neither. This explicit partial refinement clarifies PE-06 §5. Task: formalize proof, countermodel and decision procedure contracts; separate completeness of criterion from termination or coverage. Directed cycle detection establishes structural cycle under carrier contract, not logical defect without semantic/domain correspondence. No general decision procedure from a definition.
+
+### MF-06-04 — Closure and explicit verified consequence store [D,P]
+Cn_K(Γ)={p:Γ⊨_K p}; E_t⊆Cn_K(Γ) for sound, scoped verified store (not arbitrary human beliefs). With Γ,K fixed and p∈Cn_K(Γ)\E_t, verified addition E_{t+1}=E_t∪{p} yields strict growth. PE-06 §7. Task: proof by set inclusion, formal distinction between theoretical closure and materialized/checkable consequences, explicit proof artifact changes even when p already in E_t. Soundness invariant conditional on checker and admitted scope. No presumption that complete closure finite or computable.
+
+### MF-06-05 — Epistemic growth without model-set change [P]
+If Γ⊨_K p, then Mod_K(Γ∪{p})=Mod_K(Γ), hence Cn_K(Γ∪{p})=Cn_K(Γ). Together with MF-06-04, explicit store can grow while semantic information order unchanged. Provisional proof via both model-set inclusions. PE-06 §7 and MF-01-02. Task: independently verify mathematical result and its epistemic interpretation; do not call this new theorem in literature or conclude every epistemic growth is psychological surprise. Fixed Γ,K and language essential; revisions separate.
+
+### MF-06-06 — Semantic independence and witness characterization [D,P,X]
+Indep_K(Γ,p) iff Γ⊭_K p and Γ⊭_K ¬p. In bivalent classical semantics equivalent to existence of M+,M−∈Mod_K(Γ) with M+⊨p, M−⊨¬p. Proof by definition of failure of universal entailment and classical negation. If Mod empty, both entailments vacuously hold, not independence. PE-06 §8, PE-01 §3. Task: verify equivalence and exact countermodels, compare proof-theoretic independence (needs soundness/completeness for equivalence), axiom independence, statistical independence and graph separation. "Hidden" means not previously recorded/established in scoped state, not actual absence in agent mind. No proof found or no edge not witness. Source's cited 2010 paper not read; do not attribute exact definition to it.
+
+### MF-06-07 — Independent premise and information change [P]
+If Indep_K(Γ,q), then ∅≠Mod_K(Γ∪{q})⊊Mod_K(Γ); positive witness remains, negative excluded. More generally strict subset iff some prior model violates q; nonempty iff some satisfies q. Therefore Cn grows strictly if q previously not entailed (q now entailed). PE-06 §7; generalized precision introduced in register. Adding a proposition whose negation entailed would make model set empty, not independent acquisition. Task: verify distinctions and later relate to contraction/revision without importing AGM before PE-08. Admission of new premise requires justification; narrowing model family not proof of actual truth.
+
+### MF-06-08 — Four-variable experiment and bounded materialization [P,F]
+Γ={a,a→b,b→c}, Boolean universe a,b,c,d, 16 valuations; exactly (1,1,1,0),(1,1,1,1) satisfy Γ. Adding c retains 2, adding d retains 1. d independence by both witnesses. Synchronous positive rules a→b,b→c seeded {a}: rounds 0 {a}, 1 {a,b}, 2 {a,b,c}, 3 unchanged. Previous PE-06 §9 execution. Task: reproduce independent enumeration and rule trace; prove fixed point scoped to these rules/atomic symbols, not closure over all formulas or completeness of arbitrary graph. Distinguish verified materialization and factual domain evidence.
+
+### MF-06-09 — Finite positive fixed-point extension [C,P]
+Formalize the generalization suggested by preceding example and PE-05 support concern: finite atom universe U and finite positive ground Horn rules with premises subset U and heads in U. F(X)=X∪{h: some licensed rule B→h has B⊆X}. Inflationary, monotone; from seeds S⊆U, iterates reach a fixed point with at most |U\S| strict growth steps, which is least fixed point containing S by induction. This general formulation/proof sketch is newly made explicit in register, not a result stated in source; prior example only. Task: independently prove monotonicity, termination, leastness and soundness relative to admitted rules; prove unseeded cycle cannot create support absent external sufficient rule or empty-body rule. Completeness limited to chosen Horn semantics, not all logic or real world. With inconsistent signed commitments or negation, separate semantics needed. Bounds count growth rounds, not wall time or backend performance.
+
+### MF-06-10 — Discovery classification and graph emergence [C]
+Candidate axes: materialized claim/proof/occurrence novelty, semantic model-set change, empirical acquisition, hypothesis generation, interpretation/profile revision and independent witness of non-entailment. PE-06 §§7–10. Conjecture/design problem: a typed provenance-aware graph with exact logical profiles and independent receipts can distinguish these cases and preserve scope across revision. Need precise state transition, observation, validity and coverage definitions before theorem statement. No claim all emergent relationships true, topology creates meaning, graph eliminates hallucinations, or finite bounded discovery guarantees improvement. Task: formalize minimal cross-domain examples and adverse cases, derive invariants for same-scope comparison, preserve termination separate from completeness. Reuse earlier S06/S08/S09/S10 caps only after review.
+
+## 7. Dependency and proof-search queue
+
+Logical dependencies are provisional; this is a later verification plan, not a new indefinite milestone programme. Each group can be closed with recorded dispositions; proof obligations that fail must be revised or excluded from accepted foundations. A later addition to register may depend on, refine or contradict an earlier item; preserve both versions and identify downstream users.
+
+| Group | Entries / prerequisites | Suggested proof or literature verification target (not yet verified) |
+|---|---|---|
+| A Classical semantics | MF-01-01–07,09–11; MF-04-01–05 | Standard model theory, semantic consequence, soundness/completeness, arithmetic incompleteness; Tarski and Enderton; proof-theory exact assumptions |
+| B Representation and interpretation | MF-01-12; MF-02-01–07,11; MF-03-01–04,07–09 | Formal syntax, substitution lemma, alpha conversion, model/graph homomorphisms or faithful encoding, typed affine quantities; semantic correspondence and counterexamples |
+| C Pragmatics and belief | MF-02-08–10; MF-06-01–03 | Corcoran §9, modal/doxastic semantics, logical omniscience, distinction between reports and beliefs; wait for PE-07–12 |
+| D Inference schemas and arithmetic | MF-03-04–06; MF-04-03–06 | First-order induction schema, full vs Henkin second-order semantics, proof checking, admissibility vs soundness |
+| E Truth-functional formalism | MF-05-01–10 | Zalta source and proof correction; Enderton prime decomposition; truth-schema differences; structural recursion/induction; scope of normalization |
+| F Epistemic information and discovery | MF-01-08; MF-06-04–10; MF-05-09–10 | Closure operators, model-set information order, hidden consequence/independence, finite positive Horn least fixed points, later belief revision/ATMS |
+| G Cross-domain graph realization | MF-01-12; MF-02-11; MF-03-09; MF-04-06; MF-05-07,10; MF-06-09,10 | First choose precise mathematical structure and preservation claims, then prove encoding/decoding and transformation laws, counterexamples and scope; do not treat research goals as theorems |
+
+ScholarGPT used in this consolidation for a bounded exact title/author search for Corcoran, Hidden consequence and hidden independence, the explicit 2010 reference in PE-06. Query returned zero exact records; this is a metadata retrieval gap, not evidence that the paper does not exist. Source citation remains Bulletin of Symbolic Logic 16 (2010), p.443, as reported in U13. Search later using alternate title forms or journal archive. No new corpus source selected, no external proof search completed. Previous PE bibliographic records remain source leads, not proof certification. The above queue intentionally includes familiar mathematics; later use ScholarGPT for exact source/proof lookup and independently assess applicability rather than require novelty.
+
+### Shared finite witness ledger (previously executed, not rerun here)
+
+| Prior PE | Recorded checks and exact scope | Register links |
+|---|---|---|
+| PE-01 | 4 Boolean valuations of p,q; material disjunction, two independence witnesses, MP | MF-01-04,05 |
+| PE-02 | letter type/occurrence/copy counts; all 64 directed graphs; 4 Moore valuations; affine arithmetic | MF-02-05,06,07,10 |
+| PE-03 | 8 valuations p,q,r; 2-object capture example; 27 binding assignments, 6 distinct | MF-03-03,04,08 |
+| PE-04 | 4 Boolean valuations; 4 two-object successor functions | MF-04-02,03 |
+| PE-05 | 363 trees × 8 valuations; four unary functions; four independent labels | MF-05-05,06,08 |
+| PE-06 | 16 valuations; 3 synchronous rounds; 4 p,q valuations for material implication | MF-06-08,09; MF-01-01 |
+
+The original PE records provide reconstruction algorithms; these are synthetic scoped computations, not repository tests, machine-checked general proofs or independent empirical support of philosophical claims. Replay and independent oracle review deferred.
+
+## 8. Qualification gate and future maintenance
+
+For each future PE source, append new MF-XX-YY entries (XX PE number, YY stable within source), or explicitly cross-reference existing IDs and note a new source locator or qualification. Include elementary definitions/results, standard theorems, counterexamples, conjectures and formalizable engineering goals. Do not omit known mathematics because it seems trivial or already published. Keep this one consolidated file as the canonical mathematical research register; source-level PE records retain detailed provenance. If a later theorem contradicts a prior one, record discrepancy and profile assumptions, do not erase. Update proof dependencies and affected conclusions.
+
+After both PE batches: reconcile competing terminology and formal models, refine literature-review scope and then carry out literature review as authorized. After literature review: freeze a finite list of foundation candidates, assign verification order from dependencies, specify assumptions and exact mathematical claims, independently search proof literature or construct self-contained proofs, attempt countermodels and qualify results. For machine-checking, choose a suitable proof assistant/solver only after formal language and proof obligations known; no requirement that all conceptual claims be mechanized. A failed proof search gives OPEN/BLOCKED, not theorem refutation. A countermodel must satisfy stated premises and intended profile. Record evidence and independent reviewer, retain uncertainty and explicit limitations. Verification must cover both statement and proof, and any translation to implementation requires its own soundness/correspondence checks. Do not silently use provisional MF items as established foundations. No indefinite expansion: owner approves finite campaign, per-item bounded disposition, unresolved items excluded from mandatory foundation or explicitly deferred.
+
+**Current stop:** PE-01..06 extracted; PE-07 not started. No final proof qualification performed. No roadmap execution resumed. This register is ready for future extension and later examination, not accepted as a mathematical specification.
