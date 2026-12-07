@@ -1781,3 +1781,6 @@ R2a scoped acceptance: run 47708971027, 1511/1511 including 43 new, 53 independe
 #### OI-09 R2b.1 — detached legacy provenance and recovery qualification
 
 [Specification](AE-46-S1.20-OI-09-R2b1-Legacy-Provenance-Qualification.md): 24 new controls for pinned producer bytes, recoverable effective fields, ambiguous artifact-only refusal, joint request/result/snapshot/context fixture binding, reached negative controls and equal-artifact swapped joint captures. G3.0.61 expected 1535 tests/76 modules, 53 independent, 112 reconstructions, 2611 leaves. Trusted joint anchor is an experimental premise, not historical authentication. R2b.2 consumer status propagation and operational comparison remain gated; further extraction HOLD.
+
+
+R2b.1 correction: run 47736433040 failed 1/1535 solely on historical Git object lookup under depth-one checkout; 1534 passed, 23/24 new, 53 independent, 112 reconstructions. Failed detached bundle verified; no passing catalog. Replace history lookup with shared exact-tree inverse and seven historical/current/working-byte checks, preserve failed-tree inverse. Same G3.0.61 1535/53 expected, 113 reconstructions, 2611 leaves. See R2b.1 failed qualification and correction. R2b.2 gated.

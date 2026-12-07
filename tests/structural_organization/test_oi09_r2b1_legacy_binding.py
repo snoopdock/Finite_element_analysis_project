@@ -118,13 +118,24 @@ def emit(record, label, value):
 
 
 def test_producer_blob_scope(record_testsuite_property):
-    # HEAD may add tests and docs, but these producer bytes must be unchanged.
+    # Reuse the exact inverse tree ledger: a depth-one checkout need not
+    # contain the producer commit or any historical blobs.
+    import test_f2b6_cumulative_extraction_gate as ledger
+    current = ledger.tree_rows()
+    failed, producer = ledger.oi09_r2a_producer_rows(current)
+    assert ledger.git_tree(failed) == "bd1ab6013ed40786e1baf49e4a7892134f7c53aa"
+    assert ledger.git_tree(producer) == "ecbd3cb8b3b6d1bd95a69ad88abd290676b082f4"
+    producer_by_path = {path: (mode, oid) for path, mode, oid in producer}
+    current_by_path = {path: (mode, oid) for path, mode, oid in current}
     for path, oid in PINS.items():
-        assert subprocess.check_output(["git", "rev-parse", PRODUCER + ":" + path],
-                                       cwd=ROOT, text=True).strip() == oid
-        assert subprocess.check_output(["git", "hash-object", path],
-                                       cwd=ROOT, text=True).strip() == oid
-    emit(record_testsuite_property, "producer_pins", PINS)
+        assert producer_by_path[path] == current_by_path[path] == ("100644", oid), path
+        committed = subprocess.check_output(["git", "show", "HEAD:" + path], cwd=ROOT)
+        assert ledger.blob_id(committed) == ledger.blob_id((ROOT / path).read_bytes()) == oid, path
+    emit(record_testsuite_property, "producer_pins", {
+        "producer": PRODUCER, "producer_tree": ledger.git_tree(producer),
+        "failed_tree": ledger.git_tree(failed), "blobs": PINS,
+        "method": "exact_inverse_tree_and_committed_and_worktree_bytes",
+        "historical_objects_required": False})
 
 
 RECOVERABLE = [
