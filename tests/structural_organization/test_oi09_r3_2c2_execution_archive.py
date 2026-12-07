@@ -145,3 +145,54 @@ def test_path_and_size_refusal(tmp_path,record_testsuite_property):
         archive.read_archive(b" "*(archive.LIMIT+1),expected_archive_sha256=digest(raw),**scope)
     assert not list(tmp_path.iterdir())
     emit(record_testsuite_property,"bounds",{"objects":0,"path_refused":True,"size_refused":True})
+
+
+
+def test_nested_legacy_authority_refused(tmp_path,record_testsuite_property):
+    raw,scope,_=setup()
+    value=json.loads(raw)
+    value["evidence"]["replay_link"]["producer_authenticated"]=True
+    raw=wire(value)
+    with pytest.raises(replay.CaptureAdmissionError,match="^authority_claim$"):
+        archive.store_archive(tmp_path,raw,expected_archive_sha256=digest(raw),**scope)
+    assert not list(tmp_path.iterdir())
+    emit(record_testsuite_property,"nested_authority",{"reason":"authority_claim","objects":0})
+
+
+def test_equal_intent_wrong_query_correlation(tmp_path,record_testsuite_property):
+    raw,scope,args=setup("capture")
+    value=json.loads(raw)
+    old=value["request"]["historical_analysis"]
+    original=replay._decode_bundle(wire(value["successor"]))
+    wrong=v2.capture_analysis(scope["after_graph"],measured.Q("different-correlation","structural",old["source_entities"]),
+                             semantic_context=scope["after_context"])
+    assert json.loads(wrong.receipt_bytes)["intent_sha256"]==json.loads(original.receipt_bytes)["intent_sha256"]
+    assert json.loads(wrong.result_bytes)["query_id"]!=old["query_id"]
+    value["successor"]=json.loads(replay.encode_bundle(wrong))
+    value["evidence"]["successor_capture_sha256"]=wrong.receipt_sha256
+    value["evidence"]["replay_link"]["successor_receipt_sha256"]=wrong.receipt_sha256
+    raw=wire(value)
+    with pytest.raises(replay.CaptureAdmissionError,match="^successor_binding$"):
+        archive.store_archive(tmp_path,raw,expected_archive_sha256=digest(raw),**scope)
+    assert not list(tmp_path.iterdir())
+    emit(record_testsuite_property,"query_correlation",{"reason":"successor_binding","objects":0,"equal_effective_intent":True})
+
+
+@pytest.mark.parametrize("nodes,expected",[("b","source_absent"),("a","target_absent"),("ab","replayed")])
+def test_actual_absence_archive(nodes,expected,tmp_path,record_testsuite_property):
+    before=measured.graph("ab",[("a","b","IMPORTS")]);after=measured.graph(nodes,[])
+    args=measured.analysis_only(before,after,measured.Q("q","path",["a"],{"target_entity":"b"}),"legacy")
+    anchor=digest(measured.request(args))
+    scope=dict(expected_request_sha256=anchor,before_graph=before,after_graph=after,
+               before_context=args["evolution"].before_snapshot.semantic_context,
+               after_context=args["evolution"].after_snapshot.semantic_context)
+    raw=archive.execute_archive(**args,expected_request_sha256=anchor)
+    key=digest(raw)
+    archive.store_archive(tmp_path,raw,expected_archive_sha256=key,**scope)
+    out=archive.load_archive(tmp_path,expected_archive_sha256=key,**scope)
+    ev=json.loads(out.evidence_bytes)
+    assert out.succeeded and ev["replay_link"]["status"]==expected
+    assert (out.successor_capture is not None)==(expected=="replayed")
+    if out.successor_capture:
+        assert json.loads(out.successor_capture.result_bytes)["status"]=="no_match"
+    emit(record_testsuite_property,"absence_"+expected,{"sha256":key,"status":expected,"byte_roundtrip":True})

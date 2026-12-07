@@ -1448,3 +1448,6 @@ F2k.6D.3b measured refinement — both optional-native predecessor environments 
 
 
 **OI-09/11/12/13/14 R3.2c1 acceptance:** 47821202641, 1712/1712, 26/26, 53 independent, 122 reconstructions; actual status propagation, evidence retention and empty-plan refusal measured. R3.2c2 pending: retain exact source material (including corrupt refusal bytes) in separately versioned detached archive, not v1 authoritative artifact indexes; externally anchored independent reader; no-overwrite CAS file with bounded reads, file fsync and POSIX directory fsync. Trusted directory and single-threaded execution inputs are premises, no cross-platform crash guarantee or authenticated approval authority. Reader checks correspondence not arbitrary nested verifier truth; full integrity/identity rederivation of every nested v1 artifact and exhaustive multi-chain/consumer migration remain open. No OI closed; OI-10 planner and OI-11 native retention still open.
+
+
+**R3.2c2 pre-validation review (OI-09/12/14):** nested legacy authority and equal-effective-intent/different-correlation successor substitution were not explicitly checked. Add exact correspondence checks and two negative controls, plus three actual absence/no-match disk roundtrips. No OI closure, unmeasured initial tree retained.

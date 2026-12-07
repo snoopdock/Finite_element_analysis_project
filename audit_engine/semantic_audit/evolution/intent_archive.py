@@ -157,6 +157,8 @@ def _check(value, expected_request_sha256, before_graph, before_context, after_g
     else:
         _require(type(link) is dict and link["publication_authorized"] is False and
                  link["incremental_coverage_established"] is False, "authority_claim")
+        if request["route"]=="legacy":
+            _require(link["producer_authenticated"] is False, "authority_claim")
         key="binding_sha256" if request["route"]=="legacy" else "predecessor_receipt_sha256"
         schema=legacy.LINK_SCHEMA if request["route"]=="legacy" else replay.REPLAY_SCHEMA
         _require(link["schema"]==schema and link[key]==request["source_sha256"], "link_binding")
@@ -176,8 +178,11 @@ def _check(value, expected_request_sha256, before_graph, before_context, after_g
         cap=replay.read_bundle(_wire(value["successor"]),expected_receipt_sha256=evidence["successor_capture_sha256"],
                                predecessor_graph=after_graph,predecessor_context=after_context)
         r=json.loads(cap.receipt_bytes)
+        a=json.loads(cap.result_bytes)
         _require(link is not None and link["status"] in ("replayed","incomplete") and
-                 r["intent_sha256"]==intent and r["backend"]==request["backend"], "successor_binding")
+                 r["intent_sha256"]==intent and r["backend"]==request["backend"] and
+                 a["query_id"]==old["query_id"] and a["analysis_type"]==old["analysis_type"] and
+                 a["source_entities"]==old["source_entities"], "successor_binding")
         _require((r["analysis_status"]=="incomplete")==(link["status"]=="incomplete"), "successor_status")
     else:
         _require(evidence["successor_capture_sha256"] is None and tasks[0]["status"]!="completed", "successor_missing")

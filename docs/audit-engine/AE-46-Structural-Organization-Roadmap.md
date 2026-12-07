@@ -1846,3 +1846,6 @@ R3.2c1 accepted: 47821202641, 1712/1712, 26/26, 53 independent, 122 reconstructi
 #### OI-09 R3.2c2 — detached execution archive
 
 [Specification](AE-46-S1.20-OI-09-R3.2c2-Execution-Evidence-Archive.md). Separate versioned immutable content-addressed archive; actual explicit execution wrapper retains exact source bytes before/after, request, evidence and successor bundle; reader without scheduler/verifier/replay execution checks externally approved archive and request digests, graph/context and chain linkage. Atomic no-overwrite file publication on supported trusted local filesystem. No automatic legacy memory indexing or promotion. G3.0.67 expected 1741 targeted (29 new), 53 independent, 123 reconstruction-named, 82 modules, 2638 leaves. R3.3 gated; further extraction HOLD.
+
+
+R3.2c2 pre-validation review: nested legacy nonauthentication and exact successor query correlation/type/source checked; two rehashed negative controls and three absence/no-match archive cases. G3.0.67 revised denominator 1746/53, 34 new, 124 reconstruction-named including unmeasured pre-review tree, 2638 leaves.
