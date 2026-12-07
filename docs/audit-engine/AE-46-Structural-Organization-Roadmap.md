@@ -1839,3 +1839,10 @@ R3.2b accepted: 47815960875, 1686/1686, 41/41 new, 53 independent, 120 reconstru
 
 
 R3.2c1 pre-validation readback: retain only validated replay links; rejected false absence cannot remain as a successful nested link. Strengthen existing five invalid-outcome controls, no new test identities. Same G3.0.66 expected 1712/53, 122 reconstruction-named (one unmeasured pre-review tree), 2634 leaves.
+
+
+R3.2c1 accepted: 47821202641, 1712/1712, 26/26, 53 independent, 122 reconstructions, 2634 leaves, exact prior identities and artifact integrity verified. Four failed/blocked/blocked chains zero calls, positive actual verification, false absence rejection, OI-10 empty-plan refusal only.
+
+#### OI-09 R3.2c2 — detached execution archive
+
+[Specification](AE-46-S1.20-OI-09-R3.2c2-Execution-Evidence-Archive.md). Separate versioned immutable content-addressed archive; actual explicit execution wrapper retains exact source bytes before/after, request, evidence and successor bundle; reader without scheduler/verifier/replay execution checks externally approved archive and request digests, graph/context and chain linkage. Atomic no-overwrite file publication on supported trusted local filesystem. No automatic legacy memory indexing or promotion. G3.0.67 expected 1741 targeted (29 new), 53 independent, 123 reconstruction-named, 82 modules, 2638 leaves. R3.3 gated; further extraction HOLD.

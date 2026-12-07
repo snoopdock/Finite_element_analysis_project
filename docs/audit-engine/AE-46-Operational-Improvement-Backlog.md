@@ -1445,3 +1445,6 @@ F2k.6D.3b measured refinement — both optional-native predecessor environments 
 
 
 **R3.2c1 pre-validation review (OI-09/12/14):** false absence link evidence was retained before independent absence check. Correct link retention ordering, five existing invalid-dispatch controls assert no rejected link or capture digest. Initial commit unmeasured; inverse preserved, no new test identities, no OI closure.
+
+
+**OI-09/11/12/13/14 R3.2c1 acceptance:** 47821202641, 1712/1712, 26/26, 53 independent, 122 reconstructions; actual status propagation, evidence retention and empty-plan refusal measured. R3.2c2 pending: retain exact source material (including corrupt refusal bytes) in separately versioned detached archive, not v1 authoritative artifact indexes; externally anchored independent reader; no-overwrite CAS file with bounded reads, file fsync and POSIX directory fsync. Trusted directory and single-threaded execution inputs are premises, no cross-platform crash guarantee or authenticated approval authority. Reader checks correspondence not arbitrary nested verifier truth; full integrity/identity rederivation of every nested v1 artifact and exhaustive multi-chain/consumer migration remain open. No OI closed; OI-10 planner and OI-11 native retention still open.
