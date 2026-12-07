@@ -15,7 +15,7 @@ For each document: reopen exact file; identify edition/source locator (and hash 
 | [PE-03](PE-03-U05-schema.md) | U05 | Schema Stanford.docx | EXAMINED_WITH_LIMITATIONS |
 | [PE-04](PE-04-U07-truth-and-consequence-preservation.md) | U07 | CORTAC-4.1.pdf | EXAMINED_WITH_LIMITATIONS |
 | [PE-05](PE-05-U06-tarski-t-schema-tautology.md) | U06 | tschema-tautology.pdf | EXAMINED_WITH_LIMITATIONS |
-| PE-06 | U13 | CORSIL-3.1.pdf | pending |
+| [PE-06](PE-06-U13-surprises-in-logic.md) | U13 | CORSIL-3.1.pdf | EXAMINED_WITH_LIMITATIONS |
 | PE-07 | U22 | Reasoning about knowledge and belief_ a survey .pdf | pending |
 | PE-08 | U21 | On the logic of theory change_ Contraction functions .pdf | pending |
 | PE-09 | U30 | Using truth maintenance systems_ A tutorial.pdf | pending |
@@ -31,4 +31,4 @@ U02, U04, U08–U12, U14–U20, U26–U29, U31–U32 (20 distinct file IDs). See
 
 ## Continuity
 
-Read this index, the relevant PE record, [source register](../Source-register.md) and [R4 manifest](../Source-review-R4.md), then reopen the source. Never treat a summary or stored hash as a substitute for primary text. Existing official OIs and roadmap decisions remain unchanged. Current progress: 5/12 Batch A, 0/20 Batch B. Next proposed PE-06. Stop at each record's terminal disposition; no background execution.
+Read this index, the relevant PE record, [source register](../Source-register.md) and [R4 manifest](../Source-review-R4.md), then reopen the source. Never treat a summary or stored hash as a substitute for primary text. Existing official OIs and roadmap decisions remain unchanged. Current progress: 6/12 Batch A, 0/20 Batch B. Next proposed PE-07. Stop at each record's terminal disposition; no background execution.
