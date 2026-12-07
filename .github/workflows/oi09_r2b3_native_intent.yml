@@ -1,0 +1,122 @@
+name: AE-46 OI-09 R2b.3 Optional Native and Installed Intent Qualification
+run-name: OI-09 R2b.3 — Stage1 optional native intent qualification
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Expected Stage1 source commit (required exact guard)
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  optional-native:
+    name: Optional native — ${{ matrix.backend }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        backend: [graph-tool, snap]
+    env:
+      AE46_F2K6D1_BACKEND: ${{ matrix.backend }}
+      CONDA_OVERRIDE_ARCHSPEC: x86_64
+      AE32C_SNAP_WORKER_IMAGE: ae46-oi09-r2b3-snap:ci
+    steps:
+      - name: Checkout Stage1 (not dispatcher branch)
+        uses: actions/checkout@v4
+        with:
+          ref: stage1/section-uuids
+          persist-credentials: false
+      - name: Pin source
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          set -euo pipefail
+          SOURCE_SHA="$(git rev-parse HEAD)"
+          if [[ "$SOURCE_SHA" != "$EXPECTED_SHA" ]]; then
+            echo "Unexpected Stage1 source: $SOURCE_SHA" >&2
+            exit 1
+          fi
+          echo "AE46_SOURCE_SHA=$SOURCE_SHA" >> "$GITHUB_ENV"
+          mkdir -p reports/oi09-r2b3
+          printf '%s\n' "$SOURCE_SHA" > reports/oi09-r2b3/source.txt
+          sha256sum .github/workflows/oi09_r2b3_native_intent.yml tests/structural_organization/test_oi09_r2b3_native_intent.py tests/structural_organization/test_oi09_r2a_intent_roundtrip.py tests/structural_organization/test_oi09_r2b1_legacy_binding.py .github/environments/e85-graph-tool.yml .github/snap-worker/Dockerfile tools/snap_worker.py > reports/oi09-r2b3/source-inputs.sha256
+      - name: Provision graph-tool environment
+        if: matrix.backend == 'graph-tool'
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: .github/environments/e85-graph-tool.yml
+          environment-name: ae32-e85-graph-tool
+          cache-environment: false
+          init-shell: bash
+      - name: Graph-tool native qualification
+        if: matrix.backend == 'graph-tool'
+        shell: micromamba-shell {0}
+        run: |
+          set -euo pipefail
+          micromamba list --explicit -n ae32-e85-graph-tool > reports/oi09-r2b3/conda-explicit.txt
+          PACKAGE="$(grep 'graph-tool-base-' reports/oi09-r2b3/conda-explicit.txt | tail -n 1)"
+          case "$PACKAGE" in *"_100.conda") ;; *) echo "Unexpected graph-tool build: $PACKAGE"; exit 1;; esac
+          python -m pip install 'setuptools>=61' wheel
+          python -m pip freeze --all > reports/oi09-r2b3/pip-freeze.txt
+          python -m pytest -q -ra --junitxml=reports/oi09-r2b3/targeted.xml tests/structural_organization/test_f2k6d1_optional_native.py tests/structural_organization/test_f2k6d2_native_integrity.py tests/structural_organization/test_f2k6d3_consumer_operational.py tests/structural_organization/test_oi09_r2b3_native_intent.py | tee reports/oi09-r2b3/targeted.log
+          python -m pip freeze --all > reports/oi09-r2b3/pip-freeze.txt
+      - name: Set up SNAP host Python
+        if: matrix.backend == 'snap'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build SNAP worker and provision host
+        if: matrix.backend == 'snap'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements.txt
+          python -m pip freeze --all > reports/oi09-r2b3/pip-freeze.txt
+          docker build --pull --file .github/snap-worker/Dockerfile --tag "$AE32C_SNAP_WORKER_IMAGE" .
+          IMAGE_ID="$(docker image inspect "$AE32C_SNAP_WORKER_IMAGE" --format '{{.Id}}')"
+          echo "AE32C_SNAP_WORKER_IMAGE_ID=$IMAGE_ID" >> "$GITHUB_ENV"
+          docker image inspect "$AE32C_SNAP_WORKER_IMAGE" > reports/oi09-r2b3/image-inspect.json
+      - name: SNAP isolated native qualification
+        if: matrix.backend == 'snap'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install 'setuptools>=61' wheel
+          python -m pip freeze --all > reports/oi09-r2b3/pip-freeze.txt
+          python -m pytest -q -ra --junitxml=reports/oi09-r2b3/targeted.xml tests/structural_organization/test_f2k6d1_optional_native.py tests/structural_organization/test_f2k6d2_native_integrity.py tests/structural_organization/test_f2k6d3_consumer_operational.py tests/structural_organization/test_oi09_r2b3_native_intent.py | tee reports/oi09-r2b3/targeted.log
+      - name: Verify native campaign receipt completeness
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, xml.etree.ElementTree as ET
+          r=ET.parse("reports/oi09-r2b3/targeted.xml")
+          cases=r.findall(".//testcase")
+          extra=10 if os.environ["AE46_F2K6D1_BACKEND"]=="graph-tool" else 17
+          assert len(cases)==11+extra+18+7
+          assert len({(c.attrib['classname'],c.attrib['name']) for c in cases})==len(cases)
+          assert all(not any(c.find(tag) is not None for tag in ("failure","error","skipped")) for c in cases)
+          for prefix,count in (("f2k6d1_",11),("f2k6d2_",extra),("f2k6d3_",18),("oi09_r2b3_",7)):
+              receipts=[p for p in r.findall(".//property") if p.attrib["name"].startswith(prefix)]
+              assert len(receipts)==count and len({p.attrib["name"] for p in receipts})==count
+          PY
+      - name: Record evidence digests
+        if: always()
+        shell: bash
+        run: |
+          if [[ -d reports/oi09-r2b3 ]]; then
+            (cd reports/oi09-r2b3 && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          fi
+      - name: Upload evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oi09-r2b3-${{ matrix.backend }}-${{ github.run_id }}
+          path: reports/oi09-r2b3/
+          if-no-files-found: error
+          retention-days: 30
+
