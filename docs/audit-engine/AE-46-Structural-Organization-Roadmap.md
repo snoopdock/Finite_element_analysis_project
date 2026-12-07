@@ -1798,3 +1798,10 @@ R2b.2 accepted: 47741397622, 1550/1550, 15/15 new, 53 independent, 114 reconstru
 #### OI-09 R2b.3 — optional-native and installed detached intent qualification
 
 [Specification](AE-46-S1.20-OI-09-R2b3-Native-Installed-Intent-Qualification.md): rerun existing optional native 39 graph-tool/46 SNAP identities and add seven tests per backend (six source, one isolated installed wheel harness containing six cases); expected 46/53; exact guarded source and receipts. Central G3.0.62 unchanged, 1550 tests, 53 independent, 115 reconstructions, 2617 leaves. Mirror only dispatcher on main. R3 design/adjudication gated; no OI closure, broad regression not_run, extraction HOLD.
+
+
+R2b.3 accepted: central 47773884617 (1550/1550, 53 independent, 115 reconstructions, 2617 leaves), native 47774083303 (graph-tool 46/46, SNAP 53/53), all prior identities retained, both installed probes six cases each, 48 parity walks and 40 reached refusals combined, no computation after refusal. Three archives independently verified; no new native-CAS bridge. R2 experimental qualification complete within measured scope.
+
+#### OI-09 R3.0 — production migration adjudication
+
+[Decision packet](AE-46-S1.20-OI-09-R3.0-Production-Migration-Adjudication.md): recommended explicit versioned sidecar, opt-in fail-closed replay/consumer path with legacy compatibility retained as historical-only, distinct semantic and execution identities and explicit provenance authority. Not yet approved or enabled. R3.1–3.3 bounded steps and entry/exit conditions proposed; OI-10 frontier repair remains separate, unqualified incremental currentness cannot authorize promotion. Central G3.0.62 unchanged, expected 1550/53/116 reconstructions, 2618 leaves. No production code, workflow or profile changes; further extraction HOLD.
