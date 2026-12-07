@@ -219,6 +219,7 @@ class CaptureReplayStatus(str, Enum):
     SOURCE_ABSENT = "source_absent"
     TARGET_ABSENT = "target_absent"
     INVALID_PROVENANCE = "invalid_provenance"
+    AMBIGUOUS_INTENT = "ambiguous_intent"
     UNSUPPORTED = "unsupported"
     INCOMPLETE = "incomplete"
     EXECUTION_FAILED = "execution_failed"
@@ -265,11 +266,26 @@ def replay_capture(catalog, predecessor_receipt_sha256, *, predecessor_graph, pr
                                          predecessor_graph, predecessor_context)
     except CaptureAdmissionError as exc:
         return finish(CaptureReplayStatus.INVALID_PROVENANCE, str(exc))
+    return _replay_admitted(query, plan, predecessor_receipt_sha256,
+                            receipt["analysis_status"], receipt["attempt_id"],
+                            successor_graph, successor_context, backend)
+
+
+def _replay_admitted(query, plan, predecessor_receipt_sha256, predecessor_status,
+                     predecessor_attempt_id, successor_graph, successor_context, backend):
+    """Shared computational continuation after caller-specific provenance admission.
+
+    Legacy callers supply a binding digest, not a v2 attempt receipt, and
+    translate the internal outcome into their separately versioned link.
+    """
+    def finish(status, reason, capture=None):
+        return CaptureReplay(status, predecessor_receipt_sha256, reason, capture)
+
     if type(backend) is not str or backend not in v2._BACKEND_BINDINGS:
         return finish(CaptureReplayStatus.UNSUPPORTED, "backend_scope")
     if type(successor_context) is not v2.SemanticContext or successor_context.schema_version != "semantic_context/v1":
         return finish(CaptureReplayStatus.UNSUPPORTED, "context_scope")
-    if receipt["analysis_status"] == "incomplete":
+    if predecessor_status == "incomplete":
         return finish(CaptureReplayStatus.INCOMPLETE, "predecessor_incomplete")
     if not successor_graph.has_node(plan.source):
         return finish(CaptureReplayStatus.SOURCE_ABSENT, "source_absent:" + plan.source)
@@ -278,8 +294,8 @@ def replay_capture(catalog, predecessor_receipt_sha256, *, predecessor_graph, pr
     try:
         capture = v2.capture_analysis(successor_graph, query, semantic_context=successor_context, backend=backend)
         _, restored, successor = _checked(capture, capture.receipt_sha256, successor_graph, successor_context)
-        _require(restored == plan and successor["intent_sha256"] == receipt["intent_sha256"] and
-                 successor["attempt_id"] != receipt["attempt_id"], "successor_intent")
+        _require(restored == plan and successor["intent_sha256"] == plan.intent_sha256 and
+                 successor["attempt_id"] != predecessor_attempt_id, "successor_intent")
     except Exception as exc:
         # Computational or capture failures are evidence of failure, never absence.
         return finish(CaptureReplayStatus.EXECUTION_FAILED, type(exc).__name__ + ":" + str(exc))

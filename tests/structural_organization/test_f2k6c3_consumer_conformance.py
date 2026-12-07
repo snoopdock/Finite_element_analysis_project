@@ -222,7 +222,7 @@ def test_current_consumer_census(domain,record_testsuite_property):
                         if i["module"] in module.ANCHORS}) for p,r in rows.items()}
     direct = {p:values for p,values in direct.items() if values}
     if domain == "query":
-        assert {p for p,r in rows.items() if r.get("target_imports") and not p.startswith("tests/")} == module.EXPECTED_RUNTIME|module.EXPECTED_TOOLS|{"audit_engine/semantic_audit/graph/analysis/intent_capture.py"}
+        assert {p for p,r in rows.items() if r.get("target_imports") and not p.startswith("tests/")} == module.EXPECTED_RUNTIME|module.EXPECTED_TOOLS|{"audit_engine/semantic_audit/graph/analysis/intent_capture.py","audit_engine/semantic_audit/evolution/legacy_intent.py"}
         definitions = {(p,d["name"]) for p,r in rows.items() if not p.startswith("tests/")
                        for d in r.get("symbol_definitions",[])}
         prefix = module.PREFIX.replace(".","/")+"/"

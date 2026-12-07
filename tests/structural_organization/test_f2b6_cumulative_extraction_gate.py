@@ -785,6 +785,18 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+OI09_R3_2B_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "4b927d59cf5bd09822fca664442539f8c791c83c",
+    "tests/structural_organization/test_f1_packaging_baseline.py": "ef3a3ae53872c3fbf52b12e13c3ba5c2022d7985",
+    "tests/structural_organization/test_f2b3_packaging_integrity.py": "c79bbf2fbf7860431d016b43ead648d8c26c512b",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py": "167b037dbc1ba0b346f65d91369ab1a1addf2a6e",
+    "docs/audit-engine/AE-46-S1.20-OI-09-R3.2a-Capture-Admission-and-Replay.md": "dfbf996660dc84b82f092aab40bb0cf3006b328f",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "5ac3d776921efeae9ceb5fd962eedde39eb29cde",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "cfb956f17a993e2b34234ce4c953b2d2d2b7fa61",
+    "audit_engine/semantic_audit/evolution/intent_replay.py": "e97f62f8c2590f27bca12807a7dcdd3c784037f0"
+}
+OI09_R3_2B_ADDITIONS = {"audit_engine/semantic_audit/evolution/legacy_intent.py", "tests/structural_organization/test_oi09_r3_2b_legacy_recovery.py", "validation/profiles/G3.0.65.yaml", "docs/audit-engine/AE-46-S1.20-OI-09-R3.2b-Legacy-Intent-Recovery.md"}
+OI09_R3_2B_MEASURED_TREE = "a72791caffa7afd98d6bd521a13d368925aff820"
 OI09_R3_2A_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "21b9de396acd8de8160b6c361b8cb11a7cf17f5d",
     "tests/structural_organization/test_f1_packaging_baseline.py": "c2ef852ba4ab380e6f274cfc790cdc8b9a64ca1a",
@@ -1225,7 +1237,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2626
+EXPECTED_ENTRY_COUNT = 2630
 
 
 def blob_id(data):
@@ -1300,7 +1312,9 @@ def oi09_r2a_producer_rows(rows):
     Future HEAD deltas must be inverted to this correction baseline here or by
     the shared predecessor-prefix chain before either consumer uses these rows.
     """
-    measured_r3_1 = restore_rows(rows, OI09_R3_2A_ORIGINALS, OI09_R3_2A_ADDITIONS)
+    measured_r3_2a = restore_rows(rows, OI09_R3_2B_ORIGINALS, OI09_R3_2B_ADDITIONS)
+    assert git_tree(measured_r3_2a) == OI09_R3_2B_MEASURED_TREE
+    measured_r3_1 = restore_rows(measured_r3_2a, OI09_R3_2A_ORIGINALS, OI09_R3_2A_ADDITIONS)
     assert git_tree(measured_r3_1) == OI09_R3_2A_MEASURED_TREE
     failed_r3_1 = restore_rows(measured_r3_1, OI09_R3_1_CORRECTION_ORIGINALS, set())
     assert git_tree(failed_r3_1) == OI09_R3_1_FAILED_TREE
@@ -1323,6 +1337,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi09_r3_2b_reconstructed_measured_r3_2a_tree", OI09_R3_2B_MEASURED_TREE)
     record_testsuite_property("oi09_r3_2a_reconstructed_measured_r3_1_tree", OI09_R3_2A_MEASURED_TREE)
     record_testsuite_property("oi09_r3_1_correction_reconstructed_failed_tree", OI09_R3_1_FAILED_TREE)
     record_testsuite_property("oi09_r3_1_reconstructed_measured_r3_0_tree", OI09_R3_1_MEASURED_TREE)
@@ -1964,6 +1979,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert capture_replay["target_tests"] == production_capture["target_tests"] + ["tests/structural_organization/test_oi09_r3_2a_capture_replay.py"]
     assert len(set(capture_replay["target_tests"])) == 79
     assert capture_replay["regression"] == production_capture["regression"]
+    legacy_recovery = profile("G3.0.65")
+    assert legacy_recovery["id"] == "G3.0.65"
+    assert legacy_recovery["target_tests"] == capture_replay["target_tests"] + ["tests/structural_organization/test_oi09_r3_2b_legacy_recovery.py"]
+    assert len(set(legacy_recovery["target_tests"])) == 80
+    assert legacy_recovery["regression"] == capture_replay["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

@@ -1822,3 +1822,10 @@ R3.1 corrected acceptance: 47793813877, 1608/1608, 58/58 new, 53 independent, 11
 #### OI-09 R3.2a — capture admission, catalog and explicit replay
 
 [Specification](AE-46-S1.20-OI-09-R3.2a-Capture-Admission-and-Replay.md). One new versioned replay module, exact byte framing and read scope, externally supplied immutable receipt allowlist, receipt-keyed attempts/legacy alias multimap, explicit replay only after admission and revalidation, distinct actual absence/no-match/incomplete/refusal outcomes. No implicit v1 recovery, publication, incremental coverage or v1 executor change. R3.2b legacy admission and R3.2c consumer orchestration remain gated. G3.0.64 adds 37 normative cases, expected 1645/53, 119 reconstructions, 79 modules, 2626 leaves. Further extraction HOLD.
+
+
+R3.2a accepted: 47805865477, 1645/1645, 37/37, 53 independent, 119 reconstruction-named, 2626 leaves, all preceding identities and artifact/CAS/catalog integrity verified. Seventeen reader controls reached refusal, four precedence controls, incomplete non-success, three attempts preserved under one alias. No coverage/authority.
+
+#### OI-09 R3.2b — explicit historical binding and intent recovery
+
+[Specification](AE-46-S1.20-OI-09-R3.2b-Legacy-Intent-Recovery.md). New opt-in historical binding module for externally approved exact v1 reference artifacts of one qualified producer scope. Original available normalized request separately bound; otherwise restricted effective-only reconstruction, structural/path empty selector ambiguous and refused before absence. Shared admitted computational continuation extracted from v2 replay; separate legacy migration link, no fabricated predecessor attempt or implicit catalog admission. G3.0.65 adds 41 normative cases, expected 1686/53, 120 reconstruction-named, 80 modules, 2630 leaves. R3.2c orchestration/persistence pending. Further extraction HOLD.
