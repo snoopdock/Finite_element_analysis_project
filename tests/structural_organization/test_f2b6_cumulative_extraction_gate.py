@@ -785,6 +785,14 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+OI09_R4_1_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "f4735493261c5dd8ddb023d866bba142c8068739",
+    "docs/audit-engine/AE-46-S1.20-OI-09-R3.3-Controlled-Activation-Adjudication.md": "a29fd1334d3b2edd60834e7c40744de97f0ee23b",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "05aac2d0505dc9e0f93589bc1de501afa464d175",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "b999984ae78ea58b6f48020d4ed6ada006a0398d"
+}
+OI09_R4_1_ADDITIONS = {"tools/qualify_oi09_r4_1_installed.py", ".github/workflows/oi09_r4_1_installed_production.yml", "tests/structural_organization/test_oi09_r4_1_campaign_contract.py", "validation/profiles/G3.0.69.yaml", "docs/audit-engine/AE-46-S1.20-OI-09-R4.1-Installed-Production-Qualification.md"}
+OI09_R4_1_MEASURED_TREE = "f0557e80a66df82de16e19987fbea5a60dd06c74"
 OI09_R3_3_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "aa3ca8f3698e3279722df9c0ccbbc2bfcf2de753",
     "docs/audit-engine/AE-46-S1.20-OI-09-R3.2c2-Execution-Evidence-Archive.md": "ac4486ddfa33f1f6181f8f6a9e208d59964c77c7",
@@ -1283,7 +1291,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2641
+EXPECTED_ENTRY_COUNT = 2646
 
 
 def blob_id(data):
@@ -1358,7 +1366,9 @@ def oi09_r2a_producer_rows(rows):
     Future HEAD deltas must be inverted to this correction baseline here or by
     the shared predecessor-prefix chain before either consumer uses these rows.
     """
-    measured_r3_2c2 = restore_rows(rows, OI09_R3_3_ORIGINALS, OI09_R3_3_ADDITIONS)
+    measured_r3_3 = restore_rows(rows, OI09_R4_1_ORIGINALS, OI09_R4_1_ADDITIONS)
+    assert git_tree(measured_r3_3) == OI09_R4_1_MEASURED_TREE
+    measured_r3_2c2 = restore_rows(measured_r3_3, OI09_R3_3_ORIGINALS, OI09_R3_3_ADDITIONS)
     assert git_tree(measured_r3_2c2) == OI09_R3_3_MEASURED_TREE
     pre_review_r3_2c2 = restore_rows(measured_r3_2c2, OI09_R3_2C2_REVIEW_ORIGINALS, set())
     assert git_tree(pre_review_r3_2c2) == OI09_R3_2C2_PRE_REVIEW_TREE
@@ -1393,6 +1403,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi09_r4_1_reconstructed_measured_r3_3_tree", OI09_R4_1_MEASURED_TREE)
     record_testsuite_property("oi09_r3_3_reconstructed_measured_r3_2c2_tree", OI09_R3_3_MEASURED_TREE)
     record_testsuite_property("oi09_r3_2c2_review_reconstructed_unmeasured_tree", OI09_R3_2C2_PRE_REVIEW_TREE)
     record_testsuite_property("oi09_r3_2c2_reconstructed_measured_r3_2c1_tree", OI09_R3_2C2_MEASURED_TREE)
@@ -2060,6 +2071,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert activation_gate["target_tests"] == execution_archive["target_tests"] + ["tests/structural_organization/test_oi09_r3_3_activation_gate.py"]
     assert len(set(activation_gate["target_tests"])) == 83
     assert activation_gate["regression"] == execution_archive["regression"]
+    installed_campaign = profile("G3.0.69")
+    assert installed_campaign["id"] == "G3.0.69"
+    assert installed_campaign["target_tests"] == activation_gate["target_tests"] + ["tests/structural_organization/test_oi09_r4_1_campaign_contract.py"]
+    assert len(set(installed_campaign["target_tests"])) == 84
+    assert installed_campaign["regression"] == activation_gate["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():
