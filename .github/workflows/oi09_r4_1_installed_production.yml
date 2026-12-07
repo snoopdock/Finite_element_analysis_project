@@ -1,0 +1,141 @@
+name: AE-46 OI-09 R4.1 Installed Production Qualification
+run-name: OI-09 R4.1 — Stage1 installed reference and NetworkX
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Expected exact Stage1 source commit
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  installed:
+    name: Installed — ${{ matrix.backend }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        backend: [reference, networkx]
+    env:
+      AE46_R4_BACKEND: ${{ matrix.backend }}
+      EXPECTED_SHA: ${{ inputs.expected_sha }}
+    steps:
+      - name: Checkout Stage1 (not dispatcher branch)
+        uses: actions/checkout@v4
+        with:
+          ref: stage1/section-uuids
+          persist-credentials: false
+      - name: Pin source and initialize detached directories
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE_SHA="$(git rev-parse HEAD)"
+          [[ "$SOURCE_SHA" == "$EXPECTED_SHA" ]]
+          [[ -z "$(git status --porcelain --untracked-files=no)" ]]
+          WORK="$(mktemp -d "$RUNNER_TEMP/oi09-r4-1.XXXXXX")"
+          REPORT="$GITHUB_WORKSPACE/reports/oi09-r4-1"
+          mkdir -p "$WORK/wheel" "$REPORT"
+          echo "AE46_SOURCE_SHA=$SOURCE_SHA" >> "$GITHUB_ENV"
+          echo "AE46_R4_WORK=$WORK" >> "$GITHUB_ENV"
+          echo "AE46_R4_REPORT=$REPORT" >> "$GITHUB_ENV"
+          echo "AE46_R4_CHECKOUT=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          printf '%s\n' "$SOURCE_SHA" > "$REPORT/source.txt"
+          git rev-parse HEAD^{tree} > "$REPORT/tree.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$REPORT/dispatcher.txt"
+          sha256sum .github/workflows/oi09_r4_1_installed_production.yml tools/qualify_oi09_r4_1_installed.py pyproject.toml > "$REPORT/source-inputs.sha256"
+      - name: Setup build Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build wheel and install into fresh isolated venv
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip wheel --no-deps --wheel-dir "$AE46_R4_WORK/wheel" "$GITHUB_WORKSPACE" | tee "$AE46_R4_REPORT/build.log"
+          shopt -s nullglob
+          wheels=("$AE46_R4_WORK"/wheel/*.whl)
+          [[ "${#wheels[@]}" == 1 ]]
+          WHEEL="${wheels[0]}"
+          cp "$WHEEL" "$AE46_R4_REPORT/"
+          python -m venv "$AE46_R4_WORK/venv"
+          PY="$AE46_R4_WORK/venv/bin/python"
+          extras=dev
+          if [[ "$AE46_R4_BACKEND" == networkx ]]; then extras=dev,graph-core; fi
+          cd "$AE46_R4_WORK"
+          "$PY" -m pip install --report "$AE46_R4_REPORT/installation.json" "$WHEEL[$extras]" | tee "$AE46_R4_REPORT/install.log"
+          "$PY" -m pip check | tee "$AE46_R4_REPORT/pip-check.txt"
+          "$PY" -m pip freeze --all > "$AE46_R4_REPORT/pip-freeze.txt"
+          "$PY" -m pip --version > "$AE46_R4_REPORT/pip-version.txt"
+          "$PY" --version > "$AE46_R4_REPORT/python-version.txt"
+          "$PY" - "$WHEEL" <<'PYTHON'
+          import hashlib,json,os,pathlib,subprocess,sys
+          root=os.environ["AE46_R4_CHECKOUT"]
+          raw=subprocess.check_output(["git","-C",root,"ls-tree","-r","-z","HEAD"])
+          blobs={}
+          for entry in raw.split(b"\0"):
+              if not entry:
+                  continue
+              meta,path=entry.split(b"\t",1)
+              mode,kind,oid=meta.decode().split()
+              path=path.decode()
+              if kind=="blob" and path.endswith(".py") and path.startswith(("audit_engine/","graph_engine/")):
+                  blobs[path]=oid
+          report=pathlib.Path(os.environ["AE46_R4_REPORT"])
+          wheel=pathlib.Path(sys.argv[1])
+          manifest={"commit":os.environ["AE46_SOURCE_SHA"],"tree":(report/"tree.txt").read_text().strip(),
+                    "backend":os.environ["AE46_R4_BACKEND"],"wheel":wheel.name,
+                    "wheel_sha256":hashlib.sha256(wheel.read_bytes()).hexdigest(),"blobs":blobs}
+          (report/"source.json").write_text(json.dumps(manifest,sort_keys=True,indent=2)+"\n")
+          PYTHON
+          cp "$GITHUB_WORKSPACE/tools/qualify_oi09_r4_1_installed.py" "$AE46_R4_WORK/test_installed.py"
+          cmp "$GITHUB_WORKSPACE/tools/qualify_oi09_r4_1_installed.py" "$AE46_R4_WORK/test_installed.py"
+          printf '[pytest]\n' > "$AE46_R4_WORK/pytest.ini"
+      - name: Run actual installed production APIs outside checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$AE46_R4_WORK"
+          unset PYTHONPATH
+          "$AE46_R4_WORK/venv/bin/python" -I -m pytest -c pytest.ini --import-mode=importlib -q -ra --junitxml="$AE46_R4_REPORT/targeted.xml" test_installed.py | tee "$AE46_R4_REPORT/targeted.log"
+      - name: Verify installed receipt completeness and tracked source preservation
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$AE46_SOURCE_SHA" ]]
+          [[ -z "$(git status --porcelain --untracked-files=no)" ]]
+          python - <<'PYTHON'
+          import hashlib,json,os,pathlib,xml.etree.ElementTree as ET
+          report=pathlib.Path(os.environ["AE46_R4_REPORT"])
+          root=ET.parse(report/"targeted.xml")
+          cases=root.findall(".//testcase")
+          assert len(cases)==14==len({(c.attrib["classname"],c.attrib["name"]) for c in cases})
+          assert all(not any(c.find(t) is not None for t in ("failure","error","skipped")) for c in cases)
+          props=[p for p in root.findall(".//property") if p.attrib["name"].startswith("oi09_r4_1_")]
+          assert len(props)==14==len({p.attrib["name"] for p in props})
+          manifest=json.loads((report/"source.json").read_text())
+          assert hashlib.sha256((report/manifest["wheel"]).read_bytes()).hexdigest()==manifest["wheel_sha256"]
+          for p in props:
+              v=json.loads(p.attrib["value"])
+              assert v["source"]==manifest["commit"] and v["backend"]==manifest["backend"]
+          for name in ("capture","legacy-bound","legacy-ambiguous","unknown"):
+              directory=report/"archives"/name
+              scope=json.loads((directory/"scope.json").read_text())
+              assert hashlib.sha256((directory/(scope["archive_sha256"]+".json")).read_bytes()).hexdigest()==scope["archive_sha256"]
+          PYTHON
+      - name: Record recursive evidence digests
+        if: always()
+        shell: bash
+        run: |
+          if [[ -d reports/oi09-r4-1 ]]; then
+            (cd reports/oi09-r4-1 && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          fi
+      - name: Upload evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oi09-r4-1-${{ matrix.backend }}-${{ github.run_id }}
+          path: reports/oi09-r4-1/
+          if-no-files-found: error
+          retention-days: 30
