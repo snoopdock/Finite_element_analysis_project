@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-07
+# Mathematical foundation register — PE-01 through PE-08
 
-**Revision 2 | 2026-12-07 | PE-07 examination and mathematical extraction.**
+**Revision 3 | 2026-12-07 | PE-08 examination and mathematical extraction.**
 
-Inventory: 79 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21), all qualification pending.
+Inventory: 103 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-07 completed within examination scope; PE-08 pending owner continuation. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-08 completed within examination scope; PE-09 pending owner continuation. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -337,4 +337,86 @@ Candidate architecture-neutral relation contracts for world accessibility, parti
 
 Extend groups A (modal and quantifier semantics MF-07-02–08), B/D (quotation, profiles, bounded deduction MF-07-01,09–10), C/E (partial support and belief MF-07-11–17), F (stable expansions and history MF-07-18–20), G (representation MF-07-21). Original source references in PE-07; exact primary proofs pending. All source-reported results, including older complexity claims and consistency theorems, remain pending even if standard. Previous 58 entries not qualified or silently changed. Executed current checks: 12,288 frame/valuation/world triples; 16 signed-support pairs; two cells; uniform-witness construction; five four-guess reducts each at most four object valuations per guess. Proof scope and reproducibility in PE-07 §8. No general modal solver, theorem checker or TMS tests. Source defect PE07-D1 qualified as unsupported open-equivalence assertion, not known false via separation.
 
-**Current stop (revision 2):** PE-01..07 extracted, next PE-08. All 79 grouped MF entries pending final qualification. Extend same register with each subsequent PE; no actual literature review or mathematical qualification campaign started.
+**Historical stop (revision 2):** PE-01..07 extracted, next PE-08. All 79 grouped MF entries pending final qualification. Extend same register with each subsequent PE; no actual literature review or mathematical qualification campaign started.
+
+## 10. PE-08 — Contraction, revision and choice orderliness
+
+Source: [PE-08](PE-08-U21-contraction-and-revision-functions.md), U21 Alchourrón and Makinson (1982), Theoria 48:14–37. All PENDING. Distinguish 1982 single-choice/meet results from later AGM. Source proof sketches plus our extensions, not new accepted foundations.
+
+### MF-08-01 — Abstract consequence and expansion [D,P]
+Cn extensive, idempotent, monotone; T=Cn(T), base A with T=Cn(A). Cn(Cn(A)∪{x})=Cn(A∪{x}) by both inclusions. Expansion respects equal base closures. §1 pp.15–16. Task: formalize closure operator and intersection of closed sets, verify equivalence with model semantics MF-01-02. No automatic contraction commutation.
+
+### MF-08-02 — Classical consequence assumptions [D,P,S]
+From source §2 compactness, includes tautological implication, disjunction of premises: A+x⊢y and A+z⊢y⇒A+(x∨z)⊢y. Conditionalization A+x⊢y iff A⊢x→y by cases x,¬x; contraposition A+x⊢y iff A+¬y⊢¬x. Task: prove exact consequences and compactness role; compare weak profiles MF-07-11/13. No unrestricted reuse for paraconsistent or modal logic.
+
+### MF-08-03 — Remainder family and existence [D,P,S]
+A⊥x maximal B⊆A with x∉Cn(B). Compactness gives chain-union nonentailment, hence Zorn maximal extension for any nonentailing subset; finite case direct. Nonempty iff x∉Cn(∅); if A⊬x sole remainder A. Closed theory remainder closed (Cn(B)⊆T, maximality). Source §1. Task: independently prove and distinguish inclusion maximal from cardinality optimum, no effective enumeration theorem for infinite theories.
+
+### MF-08-04 — Meet and choice operators; equivalence [D,P]
+m_A(x)=intersection of nonempty family; c_A(x)=γ(A⊥x) selected member; empty family convention return A. m⊆c⊆A. Right equivalence via same remainder family; choice same family even if targets not equivalent. Left equivalence for theories trivial equality, fails for bases. Source §1. Task: proof, qualify empty case not success, stable policy and scope. No later partial-meet operator adopted.
+
+### MF-08-05 — Levi revision and consistent expansion [D,P]
+r_A(x)=Cn(c_A(¬x)∪{x}), meet analog. Right equivalence under classical negation; if ¬x∉Cn(A), ordinary expansion. Source §§1,6. Task: verify identity, distinguish adding x and adding negated old claim; possible other incompatible replacements. Closure/factual admission separate. MF-06-07.
+
+### MF-08-06 — Full-meet base collapse [X,P]
+A={p,q,r}, x=(p∧q)∨(p∧r)∨(q∧r): all pairs entail x, no singleton does, remainders three singletons, full meet ∅. Source §2 abstract example; our concrete realization previously R4 checked. Task: reproduce, prove information loss and relation to source's normative criticism; no universal failure claim for partial meet. Cardinality vs inclusion maximal example A={p,q,r}, x=p∧(q∨r), remainders {p},{q,r}.
+
+### MF-08-07 — Meet contraction/revision collapse on theories [S,P,F]
+Obs2.1 m_T(x)=T∩Cn(¬x) if x∈T, else T. Proof via extending {x∨¬u} when u not consequence of ¬x, converse by maximality and disjunction. Obs2.2 conflict ¬x∈T⇒meet revision=Cn(x), else expansion. PE-08 §2 proof details. 256 finite theory-target pairs zero mismatches. Task: independent general proof and edge cases, no assumption all information discarded. Example T=Cn(p,q), revise ¬p, q no longer entailed.
+
+### MF-08-08 — Choice retention and completeness creation [S,P,X,F]
+Obs3.1 x∈T⇒for every w, x∨w∈c_T(x) or x∨¬w∈c_T(x). Proof maximality/disjunction. Obs3.2 ¬x∈T⇒r_T(x) complete, possibly inconsistent if x inconsistent; 6.1 ensures consistency for consistent x. Obs7.1 preserves consistent completeness under consistent input. Source §3,7. Task: prove, qualify model existence and completeness vs knowledge of actual world; finite oracle checks conflict revised nonempty model set singleton. T=Cn(p), revise ¬p decides q though previously independent. Not an endorsement of arbitrary theory completion.
+
+### MF-08-09 — Irredundant bases and left-equivalence failure [D,P,X,C]
+A irredundant iff a∉Cn(A\{a}) all a. {p,q} and {p∧q} generate same theory, contract p gives {q} vs ∅, revise ¬p differs. Source §3 conjectures utility of irredundant/near-irredundant bases; no exact criterion for near or proof of epistemic adequacy. Task: distinguish independent support and redundancy, formalize base identity and transformation with evidence lineage, no deleting duplicate corroboration solely by logic.
+
+### MF-08-10 — Permutability and closure-order counterexamples [S,P,X]
+Obs4.1 B∈A⊥¬x⇒B+x∈(A+x)⊥¬x; converse for B⊆A,x∉A. Conditionalization adding x preserves nonentailment of ¬x, maximality. Permutable if c_A(¬x)+x=c_{A+x}(¬x); not automatic (A={p,q}, x=¬(p∧q), choose different corresponding remainders). If ¬x∈A, closing A+x first yields L, destroys base distinctions; c_L(¬x) fixed independent of original A. Task: prove and specify global policy across bases, distinguish contraction before/after expansion and closure. Source §4.
+
+### MF-08-11 — Contraction postulates and recovery boundary [S,P,X,F]
+§5 success (non-theorem x not entailed), inclusion, vacuity (x not entailed), recovery x∈A⇒A⊆Cn(c_A(x)+x), right equivalence. First, second, third modified, fifth arbitrary bases; recovery theory and irredundant base for explicit x (then c=A\{x}). Obs7.2 full equality T=Cn(B+x) for x∈T,B∈T⊥x. Generalized recovery for entailed but nonmember x fails {p,q}, target p∨q, remainder ∅. Arbitrary redundant base {p,p∧q}, contract p fails recovery. 11,672 finite base-target-remainder cases, 536 recovery failures arbitrary, zero irredundant on original explicit-membership postulate, zero success mismatch. Task: prove exact membership restriction, compare later postulates separately, no general epistemic optimum. PE-08 §§5,7,10.
+
+### MF-08-12 — Revision minimal and supplementary postulates [S,P,X,F]
+§6 R1 if ¬x∉Cn(A) expansion; R2 x∈r_A(x); R3 consistent A and A⊢x⇒r_A(x)=Cn(A); R4 right equivalence. R5 r_A(x∧y)⊆Cn(r_A(x)+y); R6 if ¬y∉r_A(x), converse inclusion. Both fail even consistent irredundant base. Executed witness A masks {7,11,13}, x14,y6, choice {7,11} vs {7,13} (distinct families), revised masks 2,4, right side 2; neither theory contains other, R6 premise true. See PE-08 §10 for full decode. Task: prove minimal laws and independently replay witness, distinguish expansion on revised theory vs iterated revision.
+
+### MF-08-13 — Revision consistency and same-input idempotence [S,P,F]
+Obs6.1 consistent x⇒r_A(x) consistent, any A. Proof via conditionalization and contraction success. Obs6.2 r_{r_A(x)}(x)=r_A(x), if x consistent use closed consistent output and success, else L. No general commutativity/termination. Finite 256 theory-target cases tested consistency for each remainder. Task: verify exact convention and proof, distinguish inconsistent request from supported claim; no factual truth guarantee.
+
+### MF-08-14 — Gärdenfors identity and operator recoverability [S,P,F]
+Obs6.3 c_A(x)=A∩r_A(¬x). Forward by Levi; reverse by maximality, contraposition and disjunction. Thus same associated revision function on all targets for fixed A⇒same contraction. 11,672 finite cases zero mismatch. Source §6. Task: proof, exact source nomenclature vs later Harper identity literature, distinguish operator recoverability and recovery of single prior base/history. No claim for arbitrary meet or alternate profiles.
+
+### MF-08-15 — Orderliness as choice preference [D,P,C]
+§7 c orderly over A iff partial order ≼ on P(A) with B≼c_A(x) for B∈A⊥x; weak orderliness requires only antisymmetry. Selected member greatest in family. Candidate graph construction: vertices remainders, strict edge from alternative to selected if distinct. Finite constraints realizable by partial order iff acyclic (transitive/reflexive reachability). Task: proof, finite cycle witness and scoped policy completeness; no edge semantics inferred from topology, no numerical distance or risk probability. Our graph theorem extends source formal order construction.
+
+### MF-08-16 — Reciprocal admissibility and orderly contraction laws [S,P]
+Obs7.3 C_x∈T⊥y and C_y∈T⊥x⇒C_x=C_y; 7.4 C_x⊬y,C_y⊬x⇒equality; 7.5 x⊢y,C_x⊬y⇒equality. Fixed closed T, orderly c; 7.4 uses 7.2 recovery. Task: independent proof, principal/limiting cases, distinguish base from theory. Source §7. MF-08-11,15.
+
+### MF-08-17 — Orderly revision laws [S,P]
+Obs7.6 R_x∩R_y⊆R_{x∨y}; 7.7 R_{x∧y}⊆Cn(R_x+y); 7.8 if ¬y∉R_x then converse; 7.9 y∈R_x⇒R_x=R_{x∧y}; 7.10 x∈R_y,y∈R_x⇒R_x=R_y. Fixed theory and orderly choice; notation R_x=r_T(x). Proof reconstructions PE-08 §7. Task: check all with inconsistency limits, no claim over bases or changing T. MF-08-12,16.
+
+### MF-08-18 — Orderliness equivalence theorem and proof dependency [S,P,F]
+Source §8 observations 8.1–6: orderliness⇔weak⇔each 7.3–7.10⇔decomposition C_{x∧y}∈{C_x,C_y} on closed T. Construct order via equality or membership B∈T⊥x, D=C_x; transitivity proof uses 7.2/7.5 and decomposition-style conjunction. Source proofs summarized PE-08 §8. Task: independently reconstruct all implications, including 8.3/8.4 and limiting cases; compare exact 1982 theorem, no generalization to arbitrary bases. Finite 113 policies test §10.
+
+### MF-08-19 — Completion of abbreviated decomposition arguments [P]
+Our detailed proof of 8.5: 7.6 and 6.3 give C_x∩C_y⊆D=C_{x∧y}; if neither included in D choose u,v respectively outside D, u∨v in D since both closed; maximality and disjunction yield contradiction. One included, strict inclusion entails x or y by maximality, recovery gives both, contradiction. Principal case x,y∈T non-theorems; absent/theorem cases handled separately. 8.6: x⊢y,C_x⊬y; x≡(x∨¬y)∧y; decomposition gives C_y or C_{x∨¬y}; since C_x+y⊢x, C_x⊢y→x≡x∨¬y, excludes latter by success (theorem case c=T). Full proof PE-08 §8. Task: independent review, formalize conditionalization and exact consequence-equivalence, preserve source sketches vs our completed details.
+
+### MF-08-20 — Proper-range ordering uniqueness [S,P]
+PR={C_x:C_x⊂T}; Obs9.1 any antisymmetric relation meeting choice constraints connected on PR; use both proper choices in remainder family for x∧y and decomposition. Obs9.2 all such relations coincide on PR×PR by intersecting them and connectedness. Total order on proper range under orderly conditions, not unique order on whole powerset or numerical cost. Task: reconstruct proofs including self-comparisons, verify uniqueness only scoped range; no exhaustive uniqueness test executed. Source §9 pp.36–37.
+
+### MF-08-21 — Finite Boolean-model remainder representation [D,P,F]
+Full Boolean algebra of n valuations (all subsets definable), T_m={x:m⊆x}. If m⊆x and x not universal, remainder model sets m∪{v} for v∉x, exactly one extra witness by minimal enlargement. Nonentailment no-op, theorem no family convention no-op. Intersection theories corresponds union models. 2 atoms 4 worlds 16 masks, 256 theory-target pairs, zero mismatch of meet formulas, recovery and consistency; conflicting consistent revision singleton. Task: prove finite representation, verify reverse inclusion and scope (all subsets definable), no use for arbitrary infinite or incomplete model family. PE-08 §10A.
+
+### MF-08-22 — Finite choice policy and postulate enumeration [F,P]
+For 15 consistent theories on two atoms, enumerate policies on distinct effective remainder families. 113 policies, 41 orderly, 72 nonorderly, nine conditions 7.3–7.10 and decomposition: 1017 aggregate comparisons, no mismatches. 4 one-world theories each 24 policies, 6 orderly, due to 3 alternative worlds and 3! rankings. 6 two-world ×2, 4 three-world ×1, universe ×1. Inconsistent theory excluded from policy campaign. Separate 11,672 base-target-remainder cases on ≤3 formula classes excluding tautology incl inconsistent. Reproduction algorithm PE-08 §10. Task: replay independently, verify enumeration coverage and no misuse of counts as frequencies, not proof of general source theorems.
+
+### MF-08-23 — Minimal support / hitting-set duality [D,P,C]
+Our extension: S_A(x) all inclusion-minimal U⊆A with U⊢x. For compact monotone Cn (finite A sufficient), entailing B contains minimal support by finite witness. For D⊆A, A\D⊬x iff D hits every U∈S_A(x). Complements of maximal nonentailing subsets exactly minimal hitting sets by reversed inclusion. Theorem target empty support edge ⇒ no hitting set, nonentailed target empty family ⇒ unique minimal hitting set ∅. Task: prove formally, compare diagnosis/TMS proofs later; no assertion partial known supports complete. Protected premises and removal authority define restricted feasibility; graph hyperedge AND vs OR supports, duplicate provenance, alternate proofs need exact semantic encoding. PE-08 §11. MF-01-12, MF-05-10, MF-06-09.
+
+### MF-08-24 — Revision as authorized state transformation [C]
+Candidate separate immutable source/evidence archive, explicit admitted base version, derived closure/materialization, selection policy, assumptions and receipt. Contraction target withdrawal not assertion of negation; expansion/revision changes theory but doesn't rewrite world or evidence, alternative supports may survive. Candidate prove scoped soundness of support invalidation and context merging, preservation of unaffected warranted claims, provenance replay, failure dispositions, no automatic monotonicity across revision. Need precise profile and policy before theorem, no implementation selected. PE-08 §12, MF-02-11, MF-06-10, MF-07-16/18–21.
+
+### PE-08 proof queue and evidence ledger
+
+Extend group A with MF-08-01–03; group F with MF-08-04–14,16–22 (theory/base change, recovery, consistency, source orderliness and equivalence proofs); group G with MF-08-15,23–24 (graph constraint and support representation, authorized revision); connect C belief profiles and D inference rules with MF-08-02. Later proof literature: source itself, exact subsequent AGM and Harper terminology, compactness/Zorn, minimal hitting sets and diagnosis/TMS only when authorized; no claim independently examined today. Independent proof sketches 8.5/8.6 and new support theorem pending. Finite checks as in PE-08 §10, no general proof or production test. Retain source conjecture of irredundant base adequacy as conjecture, not verified. Prior entries unchanged.
+
+**Current stop (revision 3):** PE-01..08 extracted, next PE-09. All 103 grouped MF entries pending final qualification. Extend same register after every subsequent PE; no actual literature review or mathematical qualification campaign started.
