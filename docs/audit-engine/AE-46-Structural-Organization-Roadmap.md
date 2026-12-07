@@ -1836,3 +1836,6 @@ R3.2b accepted: 47815960875, 1686/1686, 41/41 new, 53 independent, 120 reconstru
 #### OI-09 R3.2c1 — explicit executor integration
 
 [Specification](AE-46-S1.20-OI-09-R3.2c1-Explicit-Executor-Integration.md). Bounded single-chain adapter to existing scheduler; approved exact request includes source binding, plan, full snapshot digests, context and historical obligation/receipt/finding/rule and explicit selection. Strict typed replay and obligation dispositions; actual typed capture materialization and real verification/evaluation, no v1 fallback or automatic persistence. R3.2c2 durable reader/history qualification separate. G3.0.66 expected 1712 targeted (26 new), 53 independent, 121 reconstructions, 81 modules, 2634 leaves. No default activation; OI-10 negative frontier still open; extraction HOLD.
+
+
+R3.2c1 pre-validation readback: retain only validated replay links; rejected false absence cannot remain as a successful nested link. Strengthen existing five invalid-outcome controls, no new test identities. Same G3.0.66 expected 1712/53, 122 reconstruction-named (one unmeasured pre-review tree), 2634 leaves.

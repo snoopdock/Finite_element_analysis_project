@@ -232,25 +232,28 @@ class _IntentExecutor(IncrementalReverificationExecutor):
                      "successor_status")
         else:
             _require(out.capture is None, "unexpected_successor")
-        self.link = out.to_dict()
-        self.capture = out.capture
         if status is Status.SOURCE_ABSENT or status is Status.TARGET_ABSENT:
             source_id = old.source_entities[0]
             target = old.parameters.get("target_entity")
             _require((status is Status.SOURCE_ABSENT and not after_graph.has_node(source_id)) or
                      (status is Status.TARGET_ABSENT and old.analysis_type is AnalysisType.PATH and
                       after_graph.has_node(source_id) and not after_graph.has_node(target)), "absence_binding")
+            self.link = out.to_dict()
             return ReverificationTaskExecution(
                 task.task_id, "analysis", old.analysis_id, task.action, TaskExecutionStatus.NOT_APPLICABLE,
                 None, out.reason, target_absent_reconciliation("analysis", old.analysis_id, out.reason))
         if status in (Status.INVALID_PROVENANCE, Status.UNSUPPORTED, Status.AMBIGUOUS_INTENT,
                       Status.INCOMPLETE, Status.EXECUTION_FAILED):
+            self.link = out.to_dict()
+            self.capture = out.capture
             raise replay.CaptureAdmissionError(status.value + ":" + out.reason)
         _require(status is Status.REPLAYED and successor is not None, "unknown_replay_status")
         reconciliation = reconcile_analysis(old, successor)
         reconciliation = replace(reconciliation, details={
             **reconciliation.details, "comparison_scope": "legacy_result_projection_only",
             "effective_intent_sha256": expected_intent, "successor_capture_sha256": out.capture.receipt_sha256})
+        self.link = out.to_dict()
+        self.capture = out.capture
         successor_analyses[old.analysis_id] = successor
         analyses.append(successor)
         replacements.append(ArtifactReplacement("analysis", old.analysis_id, successor.analysis_id))

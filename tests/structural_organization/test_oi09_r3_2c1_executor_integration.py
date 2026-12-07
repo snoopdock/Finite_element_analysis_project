@@ -169,6 +169,7 @@ def test_dispatch_refuses_invalid_outcome(fault,reason,record_testsuite_property
     assert not out.succeeded and not result["analyses"] and not result["receipts"] and not result["findings"]
     assert [t["status"] for t in result["task_executions"]]==["failed","blocked","blocked"]
     assert result["task_executions"][0]["message"]==reason
+    assert evidence["replay_link"] is None and evidence["successor_capture_sha256"] is None
     emit(record_testsuite_property,"dispatch_"+fault,evidence)
 
 
