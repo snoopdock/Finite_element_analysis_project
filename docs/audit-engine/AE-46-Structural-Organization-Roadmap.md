@@ -1863,3 +1863,5 @@ R3.3 accepted: 47844130529, 1755/1755, 9/9, 53 independent, 125 reconstructions,
 #### OI-09 R4.1 — installed production qualification
 
 [Specification](AE-46-S1.20-OI-09-R4.1-Installed-Production-Qualification.md). Dedicated exact-source manually dispatched workflow builds wheel, fresh separate reference and NetworkX venvs, runs only detached fixture probe importing actual product outside checkout with isolated Python, verifies loaded production files against installed RECORD and pinned Git blobs; captures wheel/environment/JUnit and four actual archive/scope objects per job. 14 cases each (28 total); central G3.0.69 adds two source campaign-contract cases, 1757 expected, 53 independent, 126 reconstructions, 84 modules, 2646 leaves. No production changes. Optional native remains explicitly refused; R4.2 separately gated; no default activation or coverage claim.
+
+R4.1 static readback: exact new standalone GraphQuery consumer included in the live census, preserving the original exact equality predicate. Central G3.0.69 expected 1757/53, 127 reconstruction-named (one unmeasured pre-review tree), 2646 leaves. Installed 14 per backend unchanged.
