@@ -1,0 +1,293 @@
+"""Opt-in OI-09 versioned analysis capture. No legacy replay or authority.
+
+The request is the available normalized GraphQuery representation, not the
+caller's pre-constructor bytes. Digests bind bytes; they do not authenticate a
+producer. This entry point owns a private, synchronous legacy engine and does
+not publish to any caller's memory or change the default v1 facade.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+import hashlib
+import json
+import platform
+from uuid import uuid4
+
+from ..queries.models import GraphQuery
+from .context import SemanticContext
+from .engine import GraphAnalysisEngine
+from .identity import graph_fingerprint
+from .models import TraversalDirection
+
+INTENT_SCHEMA = "semantic_analysis_intent/v2"
+INSTANCE_SCHEMA = "semantic_analysis_instance/v2"
+ATTEMPT_SCHEMA = "semantic_analysis_capture/v2"
+NORMALIZATION = "restricted-legacy-effective/v1"
+LIMIT = 65536
+MAX_INTEGER = (1 << 63) - 1
+MAX_RELATIONS = 1024
+KINDS = ("structural", "dependency", "path")
+DEFAULTS = {"structural": 1, "dependency": 1, "path": 10}
+DEP = ("IMPORTS", "DEPENDS_ON")
+
+
+class IntentCaptureError(ValueError):
+    """Refused capture or wire admission; never means target absence."""
+
+
+def _require(condition, reason):
+    if not condition:
+        raise IntentCaptureError(reason)
+
+
+def _wire(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=True,
+                      separators=(",", ":"), allow_nan=False).encode("ascii")
+
+
+def sha256(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _text(value):
+    return type(value) is str and 0 < len(value) <= LIMIT and value.strip() == value
+
+
+def _int(value, minimum):
+    return type(value) is int and minimum <= value <= MAX_INTEGER
+
+
+@dataclass(frozen=True)
+class EffectiveIntent:
+    operation: str
+    source: str
+    target: str | None
+    direction: str
+    selector: str
+    ordered_relations: tuple[str, ...]
+    depth: int | None
+    visited: int | None
+    steps: int | None
+
+    def to_dict(self):
+        return {"operation": self.operation, "source_entities": [self.source],
+                "target": self.target, "direction": self.direction,
+                "selector": self.selector, "ordered_relations": list(self.ordered_relations),
+                "depth": {"kind": "UNBOUNDED"} if self.depth is None else
+                         {"kind": "FINITE", "value": self.depth},
+                "visited": self.visited, "steps": self.steps, "normalization": NORMALIZATION}
+
+    @property
+    def intent_sha256(self):
+        return sha256(_wire({"schema": INTENT_SCHEMA, "effective": self.to_dict()}))
+
+    def constraints(self):
+        c = {"direction": self.direction,
+             "relation_types": None if self.selector == "ALL" else list(self.ordered_relations)}
+        if self.operation != "structural":
+            c["max_depth"] = "unbounded" if self.depth is None else self.depth
+            if self.visited is not None:
+                c["max_visited_nodes"] = self.visited
+            if self.steps is not None:
+                c["max_traversal_steps"] = self.steps
+        if self.operation == "path":
+            c["target_entity"] = self.target
+        return c
+
+    def legacy_parameters(self):
+        p = {"direction": self.direction, "relation_types": list(self.ordered_relations),
+             "max_depth": self.depth}
+        if self.operation == "path":
+            p["target_entity"] = self.target
+        if self.visited is not None:
+            p["max_visited_nodes"] = self.visited
+        if self.steps is not None:
+            p["max_traversal_steps"] = self.steps
+        return p
+
+
+def _effective(request):
+    """Strict restricted admission; legacy public coercion stays unchanged."""
+    _require(type(request) is dict and set(request) ==
+             {"query_id", "query_type", "source_entities", "constraints"}, "request_shape")
+    kind = request["query_type"]
+    _require(type(kind) is str and kind in KINDS, "unsupported_operation")
+    _require(_text(request["query_id"]), "query_id")
+    sources = request["source_entities"]
+    _require(type(sources) is list and len(sources) == 1 and _text(sources[0]), "sources")
+    c = request["constraints"]
+    keys = {"relation_types", "direction"}
+    if kind != "structural":
+        keys |= {"max_depth", "max_visited_nodes", "max_traversal_steps"}
+    if kind == "path":
+        keys.add("target_entity")
+    _require(type(c) is dict and set(c) <= keys, "constraint_scope")
+    target = c.get("target_entity")
+    _require(kind != "path" or _text(target), "target")
+    direction = c.get("direction")
+    direction = "outgoing" if direction is None else direction
+    _require(type(direction) is str and direction in ("outgoing", "incoming", "both"), "direction")
+    relations = c.get("relation_types")
+    if relations is None:
+        relations = list(DEP) if kind == "dependency" else None
+    else:
+        if type(relations) is str:
+            relations = [relations]
+        _require(type(relations) is list and len(relations) <= MAX_RELATIONS and
+                 all(type(r) is str for r in relations), "relation_domain")
+        _require(sum(map(len, relations)) <= LIMIT, "size_limit")
+        relations = list(dict.fromkeys(r.strip() for r in relations if r.strip()))
+    selector = "ALL" if relations is None else "ONLY" if relations else "NONE"
+    depth = c.get("max_depth")
+    if depth is None:
+        depth = DEFAULTS[kind]
+    _require(_int(depth, 0) or (type(depth) is str and depth == "unbounded"), "depth")
+    if depth == "unbounded":
+        depth = None
+    caps = []
+    for key in ("max_visited_nodes", "max_traversal_steps"):
+        value = c.get(key)
+        _require(value is None or _int(value, 1), key)
+        caps.append(value)
+    return EffectiveIntent(kind, sources[0], target, direction, selector,
+                           tuple(relations or ()), depth, *caps)
+
+
+def seal_intent(query):
+    _require(type(query) is GraphQuery, "query_type")
+    request = query.to_dict()
+    plan = _effective(request)
+    raw = _wire({"schema": INTENT_SCHEMA, "request": request, "effective": plan.to_dict()})
+    _require(len(raw) <= LIMIT, "size_limit")
+    return raw
+
+
+def read_intent(raw, expected_sha256):
+    """Decode canonical bytes against a separately supplied integrity anchor."""
+    _require(type(raw) is bytes and len(raw) <= LIMIT, "size_limit")
+    _require(type(expected_sha256) is str and sha256(raw) == expected_sha256, "digest")
+    try:
+        value = json.loads(raw)
+    except (ValueError, RecursionError, UnicodeError) as exc:
+        raise IntentCaptureError("invalid_json") from exc
+    _require(type(value) is dict and set(value) == {"schema", "request", "effective"}, "envelope_shape")
+    _require(value["schema"] == INTENT_SCHEMA, "schema")
+    plan = _effective(value["request"])
+    try:
+        canonical = _wire(value)
+    except (ValueError, TypeError, RecursionError) as exc:
+        raise IntentCaptureError("invalid_json") from exc
+    _require(canonical == raw, "noncanonical")
+    _require(_wire(plan.to_dict()) == _wire(value["effective"]), "effective_mismatch")
+    query = GraphQuery(value["request"]["query_id"], plan.operation, [plan.source], plan.constraints())
+    _require(_effective(query.to_dict()) == plan, "roundtrip_mismatch")
+    return query, plan
+
+
+def _snapshot_sha(graph):
+    # Same order-independence convention as the existing graph fingerprint,
+    # but full digest, separate domain and no reliance on a truncated alias.
+    value = graph.to_dict()
+    for key in ("nodes", "edges"):
+        value[key] = sorted(value[key], key=_wire)
+    return sha256(_wire({"schema": "semantic_analysis_snapshot/v2", "graph": value}))
+
+
+class _CheckedWalk:
+    """Instance-local delegation, not a second traversal implementation.
+
+    The existing analyzers expose a traversal member. Guard exactly one call
+    before forwarding to the actual selected engine. No global method patch.
+    """
+    def __init__(self, traversal, plan):
+        self._traversal = traversal
+        self._plan = plan
+        self.observed = None
+
+    def walk(self, start_node, *, direction=TraversalDirection.OUTGOING,
+             relation_types=None, max_depth=1, max_visited_nodes=None, max_steps=None):
+        p = self._plan
+        _require(self.observed is None, "walk_count")
+        expected_relations = None if p.selector == "ALL" else p.ordered_relations
+        _require(type(start_node) is str and start_node == p.source and
+                 type(direction) is TraversalDirection and direction.value == p.direction and
+                 type(relation_types) is type(expected_relations) and relation_types == expected_relations and
+                 all(type(a) is type(b) and a == b for a,b in
+                     ((max_depth,p.depth),(max_visited_nodes,p.visited),(max_steps,p.steps))),
+                 "walk_intent_mismatch")
+        self.observed = {"source": start_node, "direction": direction.value,
+                         "relation_types": None if relation_types is None else list(relation_types),
+                         "max_depth": max_depth, "max_visited_nodes": max_visited_nodes,
+                         "max_steps": max_steps}
+        return self._traversal.walk(start_node, direction=direction, relation_types=relation_types,
+                                    max_depth=max_depth, max_visited_nodes=max_visited_nodes,
+                                    max_steps=max_steps)
+
+
+@dataclass(frozen=True)
+class AnalysisCapture:
+    """Detached immutable byte evidence, not an accepted lifecycle record."""
+    intent_bytes: bytes
+    result_bytes: bytes
+    receipt_bytes: bytes
+
+    @property
+    def receipt_sha256(self):
+        return sha256(self.receipt_bytes)
+
+
+def capture_analysis(graph, query, *, semantic_context=None, backend="reference"):
+    """Explicit opt-in capture. No caller-owned memory or durable publication.
+
+    Reference and parity-enabled NetworkX only in this tranche. Optional native
+    activation, authenticated provenance and receipt persistence are later gates.
+    """
+    _require(type(backend) is str and backend in ("reference", "networkx"), "backend_scope")
+    _require(semantic_context is None or type(semantic_context) is SemanticContext, "context_scope")
+    intent = seal_intent(query)
+    rebuilt, plan = read_intent(intent, sha256(intent))
+    context = semantic_context if semantic_context is not None else SemanticContext()
+    context_value = context.to_dict()
+    _require(context_value["schema_version"] == "semantic_context/v1", "context_schema")
+    snapshot = _snapshot_sha(graph)
+    legacy_graph = graph_fingerprint(graph)
+    attempt = uuid4().hex
+    engine = GraphAnalysisEngine(graph, semantic_context=context, traversal_backend=backend,
+                                 verify_backend_parity=True)
+    analyzer = engine._analyzers.get(rebuilt.query_type)
+    _require(analyzer is not None and analyzer.traversal is engine.traversal_engine and
+             analyzer.graph is engine.graph, "analyzer_binding")
+    checked = _CheckedWalk(engine.traversal_engine, plan)
+    analyzer.traversal = checked
+    try:
+        result = engine.execute(rebuilt)
+    finally:
+        analyzer.traversal = engine.traversal_engine
+    _require(checked.observed is not None, "walk_count")
+    _require(seal_intent(query) == intent, "request_changed")
+    _require(_effective(rebuilt.to_dict()) == plan, "executed_request_changed")
+    _require(_snapshot_sha(graph) == _snapshot_sha(engine.graph) == snapshot, "snapshot_changed")
+    _require(result.graph_fingerprint == legacy_graph and
+             result.semantic_context.to_dict() == context_value and context.to_dict() == context_value and
+             result.query_id == rebuilt.query_id and result.analysis_type.value == plan.operation and
+             result.source_entities == (plan.source,) and
+             result.schema_version == "semantic_graph_analysis/v1" and
+             _wire(result.parameters) == _wire(plan.legacy_parameters()), "result_scope")
+    _require(result.metadata.get("computation_backend") == backend, "backend_scope")
+    if backend == "networkx":
+        _require(result.metadata.get("backend_parity_status") ==
+                 "verified_against_reference_per_query", "backend_parity")
+    _require(len(engine.memory) == 1 and engine.memory.get(result.analysis_id) is result,
+             "private_memory_scope")
+    instance = sha256(_wire({"schema": INSTANCE_SCHEMA, "intent_sha256": plan.intent_sha256,
+                             "snapshot_sha256": snapshot, "context": context_value}))
+    result_raw = _wire(result.to_dict())
+    receipt = _wire({"schema": ATTEMPT_SCHEMA, "attempt_id": attempt,
+                     "intent_envelope_sha256": sha256(intent), "intent_sha256": plan.intent_sha256,
+                     "instance_sha256": instance, "snapshot_sha256": snapshot,
+                     "context_sha256": sha256(_wire(context_value)), "legacy_analysis_id": result.analysis_id,
+                     "legacy_graph_fingerprint": legacy_graph, "result_sha256": sha256(result_raw),
+                     "backend": backend, "python": platform.python_version(),
+                     "observed_walk": checked.observed, "analysis_status": result.status.value,
+                     "publication_authorized": False, "producer_authenticated": False})
+    return AnalysisCapture(intent, result_raw, receipt)

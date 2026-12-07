@@ -785,6 +785,17 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+OI09_R3_1_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "5ea479c3e435e96d6f9a8b59dfbe352b3a2c0214",
+    "tests/structural_organization/test_f1_packaging_baseline.py": "d7cc686c90db51f70ce46a6ac76aa6423e137c96",
+    "tests/structural_organization/test_f2b3_packaging_integrity.py": "e3f229fd2b3fc6cd51f2e1934458e49a382882f1",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py": "a37689e97cb07430417f401028d3e6f62f6c65e2",
+    "docs/audit-engine/AE-46-S1.20-OI-09-R3.0-Production-Migration-Adjudication.md": "a89b1cc83852a23adfa908de45113e0906a71ad6",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "23e8de3fe92c1f940113f9515d55c53aadcfdf93",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "b411bc9cb4e9f3582a7bf4eeb840f10a303578a0"
+}
+OI09_R3_1_ADDITIONS = {"audit_engine/semantic_audit/graph/analysis/intent_capture.py", "tests/structural_organization/test_oi09_r3_1_intent_capture.py", "validation/profiles/G3.0.63.yaml", "docs/audit-engine/AE-46-S1.20-OI-09-R3.1-Versioned-Intent-Capture.md"}
+OI09_R3_1_MEASURED_TREE = "bd0bc52b93c68ffa72b1269d9ec5af567fee76df"
 OI09_R3_0_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "4304d17fcd81a56f5c3fb2eb4ed59418c2337adf",
     "docs/audit-engine/AE-46-S1.20-OI-09-R2b3-Native-Installed-Intent-Qualification.md": "70afa0960177b0bd63fa4544edaffe9785113a22",
@@ -1195,7 +1206,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2618
+EXPECTED_ENTRY_COUNT = 2622
 
 
 def blob_id(data):
@@ -1270,7 +1281,9 @@ def oi09_r2a_producer_rows(rows):
     Future HEAD deltas must be inverted to this correction baseline here or by
     the shared predecessor-prefix chain before either consumer uses these rows.
     """
-    measured_r2b3 = restore_rows(rows, OI09_R3_0_ORIGINALS, OI09_R3_0_ADDITIONS)
+    measured_r3_0 = restore_rows(rows, OI09_R3_1_ORIGINALS, OI09_R3_1_ADDITIONS)
+    assert git_tree(measured_r3_0) == OI09_R3_1_MEASURED_TREE
+    measured_r2b3 = restore_rows(measured_r3_0, OI09_R3_0_ORIGINALS, OI09_R3_0_ADDITIONS)
     assert git_tree(measured_r2b3) == OI09_R3_0_MEASURED_TREE
     measured_r2b2 = restore_rows(measured_r2b3, OI09_R2B3_ORIGINALS, OI09_R2B3_ADDITIONS)
     assert git_tree(measured_r2b2) == OI09_R2B3_MEASURED_TREE
@@ -1287,6 +1300,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi09_r3_1_reconstructed_measured_r3_0_tree", OI09_R3_1_MEASURED_TREE)
     record_testsuite_property("oi09_r3_0_reconstructed_measured_r2b3_tree", OI09_R3_0_MEASURED_TREE)
     record_testsuite_property("oi09_r2b3_reconstructed_measured_r2b2_tree", OI09_R2B3_MEASURED_TREE)
     record_testsuite_property("oi09_r2b2_reconstructed_measured_r2b1_tree", OI09_R2B2_MEASURED_TREE)
@@ -1915,6 +1929,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert executor_boundary["target_tests"] == legacy_binding["target_tests"] + ["tests/structural_organization/test_oi09_r2b2_executor_boundary.py"]
     assert len(set(executor_boundary["target_tests"])) == 77
     assert executor_boundary["regression"] == legacy_binding["regression"]
+    production_capture = profile("G3.0.63")
+    assert production_capture["id"] == "G3.0.63"
+    assert production_capture["target_tests"] == executor_boundary["target_tests"] + ["tests/structural_organization/test_oi09_r3_1_intent_capture.py"]
+    assert len(set(production_capture["target_tests"])) == 78
+    assert production_capture["regression"] == executor_boundary["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

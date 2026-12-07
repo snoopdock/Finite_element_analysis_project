@@ -1805,3 +1805,10 @@ R2b.3 accepted: central 47773884617 (1550/1550, 53 independent, 115 reconstructi
 #### OI-09 R3.0 — production migration adjudication
 
 [Decision packet](AE-46-S1.20-OI-09-R3.0-Production-Migration-Adjudication.md): recommended explicit versioned sidecar, opt-in fail-closed replay/consumer path with legacy compatibility retained as historical-only, distinct semantic and execution identities and explicit provenance authority. Not yet approved or enabled. R3.1–3.3 bounded steps and entry/exit conditions proposed; OI-10 frontier repair remains separate, unqualified incremental currentness cannot authorize promotion. Central G3.0.62 unchanged, expected 1550/53/116 reconstructions, 2618 leaves. No production code, workflow or profile changes; further extraction HOLD.
+
+
+R3.0 accepted: 47778363976, 1550/1550, 53 independent, 116 reconstructions, 2618 leaves, exact prior test identities and archive/CAS verification. User authorized alternative B; no default activation authorized.
+
+#### OI-09 R3.1 — versioned production intent capture
+
+[Specification](AE-46-S1.20-OI-09-R3.1-Versioned-Intent-Capture.md). Add one opt-in Audit-owned module, immutable byte envelopes, tagged effective plan, full semantic instance digest, distinct per-attempt ID, instance-local pre-walk admission guard forwarding actual reference/NetworkX computation, separate private v1 memory, result-scope check and explicit nonauthority receipt. No default facade, v1 schema, graph engine, replay, executor or persistence edits. R3.2 trust/reader/catalog migration remains gated. G3.0.63 adds 53 normative tests (43 corresponding to R2a plus 10 controls), expected 1603 targeted, 53 independent, 117 reconstructions, 78 modules, 2622 leaves. Exact historical package baseline retained with one named module addition; explicit current query-census delta. Further extraction HOLD.
