@@ -785,6 +785,16 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+OI09_R3_2A_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "21b9de396acd8de8160b6c361b8cb11a7cf17f5d",
+    "tests/structural_organization/test_f1_packaging_baseline.py": "c2ef852ba4ab380e6f274cfc790cdc8b9a64ca1a",
+    "tests/structural_organization/test_f2b3_packaging_integrity.py": "56ffe197cf08bb864405b3a9a77454e8c6b35890",
+    "docs/audit-engine/AE-46-S1.20-OI-09-R3.1-Versioned-Intent-Capture.md": "41eca980134c19612d4d9bf23326dc6fdf1b270a",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "d8192b44ff1414790915d1c5260bf0c50339cc5d",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "ac845ac1974c6d595a634b8e148d663f4bd8e4cf"
+}
+OI09_R3_2A_ADDITIONS = {"audit_engine/semantic_audit/evolution/intent_replay.py", "tests/structural_organization/test_oi09_r3_2a_capture_replay.py", "validation/profiles/G3.0.64.yaml", "docs/audit-engine/AE-46-S1.20-OI-09-R3.2a-Capture-Admission-and-Replay.md"}
+OI09_R3_2A_MEASURED_TREE = "64cd81f1cdeba857a728af9da94e2151127e0b0c"
 OI09_R3_1_CORRECTION_ORIGINALS = {
     "audit_engine/semantic_audit/graph/analysis/intent_capture.py": "0e5d93d6110a8e54028da4f7bbfcbb0a9e435677",
     "tests/structural_organization/test_oi09_r3_1_intent_capture.py": "6fc89da164b6d91c4aebb414fff8a8a14406b85b",
@@ -1215,7 +1225,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2622
+EXPECTED_ENTRY_COUNT = 2626
 
 
 def blob_id(data):
@@ -1290,7 +1300,9 @@ def oi09_r2a_producer_rows(rows):
     Future HEAD deltas must be inverted to this correction baseline here or by
     the shared predecessor-prefix chain before either consumer uses these rows.
     """
-    failed_r3_1 = restore_rows(rows, OI09_R3_1_CORRECTION_ORIGINALS, set())
+    measured_r3_1 = restore_rows(rows, OI09_R3_2A_ORIGINALS, OI09_R3_2A_ADDITIONS)
+    assert git_tree(measured_r3_1) == OI09_R3_2A_MEASURED_TREE
+    failed_r3_1 = restore_rows(measured_r3_1, OI09_R3_1_CORRECTION_ORIGINALS, set())
     assert git_tree(failed_r3_1) == OI09_R3_1_FAILED_TREE
     measured_r3_0 = restore_rows(failed_r3_1, OI09_R3_1_ORIGINALS, OI09_R3_1_ADDITIONS)
     assert git_tree(measured_r3_0) == OI09_R3_1_MEASURED_TREE
@@ -1311,6 +1323,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi09_r3_2a_reconstructed_measured_r3_1_tree", OI09_R3_2A_MEASURED_TREE)
     record_testsuite_property("oi09_r3_1_correction_reconstructed_failed_tree", OI09_R3_1_FAILED_TREE)
     record_testsuite_property("oi09_r3_1_reconstructed_measured_r3_0_tree", OI09_R3_1_MEASURED_TREE)
     record_testsuite_property("oi09_r3_0_reconstructed_measured_r2b3_tree", OI09_R3_0_MEASURED_TREE)
@@ -1946,6 +1959,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert production_capture["target_tests"] == executor_boundary["target_tests"] + ["tests/structural_organization/test_oi09_r3_1_intent_capture.py"]
     assert len(set(production_capture["target_tests"])) == 78
     assert production_capture["regression"] == executor_boundary["regression"]
+    capture_replay = profile("G3.0.64")
+    assert capture_replay["id"] == "G3.0.64"
+    assert capture_replay["target_tests"] == production_capture["target_tests"] + ["tests/structural_organization/test_oi09_r3_2a_capture_replay.py"]
+    assert len(set(capture_replay["target_tests"])) == 79
+    assert capture_replay["regression"] == production_capture["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

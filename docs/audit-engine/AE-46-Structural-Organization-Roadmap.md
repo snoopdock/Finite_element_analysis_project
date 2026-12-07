@@ -1815,3 +1815,10 @@ R3.0 accepted: 47778363976, 1550/1550, 53 independent, 116 reconstructions, 2618
 
 
 R3.1 correction: 47791024817 failed 30/1603, all at backend_scope due to selection key reference vs stable reported python_reference_traversal. All prior 1550 pass, 23/53 new refusal cases pass, 53 independent, 117 reconstructions, failed CAS verified. Correct explicit selection/computation/parity mapping and pre/post live binding, add five discriminating negative controls; preserve existing identities and exact failed tree inverse. Same G3.0.63 expected 1608/1608 (58 R3.1), 53 independent, 118 reconstructions, 2622 leaves. R3.2 gated.
+
+
+R3.1 corrected acceptance: 47793813877, 1608/1608, 58/58 new, 53 independent, 118 reconstructions, 2622 leaves. Verified archive/CAS/catalog and all prior identities; five reached backend controls, no wrong-binding execution. Reference/NetworkX instance equality and attempt separation measured. 
+
+#### OI-09 R3.2a — capture admission, catalog and explicit replay
+
+[Specification](AE-46-S1.20-OI-09-R3.2a-Capture-Admission-and-Replay.md). One new versioned replay module, exact byte framing and read scope, externally supplied immutable receipt allowlist, receipt-keyed attempts/legacy alias multimap, explicit replay only after admission and revalidation, distinct actual absence/no-match/incomplete/refusal outcomes. No implicit v1 recovery, publication, incremental coverage or v1 executor change. R3.2b legacy admission and R3.2c consumer orchestration remain gated. G3.0.64 adds 37 normative cases, expected 1645/53, 119 reconstructions, 79 modules, 2626 leaves. Further extraction HOLD.
