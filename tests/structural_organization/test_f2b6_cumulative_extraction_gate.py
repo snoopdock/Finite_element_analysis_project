@@ -785,6 +785,14 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+OI09_R3_3_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "aa3ca8f3698e3279722df9c0ccbbc2bfcf2de753",
+    "docs/audit-engine/AE-46-S1.20-OI-09-R3.2c2-Execution-Evidence-Archive.md": "ac4486ddfa33f1f6181f8f6a9e208d59964c77c7",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "3a0840c8f69ec591435387fa1349e7cdd291d6a7",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "6d71e58762d1c74c88eb7dda6cc86315161d392c"
+}
+OI09_R3_3_ADDITIONS = {"tests/structural_organization/test_oi09_r3_3_activation_gate.py", "validation/profiles/G3.0.68.yaml", "docs/audit-engine/AE-46-S1.20-OI-09-R3.3-Controlled-Activation-Adjudication.md"}
+OI09_R3_3_MEASURED_TREE = "c3b48447e5a74542570e5360ed5c62746caf459a"
 OI09_R3_2C2_REVIEW_ORIGINALS = {
     "audit_engine/semantic_audit/evolution/intent_archive.py": "bba1124031c0c17766f271a07fcd4131a72fd6ff",
     "tests/structural_organization/test_oi09_r3_2c2_execution_archive.py": "2ec7202d393d0665c25fc33ba11cf5fd97ef3b08",
@@ -1275,7 +1283,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2638
+EXPECTED_ENTRY_COUNT = 2641
 
 
 def blob_id(data):
@@ -1350,7 +1358,9 @@ def oi09_r2a_producer_rows(rows):
     Future HEAD deltas must be inverted to this correction baseline here or by
     the shared predecessor-prefix chain before either consumer uses these rows.
     """
-    pre_review_r3_2c2 = restore_rows(rows, OI09_R3_2C2_REVIEW_ORIGINALS, set())
+    measured_r3_2c2 = restore_rows(rows, OI09_R3_3_ORIGINALS, OI09_R3_3_ADDITIONS)
+    assert git_tree(measured_r3_2c2) == OI09_R3_3_MEASURED_TREE
+    pre_review_r3_2c2 = restore_rows(measured_r3_2c2, OI09_R3_2C2_REVIEW_ORIGINALS, set())
     assert git_tree(pre_review_r3_2c2) == OI09_R3_2C2_PRE_REVIEW_TREE
     measured_r3_2c1 = restore_rows(pre_review_r3_2c2, OI09_R3_2C2_ORIGINALS, OI09_R3_2C2_ADDITIONS)
     assert git_tree(measured_r3_2c1) == OI09_R3_2C2_MEASURED_TREE
@@ -1383,6 +1393,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi09_r3_3_reconstructed_measured_r3_2c2_tree", OI09_R3_3_MEASURED_TREE)
     record_testsuite_property("oi09_r3_2c2_review_reconstructed_unmeasured_tree", OI09_R3_2C2_PRE_REVIEW_TREE)
     record_testsuite_property("oi09_r3_2c2_reconstructed_measured_r3_2c1_tree", OI09_R3_2C2_MEASURED_TREE)
     record_testsuite_property("oi09_r3_2c1_review_reconstructed_unmeasured_tree", OI09_R3_2C1_PRE_REVIEW_TREE)
@@ -2044,6 +2055,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert execution_archive["target_tests"] == intent_executor["target_tests"] + ["tests/structural_organization/test_oi09_r3_2c2_execution_archive.py"]
     assert len(set(execution_archive["target_tests"])) == 82
     assert execution_archive["regression"] == intent_executor["regression"]
+    activation_gate = profile("G3.0.68")
+    assert activation_gate["id"] == "G3.0.68"
+    assert activation_gate["target_tests"] == execution_archive["target_tests"] + ["tests/structural_organization/test_oi09_r3_3_activation_gate.py"]
+    assert len(set(activation_gate["target_tests"])) == 83
+    assert activation_gate["regression"] == execution_archive["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

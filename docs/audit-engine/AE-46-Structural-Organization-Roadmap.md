@@ -1849,3 +1849,10 @@ R3.2c1 accepted: 47821202641, 1712/1712, 26/26, 53 independent, 122 reconstructi
 
 
 R3.2c2 pre-validation review: nested legacy nonauthentication and exact successor query correlation/type/source checked; two rehashed negative controls and three absence/no-match archive cases. G3.0.67 revised denominator 1746/53, 34 new, 124 reconstruction-named including unmeasured pre-review tree, 2638 leaves.
+
+
+R3.2c2 accepted: 47829408106, 1746/1746, 34/34, 53 independent, 124 reconstructions, 2638 leaves. Verified exact prior identities and artifact/CAS/catalog integrity. Actual disk roundtrips and refusal/storage controls passed; no authority or coverage.
+
+#### OI-09 R3.3 — controlled activation adjudication
+
+[Specification](AE-46-S1.20-OI-09-R3.3-Controlled-Activation-Adjudication.md). No runtime change or default flip. Source review identifies still-live G3.3.2 budget-aware orchestration bridge direct v1 replay and obligation dispatch, non-replayed -> NOT_APPLICABLE, no unresolved record and potentially vacuous SATISFIED empty objective session. Characterize actual legacy loss and five foreign analysis-status injections plus obligation injection; contrast accepted explicit v2 computation; verify runtime pins and separate archive/v1 memory indexes. These green characterizations are not repair. G3.0.68 expected 1755 targeted (9 new), 53 independent, 125 reconstruction-named, 83 modules, 2641 leaves. Default/bridge migration HOLD; R4 opt-in installed and native qualification conditional on measured R3.3. OI-10 coverage independent; no OI closure.
