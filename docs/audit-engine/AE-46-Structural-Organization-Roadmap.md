@@ -1791,3 +1791,10 @@ R2b.1 corrected acceptance: run 47738774180, 1535/1535, 24/24 new, 53 independen
 #### OI-09 R2b.2 — executor refusal and operational boundary
 
 [Specification](AE-46-S1.20-OI-09-R2b2-Executor-Refusal-Qualification.md): 15 new test cases, five actual executor chain routes including synthetic unknown refusal status versus exception, three actual absence/no-match controls, two catalog identity controls, two PATH frontier/full-recomputation cases, three actual reference/NetworkX comparisons. G3.0.62 expected 1550/1550, 53 independent, 114 reconstructions, 2614 leaves/77 modules. Shared producer inverse extended. No production change. Optional-native and installed envelope qualification remain separate before R3; further extraction HOLD.
+
+
+R2b.2 accepted: 47741397622, 1550/1550, 15/15 new, 53 independent, 114 reconstructions, exact prior identities and archive/CAS verification. Confirmed lossy legacy false success, injected future-status false success, bound-original correct chain, exception blocks, OI-10 PATH hidden-frontier false negative; NetworkX three real parity walks. No production changes.
+
+#### OI-09 R2b.3 — optional-native and installed detached intent qualification
+
+[Specification](AE-46-S1.20-OI-09-R2b3-Native-Installed-Intent-Qualification.md): rerun existing optional native 39 graph-tool/46 SNAP identities and add seven tests per backend (six source, one isolated installed wheel harness containing six cases); expected 46/53; exact guarded source and receipts. Central G3.0.62 unchanged, 1550 tests, 53 independent, 115 reconstructions, 2617 leaves. Mirror only dispatcher on main. R3 design/adjudication gated; no OI closure, broad regression not_run, extraction HOLD.
