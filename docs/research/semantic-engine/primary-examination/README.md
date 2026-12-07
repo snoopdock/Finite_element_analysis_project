@@ -1,0 +1,34 @@
+# Primary-source examination programme (PE)
+
+**User-directed status, 2026-12-07:** S01–S12 literature review ON HOLD. No S00 activation, implementation, CI or production changes. Examine the 12 conversation uploads individually first (PE-01..12), then the 20 resource-section files (PE-13..32), and only then reconcile and refine the literature-review roadmap, subject to owner approval. Do not silently resume review or expand the corpus. R3/R4 remain historical preliminary records; this programme is a source-by-source critical examination, not execution of S01–S12. Source-register U identifiers preserved. Files in this folder are original analytical records, not copies of source papers.
+
+## Method and finite closure
+
+For each document: reopen exact file; identify edition/source locator (and hash when accessible); read all substantive sections where legible; distinguish source claims, definitions, reasoning, examples, conjectures, historical claims and engineering transfer; reconstruct central arguments in explicitly declared notation; check assumptions and counterexamples independently when practical; extract reusable research obligations, non-goals and unresolved questions; document source locators, scope and actual checks. One document at a time; no requirement to finish all in one chat. Short abstracts cannot support a full-paper claim. Scans may require page image inspection; if inaccessible mark BLOCKED rather than infer. A completed examination can retain unresolved questions; no recursive literature search. ScholarGPT is limited to bibliographic confirmation or specifically necessary clarification, not substitute for primary reading. No mandatory expansion of S01–S12 fixtures. Each PE record terminates as EXAMINED_WITH_LIMITATIONS, BLOCKED or DEFERRED_WITH_REASON. Reopen only with specific reason. After both batches, compare extracted candidate obligations, resolve overlaps, state residual conflicts and propose roadmap revision for owner approval; no automatic implementation. User controls continuation.
+
+## Batch A — conversation uploads (12)
+
+| PE | U-ID | Document | Status |
+|---|---|---|---|
+| [PE-01](PE-01-U01-meanings-of-implication.md) | U01 | MeaningsofImplicationDialogos.PDF | EXAMINED_WITH_LIMITATIONS |
+| PE-02 | U03 | CORSPJ-2.1.pdf | pending |
+| PE-03 | U05 | Schema Stanford.docx | pending |
+| PE-04 | U07 | CORTAC-4.1.pdf | pending |
+| PE-05 | U06 | tschema-tautology.pdf | pending |
+| PE-06 | U13 | CORSIL-3.1.pdf | pending |
+| PE-07 | U22 | Reasoning about knowledge and belief_ a survey .pdf | pending |
+| PE-08 | U21 | On the logic of theory change_ Contraction functions .pdf | pending |
+| PE-09 | U30 | Using truth maintenance systems_ A tutorial.pdf | pending |
+| PE-10 | U25 | formal-epistemology-jpl.pdf | pending |
+| PE-11 | U23 | Stanford Formal Representation of Belief.docx | pending |
+| PE-12 | U24 | Friends of SEP - pdf - Aug 09-1.pdf | pending |
+
+Order proposed by conceptual dependency, not upload order. PE-12 is historical version comparison, not independent corroboration.
+
+## Batch B — resource-section sources (20), all pending
+
+U02, U04, U08–U12, U14–U20, U26–U29, U31–U32 (20 distinct file IDs). See [source register](../Source-register.md) for exact filenames and source scope. PE-13..32 numbering/order to be fixed after Batch A; U02 is reprint of U01, compare edition rather than count as independent argument. Project design notes 001,003–006 remain architectural constraints outside the 32 academic-file count.
+
+## Continuity
+
+Read this index, the relevant PE record, [source register](../Source-register.md) and [R4 manifest](../Source-review-R4.md), then reopen the source. Never treat a summary or stored hash as a substitute for primary text. Existing official OIs and roadmap decisions remain unchanged. Current progress: 1/12 Batch A, 0/20 Batch B. Next proposed PE-02. Stop at each record's terminal disposition; no background execution.
