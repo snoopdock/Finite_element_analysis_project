@@ -20,3 +20,7 @@ New semantic *research questions* (local references, not official OI IDs): SE-Q1
 ## Revision 2 crosscut
 
 S03-I maps to OI-15 R4.04–08, R9.01–02/06, GLB-OI-22/23/61/62/66 and C3/C7, plus OI-05/07/09/13/14. New local question SE-Q7: distinguish implication kinds, explicit premises, actual proof, factual admission and explanatory vs epistemic edges. S08-B maps to same evidence/revision obligations and OI-10; new local question SE-Q8: scoped belief commitments and finite revision/alternative support without closure by absence or policy leakage. Neither is a new numbered OI or a discovered defect. Closure: relation/profile fixtures and bounded belief-base/assumption environment controls; no duplication of M7.5.3/5 or GLB discovery. Source baseline in revision 1 remains historical; refresh at S00.
+
+## Revision 3 — corpus-driven questions
+
+See Pre-review-R3.md A1–A8/C. SE-Q9 (expression/proposition/act/fact) -> S01/S02/S07/S11, OI-07/09/13/14. SE-Q10 (schema side conditions and consequence preservation) -> S03-I/S04, GLB-OI-22/23/61, C7. SE-Q11 (information recovery vs abduction) -> S06, OI-05/07/15 C4/C8. SE-Q12 (non-omniscient belief and maintenance) -> S08/B, OI-10 and GLB-OI-62/66 C3. SE-Q13 (LLM belief-like representations and emergence) -> S09/S10, OI-15 C10. These are local questions not new official OI IDs; preserve existing obligations and bounded closure. No actual source defect claimed. Refresh stage baseline at S00.
