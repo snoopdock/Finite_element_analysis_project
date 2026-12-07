@@ -11,7 +11,7 @@ For each document: reopen exact file; identify edition/source locator (and hash 
 | PE | U-ID | Document | Status |
 |---|---|---|---|
 | [PE-01](PE-01-U01-meanings-of-implication.md) | U01 | MeaningsofImplicationDialogos.PDF | EXAMINED_WITH_LIMITATIONS |
-| PE-02 | U03 | CORSPJ-2.1.pdf | pending |
+| [PE-02](PE-02-U03-sentence-proposition-judgment-statement-fact.md) | U03 | CORSPJ-2.1.pdf | EXAMINED_WITH_LIMITATIONS |
 | PE-03 | U05 | Schema Stanford.docx | pending |
 | PE-04 | U07 | CORTAC-4.1.pdf | pending |
 | PE-05 | U06 | tschema-tautology.pdf | pending |
@@ -31,4 +31,4 @@ U02, U04, U08–U12, U14–U20, U26–U29, U31–U32 (20 distinct file IDs). See
 
 ## Continuity
 
-Read this index, the relevant PE record, [source register](../Source-register.md) and [R4 manifest](../Source-review-R4.md), then reopen the source. Never treat a summary or stored hash as a substitute for primary text. Existing official OIs and roadmap decisions remain unchanged. Current progress: 1/12 Batch A, 0/20 Batch B. Next proposed PE-02. Stop at each record's terminal disposition; no background execution.
+Read this index, the relevant PE record, [source register](../Source-register.md) and [R4 manifest](../Source-review-R4.md), then reopen the source. Never treat a summary or stored hash as a substitute for primary text. Existing official OIs and roadmap decisions remain unchanged. Current progress: 2/12 Batch A, 0/20 Batch B. Next proposed PE-03. Stop at each record's terminal disposition; no background execution.
