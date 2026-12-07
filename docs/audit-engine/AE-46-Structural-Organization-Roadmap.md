@@ -1784,3 +1784,10 @@ R2a scoped acceptance: run 47708971027, 1511/1511 including 43 new, 53 independe
 
 
 R2b.1 correction: run 47736433040 failed 1/1535 solely on historical Git object lookup under depth-one checkout; 1534 passed, 23/24 new, 53 independent, 112 reconstructions. Failed detached bundle verified; no passing catalog. Replace history lookup with shared exact-tree inverse and seven historical/current/working-byte checks, preserve failed-tree inverse. Same G3.0.61 1535/53 expected, 113 reconstructions, 2611 leaves. See R2b.1 failed qualification and correction. R2b.2 gated.
+
+
+R2b.1 corrected acceptance: run 47738774180, 1535/1535, 24/24 new, 53 independent, 113 reconstructions, seven source pins, exact prior test identities and archive/CAS verification; 2611 leaves. See R2b.1 report.
+
+#### OI-09 R2b.2 — executor refusal and operational boundary
+
+[Specification](AE-46-S1.20-OI-09-R2b2-Executor-Refusal-Qualification.md): 15 new test cases, five actual executor chain routes including synthetic unknown refusal status versus exception, three actual absence/no-match controls, two catalog identity controls, two PATH frontier/full-recomputation cases, three actual reference/NetworkX comparisons. G3.0.62 expected 1550/1550, 53 independent, 114 reconstructions, 2614 leaves/77 modules. Shared producer inverse extended. No production change. Optional-native and installed envelope qualification remain separate before R3; further extraction HOLD.
