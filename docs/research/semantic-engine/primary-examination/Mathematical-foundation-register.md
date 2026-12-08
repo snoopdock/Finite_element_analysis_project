@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-25
+# Mathematical foundation register — PE-01 through PE-26
 
-**Revision 20 | 2026-12-08 | PE-25 knowledge and opinion examination, PE-24 reconciliation and mathematical extraction.**
+**Revision 21 | 2026-12-08 | PE-26 speech acts, Tarski antinomies and semantic dependency examination and mathematical extraction.**
 
-Inventory: 348 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10; PE-23: 12; PE-24: 14; PE-25: 13), all qualification pending.
+Inventory: 358 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10; PE-23: 12; PE-24: 14; PE-25: 13; PE-26: 10), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-25 completed within supplied-preprint examination scope; Batch A complete, Batch B 13/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-26 completed within abstract examination scope; Batch A complete, Batch B 14/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -1324,4 +1324,44 @@ Loss of support not adoption of opposite, conflict need not undermine all unrela
 
 Extend existing groups A–G: MF-25-01–03 holder/threshold/factivity;04–06 episodes/competence/axes;07–08 symmetry/composition;09–10 meta and aggregate;11–13 correction/provenance/scope. Q1–Q10 in PE-25; explicit source overlap with U18, repaired example, credence-scope tension and malformed p32 sentence. Executed checks §10:288+17496+1024+54+512+384=19758 profiles. Prior335 IDs preserved, not requalified; no double counting earlier experiments. Targeted ScholarGPT bibliography only; no broad review, production code, CI or official OI changes.
 
-**Current stop (revision 20):** PE-01..25 extracted; Batch A12/12, Batch B13/20. All348 grouped MF entries pending final qualification. Next PE-26 U17 after owner continuation. S01–S12 ON HOLD.
+**Historical stop (revision 20):** PE-01..25 extracted; Batch A12/12, Batch B13/20. All348 grouped MF entries pending final qualification. Next PE-26 U17 after owner continuation. S01–S12 ON HOLD.
+
+## 28. PE-26 — Speech acts, reporting coverage, quotation and semantic dependency
+
+Source [PE-26](PE-26-U17-lies-half-truths-and-falsehoods.md), U17 Corcoran & Miller 2012, one-page abstract; full text/render examined, hash prefix matches. ScholarGPT exact retrieval unsuccessful, public bibliographies corroborate; targeted Tarski §1 indexed translation text pp158–162,164–165 examined, external PDF screenshot failed, no 1983 visual collation. LS2/4/5/8/9 applied. All PENDING.
+
+### MF-26-01 — Assertion, truth and nonbelief as independent dimensions [D,X,F,C]
+Source rough lying account is act of stating nonbelieved content, not content falsity. Disbelief vs open vs unknown attitude distinct; truth-valueless lies raise proposition-domain question. A24 stipulated profiles:12 nonassertion,3 sincere,6 nonbelief assertions (2 each true,false,undefined),3 unresolved. No inference of AI intent or universal definition. Task qualify content/scope/authority and missing information. PE-26 §2.
+
+### MF-26-02 — Habit and pragmatic misleadingness boundaries [D,X,C]
+One false output or occasional nonbelief assertion cannot establish habitual lying; no threshold supplied. Half-truth source categories involve intention or omission of supposed problems; neither inferable solely from truth status. Task classify support, scope, coverage, uncertainty disclosure; do not anthropomorphize. PE-26 §§2–3; MF-24-13/25-12.
+
+### MF-26-03 — Partial disclosure and compatible-model loss [D,P,X,F,C]
+P=B∩A, F=P∩E, nonempty F⊆P, omitted E follows from partial iff F=P. F⊆Q and P⊄Q distinguishes full vs partial entailment, not intent or falsity. B4096 profiles:2401 empty F,1105 nonempty equal,590 nonempty strict loss. Require explicit materiality/coverage/actual-world membership. Task qualify reporting obligations and evidence scope. PE-26 §3.
+
+### MF-26-04 — Self-referential negative truth equation [P,X,C]
+Self-naming and valid disquotation/substitutivity yield x=¬x, no Boolean assignment. Does not follow from syntax loop alone; domain, denotation, predicate and logic prerequisites. Tarski p158 textual evidence; source natural-English challenge not grammar proof. Task qualify language and truth scope, no global truth predicate. PE-26 §4; MF-05.
+
+### MF-26-05 — Fixed quotation name versus variable name constructor [D,X,C]
+Quotation literal not substitutable internally by ordinary variable substitution; typed name constructor, binding, identity and denotation distinct. Tarski pp159–161 discusses ambiguity, so no-discussion criticism requires narrowing. Task capture avoidance and syntactic/semantic layers. PE-26 §5; MF-03/07-09/14/15.
+
+### MF-26-06 — Quotation coherence and second antinomy [P,X,F]
+q:S→N, v:S→{0,1}, q(i)=q(j)⇒v(i)=v(j); for c∈S self-fiber equation v(c)=∀i(q(i)=q(c)⇒¬v(i)) implies v(c)=¬v(c). E648 profiles:378 coherent,99 equation solutions all incoherent,0 coherent solutions. Finite reconstruction not full substitutional calculus. Task verify domain/self-naming/coherence and countermodels. PE-26 §5.
+
+### MF-26-07 — Strict semantic-dependency stratification [P,X,F,C]
+Finite graph rank l(i)>l(j) on i→j iff acyclic; longest-path construction, cycles contradict rank. D512 graphs on3 nodes including loops:25 acyclic,487 cyclic; rank existence agrees with reachability. Only typed strict semantic dependencies, not all graph relations. Task determine edge meaning and admissible hierarchy. PE-26 §6.
+
+### MF-26-08 — Conditional uniqueness of ranked evaluation [P,X,C]
+Finite DAG with total deterministic local functions and fixed base values has unique bottom-up evaluation. Undefined inputs/inconsistent base or incorrect encoding not repaired by acyclicity. Rank policy analogy, not material adequacy or Tarski undefinability proof. Task verify function totality and truth-language scope. PE-26 §6.
+
+### MF-26-09 — Signed functional cycle parity and fixed-point count [P,X,F]
+Boolean x_i=b_i or x_i=x_j XOR s_i, one outgoing dependency max. Odd cycle implies no solution, otherwise 2^k for k even cycles; attached trees determined. C512 systems:219 zero,128 unique,140 two,24 four,1 eight;128 acyclic all unique. General Boolean SCCs not covered (x=x∧0 unique). Task independent proof and actual graph semantics/solver qualification. PE-26 §7.
+
+### MF-26-10 — Fixed point versus grounded support and partiality [D,X,C]
+Positive cycles can have multiple assignments, not proof of grounded support; no fixed point differs from solver unknown. Strong Kleene negation U=¬U local fixed point not full liar solution, U not epistemic missing evidence. Separate dependency topology, semantic equations, admissible proof, truth/evidence/status and residuals. Task profile-specific SCC investigation, no global nonclassical logic. PE-26 §7; MF-22-09/23-11.
+
+### PE-26 proof queue and evidence ledger
+
+Extend existing groups A–G: MF-26-01–03 acts and coverage;04–06 truth/name/scope;07–10 stratification and fixed points. Q1–Q7 in PE-26. Executed checks §9:24+4096+512+512+648=5792 profiles. Prior348 IDs retained, not requalified. Targeted ScholarGPT and public textual verification only; exact external Tarski PDF screenshot unavailable, no broad review, production code, CI or official OI changes.
+
+**Current stop (revision 21):** PE-01..26 extracted; Batch A12/12, Batch B14/20. All358 grouped MF entries pending final qualification. Next PE-27 U26 after owner continuation. S01–S12 ON HOLD.
