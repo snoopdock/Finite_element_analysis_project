@@ -27,7 +27,7 @@ Order proposed by conceptual dependency, not upload order. PE-12 is historical v
 
 ## Batch B — resource-section sources (20), dependency-based order
 
-Proposed fixed order on owner-directed Batch B initiation: logical form/identity; consequence and discovery; knowledge/belief; maintenance; neural representations. See [source register](../Source-register.md). U02 is reprint of U01, not independent corroboration. Project design notes 001,003–006 outside academic-file count. PE-13 through PE-26 examined within their respective scopes; PE-16 edition comparison, not independent corroboration.
+Proposed fixed order on owner-directed Batch B initiation: logical form/identity; consequence and discovery; knowledge/belief; maintenance; neural representations. See [source register](../Source-register.md). U02 is reprint of U01, not independent corroboration. Project design notes 001,003–006 outside academic-file count. PE-13 through PE-27 examined within their respective scopes; PE-16 edition comparison, not independent corroboration.
 
 | PE | U-ID | Document | Status |
 |---|---|---|---|
@@ -45,7 +45,7 @@ Proposed fixed order on owner-directed Batch B initiation: logical form/identity
 | [PE-24](PE-24-U18-an-essay-on-knowledge-and-belief.md) | U18 | CORAEO.1.pdf | EXAMINED_WITH_LIMITATIONS |
 | [PE-25](PE-25-U19-investigating-knowledge-and-opinion.md) | U19 | CORIKA.1.pdf | EXAMINED_WITH_LIMITATIONS |
 | [PE-26](PE-26-U17-lies-half-truths-and-falsehoods.md) | U17 | CORLHA-2.1.pdf | EXAMINED_WITH_LIMITATIONS |
-| PE-27 | U26 | beliefRepDraft.pdf | pending |
+| [PE-27](PE-27-U26-imprecision-and-representation-of-belief.md) | U26 | beliefRepDraft.pdf | EXAMINED_WITH_LIMITATIONS |
 | PE-28 | U27 | 0051.pdf | pending |
 | PE-29 | U28 | AIM-521.pdf | pending |
 | PE-30 | U29 | An assumption-based TMS -- Johan de Kleer;.pdf | pending |
@@ -54,8 +54,8 @@ Proposed fixed order on owner-directed Batch B initiation: logical form/identity
 
 ## Continuity
 
-Read this index, the relevant PE record, [source register](../Source-register.md) and [R4 manifest](../Source-review-R4.md), then reopen the source. Never treat a summary or stored hash as a substitute for primary text. Existing official OIs and roadmap decisions remain unchanged. Current progress: 12/12 Batch A, 14/20 Batch B. PE-26 completed within abstract examination scope. Next PE-27 U26 only after owner continuation. Stop at each record's terminal disposition; no background execution.
+Read this index, the relevant PE record, [source register](../Source-register.md) and [R4 manifest](../Source-review-R4.md), then reopen the source. Never treat a summary or stored hash as a substitute for primary text. Existing official OIs and roadmap decisions remain unchanged. Current progress: 12/12 Batch A, 15/20 Batch B. PE-27 completed within supplied-draft examination scope. Next PE-28 U27 only after owner continuation. Stop at each record's terminal disposition; no background execution.
 
 ## Mathematical foundation register (owner-directed)
 
-[Mathematical-foundation-register.md](Mathematical-foundation-register.md) retains all substantive mathematical developments, standard results, definitions, provisional proofs, counterexamples and formalizable conjectures from PE-01..26 as 358 stable grouped MF entries. Every entry remains pending independent qualification. Extend this same register after each subsequent PE; do not silently adopt pending results as implementation foundations. After both batches and the authorized literature review, perform a finite mathematical verification campaign with explicit proofs, references, countermodels, scope and dispositions. PE-27 remains pending until owner continuation. No S01–S12 restart or implementation authorization.
+[Mathematical-foundation-register.md](Mathematical-foundation-register.md) retains all substantive mathematical developments, standard results, definitions, provisional proofs, counterexamples and formalizable conjectures from PE-01..27 as 375 stable grouped MF entries. Every entry remains pending independent qualification. Extend this same register after each subsequent PE; do not silently adopt pending results as implementation foundations. After both batches and the authorized literature review, perform a finite mathematical verification campaign with explicit proofs, references, countermodels, scope and dispositions. PE-28 remains pending until owner continuation. No S01–S12 restart or implementation authorization.

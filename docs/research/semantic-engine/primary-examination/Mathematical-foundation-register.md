@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-26
+# Mathematical foundation register — PE-01 through PE-27
 
-**Revision 21 | 2026-12-08 | PE-26 speech acts, Tarski antinomies and semantic dependency examination and mathematical extraction.**
+**Revision 22 | 2026-12-08 | PE-27 imprecise belief representation, accuracy dominance and mathematical extraction.**
 
-Inventory: 358 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10; PE-23: 12; PE-24: 14; PE-25: 13; PE-26: 10), all qualification pending.
+Inventory: 375 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10; PE-23: 12; PE-24: 14; PE-25: 13; PE-26: 10; PE-27: 17), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-26 completed within abstract examination scope; Batch A complete, Batch B 14/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-27 completed within supplied-draft examination scope; Batch A complete, Batch B 15/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -1364,4 +1364,65 @@ Positive cycles can have multiple assignments, not proof of grounded support; no
 
 Extend existing groups A–G: MF-26-01–03 acts and coverage;04–06 truth/name/scope;07–10 stratification and fixed points. Q1–Q7 in PE-26. Executed checks §9:24+4096+512+512+648=5792 profiles. Prior348 IDs retained, not requalified. Targeted ScholarGPT and public textual verification only; exact external Tarski PDF screenshot unavailable, no broad review, production code, CI or official OI changes.
 
-**Current stop (revision 21):** PE-01..26 extracted; Batch A12/12, Batch B14/20. All358 grouped MF entries pending final qualification. Next PE-27 U26 after owner continuation. S01–S12 ON HOLD.
+**Historical stop (revision 21):** PE-01..26 extracted; Batch A12/12, Batch B14/20. All358 grouped MF entries pending final qualification. Next PE-27 U26 after owner continuation. S01–S12 ON HOLD.
+
+## 29. PE-27 — Imprecise belief representation, accuracy dominance and credal decision rules
+
+Source [PE-27](PE-27-U26-imprecision-and-representation-of-belief.md), U26 Molinari draft 2022-09-18,24pp, exact hash matches; all text and layouts examined, critical equations high-resolution inspected. ScholarGPT Google Scholar exact-title author-hosted draft; OpenAlex no match in first10/95, no journal/DOI established, external bytes not collated. LS2/4/5/8/9. All PENDING. Distinguish draft claims, corrections and our examples.
+
+### MF-27-01 — Finite world/domain and extension obligations [D,X,C]
+Ω nonempty finite, F complement-closed not necessarily algebra; b(A)=0 not disbelief. Eq3–5 require union scope; Eq9 singleton masses require full world probability. Precise p on partial F need not uniquely extend; four-world equal pair masses counterexample. Task declare model coverage, event identity and full joint constraints. PE-27 §2.
+
+### MF-27-02 — Preface joint uncertainty and logical consistency [P,X,C]
+101 claims, error-count probabilities .01 zero,.97 one,.02 two, uniformly assigned within count, each p(A)=.99 and p(any error)=.99 exact. Full-support selected model, high threshold acceptance may be logically inconsistent yet WADA. Not logical truth, not independence. Task distinguish logical admission and probabilistic acceptance. PE-27 §2; MF-10-06/11-23.
+
+### MF-27-03 — Additive belief score and precise threshold [D,P,C]
+X_b=Σb(A)[(R+L)1_A−L],0<R<L; r=L/(R+L); independent coordinate optimum accept if p>r, reject if p<r, tie either. Requires unrestricted binary vectors and fixed distinct propositions/rewards; contradiction pair contributes R−L, tautology/∅ forced in WADA. No normative threshold adopted. Task score and candidate-menu qualification. PE-27 §2.
+
+### MF-27-04 — WADA/SADA and precise witness support [P,X,F,C]
+Precise MEU⇒SADA; full support⇒WADA, not zero-mass case. LP p∈Δ, event inequalities by b, max t with p_w≥t. A256 profiles:10 WADA,16 SADA,16 feasible,10 positive full-support,6 precise not WADA. LP numerical tolerance1e-8, exact certification pending. Task keep logical coherence distinct and solver certificates. PE-27 §3.
+
+### MF-27-05 — Strongly coherent belief without precise witness [P,X,F]
+Four worlds, F masks0,15,1,14,3,12,5,10,6,9, R3,L4, Ω-only score3 constant. p1≥3/7 from rejected triple; sum of three rejected containing1 pairs gives p1≤5/14 contradiction. Exact WADA via remove complement pairs, m≤4 additions, incidence bounds; C1024 vectors checked. No claim novelty. Task verify proof and domain, cite related Easwaran result in qualification. PE-27 §3.
+
+### MF-27-06 — Coherent lower/upper previsions and homogeneity [D,P,X,C]
+l=min_{p∈C}E_p, u=max=−l(−X), finite nonempty compact convex C; lower superadditive, upper subadditive, positive homogeneous for λ≥0 only. Eq14 missing scalar restriction; vacuous l(A)=0,l(−A)=−1 counterexample negative λ. Convex closure retains linear extrema; attainment needs compactness. Task qualify lower-envelope theorem/domain. PE-27 §4.
+
+### MF-27-07 — Vacuity and boundary events [P,X,C]
+C=Δ gives l=min,u=max; proper nonempty A [0,1], ∅[0,0],Ω[1,1]. Footnote21 universal endpoints/every b false without scope; complement-pair b with Ω/∅ correct satisfies local yet dominated. Ignorance not infeasible evidence; no factivity. Task explicit normalization. PE-27 §4.
+
+### MF-27-08 — Maximality representation equivalence [P,C]
+Source rule WADA plus u(X_b−X_b')≥0 all b'; no competitor with l(gain)>0. For vacuous, WADA implies each difference identical0 or positive somewhere, hence represents exactly WADA; Proposition1 immediate. ∀competitor∃p distinct from ∃p∀competitor. Nonempty finite menu admits undominated expected maximizer for some p in nonempty C. Witness not actual evidence. Task qualify global rule and quantifiers. PE-27 §5.
+
+### MF-27-09 — Imprecise Lockean necessary thresholds [P,X,C]
+l(A)>r forces belief, u(A)<r forces nonbelief by single-coordinate strict lower gain. Crossing/tie imposes no local condition, not both choices globally realizable. A.4 p24 first uses lower instead of upper in condition(ii), final contradiction correctly upper. Task corrected proof, alternatives and scope. PE-27 §5.
+
+### MF-27-10 — Fixed-credal global counterexample and NEN scope [P,X,F,C]
+Ω3 R2,L3 b all pairs+Ω score(3,3,3), WADA via uniform; C=conv{(0,0,1),(0,.6,.4)}. b passes local but {2,3},Ω score(−1,4,4) expected4 throughout, strictly defeats. B59136 profiles (231 one/two-vertex hulls×256),1191 maximal,75 WADA/local not maximal; all maximal pass local, interval and WADA. NEN* p18 existential equivalence not fixed-evidence equivalence. Task retain joint model/global test. PE-27 §5.
+
+### MF-27-11 — Natural extension sign defect and LP correction [P,X,C]
+Printed Eq18 X−α≥Σλ(l(X_j)−X_j) reversed: proper A,A^c vacuous l=0, X=0, equal λ=t gives α=t unbounded, violates l(0)=0. Correct primal min E_pX over p∈Δ,E_pX_j≥l(X_j); finite dual X−α≥Σλ(X_j−l(X_j)),λ≥0. Tightness needed for coherent extension, feasible nonempty. Task exact LP duality/certificates and independently verify original Walley formula. PE-27 §6.
+
+### MF-27-12 — Minimal commitment and extension-dependent representation [P,C]
+C_G all distributions satisfying coherent assessments; any compatible coherent extension credal class subset, l_nat≤l',u_nat≥u'. WADA independent, thus maximal set nat contains extension's set. Not universal preference, no automatic unique extension; infeasible not vacuous. Task scope/admission and explicit constraint set. PE-27 §6.
+
+### MF-27-13 — Event marginals do not determine gamble bounds [P,X,F,C]
+Two convex hulls of permutations (1,3,6)/10: C vertices(1,3,6),(6,1,3),(3,6,1); D other three. All8 event intervals agree, gamble(0,1,2) bounds C[.7,1.5],D[.5,1.3]. D8 exact comparisons. Need joint model, not independent node intervals. Task qualify correlation/constraint representation. PE-27 §6; MF-11-15.
+
+### MF-27-14 — Alternative decision rules and quantifier distinctions [D,P,X,C]
+E-admissibility ∃p∀competitor, same existential representable class as precise. Γ-maximin implies condition(ii) by lower superadditivity but may fail WADA; interval domination u(X)≥max l(Y) weaker than maximality, Ω2 source example dominated. p23 fixed-P nonmaximality not implication of non-WADA; specific example independently dominated. B2796 interval dominated. Task decision rule, menu and authority. PE-27 §7.
+
+### MF-27-15 — Γ-maximin dominated belief in source score menu [P,X,F]
+Resolves draft A.2.2 open question within declared model: Ω3 R2,L3 b={3},{2,3},Ω score(−4,1,6); b'={1,3},{2,3},Ω (1,1,6) dominates. p=(0,.4,.6) MEU max4, q=(.2,0,.8) gives4 and5. C=conv{p,q} both minima4, no higher lower since p upper bound4. Thus dominated Γ-maximin choice even genuinely imprecise. B36 dominated maximin profiles, same experiment as MF-27-10. Task independently verify exact witness, not novelty claim. PE-27 §7.
+
+### MF-27-16 — Prior predictive equivalence and hidden evidence [P,X,C]
+Urn predictive1/2 alone insufficient for update1/6; Beta(1,1) latent θ with conditional iid draws → Beta(1,5) after four black →1/6. Known θ=.5 keeps .5. Revealed composition changes uncertainty despite equal predictive point under first model. Task specify prior/likelihood, conditional evidence, no automatic confidence policy. PE-27 §8.
+
+### MF-27-17 — Strict comparative evidence and epistemic interpretation [D,P,X,C]
+Open p(T)>1/2 yields inf E(T−H)=0, closure loses strict boundary. Store strict relation separately; do not invent uniform margin. Witness/evidence/credence ontology and decision rule distinct; no metaphysical reduction or epistemic norm proved by representation. Task qualify strict constraints and provenance. PE-27 §8.
+
+### PE-27 proof queue and evidence ledger
+
+Extend existing groups A–G: MF-27-01–03 scope/score,04–05 precise witnesses,06–07 previsions,08–10 maximality/local-global,11–13 natural extension/dependence,14–15 decision criteria,16–17 evidence. Q1–Q10 in PE-27. Eq18 sign defect, Eq14 scope, A.4 polarity typo, vacuous endpoints, NEN fixed-vs-existential, urn prior and A.2.2 witness retained. Finite checks §10:256+59136+1024+8=60424 profiles; exact integer comparisons, numerical LP limited, overlapping menus, no production tests. Prior358 IDs preserved, not requalified. Targeted ScholarGPT and bibliography only; no broad review, code, CI or official OI changes.
+
+**Current stop (revision 22):** PE-01..27 extracted; Batch A12/12, Batch B15/20. All375 grouped MF entries pending final qualification. Next PE-28 U27 after owner continuation. S01–S12 ON HOLD.
