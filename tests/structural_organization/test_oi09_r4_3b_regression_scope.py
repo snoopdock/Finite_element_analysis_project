@@ -1,0 +1,182 @@
+"""R4.3b: pinned additional operational regression scope and independent collection.
+
+This does not run an unfiltered tests/ collection. It checks the exact
+additional module set and collects its real node IDs in a separate process,
+to be matched to the encompassing run's actual JUnit identities at acceptance.
+"""
+import ast
+from collections import Counter
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+import yaml
+
+ROOT=Path(__file__).resolve().parents[2]
+ADDITIONAL={
+    "tests/semantic_audit_orchestration/test_adaptive_contracts_boundaries.py": [
+        "35353360415608c9521bdc758c163aa2f1cd9466",
+        4
+    ],
+    "tests/semantic_audit_orchestration/test_adaptive_replanning.py": [
+        "bcc41eee2609ead4dbee2f4e225dbebb0322ffd7",
+        8
+    ],
+    "tests/semantic_audit_orchestration/test_adaptive_session.py": [
+        "6d851a55fafeb1afd5f594fb5707e80e5194e176",
+        7
+    ],
+    "tests/semantic_audit_orchestration/test_execution.py": [
+        "50397de860fb408daaf01a804df4f3be5bc13c2b",
+        7
+    ],
+    "tests/semantic_audit_orchestration/test_models_profiles.py": [
+        "a1e6692d9488e56c143c0159c135a5fb8480e290",
+        9
+    ],
+    "tests/semantic_audit_orchestration/test_planner.py": [
+        "6e3e8d556554a0915862330cd53199492c62f19a",
+        12
+    ],
+    "tests/semantic_audit_orchestration/test_registry_boundaries.py": [
+        "10baa92a078a5d8e0b746396bdabdbc8b070d92d",
+        3
+    ],
+    "tests/semantic_audit_orchestration/test_serialization_contracts.py": [
+        "35f8d5485eb8b575ac30d6f359d212709bbcc9c5",
+        2
+    ],
+    "tests/semantic_domain_verification/test_candidate_promotion.py": [
+        "c836758047e186510f5d339a822f54c0efc5ea3d",
+        12
+    ],
+    "tests/semantic_domain_verification/test_domain_rule_loader.py": [
+        "2ff34f54b7b7355043b0bc22872e4e4b4cb83930",
+        4
+    ],
+    "tests/semantic_domain_verification/test_g311_architecture_boundaries.py": [
+        "660c2fe8cad0739b8eb0d909e2ef9a68c54c78ff",
+        3
+    ],
+    "tests/semantic_verification/test_architecture_boundaries.py": [
+        "2b1a35832d9f61eb05f9916af85bb94a7ed86b76",
+        4
+    ],
+    "tests/semantic_verification/test_candidate_knowledge.py": [
+        "aae1d5cec6ce6091fdb56cef82d3d316aaf1573a",
+        3
+    ],
+    "tests/semantic_verification/test_contract_verifier.py": [
+        "81f32adb53bdc399e337944d9a342aeb9d344833",
+        4
+    ],
+    "tests/semantic_verification/test_corroboration_verifier.py": [
+        "bf49f5de2d96d0629dd3dd9e9db7e2d1f9406bff",
+        3
+    ],
+    "tests/semantic_verification/test_findings.py": [
+        "cd23eb9d66b00a006b051ab7aae3eaf9e811a2e8",
+        6
+    ],
+    "tests/semantic_verification/test_obligations.py": [
+        "15f0085d7e68c916e2938a5122ca2418746ef5ce",
+        7
+    ],
+    "tests/semantic_verification/test_rules.py": [
+        "94beede2a3a0569b444ec3bc0ac06ce11afe3d50",
+        7
+    ],
+    "tests/semantic_verification/test_serialization_contracts.py": [
+        "f7ce3f2fe4627e3bae4854ce2a914851142c48a5",
+        4
+    ],
+    "tests/semantic_verification/test_verification_service_receipts.py": [
+        "80a359fd877cba6c03c617b01380e90e78abb6da",
+        9
+    ]
+}
+FIXTURES={
+    "tests/semantic_audit_orchestration/conftest.py":"2cf12bd7cd904420cd085592af9d09b81de80e14",
+    "tests/semantic_domain_verification/conftest.py":"031490a5207c806273c6fd142459b9b042f9fea3",
+    "tests/semantic_verification/conftest.py":"d7cfd217019d5c27a92b243920378058338d1e0c",
+    "pyproject.toml":"544652a120410c415c21924aa74bf6bd1e895661",
+}
+DEFERRED={
+    "tests/ae01":1,
+    "tests/semantic_audit":107,
+    "tests/semantic_graph":112,
+    "tests/semantic_high_assurance":46,
+    "tests/structural_organization":29,
+}
+
+
+def git(*args):
+    return subprocess.check_output(["git",*args],cwd=ROOT)
+
+
+def profile(name):
+    return yaml.safe_load(git("show","HEAD:validation/profiles/"+name+".yaml"))
+
+
+def blob(raw):
+    return hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+
+
+def test_bounded_operational_regression_collection(record_testsuite_property):
+    prior=profile("G3.0.72")
+    current=profile("G3.0.73")
+    target=current["target_tests"]
+    own="tests/structural_organization/test_oi09_r4_3b_regression_scope.py"
+    assert target==prior["target_tests"]+list(ADDITIONAL)+[own]
+    assert len(target)==len(set(target))==108
+    assert current["regression"]==prior["regression"] and not current["regression"]["enabled"]
+    tree=git("ls-tree","-r","-z","--full-tree","HEAD")
+    tracked={}
+    for entry in tree.split(b"\0"):
+        if not entry:
+            continue
+        meta,path=entry.split(b"\t",1)
+        mode,kind,oid=meta.decode().split()
+        if kind=="blob":
+            tracked[path.decode()]=oid
+    assert all(p in tracked for p in target)
+    modules={p for p in tracked if p.startswith("tests/") and p.endswith(".py")
+             and (Path(p).name.startswith("test_") or Path(p).name.endswith("_test.py"))}
+    assert len(modules)==403 and set(target)<=modules
+    deferred=modules-set(target)
+    assert Counter(str(Path(p).parent) for p in deferred)==DEFERRED
+    assert len(deferred)==295
+    expected=set()
+    for path,(oid,count) in ADDITIONAL.items():
+        raw=(ROOT/path).read_bytes()
+        assert blob(raw)==tracked[path]==oid
+        parsed=ast.parse(raw)
+        funcs=[n for n in parsed.body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))
+               and n.name.startswith("test_")]
+        assert len(funcs)==count and all(not n.decorator_list for n in funcs)
+        expected.update(path+"::"+n.name for n in funcs)
+    for path,oid in FIXTURES.items():
+        assert tracked[path]==oid==blob((ROOT/path).read_bytes())
+    assert len(expected)==118
+    env=dict(os.environ)
+    env.pop("PYTEST_ADDOPTS",None)
+    result=subprocess.run([sys.executable,"-m","pytest","--collect-only","-q",
+                           *ADDITIONAL],cwd=ROOT,env=env,text=True,capture_output=True,timeout=120)
+    assert result.returncode==0,result.stdout+"\n"+result.stderr
+    nodeids=[line.strip() for line in result.stdout.splitlines()
+             if line.startswith("tests/") and "::" in line]
+    assert len(nodeids)==len(set(nodeids))==118
+    assert set(nodeids)==expected,(sorted(expected-set(nodeids)),sorted(set(nodeids)-expected))
+    record_testsuite_property("oi09_r4_3b_collection",json.dumps({
+        "source":git("rev-parse","HEAD").decode().strip(),
+        "baseline_modules":87,"added_existing_modules":20,"scope_gate_modules":1,
+        "tracked_test_modules":403,"target_modules":108,"deferred_modules":295,
+        "deferred_by_directory":DEFERRED,"deferred_paths":sorted(deferred),
+        "additional_nodeids":sorted(nodeids),"additional_node_count":118,
+        "additional_blob_pins":ADDITIONAL,"fixture_pins":FIXTURES,
+        "collection_returncode":result.returncode,
+        "scope":"explicit bounded regression; no repository-wide coverage claim"
+    },sort_keys=True))

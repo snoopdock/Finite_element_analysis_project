@@ -1883,3 +1883,9 @@ R4.2b accepted: 48000985875 and 48001058544, 1788/53/130 central and 18+18 insta
 [Specification](AE-46-S1.20-OI-09-R4.3a-Full-Recomputation-Comparison.md): 40 original-request direct recomputation comparisons (10 transitions, four ordered reference/NetworkX backend pairs), four selected-chain vs fresh rule-execution comparisons, four planner-coverage contrast cases; G3.0.72 expected 1836 targeted, 53 independent, 131 reconstruction-named, 87 modules, 2657 leaves. Preserve measured OI-10 counterexample without normalizing it into success, no production changes. R4.3b broader regression requires explicit collection inventory/constraints and remains pending. Further extraction and operational activation HOLD.
 
 R4.3a incident: 48007108140, 1832/1836; 40 fresh comparisons and four coverage contrasts pass, four chain comparisons fail on domain fixture type mismatch. Preserve exact original domain rule in shared fixture; bind catalog evaluation policy separately. Failed tree reconstructed; same G3.0.72 expected 1836/53/132, 87 modules, 2657 leaves. No production edits. R4.3b gated; OI-10 remains open.
+
+R4.3a accepted: 48020261155, 1836/53/132, 48/48 new, all four independent fresh-rule comparisons. OI-10 negative frontier still measured.
+
+#### OI-09 R4.3b — bounded operational regression
+
+[Specification](AE-46-S1.20-OI-09-R4.3b-Bounded-Operational-Regression.md): 20 existing adjacent consumer modules, 118 predicted additional cases, one independent collection/scope contract; G3.0.73 expected 1955/53/133, 108 modules, 2660 leaves. 295 explicit deferred modules, no global regression claim. No production code, default activation or extraction.
