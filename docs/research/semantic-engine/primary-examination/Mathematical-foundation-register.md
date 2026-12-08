@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-13
+# Mathematical foundation register — PE-01 through PE-14
 
-**Revision 8 | 2026-12-08 | PE-13 logical morphology examination and mathematical extraction; Batch B initiated.**
+**Revision 9 | 2026-12-08 | PE-14 type-occurrence-token examination and mathematical extraction.**
 
-Inventory: 212 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16), all qualification pending.
+Inventory: 222 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-13 completed within examination scope; Batch A complete, Batch B 1/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-14 completed within abstract examination scope; Batch A complete, Batch B 2/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -796,4 +796,44 @@ Model isomorphism preserves all signature entities, term/formula satisfaction by
 
 Extend existing groups A–G: MF-13-01–06 typed representation, ambiguity and schemas; 07–08 binding/induction; 09–13 global form and logical invariance/fragment theorem; 14–16 relational views, applicability and proof/model transport. Q1–Q8 source qualifications and exact scope in PE-13 §11. Finite Python checks 729 arguments, 4374 permutation checks, modal 16 including serial subset12, two ACS products and six distance comparisons. Prior 196 IDs retained, not requalified. No actual literature review, code, CI or official OI change.
 
-**Current stop (revision 8):** PE-01..13 extracted; Batch A12/12, Batch B1/20. All 212 grouped MF entries pending final qualification. Next PE-14 U15 after owner continuation. S01–S12 ON HOLD.
+**Historical stop (revision 8):** PE-01..13 extracted; Batch A12/12, Batch B1/20. All 212 grouped MF entries pending final qualification. Next PE-14 U15 after owner continuation. S01–S12 ON HOLD.
+
+## 16. PE-14 — Types, occurrences, realizations and identity preservation
+
+Source [PE-14](PE-14-U15-meanings-of-word.md), Corcoran 2005 U15, one-page abstract. All PENDING. LS2/4/5/8/9 applied; exact source hash freshly calculated, entire page visually checked, ScholarGPT bibliography. Source counts verified; wider framework and original String Theory not examined. Extensions ours; MF-02-05 already records letter counts, retained not counted as independent confirmation.
+
+### MF-14-01 — Typed positions and realization correspondence [D,P]
+Σ alphabet, s finite word-type, O_s={(s,i):0≤i<|s|}, τ_s label; T_s identified realizations, f_t:O_s→R_t bijective label-preserving (order-preserving for sequential fidelity). Restricts to bijection per symbol, |R_t(a)|=|O_s(a)|. For k complete disjoint tagged copies total k|O_s(a)| and k|s|; projection fiber k. Distinguish physical ink vs tagged digital records, event vs artifact, type vs lexeme. Task prove conditions, partial/shared/empty cases, no ontological assumption. PE-14 §2; MF-02-05.
+
+### MF-14-02 — Counts insufficient for faithful alignment [P,X,F]
+letter four types six positions, multiplicities l1,e2,t2,r1, correct convention; equal histogram ab vs ba not same ordered form, total count ab vs aa not labels. 127 binary words length0..6 ×3 copy counts=381 profiles,3852 records, zero reconstruction/count mismatch in faithful generated copies. Task independent alignment/coverage proof, not infer real extraction validity from construction. PE-14 §§2–3,8.
+
+### MF-14-03 — Histogram quotient, concatenation and combinatorial fibers [P,X,F]
+H(st)=H(s)+H(t); positions concatenate via offsets and disjoint roles. Fixed h with sum n has n!/Πh(a)! sequences (permutation count divided by same-label permutations). 28 histogram classes over127 words,15 ambiguous,max20; all28 binomial checks pass,961 concatenation pairs pass. Histograms lose order, support sets lose multiplicity. Task proof, distinguish permutation equivalence vs symbol renaming, order and count operators. PE-14 §4,8.
+
+### MF-14-04 — Ordered occurrence representation and operation congruence [P,X,C]
+Parent/position/label with full contiguous domain and unique label per position reconstructs word; unqualified simple edges lose multiplicity, bag edges lose order. Histogram preserves length/count but not first-position edit: ab,ba same H, replace first with a yields ab,aa different H. Task formalize factorization and coverage, MF-10-15; no mandatory node/edge encoding. PE-14 §4.
+
+### MF-14-05 — Shared term DAG and role-path unfolding [D,P,F]
+For rooted finite acyclic ordered complete role-slot DAG, occurrence address role path; leaf c=1, internal c(v)=Σ_slots c(child), repeated child IDs count per slot. Induct on height; doubling d_(h+1)=pair(d_h,d_h) yields2^h leaves and2^(h+1)−1 unfolded nodes vs h+1 shared nodes. Seven depths0..6 path counts1..64 verified. Task exact path/label reconstruction, cycles and bounded semantics separately, no backend tests. PE-14 §4,8.
+
+### MF-14-06 — Source identity versus content identity [D,X,C]
+Equal bytes/hash not source instance identity (two files identical), no hash collision needed. Scope repository/revision/path/representation/coordinates or occurrence IDs; same span may host different typed syntax nodes; source artifact vs snapshot membership vs persistence distinct. Task define exact identity and provenance relation, no mandatory key scheme or uniqueness beyond declared scope. PE-14 §5; MF-02-03.
+
+### MF-14-07 — Repeated-symbol edit alignment nonuniqueness [P,X,F]
+Monotone label-preserving injection a^n→a^(n+k) has binomial(n+k,n) choices, one per selected target subset. For one insertion n+1; seven n0..6 cases1..7,total28 verified. Minimal edit plus old/new strings cannot determine historical correspondence; tie-break is policy, edit history may resolve. Task qualify constraints, alignment uncertainty, revision operation preservation, no universal diff theorem. PE-14 §5,8.
+
+### MF-14-08 — Unit and normalization profile [D,X,F]
+Bytes, code points, grapheme, glyph, lexer/model token and occurrence IDs distinct; Python é vs e+combining accent 1/2 code points,2/3 UTF8 bytes, NFC equal; ﬁ vs fi 1/2 code points,3/2 bytes,NFKC equal,NFC distinct. No glyph/grapheme/model token measurements. Physical one-unit-per-position claim conditional; normalization not universal semantic equivalence, preserve raw coordinates and version/profile. Task define unit and correspondence/offset domains. PE-14 §3.
+
+### MF-14-09 — Lexical type, binding and use occurrence [D,P,X]
+Partial b:UseOccurrences→BindingIDs differs from lexical τ. lambda x: (lambda x: x)(x) same name inner/outer uses different binders, AST structure parsed, scope reasoning analytic; f(x,x) shares binding yet two argument positions. Task binding-safe selective/uniform substitution, ordered roles, unresolved reference vs absence, no general resolver proof. PE-14 §5; MF-03/13-07/09.
+
+### MF-14-10 — Evidence origins, repeated assertions and support multiplicity [P,X,C]
+Repeated assertion occurrences may share origin; same content not proof shared or independent evidence. For same event E, P(E∩E)=p not p² generally; Boolean lineage e∧e=e, e∨e=e only for verified same root. Preserve separate occurrence traces, origin and support identities; merging content may erase alternate support and invalidation. Task prove typed provenance/operation preservation with source/authority/independence conditions; no numerical score. PE-14 §6–9, MF-09-14/10-23.
+
+### PE-14 proof queue and evidence ledger
+
+Extend existing groups A–G: MF-14-01–05 realization/representation/combinatorics; 06–09 version/identity/units/binding; 10 provenance. Q1 elementary counts confirmed under profile, Q2 physical/digital realization qualification, Q3 historical applications and prevalence unverified. Finite tests §8 exact counts and scope, no new paper review, code, CI or official OI change. Prior212 identifiers preserved, not requalified.
+
+**Current stop (revision 9):** PE-01..14 extracted; Batch A12/12, Batch B2/20. All222 grouped MF entries pending final qualification. Next PE-15 U16 after owner continuation. S01–S12 ON HOLD.
