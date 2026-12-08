@@ -261,43 +261,48 @@ def capture_analysis(graph, query, *, semantic_context=None, backend="reference"
     attempt = uuid4().hex
     engine = GraphAnalysisEngine(graph, semantic_context=context, traversal_backend=backend,
                                  verify_backend_parity=True)
-    _require(engine.traversal_backend == backend and
-             engine.traversal_engine.backend_name == expected_backend, "backend_binding")
-    analyzer = engine._analyzers.get(rebuilt.query_type)
-    _require(analyzer is not None and analyzer.traversal is engine.traversal_engine and
-             analyzer.graph is engine.graph, "analyzer_binding")
-    checked = _CheckedWalk(engine.traversal_engine, plan)
-    analyzer.traversal = checked
     try:
-        result = engine.execute(rebuilt)
+        _require(engine.traversal_backend == backend and
+                 engine.traversal_engine.backend_name == expected_backend, "backend_binding")
+        analyzer = engine._analyzers.get(rebuilt.query_type)
+        _require(analyzer is not None and analyzer.traversal is engine.traversal_engine and
+                 analyzer.graph is engine.graph, "analyzer_binding")
+        checked = _CheckedWalk(engine.traversal_engine, plan)
+        analyzer.traversal = checked
+        try:
+            result = engine.execute(rebuilt)
+        finally:
+            analyzer.traversal = engine.traversal_engine
+        _require(checked.observed is not None, "walk_count")
+        _require(seal_intent(query) == intent, "request_changed")
+        _require(_effective(rebuilt.to_dict()) == plan, "executed_request_changed")
+        _require(_snapshot_sha(graph) == _snapshot_sha(engine.graph) == snapshot, "snapshot_changed")
+        _require(result.graph_fingerprint == legacy_graph and
+                 result.semantic_context.to_dict() == context_value and context.to_dict() == context_value and
+                 result.query_id == rebuilt.query_id and result.analysis_type.value == plan.operation and
+                 result.source_entities == (plan.source,) and
+                 result.schema_version == "semantic_graph_analysis/v1" and
+                 _wire(result.parameters) == _wire(plan.legacy_parameters()), "result_scope")
+        _require(engine.traversal_backend == backend and
+                 engine.traversal_engine.backend_name == expected_backend, "backend_binding")
+        _require(result.metadata.get("computation_backend") == expected_backend, "backend_scope")
+        _require(result.metadata.get("backend_parity_status") == expected_parity, "backend_parity")
+        _require(len(engine.memory) == 1 and engine.memory.get(result.analysis_id) is result,
+                 "private_memory_scope")
+        instance = sha256(_wire({"schema": INSTANCE_SCHEMA, "intent_sha256": plan.intent_sha256,
+                                 "snapshot_sha256": snapshot, "context": context_value}))
+        result_raw = _wire(result.to_dict())
+        receipt = _wire({"schema": ATTEMPT_SCHEMA, "attempt_id": attempt,
+                         "intent_envelope_sha256": sha256(intent), "intent_sha256": plan.intent_sha256,
+                         "instance_sha256": instance, "snapshot_sha256": snapshot,
+                         "context_sha256": sha256(_wire(context_value)), "legacy_analysis_id": result.analysis_id,
+                         "legacy_graph_fingerprint": legacy_graph, "result_sha256": sha256(result_raw),
+                         "backend": backend, "computation_backend": expected_backend,
+                         "backend_parity_status": expected_parity, "python": platform.python_version(),
+                         "observed_walk": checked.observed, "analysis_status": result.status.value,
+                         "publication_authorized": False, "producer_authenticated": False})
+        return AnalysisCapture(intent, result_raw, receipt)
     finally:
-        analyzer.traversal = engine.traversal_engine
-    _require(checked.observed is not None, "walk_count")
-    _require(seal_intent(query) == intent, "request_changed")
-    _require(_effective(rebuilt.to_dict()) == plan, "executed_request_changed")
-    _require(_snapshot_sha(graph) == _snapshot_sha(engine.graph) == snapshot, "snapshot_changed")
-    _require(result.graph_fingerprint == legacy_graph and
-             result.semantic_context.to_dict() == context_value and context.to_dict() == context_value and
-             result.query_id == rebuilt.query_id and result.analysis_type.value == plan.operation and
-             result.source_entities == (plan.source,) and
-             result.schema_version == "semantic_graph_analysis/v1" and
-             _wire(result.parameters) == _wire(plan.legacy_parameters()), "result_scope")
-    _require(engine.traversal_backend == backend and
-             engine.traversal_engine.backend_name == expected_backend, "backend_binding")
-    _require(result.metadata.get("computation_backend") == expected_backend, "backend_scope")
-    _require(result.metadata.get("backend_parity_status") == expected_parity, "backend_parity")
-    _require(len(engine.memory) == 1 and engine.memory.get(result.analysis_id) is result,
-             "private_memory_scope")
-    instance = sha256(_wire({"schema": INSTANCE_SCHEMA, "intent_sha256": plan.intent_sha256,
-                             "snapshot_sha256": snapshot, "context": context_value}))
-    result_raw = _wire(result.to_dict())
-    receipt = _wire({"schema": ATTEMPT_SCHEMA, "attempt_id": attempt,
-                     "intent_envelope_sha256": sha256(intent), "intent_sha256": plan.intent_sha256,
-                     "instance_sha256": instance, "snapshot_sha256": snapshot,
-                     "context_sha256": sha256(_wire(context_value)), "legacy_analysis_id": result.analysis_id,
-                     "legacy_graph_fingerprint": legacy_graph, "result_sha256": sha256(result_raw),
-                     "backend": backend, "computation_backend": expected_backend,
-                     "backend_parity_status": expected_parity, "python": platform.python_version(),
-                     "observed_walk": checked.observed, "analysis_status": result.status.value,
-                     "publication_authorized": False, "producer_authenticated": False})
-    return AnalysisCapture(intent, result_raw, receipt)
+        # Private capture owns this engine for the entire attempt. Even a
+        # failed postcondition must release any acquired traversal resources.
+        engine.close()

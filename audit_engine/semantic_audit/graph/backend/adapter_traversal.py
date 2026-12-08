@@ -134,35 +134,47 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
             preferred_backend=backend_name,
         )
         self.adapter = self.backend_execution.output
-        self.native_graph = self.adapter.export()
-        self._uses_native_local_adjacency = (
-            backend_name in {"scipy", "igraph", "graph-tool"}
-            or bool(getattr(self.adapter, "is_isolated_worker", False))
-        )
-        # Edge evidence must be pinned to the same owned snapshot as traversal.
-        self._edge_occurrences = tuple(self.graph.edges)
-        self._projection_validated = False
-        self._projection_node_count = 0
-        self._projection_edge_occurrence_count = 0
-        self._last_query_native_metrics = {
-            "native_adjacency_lookups": 0,
-            "native_edge_occurrences_read": 0,
-        }
-        self._metrics = {
-            "queries_attempted": 0,
-            "queries_succeeded": 0,
-            "queries_failed": 0,
-            "parity_verified_queries": 0,
-            "parity_failures": 0,
-            "total_examined_edges": 0,
-            "total_visited_nodes": 0,
-            "native_projection_reads": 0,
-            "native_adjacency_lookups": 0,
-            "native_edge_occurrences_read": 0,
-        }
-        # Fail during construction if the native projection is already corrupt.
-        # The complete audit is repeated before and after every bounded query.
-        self._build_adjacency()
+        try:
+            self.native_graph = self.adapter.export()
+            self._uses_native_local_adjacency = (
+                backend_name in {"scipy", "igraph", "graph-tool"}
+                or bool(getattr(self.adapter, "is_isolated_worker", False))
+            )
+            # Edge evidence must be pinned to the same owned snapshot as traversal.
+            self._edge_occurrences = tuple(self.graph.edges)
+            self._projection_validated = False
+            self._projection_node_count = 0
+            self._projection_edge_occurrence_count = 0
+            self._last_query_native_metrics = {
+                "native_adjacency_lookups": 0,
+                "native_edge_occurrences_read": 0,
+            }
+            self._metrics = {
+                "queries_attempted": 0,
+                "queries_succeeded": 0,
+                "queries_failed": 0,
+                "parity_verified_queries": 0,
+                "parity_failures": 0,
+                "total_examined_edges": 0,
+                "total_visited_nodes": 0,
+                "native_projection_reads": 0,
+                "native_adjacency_lookups": 0,
+                "native_edge_occurrences_read": 0,
+            }
+            # Fail during construction if the native projection is already corrupt.
+            # The complete audit is repeated before and after every bounded query.
+            self._build_adjacency()
+        except BaseException:
+            # Projection/export failure after adapter acquisition must close
+            # external resources synchronously, not wait for finalization.
+            self.close()
+            raise
+
+    def close(self) -> None:
+        """Release owned adapter resources where the adapter exposes close."""
+        close = getattr(self.adapter, "close", None)
+        if callable(close):
+            close()
 
     @property
     def backend_name(self) -> str:

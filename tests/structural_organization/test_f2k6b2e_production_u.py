@@ -17,7 +17,9 @@ BASE = "1a169dfbd543458676b499a22d96b5e1cbeccfa2"
 REPORT = "2e915a23b4c0492cff8c256fcf27423b9bcd4fda1d5e03f5f38f641bfae06b8c"
 SOURCE = {
     "audit_engine/semantic_audit/graph/analysis/traversal.py": "0b4c047eca3b230736f498b48f71f605ebd26ae744d869dc0991c40db8a4562f",
-    "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "3211d7c83e0501bbd3aaef69620b0bb4b73de3e1c1fbf2df75ad476f9614761a",
+    # R4.2a candidate lifecycle revision; the measured U hash remains in
+    # the historical inverse ledger and the R4.2a specification.
+    "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "07291bdf723ac8ab64da143ce014a512f335650fa9f82a252afcc9c3f09c606f",
     "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "4717bc7ec3410aeeb874dd00d6ce7c78818fb6d51daf46ddc531336ae0c5640c",
     "graph_engine/algorithms/bounded_traversal.py": "ca4e006e85222f5174d66ab6d03116b32b42dc7cf73d9d566fac09d48e1b5fbc"
 }

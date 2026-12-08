@@ -80,13 +80,27 @@ class GraphAnalysisEngine:
         # All analyzers, query validation and traversal must read the same
         # canonical object. In particular, ImpactAnalyzer performs direct
         # node/edge scans in addition to invoking the traversal engine.
-        self.graph = self.traversal_engine.graph
-        self._analyzers = {
-            QueryType.STRUCTURAL: StructuralAnalyzer(self.graph, traversal_engine=self.traversal_engine),
-            QueryType.DEPENDENCY: DependencyAnalyzer(self.graph, traversal_engine=self.traversal_engine),
-            QueryType.PATH: PathAnalyzer(self.graph, traversal_engine=self.traversal_engine),
-            QueryType.IMPACT: ImpactAnalyzer(self.graph, traversal_engine=self.traversal_engine),
-        }
+        try:
+            self.graph = self.traversal_engine.graph
+            self._analyzers = {
+                QueryType.STRUCTURAL: StructuralAnalyzer(self.graph, traversal_engine=self.traversal_engine),
+                QueryType.DEPENDENCY: DependencyAnalyzer(self.graph, traversal_engine=self.traversal_engine),
+                QueryType.PATH: PathAnalyzer(self.graph, traversal_engine=self.traversal_engine),
+                QueryType.IMPACT: ImpactAnalyzer(self.graph, traversal_engine=self.traversal_engine),
+            }
+        except BaseException:
+            self.close()
+            raise
+
+    def close(self) -> None:
+        """Release resources of the engine-owned traversal, if closable.
+
+        This does not publish or alter any analysis record. Callers must not
+        reuse a closed resource-owning traversal.
+        """
+        close = getattr(self.traversal_engine, "close", None)
+        if callable(close):
+            close()
 
     def _assert_snapshot_unchanged(self, boundary: str) -> None:
         if graph_fingerprint(self.graph) != self._source_fingerprint:
