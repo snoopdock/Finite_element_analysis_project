@@ -1,10 +1,13 @@
-"""R4.1 detached wheel probe. Only fixture/test code; no copied product functions.
+"""R4.1/R4.2b detached wheel probe. Only fixture/test code; no copied product functions.
 
 Run the exact checked-in probe outside the checkout with an isolated Python
 interpreter, noneditable installed wheel and independently recorded source
 tree. Local test-generated approvals are explicit fixture premises.
 """
+import gc
 import hashlib
+import subprocess
+import weakref
 import importlib.metadata
 import json
 import os
@@ -34,7 +37,9 @@ REPORT=Path(os.environ["AE46_R4_REPORT"]).resolve()
 SOURCE=json.loads((REPORT/"source.json").read_text())
 CHECKOUT=Path(os.environ["AE46_R4_CHECKOUT"]).resolve()
 CTX=SemanticContext()
-assert BACKEND in ("reference","networkx")
+assert BACKEND in ("reference","networkx","graph-tool","snap")
+OPTIONAL_NATIVE = BACKEND in ("graph-tool","snap")
+PREFIX = "oi09_r4_2b_" if OPTIONAL_NATIVE else "oi09_r4_1_"
 
 
 def wire(value):
@@ -46,7 +51,7 @@ def digest(raw):
 
 
 def emit(record,name,value):
-    record("oi09_r4_1_"+name,wire({"source":SOURCE["commit"],"backend":BACKEND,**value}).decode("ascii"))
+    record(PREFIX+name,wire({"source":SOURCE["commit"],"backend":BACKEND,**value}).decode("ascii"))
 
 
 def graph(nodes,rows):
@@ -72,13 +77,21 @@ def counters(result,receipt,nonempty):
         assert receipt["backend_parity_status"]=="reference_implementation"
         assert "backend_analysis_execution" not in m
         return None
-    assert receipt["computation_backend"]==m["computation_backend"]=="networkx"
+    assert receipt["computation_backend"]==m["computation_backend"]==BACKEND
     assert receipt["backend_parity_status"]==m["backend_parity_status"]=="verified_against_reference_per_query"
     c=m["backend_analysis_execution"]
     assert c["walks_attempted"]==c["walks_succeeded"]==c["parity_verified_walks"]==1
     assert c["walks_failed"]==c["parity_failures"]==0
     if nonempty:
         assert c["native_adjacency_lookups"]>0 and c["native_edge_occurrences_read"]>0
+    if OPTIONAL_NATIVE:
+        assert m["backend_native_query_mode"] == {
+            "graph-tool":"graph_tool_vertex_edge_iterators",
+            "snap":"snap_isolated_worker_tneanet_edge_ids"}[BACKEND]
+        assert m["backend_library"]==BACKEND and m["backend_library_version"] not in (None,"","unknown")
+        assert m["backend_semantic_query_preservation"]=="native_projection_verified_against_canonical_semantic_graph"
+        assert m["backend_native_query_metrics"]=={key:c[key] for key in
+            ("native_adjacency_lookups","native_edge_occurrences_read")}
     return c
 
 
@@ -282,12 +295,15 @@ def test_installed_unapproved_and_corrupted_capture(record_testsuite_property):
 
 def test_installed_optional_native_remains_refused(record_testsuite_property):
     g=graph("ab",[("a","b","IMPORTS")]);q=Q("q","structural",["a"])
-    with patch.object(v2,"GraphAnalysisEngine",side_effect=AssertionError("unexpected engine")) as spy:
-        for backend in ("graph-tool","snap"):
+    with patch.dict("os.environ",{"AE32C_SNAP_WORKER_IMAGE":""}), \
+         patch("audit_engine.semantic_audit.graph.backend.optional_backend_support.backend_available",return_value=False), \
+         patch.object(v2,"GraphAnalysisEngine",side_effect=AssertionError("unexpected engine")) as spy:
+        for backend in ("graph-tool","snap","scipy","igraph"):
             with pytest.raises(v2.IntentCaptureError,match="^backend_scope$"):
                 v2.capture_analysis(g,q,backend=backend)
         assert spy.call_count==0
-    emit(record_testsuite_property,"optional_native_hold",{"refused":["graph-tool","snap"],"engine_calls":0})
+    emit(record_testsuite_property,"optional_native_hold",{"unavailable":["graph-tool","snap"],
+         "outside_capture_scope":["scipy","igraph"],"engine_calls":0})
 
 
 def test_installed_import_origins_and_bytes(record_testsuite_property):
@@ -319,7 +335,107 @@ def test_installed_import_origins_and_bytes(record_testsuite_property):
               "audit_engine.semantic_audit.graph.service"]
     if BACKEND=="networkx":
         required.append("audit_engine.semantic_audit.graph.backend.networkx_traversal")
+    if OPTIONAL_NATIVE:
+        required += ["audit_engine.semantic_audit.graph.backend.adapter_traversal",
+                     "audit_engine.semantic_audit.graph.backend."+(
+                         "graph_tool_adapter" if BACKEND=="graph-tool" else "snap_worker_adapter")]
     assert set(required)<=set(found)
     assert SOURCE["commit"]==os.environ["AE46_SOURCE_SHA"]
     emit(record_testsuite_property,"installed_origin",{"distribution":dist.metadata["Name"],"version":dist.version,
           "site_packages":str(root),"isolated":True,"noneditable":True,"modules":found,"wheel_sha256":SOURCE["wheel_sha256"]})
+
+if OPTIONAL_NATIVE:
+    @pytest.mark.parametrize("stage",["success","projection_failure","adjacency_failure","postcondition_failure"])
+    def test_installed_native_lifecycle(stage,monkeypatch,record_testsuite_property):
+        # Observe acquired real adapters, not substitutes; never close them
+        # from the test. The installed production owner must do so.
+        from audit_engine.semantic_audit.graph.backend.backend_factory import BackendFactory
+        from audit_engine.semantic_audit.graph.backend.adapter_traversal import NativeAdapterGraphTraversalEngine
+        from audit_engine.semantic_audit.graph.analysis.engine import GraphAnalysisEngine
+        if BACKEND=="snap":
+            from audit_engine.semantic_audit.graph.backend.snap_worker_adapter import SNAPWorkerAdapter as Adapter
+        else:
+            from audit_engine.semantic_audit.graph.backend.graph_tool_adapter import GraphToolAdapter as Adapter
+
+        original=BackendFactory.create
+        real_execute=GraphAnalysisEngine.execute
+        records=[]
+        g=graph("ab",[("a","b","IMPORTS")]);q=Q("native-lifecycle","structural",["a"])
+        old=v2.capture_analysis(g,q)
+        cat=admit(old,g)
+
+        def create(factory,name,context):
+            adapter=original(factory,name,context)
+            if name==BACKEND:
+                assert type(adapter) is Adapter
+                row={"ref":weakref.ref(adapter)}
+                if BACKEND=="snap":
+                    cid=Path(adapter._container_id_file).read_text().strip()
+                    image=subprocess.check_output(["docker","container","inspect","--format","{{.Image}}",cid],
+                                                   text=True,timeout=10).strip()
+                    assert image==os.environ["AE32C_SNAP_WORKER_IMAGE_ID"]
+                    assert adapter.worker_info["container_image_id"]==image
+                    row.update(cid=cid,proc=adapter._process,state_dir=Path(adapter._container_state_dir),
+                               image=image,worker_python=adapter.worker_info["python_version"])
+                records.append(row)
+            return adapter
+
+        def fail(*args,**kwargs):
+            raise RuntimeError("r4_2b_injected_"+stage)
+
+        def corrupt(engine,query):
+            result=real_execute(engine,query)
+            if engine.traversal_backend==BACKEND:
+                result.metadata["backend_native_query_mode"]="canonical_python_adjacency_fallback"
+            return result
+
+        def closed(row):
+            # External resource checks occur BEFORE collecting Python objects.
+            if BACKEND=="snap":
+                proc=row["proc"]
+                assert proc.poll() is not None and proc.stdin.closed and proc.stdout.closed
+                assert not row["state_dir"].exists()
+                remaining=subprocess.check_output(["docker","container","ls","-aq","--no-trunc",
+                                                    "--filter","id="+row["cid"]],text=True,timeout=10)
+                assert not remaining.strip()
+            gc.collect()
+            assert row["ref"]() is None
+
+        monkeypatch.setattr(BackendFactory,"create",create)
+        if stage=="success":
+            cap=v2.capture_analysis(g,q,backend=BACKEND)
+            result,receipt,_=decode(cap)
+            assert result["discovered_entities"]==["b"]
+            counters(result,receipt,True)
+            assert len(records)==1
+            closed(records[0])
+        else:
+            with monkeypatch.context() as fault:
+                if stage=="projection_failure":
+                    fault.setattr(NativeAdapterGraphTraversalEngine,"_build_adjacency",fail)
+                elif stage=="adjacency_failure":
+                    fault.setattr(Adapter,"iter_adjacent_edge_occurrences",fail)
+                else:
+                    fault.setattr(GraphAnalysisEngine,"execute",corrupt)
+                link=replay.replay_capture(cat,old.receipt_sha256,predecessor_graph=g,predecessor_context=CTX,
+                                           successor_graph=g,successor_context=CTX,backend=BACKEND)
+                assert link.status is replay.CaptureReplayStatus.EXECUTION_FAILED
+                assert link.capture is None and not link.succeeded and len(cat)==1
+                expected="native_evidence" if stage=="postcondition_failure" else "r4_2b_injected_"+stage
+                assert expected in link.reason
+            assert len(records)==1
+            closed(records[0])
+            fresh=v2.capture_analysis(g,q,backend=BACKEND)
+            result,receipt,_=decode(fresh)
+            assert result["discovered_entities"]==["b"]
+            counters(result,receipt,True)
+            assert len(records)==2
+            closed(records[1])
+        ids=[r["cid"] for r in records if "cid" in r]
+        assert len(ids)==len(set(ids))==(len(records) if BACKEND=="snap" else 0)
+        emit(record_testsuite_property,"lifecycle_"+stage,{"acquired":len(records),
+             "adapter_weakrefs_released":len(records),"containers_removed":ids,
+             "worker_images":[r["image"] for r in records if "image" in r],
+             "worker_python":[r["worker_python"] for r in records if "worker_python" in r],
+             "pipes_closed_and_state_removed":BACKEND=="snap","fresh_recovery":stage!="success",
+             "scope":"observed bounded resources, not universal leak freedom"})

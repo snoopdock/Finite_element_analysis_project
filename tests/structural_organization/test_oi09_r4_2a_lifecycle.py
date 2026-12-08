@@ -127,7 +127,9 @@ def test_private_capture_owns_engine_for_entire_attempt(stage, record_testsuite_
 
 
 def test_optional_capture_still_refused_before_construction(record_testsuite_property):
-    with patch.object(v2, "GraphAnalysisEngine", side_effect=AssertionError("unexpected engine")) as ctor:
+    with patch.dict("os.environ", {"AE32C_SNAP_WORKER_IMAGE": ""}), \
+         patch("audit_engine.semantic_audit.graph.backend.optional_backend_support.backend_available", return_value=False), \
+         patch.object(v2, "GraphAnalysisEngine", side_effect=AssertionError("unexpected engine")) as ctor:
         for backend in ("graph-tool", "snap"):
             with pytest.raises(v2.IntentCaptureError, match="^backend_scope$"):
                 v2.capture_analysis(graph(), GraphQuery("q", "structural", ["a"]), backend=backend)

@@ -258,7 +258,8 @@ def test_replay_checks_before_absence(fault,expected,reason,record_testsuite_pro
     b=graph("abcd",[]) if fault=="snapshot" else before
     c=SemanticContext(relationship_vocabulary_version="other/v1") if fault=="context" else CTX
     after_ctx=SemanticContext(schema_version="other/v1") if fault=="successor_context" else CTX
-    with patch.object(v2,"capture_analysis",side_effect=AssertionError("unexpected execution")) as spy:
+    with patch.dict("os.environ", {"AE32C_SNAP_WORKER_IMAGE": ""}), \
+         patch.object(v2,"capture_analysis",side_effect=AssertionError("unexpected execution")) as spy:
         out=run(cat,key,b,graph("b",[]),c,after_ctx,backend="snap" if fault=="backend" else "reference")
         assert spy.call_count==0
     assert out.status.value==expected and out.reason==reason and not out.succeeded and out.capture is None

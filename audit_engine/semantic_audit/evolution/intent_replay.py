@@ -159,6 +159,9 @@ def _checked(capture, expected_receipt_sha256, graph, context):
                       ("walks_failed",0),("parity_failures",0))) and
                  all(type(counts.get(k)) is int and counts[k] >= 0 for k in
                      ("native_adjacency_lookups","native_edge_occurrences_read")), "native_evidence")
+    elif backend in v2._OPTIONAL_NATIVE_MODES:
+        _require(v2._optional_native_evidence_valid(metadata, backend, status,
+                                                    receipt["legacy_graph_fingerprint"]), "native_evidence")
     else:
         _require("backend_analysis_execution" not in metadata, "native_evidence")
     return query, plan, receipt
@@ -281,7 +284,7 @@ def _replay_admitted(query, plan, predecessor_receipt_sha256, predecessor_status
     def finish(status, reason, capture=None):
         return CaptureReplay(status, predecessor_receipt_sha256, reason, capture)
 
-    if type(backend) is not str or backend not in v2._BACKEND_BINDINGS:
+    if not v2._backend_execution_allowed(backend):
         return finish(CaptureReplayStatus.UNSUPPORTED, "backend_scope")
     if type(successor_context) is not v2.SemanticContext or successor_context.schema_version != "semantic_context/v1":
         return finish(CaptureReplayStatus.UNSUPPORTED, "context_scope")

@@ -785,6 +785,21 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+OI09_R4_2B_ORIGINALS = {
+    "audit_engine/semantic_audit/graph/analysis/intent_capture.py": "a8fc318220eee984b5959f3a746d49a9761740a1",
+    "audit_engine/semantic_audit/evolution/intent_replay.py": "897ad5b9884755e9f49d4e6681709df0187fc855",
+    "tests/structural_organization/test_oi09_r3_1_intent_capture.py": "ecb79efe224d4e457720bc541c86a28e0f583d10",
+    "tests/structural_organization/test_oi09_r3_2a_capture_replay.py": "3ebe33c29a2144de2874aa47cb2b068fdfec6ad7",
+    "tests/structural_organization/test_oi09_r4_2a_lifecycle.py": "76bc2ef6cbc76fa633d0e670965c849245cd9511",
+    "tests/structural_organization/test_oi09_r3_3_activation_gate.py": "f4823cb5ab71c09d820c802c793650bed7ea007c",
+    "tools/qualify_oi09_r4_1_installed.py": "3936f19d2fe85724b4b8cb3bcedb5d0d82d68732",
+    "docs/audit-engine/AE-46-S1.20-OI-09-R4.2a-Native-Resource-Lifecycle.md": "4a4b7501dbf88c2b5528478918647b78cdc10110",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "08f82a74f3dbc05c816b47e3523de7d8af4be02a",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "3e3e1c60103f20999f60be36404e2a982dac5342",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "aa5390f302ddfe93d9ec5a62e7916767cead5b37"
+}
+OI09_R4_2B_ADDITIONS = {"tests/structural_organization/test_oi09_r4_2b_native_capture.py", "validation/profiles/G3.0.71.yaml", "docs/audit-engine/AE-46-S1.20-OI-09-R4.2b-Installed-Optional-Native-Qualification.md", ".github/workflows/oi09_r4_2b_installed_native.yml", "tools/qualify_oi09_r4_2b_installed.sh"}
+OI09_R4_2B_BASE_TREE = "3e9e44f8c63f3acada89c8cdf640ff48b537c514"
 OI09_R4_2A_CORRECTION_ORIGINALS = {
     "tests/structural_organization/test_f2j1_scc_boundary.py": "ec09e1f512ad66e53af49035720e36c4eed42333",
     "tests/structural_organization/test_oi09_r2b1_legacy_binding.py": "f54566467ec85e7fd3c3c85ce7fc0e1fb52f2a1b",
@@ -1322,7 +1337,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2649
+EXPECTED_ENTRY_COUNT = 2654
 
 
 def blob_id(data):
@@ -1421,7 +1436,9 @@ def oi09_r2a_producer_rows(rows):
     Future HEAD deltas must be inverted to this correction baseline here or by
     the shared predecessor-prefix chain before either consumer uses these rows.
     """
-    failed_r4_2a = restore_rows(rows, OI09_R4_2A_CORRECTION_ORIGINALS, set())
+    measured_r4_2a = restore_rows(rows, OI09_R4_2B_ORIGINALS, OI09_R4_2B_ADDITIONS)
+    assert git_tree(measured_r4_2a) == OI09_R4_2B_BASE_TREE
+    failed_r4_2a = restore_rows(measured_r4_2a, OI09_R4_2A_CORRECTION_ORIGINALS, set())
     assert git_tree(failed_r4_2a) == OI09_R4_2A_FAILED_TREE
     measured_r4_1 = restore_rows(failed_r4_2a, OI09_R4_2A_ORIGINALS, OI09_R4_2A_ADDITIONS)
     assert git_tree(measured_r4_1) == OI09_R4_2A_BASE_TREE
@@ -1464,6 +1481,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi09_r4_2b_reconstructed_measured_r4_2a_tree", OI09_R4_2B_BASE_TREE)
     record_testsuite_property("oi09_r4_2a_reconstructed_failed_tree", OI09_R4_2A_FAILED_TREE)
     record_testsuite_property("oi09_r4_2a_reconstructed_measured_r4_1_tree", OI09_R4_2A_BASE_TREE)
     record_testsuite_property("oi09_r4_1_review_reconstructed_unmeasured_tree", OI09_R4_1_PRE_REVIEW_TREE)
@@ -2145,6 +2163,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert lifecycle["target_tests"] == installed_campaign["target_tests"] + ["tests/structural_organization/test_oi09_r4_2a_lifecycle.py"]
     assert len(set(lifecycle["target_tests"])) == 85
     assert lifecycle["regression"] == installed_campaign["regression"]
+    native_capture = profile("G3.0.71")
+    assert native_capture["id"] == "G3.0.71"
+    assert native_capture["target_tests"] == lifecycle["target_tests"] + ["tests/structural_organization/test_oi09_r4_2b_native_capture.py"]
+    assert len(set(native_capture["target_tests"])) == 86
+    assert native_capture["regression"] == lifecycle["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

@@ -250,7 +250,8 @@ def test_invalid_json_and_backend_scope(record_testsuite_property):
     with patch.object(GraphAnalysisEngine,"execute",side_effect=AssertionError("unexpected execution")) as spy:
         with pytest.raises(v2.IntentCaptureError,match="^invalid_json$"):
             v2.read_intent(raw,digest(raw))
-        with pytest.raises(v2.IntentCaptureError,match="^backend_scope$"):
+        with patch.dict("os.environ", {"AE32C_SNAP_WORKER_IMAGE": ""}), \
+             pytest.raises(v2.IntentCaptureError,match="^backend_scope$"):
             v2.capture_analysis(graph(),Q("q","structural",["a"],{}),backend="snap")
         assert spy.call_count==0
     emit(record_testsuite_property,"invalid_json_backend",{"execution_calls":0})

@@ -34,7 +34,80 @@ DEP = ("IMPORTS", "DEPENDS_ON")
 _BACKEND_BINDINGS = {
     "reference": ("python_reference_traversal", "reference_implementation"),
     "networkx": ("networkx", "verified_against_reference_per_query"),
+    "graph-tool": ("graph-tool", "verified_against_reference_per_query"),
+    "snap": ("snap", "verified_against_reference_per_query"),
 }
+_OPTIONAL_NATIVE_MODES = {
+    "graph-tool": ("graph_tool_vertex_edge_iterators", "graph_tool.Graph"),
+    "snap": ("snap_isolated_worker_tneanet_edge_ids", "snap.TNEANet (isolated CPython 3.9 worker)"),
+}
+
+
+def _backend_execution_allowed(backend):
+    """Execution readiness, not evidence admission or production approval."""
+    if type(backend) is not str or backend not in _BACKEND_BINDINGS:
+        return False
+    if backend == "graph-tool":
+        from ..backend.optional_backend_support import backend_available
+        return backend_available(backend)
+    if backend == "snap":
+        import os
+        import shutil
+        # The in-process SNAP adapter is not in this capture domain.
+        return bool(os.environ.get("AE32C_SNAP_WORKER_IMAGE", "").strip()
+                    and shutil.which("docker"))
+    return True
+
+
+def _check_optional_live(engine, backend):
+    if backend not in _OPTIONAL_NATIVE_MODES:
+        return
+    from ..backend.adapter_traversal import NativeAdapterGraphTraversalEngine
+    traversal = engine.traversal_engine
+    _require(type(traversal) is NativeAdapterGraphTraversalEngine and
+             traversal.verify_parity is True and traversal._uses_native_local_adjacency is True,
+             "native_backend_binding")
+    if backend == "graph-tool":
+        from ..backend.graph_tool_adapter import GraphToolAdapter
+        _require(type(traversal.adapter) is GraphToolAdapter, "native_backend_binding")
+    else:
+        from ..backend.snap_worker_adapter import SNAPWorkerAdapter
+        _require(type(traversal.adapter) is SNAPWorkerAdapter and
+                 traversal.adapter.is_isolated_worker is True, "native_backend_binding")
+
+
+def _optional_native_evidence_valid(metadata, backend, status, fingerprint):
+    """Pure structural receipt predicate; does not load a native library.
+
+    An independently approved digest is still required by the reader. These
+    fields establish declared correspondence, not producer authentication.
+    A valid empty or zero-depth walk can have zero native adjacency accesses.
+    """
+    mode, projection = _OPTIONAL_NATIVE_MODES[backend]
+    if type(metadata) is not dict:
+        return False
+    version = metadata.get("backend_library_version")
+    counts = metadata.get("backend_analysis_execution")
+    metrics = metadata.get("backend_native_query_metrics")
+    keys = ("native_adjacency_lookups", "native_edge_occurrences_read")
+    return (
+        metadata.get("backend_library") == backend and
+        type(version) is str and bool(version.strip()) and version != "unknown" and
+        metadata.get("backend_projection_type") == projection and
+        metadata.get("backend_projection_fingerprint") == fingerprint and
+        metadata.get("backend_semantic_query_preservation") ==
+            "native_projection_verified_against_canonical_semantic_graph" and
+        metadata.get("backend_native_query_mode") == mode and
+        type(counts) is dict and counts.get("schema_version") == "graph_analysis_execution/v1" and
+        counts.get("scope") == "all_traversal_walks_in_analysis" and
+        counts.get("analysis_status") == status and
+        all(type(counts.get(k)) is int and counts[k] == n for k, n in (
+            ("walks_attempted", 1), ("walks_succeeded", 1), ("parity_verified_walks", 1),
+            ("walks_failed", 0), ("parity_failures", 0))) and
+        type(metrics) is dict and set(metrics) == set(keys) and
+        all(type(counts.get(k)) is int and counts[k] >= 0 and
+            type(metrics[k]) is int and metrics[k] == counts[k] for k in keys)
+    )
 
 
 class IntentCaptureError(ValueError):
@@ -245,10 +318,10 @@ class AnalysisCapture:
 def capture_analysis(graph, query, *, semantic_context=None, backend="reference"):
     """Explicit opt-in capture. No caller-owned memory or durable publication.
 
-    Reference and parity-enabled NetworkX only in this tranche. Optional native
-    activation, authenticated provenance and receipt persistence are later gates.
+    Explicit Reference, parity-enabled NetworkX, graph-tool and isolated SNAP
+    worker execution only. Optional execution readiness is not approval.
     """
-    _require(type(backend) is str and backend in _BACKEND_BINDINGS, "backend_scope")
+    _require(_backend_execution_allowed(backend), "backend_scope")
     expected_backend, expected_parity = _BACKEND_BINDINGS[backend]
     _require(semantic_context is None or type(semantic_context) is SemanticContext, "context_scope")
     intent = seal_intent(query)
@@ -264,6 +337,7 @@ def capture_analysis(graph, query, *, semantic_context=None, backend="reference"
     try:
         _require(engine.traversal_backend == backend and
                  engine.traversal_engine.backend_name == expected_backend, "backend_binding")
+        _check_optional_live(engine, backend)
         analyzer = engine._analyzers.get(rebuilt.query_type)
         _require(analyzer is not None and analyzer.traversal is engine.traversal_engine and
                  analyzer.graph is engine.graph, "analyzer_binding")
@@ -287,6 +361,10 @@ def capture_analysis(graph, query, *, semantic_context=None, backend="reference"
                  engine.traversal_engine.backend_name == expected_backend, "backend_binding")
         _require(result.metadata.get("computation_backend") == expected_backend, "backend_scope")
         _require(result.metadata.get("backend_parity_status") == expected_parity, "backend_parity")
+        _check_optional_live(engine, backend)
+        if backend in _OPTIONAL_NATIVE_MODES:
+            _require(_optional_native_evidence_valid(result.metadata, backend,
+                                                      result.status.value, legacy_graph), "native_evidence")
         _require(len(engine.memory) == 1 and engine.memory.get(result.analysis_id) is result,
                  "private_memory_scope")
         instance = sha256(_wire({"schema": INSTANCE_SCHEMA, "intent_sha256": plan.intent_sha256,
