@@ -1889,3 +1889,5 @@ R4.3a accepted: 48020261155, 1836/53/132, 48/48 new, all four independent fresh-
 #### OI-09 R4.3b — bounded operational regression
 
 [Specification](AE-46-S1.20-OI-09-R4.3b-Bounded-Operational-Regression.md): 20 existing adjacent consumer modules, 118 predicted additional cases, one independent collection/scope contract; G3.0.73 expected 1955/53/133, 108 modules, 2660 leaves. 295 explicit deferred modules, no global regression claim. No production code, default activation or extraction.
+
+R4.3b incident: 48028863480, 1954/1955, all 118 operational additions passed, one scope inventory assertion failed before collection. Correct omitted 68 direct children of tests/; 471 tracked pytest-named modules, 108 selected, 363 deferred, previous 403/295 superseded. Same G3.0.73 expected 1955/53/134, 2660 leaves. Failed tree reconstructed; no production edits or selection changes. Acceptance remains pending.

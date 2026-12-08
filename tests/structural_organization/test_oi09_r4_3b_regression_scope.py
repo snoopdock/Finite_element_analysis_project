@@ -105,6 +105,7 @@ FIXTURES={
     "pyproject.toml":"544652a120410c415c21924aa74bf6bd1e895661",
 }
 DEFERRED={
+    "tests":68,  # Direct children, not only modules in subdirectories.
     "tests/ae01":1,
     "tests/semantic_audit":107,
     "tests/semantic_graph":112,
@@ -145,10 +146,12 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
     assert all(p in tracked for p in target)
     modules={p for p in tracked if p.startswith("tests/") and p.endswith(".py")
              and (Path(p).name.startswith("test_") or Path(p).name.endswith("_test.py"))}
-    assert len(modules)==403 and set(target)<=modules
+    assert len(modules)==471 and set(target)<=modules
+    root_modules={p for p in modules if Path(p).parent==Path("tests")}
+    assert len(root_modules)==68 and root_modules.isdisjoint(target)
     deferred=modules-set(target)
     assert Counter(str(Path(p).parent) for p in deferred)==DEFERRED
-    assert len(deferred)==295
+    assert len(deferred)==363 and root_modules<=deferred
     expected=set()
     for path,(oid,count) in ADDITIONAL.items():
         raw=(ROOT/path).read_bytes()
@@ -173,7 +176,8 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
     record_testsuite_property("oi09_r4_3b_collection",json.dumps({
         "source":git("rev-parse","HEAD").decode().strip(),
         "baseline_modules":87,"added_existing_modules":20,"scope_gate_modules":1,
-        "tracked_test_modules":403,"target_modules":108,"deferred_modules":295,
+        "tracked_test_modules":471,"target_modules":108,"deferred_modules":363,
+        "root_test_modules":68,"root_deferred_paths":sorted(root_modules),
         "deferred_by_directory":DEFERRED,"deferred_paths":sorted(deferred),
         "additional_nodeids":sorted(nodeids),"additional_node_count":118,
         "additional_blob_pins":ADDITIONAL,"fixture_pins":FIXTURES,
