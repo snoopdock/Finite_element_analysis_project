@@ -145,11 +145,35 @@ def test_foreign_obligation_status_characterization(record_testsuite_property):
           "unresolved":[],"verifier_runs":0,"characterization_not_acceptance":True,"activation":"hold"})
 
 
+# Exact authorized R3c.4a delta, not a relaxation of the historical pin.
+ORDERED_CAPTURE_PATH = "audit_engine/semantic_audit/graph/analysis/intent_capture.py"
+ORDERED_CAPTURE_BLOB = "0cefbd2db01434192b028eea0705eb3286564406"
+
+
 def test_activation_source_pins(record_testsuite_property):
-    rows={path:oid for path,mode,oid in ledger.tree_rows()}
-    assert all(rows.get(path)==oid for path,oid in PINS.items())
-    emit(record_testsuite_property,"source_scope",{"pins":PINS,"default_activation":"hold",
-                                                 "external_caller_closure":False})
+    current = ledger.tree_rows()
+    rows = {path: oid for path, mode, oid in current}
+    expected = dict(PINS)
+    assert PINS[ORDERED_CAPTURE_PATH] == "6422f87859b2c807f365fd944294b3a4f9bd2bd7"
+    expected[ORDERED_CAPTURE_PATH] = ORDERED_CAPTURE_BLOB
+    assert {path: rows.get(path) for path in expected} == expected
+    failed = ledger.restore_rows(current, ledger.OI10_R3C4A_C1_ORIGINALS,
+                                 ledger.OI10_R3C4A_C1_ADDITIONS)
+    assert ledger.git_tree(failed) == ledger.OI10_R3C4A_C1_FAILED_TREE
+    historical = ledger.restore_rows(failed, ledger.OI10_R3C4A_ORIGINALS,
+                                     ledger.OI10_R3C4A_ADDITIONS)
+    assert ledger.git_tree(historical) == ledger.OI10_R3C4A_BASE_TREE
+    prior = {path: oid for path, mode, oid in historical}
+    assert {path: prior.get(path) for path in PINS} == PINS
+    assert {path for path in PINS if rows[path] != prior[path]} == {ORDERED_CAPTURE_PATH}
+    emit(record_testsuite_property, "source_scope", {
+        "pins": PINS, "current_pins": expected,
+        "authorized_delta": {ORDERED_CAPTURE_PATH: {"before": PINS[ORDERED_CAPTURE_PATH],
+                                                   "after": ORDERED_CAPTURE_BLOB}},
+        "failed_tree": ledger.OI10_R3C4A_C1_FAILED_TREE,
+        "historical_tree": ledger.OI10_R3C4A_BASE_TREE,
+        "default_activation": "hold", "external_caller_closure": False,
+    })
 
 
 def test_archive_does_not_index_legacy_artifacts(tmp_path,record_testsuite_property):

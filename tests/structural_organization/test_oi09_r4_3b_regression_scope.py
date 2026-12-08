@@ -171,6 +171,9 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
     ordered_gate="tests/structural_organization/test_oi10_r3c4a_ordered_capture.py"
     ordered_profile=profile("G3.0.81")
     assert ordered_profile["target_tests"]==decision_profile["target_tests"]+[ordered_gate]
+    correction_profile=profile("G3.0.82")
+    assert correction_profile["target_tests"]==ordered_profile["target_tests"]
+    assert correction_profile["regression"]==ordered_profile["regression"]
     assert len(modules)==479 and set(ordered_profile["target_tests"])<=modules
     modules=modules-{ordered_gate}
     assert len(modules)==478 and set(decision_profile["target_tests"])<=modules
