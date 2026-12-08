@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-11
+# Mathematical foundation register — PE-01 through PE-12
 
-**Revision 6 | 2026-12-08 | PE-11 examination and mathematical extraction.**
+**Revision 7 | 2026-12-08 | PE-12 historical examination and mathematical extraction; Batch A complete.**
 
-Inventory: 178 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28), all qualification pending.
+Inventory: 196 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-11 completed within examination scope; PE-12 pending owner continuation. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-12 completed within examination scope; Batch A complete, Batch B pending owner continuation. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -674,4 +674,68 @@ Retain semantic event scope, holder/version, evidence/reason link, probability/c
 
 Extend groups A/B/C/D/E/F/G as relevant; prioritize MF-11-04–08 (defeasible and ranked semantics), 10–14 (probability, updates and accuracy), 15–21 (non-probabilistic and imprecise models), 22–27 (bridge theorems), 01–03/09/28 (semantic correspondence and obligations). Original KLM/AGM/Pollock/Spohn/Huber/Leitgeb/Lin–Kelly/Shear–Fitelson/Levi/DS proofs not independently examined. All prior 150 identifiers preserved, not requalified. Eight grouped source qualifications explicitly preserved; no publication-level erratum claim. Finite results not universal proofs. Exact source hash checked against R4, bibliography confirmed via ScholarGPT, formula conversion limitations. No implementation/CI or actual literature review.
 
-**Current stop (revision 6):** PE-01..11 extracted; next PE-12. All 178 grouped MF entries pending final qualification. Extend same register after every subsequent PE; no actual literature review or mathematical qualification campaign started.
+**Historical stop (revision 6):** PE-01..11 extracted; next PE-12. All 178 grouped MF entries pending final qualification. Extend same register after every subsequent PE; no actual literature review or mathematical qualification campaign started.
+
+## 14. PE-12 — Historical formal representations, conditional ranks and update algebra
+
+Source [PE-12](PE-12-U24-formal-representations-of-belief-historical.md), U24 Franz Huber 2009 archival PDF, first published 2008. Same source lineage as PE-11, not independent corroboration. All PENDING. LS2/4/5/8/9 applied; exact local hash and complete extraction, targeted visual and public archive checks. Original cited papers remain pending. New entries emphasize historical-specific mathematics/qualifications, not duplicate every PE-11 result.
+
+### MF-12-01 — Relative confidence, threshold and centered objects [D,P,X]
+Under probability complement law p(A)>p(A^c) iff p(A)>.5; DS counterexample Bel(A)=.3,Bel(A^c)=.2,m(W)=.5. Belief holder/time/object vs numeric relation. Center (w,a,t), same uncentered world different truth of indexical; projection forgets center and event may not be saturated on fibers. Time change same world not necessarily factual conditioning. Task prove scope and context transport, relate PE-02/07/MF-10-15. PE-12 §2.
+
+### MF-12-02 — Complete generated fields and observational equivalence [D,P]
+x~_A y iff same membership for every E in field A; class C_x=intersection of all E containing x, by complement closure. Complete γ(A) all unions of classes, proof generated complete field and containment both directions; γ(A)=P(W) iff separates points. Finite k classes 2^k events. Task independently prove infinite cases, distinction complete field vs measure completion and graph coverage. PE-12 §2; MF-11-01.
+
+### MF-12-03 — Finitary syntax versus sigma/complete closure [P,X,S]
+Countable atoms, W={0,1}^N, all-atoms-true not finite formula (flip unmentioned atom), singleton valuation countable intersection; σ(A) product Borel field cardinality continuum (standard proof obligation), complete γ(A)=P(W) cardinality 2^continuum. Fixed finitary language only, not universal insufficiency of all syntax. Task verify Borel-code cardinal bound, context/definability, closure scope. PE-12 §2.
+
+### MF-12-04 — Strict/weak dominance and singleton-target reachability [P,C,S]
+Historical accuracy strict improvement every world vs 2020 weak dominance, different relations e.g. losses(0,1) vs(0,2). Finite squared-loss MF-10-04/11-11 unchanged. Jeffrey singleton partition positive prior realizes arbitrary target q; proof conditional indicators, unique given target; no theorem unconstrained evidence or atomless uncountable reachability. Task exact original Joyce/Jeffrey assumptions, target authorization, regular probability1 trivial on field. PE-12 §3.
+
+### MF-12-05 — Factual versus inferential evidence on credal models [D,P,X,C]
+Source §2.5 Weatherson model filtering. T_E(C) images positive-mass members, F_G(C)=C∩G. p=(.4,.1,.5),q=(.6,.3,.1), E={a,b}, G current r(a)>.5; filter then condition retains q_E=(2/3,1/3,0), condition then filter includes p_E=(.8,.2,0). Distinct current-state vs prior-model evidence. If G invariant on defined inputs or predicate retained on tagged original p, appropriate commutation. Task proof, model version/provenance, empty domain, original Weatherson. PE-12 §3; MF-11-16.
+
+### MF-12-06 — Historical threshold partition and closure qualifications [X,P]
+Q1 p.18 disjoint partition all probabilities>1−ε impossible n≥2, ε≤.5 by sum1; ε=1 strict intersection<0 impossible. Correct nonpartition high-probability family and intersection≤t for t∈[0,1), uniform loss events n>1/(1−t), n≥2; strict vs nonstrict PE-11. Q2 extensional propositions not automatically closed under conjunction; same lottery. Task verify original source wording and normalized theorem; no universal belief threshold. PE-12 §3; MF-10-06/11-23.
+
+### MF-12-07 — DS partition ignorance and refinement monotonicity [P,D]
+For normalized finite masses m, partition Q, I(Q)=1−ΣBel(H_i)=sum masses on focal sets crossing ≥2 cells. If Q' refines Q on fixed W,m, I(Q')≥I(Q), crossing old implies crossing new. Binary gap Pl−Bel. Additive iff all mass on singletons finite full frame (sum singleton beliefs1). Task prove, arbitrary partition/focal mass extensions, distinction reframe vs same-frame refinement; historical mass formula clarifies MF-11-17/18. PE-12 §4.
+
+### MF-12-08 — Truth-functionality versus marginal uncertainty [P,X]
+Uniform four worlds p(A)=p(B)=.5 with joint 0,.25,.5 depending on relation, no universal function of marginal probabilities alone. Fuzzy min/max chosen truth operations, not epistemic probabilities; possibility union max not intersection determined. Q3 local source conjunctive wording/normalization max vs sup, semantics vs belief. Task exact model interpretation and dependence conditions. PE-12 §5.
+
+### MF-12-09 — Countable necessity closure failure and uniform gap [P,X]
+W={w0,w1,...}, π(w0)=1, π(w_n)=1−2^{-n}; A_n=W\{w_n}, N(A_n)=2^{-n}>0, intersection {w0} with N=0. Globally attained normalization, finite closure but not countable. Complete maxitivity implies N(intersection)=inf N, uniform lower bound δ>0 sufficient. Sup-only normalization may also fail consistency. Task qualify event domain, rank positive gap. PE-12 §5; MF-11-19/20.
+
+### MF-12-10 — Minimitivity, pointwise representation and infinite closure [P,X]
+On P(N), ρ(empty)=∞, finite nonempty=1, infinite=0 is normalized finitely minimitive, not countably (singletons rank1, union0), no pointwise reconstruction, full beliefs cofinite, countable intersection empty. Countably/completely minimitive integer ranks yield corresponding closure/consistency on sigma/complete field since positive ranks≥1. Completely minimitive on P(W) gives pointwise singleton-min representation. Task prove and compare Huber 2006 exact conditions. PE-12 §5.
+
+### MF-12-11 — Min vs product possibility conditioning [D,P,X,F]
+x=Π(A)>0,z=Π(A∩B)≤x; min(x,y)=z unique y=z when z<x, any y∈[x,1] when equal; extra convention needed. Product gives y=z/x. Log transform ρ=−log Π, inf over ranks, exact union min and product conditional subtraction, π=b^{-κ} integer special case, zero↔∞. 1064 exact rational base2 comparisons zero mismatch. Task qualify real inf/attainment, zero domain, original Spohn/Halpern, not equivalence to probability. PE-12 §§5,10E.
+
+### MF-12-12 — Rank infinite-evidence conventions and success [X,C]
+Q4 min not arithmetic superadditive; Q5 ∞−∞=0 source convention yields rank0 for all nonempty events under impossible/infinite-rank evidence, e.g. κ(a,b)=(0,∞), condition b yields both possible; not ordinary successful hard conditioning. Empty evidence reset distinct from inconsistent theory or undefined update. Restrict ordinary update finite rank E, explicitly authorize reset otherwise. Task exact source convention and alternative revision policy, no use of ∞ as generic unknown. PE-12 §6.
+
+### MF-12-13 — Spohn conditionalization and uniqueness [D,P,F]
+For finite κ and partition nonempty cells, c_i=min rank in cell, target n_i min0, κ'(w)=κ(w)−c_i+n_i; proof normalization, target minima, preserved within-cell differences for finite targets, uniqueness for specified inputs, hard update special case ∞ others. Singleton target reachability no vacuity. 65 four-state profiles×7 bipartitions×5 finite targets=2275 checks, zero mismatch. Task qualify infinite targets, prior infinite cells, original theorem; no target evidence authorization from formula alone. PE-12 §7,10A.
+
+### MF-12-14 — Evidence orientation and update commutation [P,X,F,S]
+Spohn crossing example κ=(0,2,2,0), first bit1 target0/other2, second bit1 target0/other1, results (1,4,1,0) vs (2,3,3,0). Fixed penalties U_d=norm(κ+d), U_e U_d=norm(κ+d+e)=U_d U_e; fixed positive likelihood T_l=normalize(p·l), T_m T_l=normalize(p·l·m), same space and fixed admissible factors. 1216 shift checks,384 likelihood checks zero mismatch; not inference independent evidence. Result-based d_i=n_i−c_i depends on current κ; Jeffrey q_i/P(A_i) similar. Task prove and compare original Field/Shenoy; qualify ∞/zero cases and order-dependent evidence. PE-12 §7.
+
+### MF-12-15 — Historical AGM formula corrections and finite Harper link [P,X,F,S]
+Q6 p.42 *5 tautological antecedent Cn({α})=Cn({α})⇒all revisions same, contradict success+consistency p vs¬p. p.43 entrenchment formula missing Cn; κ=(0,0,1), E={b,c}, survivors ab,W plus bc miss b. 133 finite cases,63 raw closure failures,0 corrected mismatch. 2020 closure/restated extensionality verified. Older contraction and revision numbering preserved incl *6 Harper-style B∩B*¬A; finite core K∪M(¬A), vacuity/success/recovery conditions as PE-12 §8. Task original AGM proof, exact postulate variants, regularity. PE-12 §8,10B; MF-08/11-08.
+
+### MF-12-16 — Same full belief, different future rank revisions [P,X,C]
+Source p.45 positive Spohn strength n on complement yields identical zero core M(E) for all n>0. κ=(0,1,2), E={b,c}, n1 vs3 gives (1,0,1),(3,0,1), both core{b}; condition F={a,c} gives {a,c} vs {c}. Therefore current belief abstraction fails update congruence MF-10-15; ∞ hard update excludes revival via ordinary finite-rank conditioning. Task prove generalized state sufficiency, independent iterated revision original papers, no rank architecture adopted. PE-12 §8.
+
+### MF-12-17 — Labeled preferential states and quotient hazards [X,C,S]
+Historical §3.5 correct LLE, explicitly smoothness; source order on ModL yet applied to states, define state order/pullback. Distinct states s1,s2 label a, t label b, s1≺t≺s2; existential quotient edges a≺b,b≺a cycle although original strict order valid. Not theorem no alternative semantics-preserving quotient. Task formalize label equivalence, definable evidence, smoothness and operation preservation; historical vs 2020 Q1/Q2 plus public KLM2 error and rank inequality confirmed, reuse MF-11-04/05/21. PE-12 §8–9.
+
+### MF-12-18 — Edition-aware mathematical evidence and typed epistemic operations [C,F]
+One source lineage, distinct version claims and correction provenance. LS2/4/5/8/9 evidence ledger PE-12 §§0,9–11. 2275 Spohn,133 revision,1216 fixed shifts,384 fixed likelihood,1064 log comparisons; exact bounded tests, proof qualifications pending. Typed evidence factual/model/center/rule, result vs evidence-oriented, context/algebra, support/credence/rank/possibility, acceptance separate. Candidate mathematical unification via operation-preserving equivalence, no universal architecture. Task reproduce finite checks, independent proof campaign and reconcile previous entries after Batch B and authorized review.
+
+### PE-12 proof queue and evidence ledger
+
+Extend existing groups A–G: MF-12-01–03 representational expressivity, 04–08 probability/DS/threshold and factual vs inferential evidence, 09–14 infinite closure/conditionalization/update algebra, 15–17 revision/quotients and 18 integrated obligations. Source differences not independent evidence. PE11-Q1 and Q5b verified in public 2020 wording during targeted fact-check; historical correct KLM2 and explicit smoothness, historical *5 and missing Cn confirmed in actual PDF, 2020 repaired. Exact public archive bibliography and wording checked, no original cited proofs examined, KOPS resolver unavailable. Prior 178 identifiers preserved and not requalified. No actual literature review, code, CI or official OI change.
+
+**Current stop (revision 7):** PE-01..12 extracted; Batch A 12/12, Batch B 0/20. All 196 grouped MF entries pending final qualification. Next Batch B PE-13 only after owner continuation and ordering; no S01–S12 restart or mathematical qualification campaign started.
