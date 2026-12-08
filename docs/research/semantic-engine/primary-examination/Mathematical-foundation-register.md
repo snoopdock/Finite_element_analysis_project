@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-18
+# Mathematical foundation register — PE-01 through PE-19
 
-**Revision 13 | 2026-12-08 | PE-18 counterarguments and counterexamples examination and mathematical extraction.**
+**Revision 14 | 2026-12-08 | PE-19 complete enumerative inductions examination and mathematical extraction.**
 
-Inventory: 266 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11), all qualification pending.
+Inventory: 276 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-18 completed within manuscript examination scope; Batch A complete, Batch B 6/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-19 completed within abstract examination scope; Batch A complete, Batch B 7/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -1008,4 +1008,44 @@ Counterargument requires independently established model admissibility, all prem
 
 Extend existing groups A–G: MF-18-01–04 form/witness algebra/coverage; 05 minimal search; 06–08 quantified witness correspondence and exhaustive verification; 09–11 epistemic scope and admission. Q1–Q10 in PE-18, no literal error in six examples, final quantifier asymmetry qualified. Executed tests §9:240 relation profiles, three shapes24/192/512,64 categorical profiles,27 partial profiles/64 completions,2048 minimal-distance profiles. Prior255 identifiers preserved, not requalified. No broad literature review, code, CI or official OI changes.
 
-**Current stop (revision 13):** PE-01..18 extracted; Batch A12/12, Batch B6/20. All266 grouped MF entries pending final qualification. Next PE-19 U10 after owner continuation. S01–S12 ON HOLD.
+**Historical stop (revision 13):** PE-01..18 extracted; Batch A12/12, Batch B6/20. All266 grouped MF entries pending final qualification. Next PE-19 U10 after owner continuation. S01–S12 ON HOLD.
+
+## 21. PE-19 — Complete enumerative induction, coverage and termination boundaries
+
+Source [PE-19](PE-19-U10-complete-enumerative-inductions.md), Corcoran 2006 U10 one-page abstract. All PENDING. LS2/4/5/8/9 applied, full visual/text review and exact hash prefix match, embedded annotation p165, ScholarGPT bibliography and targeted publication lists support pp165–166; original issue not collated. Source COM/INC independently reconstructed, omega boundary not fully proved.
+
+### MF-19-01 — Complete induction sentence and naming coverage [D,P,X,F]
+Classical FOL equality, n≥1 constants c_i, δ_n(x)=∨_i x=c_i, D_n=∀xδ_n(x). D_n iff names denote every domain object; not unique names or exact n objects. Pairwise distinct plus D_n gives exact n; k equality classes plus coverage exact k. Uniform free substitution binding-safe.312 denotation/predicate profiles on3 elements,n1..3,48 covered,51 named-only false positives among264 noncovered,0 covered. Task proof, language/term/sort and identity assumptions. PE-19 §§2,5,9B.
+
+### MF-19-02 — Theorem COM: finite enumerative completeness [S,P]
+n-complete(T) iff T⊢D_n. Necessity each δ_n(c_i) logical theorem by reflexivity/disjunction; apply n-completeness. Sufficiency assume all φ(c_i) and D_n, arbitrary fresh y, disjunction of y=c_i, equality substitution yields φ(y) in each branch, universal generalization. Standard calculus and closed premises required; not proof search guarantee or completeness of theory deciding every sentence (singleton P unknown). Task independent verify original theorem/proof and exact side conditions. PE-19 §3.
+
+### MF-19-03 — Theorem INC: finite enumerative inconsistency [S,P,X]
+n-inconsistent iff T⊢¬D_n. If ¬D_n use δ_n instances; conversely witness all φ(c_i) plus ¬∀φ, assume D_n and apply COM proof, contradiction, negate D_n. Classical ¬D_n means some unnamed object. T∪{D_n} inconsistent iff T⊢¬D_n; ordinary consistency compatible (two-element model one name). Task proof, inconsistency/epistemic distinction. PE-19 §4.
+
+### MF-19-04 — Four metatheoretic coverage statuses [P,X,F]
+COM/INC not complements. Consistent T: closure entailed, nonclosure entailed or neither; mixed models witness neither. Inconsistent T both, not factual coverage. 16 structures fixed two-element D,2 constants,one unary predicate;65536 families (incl empty), six matrix tests incl δ;255 cover-only/255 noncover-only/65025 mixed/1 empty,zero disagreement with semantic D_n/¬D_n.393216 matrix-family profiles, not exhaustive syntax/actual proof search; analytic theorem broader. Task prove under sound complete semantics and distinguish unknown from negative. PE-19 §§5,9A.
+
+### MF-19-05 — Query-relative domain closure [P,X,C]
+Global D_n necessary for theory-wide COM because δ expressible, not for individual universal already derivable. Restricted ∀x(G→δ_n) plus every named instance of G→P yields ∀x(G→P), require relevant membership/applicability and coverage. Non-G absence not false without proof. Task sorted scopes, local closure and comparison MF-16-05/18-08. PE-19 §6.
+
+### MF-19-06 — Representative completeness under invariant predicates [P,X,F]
+E equivalence on D, R hits every class, P E-invariant ⇒ P true on R iff true on D. If all saturated predicates expressible, coverage necessary for uniform guarantee (omitted class complement). Noninvariant predicates fail despite coverage; tuple queries need admissible tuple-class coverage and invariance, no independent-coordinate assumption.3840 partition/R/P profiles on4 elements,1504 invariant,89 covering/151 noncovering partition-R pairs,0 invariant false positives under coverage,all missing pairs have invariant counterpredicate,158 noninvariant false positives despite coverage. Task proof and relation to MF-15-05/16-05/17-08. PE-19 §§6,9C.
+
+### MF-19-07 — Reachable-set coverage certificate [P,X,F]
+Fixed G,r, candidate S contains r and all outgoing successors from S ⇒ Reach(r)⊆S (path induction); path from r for every s∈S ⇒ S⊆Reach; together exact equality. Closed overapprox possible, observed missing edge invalidates actual coverage, root reach not all source inventory.512 directed graphs incl loops×3 roots×8 subsets=12288 profiles,2688 closed,1536 exact,1152 strict overapproximations,0 mismatch. Task proof, complete adjacency and extraction correspondence, no backend validation. PE-19 §§7,9D.
+
+### MF-19-08 — Finite termination versus semantic completeness [D,P,C]
+Finite fixed V, monotone traversal and complete terminating local enumeration ⇒ at most |V|-1 new vertices after root; fixed point relative to admitted operations not domain exhaustion. Budget stop not fixed point; source/version, relevant universe, representative map, identity, coverage evidence and instance results separate. Universal/negative admission requires coverage or independent proof; missing data not global negation. Task formalize certificate and termination conditions, no production schema. PE-19 §7; MF-06-09/18-11.
+
+### MF-19-09 — Omega-instance and non-reducibility boundaries [D,S,P,X,C]
+Numeral terms s^k(0) distinct from finite names; omega-complete/omega-inconsistent definitions analogues, ordinary induction separate. Compactness with fresh d≠each numeral and standard model gives unnamed element, not source's exact theorem. Scoped proof INC no single σ in L(0,s,P): T={P(each numeral)}∪{¬∀P} omega-inconsistent but ordinary model N∪{*}; each finite subset standard numeral-exhaustive model, omega-consistent. Finitary proof of σ would transfer to finite subset, contradiction. Task verify compactness/finitarity and original exact narrower signature; source second-order and exact non-reducibility statements pending, not full proof. PE-19 §8.
+
+### MF-19-10 — Scoped omega-completeness non-reducibility with fresh predicates [P,S,C]
+For classical FOL language with infinitely many independent unary predicates and numeral terms, suppose σ characterizes omega-completeness for all theories. Full theory of numeral-exhaustive standard M omega-complete, so M⊨σ; pick unused P, compactness yields σ-model with unnamed d; assign P exactly numeral denotations. Theory {σ}∪{P(each numeral)} entails σ but not ∀P by model, not omega-complete. Contradiction. Not proof for source exact finite signature; compactness standard result pending qualification, no algorithmic assertion. Task independently verify proof and scope, source 1997 abstract later. PE-19 §8.
+
+### PE-19 proof queue and evidence ledger
+
+Extend existing groups A–G: MF-19-01–04 domain exhaustiveness and source theorems; 05–06 query/representative coverage; 07–08 graph certificate and termination; 09–10 omega boundaries. Q1–Q8 in PE-19; exact finite tests §9 (65536 families,312 denotation profiles,3840 representative profiles,12288 reachability profiles). Prior266 IDs preserved, not requalified. Targeted metadata only; no broad literature review, code, CI or official OI changes.
+
+**Current stop (revision 14):** PE-01..19 extracted; Batch A12/12, Batch B7/20. All276 grouped MF entries pending final qualification. Next PE-20 U11 after owner continuation. S01–S12 ON HOLD.
