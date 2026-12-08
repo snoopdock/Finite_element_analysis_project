@@ -1917,3 +1917,10 @@ R3a accepted: 48061977090, 2047/53/138, 40/40 certificate tests, 12 corruption a
 #### OI-10 R3b — frontier transition predicate
 
 [Specification](AE-46-S1.21-OI-10-R3b-Frontier-Transition-Predicate.md): sufficient distance-preserving transport predicate, distinguish active incidence bag and diagnostic path projection; 38 matrix cases, four commitment/context refusals and one predicted order-insensitive identity / order-sensitive witness counterexample. G3.0.77 expected 2090/53/139, 112 modules, 2673 leaves. New OI-10/12/14 hypothesis logged; no optimized task omission, no production changes; R4 gated.
+
+
+**Measured R3b acceptance:** run 48078178739, job 147518706073, source 4d027ecc6a61e84aed38cee263b2f8aa8f90c5de, engine d91756632aab8d6fa9d1989438efd86df37816a3, G3.0.77, 2090/2090 targeted, 53 independent, 139 reconstruction-named properties, 43/43 new cases. Artifact 16176815830 SHA-256 a5f69fa43ff1d8dc3599573b0a1f5f6d3b1400499a9ae73e17630ccb516fae53; CAS 9438f85a148ab7dbad984757cd0d83fd3730b53b868f771fcbe238e322ae6d9a. JUnit order_collision confirms same snapshot, graph/analysis identity, distance transport and active bag, different evidence and both legacy/R2 zero tasks. R3b accepted as finite characterization only; no omission authority.
+
+#### OI-10 R3c.1 — identity and order characterization
+
+[Specification](AE-46-S1.21-OI-10-R3c.1-Identity-Order-Characterization.md): 40 permutation/operation/backend contrasts, eight budget controls, four memory controls, two Reference mutation guard controls. G3.0.78 predicted 2144/53/140, 113 modules, 2676 leaves. R3c.2 identity contract, R3c.3 alternatives, R3c.4 implementation, R3c.5 independent qualification gated. R4/production/default activation/optimized omission HOLD; no runtime changes.
