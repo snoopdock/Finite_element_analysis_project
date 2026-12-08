@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-31
+# Mathematical foundation register — PE-01 through PE-32
 
-**Revision 26 | 2026-12-08 | PE-31 belief-like representations, epistemic measurement and causal use extraction.**
+**Revision 27 | 2026-12-09 | PE-32 distributed constraint satisfaction, emergent schemata and sequential control extraction; primary-source campaign closure.**
 
-Inventory: 434 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10; PE-23: 12; PE-24: 14; PE-25: 13; PE-26: 10; PE-27: 17; PE-28: 12; PE-29: 16; PE-30: 16; PE-31: 15), all qualification pending.
+Inventory: 452 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10; PE-23: 12; PE-24: 14; PE-25: 13; PE-26: 10; PE-27: 17; PE-28: 12; PE-29: 16; PE-30: 16; PE-31: 15; PE-32: 18), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-31 completed within supplied arXiv-v2 examination scope; Batch A complete, Batch B 19/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-32 completed within supplied chapter examination scope; Batch A complete, Batch B complete (20/20). S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -1642,4 +1642,68 @@ Conditionalization requires positive evidence mass and fixed update assumptions,
 
 Q1–Q9 in PE-31. Source-reported empirical results not independently replicated. Executed §11:121+15625+16+4+4+16+2=15788 outer units; oracle330 separate; exact finite mathematical checks not real LLM tests. Prior419 IDs preserved, not requalified. Targeted ScholarGPT arXiv and DOI metadata only; no broad review, code, CI or official OI changes.
 
-**Current stop (revision 26):** PE-01..31 extracted; Batch A12/12, Batch B19/20. All434 grouped MF entries pending final qualification. Next PE-32 U32 after owner continuation. S01–S12 ON HOLD.
+**Historical stop (revision 26):** PE-01..31 extracted; Batch A12/12, Batch B19/20. All434 grouped MF entries pending final qualification. Next PE-32 U32 after owner continuation. S01–S12 ON HOLD.
+
+## 34. PE-32 — Distributed constraint satisfaction, emergent schema and sequential control
+
+Source [PE-32](PE-32-U32-schemata-and-sequential-thought-processes-in-pdp-models.md), U32 Rumelhart et al. 1986 MIT Press ch14 pp7–57,51pp exact local hash recorded (prior source register lacked hash). ScholarGPT three matching-title records with edition/author-list limitations, 1986 bibliography corroborated. All page layouts and substantive sections examined, critical formula/panels visually checked. LS2/4/5/8/9. All PENDING.
+
+### MF-32-01 — Distributed pattern versus semantic object [D,P,X,C]
+Source pp8,20–21,56 schema coalition not individual unit or stored object. Distinguish topology/weights/activations/dynamics/decode/truth. Neural fit not logical support, semantic definition or calibrated belief. PE-32 §2; PE-03,MF-31-02.
+
+### MF-32-02 — Goodness function normalization and additive field [D,P,X,C]
+p11 displayed net lacks plus, prose additive; p13 symmetric double sum without half. With W symmetric zero diagonal, G*=1/2 aᵀWa+eᵀa, ΔG*=δh_j. Literal printed G fails ascent for w=-2,e=(3,0),state01→11, G*+1, printed -1. Explicit correction or counting convention required, no claim implementation used defective expression. PE-32 §3.
+
+### MF-32-03 — Bounded continuous relaxation and nonfinite convergence [D,P,X,C]
+a'=a+h(1-a) for h>0 else a+ha, |h|≤1 preserves interval; clipping or bounded step needed outside. B45 profiles16 overshoots, clipped monotone. h=.5 from0 approaches1 but never exact finite; interior h=0 stationary may saddle. Bounded objective values converge, not automatically states or global optimum. PE-32 §3.
+
+### MF-32-04 — Finite asynchronous ascent and local/global separation [D,P,X,C]
+Fixed finite binary symmetric W, fixed e, tie hold; strict changes raise G*, ≤2^n-1; fair sweeps stop at coordinate local max. w3,b=-1 each gives 00 local vs11 global. A3375 nets,27000 states,81000 coordinates,31320 strict,7524 fixed,1902 suboptimal. No finite continuous or runtime theorem. PE-32 §3.
+
+### MF-32-05 — Synchronous, asymmetric and changing-input limits [D,P,X,C]
+Synchronous negative interaction can oscillate or decrease G*; A91 decreases. Asymmetric two-node example cycles with coordinate updates; changing e alters potential at fixed a. Fixed landscape ascent not outer-loop termination. PE-32 §§3,8; MF-26-09,29-10.
+
+### MF-32-06 — Projected goodness envelope versus feasible trajectory [D,P,X,C]
+H(c)=max_{π(x)=c}G*(x), projection merges distinct states. F8 microstates G=2x1+x2-4x1y+4x2y, counts projection peak2→5 but actual100→101 2→-2. Plane slices not whole landscape or reachability, basin depends on schedule/start distribution. PE-32 §4; MF-12-17.
+
+### MF-32-07 — Clamping versus finite bias [D,P,X,C]
+Clamp restricts state space; external bias changes G. M>|e_j|+sum|w_ji| ensures sign under bounded other activations; E500 profiles pass. Not instant exact continuous clamp or future-weight guarantee. PE-32 §5.
+
+### MF-32-08 — Hard admissibility versus soft penalties [D,P,X,C]
+Finite nonempty feasible set, v=0 feasible and≥1 outside, M>range(f) implies all global maximizers feasible, not local optimizers. G3773 profiles,321 allow infeasible maxima,2068 bound cases all pass. Mutual inhibition not exactly-one, evidence authority cannot be traded against fit. PE-32 §5; MF-30-09.
+
+### MF-32-09 — Pairwise log odds versus agreement frequency [D,P,X,C]
+w=ln(p00p11/p01p10), sign determinant/covariance. Positive table 800,99,100,1 agrees majority yet OR<1; converse possible. C4096 tables,160 independence,60+60 sign mismatches. Source prose corrected, odds formula retained. Association not causation or implication. PE-32 §6.
+
+### MF-32-10 — Smoothing and log-linear intercept qualification [D,P,X,C]
+Positive cells required, source .00001 smoothing. For exact two-bit Gibbs coefficients b1=ln(p10/p00),b2=ln(p01/p00), not general marginal log odds; example counts1,1,1,4. No attribution of exact Gibbs claim to source. Finite counts not impossibility proof. PE-32 §6.
+
+### MF-32-11 — Higher-order distribution nonidentification [D,P,X,C]
+D even parity atoms3/16 odd1/16, reverse in other; identical pair marginals1/4 and marginals1/2, w/b zero, P111 differs1/16 vs3/16. Pairwise data insufficient for full joint semantics, require higher-order constraints or validated latent factors. PE-32 §6; MF-27-13/31-09.
+
+### MF-32-12 — Prototype illustration and dataset limits [D,P,X,C]
+40 room descriptors,80 descriptions from two subjects, modified data not formal experiment; no raw weights/held-out validation. 2^40 state space, reported five prototypes under described starts not global count. Fig11 A free/B bed/C oven vs caption assignments, Fig5/6 and Fig10 identifier discrepancies. PE-32 §§6–7.
+
+### MF-32-13 — Context-sensitive defaults and overlapping subschemata [D,P,X,C]
+Source size slot, bed+sofa context, window/drapes two local maxima; default neither can be higher even if both jointly better than mixed. Coalitions not unique partitions or tree; default filled not independently verified evidence. PE-32 §7.
+
+### MF-32-14 — Presence versus object occurrence and role [D,P,X,C]
+Single has-chair bit cannot distinguish one/two chairs; source explicitly acknowledges and proposes role-specific subsets. Preserve object/occurrence/role/context identity and cardinality, do not collapse patterns by similarity. PE-32 §7; MF-15/30-01.
+
+### MF-32-15 — Macrostate transition sufficiency and bounded control [D,P,X,C]
+Shared pattern sequential use not universal ban on parallel representation. Deterministic quotient requires same next macrostate for each action across fibers; clear-first-bit witness 10/01. Changing inputs and rule/evidence versions break fixed potential/recurrence assumptions. Timing/consciousness speculative. PE-32 §8; MF-09-20/29-10.
+
+### MF-32-16 — Predicted versus observed state and external proof artifact [D,P,X,C]
+Source Figs14–15 feedback/world model, imagined language, external representations. Simulation not independent evidence; preserve child context and actual authorized transition receipt. I4096 set triples,256 premise cases valid syllogism; arithmetic343×822=281946. Validity separate from cognitive explanation, artifact must be checked. PE-32 §8; MF-24-10/31-15.
+
+### MF-32-17 — Single simulated trajectory versus adversarial guarantee [D,P,X,C]
+Source 67-unit network (9+18+40), eight lines×5 detectors; center4/corners3/edges2. H5478 legal boards,4520 nonterminal,3191 move-value-sensitive,7861 own moves with winning and nonwinning opponent replies. Corner opening vs center reply draw, other replies allow forced win. Independent minimax not source network replay. PE-32 §9.
+
+### MF-32-18 — Soft search and certified admission contract [D,P,X,C]
+Separate goal/heuristic score, admissible state, local/global optimality certificate, independently checked proof/evidence, actual effect and bounded stop. Source goal/timing/cognitive claims speculative, no LLM equivalence or selected architecture. PE-32 §§10–12; MF-28/29/30/31.
+
+### PE-32 proof queue and evidence ledger
+
+Q1–Q9 in PE-32. Printed normalization and net notation, bounded updates, odds sign, figure identity, local/global and projection, context/simulation boundaries. Executed §11:81000+45+4096+2+500+8+3773+5478+4096=98998 outer units, nested checks separate; no source code or production tests. Prior434 IDs preserved, not requalified. Targeted ScholarGPT and bibliography only. No broad review, code, CI or official OI changes.
+
+**Current stop (revision 27):** PE-01..32 extracted; Batch A12/12, Batch B20/20 complete within declared scopes. All452 grouped MF entries pending final qualification. Primary-source campaign closed; next owner-directed cross-source reconciliation and proposed literature-review roadmap refinement, not automatic review. S01–S12 ON HOLD. Separate mathematical qualification after authorized literature review.
