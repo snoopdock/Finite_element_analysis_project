@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-14
+# Mathematical foundation register — PE-01 through PE-15
 
-**Revision 9 | 2026-12-08 | PE-14 type-occurrence-token examination and mathematical extraction.**
+**Revision 10 | 2026-12-08 | PE-15 equality and identity examination and mathematical extraction.**
 
-Inventory: 222 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10), all qualification pending.
+Inventory: 234 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-14 completed within abstract examination scope; Batch A complete, Batch B 2/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-15 completed within abstract examination scope; Batch A complete, Batch B 3/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -836,4 +836,50 @@ Repeated assertion occurrences may share origin; same content not proof shared o
 
 Extend existing groups A–G: MF-14-01–05 realization/representation/combinatorics; 06–09 version/identity/units/binding; 10 provenance. Q1 elementary counts confirmed under profile, Q2 physical/digital realization qualification, Q3 historical applications and prevalence unverified. Finite tests §8 exact counts and scope, no new paper review, code, CI or official OI change. Prior212 identifiers preserved, not requalified.
 
-**Current stop (revision 9):** PE-01..14 extracted; Batch A12/12, Batch B2/20. All222 grouped MF entries pending final qualification. Next PE-15 U16 after owner continuation. S01–S12 ON HOLD.
+**Historical stop (revision 9):** PE-01..14 extracted; Batch A12/12, Batch B2/20. All222 grouped MF entries pending final qualification. Next PE-15 U16 after owner continuation. S01–S12 ON HOLD.
+
+## 17. PE-15 — Equality, identity and operation-compatible equivalence
+
+Source [PE-15](PE-15-U16-equality-and-identity.md), John Corcoran and Anthony Ramnauth (2013), U16 one-page abstract. All PENDING. LS2/4/5/8/9 applied, full exact file and visual check, hash prefix match, ScholarGPT bibliography. Tarski original edition not examined. Formal extensions ours, not attributed to source or claimed novel.
+
+### MF-15-01 — Strict identity, denotation and uniqueness [D,P,X]
+Δ_D diagonal; (x=z∧y=z)⇒x=y valid, antecedent satisfiable unless x≠y imposed. Source's "two things" presupposes distinct objects, not different names/variables. ∀x,y(C(x)∧C(y)⇒x=y) at most one, existence separate. Standard semantics no unique-name assumption. Task prove and distinguish plural wording, occurrence/denotation, open-world existence. PE-15 §2; MF-14-06.
+
+### MF-15-02 — Typed magnitude equality and units [D,P,C]
+For total exact m:D→M, E_m iff m(x)=m(y), equivalence, Δ⊆E_m, equality iff m injective. Injective unit transformation preserves kernel; rounding may coarsen, dimension and context/version matter, point/difference conversions distinct. Partial m equality restricted to defined domain; unknown not zero or unequal. Task prove and identify profile/measurement assumptions, no general physical scalar for all equivalences. PE-15 §3.
+
+### MF-15-03 — Kernel refinement and factorization [P,X,F]
+E_m⊆E_n iff unique h:im(m)→im(n) with n=h∘m; equal kernels iff h bijective. Every equivalence kernel of quotient map; intersection kernel of tuple, union not necessarily transitive, m=(0,0,1),n=(0,1,1) mixed chain fails. 27 maps on3 labels yield all5 partitions, counts3 universal,6 each remaining. Task proof, profile granularity and mixed equality, not ontology claim. PE-15 §3,9A.
+
+### MF-15-04 — Object identity versus expression substitution [P,X,C]
+Co-denoting terms 2+2 and4 replace in extensional arithmetic, syntactic/proof transformation nontrivial; fixed-object replacement trivial. Equality elimination R(b),a=b⇒R(a); binding/denotation/extensional profile required, quotation/belief not generally substitutive on reference. Equal-length segments [0,1],[2,3] differ contains0. Task exact substitution lemma, opacity and occurrence/authorization, source Q4. PE-15 §4; MF-07-06/13-07.
+
+### MF-15-05 — Congruence and exact total/partial quotient [D,P,X]
+For F:D^k→D, unique quotient Fbar commuting with q iff E compatible (coordinatewise equivalent inputs imply equivalent outputs), equivalently each argument substitution. Typed products/output equivalence generalization. Partial F requires domain saturated plus output compatibility to preserve/reflect definedness; a E b, F(a)=c, F(b) undefined fails. Task proof, output status and partiality distinction; MF-10-15 specialization. PE-15 §5.
+
+### MF-15-06 — Counting compatible operations [P,F]
+Finite partition sizes s1..sr, k-ary total compatible operation count product over input block tuples i of sum_j s_j^(product_l s_i_l), independent choices of output block and assignments. Partial adds one all-undefined choice per input block. n3 binary 98415 partition/table pairs,43191 compatible (19683 each extreme,1275 each2+1), zero factorization/substitution disagreement;320 partial unary pairs,164 compatible (64/28/24×3),zero mismatch. Task independently prove combinatorial formula and reproduce, no general semantic prevalence. PE-15 §§5,9B-C.
+
+### MF-15-07 — Relational quotient and path lifting [P,X,C]
+Existential vs universal relation projection agree iff relation constant on class tuples. a→b,c→d with b E c induces quotient a→[b,c]→d, original no a→d path; property-equivalence merge may introduce spurious path. True identity and extensional semantics different, absence of recorded edges not negative. Task define exact path lifting/correspondence and overapproximation, scope and roles, not universal ban on quotient. PE-15 §5; MF-12-17/13-16.
+
+### MF-15-08 — Metric tolerance versus equivalence closure [P,X,F]
+d(x,y)≤ε reflexive symmetric not generally transitive (0,1,2 ε1). Component closure may join 0,nε arbitrarily distant; path length n yields nε bound, not original tolerance. On 6 values,216 triples per ε1/2,8/16 transitivity counterexamples. Task qualify metric/profile and exact vs approximate/candidate matches, no clustering policy adopted. PE-15 §6,9E.
+
+### MF-15-09 — Partial attributes and possible/necessary magnitude equality [P,X,C]
+Common-known-field agreement not transitive A color red,size1; B size1,shape round; C color blue,shape round. Intervals [0,1],[1,2],[2,3] overlap adjacently not globally. Independent interval product: possible equality iff intersection nonempty, necessary iff same singleton; correlated constraints can alter criterion. Task prove and distinguish applicability, evidence/unknown, exact equality vs possible equality, global simultaneous constraints. PE-15 §6.
+
+### MF-15-10 — Pure identity/disequality graph consistency and positive completeness [P,X,F]
+Finite names, unrestricted nonempty domain, no unique names/functions/background, positive undirected graph and negative constraints. Consistent iff no negative within positive component; distinct element per component model. For consistent theory identity entailed iff same component; path witness or distinct-component model. 4096 theories on4 names,15 possible partitions,470 consistent,3626 inconsistent, zero graph/partition consistency mismatch. Task proof, cardinality/type/background boundaries and authorized inputs. PE-15 §7,9D.
+
+### MF-15-11 — Exact negative identity entailment and open-world unknown [P,X,F]
+Under MF-15-10 conditions disequality entailed iff negative edge across queried components. If no such edge, merge just those two components to model equality, keep separate to model disequality; unknown witnessed both. No negative transitivity; inconsistency separate from factual admission. 2820 queries,900 equal/1380 distinct/540 unknown,zero mismatches. Task prove/reproduce, constraint scope and evidence paths, not arbitrary absent edge→false. PE-15 §§7,9D.
+
+### MF-15-12 — Geometric magnitude versus congruence and source scope [P,C,S]
+Equal distinct nondegenerate segment halves, translation infinitely many equal length in unrestricted Euclidean domain; degenerate/infinite line caveats. Circle uniqueness proof at-most-one separate from existence. Isometry group orbit relation equivalence; segment congruence length equality, rectangle1×4 vs2×2 same area not congruent; triangle SSS proof pending. Units vs structured invariants, no theorem impossible numeric encoding. Tarski quotation/page claims only source reports, no original verification. Task exact geometry/group/measurement assumptions, source Q1–Q7 and typed equivalence transfer. PE-15 §§2,8–11.
+
+### PE-15 proof queue and evidence ledger
+
+Extend existing groups A–G: MF-15-01–04 identity/measurement/substitution; 05–07 congruence and quotient correspondence; 08–09 tolerance and uncertain evidence; 10–11 restricted equality graph completeness; 12 geometry/source scope. Exact finite checks PE-15 §9; 98,415 total operation/partition pairs,320 partial pairs,4096 constraint theories and2820 consistent-theory queries,27 maps,432 tolerance triples. All previous222 identifiers retained, not requalified. No actual literature review, code, CI or official OI change.
+
+**Current stop (revision 10):** PE-01..15 extracted; Batch A12/12, Batch B3/20. All234 grouped MF entries pending final qualification. Next PE-16 U02 historical reprint after owner continuation. S01–S12 ON HOLD.
