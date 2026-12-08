@@ -1911,3 +1911,9 @@ R2 accepted: 48054367114, 2007/53/137, 34/34, packaging exact 677/603 and 12 det
 #### OI-10 R3a — bounded frontier certificate pilot
 
 [Specification](AE-46-S1.21-OI-10-R3a-Frontier-Certificate.md): test-only checker for exact finite bounded distances by root, parent descent, closure/triangle inequality; actual reference/NetworkX full walks, independent literal oracle, 40 new cases. G3.0.76 expected 2047/53/138, 111 modules, 2670 leaves. No optimized task omission, no production changes; R3b transition predicate and R4 operational qualification gated.
+
+R3a accepted: 48061977090, 2047/53/138, 40/40 certificate tests, 12 corruption and two truncation refusals. Graph-relative finite labels only.
+
+#### OI-10 R3b — frontier transition predicate
+
+[Specification](AE-46-S1.21-OI-10-R3b-Frontier-Transition-Predicate.md): sufficient distance-preserving transport predicate, distinguish active incidence bag and diagnostic path projection; 38 matrix cases, four commitment/context refusals and one predicted order-insensitive identity / order-sensitive witness counterexample. G3.0.77 expected 2090/53/139, 112 modules, 2673 leaves. New OI-10/12/14 hypothesis logged; no optimized task omission, no production changes; R4 gated.
