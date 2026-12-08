@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-21
+# Mathematical foundation register — PE-01 through PE-22
 
-**Revision 16 | 2026-12-08 | PE-21 meanings of hypothesis examination and mathematical extraction.**
+**Revision 17 | 2026-12-08 | PE-22 meanings of non sequitur examination and mathematical extraction.**
 
-Inventory: 299 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9), all qualification pending.
+Inventory: 309 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-21 completed within abstract examination scope; Batch A complete, Batch B 9/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-22 completed within abstract examination scope; Batch A complete, Batch B 10/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -1137,4 +1137,44 @@ Finite deterministic available tests o_j, D_uv={j:o_j(u)≠o_j(v)} for opposite 
 
 Extend existing groups A–G: MF-21-01–04 epistemic roles, cells, refinement; 05–06 scoped conditional and branch coverage; 07–09 refutation and discriminating observations. Q1–Q8 in PE-21, no literal mathematical error identified in abstract, historical verification deferred. Executed checks §8:240 state and1040 nested profiles,4096 local and65536 branch profiles,736 prediction profiles,3600 observation and2048 selection profiles. Prior290 identifiers preserved, not requalified. Targeted ScholarGPT metadata only; no broad literature review, code, CI or official OI changes.
 
-**Current stop (revision 16):** PE-01..21 extracted; Batch A12/12, Batch B9/20. All299 grouped MF entries pending final qualification. Next PE-22 U14 after owner continuation. S01–S12 ON HOLD.
+**Historical stop (revision 16):** PE-01..21 extracted; Batch A12/12, Batch B9/20. All299 grouped MF entries pending final qualification. Next PE-22 U14 after owner continuation. S01–S12 ON HOLD.
+
+## 24. PE-22 — Claimed consequence, nonsequitur, scope and grounded graph inference
+
+Source [PE-22](PE-22-U14-meanings-of-non-sequitur.md), U14 single-author one-page abstract; full text/render examined. SHA-256 recorded; no prior U14 hash found in R4. ScholarGPT exact lookup unsuccessful; PhilArchive manuscript and related 2017 coauthored bibliography identified, not collated. LS2/4/5/8/9 applied. All PENDING.
+
+### MF-22-01 — Claimed inference and narrow nonsequitur [D,X,C]
+N(e) iff asserted deductive claim A(e,Γ,c) and Γ⊭_K c under exact profile. Distinguish invalid argument object from conclusion occurrence; absent claim differs from extraction unknown; false actual conclusion not necessary for invalidity. Literal discourse markers neither guaranteed necessary nor sufficient. Task define claim/scope/provenance admission and calibrate extraction. PE-22 §2; MF-01/02/14.
+
+### MF-22-02 — Three-state claim and verification axes [D,F,C]
+Separate claim ABSENT/UNRESOLVED/PRESENT and VALID/INVALID/UNRESOLVED semantic status; narrow defect requires admitted claim plus validated countermodel. 768 event/claim profiles (256 absent,256 unknown,81 present valid,175 present invalid), claim labels supplied, no parser test. Missing proof or timeout not invalidity; valid clears only encoded narrow claim. Task define authority and residual propagation. PE-22 §2.
+
+### MF-22-03 — Informative conclusion and opening-statement qualification [P,X]
+For nonempty K, ∅⊭c iff c nonvalid; {⊤} witnesses same if nonempty premises required. Any valid c follows from every Γ, hence universal opening-statement objection has tautology exception. Informative c can also be conclusion of valid {c} argument. Source meaning of informative conditional, dictionary claim unverified. Task qualify semantic/linguistic domain. PE-22 §3.
+
+### MF-22-04 — Scope, countermodels and nonvacuous premise strengthening [P,X,F]
+B=ModΓ,C=Mod c,D=B\C. Added R establishes entailment iff R∩D=∅; additionally B∩R∩C≠∅ for nonvacuity. Entailment monotone, satisfiability not. 4096 profiles,1105 invalid→valid,434 nonvacuous and671 vacuous. Additional assumptions do not establish original claim. Task verify scope and authority; no automatic premise insertion. PE-22 §4; MF-17/18/21.
+
+### MF-22-05 — Bounded missing-assumption selection [P,X,F,C]
+For finite candidate assumptions R_j, E_w={j:w∉R_j} for each bad world w. J establishes entailment iff hits all E_w; nonvacuity iff some good g satisfies every selected assumption. Search over g and restrict candidates to those true at g; no g means impossible. Distinguish from observation selection and information recovery. 4096 profiles,3217 valid,641 nonvacuous,175 repairable B,C pairs. Task verify admissible library, consistency, cost, provenance and solver witness. PE-22 §4.
+
+### MF-22-06 — Idempotence, semantic gain and pragmatic relevance [P,X,F,C]
+p⊨p∧p and converse. B∩C=B iff B⊆C, no model elimination; not zero communicative or proof value. 256 B,C profiles,81 zero gain,65 nonempty base→empty. Pragmatic appropriateness separate contextual predicate not determined by logical validity, graph distance or information gain. Task formalize explicit task-relative relevance, not universal relevance logic. PE-22 §5.
+
+### MF-22-07 — Scoped ordinal sequence protocol [D,X,C]
+Toy ordered-list transition i→i+1 under same scope; explicit start, nested scope, resumption and implicit markers required for wider use. A sequence violation is not logical invalidity. Candidate only, no parser or language-corpus test. Task specify grammar and permitted moves. PE-22 §5.
+
+### MF-22-08 — Conjunctive inference hyperedge and projection error [D,P,X,F]
+Rule U→v fires only when U⊆S. Nonempty-body binary projection fires when U∩S≠∅ and overapproximates closure, e.g. seed p and {p,q}→r. 512 profiles (3 nodes,6 potential rules,8 seed sets),72 strict projection overapproximations. Task verify typed hyperedge membership, scope and native adapter operation; no general graph entailment. PE-22 §6.
+
+### MF-22-09 — Grounded least fixed point for finite positive Horn fragment [P,X,F]
+F(S)=S∪{v: U→v admitted,U⊆S}, monotone/inflationary, ≤|V\S0| strict growth rounds. Limit equals intersection of closed supersets of S0; unsupported cycles cannot establish seedless facts absent admitted empty-body rule. All512 profiles agree with closed-superset oracle (same experiment as MF-22-08, not additional profiles). Task proof, trusted rule/seed admission, distinguish classical logic and nonmonotone TMS. PE-22 §6; MF-09.
+
+### MF-22-10 — Profile-bound countermodel and proof admission [D,X,C]
+Countermodel must satisfy every declared premise and falsify c under exact profile; invalidity is not timeout or missing proof. Validity needs checked proof or exhaustive justified model coverage. Claimed relation is not trusted proof rule; unknown extraction/profile remains residual. Task independently check encoding, evidence and authority, preserve occurrence/snapshot provenance. PE-22 §§2,6.
+
+### PE-22 proof queue and evidence ledger
+
+Extend existing groups A–G: MF-22-01–03 claim, occurrence and semantic status; 04–05 premise scope/strengthening; 06–07 semantic and pragmatic boundaries; 08–10 inference graph and admission. Q1–Q8 in PE-22. Finite checks §8: 768 claim,4096 library,4096 strengthening,512 Horn closure and256 information-gain profiles =9728 total; no production test. Prior299 grouped entries retained, not requalified. Targeted ScholarGPT and bibliography only; source-version discrepancy retained, no broad review, official OI changes, CI or code.
+
+**Current stop (revision 17):** PE-01..22 extracted; Batch A12/12, Batch B10/20. All309 grouped MF entries pending final qualification. Next PE-23 U20 after owner continuation. S01–S12 ON HOLD.

@@ -27,7 +27,7 @@ Order proposed by conceptual dependency, not upload order. PE-12 is historical v
 
 ## Batch B — resource-section sources (20), dependency-based order
 
-Proposed fixed order on owner-directed Batch B initiation: logical form/identity; consequence and discovery; knowledge/belief; maintenance; neural representations. See [source register](../Source-register.md). U02 is reprint of U01, not independent corroboration. Project design notes 001,003–006 outside academic-file count. PE-13 through PE-21 examined within their respective scopes; PE-16 edition comparison, not independent corroboration.
+Proposed fixed order on owner-directed Batch B initiation: logical form/identity; consequence and discovery; knowledge/belief; maintenance; neural representations. See [source register](../Source-register.md). U02 is reprint of U01, not independent corroboration. Project design notes 001,003–006 outside academic-file count. PE-13 through PE-22 examined within their respective scopes; PE-16 edition comparison, not independent corroboration.
 
 | PE | U-ID | Document | Status |
 |---|---|---|---|
@@ -40,7 +40,7 @@ Proposed fixed order on owner-directed Batch B initiation: logical form/identity
 | [PE-19](PE-19-U10-complete-enumerative-inductions.md) | U10 | CORCEI.1.pdf | EXAMINED_WITH_LIMITATIONS |
 | [PE-20](PE-20-U11-information-recovery-problems.md) | U11 | CORIRP.1.pdf | EXAMINED_WITH_LIMITATIONS |
 | [PE-21](PE-21-U12-meanings-of-hypothesis.md) | U12 | CORMOH.1.pdf | EXAMINED_WITH_LIMITATIONS |
-| PE-22 | U14 | CORMON.1.pdf | pending |
+| [PE-22](PE-22-U14-meanings-of-non-sequitur.md) | U14 | CORMON.1.pdf | EXAMINED_WITH_LIMITATIONS |
 | PE-23 | U20 | CORDLC-4.1.pdf | pending |
 | PE-24 | U18 | CORAEO.1.pdf | pending |
 | PE-25 | U19 | CORIKA.1.pdf | pending |
@@ -54,8 +54,8 @@ Proposed fixed order on owner-directed Batch B initiation: logical form/identity
 
 ## Continuity
 
-Read this index, the relevant PE record, [source register](../Source-register.md) and [R4 manifest](../Source-review-R4.md), then reopen the source. Never treat a summary or stored hash as a substitute for primary text. Existing official OIs and roadmap decisions remain unchanged. Current progress: 12/12 Batch A, 9/20 Batch B. PE-21 completed within abstract examination scope. Next PE-22 U14 only after owner continuation. Stop at each record's terminal disposition; no background execution.
+Read this index, the relevant PE record, [source register](../Source-register.md) and [R4 manifest](../Source-review-R4.md), then reopen the source. Never treat a summary or stored hash as a substitute for primary text. Existing official OIs and roadmap decisions remain unchanged. Current progress: 12/12 Batch A, 10/20 Batch B. PE-22 completed within abstract examination scope. Next PE-23 U20 only after owner continuation. Stop at each record's terminal disposition; no background execution.
 
 ## Mathematical foundation register (owner-directed)
 
-[Mathematical-foundation-register.md](Mathematical-foundation-register.md) retains all substantive mathematical developments, standard results, definitions, provisional proofs, counterexamples and formalizable conjectures from PE-01..21 as 299 stable grouped MF entries. Every entry remains pending independent qualification. Extend this same register after each subsequent PE; do not silently adopt pending results as implementation foundations. After both batches and the authorized literature review, perform a finite mathematical verification campaign with explicit proofs, references, countermodels, scope and dispositions. PE-22 remains pending until owner continuation. No S01–S12 restart or implementation authorization.
+[Mathematical-foundation-register.md](Mathematical-foundation-register.md) retains all substantive mathematical developments, standard results, definitions, provisional proofs, counterexamples and formalizable conjectures from PE-01..22 as 309 stable grouped MF entries. Every entry remains pending independent qualification. Extend this same register after each subsequent PE; do not silently adopt pending results as implementation foundations. After both batches and the authorized literature review, perform a finite mathematical verification campaign with explicit proofs, references, countermodels, scope and dispositions. PE-23 remains pending until owner continuation. No S01–S12 restart or implementation authorization.
