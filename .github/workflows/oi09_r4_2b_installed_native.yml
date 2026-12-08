@@ -1,0 +1,128 @@
+name: AE-46 OI-09 R4.2b Installed Optional Native Qualification
+run-name: OI-09 R4.2b — Stage1 installed graph-tool and isolated SNAP
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Expected exact Stage1 source commit
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  installed:
+    name: Installed — ${{ matrix.backend }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        backend: [graph-tool, snap]
+    env:
+      AE46_R4_BACKEND: ${{ matrix.backend }}
+      CONDA_OVERRIDE_ARCHSPEC: x86_64
+      AE32C_SNAP_WORKER_IMAGE: ae46-oi09-r4-2b-snap:ci
+      EXPECTED_SHA: ${{ inputs.expected_sha }}
+    steps:
+      - name: Checkout Stage1 (not dispatcher branch)
+        uses: actions/checkout@v4
+        with:
+          ref: stage1/section-uuids
+          persist-credentials: false
+      - name: Pin source and initialize detached directories
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE_SHA="$(git rev-parse HEAD)"
+          [[ "$SOURCE_SHA" == "$EXPECTED_SHA" ]]
+          [[ -z "$(git status --porcelain --untracked-files=no)" ]]
+          WORK="$(mktemp -d "$RUNNER_TEMP/oi09-r4-2b.XXXXXX")"
+          REPORT="$GITHUB_WORKSPACE/reports/oi09-r4-2b"
+          mkdir -p "$WORK/wheel" "$REPORT"
+          echo "AE46_SOURCE_SHA=$SOURCE_SHA" >> "$GITHUB_ENV"
+          echo "AE46_R4_WORK=$WORK" >> "$GITHUB_ENV"
+          echo "AE46_R4_REPORT=$REPORT" >> "$GITHUB_ENV"
+          echo "AE46_R4_CHECKOUT=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          printf '%s\n' "$SOURCE_SHA" > "$REPORT/source.txt"
+          git rev-parse HEAD^{tree} > "$REPORT/tree.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$REPORT/dispatcher.txt"
+          sha256sum .github/workflows/oi09_r4_2b_installed_native.yml tools/qualify_oi09_r4_1_installed.py tools/qualify_oi09_r4_2b_installed.sh .github/environments/e85-graph-tool.yml .github/snap-worker/Dockerfile .github/environments/e85-snap-python39-requirements.txt tools/snap_worker.py pyproject.toml > "$REPORT/source-inputs.sha256"
+      - name: Provision graph-tool environment
+        if: matrix.backend == 'graph-tool'
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: .github/environments/e85-graph-tool.yml
+          environment-name: ae32-e85-graph-tool
+          cache-environment: false
+          init-shell: bash
+      - name: Qualify installed graph-tool
+        if: matrix.backend == 'graph-tool'
+        shell: micromamba-shell {0}
+        run: |
+          set -euo pipefail
+          micromamba list --explicit -n ae32-e85-graph-tool > "$AE46_R4_REPORT/conda-explicit.txt"
+          PACKAGE="$(grep 'graph-tool-base-' "$AE46_R4_REPORT/conda-explicit.txt" | tail -n 1)"
+          case "$PACKAGE" in *"_100.conda") ;; *) echo "Unexpected graph-tool build: $PACKAGE"; exit 1;; esac
+          python -m pip install 'setuptools>=61' wheel
+          bash "$GITHUB_WORKSPACE/tools/qualify_oi09_r4_2b_installed.sh"
+      - name: Set up SNAP host Python
+        if: matrix.backend == 'snap'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build SNAP worker and record actual image identity
+        if: matrix.backend == 'snap'
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker build --pull --file .github/snap-worker/Dockerfile --tag "$AE32C_SNAP_WORKER_IMAGE" .
+          IMAGE_ID="$(docker image inspect "$AE32C_SNAP_WORKER_IMAGE" --format '{{.Id}}')"
+          echo "AE32C_SNAP_WORKER_IMAGE_ID=$IMAGE_ID" >> "$GITHUB_ENV"
+          echo "AE32C_SNAP_WORKER_IMAGE=$IMAGE_ID" >> "$GITHUB_ENV"
+          docker image inspect "$IMAGE_ID" > "$AE46_R4_REPORT/image-inspect.json"
+      - name: Qualify installed SNAP host and isolated worker
+        if: matrix.backend == 'snap'
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash "$GITHUB_WORKSPACE/tools/qualify_oi09_r4_2b_installed.sh"
+      - name: Verify installed receipt completeness and tracked source preservation
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$AE46_SOURCE_SHA" ]]
+          [[ -z "$(git status --porcelain --untracked-files=no)" ]]
+          python - <<'PYTHON'
+          import hashlib,json,os,pathlib,xml.etree.ElementTree as ET
+          report=pathlib.Path(os.environ["AE46_R4_REPORT"])
+          root=ET.parse(report/"targeted.xml")
+          cases=root.findall(".//testcase")
+          assert len(cases)==18==len({(c.attrib["classname"],c.attrib["name"]) for c in cases})
+          assert all(not any(c.find(t) is not None for t in ("failure","error","skipped")) for c in cases)
+          props=[p for p in root.findall(".//property") if p.attrib["name"].startswith("oi09_r4_2b_")]
+          assert len(props)==18==len({p.attrib["name"] for p in props})
+          manifest=json.loads((report/"source.json").read_text())
+          assert hashlib.sha256((report/manifest["wheel"]).read_bytes()).hexdigest()==manifest["wheel_sha256"]
+          for p in props:
+              v=json.loads(p.attrib["value"])
+              assert v["source"]==manifest["commit"] and v["backend"]==manifest["backend"]
+          for name in ("capture","legacy-bound","legacy-ambiguous","unknown"):
+              directory=report/"archives"/name
+              scope=json.loads((directory/"scope.json").read_text())
+              assert hashlib.sha256((directory/(scope["archive_sha256"]+".json")).read_bytes()).hexdigest()==scope["archive_sha256"]
+          PYTHON
+      - name: Record recursive evidence digests
+        if: always()
+        shell: bash
+        run: |
+          if [[ -d reports/oi09-r4-2b ]]; then
+            (cd reports/oi09-r4-2b && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          fi
+      - name: Upload evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oi09-r4-2b-${{ matrix.backend }}-${{ github.run_id }}
+          path: reports/oi09-r4-2b/
+          if-no-files-found: error
+          retention-days: 30
