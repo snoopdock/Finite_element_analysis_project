@@ -1924,3 +1924,10 @@ R3a accepted: 48061977090, 2047/53/138, 40/40 certificate tests, 12 corruption a
 #### OI-10 R3c.1 — identity and order characterization
 
 [Specification](AE-46-S1.21-OI-10-R3c.1-Identity-Order-Characterization.md): 40 permutation/operation/backend contrasts, eight budget controls, four memory controls, two Reference mutation guard controls. G3.0.78 predicted 2144/53/140, 113 modules, 2676 leaves. R3c.2 identity contract, R3c.3 alternatives, R3c.4 implementation, R3c.5 independent qualification gated. R4/production/default activation/optimized omission HOLD; no runtime changes.
+
+
+**Measured R3c.1 acceptance:** run 48085520177, job 147544839413, source 08d95029eecca045210ba891a01693e2e78062a8, central engine 1e8d6e00ffe1857554438f79d621e91d577a51b3, G3.0.78, 2144/2144 targeted, 53 independent, 140 reconstruction-named, 54/54 new (33 equal and 21 different diagnostic projections, all equal graph/analysis IDs). Zero failures/errors/skips; 113 selected, 363 deferred. Artifact 16177683989 SHA-256 cb21407648e5662b74347015f78f0cd79694f74bde591098fad423ec7e62bb9a; report 06438f6dcbab2a6f4bdbf775fd6ba8640d31b8efe45c4bb1ca2c18e3d42a22c4; CAS ed2b17b45c36f144f0c27f92a328c5c0c8032c2971373d37bd427b6b004537e1. Downloaded archive inspected, detached JSON digests and nested member bytes match; workflow independently verified provenance. All four memory controls and both mutation controls measured as predicted. Reference and NetworkX only; green characterization is not repair.
+
+#### OI-10 R3c.2 — formal identity contracts
+
+[Specification](AE-46-S1.21-OI-10-R3c.2-Formal-Identity-Contracts.md): six identity dimensions with separate logical instance and attempt, explicit non-implications, 22 tests including real capture and finite permutation quotient. G3.0.79 expected 2166/53/141, 114 modules, 2679 leaves. New capture-boundary hypothesis OI-09/10/12/14. R3c.3 decision analysis gated; no production changes or activation.
