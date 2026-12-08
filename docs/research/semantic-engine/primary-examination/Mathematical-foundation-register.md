@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-23
+# Mathematical foundation register — PE-01 through PE-24
 
-**Revision 18 | 2026-12-08 | PE-23 disbelief logic and contrequence examination and mathematical extraction.**
+**Revision 19 | 2026-12-08 | PE-24 knowledge and belief examination and mathematical extraction.**
 
-Inventory: 321 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10; PE-23: 12), all qualification pending.
+Inventory: 335 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10; PE-23: 12; PE-24: 14), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-23 completed within abstract examination scope; Batch A complete, Batch B 11/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-24 completed within supplied-preprint examination scope; Batch A complete, Batch B 12/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -1223,4 +1223,56 @@ Keep claimed positive/negative inference, relation, proof, verified countermodel
 
 Extend existing groups A–G: MF-23-01–02 polarity/support; 03–06 dual consequence and closure; 07–08 mixed context; 09–10 calculus/categorical profile; 11–12 signed graph and authority. Q1–Q8 in PE-23, no literal mathematical error identified under declared semantics; source's specific completeness claim unresolved. Executed finite checks §9:4096+65536+4096+340+512=74580 profiles across five experiments, no production test. Prior309 IDs preserved, not requalified. Targeted ScholarGPT and bibliography only; no broad literature review, code, CI or official OI changes.
 
-**Current stop (revision 18):** PE-01..23 extracted; Batch A12/12, Batch B11/20. All321 grouped MF entries pending final qualification. Next PE-24 U18 after owner continuation. S01–S12 ON HOLD.
+**Historical stop (revision 18):** PE-01..23 extracted; Batch A12/12, Batch B11/20. All321 grouped MF entries pending final qualification. Next PE-24 U18 after owner continuation. S01–S12 ON HOLD.
+
+## 26. PE-24 — Cognition, evidentiality, metaknowledge and support provenance
+
+Source [PE-24](PE-24-U18-an-essay-on-knowledge-and-belief.md), U18 Corcoran 2006, 13-page preprint, full extracted text read and all-page layout contact sheet inspected, exact hash prefix matches. ScholarGPT W187376857 and PhilArchive confirm bibliography; journal edition not collated, U19 overlaps not independent. LS2/4/5/8/9 applied. All PENDING.
+
+### MF-24-01 — Cognition, factivity and process obligations [D,X,C]
+Strict K implies truth and broad belief; successful source cognition requires understanding, evidence, marshalling, accurate grounded judgment. Four flags alone not sufficient; avoid circular certification. Ordinary justification not automatically factive; probable knowledge not automatically strict. Task independently specify stage semantics, premise and encoding authority. PE-24 §2, source pp1–5.
+
+### MF-24-02 — Three knowledge types and capability authority [D,X,C]
+KnowOf(object), Capability(operation/profile), VerifiedClaim(proposition/context/evidence) distinct. Knowing of proposition not knowing truth; knowing of skill not possessing skill. Registry not execution. Machine analogue only, no anthropomorphic cognition assertion. Task typed prerequisites, actual operation and validation receipts. PE-24 §2, source pp2,10–11.
+
+### MF-24-03 — Certitude, evidentiality and partial-order boundary [D,P,X,F,C]
+Source [0,1] evidentiality analogy not probability; credence here groundless belief. Product order on evidence/confidence axes retains incomparability; no order-preserving AND reflecting scalar into total order when incomparable. E81 pairs:9 equal,54 distinct comparable,18 incomparable. Confidence calibration operational proxy not direct certainty; policy threshold independently specified. Task validate axes and decision rules, no unqualified numerical scoring. PE-24 §3.
+
+### MF-24-04 — False premise with true valid consequence [P,X,F]
+p⊨p∨q; actual false p and true q yield true conclusion without sound premises. p⊭q generally (pen/car example requires link). Indefinitely many syntactic consequences possible; semantically distinct consequences require rich language, finite K≤2^|K| truth sets. B1024 profiles,256 false p/true q,148 of those p⊭q. Task check validity, premise truth, evidence and expressive scope separately. PE-24 §4.
+
+### MF-24-05 — Mathematical example domain and construction [P,X]
+Positive integers a²=2b² impossible by parity/descent; zero and reals outside claim. Diagonal triangles of square can be rearranged along hypotenuse to equal-area smaller squares, not arbitrary unaltered union; unequal squares with sides3s/5,4s/5. Task distinguish source wording, exact domain, construction and historical attribution. PE-24 §4.
+
+### MF-24-06 — Attainability versus current evidence [D,P,X,C]
+A strict settlement attainable, B at least warranted attainable; if A⇒B, A/¬A∧B/¬B partition meta-status. Source cognitivism/probabilism/skepticism proposition-relative; failed search not proof unattainable or globally unknown. Task qualify bounds, epistemic access, policy and coverage. PE-24 §5; MF-21.
+
+### MF-24-07 — Factivity without positive introspection [P,X,F]
+Reflexive R yields Kp⇒p; frame self-loops plus0→1→2, p true0,1, false2 yields Kp not KKp at0. Transitivity suffices for Kp⇒KKp; infinite iterations not logical contradiction. A1536 profiles,48 introspection failures,696 transitive profiles all pass. Operational fresh-certificate regress distinct. Task qualify frame and bounded meta-verification. PE-24 §6; MF-07/11.
+
+### MF-24-08 — Existential knowledge without fixed known witness [P,X,F]
+Open p in fixed cell B: every world has one true unknown member of {p,¬p}; existential property invariant on B, no fixed member known true. C96 profiles,42 open all satisfy. Typed meta-quantification and proposition identity required; no unrestricted truth predicate. Task scope K∃ vs ∃K and domain. PE-24 §6; MF-05/19/21.
+
+### MF-24-09 — Acquisition modes and provenance [D,X,C]
+Source result vs groundless credence, inference vs induction (includes mathematical intuition and testimony as experience), not standard statistical induction. Deductive final event may rely on testimonial/experiential inputs. Provenance DAG typed acquisition and verification events; reported proof not personally checked proof. Task qualify provenance and trust boundary. PE-24 §7.
+
+### MF-24-10 — Origin multiplicity versus independent support [P,X,F,C]
+Distinct origins≤occurrences; duplicate copies do not establish independent support; distinct labels not statistical independence. F1296 profiles of origin assignments and retained subsets,495 duplicate-origin,525 nonempty single-origin. Task verify lineage and dependency before aggregation. PE-24 §7; MF-14-10.
+
+### MF-24-11 — Nonvacuous sufficiency and finite minimal supports [D,P,X,F]
+B_S=intersection retained evidence events; V(S) iff nonempty B_S⊆C. V monotone under consistent additions only. Finite I, consistent S: V(S) iff some inclusion-minimal V-support M⊆S. Proof finite descent and inclusion. D524288 profiles:112912 inconsistent,119265 sufficient,292111 consistent insufficient;14540 sufficient with alternate minimal supports. Task independent proof, consistency, complete inventory and model semantics. PE-24 §8.
+
+### MF-24-12 — Retraction and support survival [P,X,F,C]
+For consistent S and S'⊆S, V(S') iff some original inventory minimal support survives; requires fixed K,C,events and complete support enumeration; revoked authority invalidates dependent support. D70409 sufficient profiles allow single occurrence removal, same experiment as MF-24-11. Inclusion-minimal not optimal/causal/independent. Task incremental truth maintenance and checker; no general nonmonotone guarantee. PE-24 §8; MF-08/09/21/22/23.
+
+### MF-24-13 — Dated judgment and assertion identity [D,X,C]
+Belief tokens holder/event-specific, content can repeat, statement separate event before/after judgment; unique identity not just time/content. Source deliberate-statement sincerity account separates actual truth and belief; intent cannot be inferred from output error. Task typed versioned claim, judgment and speech act, source authority and scope. PE-24 §9; MF-14/22/23.
+
+### MF-24-14 — Evidence-controlled revision and nonarbitrary admission [D,X,C]
+Source philosophical thesis judgment voluntary not arbitrary; evidence seeking/defeaters change beliefs. Engineering proposal statuses change through authorized evidence events, not arbitrary fact toggles; assumptions remain labeled; withdrawal not proof opposite, conflict not unique correction. Task bounded policies, residual and provenance, no empirical psychology assertion. PE-24 §9; MF-08/09/23.
+
+### PE-24 proof queue and evidence ledger
+
+Extend existing groups A–G: MF-24-01–03 cognition/axes;04–06 soundness/domain/attainability;07–08 metaknowledge;09–10 provenance;11–12 support/retraction;13–14 judgment and revision. Q1–Q10 in PE-24; qualified pen/car example, indefinite distinct consequences, geometric wording, measurement and regress claims. Executed finite checks §11:1536+1024+96+524288+81+1296=528321 profiles; prior321 IDs preserved, not requalified. Targeted ScholarGPT and confidence-calibration metadata only; no broad literature review, code, CI or official OI changes.
+
+**Current stop (revision 19):** PE-01..24 extracted; Batch A12/12, Batch B12/20. All335 grouped MF entries pending final qualification. Next PE-25 U19 after owner continuation. S01–S12 ON HOLD.
