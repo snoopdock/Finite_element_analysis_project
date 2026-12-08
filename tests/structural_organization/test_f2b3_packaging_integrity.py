@@ -914,3 +914,39 @@ def test_f2b3_clean_installed_query_and_replay_distributions(tmp_path, record_te
                                     old_root, baseline["canonical_pickle"]], old_outside).decode())
     assert reverse == {"unsupported_new_to_old": "graph_engine.queries"}
     record_testsuite_property("f2c_historical_reader_boundary", json.dumps(reverse, sort_keys=True))
+
+    # R3c.5: keep all old minimal and base-closure results intact. Only now
+    # extend the two complete environments with a separate pinned native wheel.
+    native_house = tmp_path / "r3c5-native-wheelhouse"
+    native_version = importlib.metadata.version("networkx")
+    native_deps = acquire_wheelhouse({"networkx": native_version}, native_house, tmp_path)
+    native_wheel = native_house / native_deps["networkx"]["filename"]
+    probe_rel = "tests/structural_organization/oi10_r3c5_installed_probe.py"
+    probe_bytes = pristine[probe_rel]
+    assert (ROOT / probe_rel).read_bytes() == probe_bytes
+    installed = {}
+    for label in ("direct", "rebuilt"):
+        outside = tmp_path / ("outside-" + label + "-complete")
+        environment = tmp_path / ("venv-" + label + "-complete")
+        python = environment / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+        assert f1.digest(native_wheel) == native_deps["networkx"]["sha256"]
+        f1.command([python, "-I", "-m", "pip", "--isolated", "install", "--no-index",
+                    "--no-deps", "--no-compile", native_wheel], outside, timeout=240)
+        check = f1.command([python, "-I", "-m", "pip", "--isolated", "check"], outside).decode().strip()
+        copied = outside / "oi10_r3c5_installed_probe.py"
+        copied.write_bytes(probe_bytes)
+        assert sha(copied.read_bytes()) == sha(probe_bytes)
+        result = json.loads(f1.command([python, "-I", "-B", copied, manifest, ROOT, commit], outside).decode())
+        assert result["networkx_version"] == native_version
+        assert result["commit"] == commit and result["isolated"] is True
+        assert set(result["backends"]) == {"reference", "networkx"}
+        installed[label] = {"pip_check": check, "result": result}
+        record_testsuite_property("oi10_r3c5_installed_" + label, json.dumps(installed[label], sort_keys=True))
+        assert f1.digest(native_wheel) == native_deps["networkx"]["sha256"]
+    assert installed["direct"]["result"] == installed["rebuilt"]["result"]
+    record_testsuite_property("oi10_r3c5_installed_distribution_binding", json.dumps({
+        "commit": commit, "probe_sha256": sha(probe_bytes),
+        "direct_wheel_sha256": f1.digest(direct_wheel), "rebuilt_wheel_sha256": f1.digest(rebuilt),
+        "native_wheels": native_deps, "offline_install": True,
+        "equal_detached_results": True, "publication_authorized": False,
+    }, sort_keys=True))
