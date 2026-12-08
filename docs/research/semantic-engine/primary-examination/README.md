@@ -18,7 +18,7 @@ For each document: reopen exact file; identify edition/source locator (and hash 
 | [PE-06](PE-06-U13-surprises-in-logic.md) | U13 | CORSIL-3.1.pdf | EXAMINED_WITH_LIMITATIONS |
 | [PE-07](PE-07-U22-reasoning-about-knowledge-and-belief.md) | U22 | Reasoning about knowledge and belief_ a survey .pdf | EXAMINED_WITH_LIMITATIONS |
 | [PE-08](PE-08-U21-contraction-and-revision-functions.md) | U21 | On the logic of theory change_ Contraction functions .pdf | EXAMINED_WITH_LIMITATIONS |
-| PE-09 | U30 | Using truth maintenance systems_ A tutorial.pdf | pending |
+| [PE-09](PE-09-U30-using-truth-maintenance-systems.md) | U30 | Using truth maintenance systems_ A tutorial.pdf | EXAMINED_WITH_LIMITATIONS |
 | PE-10 | U25 | formal-epistemology-jpl.pdf | pending |
 | PE-11 | U23 | Stanford Formal Representation of Belief.docx | pending |
 | PE-12 | U24 | Friends of SEP - pdf - Aug 09-1.pdf | pending |
@@ -31,8 +31,8 @@ U02, U04, U08–U12, U14–U20, U26–U29, U31–U32 (20 distinct file IDs). See
 
 ## Continuity
 
-Read this index, the relevant PE record, [source register](../Source-register.md) and [R4 manifest](../Source-review-R4.md), then reopen the source. Never treat a summary or stored hash as a substitute for primary text. Existing official OIs and roadmap decisions remain unchanged. Current progress: 8/12 Batch A, 0/20 Batch B. Next proposed PE-09. Stop at each record's terminal disposition; no background execution.
+Read this index, the relevant PE record, [source register](../Source-register.md) and [R4 manifest](../Source-review-R4.md), then reopen the source. Never treat a summary or stored hash as a substitute for primary text. Existing official OIs and roadmap decisions remain unchanged. Current progress: 9/12 Batch A, 0/20 Batch B. Next proposed PE-10. Stop at each record's terminal disposition; no background execution.
 
 ## Mathematical foundation register (owner-directed)
 
-[Mathematical-foundation-register.md](Mathematical-foundation-register.md) retains all substantive mathematical developments, standard results, definitions, provisional proofs, counterexamples and formalizable conjectures from PE-01..08 as 103 stable grouped MF entries. Every entry remains pending independent qualification. Extend this same register after each subsequent PE; do not silently adopt pending results as implementation foundations. After both batches and the authorized literature review, perform a finite mathematical verification campaign with explicit proofs, references, countermodels, scope and dispositions. PE-09 remains pending until owner continuation. No S01–S12 restart or implementation authorization.
+[Mathematical-foundation-register.md](Mathematical-foundation-register.md) retains all substantive mathematical developments, standard results, definitions, provisional proofs, counterexamples and formalizable conjectures from PE-01..09 as 126 stable grouped MF entries. Every entry remains pending independent qualification. Extend this same register after each subsequent PE; do not silently adopt pending results as implementation foundations. After both batches and the authorized literature review, perform a finite mathematical verification campaign with explicit proofs, references, countermodels, scope and dispositions. PE-10 remains pending until owner continuation. No S01–S12 restart or implementation authorization.

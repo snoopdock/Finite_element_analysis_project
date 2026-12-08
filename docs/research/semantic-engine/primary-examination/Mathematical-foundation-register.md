@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-08
+# Mathematical foundation register — PE-01 through PE-09
 
-**Revision 3 | 2026-12-07 | PE-08 examination and mathematical extraction.**
+**Revision 4 | 2026-12-08 | PE-09 examination and mathematical extraction.**
 
-Inventory: 103 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24), all qualification pending.
+Inventory: 126 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-08 completed within examination scope; PE-09 pending owner continuation. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-09 completed within examination scope; PE-10 pending owner continuation. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -419,4 +419,83 @@ Candidate separate immutable source/evidence archive, explicit admitted base ver
 
 Extend group A with MF-08-01–03; group F with MF-08-04–14,16–22 (theory/base change, recovery, consistency, source orderliness and equivalence proofs); group G with MF-08-15,23–24 (graph constraint and support representation, authorized revision); connect C belief profiles and D inference rules with MF-08-02. Later proof literature: source itself, exact subsequent AGM and Harper terminology, compactness/Zorn, minimal hitting sets and diagnosis/TMS only when authorized; no claim independently examined today. Independent proof sketches 8.5/8.6 and new support theorem pending. Finite checks as in PE-08 §10, no general proof or production test. Retain source conjecture of irredundant base adequacy as conjecture, not verified. Prior entries unchanged.
 
-**Current stop (revision 3):** PE-01..08 extracted, next PE-09. All 103 grouped MF entries pending final qualification. Extend same register after every subsequent PE; no actual literature review or mathematical qualification campaign started.
+**Historical stop (revision 3):** PE-01..08 extracted, next PE-09. All 103 grouped MF entries pending final qualification. Extend same register after every subsequent PE; no actual literature review or mathematical qualification campaign started.
+
+## 11. PE-09 — Truth maintenance, environments and contextual dependencies
+
+Source: [PE-09](PE-09-U30-using-truth-maintenance-systems.md), U30 Stanojević, Vraneš and Velašević (1994), IEEE Expert 9(6):46–56, DOI 10.1109/64.363270. All PENDING. Source tutorial not full proof of original JTMS/ATMS/LTMS algorithms. Distinguish our formalization, source claims, independently executed finite tests and prospective proof tasks.
+
+### MF-09-01 — Solver/maintenance responsibility and context identity [D,C]
+Source pp.46–48 Figs.1–2: knowledge base, inference engine, working memory, TMS. Candidate fixed profile P,R and environment E, context K(E)=(E,D_R(E),profile/version); E alone identifies context only if background/rules fixed. Node datum not same as source token, claim, proof or actual truth. Task: typed relation and authority contracts, version/holder/occurrence distinctions, prove representation adequacy and independent receipt correspondence. MF-02-01/11, MF-07-01/20, MF-08-24.
+
+### MF-09-02 — Finite CSP feasibility and allocation count [D,P,F]
+For domains D_i and constraints C_j, feasible assignment in ∏D_i satisfies all C_j; exhaustive enumeration finite if domains finite and constraints decidable. Source Fig.3 counts 48 complete allocations, 6 satisficing. Our conditional reconstruction 3!×2^3=48, 2 host allocations ×3 precedence-respecting orders=6; exact tree not independently enumerated. Feasibility not optimality, no claim TMS solves undecidability. Task: verify combinatorial encoding/constraints and distinguish search scope/cost. PE-09 §2.
+
+### MF-09-03 — JTMS inlist/outlist activation [D,P,C]
+j=(h,I,O) active in S iff I⊆S and O∩S=∅; alternatives OR, list members jointly required. Premise both lists empty, source defaults outlist nonempty. Local supportedness equation S=F_J(S)={h: some active j for h}, our normalized finite criterion not full JTMS semantics. OUT not logical ¬h, depends on current context; activation generally nonmonotone when outlists used. Task: specify foundedness, external assumption choices and status semantics; do not generalize positive fixed point to nonmonotone rules. PE-09 §§3–4. MF-06-09, MF-07-13/18.
+
+### MF-09-04 — Supported fixed point versus foundedness [X,P,F]
+No seeds u←v,v←u yields local solutions ∅ and {u,v}, latter unsupported in least positive closure. a←OUT a no local solution; mutual defaults a←OUT b,b←OUT a yield {a},{b}. Exhaustive 4,2,4 subsets respectively. Task: formalize local equation vs grounded/stable JTMS semantics, exact cycle behavior, existence and uniqueness restrictions; no claim all JTMS permit self-support. PE-09 §4. MF-05-10, MF-06-09, MF-07-18/19.
+
+### MF-09-05 — Day-scheduler context trace [F,D]
+Source pp.50–51 normalized A←OUT B,C←OUT D,E←OUT F; G←A,C; H←E,G. Then I←C,X premise,D←X,J←D,E. Then K←J,F←X,L←F. Exhaustively test 2^13 IN assignments per snapshot: unique IN {A,C,E,G,H}, {A,D,E,J,X}, {A,D,F,L,X}. Exact scopes and lists PE-09 §3,9A. Task: replay, compare actual JTMS backtracking algorithms later, separate observations and changed constraints; not full transition/algorithm proof.
+
+### MF-09-06 — Affected frontier and dependency-directed backtracking [C,P]
+Reverse justification incidence (including positive and negative antecedent roles) gives candidate affected region under fixed dependency coverage. Changes can both disable and activate justifications; alternatives may preserve consequent, reachability not equivalent to exact changed set. Source culprit choice from contradiction support may remove one default, not necessarily all contradiction supports. Task: prove sound frontier/recomputation for explicit rule profile, handle SCCs/foundedness and protected premises, use all-support hitting-set MF-08-23. No claim one backtracking choice sufficient in general. PE-09 §3,7.
+
+### MF-09-07 — ATMS raw derivability and admissible environments [D,P]
+Finite assumptions A, premises P, finite ground positive rules R over N; D_R(E)=least positive closure seeded P∪E, monotone E⊆E'⇒D_R(E)⊆D_R(E'). Conflict designated bad derivable or independently admitted stable nogood. Consistent/admissible relative to encoded conflict profile, not all possible true contradictions or reality. Source pp.51–52; reconstruction PE-09 §6. Task: verify scoped rule soundness, conflict completeness separate; use MF-06-09. If bad derivable in empty environment all contexts rejected.
+
+### MF-09-08 — Minimal nogood antichain and sound pruning [D,P]
+G=min{E⊆A:bad∈D_R(E)}; inconsistent iff ∃g∈G,g⊆E (finite complete profile); upward closure follows monotone derivability; admissible sets downward closed. Removing supersets in G preserves same rejected family. Empty nogood means no admissible context. Task: prove, distinguish known nogood from globally minimal/complete, source p.55 guarantee conditional on detection/search order. No unqualified pruning after profile change. PE-09 §§6–7.
+
+### MF-09-09 — ATMS label invariants and uniqueness [D,P]
+L(n)=min{E admissible:n∈D_R(E)}. Source p.51 requires consistent, sound, complete (all admissible derivations contain a label support), minimal. For admissible E, n∈D_R(E) iff ∃e∈L(n),e⊆E by finite descent + monotonicity. Any family satisfying four properties equals L(n): each minimal support must be present, any extra larger violates minimality. Our proof sketch in PE-09 §6. Task: verify under fixed finite universe and exact rules; completeness relative to represented derivability, not all truth; partial discovery may not establish globally minimal/complete. Empty label ∅ vs {∅} unconditional support, subject to admissibility.
+
+### MF-09-10 — Antichain AND/OR algebra [D,P]
+Up(F)={E:some f∈F,f⊆E}; Up(min F)=Up(F) finite. OR=min(F∪G), AND=min{f∪g:f∈F,g∈G}. Up(OR)=union, Up(AND)=intersection; min representation unique; associative, commutative, idempotent, distributive, absorption inherited. ∅ OR identity/AND annihilator, {∅} AND identity. Multi-premise support product requires one environment from each antecedent, union all; zero premises unconditional. Task: prove each identity, qualify filter/admissible universe and support occurrence/proof distinction. PE-09 §6. No probabilistic independence from product. MF-01-12, MF-08-23.
+
+### MF-09-11 — Least fixed point of raw support propagation [P,C,F]
+Seed assumption singletons, premises empty environment; synchronously OR each rule's AND body into head then minimize. Up labels monotonically increase even when antichain size decreases. Finite N,A ⇒ at most |N|·2^|A| strict global growth rounds (plus check); environment-membership equivalence to synchronous positive closure by MF-09-10 and induction, unique least raw support fixed point. Filter labels by sound G afterward; early pruning requires fixed stable monotone scope. Task: prove termination, soundness/completeness relative to R, fair agenda equivalence, not complexity bound on wall time or all logic. PE-09 §6,9B. MF-06-09.
+
+### MF-09-12 — Label size and antichain bound [P,S,F]
+n assumptions ⇒2^n environments. All floor(n/2)-subsets form antichain of size binomial(n,floor(n/2)); realizable with explicit rule per subset. Sperner upper bound standard theorem, independent proof/literature pending. n=4 exhaustively enumerate 2^16 families: 168 antichains, maximum 6. Task: verify enumeration and prove exact bound, no complexity lower bound in succinct encoding or universal memory guarantee; labels need not compact every theory. PE-09 §6,9C.
+
+### MF-09-13 — Out-assumptions and completion [D,X,C]
+Source p.51: x and Out(x) mutually exclusive, exactly one in completed context; p.52 partial ordinary empty environment extend by Out(A) or Out(B), not both. Cannot assign every missing item Out automatically in partial lattice (both contradictory). Distinguish explicit complement/default tokens, incomplete evidence, authorized context completion. Default bad←a,OUT b yields bad for {a} but not {a,b}, counterexample to upward persistence. Task: define admissible completion and monotonic encoding or separate nonmonotonic semantics; no global CWA. PE-09 §5,7. MF-07-02/16, MF-08-02.
+
+### MF-09-14 — Support survival, contraction and conflict repair [P,C]
+Within fixed admissible E, n survives withdrawal D⊆E iff ∃e∈L(n) with e⊆E\D. Eliminate n iff D hits every support contained in E; to repair bad in raw E hit every raw minimal nogood contained in E. Minimal hitting sets correspond to maximal admissible subsets; empty nogood impossible to hit; protected removal constraints may block. Simultaneously preserve n by requiring at least one surviving support; hitting alone not optimality or preservation. Task: prove and verify compactness/coverage/authority, connect exact prior MF-08-23, not assume all known supports complete. PE-09 §7.
+
+### MF-09-15 — Rule change vs context change and restoration [P,X,C]
+R'⊆R fixed positive scope ⇒ raw D_R'(E)⊆D_R(E); admissible label may expand if conflict rule withdrawn. Adding rule can remove admissible contexts through new nogood. Minimal label not sufficient to reconstruct after deletion: a→q and a,b→q label {{a}}; remove first, {{a,b}} must restore. Two same-environment proof alternatives also collapse in labels. Task: independent proof of raw inclusion, retraction/reinstatement and version binding; preserve justifications, evidence and receipts or recompute; prove incremental result equals fresh oracle under exact update operations. PE-09 §7,9B. No incremental algorithm tested.
+
+### MF-09-16 — Independent finite ATMS oracle and variant checks [F]
+4 assumptions, 10 nodes, 7 rules: a,b→q;c→q;q,d→r;u→v;v→u;a,d→bad;empty→f. Variants full, delete c→q, delete conflict rule, add b,c→bad. 16 environments each; admissible counts 12,12,16,9, 490 environment-node comparisons, zero mismatch of raw antichain iteration+filter against independent per-context closure. Raw bad label matches enumerated G; filter uses oracle G. L(q),L(r) and nogoods in PE-09 §9B; u,v empty, f {∅}. 3 synchronous rounds each including equality check. Task: replay independently, verify label invariants and explicit changes, add actual incremental equivalence controls later; no production test. MF-09-07–11,15.
+
+### MF-09-17 — LTMS signed support and context-compatible contradiction [D,P,C]
+Source p.52 two labels l_t,l_f; four support statuses; current-context or assumption-based. Raw L+(p),L−(p), simultaneous support minimal family min{e+∪e−}. Positive and negative in distinct incompatible contexts not joint contradiction. Under fixed monotone signed rules derive conflict when common admissible pre-conflict environment contains both supports; newly discovered contradiction removes it from admissible set. Task: prove via MF-09-10 and scope exact negation/exhaustiveness, compare PE-07 four-valued semantics, no automatic Belnap/Dunn or explosion. PE-09 §8.
+
+### MF-09-18 — Ground clauses and directional justification [D,P,X,S]
+Classical clause ℓ1∨...∨ℓk plus complements of all other literals entails ℓi; all complements yield inconsistency. ¬p∨¬q∨r licenses three such directions, directed rule need not imply backward inference. Unit propagation incomplete: (p∨q)∧(p∨¬q) entails p without units, four sign variants unsat without units. Source p.55 double-negation sign visually confirmed; one positive definite Horn vs general Horn at most one positive incl constraints. Task: prove clause inference sound under classical jointly admitted premises, exact scope and original LTMS algorithm, compare expressive power; don't infer all classical consequences by unit propagation. PE-09 §8. MF-03-07, MF-04-01/04.
+
+### MF-09-19 — LTMS source directional gap PE09-D1 [X,P]
+Source pp.52–53 uses "won't read unless" Rain∧Day and "won't sleep unless" Night, necessary conditions Read→Rain∧Day, Sleep→Night, then derives actions from conditions. Countervaluations condition true/action false satisfy stated clauses, refute converse. Forward recommendation needs sufficient rule or justified biconditional; actual clauses not all printed, not proved implementation defect. Also excluded middle alone doesn't establish alternative from lack of support. Task: independently verify source wording and normalized proofs, preserve exact difference between necessary/sufficient constraints, no silent correction. PE-09 §8. MF-01-01/05, MF-04-02.
+
+### MF-09-20 — Finite state planning, safe path and repeat pruning [D,P,F]
+Source pp.53–55 farmer puzzle normalized four Boolean shore bits, safety and legal transitions in PE-09 §9D. 16 states,10 safe, DFS all safe simple paths, two solutions length 7 (source alone crossing only from shore2; unrestricted checked too). Repeated state cycle removable for reachability if state contains all relevant history, and nonnegative cost for no-worse path. Simple paths ≤|V|−1; not all paths/optimality guarantee under history or negative costs. Task: independent replay and prove exact abstraction and pruning soundness, distinguish state occurrence/history and cost. MF-07-20.
+
+### MF-09-21 — Explicit child context and transition isolation [D,C]
+Source toolkits ART/KEE/BEST explicit contexts, inherit parent data and change selected values, context-sensitive assumptions denote transitions. Candidate context record parent/version, state, transition license, premises, effects, provenance. Task: define safe update/branch isolation, prove sibling independence, replay and state sufficiency; no equivalence from matching final state alone. Historical toolkit capability claims not universal impossibility for other formalisms. PE-09 §10. MF-08-24.
+
+### MF-09-22 — Scope of pruning, comparison and uncertainty [C,S,P]
+Source pp.46–56 historical claims about search efficiency, one vs many solutions, all paths and minimal inconsistent environments, Table 1 features, benchmark 6.75/1.26≈5.36 old BEST experiment. Finite CSP always enumerable with decidable constraints; known conflict pruning only if persistent and known; label completeness not solver search completeness. Task: prove coverage/termination/resource boundaries, separate time, uncertainty, probabilities/fuzzy membership and qualitative support. No benchmark replay or general performance superiority. PE-09 §§1,9,11.
+
+### MF-09-23 — Graph-native support and maintenance correspondence [C]
+Candidate use neutral graph carrier with reified AND/OR justification incidence, typed premise and outlist roles, context-specific labels, nogoods, protected evidence/source archive, rule versions and receipts. Need prove encoding/decoding, actual scoped derivation and independent checker, alternative support retention, sound affected frontier, revision/reinstatement equal fresh recomputation, no unsupported cycles or self-certification. Do not adopt general TMS profile or second authority ledger from tutorial. PE-09 §12; MF-01-12, MF-03-09, MF-04-06, MF-08-23/24. No implementation or efficiency theorem.
+
+### PE-09 proof queue and evidence ledger
+
+Extend group B/G (MF-09-01,06,15,21,23), C/F (MF-09-03–05,07–17,19), D/E (MF-09-18/19), A/F/G (MF-09-02,12,20,22); overlaps intentionally retained. Original Doyle/de Kleer and other cited works to be examined in Batch B or authorized literature review; standard finite closure, antichain algebra, Sperner, hitting sets and clause inference proof obligations retained, not newly claimed novel results. Source defect PE09-D1 conditional on standard readings; no assertion publisher's code incorrect. Executed 3×8192 local JTMS states +10 toy states; 4×16 positive closure contexts with 490 admissible membership comparisons; 65,536 candidate antichain families; farmer 16 states and all simple solution paths. No incremental update, full JTMS, general LTMS or production solver validation. Exact hash recalculated; limited bibliographic lookup verified DOI. Prior 103 entries remain pending and unchanged.
+
+**Current stop (revision 4):** PE-01..09 extracted; next PE-10. All 126 grouped MF entries pending final qualification. Extend same register after every subsequent PE; no actual literature review or mathematical qualification campaign started.
