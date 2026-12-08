@@ -785,6 +785,15 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+OI09_R4_2A_CORRECTION_ORIGINALS = {
+    "tests/structural_organization/test_f2j1_scc_boundary.py": "ec09e1f512ad66e53af49035720e36c4eed42333",
+    "tests/structural_organization/test_oi09_r2b1_legacy_binding.py": "f54566467ec85e7fd3c3c85ce7fc0e1fb52f2a1b",
+    "docs/audit-engine/AE-46-S1.20-OI-09-R4.2a-Native-Resource-Lifecycle.md": "10d84d2baac19d7a9562e2e0466922869dda7226",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "bc555ae9138dab9f4c4993948afe32cdc4dacfcc",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "891476d80d5ba233c251d60e8652312533ce187b",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "9d9581581b310cc3aaa23df4d4bc9c6770eeee7c"
+}
+OI09_R4_2A_FAILED_TREE = "d31b289a244c935e4a58dfad0d04b63fe05896c4"
 OI09_R4_2A_ORIGINALS = {
     "audit_engine/semantic_audit/graph/backend/backend_pipeline.py": "f1e6b630bbe5639aef0ab66ca8d4722f34163586",
     "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "1e52884f4f36625a09189f766dd0a1c969cdb842",
@@ -1382,13 +1391,39 @@ def reconstruct(rows, originals, additions, expected_tree):
     return result
 
 
+R4_2A_ENGINE_PATH = "audit_engine/semantic_audit/graph/analysis/engine.py"
+R4_2A_HISTORICAL_ENGINE_BLOB = "ffd87a826eb67fe40f6a9a25d2b501410bc38511"
+R4_2A_CURRENT_ENGINE_BLOB = "d3b30d6cf52cb8160eb936c9be0f5b8d6679b44c"
+
+
+def r4_2a_inverse_engine(raw):
+    """Undo only the measured R4.2a analyzer ownership/close change.
+
+    Validate exact current bytes, exact lifecycle wrapper and historical blob.
+    No historical object or network access required.
+    """
+    assert blob_id(raw) == R4_2A_CURRENT_ENGINE_BLOB
+    start = raw.index(b"        try:\n            self.graph = self.traversal_engine.graph")
+    end = raw.index(b"\n    def _assert_snapshot_unchanged", start)
+    wrapper = raw[start:end]
+    assert wrapper == "        try:\n            self.graph = self.traversal_engine.graph\n            self._analyzers = {\n                QueryType.STRUCTURAL: StructuralAnalyzer(self.graph, traversal_engine=self.traversal_engine),\n                QueryType.DEPENDENCY: DependencyAnalyzer(self.graph, traversal_engine=self.traversal_engine),\n                QueryType.PATH: PathAnalyzer(self.graph, traversal_engine=self.traversal_engine),\n                QueryType.IMPACT: ImpactAnalyzer(self.graph, traversal_engine=self.traversal_engine),\n            }\n        except BaseException:\n            self.close()\n            raise\n\n    def close(self) -> None:\n        \"\"\"Release resources of the engine-owned traversal, if closable.\n\n        This does not publish or alter any analysis record. Callers must not\n        reuse a closed resource-owning traversal.\n        \"\"\"\n        close = getattr(self.traversal_engine, \"close\", None)\n        if callable(close):\n            close()\n".encode("ascii")
+    inner = wrapper[len(b"        try:\n"):wrapper.index(b"\n        except BaseException:")]
+    lines = inner.split(b"\n")
+    assert all(not line or line.startswith(b"    ") for line in lines)
+    restored = raw[:start] + b"\n".join(line[4:] if line else line for line in lines) + b"\n" + raw[end:]
+    assert blob_id(restored) == R4_2A_HISTORICAL_ENGINE_BLOB
+    return restored
+
+
 def oi09_r2a_producer_rows(rows):
     """Reconstruct producer and failed qualification tree without historical objects.
 
     Future HEAD deltas must be inverted to this correction baseline here or by
     the shared predecessor-prefix chain before either consumer uses these rows.
     """
-    measured_r4_1 = restore_rows(rows, OI09_R4_2A_ORIGINALS, OI09_R4_2A_ADDITIONS)
+    failed_r4_2a = restore_rows(rows, OI09_R4_2A_CORRECTION_ORIGINALS, set())
+    assert git_tree(failed_r4_2a) == OI09_R4_2A_FAILED_TREE
+    measured_r4_1 = restore_rows(failed_r4_2a, OI09_R4_2A_ORIGINALS, OI09_R4_2A_ADDITIONS)
     assert git_tree(measured_r4_1) == OI09_R4_2A_BASE_TREE
     pre_review_r4_1 = restore_rows(measured_r4_1, OI09_R4_1_REVIEW_ORIGINALS, set())
     assert git_tree(pre_review_r4_1) == OI09_R4_1_PRE_REVIEW_TREE
@@ -1429,6 +1464,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi09_r4_2a_reconstructed_failed_tree", OI09_R4_2A_FAILED_TREE)
     record_testsuite_property("oi09_r4_2a_reconstructed_measured_r4_1_tree", OI09_R4_2A_BASE_TREE)
     record_testsuite_property("oi09_r4_1_review_reconstructed_unmeasured_tree", OI09_R4_1_PRE_REVIEW_TREE)
     record_testsuite_property("oi09_r4_1_reconstructed_measured_r3_3_tree", OI09_R4_1_MEASURED_TREE)

@@ -127,13 +127,21 @@ def test_producer_blob_scope(record_testsuite_property):
     assert ledger.git_tree(producer) == "ecbd3cb8b3b6d1bd95a69ad88abd290676b082f4"
     producer_by_path = {path: (mode, oid) for path, mode, oid in producer}
     current_by_path = {path: (mode, oid) for path, mode, oid in current}
+    current_pins = dict(PINS)
+    assert PINS[ledger.R4_2A_ENGINE_PATH] == ledger.R4_2A_HISTORICAL_ENGINE_BLOB
+    current_pins[ledger.R4_2A_ENGINE_PATH] = ledger.R4_2A_CURRENT_ENGINE_BLOB
     for path, oid in PINS.items():
-        assert producer_by_path[path] == current_by_path[path] == ("100644", oid), path
+        assert producer_by_path[path] == ("100644", oid), path
+        assert current_by_path[path] == ("100644", current_pins[path]), path
         committed = subprocess.check_output(["git", "show", "HEAD:" + path], cwd=ROOT)
-        assert ledger.blob_id(committed) == ledger.blob_id((ROOT / path).read_bytes()) == oid, path
+        working = (ROOT / path).read_bytes()
+        assert committed == working and ledger.blob_id(committed) == current_pins[path], path
+        historical = ledger.r4_2a_inverse_engine(committed) if path == ledger.R4_2A_ENGINE_PATH else committed
+        assert ledger.blob_id(historical) == oid, path
     emit(record_testsuite_property, "producer_pins", {
         "producer": PRODUCER, "producer_tree": ledger.git_tree(producer),
         "failed_tree": ledger.git_tree(failed), "blobs": PINS,
+        "current_blobs": current_pins, "engine_inverse_verified": True,
         "method": "exact_inverse_tree_and_committed_and_worktree_bytes",
         "historical_objects_required": False})
 

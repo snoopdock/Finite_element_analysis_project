@@ -84,10 +84,16 @@ def emit(record_testsuite_property, label, value):
 
 
 def test_source_and_literal_consumer_ledger(record_testsuite_property):
-    for path, oid in PINS.items():
+    import test_f2b6_cumulative_extraction_gate as inverse
+    current_pins = dict(PINS)
+    assert PINS[inverse.R4_2A_ENGINE_PATH] == inverse.R4_2A_HISTORICAL_ENGINE_BLOB
+    current_pins[inverse.R4_2A_ENGINE_PATH] = inverse.R4_2A_CURRENT_ENGINE_BLOB
+    for path, oid in current_pins.items():
         raw = (ROOT / path).read_bytes()
-        assert hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == oid
+        assert blob_id(raw) == oid
         assert git("rev-parse", "HEAD:" + path).strip() == oid
+        if path == inverse.R4_2A_ENGINE_PATH:
+            assert blob_id(inverse.r4_2a_inverse_engine(raw)) == PINS[path]
     # Screen committed Python text at the tested SHA, including tests and
     # tools. This is not resolution of dynamic calls or opaque consumers.
     output = git("grep", "-n", "-E",
@@ -102,7 +108,8 @@ def test_source_and_literal_consumer_ledger(record_testsuite_property):
     assert 228 in ledger["audit_engine/semantic_audit/graph/analysis/impact.py"]
     assert "tests/semantic_graph/test_e86_change_set_impact.py" in ledger
     emit(record_testsuite_property, "source_ledger", {
-        "commit": git("rev-parse", "HEAD").strip(), "pins": PINS,
+        "commit": git("rev-parse", "HEAD").strip(), "pins": current_pins,
+        "historical_pins": PINS, "engine_inverse_verified": True,
         "literal_python_signals": ledger,
         "scope": "tracked Python literal signals, not resolved call graph",
     })

@@ -1869,3 +1869,5 @@ R4.1 static readback: exact new standalone GraphQuery consumer included in the l
 #### OI-09 R4.2a — resource ownership prerequisite
 
 [R4.1 measured acceptance](AE-46-S1.20-OI-09-R4.1-Installed-Production-Qualification.md): 1757/53/127, installed 14+14, exact same Stage1 source. [R4.2a lifecycle specification](AE-46-S1.20-OI-09-R4.2a-Native-Resource-Lifecycle.md): explicit synchronous cleanup on acquired-resource failure and private capture termination, ten new central fault/ownership cases, G3.0.70 expected 1767 targeted, 53 independent, 128 reconstruction-named, 85 modules, 2649 leaves. Retain optional-native capture refusal until R4.2b installed production qualification. No default activation or further extraction.
+
+R4.2a G3.0.70 incident: 1765/1767 (10/10 new), two historical engine pin failures. Correct both by separate current and historical identities with exact byte inverse and preserve failed tree. Same profile G3.0.70, expected 1767/53/129, 2649 leaves, no production changes; R4.2b gated.
