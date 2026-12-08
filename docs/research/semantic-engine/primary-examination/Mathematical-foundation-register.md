@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-29
+# Mathematical foundation register — PE-01 through PE-30
 
-**Revision 24 | 2026-12-08 | PE-29 detailed truth maintenance, selected support, FIS and control extraction.**
+**Revision 25 | 2026-12-08 | PE-30 assumption-based truth maintenance, antichain labels and context revision extraction.**
 
-Inventory: 403 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10; PE-23: 12; PE-24: 14; PE-25: 13; PE-26: 10; PE-27: 17; PE-28: 12; PE-29: 16), all qualification pending.
+Inventory: 419 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10; PE-23: 12; PE-24: 14; PE-25: 13; PE-26: 10; PE-27: 17; PE-28: 12; PE-29: 16; PE-30: 16), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-29 completed within supplied scanned-memo examination scope; Batch A complete, Batch B 17/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-30 completed within supplied journal-paper examination scope; Batch A complete, Batch B 18/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -1529,4 +1529,62 @@ Source pp35–38 extensions reported not replicated, opinion binary vs graded be
 
 Q1–Q10 in PE-29; source explicit nontermination, local boundary limit, CP approximate strategy, retraction omitted, fast-path qualification, FIS independent consequent, p25/p28 identifier corrections, representative cache witness. Executed §11:24192+4096+81+64+512+729=29674 outer profiles; heterogeneous, no production tests or actual source implementation. Prior387 IDs preserved, not requalified. Targeted ScholarGPT and MIT metadata only. No broad review, code, CI or official OI changes.
 
-**Current stop (revision 24):** PE-01..29 extracted; Batch A12/12, Batch B17/20. All403 grouped MF entries pending final qualification. Next PE-30 U29 after owner continuation. S01–S12 ON HOLD.
+**Historical stop (revision 24):** PE-01..29 extracted; Batch A12/12, Batch B17/20. All403 grouped MF entries pending final qualification. Next PE-30 U29 after owner continuation. S01–S12 ON HOLD.
+
+## 32. PE-30 — Assumption-based truth maintenance, label algebra, revision and bounded context search
+
+Source [PE-30](PE-30-U29-an-assumption-based-tms.md), U29 de Kleer Artificial Intelligence28(2)127–162,1986,36pp exact hash; all extracted sections and page layouts inspected, selected pages high-resolution. ScholarGPT DOI/OpenAlex exact match. Basic positive Horn profile; reconcile MF-09-07–16 and PE-28/29; all PENDING. LS2/4/5/8/9.
+
+### MF-30-01 — Assumption decision, datum and context identity [D,P,X,C]
+A→a separates assumed content and decision; one-to-many/many-to-one, not equivalence. Derived assumptions may make distinct characterizing sets yield same closure. Solver sees structure, ATMS atoms; canonical scoped identity and independent rule authority. PE-30 §2; MF-09-01/07.
+
+### MF-30-02 — Good context downset and relative membership [D,P,X,C]
+Finite positive Horn closure monotone in E, bottom-support upward closed; G downset. For good E, n holds iff some label environment subset E, inconsistent E excluded even if classical entailment vacuous. Empty label distinct {∅}, empty nogood fatal base. PE-30 §3; MF-09-07–09.
+
+### MF-30-03 — Unique minimal consistent antichain [D,P,X,C]
+L=min of good supporting environments; finite minimal-below property proves consistency/soundness/completeness/minimality and uniqueness. Nogoods min bad set. No truth beyond admitted J. PE-30 §3; MF-09-09.
+
+### MF-30-04 — Necessary absence versus unsupported status [D,P,X,C]
+p145 sole consequent insufficient: A→a,B→a,A→bottom allows a under B; even without B, adding a directly need not imply A or bottom. Necessarily absent iff E∪{n} derives bottom; empty-label out excludes false for disjoint categories. True monotonic only add-only while empty good. PE-30 §3.
+
+### MF-30-05 — Antichain AND/OR and safe consistency projection [D,P,X,C]
+Union of alternative supports, cartesian unions for conjunctive antecedents, min and filter nogood supersets. Upward-closure algebra; safe by subset monotonicity. p150 each rule antecedent intersection contained in head contexts, not generally equal. PE-30 §4; MF-09-10.
+
+### MF-30-06 — Source lattice reproduction and minimal elements [D,P,X,C]
+L1={AB,BCD},L2={AC,DE},nogood ABE; products ABC,ABCD,ABDE,BCDE; retain ABC,BCDE, 28/32 good,3 supporting contexts. These are minimal elements not generally single meet (BC not supporting). B8000 antichain triples,4928 empty joins, oracle agreement. PE-30 §4.
+
+### MF-30-07 — Founded raw propagation and finite convergence measure [D,P,X,C]
+Seed assumptions, union rule products, normalize; upward represented membership bits strictly grow on productive update, ≤|V|2^|A| strict increases with finite inventory/fair scheduler. Sound by firing induction, complete by finite proof; cycles cannot self-seed. Source finite assumptions alone needs scheduler conditions. PE-30 §5; MF-09-11.
+
+### MF-30-08 — Insertion-order oracle and add-only pruning [D,P,X,C]
+A794 programs,6352 contexts,241 empty nogood;13345 orders,51756 prefixes all match per-context closure. Raw supports monotone and good contexts shrink, label count not monotone. Prune inconsistent supports only while nogoods persist; no completion claim mid-update. Not source LISP algorithm. PE-30 §5.
+
+### MF-30-09 — Overlapping consistent contexts and exactly-one boundary [D,P,X,C]
+Incompatible contexts can share premise, not disjoint partition of data. Pair nogoods enforce at most one, C(m,2) unordered pairs; empty environment remains admissible. Exactly-one requires completion or disjunction semantics. PE-30 §6; MF-09-13.
+
+### MF-30-10 — Guarded defeasibility versus destructive retraction [D,P,X,C]
+Guard s in rule, contradict s for monotone epoch disable; direct deletion can remove nogoods and recover suppressed supports. A→x,C→x,A→bottom,AB→bottom: remove A→bottom restores N=AB,Lx={A,C singleton alternatives}. Preserve J/recovery provenance, rebuild; no unqualified retraction-free claim. PE-30 §6; MF-09-15.
+
+### MF-30-11 — Search trace source corrections and semantic simplification [D,P,X,C]
+e_i(x) same injective factorial, x≠y,y≠z; two exact solutions (0,1,0),(1,0,1). p135 step11 wrong contradiction mark, p136 step6 z=0 not z=1. 24 vs14 scheduled calls not measured time, source recognizes no factorial needed. F8 checks. PE-30 §7.
+
+### MF-30-12 — Compact exponential ATMS output construction [D,P,X,C]
+2k assumptions paired, each pair alternative support xi, conjunction all xi→q; 2k+1 rules, exactly 2^k minimal supports, no nogoods. E k1..10 sizes2..1024. Sperner bound prior MF-09-12. Bound output and joins, partial result not complete. PE-30 §7.
+
+### MF-30-13 — Unouting and compiled-rule scope [D,P,X,C]
+p156 initially AB nogood blocks substitution, C alternative makes BC valid; cached failed inference not permanent absence. Explicit context-independent rule and proof/authority may avoid duplicate work; companion [8] full protocol not examined. PE-30 §8.
+
+### MF-30-14 — Bitset intern and indexed nogood safety [D,P,X,C]
+a⊆b iff a&~b=0, union OR; fixed bit mapping. If E good, any new nogood after adding a contains a; indexed check sufficient with current complete index. Version consistency cache, size comparison inclusive unless equality separately handled. PE-30 §8.
+
+### MF-30-15 — Class, garbage collection and lazy contradiction scope [D,P,X,C]
+Class membership independent of status; closed-use/projection contract needed for assumption GC, not historical identity loss. Source ~30% experience untested. Lazy labels must force contradiction maintenance or return residual. PE-30 §8.
+
+### MF-30-16 — ATMS authority and completion contract [D,P,X,C]
+Positive Horn basic ATMS, not arbitrary signed defaults/disjunction or exhaustive domain solver. Keep completed label vs budget residual, known contradiction vs domain invalidity, support and actual selection, snapshot and semantic receipts separate. PE-30 §§9–11; MF-28/29.
+
+### PE-30 proof queue and evidence ledger
+
+Q1–Q8 in PE-30. Source trace discrepancies, single-consequent absence qualification, local rule containment, oneof boundary, finite output complexity, retraction restoration. Executed §10:794+8000+32+1+10+8=8845 outer units; 13345 insertion orders/51756 prefixes separately, no source LISP/production tests. Prior403 IDs preserved, not requalified. Targeted ScholarGPT DOI only; no broad review, code, CI or official OI changes.
+
+**Current stop (revision 25):** PE-01..30 extracted; Batch A12/12, Batch B18/20. All419 grouped MF entries pending final qualification. Next PE-31 U31 after owner continuation. S01–S12 ON HOLD.
