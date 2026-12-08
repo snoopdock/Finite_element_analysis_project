@@ -55,12 +55,9 @@ def audit_graph(target="experimental"):
     return g
 
 
-def chain(original):
-    before, after = audit_graph(), audit_graph("stable")
-    query = Q("oi09-chain", "structural", ["prod"])
-    old, parts = legacy.capture(before, query, original=original)
-    service = verifier()
-    rule = DomainRuleLoader.from_mapping({
+def chain_domain_rule():
+    """Complete original domain fixture, independent of replay catalog policy."""
+    return DomainRuleLoader.from_mapping({
         "rule_id": "architecture.no_production_to_experimental_dependency",
         "version": "1", "domain": "architecture",
         "obligation_type": "graph_attribute_constraint",
@@ -74,6 +71,14 @@ def chain(original):
                        "source_attributes": {"lifecycle": "production"},
                        "target_attributes": {"lifecycle": "experimental"}},
     })
+
+
+def chain(original):
+    before, after = audit_graph(), audit_graph("stable")
+    query = Q("oi09-chain", "structural", ["prod"])
+    old, parts = legacy.capture(before, query, original=original)
+    service = verifier()
+    rule = chain_domain_rule()
     domain = DomainRuleExecutor(service).execute(rule, old, before)
     assert len(domain.obligations) == len(domain.receipts) == len(domain.findings) == 1
     assert old.discovered_entities == ("exp",)

@@ -1881,3 +1881,5 @@ R4.2b accepted: 48000985875 and 48001058544, 1788/53/130 central and 18+18 insta
 #### OI-09 R4.3a — full recomputation comparison
 
 [Specification](AE-46-S1.20-OI-09-R4.3a-Full-Recomputation-Comparison.md): 40 original-request direct recomputation comparisons (10 transitions, four ordered reference/NetworkX backend pairs), four selected-chain vs fresh rule-execution comparisons, four planner-coverage contrast cases; G3.0.72 expected 1836 targeted, 53 independent, 131 reconstruction-named, 87 modules, 2657 leaves. Preserve measured OI-10 counterexample without normalizing it into success, no production changes. R4.3b broader regression requires explicit collection inventory/constraints and remains pending. Further extraction and operational activation HOLD.
+
+R4.3a incident: 48007108140, 1832/1836; 40 fresh comparisons and four coverage contrasts pass, four chain comparisons fail on domain fixture type mismatch. Preserve exact original domain rule in shared fixture; bind catalog evaluation policy separately. Failed tree reconstructed; same G3.0.72 expected 1836/53/132, 87 modules, 2657 leaves. No production edits. R4.3b gated; OI-10 remains open.

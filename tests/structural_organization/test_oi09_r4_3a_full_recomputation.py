@@ -15,7 +15,7 @@ from audit_engine.semantic_audit.graph.queries import GraphQuery
 from audit_engine.semantic_audit.graph.service import SemanticGraphAnalysisService
 from audit_engine.semantic_audit.evolution import intent_replay as replay
 from audit_engine.semantic_audit.evolution import IncrementalReverificationService, SemanticGraphEvolutionService
-from audit_engine.semantic_audit.rules import DomainRuleExecutor
+from audit_engine.semantic_audit.rules import DomainAuditRule, DomainRuleExecutor, DomainRuleScope, SemanticAuditRule
 
 import test_oi09_r3_2c1_executor_integration as chain
 import test_oi09_r2b2_executor_boundary as history
@@ -131,7 +131,19 @@ def test_selected_chain_matches_fresh_rule_execution(route,backend,record_testsu
     q=GraphQuery("oi09-chain","structural",["prod"])
     old=next(iter(args["catalog"].analyses.values()))
     old_bytes=v2._wire(old.to_dict())
-    rule=next(iter(args["catalog"].rules.values()))
+    # Catalog stores the evaluation policy, not the domain selection contract.
+    policy=next(iter(args["catalog"].rules.values()))
+    rule=history.chain_domain_rule()
+    assert type(policy) is SemanticAuditRule and type(rule) is DomainAuditRule
+    assert rule.policy.to_dict()==policy.to_dict()
+    assert rule.selector.scope is DomainRuleScope.OBSERVATION
+    assert rule.selector.predicates==("DEPENDS_ON",)
+    assert rule.selector.source_entity_types==rule.selector.target_entity_types==("Module",)
+    assert rule.verifier_id=="graph-attribute-constraint"
+    assert rule.obligation_parameters=={"relation_types":["DEPENDS_ON"],
+                                        "source_attributes":{"lifecycle":"production"},
+                                        "target_attributes":{"lifecycle":"experimental"}}
+    assert rule.required_semantic_context=={}
     # Fresh rule execution independently selects its obligation from the
     # successor analysis, instead of rebasing a historical obligation.
     direct=fresh(g,q,ctx,backend)
@@ -160,6 +172,8 @@ def test_selected_chain_matches_fresh_rule_execution(route,backend,record_testsu
     emit(record_testsuite_property,"chain_"+route+"_"+backend,
          {"fresh_decision":expected["decision"],"replay_decision":receipt["decision"],
           "fresh_obligation_equal":True,"rule_disposition_equal":True,"fresh_findings":0,
+          "domain_rule_sha256":v2.sha256(v2._wire(rule.to_dict())),
+          "catalog_policy_bound":True,"domain_selector_from_original_fixture":True,
           "historical_finding_unchanged":True,"coverage_established":False,
           "fresh_analysis_sha256":v2.sha256(v2._wire(direct.to_dict()))})
 
