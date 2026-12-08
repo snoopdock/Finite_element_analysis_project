@@ -1931,3 +1931,10 @@ R3a accepted: 48061977090, 2047/53/138, 40/40 certificate tests, 12 corruption a
 #### OI-10 R3c.2 — formal identity contracts
 
 [Specification](AE-46-S1.21-OI-10-R3c.2-Formal-Identity-Contracts.md): six identity dimensions with separate logical instance and attempt, explicit non-implications, 22 tests including real capture and finite permutation quotient. G3.0.79 expected 2166/53/141, 114 modules, 2679 leaves. New capture-boundary hypothesis OI-09/10/12/14. R3c.3 decision analysis gated; no production changes or activation.
+
+
+**Measured R3c.2 acceptance:** run 48091146677, job 147564815754, source 2530383ed65df8c32766213e6832d8315fe9c07e, central engine 1e8d6e00ffe1857554438f79d621e91d577a51b3, G3.0.79: 2166/2166 targeted, 53 independent, 141 reconstruction-named, 22/22 new; zero failures/errors/skips. Artifact 16180803676 SHA-256 8c280f634577734784b2148bc0077f47e2d9f16576f3dc55ee30022f2b22296f; report 8f8b7a615785ac38cee176e0827a792d71966c83b4ffe42b160ee97c8c0850f3; CAS cfabceab0ebd3f79790fb5d66b6623cb7647eb5c12ee2bd357a6e2f8e9333000. Independently downloaded outer ZIP, verified detached JSON digests and matching five nested evidence members, parsed JUnit. Four genuine captures share instance and snapshot identities while witness/result bytes differ, distinct attempt IDs. Six-permutation classes S/M/ordered/legacy/full/distance = 1/1/6/1/2/1. Actual ALL/NONE legacy alias differs in effective intent and status. Repeated Reference result identical; cross-backend full artifact differs. Qualification bounded to selected modules and fixtures.
+
+#### OI-10 R3c.3 — remediation decision
+
+[Specification](AE-46-S1.21-OI-10-R3c.3-Remediation-Decision.md): staged hybrid selected as development architecture conditional on measured 60-case campaign, ordered binding/containment before optional versioned canonical semantics. Four genuine catalog/replay order-boundary experiments, 48 normalized graph contrasts, eight decision/prerequisite controls. G3.0.80 predicted 2226/53/142, 115 modules, 2682 leaves. R3c.4a and R3c.4b separately gated; no activation, no production edits.

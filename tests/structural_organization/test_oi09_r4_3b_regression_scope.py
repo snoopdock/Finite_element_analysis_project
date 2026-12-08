@@ -165,6 +165,11 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
     contract_gate="tests/structural_organization/test_oi10_r3c2_identity_contract.py"
     contract_profile=profile("G3.0.79")
     assert contract_profile["target_tests"]==order_profile["target_tests"]+[contract_gate]
+    decision_gate="tests/structural_organization/test_oi10_r3c3_remediation_decision.py"
+    decision_profile=profile("G3.0.80")
+    assert decision_profile["target_tests"]==contract_profile["target_tests"]+[decision_gate]
+    assert len(modules)==478 and set(decision_profile["target_tests"])<=modules
+    modules=modules-{decision_gate}
     assert len(modules)==477 and set(contract_profile["target_tests"])<=modules
     modules=modules-{contract_gate}
     assert len(modules)==476 and set(order_profile["target_tests"])<=modules
@@ -208,9 +213,9 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
         "source":git("rev-parse","HEAD").decode().strip(),
         "baseline_modules":87,"added_existing_modules":20,"scope_gate_modules":1,
         "tracked_test_modules":471,"target_modules":108,"deferred_modules":363,
-        "current_tracked_test_modules":477,"current_target_modules":114,
+        "current_tracked_test_modules":478,"current_target_modules":115,
         "next_gate":added_gate,"conservative_gate":conservative_gate,"certificate_gate":certificate_gate,
-        "transition_gate":transition_gate,"order_gate":order_gate,"contract_gate":contract_gate,
+        "transition_gate":transition_gate,"order_gate":order_gate,"contract_gate":contract_gate,"decision_gate":decision_gate,
         "root_test_modules":68,"root_deferred_paths":sorted(root_modules),
         "deferred_by_directory":DEFERRED,"deferred_paths":sorted(deferred),
         "additional_nodeids":sorted(nodeids),"additional_node_count":118,

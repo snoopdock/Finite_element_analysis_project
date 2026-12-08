@@ -785,6 +785,15 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+OI10_R3C3_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "69721de429540b83069a06bc7f41fbbe09ec70e7",
+    "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "8960bc39d8cc60efa87a2c3c5fdff82669ecd829",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "d91806166a7a49b4061bf056521b670c1066f443",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "d0b676e42839b6b34493da122b58116db452d691",
+    "docs/audit-engine/AE-46-S1.21-OI-10-R3c.2-Formal-Identity-Contracts.md": "ba21587bac3b700512900ed65b291949e6e23e04"
+}
+OI10_R3C3_ADDITIONS = {"tests/structural_organization/test_oi10_r3c3_remediation_decision.py", "validation/profiles/G3.0.80.yaml", "docs/audit-engine/AE-46-S1.21-OI-10-R3c.3-Remediation-Decision.md"}
+OI10_R3C3_BASE_TREE = "210f5a6dfdd5a0c70f8f35eb7b41f974a013ffb7"
 OI10_R3C2_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "e51a2b643d52e1241774ec10d2c7b200acf3f8a4",
     "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "3a8a932645d274e8f5f186a8da688a71c0e8da41",
@@ -1433,7 +1442,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2679
+EXPECTED_ENTRY_COUNT = 2682
 
 
 def blob_id(data):
@@ -1532,7 +1541,9 @@ def oi09_r2a_producer_rows(rows):
     Future HEAD deltas must be inverted to this correction baseline here or by
     the shared predecessor-prefix chain before either consumer uses these rows.
     """
-    measured_oi10_r3c1 = restore_rows(rows, OI10_R3C2_ORIGINALS, OI10_R3C2_ADDITIONS)
+    measured_oi10_r3c2 = restore_rows(rows, OI10_R3C3_ORIGINALS, OI10_R3C3_ADDITIONS)
+    assert git_tree(measured_oi10_r3c2) == OI10_R3C3_BASE_TREE
+    measured_oi10_r3c1 = restore_rows(measured_oi10_r3c2, OI10_R3C2_ORIGINALS, OI10_R3C2_ADDITIONS)
     assert git_tree(measured_oi10_r3c1) == OI10_R3C2_BASE_TREE
     measured_oi10_r3b = restore_rows(measured_oi10_r3c1, OI10_R3C1_ORIGINALS, OI10_R3C1_ADDITIONS)
     assert git_tree(measured_oi10_r3b) == OI10_R3C1_BASE_TREE
@@ -1599,6 +1610,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_r3c3_reconstructed_measured_r3c2_tree", OI10_R3C3_BASE_TREE)
     record_testsuite_property("oi10_r3c2_reconstructed_measured_r3c1_tree", OI10_R3C2_BASE_TREE)
     record_testsuite_property("oi10_r3c1_reconstructed_measured_r3b_tree", OI10_R3C1_BASE_TREE)
     record_testsuite_property("oi10_r3b_reconstructed_measured_r3a_tree", OI10_R3B_BASE_TREE)
@@ -2338,6 +2350,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert contract["target_tests"] == order["target_tests"] + ["tests/structural_organization/test_oi10_r3c2_identity_contract.py"]
     assert len(set(contract["target_tests"])) == 114
     assert contract["regression"] == order["regression"]
+    decision = profile("G3.0.80")
+    assert decision["id"] == "G3.0.80"
+    assert decision["target_tests"] == contract["target_tests"] + ["tests/structural_organization/test_oi10_r3c3_remediation_decision.py"]
+    assert len(set(decision["target_tests"])) == 115
+    assert decision["regression"] == contract["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():
