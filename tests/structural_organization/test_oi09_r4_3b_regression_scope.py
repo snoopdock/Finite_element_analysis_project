@@ -146,6 +146,12 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
     assert all(p in tracked for p in target)
     modules={p for p in tracked if p.startswith("tests/") and p.endswith(".py")
              and (Path(p).name.startswith("test_") or Path(p).name.endswith("_test.py"))}
+    # Retain exact R4.3b inventory while explicitly accounting for the next gate.
+    added_gate="tests/structural_organization/test_oi10_r1_path_frontier_characterization.py"
+    next_profile=profile("G3.0.74")
+    assert next_profile["target_tests"]==target+[added_gate]
+    assert len(modules)==472 and set(next_profile["target_tests"])<=modules
+    modules=modules-{added_gate}
     assert len(modules)==471 and set(target)<=modules
     root_modules={p for p in modules if Path(p).parent==Path("tests")}
     assert len(root_modules)==68 and root_modules.isdisjoint(target)
@@ -177,6 +183,8 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
         "source":git("rev-parse","HEAD").decode().strip(),
         "baseline_modules":87,"added_existing_modules":20,"scope_gate_modules":1,
         "tracked_test_modules":471,"target_modules":108,"deferred_modules":363,
+        "current_tracked_test_modules":472,"current_target_modules":109,
+        "next_gate":added_gate,
         "root_test_modules":68,"root_deferred_paths":sorted(root_modules),
         "deferred_by_directory":DEFERRED,"deferred_paths":sorted(deferred),
         "additional_nodeids":sorted(nodeids),"additional_node_count":118,

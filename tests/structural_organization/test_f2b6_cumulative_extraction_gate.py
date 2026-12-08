@@ -785,6 +785,15 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+OI10_R1_ORIGINALS = {
+    "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "abbde8752ad80759cd04b59c05a9380afabdcec0",
+    "docs/audit-engine/AE-46-S1.20-OI-09-R4.3b-Bounded-Operational-Regression.md": "f60e932a66f0f4509ec0fbafd802886e7bed7539",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "8cd8549185b3dbde3836c35930c08976d2492988",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "7a7e70e535b2dc6ad5feb7d798176f08d49e400c",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "f54af83e03b5e731b28868939ecb9e37588c3465"
+}
+OI10_R1_ADDITIONS = {"tests/structural_organization/test_oi10_r1_path_frontier_characterization.py", "validation/profiles/G3.0.74.yaml", "docs/audit-engine/AE-46-S1.21-OI-10-R1-Path-Frontier-Characterization.md"}
+OI10_R1_BASE_TREE = "3800d130c16d9f56b9c12b18c9cd157e3ef46a65"
 OI09_R4_3B_CORRECTION_ORIGINALS = {
     "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "b18ccf8c3eafe2e5cc1fa6e5116c0d6e021d0e70",
     "docs/audit-engine/AE-46-S1.20-OI-09-R4.3b-Bounded-Operational-Regression.md": "458fcae1c8fba75f68c1fa2a8ef37096d5bf937f",
@@ -1370,7 +1379,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2660
+EXPECTED_ENTRY_COUNT = 2663
 
 
 def blob_id(data):
@@ -1469,7 +1478,9 @@ def oi09_r2a_producer_rows(rows):
     Future HEAD deltas must be inverted to this correction baseline here or by
     the shared predecessor-prefix chain before either consumer uses these rows.
     """
-    failed_r4_3b = restore_rows(rows, OI09_R4_3B_CORRECTION_ORIGINALS, set())
+    measured_r4_3b = restore_rows(rows, OI10_R1_ORIGINALS, OI10_R1_ADDITIONS)
+    assert git_tree(measured_r4_3b) == OI10_R1_BASE_TREE
+    failed_r4_3b = restore_rows(measured_r4_3b, OI09_R4_3B_CORRECTION_ORIGINALS, set())
     assert git_tree(failed_r4_3b) == OI09_R4_3B_FAILED_TREE
     measured_r4_3a = restore_rows(failed_r4_3b, OI09_R4_3B_ORIGINALS, OI09_R4_3B_ADDITIONS)
     assert git_tree(measured_r4_3a) == OI09_R4_3B_BASE_TREE
@@ -1522,6 +1533,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_r1_reconstructed_measured_r4_3b_tree", OI10_R1_BASE_TREE)
     record_testsuite_property("oi09_r4_3b_reconstructed_failed_tree", OI09_R4_3B_FAILED_TREE)
     record_testsuite_property("oi09_r4_3b_reconstructed_measured_r4_3a_tree", OI09_R4_3B_BASE_TREE)
     record_testsuite_property("oi09_r4_3a_reconstructed_failed_tree", OI09_R4_3A_FAILED_TREE)
@@ -2224,6 +2236,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert expanded_regression["target_tests"][87:] == ["tests/semantic_audit_orchestration/test_adaptive_contracts_boundaries.py","tests/semantic_audit_orchestration/test_adaptive_replanning.py","tests/semantic_audit_orchestration/test_adaptive_session.py","tests/semantic_audit_orchestration/test_execution.py","tests/semantic_audit_orchestration/test_models_profiles.py","tests/semantic_audit_orchestration/test_planner.py","tests/semantic_audit_orchestration/test_registry_boundaries.py","tests/semantic_audit_orchestration/test_serialization_contracts.py","tests/semantic_domain_verification/test_candidate_promotion.py","tests/semantic_domain_verification/test_domain_rule_loader.py","tests/semantic_domain_verification/test_g311_architecture_boundaries.py","tests/semantic_verification/test_architecture_boundaries.py","tests/semantic_verification/test_candidate_knowledge.py","tests/semantic_verification/test_contract_verifier.py","tests/semantic_verification/test_corroboration_verifier.py","tests/semantic_verification/test_findings.py","tests/semantic_verification/test_obligations.py","tests/semantic_verification/test_rules.py","tests/semantic_verification/test_serialization_contracts.py","tests/semantic_verification/test_verification_service_receipts.py","tests/structural_organization/test_oi09_r4_3b_regression_scope.py"]
     assert len(set(expanded_regression["target_tests"])) == 108
     assert expanded_regression["regression"] == recomputation["regression"]
+    frontier = profile("G3.0.74")
+    assert frontier["id"] == "G3.0.74"
+    assert frontier["target_tests"] == expanded_regression["target_tests"] + ["tests/structural_organization/test_oi10_r1_path_frontier_characterization.py"]
+    assert len(set(frontier["target_tests"])) == 109
+    assert frontier["regression"] == expanded_regression["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

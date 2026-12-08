@@ -1891,3 +1891,9 @@ R4.3a accepted: 48020261155, 1836/53/132, 48/48 new, all four independent fresh-
 [Specification](AE-46-S1.20-OI-09-R4.3b-Bounded-Operational-Regression.md): 20 existing adjacent consumer modules, 118 predicted additional cases, one independent collection/scope contract; G3.0.73 expected 1955/53/133, 108 modules, 2660 leaves. 295 explicit deferred modules, no global regression claim. No production code, default activation or extraction.
 
 R4.3b incident: 48028863480, 1954/1955, all 118 operational additions passed, one scope inventory assertion failed before collection. Correct omitted 68 direct children of tests/; 471 tracked pytest-named modules, 108 selected, 363 deferred, previous 403/295 superseded. Same G3.0.73 expected 1955/53/134, 2660 leaves. Failed tree reconstructed; no production edits or selection changes. Acceptance remains pending.
+
+R4.3b accepted: 48036134936, 1955/53/134, 118/118 collection-to-execution identities, 471 named modules, 108 selected/363 deferred. Bounded R4 complete; OI-09 remains open for legacy/default consumer authority.
+
+#### OI-10 R1 — path frontier characterization
+
+[Specification](AE-46-S1.21-OI-10-R1-Path-Frontier-Characterization.md): nine finite path transition cases x reference/NetworkX with independent literal simple-path distance oracle, actual planner and coarse invalidation; 18 new, G3.0.74 expected 1973/53/135, 109 modules, 2663 leaves. Characterization not normative repair. R2 conservative policy/certified-frontier decision gated. No production edits or activation/extraction.
