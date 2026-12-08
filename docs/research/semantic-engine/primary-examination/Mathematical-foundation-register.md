@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-20
+# Mathematical foundation register — PE-01 through PE-21
 
-**Revision 15 | 2026-12-08 | PE-20 information recovery problems examination and mathematical extraction.**
+**Revision 16 | 2026-12-08 | PE-21 meanings of hypothesis examination and mathematical extraction.**
 
-Inventory: 290 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14), all qualification pending.
+Inventory: 299 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-20 completed within supplied-text examination scope; Batch A complete, Batch B 8/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-21 completed within abstract examination scope; Batch A complete, Batch B 9/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -1100,4 +1100,41 @@ Logical recovery requires known P,C and exact profile; equivalent residual doesn
 
 Extend existing groups A–G: MF-20-01–05 Boolean recovery and overlap; 06–07 joint representation and expressive feasibility; 08–09 arithmetic profile; 10–11 transformations and confirmed defects; 12–13 atomization boundary; 14 provenance/admission. Q1–Q8 and D1/D2 in PE-20. Executed finite checks §11:81 pairs,1215 partition profiles,4096 axiom triples,288 successor functions,8 correction valuations,16 atom decompositions. Prior276 IDs preserved, not requalified. Targeted ScholarGPT metadata only; no broad literature review, code, CI or official OI changes.
 
-**Current stop (revision 15):** PE-01..20 extracted; Batch A12/12, Batch B8/20. All290 grouped MF entries pending final qualification. Next PE-21 U12 after owner continuation. S01–S12 ON HOLD.
+**Historical stop (revision 15):** PE-01..20 extracted; Batch A12/12, Batch B8/20. All290 grouped MF entries pending final qualification. Next PE-21 U12 after owner continuation. S01–S12 ON HOLD.
+
+## 23. PE-21 — Hypothesis roles, epistemic openness and discriminating observations
+
+Source [PE-21](PE-21-U12-meanings-of-hypothesis.md), Corcoran, LaVine, Legault 2014, U12 one-page abstract. All PENDING. LS2/4/5/8/9 applied, complete text and visual review, hash prefix match; ScholarGPT W268054372 confirms title/Corcoran/year, other authors/pages from source heading, not independently collated. Historical claims source-reported, no complete formal theory in abstract.
+
+### MF-21-01 — Holder/time-relative epistemic hypothesis [D,P,X]
+Source H(a,t,φ) iff ¬K(a,t,φ)∧¬K(a,t,¬φ), known false not failure to know true. Factivity with bivalence excludes both knowledge claims, H invariant under negation with double-negation recognition. Does not require awareness, deliberate conjecture, belief or probability; explicit knowledge may not include logical truths, ideal model profile does. Holder/time status distinct from truth and theory independence. Task qualify knowledge/negation, awareness and epistemic evidence. PE-21 §2; MF-06/07/11.
+
+### MF-21-02 — Hypothesis role versus epistemic status [D,X,C]
+Antecedent, axiom, premise, temporary supposition, conjecture, explanation, prediction etc source context-dependent near-synonyms, not interchangeable types. Known true can be premise, known false reductio assumption, open proposition unassumed. Proposition, occurrence, role, adoption event, holder/time and evidence distinct. No infer truth from role or actual person ignorance from missing engine receipt. Task formalize typed relation and admission, not adopted schema. PE-21 §§1–2.
+
+### MF-21-03 — Idealized epistemic cells and three-state classification [D,P,F]
+Nonempty B⊆W containing actual w, Kp iff B⊆p, K¬p iff B∩p empty, H iff both truth-value intersections nonempty. Factive, mutually exclusive exhaustive; empty B invalid/inconsistent, not knowledge. Explicit support conflict separate; no higher-order introspection claim.240 profiles on4 worlds,65 known true/65 false/110 open,negation symmetry and direct oracle pass. Task align model family, consistency, factivity and explicit knowledge. PE-21 §3; MF-07/11/17.
+
+### MF-21-04 — Refinement, resolution and reopening [P,X,F]
+Nonempty B'⊆B including unchanged actual w preserves settled truth/falsity, H(B',p)⇒H(B,p); open resolves only actual-truth direction for fixed w. Expansion/revision may reopen, changed world/meaning invalidates simple persistence.1040 nested profiles:175 true stable,175 false stable,302 open persist,194 open→true,194 open→false,0 mismatch. Evidence update B∩E, settlement by eliminating one side; no claim actual evidence available. Task distinguish learning/revision, holder/context and coverage. PE-21 §3.
+
+### MF-21-05 — Scoped assumption, conditional discharge and reductio [P,X,F]
+B∩a⊆c iff B⊆(W\a)∪c, not global c or a; local consistency requires nonempty child; reductio B∩a empty iff B⊆¬a, check base consistent. Hypothetical world not actual knowledge, conditional proof does not promote C.4096 triples,2401 local entailments,1105 not global (671 vacuous/434 nonvacuous),1040 infeasible child with nonempty base. Task calculus, scoped proof/support and authority. PE-21 §4; MF-04/09/17.
+
+### MF-21-06 — Exhaustive branch promotion [P,X,F]
+If B⊆union_i a_i then all B∩a_i⊆c iff B⊆c; disjointness not necessary. Full powerset coverage necessary for uniform guarantee, choose c=union branches if missed world.65536 four-mask profiles,61440 nonempty base,34320 covered all pass,7825 uncovered both local pass/global fail. Complementary branch identity tested. Task coverage certificate, distinguish impossible branch and missing branch. PE-21 §4; MF-19.
+
+### MF-21-07 — Prediction confirmation/refutation and auxiliary assumptions [P,X,F]
+Open h in B, B∩h⊆q. Admitted nonempty B\q refutes h; observing q establishes h iff reverse entailment B∩q⊆h, else remains open. If prediction from h∧j, falsity only refutes joint unless j independently secured.736 profiles,302 positive settles/434 open,434 possible negative all refute/302 impossible negative. Not causal/probabilistic or statistical inference. Task qualified observation, support scope, background consistency. PE-21 §5; MF-18/20.
+
+### MF-21-08 — Observation discrimination and resolvability [P,X,F]
+Deterministic total o:B→Y, every nonempty outcome fiber settles p iff all opposite truth-world pairs have different outcomes; same as invariance of p on observational partition. One observed outcome may settle without global guarantee; noisy/nondeterministic case needs compatible-world sets and no shared possible outcome for opposite pairs.3600 partition/B/p profiles,1650 open of which880 globally settled by test/770 not,0 mismatch. Task proof, actual observation soundness, query coverage and no world change. PE-21 §6; MF-19-06/20-07.
+
+### MF-21-09 — Guaranteed observation selection as hitting set [P,X,F,C]
+Finite deterministic available tests o_j, D_uv={j:o_j(u)≠o_j(v)} for opposite truth worlds. J guarantees settlement iff hits every D_uv; feasible iff all D_uv nonempty, already settled empty family requires no test. Optimize cardinality or declared additive nonnegative cost, not expected utility or adaptive strategy.2048 event/test-subset profiles on8 worlds with three coordinate tests, minimum size histogram0:2,1:6,2:30,3:218; direct fibers vs pair coverage all agree. Task proof, actual observation library, joint outcome/cost feasibility, source coverage. PE-21 §6.
+
+### PE-21 proof queue and evidence ledger
+
+Extend existing groups A–G: MF-21-01–04 epistemic roles, cells, refinement; 05–06 scoped conditional and branch coverage; 07–09 refutation and discriminating observations. Q1–Q8 in PE-21, no literal mathematical error identified in abstract, historical verification deferred. Executed checks §8:240 state and1040 nested profiles,4096 local and65536 branch profiles,736 prediction profiles,3600 observation and2048 selection profiles. Prior290 identifiers preserved, not requalified. Targeted ScholarGPT metadata only; no broad literature review, code, CI or official OI changes.
+
+**Current stop (revision 16):** PE-01..21 extracted; Batch A12/12, Batch B9/20. All299 grouped MF entries pending final qualification. Next PE-22 U14 after owner continuation. S01–S12 ON HOLD.
