@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-15
+# Mathematical foundation register — PE-01 through PE-16
 
-**Revision 10 | 2026-12-08 | PE-15 equality and identity examination and mathematical extraction.**
+**Revision 11 | 2026-12-08 | PE-16 historical implication comparison and mathematical extraction.**
 
-Inventory: 234 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12), all qualification pending.
+Inventory: 243 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-15 completed within abstract examination scope; Batch A complete, Batch B 3/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-16 completed within edition-comparison scope; Batch A complete, Batch B 4/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -882,4 +882,41 @@ Equal distinct nondegenerate segment halves, translation infinitely many equal l
 
 Extend existing groups A–G: MF-15-01–04 identity/measurement/substitution; 05–07 congruence and quotient correspondence; 08–09 tolerance and uncertain evidence; 10–11 restricted equality graph completeness; 12 geometry/source scope. Exact finite checks PE-15 §9; 98,415 total operation/partition pairs,320 partial pairs,4096 constraint theories and2820 consistent-theory queries,27 maps,432 tolerance triples. All previous222 identifiers retained, not requalified. No actual literature review, code, CI or official OI change.
 
-**Current stop (revision 10):** PE-01..15 extracted; Batch A12/12, Batch B3/20. All234 grouped MF entries pending final qualification. Next PE-16 U02 historical reprint after owner continuation. S01–S12 ON HOLD.
+**Historical stop (revision 10):** PE-01..15 extracted; Batch A12/12, Batch B3/20. All234 grouped MF entries pending final qualification. Next PE-16 U02 historical reprint after owner continuation. S01–S12 ON HOLD.
+
+## 18. PE-16 — Historical implication reprint, scope-aware consequence and admissible contexts
+
+Source [PE-16](PE-16-U02-meanings-of-implication-reprint.md), Corcoran 1993 reprint of U01 1973. All PENDING. LS2/4/5/8/9 applied. Exact files both reopened; full SHA-256, U02 all nine rotated spreads visually read, U01 extracted text and targeted visuals. Same work, not independent corroboration. PE-01 MF-01-01..12 retained; only additional refinements below. Targeted external bibliography and Fermat history, no broader review or proof reading.
+
+### MF-16-01 — Edition-aware locator correspondence and reference integrity [D,X,C]
+U01 article pp59–76, U02 pp85–100 (nine spreads include adjacent chapters pp84,101). Same work distinct manifestations. Original p71 examples(8),(9), reprint p97(7),(8) but stale reference9; exact visual confirmation. Mapping of locators partial/typed, not fixed page offset, preserve original and corrected targets. Issue25 favored vs database24, Tarski reference1946 vs1956, twelve source senses vs external abstract13, notes/references/translation metadata. Task formalize versioned locator relations and check crossref existence and intended identity separately, no independent source count. PE-16 §§1–2.
+
+### MF-16-02 — Material evaluation cannot determine all-model consequence [P,X,F]
+A⊨_K B iff K∩(A\B)=∅; implies actual material conditional only if actual point in K. At p=q=true, p,p and p,q same pair truth inputs but different entailment, no universal Boolean truth-function of actual pair represents consequence. Singleton K extensional coincidence not intension/proof equivalence. 1024 finite extension/actual-point profiles,444 material true but nonconsequence,0 converse violation. Task prove and specify semantics; extend MF-01-01/03/04. PE-16 §4,9A.
+
+### MF-16-03 — Categoricity, sentence settlement and proof-calculus scope [P,S,C]
+Nonempty categorical model class and isomorphism-invariant bivalent sentence imply T⊨φ or T⊨¬φ, not both; proof constant satisfaction. Does not determine which or yield effective proof. Full second-order PA categoricity standard example pending precise proof, first-order PA not same, noncategoricity not proof particular independence. Sound/complete classical FOL entailment and derivability coincide over matching model class. Source proper inclusion retained with qualification; no Goldbach solution/status claim. Task independent exact metatheorem references/proofs. PE-16 §4; MF-01-03,13-10/16.
+
+### MF-16-04 — Cross-scope cut and union/intersection laws [P,X,F]
+A⊨_K B, B⊨_L D imply A⊨_{K∩L}D, not generally union. Single implication on K∪L iff holds both; antitone in model family. Witness K={110,111},L={100,111} for p,q,r, overlap nonempty, p⇒r fails union. 65536 scope pairs,4096 eligible,0 intersection failures,3072 union failures;2800 eligible overlapping,2100 union failures. Empty intersection vacuous, aligned ambient model/signature/context required. Task proof and typed graph cut with model scope certificates, distinct premise-union vs model-union. PE-16 §5,9B; MF-01-11.
+
+### MF-16-05 — Substitutional coverage and query-relative countermodel hitting [P,X,F]
+Only named element0 in D={0,1}, P={0,1},Q={0}: all available named substitutions satisfy P→Q, universal fails. 48 two-object profiles,6 substitution false positives,0 false negatives. For S⊆K sampled/realized interpretations, agreement on Q implication queries iff S hits every nonempty K∩(A\B) for Q. If each singleton expressible as query countermodel, forces S=K; otherwise smaller possible. Task prove and specify uniform typed substitutions, variable capture/quantificational closure, no finite-test universal extrapolation. PE-16 §6,9C; MF-01-09/10,12-02.
+
+### MF-16-06 — Greatest sufficient context and nonvacuity [P,X,C]
+For event sets A,B,C⊆K, A∩C⊆B iff C⊆H=(K\A)∪B. H unique greatest/weakest sufficient event, A∩H=A∩B, nonvacuous sufficient context exists iff A∩B≠∅. Trivial C=A→B, C=B or ∅ not intended explanation or authorized premise; actual context truth/evidence separate. Eight Boolean truth-asserting contextual cases, failure witness(1,0,0) in (A,B,C). Task formalize order, noncircularity and contextual admission, not unique recovery. PE-16 §§5,7,9E; MF-01-07/08.
+
+### MF-16-07 — Greatest sufficient context in restricted observation field [P,X,F,C]
+Π equivalence partition of K, all saturated subsets expressible. C*=union blocks disjoint from bad=A\B; unique greatest sufficient saturated context. Nonvacuity possible iff C*∩A≠∅; refinement of Π can only enlarge C*. Example Π={{u,v},{w}}, A={u,w},B={w}, H={v,w},C*={w}; A={u,v},B={v} yields no nonvacuous restricted context. 320 A,B/partition profiles,2560 candidate masks,959 sufficient saturated occurrences,149 nonvacuous profiles,0 max/nonvacuity mismatch. Task proof, actual expressibility and restrictions, compare PE-20 later, no abduction solver. PE-16 §7,9D; MF-12-02.
+
+### MF-16-08 — Truth-assertion versus partial definedness presupposition [D,P,X]
+Boolean F=A∧(A→B)=A∧B; false A gives F false and negation true. Toy partial G defined B only when A true, undefined otherwise; strict negation preserves definedness. Technical presupposition as definedness not identical to assertion/pragmatic commitment. Source note p93 (original pp67–68) genuine conditional truth-valued only when A true yet not presupposing A, tension under literal criterion; qualify semantics, no universal counterfactual claim. Task distinguish undefined/unknown/false and typed syntax vs meaning, original linguistic theory later. PE-16 §8.
+
+### MF-16-09 — Temporal proof evidence, announcement and as-of scope [D,X,C,S]
+1973 FLT passage retained; reprint p91 editor note reports June1993 announcement; later gap and corrected May1995 papers verified bibliographically, proofs not read. Ann(a,φ,t), artifact/version π, Check_R(π,Γ,φ), publication, agent/time support, semantic truth distinct. Invalid π not refutation, announcement not proof, checked conditional theorem not fact absent supported premises. As-of records filter record time and event scope, append history may accompany nonmonotone acceptance; not all historical knowledge inferable. Task formalize version-aware lifecycle and verify exact proof/authority semantics, no invented proof status. PE-16 §3; MF-01/06/14-06/10.
+
+### PE-16 proof queue and evidence ledger
+
+Extend existing groups A–G: MF-16-01/09 version/provenance and temporal proof evidence; 02–05 logical consequence/scope/coverage; 06–07 context sufficiency and expressibility; 08 partial presupposition. Q1–Q10 in PE-16, edition-specific corrections preserve original text. Finite tests §9 (1024 actual-point profiles,65536 scope pairs,48 coverage cases,320 restricted-context profiles/2560 masks,8 contextual truth triples). Prior234 IDs preserved and not requalified. Targeted web metadata and historical fact checks only, no literature-review execution, code, CI or official OI change.
+
+**Current stop (revision 11):** PE-01..16 extracted; Batch A12/12, Batch B4/20. All243 grouped MF entries pending final qualification. Next PE-17 U08 after owner continuation. S01–S12 ON HOLD.
