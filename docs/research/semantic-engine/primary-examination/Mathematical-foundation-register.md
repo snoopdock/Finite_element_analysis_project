@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-17
+# Mathematical foundation register — PE-01 through PE-18
 
-**Revision 12 | 2026-12-08 | PE-17 conditions and consequences examination and mathematical extraction.**
+**Revision 13 | 2026-12-08 | PE-18 counterarguments and counterexamples examination and mathematical extraction.**
 
-Inventory: 255 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12), all qualification pending.
+Inventory: 266 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-17 completed within manuscript examination scope; Batch A complete, Batch B 5/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-18 completed within manuscript examination scope; Batch A complete, Batch B 6/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -965,4 +965,47 @@ Typed Act(s,a,s') transitions, applicability and goal separate; exists goal outc
 
 Extend existing groups A–G: MF-17-01–04 typed condition semantics, 05 uncertainty, 06–08 role/partial/joint representation, 09–10 restricted graph-native semantic completeness, 11–12 causal/instrumental boundary. Source qualifications Q1–Q8 including visually verified betweenness error. Exact finite checks PE-17 §9:64 triples,729 bound profiles/4096 completion pairs,4096 theories/53760 inclusion and17920 null queries, parity projections,625 ratio quadruples. Prior243 IDs preserved, not requalified. No broad literature review, code, CI or official OI changes.
 
-**Current stop (revision 12):** PE-01..17 extracted; Batch A12/12, Batch B5/20. All255 grouped MF entries pending final qualification. Next PE-18 U09 after owner continuation. S01–S12 ON HOLD.
+**Historical stop (revision 12):** PE-01..17 extracted; Batch A12/12, Batch B5/20. All255 grouped MF entries pending final qualification. Next PE-18 U09 after owner continuation. S01–S12 ON HOLD.
+
+## 20. PE-18 — Counterarguments, quantified witnesses and refutation coverage
+
+Source [PE-18](PE-18-U09-counterarguments-and-counterexamples.md), Corcoran 2010 English translation, U09 five pages. All PENDING. LS2/4/5/8/9 applied, full text plus pp4–5 visual check, hash prefix match, ScholarGPT bibliography. Spanish original not collated. Source definitions and our mathematical extensions separated.
+
+### MF-18-01 — Principle of fact and scope-qualified principle of form [D,P,X]
+Invalid_K(Γ,φ) iff admissible model satisfies all Γ and falsifies φ. Actual true premises/false conclusion establish invalidity if actual model admitted. Same-form transport requires validity-preserving global typed renaming and aligned/transported background, not arbitrary local skeleton. Fixed intended arithmetic consequence may differ from pure logical invalidity. Task proof and certificate profile, MF-13-09/10/13, MF-16-04. PE-18 §2.
+
+### MF-18-02 — Three counterargument patterns and six source examples [P,X,F]
+Shapes ((P(a)→∀P);∀x(x≠a→P)), ((P(a)→(P(a)∧Q(a)));Q(a)), (S⊆M,T⊆M;S⊆T). Source 0/positive→1/even, 2→1 in prime/even, rectangle→triangle under inclusive Euclidean definitions; premise truth and conclusion falsity independently justified analytically. Three-element exact enumerations24/192/512 interpretations, bad9/48/61. Task verify whole-form mapping and domain assumptions, not empirical frequency or bounded proof of arithmetic. PE-18 §§3,9B.
+
+### MF-18-03 — Counterargumentation as witness-restricted equivalence [D,P,F]
+For F equivalence on interpreted arguments and W all-true-premises/false-conclusion witnesses, C(u,v) iff u∈W and u F v. Domain and self loops exactly W; range saturation of W; C∘C=C, transitive, reverse edge iff target∈W given edge, restriction to W equivalence; global symmetry iff W union of F-classes. Predicational counterargument iff ∃ target iff W. 15 partitions×16 masks=240 profiles,960 edges,146 asymmetric, algebra assertions pass. Task proof, actual truth/form certification separate, provenance not independent evidence. PE-18 §4,9A.
+
+### MF-18-04 — Counterargument-method coverage and discovery completeness [P,X,C]
+For candidate library L, invalid F-class refutable by method iff it meets verified witness set W∩L; absence not validity unless every queried invalid class represented or independent proof. Semantic countermodel may exist without available natural-language substitution. Monotone saturation as witnesses admitted under fixed profile, correction can withdraw. Task exact class coverage, no unrestricted decidability or discovery guarantee. PE-18 §5; MF-16-05.
+
+### MF-18-05 — Minimal manipulation as constrained witness optimization [D,P,X,F]
+Finite feasible witnesses L∩[a]_F∩W, minimize declared cost; nonempty finite guarantees minimum, ties possible, no feasible not valid, metric not cause/repair. Hamming cube distance=shortest unit-flip path if all vertices traversable, first radius hitting bad set; constrained traversal can differ. 2048 bad-set/seed profiles, BFS/exhaustive agree,576 ties,8 empty,dist0/1/2/3 counts1024/896/112/8. Task qualify syntactic vs model changes, permitted paths, costs and proof, source maxim heuristic. PE-18 §5,9E.
+
+### MF-18-06 — Counterexample and proexample duality for categorical quantifiers [D,P,F]
+W-=S\P,W+=S∩P. Universal affirmative iff W- empty, universal negative iff W+ empty, existential affirmative iff W+ nonempty, existential negative iff W- nonempty. Dual A↔¬O,E↔¬I; empty subject both universals true and existentials false without import. Source narrow universal affirmative terminology preserved, unified witness extension distinct.64 profiles on3 elements, all direct/witness tests match,8 empty subjects,8 both universal/18 both existential. Task proof, applicability, typing and witness direction. PE-18 §6,9C.
+
+### MF-18-07 — Proposition equivalence versus witness-preserving rephrasing [P,X,C]
+Logically equivalent universal statements may have different witness objects: ∀x(x≠a) and ∀x(x≠b) always false with denoting constants, disjoint witness sets when a≠b. Pointwise equivalence in fixed bivalent D iff equal failure sets; or explicit domain bijection preserving failure. Source virtual-counterexample term may support proposition refutation but does not guarantee identity of witness. Conditional subject rephrasing preserves matrix pointwise. Task prove transformation and typed locator/witness correspondence. PE-18 §7; MF-13-10/16,15-05,17-06.
+
+### MF-18-08 — Exhaustive coverage versus one-sided witness inference [P,X,F]
+One verified violation refutes universal, one verified satisfying instance establishes existential. Full finite domain enumeration plus all matrix checks establishes universal or refutes existential; source blanket “never” qualified to nonexhaustive examples. Unobserved independently free matrix values permit both completions when no violation known; background may settle without coverage.27 partial profiles on3 objects,64 completions,19 refuted/7 unknown/1 verified,0 mismatch. Task coverage proof, dual quantifiers and relation to forthcoming PE-19, not universal finite sample extrapolation. PE-18 §8,9D.
+
+### MF-18-09 — Actual unknown witness and temporal detection scope [D,X,C]
+Existence of witness not knowledge/admission. Source undetected-cancer example illustrative, empirical truth not independently verified. Detector/system, cutoff event time and observer/record time differ; newly known witness can establish past nondetection with appropriate evidence, missing record not negative proof. Toy observed a passes, unobserved b actual fails vs passes completion. Task epistemic/time/authority semantics, no clinical claim. PE-18 §8; MF-16-09.
+
+### MF-18-10 — Proposition-domain self-counterexamples [P,X,C]
+Under typed bivalent proposition domain containing true/false examples and universals U=all true,V=all false, both U,V false; U self-counterexample, V not self-counterexample for all false but counterexample for U. Four-object toy truth assignment1,0,0,0 illustrates consistency of limited case only. Self edge legitimate, no universal truth construction or resolution of liar. Task stratification/domain and self-reference scope. PE-18 §8; MF-05,14.
+
+### MF-18-11 — Verified refutation certificate and admission boundary [D,P,C]
+Counterargument requires independently established model admissibility, all premises truth, conclusion falsity and form correspondence for transported argument; object witness alone to universal conclusion insufficient unless premises true in same model. Keep candidate, exact model/assignment, proof of coverage, verification receipt, authority, source occurrence and result separate. Failure to find witness not proof absence; bad proof artifact not refutation. Task certify exact graph representation and negative-result status, no implementation selected. PE-18 §§2,5,10–11; MF-04/16/17.
+
+### PE-18 proof queue and evidence ledger
+
+Extend existing groups A–G: MF-18-01–04 form/witness algebra/coverage; 05 minimal search; 06–08 quantified witness correspondence and exhaustive verification; 09–11 epistemic scope and admission. Q1–Q10 in PE-18, no literal error in six examples, final quantifier asymmetry qualified. Executed tests §9:240 relation profiles, three shapes24/192/512,64 categorical profiles,27 partial profiles/64 completions,2048 minimal-distance profiles. Prior255 identifiers preserved, not requalified. No broad literature review, code, CI or official OI changes.
+
+**Current stop (revision 13):** PE-01..18 extracted; Batch A12/12, Batch B6/20. All266 grouped MF entries pending final qualification. Next PE-19 U10 after owner continuation. S01–S12 ON HOLD.
