@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-27
+# Mathematical foundation register — PE-01 through PE-28
 
-**Revision 22 | 2026-12-08 | PE-27 imprecise belief representation, accuracy dominance and mathematical extraction.**
+**Revision 23 | 2026-12-08 | PE-28 truth maintenance, founded support, default and dependency-directed backtracking extraction.**
 
-Inventory: 375 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10; PE-23: 12; PE-24: 14; PE-25: 13; PE-26: 10; PE-27: 17), all qualification pending.
+Inventory: 387 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10; PE-23: 12; PE-24: 14; PE-25: 13; PE-26: 10; PE-27: 17; PE-28: 12), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-27 completed within supplied-draft examination scope; Batch A complete, Batch B 15/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-28 completed within supplied-conference-paper examination scope; Batch A complete, Batch B 16/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -1425,4 +1425,50 @@ Open p(T)>1/2 yields inf E(T−H)=0, closure loses strict boundary. Store strict
 
 Extend existing groups A–G: MF-27-01–03 scope/score,04–05 precise witnesses,06–07 previsions,08–10 maximality/local-global,11–13 natural extension/dependence,14–15 decision criteria,16–17 evidence. Q1–Q10 in PE-27. Eq18 sign defect, Eq14 scope, A.4 polarity typo, vacuous endpoints, NEN fixed-vs-existential, urn prior and A.2.2 witness retained. Finite checks §10:256+59136+1024+8=60424 profiles; exact integer comparisons, numerical LP limited, overlapping menus, no production tests. Prior358 IDs preserved, not requalified. Targeted ScholarGPT and bibliography only; no broad review, code, CI or official OI changes.
 
-**Current stop (revision 22):** PE-01..27 extracted; Batch A12/12, Batch B15/20. All375 grouped MF entries pending final qualification. Next PE-28 U27 after owner continuation. S01–S12 ON HOLD.
+**Historical stop (revision 22):** PE-01..27 extracted; Batch A12/12, Batch B15/20. All375 grouped MF entries pending final qualification. Next PE-28 U27 after owner continuation. S01–S12 ON HOLD.
+
+## 30. PE-28 — Reason maintenance, founded support, conditional proof and dependency-directed backtracking
+
+Source [PE-28](PE-28-U27-a-glimpse-of-truth-maintenance.md), U27 Doyle IJCAI1979 pp232–237, complete six-page supplied paper examined, hash prefix matches, all layout images and individual rules/examples pp234–237 inspected. ScholarGPT searches no exact paper record; official IJCAI/DBLP verify bibliography; no external byte collation. LS2/4/5/8/9. U28 fuller same-lineage source, not independent replication. All PENDING.
+
+### MF-28-01 — Node labels versus truth and typed SL reasons [D,X,C]
+Source IN/OUT reasons, not truth; p and ¬p distinct nodes, four label pairs; absence or incomplete computation not verified OUT. SL(h,P,N) enabled iff P⊆B,N∩B=∅; AND signed inputs, OR alternative justifications, empty premise always valid relative to rule inventory. Same projected adjacency can represent different AND/OR rule semantics. Task typed hyperedges, proof authority and source profile. PE-28 §2; MF-07-11/09-17/18/23-01.
+
+### MF-28-02 — Assumption classification and alternate support [D,X,C]
+Source assumption depends on selected well-founded nonmonotonic justification with nonempty outlist. Mere presence of default rule does not make every supported state an assumption; independent premise may sustain belief after default invalidation. Task preserve selected and alternative proof reasons, do not identify OUT with object negation. PE-28 §§2,6–7.
+
+### MF-28-03 — Supported fixed point versus grounded signed closure [P,X,F,C]
+Restricted SL-only model: discard rules blocked by candidate B, erase negative tests, require B=least positive closure. Grounded implies supported; supported a←a candidate {a} not founded. Ranked positive proof for each IN plus supported closure sufficient in this fragment; signed tests checked against candidate. A988 programs (3952 label evaluations),988 supported labels,567 grounded,421 unfounded supported. Modern reconstruction not Doyle's exact algorithm. Task independent semantics and proof checking. PE-28 §3; MF-09-04/11/22-09.
+
+### MF-28-04 — Nonmonotone labeling multiplicity and convergence limits [P,X,F,C]
+a←not a no grounded label; mutual defaults two, synchronous all-OUT start oscillates. A430 programs no grounded label,549 unique,9 two (same experiment as MF-28-03). Distinguish semantic conflict, no model, nonuniqueness, incomplete search; no automatic prohibition on graph cycles. Task bounded model selection/revision. PE-28 §3; MF-26-09/10.
+
+### MF-28-05 — Affected positive frontier and founded retraction [P,X,F,C]
+Fixed positive rules, removed roots R\\R', F all descendants incl self. Outside F labels invariant by derivation-round induction. Clear F, reseed with R' and unaffected grounded labels, recompute least closure equals global rebuild. B13824 profiles,5888 changed,4609 naive support-only deletion failures,5568 affected cones include unchanged label. Signed cases require both polarities and fixed boundary choice; no general nonmonotone theorem. Task actual signed dependency and rebuild checker. PE-28 §4; MF-09-06/14/23,24-12.
+
+### MF-28-06 — Scoped conditional proof and residual dependencies [D,P,X,C]
+Source SL unions and CP discharges hypotheses; A→B,B→C,A proof yields A→C residual premises1,2 after discharge3. Scoped occurrence identity, negative status hypotheses distinct from object negation, valid hypothetical proof not vacuous actual-state material implication. Preserve undischarged provenance and rule authority. Task qualify CP semantics from U28, no unrestricted compilation. PE-28 §5.
+
+### MF-28-07 — Fixed and extensible defaults [D,P,X,F,C]
+Fixed Fi←G,not all competitors; extensible Fi←G,not D_i and D_i←Fj for j≠i. Projected equivalence with independent alternative premises and no other denial reason. C32 profiles unique labels,22 multiple choices,1 no choice; explicit denial can leave2 profiles no choice. No exactly-one constraint, independent Fi support can survive, external alternative selection required. Task scope/exclusivity/unknown alternatives. PE-28 §6.
+
+### MF-28-08 — External contradiction marking and maximal assumption frontier [D,P,X,C]
+Source solver marks contradiction, TMS not autonomous truth checker. Selected founded DAG induces strict reachability order; maximal assumptions antichain, every assumption below/equal one maximal. Not minimal core/cost, depends on selected proof. A=not D,B=A with E OUT,D=B illustrates self-undermining lower-culprit repair. Task proof-specific order and designated conflict semantics. PE-28 §7.
+
+### MF-28-09 — Conditional nogood and residual-context validity [D,P,X,C]
+CP(c,S,∅) records exclusion of simultaneous assumptions under residual authority, not universally permanent classical negation; empty S conflict without selected retractable assumptions. Hit every verified active nogood under fixed profile (earlier MF-08-23/09-08), not arbitrary global consistency. Task validity under revision, alternative proof coverage and scoped provenance. PE-28 §7.
+
+### MF-28-10 — Conditional blocker and repair survival [P,X,F,C]
+Source Eq3 D1←NG,S\\{A_i},not D2..Dk disables one default justification. E32 condition profiles,2 active blockers,1 conflict survives via independent A premise. Neither proof of object ¬A_i nor guaranteed node withdrawal; can reactivate when context changes. Task recheck all supports and conflict; escalation if no assumptions. PE-28 §7.
+
+### MF-28-11 — Scheduling replay and nonchronological retention [P,F,C]
+Source pp236–237 replay on8 nodes 5 stages, all256 candidate labels each, unique IN sets {1,3},{1,3,5},{1,4,6},{1,4,6,7},{2,3,6,8}. N6 CP reduced to premise under fixed proof, N8 residual N6; N2 time≠1000, no concrete replacement time. Retain learned reasons, invalidate if authority changes. Not actual CP/backtracking implementation. Task replay independent checker and general proof scope. PE-28 §8.
+
+### MF-28-12 — Bounded revision and completion boundaries [D,X,C]
+Source stops when contradiction OUT or no assumptions; repeated backtracking may encounter other support. No general termination, consistency restoration, completeness, optimality or performance proof. Need declared resource/state/novelty limits, distinguish repaired, unresolved, inconsistent base, unavailable checker. Source efficiency claim not tested. Task qualification of actual maintenance/control algorithm, no adoption. PE-28 §§7,9.
+
+### PE-28 proof queue and evidence ledger
+
+Extend existing groups A–G: MF-28-01–02 labels/reasons;03–04 foundedness and signed model;05 retraction;06 CP;07 defaults;08–10 conflicts/frontier/repair;11–12 replay and bounded control. Q1–Q9 in PE-28. Executed checks §10:988+13824+32+5+32=14881 outer profiles, inner enumerations separate; shared finite checker, no production tests. Prior375 IDs preserved, not requalified. Targeted ScholarGPT and public conference bibliography only; no broad review, code, CI or official OI changes.
+
+**Current stop (revision 23):** PE-01..28 extracted; Batch A12/12, Batch B16/20. All387 grouped MF entries pending final qualification. Next PE-29 U28 after owner continuation. S01–S12 ON HOLD.
