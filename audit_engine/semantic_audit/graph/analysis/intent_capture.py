@@ -278,7 +278,8 @@ class _CheckedWalk:
     The existing analyzers expose a traversal member. Guard exactly one call
     before forwarding to the actual selected engine. No global method patch.
     """
-    def __init__(self, traversal, plan):
+    def __init__(self, traversal, plan, ordered_check=None):
+        self._ordered_check = ordered_check
         self._traversal = traversal
         self._plan = plan
         self.observed = None
@@ -298,9 +299,14 @@ class _CheckedWalk:
                          "relation_types": None if relation_types is None else list(relation_types),
                          "max_depth": max_depth, "max_visited_nodes": max_visited_nodes,
                          "max_steps": max_steps}
-        return self._traversal.walk(start_node, direction=direction, relation_types=relation_types,
+        if self._ordered_check is not None:
+            self._ordered_check()
+        result = self._traversal.walk(start_node, direction=direction, relation_types=relation_types,
                                     max_depth=max_depth, max_visited_nodes=max_visited_nodes,
                                     max_steps=max_steps)
+        if self._ordered_check is not None:
+            self._ordered_check()
+        return result
 
 
 @dataclass(frozen=True)
@@ -321,6 +327,11 @@ def capture_analysis(graph, query, *, semantic_context=None, backend="reference"
     Explicit Reference, parity-enabled NetworkX, graph-tool and isolated SNAP
     worker execution only. Optional execution readiness is not approval.
     """
+    return _capture_analysis(graph, query, semantic_context=semantic_context, backend=backend)
+
+
+def _capture_analysis(graph, query, *, semantic_context=None, backend="reference", ordered_guard=None):
+    """Shared private producer; the legacy entry point supplies no ordered guard."""
     _require(_backend_execution_allowed(backend), "backend_scope")
     expected_backend, expected_parity = _BACKEND_BINDINGS[backend]
     _require(semantic_context is None or type(semantic_context) is SemanticContext, "context_scope")
@@ -341,12 +352,18 @@ def capture_analysis(graph, query, *, semantic_context=None, backend="reference"
         analyzer = engine._analyzers.get(rebuilt.query_type)
         _require(analyzer is not None and analyzer.traversal is engine.traversal_engine and
                  analyzer.graph is engine.graph, "analyzer_binding")
-        checked = _CheckedWalk(engine.traversal_engine, plan)
+        ordered_check = None
+        if ordered_guard is not None:
+            ordered_check = lambda: ordered_guard.check(engine, rebuilt, plan)
+            ordered_check()
+        checked = _CheckedWalk(engine.traversal_engine, plan, ordered_check)
         analyzer.traversal = checked
         try:
             result = engine.execute(rebuilt)
         finally:
             analyzer.traversal = engine.traversal_engine
+        if ordered_check is not None:
+            ordered_check()
         _require(checked.observed is not None, "walk_count")
         _require(seal_intent(query) == intent, "request_changed")
         _require(_effective(rebuilt.to_dict()) == plan, "executed_request_changed")
@@ -379,6 +396,8 @@ def capture_analysis(graph, query, *, semantic_context=None, backend="reference"
                          "backend_parity_status": expected_parity, "python": platform.python_version(),
                          "observed_walk": checked.observed, "analysis_status": result.status.value,
                          "publication_authorized": False, "producer_authenticated": False})
+        if ordered_check is not None:
+            ordered_check()
         return AnalysisCapture(intent, result_raw, receipt)
     finally:
         # Private capture owns this engine for the entire attempt. Even a

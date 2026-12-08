@@ -1938,3 +1938,10 @@ R3a accepted: 48061977090, 2047/53/138, 40/40 certificate tests, 12 corruption a
 #### OI-10 R3c.3 — remediation decision
 
 [Specification](AE-46-S1.21-OI-10-R3c.3-Remediation-Decision.md): staged hybrid selected as development architecture conditional on measured 60-case campaign, ordered binding/containment before optional versioned canonical semantics. Four genuine catalog/replay order-boundary experiments, 48 normalized graph contrasts, eight decision/prerequisite controls. G3.0.80 predicted 2226/53/142, 115 modules, 2682 leaves. R3c.4a and R3c.4b separately gated; no activation, no production edits.
+
+
+**Measured R3c.3 acceptance:** run 48094047087, job 147575209138, source ec9b7a198c4f9f0b75ad8055b8a6e63f7eff41ed, central engine 1e8d6e00ffe1857554438f79d621e91d577a51b3, G3.0.80: 2226/2226 targeted, 53 independent, 142 reconstruction-named, 60/60 new, zero failures/errors/skips. Artifact 16183975038 SHA-256 b5ad9635b97e68b20efba0465e4cfdfc7f49ee0b810de1d08404db8e08d25049; report 4758de86cd1cd1682e336be869f796dd2ae9370b174014a7c969b044e88b058d; CAS 147d9c8cf600f24a494fe12c8e09599bce8a9be0b64240a7b3e3c7499a3b23e9. Outer ZIP and nested CRC/hash verified; five nested evidence members match outer files; JUnit count confirmed. 48/48 normalized pairs equivalent (32 equivalent before, 16 changed); four genuine v2 catalog/replay contrasts accepted content-equal reordered predecessor, retained separate receipts and freshly recomputed correct successor without publication. Eight normative controls passed. Candidate D accepted as development direction, not activation.
+
+#### OI-10 R3c.4a — ordered execution binding
+
+[Specification](AE-46-S1.21-OI-10-R3c.4a-Ordered-Execution-Binding.md): additive ordered capture and strict correspondence boundary, no reuse or publication authority. Existing v2 shared producer private guard path, no change to default semantics. 41 new tests, G3.0.81 expected 2267/53/143, 116 modules, 2687 leaves. R3c.4b and R3c.5 gated; no activation.
