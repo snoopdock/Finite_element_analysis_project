@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-24
+# Mathematical foundation register — PE-01 through PE-25
 
-**Revision 19 | 2026-12-08 | PE-24 knowledge and belief examination and mathematical extraction.**
+**Revision 20 | 2026-12-08 | PE-25 knowledge and opinion examination, PE-24 reconciliation and mathematical extraction.**
 
-Inventory: 335 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10; PE-23: 12; PE-24: 14), all qualification pending.
+Inventory: 348 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10; PE-23: 12; PE-24: 14; PE-25: 13), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-24 completed within supplied-preprint examination scope; Batch A complete, Batch B 12/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-25 completed within supplied-preprint examination scope; Batch A complete, Batch B 13/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -1275,4 +1275,53 @@ Source philosophical thesis judgment voluntary not arbitrary; evidence seeking/d
 
 Extend existing groups A–G: MF-24-01–03 cognition/axes;04–06 soundness/domain/attainability;07–08 metaknowledge;09–10 provenance;11–12 support/retraction;13–14 judgment and revision. Q1–Q10 in PE-24; qualified pen/car example, indefinite distinct consequences, geometric wording, measurement and regress claims. Executed finite checks §11:1536+1024+96+524288+81+1296=528321 profiles; prior321 IDs preserved, not requalified. Targeted ScholarGPT and confidence-calibration metadata only; no broad literature review, code, CI or official OI changes.
 
-**Current stop (revision 19):** PE-01..24 extracted; Batch A12/12, Batch B12/20. All335 grouped MF entries pending final qualification. Next PE-25 U19 after owner continuation. S01–S12 ON HOLD.
+**Historical stop (revision 19):** PE-01..24 extracted; Batch A12/12, Batch B12/20. All335 grouped MF entries pending final qualification. Next PE-25 U19 after owner continuation. S01–S12 ON HOLD.
+
+## 27. PE-25 — Holder-relative knowledge and opinion, episodes, expertise and graded metaknowledge
+
+Source [PE-25](PE-25-U19-investigating-knowledge-and-opinion.md), U19 Corcoran & Hamid 2014, 48-page preprint, complete extracted text examined and layout contact sheets inspected, exact hash prefix matches. ScholarGPT W1497294290 and DOI 10.1007/978-3-319-10193-4_5 identify published chapter pp95–126; no typeset collation. Source p43 explicitly reworks PE-24, not independent corroboration. LS2/4/5/8/9 applied. All PENDING. Distinguish new refinements from repeated earlier results.
+
+### MF-25-01 — Holder/time/criterion-relative knowledge and opinion partition [D,P,F,C]
+For fixed a,t,k, K⊆B∩T; O=B\\K, disjoint and exhaustive relative to broad B, not all propositions. Stronger h with K_h⊆K_k gives O_k⊆O_h; K_k\\K_h changes classification by criterion not truth. A288 profiles two holders/truth/ordinal ranks/threshold, all local partition/factivity/nesting pass. Toy grades not measured. Task qualify nested standards and operational evidence vs factivity. PE-25 §3, source pp3–5,8–11,22–23.
+
+### MF-25-02 — Cross-holder aggregate overlap and factive consistency [P,X,F]
+Union K* and O* may overlap despite local disjointness; K*⊆T, cross-holder opposite factive knowledge impossible for same fully bound content, contrary opinions possible. A40 cross-holder overlap,90 some K,140 false opinions; same A as MF-25-01. Missing record not global negative. Task define aggregation scope and authority. PE-25 §3; MF-21/23/24.
+
+### MF-25-03 — Factive probable knowledge and credence partition qualification [D,X,C]
+U19 explicitly all knowledge senses factive, probable knowledge not probably knowledge or probability. p8 groundless TRUE credence conflicts with universal result/credence partition p30 for false groundless beliefs; pp15–16 exclusion of all knowledge does not imply groundlessness for false grounded opinions. Candidate C0 groundless broad B, Ctrue=C0∩T; Result=B\\C0 if exhaustive grounding dichotomy; O=B\\K. Preserve source ambiguity, not adopted terminology. Task disambiguate profile. PE-25 §§2–3; MF-24-03/09.
+
+### MF-25-04 — Acquisition episode and current admission projection [D,P,X,F,C]
+Immutable dated judgment event and active applicability separate; historical K token not sufficient for current K (note9), later judgment same content new token (p35); current O=B\\K not union of lower-grade events. E512 profiles 3 tokens,2 holders,2 grades,8 active subsets;224 historical K holder loses current K,296 some active K,84 lower-grade active token coexists with holder's K token. Toy admission rule existential; historical event correction append supersession, fixed truth/context. Task scope and time, revocation, actual support. PE-25 §4; MF-24-12/13/14.
+
+### MF-25-05 — Expertise as bounded competence and limitation knowledge [D,X,C]
+Fourth kind expertise involves experience, three other knowledge kinds, open questions and limitations; compatible with false beliefs. Not truth grade. Candidate operation/profile/snapshot capability certificate with coverage and residual, registry not proof of execution or totality; note10 value distinct from epistemic grade. Task bounded operational conformance. PE-25 §4; MF-24-02.
+
+### MF-25-06 — Time-indexed evidentiality and signed certitude [D,X,C]
+U19 pp12,18–19 explicit temporal trajectories and signed assurance/doubt axis, conceptual independence not statistical; e may rise while c falls, memory decay may lower e, false p may receive high confidence. Product-order result MF-24-03 remains pending, no numeric calibration or independent rerun. Task distinguish confidence, evidence, doubt/disbelief, time-bound proposition and policy. PE-25 §5.
+
+### MF-25-07 — Objective/subjective senses and symmetry-relative classification [D,P,X,F,C]
+Holder-dependent achievement compatible with objective grounding; distinguish contrasting bias sense. Note19 object vs concept/term logicality. For group G acting on W, S invariant iff union of orbits; complement equivariance for bijections not invariance. F384 subset/permutation pairs,120 fixed,264 nonfixed; full symmetric group only ∅,W fixed by all. Not Tarski's complete criterion or universal objectivity; declare semantic transformations. Task verify profile and typed relabeling. PE-25 §5.
+
+### MF-25-08 — Compositional interpretation and lossy representation [P,X,F,C]
+Ordered operands alone cannot distinguish binary connectives. C1024 truth-function pair/input profiles,512 differing outputs,448 coinciding outputs across distinct functions; observed agreement not semantic identity. Preserve operator, arity, scope, binding and profile, comprehension vs decision/metacomprehension distinct. Task qualify semantic encodings; not proof AST sufficient. PE-25 §6; MF-13/14/22.
+
+### MF-25-09 — Cross-grade factive metaknowledge [P,X,F]
+Nested reflexive accessibility R_s⊇R_w: K_s p⇒K_w p and K_s K_w p⇒K_s p by inner factivity, not positive introspection. Nonfactive inner operator counterexample. B17496 profiles,2187 weak-only,3564 strict-knows-weak,2025 weak-knows-weak without strict p; no violations. Source personal process distinct from normal modal semantics (note26); no resolution of unrestricted regress. Task qualify grade logic and meta-audit. PE-25 §6; MF-24-07.
+
+### MF-25-10 — Aggregate knowledge, truth and consensus limits [P,X,F,C]
+K*⊆T; malformed p32 subset wording retained/qualified, strictness needs unknown truth, proper subset not necessarily smaller cardinality. Consensus among nonempty agent set not truth, D54 profiles two unanimous positive incl false, two unanimous negative incl true. One factive knower sufficient independently of consensus. Unknown truth and typed T-schema repeated MF-24-08/MF-05; no global negative from missing record. Task explicit scope, factivity, reliability and provenance. PE-25 §7.
+
+### MF-25-11 — Corrected false-premise example and justification transmission [P,X,C]
+U19 p21 repairs U18 pen/car to new pen⇒pen (exact text compared); false premise/true conclusion valid unsound example. Universal JTB objection needs justification transmitted along inference and absence of independent grounding; arbitrary nonfactive justification predicate alone insufficient. Previous MF-24-04 remains historical and pending. Cognitive justification factivity by definition not checker. Task qualify justification profile, source corrections and proof/premise validity. PE-25 §§2,8.
+
+### MF-25-12 — Acquisition route and assertion provenance [D,X,C]
+Same content can be intuition or inference at different episodes; derivability not historical derivation; source broad deduction admits fallacy. Primary assertion and indirect attitude claim distinct, latter contextual; no deception inference from erroneous output. Repeated PE-24-09/13 refinements, not independent evidence. Task actual provenance and typed speech acts. PE-25 §8; MF-22/23/24.
+
+### MF-25-13 — Scoped evidence revision and source-domain qualifications [D,X,C]
+Loss of support not adoption of opposite, conflict need not undermine all unrelated propositions. Scope examples nonnegative single-digit squares {0,1,4,9}, positive three; Fermat positive integers/common integer exponent>2; temperature conversion p35 and unique even prime p38 checked, geometric rearrangement and indefinite consequences retained MF-24-04/05. Source attitudes/choice and historical claims not empirical laws; no current open-conjecture verification. Task explicit domains, time/authority and residuals. PE-25 §§6,8–9.
+
+### PE-25 proof queue and evidence ledger
+
+Extend existing groups A–G: MF-25-01–03 holder/threshold/factivity;04–06 episodes/competence/axes;07–08 symmetry/composition;09–10 meta and aggregate;11–13 correction/provenance/scope. Q1–Q10 in PE-25; explicit source overlap with U18, repaired example, credence-scope tension and malformed p32 sentence. Executed checks §10:288+17496+1024+54+512+384=19758 profiles. Prior335 IDs preserved, not requalified; no double counting earlier experiments. Targeted ScholarGPT bibliography only; no broad review, production code, CI or official OI changes.
+
+**Current stop (revision 20):** PE-01..25 extracted; Batch A12/12, Batch B13/20. All348 grouped MF entries pending final qualification. Next PE-26 U17 after owner continuation. S01–S12 ON HOLD.
