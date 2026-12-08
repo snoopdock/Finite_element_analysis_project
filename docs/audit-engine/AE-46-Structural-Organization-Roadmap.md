@@ -1875,3 +1875,9 @@ R4.2a G3.0.70 incident: 1765/1767 (10/10 new), two historical engine pin failure
 #### OI-09 R4.2b — installed optional-native production qualification
 
 R4.2a accepted (47993690166), 1767/53/129. [R4.2b specification](AE-46-S1.20-OI-09-R4.2b-Installed-Optional-Native-Qualification.md): bounded explicit graph-tool/isolated SNAP capture and replay, strict native receipt evidence and offline reader, 21 new central tests (G3.0.71 expected 1788/53/130, 86 modules, 2654 leaves), 18 installed cases per backend. Prior R4.1 fixture probe extended without copying production functions; exact old tree retained. Native campaign requires exact source, real computation and observed bounded cleanup. No default activation, OI closure or broad regression.
+
+R4.2b accepted: 48000985875 and 48001058544, 1788/53/130 central and 18+18 installed, verified native archive and resource evidence; exact measured source retained. No default activation.
+
+#### OI-09 R4.3a — full recomputation comparison
+
+[Specification](AE-46-S1.20-OI-09-R4.3a-Full-Recomputation-Comparison.md): 40 original-request direct recomputation comparisons (10 transitions, four ordered reference/NetworkX backend pairs), four selected-chain vs fresh rule-execution comparisons, four planner-coverage contrast cases; G3.0.72 expected 1836 targeted, 53 independent, 131 reconstruction-named, 87 modules, 2657 leaves. Preserve measured OI-10 counterexample without normalizing it into success, no production changes. R4.3b broader regression requires explicit collection inventory/constraints and remains pending. Further extraction and operational activation HOLD.
