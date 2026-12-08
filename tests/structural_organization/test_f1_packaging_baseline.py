@@ -43,7 +43,8 @@ OI09_R3_2A_FILES = {"audit_engine/semantic_audit/evolution/intent_replay.py"}
 OI09_R3_2B_FILES = {"audit_engine/semantic_audit/evolution/legacy_intent.py"}
 OI09_R3_2C1_FILES = {"audit_engine/semantic_audit/evolution/intent_execution.py"}
 OI09_R3_2C2_FILES = {"audit_engine/semantic_audit/evolution/intent_archive.py"}
-REQUIRED = {MODEL, ENUM} | SCHEMAS | GE_FILES | F2C_FILES | F2D5_FILES | F2E4_FILES | F2I3A_FILES | F2J4_FILES | F2K6_FILES | OI09_R3_1_FILES | OI09_R3_2A_FILES | OI09_R3_2B_FILES | OI09_R3_2C1_FILES | OI09_R3_2C2_FILES
+OI10_R2_FILES = {"audit_engine/semantic_audit/evolution/conservative_path.py"}
+REQUIRED = {MODEL, ENUM} | SCHEMAS | GE_FILES | F2C_FILES | F2D5_FILES | F2E4_FILES | F2I3A_FILES | F2J4_FILES | F2K6_FILES | OI09_R3_1_FILES | OI09_R3_2A_FILES | OI09_R3_2B_FILES | OI09_R3_2C1_FILES | OI09_R3_2C2_FILES | OI10_R2_FILES
 # Sorted JSON member-list digests from verified G3.0.2 artifact 15565334736.
 BASELINE_WHEEL_MEMBERS = "6a2debdb0dda3159f9154f500ca4a2df00b548149ae5428dc79e640b4a1ef2e5"
 BASELINE_SDIST_MEMBERS = "e8bd0389a804898c50dbddb83428fbdafe463b1d4a894ec7d8bee4026aa20aa6"
@@ -349,9 +350,9 @@ def test_f1_clean_distribution_baseline(tmp_path, record_testsuite_property):
     assert direct["metadata_requirements"] == indirect["metadata_requirements"]
     # Compare exact old membership after removing the five F1 and two F2c additions.
     # Builder/metadata layout drift is a reviewable failure, not silently normalized.
-    assert member_digest(set(names) - GE_FILES - F2C_FILES - F2D5_FILES - F2E4_FILES - F2I3A_FILES - F2J4_FILES - F2K6_FILES - OI09_R3_1_FILES - OI09_R3_2A_FILES - OI09_R3_2B_FILES - OI09_R3_2C1_FILES - OI09_R3_2C2_FILES) == BASELINE_SDIST_MEMBERS
+    assert member_digest(set(names) - GE_FILES - F2C_FILES - F2D5_FILES - F2E4_FILES - F2I3A_FILES - F2J4_FILES - F2K6_FILES - OI09_R3_1_FILES - OI09_R3_2A_FILES - OI09_R3_2B_FILES - OI09_R3_2C1_FILES - OI09_R3_2C2_FILES - OI10_R2_FILES) == BASELINE_SDIST_MEMBERS
     for wheel in (direct, indirect):
-        assert member_digest(set(wheel["members"]) - GE_FILES - F2C_FILES - F2D5_FILES - F2E4_FILES - F2I3A_FILES - F2J4_FILES - F2K6_FILES - OI09_R3_1_FILES - OI09_R3_2A_FILES - OI09_R3_2B_FILES - OI09_R3_2C1_FILES - OI09_R3_2C2_FILES) == BASELINE_WHEEL_MEMBERS
+        assert member_digest(set(wheel["members"]) - GE_FILES - F2C_FILES - F2D5_FILES - F2E4_FILES - F2I3A_FILES - F2J4_FILES - F2K6_FILES - OI09_R3_1_FILES - OI09_R3_2A_FILES - OI09_R3_2B_FILES - OI09_R3_2C1_FILES - OI09_R3_2C2_FILES - OI10_R2_FILES) == BASELINE_WHEEL_MEMBERS
     baseline_config = ["Requires-Python: >=3.11", "Requires-Dist: requests<3.0.0,>=2.31.0",
                        "Requires-Dist: pyyaml<7.0.0,>=6.0.0", "Requires-Dist: cryptography<47.0.0,>=44.0.0",
                        "Provides-Extra: dev", 'Requires-Dist: pytest>=7.0.0; extra == "dev"',

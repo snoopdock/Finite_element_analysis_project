@@ -1903,3 +1903,5 @@ R1 accepted: 48041333042, 1973/53/135, 18/18 new, eight false CURRENT confirmed;
 #### OI-10 R2 — explicit conservative path planning
 
 [Specification](AE-46-S1.21-OI-10-R2-Conservative-Path-Policy.md): separate opt-in policy version, validate snapshot delta, fresh index with PATH global scope, actual planner and monotonic downstream propagation. 34 new cases, G3.0.75 expected 2007/53/136, 110 modules, 2667 leaves. Legacy default unchanged, intentional over-scheduling, R3/R4 gated. No activation/extraction or OI closure.
+
+R2 incident: 48044996995, 2005/2007, 34/34 new, eight recovered scheduling omissions and two downstream chains. F1/F2b3 membership ledgers omitted sole new production module; exact previous manifests reconstructed from measured evidence. Correct named addition sets and byte verification, retain historical hashes/failed tree. G3.0.75 expected 2007/53/137, 2667 leaves; no production edits in correction, R3 pending.

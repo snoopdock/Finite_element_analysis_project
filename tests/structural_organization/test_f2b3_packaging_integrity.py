@@ -820,10 +820,10 @@ def test_f2b3_clean_installed_query_and_replay_distributions(tmp_path, record_te
         assert rel in pristine and sha(pristine[rel]) == digest, rel
     for members in (direct["members"], indirect["members"]):
         assert REQUIRED <= set(members) and not (REPOSITORY_ONLY & set(members))
-    # Only the explicitly authorized Graph Engine additions may be removed
+    # Only the explicitly authorized Graph Engine and Audit Engine additions may be removed
     # when reconstructing the unchanged historical member manifests.
-    additions = f1.F2C_FILES | f1.F2D5_FILES | f1.F2E4_FILES | f1.F2I3A_FILES | f1.F2J4_FILES | f1.F2K6_FILES | f1.OI09_R3_1_FILES | f1.OI09_R3_2A_FILES | f1.OI09_R3_2B_FILES | f1.OI09_R3_2C1_FILES | f1.OI09_R3_2C2_FILES
-    assert len(additions) == 13 == sum(map(len, (f1.F2C_FILES, f1.F2D5_FILES, f1.F2E4_FILES, f1.F2I3A_FILES, f1.F2J4_FILES, f1.F2K6_FILES, f1.OI09_R3_1_FILES, f1.OI09_R3_2A_FILES, f1.OI09_R3_2B_FILES, f1.OI09_R3_2C1_FILES, f1.OI09_R3_2C2_FILES)))
+    additions = f1.F2C_FILES | f1.F2D5_FILES | f1.F2E4_FILES | f1.F2I3A_FILES | f1.F2J4_FILES | f1.F2K6_FILES | f1.OI09_R3_1_FILES | f1.OI09_R3_2A_FILES | f1.OI09_R3_2B_FILES | f1.OI09_R3_2C1_FILES | f1.OI09_R3_2C2_FILES | f1.OI10_R2_FILES
+    assert len(additions) == 14 == sum(map(len, (f1.F2C_FILES, f1.F2D5_FILES, f1.F2E4_FILES, f1.F2I3A_FILES, f1.F2J4_FILES, f1.F2K6_FILES, f1.OI09_R3_1_FILES, f1.OI09_R3_2A_FILES, f1.OI09_R3_2B_FILES, f1.OI09_R3_2C1_FILES, f1.OI09_R3_2C2_FILES, f1.OI10_R2_FILES)))
     report = {
         "commit": commit, "sdist": {"sha256": f1.digest(sdist), "members": names},
         "direct_wheel": direct, "sdist_rebuilt_wheel": indirect,

@@ -785,6 +785,15 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+OI10_R2_CORRECTION_ORIGINALS = {
+    "tests/structural_organization/test_f1_packaging_baseline.py": "001cb21a2d83e7f59d960823df023c785577e5bf",
+    "tests/structural_organization/test_f2b3_packaging_integrity.py": "135f5ba1b2d9e1bb9e3ab2be444d158961bd8b98",
+    "docs/audit-engine/AE-46-S1.21-OI-10-R2-Conservative-Path-Policy.md": "acf726837e3515e5c889b8d00a5fc4edd89db36e",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "2e98450b22f329789fc43e178e7d14fec73cdc20",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "ea04701e8e19b2d2c9addec0f5f53f3114ef0541",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "168c589b182958a3ffbcb5bd37e8432ff92fd69e"
+}
+OI10_R2_FAILED_TREE = "cfdd207a71a54989aa241f7a40e3eef65bc6a615"
 OI10_R2_ORIGINALS = {
     "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "556e8d0922644bdfd41d43f0b755050eabceac22",
     "docs/audit-engine/AE-46-S1.21-OI-10-R1-Path-Frontier-Characterization.md": "cc925938aeda56ecd36f56989ad4cd033dd7b483",
@@ -1487,7 +1496,9 @@ def oi09_r2a_producer_rows(rows):
     Future HEAD deltas must be inverted to this correction baseline here or by
     the shared predecessor-prefix chain before either consumer uses these rows.
     """
-    measured_oi10_r1 = restore_rows(rows, OI10_R2_ORIGINALS, OI10_R2_ADDITIONS)
+    failed_oi10_r2 = restore_rows(rows, OI10_R2_CORRECTION_ORIGINALS, set())
+    assert git_tree(failed_oi10_r2) == OI10_R2_FAILED_TREE
+    measured_oi10_r1 = restore_rows(failed_oi10_r2, OI10_R2_ORIGINALS, OI10_R2_ADDITIONS)
     assert git_tree(measured_oi10_r1) == OI10_R2_BASE_TREE
     measured_r4_3b = restore_rows(measured_oi10_r1, OI10_R1_ORIGINALS, OI10_R1_ADDITIONS)
     assert git_tree(measured_r4_3b) == OI10_R1_BASE_TREE
@@ -1544,6 +1555,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_r2_reconstructed_failed_tree", OI10_R2_FAILED_TREE)
     record_testsuite_property("oi10_r2_reconstructed_measured_r1_tree", OI10_R2_BASE_TREE)
     record_testsuite_property("oi10_r1_reconstructed_measured_r4_3b_tree", OI10_R1_BASE_TREE)
     record_testsuite_property("oi09_r4_3b_reconstructed_failed_tree", OI09_R4_3B_FAILED_TREE)
