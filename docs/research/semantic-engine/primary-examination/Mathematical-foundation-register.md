@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-19
+# Mathematical foundation register — PE-01 through PE-20
 
-**Revision 14 | 2026-12-08 | PE-19 complete enumerative inductions examination and mathematical extraction.**
+**Revision 15 | 2026-12-08 | PE-20 information recovery problems examination and mathematical extraction.**
 
-Inventory: 276 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10), all qualification pending.
+Inventory: 290 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-19 completed within abstract examination scope; Batch A complete, Batch B 7/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-20 completed within supplied-text examination scope; Batch A complete, Batch B 8/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -1048,4 +1048,56 @@ For classical FOL language with infinitely many independent unary predicates and
 
 Extend existing groups A–G: MF-19-01–04 domain exhaustiveness and source theorems; 05–06 query/representative coverage; 07–08 graph certificate and termination; 09–10 omega boundaries. Q1–Q8 in PE-19; exact finite tests §9 (65536 families,312 denotation profiles,3840 representative profiles,12288 reachability profiles). Prior266 IDs preserved, not requalified. Targeted metadata only; no broad literature review, code, CI or official OI changes.
 
-**Current stop (revision 14):** PE-01..19 extracted; Batch A12/12, Batch B7/20. All276 grouped MF entries pending final qualification. Next PE-20 U11 after owner continuation. S01–S12 ON HOLD.
+**Historical stop (revision 14):** PE-01..19 extracted; Batch A12/12, Batch B7/20. All276 grouped MF entries pending final qualification. Next PE-20 U11 after owner continuation. S01–S12 ON HOLD.
+
+## 22. PE-20 — Exact information recovery, informational overlap and decomposition
+
+Source [PE-20](PE-20-U11-information-recovery-problems.md), Corcoran 1995 U11,22-page supplied text, LS2/4/5/8/9 applied; full text plus pp17–18 visual inspection, actual hash matches prefix, ScholarGPT W2117487425 metadata confirms Theoria10(24):55–78. Printed edition not collated. All PENDING. Source claims and independent proofs distinguished.
+
+### MF-20-01 — Exact recovery interval and logical information order [D,P,F]
+For p⊆c in common Boolean semantic W, recovery c∩s=p iff p⊆s⊆h=(W\c)∪p. P strongest,H=C→P weakest; H=P iff c=W. Failure sets F_P\F_C⊆F_S⊆F_P; optional overlap subset F_C. Full finite powerset count2^|W\c|.81 pairs on4 worlds,256 solutions,0 disagreement. Task proof, expressivity, equivalence vs occurrence; no recovery of unknown P from C alone. PE-20 §2,11A; MF-16-06/07.
+
+### MF-20-02 — All-solutions parametrization and interval isomorphism [P,F]
+Every solution S=C1∧H with C⊨C1. Map s↦c∪s to [c,W], inverse t↦t∩h; both compositions identity by distributivity. Boolean operations expressible; order preserving in extension order. Tested all81 recovery pairs. Task verify algebra and restricted profile, not explanation uniqueness. PE-20 §2.
+
+### MF-20-03 — Independent recovery existence, examples and counts [P,X,F]
+Mutual nonentailment iff both set differences nonempty, invariant under complement; not consistency/statistical independence. Independent recovery iff p⊊c⊊W and c nonempty; s\c nonempty, c\s=c\p. Full powerset count2^|W\c|-1 when feasible.50/81 feasible,110 solutions. Source §2.2/2.3 general classes need more than mutual nonimplication: B=¬A counterexample; primitive illustrative cases correct. Source §1.1/2.1 intuitive limit finite disjunction not exact existential without coverage; unlisted witness. Task proof and language scope. PE-20 §3; MF-19.
+
+### MF-20-04 — Informational connectedness as failure-set overlap [D,P,X]
+Conn iff informative common consequence iff A∨B not valid iff F_A∩F_B nonempty under Boolean closure. Strongest common consequence disjunction. Symmetric, self iff informative, generally nontransitive; contradiction connected all informative, tautology isolated. Strengthening preserves connected, weakening preserves unconnected; same actual-model falsity sufficient. Independence orthogonal. Task proof and form/scope checks, not topology or probability. PE-20 §4.
+
+### MF-20-05 — Unique complement theorem and conjunction synergy [S,P,X,F]
+Exact recovery and unconnected iff c∩s=p,c∪s=W iff s=h. F_S=F_P\F_C, unique modulo equivalence. If informative strict consequence C of P then both C,H informative and unconnected, P conjunction. Tautological strict consequence insufficient for reduction. Joint unconnected A=p,B=p→q entails q neither alone; no information beyond joint premises.81/81 complements checked. Task independent proof/source terminology, logical vs epistemic recovery. PE-20 §4.
+
+### MF-20-06 — Overlap graph versus joint information [P,X,C]
+Failure sets {1,2},{2,3},{1,3} pairwise overlap but triple empty, clique no common informative consequence. Any finite simple graph representable as intersection graph by world per edge and private world per isolated vertex, no unique underlying semantics. Task proof, joint witness provenance and correspondence, no adopted schema. PE-20 §4; MF-17-08.
+
+### MF-20-07 — Exact recovery under restricted expressivity [P,X,F]
+All saturated subsets of partition Π expressible as supplements. Feasible iff no block meets both p and c\p; strongest L union blocks meeting p, weakest U union blocks avoiding c\p; all saturated [L,U], count2^(#blocks disjoint c). Unconnected possible iff H saturated.1215 profiles,817 feasible,398 not,1504 solutions,551 unconnected feasible,0 mismatch. Task proof, actual expressibility and source recoverability, extends MF-16-07. PE-20 §5,11B.
+
+### MF-20-08 — Successor axioms, orbit and independence [S,P,X,F]
+Full SOL total s,0,nonempty D: IA iff orbit0 exhausts; ZA+SA distinct iterates infinite; all three categorical. Cycle through0 violates ZA only, tail into fixed point violates SA only, N plus disjoint fixed point violates IA only. IA∧¬ZA implies SA (finite cycle), hence not complete independence.288 functions n1..4 all-subset/orbit checks match, no 110/111 finite patterns, explicit infinite examples required. Task exact historical signature and semantics, no first-order categoricity claim. PE-20 §6.
+
+### MF-20-09 — Targeted redundancy removal and independence notions [P,X,F]
+C=∀x(s(x)=0→I(x)), I local injectivity; both ZA/SA entail C. ZSA=∀x(s(x)≠0→I(x)); ZA∧ZSA≡ZA∧SA, ZSA doesn't entail C, not all overlap removed. Pairwise vs systematic vs complete independence; complete entails pairwise connected via joint false pattern. p,q,p↔q pairwise independent but not systematic.288 finite successor replacement checks pass. Task proof, induction residual property quantification/profile. PE-20 §6.
+
+### MF-20-10 — Cumulative conditional transformation as failure partition [S,P,F]
+K_i prefix conjunction, B_i=K_(i-1)→A_i; failure set first failing index, pairwise disjoint, union original failures. Equivalent theory, pairwise/systematically unconnected for finite/countable enumeration. Pairwise unconnected iff systematic under Boolean consequence; no original independence needed for equivalence, systematic ensures nontrivial outputs. Order changes allocation/provenance; not finite algorithm for infinite list.4096 triples on4 worlds all exact. Task proof and ordering, no atomization guarantee. PE-20 §7.
+
+### MF-20-11 — Source straight-conditional and displayed GAX defects [X,F]
+D1 p17 visually confirmed straight A1,A1→A2,A2→A3 claimed pairwise unconnected, countervaluation010 falsifies first/third even complete independence;1695/4096 overlap,228/384 pairwise-independent,24/156 systematically independent. Still conjunction equivalent. D2 p18 printed GAX1 final consequent ZA (should IA), GAX2 IA (should ZA), final tautologies, lose missing axiom; N plus fixed point and finite cycle countermodels. Corrected formulas8 Boolean valuations verified. General cumulative algorithm correct; no assertion published edition same errors. Task preservation of original/corrected roles and independent qualification. PE-20 §7.
+
+### MF-20-12 — Informational atoms, saturations and finite decomposition [D,P,F]
+Atom=maximal proper extension, saturation=minimal nonempty expressible extension, negation duality. Atom connected iff other entails it; distinct atoms unconnected; saturation decides every expressible proposition; distinct saturations inconsistent. Full finite powerset atoms co-singletons, saturations singleton, unique atom decomposition by excluded worlds,4-world16 extension checks pass. Structural atom≠informational atom; four-element algebra both, larger algebra distinct atoms consistent and distinct saturations connected; degenerate cases separate. Task Boolean closure and source terminology, not graph-node decomposition. PE-20 §8.
+
+### MF-20-13 — Infinite arithmetic atoms and non-atomization [S,P,C]
+Full SOL 0,s with countable finitary syntax. Finite categorical function descriptions yield saturations, complements atoms; constant-zero structures size≥2 fail all axioms infinitely many, cycles/tails/N plus finite cycle violate exactly one, complements give common/unique atoms. G saturated by categoricity. No set of atoms entails G: zero-fixed models plus cycles indexed by subsets of primes have uncountably many sentence theories failing ZA; countably many saturation sentences cover at most countably many types, choose one satisfying no saturation and hence all atoms while violating G. Independent scoped proof, no full SOL compactness assumed, historical exact results pending. Task independently verify expressibility and cardinality proof. PE-20 §9.
+
+### MF-20-14 — Semantic recovery and provenance boundary [D,C]
+Logical recovery requires known P,C and exact profile; equivalent residual doesn't identify missing source, causal explanation, independent evidence or minimum remediation. Unknown P underdetermined from C; failure partition reallocates information by chosen order, not original support lineage. Representation loss may make recovery infeasible. Task typed recovery certificates, authority, candidate/supplement/witness roles, preserve original provenance. PE-20 §§2,5,7,10–12; MF-08/14/16/18.
+
+### PE-20 proof queue and evidence ledger
+
+Extend existing groups A–G: MF-20-01–05 Boolean recovery and overlap; 06–07 joint representation and expressive feasibility; 08–09 arithmetic profile; 10–11 transformations and confirmed defects; 12–13 atomization boundary; 14 provenance/admission. Q1–Q8 and D1/D2 in PE-20. Executed finite checks §11:81 pairs,1215 partition profiles,4096 axiom triples,288 successor functions,8 correction valuations,16 atom decompositions. Prior276 IDs preserved, not requalified. Targeted ScholarGPT metadata only; no broad literature review, code, CI or official OI changes.
+
+**Current stop (revision 15):** PE-01..20 extracted; Batch A12/12, Batch B8/20. All290 grouped MF entries pending final qualification. Next PE-21 U12 after owner continuation. S01–S12 ON HOLD.
