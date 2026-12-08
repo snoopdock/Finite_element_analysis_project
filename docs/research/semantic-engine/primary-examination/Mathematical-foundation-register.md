@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-30
+# Mathematical foundation register — PE-01 through PE-31
 
-**Revision 25 | 2026-12-08 | PE-30 assumption-based truth maintenance, antichain labels and context revision extraction.**
+**Revision 26 | 2026-12-08 | PE-31 belief-like representations, epistemic measurement and causal use extraction.**
 
-Inventory: 419 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10; PE-23: 12; PE-24: 14; PE-25: 13; PE-26: 10; PE-27: 17; PE-28: 12; PE-29: 16; PE-30: 16), all qualification pending.
+Inventory: 434 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10; PE-23: 12; PE-24: 14; PE-25: 13; PE-26: 10; PE-27: 17; PE-28: 12; PE-29: 16; PE-30: 16; PE-31: 15), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-30 completed within supplied journal-paper examination scope; Batch A complete, Batch B 18/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-31 completed within supplied arXiv-v2 examination scope; Batch A complete, Batch B 19/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -1587,4 +1587,59 @@ Positive Horn basic ATMS, not arbitrary signed defaults/disjunction or exhaustiv
 
 Q1–Q8 in PE-30. Source trace discrepancies, single-consequent absence qualification, local rule containment, oneof boundary, finite output complexity, retraction restoration. Executed §10:794+8000+32+1+10+8=8845 outer units; 13345 insertion orders/51756 prefixes separately, no source LISP/production tests. Prior403 IDs preserved, not requalified. Targeted ScholarGPT DOI only; no broad review, code, CI or official OI changes.
 
-**Current stop (revision 25):** PE-01..30 extracted; Batch A12/12, Batch B18/20. All419 grouped MF entries pending final qualification. Next PE-31 U31 after owner continuation. S01–S12 ON HOLD.
+**Historical stop (revision 25):** PE-01..30 extracted; Batch A12/12, Batch B18/20. All419 grouped MF entries pending final qualification. Next PE-31 U31 after owner continuation. S01–S12 ON HOLD.
+
+## 33. PE-31 — Belief-like representations, epistemic measurement and causal use
+
+Source [PE-31](PE-31-U31-standards-for-belief-representations-in-llms.md), U31 Herrmann/Levinstein arXiv2405.21030v2 14Mar2025,29pp exact hash; extracted substantive text and layouts examined, critical pp8,13,22 visually inspected. ScholarGPT exact version metadata and DOI match, no journal-version collation. Four graded adequacy conditions, not belief existence or sufficiency proof. LS2/4/5/8/9. All PENDING.
+
+### MF-31-01 — Computational DAG versus semantic dependency graph [D,P,X,C]
+Finite decoder inference DAG and unrolled generation do not imply semantic or audit control acyclicity. Training objective neither entails nor excludes truth tracking. Source §2–3 simplified architecture not universal model specification. PE-31 §2.
+
+### MF-31-02 — Internal probe versus assertion and external authority [D,P,X,C]
+z=h_theta(x), d(z) separate probe, P_theta output distribution distinct. Fig1 p8. White-box access conditional; closed API no hidden-state inference from availability of outputs. Version, layer, position, prompt, decoder and evidence snapshot. PE-31 §2; MF-29-13.
+
+### MF-31-03 — Strictly proper Brier score and elicitation conditions [D,P,X,C]
+E[(q-Y)^2]=p(1-p)+(q-p)^2, unique optimum q=p under fixed Bernoulli and expected-score objective. A121 rational pairs exact. Report incentive not guaranteed for LLM; no subjective credence inference from score alone. PE-31 §3; MF-10-17.
+
+### MF-31-04 — Classification accuracy versus calibration and proper loss [D,P,X,C]
+F two constant scores .75,.99 on 3 true/1 false, same 75% accuracy, Brier3/16 vs2451/10000, empirical gaps0 vs6/25. Dataset-specific not population estimate; no threshold adopted. PE-31 §3.
+
+### MF-31-05 — Token probability versus semantic answer event [D,P,X,C]
+True .3,False .2,Yes .4,Other .1; normalized T/F=.6, affirmative mass=.7, recognized conditional .7/.9. Full sequence event mapping, abstention and decoding policy needed; observable answer probability not internal credence. PE-31 §3.
+
+### MF-31-06 — Proxy nonidentification and controlled generalization [D,P,X,C]
+Truth t, proxy s, matched train t=s, crossed test t≠s; both decoders perfect train,1 vs0 test. C16 truth tables,4 train perfect, crossed correct counts0:1,1:2,2:1. Source p13 >80→40–60% source-reported only. Group splits and independent semantics. PE-31 §4.
+
+### MF-31-07 — Scoped semantic equivalence and compositional richness [D,P,X,C]
+Paraphrase only under admitted equivalence and fixed context; compound scores need testing, not fabricated by projection. p16 specific strict/weak numeric comparison not general equivalence; negation complement can be equal at .5. Logical acceptance vs probabilistic coherence distinct. PE-31 §§5–6; MF-27-02.
+
+### MF-31-08 — Joint probability feasibility and local-bound counterexample [D,P,X,C]
+c=M p,p≥0,sum p=1 iff declared finite truth-vector convex hull. Three events each .5, pair intersections0 locally valid impossible jointly (union1.5). Pairwise constraints not sufficient; joint feasibility needed. PE-31 §5; MF-10-22/27-13.
+
+### MF-31-09 — Exact three-event feasibility interval and oracle [D,P,X,C]
+Triple t between max(0,u+v-a,u+w-b,v+w-c) and min(u,v,w,1-a-b-c+u+v+w); atom nonnegativity iff interval nonempty. B15625 denominator4 profiles,417 local,329 joint,88 local only;330 compositions verify. All8 atoms permitted; additional constraints restrict. PE-31 §5.
+
+### MF-31-10 — Coherent alternative world and epistemic nonuniqueness [D,P,X,C]
+Point mass on wrong world coherent, uniform world measure coherent but may uninformative. Complement-only swap ambiguity not necessarily full algebra symmetry. Coherence projection not empirical internal measurement. PE-31 §6.
+
+### MF-31-11 — Uniform decoder impossibility by feature collision [D,P,X,C]
+z=d*t balanced domain/sign; four deterministic decoders each2/4, domain-aware d*z correct. Finite exact decoder exists iff labels constant on feature fibers; majority gives upper bound. No universal extrapolation. PE-31 §7.
+
+### MF-31-12 — Orthogonal directions and shared decoder scope [D,P,X,C]
+Domain vectors(t,0),(0,t) orthogonal but w=(1,1) classifies all4. Angle alone not proof of no common decoder; method-relative uniformity requires broad heldout coverage, predeclared schema. PE-31 §7.
+
+### MF-31-13 — Observational equivalence and selective causal intervention [D,P,X,C]
+Natural z=u=t, M1=z XOR r,M2=u XOR r identical, z-only edit distinguishes, broad edit degrades both. E16 assignments,4 natural,4 targeted,4 broad. Decodability and causal use distinct; actual role and off-manifold controls needed. PE-31 §8.
+
+### MF-31-14 — Task-relative use and redundant causal pathways [D,P,X,C]
+r=1 true feature can produce false assertion under inverted task; output change not appropriate belief-role by itself. OR redundant pathways single ablation null but joint edit effect. No intent attribution, no empirical intervention. PE-31 §8.
+
+### MF-31-15 — Diachronic context and dependent repetition [D,P,X,C]
+Conditionalization requires positive evidence mass and fixed update assumptions, source leaves norm open. Same .8 marginal reliability gives .8 perfectly correlated majority vs .896 independent. No confidence multiplication, versioned external evidence and holder identity, not hidden beliefs. PE-31 §9; MF-24-10/25-04/27-16/30-16.
+
+### PE-31 proof queue and evidence ledger
+
+Q1–Q9 in PE-31. Source-reported empirical results not independently replicated. Executed §11:121+15625+16+4+4+16+2=15788 outer units; oracle330 separate; exact finite mathematical checks not real LLM tests. Prior419 IDs preserved, not requalified. Targeted ScholarGPT arXiv and DOI metadata only; no broad review, code, CI or official OI changes.
+
+**Current stop (revision 26):** PE-01..31 extracted; Batch A12/12, Batch B19/20. All434 grouped MF entries pending final qualification. Next PE-32 U32 after owner continuation. S01–S12 ON HOLD.
