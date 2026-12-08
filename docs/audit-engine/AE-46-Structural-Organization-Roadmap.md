@@ -1897,3 +1897,9 @@ R4.3b accepted: 48036134936, 1955/53/134, 118/118 collection-to-execution identi
 #### OI-10 R1 — path frontier characterization
 
 [Specification](AE-46-S1.21-OI-10-R1-Path-Frontier-Characterization.md): nine finite path transition cases x reference/NetworkX with independent literal simple-path distance oracle, actual planner and coarse invalidation; 18 new, G3.0.74 expected 1973/53/135, 109 modules, 2663 leaves. Characterization not normative repair. R2 conservative policy/certified-frontier decision gated. No production edits or activation/extraction.
+
+R1 accepted: 48041333042, 1973/53/135, 18/18 new, eight false CURRENT confirmed; actual positive shortcut 3->2 omitted off-witness e. No normative repair yet.
+
+#### OI-10 R2 — explicit conservative path planning
+
+[Specification](AE-46-S1.21-OI-10-R2-Conservative-Path-Policy.md): separate opt-in policy version, validate snapshot delta, fresh index with PATH global scope, actual planner and monotonic downstream propagation. 34 new cases, G3.0.75 expected 2007/53/136, 110 modules, 2667 leaves. Legacy default unchanged, intentional over-scheduling, R3/R4 gated. No activation/extraction or OI closure.
