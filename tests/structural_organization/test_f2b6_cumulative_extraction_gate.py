@@ -785,6 +785,18 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+OI10_R3D1_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "9a831f307a155b555d9547c0935d4b973ddec009",
+    "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "fe6baa19fece3638dc69f48beb5704cb4da59330",
+    "tests/structural_organization/test_oi09_r3_3_activation_gate.py": "05cb862db20dae33fce77339559707ad63751aed",
+    "tests/structural_organization/test_f1_packaging_baseline.py": "110c79a461e333edafbf90ab7a26db2b862681fe",
+    "tests/structural_organization/test_f2b3_packaging_integrity.py": "b65b130d29cd2646d701d31dd85dade1ae240760",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "2c53bc5c97e52cf8e8d79b466024cf52cb02c1e0",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "6b8c71109d3ace34806eb1d801bdbfc30ab91494",
+    "docs/audit-engine/AE-46-S1.21-OI-10-R3c.5-System-Qualification.md": "afd6fc9465d115e16fad83538d99c6af524e6f3b"
+}
+OI10_R3D1_ADDITIONS = {"audit_engine/semantic_audit/evolution/envelope_catalog.py", "tests/structural_organization/test_oi10_r3d1_envelope_catalog.py", "validation/profiles/G3.0.85.yaml", "docs/audit-engine/AE-46-S1.21-OI-10-R3d.1-Envelope-Evidence-Catalog.md"}
+OI10_R3D1_BASE_TREE = "5061e137797d3b8e4434a60d5190315c70604ef3"
 OI10_R3C5_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "a34b4c002db127a96e14e3e984805d8f0880e510",
     "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "a8128b97072bcd30bf87e54234379c1ddee1278f",
@@ -1488,7 +1500,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2698
+EXPECTED_ENTRY_COUNT = 2702
 
 
 def blob_id(data):
@@ -1587,7 +1599,9 @@ def oi09_r2a_producer_rows(rows):
     Future HEAD deltas must be inverted to this correction baseline here or by
     the shared predecessor-prefix chain before either consumer uses these rows.
     """
-    measured_oi10_r3c4b = restore_rows(rows, OI10_R3C5_ORIGINALS, OI10_R3C5_ADDITIONS)
+    measured_oi10_r3c5 = restore_rows(rows, OI10_R3D1_ORIGINALS, OI10_R3D1_ADDITIONS)
+    assert git_tree(measured_oi10_r3c5) == OI10_R3D1_BASE_TREE
+    measured_oi10_r3c4b = restore_rows(measured_oi10_r3c5, OI10_R3C5_ORIGINALS, OI10_R3C5_ADDITIONS)
     assert git_tree(measured_oi10_r3c4b) == OI10_R3C5_BASE_TREE
     measured_oi10_r3c4a_c1 = restore_rows(measured_oi10_r3c4b, OI10_R3C4B_ORIGINALS, OI10_R3C4B_ADDITIONS)
     assert git_tree(measured_oi10_r3c4a_c1) == OI10_R3C4B_BASE_TREE
@@ -1664,6 +1678,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_r3d1_reconstructed_measured_r3c5_tree", OI10_R3D1_BASE_TREE)
     record_testsuite_property("oi10_r3c5_reconstructed_measured_r3c4b_tree", OI10_R3C5_BASE_TREE)
     record_testsuite_property("oi10_r3c4b_reconstructed_measured_r3c4a_c1_tree", OI10_R3C4B_BASE_TREE)
     record_testsuite_property("oi10_r3c4a_c1_reconstructed_failed_r3c4a_tree", OI10_R3C4A_C1_FAILED_TREE)
@@ -2432,6 +2447,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert qualification["target_tests"] == canonical["target_tests"] + ["tests/structural_organization/test_oi10_r3c5_system_qualification.py"]
     assert len(set(qualification["target_tests"])) == 118
     assert qualification["regression"] == canonical["regression"]
+    catalog = profile("G3.0.85")
+    assert catalog["id"] == "G3.0.85"
+    assert catalog["target_tests"] == qualification["target_tests"] + ["tests/structural_organization/test_oi10_r3d1_envelope_catalog.py"]
+    assert len(set(catalog["target_tests"])) == 119
+    assert catalog["regression"] == qualification["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():
