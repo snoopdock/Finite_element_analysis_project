@@ -157,7 +157,10 @@ def test_activation_source_pins(record_testsuite_property):
     assert PINS[ORDERED_CAPTURE_PATH] == "6422f87859b2c807f365fd944294b3a4f9bd2bd7"
     expected[ORDERED_CAPTURE_PATH] = ORDERED_CAPTURE_BLOB
     assert {path: rows.get(path) for path in expected} == expected
-    failed = ledger.restore_rows(current, ledger.OI10_R3C4A_C1_ORIGINALS,
+    corrected = ledger.restore_rows(current, ledger.OI10_R3C4B_ORIGINALS,
+                                    ledger.OI10_R3C4B_ADDITIONS)
+    assert ledger.git_tree(corrected) == ledger.OI10_R3C4B_BASE_TREE
+    failed = ledger.restore_rows(corrected, ledger.OI10_R3C4A_C1_ORIGINALS,
                                  ledger.OI10_R3C4A_C1_ADDITIONS)
     assert ledger.git_tree(failed) == ledger.OI10_R3C4A_C1_FAILED_TREE
     historical = ledger.restore_rows(failed, ledger.OI10_R3C4A_ORIGINALS,
@@ -170,6 +173,7 @@ def test_activation_source_pins(record_testsuite_property):
         "pins": PINS, "current_pins": expected,
         "authorized_delta": {ORDERED_CAPTURE_PATH: {"before": PINS[ORDERED_CAPTURE_PATH],
                                                    "after": ORDERED_CAPTURE_BLOB}},
+        "accepted_correction_tree": ledger.OI10_R3C4B_BASE_TREE,
         "failed_tree": ledger.OI10_R3C4A_C1_FAILED_TREE,
         "historical_tree": ledger.OI10_R3C4A_BASE_TREE,
         "default_activation": "hold", "external_caller_closure": False,
