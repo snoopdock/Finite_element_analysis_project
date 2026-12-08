@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-16
+# Mathematical foundation register — PE-01 through PE-17
 
-**Revision 11 | 2026-12-08 | PE-16 historical implication comparison and mathematical extraction.**
+**Revision 12 | 2026-12-08 | PE-17 conditions and consequences examination and mathematical extraction.**
 
-Inventory: 243 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9), all qualification pending.
+Inventory: 255 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-16 completed within edition-comparison scope; Batch A complete, Batch B 4/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-17 completed within manuscript examination scope; Batch A complete, Batch B 5/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -919,4 +919,50 @@ Boolean F=A∧(A→B)=A∧B; false A gives F false and negation true. Toy partia
 
 Extend existing groups A–G: MF-16-01/09 version/provenance and temporal proof evidence; 02–05 logical consequence/scope/coverage; 06–07 context sufficiency and expressibility; 08 partial presupposition. Q1–Q10 in PE-16, edition-specific corrections preserve original text. Finite tests §9 (1024 actual-point profiles,65536 scope pairs,48 coverage cases,320 restricted-context profiles/2560 masks,8 contextual truth triples). Prior234 IDs preserved and not requalified. Targeted web metadata and historical fact checks only, no literature-review execution, code, CI or official OI change.
 
-**Current stop (revision 11):** PE-01..16 extracted; Batch A12/12, Batch B4/20. All243 grouped MF entries pending final qualification. Next PE-17 U08 after owner continuation. S01–S12 ON HOLD.
+**Historical stop (revision 11):** PE-01..16 extracted; Batch A12/12, Batch B4/20. All243 grouped MF entries pending final qualification. Next PE-17 U08 after owner continuation. S01–S12 ON HOLD.
+
+## 19. PE-17 — Conditions, consequence, joint constraints and typed relational semantics
+
+Source [PE-17](PE-17-U08-conditions-and-consequences.md), Corcoran (2007), U08 eight-page manuscript. All PENDING. LS2/4/5/8/9 applied, full text and p4 visual inspection, exact hash prefix match, ScholarGPT same title/author but indexed 2022 manifestation, not DOI of supplied 2007 manuscript. Source definitions distinct from our proofs.
+
+### MF-17-01 — Satisfaction/application and necessity/sufficiency converses [D,P]
+Sat⊆D×C, App inverse; E(P) extension. P sufficient for Q iff E(P)⊆E(Q) iff Q necessary for P and Q consequence of P in attributive material sense. Sat(x,P) plus inclusion gives Sat(x,Q), reverse generally invalid. Typed directions and common interpretation required, geometry square/simple quadrangle assumptions. Task prove incidence and direction preservation, not cause or symmetry. PE-17 §§1–2.
+
+### MF-17-02 — Joint sufficiency, separate necessity and minimal conditions [P,X,C]
+J(S)=intersection of constituent extensions, empty intersection D. Each necessary for Q iff E(Q)⊆J(S); joint suff iff J(S)⊆E(Q); both iff equality. P∧Q→R not independent P→R,Q→R; P∨Q witness joint sufficient but not individually necessary. Finite inclusion-minimal sufficient sets checked by each single deletion via monotonicity; may multiple, cardinality minimal different, vacuity separate. Task prove and preserve joint roles and relevance. PE-17 §2; MF-01-12/09.
+
+### MF-17-03 — Extensional preorder, strict consequence and Boolean boundaries [D,P,X]
+Inclusion preorder on conditions, quotient by same extension is poset, not identity of intension. Strict proper inclusion irreflexive/transitive; deleting only object identity pairs from preorder fails transitivity for distinct coextensional P,Q. Full powerset Boolean lattice, top D/bottom∅, complement reverses inclusion within common bivalent D; expressibility not automatic, empty D all collapse. Task proofs, closure and no unsupported negative/strict path. PE-17 §3; MF-13/15.
+
+### MF-17-04 — Material, intensional and logical condition consequence [D,P,X]
+Fixed M universal inclusion vs background model family vs pure logical validity; if M∈K_T⊆K_all, entailment transfers down scope, not converse. Analytic meaning postulates possible representation, not arbitrary T equivalent to analyticity. Domain restriction preserves inclusion with restricted extensions; converse hides counterexample. Logical compositional P∧R→P vs opaque predicate same extension. Task declare interpretation, logical signature, coverage and scope. PE-17 §§3–4; MF-01/04/16.
+
+### MF-17-05 — Exact uncertainty bounds for independent extension completions [P,X,F]
+L_P⊆E(P)⊆U_P, L_Q⊆E(Q)⊆U_Q, independent all interval completions. Certain inclusion iff U_P⊆L_Q; possible iff L_P⊆U_Q; impossible if latter fails, otherwise unknown if not certain. Extremal witnesses; correlated same predicate can invalidate criteria. 729 profiles on3 objects,4096 completion-pair evaluations,125 certain/217 impossible/387 unknown,0 mismatch. Task proof, correlations, inconsistency, actual vs observed coverage. PE-17 §§4,9B.
+
+### MF-17-06 — Betweenness argument-role defect [P,X,F]
+Source p4 printed (c<b<a)∨(a<b<c) for first between second/third; actually b middle. Intended (b<a<c)∨(c<a<b), strict numeric order. Source example(2,1,3) contradicts wording, (1,2,3) false intended true printed. Visual confirmation;64 triples on4 values,8 intended-only/8 printed-only/48 neither/0 both. General each2*C(n,3), equal counts no semantic correspondence. Task proof and role permutation tests; no claim published version same error. PE-17 §§5,9A.
+
+### MF-17-07 — Proportionality and definedness [P,X,F]
+For rational/real ratios a/b=c/d iff ad=bc when b,d nonzero. Cross multiplication alone can accept undefined ratios (1,0,2,0). 625 integer quadruples,400 defined exact Fraction comparisons pass,225 undefined,65 cross-product true. Task domain/unit/partial operation semantics, not source error if positive-number convention. PE-17 §§5,9E; MF-15-05.
+
+### MF-17-08 — Polyadic joint relation versus binary projections [D,P,X,F]
+Ordered typed R⊆product; even/odd parity ternary relations on bits each4 disjoint tuples, each pair projection full4 pairs, join8. Cannot reconstruct arbitrary joint membership from pair projections; require lossless join or role-preserving reification, not ban binary carrier. Six projections enumerated; join analytic. Task prove and distinguish graph representation vs abstraction. PE-17 §§6,9D; MF-13-02/14-05.
+
+### MF-17-09 — Unary conjunctive-rule, denial and existence fragment consistency [P,F]
+Finite unary alphabet V, positive rules ∧S→h, denials ¬∧N, existential ∃∧E, unrestricted nonempty domain, no cross-individual constraints. Least positive closure cl(S) valid type iff no denial subset; T consistent iff cl(empty) and each required seed closure valid. Canonical witness per existential or one base individual, proof necessity/sufficiency. 4096 theories (6 rules incl3 joint,3 denials,3 existence),255 nonempty type-set semantic models,2240 consistent/1856 inconsistent,0 mismatch. Task exact proof and bounds, no general FOL claim. PE-17 §§7,9C.
+
+### MF-17-10 — Exact conjunction inclusion, null and existence queries [P,X,F]
+Consistent T of MF-17-09: T entails ∀x(∧S→h) iff h∈cl(S) or closure forbidden; entails null ∀x¬∧S iff forbidden. Countermodel append fresh individual cl(S) if valid and missing h. Existential entailment lead iff S⊆cl(empty) or S⊆some required seed closure (canonical model proof, not separately enumerated). 53760 inclusion queries,36840 entailed (22176 vacuous/14664 realizable),16920 not;17920 null queries,7392 entailed/10528 not,0 mismatch. Null not factual support, possible existence not established. Task independent proof, query witnesses and scope, relation to MF-13-12/06-09. PE-17 §§7,9C.
+
+### MF-17-11 — Attributive versus causal consequence [D,P,X,C]
+Inclusion not temporal production or intervention. Toy observationally identical models X:=U,Y:=U vs X:=U,Y:=X; intervention X:=1 at U=0 gives differing Y, so observational inclusion doesn't identify causal effect. Source temporal precedence generality not proven, Dewey quotes not independently verified; combustion example illustrative not universal chemistry law. Task declare causal semantics and identify evidence, no chosen causal engine. PE-17 §8.
+
+### MF-17-12 — Instrumental conditions, possible and guaranteed outcomes [D,P,X,C]
+Typed Act(s,a,s') transitions, applicability and goal separate; exists goal outcome vs all possible outcomes goal, require nonempty outcomes for guarantee. Two outcomes good/bad witnesses possible≠guaranteed; alternative means not necessary, plan not actual execution. Knowledge requires epistemic evidence not instrument label. Task qualify temporal/action model, authorization, uncertainty and causal relation distinct. PE-17 §§8–10.
+
+### PE-17 proof queue and evidence ledger
+
+Extend existing groups A–G: MF-17-01–04 typed condition semantics, 05 uncertainty, 06–08 role/partial/joint representation, 09–10 restricted graph-native semantic completeness, 11–12 causal/instrumental boundary. Source qualifications Q1–Q8 including visually verified betweenness error. Exact finite checks PE-17 §9:64 triples,729 bound profiles/4096 completion pairs,4096 theories/53760 inclusion and17920 null queries, parity projections,625 ratio quadruples. Prior243 IDs preserved, not requalified. No broad literature review, code, CI or official OI changes.
+
+**Current stop (revision 12):** PE-01..17 extracted; Batch A12/12, Batch B5/20. All255 grouped MF entries pending final qualification. Next PE-18 U09 after owner continuation. S01–S12 ON HOLD.
