@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-12
+# Mathematical foundation register — PE-01 through PE-13
 
-**Revision 7 | 2026-12-08 | PE-12 historical examination and mathematical extraction; Batch A complete.**
+**Revision 8 | 2026-12-08 | PE-13 logical morphology examination and mathematical extraction; Batch B initiated.**
 
-Inventory: 196 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18), all qualification pending.
+Inventory: 212 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-12 completed within examination scope; Batch A complete, Batch B pending owner continuation. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-13 completed within examination scope; Batch A complete, Batch B 1/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -738,4 +738,62 @@ One source lineage, distinct version claims and correction provenance. LS2/4/5/8
 
 Extend existing groups A–G: MF-12-01–03 representational expressivity, 04–08 probability/DS/threshold and factual vs inferential evidence, 09–14 infinite closure/conditionalization/update algebra, 15–17 revision/quotients and 18 integrated obligations. Source differences not independent evidence. PE11-Q1 and Q5b verified in public 2020 wording during targeted fact-check; historical correct KLM2 and explicit smoothness, historical *5 and missing Cn confirmed in actual PDF, 2020 repaired. Exact public archive bibliography and wording checked, no original cited proofs examined, KOPS resolver unavailable. Prior 178 identifiers preserved and not requalified. No actual literature review, code, CI or official OI change.
 
-**Current stop (revision 7):** PE-01..12 extracted; Batch A 12/12, Batch B 0/20. All 196 grouped MF entries pending final qualification. Next Batch B PE-13 only after owner continuation and ordering; no S01–S12 restart or mathematical qualification campaign started.
+**Historical stop (revision 7):** PE-01..12 extracted; Batch A 12/12, Batch B 0/20. All 196 grouped MF entries pending final qualification. Next Batch B PE-13 only after owner continuation and ordering; no S01–S12 restart or mathematical qualification campaign started.
+
+## 15. PE-13 — Logical morphology, whole-argument form and semantic correspondence
+
+Source [PE-13](PE-13-U04-meanings-of-form.md), Corcoran 2008 U04. All PENDING. LS2/4/5/8/9 applied. Exact 44 pages, full local fingerprint matching source-register prefix, selected PDF visuals, ScholarGPT bibliography. Historical and quoted author claims not independently corroborated.
+
+### MF-13-01 — Form as entity, mapping, relation and quotient [D,P]
+Equivalence ~ on X induces q:X→X/~; total map f induces equality-of-images equivalence. Many-to-many FormOf or schema match not necessarily function/equivalence; sharing schema nontransitive x:s1,y:s1+s2,z:s2. Task prove and specify object/representation semantics, operation preservation MF-10-15,12-02. PE-13 §2.
+
+### MF-13-02 — Typed relation and tuple reification [D,P,X]
+R⊆D1×...×Dn ↔ unary predicate on ordered product by application correspondence, not ontological identity. Unordered pair loses R(a,b) vs R(b,a); R(a,a) still two roles. Task prove lossless reification with role, arity, occurrence/multiplicity, no independent pairwise entailment. PE-13 §2; MF-01/02/09.
+
+### MF-13-03 — Expression, interpretation and scope [D,X,C]
+Composite string/sense/context, typed partial interpretation and denotation relations; expression/meaning/referent/act distinct. ∀x¬Pos(x) vs ¬∀xPos(x) over naturals incl0 false vs true; domains and quantifier scope separate. Ambiguity resolution vs reconceptualization, latter operation/profile-specific, no general theorem all propositions reconceptualizable. Task preserve occurrence and evidence, not infer from punctuation. PE-13 §§2–3; MF-02/03/12-01.
+
+### MF-13-04 — Modal belief negation and seriality [P,X,F]
+Q1 p.235 source neither implication: B¬p⇒¬Bp under nonempty accessibility, reverse fails mixed successors. Empty accessibility forward fails, inconsistent syntactic belief possible. 16 mask cases (4 forward,2 reverse failures), serial12 (0 forward,2 reverse). Task qualify modal/profile vs actual agents; predicate complement vs propositional negation equivalent classical total interpretation, may differ negative free logic non-denoting term. PE-13 §3; MF-07/11-09.
+
+### MF-13-05 — Alternative constituent product and constraints [D,P,X,F]
+Finite choice tuples ΠC_i, size ∏|C_i|, render may noninjective (empty/a twice yields4 tuples3 strings). Admissible subset joint grammar/type/coherence; two legitimate individual repairs can fail jointly. Source 72/96 slot products visually and enumeration checked; 6 distance readings x0,1,2 true vs false as source; no claim all candidate strings valid or distinct. Task formalize constraints/coverage and finite candidate generation, absence not negation. PE-13 §4.
+
+### MF-13-06 — Many-sorted interpretation and guarded encoding [P,C]
+Q2 source p.241 number-only vs proposition/pattern predication, not impossibility all one-sorted representations. Translate sorted ∀ and ∃ with unary sort guards on disjoint union, add appropriate domain/function/relation axioms; task exact model correspondence and nonempty sorts, avoid confusing encoding with ontology. PE-13 §4.
+
+### MF-13-07 — Context abstraction, binding and reconstruction [D,P,X]
+Typed hole contexts C[□], C[t]→∃x C[x] by valid existential introduction when fresh/substitutable and denoting. f(a,a) first/second/both holes different functions, evaluate at a same. Capture witness ∃x R(a,x) replacing a with x requires fresh binder y. Task proof of reconstruction and binding-safe abstraction, distinguish new consequence vs same meaning. PE-13 §5; MF-03/04.
+
+### MF-13-08 — Induction instance and reconceptualization [P,X]
+From second-order induction instantiate P(z)=z=0∨∃y z=S(y); basis equality, step witness y=x, conclusion every z zero or successor. Requires total S and admissible property instance; no induction countermodel {0,a}, S all→0. Task exact full/Henkin/comprehension or first-order schema conditions, tautological vs logical validity. PE-13 §5.
+
+### MF-13-09 — Typed global renaming and canonical key [D,P,F]
+Uniform bijective content-symbol renaming, fixed logical tokens, arity/sort/role and occurrence pattern. First-occurrence IDs on deterministic lossless ordered encoding: equality iff typed global renaming (matching ID bijection). Unordered premise sets need order-invariant normalization, not arbitrary traversal. 4374 permutation checks zero mismatch in ordered inclusion fragment. Task prove exact iff, alpha-binding scope and collision handling; not generic graph isomorphism. PE-13 §§6–7.
+
+### MF-13-10 — Model transport and invariance of logical form [P,S]
+Signature bijection σ, transported interpretation σM, satisfaction M⊨φ iff σM⊨σφ by structural induction; consequence, satisfiability, categoricity in corresponding model classes; fixed background must transported/invariant. Same form doesn't preserve truth under fixed actual interpretation. Task prove model correspondence, proof-rule equivariance separately, contrast model isomorphism. PE-13 §§6,10; MF-01/04.
+
+### MF-13-11 — Whole-argument versus independent local forms [P,X,F]
+Global premise/conclusion shared symbols and roles, not per-sentence patterns; P⊨P vs P⊨Q; P∧Q⊨P not reverse. 729 ordered inclusion arguments, global122 classes no mixed validity, local8 classes3 mixed. Task formalize ordered argument vs premise-set semantics and reified roles, prove lossy abstraction by MF-10-15. PE-13 §§6–7.
+
+### MF-13-12 — Complete reachability for unary inclusion fragment [P,F]
+U(i,j)=∀x(P_i→P_j), unrestricted unary interpretations incl empty, nonempty domain. Premise graph inclusion edges; validity iff reflexive transitive reachability. Countermodel singleton extension {d} iff reachable from conclusion source, else empty; premises true and conclusion false. 729 two-premise ordered triples/64 two-object interpretations, 357 valid/372 invalid, reachability zero mismatch. 46656 Cartesian bound not actual evaluation count. Task prove fragment completeness, extra constraints and nontransitive relation limits; no arbitrary graph entailment. PE-13 §7.
+
+### MF-13-13 — Unique form versus schema instance and invalid pattern [P,X,C]
+Profile-relative logical form under bijective renaming vs multi-schema matching. p→q,q⊢p invalid generic rule but equality symmetry instance a=b→b=a,b=a⊢a=b valid; invalid schema means exists invalid instance, not all. Sound schema all admitted instances valid, premises still separate. Task prove admissible substitution and role of logical vocabulary, distinguish logical vs truth-functional tautology; Q3 noncategorical set/argument wording and Q4 uniqueness scope. PE-13 §§6,8.
+
+### MF-13-14 — Curried relation views and information loss [P,X,C]
+R(a,b)=R_b(a)=R^a(b)=F_ab(R) under typed total interpretation; projection R→R_b loses other columns, all sections reconstruct. Source quotes four of nine analyses, not invent rest. Task prove operation-specific sufficiency and preserve relation/type identity, no adjudication of Chateaubriand ontology. PE-13 §9; MF-10-15,11-16.
+
+### MF-13-15 — Applicability versus extension and evidence [D,P,X]
+D_P applicability, T_P⊆D_P extension, out-of-domain vs true/false under complete bivalent valuation; unknown evidence distinct. Same T={a}, D={a,b} or{a,c}, b false vs inapplicable. Application property on tuples vs property of proposition having form, well-formed false claim remains form instance. Task prove domain/extension information loss, semantics and factual admission boundaries. PE-13 §9; MF-02/07/11.
+
+### MF-13-16 — Proof, model and graph form correspondence [P,C,S,F]
+Model isomorphism preserves all signature entities, term/formula satisfaction by induction; untyped topology ignores relation semantics, e.g. inclusion vs teaches chain. Proof transport requires rule equivariance, scopes and authorized premises; representation adequacy/decoder and operation commutation must be proved. Source vs new proofs and finite ledger PE-13 §§10–12. Task establish per-profile semantic/proof/graph equivalence, not infer universal graph validity, reconcile MF-10-15/12-17. No production changes.
+
+### PE-13 proof queue and evidence ledger
+
+Extend existing groups A–G: MF-13-01–06 typed representation, ambiguity and schemas; 07–08 binding/induction; 09–13 global form and logical invariance/fragment theorem; 14–16 relational views, applicability and proof/model transport. Q1–Q8 source qualifications and exact scope in PE-13 §11. Finite Python checks 729 arguments, 4374 permutation checks, modal 16 including serial subset12, two ACS products and six distance comparisons. Prior 196 IDs retained, not requalified. No actual literature review, code, CI or official OI change.
+
+**Current stop (revision 8):** PE-01..13 extracted; Batch A12/12, Batch B1/20. All 212 grouped MF entries pending final qualification. Next PE-14 U15 after owner continuation. S01–S12 ON HOLD.

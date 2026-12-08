@@ -25,14 +25,37 @@ For each document: reopen exact file; identify edition/source locator (and hash 
 
 Order proposed by conceptual dependency, not upload order. PE-12 is historical version comparison, not independent corroboration.
 
-## Batch B — resource-section sources (20), all pending
+## Batch B — resource-section sources (20), dependency-based order
 
-U02, U04, U08–U12, U14–U20, U26–U29, U31–U32 (20 distinct file IDs). See [source register](../Source-register.md) for exact filenames and source scope. PE-13..32 numbering/order to be fixed after Batch A; U02 is reprint of U01, compare edition rather than count as independent argument. Project design notes 001,003–006 remain architectural constraints outside the 32 academic-file count.
+Proposed fixed order on owner-directed Batch B initiation: logical form/identity; consequence and discovery; knowledge/belief; maintenance; neural representations. See [source register](../Source-register.md). U02 is reprint of U01, not independent corroboration. Project design notes 001,003–006 outside academic-file count. Only PE-13 examined in this turn.
+
+| PE | U-ID | Document | Status |
+|---|---|---|---|
+| [PE-13](PE-13-U04-meanings-of-form.md) | U04 | CORMOF.1.pdf | EXAMINED_WITH_LIMITATIONS |
+| PE-14 | U15 | CORMOW.1.pdf | pending |
+| PE-15 | U16 | COREAI-3.1.pdf | pending |
+| PE-16 | U02 | CORMOI.1.pdf | pending |
+| PE-17 | U08 | CORCAC-9.1.pdf | pending |
+| PE-18 | U09 | CORCAC-8.1.pdf | pending |
+| PE-19 | U10 | CORCEI.1.pdf | pending |
+| PE-20 | U11 | CORIRP.1.pdf | pending |
+| PE-21 | U12 | CORMOH.1.pdf | pending |
+| PE-22 | U14 | CORMON.1.pdf | pending |
+| PE-23 | U20 | CORDLC-4.1.pdf | pending |
+| PE-24 | U18 | CORAEO.1.pdf | pending |
+| PE-25 | U19 | CORIKA.1.pdf | pending |
+| PE-26 | U17 | CORLHA-2.1.pdf | pending |
+| PE-27 | U26 | beliefRepDraft.pdf | pending |
+| PE-28 | U27 | 0051.pdf | pending |
+| PE-29 | U28 | AIM-521.pdf | pending |
+| PE-30 | U29 | An assumption-based TMS -- Johan de Kleer;.pdf | pending |
+| PE-31 | U31 | 2405.21030v2.pdf | pending |
+| PE-32 | U32 | Chapter14.pdf | pending |
 
 ## Continuity
 
-Read this index, the relevant PE record, [source register](../Source-register.md) and [R4 manifest](../Source-review-R4.md), then reopen the source. Never treat a summary or stored hash as a substitute for primary text. Existing official OIs and roadmap decisions remain unchanged. Current progress: 12/12 Batch A, 0/20 Batch B. Batch A complete within examination scope. Next PE-13 only after owner continuation and Batch B ordering. Stop at each record's terminal disposition; no background execution.
+Read this index, the relevant PE record, [source register](../Source-register.md) and [R4 manifest](../Source-review-R4.md), then reopen the source. Never treat a summary or stored hash as a substitute for primary text. Existing official OIs and roadmap decisions remain unchanged. Current progress: 12/12 Batch A, 1/20 Batch B. PE-13 completed within examination scope. Next PE-14 U15 only after owner continuation. Stop at each record's terminal disposition; no background execution.
 
 ## Mathematical foundation register (owner-directed)
 
-[Mathematical-foundation-register.md](Mathematical-foundation-register.md) retains all substantive mathematical developments, standard results, definitions, provisional proofs, counterexamples and formalizable conjectures from PE-01..12 as 196 stable grouped MF entries. Every entry remains pending independent qualification. Extend this same register after each subsequent PE; do not silently adopt pending results as implementation foundations. After both batches and the authorized literature review, perform a finite mathematical verification campaign with explicit proofs, references, countermodels, scope and dispositions. Batch B remains pending until owner continuation. No S01–S12 restart or implementation authorization.
+[Mathematical-foundation-register.md](Mathematical-foundation-register.md) retains all substantive mathematical developments, standard results, definitions, provisional proofs, counterexamples and formalizable conjectures from PE-01..13 as 212 stable grouped MF entries. Every entry remains pending independent qualification. Extend this same register after each subsequent PE; do not silently adopt pending results as implementation foundations. After both batches and the authorized literature review, perform a finite mathematical verification campaign with explicit proofs, references, countermodels, scope and dispositions. PE-14 remains pending until owner continuation. No S01–S12 restart or implementation authorization.
