@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-09
+# Mathematical foundation register — PE-01 through PE-10
 
-**Revision 4 | 2026-12-08 | PE-09 examination and mathematical extraction.**
+**Revision 5 | 2026-12-08 | PE-10 examination and mathematical extraction.**
 
-Inventory: 126 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23), all qualification pending.
+Inventory: 150 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-09 completed within examination scope; PE-10 pending owner continuation. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-10 completed within examination scope; PE-11 pending owner continuation. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -498,4 +498,86 @@ Candidate use neutral graph carrier with reified AND/OR justification incidence,
 
 Extend group B/G (MF-09-01,06,15,21,23), C/F (MF-09-03–05,07–17,19), D/E (MF-09-18/19), A/F/G (MF-09-02,12,20,22); overlaps intentionally retained. Original Doyle/de Kleer and other cited works to be examined in Batch B or authorized literature review; standard finite closure, antichain algebra, Sperner, hitting sets and clause inference proof obligations retained, not newly claimed novel results. Source defect PE09-D1 conditional on standard readings; no assertion publisher's code incorrect. Executed 3×8192 local JTMS states +10 toy states; 4×16 positive closure contexts with 490 admissible membership comparisons; 65,536 candidate antichain families; farmer 16 states and all simple solution paths. No incremental update, full JTMS, general LTMS or production solver validation. Exact hash recalculated; limited bibliographic lookup verified DOI. Prior 103 entries remain pending and unchanged.
 
-**Current stop (revision 4):** PE-01..09 extracted; next PE-10. All 126 grouped MF entries pending final qualification. Extend same register after every subsequent PE; no actual literature review or mathematical qualification campaign started.
+**Historical stop (revision 4):** PE-01..09 extracted; next PE-10. All 126 grouped MF entries pending final qualification. Extend same register after every subsequent PE; no actual literature review or mathematical qualification campaign started.
+
+## 12. PE-10 — Qualitative belief, probability and epistemic accuracy
+
+Source: [PE-10](PE-10-U25-formal-epistemology.md), U25 Easwaran (2015), J Philos Logic 44:651–662, DOI 10.1007/s10992-015-9350-1. All PENDING. Distinguish selective source review, source-reported results, our finite definitions/proofs/counterexamples and engineering hypotheses. Exact original cited proofs not examined.
+
+### MF-10-01 — Doxastic attitudes and representation boundaries [D,C]
+Qualitative belief/disbelief/suspension vs quantitative credence; holder/context/version. Neither identical to truth, signed support, actual computation or admission; unconsidered distinct from suspension. Source §1–2.1. Four relations belief→credence reduction, reverse, non-reduction, common third notion. Task: formalize typing and justified-use policy vs constitution; no mapping unknown to .5, no empirical LLM internal-state claim. PE-10 §1,3; MF-02-04/11, MF-07-01/17, MF-09-17.
+
+### MF-10-02 — Finite probability model and chance/credence [D,P]
+Finite nonempty Ω, all subsets, p_i≥0, sum p_i=1, C(E)=sum masses. Normalization, additivity disjoint, complement and monotonicity. Probability-one not logical validity if zero-mass possibilities; finite full support ensures equivalence only within modeled event universe. Subjective uncertainty about deterministic fact not objective chance. Task: prove, distinguish modeled possibilities and actual coverage; no confidence from graph count. Source §§1.2,3, reconstruction PE-10 §2,7.
+
+### MF-10-03 — Preference representation and Dutch-book assumptions [S,P,C]
+Source Ramsey/Savage/Jeffrey utility/credence representation, Jeffrey nonuniqueness ratio of largest/smallest positive utility differences (exact hypotheses pending). For disjoint E,F identical payoff 1_E+1_F=1_{E∪F}; unequal linear prices permit sure gain/loss by long/short equivalent payoff, conditional on symmetric tradability, no friction, declared utility/settlement. Task: retrieve exact representation/Dutch-book theorems, finite vs countable additivity, preference and calibration limitations. No general theorem extracting credence from LLM output. PE-10 §2.
+
+### MF-10-04 — Finite accuracy projection theorem [P,S]
+Source Joyce reports probabilistic accuracy dominance under formal assumptions. Our restricted proof: truth vectors v(ω) of finite agenda, coherent marginals K=conv(v(ω)); x outside K, Euclidean projection q, (x−q)·(v−q)≤0. Difference squared losses ||x−v||²−||q−v||²≥||x−q||²>0 every modeled world. Task: prove projection inequality/existence/uniqueness, exact Brier scope, compare original Joyce conditions; not theorem for arbitrary scores, truth or actual calibration. PE-10 §2.
+
+### MF-10-05 — Normative use and non-reduction [S,C]
+Source Ross/Schroeder defeasible treatment as true, balancing expected reasoning complexity/value of action. Candidate separate attitude, credence, inference license, cost, acceptance; objective only after units and authority declared. Task: retrieve source formal conditions, no assumption scalar tradeoff uniquely justified or probability directly constitutes belief. PE-10 §3. MF-08-24, MF-09-23.
+
+### MF-10-06 — Strict Lockean acceptance and lottery bound [D,P,X,F]
+B_t={E:C(E)>t}, 0≤t<1. Upward closed by monotonicity, not conjunction closed. Uniform n-ticket one winner L_i complement singleton, C(L_i)=1−1/n, intersection empty; all accepted iff n>1/(1−t). Minimum n=floor(1/(1−t))+1. t=1 accepts none; equality not accepted. n=3 pairwise compatible, triple inconsistent. Exact finite check thresholds 1/2,3/4,9/10,19/20,99/100 minima 3,5,11,21,101. Task: prove and verify boundary, no universal claim every threshold set inconsistent. Source §2.2; PE-10 §4,10.
+
+### MF-10-07 — Joint confidence and union bound [P]
+C(∩E_i)≥max(0,1−Σ[1−C(E_i)]). No product without justified independence. Even high individual credence does not entail high joint confidence; may not establish consistency. Task: prove via complement and finite subadditivity, qualify strict inequality, independent evidence vs independent events. PE-10 §4; MF-01-05, MF-09-10.
+
+### MF-10-08 — Symmetry impossibility and source theorem scope [P,S]
+Uniform finite Ω, any nonempty proper accepted E, invariance under all state permutations entails acceptance of all its images; intersection empty; conjunction closure gives contradiction. Thus consistent invariant conjunction-closed family at most {Ω}. Our elementary proof not full Douven/Williamson theorem. Source reports finite equal/nearly equal partition, t<1, purely formal D, closure ⇒ triviality or contradiction; Smith infinite extension with coarse-graining preservation; Chandler lottery no nontrivial beliefs. Task: retrieve exact quantification, formal-property and partition conditions, below-threshold D limits, no universal impossibility claim. PE-10 §4.
+
+### MF-10-09 — Language cardinality and model scope [X,P,C]
+PE10-Q1: infinitely many meaningful/formula strings alone do not ensure uncountably many consistent complete descriptions (one Boolean atom, infinitely many formulas, two valuations). Countably many independent atoms with all assignments gives uncountable valuation set by diagonal argument. Task: distinguish language, model class, support cardinality, finite representation vs world completeness; qualify source p.656–657 assumption, don't infer infinite credal support from syntactic infinitude. PE-10 §4.
+
+### MF-10-10 — Conditionalization and zero-probability scope [D,P]
+C(F|E)=C(F∩E)/C(E) if C(E)>0; sequential conditioning E then F with positive joint mass equals conditioning on E∩F by cancellation. Zero mass undefined for ordinary formula, not automatic proof logically impossible. Task: prove, specify dynamics, model evidence/actual world changes separate, no arbitrary revision commutativity. PE-10 §5–6; MF-08-10/13.
+
+### MF-10-11 — Finite probability core characterization [D,P]
+Source r-core: C(E|F)>r for every conditioning event consistent with E, including Ω. Finite positive full-support, nonempty E, all events, 0<r<1. a=min mass included, b=outside mass; worst conditional a/(a+b) attained by singleton minimal state plus outside. Core iff (1−r)a>rb. Task: prove and qualify consistent vs positive-probability conditioning, zero masses, measurable/infinite spaces. PE-10 §5.
+
+### MF-10-12 — Nested cores, prefix construction and closure [S,P,X,F]
+Under 1/2≤r<1 and finite positive full-support, included min a>outside sum b≥each excluded mass; cores sorted prefixes, qualify kth by (1−r)p_k>r tail. Nested, smallest K exists; beliefs all supersets K, conjunction/consequence closed and consistent; uniform only Ω. PE10-Q2 r=.4 on two uniform states both singleton cores, conjunction fails, prefix misses alternate singleton. Scope omitted in p.658 passage, possibly implicit high threshold. Executed 495 finite cases, 7920 membership comparisons zero mismatches; no closure failure in tested range. Task: prove exact theorem and retrieve original core definitions; avoid unrestricted low-threshold/zero-mass extension. PE-10 §5,10.
+
+### MF-10-13 — Abstraction and core operation dependence [P,X,F,C]
+Coarse weights (.8,.2), r=.7, first event core; refine .8 into two .4, event probability still .8 but worst conditional 2/3, not core, smallest refined core Ω. Verified exact masks. Coarse→refined example, not counterexample to Smith's fine→coarse condition. Task: characterize event algebra/partition mappings preserving probabilities, cores and acceptance, scope of conditioning language; verify original coarse-graining theorem separately. PE-10 §5; MF-08-09, MF-07-20.
+
+### MF-10-14 — Tracking Bayesian updates and revision postulates [S,C]
+Source Lin/Kelly acceptance β, revision *, desired β(C(.|E))=β(C)*E; persistence for evidence entailed by old full belief set (weaker than AGM compatible-evidence preservation), if believed after E and ¬E then already believed, defined updates required. Source reports pairwise mass ratio rule, richer discrete data than B, failure of relevant AGM axioms, no exact algorithm printed. Task: retrieve original definitions, all theorem conditions and proof, compare 1982 PE-08 not conflate. PE-10 §6.
+
+### MF-10-15 — Belief-only update counterexample and quotient theorem [P,X,F,C]
+C1=(.8,.15,.05), C2=(.8,.05,.15), r=.7 same minimal core {a}; E={b,c} yields cores {b} vs {c} after conditioning, computed exactly. No deterministic update of qualitative current B alone tracks both. General β:X→Y, U_e:D_e→X, induced update on β(D_e) iff β(x)=β(x')⇒β(U_e x)=β(U_e x') for x,x'∈D_e. Necessary by function, sufficient well-defined representative choice; definedness independent of representative iff D_e union of fibers. Task: formal proof, simultaneous update families, sufficient retained state, relation PE-08 equivalent bases and PE-09 dominated support. PE-10 §6. MF-08-09/24, MF-09-15.
+
+### MF-10-16 — Action-relative belief and utility ratios [S,P,X]
+Source Weatherson special all-live-act finite utility/state model: r=max utility gap/min positive gap, accepts supersets of r/(r+1)-core; exact original theorem, conditional preference and Jeffrey link pending. Our reversal when 0<C(P)<1: payoff indicator P vs constant k with C(P)<k<1, preferences reverse after conditioning P. Live options restriction necessary for unrestricted no-reversal property. Task: verify exact decision assumptions, ties and utility ratio; don't identify pragmatic utility with epistemic score or authorization. PE-10 §6.
+
+### MF-10-17 — Epistemic accuracy score and dominance [D,P,C]
+Fixed finite agenda, B accepted, R,W>0, S_B(ω)=R·#true−W·#false; suspension contributes zero. Strong domination strict every state vs weak ≥all/>some; coherent=not strongly dominated (source natural reading). Not logical consistency, actual truth or evidence. Agenda/multiplicity matters, infinitely many terms may diverge; require explicit weights/summability if extending. Task: formalize source scoring and exact dominance, holder/context, signed attitudes; proof not objective valuation policy. PE-10 §7,9.
+
+### MF-10-18 — False-fraction bound and expected threshold [P,S]
+m_B>0, S_B=Rm_B−(R+W)f_ω. If f_ω/m_B>R/(R+W) all states, all-suspend strictly dominates; equality not strict; necessary not sufficient for coherence. E[S_B]=Σ[(R+W)C(P)−W], no independence required, finite independent binary choices maximize by above τ=W/(R+W), below don't accept, equality tie. Cross-attitude constraints alter optimization. Task: prove and distinguish threshold vs error bound, verify weighted extension only with justified nonnegative weights. Source p.660; PE-10 §7.
+
+### MF-10-19 — Tripartite score extension and boundary [P,C]
+Our extension exclusive choices accept P, accept ¬P, suspend. Scores expected (R+W)p−W,(R+W)(1−p)−W,0. τ≥.5: accept p>τ, reject p<1−τ, suspend interior, ties at boundaries; τ=.5 ties all at .5. τ<.5 choose larger acceptance score (p above/below .5), both tie at .5, suspension not strictly optimal. Do not independently accept incompatible attitudes; no claim source defines all these cases. Task: prove, distinguish normative choice from actual belief/support and unconsidered. PE-10 §7.
+
+### MF-10-20 — Expected optimality and coherence vs consistency [P,X,F]
+If expected score maximal under some normalized C, no strictly better all-state score; weak dominance needs positive mass on improvement state (full support suffices). Three-ticket uniform, R=W=1, τ=.5, accept all loss events, inconsistent but score [1,1,1], expected optimal within fixed three-proposition agenda. All 8 profiles enumerated, only empty strongly dominated; consistent incomplete set may be dominated by adding guaranteed truth (if in agenda). Task: proof and exact dominance/agenda scope, no converse or endorsement of inconsistent factual admission. PE-10 §8,10.
+
+### MF-10-21 — Strict vs weak threshold representation and ties [P,X,F]
+PE10-Q3 p.660–661: strict above for beliefs and strict below for nonbelief excludes suspension of P and ¬P at τ=.5, though fair C yields equal expected0 for every binary profile (verified 4 profiles, 2 worlds). Strict nonrepresentation does not imply strictly better expected belief set. If Lockean iff > with ≤ for nonbelief, both suspension represented; distinguish exact source wording and intended later theorem. Weak conditions accepted ≥τ, unaccepted ≤τ iff independent binary expected optimum; violation implies strictly beneficial flip, ties may only give equal score. Task: prove and independently verify original later representation claims; no blanket refutation. PE-10 §8,10.
+
+### MF-10-22 — Finite credence feasibility and nonuniqueness [D,P,C]
+Event incidence M, p≥0, sum p=1. Weak threshold linear constraints on Mp; strict existence iff feasible positive margin δ in signed gaps s_i[(Mp)_i−τ]≥δ (nonempty finite agenda), min finite strict gaps>0. Boundary-only weak set may have no strict feasible p. Example one accepted event τ=.7 allows all probabilities in (.7,1]. LP bounds over feasible model set, not uniquely justified numeric value or calibration. Task: proof, strict/open domain endpoints, infeasibility vs timeout, original representation theorem; no LP run. PE-10 §8.
+
+### MF-10-23 — Supports, probabilities and score multiplicity [P,X,C]
+If Q iff [(a∧b)∨c], C(Q)=C(a∧b)+C(c)−C(a∧b∧c); sufficiency alone gives lower bound, equality requires exhaustiveness; independence if established gives scalar product formula. Alternative labels/proof count not probability, shared roots matter. Score duplicate P example P true,Q false, R=W=1, score0 vs +1 if P counted again, same extensional content. Task: prove inclusion–exclusion, event interpretation and adequacy, preserve proof/source identities separately from scoring agenda; no risk from topology. PE-10 §9; MF-09-10/15, MF-02-05.
+
+### MF-10-24 — Finite experiments and graph epistemic interface [F,C]
+165 positive 4-state weights sum12 ×3 thresholds=495 cases, 7920 core membership bits, 719 core occurrences, zero direct vs sorted mismatch and no conjunction-closure failure; low-r, refinement, conditionalization witnesses, lottery minima and 8/4 accuracy profiles as PE-10 §10. Task: independently reproduce, qualify finite scope and prove generalized results; typed graph/probability/attitude policy interface, provenance/model/authority and actual computation distinct. No production test, calibration, implementation, objective or threshold adopted. MF-07-21, MF-08-24, MF-09-23.
+
+### PE-10 proof queue and evidence ledger
+
+Extend groups A/C/E/F/G as relevant: MF-10-01–05 representation/accuracy and inference, 06–09 threshold/symmetry/model scope, 10–16 conditioning/cores/revision/pragmatics, 17–22 scoring/representation/feasibility, 23–24 graph correspondence and finite checks. Exact primary proofs cited in PE-10 §11 pending; no S01–S12 restart. PE10-Q1 infinite-sentence assumption, Q2 core threshold range, Q3 strict vs weak ties recorded as qualifications, not proven defects in underlying original works. Source pp.658,660–661 visually verified, SHA-256 matches R4, DOI verified. Finite checks use exact integers, not general proof, no LP or production execution. Previous 126 entries unchanged and pending.
+
+**Current stop (revision 5):** PE-01..10 extracted; next PE-11. All 150 grouped MF entries pending final qualification. Extend same register after every subsequent PE; no actual literature review or mathematical qualification campaign started.
