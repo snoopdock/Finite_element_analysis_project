@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-28
+# Mathematical foundation register — PE-01 through PE-29
 
-**Revision 23 | 2026-12-08 | PE-28 truth maintenance, founded support, default and dependency-directed backtracking extraction.**
+**Revision 24 | 2026-12-08 | PE-29 detailed truth maintenance, selected support, FIS and control extraction.**
 
-Inventory: 387 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10; PE-23: 12; PE-24: 14; PE-25: 13; PE-26: 10; PE-27: 17; PE-28: 12), all qualification pending.
+Inventory: 403 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10; PE-23: 12; PE-24: 14; PE-25: 13; PE-26: 10; PE-27: 17; PE-28: 12; PE-29: 16), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-28 completed within supplied-conference-paper examination scope; Batch A complete, Batch B 16/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-29 completed within supplied scanned-memo examination scope; Batch A complete, Batch B 17/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -1471,4 +1471,62 @@ Source stops when contradiction OUT or no assumptions; repeated backtracking may
 
 Extend existing groups A–G: MF-28-01–02 labels/reasons;03–04 foundedness and signed model;05 retraction;06 CP;07 defaults;08–10 conflicts/frontier/repair;11–12 replay and bounded control. Q1–Q9 in PE-28. Executed checks §10:988+13824+32+5+32=14881 outer profiles, inner enumerations separate; shared finite checker, no production tests. Prior375 IDs preserved, not requalified. Targeted ScholarGPT and public conference bibliography only; no broad review, code, CI or official OI changes.
 
-**Current stop (revision 23):** PE-01..28 extracted; Batch A12/12, Batch B16/20. All387 grouped MF entries pending final qualification. Next PE-29 U28 after owner continuation. S01–S12 ON HOLD.
+**Historical stop (revision 23):** PE-01..28 extracted; Batch A12/12, Batch B16/20. All387 grouped MF entries pending final qualification. Next PE-29 U28 after owner continuation. S01–S12 ON HOLD.
+
+## 31. PE-29 — Detailed reason maintenance, selected support, FIS and control
+
+Source [PE-29](PE-29-U28-a-truth-maintenance-system.md), U28 Doyle MIT AIM-521 June1979,45pp scan; hash matches; all rendered layouts and single batch OCR reviewed with selected critical visual checks. ScholarGPT no exact memo record; MIT archive confirms identity, no external edition collation. Same lineage as PE-28. LS2/4/5/8/9. All PENDING.
+
+### MF-29-01 — External semantic reason versus internal maintenance form [D,P,X,C]
+Source p10 stores external inference explanation without inspecting it; internal SL/CP checks statuses not truth. Need independently authorized checker/receipt, actual rule and provenance. Selected assumption definition p11 vs loose p6; existence of default differs from selected support. PE-29 §2; MF-28-01/02.
+
+### MF-29-02 — OUT failure-witness certificate under fixed inventory [D,P,X,C]
+For disabled SL choose one failing literal per rule, unchanged witness labels imply every rule remains disabled; requires complete fixed inventory, refresh on insertion or changed witness, not global foundedness. A24192 profiles,12160 both disabled,4256 unchanged watch,2736 distinct safe states. PE-29 §2.
+
+### MF-29-03 — Dependency relation hierarchy and selected-watch cycles [D,P,X,C]
+All mentions ⊇ supporting nodes ⊇ antecedents (IN only); inverse/closure preserve inclusion. Foundations vs ancestors, consequences vs affected/believed consequences, repercussions distinct. Fig1 D64 assignments,2 supported,1 grounded {2,4,5}; ancestor(1) self-cycle despite OUT/no foundations. Task maintain typed indexes and proof authority. PE-29 §2.
+
+### MF-29-04 — Partial SL validity and transient NIL [D,P,X,C]
+For disjoint signed body and partial label, valid iff all completions enable, invalid iff none, deferred otherwise. F729 profiles:125 valid,386 invalid,218 deferred. Unconstrained completions only; NIL not truth value or verified OUT; source Step5 temporary relaxation. PE-29 §3.
+
+### MF-29-05 — Revision event and fast-path notification obligations [D,P,X,C]
+§3.2 seven steps, oldest-first, p16 early stop omits explicit Steps6/7, retraction not detailed; p36 proposes argument-change signaling. Same label may hide new receipt; publish final label/proof diff with context and recheck isolated contradiction. Underspecification not verified implementation bug. PE-29 §3.
+
+### MF-29-06 — Local infeasibility versus global founded model [D,P,X,C]
+F←not H,H←not F; old {F}, insert G←F,not G. Cone {G} frozen F IN impossible, global {H} founded. C81 additions:77 local solution,3 expansion,1 global no model. Restricted stable reduct oracle, not exact Doyle algorithm. p15/18 source limits explicit. Task bounded expansion and certificates. PE-29 §4.
+
+### MF-29-07 — FIS selected proof boundary and conditional derivability [D,P,X,C]
+In fixed positive proof DAG, cut at H and first unaffected predecessor outside descendants(H) on backwards paths from c; H∪Q covers leaves and derives c by induction. B4096 profiles all pass independent path/replay checks;1351 residual includes c,2586 empty. No signed CP completeness. PE-29 §5.
+
+### MF-29-08 — FIS independent-consequent edge case and nonminimality [D,P,X,C]
+p13 strict foundations description vs p20 Step5a starts c, returns {c} if independent; if c∈H empty. Alternate proof c←b can avoid selected Q={a} of c←h,a. Boundary not globally necessary/minimal. Preserve scope and selected proof IDs. PE-29 §5.
+
+### MF-29-09 — Opportunistic CP compilation and residual authority [D,P,X,C]
+p13 current equivalent SL approximate, hypothetical recursion unresolved; p36 suggests user-invoked FIS. Cache conditional receipt with residuals, discharged hypotheses and rule versions; status validity not unrestricted counterfactual or truth theorem. Task qualify full signed proof semantics. PE-29 §5.
+
+### MF-29-10 — Contextual nogood reuse and bounded transition state [D,P,X,C]
+Same assumption IDs not sufficient for reuse without residual proof authority. Fixed finite complete control-state universe implies repeat by pigeonhole if no terminal; labels alone insufficient, updates break bound. Source premise retraction excluded and no optimality. Task budget/residual/escalation and policy. PE-29 §6; MF-28-08–12.
+
+### MF-29-11 — Structured explanation and semantic generalization limits [D,P,X,C]
+SUM proposed not implemented; adder 500+200+700=1400, residual D+external roles, p25 AC/AD typo. CP summary not proof of invariance: f(x)=x² gain varies with x. Preserve replay and admitted interface semantics, no deletion of needed evidence. PE-29 §7.
+
+### MF-29-12 — Challengeable inference authority [D,P,X,C]
+Source §6 reifies rule J←not challenge, conclusion needs J and signed original premises. Challenge invalidates one reason, not all support; no challenge not verification. p27 blind backtracking warning. Task rule versions, objection evidence, independent validation. PE-29 §7.
+
+### MF-29-13 — Embedded belief mirroring and identifier correction [D,P,X,C]
+UB[J] rule presence and signed mapped premises; default nonbelief assumes complete modeled inventory, not observation of actual agent. p28 N5 reused/N2 positive contradicts prior N3; candidate fresh N6 and N3 justification, N2 and unsupported N5 OUT. Same inference rules across agents assumption p29. PE-29 §8.
+
+### MF-29-14 — Ordered feasible alternative selection [D,P,X,C]
+p33 PA_i,ROA_i,NSA_i; independent fixed availability and no extra supports imply earliest feasible unique or none; not arbitrary nonmonotone program. Reconsideration and explicit policy separate from truth. PE-29 §9.
+
+### MF-29-15 — Cached conditional representative versus exclusive live selection [D,P,X,C]
+p34–35 SR earliest PR, CP compiles R_i←PR_i; select2 then restore1 with2 still supported, both cached R labels IN despite unique SR. E512 three-step trajectories,1536 states,153 multiple propagation. Restricted simulation not source code; live selection gate separate from evidential validity. PE-29 §9.
+
+### MF-29-16 — Binary reason maintenance versus graded uncertainty and retention [D,P,X,C]
+Source pp35–38 extensions reported not replicated, opinion binary vs graded belief; no probability policy or general storage/performance guarantee. Retain provenance sufficient to rederive/repair, bounded resource and semantic-profile authority; no unbounded self-modification. PE-29 §§7,10–12; MF-27.
+
+### PE-29 proof queue and evidence ledger
+
+Q1–Q10 in PE-29; source explicit nontermination, local boundary limit, CP approximate strategy, retraction omitted, fast-path qualification, FIS independent consequent, p25/p28 identifier corrections, representative cache witness. Executed §11:24192+4096+81+64+512+729=29674 outer profiles; heterogeneous, no production tests or actual source implementation. Prior387 IDs preserved, not requalified. Targeted ScholarGPT and MIT metadata only. No broad review, code, CI or official OI changes.
+
+**Current stop (revision 24):** PE-01..29 extracted; Batch A12/12, Batch B17/20. All403 grouped MF entries pending final qualification. Next PE-30 U29 after owner continuation. S01–S12 ON HOLD.
