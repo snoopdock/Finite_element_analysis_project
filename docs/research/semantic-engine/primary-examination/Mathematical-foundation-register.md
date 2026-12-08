@@ -1,10 +1,10 @@
-# Mathematical foundation register — PE-01 through PE-22
+# Mathematical foundation register — PE-01 through PE-23
 
-**Revision 17 | 2026-12-08 | PE-22 meanings of non sequitur examination and mathematical extraction.**
+**Revision 18 | 2026-12-08 | PE-23 disbelief logic and contrequence examination and mathematical extraction.**
 
-Inventory: 309 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10), all qualification pending.
+Inventory: 321 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10; PE-23: 12), all qualification pending.
 
-**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-22 completed within abstract examination scope; Batch A complete, Batch B 10/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
+**Status: UNQUALIFIED RESEARCH REGISTER.** The purpose is to retain the mathematics developed in the primary-source examinations for later independent proof, literature verification, correction or rejection. It is not a set of accepted axioms, a completed mathematical literature review, an implementation specification or an assertion of original mathematical discovery. PE-23 completed within abstract examination scope; Batch A complete, Batch B 11/20. S01–S12 literature review remains ON HOLD. After both source batches and the literature review, conduct a separate mathematical qualification campaign before relying on these results in development. No changes to existing OI dispositions, code, tests, dependencies or branches other than the requested main-branch research documentation.
 
 ## 0. Scope, evidence and lifecycle
 
@@ -1177,4 +1177,50 @@ Countermodel must satisfy every declared premise and falsify c under exact profi
 
 Extend existing groups A–G: MF-22-01–03 claim, occurrence and semantic status; 04–05 premise scope/strengthening; 06–07 semantic and pragmatic boundaries; 08–10 inference graph and admission. Q1–Q8 in PE-22. Finite checks §8: 768 claim,4096 library,4096 strengthening,512 Horn closure and256 information-gain profiles =9728 total; no production test. Prior299 grouped entries retained, not requalified. Targeted ScholarGPT and bibliography only; source-version discrepancy retained, no broad review, official OI changes, CI or code.
 
-**Current stop (revision 17):** PE-01..22 extracted; Batch A12/12, Batch B10/20. All309 grouped MF entries pending final qualification. Next PE-23 U20 after owner continuation. S01–S12 ON HOLD.
+**Historical stop (revision 17):** PE-01..22 extracted; Batch A12/12, Batch B10/20. All309 grouped MF entries pending final qualification. Next PE-23 U20 after owner continuation. S01–S12 ON HOLD.
+
+## 25. PE-23 — Disbelief, contrequence, aduction and signed contextual reasoning
+
+Source [PE-23](PE-23-U20-disbelief-logic-complements-belief-logic.md), U20 Corcoran & Sanz 2008, one-page abstract; exact text/render examined, hash prefix matches. ScholarGPT W611922268 confirms authors/year/volume/issue; page436 confirmed by source and bibliographic record; additional indexed note not merged, external PDF not collated. LS2/4/5/8/9 applied. All PENDING.
+
+### MF-23-01 — Doxastic polarity versus absence and assertion [D,X,C]
+Bel(a,t,p) takes true, Dis takes false; ¬Bel(p) not Dis(p). Dis(p)=Bel(¬p) only under explicit negation recognition; attitudes not factive. Assertion/denial occurrence distinct from actual attitude, fact and proof admission. Task formalize holder/time, polarity, sincerity/authority and missing evidence boundaries. PE-23 §2; MF-07/11/21/22.
+
+### MF-23-02 — Signed evidence states and conflict [D,X,C]
+Independent positive/negative support bits give neither, positive-only, negative-only, both. Evidence statuses not four classical truth values or automatically a paraconsistent calculus. Failed search not negative support; context mismatch not same-context conflict. Empty compatible classical model class is invalid profile, not warrant for both signs. Task qualify conflict/abstention, scope and authority. PE-23 §§2,5; MF-09-17.
+
+### MF-23-03 — Contrequence semantic dual and falsity preservation [D,P,F]
+Γ⊨⁻c iff {¬p:p∈Γ}⊨¬c iff T(c)⊆⋃T(p). Countermodel all premises false and conclusion true. Requires contradictory negation and fixed K; arbitrary infinite union not necessarily finite disjunction. A4096 profiles: both consequence/contrequence1296, consequence-only1105, contrequence-only1105, neither590; direct and dual criteria agree. Task proof, semantic profile, countermodel admission. PE-23 §3.
+
+### MF-23-04 — Singleton reversal and multi-premise boundary [P,X,F]
+{p}⊨⁻c iff c⊨p in classical logic; finite Γ⊨⁻c iff c⊨∨Γ, not c⊨∧Γ or ordinary reversal of graph edges. {p,q}⊨⁻p∨q requires joint falsity. Aduction not abduction nor denying antecedent. B65536 profiles checked singleton equivalence and monotonicity. Task confirm exact logic and graph encoding. PE-23 §§3–4.
+
+### MF-23-05 — Joint falsifiability and vacuity [P,X,F]
+Γ jointly falsifiable iff ⋃T(p)≠K. Otherwise every contrequence vacuously valid, no factual warrant; empty Γ yields only K-contradictions. Of2401 valid profiles in A,1296 vacuous and1105 nonvacuous. Task qualify consistency/actual-world support and vacuous formal theorems separately. PE-23 §3.
+
+### MF-23-06 — Structural laws and dual closure [P,F]
+Cn⁻ extensive, monotone, idempotent via union inclusion; cut Γ⊨⁻r,Γ∪{r}⊨⁻c implies Γ⊨⁻c; generalized cut by union transitivity. Negation-transport modulo semantic double negation; no automatic syntactic identity, compactness or termination. B65536 profiles,28561 cut antecedents all satisfy cut. Same B as MF-23-04. Task qualify logic and closure domain. PE-23 §4.
+
+### MF-23-07 — Mixed signed context semantics [D,P,X,F]
+P=intersection of positive events,D=union of negative events,B=P\D. Nonempty B supports true iff subset c, false iff disjoint c, otherwise open; empty B inconsistent. C4096 profiles:1296 inconsistent,1105 true,1105 false,590 open. Actual truth only under sound intended-world membership; not doxastic omniscience. Task signed scope/provenance and consistency gate. PE-23 §5.
+
+### MF-23-08 — Incompleteness of isolated polarity inference [P,X,F,C]
+Mixed context can entail positive or negative results not derivable from corresponding isolated polarity: p∨q true,p false implies q true; p→q true,q false implies p false. False conjunction does not identify a false conjunct; false disjunction falsifies both. C434 mixed-positive gains and434 mixed-negative gains over isolated entailment, same experiment as MF-23-07. Task qualify mixed rules and support conjunction. PE-23 §5.
+
+### MF-23-09 — Conditional proof-calculus transport [P,C]
+Define aduction proof via R-deduction of negated premises to negated conclusion. Soundness and completeness transport if R sound/complete for declared entailment and supports negation; converse modulo involution with appropriate representation. Completeness alone not soundness, decidability or efficiency. Abstract's Sanz calculus not supplied/verified. Task retrieve exact rules in later qualification, prove scope and checker obligations. PE-23 §6.
+
+### MF-23-10 — Categorical contradictory opposites and existential import [P,X,F]
+Modern classical A/O,E/I exact complementary pairs, including empty S; nonempty S needed for A/E contrariety, I/O subcontrariety, A⇒I,E⇒O. D340 profiles n1..4,310 nonempty S,30 empty S; all contradictory pairs pass. Counterexample S={a,b},P={a}: A,E both false, contrary not contradictory. Not an attribution of modern semantics to Aristotle/Sanz. Task qualify language and existential import. PE-23 §6.
+
+### MF-23-11 — Signed grounded rule transport [D,P,X,F,C]
+Finite positive closure over signed literals, conjunctive rule bodies, authenticated seeds; least fixed point and no seedless unsupported cycles, empty-body rules exception. E512 profiles comparing iterative closure, closed-superset oracle and negative-labeled closure all agree;32 seedless grounded via admitted empty rule. Does not verify rule logical soundness or completeness; no negation-as-failure/retraction. Task qualify signed hyperedges, TMS integration and evidence admission. PE-23 §7; MF-22-08/09.
+
+### MF-23-12 — Polarity-specific proof/countermodel authority [D,X,C]
+Keep claimed positive/negative inference, relation, proof, verified countermodel, context, provenance and authorized support distinct. Contrequence countermodel has false premises/true conclusion, unlike consequence. Timeout or missing proof is neither sign; conflict cannot silently trigger classical explosion. Task define admission and independent checker, no inference from graph path alone. PE-23 §§2–3,7.
+
+### PE-23 proof queue and evidence ledger
+
+Extend existing groups A–G: MF-23-01–02 polarity/support; 03–06 dual consequence and closure; 07–08 mixed context; 09–10 calculus/categorical profile; 11–12 signed graph and authority. Q1–Q8 in PE-23, no literal mathematical error identified under declared semantics; source's specific completeness claim unresolved. Executed finite checks §9:4096+65536+4096+340+512=74580 profiles across five experiments, no production test. Prior309 IDs preserved, not requalified. Targeted ScholarGPT and bibliography only; no broad literature review, code, CI or official OI changes.
+
+**Current stop (revision 18):** PE-01..23 extracted; Batch A12/12, Batch B11/20. All321 grouped MF entries pending final qualification. Next PE-24 U18 after owner continuation. S01–S12 ON HOLD.
