@@ -157,7 +157,10 @@ def test_activation_source_pins(record_testsuite_property):
     assert PINS[ORDERED_CAPTURE_PATH] == "6422f87859b2c807f365fd944294b3a4f9bd2bd7"
     expected[ORDERED_CAPTURE_PATH] = ORDERED_CAPTURE_BLOB
     assert {path: rows.get(path) for path in expected} == expected
-    system = ledger.restore_rows(current, ledger.OI10_R3D1_ORIGINALS,
+    catalog = ledger.restore_rows(current, ledger.OI10_R3D2_ORIGINALS,
+                                  ledger.OI10_R3D2_ADDITIONS)
+    assert ledger.git_tree(catalog) == ledger.OI10_R3D2_BASE_TREE
+    system = ledger.restore_rows(catalog, ledger.OI10_R3D1_ORIGINALS,
                                  ledger.OI10_R3D1_ADDITIONS)
     assert ledger.git_tree(system) == ledger.OI10_R3D1_BASE_TREE
     canonical = ledger.restore_rows(system, ledger.OI10_R3C5_ORIGINALS,
@@ -179,6 +182,7 @@ def test_activation_source_pins(record_testsuite_property):
         "pins": PINS, "current_pins": expected,
         "authorized_delta": {ORDERED_CAPTURE_PATH: {"before": PINS[ORDERED_CAPTURE_PATH],
                                                    "after": ORDERED_CAPTURE_BLOB}},
+        "accepted_catalog_tree": ledger.OI10_R3D2_BASE_TREE,
         "accepted_system_tree": ledger.OI10_R3D1_BASE_TREE,
         "accepted_canonical_tree": ledger.OI10_R3C5_BASE_TREE,
         "accepted_correction_tree": ledger.OI10_R3C4B_BASE_TREE,
