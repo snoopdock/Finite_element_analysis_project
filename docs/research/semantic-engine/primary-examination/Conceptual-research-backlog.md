@@ -91,3 +91,7 @@ Reassess concrete consumer value, mathematical prerequisites, scope, cost/resour
 
 ## S08-B/B3 triage — 2026-12-09
 [B3-LR1](../S08-B-B3-LR1-belief-revision.md) retains CRB-001 generalized epistemology and CRB-005 quantitative/empirical evaluation, with MRB-002/004/006/010 for extended mathematics and correspondence. Preference selection does not confer truth or authorization; no general autonomous revision, new source corpus, new production OI or implementation. Required scoped evidence and policy gates remain obligations.
+
+
+## SKG16 supplemental triage — 2026-12-09
+[Reconciliation](../S06-S11-SKG16-supplement-reconciliation.md) retains D02 under CRB-002, D04/D06 under CRB-003 for declared explanatory/discovery tasks, D05 under CRB-004 (two synthetic code/science profiles examined, actual domain transfer deferred), D03 under CRB-005 only for selected calibrated consumer, D01/D07 with MRB-010/004/006. Independent relation checking, source/currentness, explicit unknown and authorization not waived. No new package, official OI, actual engine or S06/S11 closure.

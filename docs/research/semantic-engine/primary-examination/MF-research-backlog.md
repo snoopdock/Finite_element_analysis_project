@@ -109,3 +109,7 @@ Required: investigate under finite cap; unresolved means blocker, narrower scope
 
 ## S08-B/B3 triage — 2026-12-09
 [B3-LR1](../S08-B-B3-LR1-belief-revision.md) retains MRB-002 (orderliness, general AGM postulates/recovery, iteration), MRB-004 (quantitative preferences/entrenchment), MRB-006 (nonmonotone and richer contradiction semantics, exponential supports), MRB-010 (actual correspondence/version and receipts). MF-A-0071..0080 and reused prerequisites PENDING; no waiver of exact coverage, authorized selection or independently checked state transition. General belief merging and non-prioritized revision deferred under relevant existing packages; no new package or official OI.
+
+
+## SKG16 supplemental triage — 2026-12-09
+[Reconciliation](../S06-S11-SKG16-supplement-reconciliation.md) retains D01 historical formula/code correspondence BLOCKED (MRB-010/004), D02 exact query/occurrence correspondence (MRB-010), D03 statistical calibration and dependence (MRB-004), D04 certified pruning/coverage/complexity (MRB-010 scoped task), D05 domain pilot partially examined, real consumer correspondence pending (MRB-010), D06 causal/temporal model only if selected (MRB-004 if numerical), D07 snapshot/invalidation and counting (MRB-006/010). MF-A-0081..0091 and existing linked obligations PENDING; no waiver, new package, official OI or automatic activation. Exact P1 archive pending separately from math.

@@ -68,3 +68,7 @@ Unrecorded hash prefixes deliberately omitted rather than guessed. Local invento
 ## Revision 4 source preservation
 
 [Source-review-R4.md](Source-review-R4.md) §0 records full verified SHA-256 fingerprints for the exact twelve latest chat uploads, including U03, U07 and U13 previously missing prefixes. R4 reopens those sources and records per-source critical reading and limits. U24 remains historical, U25 and U06 targeted reference, U30 core for maintenance unit. No source added or mandatory reading unit changed.
+
+
+## Supplemental source SKG16 — 2026-12-09
+Grainger, AlJadda, Korayem, Smith, *The Semantic Knowledge Graph: A compact, auto-generated model for real-time traversal and ranking of any relationship within a domain*, DSAA 2016, DOI [10.1109/DSAA.2016.51](https://doi.org/10.1109/DSAA.2016.51), arXiv:1609.00464v2, supplied PDF SHA-256 0138398fe404c0c6c23ebf2059a22737842b8485e2d980f097596ee7813230c9. [Three-pass reconciliation](S06-S11-SKG16-supplement-reconciliation.md) includes exact source and report manifest, LS2/4/5/8/9, formula and domain correspondence limits. Supplemental only: primary S06, cross-reference S11 and related units; no new U-series core or mandatory reading, R5 sources/caps unchanged. Original ScholarGPT failures and unavailable historical implementation disclosed.

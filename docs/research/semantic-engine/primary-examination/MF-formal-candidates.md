@@ -1089,3 +1089,140 @@ Only first edge is proposed proof prerequisite between starters. Others are lead
 **Proposed relations:** REQUIRES MF-A-0061, MF-A-0062, MF-A-0069; RELATED_TO MF-A-0077, MF-A-0079 (pending review).
 
 **Limits and next qualification/correspondence task:** No inverse or real receipt verified. Actual origin/source history correspondence remains required.
+
+
+## SKG16 supplemental reconciliation (2026-12-09)
+
+**Revision 11:** [SKG16 reconciliation](../S06-S11-SKG16-supplement-reconciliation.md) maps 21 paper-local candidates, adds eleven distinct scoped records MF-A-0081..0091 (91 total, all PENDING), and links nine local keys to existing candidate records; MF05/MF13 consolidated. Previous 80 records and historical 452 groups preserved. Refinement references to existing records in reconciliation §5 are append-only and do not change disposition. No engineering admission or S06 closure.
+
+## MF-A-0081 — Binary document incidence and Gram witness counts
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S02 / S06. **Parents/related historical groups:** MF-14-04, MF-14-06. **Provenance:** SKG16-MF02; P1 §3.1, §7 W01; source III.B–C pp.3–4, Fig.2; [SKG16 reconciliation](../S06-S11-SKG16-supplement-reconciliation.md). **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite tagged nodes V, document occurrences B, fixed binary incidence M over B; W(u,v)=P(u)∩P(v)∩B.
+
+**Statement/problem and argument/evidence:** |W(u,v)|=(MM^T)uv; witness relation symmetric; exact full incidence needed to recover document IDs. Sum binary indicator products over B. Pair reference 256 configurations; matrix identity algebraic, not independent implementation. See reconciliation §4 and original reports for reference replay and scope.
+
+**Proposed relations:** RELATED_TO MF-A-0015, MF-A-0016, MF-A-0021 (pending review).
+
+**Limits and next qualification/correspondence task:** No raw source fidelity or higher-order recovery from counts. Require aligned IDs, field/analyzer and exact incidence.
+
+## MF-A-0082 — Conjunctive path-prefix and overlapping-window identity
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S06 / S02. **Parents/related historical groups:** MF-15-07, MF-19-07. **Provenance:** SKG16-MF04 and P2 refinement; P1 §3.3, P2 §1.2; source III.D p.4; [SKG16 reconciliation](../S06-S11-SKG16-supplement-reconciliation.md). **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Fixed B and postings, F_i=F_(i−1)∩P(v_i), F_0=B; L≥3.
+
+**Statement/problem and argument/evidence:** F_i=B∩⋂_(j≤i)P(v_j), F_i⊆F_(i−1). For L≥4, triple windows i=1..L−3 cover prefix 1..L−1; idempotence gives equal intersection. L=3 uses pair branch. P2 37376 replay cases. See reconciliation §4 and original reports for reference replay and scope.
+
+**Proposed relations:** RELATED_TO MF-A-0044, MF-A-0057, MF-A-0060 (pending review).
+
+**Limits and next qualification/correspondence task:** Corrected notation reconstruction only; not historical code. Final extent order-invariant for fixed conjuncts, not ordered state/selection or strict termination.
+
+## MF-A-0083 — Weighted pairwise projection fails to determine joint witnesses
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S02 / S06 / S05. **Parents/related historical groups:** MF-20-06, MF-14-02, MF-15-03. **Provenance:** SKG16-MF05/13; P1 W05, P2 §1.3; [SKG16 reconciliation](../S06-S11-SKG16-supplement-reconciliation.md). **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Three distinct terms a,b,c; four documents each, binary incidence. X=(abc,a,b,c), Y=(ab,ac,bc,empty).
+
+**Statement/problem and argument/evidence:** Same N=4 and Gram diagonal 2/offdiagonal 1; triple witness count X=1, Y=0. Thus no deterministic recovery of triple count from all pair counts. P1 simpler pairwise-clique witness and P2 exact Gram check. See reconciliation §4 and original reports for reference replay and scope.
+
+**Proposed relations:** REQUIRES MF-A-0081; RELATED_TO MF-A-0009, MF-A-0017, MF-A-0022 (pending review).
+
+**Limits and next qualification/correspondence task:** Retain full grouped occurrence/witness relation. No claim loss in exact original incidence or every graph encoding.
+
+## MF-A-0084 — Feasible count bounds depend on nested versus separate scopes
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S06 / S08. **Parents/related historical groups:** MF-10-02, MF-11-10. **Provenance:** SKG16-MF06 + P2 refinement; P1 §3.4, P2 §1.1; [SKG16 reconciliation](../S06-S11-SKG16-supplement-reconciliation.md). **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite D, F,B⊆D, posting P; n=|F|,N=|B|,y=|F∩P|,K=|B∩P|.
+
+**Statement/problem and argument/evidence:** When F⊆B, feasible integer y for fixed N,n,K iff max(0,n+K−N)≤y≤min(n,K), given 0≤n,K≤N; four cells nonnegative, converse partition B. For separate F,B only independent bounds always hold; F={1,2}, B={3,4}, P={1,2,3} violates y≤K. P1 1296 nested and P2 4096 general configurations. See reconciliation §4 and original reports for reference replay and scope.
+
+**Proposed relations:** RELATED_TO MF-A-0005, MF-A-0024, MF-A-0081 (pending review).
+
+**Limits and next qualification/correspondence task:** No claim independent bounds alone suffice for fixed finite overlapping F,B with additional overlap constraints. Need domain and actual counts; no sampling assumption.
+
+## MF-A-0085 — Raw standardized-count score is directional and partial
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S06 / S08. **Parents/related historical groups:** MF-10-23, MF-11-10. **Provenance:** SKG16-MF07; P1 W01/W02, P2 §1.4; source III.D p.4; [SKG16 reconciliation](../S06-S11-SKG16-supplement-reconciliation.md). **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Valid count profile, p=K/N, n,N>0 and 0<K<N, z=(y−np)/sqrt(np(1−p)).
+
+**Statement/problem and argument/evidence:** Symmetric overlap does not determine symmetric z: P1 W01 values 1.732051 and 1.5. Zero overlap can have negative z but no materialized edge. Empty or endpoint baseline undefined in formula. Preserve typed statuses and raw counts. See reconciliation §4 and original reports for reference replay and scope.
+
+**Proposed relations:** REQUIRES MF-A-0084; RELATED_TO MF-A-0023, MF-A-0024 (pending review).
+
+**Limits and next qualification/correspondence task:** No exact historic sigmoid/fallback, probability, p-value or negative epistemic sign. Validate actual scorer separately.
+
+## MF-A-0086 — Uniform duplication changes standardized count but not empirical rates
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S06 / S08 / S11. **Parents/related historical groups:** MF-14-10, MF-10-23. **Provenance:** SKG16-MF10; P1 W03; P3 duplicate control; [SKG16 reconciliation](../S06-S11-SKG16-supplement-reconciliation.md). **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Nondegenerate raw z, m positive integer; each document occurrence copied m times into distinct IDs preserving incidence.
+
+**Statement/problem and argument/evidence:** N,n,K,y scale by m, p and y/n invariant; z'=sqrt(m)z by substitution. P1 m=4 doubles z. P3 duplicate commentary changes score, not semantic predicate. See reconciliation §4 and original reports for reference replay and scope.
+
+**Proposed relations:** REQUIRES MF-A-0085; RELATED_TO MF-A-0021, MF-A-0061 (pending review).
+
+**Limits and next qualification/correspondence task:** No assertion repeated real observations are always duplicates; declare counting and dependence semantics.
+
+## MF-A-0087 — Strict monotone normalization preserves rank but not common fixed threshold
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S06 / S08. **Parents/related historical groups:** MF-10-21, MF-11-26. **Provenance:** SKG16-MF14; P2 §1.4; source III.D p.4; [SKG16 reconciliation](../S06-S11-SKG16-supplement-reconciliation.md). **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite defined raw scores and strictly increasing real transform h; no clipping/rounding.
+
+**Statement/problem and argument/evidence:** z1<z2 iff h(z1)<h(z2); fixed numeric normalized threshold across different h need not select same set. tanh(2/2)>.5, tanh(2/10)<.5. Threshold corresponds to inverse image under declared transform. See reconciliation §4 and original reports for reference replay and scope.
+
+**Proposed relations:** REQUIRES MF-A-0085; RELATED_TO MF-A-0060 (pending review).
+
+**Limits and next qualification/correspondence task:** No normalization selected or historical formula verified; rounding/ties/filter sentinels need distinct contract.
+
+## MF-A-0088 — Association confidence needs the full antecedent denominator
+
+**Version/date:** 1 / 2026-12-09. **Type:** Definition. **Unit:** S06 / S08. **Parents/related historical groups:** MF-10-10, MF-11-10. **Provenance:** SKG16-MF08 and P2 refinement; P1 §3.5, P2 §1.5; source V.B pp.7–8 Fig.5; [SKG16 reconciliation](../S06-S11-SKG16-supplement-reconciliation.md). **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Common finite nonempty B, A,C,W⊆B, nonempty antecedent for confidence.
+
+**Statement/problem and argument/evidence:** Support |A∩C|/|B|, confidence |A∩C|/|A|; extension uses A∩W in both numerator and denominator. For B={1,2,3,4}, A={1,2}, C={1,3}, W={1}, extended confidence 1, prior-denominator ratio 1/2, support 1/4. Printed Fig.5 support and confidence not reconciled by common-denominator first branch. See reconciliation §4 and original reports for reference replay and scope.
+
+**Proposed relations:** REQUIRES MF-A-0084; RELATED_TO MF-A-0031, MF-A-0038 (pending review).
+
+**Limits and next qualification/correspondence task:** Historical discrepancy unresolved, not code bug established; conditional empirical frequency not logical entailment/prospective accuracy.
+
+## MF-A-0089 — Finite-population count moments under uniform subset sampling
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S06 / S08. **Parents/related historical groups:** MF-10-02, MF-11-10. **Provenance:** SKG16-MF09 and P2 refinement; P1 §3.4, P2 §2.1, §8; [SKG16 reconciliation](../S06-S11-SKG16-supplement-reconciliation.md). **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** N>1 fixed distinct occurrences B, K event matches, uniform n-subset without replacement, 0≤n,K≤N.
+
+**Statement/problem and argument/evidence:** Y hypergeometric PMF choose(K,j)choose(N−K,n−j)/choose(N,n). E=np, Var=np(1−p)(N−n)/(N−1). Sum exchangeable sampled match indicators, pair covariance −p(1−p)/(N−1); count favorable subsets for PMF. P2 exact 814 parameter cases N=2..12. See reconciliation §4 and original reports for reference replay and scope.
+
+**Proposed relations:** REQUIRES MF-A-0084; RELATED_TO MF-A-0085 (pending review).
+
+**Limits and next qualification/correspondence task:** Uniform subset null only, not actual query selection, clustered/duplicate docs or independent calibration; no p-value adoption.
+
+## MF-A-0090 — Context aggregation can reverse association direction
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S06 / S08 / S11. **Parents/related historical groups:** MF-11-01, MF-10-02. **Provenance:** SKG16-MF15; P2 §2.2; [SKG16 reconciliation](../S06-S11-SKG16-supplement-reconciliation.md). **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Two strata with foreground and complement, nonempty denominators.
+
+**Statement/problem and argument/evidence:** Stratum 1 F 81/90 vs complement 10/10; stratum 2 F 0/10 vs complement 9/90. F lower in each, pooled F 81/100 vs complement 19/100. For nested background, comparison to complement has same sign as comparison to pooled stratum background if both groups nonempty. Exact arithmetic replay. See reconciliation §4 and original reports for reference replay and scope.
+
+**Proposed relations:** REQUIRES MF-A-0084; RELATED_TO MF-A-0024, MF-A-0085 (pending review).
+
+**Limits and next qualification/correspondence task:** Synthetic counterexample, no causal estimate, not claim all aggregation invalid. Preserve stratification and domain.
+
+## MF-A-0091 — Disjoint aligned shard counts add but nonlinear scores do not average
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S02 / S05 / S06 / S11. **Parents/related historical groups:** MF-10-02, MF-14-10. **Provenance:** SKG16-MF16; P2 §2.3; [SKG16 reconciliation](../S06-S11-SKG16-supplement-reconciliation.md). **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Disjoint document partitions, same analyzer, scope predicates and count unit; each shard carries raw n,N,y,K.
+
+**Statement/problem and argument/evidence:** Componentwise sums recover global counts by disjoint union. Nonlinear z pooled generally differs from unweighted average local z: P2 pooled 0.3984095364 vs average 0.5486832981. Recompute from merged counts under declared profile. See reconciliation §4 and original reports for reference replay and scope.
+
+**Proposed relations:** REQUIRES MF-A-0084, MF-A-0085; RELATED_TO MF-A-0021, MF-A-0062 (pending review).
+
+**Limits and next qualification/correspondence task:** No historical distributed Solr implementation claim; overlapping shards/dedup/partial counts and provenance require actual verification.
