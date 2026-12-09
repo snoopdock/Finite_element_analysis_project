@@ -785,6 +785,25 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+# R3e.1 is characterization-only; undo the candidate and the separate
+# R3d.5 acceptance/decision documentation before historical reconstruction.
+OI10_R3E1_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "0b18ab19a14caf9661c95fe1afc0f95f77d16815",
+    "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "a82f33a6b313c3b04a0fb3dceafbf02811289c4e",
+    "tests/structural_organization/test_oi09_r3_3_activation_gate.py": "1810f64976f4b9eadc24703974236a0afec08af4",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "5532919fffbfc0f5c704063e5f73bf433c2d831d",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "a3e1e5e2bf54b857de51ca34c2807fbeb5cb87dd",
+}
+OI10_R3E1_ADDITIONS = {"tests/structural_organization/test_oi10_r3e1_consumer_boundary.py", "validation/profiles/G3.0.90.yaml", "docs/audit-engine/AE-46-S1.21-OI-10-R3e.1-Consumer-and-Authority-Boundary.md"}
+OI10_R3E1_BASE_TREE = "5660286b628efb0e6bc12f596aa251b8a9d47c3d"
+OI10_R3D5_ACCEPTANCE_ORIGINALS = {
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "5c023596f840f409b9073ac2f28b4c2c38f16bc6",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "1a10c6ad73e5c57826f1be06f4367b28851130a8",
+    "docs/audit-engine/AE-46-S1.21-OI-10-R3d.5-Integration-Qualification.md": "359e17594792ea95d6dd894c085a2e169815ad72",
+}
+OI10_R3D5_ACCEPTANCE_ADDITIONS = {"docs/audit-engine/AE-46-S1.21-OI-10-Post-R3d-Executor-Admission-Decision.md"}
+OI10_R3D5_MEASURED_TREE = "f5d8d5bc0e30af7f4efe63dba91a66741ed1c01a"
+
 OI10_R3D5_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "f6b443ea0f3bdccfa52c42e4f4535ccd5c862cf8",
     "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "de32a582d09a8cc89ef92bbbfc48d6da737ba9a2",
@@ -1547,7 +1566,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2719
+EXPECTED_ENTRY_COUNT = 2723
 
 
 def blob_id(data):
@@ -1640,13 +1659,22 @@ def r4_2a_inverse_engine(raw):
     return restored
 
 
+def r3d5_measured_rows(rows):
+    base = restore_rows(rows, OI10_R3E1_ORIGINALS, OI10_R3E1_ADDITIONS)
+    assert git_tree(base) == OI10_R3E1_BASE_TREE
+    measured = restore_rows(base, OI10_R3D5_ACCEPTANCE_ORIGINALS, OI10_R3D5_ACCEPTANCE_ADDITIONS)
+    assert git_tree(measured) == OI10_R3D5_MEASURED_TREE
+    return measured
+
+
 def oi09_r2a_producer_rows(rows):
     """Reconstruct producer and failed qualification tree without historical objects.
 
     Future HEAD deltas must be inverted to this correction baseline here or by
     the shared predecessor-prefix chain before either consumer uses these rows.
     """
-    measured_oi10_r3d4 = restore_rows(rows, OI10_R3D5_ORIGINALS, OI10_R3D5_ADDITIONS)
+    measured_oi10_r3d5 = r3d5_measured_rows(rows)
+    measured_oi10_r3d4 = restore_rows(measured_oi10_r3d5, OI10_R3D5_ORIGINALS, OI10_R3D5_ADDITIONS)
     assert git_tree(measured_oi10_r3d4) == OI10_R3D5_BASE_TREE
     measured_oi10_r3d3 = restore_rows(measured_oi10_r3d4, OI10_R3D4_ORIGINALS, OI10_R3D4_ADDITIONS)
     assert git_tree(measured_oi10_r3d3) == OI10_R3D4_BASE_TREE
@@ -1733,6 +1761,8 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_r3e1_reconstructed_decision_base_tree", OI10_R3E1_BASE_TREE)
+    record_testsuite_property("oi10_r3e1_reconstructed_measured_r3d5_tree", OI10_R3D5_MEASURED_TREE)
     record_testsuite_property("oi10_r3d5_reconstructed_measured_r3d4_tree", OI10_R3D5_BASE_TREE)
     record_testsuite_property("oi10_r3d4_reconstructed_measured_r3d3_tree", OI10_R3D4_BASE_TREE)
     record_testsuite_property("oi10_r3d3_reconstructed_measured_r3d2_tree", OI10_R3D3_BASE_TREE)
@@ -2531,6 +2561,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert integration["target_tests"] == planning["target_tests"] + ["tests/structural_organization/test_oi10_r3d5_integration_qualification.py"]
     assert len(set(integration["target_tests"])) == 123
     assert integration["regression"] == planning["regression"]
+    consumer = profile("G3.0.90")
+    assert consumer["id"] == "G3.0.90"
+    assert consumer["target_tests"] == integration["target_tests"] + ["tests/structural_organization/test_oi10_r3e1_consumer_boundary.py"]
+    assert len(set(consumer["target_tests"])) == 124
+    assert consumer["regression"] == integration["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():
