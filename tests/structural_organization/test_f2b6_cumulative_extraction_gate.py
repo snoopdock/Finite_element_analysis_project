@@ -788,6 +788,16 @@ F2J5_CLOSURE_ORIGINALS = {
 # R3e.1 is characterization-only; undo the candidate and the separate
 # R3d.5 acceptance/decision documentation before historical reconstruction.
 # R3e.2 adds one opt-in runtime module, qualification and exact package delta.
+# R3e.2 census correction preserves the failed measured tree exactly.
+OI10_R3E2_CORRECTION_ORIGINALS = {
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py": "7e525e395361c0c962febc15a38f9750a6e75ff4",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "ac88a43f087eb8758c73bc31c071ac66669b75a8",
+    "docs/audit-engine/AE-46-S1.21-OI-10-R3e.2-Independent-Envelope-Admission.md": "227790ee1fbf3970a6d5a718d546fdd10fc161aa",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "a3717e844dabbdace3bb67a5c3b211bc0c42fc22",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "41f58baad195fcf715ae608cd69e8ddba5103ebd"
+}
+OI10_R3E2_FAILED_TREE = "3a1139801895d6bee55309b1ce99e108a2361873"
+
 OI10_R3E2_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "158d042bc98ce059fc1385fcee398ccb09aa20ac",
     "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "73e652988f472c97723e22781cd07d37c8c1a332",
@@ -1678,7 +1688,9 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
-    accepted_consumer = restore_rows(rows, OI10_R3E2_ORIGINALS, OI10_R3E2_ADDITIONS)
+    failed_admission = restore_rows(rows, OI10_R3E2_CORRECTION_ORIGINALS, set())
+    assert git_tree(failed_admission) == OI10_R3E2_FAILED_TREE
+    accepted_consumer = restore_rows(failed_admission, OI10_R3E2_ORIGINALS, OI10_R3E2_ADDITIONS)
     assert git_tree(accepted_consumer) == OI10_R3E2_BASE_TREE
     measured_consumer = restore_rows(accepted_consumer, OI10_R3E1_ACCEPTANCE_ORIGINALS, set())
     assert git_tree(measured_consumer) == OI10_R3E1_MEASURED_TREE
@@ -1783,6 +1795,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_r3e2_correction_reconstructed_failed_tree", OI10_R3E2_FAILED_TREE)
     record_testsuite_property("oi10_r3e2_reconstructed_acceptance_base_tree", OI10_R3E2_BASE_TREE)
     record_testsuite_property("oi10_r3e2_reconstructed_measured_r3e1_tree", OI10_R3E1_MEASURED_TREE)
     record_testsuite_property("oi10_r3e1_reconstructed_decision_base_tree", OI10_R3E1_BASE_TREE)

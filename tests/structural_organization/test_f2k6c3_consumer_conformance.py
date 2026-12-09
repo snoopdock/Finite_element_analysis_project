@@ -231,9 +231,49 @@ def test_current_consumer_census(domain,record_testsuite_property):
     elif domain == "identity":
         assert {d["name"] for d in rows[module.IDENTITY_PATH]["symbol_definitions"]} == set(module.SYMBOLS)
         identity_contract = importlib.import_module("test_f2e2_identity_contract")
-        # Reuse the literal namespace/width predicate with fresh actual
-        # census, not its obsolete fixed-size historical fixture.
-        identity_contract.test_runtime_literal_namespace_sites((report,direct,{}),record_testsuite_property)
+        # Preserve the frozen F2e.2 namespace predicate and verify the
+        # explicitly authorized additional runtime consumer, without hiding
+        # any unexpected import or rewriting the historical test.
+        prefix = identity_contract.RUNTIME
+        added = "evolution/envelope_admission.py"
+        path = prefix + added
+        old_expected = set(identity_contract.NAMESPACE_SITES) - {"graph/analysis/identity.py"}
+        selected = {p.removeprefix(prefix) for p, names in direct.items()
+                    if p.startswith(prefix) and "deterministic_id" in names}
+        assert added not in old_expected
+        assert selected == old_expected | {added}
+        assert direct[path] == ["deterministic_id"]
+        identity_contract.test_runtime_literal_namespace_sites(
+            (report, {p: names for p, names in direct.items() if p != path}, {}),
+            record_testsuite_property)
+        raw = git(ROOT, "show", "HEAD:" + path)
+        assert rows[path]["blob"] == first.blob(path) == "914f9a4d764a37a497ddadb2443e12bbb65114b1"
+        syntax = ast.parse(raw)
+        sites = []
+        for call in ast.walk(syntax):
+            if not isinstance(call, ast.Call) or not isinstance(call.func, ast.Name):
+                continue
+            if call.func.id != "deterministic_id":
+                continue
+            assert len(call.args) == 2 and isinstance(call.args[0], ast.Constant)
+            width = [k.value for k in call.keywords if k.arg == "length"]
+            assert len(width) == 1 and isinstance(width[0], ast.Constant)
+            assert type(width[0].value) is int
+            sites.append((call.args[0].value, width[0].value, call.lineno))
+        assert [(n, w) for n, w, _ in sites] == [("finding", 24)]
+        original = [tuple(site) for entries in identity_contract.NAMESPACE_SITES.values()
+                    for site in entries]
+        current = original + [(n, w) for n, w, _ in sites]
+        assert len(original) == 41 and len(current) == 42
+        assert len({n for n, _ in current}) == 36
+        assert {w for _, w in current} == {24, 28, 32}
+        emit(record_testsuite_property, "identity_namespace_extension", {
+            "consumer": path, "blob": rows[path]["blob"],
+            "sites": sites, "historical_sites": len(original),
+            "current_sites": len(current), "distinct_namespaces": 36,
+            "direct_importers": len(selected), "role": "historical_finding_identity_check",
+            "identity_algorithm_changed": False,
+        })
     elif domain == "witness":
         prefix = module.PREFIX.replace(".","/")+"/"
         for leaf,symbol in (("context","SemanticContext"),("observations","SemanticObservation"),
