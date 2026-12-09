@@ -121,3 +121,7 @@ Required: investigate under finite cap; unresolved means blocker, narrower scope
 
 ## S06 triage — 2026-12-09
 [S06-LR1](../S06-LR1-information-recovery-abduction-discovery.md) retains MRB-004 quantitative calibration and open-world statistical proof, MRB-005 unrestricted/infinitary recovery and consequence scope, MRB-010 actual source/consumer and grammar/coverage correspondence. MF-A-0096..0100 and reused candidates PENDING. No necessary scoped obligation waived, new package or official OI.
+
+
+## S09 triage — 2026-12-09
+[S09-LR1](../S09-LR1-llm-grounding-and-constrained-inference.md) retains MRB-007 actual internal probes and causal use (access/model/intervention prerequisites not met), MRB-004 optional quantitative calibration and joint uncertainty, MRB-010 actual index/tokenization, scope/permission, receipt and source/consumer correspondence. MF-A-0101..0104 and reused prerequisites PENDING. Mock outcomes do not qualify real model or permission behavior. No new package, official OI or waived necessary obligations.

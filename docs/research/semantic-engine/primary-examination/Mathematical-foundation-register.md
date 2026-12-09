@@ -1769,3 +1769,7 @@ Owner approved R5; S01-LR1 research accepted within targeted scope. [S01 report]
 
 ## S06 literature-review delta (2026-12-09)
 [S06-LR1](../S06-LR1-information-recovery-abduction-discovery.md) accepted within bounded scope; [active register revision 13](MF-formal-candidates.md) adds five PENDING MF-A-0096..0100 (100 total); prior 95 and 452 historical groups preserved. Five templates, two graphs, twelve checks; no qualification or engineering admission. S09 next.
+
+
+## S09 literature-review delta (2026-12-09)
+[S09-LR1](../S09-LR1-llm-grounding-and-constrained-inference.md) accepted within bounded mock/source scope; [active register revision 14](MF-formal-candidates.md) adds four PENDING candidates MF-A-0101..0104 (104 total), prior 100 and 452 historical groups preserved. No independent qualification or engineering admission. Live model test deferred; S11/I3 next.

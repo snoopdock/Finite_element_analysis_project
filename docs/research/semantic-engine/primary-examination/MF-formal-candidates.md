@@ -1344,3 +1344,56 @@ Only first edge is proposed proof prerequisite between starters. Others are lead
 **Proposed relations:** RELATED_TO MF-A-0025, MF-A-0028, MF-A-0087, MF-A-0099 (pending review).
 
 **Limits and next qualification/correspondence task:** Deterministic example, not general stochastic theorem or benchmark result. Need declared label coverage, filtering, scoring, independent evaluation and consumer correspondence.
+
+
+## S09 literature-review delta (2026-12-09)
+
+**Revision 14:** [S09-LR1](../S09-LR1-llm-grounding-and-constrained-inference.md) adds four PENDING candidates MF-A-0101..0104 (104 total), preceding 100 and historical 452 groups preserved. Three R5 sources, 24 prompts/48 deterministic mock calls, no live calls or independent qualification. No engineering admission.
+
+## MF-A-0101 — Completed trie words characterize a fixed finite path language
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S09 / S11. **Parents:** MF-19-07, MF-19-08, MF-31-02. **Provenance:** S09-R03 p.3 Fig.2 and definition; S09-LR1 §3.1. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite exact path serialization language L, prefix trie terminal markers, EOS only at terminal, transitions exact.
+
+**Statement/problem and argument/evidence:** Every reachable prefix lies in Pref(L) by induction; accepted complete word iff in L. Counterexample proper prefix of e1,e2 rejected at EOS; reversed word rejected. Replay exact edge-ID surrogate. See [S09-LR1](../S09-LR1-llm-grounding-and-constrained-inference.md) for evidence and limits.
+
+**Proposed relations:** RELATED_TO MF-A-0015, MF-A-0025, MF-A-0057, MF-A-0062 (pending review).
+
+**Limits and next qualification/correspondence task:** No termination, completeness, actual tokenizer/index mapping or graph truth guarantee. Qualify source/snapshot and serialization.
+
+## MF-A-0102 — Graph-grounded path can fail typed target-relation support
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S09 / S11. **Parents:** MF-22-08, MF-31-02, MF-17-02. **Provenance:** S09-R02 §§3–4.1; S09-R03 p.3; S09-LR1 §3.1/X03. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Declared import(A,B), import(B,C), rule imports chain entails dep(A,C); calls distinct predicate. Exact path language contains the import word.
+
+**Statement/problem and argument/evidence:** Model setting calls(A,C) false satisfies premises and rule, so path membership does not entail calls. X03 passes word guard, fails witness target check. X04 absent checked premise fails readiness. See [S09-LR1](../S09-LR1-llm-grounding-and-constrained-inference.md) for evidence and limits.
+
+**Proposed relations:** RELATED_TO MF-A-0008, MF-A-0014, MF-A-0019, MF-A-0038, MF-A-0101 (pending review).
+
+**Limits and next qualification/correspondence task:** Specific witness, not a rejection of graph-constrained decoding. Source domain and rule validity independently required.
+
+## MF-A-0103 — Token normalization and semantic answer event are distinct quantities
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S09 / S11. **Parents:** MF-31-05, MF-31-08. **Provenance:** S09-R01 §§4–5; historical MF-31-05; S09-LR1 §3.2. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Stipulated finite exclusive output partition True .3, False .2, Yes .4, Other .1; T/Yes affirmative; recognized set T/F/Yes.
+
+**Statement/problem and argument/evidence:** T/F normalization .6, affirmative total .7, recognized conditional 7/9, distinct by arithmetic. Full event aggregation requires declared semantic mapping and decoding policy. See [S09-LR1](../S09-LR1-llm-grounding-and-constrained-inference.md) for evidence and limits.
+
+**Proposed relations:** RELATED_TO MF-A-0005, MF-A-0006, MF-A-0084, MF-A-0088 (pending review).
+
+**Limits and next qualification/correspondence task:** No internal credence interpretation, calibration or numerical policy adopted. Analytic witness, not empirical token measurement.
+
+## MF-A-0104 — Observational accuracy does not identify causal representation use
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S09 / S11. **Parents:** MF-31-02, MF-31-11, MF-31-13. **Provenance:** S09-R01 §4.1 Fig.1, §5.4; S09-LR1 §3.3. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Binary input t, activation h=t; decoder d(h)=h; structural models A output h, B output t. Intervention changes h with t fixed.
+
+**Statement/problem and argument/evidence:** Normal input-output and decoder accuracy identical for both t values. Under do(h=1-t), A changes output, B does not. Thus ordinary observations and decodability alone do not identify use. See [S09-LR1](../S09-LR1-llm-grounding-and-constrained-inference.md) for evidence and limits.
+
+**Proposed relations:** RELATED_TO MF-A-0009, MF-A-0014, MF-A-0060, MF-A-0098 (pending review).
+
+**Limits and next qualification/correspondence task:** Toy structural model; no actual hidden-state access or causal identification for LLM. MRB-007 deferred; external adjudication unaffected.

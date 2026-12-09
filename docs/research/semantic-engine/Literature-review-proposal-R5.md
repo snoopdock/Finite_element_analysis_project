@@ -203,3 +203,7 @@ R5 approved for bounded research-only literature review. [S01-LR1](S01-LR1-found
 
 ## S06 research disposition — 2026-12-09
 [S06-LR1](S06-LR1-information-recovery-abduction-discovery.md) ACCEPTED_WITHIN_SCOPE; three R5 core sources (targeted access levels), LS2/4/5/8/9, five templates on two bounded graphs, 17 and 22 total candidate applications over two rounds per graph (≤24), twelve controls, finite exact recovery and two competing abductive alternatives. Five new PENDING candidates MF-A-0096..0100 (100 total), 452 historical groups unchanged. SKG16 is supplemental, not a replacement or new core unit. No independent proof qualification, actual consumer correspondence, S00, official OI or implementation. S09 next on owner continuation.
+
+
+## S09 research disposition — 2026-12-09
+[S09-LR1](S09-LR1-llm-grounding-and-constrained-inference.md) ACCEPTED_WITHIN_SCOPE; U31/RoG/GCR targeted source examinations, LS2/4/5/8/9, 24 prompts/48 deterministic mock calls (0 live/0 retry), 24/24 checked dispositions, 6/6 answerable retained, 0 unsupported checked support, six conflicts, seven holds, three unknowns and two hypotheses. Baseline 15 unsupported or conflict-contaminated raw proposals, not measured model error. Four new PENDING candidates MF-A-0101..0104 (104 total), 452 historical groups unchanged. Live evaluation deferred, original source proof and actual consumer/permission/coverage correspondence pending. No independent qualification, S00, official OI or implementation. S11/I3 next on owner continuation.

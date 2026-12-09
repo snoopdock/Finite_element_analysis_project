@@ -103,3 +103,7 @@ Reassess concrete consumer value, mathematical prerequisites, scope, cost/resour
 
 ## S06 triage — 2026-12-09
 [S06-LR1](../S06-LR1-information-recovery-abduction-discovery.md) retains CRB-003 general causal/explanatory discovery and abduction, CRB-004 actual software/scientific correspondence and CRB-005 representative calibrated/LLM evaluation. Synthetic fixtures only; two explanations not a real root-cause finding. No new package, production OI or automatic activation.
+
+
+## S09 triage — 2026-12-09
+[S09-LR1](../S09-LR1-llm-grounding-and-constrained-inference.md) retains CRB-005 live representative LLM evaluation, model/decoder access, probe generalization and empirical calibration (not activated); CRB-004 actual software/science relation semantics for S11, CRB-006 advanced integration for separately bounded S10. 24 deterministic mock prompts, not model performance or hidden-belief evidence. No new package or official OI.
