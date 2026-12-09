@@ -785,6 +785,17 @@ F2J5_CLOSURE_ORIGINALS = {
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "edd7600fff8101de6bc970b20fe9be26cf1754c1",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c070779c1454bbc70b4171ffb6e9f849aad24be3"
 }
+OI10_R3D5_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "f6b443ea0f3bdccfa52c42e4f4535ccd5c862cf8",
+    "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "de32a582d09a8cc89ef92bbbfc48d6da737ba9a2",
+    "tests/structural_organization/test_oi09_r3_3_activation_gate.py": "672f78dc4c57a30c79c27f848a3768eeac1bb656",
+    "tests/structural_organization/test_f2b3_packaging_integrity.py": "4a288ab827ab4dda03551bbf6780ed714fbe9936",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "7e9a4f564a163608eeee5f410e2882fcc85c2b5d",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "288a80c71e9062d2aaf33a1aef2c0c767bf74a80",
+    "docs/audit-engine/AE-46-S1.21-OI-10-R3d.4-Planning-Correspondence.md": "b26fa069c5db78bf1b748126e80ceb570c912c6b"
+}
+OI10_R3D5_ADDITIONS = {"tests/structural_organization/oi10_r3d5_installed_probe.py", "tests/structural_organization/test_oi10_r3d5_integration_qualification.py", "validation/profiles/G3.0.89.yaml", "docs/audit-engine/AE-46-S1.21-OI-10-R3d.5-Integration-Qualification.md"}
+OI10_R3D5_BASE_TREE = "f988059f67e34cd44ce55fe8ccf920927b599c92"
 OI10_R3D4_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "8843b0be4baa16c9c8254e444c2aec67bccd3e34",
     "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "99fcf184ad45205def9d994fa482d5faa4f35679",
@@ -1536,7 +1547,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2715
+EXPECTED_ENTRY_COUNT = 2719
 
 
 def blob_id(data):
@@ -1635,7 +1646,9 @@ def oi09_r2a_producer_rows(rows):
     Future HEAD deltas must be inverted to this correction baseline here or by
     the shared predecessor-prefix chain before either consumer uses these rows.
     """
-    measured_oi10_r3d3 = restore_rows(rows, OI10_R3D4_ORIGINALS, OI10_R3D4_ADDITIONS)
+    measured_oi10_r3d4 = restore_rows(rows, OI10_R3D5_ORIGINALS, OI10_R3D5_ADDITIONS)
+    assert git_tree(measured_oi10_r3d4) == OI10_R3D5_BASE_TREE
+    measured_oi10_r3d3 = restore_rows(measured_oi10_r3d4, OI10_R3D4_ORIGINALS, OI10_R3D4_ADDITIONS)
     assert git_tree(measured_oi10_r3d3) == OI10_R3D4_BASE_TREE
     measured_oi10_r3d2 = restore_rows(measured_oi10_r3d3, OI10_R3D3_ORIGINALS, OI10_R3D3_ADDITIONS)
     assert git_tree(measured_oi10_r3d2) == OI10_R3D3_BASE_TREE
@@ -1720,6 +1733,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_r3d5_reconstructed_measured_r3d4_tree", OI10_R3D5_BASE_TREE)
     record_testsuite_property("oi10_r3d4_reconstructed_measured_r3d3_tree", OI10_R3D4_BASE_TREE)
     record_testsuite_property("oi10_r3d3_reconstructed_measured_r3d2_tree", OI10_R3D3_BASE_TREE)
     record_testsuite_property("oi10_r3d2_reconstructed_measured_r3d1_tree", OI10_R3D2_BASE_TREE)
@@ -2512,6 +2526,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert planning["target_tests"] == archive["target_tests"] + ["tests/structural_organization/test_oi10_r3d4_envelope_planning.py"]
     assert len(set(planning["target_tests"])) == 122
     assert planning["regression"] == archive["regression"]
+    integration = profile("G3.0.89")
+    assert integration["id"] == "G3.0.89"
+    assert integration["target_tests"] == planning["target_tests"] + ["tests/structural_organization/test_oi10_r3d5_integration_qualification.py"]
+    assert len(set(integration["target_tests"])) == 123
+    assert integration["regression"] == planning["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

@@ -950,3 +950,73 @@ def test_f2b3_clean_installed_query_and_replay_distributions(tmp_path, record_te
         "native_wheels": native_deps, "offline_install": True,
         "equal_detached_results": True, "publication_authorized": False,
     }, sort_keys=True))
+
+
+    # R3d.5: both previously qualified installed distributions produce durable
+    # archives; fresh isolated readers in BOTH builds independently verify each.
+    # Parent fixture approval is not authentication of the producer.
+    rel = "tests/structural_organization/oi10_r3d5_installed_probe.py"
+    probe_bytes = pristine[rel]
+    assert (ROOT / rel).read_bytes() == probe_bytes
+    produced = {}
+    environments = {}
+    for label in ("direct", "rebuilt"):
+        outside = tmp_path / ("outside-" + label + "-complete")
+        environment = tmp_path / ("venv-" + label + "-complete")
+        python = environment / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+        copied = outside / "oi10_r3d5_installed_probe.py"
+        copied.write_bytes(probe_bytes)
+        assert sha(copied.read_bytes()) == sha(probe_bytes)
+        root = tmp_path / ("r3d5-archives-" + label)
+        root.mkdir()
+        result = json.loads(f1.command([python, "-I", "-B", copied, manifest, ROOT, commit,
+                                        "produce", root], outside, timeout=180).decode())
+        assert result["commit"] == commit and result["isolated"] is True
+        assert result["networkx_version"] == native_version
+        assert len(result["cases"]) == 24
+        assert len({r["archive_sha256"] for r in result["cases"]}) == 24
+        for row in result["cases"]:
+            key = row["archive_sha256"]
+            data = (root / (key + ".json")).read_bytes()
+            assert sha(data) == key and len(data) == row["size"]
+            obj = json.loads(data)
+            assert sha(json.dumps(obj["link"], sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()) == row["expected_link_sha256"]
+            assert sha(json.dumps(obj["predecessor"], sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()) == row["expected_predecessor_sha256"]
+        assert {p.name for p in root.iterdir()} == {r["archive_sha256"] + ".json" for r in result["cases"]}
+        anchor = tmp_path / ("r3d5-fixture-anchors-" + label + ".json")
+        anchor.write_text(json.dumps(result["cases"], sort_keys=True), encoding="utf-8")
+        produced[label] = (root, anchor, result)
+        environments[label] = (python, copied, outside)
+        record_testsuite_property("oi10_r3d5_produced_" + label, json.dumps(result, sort_keys=True))
+    readbacks = {}
+    for writer, (root, anchors, production) in produced.items():
+        anchor_sha = f1.digest(anchors)
+        for reader, (python, copied, outside) in environments.items():
+            result = json.loads(f1.command([python, "-I", "-B", copied, manifest, ROOT, commit,
+                                            "read", root, anchors], outside, timeout=180).decode())
+            assert result["commit"] == commit and result["isolated"] is True
+            assert result["networkx_version"] == native_version
+            assert len(result["cases"]) == 24
+            assert result["anchors_sha256"] == anchor_sha
+            assert [r["archive_sha256"] for r in result["cases"]] == [r["archive_sha256"] for r in production["cases"]]
+            assert f1.digest(anchors) == anchor_sha
+            for row in production["cases"]:
+                assert f1.digest(root / (row["archive_sha256"] + ".json")) == row["archive_sha256"]
+            readbacks[writer, reader] = result
+            record_testsuite_property("oi10_r3d5_read_" + writer + "_" + reader,
+                                      json.dumps(result, sort_keys=True))
+        assert readbacks[writer, "direct"]["cases"] == readbacks[writer, "rebuilt"]["cases"]
+    # Independently generated attempts are intentionally different. Compare
+    # deterministic semantic and baseline projections, not full envelopes or
+    # plans whose descriptors bind fresh execution-attempt identifiers.
+    assert [r["semantic"] for r in readbacks["direct", "direct"]["cases"]] == [
+        r["semantic"] for r in readbacks["rebuilt", "direct"]["cases"]]
+    record_testsuite_property("oi10_r3d5_installed_integration", json.dumps({
+        "commit": commit, "probe_sha256": sha(probe_bytes), "native_wheels": native_deps,
+        "direct_wheel_sha256": f1.digest(direct_wheel), "rebuilt_wheel_sha256": f1.digest(rebuilt),
+        "produced_archives": 48, "independent_readbacks": 96, "build_pairs": 4,
+        "same_archive_exact_requirements": True, "independent_attempt_semantics_equal": True,
+        "approval_is_fixture_premise": True, "default_activation": "hold",
+        "execution_authorized": False, "publication_authorized": False,
+        "optimized_omission_authorized": False,
+    }, sort_keys=True))
