@@ -87,3 +87,6 @@ Required: investigate under finite cap; unresolved means blocker, narrower scope
 
 ## S02 review checkpoint — 2026-12-09
 [S02-LR1](../S02-LR1-graph-representations-of-meaning.md) retains MRB-010 deferred exhaustive equivalence/dependency work; specific future mathematical extensions include general query-preservation theorem for selected languages, quotient path-lifting sufficient conditions beyond witness, full canonicalization and exact provenance/multiplicity algebra only if needed. MRB-005/006 retain broad logical/maintenance extensions. Required scoped proof obligations MF-A-0015..0022 remain PENDING, not waived. No new package, no implementation or official OI.
+
+## S08/B1 review checkpoint — 2026-12-09
+[S08-LR1/B1](../S08-LR1-epistemic-representation.md) retains MRB-001/003/004 for general modal/quantified and quantitative representations, MRB-005 for general first-order CWA/query theorems beyond the finite ground profile, MRB-006 advanced maintenance. Required scoped MF-A-0023..0030 and prior dependencies PENDING, not waived. Eight fixed lineage cases preserved for B2. No probability threshold, general paraconsistent/default logic or global CWA adopted. Revisit only when selected consumer needs specific theorem/profile. No new package or official OI.

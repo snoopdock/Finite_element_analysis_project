@@ -69,3 +69,6 @@ Reassess concrete consumer value, mathematical prerequisites, scope, cost/resour
 
 ## S02 review checkpoint — 2026-12-09
 [S02-LR1](../S02-LR1-graph-representations-of-meaning.md) retains CRB-002 deferred scope for unrestricted graph/RDF/property-graph/ontology correspondence, arbitrary query-language translations and canonicalization. Activate only when selected semantic/query consumer needs exact translation, with named source/target profiles, preservation/reflection proof and finite evaluation. Current finite incidence/binary sketch is not universal mapping. Essential selected obligations remain active or block affected admission; no new package or official OI.
+
+## S08/B1 review checkpoint — 2026-12-09
+[S08-LR1/B1](../S08-LR1-epistemic-representation.md) retains CRB-001 (general cognition/intensional epistemology) and CRB-005 (broad quantitative/internal LLM evaluation) deferred; qualitative ledger selected only for bounded initial discriminator set. Reassess numeric or richer model only upon concrete consumer need and independent measurement/authority. No human cognition or hidden-belief claim. No new package, official OI or waived necessary proof.

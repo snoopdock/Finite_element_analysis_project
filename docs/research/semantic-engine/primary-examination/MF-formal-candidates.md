@@ -268,3 +268,119 @@ Only first edge is proposed proof prerequisite between starters. Others are lead
 **Proposed relations:** RELATED_TO MF-A-0009, MF-A-0004, MF-A-0015.
 
 **Limits and next qualification/correspondence task:** Not ban on quotient graphs; verified true identity differs from arbitrary merging. No claim unrestricted query equivalence or all walks enumerated. Later formalize sufficient path-lifting conditions only for selected abstraction.
+
+## S08-LR1/B1 — progressive candidate extraction (2026-12-09)
+
+**Revision 4:** 22 previous atomic records preserved, eight additions MF-A-0023..0030, 30 total, all PENDING. [S08-LR1/B1](../S08-LR1-epistemic-representation.md) contains source scope, LS2/4/5/8/9, qualitative research contract, 16 status cases and 8 shared lineage deletion cases. Standard/scoped reconstructions, not claimed author theorems or independent mathematical qualification. All additions v1, reviewer unassigned, work QUEUED, engineering admission NONE. MF-25-01/04 retain factive knowledge/attitude and history distinction; MF-A-0012 remains model-relative (empty model family distinct from BOTH evidence), MF-A-0014 remains open external evidence correspondence; MF-A-0005/6 remain pending quantitative candidates, no numerical policy selected. No duplicate formal record for the existing factivity partition. MF-A-0002/0019 closure candidates remain pending; B2/B3 not activated.
+
+## MF-A-0023 — Scoped two-sign evidence projection and information order
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S08 / S03. **Parents:** MF-07-11, MF-23-02, MF-25-01. **Provenance:** S08-R01 preprint pp3–5,34–36; S08-R02 pp233–234; our ledger specialization. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** For fixed exact scope k and query p, eligible checked evidence sets E+, E−. Let s(E)=(1[E+≠∅],1[E−≠∅]). Fix eligibility and scope while extending E. Attitude and truth are separate fields.
+
+**Statement/problem:** There are four evidence states. E⊆E' componentwise implies s(E)≤s(E') coordinatewise. Union of two same-scope eligible inventories maps to coordinatewise max. Neither and both distinct; no implication from s=(0,0) to negative support.
+
+**Argument/evidence:** Existence indicators monotone and commute with union; F01–F04 illustrate all four. This is projection of evidence sets, not Belnap object-language truth functions or complete inference.
+
+**Proposed relations:** RELATED_TO MF-A-0012, MF-A-0014; SPECIALIZES MF-07-11, MF-23-02 at ledger level.
+
+**Limits and next qualification/correspondence task:** No monotonicity under revoked eligibility, changed scope or nonmonotone policy. No object-level explosion rule. No claim a support bit means truth or belief. Later prove ledger operations and nonleakage with selected rule semantics.
+
+## MF-A-0024 — Scope-local evidence selection and nonidentification by unscoped aggregation
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S08 / S07. **Parents:** MF-25-02, MF-25-04, MF-14-10, MF-23-01. **Provenance:** S08-R01 pp3–5,34–36; S08-R02 pp237–239; scoped reconstruction. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Immutable identified evidence history H; key k=(holder,context,version,profile,claim); eligibility predicate fixed for query/snapshot. Selection H_k={e∈H:key(e)=k and eligible(e)}. No cross-key transfer rule.
+
+**Statement/problem:** Adding records whose keys differ from k leaves H_k and both support bits unchanged. Forgetting holder/context can introduce apparent conflict: positive at A, negative at B aggregates to both even though no same-holder conflict. Currentness changes may alter H_k while H retained.
+
+**Argument/evidence:** Filter identity; F13–F16 verify each key dimension and F08 stale history. F10 same evidence state with different recorded attitude demonstrates that evidence status does not identify commitment. No independent proof or history-system test.
+
+**Proposed relations:** REQUIRES MF-A-0023 (proposed); RELATED_TO MF-A-0009, MF-A-0015, MF-A-0017.
+
+**Limits and next qualification/correspondence task:** Key equality is a research stipulation, not real identity proof; explicit authorized cross-context mappings need separate semantics. Attitude events not inferred from absence. Revocation and version correspondence must be verified; no universal ontology of persons or machine belief.
+
+## MF-A-0025 — Bounded checked results are not complete consequence sets
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S08 / S03. **Parents:** MF-07-10, MF-07-17, MF-06-09. **Provenance:** S08-R02 p233 and p239; our operational formulation. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Fixed admitted base B, rule inventory R, declared derivability relation Der_R(B). Sound checker accepts only valid derivations under this fixed scope; A_b is set of conclusions with checked receipts obtained by budget b.
+
+**Statement/problem:** A_b⊆Der_R(B). If a run retains previously checked receipts and extends the same search, A_b⊆A_b' for later budget b'≥b. Absence of p from A_b does not imply p∉Der_R(B) or negative support. Completeness requires separate proof/certificate for query class and scope.
+
+**Argument/evidence:** Soundness of each accepted witness gives inclusion; persistence gives second inclusion. Counterexample B={p}, R={p→q}, a run stops before firing rule: q derivable but not returned. F05/F06 test failure and cutoff gating only, not a proof engine.
+
+**Proposed relations:** RELATED_TO MF-A-0002, MF-A-0019, MF-A-0023.
+
+**Limits and next qualification/correspondence task:** Independent runs need not be nested; budget alone not monotonic. Soundness relative to admitted profile, not external facts. A weaker specified logic is different from arbitrary truncated stronger prover. Later qualify checker and finite stop/coverage; do not infer negation from timeout.
+
+## MF-A-0026 — Finite classical CWA consistency criterion by intersection model
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S08 / S03-I. **Parents:** MF-07-10, MF-23-05, MF-06-09. **Provenance:** S08-R03 §§3,5, printed pp7,14–16; finite semantic reconstruction of source observation. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite propositional atom set V; consistent classical theory T over V; nonempty family K={v⊆V:v⊨T}; L=∩K. Assume proof/entailment alignment for Reiter's proof formulation. CWA completion T*=T∪{¬a:a∈V∖L}.
+
+**Statement/problem:** Mod(T*) equals {L} if L∈K, else ∅. Thus consistency of T* iff L is a model of T.
+
+**Argument/evidence:** Every original model contains L; added negatives exclude all atoms outside L. Only L can satisfy completion. F11 shows p∨q, K={ {p},{q},{p,q} }, L=∅, inconsistent completion; F12 consistent Horn example. Source theorem general first-order scope not proved here.
+
+**Proposed relations:** RELATED_TO MF-A-0001, MF-A-0012, MF-A-0025.
+
+**Limits and next qualification/correspondence task:** Classical finite atom fragment, no equality/domain-closure/general query theorem. Completion consistent does not establish factual completeness or justify CWA for repository. Need separate source coverage/authority. General theorem proof pending.
+
+## MF-A-0027 — Consistent finite ground Horn theory admits a least-model CWA completion
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S08 / S03. **Parents:** MF-06-09, MF-22-09, MF-23-05. **Provenance:** S08-R03 Theorem5.1–5.3, p15; finite restriction and reconstruction. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite V; theory T comprises definite rules P→h (including facts) and negative constraints P→⊥. Classical valuations as subsets of V; T consistent. Define L by definite-rule least closure from ∅.
+
+**Statement/problem:** L models T and is its least model. CWA completion from MF-A-0026 consistent. Dropping purely negative constraints preserves least model and completed valuation for a consistent T, not constraint-checking authority.
+
+**Argument/evidence:** All T models contain L by closure leastness. If a negative constraint fired on L, it would fire in every T model, contradict consistency. L satisfies all definite rules by closure; hence intersection of models equals L. F12 checks one Horn implication, not exhaustive validation. Source says proofs omitted; this is our finite proof sketch.
+
+**Proposed relations:** REQUIRES MF-A-0002, MF-A-0026 (proposed); RELATED_TO MF-A-0019.
+
+**Limits and next qualification/correspondence task:** Only finite ground Horn and consistent T; constraints must still be checked before using result, cannot discard conflicting constraints or unverified external facts. No automatic global CWA or full Reiter query-equivalence theorem. Later qualify proof and supported fragment.
+
+## MF-A-0028 — Local absence-to-negation requires exact positive coverage in a fixed scope
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S08 / S04 / S11. **Parents:** MF-19-05, MF-19-07, MF-23-12, MF-02-11. **Provenance:** S08-R03 §§1,3 pp1,5–7; our extensional certificate formulation. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite declared query universe U, actual positive extension P⊆U under fixed intended snapshot/profile, retrieved set A⊆U. Certificate asserts soundness A⊆P and completeness P⊆A; independent authorization and current scope required for engineering use.
+
+**Statement/problem:** If A=P then U∖A=U∖P. If only A⊆P, then U∖P⊆U∖A and inclusion can be strict. Missing a∈P∖A is a false negative if treated as false.
+
+**Argument/evidence:** Set complement reverses inclusion; one missing true element witnesses failure. F11–F12 exercise certificate guard (incomplete/outside/stale/positive queries refused) using stipulated coverage, not real verification of certificate truth.
+
+**Proposed relations:** RELATED_TO MF-A-0009, MF-A-0014, MF-A-0025, MF-A-0026.
+
+**Limits and next qualification/correspondence task:** Separate enumeration/algorithm completion from actual domain completeness. No global domain-closure claim, no negation from absent graph edge or timeout. Later define and independently check certificate and validity of exact scope. Closure-derived negative receipt must retain derivation/authority type, not masquerade as explicit observation.
+
+## MF-A-0029 — Indefinite disjunctive information not recoverable from individual resolved statuses
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S08 / S03-I. **Parents:** MF-24-08, MF-23-02, MF-13-02. **Provenance:** S08-R03 §2 Example2.1 (numbering scan appears unclear) and §4 Example4.1; finite propositional reconstruction. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** V={p,q}; K1 models p∨q, K2 all valuations; nonempty model families. For each atom use MF-A-0012 unanimous positive/negative/unknown classification.
+
+**Statement/problem:** Both atom status vectors are (UNKNOWN,UNKNOWN) for K1 and K2, but p∨q is supported in K1 and unknown in K2. Thus atom-status projection alone cannot recover compound consequence.
+
+**Argument/evidence:** F11 enumerates K1 nonzero valuations, p∨q true in all, neither atom unanimous. K2 includes valuation 0, so disjunction not unanimous. K2 comparison is analytic, not separately executed. Reiter indefinite answers motivate grouped alternatives, not each disjunct accepted.
+
+**Proposed relations:** RELATED_TO MF-A-0012, MF-A-0009, MF-A-0019.
+
+**Limits and next qualification/correspondence task:** Open-world disjunctive constraint distinct from OR of alternative proofs; maintain compound/alternative record and exact query profile. No complete classical or modal inference engine selected. Later qualify operation preservation.
+
+## MF-A-0030 — Fixed Boolean lineage survival and minimal deletion cuts
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S08 / S08-B maintenance. **Parents:** MF-09-10, MF-09-14, MF-24-12. **Provenance:** Retained S08 packet lineage obligation and PE-09/24; S08-R01 pp34–36 motivates history distinction; own finite specialization, not source theorem. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Three distinct root tokens r,a,b, fixed exhaustive support family {{r,a},{r,b}}, no other positive support, no negative support; retained roots R⊆{r,a,b}. No rule/context/authority change other than root withdrawal.
+
+**Statement/problem:** Positive support survives iff r∈R and (a∈R or b∈R). Inclusion-minimal deletion cuts are {r} and {a,b}. For all eight deletion subsets, no surviving support means NEITHER, not NEG_ONLY, under open-world ledger.
+
+**Argument/evidence:** Equivalence to retaining at least one complete support; deleting r hits both, otherwise must delete both a,b. Eight executed cases compare formula with complete support-list oracle, three survive/five do not. Roots are not probabilistically independent by virtue of distinct IDs.
+
+**Proposed relations:** REQUIRES MF-A-0023 (proposed); RELATED_TO MF-A-0003, MF-A-0019.
+
+**Limits and next qualification/correspondence task:** This is a stipulated complete small lineage, not truth-maintenance implementation, general minimal-support enumeration, causal or statistical independence or repair optimum. B2 reuses these eight results, not adds new scope. Later qualify proof and complete lineage/eligibility conditions.

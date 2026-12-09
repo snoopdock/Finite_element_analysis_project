@@ -67,3 +67,6 @@ R5 approved by owner for bounded research review, not implementation. [S01-LR1](
 
 ## S02-LR1 research disposition — 2026-12-09
 [S02-LR1](S02-LR1-graph-representations-of-meaning.md) ACCEPTED_WITHIN_SCOPE, 3 R5 sources, LS2/4/5/8/9; 2 scoped encoding sketches, incidence selected as research pilot, 16 illustrative checks, eight new PENDING MF candidates (22 total), 452 historical groups unchanged. Source limits and backlog references recorded; no actual engine tests or mathematical qualification. Next R5 S08 core/B1 on owner continuation before S03-I/I1 and S03; other units not started. No S00 or implementation authorization.
+
+## S08 core/B1 research disposition — 2026-12-09
+[S08-LR1/B1](S08-LR1-epistemic-representation.md) ACCEPTED_WITHIN_SCOPE, 3 R5 core sources, LS2/4/5/8/9, qualitative signed-evidence candidate contract, 16 status/coverage fixtures (12+4 controls) plus all 8 shared lineage deletions passed, eight new PENDING MF candidates (30 total), 452 historical groups unchanged. B2/B3 remain pending; reuse eight lineage cases, no expanded scope. No numerical policy, actual engine test, independent proof qualification, S00 or implementation. Next R5 S03-I/I1 on owner continuation, then S03/I2. Earlier status wording historical.

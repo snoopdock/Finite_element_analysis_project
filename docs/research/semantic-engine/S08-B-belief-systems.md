@@ -41,3 +41,6 @@ See [source register](Source-register.md) and [pre-review protocol](Pre-review-R
 U21 finite base counterexample (same closure, different contraction) and meet collapse, U30 current context vs alternative environments and labels/nogoods. R4 §13 independently enumerates 16 environments and shows unsupported cycles. No claim of AGM or TMS implementation. Qualitative baseline, defer outlist/default and quantitative mechanisms.
 
 See [durable second-pass analysis](Source-review-R4.md) for precise source and scope. No added implementation or acceptance claim.
+
+## S08 core/B1 research disposition — 2026-12-09
+[S08-LR1/B1](S08-LR1-epistemic-representation.md) ACCEPTED_WITHIN_SCOPE, 3 R5 core sources, LS2/4/5/8/9, qualitative signed-evidence candidate contract, 16 status/coverage fixtures (12+4 controls) plus all 8 shared lineage deletions passed, eight new PENDING MF candidates (30 total), 452 historical groups unchanged. B2/B3 remain pending; reuse eight lineage cases, no expanded scope. No numerical policy, actual engine test, independent proof qualification, S00 or implementation. Next R5 S03-I/I1 on owner continuation, then S03/I2. Earlier status wording historical.

@@ -1728,3 +1728,7 @@ Owner approved R5; S01-LR1 research accepted within targeted scope. [S01 report]
 ## S02 literature-review delta (2026-12-09)
 
 [S02-LR1](../S02-LR1-graph-representations-of-meaning.md) accepted within bounded research scope. [Active candidate register revision 3](MF-formal-candidates.md) adds MF-A-0015..0022 (22 total, all PENDING); original 452 groups and 14 prior candidate records preserved. Two representation sketches, role-labelled incidence selected as research pilot, 16 illustrative checks with replay code. MF-A-0008/0009/0014 remain pending; no engineering admission. Next R5 dependency step S08 core/B1 on owner continuation; S00/implementation separately gated.
+
+## S08 core/B1 literature-review delta (2026-12-09)
+
+[S08-LR1/B1](../S08-LR1-epistemic-representation.md) accepted within bounded research scope. [Active candidate register revision 4](MF-formal-candidates.md) adds MF-A-0023..0030 (30 total, all PENDING); original 452 groups and 22 prior candidates retained. Qualitative evidence-status contract, 16 status/coverage cases plus 8 shared lineage deletion checks, replay code. No quantitative policy; B2/B3 pending, next S03-I/I1 on owner continuation. No engineering admission or S00.
