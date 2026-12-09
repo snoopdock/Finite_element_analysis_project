@@ -174,3 +174,6 @@ R5 approved for bounded research-only literature review. [S01-LR1](S01-LR1-found
 
 ## S03/I2 research disposition — 2026-12-09
 [S03/I2-LR1](S03-I2-LR1-finite-positive-inference.md) ACCEPTED_WITHIN_SCOPE; two R5 core sources, LS2/4/5/8/9, one finite positive ground Horn research profile, 64 graph inventories +12 controls passed, eight new PENDING candidates (46 total), 452 historical groups unchanged. MF-A-0002 selected proof obligation, not independently qualified. S03 core/I2 closed; full S03-I annex still awaits I3 shared with S09/S11. Next S04 on owner continuation, then S07 before B2/B3. No new reading unit for I2, no implementation, S00 or official OI. Earlier status wording historical.
+
+## S04 research disposition — 2026-12-09
+[S04-LR1](S04-LR1-ontology-constraints-and-schemata.md) ACCEPTED_WITHIN_SCOPE; three R5 sources (U05, OWL 2 Direct Semantics, SHACL), LS2/4/5/8/9, two tiny versioned vocabulary sketches, 16 finite reference checks, eight new PENDING candidates (54 total), 452 historical groups unchanged. MF-A-0046 reused. No actual ontology implementation, source verification or independent proof qualification. Next S07 on owner continuation, then B2/B3. No S00, official OI or implementation. Earlier status wording historical.

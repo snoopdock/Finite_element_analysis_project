@@ -616,3 +616,119 @@ Only first edge is proposed proof prerequisite between starters. Others are lead
 **Proposed relations:** RELATED_TO MF-A-0012, MF-A-0023, MF-A-0028.
 
 **Limits and next qualification/correspondence task:** This is a three-valued consistent interval, not B1 four-sign ledger. With constrained completions, bounds can be sound but not exact unless extrema feasible. No general AFT theorem proof or SHACL implementation; preserve anomaly for S04 if cardinality selected. No automatic cardinality inference from incomplete graph.
+
+## S04-LR1 — progressive candidate extraction (2026-12-09)
+
+**Revision 7:** 46 prior atomic records preserved; eight new records MF-A-0047..0054, 54 total, all PENDING. [S04-LR1](../S04-LR1-ontology-constraints-and-schemata.md) records source scopes, five LS modes, two tiny vocabulary pilots and 16 replayable fixtures. New records v1, reviewer unassigned, work QUEUED, engineering admission NONE. MF-A-0046 retained and illustrated by F16, no duplicate interval theorem or claim of corrected SHACL standard. MF-A-0028 remains essential for source correspondence. All mathematical formulations are scoped reconstructions or witnesses, not independently qualified proofs or novel author-attributed results.
+
+## MF-A-0047 — Schema instance membership under shared substitution and side conditions
+
+**Version/date:** 1 / 2026-12-09. **Type:** Definition. **Unit:** S04 / S07. **Parents:** MF-03-01, MF-03-02, MF-03-03, MF-03-07. **Provenance:** S04-R01 §§1–2; finite syntactic reconstruction. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Fixed target grammar L, template T with finitely many typed metavariables H, admissibility predicate A on substitutions θ:H→syntactic objects; θ applied uniformly, binder-sensitive conditions where needed.
+
+**Statement/problem:** Inst_L(T,A)={Tθ: A(θ) and Tθ∈L}. A template is not its instances. Changing A can change Inst with identical T; matching occurrences independently can admit noninstances.
+
+**Argument/evidence:** By definition; F01–F03 verify small modus ponens slot example and differing admissibility. For repeated A in A,A→B/B require identical syntactic substitution; independent substitutions p,r→q/q fail. Different template/condition pairs can denote same instance set. See S04-LR1 §6 for replay and limitations.
+
+**Proposed relations:** RELATED_TO MF-A-0009, MF-A-0018; SPECIALIZES MF-03-01.
+
+**Limits and next qualification/correspondence task:** No claim arbitrary schema matching decidable or unique; membership not rule soundness or evidence; general capture-aware matching and source correspondence remain separate.
+
+## MF-A-0048 — Capture avoidance is necessary for the usual substitution lemma
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S04 / S07. **Parents:** MF-03-04, MF-13-07. **Provenance:** S04-R01 §2 free-for condition; finite FOL witness. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** D={0,1}, binary R interpreted as equality, φ=∀y R(x,y), replacement term y for free x; assignment g(y)=0. Standard first-order semantics.
+
+**Statement/problem:** Naive textual φ[x:=y]=∀y R(y,y) is true but φ evaluated with x assigned g(y) is false. Renaming bound y to fresh z before substitution yields ∀z R(y,z), false, as required.
+
+**Argument/evidence:** Evaluate over two objects, F04. This is a counterexample to unconditional substitution lemma for naive textual replacement, not a proof of full capture-avoiding lemma. MF-A-0011 free-variable locality retained. See S04-LR1 §6 for replay and limitations.
+
+**Proposed relations:** RELATED_TO MF-A-0011, MF-A-0018, MF-A-0047.
+
+**Limits and next qualification/correspondence task:** Freshness, binding and free occurrences must be tracked; scope graph/AST correspondence later. No full higher-order substitution or production parser tested.
+
+## MF-A-0049 — Existential entailment does not select a named witness
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S04 / S11. **Parents:** MF-19-05, MF-17-10, MF-13-15. **Provenance:** S04-R02 §2.2.3 Table4, §2.5; our owner witness. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Classical ontology T={Artifact(a), Artifact⊑∃ownedBy.Owner, Owner(b)}. No domain-closure axiom, no named-witness assertion. Names a,b denote 0,1 in D={0,1,2}; Owner={1,2}.
+
+**Statement/problem:** T entails ∃y(ownedBy(a,y)∧Owner(y)), but does not entail ownedBy(a,b). Model with ownedBy={(0,2)} satisfies T and refutes named edge. A universal restriction alone does not entail existence.
+
+**Argument/evidence:** Definition of existential class membership plus countermodel; F05/F06 enumerate nonempty subsets of {1,2}; F07 empty successor universal. Finite witness disproves named entailment in unrestricted semantics; finite search alone not proof of existential, which follows analytically. See S04-LR1 §6 for replay and limitations.
+
+**Proposed relations:** RELATED_TO MF-A-0001, MF-A-0014, MF-A-0029, MF-A-0036.
+
+**Limits and next qualification/correspondence task:** No evidence that a specific real-world owner exists; source authority separate. Symbolic model witness cannot be inserted as named observed evidence; no existential generator selected.
+
+## MF-A-0050 — Ontology domain and range implications are not data-shape requirements
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S04 / S03. **Parents:** MF-13-15, MF-17-01, MF-22-08. **Provenance:** S04-R02 §2.3.2 Table6; S04-R03 §§1.5,4.1.1; restricted reconstruction. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Binary R and unary A,B; theory T contains ∀xy(R(x,y)→A(x)∧B(y)) and R(a,b). Graph G records R(a,b) but lacks explicit type assertions. Compare explicit type-presence check, no enrichment.
+
+**Statement/problem:** T entails A(a), B(b); G may fail explicit type-presence checks without T being inconsistent. With disjoint A,B and same individual asserted in both, classical model family empty; this differs from missing type.
+
+**Argument/evidence:** Universal instantiation/MP; interpret A={a},B={b} with distinct denotations for consistent example. F08 checks explicit type absence and records stipulated inference; F09 disjoint assertion witness. Not a complete OWL reasoner or actual sh:class evaluation. See S04-LR1 §6 for replay and limitations.
+
+**Proposed relations:** RELATED_TO MF-A-0040, MF-A-0038, MF-A-0023.
+
+**Limits and next qualification/correspondence task:** SHACL class uses defined instance relation including subclass traversal, not necessarily direct type triple. Explicit type presence is our local constraint; if enrichment selected, bind profile and provenance. Never infer defect solely from missing type.
+
+## MF-A-0051 — Object denotation cardinality versus identifier and occurrence cardinality
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S04 / S07. **Parents:** MF-14-10, MF-13-02, MF-15-03. **Provenance:** S04-R02 §2.2.3 Table4, §2.3.2 functionality; S04-R03 §§3.7,4.2; our finite witness. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite edge occurrences O at fixed focus/predicate, target term map t:O→N and denotation d:N→D. No unique-name assumption. Counts are |O|, |t(O)|, |d(t(O))|.
+
+**Statement/problem:** |d(t(O))|≤|t(O)|≤|O|; equality requires corresponding maps injective on relevant images. Two distinct named values may denote same object; two parallel occurrences may target same value. A functional property can satisfy two name assertions if denotations coincide; explicit distinctness makes such a case inconsistent.
+
+**Argument/evidence:** Image cardinalities; F10 two name maps same/distinct, F11 duplicate occurrences. OWL functionality equality follows directly from Table6; no general OWL constraint engine tested. See S04-LR1 §6 for replay and limitations.
+
+**Proposed relations:** RELATED_TO MF-A-0009, MF-A-0016, MF-A-0021, MF-A-0046.
+
+**Limits and next qualification/correspondence task:** Counts depend on identity profile, not graph degree alone; SHACL value nodes are RDF terms, our toy IDs approximate this for declared fragment. No sameAs merging or identity resolution adopted.
+
+## MF-A-0052 — Graph-local conformance and actual-domain constraint correspondence
+
+**Version/date:** 1 / 2026-12-09. **Type:** Formalization problem. **Unit:** S04 / S11 / S08. **Parents:** MF-19-05, MF-19-07, MF-13-15. **Provenance:** S04-R03 §§3.4–3.7,4.2; S04-R02 §2.5; MF-A-0028. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Fixed snapshot, focus population, source query actual extension P, represented extension A, declared interpretation/identity and constraint C. Shape graph fixed and supported; separate evidence completeness, currentness and authority.
+
+**Statement/problem:** For a fixed domain/identity correspondence with A=P, evaluation of any extensional predicate C(A) equals C(P). With sound A⊆P only, min-count success transfers for distinct preserved objects, but min-count failure need not; max-count violation transfers, max-count success need not. Specify complete certificate and domain authority before promoting a data violation.
+
+**Argument/evidence:** Set inclusion/cardinality argument and missing-owner example. F05/F12 test local graph violation vs stipulated source gate, F10/F11 show identity necessity. No actual extraction correspondence verified. See S04-LR1 §6 for replay and limitations.
+
+**Proposed relations:** REQUIRES MF-A-0028 (proposed); RELATED_TO MF-A-0014, MF-A-0038, MF-A-0051.
+
+**Limits and next qualification/correspondence task:** Need exact focus, identity, scope, profile, source and supported operations; no global CWA or blanket requirement of full coverage for all one-sided witnesses. Gate conservatively holds; domain check is candidate, not finding.
+
+## MF-A-0053 — Constraint-preserving migration requires a commuting evaluation map
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S04 / S05 / S07. **Parents:** MF-03-02, MF-13-06, MF-15-05. **Provenance:** S04-R01 §1 language/side conditions; S04-R03 validation profile; our versioned reconstruction. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Two versioned data/constraint profiles (X,C), (Y,C'), migration m:X→Y, C and C' total Boolean predicates on declared admissible inputs. Preserve semantic focus/value identity by separate correspondence.
+
+**Statement/problem:** Exact preservation of validation under m is equivalent to C=C'∘m; necessary fiber condition m(x)=m(y)⇒C(x)=C(y). A lossless representation migration alone cannot establish compatibility when constraint semantics changes.
+
+**Argument/evidence:** Pointwise equality and MF-A-0009 factorization; F14 same stored data min/max exactly1 vs exactly2, rejects stale version. Example not actual migration; not all schema edits break compatibility. See S04-LR1 §6 for replay and limitations.
+
+**Proposed relations:** RELATED_TO MF-A-0009, MF-A-0013, MF-A-0015.
+
+**Limits and next qualification/correspondence task:** If partial/unsupported results, require typed partial or multi-status relation instead. Equivalence of one constraint not all queries or source truth. Full migrations deferred until selected.
+
+## MF-A-0054 — Conformance and entailment do not determine external truth
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S04 / S11. **Parents:** MF-02-11, MF-05-09, MF-13-15. **Provenance:** S04-R01 §2 T-schema context, S04-R02 §2.5, S04-R03 abstract and §3; cross-source reconstruction. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Fixed graph G of an equation occurrence e and theory reference t with syntactically valid relation interpretedIn(e,t). Local constraint requires one theory ID; no checked binding/solution evidence. Query 2u=2 under u=0 versus u=1.
+
+**Statement/problem:** Identical G and conforming validation result compatible with different truth values of equation query in two assignments. Thus conformance alone cannot recover equation satisfaction or certify scientific truth.
+
+**Argument/evidence:** Evaluate 2·0≠2 and 2·1=2, F15. This is a deliberately missing-binding representation, not a result about all graph encodings. Fixed graph can also encode false assertions without shape violation. See S04-LR1 §6 for replay and limitations.
+
+**Proposed relations:** RELATED_TO MF-A-0009, MF-A-0011, MF-A-0014, MF-A-0038.
+
+**Limits and next qualification/correspondence task:** No claim that equations are inherently truth-valued without interpretation. Later require bindings, units, solver residual and domain-specific receipts. No scientific verifier implemented.

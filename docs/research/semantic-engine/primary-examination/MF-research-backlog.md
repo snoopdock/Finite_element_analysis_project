@@ -96,3 +96,6 @@ Required: investigate under finite cap; unresolved means blocker, narrower scope
 
 ## S03/I2 review checkpoint — 2026-12-09
 [S03/I2-LR1](../S03-I2-LR1-finite-positive-inference.md) retains MRB-005/006 for general recursive SHACL/AFT, nonmonotonic, stratified, quantified and maintenance extensions, MRB-010 for exhaustive dependencies and graph-operation correspondence. Explicit finite Horn MF-A-0002/0039..0046 pending independent qualification; not deferred if required by selected profile. Source Table3 cardinality discrepancy preserved, future S04 assessment if needed. No new package or waived proof, no implementation or OI.
+
+## S04 review checkpoint — 2026-12-09
+[S04-LR1](../S04-LR1-ontology-constraints-and-schemata.md) retains MRB-001 for broad quantified/substitution metatheorems, MRB-006 for nonmonotone/recursive validation, MRB-010 for general migration and equivalence/dependency closure. MF-A-0046/0047..0054 and necessary dependencies PENDING, not waived. No extra source suite, general OWL/SHACL solver or qualification claim. No new package or official OI.

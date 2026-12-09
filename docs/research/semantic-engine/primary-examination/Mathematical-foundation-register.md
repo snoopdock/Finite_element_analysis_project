@@ -1740,3 +1740,7 @@ Owner approved R5; S01-LR1 research accepted within targeted scope. [S01 report]
 ## S03/I2 literature-review delta (2026-12-09)
 
 [S03/I2-LR1](../S03-I2-LR1-finite-positive-inference.md) accepted within bounded scope. [Active candidate register revision 6](MF-formal-candidates.md) adds MF-A-0039..0046 (46 total, all PENDING); original 452 groups and 38 prior atomic candidates preserved. MF-A-0002 selected for finite profile, proof sketch and replay evidence documented without promotion. 64 directed graph inventories +12 controls, I2 shares S03; I3 pending. Next S04 on owner continuation. No engineering admission or S00.
+
+## S04 literature-review delta (2026-12-09)
+
+[S04-LR1](../S04-LR1-ontology-constraints-and-schemata.md) accepted within bounded scope. [Active candidate register revision 7](MF-formal-candidates.md) adds MF-A-0047..0054 (54 total, all PENDING); original 452 groups and prior 46 atomics preserved. 16 replayable fixtures, two versioned vocabulary sketches. MF-A-0046 reused; independent qualification and engineering correspondence pending. Next S07 on owner continuation. No S00/implementation.

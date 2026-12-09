@@ -78,3 +78,6 @@ Reassess concrete consumer value, mathematical prerequisites, scope, cost/resour
 
 ## S03/I2 review checkpoint — 2026-12-09
 [S03/I2-LR1](../S03-I2-LR1-finite-positive-inference.md) retains CRB-002 for unrestricted ontology/RDF/SHACL and graph correspondence, CRB-003 for broader relation semantics. No adoption of RDF or recursive SHACL; cardinality/validation distinctions retained for S04, no automatic entailment from adjacency or actual-source authority from model witness. Required scoped correspondence not waived. No new package or official OI.
+
+## S04 review checkpoint — 2026-12-09
+[S04-LR1](../S04-LR1-ontology-constraints-and-schemata.md) retains CRB-002 for unrestricted ontology alignment, semantic mapping, identity and version migration. Two tiny profiles are research sketches only; model witness not actual source artifact, graph constraint not domain finding. Revisit only when selected consumer needs exact operation/source correspondence; required scoped proof not waived. No new package or official OI.
