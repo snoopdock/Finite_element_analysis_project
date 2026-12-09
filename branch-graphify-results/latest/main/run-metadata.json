@@ -1,11 +1,11 @@
 {
   "branch": "main",
-  "source_commit": "3cbce9f9a81a645cf2604fc98ed53d2121009a60",
+  "source_commit": "b14be43d17dbf28ba88ea418ac968348c6dce1b2",
   "graphify_version": "0.9.112",
-  "generated_at_utc": "2026-12-09T04:06:51.281584+00:00",
+  "generated_at_utc": "2026-12-09T04:44:54.707477+00:00",
   "node_count": 6416,
   "edge_count": 10524,
-  "graph_json_sha256": "8ef75df1fd028307151d93443496c29cc70727cae9c59057e3cb56a4ce108684",
+  "graph_json_sha256": "482a2e4bb4e9ae76770e612c8aa252e08800dbde202737fe3e502c193802a16e",
   "artifacts": {
     "html": "graph.html",
     "json": "graph.json",
