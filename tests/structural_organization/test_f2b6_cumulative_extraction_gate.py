@@ -790,6 +790,19 @@ F2J5_CLOSURE_ORIGINALS = {
 # R3e.2 adds one opt-in runtime module, qualification and exact package delta.
 # R3e.2 census correction preserves the failed measured tree exactly.
 # R3e.3 and post-measurement R3e.2 acceptance documentation.
+# R3e.4 candidate and R3e.3 measured acceptance recorded atomically.
+OI10_R3E4_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "73f624c158f9b5cc7d0841d53c6aca297b4b7739",
+    "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "6c3db8b70f2d64a34af165c165e015936bb0c3d5",
+    "tests/structural_organization/test_f1_packaging_baseline.py": "4bdb383cfe928be9180e2101529718adca5a7f37",
+    "tests/structural_organization/test_f2b3_packaging_integrity.py": "3b492c3f74eb496d920fa34d9c5077b1be437ade",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "4fcc5fdf7e0b9399bcb8106d5a332dd81648c056",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "6367c5e3933905d736d24b085b0c070dcf01724f",
+    "docs/audit-engine/AE-46-S1.21-OI-10-R3e.3-Policy-Preserving-Dispatch-Preparation.md": "58e78cfac1e1eae92d7530a6011efb5b2cacc41e"
+}
+OI10_R3E4_ADDITIONS = {"audit_engine/semantic_audit/evolution/envelope_lifecycle.py", "tests/structural_organization/test_oi10_r3e4_envelope_lifecycle.py", "validation/profiles/G3.0.93.yaml", "docs/audit-engine/AE-46-S1.21-OI-10-R3e.4-Scoped-Lifecycle-and-Reconciliation.md"}
+OI10_R3E3_MEASURED_TREE = "9d249ca768cc6e20da7c274abaf7c01e47844fb8"
+
 OI10_R3E3_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "8a1d54f41e57c63f5c1bf859498fbe5061dd41de",
     "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "77715b34fc948dae407bc9a1ff0b0f6a3f6e8a3f",
@@ -1612,7 +1625,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2731
+EXPECTED_ENTRY_COUNT = 2735
 
 
 def blob_id(data):
@@ -1706,7 +1719,9 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
-    accepted_admission = restore_rows(rows, OI10_R3E3_ORIGINALS, OI10_R3E3_ADDITIONS)
+    measured_preparation = restore_rows(rows, OI10_R3E4_ORIGINALS, OI10_R3E4_ADDITIONS)
+    assert git_tree(measured_preparation) == OI10_R3E3_MEASURED_TREE
+    accepted_admission = restore_rows(measured_preparation, OI10_R3E3_ORIGINALS, OI10_R3E3_ADDITIONS)
     assert git_tree(accepted_admission) == OI10_R3E3_BASE_TREE
     measured_admission = restore_rows(accepted_admission, OI10_R3E2_ACCEPTANCE_ORIGINALS, set())
     assert git_tree(measured_admission) == OI10_R3E2_MEASURED_TREE
@@ -1817,6 +1832,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_r3e4_reconstructed_measured_r3e3_tree", OI10_R3E3_MEASURED_TREE)
     record_testsuite_property("oi10_r3e3_reconstructed_acceptance_base_tree", OI10_R3E3_BASE_TREE)
     record_testsuite_property("oi10_r3e3_reconstructed_measured_r3e2_tree", OI10_R3E2_MEASURED_TREE)
     record_testsuite_property("oi10_r3e2_correction_reconstructed_failed_tree", OI10_R3E2_FAILED_TREE)
@@ -2637,6 +2653,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert preparation["target_tests"] == admission["target_tests"] + ["tests/structural_organization/test_oi10_r3e3_envelope_preparation.py"]
     assert len(set(preparation["target_tests"])) == 126
     assert preparation["regression"] == admission["regression"]
+    lifecycle = profile("G3.0.93")
+    assert lifecycle["id"] == "G3.0.93"
+    assert lifecycle["target_tests"] == preparation["target_tests"] + ["tests/structural_organization/test_oi10_r3e4_envelope_lifecycle.py"]
+    assert len(set(lifecycle["target_tests"])) == 127
+    assert lifecycle["regression"] == preparation["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():
