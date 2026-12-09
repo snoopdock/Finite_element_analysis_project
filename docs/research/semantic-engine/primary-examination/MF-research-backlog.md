@@ -102,3 +102,6 @@ Required: investigate under finite cap; unresolved means blocker, narrower scope
 
 ## S07 review checkpoint — 2026-12-09
 [S07-LR1](../S07-LR1-identity-equivalence-and-context.md) retains MRB-010 for comprehensive canonicalization, general congruence and migration equivalence beyond selected operation family; MRB-006 for advanced maintenance beyond B2 bounded profile. MF-A-0004/0055..0062 and necessary earlier dependencies PENDING. No universal quotient/path/query equivalence or generalized revision proof; exact actual serializer/import correspondence not waived. No new package or official OI.
+
+## S08-B/B2 review checkpoint — 2026-12-09
+[B2-LR1](../S08-B-B2-LR1-truth-maintenance.md) retains MRB-006 for generalized nonmonotone maintenance, out-assumption completion, richer provenance algebra, exponential label growth and advanced retraction; MRB-010 for comprehensive dependency/operation correspondence. MF-A-0002/0003/0063..0070 and required earlier dependencies PENDING, not waived. One fixed positive signed candidate, exact scope and fallback to clean rebuild; no production maintenance/receipt mechanism. No new package or official OI.

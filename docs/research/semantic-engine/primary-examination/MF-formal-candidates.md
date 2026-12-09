@@ -848,3 +848,119 @@ Only first edge is proposed proof prerequisite between starters. Others are lead
 **Proposed relations:** REQUIRES MF-A-0015, MF-A-0053 (proposed); RELATED_TO MF-A-0014, MF-A-0024, MF-A-0060.
 
 **Limits and next qualification/correspondence task:** Toy JSON reader not actual repo serializer/import or historical reader. Legacy wire formats, mutation/ownership, canonicalization, collision and import behavior unverified; preserve OI-09/13/14 obligations and existing IDs. No production change.
+
+## S08-B/B2-LR1 — progressive candidate extraction (2026-12-09)
+
+**Revision 9:** 62 prior atomic records preserved; eight additions MF-A-0063..0070, 70 total, all PENDING. [B2-LR1](../S08-B-B2-LR1-truth-maintenance.md) records three core source reviews, one finite positive signed maintenance candidate, one four-change sequence with 16 environments at each of five versions, independent subset oracle and clean-rebuild comparison. Eight existing B1 lineage cases reused, not counted as eight new fixtures. MF-A-0002/0003 and MF-A-0030/0042/0061 developed or reused. New entries v1, reviewer unassigned, work QUEUED, engineering admission NONE. No independent proof qualification, production maintenance or preference policy.
+
+## MF-A-0063 — Raw support antichain propagation and least fixed point
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S08-B maintenance / S03. **Parents:** MF-09-10, MF-09-11, MF-30-05, MF-30-07. **Provenance:** B2-R02 §§4.3,4.7; scoped reconstruction retaining raw labels. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite fixed V,A,P0,R positive ground; assumption tokens distinct, bottom special atom; raw label U_n=min⊆{E⊆A:n∈C_R(P0∪E)} (includes inconsistent contexts). Seed labels {∅} for background facts, singleton for assumption seeds, empty otherwise.
+
+**Statement/problem:** Represent upward-closed support sets by their minimal antichains. Alternative reasons combine by min of union; conjunctive reasons by min of all unions of one member per premise. Inflationary fair propagation from seed labels yields unique raw U, finite progress ≤ |V|2^|A| strict environment-membership additions. Empty body product {∅}; empty alternative family ∅.
+
+**Argument/evidence:** Each rule product expresses simultaneous availability in one environment; upward-closure representation unique. Per-environment projection commutes with rule application; induction and leastness as MF-A-0002/0040/0041. Executed one sequence with 16 environments at each of five states and independent subset oracle; no duplicate full PE-30 sweep. See B2-LR1 for reproducible finite reference and limits.
+
+**Proposed relations:** REQUIRES MF-A-0002, MF-A-0041 (proposed); RELATED_TO MF-A-0003, MF-A-0019, MF-A-0042.
+
+**Limits and next qualification/correspondence task:** Raw support is not admitted truth. Bound on strict memberships, not arbitrary scheduler calls or complexity guarantee. Only fixed positive finite inventory; actual proof traces and domain receipts require separate verification.
+
+## MF-A-0064 — Exact consistency projection and minimal nogood restoration
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S08-B maintenance. **Parents:** MF-09-07, MF-09-08, MF-09-09, MF-30-02, MF-30-03. **Provenance:** B2-R02 §§4.3,4.9; MF-A-0003 developed. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Same raw U as MF-A-0063; N=U_bottom, good E iff no n∈N subset E. L_x={u∈U_x:no n∈N subset u}.
+
+**Statement/problem:** For each good E, x∈C_R(E) iff some l∈L_x subset E. L_x is unique minimal consistent support antichain; N exact minimal forbidden antichain. Empty nogood means no good context, not acceptance by vacuity. Raw supports kept separately, so when N changes recompute projection rather than infer restoration from old L alone.
+
+**Argument/evidence:** Downward closure of good sets implies any raw minimal subset of a good supporting context is good; every good minimum is raw minimum. At s0 L_h={{r,b}}, raw also {r,a}; remove X restores {r,a}. s3 N={{r,a,b},{r,b,c}}, s4 smaller nogood {r,a} subsumes first. All snapshots compared with direct enumeration. See B2-LR1 for reproducible finite reference and limits.
+
+**Proposed relations:** REQUIRES MF-A-0003, MF-A-0063 (proposed); RELATED_TO MF-A-0023, MF-A-0030.
+
+**Limits and next qualification/correspondence task:** Known inconsistency relative to fixed admitted contradiction rules, not external invalidity; no claims about contradictions not encoded. Completeness only after full scoped saturation. Bottom projection empty by definition; nogood list separate.
+
+## MF-A-0065 — Raw-label reuse for insertion and context selection
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S08-B maintenance. **Parents:** MF-09-15, MF-30-08, MF-30-10. **Provenance:** B2-R02 §§4.2,4.7,4.9; scoped add-only argument. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Same A,V,P0, scoped semantics, R⊆R' and complete raw U_R. Context selection E⊆A changes neither R nor raw labels.
+
+**Statement/problem:** Saturating R' from U_R returns U_R'. Raw derivability grows monotonically; good contexts can shrink and filtered labels need not grow. Changing selected E requires only a current label/nogood lookup, not rule recomputation.
+
+**Argument/evidence:** Every old derivation remains valid, hence U_R≤U_R' in upward-closure order. Monotone inflationary saturation remains bounded by new least closure and contains all seed consequences, giving equality. s3/s4 reuse old raw state; all environments compared. Scope query guard checked at each snapshot. See B2-LR1 for reproducible finite reference and limits.
+
+**Proposed relations:** REQUIRES MF-A-0063, MF-A-0064 (proposed); RELATED_TO MF-A-0024, MF-A-0043.
+
+**Limits and next qualification/correspondence task:** No reuse across changed root meaning, assumption inventory, semantic profile or unverified authority. Context selection is not AGM revision. Adding constraints may invalidate old eligible supports; preserve history, recompute filtered views.
+
+## MF-A-0066 — Dependency-frontier reset and clean-rebuild equivalence for raw positive labels
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S08-B maintenance / S05. **Parents:** MF-28-05, MF-09-06, MF-09-15, MF-30-10. **Provenance:** B2-R01 §§1,2; B2-R02 §4.9; finite positive reconstruction. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Fixed finite A,V,P0; R' obtained by deleting admitted rules from R, complete raw U_R. F contains heads of removed rules and all descendants in complete premise-to-head dependency projection of R (union R∪R' also sufficient).
+
+**Statement/problem:** Raw labels outside F unchanged. Reset every label in F to seed-only, keep outside raw labels and saturate R'. Result equals clean raw U_R'. Reproject consistency globally if bottom changes. Affected frontier is conservative, not exact set of changed conclusions.
+
+**Argument/evidence:** No removed rule or incoming dependency from F can affect outside heads; derivation induction gives equal outside closures for every E. Retained outside labels and reseeded inside labels sound under R'; saturation recovers seed closure and stays inside it. s1 resets bottom, s2 resets h,+p (bottom disconnected at s2); independent 16-subset oracle and clean rebuild at all snapshots. See B2-LR1 for reproducible finite reference and limits.
+
+**Proposed relations:** REQUIRES MF-A-0063, MF-A-0064, MF-A-0042 (proposed); RELATED_TO MF-A-0065, MF-A-0061.
+
+**Limits and next qualification/correspondence task:** Requires full dependency inventory including grouped premises and cycles; cannot use only selected proof edges. For unknown dependencies, rule/seed changes not covered, or partial prior state, conservative full recomputation. No negative/default/aggregate or arbitrary deletion maintenance claimed.
+
+## MF-A-0067 — Consistency-pruned caches are insufficient for destructive rule retraction
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S08-B maintenance. **Parents:** MF-09-15, MF-30-10. **Provenance:** B2-R02 §4.9; sequence witness. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Fixed A={r,a,b,c}, rules RA:r∧a→h, RB:r∧b→h, HP:h→+p, PH:+p→h, AN:a→-p, CN:c→-p, X:+p∧-p→bottom. Raw and filtered antichains separate.
+
+**Statement/problem:** Initial N={{r,a},{r,b,c}}, L_h={{r,b}}. Remove X: N=∅, L_h={{r,a},{r,b}}. The pruned cache of h alone cannot supply removed {r,a}. After removing RA then restoring X, N={{r,a,b},{r,b,c}}; restoring RA reintroduces smaller {r,a}, subsumes {r,a,b}. Old minimal nogoods alone cannot recover more-specific discarded nogoods.
+
+**Argument/evidence:** Five executed states, direct subset oracle and full clean rebuild. More general nonidentification: compare inventory with RA versus without RA under X; L_h identical but after X deletion differs. This additional comparison analytic, not extra sequence. Full justification inventory or recoverable raw provenance necessary, not merely current label. See B2-LR1 for reproducible finite reference and limits.
+
+**Proposed relations:** RELATED_TO MF-A-0061, MF-A-0063, MF-A-0064, MF-A-0066.
+
+**Limits and next qualification/correspondence task:** Not claim all raw labels suffice to recover arbitrary rule deletions without rule inventory. Restoring same mathematical content does not restore old version or receipt authority. Guarded assumptions/epoch disable distinct from deletion as if rule never existed; defer general maintenance.
+
+## MF-A-0068 — Context-specific signed support and explicit conflict quarantine
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S08-B maintenance / S08. **Parents:** MF-09-17, MF-09-21, MF-30-09, MF-30-16. **Provenance:** B2-R01 p233; B2-R03 pp51–52; B1 qualitative ledger specialization. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Fixed current scope/profile, two distinct tokens +p,-p and explicit rule deriving bottom if both present in same environment (chosen policy for pilot). Retain raw signs and separate N, L.
+
+**Statement/problem:** Existence of +p in one good environment and -p in another does not entail a conflict in either environment. If both raw signs coexist under one E, that E is nogood; quarantine rather than promote either sign. Absence of +p support in good E does not imply -p. Overlapping environments need not be disjoint or exhaustive decisions.
+
+**Argument/evidence:** At s0 E={r,b} supports +p, E={a} supports -p, E={r,a,b} nogood. All 16 masks queried per snapshot, scope mismatch refused. With conflict rule removed at s1 both signs may coexist; B1 admission still quarantines BOTH; rule-removal experiment not policy authorization. See B2-LR1 for reproducible finite reference and limits.
+
+**Proposed relations:** REQUIRES MF-A-0023, MF-A-0024, MF-A-0064 (proposed); RELATED_TO MF-A-0038.
+
+**Limits and next qualification/correspondence task:** No object-level paraconsistent calculus, no negation-as-failure, no global consistency claim. Conflict-rule change is mathematical sensitivity test only. Quarantine policy external to truth maintenance, B3 owns choice; no automatic deletion of evidence.
+
+## MF-A-0069 — Partial label coverage and version-bound restoration receipts
+
+**Version/date:** 1 / 2026-12-09. **Type:** Formalization problem. **Unit:** S08-B maintenance / S11. **Parents:** MF-30-08, MF-30-12, MF-30-16, MF-29-05. **Provenance:** B2-R02 §§4.7–4.9,6; S03/I2 and S07 identity; operational contract. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Fixed A,V,R and eligible root receipts; bounded propagation may have checked partial raw supports. Scope/version/rule inventory, completion, coverage and current authority separate. A complete raw label has support soundness and exhaustive coverage relative to inventory; good-context claims additionally need exact nogoods.
+
+**Statement/problem:** Require explicit checked support receipt(s), exact inventory binding, verified saturation and consistency projection before complete membership/absence. Partial sound positives may remain as conditional evidence but unresolved nogoods can invalidate admissibility; no negative conclusion from omitted supports. Old version results held even if restored content identical.
+
+**Argument/evidence:** s1 h labels {ra,rb}; partial {ra} misses E=rb. All snapshot scope/version and cutoff controls refuse. Candidate raw proof/closure certification should extend MF-A-0042 to lifted universe of (node,environment) memberships or independently verified antichain equivalence. General certificate not implemented here. See B2-LR1 for reproducible finite reference and limits.
+
+**Proposed relations:** REQUIRES MF-A-0042, MF-A-0062, MF-A-0063, MF-A-0064 (proposed); RELATED_TO MF-A-0025, MF-A-0030.
+
+**Limits and next qualification/correspondence task:** No production receipt checker, no complete inventory/source certification, no partial consistent-label guarantee. With four assumptions at most 16 environments; antichain bound binom(4,2)=6 per node (Sperner, qualification pending); exponential families deferred MRB-006. Completion not real truth.
+
+## MF-A-0070 — Maintenance and preference selection are distinct functions
+
+**Version/date:** 1 / 2026-12-09. **Type:** Definition. **Unit:** S08-B maintenance / revision. **Parents:** MF-09-01, MF-09-14, MF-28-08, MF-30-16. **Provenance:** B2-R01 §§4–5; B2-R02 §§4.2,5; B2-R03 Fig2; B3 handoff. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Fixed scoped justification inventory and raw/consistent labels; possible environments G. Maintenance M maps inventory to checked consequence/support/nogood structure; selection P takes G plus authorized preferences/protected constraints and returns allowed commitment(s) or HOLD.
+
+**Statement/problem:** M does not determine unique selected context or optimal repair. Multiple maximal good environments may exist; choice requires external policy. Preserve origin-specific history, exact currentness and explicit unknown. Selection cannot override verified nogoods or transform hypothesis into factual evidence without authority.
+
+**Argument/evidence:** For s0 nogoods ra,rbc, maximal good environments {a,b,c},{r,b},{r,c}; all consistent under encoded rules, none chosen by M. This maximality enumeration analytic from N; no preference-policy experiment. B1 lineage and S07 origin-specific witness carried forward. See B2-LR1 for reproducible finite reference and limits.
+
+**Proposed relations:** RELATED_TO MF-A-0030, MF-A-0038, MF-A-0061, MF-A-0064, MF-A-0068.
+
+**Limits and next qualification/correspondence task:** Do not conflate context feasibility with truth or preference, and no AGM postulates claimed. B3 compares only authorized bounded policies on four fixed conflicts; full default reasoning, optimal diagnosis and iterated revision deferred.

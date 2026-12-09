@@ -84,3 +84,6 @@ Reassess concrete consumer value, mathematical prerequisites, scope, cost/resour
 
 ## S07 review checkpoint — 2026-12-09
 [S07-LR1](../S07-LR1-identity-equivalence-and-context.md) retains CRB-002 for general identity resolution, cross-ontology alignment and migration. No blanket similarity or sameAs closure, no arbitrary alias transfer. Revisit only with exact operation family, source/version mapping and checked witness. Required occurrence/support identity for B2 and actual compatibility before engineering admission remain obligations. No new package or official OI.
+
+## S08-B/B2 review checkpoint — 2026-12-09
+[B2-LR1](../S08-B-B2-LR1-truth-maintenance.md) preserves existing conceptual deferrals on generalized epistemic and reasoning models. Maintenance computes support and admissible contexts, not actual truth or preference; no arbitrary default/opaque belief or quantitative policy adopted. Necessary B3 selection and source-grounding obligations remain active. No new package, official OI or implementation.

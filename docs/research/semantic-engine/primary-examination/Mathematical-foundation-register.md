@@ -1748,3 +1748,7 @@ Owner approved R5; S01-LR1 research accepted within targeted scope. [S01 report]
 ## S07 literature-review delta (2026-12-09)
 
 [S07-LR1](../S07-LR1-identity-equivalence-and-context.md) accepted within bounded scope. [Active candidate register revision 8](MF-formal-candidates.md) adds MF-A-0055..0062 (62 total, all PENDING); 452 historical groups and prior 54 atomics preserved. 18 replayable fixtures; MF-A-0004/0022 reused. B2 handoff: origin-specific withdrawal differs after claim-only projection; no production identity/migration or mathematical qualification. Next B2 on owner continuation.
+
+## S08-B/B2 literature-review delta (2026-12-09)
+
+[B2-LR1](../S08-B-B2-LR1-truth-maintenance.md) accepted within bounded scope. [Active candidate register revision 9](MF-formal-candidates.md) adds MF-A-0063..0070 (70 total, all PENDING); 452 historical groups and prior 62 atomics retained. 16 environments per version, one four-change sequence, 80 comparisons; eight B1 lineage cases reused. B3 next on owner continuation. No engineering admission or S00.
