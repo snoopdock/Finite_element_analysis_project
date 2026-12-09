@@ -1226,3 +1226,56 @@ Only first edge is proposed proof prerequisite between starters. Others are lead
 **Proposed relations:** REQUIRES MF-A-0084, MF-A-0085; RELATED_TO MF-A-0021, MF-A-0062 (pending review).
 
 **Limits and next qualification/correspondence task:** No historical distributed Solr implementation claim; overlapping shards/dedup/partial counts and provenance require actual verification.
+
+
+## S05 literature-review delta (2026-12-09)
+
+**Revision 12:** [S05-LR1](../S05-LR1-structural-operational-denotational-correspondence.md) adds four PENDING candidates MF-A-0092..0095 (95 total), preserves previous 91 and historical 452 groups. LS2/4/5/8/9, two programs, ten traces and ten controls. No engineering admission or independent qualification.
+
+## MF-A-0092 — Bounded labelled transition and denotation correspondence
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S05 / S11. **Parents:** MF-15-05, MF-32-15. **Provenance:** S05-R01 targeted pp.5–6; S05-LR1 §§3–4. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Two fixed A/B integer programs, D={−2,…,2}, v1 complete deterministic step relation with explicit guard/call/return labels and 3-step termination.
+
+**Statement/problem and argument/evidence:** A's unique terminating output x²+1; B's is −x for x<0, x+1 otherwise. By cases through the rules, each trace matches direct expected states and labels; 10/10 full traces passed. See [S05-LR1](../S05-LR1-structural-operational-denotational-correspondence.md) for scope and replay.
+
+**Proposed relations:** RELATED_TO MF-A-0004, MF-A-0008, MF-A-0009, MF-A-0060 (pending review).
+
+**Limits and next qualification/correspondence task:** Not actual interpreter/compiler correctness, arbitrary programs or external factual observation; prove chosen source-to-model and execution receipts.
+
+## MF-A-0093 — May and must event sets under trace-family inclusion
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S05 / S11. **Parents:** MF-19-05, MF-19-07, MF-19-08. **Provenance:** S05-R01 behavior distinction; S05-LR1 §3–4. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Nonempty finite concrete trace family T and containing family U with same event signature; E(t) event set, may union, must intersection.
+
+**Statement/problem and argument/evidence:** T⊆U implies May(T)⊆May(U) and Must(U)⊆Must(T) directly from ∃/∀. B complete family may inc and negate, must neither; restricted negative-input family has must negate. 10 traces and C09. Empty/incomplete universal use held. See [S05-LR1](../S05-LR1-structural-operational-denotational-correspondence.md) for scope and replay.
+
+**Proposed relations:** RELATED_TO MF-A-0025, MF-A-0028, MF-A-0038, MF-A-0069 (pending review).
+
+**Limits and next qualification/correspondence task:** Sound abstract universal statement needs trace coverage and event meaning; existential abstract event not necessarily concrete; no vacuous must admission.
+
+## MF-A-0094 — Inductive reachable-state overapproximation
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S05 / S11. **Parents:** MF-19-07, MF-19-08, MF-32-15. **Provenance:** S05-R02 author summary §§4–9; S05-LR1 §3 reconstruction. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Fixed transition system (S,→), I⊆S, candidate A⊆S; Init included and post(A)⊆A.
+
+**Statement/problem and argument/evidence:** Then Reach(I)⊆A by induction on finite trace length, irrespective of termination. No converse: larger closed sets can include unreachable states. For abstract states require γ(a) and sound transfer to establish these inclusions. See [S05-LR1](../S05-LR1-structural-operational-denotational-correspondence.md) for scope and replay.
+
+**Proposed relations:** RELATED_TO MF-A-0042, MF-A-0025, MF-A-0057 (pending review).
+
+**Limits and next qualification/correspondence task:** Analytic sketch, no independent general proof; actual extraction, initial/transition coverage, concrete/abstract mapping and fixpoint algorithm remain obligations.
+
+## MF-A-0095 — Nonrelational interval abstraction loses repeated-operand correlation
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S05 / S11. **Parents:** MF-32-06, MF-32-15, MF-15-03. **Provenance:** S05-R02 sign-abstraction motivation; S05-LR1 §§3–4 C10. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** D={−2,…,2}; A(x)=x²+1. Nonrelational interval multiplication treats the two x operands as independently varying over [-2,2].
+
+**Statement/problem and argument/evidence:** Interval result [-3,5] encloses actual {1,2,5} but includes -3, impossible for A. Branch-insensitive B [-2,3] versus refined [1,3]. Exact arithmetic, all ten outputs checked. See [S05-LR1](../S05-LR1-structural-operational-denotational-correspondence.md) for scope and replay.
+
+**Proposed relations:** RELATED_TO MF-A-0009, MF-A-0060, MF-A-0093, MF-A-0094 (pending review).
+
+**Limits and next qualification/correspondence task:** Not an error if declared overapproximation; no may-to-existence inference from abstract membership. No selected production abstract domain.

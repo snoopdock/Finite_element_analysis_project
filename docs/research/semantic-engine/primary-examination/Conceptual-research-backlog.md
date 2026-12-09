@@ -95,3 +95,7 @@ Reassess concrete consumer value, mathematical prerequisites, scope, cost/resour
 
 ## SKG16 supplemental triage — 2026-12-09
 [Reconciliation](../S06-S11-SKG16-supplement-reconciliation.md) retains D02 under CRB-002, D04/D06 under CRB-003 for declared explanatory/discovery tasks, D05 under CRB-004 (two synthetic code/science profiles examined, actual domain transfer deferred), D03 under CRB-005 only for selected calibrated consumer, D01/D07 with MRB-010/004/006. Independent relation checking, source/currentness, explicit unknown and authorization not waived. No new package, official OI, actual engine or S06/S11 closure.
+
+
+## S05 triage — 2026-12-09
+[S05-LR1](../S05-LR1-structural-operational-denotational-correspondence.md) retains CRB-004 general program equivalence and real cross-domain interpretation. Two tiny programs and declared import DAG are research fixtures only; actual parser, binding, execution and observer/model equivalence unverified. CRB-002 unrestricted representation correspondence remains deferred; no new package or official OI.

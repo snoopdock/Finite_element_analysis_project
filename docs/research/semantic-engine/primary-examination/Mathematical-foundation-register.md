@@ -1761,3 +1761,7 @@ Owner approved R5; S01-LR1 research accepted within targeted scope. [S01 report]
 
 ## SKG16 supplemental literature delta (2026-12-09)
 [Reconciliation](../S06-S11-SKG16-supplement-reconciliation.md) maps 21 local keys into 11 new active records MF-A-0081..0091 and nine existing-record refinement routes, MF05/MF13 merged. [Active register revision 11](MF-formal-candidates.md): 91 PENDING atomic candidates; original 80 atomics and 452 historical groups unchanged. Replay and archive limits recorded. No engineering admission, qualification promotion or S06 closure.
+
+
+## S05 literature-review delta (2026-12-09)
+[S05-LR1](../S05-LR1-structural-operational-denotational-correspondence.md) accepted within bounded scope; [active register revision 12](MF-formal-candidates.md) adds four PENDING candidates MF-A-0092..0095 (95 total), prior 91 and 452 groups preserved. Ten positive traces and ten adverse controls; no engineering admission or S00. S06 next.

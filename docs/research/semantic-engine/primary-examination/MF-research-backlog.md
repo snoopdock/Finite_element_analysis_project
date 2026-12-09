@@ -113,3 +113,7 @@ Required: investigate under finite cap; unresolved means blocker, narrower scope
 
 ## SKG16 supplemental triage — 2026-12-09
 [Reconciliation](../S06-S11-SKG16-supplement-reconciliation.md) retains D01 historical formula/code correspondence BLOCKED (MRB-010/004), D02 exact query/occurrence correspondence (MRB-010), D03 statistical calibration and dependence (MRB-004), D04 certified pruning/coverage/complexity (MRB-010 scoped task), D05 domain pilot partially examined, real consumer correspondence pending (MRB-010), D06 causal/temporal model only if selected (MRB-004 if numerical), D07 snapshot/invalidation and counting (MRB-006/010). MF-A-0081..0091 and existing linked obligations PENDING; no waiver, new package, official OI or automatic activation. Exact P1 archive pending separately from math.
+
+
+## S05 triage — 2026-12-09
+[S05-LR1](../S05-LR1-structural-operational-denotational-correspondence.md) retains MRB-010 actual source/operation/trace correspondence, MRB-005 infinitary/coverage and MRB-008 general dynamics and approximation beyond selected finite profile. Required scoped proof/actual correspondence not waived; MF-A-0092..0095 and reused candidates PENDING. No new package or official OI.

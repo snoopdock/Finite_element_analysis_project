@@ -97,3 +97,7 @@ R5 approved by owner for bounded research review, not implementation. [S01-LR1](
 
 ## SKG16 archive and direct packet routing — 2026-12-09
 [Reconciliation](S06-S11-SKG16-supplement-reconciliation.md) now links all three byte-identical originals under supplemental-research/SKG16/ and focused notes in S02–S12 (including S03-I and S08-B). Prior P1 archival gap closed; all 21 local MF keys reconciled in revision 11, 91 PENDING candidates unchanged. No R5 core/cap changes or independent qualification. S05/S06 core work remains separate.
+
+
+## S05 research disposition — 2026-12-09
+[S05-LR1](S05-LR1-structural-operational-denotational-correspondence.md) ACCEPTED_WITHIN_SCOPE; two R5 core sources (targeted source/author summary, original Cousot scan theorem inspection limited), LS2/4/5/8/9, two fixed programs with five inputs each, 10/10 full traces and 10/10 adverse controls, four new PENDING candidates MF-A-0092..0095 (95 total), 452 historical groups unchanged. Independent qualification and actual repository/consumer correspondence pending. No S00, official OI, workflow or implementation. S06 next on owner-authorized unfinished-work continuation. SKG16 supplemental only.

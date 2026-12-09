@@ -195,3 +195,7 @@ R5 approved for bounded research-only literature review. [S01-LR1](S01-LR1-found
 
 ## SKG16 supplemental archive completion — 2026-12-09
 [Reconciliation](S06-S11-SKG16-supplement-reconciliation.md) records exact three-pass archive and direct packet-level routing. Historical P1 archive-pending note superseded. No new reading unit, MF candidate or fixture allocation. Continue core research in approved dependency order; no S06/S11 closure from this supplement.
+
+
+## S05 research disposition — 2026-12-09
+[S05-LR1](S05-LR1-structural-operational-denotational-correspondence.md) ACCEPTED_WITHIN_SCOPE; two R5 core sources (targeted source/author summary, original Cousot scan theorem inspection limited), LS2/4/5/8/9, two fixed programs with five inputs each, 10/10 full traces and 10/10 adverse controls, four new PENDING candidates MF-A-0092..0095 (95 total), 452 historical groups unchanged. Independent qualification and actual repository/consumer correspondence pending. No S00, official OI, workflow or implementation. S06 next on owner-authorized unfinished-work continuation. SKG16 supplemental only.
