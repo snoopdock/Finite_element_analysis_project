@@ -161,6 +161,63 @@ def check_requirements(result, population, scope, disposition, expected_status):
     return value
 
 
+# Literal fixture oracle, independent of the runtime traversal and its counters.
+# Tuple fields: native expansions, native occurrences fetched, examined edges,
+# visited nodes (including root), truncated. Fetch precedes the step-cap check.
+PREDECESSOR_WALK = {
+    "order": (2, 2, 2, 2, False),
+    "source_absent": (2, 2, 2, 2, False),
+    "target_absent": (2, 2, 2, 2, False),
+    "no_match": (2, 2, 2, 2, False),
+    "incomplete": (1, 2, 1, 2, True),
+    "context": (2, 2, 2, 2, False),
+}
+SUCCESSOR_WALK = {
+    "order": (2, 2, 2, 2, False),
+    "source_absent": None,
+    "target_absent": None,
+    "no_match": (1, 0, 0, 1, False),
+    "incomplete": (2, 2, 1, 2, True),
+    "context": (2, 2, 2, 2, False),
+}
+
+
+def check_walk(analysis, backend, expected):
+    if expected is None:
+        assert analysis is None
+        return None
+    assert analysis is not None
+    lookups, occurrences, examined, visited, truncated = expected
+    m = analysis.metadata
+    assert (m["examined_edges"], m["visited_node_count"], m["truncated"],
+            m["stop_reason"]) == (
+                examined, visited, truncated,
+                "max_traversal_steps" if truncated else None)
+    if backend == "reference":
+        assert "backend_analysis_execution" not in m
+        assert "backend_native_query_metrics" not in m
+        return None
+    assert backend == "networkx"
+    counts = m["backend_analysis_execution"]
+    assert counts == {
+        "schema_version": "graph_analysis_execution/v1",
+        "scope": "all_traversal_walks_in_analysis",
+        "analysis_status": analysis.status.value,
+        "walks_attempted": 1,
+        "walks_succeeded": 1,
+        "walks_failed": 0,
+        "parity_verified_walks": 1,
+        "parity_failures": 0,
+        "native_adjacency_lookups": lookups,
+        "native_edge_occurrences_read": occurrences,
+    }, (expected, counts)
+    assert m["backend_native_query_metrics"] == {
+        "native_adjacency_lookups": lookups,
+        "native_edge_occurrences_read": occurrences,
+    }
+    return counts
+
+
 def read_one(root, anchor, commit):
     mode, backend, case = (anchor[k] for k in ("mode","backend","case"))
     scope = fixture(mode, backend, case, commit)
@@ -190,13 +247,8 @@ def read_one(root, anchor, commit):
                 assert new.metadata["path_length"] == 1
         else:
             assert case in ("source_absent","target_absent")
-        counts = old.metadata.get("backend_analysis_execution")
-        if backend == "networkx":
-            assert counts["walks_succeeded"] == counts["parity_verified_walks"] == 1
-            assert counts["native_adjacency_lookups"] == 1
-            assert counts["native_edge_occurrences_read"] == 2 and counts["parity_failures"] == 0
-        else:
-            assert counts is None
+        counts = check_walk(old, backend, PREDECESSOR_WALK[case])
+        successor_counts = check_walk(new, backend, SUCCESSOR_WALK[case])
         population = chain(old, graph)
         inputs = dict(artifacts=population, target_analysis_id=old.analysis_id, **scope, **anchors)
         result = envelope_planning.assess_envelope_requirements(archive_raw=stored.raw, **inputs)
@@ -235,6 +287,7 @@ def read_one(root, anchor, commit):
         receipt_sha256=sha(v2._wire(population[1].to_dict())),
         finding_sha256=sha(v2._wire(population[2].to_dict())),
         rule_triggered=True, actual_protected_finding=True, native_counts=counts,
+        successor_native_counts=successor_counts,
         requirements=[{k:r[k] for k in ("artifact_id","artifact_sha256","requirement","validity_floor",
             "prerequisite_artifact_ids","baseline_task_ids","reasons","change_ids")} for r in value["requirements"]],
         baseline=value["baseline"], label_only_refused=label_refused,
