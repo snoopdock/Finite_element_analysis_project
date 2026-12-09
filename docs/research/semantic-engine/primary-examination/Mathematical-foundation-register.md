@@ -1720,3 +1720,7 @@ Q1–Q9 in PE-32. Printed normalization and net notation, bounded updates, odds 
 - [Mathematical research backlog](MF-research-backlog.md) — ten scoped deferred packages; never waive required premise.
 
 **Preparation disposition:** MF-P1–P4 complete within bounded structural scope; MF-P5 handoff protocol recorded, final roadmap mapping pending conceptual synthesis and approval. Exhaustive atomization, classification of every atomic statement, complete dependency reconciliation and proof replay demand-driven, not pre-review gates. Next: conceptual synthesis of all 32 PE reports and proposed roadmap refinement. S01–S12 ON HOLD; no S00, implementation or OI changes.
+
+## S01 literature-review delta (2026-12-09)
+
+Owner approved R5; S01-LR1 research accepted within targeted scope. [S01 report](../S01-LR1-foundations-of-meaning.md) and [active MF register revision 2](MF-formal-candidates.md) add six atomic candidates MF-A-0009..0014 and contextual clarification to MF-A-0001. Historical 452 groups and prior eight candidates preserved. 14 atomic candidates total, all PENDING independent qualification, no engineering admission. Twelve bounded illustrative checks with replay code in report. Existing MRB/CRB packages cover nonessential extensions; no new backlog entries. Next S02 on owner continuation; S00 and implementation not authorized. Earlier ON HOLD wording historical.

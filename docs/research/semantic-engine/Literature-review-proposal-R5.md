@@ -159,3 +159,6 @@ After all units, reassess consumer value and resource costs; choose finite requi
  
 ## 5. Approval boundary
 R5 is a recommendation, not active review. Existing 32 PE reports and 452 grouped MF entries/eight starters unchanged; no new qualification dispositions. The completed synthesis exposes unresolved selections; priority is initial viable research scope, not complete science of meaning. Owner may approve R5 as a review baseline, revise reading unit priorities or narrow scope; only then initiate next research unit. S00 and implementation remain separately gated. No work in background.
+
+## Owner approval and activation ledger — 2026-12-09
+R5 approved for bounded research-only literature review. [S01-LR1](S01-LR1-foundations-of-meaning.md) accepted within targeted scope; 3 core sources retained, LS2/4/5/8/9, six atomic additions pending formal proof and 12 illustrative checks. S02..S12 and annexes not started; next S02 on continuation. S00/implementation not authorized. Original proposal text retained as history.
