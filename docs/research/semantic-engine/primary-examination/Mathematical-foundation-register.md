@@ -1781,3 +1781,7 @@ Owner approved R5; S01-LR1 research accepted within targeted scope. [S01 report]
 
 ## S10 literature-review delta (2026-12-09)
 [S10-LR1](../S10-LR1-neurosymbolic-integration.md) accepted within bounded mock/source scope; [active register revision 16](MF-formal-candidates.md) adds three PENDING candidates MF-A-0108..0110 (110 total), prior 107 and 452 groups preserved. 24/24 rows, 22 mock proposals, paper-only probability comparison. No engineering admission or independent qualification. S12 next.
+
+
+## S12 closure and proposed qualification routing — 2026-12-09
+[S12-LR1](../S12-LR1-architectural-reconciliation.md) integrates all R5 units without new atomic theorem quota. [Revision 16 active register](MF-formal-candidates.md) remains exactly 110 PENDING records; all 452 historical grouped entries preserved. [First qualification tranche proposal](MF-S12-qualification-proposal.md) routes 25 selected pending IDs (23 roots + 2 parsed prerequisites) for owner review, explicit dependency metadata checked only. Other 85 retain existing records/dispositions; no independent qualification or engineering admission, no mandatory bulk proof. S00 blocked; selected actual correspondence required at gate.
