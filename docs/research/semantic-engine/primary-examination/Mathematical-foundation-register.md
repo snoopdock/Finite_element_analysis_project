@@ -1752,3 +1752,8 @@ Owner approved R5; S01-LR1 research accepted within targeted scope. [S01 report]
 ## S08-B/B2 literature-review delta (2026-12-09)
 
 [B2-LR1](../S08-B-B2-LR1-truth-maintenance.md) accepted within bounded scope. [Active candidate register revision 9](MF-formal-candidates.md) adds MF-A-0063..0070 (70 total, all PENDING); 452 historical groups and prior 62 atomics retained. 16 environments per version, one four-change sequence, 80 comparisons; eight B1 lineage cases reused. B3 next on owner continuation. No engineering admission or S00.
+
+
+## S08-B/B3 literature-review delta (2026-12-09)
+
+[B3-LR1](../S08-B-B3-LR1-belief-revision.md) accepted within bounded scope. [Active candidate register revision 10](MF-formal-candidates.md) adds MF-A-0071..0080 (80 total, all PENDING); 452 historical groups and prior 70 atomics preserved. Two policies on four conflicts, B2 inventory reused, eight policy outcomes and forty controls, replay in report. No engineering admission or S00. Next S05 on owner continuation.

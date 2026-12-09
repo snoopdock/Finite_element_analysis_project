@@ -964,3 +964,128 @@ Only first edge is proposed proof prerequisite between starters. Others are lead
 **Proposed relations:** RELATED_TO MF-A-0030, MF-A-0038, MF-A-0061, MF-A-0064, MF-A-0068.
 
 **Limits and next qualification/correspondence task:** Do not conflate context feasibility with truth or preference, and no AGM postulates claimed. B3 compares only authorized bounded policies on four fixed conflicts; full default reasoning, optimal diagnosis and iterated revision deferred.
+
+
+## S08-B/B3 literature-review delta (2026-12-09)
+
+**Revision 10:** 70 prior atomic records preserved; ten additions MF-A-0071..0080, 80 total, all PENDING. [B3-LR1](../S08-B-B3-LR1-belief-revision.md) retains R5 two-policy four-conflict cap, reuses B2 inventory and prior candidates. No independent proof qualification or engineering admission.
+
+## MF-A-0071 — Explicit base expansion and derived closure
+
+**Version/date:** 1 / 2026-12-09. **Type:** Definition. **Unit:** S08-B revision. **Parents:** MF-08-01, MF-08-05. **Provenance:** B3-R01 §1; B3-R02 §1. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions and statement/problem:** Finite positive fixed R and token B, x in A. Explicit expansion B union {x}; derived state C(B union {x}); these are different sorts.
+
+**Argument/evidence:** F1–F4 expansions derive bottom; monotonicity gives C(B) subset C(B union {x}). See B3-LR1 for replay and scope.
+
+**Proposed relations:** REQUIRES MF-A-0002; RELATED_TO MF-A-0023, MF-A-0063 (pending review).
+
+**Limits and next qualification/correspondence task:** No automatic source admission; distinguish theory expansion from token operation.
+
+## MF-A-0072 — Entailment-target contraction versus deletion
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S08-B revision. **Parents:** MF-08-03, MF-08-11, MF-24-12. **Provenance:** B3-R01 §1; B3-R02 §2; B3 §3. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions and statement/problem:** For finite B and fixed monotone C, successful contraction E subset B requires t not in C(E), when avoidable; deleting one support token need not eliminate t.
+
+**Argument/evidence:** At B=A, +p kernels ra,rb. Deleting a leaves rb; deleting r hits both. Replay derives kernels. See B3-LR1 for replay and scope.
+
+**Proposed relations:** REQUIRES MF-A-0002, MF-A-0030, MF-A-0063 (pending review).
+
+**Limits and next qualification/correspondence task:** Target derivability not truth or logical negation. Empty kernel impossible to remove; general C unqualified.
+
+## MF-A-0073 — Maximal target-avoiding remainders
+
+**Version/date:** 1 / 2026-12-09. **Type:** Definition. **Unit:** S08-B revision. **Parents:** MF-08-03, MF-08-21. **Provenance:** B3-R01 §1; B3-R02 §2; B3 §3. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions and statement/problem:** R(B,t) = inclusion-maximal E subset B with t absent from C(E); finite nonempty eligible family has maximal elements.
+
+**Argument/evidence:** Finite extension by strict inclusion terminates; for bottom and B=A, R={rb,rc,abc}. See B3-LR1 for replay and scope.
+
+**Proposed relations:** REQUIRES MF-A-0002; RELATED_TO MF-A-0064, MF-A-0072 (pending review).
+
+**Limits and next qualification/correspondence task:** Maximal is not maximum cardinality. No arbitrary infinite extension or actual inventory claim.
+
+## MF-A-0074 — Intersection of selected remainders and meet collapse
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S08-B revision. **Parents:** MF-08-04, MF-08-06. **Provenance:** B3-R01 §2; B3-R02 §2. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions and statement/problem:** For nonempty selected family of target-avoiding remainders, intersection also avoids t by monotonicity. It need not retain a maximal amount.
+
+**Argument/evidence:** R={rb,rc,abc}; intersection empty, while abc is feasible with one withdrawal. Seven nonempty selections replayed. See B3-LR1 for replay and scope.
+
+**Proposed relations:** REQUIRES MF-A-0073; RELATED_TO MF-A-0072 (pending review).
+
+**Limits and next qualification/correspondence task:** No selection rationality theorem for B2, no automatic full meet recommendation.
+
+## MF-A-0075 — Raw derivation kernels characterize support
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S08-B revision. **Parents:** MF-08-23, MF-24-12. **Provenance:** B3 §3; B2 raw-label contract. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions and statement/problem:** K_t = minimal subsets of B deriving t. For E subset B, t in C(E) iff some k subset E in K_t under finite monotone C.
+
+**Argument/evidence:** Finite descent and monotonicity. All 16 environments; raw kernels bottom ra,rbc; +p ra,rb; -p a,c. See B3-LR1 for replay and scope.
+
+**Proposed relations:** REQUIRES MF-A-0002, MF-A-0063; RELATED_TO MF-A-0003, MF-A-0064 (pending review).
+
+**Limits and next qualification/correspondence task:** Need complete raw labels, not only consistent labels; no nonmonotone transfer.
+
+## MF-A-0076 — Kernel incision and maximal remainder duality
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S08-B revision. **Parents:** MF-08-23, MF-24-12. **Provenance:** B3 §3 reconstruction; B2 MF-A-0070 handoff. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions and statement/problem:** For complete K_t, D subset B eliminates t iff D hits all kernels. Complement maps inclusion-minimal hits bijectively to maximal avoiding sets; protected P forbids D intersect P.
+
+**Argument/evidence:** By MF-A-0075 and complement order reversal; direct enumeration vs hits matches four fixtures. Empty kernel and empty family distinguished. See B3-LR1 for replay and scope.
+
+**Proposed relations:** REQUIRES MF-A-0073, MF-A-0075; RELATED_TO MF-A-0030 (pending review).
+
+**Limits and next qualification/correspondence task:** Coverage must be exact; not a cardinality optimum, no general solver or proof checker.
+
+## MF-A-0077 — Classical Levi identity transfer obligation
+
+**Version/date:** 1 / 2026-12-09. **Type:** Formalization problem. **Unit:** S08-B revision. **Parents:** MF-08-05, MF-08-12, MF-08-14. **Provenance:** B3-R01 §1; B3-R02 §§1–3. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions and statement/problem:** Classical Cn and theory K: Levi revision = Cn((K contracted by not-x) union {x}). Need declared negation, consequence, representation and postulates before identifying a token policy with this operator.
+
+**Argument/evidence:** B2 signed literals are separate atoms; contraction of +p does not entail -p. B3 uses protected consolidation, not asserted Levi equivalence. See B3-LR1 for replay and scope.
+
+**Proposed relations:** RELATED_TO MF-A-0023, MF-A-0071, MF-A-0072 (pending review).
+
+**Limits and next qualification/correspondence task:** Source theorem not independently proved; no classical explosion/disjunction/negation transfer.
+
+## MF-A-0078 — Consolidation under protected commitments
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S08-B revision. **Parents:** MF-08-23, MF-08-24. **Provenance:** B3 §3–5; B2 nogoods. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions and statement/problem:** For finite fixed monotone C, P subset B, exists consistent E with P subset E subset B iff bottom absent from C(P). Such E extends to maximal feasible E.
+
+**Argument/evidence:** Forward by monotonicity; reverse choose P and extend finitely. F4 protected rbc yields bottom; no candidate. F1/F2 unique policy selections, F3 tie. See B3-LR1 for replay and scope.
+
+**Proposed relations:** REQUIRES MF-A-0002, MF-A-0073, MF-A-0076; RELATED_TO MF-A-0068 (pending review).
+
+**Limits and next qualification/correspondence task:** Only encoded feasibility. Missing scope or authority still HOLD.
+
+## MF-A-0079 — Unique authorized choice or explicit suspension
+
+**Version/date:** 1 / 2026-12-09. **Type:** Formalization problem. **Unit:** S08-B revision. **Parents:** MF-08-15, MF-08-22, MF-08-24. **Provenance:** B3 §4–5; extends MF-A-0070 without duplicating maintenance separation. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions and statement/problem:** Given exact eligible family, protected constraints, authorized membership priority, accept unique top as candidate; tie/empty/stale/incomplete/unauthorized gives HOLD. Alternative suspend preserves old scoped context and alternatives.
+
+**Argument/evidence:** Four conflicts, two policies and forty controls replayed. No hidden ID tie-break. F2 preference chosen rc over bc under declared priority. See B3-LR1 for replay and scope.
+
+**Proposed relations:** REQUIRES MF-A-0069, MF-A-0070, MF-A-0078; RELATED_TO MF-A-0038 (pending review).
+
+**Limits and next qualification/correspondence task:** Policy fixture only, no preference validity or real authorization; independent application gate required.
+
+## MF-A-0080 — Recovery versus provenance-preserving historical restoration
+
+**Version/date:** 1 / 2026-12-09. **Type:** Formalization problem. **Unit:** S08-B revision. **Parents:** MF-08-09, MF-08-10, MF-08-11, MF-08-24. **Provenance:** B3-R01 §1; B3-R02 §2; B3 §3–5. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions and statement/problem:** Classical logical recovery differs from reconstituting exact explicit base, evidence occurrences, rule inventory, context version and authorization. Define history-bound transition receipts, not an inverse inferred from equal closure.
+
+**Argument/evidence:** Classical bases {p,q} and {p,p AND q} equal closure, distinct contraction of p; readding p to empty contracted second fails q recovery. Reuse MF-A-0061 and MF-A-0062; fixture preserves prior snapshot. See B3-LR1 for replay and scope.
+
+**Proposed relations:** REQUIRES MF-A-0061, MF-A-0062, MF-A-0069; RELATED_TO MF-A-0077, MF-A-0079 (pending review).
+
+**Limits and next qualification/correspondence task:** No inverse or real receipt verified. Actual origin/source history correspondence remains required.

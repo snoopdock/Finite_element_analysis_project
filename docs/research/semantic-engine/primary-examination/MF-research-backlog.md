@@ -105,3 +105,7 @@ Required: investigate under finite cap; unresolved means blocker, narrower scope
 
 ## S08-B/B2 review checkpoint — 2026-12-09
 [B2-LR1](../S08-B-B2-LR1-truth-maintenance.md) retains MRB-006 for generalized nonmonotone maintenance, out-assumption completion, richer provenance algebra, exponential label growth and advanced retraction; MRB-010 for comprehensive dependency/operation correspondence. MF-A-0002/0003/0063..0070 and required earlier dependencies PENDING, not waived. One fixed positive signed candidate, exact scope and fallback to clean rebuild; no production maintenance/receipt mechanism. No new package or official OI.
+
+
+## S08-B/B3 triage — 2026-12-09
+[B3-LR1](../S08-B-B3-LR1-belief-revision.md) retains MRB-002 (orderliness, general AGM postulates/recovery, iteration), MRB-004 (quantitative preferences/entrenchment), MRB-006 (nonmonotone and richer contradiction semantics, exponential supports), MRB-010 (actual correspondence/version and receipts). MF-A-0071..0080 and reused prerequisites PENDING; no waiver of exact coverage, authorized selection or independently checked state transition. General belief merging and non-prioritized revision deferred under relevant existing packages; no new package or official OI.

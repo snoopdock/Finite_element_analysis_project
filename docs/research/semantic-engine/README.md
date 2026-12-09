@@ -85,3 +85,7 @@ R5 approved by owner for bounded research review, not implementation. [S01-LR1](
 
 ## S08-B maintenance/B2 research disposition — 2026-12-09
 [B2-LR1](S08-B-B2-LR1-truth-maintenance.md) ACCEPTED_WITHIN_SCOPE; U27/U29/U30, LS2/4/5/8/9, bounded positive raw-support antichains plus consistency projection, one four-change sequence, 16 environments per version (80 version-environment comparisons) matched independent subset oracle and clean rebuild, eight shared B1 lineage cases reconciled without new fixture count. Eight new PENDING candidates (70 total), 452 historical groups unchanged. B3 next on owner continuation, then S05. No independent qualification, actual engine/receipt test, S00, official OI or implementation. Earlier status wording historical.
+
+
+## S08-B revision/B3 research disposition — 2026-12-09
+[B3-LR1](S08-B-B3-LR1-belief-revision.md) ACCEPTED_WITHIN_SCOPE; U21 and AGM 1985, LS2/4/5/8/9, exactly two policies on four fixed conflicts using B2 inventory, independent direct subset vs kernel-incision checks, eight policy outcomes and forty admission controls passed. Ten new PENDING candidates MF-A-0071..0080 (80 total), 452 historical groups unchanged. Full source scan collation and independent qualification pending; no full AGM, actual engine/receipt test, S00, official OI or implementation. B1/B2/B3 bounded research phases disposed; next S05 on owner continuation. Earlier status wording historical.

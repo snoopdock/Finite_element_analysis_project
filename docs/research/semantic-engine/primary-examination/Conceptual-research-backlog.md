@@ -87,3 +87,7 @@ Reassess concrete consumer value, mathematical prerequisites, scope, cost/resour
 
 ## S08-B/B2 review checkpoint — 2026-12-09
 [B2-LR1](../S08-B-B2-LR1-truth-maintenance.md) preserves existing conceptual deferrals on generalized epistemic and reasoning models. Maintenance computes support and admissible contexts, not actual truth or preference; no arbitrary default/opaque belief or quantitative policy adopted. Necessary B3 selection and source-grounding obligations remain active. No new package, official OI or implementation.
+
+
+## S08-B/B3 triage — 2026-12-09
+[B3-LR1](../S08-B-B3-LR1-belief-revision.md) retains CRB-001 generalized epistemology and CRB-005 quantitative/empirical evaluation, with MRB-002/004/006/010 for extended mathematics and correspondence. Preference selection does not confer truth or authorization; no general autonomous revision, new source corpus, new production OI or implementation. Required scoped evidence and policy gates remain obligations.
