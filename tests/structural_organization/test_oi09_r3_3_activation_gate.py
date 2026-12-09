@@ -157,7 +157,10 @@ def test_activation_source_pins(record_testsuite_property):
     assert PINS[ORDERED_CAPTURE_PATH] == "6422f87859b2c807f365fd944294b3a4f9bd2bd7"
     expected[ORDERED_CAPTURE_PATH] = ORDERED_CAPTURE_BLOB
     assert {path: rows.get(path) for path in expected} == expected
-    replay = ledger.restore_rows(current, ledger.OI10_R3D3_ORIGINALS,
+    archive = ledger.restore_rows(current, ledger.OI10_R3D4_ORIGINALS,
+                                  ledger.OI10_R3D4_ADDITIONS)
+    assert ledger.git_tree(archive) == ledger.OI10_R3D4_BASE_TREE
+    replay = ledger.restore_rows(archive, ledger.OI10_R3D3_ORIGINALS,
                                  ledger.OI10_R3D3_ADDITIONS)
     assert ledger.git_tree(replay) == ledger.OI10_R3D3_BASE_TREE
     catalog = ledger.restore_rows(replay, ledger.OI10_R3D2_ORIGINALS,
@@ -185,6 +188,7 @@ def test_activation_source_pins(record_testsuite_property):
         "pins": PINS, "current_pins": expected,
         "authorized_delta": {ORDERED_CAPTURE_PATH: {"before": PINS[ORDERED_CAPTURE_PATH],
                                                    "after": ORDERED_CAPTURE_BLOB}},
+        "accepted_archive_tree": ledger.OI10_R3D4_BASE_TREE,
         "accepted_replay_tree": ledger.OI10_R3D3_BASE_TREE,
         "accepted_catalog_tree": ledger.OI10_R3D2_BASE_TREE,
         "accepted_system_tree": ledger.OI10_R3D1_BASE_TREE,
