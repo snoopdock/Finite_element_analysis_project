@@ -1,0 +1,68 @@
+# Conceptual research backlog — CRB
+**Revision 1 | 2026-12-09 | research only.** Companion to [MRB](MF-research-backlog.md); not a duplicate mathematical register, production OI or promise of later execution. Each package DEFERRED_WITH_REASON (work only); retain all PE findings, related MF and boundary checks needed for chosen scopes. Qualitative priority provisional. Reassess at associated S unit and after S-series; owner authorizes reactivation with specific question, available resources and finite outcome. Required unresolved prerequisite blocks/narrows the affected result, not bypassed by deferral. Add packages by stable ID, retain status/reason/history; no indefinite corpus expansion.
+
+## CRB-001 — General theory of intensional meaning, cognition and knowledge
+**Status:** DEFERRED_WITH_REASON. **References:** CS-01, CS-05, CS-07; PE-02/07/24/25/26. **Review point:** S01/S08.
+
+**Deferred scope/reason:** Resolve a minimal operational object/epistemic distinction; defer general metaphysical identity, natural language understanding, universal factivity/introspection and cognition claims.
+
+**Reactivation:** A selected consumer demands an intensional or higher-order epistemic capability that the bounded profile cannot express.
+
+**Output:** Explicit problem and selected semantics; source/proof review; MRB-001 where mathematical.
+
+## CRB-002 — General semantic mapping, ontology alignment and identity resolution
+**Status:** DEFERRED_WITH_REASON. **References:** CS-03/04; PE-03/13/14/15/17. **Review point:** S02/S04/S07.
+
+**Deferred scope/reason:** No universal schema equivalence, canonicalization, cross-ontology alignment or arbitrary graph-to-logic preservation needed for initial fragment.
+
+**Reactivation:** Chosen domain mappings fail a specific scoped correspondence requirement or an essential identity relation cannot be represented.
+
+**Output:** Typed mappings, operation-level preservation/reflection, adverse fixtures; MRB-010 for exhaustive dependency work.
+
+## CRB-003 — Broad causal, pragmatic and explanatory reasoning
+**Status:** DEFERRED_WITH_REASON. **References:** CS-02/06; PE-01/02/16/17/18/20/21/22/23/26. **Review point:** S03-I/S06/S09.
+
+**Deferred scope/reason:** Preserve distinctions and counterexamples now; defer unrestricted causal inference, implicature, counterfactual and open-ended explanatory discovery.
+
+**Reactivation:** Owner selects exact causal/pragmatic/explanatory task with evidence/model and finite evaluation scope.
+
+**Output:** Declared relation and inference semantics, evidence authority, countermodels and scope; no new truth authority.
+
+## CRB-004 — General program equivalence and universal cross-domain scientific semantics
+**Status:** DEFERRED_WITH_REASON. **References:** CS-03/04/12; PE-13/14/15/17/19/32. **Review point:** S05/S11.
+
+**Deferred scope/reason:** One finite code/science case sufficient to examine correspondence; general program equivalence, all scientific languages and full Supervisor scope beyond preparation.
+
+**Reactivation:** Concrete consumer requires another language, quantity, abstraction or scientific theory.
+
+**Output:** Specific language/profile, mapping and verification contract; preserve units, binding and domain assumptions.
+
+## CRB-005 — Broad LLM evaluation, internal belief and multi-model epistemic measurement
+**Status:** DEFERRED_WITH_REASON. **References:** CS-10/11; PE-24/25/27/31. **Review point:** S09.
+
+**Deferred scope/reason:** External output verification is bounded initial question. Defer general internal representation theory, broad calibration and cross-model aggregation experiments.
+
+**Reactivation:** Specific supported model access/data and justified measurement task, or qualified consumer requires calibrated probabilistic decision.
+
+**Output:** Defined target, controls/dependence assumptions, independent evaluator and resource plan; MRB-004/007 for mathematics and probes.
+
+## CRB-006 — Advanced neurosymbolic learning, autonomous planning and cognitive modelling
+**Status:** DEFERRED_WITH_REASON. **References:** CS-09/10/12; PE-09/29/30/31/32. **Review point:** S10.
+
+**Deferred scope/reason:** One constrained candidate/checking comparison; defer training, general autonomous control, robust planning and original PDP replication.
+
+**Reactivation:** Selected bounded integration cannot meet verified consumer need without specific learning/planning mechanism.
+
+**Output:** Explicit state/transition/admission and resource policy, independent outcomes, no predicted-as-observed; MRB-006/008.
+
+## CRB-007 — Repository-wide migration and shared responsibility expansion
+**Status:** DEFERRED_WITH_REASON. **References:** CS-01–12; PE-09/28/29/30/31/32. **Review point:** S12.
+
+**Deferred scope/reason:** Only conceptual responsibility reconciliation now; no mass migration, new registry, backend or Supervisor implementation.
+
+**Reactivation:** S00/Graph Engine acceptance, qualified needed mathematics, fresh caller/source/ADR census and explicit owner implementation authorization.
+
+**Output:** Reuse/extend/retire matrix, actual correspondence checks and finite implementation scope; official OI process unchanged.
+
+## End-of-review triage
+Reassess concrete consumer value, mathematical prerequisites, scope, cost/resources, risks and already qualified alternatives. Select only owner-authorized follow-on work. If a necessary premise is unqualified, record a blocker or narrower supported scope; retain nonessential expansions here/MRB. No new official OI IDs or activation.
