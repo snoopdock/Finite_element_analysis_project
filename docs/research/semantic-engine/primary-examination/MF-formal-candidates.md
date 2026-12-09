@@ -152,3 +152,119 @@ Only first edge is proposed proof prerequisite between starters. Others are lead
 **Proposed relations:** RELATED_TO MF-A-0008, MF-A-0009, MF-A-0013.
 
 **Limits and next qualification/correspondence task:** Do not conflate intrinsic cognitive grounding with engineering evidence correspondence. Later select restricted domains, formulate soundness and possibly completeness conditions, preserve history/version and independently check actual behavior.
+
+## S02-LR1 — progressive candidate extraction (2026-12-09)
+
+**Revision 3:** fourteen prior atomic records preserved; eight new records MF-A-0015..0022, 22 total, all PENDING. [S02-LR1](../S02-LR1-graph-representations-of-meaning.md) contains source scope, two encodings, 16 replayable fixtures and limits. Standard/scoped reconstructions, not claimed author theorems or independent mathematical qualification. MF-A-0008 remains PENDING; MF-A-0015/0019 address only finite role-incidence and positive-rule subproblems, not full semantic preservation. MF-A-0009 applies to lossy views; MF-A-0014 remains open for external source authority. All new records v1, reviewer unassigned, work QUEUED, engineering admission NONE. No source-specific group reclassification.
+
+## MF-A-0015 — Lossless role-labelled incidence encoding of finite records
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S02 / S07. **Parents:** MF-13-02, MF-14-04, MF-14-06. **Provenance:** S02-R01 pp246–251; S02-R02 §§2.1.3,3.3.2–3.3.3; S02-R03 §2; finite reconstruction. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite typed term table T and finite record table R; IDs unique within sorts; every record has nonempty ordered target list in T, metadata and arity; roles determined by kind/slot (rule's last slot head). Disjoint tagged term/record vertices; one indexed incidence edge per slot; preserve full metadata. Equality ignores collection order but not target order.
+
+**Statement/problem:** Define E as above and D on exact image by reading term/record vertices, ordering slots, checking cardinality, referential integrity and metadata, and recovering tables. D(E(X))=X (up to table order), so E is injective on the declared profile.
+
+**Argument/evidence:** Each input term/record has a distinct typed vertex; every target recovered from unique numbered slot and tagged term identifier. Complete metadata and arity retain context, polarity, act, origin and occurrence. F01–F13 exercise scoped profile and malformed refusal. General proof and actual graph-library realization pending.
+
+**Proposed relations:** SPECIALIZES MF-A-0009; RELATED_TO MF-A-0008 (representation part), MF-A-0004.
+
+**Limits and next qualification/correspondence task:** No world truth, valid inference, arbitrary RDF equivalence or source completeness. Nested record references, binding graphs, partial values, arbitrary metadata outside toy grammar. Later verify actual canonical carrier/transforms; reject graphs outside supported image.
+
+## MF-A-0016 — Direct-edge representation reversible on declared binary fragment
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S02. **Parents:** MF-13-02, MF-14-06, MF-14-10. **Provenance:** S02-R02 §§2.1.3,3.3.3; S02-R03 Def2.3; restricted view. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Restrict MF-A-0015 input to binary relation records only; full occurrence IDs, endpoint order, metadata and isolated term table preserved in attributed multigraph; edge IDs distinct. No grouped rules or arity≠2.
+
+**Statement/problem:** Map each record to one directed attributed edge; inverse reads ID/metadata and endpoints. D_B(B(X))=X on this fragment.
+
+**Argument/evidence:** Read metadata and endpoints exactly; unique edge ID restores occurrence. A and B have equivalent round trips on fragment via D then B or BI then E. F01–F03,F09–F12; F04,F06,F08 refusal outside domain.
+
+**Proposed relations:** RELATED_TO MF-A-0015, MF-A-0009.
+
+**Limits and next qualification/correspondence task:** No claim impossibility of encoding arbitrary tuples with more attributes or nodes; defined B is intentionally restricted. No blanket equivalence between property graphs and logical models, no assertion by presence of edge. Later verify adapter preserves parallel IDs and typed values.
+
+## MF-A-0017 — Independent qualifier projections do not preserve joint occurrence assignment
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S02 / S08. **Parents:** MF-14-06, MF-14-10, MF-32-11. **Provenance:** S02-R02 §3.3.3 pp21–22, Fig19; discrete witness. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Two binary records with identical predicate/endpoints; two distinct contexts c1,c2 and origins s1,s2. Projection forgets pairing and retains separate multisets of context and origin.
+
+**Statement/problem:** D1={(c1,s1),(c2,s2)} and D2={(c1,s2),(c2,s1)} have identical marginals, but different answer to joint query (c1,s1). No deterministic recovery of that query from projection.
+
+**Argument/evidence:** F03 builds both, confirms collision and different lossless encodings. Related source example uses start/end times; ours uses context/origin.
+
+**Proposed relations:** RELATED_TO MF-A-0009, MF-A-0015.
+
+**Limits and next qualification/correspondence task:** Do not infer co-occurrence, independence or source authority from separate attribute collections. Retain grouping/occurrence or declare lossy view. Later verify join keys and context projection operations.
+
+## MF-A-0018 — Whole-argument validity invariant under transported symbol renaming
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S02 / S03-I / S07. **Parents:** MF-13-09, MF-13-10, MF-13-11. **Provenance:** S02-R01 pp246–249,251; standard propositional reconstruction. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite propositional signature A, bijection σ:A→A', extended recursively to formulas fixing connectives, Γ finite premise set and φ conclusion; classical all-valuations semantics. No untransported background axioms.
+
+**Statement/problem:** Γ⊨φ iff σΓ⊨σφ. A canonicalizer using independent per-formula renaming need not preserve validity (p⊨p versus p⊭q).
+
+**Argument/evidence:** Transport valuation v' via v'(σ(a))=v(a); induction on formula gives truth preservation; valuation bijection gives both directions. F16 checks four one-atom premise/conclusion cases only. Legacy MF-13-11 witness retained.
+
+**Proposed relations:** RELATED_TO MF-A-0001, MF-A-0009; SPECIALIZES MF-13-10.
+
+**Limits and next qualification/correspondence task:** Finite propositional fragment, not fixed-world factual equality, arbitrary first-order binding, proof equivariance or graph isomorphism. Later qualify proof and define lossless whole-argument canonical key with shared roles.
+
+## MF-A-0019 — Grouped positive rule decoding preserves closure when inventory fixed
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S02 / S03 / S08-B maintenance. **Parents:** MF-22-08, MF-06-09, MF-09-11. **Provenance:** S02-R01 pp248–249; S02-R02 §3.3.2; rule specialization. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite positive ground rules with stable IDs, premise set P and head h over finite proposition set V, one context/profile, admitted rule inventory fixed, seed S0. Encode each rule with ordered list of premises and final head slot; repeated premises ignored for set firing; no sign/default semantics.
+
+**Statement/problem:** For each S⊆V, F_R(S)=F_{D(E(R))}(S); hence all iterations and least closure coincide. Flattened premise→head edges alone cannot recover closure for all inventories: {p,q}→h vs {p}→h,{q}→h.
+
+**Argument/evidence:** Round trip gives same grouped premises and heads; firing iff P⊆S; induction on closure rounds. F06–F08 test 4 seed subsets for two toy inventories and empty premise. MF-A-0008 remains open beyond this fragment.
+
+**Proposed relations:** REQUIRES MF-A-0015, MF-A-0002 (proposed); SPECIALIZES MF-A-0008.
+
+**Limits and next qualification/correspondence task:** Rule records are candidate syntax; rule validity/admission and seed correctness separate. Not complete reason maintenance, nonmonotone revision or signed inference. Later compare actual rule decoding/firing to independent oracle and check per-rule identity.
+
+## MF-A-0020 — Restriction of graph pattern matches by explicit injectivity policy
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S02 / S03. **Parents:** MF-13-16, MF-15-05, MF-14-04. **Provenance:** S02-R03 §3.1 Def3.5 and Ex3.6; sorted match-set formulation. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Fixed finite typed pattern/data and base matches H satisfying constants, vertex membership, edge incidence and declared attribute tests. For a requested set I of variable sorts, H_I restricts matches to injective on distinct variables within each sort.
+
+**Statement/problem:** For I⊆J, H_J⊆H_I⊆H. Node and edge injectivity are not generally equivalent.
+
+**Argument/evidence:** Conjunctive restriction. Ex3.6 ordered 2-edge choices among 3 gives H=9, node-distinct=4, edge-distinct=6, all-variable distinct=2 for this pattern. F14 checks counts and edge-distinct/node-coincident witness; opposite-direction witness (not executed) two distinct edge variables over same pattern endpoints x,y match one data edge with distinct nodes x,y.
+
+**Proposed relations:** RELATED_TO MF-A-0015, MF-A-0016.
+
+**Limits and next qualification/correspondence task:** Explicit variable sorts, equality and distinctness. No universal default, complexity or current language conformance. Later independently qualify both witnesses; declare adapter matching and output policies.
+
+## MF-A-0021 — Bag projection counts full matches, not independent evidence
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S02 / S08. **Parents:** MF-14-10, MF-02-05. **Provenance:** S02-R02 §2.2.2; S02-R03 output and set/bag discussion, tables I–II; finite counting formulation. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite set H of full query matches; deterministic projection π:H→Y. Bag output multiplicity b(y)=|{h∈H:π(h)=y}|; set output support supp(b).
+
+**Statement/problem:** Sum over y∈π(H) b(y)=|H|. Projection to distinct results preserves existence but cannot generally recover counts or witness identity.
+
+**Argument/evidence:** Fibers partition H. F02 and F14 illustrate multiple occurrences/matches; direct mathematical argument, no full query interpreter tested. One vs two identical endpoint occurrences yields same set row but different multiplicity.
+
+**Proposed relations:** RELATED_TO MF-A-0009, MF-A-0016, MF-A-0020.
+
+**Limits and next qualification/correspondence task:** No claim all query languages use this multiplicity convention; joins/bag input, optional and path counting need declared semantics. Multiplicity alone is not independence. Preserve witnesses/origin if needed; later qualify and check projection behavior.
+
+## MF-A-0022 — Existential quotient adjacency can introduce a nonliftable path
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S02 / S05 / S07. **Parents:** MF-15-07, MF-32-06. **Provenance:** S02-R01 pp259–260 (distinguished structure); S02-R03 §4.1 (navigational semantics); legacy witness atomization. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Four distinct nodes a,b,c,d with edges a→b and c→d only. Equivalence merges b,c; other classes singleton; quotient edge iff some representative edge exists.
+
+**Statement/problem:** Quotient has [a]→[b,c]→[d]; no a→d walk in original. Therefore quotient path does not imply concrete path lifting.
+
+**Argument/evidence:** F15 evaluates length-two witness; original a has only successor b, with no outgoing edge. Same fixture checks repeated loop walks of lengths 1..4; illustrates finite endpoint vs path output, not proof of all RPQ properties.
+
+**Proposed relations:** RELATED_TO MF-A-0009, MF-A-0004, MF-A-0015.
+
+**Limits and next qualification/correspondence task:** Not ban on quotient graphs; verified true identity differs from arbitrary merging. No claim unrestricted query equivalence or all walks enumerated. Later formalize sufficient path-lifting conditions only for selected abstraction.

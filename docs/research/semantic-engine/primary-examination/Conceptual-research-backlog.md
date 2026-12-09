@@ -66,3 +66,6 @@
 
 ## End-of-review triage
 Reassess concrete consumer value, mathematical prerequisites, scope, cost/resources, risks and already qualified alternatives. Select only owner-authorized follow-on work. If a necessary premise is unqualified, record a blocker or narrower supported scope; retain nonessential expansions here/MRB. No new official OI IDs or activation.
+
+## S02 review checkpoint — 2026-12-09
+[S02-LR1](../S02-LR1-graph-representations-of-meaning.md) retains CRB-002 deferred scope for unrestricted graph/RDF/property-graph/ontology correspondence, arbitrary query-language translations and canonicalization. Activate only when selected semantic/query consumer needs exact translation, with named source/target profiles, preservation/reflection proof and finite evaluation. Current finite incidence/binary sketch is not universal mapping. Essential selected obligations remain active or block affected admission; no new package or official OI.

@@ -1724,3 +1724,7 @@ Q1–Q9 in PE-32. Printed normalization and net notation, bounded updates, odds 
 ## S01 literature-review delta (2026-12-09)
 
 Owner approved R5; S01-LR1 research accepted within targeted scope. [S01 report](../S01-LR1-foundations-of-meaning.md) and [active MF register revision 2](MF-formal-candidates.md) add six atomic candidates MF-A-0009..0014 and contextual clarification to MF-A-0001. Historical 452 groups and prior eight candidates preserved. 14 atomic candidates total, all PENDING independent qualification, no engineering admission. Twelve bounded illustrative checks with replay code in report. Existing MRB/CRB packages cover nonessential extensions; no new backlog entries. Next S02 on owner continuation; S00 and implementation not authorized. Earlier ON HOLD wording historical.
+
+## S02 literature-review delta (2026-12-09)
+
+[S02-LR1](../S02-LR1-graph-representations-of-meaning.md) accepted within bounded research scope. [Active candidate register revision 3](MF-formal-candidates.md) adds MF-A-0015..0022 (22 total, all PENDING); original 452 groups and 14 prior candidate records preserved. Two representation sketches, role-labelled incidence selected as research pilot, 16 illustrative checks with replay code. MF-A-0008/0009/0014 remain pending; no engineering admission. Next R5 dependency step S08 core/B1 on owner continuation; S00/implementation separately gated.

@@ -64,3 +64,6 @@ PE-01..32 complete within respective scopes. Bounded MF restructuring: [Revision
 
 ## R5 owner approval and S01 research disposition — 2026-12-09
 R5 approved by owner for bounded research review, not implementation. [S01-LR1](S01-LR1-foundations-of-meaning.md) ACCEPTED_WITHIN_SCOPE; three selected sources, targeted reading, all five LS modes, 12 illustrative checks, 6 new PENDING atomic mathematical records (14 total); original 452 groups unchanged. Remaining S units not started; S02 next on owner continuation. S00/Graph Engine acceptance and separate engineering authorization remain required. Prior ON HOLD language historical. No new corpus beyond existing R5 core; no official OI changes.
+
+## S02-LR1 research disposition — 2026-12-09
+[S02-LR1](S02-LR1-graph-representations-of-meaning.md) ACCEPTED_WITHIN_SCOPE, 3 R5 sources, LS2/4/5/8/9; 2 scoped encoding sketches, incidence selected as research pilot, 16 illustrative checks, eight new PENDING MF candidates (22 total), 452 historical groups unchanged. Source limits and backlog references recorded; no actual engine tests or mathematical qualification. Next R5 S08 core/B1 on owner continuation before S03-I/I1 and S03; other units not started. No S00 or implementation authorization.

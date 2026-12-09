@@ -162,3 +162,6 @@ R5 is a recommendation, not active review. Existing 32 PE reports and 452 groupe
 
 ## Owner approval and activation ledger — 2026-12-09
 R5 approved for bounded research-only literature review. [S01-LR1](S01-LR1-foundations-of-meaning.md) accepted within targeted scope; 3 core sources retained, LS2/4/5/8/9, six atomic additions pending formal proof and 12 illustrative checks. S02..S12 and annexes not started; next S02 on continuation. S00/implementation not authorized. Original proposal text retained as history.
+
+## S02-LR1 research disposition — 2026-12-09
+[S02-LR1](S02-LR1-graph-representations-of-meaning.md) ACCEPTED_WITHIN_SCOPE, 3 R5 sources, LS2/4/5/8/9; 2 scoped encoding sketches, incidence selected as research pilot, 16 illustrative checks, eight new PENDING MF candidates (22 total), 452 historical groups unchanged. Source limits and backlog references recorded; no actual engine tests or mathematical qualification. Next R5 S08 core/B1 on owner continuation before S03-I/I1 and S03; other units not started. No S00 or implementation authorization.

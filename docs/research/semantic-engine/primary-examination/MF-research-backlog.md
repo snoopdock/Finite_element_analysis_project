@@ -84,3 +84,6 @@
 
 ## Triage at S-unit closure
 Required: investigate under finite cap; unresolved means blocker, narrower scope with approval, or affected outcome stopped. Relevant but unnecessary now: retain candidate and defer deeper work with concrete trigger. Out-of-scope/low relevance: backlog rather than expand corpus; not false or irrelevant forever. At final review assess consumer value, dependencies, resources, qualified alternatives and risks; owner chooses finite follow-on packages. No automatic scheduling.
+
+## S02 review checkpoint — 2026-12-09
+[S02-LR1](../S02-LR1-graph-representations-of-meaning.md) retains MRB-010 deferred exhaustive equivalence/dependency work; specific future mathematical extensions include general query-preservation theorem for selected languages, quotient path-lifting sufficient conditions beyond witness, full canonicalization and exact provenance/multiplicity algebra only if needed. MRB-005/006 retain broad logical/maintenance extensions. Required scoped proof obligations MF-A-0015..0022 remain PENDING, not waived. No new package, no implementation or official OI.
