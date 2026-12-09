@@ -1279,3 +1279,68 @@ Only first edge is proposed proof prerequisite between starters. Others are lead
 **Proposed relations:** RELATED_TO MF-A-0009, MF-A-0060, MF-A-0093, MF-A-0094 (pending review).
 
 **Limits and next qualification/correspondence task:** Not an error if declared overapproximation; no may-to-existence inference from abstract membership. No selected production abstract domain.
+
+
+## S06 literature-review delta (2026-12-09)
+
+**Revision 13:** [S06-LR1](../S06-LR1-information-recovery-abduction-discovery.md) adds five PENDING candidates MF-A-0096..0100 (100 total), preserving preceding 95 and all 452 historical groups. Three R5 sources, five templates, two synthetic graphs, two rounds/graph and twelve named controls. SKG16 supplemental; no independent qualification or engineering admission.
+
+## MF-A-0096 — Exact finite Boolean recovery interval
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S06 / S09. **Parents:** MF-20-01, MF-20-02. **Provenance:** S06-R01 §§1–2; S06-LR1 §3.1. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite common universe Ω and truth sets P⊆C; S a subset of Ω.
+
+**Statement/problem and argument/evidence:** C∩S=P iff P⊆S⊆P∪(Ω∖C), by intersection and exclusion of C∖P. Unrestricted Boolean solutions count 2^|Ω∖C|; 16 sets checked, four solutions in the example. See [S06-LR1](../S06-LR1-information-recovery-abduction-discovery.md) for scope and replay.
+
+**Proposed relations:** RELATED_TO MF-A-0001, MF-A-0009, MF-A-0037 (pending review).
+
+**Limits and next qualification/correspondence task:** No original-source identity recovery, arbitrary syntactic expressivity or provenance. Independent proof and actual interpretation remain pending.
+
+## MF-A-0097 — Restricted grammar and independence qualify recovery feasibility
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S06 / S09. **Parents:** MF-20-03, MF-20-07. **Provenance:** S06-R01 §2; S06-LR1 §3.1. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Same exact recovery profile; allowed grammar G⊆powerset Ω; independence neither S⊆C nor C⊆S.
+
+**Statement/problem and argument/evidence:** Feasible independent S belongs to G∩[P,P∪(Ω∖C)] and satisfies incomparability. If P=C none is independent. For P=p∧q,C=p, q and C→P qualify but grammar {C,true} has no solution. Finite tests replayed. See [S06-LR1](../S06-LR1-information-recovery-abduction-discovery.md) for scope and replay.
+
+**Proposed relations:** REQUIRES MF-A-0096; RELATED_TO MF-A-0009, MF-A-0025 (pending review).
+
+**Limits and next qualification/correspondence task:** Do not transfer restricted failure to unrestricted unsatisfiability, or logical independence to probability. Actual grammar coverage and interpretation unqualified.
+
+## MF-A-0098 — Sufficient competing explanations need not identify a unique cause
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S06 / S09. **Parents:** MF-21-07, MF-21-08, MF-21-09. **Provenance:** S06-R01 recovery contrast; S06-LR1 §3.2. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Declared toy Boolean background O=a∨b, two hypotheses a and b, neither exclusivity nor occurrence assumed.
+
+**Statement/problem and argument/evidence:** Each hypothesis is nonempty and entails O; O entails neither. Observing a=true does not settle b; joint (a,b) distinguishes all three O-worlds. Exact truth-set checks. See [S06-LR1](../S06-LR1-information-recovery-abduction-discovery.md) for scope and replay.
+
+**Proposed relations:** RELATED_TO MF-A-0037, MF-A-0038, MF-A-0070 (pending review).
+
+**Limits and next qualification/correspondence task:** Not a real causal model; independent actual observation, background adequacy and authorization required. No forced unique explanation.
+
+## MF-A-0099 — Projected observed head fraction is a conditional finite lower bound
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S06 / S09. **Parents:** MF-20-06, MF-19-05. **Provenance:** S06-R02 rule support/confidence; S06-LR1 §§3.3–4. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Fixed exact nonempty projected signed head set D_r, sound training labels T⊆V true extension, shared scope.
+
+**Statement/problem and argument/evidence:** |D_r∩T|/|D_r|≤|D_r∩V|/|D_r| by inclusion. Full body groundings may share a head; software R2 two body substitutions one head. R5 denominator empty yields undefined. Tested both graphs. See [S06-LR1](../S06-LR1-information-recovery-abduction-discovery.md) for scope and replay.
+
+**Proposed relations:** RELATED_TO MF-A-0021, MF-A-0025, MF-A-0028, MF-A-0084, MF-A-0088 (pending review).
+
+**Limits and next qualification/correspondence task:** Not sampled estimator bound, calibration, logical rule validity or truth authority. Require exact denominator and sound label scope; preserve unknown.
+
+## MF-A-0100 — Sparse filtered ranking can reverse complete-label preference
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S06 / S09. **Parents:** MF-19-05, MF-19-08. **Provenance:** S06-R03 §§2–4; S06-LR1 §4.2. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** One restricted query universe {C,D,G}, known positive C, full positives C,D, negative G; filtered rank removes other known positives.
+
+**Statement/problem and argument/evidence:** Rank A=(D,C,G), B=(C,G,D). Sparse MRR A=1/2,B=1; full MRR A=1,B=3/4. Exact finite check. Evaluation preference reverses. See [S06-LR1](../S06-LR1-information-recovery-abduction-discovery.md) for scope and replay.
+
+**Proposed relations:** RELATED_TO MF-A-0025, MF-A-0028, MF-A-0087, MF-A-0099 (pending review).
+
+**Limits and next qualification/correspondence task:** Deterministic example, not general stochastic theorem or benchmark result. Need declared label coverage, filtering, scoring, independent evaluation and consumer correspondence.

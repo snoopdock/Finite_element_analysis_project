@@ -99,3 +99,7 @@ Reassess concrete consumer value, mathematical prerequisites, scope, cost/resour
 
 ## S05 triage — 2026-12-09
 [S05-LR1](../S05-LR1-structural-operational-denotational-correspondence.md) retains CRB-004 general program equivalence and real cross-domain interpretation. Two tiny programs and declared import DAG are research fixtures only; actual parser, binding, execution and observer/model equivalence unverified. CRB-002 unrestricted representation correspondence remains deferred; no new package or official OI.
+
+
+## S06 triage — 2026-12-09
+[S06-LR1](../S06-LR1-information-recovery-abduction-discovery.md) retains CRB-003 general causal/explanatory discovery and abduction, CRB-004 actual software/scientific correspondence and CRB-005 representative calibrated/LLM evaluation. Synthetic fixtures only; two explanations not a real root-cause finding. No new package, production OI or automatic activation.

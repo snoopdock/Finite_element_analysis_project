@@ -199,3 +199,7 @@ R5 approved for bounded research-only literature review. [S01-LR1](S01-LR1-found
 
 ## S05 research disposition — 2026-12-09
 [S05-LR1](S05-LR1-structural-operational-denotational-correspondence.md) ACCEPTED_WITHIN_SCOPE; two R5 core sources (targeted source/author summary, original Cousot scan theorem inspection limited), LS2/4/5/8/9, two fixed programs with five inputs each, 10/10 full traces and 10/10 adverse controls, four new PENDING candidates MF-A-0092..0095 (95 total), 452 historical groups unchanged. Independent qualification and actual repository/consumer correspondence pending. No S00, official OI, workflow or implementation. S06 next on owner-authorized unfinished-work continuation. SKG16 supplemental only.
+
+
+## S06 research disposition — 2026-12-09
+[S06-LR1](S06-LR1-information-recovery-abduction-discovery.md) ACCEPTED_WITHIN_SCOPE; three R5 core sources (targeted access levels), LS2/4/5/8/9, five templates on two bounded graphs, 17 and 22 total candidate applications over two rounds per graph (≤24), twelve controls, finite exact recovery and two competing abductive alternatives. Five new PENDING candidates MF-A-0096..0100 (100 total), 452 historical groups unchanged. SKG16 is supplemental, not a replacement or new core unit. No independent proof qualification, actual consumer correspondence, S00, official OI or implementation. S09 next on owner continuation.

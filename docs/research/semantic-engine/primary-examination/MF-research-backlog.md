@@ -117,3 +117,7 @@ Required: investigate under finite cap; unresolved means blocker, narrower scope
 
 ## S05 triage — 2026-12-09
 [S05-LR1](../S05-LR1-structural-operational-denotational-correspondence.md) retains MRB-010 actual source/operation/trace correspondence, MRB-005 infinitary/coverage and MRB-008 general dynamics and approximation beyond selected finite profile. Required scoped proof/actual correspondence not waived; MF-A-0092..0095 and reused candidates PENDING. No new package or official OI.
+
+
+## S06 triage — 2026-12-09
+[S06-LR1](../S06-LR1-information-recovery-abduction-discovery.md) retains MRB-004 quantitative calibration and open-world statistical proof, MRB-005 unrestricted/infinitary recovery and consequence scope, MRB-010 actual source/consumer and grammar/coverage correspondence. MF-A-0096..0100 and reused candidates PENDING. No necessary scoped obligation waived, new package or official OI.

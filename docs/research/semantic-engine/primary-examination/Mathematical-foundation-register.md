@@ -1765,3 +1765,7 @@ Owner approved R5; S01-LR1 research accepted within targeted scope. [S01 report]
 
 ## S05 literature-review delta (2026-12-09)
 [S05-LR1](../S05-LR1-structural-operational-denotational-correspondence.md) accepted within bounded scope; [active register revision 12](MF-formal-candidates.md) adds four PENDING candidates MF-A-0092..0095 (95 total), prior 91 and 452 groups preserved. Ten positive traces and ten adverse controls; no engineering admission or S00. S06 next.
+
+
+## S06 literature-review delta (2026-12-09)
+[S06-LR1](../S06-LR1-information-recovery-abduction-discovery.md) accepted within bounded scope; [active register revision 13](MF-formal-candidates.md) adds five PENDING MF-A-0096..0100 (100 total); prior 95 and 452 historical groups preserved. Five templates, two graphs, twelve checks; no qualification or engineering admission. S09 next.
