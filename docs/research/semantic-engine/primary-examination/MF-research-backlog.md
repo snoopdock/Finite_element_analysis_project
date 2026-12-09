@@ -99,3 +99,6 @@ Required: investigate under finite cap; unresolved means blocker, narrower scope
 
 ## S04 review checkpoint — 2026-12-09
 [S04-LR1](../S04-LR1-ontology-constraints-and-schemata.md) retains MRB-001 for broad quantified/substitution metatheorems, MRB-006 for nonmonotone/recursive validation, MRB-010 for general migration and equivalence/dependency closure. MF-A-0046/0047..0054 and necessary dependencies PENDING, not waived. No extra source suite, general OWL/SHACL solver or qualification claim. No new package or official OI.
+
+## S07 review checkpoint — 2026-12-09
+[S07-LR1](../S07-LR1-identity-equivalence-and-context.md) retains MRB-010 for comprehensive canonicalization, general congruence and migration equivalence beyond selected operation family; MRB-006 for advanced maintenance beyond B2 bounded profile. MF-A-0004/0055..0062 and necessary earlier dependencies PENDING. No universal quotient/path/query equivalence or generalized revision proof; exact actual serializer/import correspondence not waived. No new package or official OI.

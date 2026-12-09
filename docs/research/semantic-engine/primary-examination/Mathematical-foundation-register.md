@@ -1744,3 +1744,7 @@ Owner approved R5; S01-LR1 research accepted within targeted scope. [S01 report]
 ## S04 literature-review delta (2026-12-09)
 
 [S04-LR1](../S04-LR1-ontology-constraints-and-schemata.md) accepted within bounded scope. [Active candidate register revision 7](MF-formal-candidates.md) adds MF-A-0047..0054 (54 total, all PENDING); original 452 groups and prior 46 atomics preserved. 16 replayable fixtures, two versioned vocabulary sketches. MF-A-0046 reused; independent qualification and engineering correspondence pending. Next S07 on owner continuation. No S00/implementation.
+
+## S07 literature-review delta (2026-12-09)
+
+[S07-LR1](../S07-LR1-identity-equivalence-and-context.md) accepted within bounded scope. [Active candidate register revision 8](MF-formal-candidates.md) adds MF-A-0055..0062 (62 total, all PENDING); 452 historical groups and prior 54 atomics preserved. 18 replayable fixtures; MF-A-0004/0022 reused. B2 handoff: origin-specific withdrawal differs after claim-only projection; no production identity/migration or mathematical qualification. Next B2 on owner continuation.

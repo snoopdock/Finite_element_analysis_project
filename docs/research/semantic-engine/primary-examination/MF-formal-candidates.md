@@ -732,3 +732,119 @@ Only first edge is proposed proof prerequisite between starters. Others are lead
 **Proposed relations:** RELATED_TO MF-A-0009, MF-A-0011, MF-A-0014, MF-A-0038.
 
 **Limits and next qualification/correspondence task:** No claim that equations are inherently truth-valued without interpretation. Later require bindings, units, solver residual and domain-specific receipts. No scientific verifier implemented.
+
+## S07-LR1 — progressive candidate extraction (2026-12-09)
+
+**Revision 8:** 54 prior atomic records retained; eight additions MF-A-0055..0062, 62 total, all PENDING. [S07-LR1](../S07-LR1-identity-equivalence-and-context.md) records LS2/4/5/8/9, identity lanes, explicit congruence/partial-definedness, 18 bounded fixtures and handoff to B2. New entries v1, reviewer unassigned, work QUEUED, engineering admission NONE. MF-A-0004 selected and developed, MF-A-0022 adverse quotient witness reused, MF-A-0009 and MF-A-0015 retained. New candidates are standard/scoped reconstructions, not independent mathematical qualification or author theorem attribution. No repository serializer or identity migration validated.
+
+## MF-A-0055 — Exact partial quotient operation requires domain saturation and output congruence
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S07 / S05. **Parents:** MF-15-05, MF-15-03. **Provenance:** S07-R01 pp246–248,260; MF-A-0004 partial extension; our reconstruction. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Nonempty D, equivalence E, q:D→D/E, finite arity k≥1, partial F:D^k⇀D. Exact preservation means definedness reflected and preserved at every input and q(F(x))=Fbar(q^k(x)) when defined.
+
+**Statement/problem:** Unique exact partial Fbar exists iff dom F is union of coordinatewise E-classes and defined E-equivalent inputs have E-equivalent outputs. Total case MF-A-0004 remains unchanged.
+
+**Argument/evidence:** Necessity by equal quotient tuples; sufficiency choose representative, saturation determines domain, congruence determines output, surjectivity uniqueness. F11–F13 check unary finite cases and distinct failure modes. See S07-LR1 §6 for replay and limits.
+
+**Proposed relations:** REQUIRES MF-A-0004 (proposed extension); RELATED_TO MF-A-0009, MF-A-0053.
+
+**Limits and next qualification/correspondence task:** No automatic merge; partial errors/unknown may require richer codomain than undefined. Must qualify actual operation family, source/target profiles, authority and version; no general graph adapter tested.
+
+## MF-A-0056 — Exact Boolean relational quotient requires saturation on every coordinate
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S07 / S05. **Parents:** MF-15-07, MF-15-05, MF-13-06. **Provenance:** S07-R02 §§2–5; S07-R03 §§2.2,2.3.6; our relational reconstruction. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** D,E,q as MF-A-0055; R⊆D^k, existential image Rbar={q^k(x):x∈R}.
+
+**Statement/problem:** For all x, R(x) iff Rbar(q^k(x)) exactly when R is union of coordinatewise E-classes. Forward preservation always holds; reverse reflection need not.
+
+**Argument/evidence:** Image preimage is saturation; equality iff saturated. F14 checks finite binary example and all 16 input pairs. MF-A-0022 remains adverse path witness. See S07-LR1 §6 for replay and limits.
+
+**Proposed relations:** RELATED_TO MF-A-0004, MF-A-0009, MF-A-0022, MF-A-0055.
+
+**Limits and next qualification/correspondence task:** Only Boolean relation membership, not bag counts, provenance, path witness or entailment in arbitrary language. Equality of graph IDs not necessarily OWL denotation.
+
+## MF-A-0057 — Local outgoing lifting criterion for quotient walks
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S07 / S05. **Parents:** MF-15-07, MF-19-07. **Provenance:** S07-R01 p260 distinguished structure; S07-R02 §§4–5; our directed path criterion. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Directed graph (D,R), equivalence E and existential quotient adjacency Rbar. Fix path as finite walk, start representative x. Condition Forth: whenever Rbar(q(x),B), exists y with R(x,y) and q(y)=B.
+
+**Statement/problem:** Forth iff every finite quotient walk lifts from every representative of its initial class (end only required in final class). Full coordinate saturation suffices but is not necessary.
+
+**Argument/evidence:** Length-one necessity; induction extends lift one step. F14 goodE satisfies Forth but lacks saturation; F15 badE produces spurious quotient path, F16 checks selected lifts. Endpoint-specific concrete identity not guaranteed. See S07-LR1 §6 for replay and limits.
+
+**Proposed relations:** REQUIRES MF-A-0056 only for saturation-sufficiency part (proposed); RELATED_TO MF-A-0022, MF-A-0044.
+
+**Limits and next qualification/correspondence task:** No unique lift, exact terminal representative, labelled path, simple path or multiplicity preservation; if needed require stronger contract. Not a general graph quotient implementation.
+
+## MF-A-0058 — Metric tolerance is not a generally substitutive equivalence
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S07 / S06. **Parents:** MF-15-08, MF-15-02. **Provenance:** S07-R02 §§2,4.3–4.5; our finite metric witness. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** D={0,1,2} with usual distance, tolerance ε=1; relation x~y iff |x-y|≤ε.
+
+**Statement/problem:** 0~1 and 1~2 but not 0~2. Equivalence closure would identify endpoints outside tolerance. For fixed ε>0 a finite chain can accumulate larger deviation.
+
+**Argument/evidence:** Direct arithmetic, F08. Triangle inequality gives bound kε for k links, not ε; general bound analytic. See S07-LR1 §6 for replay and limits.
+
+**Proposed relations:** RELATED_TO MF-A-0055, MF-A-0056.
+
+**Limits and next qualification/correspondence task:** No probability or similarity model chosen. Do not silently promote approximate equality to true identity. Domain-specific exact equality/unit transformations need declared semantics.
+
+## MF-A-0059 — Pure equality and disequality consistency and exact scoped identity queries
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S07 / S08-B. **Parents:** MF-15-10, MF-15-11, MF-15-01. **Provenance:** S07-R03 §2.3.6 Table10; finite pure identity fragment. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite nonempty name set N, positive equalities E0 and explicit inequalities D0; only these assertions; unrestricted nonempty domain with enough objects, no other axioms. Let ~ be equivalence closure of E0.
+
+**Statement/problem:** Consistent iff no inequality connects same ~ class. In consistent theory a=b entailed iff same class; a≠b entailed iff some D0 pair joins their classes. Otherwise equality and inequality both unentailed.
+
+**Argument/evidence:** Class quotient gives satisfying distinct-denotation model and refutes unentailed equality. For nonentailed inequality between distinct classes not linked by D0, merge exactly these classes, giving countermodel. F09/F10 enumerate 27 assignments over 3 names and 3 objects in four examples; general proof sketch pending. See S07-LR1 §6 for replay and limits.
+
+**Proposed relations:** RELATED_TO MF-A-0001, MF-A-0023, MF-A-0051.
+
+**Limits and next qualification/correspondence task:** No broader OWL keys/functionality/other constraints, no external identity validation. Inconsistent model class distinct from BOTH evidence; block factual promotion. Preserve positive/negative receipts and scope.
+
+## MF-A-0060 — Common operation-relative observational equivalence
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S07 / S05. **Parents:** MF-15-03, MF-15-04, MF-13-15. **Provenance:** S07-R01 pp246–248,260; S07-R02 §§4–5; our operation-family reconstruction. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Fixed D and family of scoped observations f_i:D⇀Y_i, treat undefined as fresh distinct symbol ⊥ per codomain. Define x~_F y iff all totalized outputs agree.
+
+**Statement/problem:** ~_F is equivalence, intersection of kernels. Adding observations refines it. It licenses replacement only for listed observations and their definedness, not arbitrary future operations or entity identity.
+
+**Argument/evidence:** Equality of output vectors gives reflexivity/symmetry/transitivity, intersection inclusion. F06/F07 distinguish alias gate by context/version/operation; F04/F05 counterexamples to using magnitude/print key alone. Algebraic claim analytic, not exhaustive family test. See S07-LR1 §6 for replay and limits.
+
+**Proposed relations:** RELATED_TO MF-A-0009, MF-A-0011, MF-A-0012, MF-A-0055.
+
+**Limits and next qualification/correspondence task:** Operations with multiple arguments require congruence per coordinate or full contextual family. Partial status and actual authority need independently checked mapping; no assumption observed equivalence implies strict identity.
+
+## MF-A-0061 — Current logical equivalence does not ensure revision equivalence
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S07 / S08-B maintenance / revision. **Parents:** MF-14-06, MF-14-10, MF-25-04, MF-25-13. **Provenance:** S07-R01 p260 type/token distinction; S07-R02 §4.2 claims; previous S08/B1 and MF-A-0030; our finite witness. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Two identified support inventories B1={(r,p),(s,p)}, B2={(r,p)} with distinct origins r,s. Same fixed positive fact-only logic; forget origins by projection to asserted claim set. Delete all receipts with origin r.
+
+**Statement/problem:** Both project to {p}, hence identical current classical consequences, but after deletion projections are {p} versus ∅. No deterministic origin-withdrawal operation on current claim-set projection alone can recover both.
+
+**Argument/evidence:** F17 explicitly computes both. Instance of MF-A-0009 and shared-support survival MF-A-0030; distinct origin IDs not independence. See S07-LR1 §6 for replay and limits.
+
+**Proposed relations:** RELATED_TO MF-A-0003, MF-A-0009, MF-A-0024, MF-A-0030.
+
+**Limits and next qualification/correspondence task:** Not AGM counterexample to extensional contraction on deductively closed belief sets: operation is origin-specific withdrawal. B2/B3 assess selected support/revision semantics. No destructive merging or actual update engine.
+
+## MF-A-0062 — Version-bound round trip is an operation-specific identity obligation
+
+**Version/date:** 1 / 2026-12-09. **Type:** Formalization problem. **Unit:** S07 / S05 / S12. **Parents:** MF-14-06, MF-14-10, MF-15-05. **Provenance:** S07-R01 pp259–260; S07-R02 §4.2; repository OI-09/13/14; own correspondence problem. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Versioned typed occurrence records X_v, encoder e_v, supported decoder d_w, explicit compatibility/migration m_vw if versions differ. Preserve lane keys, origin, occurrence, claim, context and operation fields; unsupported inputs refuse.
+
+**Statement/problem:** For same-version exact representation require d_v(e_v(x))=x on declared profile. Cross-version require d_w(e_v(x))=m_vw(x) only if compatibility declared and proved. Content equality/codec equality does not authorize identity, transfer or receipt validity.
+
+**Argument/evidence:** F03/F18 check two duplicate-payload distinct-ID records and malformed refusal in a fixed string-field JSON grammar; F06/F07 check version/operation gating. MF-A-0015 remains structural round trip theorem; this is scoped actual-code correspondence obligation, not duplicate general theorem. See S07-LR1 §6 for replay and limits.
+
+**Proposed relations:** REQUIRES MF-A-0015, MF-A-0053 (proposed); RELATED_TO MF-A-0014, MF-A-0024, MF-A-0060.
+
+**Limits and next qualification/correspondence task:** Toy JSON reader not actual repo serializer/import or historical reader. Legacy wire formats, mutation/ownership, canonicalization, collision and import behavior unverified; preserve OI-09/13/14 obligations and existing IDs. No production change.

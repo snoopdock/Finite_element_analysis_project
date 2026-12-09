@@ -81,3 +81,6 @@ Reassess concrete consumer value, mathematical prerequisites, scope, cost/resour
 
 ## S04 review checkpoint — 2026-12-09
 [S04-LR1](../S04-LR1-ontology-constraints-and-schemata.md) retains CRB-002 for unrestricted ontology alignment, semantic mapping, identity and version migration. Two tiny profiles are research sketches only; model witness not actual source artifact, graph constraint not domain finding. Revisit only when selected consumer needs exact operation/source correspondence; required scoped proof not waived. No new package or official OI.
+
+## S07 review checkpoint — 2026-12-09
+[S07-LR1](../S07-LR1-identity-equivalence-and-context.md) retains CRB-002 for general identity resolution, cross-ontology alignment and migration. No blanket similarity or sameAs closure, no arbitrary alias transfer. Revisit only with exact operation family, source/version mapping and checked witness. Required occurrence/support identity for B2 and actual compatibility before engineering admission remain obligations. No new package or official OI.

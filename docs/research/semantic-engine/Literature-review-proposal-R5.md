@@ -177,3 +177,6 @@ R5 approved for bounded research-only literature review. [S01-LR1](S01-LR1-found
 
 ## S04 research disposition — 2026-12-09
 [S04-LR1](S04-LR1-ontology-constraints-and-schemata.md) ACCEPTED_WITHIN_SCOPE; three R5 sources (U05, OWL 2 Direct Semantics, SHACL), LS2/4/5/8/9, two tiny versioned vocabulary sketches, 16 finite reference checks, eight new PENDING candidates (54 total), 452 historical groups unchanged. MF-A-0046 reused. No actual ontology implementation, source verification or independent proof qualification. Next S07 on owner continuation, then B2/B3. No S00, official OI or implementation. Earlier status wording historical.
+
+## S07 research disposition — 2026-12-09
+[S07-LR1](S07-LR1-identity-equivalence-and-context.md) ACCEPTED_WITHIN_SCOPE; three R5 sources, LS2/4/5/8/9, six identity lanes, partial congruence and path-lifting conditions, 18 finite checks, eight new PENDING candidates (62 total), 452 historical groups unchanged. MF-A-0004/0022 reused. Actual serializer/import and source/operation correspondence unverified; no independent proof qualification or implementation. Next S08-B maintenance/B2 on owner continuation, then B3. No S00 or official OI. Earlier status wording historical.
