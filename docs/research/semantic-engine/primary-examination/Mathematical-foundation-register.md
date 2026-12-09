@@ -1,6 +1,8 @@
 # Mathematical foundation register — PE-01 through PE-32
 
-**Revision 27 | 2026-12-09 | PE-32 distributed constraint satisfaction, emergent schemata and sequential control extraction; primary-source campaign closure.**
+**Revision 28 | 2026-12-09 | Bounded restructuring, active candidate layer, routing and backlog.**
+
+Historical extraction baseline: Revision 27 (PE-01..32). Read Revision 28 protocol below before applying historical lifecycle instructions.
 
 Inventory: 452 grouped entries (PE-01: 12; PE-02: 11; PE-03: 9; PE-04: 6; PE-05: 10; PE-06: 10; PE-07: 21; PE-08: 24; PE-09: 23; PE-10: 24; PE-11: 28; PE-12: 18; PE-13: 16; PE-14: 10; PE-15: 12; PE-16: 9; PE-17: 12; PE-18: 11; PE-19: 10; PE-20: 14; PE-21: 9; PE-22: 10; PE-23: 12; PE-24: 14; PE-25: 13; PE-26: 10; PE-27: 17; PE-28: 12; PE-29: 16; PE-30: 16; PE-31: 15; PE-32: 18), all qualification pending.
 
@@ -1706,4 +1708,15 @@ Separate goal/heuristic score, admissible state, local/global optimality certifi
 
 Q1–Q9 in PE-32. Printed normalization and net notation, bounded updates, odds sign, figure identity, local/global and projection, context/simulation boundaries. Executed §11:81000+45+4096+2+500+8+3773+5478+4096=98998 outer units, nested checks separate; no source code or production tests. Prior434 IDs preserved, not requalified. Targeted ScholarGPT and bibliography only. No broad review, code, CI or official OI changes.
 
-**Current stop (revision 27):** PE-01..32 extracted; Batch A12/12, Batch B20/20 complete within declared scopes. All452 grouped MF entries pending final qualification. Primary-source campaign closed; next owner-directed cross-source reconciliation and proposed literature-review roadmap refinement, not automatic review. S01–S12 ON HOLD. Separate mathematical qualification after authorized literature review.
+**Historical stop (revision 27):** PE-01..32 extracted; Batch A12/12, Batch B20/20 complete within declared scopes. All452 grouped MF entries pending final qualification. Primary-source campaign closed; next owner-directed cross-source reconciliation and proposed literature-review roadmap refinement, not automatic review. S01–S12 ON HOLD. Separate mathematical qualification after authorized literature review.
+
+## Revision 28 — bounded restructuring and progressive qualification
+
+2026-12-09. Owner prioritizes usable preparation. Revision 27's 452 grouped extractions are preserved verbatim in their original sections; original tags, source locators, proof queues and historical stopping statements remain evidence. Earlier historical instructions requiring all qualification only after literature review are superseded by progressive S-unit lifecycle in [MF record standard](MF-record-standard.md). This register remains canonical historical collection; linked atomic register active candidate layer. New source mathematics recorded with stable candidate IDs and provenance; do not renumber original groups. No mathematical disposition promoted.
+
+- [Record standard and qualification protocol](MF-record-standard.md)
+- [Complete routing index](MF-routing-index.md) — 452 groups, provisional routes, pinned locators and mentions.
+- [Formal candidate starter register](MF-formal-candidates.md) — eight individual records and seed dependency relationships, pending.
+- [Mathematical research backlog](MF-research-backlog.md) — ten scoped deferred packages; never waive required premise.
+
+**Preparation disposition:** MF-P1–P4 complete within bounded structural scope; MF-P5 handoff protocol recorded, final roadmap mapping pending conceptual synthesis and approval. Exhaustive atomization, classification of every atomic statement, complete dependency reconciliation and proof replay demand-driven, not pre-review gates. Next: conceptual synthesis of all 32 PE reports and proposed roadmap refinement. S01–S12 ON HOLD; no S00, implementation or OI changes.

@@ -1,0 +1,86 @@
+# Mathematical research backlog — MRB
+
+**Revision 1 | 2026-12-09 | research only.** Owner prioritizes bounded preparation and literature review. Entries defer work, not mathematical evidence or validity; not official OIs, promises, or quantitative effort estimates. All ten packages DEFERRED_WITH_REASON (work only), original mathematical dispositions unchanged. Owner approves reactivation; researcher verifies scope/dependencies. Reassess at relevant unit and end of literature review. Earlier activation when selected scope requires it and owner agrees. Essential unresolved prerequisite blocks/narrows outcome, never silently waived. Preserve IDs, witnesses, source versions, reasons, remaining tasks, trigger and approval history. New entries MRB-NNN; append status changes, no deletion.
+
+## MRB-001 — General quantified/modal validity and complexity metatheorems
+
+**Status:** DEFERRED_WITH_REASON. **Related groups:** MF-07-08, MF-07-09. **Review point:** S08. **Reason/scope:** Extended theorem proofs beyond selected finite profile; retain non-omniscience and scope cautions.
+
+**Reactivation condition:** Selected modal/quantified feature requires theorem.
+
+**Required output:** Exact language, reduction, original proof and applicability.
+
+## MRB-002 — Full orderliness and arbitrary belief contraction theory
+
+**Status:** DEFERRED_WITH_REASON. **Related groups:** MF-08-15, MF-08-16, MF-08-17, MF-08-18, MF-08-19, MF-08-20. **Review point:** S08-B revision. **Reason/scope:** Extended decomposition/equivalence proofs beyond restricted finite comparison.
+
+**Reactivation condition:** Selected revision policy depends on orderliness or related postulates.
+
+**Required output:** Source-proof reconstruction and countermodels; closed theory vs base.
+
+## MRB-003 — Infinite-domain uncertainty, possibility and rank extensions
+
+**Status:** DEFERRED_WITH_REASON. **Related groups:** MF-11-22, MF-12-03, MF-12-09, MF-12-10, MF-12-12. **Review point:** S08. **Reason/scope:** Infinite formalisms beyond bounded initial model; retain limiting witnesses.
+
+**Reactivation condition:** Consumer needs infinite event families or countable closure.
+
+**Required output:** Exact algebra, measure/rank conditions and proofs.
+
+## MRB-004 — Alternative quantitative belief formalisms
+
+**Status:** DEFERRED_WITH_REASON. **Related groups:** MF-11-15, MF-11-16, MF-11-17, MF-11-18, MF-11-19, MF-11-20, MF-27-08, MF-27-10, MF-27-11, MF-27-14, MF-27-15. **Review point:** S08. **Reason/scope:** Broad credal/DS/rank/decision-rule comparison and full source correction replay.
+
+**Reactivation condition:** Chosen quantitative profile requires corresponding result or comparison.
+
+**Required output:** Bounded selection, exact assumptions, proof/certificates and comparison.
+
+## MRB-005 — Omega-completeness and infinitary logical recovery
+
+**Status:** DEFERRED_WITH_REASON. **Related groups:** MF-19-09, MF-19-10, MF-20-13. **Review point:** S03-I / S06. **Reason/scope:** Specialized infinitary/non-reducibility and second-order atomization arguments; retain domain-coverage limits.
+
+**Reactivation condition:** Chosen language or scientific consumer requires expressivity.
+
+**Required output:** Original theorem scope, independent proof and countermodels.
+
+## MRB-006 — Advanced ATMS representations and general nonmonotone maintenance
+
+**Status:** DEFERRED_WITH_REASON. **Related groups:** MF-09-17, MF-09-19, MF-28-04, MF-29-09, MF-30-12, MF-30-13, MF-30-15. **Review point:** S08-B maintenance. **Reason/scope:** Full signed/LTMS/default semantics, compression and cache/GC optimization beyond initial profile; retain scoped incompatibility, restoration and output bounds.
+
+**Reactivation condition:** Selected baseline exceeds positive finite profile or measured support growth demands new representation.
+
+**Required output:** Explicit semantics, independent oracle, compression/correctness proof and resources.
+
+## MRB-007 — Internal LLM probe and causal intervention programme
+
+**Status:** DEFERRED_WITH_REASON. **Related groups:** MF-31-06, MF-31-11, MF-31-12, MF-31-13, MF-31-14. **Review point:** S09. **Reason/scope:** Actual white-box access, probe training and intervention replication not prerequisites to external grounding.
+
+**Reactivation condition:** Owner selects instrumentable model and concrete internal-feature question.
+
+**Required output:** Access, data, controls, evaluation protocol and resources.
+
+## MRB-008 — Neural schema reconstruction and broad dynamical analysis
+
+**Status:** DEFERRED_WITH_REASON. **Related groups:** MF-32-03, MF-32-05, MF-32-06, MF-32-12, MF-32-15, MF-32-17. **Review point:** S10. **Reason/scope:** Original PDP room/game replication, unrestricted dynamics or cognitive equivalence beyond bounded integration; retain soft/hard and simulation boundaries.
+
+**Reactivation condition:** Specific dynamic model/source replication selected with data available.
+
+**Required output:** Weights/data, transition semantics, independent verification and finite budget.
+
+## MRB-009 — Bulk legacy atomization and replay of all exploratory calculations
+
+**Status:** DEFERRED_WITH_REASON. **Related groups:** MF-06-09, MF-30-08, MF-31-09, MF-32-04. **Review point:** All units. **Reason/scope:** Bulk residual atomization/replay not pre-review gate; illustrative links, not exhaustive affected list.
+
+**Reactivation condition:** Group required for S-unit/final admitted foundation or later owner-prioritized extension.
+
+**Required output:** Exact source, versioned candidate, deterministic script/checker and expected result.
+
+## MRB-010 — Comprehensive canonicalization and dependency closure beyond selected foundation
+
+**Status:** DEFERRED_WITH_REASON. **Related groups:** MF-01-11, MF-09-23, MF-13-16, MF-30-16. **Review point:** S02 / S05 / S12. **Reason/scope:** Exhaustive all-pairs equivalence, proof DAG and cross-domain realization beyond required subset.
+
+**Reactivation condition:** Chosen profile or consumer requires specific relation/statement.
+
+**Required output:** Typed edge justification, scoped proof, consumer and version-impact analysis.
+
+## Triage at S-unit closure
+Required: investigate under finite cap; unresolved means blocker, narrower scope with approval, or affected outcome stopped. Relevant but unnecessary now: retain candidate and defer deeper work with concrete trigger. Out-of-scope/low relevance: backlog rather than expand corpus; not false or irrelevant forever. At final review assess consumer value, dependencies, resources, qualified alternatives and risks; owner chooses finite follow-on packages. No automatic scheduling.
