@@ -1732,3 +1732,7 @@ Owner approved R5; S01-LR1 research accepted within targeted scope. [S01 report]
 ## S08 core/B1 literature-review delta (2026-12-09)
 
 [S08-LR1/B1](../S08-LR1-epistemic-representation.md) accepted within bounded research scope. [Active candidate register revision 4](MF-formal-candidates.md) adds MF-A-0023..0030 (30 total, all PENDING); original 452 groups and 22 prior candidates retained. Qualitative evidence-status contract, 16 status/coverage cases plus 8 shared lineage deletion checks, replay code. No quantitative policy; B2/B3 pending, next S03-I/I1 on owner continuation. No engineering admission or S00.
+
+## S03-I/I1 literature-review delta (2026-12-09)
+
+[I1-LR1](../S03-I-I1-LR1-implication-and-consequence.md) accepted within bounded research scope. [Active candidate register revision 5](MF-formal-candidates.md) adds MF-A-0031..0038 (38 total, all PENDING); original 452 groups and prior 30 atomics retained. 20 bounded cases with replay code and scoped implication matrix. I1 only; I2/I3 pending; next S03/I2 on owner continuation. No engineering admission or S00.

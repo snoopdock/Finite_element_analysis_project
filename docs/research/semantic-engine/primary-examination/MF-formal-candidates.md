@@ -384,3 +384,119 @@ Only first edge is proposed proof prerequisite between starters. Others are lead
 **Proposed relations:** REQUIRES MF-A-0023 (proposed); RELATED_TO MF-A-0003, MF-A-0019.
 
 **Limits and next qualification/correspondence task:** This is a stipulated complete small lineage, not truth-maintenance implementation, general minimal-support enumeration, causal or statistical independence or repair optimum. B2 reuses these eight results, not adds new scope. Later qualify proof and complete lineage/eligibility conditions.
+
+## S03-I/I1-LR1 — progressive candidate extraction (2026-12-09)
+
+**Revision 5:** 30 previous atomic records retained verbatim; eight additions MF-A-0031..0038, 38 total, all PENDING. [I1-LR1](../S03-I-I1-LR1-implication-and-consequence.md) records exact source scope, LS2/4/5/8/9, provisional relation matrix, twenty bounded fixtures and replay code. These are standard/scoped reconstructions or formalization problems, not claims of author theorem attribution or novelty. All new records v1, reviewer unassigned, work QUEUED, engineering admission NONE. MF-A-0001 remains core model-set consequence candidate; MF-A-0018 whole-argument renaming, MF-A-0019 grouped positive closure, MF-A-0023/25/28 epistemic and completeness obligations remain pending. New entries atomize targeted legacy groups rather than requalify them; no proof of actual repository behavior. I2 and I3 pending.
+
+## MF-A-0031 — Material conditional truth is insufficient for all-model entailment
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S03-I / S03. **Parents:** MF-01-01, MF-01-04, MF-16-02. **Provenance:** I1-R01 §§1–4, pp59–64; our finite propositional reconstruction. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Fixed finite classical language with independent p,q; V full set of valuations, v actual valuation. Material implication evaluated at v, semantic implication over V.
+
+**Statement/problem:** For v(p)=v(q)=0, v⊨p→q yet p⊭_V q (w(p)=1,w(q)=0). Moreover (p→q)∨(p→¬q) is tautological but neither p⊨_V q nor p⊨_V ¬q. Same fixed-model material value does not determine entailment.
+
+**Argument/evidence:** Truth table and admissible countervaluations (for ¬q choose p=q=1). F01/F06 test single-valuation agreement and explicit model count; disjunction identity analytic, not separate executed fixture. This atomizes earlier grouped result, not novel independent discovery.
+
+**Proposed relations:** RELATED_TO MF-A-0001, MF-A-0012, MF-A-0009.
+
+**Limits and next qualification/correspondence task:** No conclusion about Goldbach or author's broader consequence notion; fixed background/class may settle propositions. Preserve relation kind and model family; do not turn material truth into rule or inference receipt.
+
+## MF-A-0032 — Undischarged premise sufficiency for transfer of a checked deduction
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S03-I / S03 / S08. **Parents:** MF-01-05, MF-04-04, MF-16-09. **Provenance:** I1-R01 §4 p64 and §5 p65; I1-R03 definitions; our scoped proof-transfer proposition. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Same classical model class K, aligned language/binding; a checked sound derivation with actual undischarged hypotheses Π and conclusion c establishes Π⊨_K c. Advertised base Γ; checkable certificate for Γ⊨_K each member of Π.
+
+**Statement/problem:** If Γ⊨_K Π then Γ⊨_K c. Π⊆Γ is sufficient but not necessary. A receipt with actual premise set Π cannot be accepted for Γ solely from its conclusion or proof-validity flag.
+
+**Argument/evidence:** Any M∈K satisfying Γ satisfies Π and hence c. Counterexample {p,p→q}⊨q, p⊭q. F03/F09/F12 examine exact header guard and semantic support; actual discharge verification not exercised.
+
+**Proposed relations:** REQUIRES MF-A-0001 (proposed); RELATED_TO MF-A-0019, MF-A-0025.
+
+**Limits and next qualification/correspondence task:** Premise entailment is a sufficient transfer test, not necessary for conclusion independently following from Γ. Discharged local assumptions not counted as remaining premises. Exact-header check is deliberately stricter and not a proof verifier. Later qualify calculus, scope and explicit premise transport.
+
+## MF-A-0033 — Scoped cut and common-model restriction
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S03-I / S03 / S07. **Parents:** MF-01-11, MF-16-04. **Provenance:** I1-R01 §§5,7; I1-R03 definitions; legacy cross-scope reconstruction. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** K,L subsets of one common universe of aligned classical interpretations; same meanings and binding. Γ1∪{a}⊨_K b and Γ2∪{b}⊨_L c.
+
+**Statement/problem:** Γ1∪Γ2∪{a}⊨_(K∩L) c. For K=L recover ordinary context-union cut. Cannot generally replace intersection with union; empty intersection yields vacuity not factual evidence.
+
+**Argument/evidence:** Model in intersection satisfying combined premises satisfies b by first, c by second. F20 K={110,111}, L={100,111} on p,q,r (s=false), p⊨_K q, q⊨_L r; overlap 111, union includes 100 countermodel to p⊨r. F10 mixed relation not licensed by cut.
+
+**Proposed relations:** RELATED_TO MF-A-0001, MF-A-0012, MF-A-0024.
+
+**Limits and next qualification/correspondence task:** No automatic cross-profile transport without correspondence of signature/interpretation; do not conflate context conjunction with union of model classes. No mixed evidence/causal/provenance composition theorem. Nonvacuous admission separate.
+
+## MF-A-0034 — Consequence preservation equals truth preservation at every admissible model
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S03-I / S03 / S04. **Parents:** MF-04-01, MF-04-02, MF-04-03, MF-04-04. **Provenance:** I1-R03 complete abstract, p1; I1-R01 §§1–4; finite reconstruction plus model-class statement. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Fixed nonempty model class K; family D of allowed deductions (Π_d,c_d). TP_M(D) means every deduction with true premises in M has true conclusion there; CP_K means all Π_d⊨_K c_d. Contextual preservation quantifies all Γ in same language.
+
+**Statement/problem:** CP_K(D) iff ∀M∈K TP_M(D), iff ∀Γ,d (Γ⊨_K Π_d⇒Γ⊨_K c_d). Therefore CP implies TP at a member of K, but TP at one M need not imply CP_K.
+
+**Argument/evidence:** Swap universal quantification over d and M; contextual equivalence by cut and Γ=Π_d. F18 (p→p)/q true-preserving at q=true but not CP, eight countervaluations in four-variable V. F18 also executes finite successor counterstructure for reconstructed induction example.
+
+**Proposed relations:** REQUIRES MF-A-0001, MF-A-0032 (proposed); RELATED_TO MF-A-0033.
+
+**Limits and next qualification/correspondence task:** No contradiction with ordinary all-model soundness. A finite sample of deductions does not prove preservation of infinite rule schema. Domain-specific rules may be legitimate given explicit theory; no claim PA induction unsound. Later qualify rule schema, theory dependence and instantiation side conditions.
+
+## MF-A-0035 — Counterargument relation as witness-restricted form equivalence
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S03-I / S06 / S07. **Parents:** MF-18-01, MF-18-03, MF-18-11. **Provenance:** I1-R02 pp1–4; our relational atomization. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** A set of interpreted arguments A, form equivalence F preserving validity under declared profile, W⊆A the actual true-premises/false-conclusion witnesses. C={(u,v):u∈W and u F v}.
+
+**Statement/problem:** C is transitive, C∘C=C, self loops and domain exactly W, range F-saturation of W; for C(u,v), reverse C(v,u) iff v∈W. Every target of C is invalid under the declared form-preserving profile.
+
+**Argument/evidence:** Transitivity from F; C(u,u) for u∈W gives factorization of every edge; range and reversal immediate. F20 evaluates source Argument3/4 propositional abstraction and mismatched form refusal; not exhaustive relation algebra. Earlier PE-18 finite profiles retained, not repeated.
+
+**Proposed relations:** RELATED_TO MF-A-0018, MF-A-0009, MF-A-0034.
+
+**Limits and next qualification/correspondence task:** F must actually preserve validity; arbitrary graph similarity insufficient. A witness candidate is not checked truth or correspondence. Do not equate counterargument with counterexample to a sentence or mere denial. Proof of laws and correspondence qualification pending.
+
+## MF-A-0036 — Countermodel and quantified-object witness have different verification obligations
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S03-I / S04 / S06. **Parents:** MF-18-06, MF-18-08, MF-18-11, MF-19-05. **Provenance:** I1-R02 pp3–5; finite scoped classical formulation. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Declared nonempty model class K, argument Γ⊨_K ∀x(S(x)→P(x)); classical satisfaction. Counterexample element a in admissible M; S(a) true and P(a) false.
+
+**Statement/problem:** If M⊨Γ as well, (M,a) refutes advertised entailment. Without premise satisfaction, a only refutes universal sentence in M, not argument. Checking a proper subset of subject extension with no counterexample cannot in general establish universal truth.
+
+**Argument/evidence:** Quantifier semantics and model-set inclusion. F07/F19 check premise obligation and two-element incomplete coverage example; source's universal/existential claims qualified to nonexhaustive examples. Complete finite domain enumeration can establish universal truth or existential falsity.
+
+**Proposed relations:** RELATED_TO MF-A-0001, MF-A-0011, MF-A-0028, MF-A-0035.
+
+**Limits and next qualification/correspondence task:** Require valid model/domain/bindings and checked premise receipts; source distinguishes literal counterexample definition for universal affirmatives and virtual rephrasing for negatives. No arbitrary quantified solver or general finite-model property claimed.
+
+## MF-A-0037 — Greatest sufficient background extension and nonvacuity
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S03-I / S06. **Parents:** MF-01-08, MF-16-06, MF-16-07. **Provenance:** I1-R01 §§4–6; our set-based contextual recovery formulation. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Fixed finite K and premise family Γ, query b. A=Mod_K(Γ), B=Mod_K(b), candidate background represented by extension C⊆K; not all subsets need be expressible in selected grammar.
+
+**Statement/problem:** Γ with C entails b iff C⊆K∖(A∖B). Greatest sufficient unrestricted extension C*=K∖(A∖B), represented by (∧Γ)→b in finite propositional logic. Nonvacuity additionally requires A∩C≠∅; exists some nonvacuous sufficient C iff A∩B≠∅.
+
+**Argument/evidence:** A∩C⊆B iff C excludes A∖B. C* contains A∩B, so nonvacuity equivalence. F12 checks trivial b supplement and inconsistent background; greatest extension proof analytic, not separately enumerated. Existing MF-16-06/07 extended only by active atomization.
+
+**Proposed relations:** RELATED_TO MF-A-0001, MF-A-0032, MF-A-0028.
+
+**Limits and next qualification/correspondence task:** This does not identify intended omitted context, causal explanation or true background. If grammar restricts extensions, greatest expressible solution may not exist; keep candidate, origin, authority, nontriviality and scope separate. Broader discovery reserved S06; no optimization now.
+
+## MF-A-0038 — Conditional validity and factual admission are independent obligations
+
+**Version/date:** 1 / 2026-12-09. **Type:** Formalization problem. **Unit:** S03-I / S08 / S11. **Parents:** MF-01-06, MF-01-07, MF-04-05, MF-23-02. **Provenance:** I1-R01 §§5–6,8; I1-R03 final paragraph; S08-LR1/B1. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Fixed scoped claim relation with premise set Γ and background C; semantic validity, nonempty admissible model family satisfying Γ∪C, checked premise evidence, independent authority and receipt status tracked separately. Model truth not identical to evidence.
+
+**Statement/problem:** Specify a conservative admission predicate that requires appropriate relation validity, nonvacuity, verified current premise/background eligibility and authority for intended use; preserve conditional status when factual premises unestablished. Never infer actual truth from proof header or evidence bits alone.
+
+**Argument/evidence:** F05/F11/F16 evaluate stipulated gate, F08/F09 distinguish absent/cutoff and wrong claim. If actual intended M∈K satisfies Γ∪C and consequence holds, c true in M by definition; actual grounding of those premises remains unresolved MF-A-0014.
+
+**Proposed relations:** RELATED_TO MF-A-0012, MF-A-0014, MF-A-0023, MF-A-0025, MF-A-0032.
+
+**Limits and next qualification/correspondence task:** Not a universal necessary condition for all factual truth, nor a proof that eligibility guarantees truth. Gate is proposed research policy, not production admission authority. Reconcile B1 conflict quarantine; require actual proof/coverage/grounding in I2/I3 before engineering application.

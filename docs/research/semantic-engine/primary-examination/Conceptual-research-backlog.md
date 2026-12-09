@@ -72,3 +72,6 @@ Reassess concrete consumer value, mathematical prerequisites, scope, cost/resour
 
 ## S08/B1 review checkpoint — 2026-12-09
 [S08-LR1/B1](../S08-LR1-epistemic-representation.md) retains CRB-001 (general cognition/intensional epistemology) and CRB-005 (broad quantitative/internal LLM evaluation) deferred; qualitative ledger selected only for bounded initial discriminator set. Reassess numeric or richer model only upon concrete consumer need and independent measurement/authority. No human cognition or hidden-belief claim. No new package, official OI or waived necessary proof.
+
+## S03-I/I1 review checkpoint — 2026-12-09
+[I1-LR1](../S03-I-I1-LR1-implication-and-consequence.md) retains CRB-003 for broader causal/pragmatic/explanatory/counterfactual semantics. Ground-consequence and ground-judgment remain distinct candidate relation families without admitted calculus. Revisit only with exact consumer question, declared semantics/evidence and finite verification scope. I1 matrix and required proof authority remain active research, not waived. No new package or official OI.

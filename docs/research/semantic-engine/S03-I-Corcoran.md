@@ -49,3 +49,6 @@ See [source register](Source-register.md) and [pre-review protocol](Pre-review-R
 U01 §§1–4 and summary read directly. Use independent p,q to distinguish tautological disjunction of material conditionals from independence and uncompleted search. U07 fixed intended model truth preservation not all-model consequence. U03 §9 implicature not logical implication. Keep historical claims and modern completeness qualification distinct.
 
 See [durable second-pass analysis](Source-review-R4.md) for precise source and scope. No added implementation or acceptance claim.
+
+## S03-I/I1 research disposition — 2026-12-09
+[I1-LR1](S03-I-I1-LR1-implication-and-consequence.md) ACCEPTED_WITHIN_SCOPE; three R5 core sources, LS2/4/5/8/9, relation-kind matrix, twenty bounded reference cases passed, eight new PENDING MF candidates (38 total), 452 historical groups unchanged. I1 phase closed only, S03 and full S03-I annex not complete; I2 shares S03 fixtures, I3 shares S09/S11. Next S03/I2 upon owner continuation. No additional reading unit, production code, independent proof qualification, S00 or implementation. Prior status wording historical.

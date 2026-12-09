@@ -90,3 +90,6 @@ Required: investigate under finite cap; unresolved means blocker, narrower scope
 
 ## S08/B1 review checkpoint — 2026-12-09
 [S08-LR1/B1](../S08-LR1-epistemic-representation.md) retains MRB-001/003/004 for general modal/quantified and quantitative representations, MRB-005 for general first-order CWA/query theorems beyond the finite ground profile, MRB-006 advanced maintenance. Required scoped MF-A-0023..0030 and prior dependencies PENDING, not waived. Eight fixed lineage cases preserved for B2. No probability threshold, general paraconsistent/default logic or global CWA adopted. Revisit only when selected consumer needs specific theorem/profile. No new package or official OI.
+
+## S03-I/I1 review checkpoint — 2026-12-09
+[I1-LR1](../S03-I-I1-LR1-implication-and-consequence.md) retains MRB-001/005 for higher-order, unrestricted quantified and substitutional/infinitary metatheorems and MRB-010 for exhaustive dependency reconciliation. Historical Goldbach/FOL consequence distinction documented without adjudicating independence, broad metatheorems or source history. MF-A-0031..0038 PENDING; necessary scoped proofs and receipt correspondence not waived. Next S03/I2 within existing cap, no expanded corpus or proof marathon. No new package/official OI.
