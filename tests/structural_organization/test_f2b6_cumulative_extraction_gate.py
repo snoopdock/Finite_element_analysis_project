@@ -787,6 +787,24 @@ F2J5_CLOSURE_ORIGINALS = {
 }
 # R3e.1 is characterization-only; undo the candidate and the separate
 # R3d.5 acceptance/decision documentation before historical reconstruction.
+# R3e.2 adds one opt-in runtime module, qualification and exact package delta.
+OI10_R3E2_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "158d042bc98ce059fc1385fcee398ccb09aa20ac",
+    "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "73e652988f472c97723e22781cd07d37c8c1a332",
+    "tests/structural_organization/test_f1_packaging_baseline.py": "b0723d1eeebfa19ba3412701ac9409b97ba0d625",
+    "tests/structural_organization/test_f2b3_packaging_integrity.py": "fa446e5a871d4e9c380e3321e11ffee3530e7ec2",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "bc354cedfaa8326dcf3adc3d39cfb146f5f8fe03",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "61f99903875b46e0c8e32ca5f2696e19d31d5829"
+}
+OI10_R3E2_ADDITIONS = {"audit_engine/semantic_audit/evolution/envelope_admission.py", "tests/structural_organization/test_oi10_r3e2_envelope_admission.py", "validation/profiles/G3.0.91.yaml", "docs/audit-engine/AE-46-S1.21-OI-10-R3e.2-Independent-Envelope-Admission.md"}
+OI10_R3E2_BASE_TREE = "9d24c06110099342727abf375b3fa5dce582319d"
+OI10_R3E1_ACCEPTANCE_ORIGINALS = {
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "aa845495675eda0ba30d6e952eef2cdd6212a15c",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "3670d495a805cacdef279bf2e92898616afc67d7",
+    "docs/audit-engine/AE-46-S1.21-OI-10-R3e.1-Consumer-and-Authority-Boundary.md": "74ea0a16d4b78c60d12c30013e1859ebd028e611",
+}
+OI10_R3E1_MEASURED_TREE = "550531c1bbd14cab1217e37c3b291d9c677e557f"
+
 OI10_R3E1_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "0b18ab19a14caf9661c95fe1afc0f95f77d16815",
     "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "a82f33a6b313c3b04a0fb3dceafbf02811289c4e",
@@ -1566,7 +1584,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2723
+EXPECTED_ENTRY_COUNT = 2727
 
 
 def blob_id(data):
@@ -1660,7 +1678,11 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
-    base = restore_rows(rows, OI10_R3E1_ORIGINALS, OI10_R3E1_ADDITIONS)
+    accepted_consumer = restore_rows(rows, OI10_R3E2_ORIGINALS, OI10_R3E2_ADDITIONS)
+    assert git_tree(accepted_consumer) == OI10_R3E2_BASE_TREE
+    measured_consumer = restore_rows(accepted_consumer, OI10_R3E1_ACCEPTANCE_ORIGINALS, set())
+    assert git_tree(measured_consumer) == OI10_R3E1_MEASURED_TREE
+    base = restore_rows(measured_consumer, OI10_R3E1_ORIGINALS, OI10_R3E1_ADDITIONS)
     assert git_tree(base) == OI10_R3E1_BASE_TREE
     measured = restore_rows(base, OI10_R3D5_ACCEPTANCE_ORIGINALS, OI10_R3D5_ACCEPTANCE_ADDITIONS)
     assert git_tree(measured) == OI10_R3D5_MEASURED_TREE
@@ -1761,6 +1783,8 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_r3e2_reconstructed_acceptance_base_tree", OI10_R3E2_BASE_TREE)
+    record_testsuite_property("oi10_r3e2_reconstructed_measured_r3e1_tree", OI10_R3E1_MEASURED_TREE)
     record_testsuite_property("oi10_r3e1_reconstructed_decision_base_tree", OI10_R3E1_BASE_TREE)
     record_testsuite_property("oi10_r3e1_reconstructed_measured_r3d5_tree", OI10_R3D5_MEASURED_TREE)
     record_testsuite_property("oi10_r3d5_reconstructed_measured_r3d4_tree", OI10_R3D5_BASE_TREE)
@@ -2566,6 +2590,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert consumer["target_tests"] == integration["target_tests"] + ["tests/structural_organization/test_oi10_r3e1_consumer_boundary.py"]
     assert len(set(consumer["target_tests"])) == 124
     assert consumer["regression"] == integration["regression"]
+    admission = profile("G3.0.91")
+    assert admission["id"] == "G3.0.91"
+    assert admission["target_tests"] == consumer["target_tests"] + ["tests/structural_organization/test_oi10_r3e2_envelope_admission.py"]
+    assert len(set(admission["target_tests"])) == 125
+    assert admission["regression"] == consumer["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():
