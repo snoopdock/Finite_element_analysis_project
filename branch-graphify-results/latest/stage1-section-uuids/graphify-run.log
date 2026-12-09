@@ -1,42 +1,42 @@
 [graphify extract] --force: full re-scan, semantic cache reads skipped
-[graphify extract] scanning /tmp/branch-graphify-worktree-kvfhevwv/stage1-section-uuids
-[graphify extract] --code-only: skipping 715 non-code file(s) (714 docs, 1 papers, 0 images) — no LLM extraction
-[graphify extract] found 1933 code, 0 docs, 0 papers, 0 images
+[graphify extract] scanning /tmp/branch-graphify-worktree-cyhbvtti/stage1-section-uuids
+[graphify extract] --code-only: skipping 716 non-code file(s) (715 docs, 1 papers, 0 images) — no LLM extraction
+[graphify extract] found 1936 code, 0 docs, 0 papers, 0 images
 [graphify extract] 48 file(s) not classified (no supported extension or shebang), skipped: .git, .gitignore, .gitkeep, BasicTest.lean, Contracts.lean, Convergence.lean (+42 more)
-[graphify extract] AST extraction on 1933 code files...
-  AST cache: 0/1933 files served from cache (0%); 1933 to extract
-  AST extraction: 100/1933 uncached files (5%) [4 workers]
-  AST extraction: 200/1933 uncached files (10%) [4 workers]
-  AST extraction: 300/1933 uncached files (15%) [4 workers]
-  AST extraction: 400/1933 uncached files (20%) [4 workers]
-  AST extraction: 500/1933 uncached files (25%) [4 workers]
-  AST extraction: 600/1933 uncached files (31%) [4 workers]
-  AST extraction: 700/1933 uncached files (36%) [4 workers]
-  AST extraction: 800/1933 uncached files (41%) [4 workers]
-  AST extraction: 900/1933 uncached files (46%) [4 workers]
-  AST extraction: 1000/1933 uncached files (51%) [4 workers]
-  AST extraction: 1100/1933 uncached files (56%) [4 workers]
-  AST extraction: 1200/1933 uncached files (62%) [4 workers]
-  AST extraction: 1300/1933 uncached files (67%) [4 workers]
-  AST extraction: 1400/1933 uncached files (72%) [4 workers]
-  AST extraction: 1500/1933 uncached files (77%) [4 workers]
-  AST extraction: 1600/1933 uncached files (82%) [4 workers]
-  AST extraction: 1700/1933 uncached files (87%) [4 workers]
-  AST extraction: 1800/1933 uncached files (93%) [4 workers]
-  AST extraction: 1900/1933 uncached files (98%) [4 workers]
-  AST extraction: 1933/1933 uncached files (100%) [4 workers]
+[graphify extract] AST extraction on 1936 code files...
+  AST cache: 0/1936 files served from cache (0%); 1936 to extract
+  AST extraction: 100/1936 uncached files (5%) [4 workers]
+  AST extraction: 200/1936 uncached files (10%) [4 workers]
+  AST extraction: 300/1936 uncached files (15%) [4 workers]
+  AST extraction: 400/1936 uncached files (20%) [4 workers]
+  AST extraction: 500/1936 uncached files (25%) [4 workers]
+  AST extraction: 600/1936 uncached files (30%) [4 workers]
+  AST extraction: 700/1936 uncached files (36%) [4 workers]
+  AST extraction: 800/1936 uncached files (41%) [4 workers]
+  AST extraction: 900/1936 uncached files (46%) [4 workers]
+  AST extraction: 1000/1936 uncached files (51%) [4 workers]
+  AST extraction: 1100/1936 uncached files (56%) [4 workers]
+  AST extraction: 1200/1936 uncached files (61%) [4 workers]
+  AST extraction: 1300/1936 uncached files (67%) [4 workers]
+  AST extraction: 1400/1936 uncached files (72%) [4 workers]
+  AST extraction: 1500/1936 uncached files (77%) [4 workers]
+  AST extraction: 1600/1936 uncached files (82%) [4 workers]
+  AST extraction: 1700/1936 uncached files (87%) [4 workers]
+  AST extraction: 1800/1936 uncached files (92%) [4 workers]
+  AST extraction: 1900/1936 uncached files (98%) [4 workers]
+  AST extraction: 1936/1936 uncached files (100%) [4 workers]
   warning: 16 code file(s) yielded no symbols (0.00 MB) — a data file, or source this extractor models no symbols for: audit_engine/semantic_audit/graph/analysis/__init__.py, audit_engine/semantic_audit/graph/queries/__init__.py, pyproject.toml, tests/fixtures/ae08_gold/app.py, tests/fixtures/ae08_gold/control.py (+11 more)
-[graphify extract] AST extraction incomplete for 1 source(s): /tmp/branch-graphify-worktree-kvfhevwv/stage1-section-uuids/specs/decisions/R8.9.0_runtime_integration_boundary_decision.yaml; failed sources will not replace saved AST records and remain pending for retry.
-[graphify extract] wrote /home/runner/work/_temp/branch-graphify-results/latest/stage1-section-uuids/graphify-out/graph.json: 26019 nodes, 69273 edges, 1283 communities
+[graphify extract] AST extraction incomplete for 1 source(s): /tmp/branch-graphify-worktree-cyhbvtti/stage1-section-uuids/specs/decisions/R8.9.0_runtime_integration_boundary_decision.yaml; failed sources will not replace saved AST records and remain pending for retry.
+[graphify extract] wrote /home/runner/work/_temp/branch-graphify-results/latest/stage1-section-uuids/graphify-out/graph.json: 26054 nodes, 69436 edges, 1278 communities
 [graphify extract] wrote /home/runner/work/_temp/branch-graphify-results/latest/stage1-section-uuids/graphify-out/.graphify_analysis.json
 [graphify extract] next: run `graphify cluster-only /home/runner/work/_temp/branch-graphify-results/latest/stage1-section-uuids` to generate GRAPH_REPORT.md and name communities
 
 
 --- cluster-only ---
 Loading existing graph...
-Graph: 26019 nodes, 69273 edges
+Graph: 26054 nodes, 69436 edges
 Re-clustering...
-Graph has 26019 nodes (above 5000 limit). Building aggregated community view...
-graph.html written (aggregated: 1283 community nodes, 3552 cross-community edges)
+Graph has 26054 nodes (above 5000 limit). Building aggregated community view...
+graph.html written (aggregated: 1278 community nodes, 3509 cross-community edges)
 Tip: run with --obsidian for full node-level detail.
-Done - 1283 communities. GRAPH_REPORT.md, graph.json and graph.html updated.
+Done - 1278 communities. GRAPH_REPORT.md, graph.json and graph.html updated.

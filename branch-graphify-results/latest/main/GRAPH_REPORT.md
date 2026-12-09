@@ -1,4 +1,4 @@
-# Graph Report - main  (2026-12-08)
+# Graph Report - main  (2026-12-09)
 
 ## Corpus Check
 - cluster-only mode — file stats not available
@@ -9,7 +9,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a2eba1d3`
+- Built from commit: `82db6e77`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
