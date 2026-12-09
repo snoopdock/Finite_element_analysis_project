@@ -129,3 +129,7 @@ Required: investigate under finite cap; unresolved means blocker, narrower scope
 
 ## S11 / I3 triage — 2026-12-09
 [S11/I3-LR1](../S11-I3-LR1-software-scientific-correspondence.md) retains MRB-010 actual source/extraction, graph-to-expression, unit/operator, proof and solver correspondence; MRB-004 quantitative residual/error/conditioning only for chosen consumer and precision model. Pinned stage1 publication adapter narrow text profile is a caller/correspondence lead, not established active loss. MF-A-0105..0107 and reused prerequisites PENDING. No necessary actual verification waived, no new package or official OI.
+
+
+## S10 triage — 2026-12-09
+[S10-LR1](../S10-LR1-neurosymbolic-integration.md) retains MRB-008 broader dynamics/relaxation; MRB-004 probability model, dependence and calibration only with concrete consumer need; MRB-010 actual source, encoding, proof/solver receipt and consumer correspondence. MF-A-0108..0110 and reused prerequisites PENDING. No actual solver run or arbitrary orchestration, no essential check waived or new package/official OI.

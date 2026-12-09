@@ -1438,3 +1438,44 @@ Only first edge is proposed proof prerequisite between starters. Others are lead
 **Proposed relations:** RELATED_TO MF-A-0013, MF-A-0053, MF-A-0054, MF-A-0055, MF-A-0105 (pending review).
 
 **Limits and next qualification/correspondence task:** No affine/mixed rotational DOF conversions, general unit ontology, numerical stability or scientific validity. Actual theory, binding, conversion and source correspondence remain necessary.
+
+
+## S10 literature-review delta (2026-12-09)
+
+**Revision 16:** [S10-LR1](../S10-LR1-neurosymbolic-integration.md) adds three PENDING candidates MF-A-0108..0110 (110 total), preserves previous 107 and 452 historical groups. Three R5 sources, 12 base + 12 perturbations, 22 deterministic mock proposals, one executed configuration and one paper-only probabilistic comparison. No independent qualification or engineering admission.
+
+## MF-A-0108 — Strict finite asynchronous ascent terminates in changes but may be locally suboptimal
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S10. **Parents:** MF-32-04, MF-32-06, MF-32-15. **Provenance:** S10-R01 constraint relaxation, footnote 2 and goodness discussion; S10-LR1 §3.1. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite binary x, fixed pair potential G=sum i<j w_ij x_i x_j+sum b_i x_i, single-coordinate strictly improving moves, ties held; complete sweeps for termination criterion.
+
+**Statement/problem and argument/evidence:** Strict increase forbids revisits, at most 2^n−1 changes. No improving coordinate at completed sweep implies coordinate-local optimum, not global. G=3xy−x−y has local 00 score0 and global 11 score1; replayed four states. See [S10-LR1](../S10-LR1-neurosymbolic-integration.md) for evidence and scope.
+
+**Proposed relations:** RELATED_TO MF-A-0007, MF-A-0043, MF-A-0094 (pending review).
+
+**Limits and next qualification/correspondence task:** Not continuous/asymmetric/changing-input or runtime theorem, not global penalty guarantee or hard permission. Actual ranker/solver correspondence unqualified.
+
+## MF-A-0109 — Overlapping proof events require joint-model aggregation
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S10. **Parents:** MF-32-11, MF-27-13, MF-31-08. **Provenance:** S10-R03 §3 p.3; S10-LR1 §3.3 paper-only reconstruction. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite probability space; event H=A∨B from deterministic positive clauses, A,B each event, marginals 4/5,3/5; independence only if stipulated.
+
+**Statement/problem and argument/evidence:** P(H)=P(A)+P(B)−P(A∩B); independent case 23/25, naive sum 7/5 double counts 12/25. Without independence joint bounds [2/5,3/5] give union [4/5,1]. Categorical mutually exclusive choice events are not independent in general. Exact arithmetic on paper, no solver run. See [S10-LR1](../S10-LR1-neurosymbolic-integration.md) for evidence and scope.
+
+**Proposed relations:** RELATED_TO MF-A-0005, MF-A-0006, MF-A-0021, MF-A-0088, MF-A-0103 (pending review).
+
+**Limits and next qualification/correspondence task:** Do not use proof multiplicity as independent evidence, or normalization as calibration. Actual probabilistic choice/event/closure mapping unqualified.
+
+## MF-A-0110 — Probability one need not imply validity over all admissible worlds
+
+**Version/date:** 1 / 2026-12-09. **Type:** Counterexample. **Unit:** S10. **Parents:** MF-31-08, MF-27-13, MF-17-02. **Provenance:** S10-R03 §3 success probability; S10-LR1 §3.3 scope comparison. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite admissible model set {w0,w1}, normalized masses (1,0); event H={w0}.
+
+**Statement/problem and argument/evidence:** P(H)=1 but H false in admissible w1, so not universally valid. Finite full-support measure restores equivalence with truth in every world by positive mass of each countermodel. Analytical witness only. See [S10-LR1](../S10-LR1-neurosymbolic-integration.md) for evidence and scope.
+
+**Proposed relations:** RELATED_TO MF-A-0001, MF-A-0005, MF-A-0031, MF-A-0038, MF-A-0109 (pending review).
+
+**Limits and next qualification/correspondence task:** Probability domain may exclude logical/actual states; no truth, calibration or authority inference even with full support on wrong domain.

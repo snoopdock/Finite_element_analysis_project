@@ -111,3 +111,7 @@ Reassess concrete consumer value, mathematical prerequisites, scope, cost/resour
 
 ## S11 / I3 triage — 2026-12-09
 [S11/I3-LR1](../S11-I3-LR1-software-scientific-correspondence.md) retains CRB-004 actual program and scientific-domain equivalence, active publication/LaTeX equation mapping and independent consumer acceptance; CRB-002 arbitrary vocabulary/theory alignment. The text-only legacy adapter at pinned stage1 is a targeted source observation; inspect active callers and canonical publication model before claiming a defect or extending scope. CRB-005 S09 live LLM evaluation unchanged. No Supervisor implementation, official OI or automatic activation.
+
+
+## S10 triage — 2026-12-09
+[S10-LR1](../S10-LR1-neurosymbolic-integration.md) retains CRB-006 advanced neural learning, autonomous planning and cognitive simulation beyond fixed research profile; CRB-005 real model evaluation remains deferred. Model-free route and hard independent verification remain required for the proposed bounded profile. No automatic activation, new package, official OI or production change.

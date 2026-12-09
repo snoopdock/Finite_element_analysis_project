@@ -1777,3 +1777,7 @@ Owner approved R5; S01-LR1 research accepted within targeted scope. [S01 report]
 
 ## S11 / I3 literature-review delta (2026-12-09)
 [S11/I3-LR1](../S11-I3-LR1-software-scientific-correspondence.md) accepted within scoped research; [active register revision 15](MF-formal-candidates.md) adds three PENDING MF-A-0105..0107 (107 total), previous 104 and all 452 historical groups preserved. 16 shared reference fixtures, S09 mock reused. No independent qualification or engineering admission. S10 next.
+
+
+## S10 literature-review delta (2026-12-09)
+[S10-LR1](../S10-LR1-neurosymbolic-integration.md) accepted within bounded mock/source scope; [active register revision 16](MF-formal-candidates.md) adds three PENDING candidates MF-A-0108..0110 (110 total), prior 107 and 452 groups preserved. 24/24 rows, 22 mock proposals, paper-only probability comparison. No engineering admission or independent qualification. S12 next.
