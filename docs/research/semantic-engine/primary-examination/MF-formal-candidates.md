@@ -1397,3 +1397,44 @@ Only first edge is proposed proof prerequisite between starters. Others are lead
 **Proposed relations:** RELATED_TO MF-A-0009, MF-A-0014, MF-A-0060, MF-A-0098 (pending review).
 
 **Limits and next qualification/correspondence task:** Toy structural model; no actual hidden-state access or causal identification for LLM. MRB-007 deferred; external adjudication unaffected.
+
+
+## S11 / I3 literature-review delta (2026-12-09)
+
+**Revision 15:** [S11/I3-LR1](../S11-I3-LR1-software-scientific-correspondence.md) adds three PENDING candidates MF-A-0105..0107 (107 total), preserves previous 104 and 452 historical groups. Three R5 sources, 16 shared code/science fixtures and reused S09 mock evidence, no independent qualification or engineering admission.
+
+## MF-A-0105 — Guarded two-by-two solver formula and exact residual certificate
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S11 / S03-I/I3. **Parents:** MF-17-07, MF-15-05, MF-32-15. **Provenance:** S11-LR1 §3.1, C04–C06; algebraic reconstruction, not source theorem. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Field Q or R; K=[[a,b],[c,d]], f=(p,q), D=ad−bc≠0, n=(dp−bq,aq−cp); exact arithmetic.
+
+**Statement/problem and argument/evidence:** Kn=Df by expansion; n/D solves. Any two solutions differ by ker K={0}, so unique. Base K=[[2,1],[1,3]], f=(4,7), n=(5,10), D=5; independent elimination agrees, swapped u=(2,1) has r=(1,−2). Zero exact residual means solution even if K singular, not uniqueness. Replay C04–C06. See [S11/I3-LR1](../S11-I3-LR1-software-scientific-correspondence.md) for evidence and scope.
+
+**Proposed relations:** RELATED_TO MF-A-0013, MF-A-0032, MF-A-0055, MF-A-0092 (pending review).
+
+**Limits and next qualification/correspondence task:** No general floating point correctness, conditioning guarantee or actual FEM model adequacy. Actual encoding, units, implementation and source evidence required.
+
+## MF-A-0106 — Consistent singular system has a nonunique affine solution family
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S11 / S03-I/I3. **Parents:** MF-17-07, MF-01-05, MF-15-05. **Provenance:** S11-LR1 §3.2/S07; I3 hidden premise countermodel. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Linear map K over Q or R, particular u0 with Ku0=f; square singular case nontrivial kernel.
+
+**Statement/problem and argument/evidence:** All solutions exactly u0+ker K by subtraction/addition. Singular K=[[1,1],[1,1]], f=(2,2), solutions (0,2),(1,1) have exact zero residual. det zero does not establish inconsistency; inverse-based routine SINGULAR. Nontrivial kernel implies nonunique consistent solutions. See [S11/I3-LR1](../S11-I3-LR1-software-scientific-correspondence.md) for evidence and scope.
+
+**Proposed relations:** RELATED_TO MF-A-0031, MF-A-0032, MF-A-0038, MF-A-0055, MF-A-0105 (pending review).
+
+**Limits and next qualification/correspondence task:** No general singular-system algorithm or claim every singular RHS is consistent; actual assumptions and consistency evidence needed.
+
+## MF-A-0107 — Invertible linear unit-coordinate transport preserves linear-system satisfaction
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S11 / S03-I/I3. **Parents:** MF-02-06, MF-14-08, MF-17-07. **Provenance:** S11-R02 §§2–3 motivates symbol/unit correspondence; S11-LR1 §3.3/S03; own reconstruction. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Declared vector coordinate roles, compatible homogeneous units and invertible diagonal conversion maps D_u,D_f, u=D_u u', f=D_f f'.
+
+**Statement/problem and argument/evidence:** Ku=f iff D_f^−1 K D_u u'=f' by substitution and invertibility. For mm inputs (1000,2000), D_u=I/1000,D_f=I, exact check K u'−1000 f=0; ignoring scale fails. Dimensions alone not sufficient. See [S11/I3-LR1](../S11-I3-LR1-software-scientific-correspondence.md) for evidence and scope.
+
+**Proposed relations:** RELATED_TO MF-A-0013, MF-A-0053, MF-A-0054, MF-A-0055, MF-A-0105 (pending review).
+
+**Limits and next qualification/correspondence task:** No affine/mixed rotational DOF conversions, general unit ontology, numerical stability or scientific validity. Actual theory, binding, conversion and source correspondence remain necessary.

@@ -125,3 +125,7 @@ Required: investigate under finite cap; unresolved means blocker, narrower scope
 
 ## S09 triage — 2026-12-09
 [S09-LR1](../S09-LR1-llm-grounding-and-constrained-inference.md) retains MRB-007 actual internal probes and causal use (access/model/intervention prerequisites not met), MRB-004 optional quantitative calibration and joint uncertainty, MRB-010 actual index/tokenization, scope/permission, receipt and source/consumer correspondence. MF-A-0101..0104 and reused prerequisites PENDING. Mock outcomes do not qualify real model or permission behavior. No new package, official OI or waived necessary obligations.
+
+
+## S11 / I3 triage — 2026-12-09
+[S11/I3-LR1](../S11-I3-LR1-software-scientific-correspondence.md) retains MRB-010 actual source/extraction, graph-to-expression, unit/operator, proof and solver correspondence; MRB-004 quantitative residual/error/conditioning only for chosen consumer and precision model. Pinned stage1 publication adapter narrow text profile is a caller/correspondence lead, not established active loss. MF-A-0105..0107 and reused prerequisites PENDING. No necessary actual verification waived, no new package or official OI.

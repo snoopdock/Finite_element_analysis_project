@@ -66,3 +66,7 @@ Use SKG16 association as an explicit contrast to material implication, all-model
 
 ## S09 contribution to I3 — 2026-12-09
 [S09-LR1](S09-LR1-llm-grounding-and-constrained-inference.md) supplies the bounded typed proposal/checker handoff: path-valid but wrong relation, missing conjunct, stale/wrong-scope evidence, conflict and cutoff distinguished. Deterministic mock only, no live calls, 24/24 checked outcomes; S11 must still establish its bounded domain-specific conditional/factual correspondence. I3 not closed by S09 alone. Reuse MF-A-0038/0014/0102; no additional fixture quota or implementation authorization.
+
+
+## S11 / S03-I/I3 research disposition — 2026-12-09
+[S11/I3-LR1](S11-I3-LR1-software-scientific-correspondence.md) ACCEPTED_WITHIN_SCOPE; three R5 core sources (CPG/OpenMath CDs/OMDoc, targeted versions), LS2/4/5/8/9, one software specimen and one 2x2 scientific model with adverse perturbations, 16/16 named checks (8+8), exact independent elimination and residual, S09 typed mock evidence reused for I3 without new calls/fixtures. I1/I2/I3 annex bounded research dispositions complete. Three new PENDING candidates MF-A-0105..0107 (107 total), prior 104 and 452 historical groups preserved. Stage1 targeted contract/source read, no caller census or actual implementation/consumer validation; independent qualification and scientific authority pending. No Supervisor code, S00, official OI or engineering admission. S10 next on owner continuation.

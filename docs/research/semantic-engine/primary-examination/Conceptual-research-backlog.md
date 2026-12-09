@@ -107,3 +107,7 @@ Reassess concrete consumer value, mathematical prerequisites, scope, cost/resour
 
 ## S09 triage — 2026-12-09
 [S09-LR1](../S09-LR1-llm-grounding-and-constrained-inference.md) retains CRB-005 live representative LLM evaluation, model/decoder access, probe generalization and empirical calibration (not activated); CRB-004 actual software/science relation semantics for S11, CRB-006 advanced integration for separately bounded S10. 24 deterministic mock prompts, not model performance or hidden-belief evidence. No new package or official OI.
+
+
+## S11 / I3 triage — 2026-12-09
+[S11/I3-LR1](../S11-I3-LR1-software-scientific-correspondence.md) retains CRB-004 actual program and scientific-domain equivalence, active publication/LaTeX equation mapping and independent consumer acceptance; CRB-002 arbitrary vocabulary/theory alignment. The text-only legacy adapter at pinned stage1 is a targeted source observation; inspect active callers and canonical publication model before claiming a defect or extending scope. CRB-005 S09 live LLM evaluation unchanged. No Supervisor implementation, official OI or automatic activation.
