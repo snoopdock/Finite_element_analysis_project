@@ -789,6 +789,24 @@ F2J5_CLOSURE_ORIGINALS = {
 # R3d.5 acceptance/decision documentation before historical reconstruction.
 # R3e.2 adds one opt-in runtime module, qualification and exact package delta.
 # R3e.2 census correction preserves the failed measured tree exactly.
+# R3e.3 and post-measurement R3e.2 acceptance documentation.
+OI10_R3E3_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "8a1d54f41e57c63f5c1bf859498fbe5061dd41de",
+    "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "77715b34fc948dae407bc9a1ff0b0f6a3f6e8a3f",
+    "tests/structural_organization/test_f1_packaging_baseline.py": "313bb5f8b6e4e9ce2dcf60201f69c1f3ce56f2c6",
+    "tests/structural_organization/test_f2b3_packaging_integrity.py": "22b75b6f174c69df369ae54187a565af29ddfa30",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "fbc524ce8125abef00bce8e29257a6925fa460f6",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "346b4745962f3a8f7cd293386e26e03349ce62cf"
+}
+OI10_R3E3_ADDITIONS = {"audit_engine/semantic_audit/evolution/envelope_preparation.py", "tests/structural_organization/test_oi10_r3e3_envelope_preparation.py", "validation/profiles/G3.0.92.yaml", "docs/audit-engine/AE-46-S1.21-OI-10-R3e.3-Policy-Preserving-Dispatch-Preparation.md"}
+OI10_R3E3_BASE_TREE = "9531d5aec2f325a46d42fafcf3713111bd77e53d"
+OI10_R3E2_ACCEPTANCE_ORIGINALS = {
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "1d4f9977ef4d2a6c32686230cb454dd87b06142e",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "73526cfd5931a56fc2f116226a7a3421272b3d56",
+    "docs/audit-engine/AE-46-S1.21-OI-10-R3e.2-Independent-Envelope-Admission.md": "d6363680ef9cfb608ffe4c58c7c7d557b169cc9a",
+}
+OI10_R3E2_MEASURED_TREE = "6718228e15eacf8f02454db6616f7ca0bfb5a1a4"
+
 OI10_R3E2_CORRECTION_ORIGINALS = {
     "tests/structural_organization/test_f2k6c3_consumer_conformance.py": "7e525e395361c0c962febc15a38f9750a6e75ff4",
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "ac88a43f087eb8758c73bc31c071ac66669b75a8",
@@ -1594,7 +1612,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2727
+EXPECTED_ENTRY_COUNT = 2731
 
 
 def blob_id(data):
@@ -1688,7 +1706,11 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
-    failed_admission = restore_rows(rows, OI10_R3E2_CORRECTION_ORIGINALS, set())
+    accepted_admission = restore_rows(rows, OI10_R3E3_ORIGINALS, OI10_R3E3_ADDITIONS)
+    assert git_tree(accepted_admission) == OI10_R3E3_BASE_TREE
+    measured_admission = restore_rows(accepted_admission, OI10_R3E2_ACCEPTANCE_ORIGINALS, set())
+    assert git_tree(measured_admission) == OI10_R3E2_MEASURED_TREE
+    failed_admission = restore_rows(measured_admission, OI10_R3E2_CORRECTION_ORIGINALS, set())
     assert git_tree(failed_admission) == OI10_R3E2_FAILED_TREE
     accepted_consumer = restore_rows(failed_admission, OI10_R3E2_ORIGINALS, OI10_R3E2_ADDITIONS)
     assert git_tree(accepted_consumer) == OI10_R3E2_BASE_TREE
@@ -1795,6 +1817,8 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_r3e3_reconstructed_acceptance_base_tree", OI10_R3E3_BASE_TREE)
+    record_testsuite_property("oi10_r3e3_reconstructed_measured_r3e2_tree", OI10_R3E2_MEASURED_TREE)
     record_testsuite_property("oi10_r3e2_correction_reconstructed_failed_tree", OI10_R3E2_FAILED_TREE)
     record_testsuite_property("oi10_r3e2_reconstructed_acceptance_base_tree", OI10_R3E2_BASE_TREE)
     record_testsuite_property("oi10_r3e2_reconstructed_measured_r3e1_tree", OI10_R3E1_MEASURED_TREE)
@@ -2608,6 +2632,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert admission["target_tests"] == consumer["target_tests"] + ["tests/structural_organization/test_oi10_r3e2_envelope_admission.py"]
     assert len(set(admission["target_tests"])) == 125
     assert admission["regression"] == consumer["regression"]
+    preparation = profile("G3.0.92")
+    assert preparation["id"] == "G3.0.92"
+    assert preparation["target_tests"] == admission["target_tests"] + ["tests/structural_organization/test_oi10_r3e3_envelope_preparation.py"]
+    assert len(set(preparation["target_tests"])) == 126
+    assert preparation["regression"] == admission["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():
