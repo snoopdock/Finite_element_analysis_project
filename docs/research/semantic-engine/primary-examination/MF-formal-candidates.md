@@ -500,3 +500,119 @@ Only first edge is proposed proof prerequisite between starters. Others are lead
 **Proposed relations:** RELATED_TO MF-A-0012, MF-A-0014, MF-A-0023, MF-A-0025, MF-A-0032.
 
 **Limits and next qualification/correspondence task:** Not a universal necessary condition for all factual truth, nor a proof that eligibility guarantees truth. Gate is proposed research policy, not production admission authority. Reconcile B1 conflict quarantine; require actual proof/coverage/grounding in I2/I3 before engineering application.
+
+## S03/I2-LR1 — progressive candidate extraction (2026-12-09)
+
+**Revision 6:** 38 prior atomic records preserved, eight additions MF-A-0039..0046, 46 total, all PENDING. [S03/I2 report](../S03-I2-LR1-finite-positive-inference.md) supplies source scope, LS2/4/5/8/9, one scoped finite positive ground profile, 64 graph cases plus 12 controls and reproducible reference code. These are standard/scoped reconstructions, not claims of mathematical novelty or independently qualified proofs. All new entries v1, reviewer unassigned, work QUEUED, engineering admission NONE. MF-A-0002 is selected as a central proof obligation and given a complete elementary argument sketch in the report; no duplicate closure record or promotion. MF-A-0008/0019 remain broader carrier correspondence obligations. MF-A-0023..0030 and MF-A-0032/0034/0038 retain signed evidence, receipt and authority boundaries. MF-A-0045 is a regime-specific application of earlier model-family results; consider consolidation in formal qualification. MF-A-0046 is a limited analytic extension, not adoption of recursive SHACL or additional test suite. I3 remains pending.
+
+## MF-A-0039 — Finite function-free typed grounding bound
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S03 / S04. **Parents:** MF-06-09, MF-22-09, MF-19-08. **Provenance:** S03-R01 Appendix A finite closure (different, RDF-specific scope); our finite rule fragment. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite nonempty typed constant domains D_t, fixed finite predicate signatures of arity k_i with argument sorts t_ij, no term-generating functions, no existential heads; finite rules with typed variables, every head variable occurs in body, all constants admitted. Treat symbolic ground atoms as distinct tokens, not an assumption of real referent identity.
+
+**Statement/problem:** Number N of well-typed ground atoms is at most sum_i product_j |D_tij| (nullary empty product 1); a rule with variables of sorts t_1..t_m has at most product_j |D_tj| ground instances. Ground closure stays in finite universe. For fixed signatures and bounded variable count this is a finite polynomial bound in domain sizes, not a practical resource guarantee.
+
+**Argument/evidence:** Count Cartesian products, rule substitutions and finite unions. Reachability experiment uses 18 atom tokens (two binary predicates on three constants), nine base and 27 transitivity instances; no generic grounding compiler or arbitrary typing checker executed. F08 checks explicit ground inventory boundary. See S03/I2-LR1 for scope and replay. Not independent proof qualification.
+
+**Proposed relations:** RELATED_TO MF-A-0002, MF-A-0015, MF-A-0019.
+
+**Limits and next qualification/correspondence task:** No RDF/RDFS completeness, no closed-world claim for actual entities or arbitrary FOL Herbrand adequacy; semantic profile here explicit ground propositional. Side conditions, equality and typed substitution require later verification. Finite may still be expensive; bound is not measured performance.
+
+## MF-A-0040 — Ground Horn closure equals positive atomic consequence in its exact propositional profile
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S03 / S08-B. **Parents:** MF-06-09, MF-22-09, MF-30-07. **Provenance:** S03-R01 §§3,9 and App A; S03-R02 §§3–4; standard finite Horn reconstruction. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite ground atoms V, admitted seed S0 and finite positive definite ground rules P→h, all within V; each rule interpreted as classical implication of conjunction of P; model family all subsets of V satisfying facts and rules. No negation, constraints, equality theory or extra axioms.
+
+**Statement/problem:** Let L=lfp of inflationary F from S0. For a∈V, T=S0∪R entails a iff a∈L. L is the least model, so lack of membership establishes nonentailment in this exact profile, not entailment of negation.
+
+**Argument/evidence:** Every model contains S0 and is closed under R, hence contains L by induction. L satisfies all facts/rules and is itself a model. MF-A-0002 already gives termination and least closure; no duplicate record for iteration theorem. All 64 reach profiles compare with paths and validate receipts, not an exhaustive independent classical-model enumeration. See S03/I2-LR1 for scope and replay. Not independent proof qualification.
+
+**Proposed relations:** REQUIRES MF-A-0002, MF-A-0001 (proposed); RELATED_TO MF-A-0027.
+
+**Limits and next qualification/correspondence task:** Atomic queries only, no additional model-class constraints or actual-world truth; absence of proof in cutoff not nonentailment. Soundness of admitted domain rules to source world remains MF-A-0014/0034. Proof sketch pending independent qualification.
+
+## MF-A-0041 — Grounded finite proof sequences characterize positive least closure
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S03 / S08-B maintenance. **Parents:** MF-04-04, MF-09-04, MF-22-09, MF-30-07. **Provenance:** S03-R02 §4 self-recursion and §5 level assignments; our fixed positive ground specialization. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Same profile as MF-A-0040. A sequence of distinct newly derived atoms with each step tied to admitted rule whose full premises are in seeds or earlier steps. Seed membership or empty-premise rule is base. Define rank 0 for seeds, rank 1+max predecessor rank for a chosen nonseed rule (empty max 0).
+
+**Statement/problem:** a∈L iff a is a seed or has a finite checked grounded proof sequence. Equivalent existence of finite selected support DAG with strict increasing rank on chosen body-to-head dependencies and leaves licensed by seeds/empty rules. Supported cyclic sets alone are insufficient.
+
+**Argument/evidence:** Soundness by induction on proof steps. Completeness choose first synchronous derivation round for each nonseed a, premises earlier; sort selected closure atoms by round, select witnessing rules. Positive self p→p without seed and mutual cycle p→q,q→p cannot derive either. F02/F03/F06/F09 and all 64 receipt replays. Rank not required for every possible alternative edge, only selected proof. See S03/I2-LR1 for scope and replay. Not independent proof qualification.
+
+**Proposed relations:** REQUIRES MF-A-0002, MF-A-0019, MF-A-0032 (proposed); RELATED_TO MF-A-0040.
+
+**Limits and next qualification/correspondence task:** No general stable-model/well-founded SHACL equivalence, no signed default calculus, no unique proof. Domain validity separate, actual DAG graph representation and receipt identity need later correspondence. Empty-body step rank convention fixed.
+
+## MF-A-0042 — Derivability plus closure is an exact finite saturation certificate
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S03 / S05. **Parents:** MF-19-07, MF-19-08, MF-22-09, MF-30-07. **Provenance:** S03-R01 App A exhaustion; S03-R02 §3; our finite certificate. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Fixed finite V,S0,R as above. Candidate X⊆V containing S0. Independently validate a grounded sequence deriving exactly X from S0; additionally check every rule with P⊆X has h∈X.
+
+**Statement/problem:** Both checks hold iff X=L (for existence of a suitable certificate). For an individual provided certificate, sound valid trace plus closed X suffices. Sound partial trace alone implies X⊆L, closure alone implies L⊆X, neither alone ensures equality.
+
+**Argument/evidence:** Combine both inclusions by MF-A-0002/0041. F07 checked partial cap not closed; F12 closed unsupported superset cannot pass trace; all 64 cases replay sequence and check every rule. Rechecking false COMPLETE flag independently refused. Certificate checker not producer; written by same analyst, not third-party independent verification. See S03/I2-LR1 for scope and replay. Not independent proof qualification.
+
+**Proposed relations:** REQUIRES MF-A-0002, MF-A-0041; RELATED_TO MF-A-0025, MF-A-0038.
+
+**Limits and next qualification/correspondence task:** No claim engine search exhaustive for ungrounded schema without complete grounding inventory. Execution stop distinct from verified saturation; if cap yields fully checked closed set, mathematical completeness may be established, but operational policy may retain HOLD. Our pilot only labels COMPLETE on completed scan. No automatic negative observation.
+
+## MF-A-0043 — Productive rule scheduling invariance and finite progress bound
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S03 / S08-B. **Parents:** MF-06-09, MF-30-07, MF-30-08. **Provenance:** S03-R01 App A exhaustion; S03-R02 §3 monotone operators; our asynchronous finite Horn result. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Fixed finite V,S0,R. Each productive step adds a previously absent h with P⊆current S; no deletion, context/eligibility or rule change. Schedule stops only when all rules closed, or records cutoff. Full-scan scheduler examines every rule once per pass in fixed order.
+
+**Statement/problem:** At most |V∖S0| productive additions. Any completed closed productive schedule returns L, regardless of rule order. A full-scan scheduler with change detection needs at most |V∖S0|+1 scans, including final no-change scan. Alternate schedules may retain different valid proof traces.
+
+**Argument/evidence:** Every productive addition is in L by induction; closure implies superset L. Each changing full scan adds at least one atom. All 64 profiles forward/reverse order compare and verify, F11 different witness IDs with same closure. Infinite idle/unfair schedule not covered. See S03/I2-LR1 for scope and replay. Not independent proof qualification.
+
+**Proposed relations:** REQUIRES MF-A-0002, MF-A-0042; RELATED_TO MF-A-0025.
+
+**Limits and next qualification/correspondence task:** No bound on agenda attempts, wall time or memory beyond fixed full-scan model; full scans cost rule/premise checks. Revisions and retractions not monotone; no convergence guarantee under arbitrary nonmonotone semantics.
+
+## MF-A-0044 — Positive-length reachability correspondence for a specific rule schema
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S03 / S05. **Parents:** MF-19-07, MF-22-08, MF-06-09. **Provenance:** S03-R02 §2 Table 1 path semantics; our explicit schema (positive-length not reflexive star). **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite directed graph G=(C,E). Exact seeds EDGE(a,b) iff (a,b)∈E. Ground all EDGE(x,y)→REACH(x,y) and REACH(x,y)∧REACH(y,z)→REACH(x,z) over C. No other rules. Use nonempty walks, allow repeated vertices/edges.
+
+**Statement/problem:** REACH(a,b)∈L iff a nonempty walk from a to b exists. If n=|C|≥1, shortest such walk has length ≤n (≤n−1 for distinct endpoints). Self reach needs a positive cycle or self-edge, not a reflexive zero-length convention.
+
+**Argument/evidence:** Soundness by concatenation induction; completeness induction on walk length splitting final edge. Shortest walk removes repeated internal cycles; for equal endpoints retain a simple nonempty cycle. All 64 loop-free directed edge subsets on three nodes checked against explicit original-edge walk enumeration lengths 1..3, including cycles. No generic path→logical implication promotion. See S03/I2-LR1 for scope and replay. Not independent proof qualification.
+
+**Proposed relations:** REQUIRES MF-A-0002, MF-A-0040; RELATED_TO MF-A-0019, MF-A-0022.
+
+**Limits and next qualification/correspondence task:** Only stipulated EDGE and REACH meaning/profile. RDFS subproperty/subclass includes declared reflexivity on categories; no claim all relation kinds transitive. Walk output may be infinite although endpoint pairs finite. Actual graph query backend correspondence not tested.
+
+## MF-A-0045 — Semantic regime strengthening and entailment direction
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S03 / S04. **Parents:** MF-01-02, MF-16-04, MF-04-02. **Provenance:** S03-R01 §3, §§8.1/9.2, RDFS semantic conditions; our general model-family reconstruction. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Aligned satisfaction relation for common admissible syntax, K_strong⊆K_weak, same recognized datatype profile if RDF example. Both model families restricted to same premise/query language.
+
+**Statement/problem:** Γ⊨_weak b implies Γ⊨_strong b; converse can fail. Every weak entailment survives restriction of models, but additional strong entailments need not hold in weaker regime.
+
+**Argument/evidence:** Universal quantification over subset. RDF 1.1 §9.2 explanatory sentence reverses direction, inconsistent with its definitions and next example (rdfs:Resource). Retain as source discrepancy, use mathematical direction; no new enumeration beyond 76 cap. Existing MF-A-0012 covers nonempty refinement; this record is scoped entailment-regime application rather than a new independent general theorem. See S03/I2-LR1 for scope and replay. Not independent proof qualification.
+
+**Proposed relations:** RELATED_TO MF-A-0001, MF-A-0012, MF-A-0034.
+
+**Limits and next qualification/correspondence task:** Syntax incompatibilities, altered denotations, cross-profile maps and empty class require explicit handling. No automatic full RDF adoption. Later consolidate with MF-A-0012 if redundant during qualification; no source correction committed outside report.
+
+## MF-A-0046 — Exact interval semantics for finite cardinality thresholds
+
+**Version/date:** 1 / 2026-12-09. **Type:** Proposition. **Unit:** S03 / S04 / S08. **Parents:** MF-19-05, MF-17-05, MF-07-11. **Provenance:** S03-R02 §4 Table 3; our finite independent-completion reconstruction. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Finite set B of distinct fixed successors; L⊆U⊆B lower/upper possible membership sets for one shape, all completions X with L⊆X⊆U admissible; threshold integer n≥1.
+
+**Statement/problem:** At-least-n test is definitely true iff |L|≥n, definitely false iff |U|<n, unknown otherwise. This three-state interval decision is exact over independent completions and precision-monotone. On exact interval L=U agrees with two-valued cardinality.
+
+**Argument/evidence:** Extremal completions L and U attain min/max; narrowing raises lower count or lowers upper count. Extracted Table 3 false branch counts values ≤_t u (f or u) under f≤u≤t, not possible-true u or t. Witness B one false successor, n=1: extracted formula gives unknown rather than false; exactness fails on diagonal. Screenshots unavailable; extraction seen in arXiv and author copy search, not confirmed typography. Proposed corrected comparison ≥_t u; analytical only (not additional fixture). See S03/I2-LR1 for scope and replay. Not independent proof qualification.
+
+**Proposed relations:** RELATED_TO MF-A-0012, MF-A-0023, MF-A-0028.
+
+**Limits and next qualification/correspondence task:** This is a three-valued consistent interval, not B1 four-sign ledger. With constrained completions, bounds can be sound but not exact unless extrema feasible. No general AFT theorem proof or SHACL implementation; preserve anomaly for S04 if cardinality selected. No automatic cardinality inference from incomplete graph.

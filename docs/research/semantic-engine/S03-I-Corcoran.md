@@ -52,3 +52,6 @@ See [durable second-pass analysis](Source-review-R4.md) for precise source and s
 
 ## S03-I/I1 research disposition — 2026-12-09
 [I1-LR1](S03-I-I1-LR1-implication-and-consequence.md) ACCEPTED_WITHIN_SCOPE; three R5 core sources, LS2/4/5/8/9, relation-kind matrix, twenty bounded reference cases passed, eight new PENDING MF candidates (38 total), 452 historical groups unchanged. I1 phase closed only, S03 and full S03-I annex not complete; I2 shares S03 fixtures, I3 shares S09/S11. Next S03/I2 upon owner continuation. No additional reading unit, production code, independent proof qualification, S00 or implementation. Prior status wording historical.
+
+## S03/I2 research disposition — 2026-12-09
+[S03/I2-LR1](S03-I2-LR1-finite-positive-inference.md) ACCEPTED_WITHIN_SCOPE; two R5 core sources, LS2/4/5/8/9, one finite positive ground Horn research profile, 64 graph inventories +12 controls passed, eight new PENDING candidates (46 total), 452 historical groups unchanged. MF-A-0002 selected proof obligation, not independently qualified. S03 core/I2 closed; full S03-I annex still awaits I3 shared with S09/S11. Next S04 on owner continuation, then S07 before B2/B3. No new reading unit for I2, no implementation, S00 or official OI. Earlier status wording historical.

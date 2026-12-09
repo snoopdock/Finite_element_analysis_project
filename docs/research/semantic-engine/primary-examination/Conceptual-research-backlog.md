@@ -75,3 +75,6 @@ Reassess concrete consumer value, mathematical prerequisites, scope, cost/resour
 
 ## S03-I/I1 review checkpoint — 2026-12-09
 [I1-LR1](../S03-I-I1-LR1-implication-and-consequence.md) retains CRB-003 for broader causal/pragmatic/explanatory/counterfactual semantics. Ground-consequence and ground-judgment remain distinct candidate relation families without admitted calculus. Revisit only with exact consumer question, declared semantics/evidence and finite verification scope. I1 matrix and required proof authority remain active research, not waived. No new package or official OI.
+
+## S03/I2 review checkpoint — 2026-12-09
+[S03/I2-LR1](../S03-I2-LR1-finite-positive-inference.md) retains CRB-002 for unrestricted ontology/RDF/SHACL and graph correspondence, CRB-003 for broader relation semantics. No adoption of RDF or recursive SHACL; cardinality/validation distinctions retained for S04, no automatic entailment from adjacency or actual-source authority from model witness. Required scoped correspondence not waived. No new package or official OI.

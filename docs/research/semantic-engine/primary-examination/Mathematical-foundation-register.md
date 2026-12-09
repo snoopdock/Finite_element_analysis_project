@@ -1736,3 +1736,7 @@ Owner approved R5; S01-LR1 research accepted within targeted scope. [S01 report]
 ## S03-I/I1 literature-review delta (2026-12-09)
 
 [I1-LR1](../S03-I-I1-LR1-implication-and-consequence.md) accepted within bounded research scope. [Active candidate register revision 5](MF-formal-candidates.md) adds MF-A-0031..0038 (38 total, all PENDING); original 452 groups and prior 30 atomics retained. 20 bounded cases with replay code and scoped implication matrix. I1 only; I2/I3 pending; next S03/I2 on owner continuation. No engineering admission or S00.
+
+## S03/I2 literature-review delta (2026-12-09)
+
+[S03/I2-LR1](../S03-I2-LR1-finite-positive-inference.md) accepted within bounded scope. [Active candidate register revision 6](MF-formal-candidates.md) adds MF-A-0039..0046 (46 total, all PENDING); original 452 groups and 38 prior atomic candidates preserved. MF-A-0002 selected for finite profile, proof sketch and replay evidence documented without promotion. 64 directed graph inventories +12 controls, I2 shares S03; I3 pending. Next S04 on owner continuation. No engineering admission or S00.

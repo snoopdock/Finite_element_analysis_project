@@ -93,3 +93,6 @@ Required: investigate under finite cap; unresolved means blocker, narrower scope
 
 ## S03-I/I1 review checkpoint — 2026-12-09
 [I1-LR1](../S03-I-I1-LR1-implication-and-consequence.md) retains MRB-001/005 for higher-order, unrestricted quantified and substitutional/infinitary metatheorems and MRB-010 for exhaustive dependency reconciliation. Historical Goldbach/FOL consequence distinction documented without adjudicating independence, broad metatheorems or source history. MF-A-0031..0038 PENDING; necessary scoped proofs and receipt correspondence not waived. Next S03/I2 within existing cap, no expanded corpus or proof marathon. No new package/official OI.
+
+## S03/I2 review checkpoint — 2026-12-09
+[S03/I2-LR1](../S03-I2-LR1-finite-positive-inference.md) retains MRB-005/006 for general recursive SHACL/AFT, nonmonotonic, stratified, quantified and maintenance extensions, MRB-010 for exhaustive dependencies and graph-operation correspondence. Explicit finite Horn MF-A-0002/0039..0046 pending independent qualification; not deferred if required by selected profile. Source Table3 cardinality discrepancy preserved, future S04 assessment if needed. No new package or waived proof, no implementation or OI.
