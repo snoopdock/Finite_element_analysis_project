@@ -55,3 +55,10 @@ See [durable second-pass analysis](Source-review-R4.md) for precise source and s
 
 ## S03/I2 research disposition — 2026-12-09
 [S03/I2-LR1](S03-I2-LR1-finite-positive-inference.md) ACCEPTED_WITHIN_SCOPE; two R5 core sources, LS2/4/5/8/9, one finite positive ground Horn research profile, 64 graph inventories +12 controls passed, eight new PENDING candidates (46 total), 452 historical groups unchanged. MF-A-0002 selected proof obligation, not independently qualified. S03 core/I2 closed; full S03-I annex still awaits I3 shared with S09/S11. Next S04 on owner continuation, then S07 before B2/B3. No new reading unit for I2, no implementation, S00 or official OI. Earlier status wording historical.
+
+
+## SKG16 supplemental research cross-reference — 2026-12-09
+
+Use SKG16 association as an explicit contrast to material implication, all-model consequence, epistemic hypothesis and explanatory abduction. A high conditional frequency or a chain of overlaps does not establish a deductive argument; P2 §1.5 denominator correction is statistical, not a logical implication result (MF-A-0088). Reuse S03-I/I1 distinctions, preserve I2 profile and I3 handoff.
+
+[Canonical reconciliation](S06-S11-SKG16-supplement-reconciliation.md) §§2–7 maps all local keys to the existing MF register; [Pass 1](supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass1.md), [Pass 2](supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass2.md) and [Pass 3](supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass3.md) preserve the original evidence. Supplemental intake only: R5 core/caps and existing dispositions unchanged; no independent qualification, actual consumer verification, production implementation or new OI.

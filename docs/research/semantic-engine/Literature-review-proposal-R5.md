@@ -191,3 +191,7 @@ R5 approved for bounded research-only literature review. [S01-LR1](S01-LR1-found
 
 ## SKG16 supplemental research intake — 2026-12-09
 [Three-pass reconciliation](S06-S11-SKG16-supplement-reconciliation.md) records separately authorized supplemental research primarily for S06 and cross-referenced to S11, LS2/4/5/8/9, all three reference scripts replayed, 21 local mathematical keys mapped to eleven new PENDING candidates (MF-A-0081..0091; 91 total) and nine existing-record refinement routes; MF05/MF13 consolidated. Original 452 groups and 80 prior candidates preserved. Exact P2/P3 archived; P1 exact archive transfer pending, local original and hashes retained. Historical implementation correspondence, independent qualification and actual consumer evidence unresolved. S05 closure not recorded at baseline; no S06/S11 closure, R5 core substitution/fixture expansion, S00, official OI or implementation. Normal sequence unchanged; use supplemental findings only within authorized future units.
+
+
+## SKG16 supplemental archive completion — 2026-12-09
+[Reconciliation](S06-S11-SKG16-supplement-reconciliation.md) records exact three-pass archive and direct packet-level routing. Historical P1 archive-pending note superseded. No new reading unit, MF candidate or fixture allocation. Continue core research in approved dependency order; no S06/S11 closure from this supplement.

@@ -51,3 +51,10 @@ See [durable second-pass analysis](Source-review-R4.md) for precise source and s
 
 ## S08-B revision/B3 research disposition — 2026-12-09
 [B3-LR1](S08-B-B3-LR1-belief-revision.md) ACCEPTED_WITHIN_SCOPE; U21 and AGM 1985, LS2/4/5/8/9, exactly two policies on four fixed conflicts using B2 inventory, independent direct subset vs kernel-incision checks, eight policy outcomes and forty admission controls passed. Ten new PENDING candidates MF-A-0071..0080 (80 total), 452 historical groups unchanged. Full source scan collation and independent qualification pending; no full AGM, actual engine/receipt test, S00, official OI or implementation. B1/B2/B3 bounded research phases disposed; next S05 on owner continuation. Earlier status wording historical.
+
+
+## SKG16 supplemental research cross-reference — 2026-12-09
+
+SKG association hypotheses enter a separate context, not an accepted commitment. A changed score or omitted candidate does not license contraction, and equal posting sets do not establish history or retraction equivalence. P3 §7.1 separates discovery, domain verification and authority receipts; reuse MF-A-0061/0069/0070/0079 and the B2/B3 protection and suspension boundary. No new belief ledger or numerical policy.
+
+[Canonical reconciliation](S06-S11-SKG16-supplement-reconciliation.md) §§2–7 maps all local keys to the existing MF register; [Pass 1](supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass1.md), [Pass 2](supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass2.md) and [Pass 3](supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass3.md) preserve the original evidence. Supplemental intake only: R5 core/caps and existing dispositions unchanged; no independent qualification, actual consumer verification, production implementation or new OI.

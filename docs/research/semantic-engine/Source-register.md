@@ -72,3 +72,7 @@ Unrecorded hash prefixes deliberately omitted rather than guessed. Local invento
 
 ## Supplemental source SKG16 — 2026-12-09
 Grainger, AlJadda, Korayem, Smith, *The Semantic Knowledge Graph: A compact, auto-generated model for real-time traversal and ranking of any relationship within a domain*, DSAA 2016, DOI [10.1109/DSAA.2016.51](https://doi.org/10.1109/DSAA.2016.51), arXiv:1609.00464v2, supplied PDF SHA-256 0138398fe404c0c6c23ebf2059a22737842b8485e2d980f097596ee7813230c9. [Three-pass reconciliation](S06-S11-SKG16-supplement-reconciliation.md) includes exact source and report manifest, LS2/4/5/8/9, formula and domain correspondence limits. Supplemental only: primary S06, cross-reference S11 and related units; no new U-series core or mandatory reading, R5 sources/caps unchanged. Original ScholarGPT failures and unavailable historical implementation disclosed.
+
+
+### SKG16 archive completion — 2026-12-09
+The exact [Pass 1](supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass1.md), [Pass 2](supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass2.md) and [Pass 3](supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass3.md) Markdown reports are retained as a single supplemental source lineage. [Reconciliation](S06-S11-SKG16-supplement-reconciliation.md) includes their hashes, direct unit links and unchanged historical source-code/qualification limitations. No duplicate U-series entry.
