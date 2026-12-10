@@ -125,3 +125,7 @@ R5 approved by owner for bounded research review, not implementation. [S01-LR1](
 
 ## R6-SG owner-approved research programme — 2026-12-10
 [Roadmap](Literature-review-proposal-R6-SG.md) and [core source acquisition list](R6-SG-source-acquisition.md) approved for bounded research preparation. Eight units, nine source lineages, LS2/4/5/8/9, two rounds/unit and ≤96 named fixtures. Semantic representation and implementation portfolio: suitability by function/semantic requirements, not one mandatory winning model or performance contest. SG01 not started. R5 complete within scope; 25-record qualification proposal to be reassessed after SG08. Owner selected S12 Approach B but placed migration on hold; QF1–QF3 and S00 remain held. No production or official OI change.
+
+
+### R6-SG source intake — 2026-12-10
+All nine owner-supplied PDF lineages received and opened; [intake manifest](R6-SG-source-acquisition.md#owner-supplied-corpus-intake--2026-12-10) records exact copy hashes, editions, page counts and localized extraction/version limitations. Core book received. SG01 not started; no research scope expansion, no PDFs in Git, no MF/engineering status change.
