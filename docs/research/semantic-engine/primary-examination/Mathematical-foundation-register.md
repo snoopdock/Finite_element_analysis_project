@@ -1785,3 +1785,7 @@ Owner approved R5; S01-LR1 research accepted within targeted scope. [S01 report]
 
 ## S12 closure and proposed qualification routing — 2026-12-09
 [S12-LR1](../S12-LR1-architectural-reconciliation.md) integrates all R5 units without new atomic theorem quota. [Revision 16 active register](MF-formal-candidates.md) remains exactly 110 PENDING records; all 452 historical grouped entries preserved. [First qualification tranche proposal](MF-S12-qualification-proposal.md) routes 25 selected pending IDs (23 roots + 2 parsed prerequisites) for owner review, explicit dependency metadata checked only. Other 85 retain existing records/dispositions; no independent qualification or engineering admission, no mandatory bulk proof. S00 blocked; selected actual correspondence required at gate.
+
+
+## SG01 literature-review delta (2026-12-10)
+[SG01-LR1](../SG01-LR1-representation-foundations.md) accepted within scoped research; [active register revision 17](MF-formal-candidates.md) adds one PENDING MF-A-0111 (111 total). Prior 110 and all 452 historical groups preserved. 12/12 reference fixtures; no independent qualification or engineering admission. SG02 next.

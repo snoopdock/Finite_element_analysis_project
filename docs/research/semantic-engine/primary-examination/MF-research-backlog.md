@@ -141,3 +141,7 @@ Required: investigate under finite cap; unresolved means blocker, narrower scope
 
 ## R6-SG preparation — 2026-12-10
 [Approved R6-SG roadmap](../Literature-review-proposal-R6-SG.md) uses existing MRB packages for scope-dependent deferrals; provisional routing in roadmap, not new mathematical dispositions. Full Beta/Gamma, unrestricted chase, nonmonotone reasoning, advanced graph rewriting/categorical theory, numeric/LLM/neural extensions beyond chosen profiles deferred as applicable. Essential selected proof/correspondence cannot be waived. No new MF IDs, package or independent qualification; SG01 not started.
+
+
+## SG01 bounded triage — 2026-12-10
+[SG01](../SG01-LR1-representation-foundations.md) adds MF-A-0111 (pending), reuses exact record and operation-relative equivalence candidates. MRB-010 general canonicalization and comprehensive correspondence beyond selected profiles deferred; actual selected codec, role/ID/occurrence/version/source correspondence mandatory before engineering. MRB-001 unrestricted quantified/modal validity and full CL/IKL/calculus deferred, not bounded SG03/04 semantics. No new package, official OI or qualification.

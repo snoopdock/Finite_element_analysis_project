@@ -129,3 +129,7 @@ R5 approved by owner for bounded research review, not implementation. [S01-LR1](
 
 ### R6-SG source intake — 2026-12-10
 All nine owner-supplied PDF lineages received and opened; [intake manifest](R6-SG-source-acquisition.md#owner-supplied-corpus-intake--2026-12-10) records exact copy hashes, editions, page counts and localized extraction/version limitations. Core book received. SG01 not started; no research scope expansion, no PDFs in Git, no MF/engineering status change.
+
+
+## SG01-LR1 — 2026-12-10
+[SG01 report](SG01-LR1-representation-foundations.md) ACCEPTED_WITHIN_SCOPE: Woods BBN 1975 report and Sowa 2008 Ch.5, LS2/4/5/8/9, 12/12 bounded synthetic fixtures. Primitive signature and two exact restricted record encodings (binary direct edge and role-labelled incidence); logical regions/binding and term semantics deferred to planned units. No universal model or canonicalizer assumed. One new pending MF-A-0111 (computable canonical form iff decidable equivalence under enumerable syntax); prior 110 active and 452 historical records preserved. SG02 next; Approach B, QF and S00 held; no engineering or official OI change.

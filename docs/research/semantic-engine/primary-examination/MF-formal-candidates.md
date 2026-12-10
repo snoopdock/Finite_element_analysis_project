@@ -1479,3 +1479,21 @@ Only first edge is proposed proof prerequisite between starters. Others are lead
 **Proposed relations:** RELATED_TO MF-A-0001, MF-A-0005, MF-A-0031, MF-A-0038, MF-A-0109 (pending review).
 
 **Limits and next qualification/correspondence task:** Probability domain may exclude logical/actual states; no truth, calibration or authority inference even with full support on wrong domain.
+
+
+## Revision 17 — SG01 representation foundations (2026-12-10)
+One new PENDING candidate, MF-A-0111; 111 active records total. Prior 110 unchanged. [SG01-LR1](../SG01-LR1-representation-foundations.md) provides source locators, scoped reconstruction and 12/12 named fixture replay. Existing MF-A-0009,0013,0014,0015,0016,0017,0024,0038,0048,0049,0050,0051,0054,0055,0060,0062,0102 reused/refined by report, not reallocated or qualified. No engineering admission.
+
+## MF-A-0111 — Computable canonical form and decidability of equivalence
+
+**Version/date:** 1 / 2026-12-10. **Type:** Proposition. **Unit:** SG01 / SG08. **Provenance:** new R6 source SG-R01 Woods BBN 3072 (1975) §III.2 printed pp.16–20, PDF pp.20–24; [SG01-LR1 §5](../SG01-LR1-representation-foundations.md); our computability reconstruction, not quoted source theorem. **Parents:** no new historical PE group; related prior atomic candidates below. **Disposition:** PENDING; reviewer unassigned; work QUEUED; engineering admission NONE.
+
+**Setting/assumptions:** Nonempty effectively enumerable language L of finite strings with decidable syntactic equality, fixed total enumeration in the sense that all members are eventually enumerated (finite enumeration may halt; repetitions allowed), equivalence relation E⊆L×L. All algorithms are on promised inputs in L, not a recognizer for arbitrary strings. A canonicalizer is total computable c:L→L such that c(x) E x and c(x)=c(y) iff x E y.
+
+**Statement:** Such c exists iff E is decidable on promised pairs in L. Necessity: compute and compare c(x),c(y). Sufficiency: enumerate L from the beginning and return first element z with z E x, using decision procedure; termination because x eventually appears. Equivalent inputs have same set of equivalent elements and same earliest enumeration index. If c(x)=c(y), transitivity/symmetry and representative property give x E y. No polynomial-time claim.
+
+**Argument/evidence:** Elementary analytic reconstruction; F12 separately demonstrates fixed two-variable Boolean truth-vector equality versus directional entailment, not a test of the general computability theorem. Woods discusses nonexistence of effective canonical form for certain formal systems; English paraphrase undecidability not established here. Sowa §5.2 p222 explains logical translation need not preserve syntactic details. No independent proof review.
+
+**Proposed relations:** RELATED_TO MF-A-0009 (fiber criterion), MF-A-0004, MF-A-0055, MF-A-0060, MF-A-0062; no asserted REQUIRES edge among active records, external computability definitions and enumeration/equality hypotheses must be reviewed.
+
+**Limits and next qualification/correspondence task:** No global semantic canonicalizer or identity merge. Qualify proof, choose exact equivalence domain, decide whether needed operation is equality, directional entailment, record normalization, or occurrence-aware correspondence. Establish actual computability/termination separately for selected implementation. Broader equivalence and canonicalization MRB-010/MRB-001, not silently admitted.

@@ -34,3 +34,7 @@ All nine requested PDF lineages supplied in chat. All nine opened and page count
 | SG-R09 | 22 | 2b4fc8f81f03ee9b46817748a3a2a5f3c0cae53ab130e30df879e0b547749b03 | König, Nolte, Padberg & Rensink, LNCS 10800 (2018), pp.83–104, DOI 10.1007/978-3-319-75396-6_5. Publisher-formatted chapter. |
 
 Acquisition complete for the nine lineages at intake level; main SG-R03 bottleneck resolved. SG-R07 text extraction and SG-R08 version correspondence remain localized limitations for their units, not blockers to SG01. No additional procurement presently required. Review only selected sections; full handbook not a new mandatory source corpus. No MF additions, independent qualification, production change or migration. R6 bounds and Approach B/QF/S00 hold retained. Next step SG01 with approved LS2/4/5/8/9 when owner requests continuation.
+
+
+## SG01 source examination — 2026-12-10
+[SG01-LR1](SG01-LR1-representation-foundations.md) examines SG-R01 (BBN report, exact uploaded bytes) and SG-R02 (Sowa Ch.5). ScholarGPT exact Sowa W1553715658 DOI 10.1016/S1574-6526(07)03005-2, pp.213–237; earlier p.238 in intake denotes following page boundary. Woods search found no exact 1975 record in first five keyword results; fielded search found later 1988 bibliographic record W4239609227, not used as replacement. Actual primary report used. Targeted textual and visual inspection only; no new lineage. Both usable within SG01 scope.

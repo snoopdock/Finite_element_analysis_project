@@ -123,3 +123,7 @@ Reassess concrete consumer value, mathematical prerequisites, scope, cost/resour
 
 ## R6-SG preparation — 2026-12-10
 [Approved R6-SG](../Literature-review-proposal-R6-SG.md) studies multiple situation/function-dependent semantic representation and implementation profiles; no single winning model mandated. General alignment, scientific equivalence and broad migration remain conditional under CRB-002/004/007; advanced cognitive/learning work deferred under existing packages. Approach B chosen but held, no migration or official OI. No new backlog package; actual unit triage at bounded reviews.
+
+
+## SG01 bounded triage — 2026-12-10
+[SG01](../SG01-LR1-representation-foundations.md) distinguishes graph structure, assertion, interpretation and operational role. CRB-001 broad intensional semantics/belief/desire and NL parsing, CRB-002 general ontology alignment/referent resolution, CRB-004 general expression/program/science equivalence deferred. SG02–08 bounded representational operations continue; CRB-007 Approach B held. No universal ontology or carrier selected, no new package.
