@@ -127,3 +127,7 @@ Reassess concrete consumer value, mathematical prerequisites, scope, cost/resour
 
 ## SG01 bounded triage — 2026-12-10
 [SG01](../SG01-LR1-representation-foundations.md) distinguishes graph structure, assertion, interpretation and operational role. CRB-001 broad intensional semantics/belief/desire and NL parsing, CRB-002 general ontology alignment/referent resolution, CRB-004 general expression/program/science equivalence deferred. SG02–08 bounded representational operations continue; CRB-007 Approach B held. No universal ontology or carrier selected, no new package.
+
+
+## SG01/SG02 three-pass triage — 2026-12-10
+[SG02 LR3](../SG02-LR3-computational-correspondence.md) distinguishes original occurrence carrier, explicit compatible class view and relational/projected output. No automatic identity merge, truth promotion or universal interchangeability. CRB-002 alignment/identity, CRB-004 actual scientific/software semantic correspondence and CRB-007 migration remain conditional; required selected correspondence not waived. No new package, official OI, production changes. SG03 only on explicit continuation.

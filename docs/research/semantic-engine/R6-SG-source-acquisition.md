@@ -38,3 +38,7 @@ Acquisition complete for the nine lineages at intake level; main SG-R03 bottlene
 
 ## SG01 source examination — 2026-12-10
 [SG01-LR1](SG01-LR1-representation-foundations.md) examines SG-R01 (BBN report, exact uploaded bytes) and SG-R02 (Sowa Ch.5). ScholarGPT exact Sowa W1553715658 DOI 10.1016/S1574-6526(07)03005-2, pp.213–237; earlier p.238 in intake denotes following page boundary. Woods search found no exact 1975 record in first five keyword results; fielded search found later 1988 bibliographic record W4239609227, not used as replacement. Actual primary report used. Targeted textual and visual inspection only; no new lineage. Both usable within SG01 scope.
+
+
+## SG02 third-pass source record — 2026-12-10
+SG-R03 and SG-R02 exact Library file records reopened as indexed primary text (SG-R03 PDF pp143–158, printed135–150; SG-R02 PDF252–255, printed223–226). Prior source hashes retained, raw materialization denied, figure page155 image retrieval failed. See [SG02 LR3](SG02-LR3-computational-correspondence.md); no new source lineage, no hash re-verification or full visual collation. Five prior reports archived as full indexed text; original raw-byte identity not established. Minimum three targeted source passes per owner amendment, no corpus expansion.

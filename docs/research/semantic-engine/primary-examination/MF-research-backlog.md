@@ -145,3 +145,7 @@ Required: investigate under finite cap; unresolved means blocker, narrower scope
 
 ## SG01 bounded triage — 2026-12-10
 [SG01](../SG01-LR1-representation-foundations.md) adds MF-A-0111 (pending), reuses exact record and operation-relative equivalence candidates. MRB-010 general canonicalization and comprehensive correspondence beyond selected profiles deferred; actual selected codec, role/ID/occurrence/version/source correspondence mandatory before engineering. MRB-001 unrestricted quantified/modal validity and full CL/IKL/calculus deferred, not bounded SG03/04 semantics. No new package, official OI or qualification.
+
+
+## SG01/SG02 three-pass triage — 2026-12-10
+[SG01 reconciliation](../SG01-three-pass-reconciliation.md) and [SG02 LR3](../SG02-LR3-computational-correspondence.md) retain local candidate keys pending live register-wide deduplication and formal intake. MF-A-0021/0025/0043 related to occurrence products, completion and safe finite deletion; 0004/0015/0055/0060/0062 related to compatible normalization/codec; 0111 not universal canonicalizer. MRB-010 selected proof, actual profile/source/witness/operation and negative-completion receipt remain mandatory before admission; general core search, advanced CSP optimization and full canonicalization deferred. MRB-001/005 unrestricted calculus and fresh-witness rules excluded. No new package, MF status or official OI change. 111 active/452 historical unchanged. Raw source and archive byte verification residual.
