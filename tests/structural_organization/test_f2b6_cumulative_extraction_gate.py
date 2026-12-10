@@ -792,6 +792,30 @@ F2J5_CLOSURE_ORIGINALS = {
 # R3e.3 and post-measurement R3e.2 acceptance documentation.
 # R3e.4 candidate and R3e.3 measured acceptance recorded atomically.
 # R3e.5 qualification and R3e.4 acceptance recorded atomically.
+# OI-10 R4b and prior decision/acceptance documentation deltas.
+OI10_R4B_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "8d9f75d8af6beabf3a900c02436ffbe18b98a780",
+    "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "a45c3045a29bc33ebce30e45cae39b165110606a",
+    "tests/structural_organization/test_f1_packaging_baseline.py": "ab20133f5b4f1f647946c080ed783c892076dfd7",
+    "tests/structural_organization/test_f2b3_packaging_integrity.py": "681bcb1d92366546938b7dc58290aee63ae1f19b",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "f8ce86a15e5ba3c26180b6c60445b9b17e4e305c",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "2a8ac159237ff8d82571382f5912df531e0bfb4a"
+}
+OI10_R4B_ADDITIONS = {"audit_engine/semantic_audit/integration/envelope_route_assessment.py", "tests/structural_organization/test_oi10_r4b_envelope_route_assessment.py", "validation/profiles/G3.0.95.yaml", "docs/audit-engine/AE-46-S1.21-OI-10-R4b-Route-and-Policy-Characterization.md"}
+OI10_R4B_BASE_TREE = "1b1f5c81170ca562ed9262540c445b42090b468a"
+OI10_R4A_ORIGINALS = {
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "0f1538ec780c86f4f5660ac6867c07a2af80bf77",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "ccfc223e35fe9903d24b294f6425a0e078106768",
+}
+OI10_R4A_ADDITIONS = {"docs/audit-engine/AE-46-S1.21-OI-10-R4a-Migration-and-Activation-Decision.md"}
+OI10_R3E5_ACCEPTANCE_TREE = "041c11bc42454e586127cabddce27990664f1a5b"
+OI10_R3E5_ACCEPTANCE_ORIGINALS = {
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "d00d6b51eca53d125d39b76ae469b5ec93e3d8fe",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "00232bb1d33b080f5bbe3fb94d10645d106d4c4f",
+    "docs/audit-engine/AE-46-S1.21-OI-10-R3e.5-Detached-Installed-Lifecycle-Qualification.md": "e480a0603ec886e99883139bcb5b9d514115f028",
+}
+OI10_R3E5_MEASURED_TREE = "9041d5b1bde72a5428106be8864da1cc954368a8"
+
 OI10_R3E5_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "19f32a6c43b3901499f405ebcd3d3fc121532713",
     "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "0890bdfb91284a3daee097c53bcf5c71814f18ef",
@@ -1637,7 +1661,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2739
+EXPECTED_ENTRY_COUNT = 2744
 
 
 def blob_id(data):
@@ -1731,7 +1755,13 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
-    measured_lifecycle = restore_rows(rows, OI10_R3E5_ORIGINALS, OI10_R3E5_ADDITIONS)
+    decision_base = restore_rows(rows, OI10_R4B_ORIGINALS, OI10_R4B_ADDITIONS)
+    assert git_tree(decision_base) == OI10_R4B_BASE_TREE
+    accepted_detached = restore_rows(decision_base, OI10_R4A_ORIGINALS, OI10_R4A_ADDITIONS)
+    assert git_tree(accepted_detached) == OI10_R3E5_ACCEPTANCE_TREE
+    measured_detached = restore_rows(accepted_detached, OI10_R3E5_ACCEPTANCE_ORIGINALS, set())
+    assert git_tree(measured_detached) == OI10_R3E5_MEASURED_TREE
+    measured_lifecycle = restore_rows(measured_detached, OI10_R3E5_ORIGINALS, OI10_R3E5_ADDITIONS)
     assert git_tree(measured_lifecycle) == OI10_R3E4_MEASURED_TREE
     measured_preparation = restore_rows(measured_lifecycle, OI10_R3E4_ORIGINALS, OI10_R3E4_ADDITIONS)
     assert git_tree(measured_preparation) == OI10_R3E3_MEASURED_TREE
@@ -1846,6 +1876,9 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_r4b_reconstructed_decision_tree", OI10_R4B_BASE_TREE)
+    record_testsuite_property("oi10_r4b_reconstructed_r3e5_acceptance_tree", OI10_R3E5_ACCEPTANCE_TREE)
+    record_testsuite_property("oi10_r4b_reconstructed_measured_r3e5_tree", OI10_R3E5_MEASURED_TREE)
     record_testsuite_property("oi10_r3e5_reconstructed_measured_r3e4_tree", OI10_R3E4_MEASURED_TREE)
     record_testsuite_property("oi10_r3e4_reconstructed_measured_r3e3_tree", OI10_R3E3_MEASURED_TREE)
     record_testsuite_property("oi10_r3e3_reconstructed_acceptance_base_tree", OI10_R3E3_BASE_TREE)
@@ -2678,6 +2711,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert detached_lifecycle["target_tests"] == lifecycle["target_tests"] + ["tests/structural_organization/test_oi10_r3e5_installed_lifecycle.py"]
     assert len(set(detached_lifecycle["target_tests"])) == 128
     assert detached_lifecycle["regression"] == lifecycle["regression"]
+    route = profile("G3.0.95")
+    assert route["id"] == "G3.0.95"
+    assert route["target_tests"] == detached_lifecycle["target_tests"] + ["tests/structural_organization/test_oi10_r4b_envelope_route_assessment.py"]
+    assert len(set(route["target_tests"])) == 129
+    assert route["regression"] == detached_lifecycle["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

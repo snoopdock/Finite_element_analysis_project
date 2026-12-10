@@ -222,6 +222,12 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
     detached_profile=profile("G3.0.94")
     assert detached_profile["target_tests"]==lifecycle_profile["target_tests"]+[detached_gate]
     assert detached_profile["regression"]==lifecycle_profile["regression"]
+    route_gate="tests/structural_organization/test_oi10_r4b_envelope_route_assessment.py"
+    route_profile=profile("G3.0.95")
+    assert route_profile["target_tests"]==detached_profile["target_tests"]+[route_gate]
+    assert route_profile["regression"]==detached_profile["regression"]
+    assert len(modules)==492 and set(route_profile["target_tests"])<=modules
+    modules=modules-{route_gate}
     assert len(modules)==491 and set(detached_profile["target_tests"])<=modules
     modules=modules-{detached_gate}
     assert len(modules)==490 and set(lifecycle_profile["target_tests"])<=modules
@@ -293,9 +299,9 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
         "source":git("rev-parse","HEAD").decode().strip(),
         "baseline_modules":87,"added_existing_modules":20,"scope_gate_modules":1,
         "tracked_test_modules":471,"target_modules":108,"deferred_modules":363,
-        "current_tracked_test_modules":491,"current_target_modules":128,
+        "current_tracked_test_modules":492,"current_target_modules":129,
         "next_gate":added_gate,"conservative_gate":conservative_gate,"certificate_gate":certificate_gate,
-        "transition_gate":transition_gate,"order_gate":order_gate,"contract_gate":contract_gate,"decision_gate":decision_gate,"ordered_gate":ordered_gate,"canonical_gate":canonical_gate,"qualification_gate":qualification_gate,"catalog_gate":catalog_gate,"replay_gate":replay_gate,"archive_gate":archive_gate,"planning_gate":planning_gate,"integration_gate":integration_gate,"consumer_gate":consumer_gate,"admission_gate":admission_gate,"preparation_gate":preparation_gate,"lifecycle_gate":lifecycle_gate,"detached_lifecycle_gate":detached_gate,
+        "transition_gate":transition_gate,"order_gate":order_gate,"contract_gate":contract_gate,"decision_gate":decision_gate,"ordered_gate":ordered_gate,"canonical_gate":canonical_gate,"qualification_gate":qualification_gate,"catalog_gate":catalog_gate,"replay_gate":replay_gate,"archive_gate":archive_gate,"planning_gate":planning_gate,"integration_gate":integration_gate,"consumer_gate":consumer_gate,"admission_gate":admission_gate,"preparation_gate":preparation_gate,"lifecycle_gate":lifecycle_gate,"detached_lifecycle_gate":detached_gate,"route_gate":route_gate,
         "root_test_modules":68,"root_deferred_paths":sorted(root_modules),
         "deferred_by_directory":DEFERRED,"deferred_paths":sorted(deferred),
         "additional_nodeids":sorted(nodeids),"additional_node_count":118,
