@@ -52,6 +52,8 @@ REPOSITORY_ONLY = f1.DOMAIN_DATA | {
     "docs/schemas/semantic_graph_analysis_schema.json",
     "specs/contracts/semantic_graph_analysis_contract.yaml",
     "specs/contracts/semantic_replay_contract.yaml",
+    "tests/structural_organization/oi10_r3e5_installed_probe.py",
+    "tests/structural_organization/test_oi10_r3e5_installed_lifecycle.py",
 }
 # F1b G3.0.5 run 46840406184 artifact 15583667165; hashes of full sorted
 # member lists, including the five authorized F1 graph_engine files.
@@ -1020,3 +1022,114 @@ def test_f2b3_clean_installed_query_and_replay_distributions(tmp_path, record_te
         "execution_authorized": False, "publication_authorized": False,
         "optimized_omission_authorized": False,
     }, sort_keys=True))
+
+
+    # R3e.5: reuse the same 48 retained archives, not fresh replacements.
+    # Approval is a separate process from each reader; only the parent
+    # supplies the exact checked approval file to a reader.
+    from test_oi10_r3e5_installed_lifecycle import (
+        check_approval, check_readback, same_archive_projection,
+        independent_writer_projection,
+    )
+    rel = "tests/structural_organization/oi10_r3e5_installed_probe.py"
+    parent_rel = "tests/structural_organization/test_oi10_r3e5_installed_lifecycle.py"
+    lifecycle_probe = pristine[rel]
+    assert (ROOT / rel).read_bytes() == lifecycle_probe
+    assert (ROOT / parent_rel).read_bytes() == pristine[parent_rel]
+    lifecycle_env = {}
+    approvals = {}
+    required_origins = {"audit_engine/semantic_audit/evolution/" + name + ".py" for name in
+                        ("envelope_admission", "envelope_preparation", "envelope_lifecycle")}
+    def check_installed_process(report):
+        assert report["commit"] == commit and report["isolated"] is True
+        assert report["networkx_version"] == native_version
+        assert required_origins <= set(report["verified_source"])
+        assert all(runtime[k] == v for k,v in report["verified_source"].items())
+    for label, (python, _, outside) in environments.items():
+        copied = outside / "oi10_r3e5_installed_probe.py"
+        copied.write_bytes(lifecycle_probe)
+        assert sha(copied.read_bytes()) == sha(lifecycle_probe)
+        lifecycle_env[label] = (python, copied, outside)
+        root, archive_anchors, production = produced[label]
+        result = json.loads(f1.command([python,"-I","-B",copied,manifest,ROOT,commit,
+                                        "approve",root,archive_anchors],outside,timeout=240).decode())
+        check_installed_process(result)
+        assert result["anchors_sha256"] == f1.digest(archive_anchors)
+        wanted = [(a, selection) for a in production["cases"] for selection in
+                  ("exact_ids","observation_semantics","analysis_scope")]
+        assert len(wanted) == len(result["cases"]) == 72
+        assert len({a["lifecycle_request_sha256"] for a in result["cases"]}) == 72
+        for approval,(archive,selection) in zip(result["cases"],wanted):
+            assert approval["selection"] == selection
+            check_approval(approval,archive,(root/(archive["archive_sha256"]+".json")).read_bytes())
+        approved = tmp_path / ("r3e5-approved-fixtures-" + label + ".json")
+        approved.write_text(json.dumps(result["cases"],sort_keys=True),encoding="utf-8")
+        approvals[label] = (approved, result)
+        record_testsuite_property("oi10_r3e5_approved_"+label,json.dumps(result,sort_keys=True))
+    assert len({a["lifecycle_request_sha256"] for _,r in approvals.values() for a in r["cases"]}) == 144
+    lifecycle_reads = {}
+    invocation_ids = []
+    evidence_digests = []
+    for writer,(approved,approval_report) in approvals.items():
+        root, archive_anchors, production = produced[writer]
+        anchor_digest = f1.digest(approved)
+        archive_anchor_digest = f1.digest(archive_anchors)
+        for reader,(python,copied,outside) in lifecycle_env.items():
+            result = json.loads(f1.command([python,"-I","-B",copied,manifest,ROOT,commit,
+                                            "read",root,approved],outside,timeout=300).decode())
+            check_installed_process(result)
+            assert result["anchors_sha256"] == anchor_digest == f1.digest(approved)
+            assert archive_anchor_digest == f1.digest(archive_anchors)
+            assert len(result["cases"]) == 72
+            for row,a in zip(result["cases"],approval_report["cases"]):
+                assert row["archive_sha256"] == a["archive"]["archive_sha256"]
+                assert all(row[k] == a["archive"][k] for k in ("mode","backend","case"))
+                assert row["selection"] == a["selection"]
+                check_readback(row,a)
+                invocation_ids.append(row["record"]["invocation_id"])
+                evidence_digests.append(row["evidence_sha256"])
+            assert sum(r["record"]["status"]=="locally_reconciled" for r in result["cases"]) == 20
+            assert sum(r["record"]["status"]=="blocked" for r in result["cases"]) == 52
+            assert sum(r["calls"][0] for r in result["cases"]) == 20
+            sample = next(a for a in approval_report["cases"] if
+                a["archive"]["mode"]=="canonical" and a["archive"]["backend"]=="reference" and
+                a["archive"]["case"]=="order" and a["selection"]=="exact_ids")
+            assert set(result["controls"]) == {"missing","version","capability","exception","interrupt",
+                "partial","inconclusive","error","refuted","identity","mutation","descriptor_change",
+                "rule","finding","wrong_request","wrong_preparation"}
+            for kind,row in result["controls"].items():
+                if kind in ("wrong_request","wrong_preparation"):
+                    assert row["calls"] == [0,0,0]
+                    assert row["refusal"] == ("lifecycle_request_digest" if kind=="wrong_request" else "lifecycle_preparation_digest")
+                else:
+                    check_readback(row,sample)
+                    invocation_ids.append(row["record"]["invocation_id"])
+                    evidence_digests.append(row["evidence_sha256"])
+            assert sum(r["calls"][0] for r in result["controls"].values()) == 11
+            assert {p.name for p in root.iterdir()} == {r["archive_sha256"]+".json" for r in production["cases"]}
+            for row in production["cases"]:
+                assert f1.digest(root / (row["archive_sha256"] + ".json")) == row["archive_sha256"]
+            assert sha(copied.read_bytes()) == sha(lifecycle_probe)
+            lifecycle_reads[writer,reader] = result
+            record_testsuite_property("oi10_r3e5_read_"+writer+"_"+reader,json.dumps(result,sort_keys=True))
+        a,b = (lifecycle_reads[writer,k] for k in ("direct","rebuilt"))
+        assert [same_archive_projection(r) for r in a["cases"]] == [same_archive_projection(r) for r in b["cases"]]
+        for kind in a["controls"]:
+            x,y = a["controls"][kind],b["controls"][kind]
+            assert (same_archive_projection(x)==same_archive_projection(y) if "record" in x else x==y)
+    assert len(invocation_ids) == len(set(invocation_ids)) == 344
+    assert len(evidence_digests) == len(set(evidence_digests)) == 344
+    assert [independent_writer_projection(r) for r in lifecycle_reads["direct","direct"]["cases"]] == [
+        independent_writer_projection(r) for r in lifecycle_reads["rebuilt","direct"]["cases"]]
+    record_testsuite_property("oi10_r3e5_installed_lifecycle",json.dumps({
+        "commit":commit,"probe_sha256":sha(lifecycle_probe),"parent_predicate_sha256":sha(pristine[parent_rel]),
+        "direct_wheel_sha256":f1.digest(direct_wheel),"rebuilt_wheel_sha256":f1.digest(rebuilt),
+        "native_wheels":native_deps,"build_pairs":4,"retained_archives":48,"approved_requests":144,
+        "matrix_invocations":288,"matrix_locally_reconciled":80,"matrix_blocked":208,
+        "control_records":56,"control_refusals":8,"actual_service_calls_in_lifecycle":124,
+        "distinct_invocation_ids":344,"same_archive_equal_except_invocation":True,
+        "independent_writer_semantic_projection_equal":True,"archive_and_approval_bytes_unchanged":True,
+        "approval_is_fixture_premise":True,"historical_fixture_chain_reconstructed_outside_lifecycle_trace":True,
+        "execution_authorized":False,"publication_authorized":False,"currentness_established":False,
+        "default_activation":"hold","optimized_omission_authorized":False,
+    },sort_keys=True))
