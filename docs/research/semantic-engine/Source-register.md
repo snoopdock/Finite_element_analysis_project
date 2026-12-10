@@ -76,3 +76,7 @@ Grainger, AlJadda, Korayem, Smith, *The Semantic Knowledge Graph: A compact, aut
 
 ### SKG16 archive completion — 2026-12-09
 The exact [Pass 1](supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass1.md), [Pass 2](supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass2.md) and [Pass 3](supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass3.md) Markdown reports are retained as a single supplemental source lineage. [Reconciliation](S06-S11-SKG16-supplement-reconciliation.md) includes their hashes, direct unit links and unchanged historical source-code/qualification limitations. No duplicate U-series entry.
+
+
+## R6-SG core acquisition — 2026-12-10
+[SG-R01–09](R6-SG-source-acquisition.md) is the separate approved nine-source lineage list for [R6-SG](Literature-review-proposal-R6-SG.md); preserve earlier R5/U-series entries. Bibliography and access leads only; no source qualification yet. Chein & Mugnier first edition ©2009 highest acquisition priority; author/institutional copies of other chapters/articles to be verified at intake. No copyrighted PDF committed.

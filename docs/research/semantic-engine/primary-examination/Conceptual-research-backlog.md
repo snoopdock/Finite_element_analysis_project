@@ -119,3 +119,7 @@ Reassess concrete consumer value, mathematical prerequisites, scope, cost/resour
 
 ## S12 final reading sequence triage — 2026-12-09
 [S12](../S12-LR1-architectural-reconciliation.md) resolves CQ-12 conceptual responsibility mapping within bounded research, not actual engineering. CRB-007 actual caller/import/packaging census and selected shared seam correspondence required at separately authorized S00; repository-wide migration remains deferred. CRB-004 active software/science/publication correspondence retained when required; CRB-001/002/003/005/006 extended work conditional under previous criteria. Reuse-in-place proposed, selective extraction conditional, no new class, package, authority ledger, official OI or Supervisor. Graph acceptance, owner approval and selected independent qualification unresolved.
+
+
+## R6-SG preparation — 2026-12-10
+[Approved R6-SG](../Literature-review-proposal-R6-SG.md) studies multiple situation/function-dependent semantic representation and implementation profiles; no single winning model mandated. General alignment, scientific equivalence and broad migration remain conditional under CRB-002/004/007; advanced cognitive/learning work deferred under existing packages. Approach B chosen but held, no migration or official OI. No new backlog package; actual unit triage at bounded reviews.

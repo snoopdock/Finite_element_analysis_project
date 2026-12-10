@@ -137,3 +137,7 @@ Required: investigate under finite cap; unresolved means blocker, narrower scope
 
 ## S12 final reading sequence triage — 2026-12-09
 [S12](../S12-LR1-architectural-reconciliation.md) proposes [25-record first qualification tranche](MF-S12-qualification-proposal.md), all PENDING, with explicit REQUIRES closure verified as metadata; register revision 16 remains unchanged. MRB-010 selected actual source/operation/codec/receipt/consumer correspondence is a blocker at S00, not bulk deferred. MRB-009 bulk atomization/replay deferred; MRB-001–008 retain conditional triggers for richer reasoning, maintenance/revision, uncertainty, LLM and dynamics. Other 85 candidates preserved without blanket disposition change. No independent proof review or owner freeze yet. No new package, official OI or implementation.
+
+
+## R6-SG preparation — 2026-12-10
+[Approved R6-SG roadmap](../Literature-review-proposal-R6-SG.md) uses existing MRB packages for scope-dependent deferrals; provisional routing in roadmap, not new mathematical dispositions. Full Beta/Gamma, unrestricted chase, nonmonotone reasoning, advanced graph rewriting/categorical theory, numeric/LLM/neural extensions beyond chosen profiles deferred as applicable. Essential selected proof/correspondence cannot be waived. No new MF IDs, package or independent qualification; SG01 not started.

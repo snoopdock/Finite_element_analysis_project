@@ -73,3 +73,7 @@ QF2: independent proof/countermodel and scoped proof review of selected statemen
 QF3: resolve selected actual correspondence obligations using pinned source, exact codec/operation/evidence signatures, negative controls and owner-approved acceptance matrix. Plan actual checks before engineering, measure them only in separately authorized slice; do not certify unwritten implementation. Required mathematical basis verified before implementation authorization. Stop/refuse if necessary evidence missing, document owner and narrower option; never turn pending into verified to meet schedule.
 
 No qualification phase or engineering work authorized/executed by S12. Owner may revise/freeze tranche and authorize proof work; Graph Engine acceptance and S00 remain blocked. No new MF IDs, MRB/CRB package or official OI.
+
+
+## R6-SG handoff — 2026-12-10
+Owner approved [R6-SG](../Literature-review-proposal-R6-SG.md) research and portfolio principle. This tranche remains PROPOSED, not frozen or qualified; reassess after SG08 based on selected representations and operations, retaining exact prerequisites. QF1–QF3 remain on hold. No qualification status change.
