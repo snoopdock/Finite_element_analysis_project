@@ -131,3 +131,7 @@ Reassess concrete consumer value, mathematical prerequisites, scope, cost/resour
 
 ## SG01/SG02 three-pass triage — 2026-12-10
 [SG02 LR3](../SG02-LR3-computational-correspondence.md) distinguishes original occurrence carrier, explicit compatible class view and relational/projected output. No automatic identity merge, truth promotion or universal interchangeability. CRB-002 alignment/identity, CRB-004 actual scientific/software semantic correspondence and CRB-007 migration remain conditional; required selected correspondence not waived. No new package, official OI, production changes. SG03 only on explicit continuation.
+
+
+## 2026-12-11 — R6-SG source-specific triage
+[Crosswalk](../R6-SG-pre-SG04-reconciliation.md) routes coref, graph-type modules and occurrence/entity alignment to CRB-002; arbitrary contextual/intensional interpretation and approximate annotation authority to CRB-001/004; actual repository/representation and consumer correspondence to CRB-004/007. No new packages, migration, universal graph model, production obligation or official OI change. Selected SG04/05/06/07/08 scope retained.

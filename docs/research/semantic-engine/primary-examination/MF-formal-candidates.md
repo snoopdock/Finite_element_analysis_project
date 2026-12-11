@@ -1497,3 +1497,260 @@ One new PENDING candidate, MF-A-0111; 111 active records total. Prior 110 unchan
 **Proposed relations:** RELATED_TO MF-A-0009 (fiber criterion), MF-A-0004, MF-A-0055, MF-A-0060, MF-A-0062; no asserted REQUIRES edge among active records, external computability definitions and enumeration/equality hypotheses must be reviewed.
 
 **Limits and next qualification/correspondence task:** No global semantic canonicalizer or identity merge. Qualify proof, choose exact equivalence domain, decide whether needed operation is equality, directional entailment, record normalization, or occurrence-aware correspondence. Establish actual computability/termination separately for selected implementation. Broader equivalence and canonicalization MRB-010/MRB-001, not silently admitted.
+
+
+# R6-SG reconciliation — 2026-12-11 (append-only)
+
+**Revision delta:** 111 prior atomic records preserved; 18 new PENDING scoped candidates MF-A-0112–0129 (14 SG02/SG-R03, four Alpha), 129 active atomic records. All 452 historical PE groups unchanged. All 21 book and 21 Alpha local keys routed, not renumbered one-for-one. [Crosswalk](../R6-SG-pre-SG04-reconciliation.md). Proposed relations not qualified premises; no independent qualification or engineering admission.
+
+## MF-A-0112 — Finite conjunctive-type antichain order and compatible meet
+
+**Version/date:** 1 / 2026-12-11. **Type:** Proposition. **Unit:** SG02/05. **Provenance:** SG-R03 Ch.3 Defs.3.1–3.5, Props.3.1–3.3; SG02-P2-C5 (LR2 §3.1), SG-R03 P1 §3.4. [Crosswalk and exact evidence manifest](../R6-SG-pre-SG04-reconciliation.md). **Parents:** no new historical PE group; prior atomic relationships below. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Finite primitive type poset with greatest T; nonempty antichains A,B encode conjunctions; Up(A)={t:∃a∈A,a≤t}; A≤B iff Up(B)⊆Up(A). Bans form downward-closed set; marker compatibility separate.
+
+**Statement/problem:** Before bans meet=min(A∪B), join=min(Up(A)∩Up(B)); both nonempty since T common. In admitted subposet meet exists when allowed; if banned no allowed lower bound. Pairwise compatibility need not imply joint compatibility.
+
+**Argument/evidence:** Finite upward sets have unique minimal generators; reverse inclusion gives union/intersection as meet/join. SG02 LR2 triple ban and P1 conjunctive-label fixtures. Common primitive subtype need not denote intersection.
+
+**Proposed relations:** RELATED_TO MF-A-0004, MF-A-0055, MF-A-0050, MF-A-0051.
+
+**Limits and next qualification/correspondence task:** Review bans/marker order, empty cases, actual label normalization. Syntactic incompatibility is not logical disjointness.
+
+## MF-A-0113 — Coreference class maps correspond to normalized BG homomorphisms
+
+**Version/date:** 1 / 2026-12-11. **Type:** Proposition (source theorem candidate). **Unit:** SG02/04/05. **Provenance:** SG-R03 Defs.3.19–3.21, Props.3.5–3.8, Thm.3.1, Prop.4.1; SG02-P1-C2, SG-R03 P1 §3.4. [Crosswalk and exact evidence manifest](../R6-SG-pre-SG04-reconciliation.md). **Parents:** no new historical PE group; prior atomic relationships below. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Admissible finite SGs, same vocabulary, compatible concept partitions and GLB class labels, same named marker must share class; relation occurrences/numbered incidences retained.
+
+**Statement/problem:** Coref-homomorphisms G→H (class and relation maps) biject with ordinary homomorphisms norm(G)→norm(H). Fixed-model entity-oriented satisfaction assignments factor through class quotient. Not a bijection of arbitrary occurrence maps.
+
+**Argument/evidence:** Identify normal concepts with classes; GLB order gives label check; relation incidences descend/ascend. P1 nonnormal target and conjunctive types, SG02 F07. Preserve occurrence map; distinct classes do not imply different denotations.
+
+**Proposed relations:** REQUIRES MF-A-0112 for conjunctive type labels; RELATED_TO MF-A-0015, MF-A-0004, MF-A-0055, MF-A-0056, MF-A-0060, MF-A-0062.
+
+**Limits and next qualification/correspondence task:** Recheck Prop.4.1, marker semantics, arbitrary arities and exact witness lift. No generic quotient path reflection or UNA.
+
+## MF-A-0114 — Canonical-model entailment and countermodel duality for positive SGs
+
+**Version/date:** 1 / 2026-12-11. **Type:** Proposition (source theorem candidate). **Unit:** SG02/05. **Provenance:** SG-R03 Defs.4.1,4.5–4.7, Lemmas4.1–4.2, Thms.4.1–4.3; SG02-P1-C3, SG-R03 P1 §3.5. [Crosswalk and exact evidence manifest](../R6-SG-pre-SG04-reconciliation.md). **Parents:** no new historical PE group; prior atomic relationships below. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Same admissible vocabulary, positive existential conjunctive function-free Φ semantics with order implications, normal target, no extra UNA/disjointness/universal-top axioms, negation or rules. Canonical domain C_H∪{z}, absent markers at z, type and relation interpretations upward-closed under vocabulary.
+
+**Statement/problem:** Coref-hom(Q,H) exists iff H entails Q in specified SG semantics; equivalently hom(Q,norm(H)). If no map exists canonical model of norm(H) satisfies H and fails Q. Mapping Q→H, entailment H⊨Q.
+
+**Argument/evidence:** Assignment composition proves soundness; evaluate Q in canonical model and lift relation occurrences for completeness. P1 22,801 graph pairs, 410 finite interpretations, 7,756 checked positive and 15,045 countermodel checks. Φ distinct from alternative Ψ in Thm.4.5.
+
+**Proposed relations:** REQUIRES MF-A-0113 for nontrivial coref; RELATED_TO MF-A-0001, MF-A-0034, MF-A-0036, MF-A-0049, MF-A-0050, MF-A-0051, MF-A-0059.
+
+**Limits and next qualification/correspondence task:** Check dummy/empty graph, unused markers, top and bans. Nonentailment not ¬Q or factual absence; bounded search not countermodel.
+
+## MF-A-0115 — Finite BG irredundant representatives and retraction
+
+**Version/date:** 1 / 2026-12-11. **Type:** Proposition (source theorem with reconstruction). **Unit:** SG02/07/08. **Provenance:** SG-R03 Thm.2.1, Props.2.8–2.10, §8.1; SG02-P2-C6, SG-R03 P1/P2. [Crosswalk and exact evidence manifest](../R6-SG-pre-SG04-reconciliation.md). **Parents:** no new historical PE group; prior atomic relationships below. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Finite raw BGs with typed ordered incidence; hom-equivalence by both directions; minimal equivalent subBG as irredundant representative.
+
+**Statement/problem:** Each finite BG has irredundant representative unique up to isomorphism. If π:G→G' maps onto such subBG, α=π|G' automorphism and ρ=α^{-1}∘π fixes G'. Hom-equivalent cores not necessarily equal as occurrence records.
+
+**Argument/evidence:** Finite minimization; noninjective endomorphism gives smaller equivalent image; finite injective endomorphism automorphic under label/slot preservation. Mutual core maps yield automorphic composites. Inverse folding correction; P3 explicit fold, no general core finder.
+
+**Proposed relations:** RELATED_TO MF-A-0111, MF-A-0060, MF-A-0061, MF-A-0062, MF-A-0056, MF-A-0057.
+
+**Limits and next qualification/correspondence task:** Review subBG and label definitions and proof; no efficient canonicalizer, unique original IDs, or deletion of provenance inferred.
+
+## MF-A-0116 — Independent relation-occurrence witness fibers give weighted homomorphism counts
+
+**Version/date:** 1 / 2026-12-11. **Type:** Proposition. **Unit:** SG02/08. **Provenance:** SG-R03 §5.1.1, §5.4.3, Thms.5.1/5.4/5.6, Prop.7.5; SG02-P1-C1, LR2 §4.6; SG-R03 P2 §2.1. [Crosswalk and exact evidence manifest](../R6-SG-pre-SG04-reconciliation.md). **Parents:** no new historical PE group; prior atomic relationships below. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Finite normal BG query and target, label-compatible concept assignments f, ordered repeated slots, no injectivity/cross-relation choice constraints. W_r(f) compatible target relation occurrence images; isolated domains retained.
+
+**Statement/problem:** N_BG=Σ_f ∏_{r∈R_Q}|W_r(f)|. BH counts f with every fiber nonempty; projected distinct answers may collapse f further. Empty product one; empty query one empty witness.
+
+**Argument/evidence:** Partition full maps by concept f; extensions Cartesian product of independent W_r(f). SG02 F04/F10: four maps vs one projected answer; P2 two repeated source relations and three target duplicates yield nine maps. Exact set comparisons.
+
+**Proposed relations:** SPECIALIZES MF-A-0021 to independent-product profile; RELATED_TO MF-A-0020, MF-A-0015, MF-A-0009.
+
+**Limits and next qualification/correspondence task:** No independent-evidence count. Preserve domains, Boolean heads, assignment/occurrence/projection modes; extra constraints can destroy factorization.
+
+## MF-A-0117 — Finite extensional filtering preserves solutions and exhaustive branching completes search
+
+**Version/date:** 1 / 2026-12-11. **Type:** Proposition. **Unit:** SG02/08. **Provenance:** SG-R03 Defs.6.1–6.7, Props.6.1–6.7; SG02-P1-C4, LR3 §3; SG-R03 P2 §2.2. [Crosswalk and exact evidence manifest](../R6-SG-pre-SG04-reconciliation.md). **Parents:** no new historical PE group; prior atomic relationships below. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Fixed finite domains D_i and extensional tuple tables, repeated variables unified; remove rows violating domains and values unsupported by each required table; complete search branches every remaining value.
+
+**Statement/problem:** Pruning preserves solutions. Effective deletion decreases Σ|D_i|+Σ|T_r|, terminates. Empty required domain/table proves nonexistence; nonempty local fixed point generally insufficient. Exhaustive sound-pruning branch search complete.
+
+**Argument/evidence:** Induct on deletions (solution supplies own support) and branches (partition remaining assignments); triangle→loop-free K2 has local support/no global map. SG02 LR3 345 checks; P2 exact set comparison 22,801 pairs and 300 seeded cases.
+
+**Proposed relations:** RELATED_TO MF-A-0025, MF-A-0043, MF-A-0036, MF-A-0116.
+
+**Limits and next qualification/correspondence task:** Negative replay, time/memory limits, input validation, zero-variable/empty cases, actual translation domain guards pending. Cutoff unknown.
+
+## MF-A-0118 — Validated join-forest separator recurrence gives exact weighted counts
+
+**Version/date:** 1 / 2026-12-11. **Type:** Proposition. **Unit:** SG02/05/08. **Provenance:** SG-R03 Def.7.2, Props.7.5,7.7–7.10; SG-R03 P2 §2.3/§5.3. [Crosswalk and exact evidence manifest](../R6-SG-pre-SG04-reconciliation.md). **Parents:** no new historical PE group; prior atomic relationships below. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Finite extensional tuple tables, complete variable scopes, compatible domains; constraint forest satisfies running intersection. Isolated domains separate; row weights 1 for concept assignments or witness fiber sizes for BG.
+
+**Statement/problem:** Child message m_j(s)=Σ_{t row of j, projection s} w_j(t)∏_{children k}m_k(t|S_jk). Sum root rows, multiply components and isolated-domain sizes. Exact counts and nonzero iff solution exists.
+
+**Argument/evidence:** Running intersection ensures compatible conditional independent subtree choices; induct on tree. P2 22,801 acyclic small pairs, 200 generated acyclic cases; 100 cyclic refused. 64-relation chain 2^65 vs 2^129.
+
+**Proposed relations:** REQUIRES MF-A-0116 for occurrence-weight interpretation; RELATED_TO MF-A-0117, MF-A-0021, MF-A-0025.
+
+**Limits and next qualification/correspondence task:** Validate running intersection and all separator tuples, not just spanning tree/unary support. No general cyclic/width or distinct projected-count result; big-integer cost and output size separate.
+
+## MF-A-0119 — Finite weak product realizes least common generalization of raw BGs
+
+**Version/date:** 1 / 2026-12-11. **Type:** Proposition (our reconstruction). **Unit:** SG02/07/08. **Provenance:** SG-R03 Prop.2.10, Def.8.2, Props.8.1–8.3; SG-R03 P2 §5.1. [Crosswalk and exact evidence manifest](../R6-SG-pre-SG04-reconciliation.md). **Parents:** no new historical PE group; prior atomic relationships below. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Raw finite BGs same base vocabulary, finite type posets, marker pair has unique minimal common upper marker (equal named marker or generic); relation arity fixed; all minimal common upper labels admitted. Not normality/signature/consistency-restricted.
+
+**Statement/problem:** P has concept for each input pair and minimal common upper label; relation for each equal-arity input pair, each minimal common upper relation label, and all ordered product-concept choices in corresponding fibers. K→P iff K→G and K→H. Weak product (existence only) gives least generalization on hom-equivalence classes. Disjoint sum dual greatest specialization; cores represent classes.
+
+**Argument/evidence:** Coordinate projections preserve labels/slots. Given maps f,g, choose minimum upper labels below source labels, ordered argument choices supply relation images. Multiple incomparable minima need cross-fiber tuples even when pair repeats. 411 probes. Top plus binary meets alone insufficient in arbitrary infinite poset.
+
+**Proposed relations:** REQUIRES MF-A-0115 for core corollary; RELATED_TO MF-A-0001, MF-A-0112, MF-A-0111.
+
+**Limits and next qualification/correspondence task:** Proof raw BG only; no unique categorical factorization, silent upper-label choice, polynomial growth guarantee or extension to signature/normal SG.
+
+## MF-A-0120 — Compatible partition alone does not certify a specified target mapping
+
+**Version/date:** 1 / 2026-12-11. **Type:** Counterexample / source observation. **Unit:** SG02/07. **Provenance:** SG-R03 Thm.8.1(2) p.225, Prop.8.9 p.229; SG-R03 P2 §5.2. [Crosswalk and exact evidence manifest](../R6-SG-pre-SG04-reconciliation.md). **Parents:** no new historical PE group; prior atomic relationships below. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Same BG vocabulary A<T; source one generic A, target one generic T, unique π. Alternatively source r(x,y), target r(y,x) with fixed node map and identical types.
+
+**Statement/problem:** Induced singleton partition compatible yet π invalid: wrong label specialization or ordered incidence. Literal converse of Thm.8.1(2) needs conditions; compatibility certifies existence of suitable quotient map, not all specified maps.
+
+**Argument/evidence:** Explicit two checked witnesses; corrected factorization needs chosen quotient labels consistent with actual image and verified injective labeled incidence map to H. Prop.8.9 converse proof also needs relation-label restriction.
+
+**Proposed relations:** RELATED_TO MF-A-0015, MF-A-0020, MF-A-0055, MF-A-0056; REFUTES literal unrestricted source converse under stated definitions (not an existing canonical MF).
+
+**Limits and next qualification/correspondence task:** Confirm intended theorem/errata before source correction. No claim partition theory fails or actual repository defect.
+
+## MF-A-0121 — Nested graph homomorphism retains description owner and local assertion context
+
+**Version/date:** 1 / 2026-12-11. **Type:** Proposition (source theorem candidate). **Unit:** SG04/08. **Provenance:** SG-R03 Def.9.12, Thm.9.1 pp.264–265; SG-R03 P3 §2, §9. [Crosswalk and exact evidence manifest](../R6-SG-pre-SG04-reconciliation.md). **Parents:** no new historical PE group; prior atomic relationships below. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Admissible NTGs with normal boxes, shared vocabulary and compatible cross-box coref; root-preserving tree and local maps, graph-type order and parent ownership. Φ_N predicates carry box argument; descr(parent,entity,child). Extended homomorphism internal-root match separate.
+
+**Statement/problem:** Under source assumptions NTG hom(Q,H) iff Φ_N(V),Φ_N(H)⊨Φ_N(Q). Flattening contexts not exact: P(x,b1),Q(x,b0) with b1≠b0 need not imply P(x,b0); owner maps through parent-box local map.
+
+**Argument/evidence:** Source theorem reported; three P3 context/ownership tests, not full NTG proof. Apparent pi_K/pi_J index slip retained.
+
+**Proposed relations:** REQUIRES MF-A-0113 for applicable local coref representation; RELATED_TO MF-A-0017, MF-A-0024, MF-A-0062, MF-A-0114.
+
+**Limits and next qualification/correspondence task:** No cross-context fact transfer by identity; verify actual box scope. Not Alpha cuts, modal logic or full Beta calculus.
+
+## MF-A-0122 — Frontier-preserving existential rule step has a scoped derivation obligation
+
+**Version/date:** 1 / 2026-12-11. **Type:** Proposition / formalization candidate. **Unit:** SG05. **Provenance:** SG-R03 Defs.10.6–10.7, Thms.10.1–10.2; SG-R03 P3 §3. [Crosswalk and exact evidence manifest](../R6-SG-pre-SG04-reconciliation.md). **Parents:** no new historical PE group; prior atomic relationships below. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Rule ∀x,y(H(x,y)→∃z C(x,z)), frontier x; normalized positive facts. Body hom, exact frontier binding, fresh syntactic witnesses z, head and normalization maps. Fresh IDs do not assert semantic inequality.
+
+**Statement/problem:** Add precisely conclusion glued on frontier, introducing only justified existential terms. Valid body match and rule imply existential closure of derived graph under facts+rule; compose finite steps. Forward completeness source-reported under normality; backward piece resolution separate.
+
+**Argument/evidence:** In arbitrary model compose body assignment, choose existential values, extend assignment, normalize by coref. P3 512 transitivity instances vs Warshall, replay/idempotence. Ground empty substitution truthiness bug corrected. Not general existential checker.
+
+**Proposed relations:** REQUIRES MF-A-0114 for selected matching/semantic correspondence; RELATED_TO MF-A-0019, MF-A-0041, MF-A-0042, MF-A-0048, MF-A-0049.
+
+**Limits and next qualification/correspondence task:** Verify actual freshness, frontier, full head, normalization and trace; no actual source evidence fabrication or saturation from trace.
+
+## MF-A-0123 — Finite expansion gives full-graph deduction and consistency only under declared profile
+
+**Version/date:** 1 / 2026-12-11. **Type:** Proposition (source theorem candidate). **Unit:** SG05/08. **Provenance:** SG-R03 Def.10.12, Props.10.5–10.10, Prop.11.9, Thm.11.8; SG-R03 P3 §4–5. [Crosswalk and exact evidence manifest](../R6-SG-pre-SG04-reconciliation.md). **Parents:** no new historical PE group; prior atomic relationships below. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Finite positive BG facts/rule set; source full/irredundant construction. Finite expansion set means every F finite R-derivation reaches full irredundant F_R; FRC consistency by R-restorability.
+
+**Statement/problem:** If finite expansion and justified F_R obtained, FR deduction reduces to query hom into F_R; FRC consistency iff (F_R,C) consistent under Prop.11.9. Sufficient not necessary for decidability. Runtime cutoff, finite proof and finite closure differ.
+
+**Argument/evidence:** Source-reported result; P3 existential chain A(x)→∃y(s(x,y)∧A(y)) active trigger at each tested depth through 16; ground transitivity closure separate. SCC condition on query-relevant rule dependencies not import graph.
+
+**Proposed relations:** RELATED_TO MF-A-0002, MF-A-0025, MF-A-0039, MF-A-0042, MF-A-0043, MF-A-0117, MF-A-0122.
+
+**Limits and next qualification/correspondence task:** Verify chase variant, fullness/core, fairness, dependency edges and general undecidability; no universal termination detector, need budget/unknown and closure receipt.
+
+## MF-A-0124 — Quantified positive constraints require core semantics, not raw occurrence obligations
+
+**Version/date:** 1 / 2026-12-11. **Type:** Proposition / counterexample. **Unit:** SG05. **Provenance:** SG-R03 Defs.11.1,11.3, Prop.11.9; SG-R03 P3 §5. [Crosswalk and exact evidence manifest](../R6-SG-pre-SG04-reconciliation.md). **Parents:** no new historical PE group; prior atomic relationships below. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Finite BG F, positive constraint trigger T⊆W, core(F) irredundant view, extensions agree on whole trigger. Negative constraints use whole forbidden pattern. Source occurrence obligations separate.
+
+**Statement/problem:** Positive satisfaction iff every h:T→core(F) extends to W→core(F); negative satisfaction iff no W→F. Raw check may differ: F={A(a),B(b),r(a,b),A(c)} generic c foldable to a; raw trigger c lacks extension, core satisfies. Negative match existence invariant under mutual hom.
+
+**Argument/evidence:** Explicit folding and trigger checks; negative transfer by composition. P3 256 sets and 512 quantified comparisons; no general core finder. Empty added interdiction still prohibits trigger.
+
+**Proposed relations:** REQUIRES MF-A-0115 for core view; RELATED_TO MF-A-0050, MF-A-0052, MF-A-0053, MF-A-0054, MF-A-0123.
+
+**Limits and next qualification/correspondence task:** Named distinct components cannot be silently merged; positive violation only in admitted complete view, not general classical negation; rule restoration/evolution separate.
+
+## MF-A-0125 — Polarized classical deduction can lack one explicit homomorphism witness
+
+**Version/date:** 1 / 2026-12-11. **Type:** Proposition / counterexample (source theorem candidate). **Unit:** SG05/08. **Provenance:** SG-R03 Defs.12.5–12.9, Thms.12.2,12.3,12.7; SG-R03 P3 §5, §9. [Crosswalk and exact evidence manifest](../R6-SG-pre-SG04-reconciliation.md). **Parents:** no new historical PE group; prior atomic relationships below. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Consistent normalized PG, source vocabulary/polarity order (+r≤+s when r≤s, −s≤−r), admissible completions under exact profile. Direct witness vs completion-dependent existential witnesses.
+
+**Statement/problem:** Classical PG deduction equivalent to hom into every completion (source Thm.12.2). r(a,b),r(b,c),P(a),¬P(c) entail ∃x,y(r(x,y)∧P(x)∧¬P(y)) by cases on P(b), but partial graph has no direct witness. Direct hom source-reported intuitionistic correspondence Thm.12.7.
+
+**Argument/evidence:** Excluded middle on P(b) gives (b,c) or (a,b). P3 1,008 bounded fixed-domain cases completing unary p, positive r kept minimal, 628 checked countercompletions. Negative order reverses by contraposition; not missing-to-negative.
+
+**Proposed relations:** RELATED_TO MF-A-0023, MF-A-0026, MF-A-0028, MF-A-0029, MF-A-0034, MF-A-0036, MF-A-0045, MF-A-0049, MF-A-0114.
+
+**Limits and next qualification/correspondence task:** Recheck consistency, empty/unused markers, implicit difference/UNA and arbitrary-arity negative encodings. Pi2P source result not re-proven. No general FOL solver.
+
+## MF-A-0126 — Alpha containment evaluation and context polarity
+
+**Version/date:** 1 / 2026-12-11. **Type:** Proposition. **Unit:** SG03/04. **Provenance:** SG-R04 Peirce CP4.555–4.567 transcription, SEP §2.2; SG03 P1 §5/P2 §4; SG-R05 indexed extracts only. [Crosswalk and exact evidence manifest](../R6-SG-pre-SG04-reconciliation.md). **Parents:** no new historical PE group; prior atomic relationships below. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Finite rooted single-parent area/cut tree, atom occurrences, fixed bivalent valuation; same-area juxtaposition conjunctive, cut negates interior, empty conjunction true; fixed context with one replacement.
+
+**Statement/problem:** F_v(A)=∧atoms v(label)∧∧children ¬F_v(B). If U entails V locally, even depth preserves entailment U-context→V-context, odd reverses. Uninterrupted double cut preserves value; even erasure/odd insertion follow.
+
+**Argument/evidence:** Structural induction: conjunction monotone, negation antitone. P1 218 assertions incl 192 valuation cases; P2 depth contexts and 488 checks.
+
+**Proposed relations:** RELATED_TO MF-A-0013, MF-A-0034, MF-A-0045, MF-A-0060; RELATED_TO but not equivalent to MF-A-0121.
+
+**Limits and next qualification/correspondence task:** Local classical propositional only, not Beta/modal/quantifier transport; exact rule profile and SG-R05 full proof review pending.
+
+## MF-A-0127 — Endpoint entailment does not certify claimed Alpha transformation
+
+**Version/date:** 1 / 2026-12-11. **Type:** Counterexample / formalization candidate. **Unit:** SG03/07. **Provenance:** SG03 P1 fixture12, P2 local profile SG03-ALPHA-P2-v0; Peirce CP4.565–4.567, SG-R05 §3.4.4 indexed only. [Crosswalk and exact evidence manifest](../R6-SG-pre-SG04-reconciliation.md). **Parents:** no new historical PE group; prior atomic relationships below. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Local profile: erase even, insert odd, uninterrupted double cut, iterate same/descendant area outside copied occurrence interior; deiterate with surviving witness. Exact IDs, areas, labels and multiset signature; [A] cut.
+
+**Statement/problem:** [P][Q]→[P][P Q] entails validly and is admissible odd insertion but not iteration using P from sibling. Endpoint entailment/truth-equivalence cannot validate named rule, exact edit frame, continuity or original goal identity.
+
+**Argument/evidence:** ¬P∧¬Q entails ¬P∧¬(P∧Q). P1/P2 sibling-copy and wrong-shape controls; P2 two hand-built proofs and forged/spliced traces; P3 restricted separate checker.
+
+**Proposed relations:** REQUIRES MF-A-0126 for Boolean semantics; RELATED_TO MF-A-0032, MF-A-0034, MF-A-0060, MF-A-0062, MF-A-0111, MF-A-0120.
+
+**Limits and next qualification/correspondence task:** Verify published rule-profile correspondence, global ID lifecycle, independent checking, macros and resource limits; no full Peirce calculus claim.
+
+## MF-A-0128 — Clause-wise native Alpha constructor proves tautological CNF endpoints
+
+**Version/date:** 1 / 2026-12-11. **Type:** Proposition (our construction). **Unit:** SG03/08. **Provenance:** SG03 P3 §3/§5; SG-R04 historical permissions; SG-R05 abstract/excerpts, not published proof reproduction. [Crosswalk and exact evidence manifest](../R6-SG-pre-SG04-reconciliation.md). **Parents:** no new historical PE group; prior atomic relationships below. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Finite classical CNF of literal occurrences; empty conjunction true, empty clause false. Local Alpha profile MF-A-0127. Disjunction encoded by cut enclosing negated literals.
+
+**Statement/problem:** CNF taut iff each clause contains complementary pair. For each clause construct double cut on empty group, insert one atom in odd area, iterate into inner cut, insert negated representations of remaining literals in odd area. Concatenate clauses on sheet. S=Σ_j(r_j+1) primitive steps; empty CNF zero. Ends at CNF, not original graph.
+
+**Argument/evidence:** Noncomplementary clause admits false valuation; complementary pair tautological. Primitive construction/replay; P3 49 main + five scaling native endpoints accepted by P2 and restricted checker; bridge independently evaluated in bounded inputs.
+
+**Proposed relations:** REQUIRES MF-A-0126, MF-A-0127; RELATED_TO MF-A-0018, MF-A-0032, MF-A-0034, MF-A-0025.
+
+**Limits and next qualification/correspondence task:** Native back-translation and variable mappings remain open; not published CNF/Kalmár proof, minimum proof length or general efficiency.
+
+## MF-A-0129 — Finite valuation partition certificates cover all total extensions
+
+**Version/date:** 1 / 2026-12-11. **Type:** Proposition (our construction). **Unit:** SG03/08. **Provenance:** SG03 P3 §4/§6, valuation split experiment; SG-R05 completeness discussion contextual. [Crosswalk and exact evidence manifest](../R6-SG-pre-SG04-reconciliation.md). **Parents:** no new historical PE group; prior atomic relationships below. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Fixed finite Boolean atoms, decision tree splits only on unassigned variables and contains both branches. Leaf cylinders represent total valuations extending assignment. Independently verify leaf claims over all extensions or separately certified partial evaluator.
+
+**Statement/problem:** Leaf cylinders partition valuations. All true leaves prove tautology; verified false total valuation refutes it. Missing branch/unjustified leaf invalid; budget exhaustion unknown. Compact certificate need not imply cheap verification.
+
+**Argument/evidence:** Induct on splits preserving disjoint cover. P3 72 cases (49 tautologies/23 countermodels), 11 scaling runs; T_k three split nodes while exhaustive verifier checks 2^(2k+1). Deliberately raw CNF family not general superiority or native Kalmár derivation.
+
+**Proposed relations:** RELATED_TO MF-A-0001, MF-A-0025, MF-A-0029, MF-A-0036, MF-A-0126, MF-A-0128.
+
+**Limits and next qualification/correspondence task:** Independent coverage/partial evaluator, actual goal binding, certificate bytes/time/memory and full published construction pending.

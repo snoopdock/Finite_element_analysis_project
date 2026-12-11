@@ -42,3 +42,7 @@ Acquisition complete for the nine lineages at intake level; main SG-R03 bottlene
 
 ## SG02 third-pass source record — 2026-12-10
 SG-R03 and SG-R02 exact Library file records reopened as indexed primary text (SG-R03 PDF pp143–158, printed135–150; SG-R02 PDF252–255, printed223–226). Prior source hashes retained, raw materialization denied, figure page155 image retrieval failed. See [SG02 LR3](SG02-LR3-computational-correspondence.md); no new source lineage, no hash re-verification or full visual collation. Five prior reports archived as full indexed text; original raw-byte identity not established. Minimum three targeted source passes per owner amendment, no corpus expansion.
+
+
+## 2026-12-11 — source-specific SG-R03 examination and SG03 archive
+Current SG-R03 PDF 427 pages, SHA256 498a8fa8050f5e4957d3dd406cad161b9655baefdc9da31226178dd0df3c25f4 recomputed matches intake. [Document reports](supplemental-research/R6-SG/SG-R03/) target Ch.1–4, 5–8, 9–13; direct primary and selected diagrams examined; not full proof collation. SG-R03 = Chein–Mugnier (SG02/05), not SG03. [Alpha reports](supplemental-research/R6-SG/SG03/) rely on SG-R04 transcription and SG-R05 abstract/indexed extracts; earlier acquired final copy hash retained but not reopened. Secondary simplification/CSP/chase/negation references not additional core lineages. No PDFs committed. [Evidence, limits and next gate](R6-SG-pre-SG04-reconciliation.md).

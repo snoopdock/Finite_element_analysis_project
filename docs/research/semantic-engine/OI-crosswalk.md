@@ -32,3 +32,7 @@ See Pre-review-R3.md A1–A8/C. SE-Q9 (expression/proposition/act/fact) -> S01/S
 
 ## S12 reconciliation handoff — 2026-12-09
 [S12-LR1](S12-LR1-architectural-reconciliation.md) preserves AE-33 and ADR-036, OI-15 C0–C11 and existing OI-09/10/11/12/14 obligations. Read-only stage1 d140c56a9c3fd7ad675136245b072a46b5d3ea7f AE-46 records R3e.2 G3.0.91 incident/correction; fresh validation and owner acceptance outstanding. Conceptual design only: proposed reusable interpretation and receipt boundary, no actual caller census, independent math qualification, implementation slice, promotion or official OI status change. [Qualification proposal](primary-examination/MF-S12-qualification-proposal.md) pending owner review. Existing C0/actual correspondence conditions not waived.
+
+
+## R6-SG pre-SG04 routing — 2026-12-11
+[Reconciliation §3](R6-SG-pre-SG04-reconciliation.md#3-oi-and-backlog-routing-research-only) maps all 21 SG-R03 local OI groups, retains SG03 deferred items and routes to existing MRB/CRB and research OI families. Source qualifications not verified stage1 defects. Existing official OIs unchanged; fresh source/caller census and independent qualification at S00. No new official OI numbers.

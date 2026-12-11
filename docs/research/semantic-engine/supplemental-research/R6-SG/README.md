@@ -29,3 +29,7 @@ All listed Git blob IDs verified against local git hash-object; original report 
 ## Replay in isolated temporary directory
 
 Copy each group's Python and JSON files to a disposable directory; use Python 3 standard library only. Run SG03_P1_discriminators.py, SG03_P2_replay.py (stdout JSON), SG03_P3_construct.py (writes result beside script), SG_R03_P1_discriminators.py, SG_R03_P2_computations.py, SG_R03_P3_extensions.py. All six rerun successfully on 2026-12-11, 218, 488, 1152, 45619, 146037, 3735 assertions respectively. Five result JSONs matched original bytes exactly (SG03 P2 stdout also matched the stored count and the original JSON remained unchanged; verify stdout separately if exact byte match desired). Tests reuse fixtures and assumptions, not independent samples or formal proofs. Source theorem profiles, increased exploratory scope, fixture-count ceilings and pending independent qualification must be reconciled separately. No production testing or validation dispatch.
+
+
+## Reconciliation verification addendum
+SG03 P2 regenerated stdout explicitly compared byte-for-byte to original SG03_P2_results.json and matched. Four writing scripts regenerated original JSON bytes, not just checked copies. Python 3.13.5. See [canonical reconciliation](../../R6-SG-pre-SG04-reconciliation.md) for all MF routes and retrospective scope exceptions.
