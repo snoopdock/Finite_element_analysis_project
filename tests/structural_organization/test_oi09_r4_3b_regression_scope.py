@@ -255,6 +255,24 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
     assert promotion_profile["regression"]=={"enabled": True,"path":"tests/"}
     assert len(modules)==498 and set(promotion_profile["target_tests"])<=modules
     assert len(modules-set(promotion_profile["target_tests"]))==363
+    p6_profile=profile("G3.0.103")
+    assert p6_profile["target_tests"]==promotion_profile["target_tests"]
+    assert p6_profile["regression"]=={"enabled":False,"path":"tests/"}
+    p6=json.loads(git("show","HEAD:docs/audit-engine/regression-campaign/p6-paired-plan.json"))
+    assert p6["schema"]=="oi10-r4c3-p6-paired/v1"
+    p6_batches=p6["deferred_batches"]
+    assert len(p6_batches)==13
+    p6_paths=[p for batch in p6_batches.values() for p in batch]
+    assert len(p6_paths)==len(set(p6_paths))==363
+    assert set(p6_paths)==modules-set(promotion_profile["target_tests"])
+    assert p6["sources"]["candidate"]["commit"]=="929e7e5a216656c86e4fa91547118b21e954642a"
+    assert p6["sources"]["baseline"]["commit"]=="6c16834ceb8bf293cb40b3078d307482350f36e1"
+    for variant, declared in (("candidate",promotion_profile["target_tests"]),("baseline",detached_profile["target_tests"])):
+        src=p6["sources"][variant]
+        assert src["targets"]==declared
+        assert set(src["modules"])==set(declared)|set(p6_paths)
+        assert not set(declared)&set(p6_paths)
+    assert all(p6["sources"]["candidate"]["modules"][p]==p6["sources"]["baseline"]["modules"][p]==tracked[p] for p in p6_paths)
     assert len(modules)==498 and set(full_checkpoint_profile["target_tests"])<=modules
     modules=modules-{full_checkpoint_gate}
     assert len(modules)==497 and set(checkpoint_profile["target_tests"])<=modules
@@ -340,7 +358,7 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
         "source":git("rev-parse","HEAD").decode().strip(),
         "baseline_modules":87,"added_existing_modules":20,"scope_gate_modules":1,
         "tracked_test_modules":471,"target_modules":108,"deferred_modules":363,
-        "current_tracked_test_modules":498,"current_target_modules":135,"promotion_profile":"G3.0.102","promotion_regression_requested_by_profile":True,"model_gate":model_gate,"journal_gate":journal_gate,"bound_gate":bound_gate,"terminal_gate":terminal_gate,"checkpoint_gate":checkpoint_gate,"full_checkpoint_gate":full_checkpoint_gate,
+        "current_tracked_test_modules":498,"current_target_modules":135,"promotion_profile":"G3.0.102","promotion_regression_requested_by_profile":True,"p6_profile":"G3.0.103","p6_batch_count":13,"p6_deferred_paths":363,"model_gate":model_gate,"journal_gate":journal_gate,"bound_gate":bound_gate,"terminal_gate":terminal_gate,"checkpoint_gate":checkpoint_gate,"full_checkpoint_gate":full_checkpoint_gate,
         "next_gate":added_gate,"conservative_gate":conservative_gate,"certificate_gate":certificate_gate,
         "transition_gate":transition_gate,"order_gate":order_gate,"contract_gate":contract_gate,"decision_gate":decision_gate,"ordered_gate":ordered_gate,"canonical_gate":canonical_gate,"qualification_gate":qualification_gate,"catalog_gate":catalog_gate,"replay_gate":replay_gate,"archive_gate":archive_gate,"planning_gate":planning_gate,"integration_gate":integration_gate,"consumer_gate":consumer_gate,"admission_gate":admission_gate,"preparation_gate":preparation_gate,"lifecycle_gate":lifecycle_gate,"detached_lifecycle_gate":detached_gate,"route_gate":route_gate,
         "root_test_modules":68,"root_deferred_paths":sorted(root_modules),
