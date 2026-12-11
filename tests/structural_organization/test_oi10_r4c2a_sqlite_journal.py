@@ -245,6 +245,9 @@ class Journal:
             raise JournalError("storage_uncertain") from exc
         return j
 
+    def _apply(self,s,e):
+        return apply(self.c,s,e)
+
     def _load(self,db):
         count, largest=db.execute("SELECT COUNT(*),MAX(length(body)) FROM events").fetchone()
         need(integer(count,1,MAX_EVENTS) and integer(largest,1,MAX_BODY), "journal_bound")
@@ -253,9 +256,10 @@ class Journal:
             need(type(seq) is int and seq==(1 if s is None else s["sequence"]+1), "journal_sequence")
             need(type(body) is bytes and type(seal) is str
                  and hmac.compare_digest(seal,self._seal(seq,previous,body)),"journal_seal")
-            s=apply(self.c,s,unwire(body))
+            s=self._apply(s,unwire(body))
             s["sequence"]=seq
             previous=seal
+            s["head"]=previous
         s["head"]=previous
         return s
 
@@ -270,7 +274,7 @@ class Journal:
                     if kind is not None and not (kind=="recover" and not any(
                             o["phase"] in PENDING for o in s["operations"].values())):
                         e=dict(kind=kind,at=time_ns(),**fields)
-                        apply(self.c,s,e)
+                        self._apply(s,e)
                         s["sequence"]+=1
                         s["head"]=self._append(db,s["sequence"],s["head"],wire(e))
                     db.execute("COMMIT")
