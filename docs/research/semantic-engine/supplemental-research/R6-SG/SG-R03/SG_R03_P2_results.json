@@ -1,0 +1,91 @@
+{
+  "scaling": [
+    {
+      "relations": 1,
+      "concept_count": 4,
+      "occurrence_count": 8
+    },
+    {
+      "relations": 2,
+      "concept_count": 8,
+      "occurrence_count": 32
+    },
+    {
+      "relations": 4,
+      "concept_count": 32,
+      "occurrence_count": 512
+    },
+    {
+      "relations": 8,
+      "concept_count": 512,
+      "occurrence_count": 131072
+    },
+    {
+      "relations": 16,
+      "concept_count": 131072,
+      "occurrence_count": 8589934592
+    },
+    {
+      "relations": 32,
+      "concept_count": 8589934592,
+      "occurrence_count": 36893488147419103232
+    },
+    {
+      "relations": 64,
+      "concept_count": 36893488147419103232,
+      "occurrence_count": 680564733841876926926749214863536422912
+    }
+  ],
+  "graphs": 151,
+  "pairs": 22801,
+  "counts": {
+    "positive_pairs": 7756,
+    "acyclic_pairs": 22801,
+    "negative_pairs": 15045,
+    "generated_tree": 100,
+    "generated_positive_tree": 29,
+    "generated_cyclic": 100,
+    "generated_positive_cyclic": 29,
+    "generated_hypergraph_acyclic": 100,
+    "generated_positive_hypergraph_acyclic": 6
+  },
+  "assertions": {
+    "CSP_full_occurrence_lift": 22801,
+    "CSP_concept_assignments": 22801,
+    "P1_decision_regression": 22801,
+    "join_forest_decision": 22801,
+    "join_forest_concept_count": 22801,
+    "join_forest_occurrence_count": 22801,
+    "join_forest_witness": 7756,
+    "occurrence_multiplicity": 1,
+    "weighted_count_duplicate_relations": 1,
+    "repeated_argument": 1,
+    "GAC_not_global": 1,
+    "cyclic_guard": 1,
+    "budget_unknown": 1,
+    "multi_variable_separator": 1,
+    "non_lattice_product_shape": 1,
+    "product_projections": 1,
+    "generalized_product_universal_property": 411,
+    "product_cross_fiber_tuple_required": 1,
+    "projected_answers": 1,
+    "generated_exact_tree": 100,
+    "generated_join_tree": 100,
+    "generated_join_concept_count": 200,
+    "generated_join_occurrence_count": 200,
+    "generated_join_witness": 35,
+    "generated_exact_cyclic": 100,
+    "generated_cyclic_guard": 100,
+    "generated_exact_hypergraph_acyclic": 100,
+    "generated_join_hypergraph_acyclic": 100,
+    "compatible_partition_not_sufficient": 1,
+    "compatible_partition_incidence_failure": 1,
+    "isolated_domain_loss": 1,
+    "isolated_domain_repair": 1,
+    "scaling_concept_count": 7,
+    "scaling_occurrence_count": 7
+  },
+  "total": 146037,
+  "product_probes": 411,
+  "limits": "finite normal BG profile from P1; synthetic targeted fixtures; no performance benchmark; exact search uses simple GAC, not literal textbook code; generalized product proof not an implemented general ontology service"
+}

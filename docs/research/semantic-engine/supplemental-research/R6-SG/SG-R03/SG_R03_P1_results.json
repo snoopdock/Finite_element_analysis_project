@@ -1,0 +1,31 @@
+{
+  "graphs": 151,
+  "models": 410,
+  "ordered_pairs": 22801,
+  "positive_pairs": 7756,
+  "negative_pairs": 15045,
+  "checks": {
+    "all_small_model_agreement": 22801,
+    "positive_witness": 7756,
+    "canonical_countermodel": 15045,
+    "named_split_raw_failure": 1,
+    "named_split_normalization": 1,
+    "named_split_equivalent": 1,
+    "conjunctive_type": 1,
+    "conjunctive_coreference": 1,
+    "no_coreference_from_same_type": 1,
+    "incompatible_markers": 1,
+    "relation_specialization": 1,
+    "argument_order": 1,
+    "noninjective_match": 1,
+    "repeated_slot_required": 1,
+    "reject_forged_witness": 1,
+    "empty_graph": 1,
+    "canonical_nonempty": 1,
+    "canonical_not_global_UNA": 1,
+    "top_not_domain": 1,
+    "local_support_not_global": 1
+  },
+  "total": 45619,
+  "limitations": "All finite normal BGs with <=2 concepts, one binary relation type, no constants, T/A/B singleton labels, at most one relation occurrence per tuple; targeted SG and typed cases separate. Shared vocabulary in verifier and generator. No production/complexity benchmark."
+}

@@ -1,0 +1,1964 @@
+{
+  "counts": {
+    "admission": 194,
+    "semantic": 170,
+    "equivalence": 109,
+    "structure": 8,
+    "trace": 7
+  },
+  "total": 488,
+  "fixture_assertions": [
+    [
+      "erase 0 P",
+      "admission"
+    ],
+    [
+      "erase 0 P semantic",
+      "semantic"
+    ],
+    [
+      "insert 0 P",
+      "admission"
+    ],
+    [
+      "insert 0 P semantic",
+      "semantic"
+    ],
+    [
+      "wrap 0 P",
+      "admission"
+    ],
+    [
+      "wrap 0 P semantic",
+      "semantic"
+    ],
+    [
+      "wrap 0 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 0 P",
+      "admission"
+    ],
+    [
+      "unwrap 0 P semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 0 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 0 P",
+      "admission"
+    ],
+    [
+      "iterate 0 P",
+      "admission"
+    ],
+    [
+      "iterate 0 P semantic",
+      "semantic"
+    ],
+    [
+      "iterate 0 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 0 P",
+      "admission"
+    ],
+    [
+      "deiterate 0 P semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 0 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 0 Q",
+      "admission"
+    ],
+    [
+      "erase 0 Q semantic",
+      "semantic"
+    ],
+    [
+      "insert 0 Q",
+      "admission"
+    ],
+    [
+      "insert 0 Q semantic",
+      "semantic"
+    ],
+    [
+      "wrap 0 Q",
+      "admission"
+    ],
+    [
+      "wrap 0 Q semantic",
+      "semantic"
+    ],
+    [
+      "wrap 0 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 0 Q",
+      "admission"
+    ],
+    [
+      "unwrap 0 Q semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 0 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 0 Q",
+      "admission"
+    ],
+    [
+      "iterate 0 Q",
+      "admission"
+    ],
+    [
+      "iterate 0 Q semantic",
+      "semantic"
+    ],
+    [
+      "iterate 0 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 0 Q",
+      "admission"
+    ],
+    [
+      "deiterate 0 Q semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 0 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 0 R",
+      "admission"
+    ],
+    [
+      "erase 0 R semantic",
+      "semantic"
+    ],
+    [
+      "insert 0 R",
+      "admission"
+    ],
+    [
+      "insert 0 R semantic",
+      "semantic"
+    ],
+    [
+      "wrap 0 R",
+      "admission"
+    ],
+    [
+      "wrap 0 R semantic",
+      "semantic"
+    ],
+    [
+      "wrap 0 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 0 R",
+      "admission"
+    ],
+    [
+      "unwrap 0 R semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 0 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 0 R",
+      "admission"
+    ],
+    [
+      "iterate 0 R",
+      "admission"
+    ],
+    [
+      "iterate 0 R semantic",
+      "semantic"
+    ],
+    [
+      "iterate 0 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 0 R",
+      "admission"
+    ],
+    [
+      "deiterate 0 R semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 0 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 0 S",
+      "admission"
+    ],
+    [
+      "erase 0 S semantic",
+      "semantic"
+    ],
+    [
+      "insert 0 S",
+      "admission"
+    ],
+    [
+      "insert 0 S semantic",
+      "semantic"
+    ],
+    [
+      "wrap 0 S",
+      "admission"
+    ],
+    [
+      "wrap 0 S semantic",
+      "semantic"
+    ],
+    [
+      "wrap 0 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 0 S",
+      "admission"
+    ],
+    [
+      "unwrap 0 S semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 0 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 0 S",
+      "admission"
+    ],
+    [
+      "iterate 0 S",
+      "admission"
+    ],
+    [
+      "iterate 0 S semantic",
+      "semantic"
+    ],
+    [
+      "iterate 0 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 0 S",
+      "admission"
+    ],
+    [
+      "deiterate 0 S semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 0 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 1 P",
+      "admission"
+    ],
+    [
+      "erase 1 P semantic",
+      "semantic"
+    ],
+    [
+      "insert 1 P",
+      "admission"
+    ],
+    [
+      "insert 1 P semantic",
+      "semantic"
+    ],
+    [
+      "wrap 1 P",
+      "admission"
+    ],
+    [
+      "wrap 1 P semantic",
+      "semantic"
+    ],
+    [
+      "wrap 1 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 1 P",
+      "admission"
+    ],
+    [
+      "unwrap 1 P semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 1 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 1 P",
+      "admission"
+    ],
+    [
+      "iterate 1 P",
+      "admission"
+    ],
+    [
+      "iterate 1 P semantic",
+      "semantic"
+    ],
+    [
+      "iterate 1 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 1 P",
+      "admission"
+    ],
+    [
+      "deiterate 1 P semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 1 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 1 Q",
+      "admission"
+    ],
+    [
+      "erase 1 Q semantic",
+      "semantic"
+    ],
+    [
+      "insert 1 Q",
+      "admission"
+    ],
+    [
+      "insert 1 Q semantic",
+      "semantic"
+    ],
+    [
+      "wrap 1 Q",
+      "admission"
+    ],
+    [
+      "wrap 1 Q semantic",
+      "semantic"
+    ],
+    [
+      "wrap 1 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 1 Q",
+      "admission"
+    ],
+    [
+      "unwrap 1 Q semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 1 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 1 Q",
+      "admission"
+    ],
+    [
+      "iterate 1 Q",
+      "admission"
+    ],
+    [
+      "iterate 1 Q semantic",
+      "semantic"
+    ],
+    [
+      "iterate 1 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 1 Q",
+      "admission"
+    ],
+    [
+      "deiterate 1 Q semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 1 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 1 R",
+      "admission"
+    ],
+    [
+      "erase 1 R semantic",
+      "semantic"
+    ],
+    [
+      "insert 1 R",
+      "admission"
+    ],
+    [
+      "insert 1 R semantic",
+      "semantic"
+    ],
+    [
+      "wrap 1 R",
+      "admission"
+    ],
+    [
+      "wrap 1 R semantic",
+      "semantic"
+    ],
+    [
+      "wrap 1 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 1 R",
+      "admission"
+    ],
+    [
+      "unwrap 1 R semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 1 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 1 R",
+      "admission"
+    ],
+    [
+      "iterate 1 R",
+      "admission"
+    ],
+    [
+      "iterate 1 R semantic",
+      "semantic"
+    ],
+    [
+      "iterate 1 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 1 R",
+      "admission"
+    ],
+    [
+      "deiterate 1 R semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 1 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 1 S",
+      "admission"
+    ],
+    [
+      "erase 1 S semantic",
+      "semantic"
+    ],
+    [
+      "insert 1 S",
+      "admission"
+    ],
+    [
+      "insert 1 S semantic",
+      "semantic"
+    ],
+    [
+      "wrap 1 S",
+      "admission"
+    ],
+    [
+      "wrap 1 S semantic",
+      "semantic"
+    ],
+    [
+      "wrap 1 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 1 S",
+      "admission"
+    ],
+    [
+      "unwrap 1 S semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 1 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 1 S",
+      "admission"
+    ],
+    [
+      "iterate 1 S",
+      "admission"
+    ],
+    [
+      "iterate 1 S semantic",
+      "semantic"
+    ],
+    [
+      "iterate 1 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 1 S",
+      "admission"
+    ],
+    [
+      "deiterate 1 S semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 1 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 2 P",
+      "admission"
+    ],
+    [
+      "erase 2 P semantic",
+      "semantic"
+    ],
+    [
+      "insert 2 P",
+      "admission"
+    ],
+    [
+      "insert 2 P semantic",
+      "semantic"
+    ],
+    [
+      "wrap 2 P",
+      "admission"
+    ],
+    [
+      "wrap 2 P semantic",
+      "semantic"
+    ],
+    [
+      "wrap 2 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 2 P",
+      "admission"
+    ],
+    [
+      "unwrap 2 P semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 2 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 2 P",
+      "admission"
+    ],
+    [
+      "iterate 2 P",
+      "admission"
+    ],
+    [
+      "iterate 2 P semantic",
+      "semantic"
+    ],
+    [
+      "iterate 2 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 2 P",
+      "admission"
+    ],
+    [
+      "deiterate 2 P semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 2 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 2 Q",
+      "admission"
+    ],
+    [
+      "erase 2 Q semantic",
+      "semantic"
+    ],
+    [
+      "insert 2 Q",
+      "admission"
+    ],
+    [
+      "insert 2 Q semantic",
+      "semantic"
+    ],
+    [
+      "wrap 2 Q",
+      "admission"
+    ],
+    [
+      "wrap 2 Q semantic",
+      "semantic"
+    ],
+    [
+      "wrap 2 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 2 Q",
+      "admission"
+    ],
+    [
+      "unwrap 2 Q semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 2 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 2 Q",
+      "admission"
+    ],
+    [
+      "iterate 2 Q",
+      "admission"
+    ],
+    [
+      "iterate 2 Q semantic",
+      "semantic"
+    ],
+    [
+      "iterate 2 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 2 Q",
+      "admission"
+    ],
+    [
+      "deiterate 2 Q semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 2 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 2 R",
+      "admission"
+    ],
+    [
+      "erase 2 R semantic",
+      "semantic"
+    ],
+    [
+      "insert 2 R",
+      "admission"
+    ],
+    [
+      "insert 2 R semantic",
+      "semantic"
+    ],
+    [
+      "wrap 2 R",
+      "admission"
+    ],
+    [
+      "wrap 2 R semantic",
+      "semantic"
+    ],
+    [
+      "wrap 2 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 2 R",
+      "admission"
+    ],
+    [
+      "unwrap 2 R semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 2 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 2 R",
+      "admission"
+    ],
+    [
+      "iterate 2 R",
+      "admission"
+    ],
+    [
+      "iterate 2 R semantic",
+      "semantic"
+    ],
+    [
+      "iterate 2 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 2 R",
+      "admission"
+    ],
+    [
+      "deiterate 2 R semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 2 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 2 S",
+      "admission"
+    ],
+    [
+      "erase 2 S semantic",
+      "semantic"
+    ],
+    [
+      "insert 2 S",
+      "admission"
+    ],
+    [
+      "insert 2 S semantic",
+      "semantic"
+    ],
+    [
+      "wrap 2 S",
+      "admission"
+    ],
+    [
+      "wrap 2 S semantic",
+      "semantic"
+    ],
+    [
+      "wrap 2 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 2 S",
+      "admission"
+    ],
+    [
+      "unwrap 2 S semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 2 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 2 S",
+      "admission"
+    ],
+    [
+      "iterate 2 S",
+      "admission"
+    ],
+    [
+      "iterate 2 S semantic",
+      "semantic"
+    ],
+    [
+      "iterate 2 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 2 S",
+      "admission"
+    ],
+    [
+      "deiterate 2 S semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 2 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 3 P",
+      "admission"
+    ],
+    [
+      "erase 3 P semantic",
+      "semantic"
+    ],
+    [
+      "insert 3 P",
+      "admission"
+    ],
+    [
+      "insert 3 P semantic",
+      "semantic"
+    ],
+    [
+      "wrap 3 P",
+      "admission"
+    ],
+    [
+      "wrap 3 P semantic",
+      "semantic"
+    ],
+    [
+      "wrap 3 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 3 P",
+      "admission"
+    ],
+    [
+      "unwrap 3 P semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 3 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 3 P",
+      "admission"
+    ],
+    [
+      "iterate 3 P",
+      "admission"
+    ],
+    [
+      "iterate 3 P semantic",
+      "semantic"
+    ],
+    [
+      "iterate 3 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 3 P",
+      "admission"
+    ],
+    [
+      "deiterate 3 P semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 3 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 3 Q",
+      "admission"
+    ],
+    [
+      "erase 3 Q semantic",
+      "semantic"
+    ],
+    [
+      "insert 3 Q",
+      "admission"
+    ],
+    [
+      "insert 3 Q semantic",
+      "semantic"
+    ],
+    [
+      "wrap 3 Q",
+      "admission"
+    ],
+    [
+      "wrap 3 Q semantic",
+      "semantic"
+    ],
+    [
+      "wrap 3 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 3 Q",
+      "admission"
+    ],
+    [
+      "unwrap 3 Q semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 3 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 3 Q",
+      "admission"
+    ],
+    [
+      "iterate 3 Q",
+      "admission"
+    ],
+    [
+      "iterate 3 Q semantic",
+      "semantic"
+    ],
+    [
+      "iterate 3 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 3 Q",
+      "admission"
+    ],
+    [
+      "deiterate 3 Q semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 3 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 3 R",
+      "admission"
+    ],
+    [
+      "erase 3 R semantic",
+      "semantic"
+    ],
+    [
+      "insert 3 R",
+      "admission"
+    ],
+    [
+      "insert 3 R semantic",
+      "semantic"
+    ],
+    [
+      "wrap 3 R",
+      "admission"
+    ],
+    [
+      "wrap 3 R semantic",
+      "semantic"
+    ],
+    [
+      "wrap 3 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 3 R",
+      "admission"
+    ],
+    [
+      "unwrap 3 R semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 3 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 3 R",
+      "admission"
+    ],
+    [
+      "iterate 3 R",
+      "admission"
+    ],
+    [
+      "iterate 3 R semantic",
+      "semantic"
+    ],
+    [
+      "iterate 3 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 3 R",
+      "admission"
+    ],
+    [
+      "deiterate 3 R semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 3 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 3 S",
+      "admission"
+    ],
+    [
+      "erase 3 S semantic",
+      "semantic"
+    ],
+    [
+      "insert 3 S",
+      "admission"
+    ],
+    [
+      "insert 3 S semantic",
+      "semantic"
+    ],
+    [
+      "wrap 3 S",
+      "admission"
+    ],
+    [
+      "wrap 3 S semantic",
+      "semantic"
+    ],
+    [
+      "wrap 3 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 3 S",
+      "admission"
+    ],
+    [
+      "unwrap 3 S semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 3 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 3 S",
+      "admission"
+    ],
+    [
+      "iterate 3 S",
+      "admission"
+    ],
+    [
+      "iterate 3 S semantic",
+      "semantic"
+    ],
+    [
+      "iterate 3 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 3 S",
+      "admission"
+    ],
+    [
+      "deiterate 3 S semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 3 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 4 P",
+      "admission"
+    ],
+    [
+      "erase 4 P semantic",
+      "semantic"
+    ],
+    [
+      "insert 4 P",
+      "admission"
+    ],
+    [
+      "insert 4 P semantic",
+      "semantic"
+    ],
+    [
+      "wrap 4 P",
+      "admission"
+    ],
+    [
+      "wrap 4 P semantic",
+      "semantic"
+    ],
+    [
+      "wrap 4 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 4 P",
+      "admission"
+    ],
+    [
+      "unwrap 4 P semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 4 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 4 P",
+      "admission"
+    ],
+    [
+      "iterate 4 P",
+      "admission"
+    ],
+    [
+      "iterate 4 P semantic",
+      "semantic"
+    ],
+    [
+      "iterate 4 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 4 P",
+      "admission"
+    ],
+    [
+      "deiterate 4 P semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 4 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 4 Q",
+      "admission"
+    ],
+    [
+      "erase 4 Q semantic",
+      "semantic"
+    ],
+    [
+      "insert 4 Q",
+      "admission"
+    ],
+    [
+      "insert 4 Q semantic",
+      "semantic"
+    ],
+    [
+      "wrap 4 Q",
+      "admission"
+    ],
+    [
+      "wrap 4 Q semantic",
+      "semantic"
+    ],
+    [
+      "wrap 4 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 4 Q",
+      "admission"
+    ],
+    [
+      "unwrap 4 Q semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 4 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 4 Q",
+      "admission"
+    ],
+    [
+      "iterate 4 Q",
+      "admission"
+    ],
+    [
+      "iterate 4 Q semantic",
+      "semantic"
+    ],
+    [
+      "iterate 4 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 4 Q",
+      "admission"
+    ],
+    [
+      "deiterate 4 Q semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 4 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 4 R",
+      "admission"
+    ],
+    [
+      "erase 4 R semantic",
+      "semantic"
+    ],
+    [
+      "insert 4 R",
+      "admission"
+    ],
+    [
+      "insert 4 R semantic",
+      "semantic"
+    ],
+    [
+      "wrap 4 R",
+      "admission"
+    ],
+    [
+      "wrap 4 R semantic",
+      "semantic"
+    ],
+    [
+      "wrap 4 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 4 R",
+      "admission"
+    ],
+    [
+      "unwrap 4 R semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 4 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 4 R",
+      "admission"
+    ],
+    [
+      "iterate 4 R",
+      "admission"
+    ],
+    [
+      "iterate 4 R semantic",
+      "semantic"
+    ],
+    [
+      "iterate 4 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 4 R",
+      "admission"
+    ],
+    [
+      "deiterate 4 R semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 4 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 4 S",
+      "admission"
+    ],
+    [
+      "erase 4 S semantic",
+      "semantic"
+    ],
+    [
+      "insert 4 S",
+      "admission"
+    ],
+    [
+      "insert 4 S semantic",
+      "semantic"
+    ],
+    [
+      "wrap 4 S",
+      "admission"
+    ],
+    [
+      "wrap 4 S semantic",
+      "semantic"
+    ],
+    [
+      "wrap 4 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 4 S",
+      "admission"
+    ],
+    [
+      "unwrap 4 S semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 4 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 4 S",
+      "admission"
+    ],
+    [
+      "iterate 4 S",
+      "admission"
+    ],
+    [
+      "iterate 4 S semantic",
+      "semantic"
+    ],
+    [
+      "iterate 4 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 4 S",
+      "admission"
+    ],
+    [
+      "deiterate 4 S semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 4 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 5 P",
+      "admission"
+    ],
+    [
+      "erase 5 P semantic",
+      "semantic"
+    ],
+    [
+      "insert 5 P",
+      "admission"
+    ],
+    [
+      "insert 5 P semantic",
+      "semantic"
+    ],
+    [
+      "wrap 5 P",
+      "admission"
+    ],
+    [
+      "wrap 5 P semantic",
+      "semantic"
+    ],
+    [
+      "wrap 5 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 5 P",
+      "admission"
+    ],
+    [
+      "unwrap 5 P semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 5 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 5 P",
+      "admission"
+    ],
+    [
+      "iterate 5 P",
+      "admission"
+    ],
+    [
+      "iterate 5 P semantic",
+      "semantic"
+    ],
+    [
+      "iterate 5 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 5 P",
+      "admission"
+    ],
+    [
+      "deiterate 5 P semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 5 P reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 5 Q",
+      "admission"
+    ],
+    [
+      "erase 5 Q semantic",
+      "semantic"
+    ],
+    [
+      "insert 5 Q",
+      "admission"
+    ],
+    [
+      "insert 5 Q semantic",
+      "semantic"
+    ],
+    [
+      "wrap 5 Q",
+      "admission"
+    ],
+    [
+      "wrap 5 Q semantic",
+      "semantic"
+    ],
+    [
+      "wrap 5 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 5 Q",
+      "admission"
+    ],
+    [
+      "unwrap 5 Q semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 5 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 5 Q",
+      "admission"
+    ],
+    [
+      "iterate 5 Q",
+      "admission"
+    ],
+    [
+      "iterate 5 Q semantic",
+      "semantic"
+    ],
+    [
+      "iterate 5 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 5 Q",
+      "admission"
+    ],
+    [
+      "deiterate 5 Q semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 5 Q reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 5 R",
+      "admission"
+    ],
+    [
+      "erase 5 R semantic",
+      "semantic"
+    ],
+    [
+      "insert 5 R",
+      "admission"
+    ],
+    [
+      "insert 5 R semantic",
+      "semantic"
+    ],
+    [
+      "wrap 5 R",
+      "admission"
+    ],
+    [
+      "wrap 5 R semantic",
+      "semantic"
+    ],
+    [
+      "wrap 5 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 5 R",
+      "admission"
+    ],
+    [
+      "unwrap 5 R semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 5 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 5 R",
+      "admission"
+    ],
+    [
+      "iterate 5 R",
+      "admission"
+    ],
+    [
+      "iterate 5 R semantic",
+      "semantic"
+    ],
+    [
+      "iterate 5 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 5 R",
+      "admission"
+    ],
+    [
+      "deiterate 5 R semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 5 R reverse semantic",
+      "equivalence"
+    ],
+    [
+      "erase 5 S",
+      "admission"
+    ],
+    [
+      "erase 5 S semantic",
+      "semantic"
+    ],
+    [
+      "insert 5 S",
+      "admission"
+    ],
+    [
+      "insert 5 S semantic",
+      "semantic"
+    ],
+    [
+      "wrap 5 S",
+      "admission"
+    ],
+    [
+      "wrap 5 S semantic",
+      "semantic"
+    ],
+    [
+      "wrap 5 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap 5 S",
+      "admission"
+    ],
+    [
+      "unwrap 5 S semantic",
+      "semantic"
+    ],
+    [
+      "unwrap 5 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap forged context 5 S",
+      "admission"
+    ],
+    [
+      "iterate 5 S",
+      "admission"
+    ],
+    [
+      "iterate 5 S semantic",
+      "semantic"
+    ],
+    [
+      "iterate 5 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "deiterate 5 S",
+      "admission"
+    ],
+    [
+      "deiterate 5 S semantic",
+      "semantic"
+    ],
+    [
+      "deiterate 5 S reverse semantic",
+      "equivalence"
+    ],
+    [
+      "ancestor iteration",
+      "admission"
+    ],
+    [
+      "ancestor iteration semantic",
+      "semantic"
+    ],
+    [
+      "ancestor iteration reverse semantic",
+      "equivalence"
+    ],
+    [
+      "ancestor deiteration",
+      "admission"
+    ],
+    [
+      "ancestor deiteration semantic",
+      "semantic"
+    ],
+    [
+      "ancestor deiteration reverse semantic",
+      "equivalence"
+    ],
+    [
+      "sibling forged iteration",
+      "admission"
+    ],
+    [
+      "sibling forged iteration semantic",
+      "semantic"
+    ],
+    [
+      "same edit odd insertion",
+      "admission"
+    ],
+    [
+      "same edit odd insertion semantic",
+      "semantic"
+    ],
+    [
+      "outward copy",
+      "admission"
+    ],
+    [
+      "outward copy semantic",
+      "semantic"
+    ],
+    [
+      "self-interior copy",
+      "admission"
+    ],
+    [
+      "self-interior copy semantic",
+      "semantic"
+    ],
+    [
+      "interstitial unwrap",
+      "admission"
+    ],
+    [
+      "interstitial unwrap semantic",
+      "semantic"
+    ],
+    [
+      "self witness",
+      "admission"
+    ],
+    [
+      "self witness semantic",
+      "semantic"
+    ],
+    [
+      "semantic equal wrong shape",
+      "admission"
+    ],
+    [
+      "semantic equal wrong shape semantic",
+      "semantic"
+    ],
+    [
+      "invalid even insertion",
+      "admission"
+    ],
+    [
+      "invalid even insertion semantic",
+      "semantic"
+    ],
+    [
+      "invalid odd erasure",
+      "admission"
+    ],
+    [
+      "invalid odd erasure semantic",
+      "semantic"
+    ],
+    [
+      "copy into own nested area forbidden",
+      "admission"
+    ],
+    [
+      "four-variable ancestor iteration",
+      "admission"
+    ],
+    [
+      "four-variable ancestor iteration semantic",
+      "semantic"
+    ],
+    [
+      "four-variable ancestor iteration reverse semantic",
+      "equivalence"
+    ],
+    [
+      "four-variable deiteration",
+      "admission"
+    ],
+    [
+      "four-variable deiteration semantic",
+      "semantic"
+    ],
+    [
+      "four-variable deiteration reverse semantic",
+      "equivalence"
+    ],
+    [
+      "wrap mixed group",
+      "admission"
+    ],
+    [
+      "wrap mixed group semantic",
+      "semantic"
+    ],
+    [
+      "wrap mixed group reverse semantic",
+      "equivalence"
+    ],
+    [
+      "unwrap mixed group",
+      "admission"
+    ],
+    [
+      "unwrap mixed group semantic",
+      "semantic"
+    ],
+    [
+      "unwrap mixed group reverse semantic",
+      "equivalence"
+    ],
+    [
+      "copy composite",
+      "admission"
+    ],
+    [
+      "copy composite semantic",
+      "semantic"
+    ],
+    [
+      "copy composite reverse semantic",
+      "equivalence"
+    ],
+    [
+      "remove composite copy",
+      "admission"
+    ],
+    [
+      "remove composite copy semantic",
+      "semantic"
+    ],
+    [
+      "remove composite copy reverse semantic",
+      "equivalence"
+    ],
+    [
+      "forged composite match",
+      "admission"
+    ],
+    [
+      "reordering serialized rows",
+      "admission"
+    ],
+    [
+      "reordering serialized rows semantic",
+      "semantic"
+    ],
+    [
+      "reordering serialized rows reverse semantic",
+      "equivalence"
+    ],
+    [
+      "malformed 0",
+      "structure"
+    ],
+    [
+      "malformed 1",
+      "structure"
+    ],
+    [
+      "malformed 2",
+      "structure"
+    ],
+    [
+      "malformed 3",
+      "structure"
+    ],
+    [
+      "malformed 4",
+      "structure"
+    ],
+    [
+      "malformed 5",
+      "structure"
+    ],
+    [
+      "malformed 6",
+      "structure"
+    ],
+    [
+      "malformed 7",
+      "structure"
+    ],
+    [
+      "proof step 0",
+      "admission"
+    ],
+    [
+      "proof step 0 semantic",
+      "semantic"
+    ],
+    [
+      "proof step 0 reverse semantic",
+      "equivalence"
+    ],
+    [
+      "proof step 1",
+      "admission"
+    ],
+    [
+      "proof step 1 semantic",
+      "semantic"
+    ],
+    [
+      "proof step 2",
+      "admission"
+    ],
+    [
+      "proof step 2 semantic",
+      "semantic"
+    ],
+    [
+      "proof step 2 reverse semantic",
+      "equivalence"
+    ],
+    [
+      "proof endpoint tautology",
+      "semantic"
+    ],
+    [
+      "verified trace",
+      "trace"
+    ],
+    [
+      "budget exhaustion",
+      "trace"
+    ],
+    [
+      "wrong endpoint",
+      "trace"
+    ],
+    [
+      "splice",
+      "trace"
+    ],
+    [
+      "forged rule",
+      "trace"
+    ],
+    [
+      "zero steps",
+      "trace"
+    ],
+    [
+      "modus ponens 0",
+      "admission"
+    ],
+    [
+      "modus ponens 0 semantic",
+      "semantic"
+    ],
+    [
+      "modus ponens 0 reverse semantic",
+      "equivalence"
+    ],
+    [
+      "modus ponens 1",
+      "admission"
+    ],
+    [
+      "modus ponens 1 semantic",
+      "semantic"
+    ],
+    [
+      "modus ponens 1 reverse semantic",
+      "equivalence"
+    ],
+    [
+      "modus ponens 2",
+      "admission"
+    ],
+    [
+      "modus ponens 2 semantic",
+      "semantic"
+    ],
+    [
+      "modus ponens trace",
+      "trace"
+    ],
+    [
+      "modus ponens not equivalence",
+      "semantic"
+    ]
+  ]
+}

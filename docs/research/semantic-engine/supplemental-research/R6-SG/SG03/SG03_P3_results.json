@@ -1,0 +1,5456 @@
+{
+  "counts": {
+    "cnf equivalence": 358,
+    "alpha bridge": 358,
+    "split coverage": 72,
+    "split verdict": 72,
+    "native applicability": 72,
+    "independent native replay": 49,
+    "P2 cross replay": 49,
+    "countermodel": 23,
+    "native budget": 48,
+    "tamper": 7,
+    "budget": 7,
+    "scaling": 12,
+    "scaling tautology": 25
+  },
+  "total": 1152,
+  "fixtures": [
+    {
+      "name": "true",
+      "atoms": 0,
+      "tautology": true,
+      "clauses": 0,
+      "literals": 0,
+      "split_nodes": 1,
+      "valuations": 1,
+      "native_steps": 0
+    },
+    {
+      "name": "false",
+      "atoms": 0,
+      "tautology": false,
+      "clauses": 1,
+      "literals": 0,
+      "split_nodes": 1,
+      "valuations": 1,
+      "native_steps": null
+    },
+    {
+      "name": "P",
+      "atoms": 1,
+      "tautology": false,
+      "clauses": 1,
+      "literals": 1,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": null
+    },
+    {
+      "name": "excluded middle",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 2,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 3
+    },
+    {
+      "name": "contradiction",
+      "atoms": 1,
+      "tautology": false,
+      "clauses": 2,
+      "literals": 2,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": null
+    },
+    {
+      "name": "reflexivity",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 2,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 3
+    },
+    {
+      "name": "modus ponens",
+      "atoms": 2,
+      "tautology": true,
+      "clauses": 2,
+      "literals": 6,
+      "split_nodes": 5,
+      "valuations": 4,
+      "native_steps": 8
+    },
+    {
+      "name": "double negation",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 2,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 3
+    },
+    {
+      "name": "distribution",
+      "atoms": 3,
+      "tautology": true,
+      "clauses": 8,
+      "literals": 32,
+      "split_nodes": 7,
+      "valuations": 8,
+      "native_steps": 40
+    },
+    {
+      "name": "duplicate",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 3,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 4
+    },
+    {
+      "name": "two clauses",
+      "atoms": 3,
+      "tautology": true,
+      "clauses": 2,
+      "literals": 6,
+      "split_nodes": 7,
+      "valuations": 8,
+      "native_steps": 8
+    },
+    {
+      "name": "bad implication",
+      "atoms": 2,
+      "tautology": false,
+      "clauses": 1,
+      "literals": 2,
+      "split_nodes": 5,
+      "valuations": 4,
+      "native_steps": null
+    },
+    {
+      "name": "random-0",
+      "atoms": 4,
+      "tautology": false,
+      "clauses": 1,
+      "literals": 4,
+      "split_nodes": 9,
+      "valuations": 16,
+      "native_steps": null
+    },
+    {
+      "name": "random-1",
+      "atoms": 2,
+      "tautology": true,
+      "clauses": 4,
+      "literals": 14,
+      "split_nodes": 7,
+      "valuations": 4,
+      "native_steps": 18
+    },
+    {
+      "name": "random-2",
+      "atoms": 3,
+      "tautology": true,
+      "clauses": 6,
+      "literals": 25,
+      "split_nodes": 15,
+      "valuations": 8,
+      "native_steps": 31
+    },
+    {
+      "name": "random-3",
+      "atoms": 4,
+      "tautology": false,
+      "clauses": 1,
+      "literals": 4,
+      "split_nodes": 9,
+      "valuations": 16,
+      "native_steps": null
+    },
+    {
+      "name": "random-4",
+      "atoms": 2,
+      "tautology": true,
+      "clauses": 24,
+      "literals": 138,
+      "split_nodes": 5,
+      "valuations": 4,
+      "native_steps": 162
+    },
+    {
+      "name": "random-5",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 2,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 3
+    },
+    {
+      "name": "random-6",
+      "atoms": 1,
+      "tautology": false,
+      "clauses": 1,
+      "literals": 1,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": null
+    },
+    {
+      "name": "random-7",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 2,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 3
+    },
+    {
+      "name": "random-8",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 2,
+      "literals": 6,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 8
+    },
+    {
+      "name": "random-9",
+      "atoms": 3,
+      "tautology": false,
+      "clauses": 4,
+      "literals": 8,
+      "split_nodes": 9,
+      "valuations": 8,
+      "native_steps": null
+    },
+    {
+      "name": "random-10",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 2,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 3
+    },
+    {
+      "name": "random-11",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 2,
+      "literals": 6,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 8
+    },
+    {
+      "name": "random-12",
+      "atoms": 3,
+      "tautology": false,
+      "clauses": 3,
+      "literals": 5,
+      "split_nodes": 13,
+      "valuations": 8,
+      "native_steps": null
+    },
+    {
+      "name": "random-13",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 2,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 3
+    },
+    {
+      "name": "random-14",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 2,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 3
+    },
+    {
+      "name": "random-15",
+      "atoms": 1,
+      "tautology": false,
+      "clauses": 1,
+      "literals": 1,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": null
+    },
+    {
+      "name": "random-16",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 2,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 3
+    },
+    {
+      "name": "random-17",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 2,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 3
+    },
+    {
+      "name": "random-18",
+      "atoms": 1,
+      "tautology": false,
+      "clauses": 1,
+      "literals": 1,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": null
+    },
+    {
+      "name": "random-19",
+      "atoms": 2,
+      "tautology": true,
+      "clauses": 2,
+      "literals": 6,
+      "split_nodes": 5,
+      "valuations": 4,
+      "native_steps": 8
+    },
+    {
+      "name": "random-20",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 2,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 3
+    },
+    {
+      "name": "random-21",
+      "atoms": 3,
+      "tautology": false,
+      "clauses": 3,
+      "literals": 4,
+      "split_nodes": 11,
+      "valuations": 8,
+      "native_steps": null
+    },
+    {
+      "name": "random-22",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 2,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 3
+    },
+    {
+      "name": "random-23",
+      "atoms": 4,
+      "tautology": true,
+      "clauses": 6,
+      "literals": 26,
+      "split_nodes": 17,
+      "valuations": 16,
+      "native_steps": 32
+    },
+    {
+      "name": "random-24",
+      "atoms": 1,
+      "tautology": false,
+      "clauses": 1,
+      "literals": 1,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": null
+    },
+    {
+      "name": "random-25",
+      "atoms": 3,
+      "tautology": true,
+      "clauses": 10,
+      "literals": 62,
+      "split_nodes": 5,
+      "valuations": 8,
+      "native_steps": 72
+    },
+    {
+      "name": "random-26",
+      "atoms": 3,
+      "tautology": true,
+      "clauses": 12,
+      "literals": 64,
+      "split_nodes": 3,
+      "valuations": 8,
+      "native_steps": 76
+    },
+    {
+      "name": "random-27",
+      "atoms": 1,
+      "tautology": false,
+      "clauses": 1,
+      "literals": 1,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": null
+    },
+    {
+      "name": "random-28",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 2,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 3
+    },
+    {
+      "name": "random-29",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 2,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 3
+    },
+    {
+      "name": "random-30",
+      "atoms": 1,
+      "tautology": false,
+      "clauses": 1,
+      "literals": 1,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": null
+    },
+    {
+      "name": "random-31",
+      "atoms": 2,
+      "tautology": true,
+      "clauses": 2,
+      "literals": 6,
+      "split_nodes": 5,
+      "valuations": 4,
+      "native_steps": 8
+    },
+    {
+      "name": "random-32",
+      "atoms": 3,
+      "tautology": true,
+      "clauses": 16,
+      "literals": 80,
+      "split_nodes": 11,
+      "valuations": 8,
+      "native_steps": 96
+    },
+    {
+      "name": "random-33",
+      "atoms": 1,
+      "tautology": false,
+      "clauses": 1,
+      "literals": 1,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": null
+    },
+    {
+      "name": "random-34",
+      "atoms": 3,
+      "tautology": true,
+      "clauses": 8,
+      "literals": 32,
+      "split_nodes": 9,
+      "valuations": 8,
+      "native_steps": 40
+    },
+    {
+      "name": "random-35",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 2,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 3
+    },
+    {
+      "name": "random-36",
+      "atoms": 3,
+      "tautology": false,
+      "clauses": 1,
+      "literals": 3,
+      "split_nodes": 7,
+      "valuations": 8,
+      "native_steps": null
+    },
+    {
+      "name": "random-37",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 2,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 3
+    },
+    {
+      "name": "random-38",
+      "atoms": 2,
+      "tautology": true,
+      "clauses": 4,
+      "literals": 14,
+      "split_nodes": 7,
+      "valuations": 4,
+      "native_steps": 18
+    },
+    {
+      "name": "random-39",
+      "atoms": 1,
+      "tautology": false,
+      "clauses": 1,
+      "literals": 1,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": null
+    },
+    {
+      "name": "random-40",
+      "atoms": 3,
+      "tautology": true,
+      "clauses": 6,
+      "literals": 26,
+      "split_nodes": 5,
+      "valuations": 8,
+      "native_steps": 32
+    },
+    {
+      "name": "random-41",
+      "atoms": 4,
+      "tautology": true,
+      "clauses": 24,
+      "literals": 120,
+      "split_nodes": 19,
+      "valuations": 16,
+      "native_steps": 144
+    },
+    {
+      "name": "random-42",
+      "atoms": 1,
+      "tautology": false,
+      "clauses": 1,
+      "literals": 1,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": null
+    },
+    {
+      "name": "random-43",
+      "atoms": 2,
+      "tautology": true,
+      "clauses": 4,
+      "literals": 20,
+      "split_nodes": 5,
+      "valuations": 4,
+      "native_steps": 24
+    },
+    {
+      "name": "random-44",
+      "atoms": 4,
+      "tautology": true,
+      "clauses": 4,
+      "literals": 20,
+      "split_nodes": 9,
+      "valuations": 16,
+      "native_steps": 24
+    },
+    {
+      "name": "random-45",
+      "atoms": 1,
+      "tautology": false,
+      "clauses": 1,
+      "literals": 1,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": null
+    },
+    {
+      "name": "random-46",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 2,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 3
+    },
+    {
+      "name": "random-47",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 2,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 3
+    },
+    {
+      "name": "random-48",
+      "atoms": 3,
+      "tautology": false,
+      "clauses": 3,
+      "literals": 4,
+      "split_nodes": 7,
+      "valuations": 8,
+      "native_steps": null
+    },
+    {
+      "name": "random-49",
+      "atoms": 4,
+      "tautology": true,
+      "clauses": 12,
+      "literals": 56,
+      "split_nodes": 13,
+      "valuations": 16,
+      "native_steps": 68
+    },
+    {
+      "name": "random-50",
+      "atoms": 3,
+      "tautology": true,
+      "clauses": 8,
+      "literals": 40,
+      "split_nodes": 5,
+      "valuations": 8,
+      "native_steps": 48
+    },
+    {
+      "name": "random-51",
+      "atoms": 3,
+      "tautology": false,
+      "clauses": 2,
+      "literals": 4,
+      "split_nodes": 9,
+      "valuations": 8,
+      "native_steps": null
+    },
+    {
+      "name": "random-52",
+      "atoms": 2,
+      "tautology": true,
+      "clauses": 3,
+      "literals": 12,
+      "split_nodes": 3,
+      "valuations": 4,
+      "native_steps": 15
+    },
+    {
+      "name": "random-53",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 2,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 3
+    },
+    {
+      "name": "random-54",
+      "atoms": 2,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 3,
+      "split_nodes": 5,
+      "valuations": 4,
+      "native_steps": 4
+    },
+    {
+      "name": "random-55",
+      "atoms": 4,
+      "tautology": true,
+      "clauses": 5,
+      "literals": 30,
+      "split_nodes": 9,
+      "valuations": 16,
+      "native_steps": 35
+    },
+    {
+      "name": "random-56",
+      "atoms": 2,
+      "tautology": true,
+      "clauses": 2,
+      "literals": 6,
+      "split_nodes": 5,
+      "valuations": 4,
+      "native_steps": 8
+    },
+    {
+      "name": "random-57",
+      "atoms": 1,
+      "tautology": false,
+      "clauses": 1,
+      "literals": 1,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": null
+    },
+    {
+      "name": "random-58",
+      "atoms": 1,
+      "tautology": true,
+      "clauses": 1,
+      "literals": 2,
+      "split_nodes": 3,
+      "valuations": 2,
+      "native_steps": 3
+    },
+    {
+      "name": "random-59",
+      "atoms": 3,
+      "tautology": true,
+      "clauses": 6,
+      "literals": 24,
+      "split_nodes": 15,
+      "valuations": 8,
+      "native_steps": 30
+    }
+  ],
+  "scale": [
+    {
+      "k": 1,
+      "atoms": 2,
+      "clauses": 2,
+      "literals": 2,
+      "split_nodes": 5,
+      "valuations": 4
+    },
+    {
+      "k": 2,
+      "atoms": 4,
+      "clauses": 4,
+      "literals": 8,
+      "split_nodes": 19,
+      "valuations": 16
+    },
+    {
+      "k": 3,
+      "atoms": 6,
+      "clauses": 8,
+      "literals": 24,
+      "split_nodes": 65,
+      "valuations": 64
+    },
+    {
+      "k": 4,
+      "atoms": 8,
+      "clauses": 16,
+      "literals": 64,
+      "split_nodes": 211,
+      "valuations": 256
+    },
+    {
+      "k": 5,
+      "atoms": 10,
+      "clauses": 32,
+      "literals": 160,
+      "split_nodes": 665,
+      "valuations": 1024
+    },
+    {
+      "k": 6,
+      "atoms": 12,
+      "clauses": 64,
+      "literals": 384,
+      "split_nodes": 2059,
+      "valuations": 4096
+    }
+  ],
+  "tautology_scale": [
+    {
+      "k": 1,
+      "atoms": 3,
+      "clauses": 2,
+      "literals": 6,
+      "split_nodes": 3,
+      "valuations": 8,
+      "native_steps": 8
+    },
+    {
+      "k": 2,
+      "atoms": 5,
+      "clauses": 4,
+      "literals": 16,
+      "split_nodes": 3,
+      "valuations": 32,
+      "native_steps": 20
+    },
+    {
+      "k": 3,
+      "atoms": 7,
+      "clauses": 8,
+      "literals": 40,
+      "split_nodes": 3,
+      "valuations": 128,
+      "native_steps": 48
+    },
+    {
+      "k": 4,
+      "atoms": 9,
+      "clauses": 16,
+      "literals": 96,
+      "split_nodes": 3,
+      "valuations": 512,
+      "native_steps": 112
+    },
+    {
+      "k": 5,
+      "atoms": 11,
+      "clauses": 32,
+      "literals": 224,
+      "split_nodes": 3,
+      "valuations": 2048,
+      "native_steps": 256
+    }
+  ],
+  "assertions": [
+    [
+      "cnf equivalence",
+      "true"
+    ],
+    [
+      "alpha bridge",
+      "true"
+    ],
+    [
+      "split coverage",
+      "true"
+    ],
+    [
+      "split verdict",
+      "true"
+    ],
+    [
+      "native applicability",
+      "true"
+    ],
+    [
+      "independent native replay",
+      "true"
+    ],
+    [
+      "P2 cross replay",
+      "true"
+    ],
+    [
+      "cnf equivalence",
+      "false"
+    ],
+    [
+      "alpha bridge",
+      "false"
+    ],
+    [
+      "split coverage",
+      "false"
+    ],
+    [
+      "split verdict",
+      "false"
+    ],
+    [
+      "countermodel",
+      "false"
+    ],
+    [
+      "native applicability",
+      "false"
+    ],
+    [
+      "cnf equivalence",
+      "P"
+    ],
+    [
+      "alpha bridge",
+      "P"
+    ],
+    [
+      "cnf equivalence",
+      "P"
+    ],
+    [
+      "alpha bridge",
+      "P"
+    ],
+    [
+      "split coverage",
+      "P"
+    ],
+    [
+      "split verdict",
+      "P"
+    ],
+    [
+      "countermodel",
+      "P"
+    ],
+    [
+      "native applicability",
+      "P"
+    ],
+    [
+      "cnf equivalence",
+      "excluded middle"
+    ],
+    [
+      "alpha bridge",
+      "excluded middle"
+    ],
+    [
+      "cnf equivalence",
+      "excluded middle"
+    ],
+    [
+      "alpha bridge",
+      "excluded middle"
+    ],
+    [
+      "split coverage",
+      "excluded middle"
+    ],
+    [
+      "split verdict",
+      "excluded middle"
+    ],
+    [
+      "native applicability",
+      "excluded middle"
+    ],
+    [
+      "independent native replay",
+      "excluded middle"
+    ],
+    [
+      "P2 cross replay",
+      "excluded middle"
+    ],
+    [
+      "native budget",
+      "excluded middle"
+    ],
+    [
+      "cnf equivalence",
+      "contradiction"
+    ],
+    [
+      "alpha bridge",
+      "contradiction"
+    ],
+    [
+      "cnf equivalence",
+      "contradiction"
+    ],
+    [
+      "alpha bridge",
+      "contradiction"
+    ],
+    [
+      "split coverage",
+      "contradiction"
+    ],
+    [
+      "split verdict",
+      "contradiction"
+    ],
+    [
+      "countermodel",
+      "contradiction"
+    ],
+    [
+      "native applicability",
+      "contradiction"
+    ],
+    [
+      "cnf equivalence",
+      "reflexivity"
+    ],
+    [
+      "alpha bridge",
+      "reflexivity"
+    ],
+    [
+      "cnf equivalence",
+      "reflexivity"
+    ],
+    [
+      "alpha bridge",
+      "reflexivity"
+    ],
+    [
+      "split coverage",
+      "reflexivity"
+    ],
+    [
+      "split verdict",
+      "reflexivity"
+    ],
+    [
+      "native applicability",
+      "reflexivity"
+    ],
+    [
+      "independent native replay",
+      "reflexivity"
+    ],
+    [
+      "P2 cross replay",
+      "reflexivity"
+    ],
+    [
+      "native budget",
+      "reflexivity"
+    ],
+    [
+      "cnf equivalence",
+      "modus ponens"
+    ],
+    [
+      "alpha bridge",
+      "modus ponens"
+    ],
+    [
+      "cnf equivalence",
+      "modus ponens"
+    ],
+    [
+      "alpha bridge",
+      "modus ponens"
+    ],
+    [
+      "cnf equivalence",
+      "modus ponens"
+    ],
+    [
+      "alpha bridge",
+      "modus ponens"
+    ],
+    [
+      "cnf equivalence",
+      "modus ponens"
+    ],
+    [
+      "alpha bridge",
+      "modus ponens"
+    ],
+    [
+      "split coverage",
+      "modus ponens"
+    ],
+    [
+      "split verdict",
+      "modus ponens"
+    ],
+    [
+      "native applicability",
+      "modus ponens"
+    ],
+    [
+      "independent native replay",
+      "modus ponens"
+    ],
+    [
+      "P2 cross replay",
+      "modus ponens"
+    ],
+    [
+      "native budget",
+      "modus ponens"
+    ],
+    [
+      "cnf equivalence",
+      "double negation"
+    ],
+    [
+      "alpha bridge",
+      "double negation"
+    ],
+    [
+      "cnf equivalence",
+      "double negation"
+    ],
+    [
+      "alpha bridge",
+      "double negation"
+    ],
+    [
+      "split coverage",
+      "double negation"
+    ],
+    [
+      "split verdict",
+      "double negation"
+    ],
+    [
+      "native applicability",
+      "double negation"
+    ],
+    [
+      "independent native replay",
+      "double negation"
+    ],
+    [
+      "P2 cross replay",
+      "double negation"
+    ],
+    [
+      "native budget",
+      "double negation"
+    ],
+    [
+      "cnf equivalence",
+      "distribution"
+    ],
+    [
+      "alpha bridge",
+      "distribution"
+    ],
+    [
+      "cnf equivalence",
+      "distribution"
+    ],
+    [
+      "alpha bridge",
+      "distribution"
+    ],
+    [
+      "cnf equivalence",
+      "distribution"
+    ],
+    [
+      "alpha bridge",
+      "distribution"
+    ],
+    [
+      "cnf equivalence",
+      "distribution"
+    ],
+    [
+      "alpha bridge",
+      "distribution"
+    ],
+    [
+      "cnf equivalence",
+      "distribution"
+    ],
+    [
+      "alpha bridge",
+      "distribution"
+    ],
+    [
+      "cnf equivalence",
+      "distribution"
+    ],
+    [
+      "alpha bridge",
+      "distribution"
+    ],
+    [
+      "cnf equivalence",
+      "distribution"
+    ],
+    [
+      "alpha bridge",
+      "distribution"
+    ],
+    [
+      "cnf equivalence",
+      "distribution"
+    ],
+    [
+      "alpha bridge",
+      "distribution"
+    ],
+    [
+      "split coverage",
+      "distribution"
+    ],
+    [
+      "split verdict",
+      "distribution"
+    ],
+    [
+      "native applicability",
+      "distribution"
+    ],
+    [
+      "independent native replay",
+      "distribution"
+    ],
+    [
+      "P2 cross replay",
+      "distribution"
+    ],
+    [
+      "native budget",
+      "distribution"
+    ],
+    [
+      "cnf equivalence",
+      "duplicate"
+    ],
+    [
+      "alpha bridge",
+      "duplicate"
+    ],
+    [
+      "cnf equivalence",
+      "duplicate"
+    ],
+    [
+      "alpha bridge",
+      "duplicate"
+    ],
+    [
+      "split coverage",
+      "duplicate"
+    ],
+    [
+      "split verdict",
+      "duplicate"
+    ],
+    [
+      "native applicability",
+      "duplicate"
+    ],
+    [
+      "independent native replay",
+      "duplicate"
+    ],
+    [
+      "P2 cross replay",
+      "duplicate"
+    ],
+    [
+      "native budget",
+      "duplicate"
+    ],
+    [
+      "cnf equivalence",
+      "two clauses"
+    ],
+    [
+      "alpha bridge",
+      "two clauses"
+    ],
+    [
+      "cnf equivalence",
+      "two clauses"
+    ],
+    [
+      "alpha bridge",
+      "two clauses"
+    ],
+    [
+      "cnf equivalence",
+      "two clauses"
+    ],
+    [
+      "alpha bridge",
+      "two clauses"
+    ],
+    [
+      "cnf equivalence",
+      "two clauses"
+    ],
+    [
+      "alpha bridge",
+      "two clauses"
+    ],
+    [
+      "cnf equivalence",
+      "two clauses"
+    ],
+    [
+      "alpha bridge",
+      "two clauses"
+    ],
+    [
+      "cnf equivalence",
+      "two clauses"
+    ],
+    [
+      "alpha bridge",
+      "two clauses"
+    ],
+    [
+      "cnf equivalence",
+      "two clauses"
+    ],
+    [
+      "alpha bridge",
+      "two clauses"
+    ],
+    [
+      "cnf equivalence",
+      "two clauses"
+    ],
+    [
+      "alpha bridge",
+      "two clauses"
+    ],
+    [
+      "split coverage",
+      "two clauses"
+    ],
+    [
+      "split verdict",
+      "two clauses"
+    ],
+    [
+      "native applicability",
+      "two clauses"
+    ],
+    [
+      "independent native replay",
+      "two clauses"
+    ],
+    [
+      "P2 cross replay",
+      "two clauses"
+    ],
+    [
+      "native budget",
+      "two clauses"
+    ],
+    [
+      "cnf equivalence",
+      "bad implication"
+    ],
+    [
+      "alpha bridge",
+      "bad implication"
+    ],
+    [
+      "cnf equivalence",
+      "bad implication"
+    ],
+    [
+      "alpha bridge",
+      "bad implication"
+    ],
+    [
+      "cnf equivalence",
+      "bad implication"
+    ],
+    [
+      "alpha bridge",
+      "bad implication"
+    ],
+    [
+      "cnf equivalence",
+      "bad implication"
+    ],
+    [
+      "alpha bridge",
+      "bad implication"
+    ],
+    [
+      "split coverage",
+      "bad implication"
+    ],
+    [
+      "split verdict",
+      "bad implication"
+    ],
+    [
+      "countermodel",
+      "bad implication"
+    ],
+    [
+      "native applicability",
+      "bad implication"
+    ],
+    [
+      "cnf equivalence",
+      "random-0"
+    ],
+    [
+      "alpha bridge",
+      "random-0"
+    ],
+    [
+      "cnf equivalence",
+      "random-0"
+    ],
+    [
+      "alpha bridge",
+      "random-0"
+    ],
+    [
+      "cnf equivalence",
+      "random-0"
+    ],
+    [
+      "alpha bridge",
+      "random-0"
+    ],
+    [
+      "cnf equivalence",
+      "random-0"
+    ],
+    [
+      "alpha bridge",
+      "random-0"
+    ],
+    [
+      "cnf equivalence",
+      "random-0"
+    ],
+    [
+      "alpha bridge",
+      "random-0"
+    ],
+    [
+      "cnf equivalence",
+      "random-0"
+    ],
+    [
+      "alpha bridge",
+      "random-0"
+    ],
+    [
+      "cnf equivalence",
+      "random-0"
+    ],
+    [
+      "alpha bridge",
+      "random-0"
+    ],
+    [
+      "cnf equivalence",
+      "random-0"
+    ],
+    [
+      "alpha bridge",
+      "random-0"
+    ],
+    [
+      "cnf equivalence",
+      "random-0"
+    ],
+    [
+      "alpha bridge",
+      "random-0"
+    ],
+    [
+      "cnf equivalence",
+      "random-0"
+    ],
+    [
+      "alpha bridge",
+      "random-0"
+    ],
+    [
+      "cnf equivalence",
+      "random-0"
+    ],
+    [
+      "alpha bridge",
+      "random-0"
+    ],
+    [
+      "cnf equivalence",
+      "random-0"
+    ],
+    [
+      "alpha bridge",
+      "random-0"
+    ],
+    [
+      "cnf equivalence",
+      "random-0"
+    ],
+    [
+      "alpha bridge",
+      "random-0"
+    ],
+    [
+      "cnf equivalence",
+      "random-0"
+    ],
+    [
+      "alpha bridge",
+      "random-0"
+    ],
+    [
+      "cnf equivalence",
+      "random-0"
+    ],
+    [
+      "alpha bridge",
+      "random-0"
+    ],
+    [
+      "cnf equivalence",
+      "random-0"
+    ],
+    [
+      "alpha bridge",
+      "random-0"
+    ],
+    [
+      "split coverage",
+      "random-0"
+    ],
+    [
+      "split verdict",
+      "random-0"
+    ],
+    [
+      "countermodel",
+      "random-0"
+    ],
+    [
+      "native applicability",
+      "random-0"
+    ],
+    [
+      "cnf equivalence",
+      "random-1"
+    ],
+    [
+      "alpha bridge",
+      "random-1"
+    ],
+    [
+      "cnf equivalence",
+      "random-1"
+    ],
+    [
+      "alpha bridge",
+      "random-1"
+    ],
+    [
+      "cnf equivalence",
+      "random-1"
+    ],
+    [
+      "alpha bridge",
+      "random-1"
+    ],
+    [
+      "cnf equivalence",
+      "random-1"
+    ],
+    [
+      "alpha bridge",
+      "random-1"
+    ],
+    [
+      "split coverage",
+      "random-1"
+    ],
+    [
+      "split verdict",
+      "random-1"
+    ],
+    [
+      "native applicability",
+      "random-1"
+    ],
+    [
+      "independent native replay",
+      "random-1"
+    ],
+    [
+      "P2 cross replay",
+      "random-1"
+    ],
+    [
+      "native budget",
+      "random-1"
+    ],
+    [
+      "cnf equivalence",
+      "random-2"
+    ],
+    [
+      "alpha bridge",
+      "random-2"
+    ],
+    [
+      "cnf equivalence",
+      "random-2"
+    ],
+    [
+      "alpha bridge",
+      "random-2"
+    ],
+    [
+      "cnf equivalence",
+      "random-2"
+    ],
+    [
+      "alpha bridge",
+      "random-2"
+    ],
+    [
+      "cnf equivalence",
+      "random-2"
+    ],
+    [
+      "alpha bridge",
+      "random-2"
+    ],
+    [
+      "cnf equivalence",
+      "random-2"
+    ],
+    [
+      "alpha bridge",
+      "random-2"
+    ],
+    [
+      "cnf equivalence",
+      "random-2"
+    ],
+    [
+      "alpha bridge",
+      "random-2"
+    ],
+    [
+      "cnf equivalence",
+      "random-2"
+    ],
+    [
+      "alpha bridge",
+      "random-2"
+    ],
+    [
+      "cnf equivalence",
+      "random-2"
+    ],
+    [
+      "alpha bridge",
+      "random-2"
+    ],
+    [
+      "split coverage",
+      "random-2"
+    ],
+    [
+      "split verdict",
+      "random-2"
+    ],
+    [
+      "native applicability",
+      "random-2"
+    ],
+    [
+      "independent native replay",
+      "random-2"
+    ],
+    [
+      "P2 cross replay",
+      "random-2"
+    ],
+    [
+      "native budget",
+      "random-2"
+    ],
+    [
+      "cnf equivalence",
+      "random-3"
+    ],
+    [
+      "alpha bridge",
+      "random-3"
+    ],
+    [
+      "cnf equivalence",
+      "random-3"
+    ],
+    [
+      "alpha bridge",
+      "random-3"
+    ],
+    [
+      "cnf equivalence",
+      "random-3"
+    ],
+    [
+      "alpha bridge",
+      "random-3"
+    ],
+    [
+      "cnf equivalence",
+      "random-3"
+    ],
+    [
+      "alpha bridge",
+      "random-3"
+    ],
+    [
+      "cnf equivalence",
+      "random-3"
+    ],
+    [
+      "alpha bridge",
+      "random-3"
+    ],
+    [
+      "cnf equivalence",
+      "random-3"
+    ],
+    [
+      "alpha bridge",
+      "random-3"
+    ],
+    [
+      "cnf equivalence",
+      "random-3"
+    ],
+    [
+      "alpha bridge",
+      "random-3"
+    ],
+    [
+      "cnf equivalence",
+      "random-3"
+    ],
+    [
+      "alpha bridge",
+      "random-3"
+    ],
+    [
+      "cnf equivalence",
+      "random-3"
+    ],
+    [
+      "alpha bridge",
+      "random-3"
+    ],
+    [
+      "cnf equivalence",
+      "random-3"
+    ],
+    [
+      "alpha bridge",
+      "random-3"
+    ],
+    [
+      "cnf equivalence",
+      "random-3"
+    ],
+    [
+      "alpha bridge",
+      "random-3"
+    ],
+    [
+      "cnf equivalence",
+      "random-3"
+    ],
+    [
+      "alpha bridge",
+      "random-3"
+    ],
+    [
+      "cnf equivalence",
+      "random-3"
+    ],
+    [
+      "alpha bridge",
+      "random-3"
+    ],
+    [
+      "cnf equivalence",
+      "random-3"
+    ],
+    [
+      "alpha bridge",
+      "random-3"
+    ],
+    [
+      "cnf equivalence",
+      "random-3"
+    ],
+    [
+      "alpha bridge",
+      "random-3"
+    ],
+    [
+      "cnf equivalence",
+      "random-3"
+    ],
+    [
+      "alpha bridge",
+      "random-3"
+    ],
+    [
+      "split coverage",
+      "random-3"
+    ],
+    [
+      "split verdict",
+      "random-3"
+    ],
+    [
+      "countermodel",
+      "random-3"
+    ],
+    [
+      "native applicability",
+      "random-3"
+    ],
+    [
+      "cnf equivalence",
+      "random-4"
+    ],
+    [
+      "alpha bridge",
+      "random-4"
+    ],
+    [
+      "cnf equivalence",
+      "random-4"
+    ],
+    [
+      "alpha bridge",
+      "random-4"
+    ],
+    [
+      "cnf equivalence",
+      "random-4"
+    ],
+    [
+      "alpha bridge",
+      "random-4"
+    ],
+    [
+      "cnf equivalence",
+      "random-4"
+    ],
+    [
+      "alpha bridge",
+      "random-4"
+    ],
+    [
+      "split coverage",
+      "random-4"
+    ],
+    [
+      "split verdict",
+      "random-4"
+    ],
+    [
+      "native applicability",
+      "random-4"
+    ],
+    [
+      "independent native replay",
+      "random-4"
+    ],
+    [
+      "P2 cross replay",
+      "random-4"
+    ],
+    [
+      "native budget",
+      "random-4"
+    ],
+    [
+      "cnf equivalence",
+      "random-5"
+    ],
+    [
+      "alpha bridge",
+      "random-5"
+    ],
+    [
+      "cnf equivalence",
+      "random-5"
+    ],
+    [
+      "alpha bridge",
+      "random-5"
+    ],
+    [
+      "split coverage",
+      "random-5"
+    ],
+    [
+      "split verdict",
+      "random-5"
+    ],
+    [
+      "native applicability",
+      "random-5"
+    ],
+    [
+      "independent native replay",
+      "random-5"
+    ],
+    [
+      "P2 cross replay",
+      "random-5"
+    ],
+    [
+      "native budget",
+      "random-5"
+    ],
+    [
+      "cnf equivalence",
+      "random-6"
+    ],
+    [
+      "alpha bridge",
+      "random-6"
+    ],
+    [
+      "cnf equivalence",
+      "random-6"
+    ],
+    [
+      "alpha bridge",
+      "random-6"
+    ],
+    [
+      "split coverage",
+      "random-6"
+    ],
+    [
+      "split verdict",
+      "random-6"
+    ],
+    [
+      "countermodel",
+      "random-6"
+    ],
+    [
+      "native applicability",
+      "random-6"
+    ],
+    [
+      "cnf equivalence",
+      "random-7"
+    ],
+    [
+      "alpha bridge",
+      "random-7"
+    ],
+    [
+      "cnf equivalence",
+      "random-7"
+    ],
+    [
+      "alpha bridge",
+      "random-7"
+    ],
+    [
+      "split coverage",
+      "random-7"
+    ],
+    [
+      "split verdict",
+      "random-7"
+    ],
+    [
+      "native applicability",
+      "random-7"
+    ],
+    [
+      "independent native replay",
+      "random-7"
+    ],
+    [
+      "P2 cross replay",
+      "random-7"
+    ],
+    [
+      "native budget",
+      "random-7"
+    ],
+    [
+      "cnf equivalence",
+      "random-8"
+    ],
+    [
+      "alpha bridge",
+      "random-8"
+    ],
+    [
+      "cnf equivalence",
+      "random-8"
+    ],
+    [
+      "alpha bridge",
+      "random-8"
+    ],
+    [
+      "split coverage",
+      "random-8"
+    ],
+    [
+      "split verdict",
+      "random-8"
+    ],
+    [
+      "native applicability",
+      "random-8"
+    ],
+    [
+      "independent native replay",
+      "random-8"
+    ],
+    [
+      "P2 cross replay",
+      "random-8"
+    ],
+    [
+      "native budget",
+      "random-8"
+    ],
+    [
+      "cnf equivalence",
+      "random-9"
+    ],
+    [
+      "alpha bridge",
+      "random-9"
+    ],
+    [
+      "cnf equivalence",
+      "random-9"
+    ],
+    [
+      "alpha bridge",
+      "random-9"
+    ],
+    [
+      "cnf equivalence",
+      "random-9"
+    ],
+    [
+      "alpha bridge",
+      "random-9"
+    ],
+    [
+      "cnf equivalence",
+      "random-9"
+    ],
+    [
+      "alpha bridge",
+      "random-9"
+    ],
+    [
+      "cnf equivalence",
+      "random-9"
+    ],
+    [
+      "alpha bridge",
+      "random-9"
+    ],
+    [
+      "cnf equivalence",
+      "random-9"
+    ],
+    [
+      "alpha bridge",
+      "random-9"
+    ],
+    [
+      "cnf equivalence",
+      "random-9"
+    ],
+    [
+      "alpha bridge",
+      "random-9"
+    ],
+    [
+      "cnf equivalence",
+      "random-9"
+    ],
+    [
+      "alpha bridge",
+      "random-9"
+    ],
+    [
+      "split coverage",
+      "random-9"
+    ],
+    [
+      "split verdict",
+      "random-9"
+    ],
+    [
+      "countermodel",
+      "random-9"
+    ],
+    [
+      "native applicability",
+      "random-9"
+    ],
+    [
+      "cnf equivalence",
+      "random-10"
+    ],
+    [
+      "alpha bridge",
+      "random-10"
+    ],
+    [
+      "cnf equivalence",
+      "random-10"
+    ],
+    [
+      "alpha bridge",
+      "random-10"
+    ],
+    [
+      "split coverage",
+      "random-10"
+    ],
+    [
+      "split verdict",
+      "random-10"
+    ],
+    [
+      "native applicability",
+      "random-10"
+    ],
+    [
+      "independent native replay",
+      "random-10"
+    ],
+    [
+      "P2 cross replay",
+      "random-10"
+    ],
+    [
+      "native budget",
+      "random-10"
+    ],
+    [
+      "cnf equivalence",
+      "random-11"
+    ],
+    [
+      "alpha bridge",
+      "random-11"
+    ],
+    [
+      "cnf equivalence",
+      "random-11"
+    ],
+    [
+      "alpha bridge",
+      "random-11"
+    ],
+    [
+      "split coverage",
+      "random-11"
+    ],
+    [
+      "split verdict",
+      "random-11"
+    ],
+    [
+      "native applicability",
+      "random-11"
+    ],
+    [
+      "independent native replay",
+      "random-11"
+    ],
+    [
+      "P2 cross replay",
+      "random-11"
+    ],
+    [
+      "native budget",
+      "random-11"
+    ],
+    [
+      "cnf equivalence",
+      "random-12"
+    ],
+    [
+      "alpha bridge",
+      "random-12"
+    ],
+    [
+      "cnf equivalence",
+      "random-12"
+    ],
+    [
+      "alpha bridge",
+      "random-12"
+    ],
+    [
+      "cnf equivalence",
+      "random-12"
+    ],
+    [
+      "alpha bridge",
+      "random-12"
+    ],
+    [
+      "cnf equivalence",
+      "random-12"
+    ],
+    [
+      "alpha bridge",
+      "random-12"
+    ],
+    [
+      "cnf equivalence",
+      "random-12"
+    ],
+    [
+      "alpha bridge",
+      "random-12"
+    ],
+    [
+      "cnf equivalence",
+      "random-12"
+    ],
+    [
+      "alpha bridge",
+      "random-12"
+    ],
+    [
+      "cnf equivalence",
+      "random-12"
+    ],
+    [
+      "alpha bridge",
+      "random-12"
+    ],
+    [
+      "cnf equivalence",
+      "random-12"
+    ],
+    [
+      "alpha bridge",
+      "random-12"
+    ],
+    [
+      "split coverage",
+      "random-12"
+    ],
+    [
+      "split verdict",
+      "random-12"
+    ],
+    [
+      "countermodel",
+      "random-12"
+    ],
+    [
+      "native applicability",
+      "random-12"
+    ],
+    [
+      "cnf equivalence",
+      "random-13"
+    ],
+    [
+      "alpha bridge",
+      "random-13"
+    ],
+    [
+      "cnf equivalence",
+      "random-13"
+    ],
+    [
+      "alpha bridge",
+      "random-13"
+    ],
+    [
+      "split coverage",
+      "random-13"
+    ],
+    [
+      "split verdict",
+      "random-13"
+    ],
+    [
+      "native applicability",
+      "random-13"
+    ],
+    [
+      "independent native replay",
+      "random-13"
+    ],
+    [
+      "P2 cross replay",
+      "random-13"
+    ],
+    [
+      "native budget",
+      "random-13"
+    ],
+    [
+      "cnf equivalence",
+      "random-14"
+    ],
+    [
+      "alpha bridge",
+      "random-14"
+    ],
+    [
+      "cnf equivalence",
+      "random-14"
+    ],
+    [
+      "alpha bridge",
+      "random-14"
+    ],
+    [
+      "split coverage",
+      "random-14"
+    ],
+    [
+      "split verdict",
+      "random-14"
+    ],
+    [
+      "native applicability",
+      "random-14"
+    ],
+    [
+      "independent native replay",
+      "random-14"
+    ],
+    [
+      "P2 cross replay",
+      "random-14"
+    ],
+    [
+      "native budget",
+      "random-14"
+    ],
+    [
+      "cnf equivalence",
+      "random-15"
+    ],
+    [
+      "alpha bridge",
+      "random-15"
+    ],
+    [
+      "cnf equivalence",
+      "random-15"
+    ],
+    [
+      "alpha bridge",
+      "random-15"
+    ],
+    [
+      "split coverage",
+      "random-15"
+    ],
+    [
+      "split verdict",
+      "random-15"
+    ],
+    [
+      "countermodel",
+      "random-15"
+    ],
+    [
+      "native applicability",
+      "random-15"
+    ],
+    [
+      "cnf equivalence",
+      "random-16"
+    ],
+    [
+      "alpha bridge",
+      "random-16"
+    ],
+    [
+      "cnf equivalence",
+      "random-16"
+    ],
+    [
+      "alpha bridge",
+      "random-16"
+    ],
+    [
+      "split coverage",
+      "random-16"
+    ],
+    [
+      "split verdict",
+      "random-16"
+    ],
+    [
+      "native applicability",
+      "random-16"
+    ],
+    [
+      "independent native replay",
+      "random-16"
+    ],
+    [
+      "P2 cross replay",
+      "random-16"
+    ],
+    [
+      "native budget",
+      "random-16"
+    ],
+    [
+      "cnf equivalence",
+      "random-17"
+    ],
+    [
+      "alpha bridge",
+      "random-17"
+    ],
+    [
+      "cnf equivalence",
+      "random-17"
+    ],
+    [
+      "alpha bridge",
+      "random-17"
+    ],
+    [
+      "split coverage",
+      "random-17"
+    ],
+    [
+      "split verdict",
+      "random-17"
+    ],
+    [
+      "native applicability",
+      "random-17"
+    ],
+    [
+      "independent native replay",
+      "random-17"
+    ],
+    [
+      "P2 cross replay",
+      "random-17"
+    ],
+    [
+      "native budget",
+      "random-17"
+    ],
+    [
+      "cnf equivalence",
+      "random-18"
+    ],
+    [
+      "alpha bridge",
+      "random-18"
+    ],
+    [
+      "cnf equivalence",
+      "random-18"
+    ],
+    [
+      "alpha bridge",
+      "random-18"
+    ],
+    [
+      "split coverage",
+      "random-18"
+    ],
+    [
+      "split verdict",
+      "random-18"
+    ],
+    [
+      "countermodel",
+      "random-18"
+    ],
+    [
+      "native applicability",
+      "random-18"
+    ],
+    [
+      "cnf equivalence",
+      "random-19"
+    ],
+    [
+      "alpha bridge",
+      "random-19"
+    ],
+    [
+      "cnf equivalence",
+      "random-19"
+    ],
+    [
+      "alpha bridge",
+      "random-19"
+    ],
+    [
+      "cnf equivalence",
+      "random-19"
+    ],
+    [
+      "alpha bridge",
+      "random-19"
+    ],
+    [
+      "cnf equivalence",
+      "random-19"
+    ],
+    [
+      "alpha bridge",
+      "random-19"
+    ],
+    [
+      "split coverage",
+      "random-19"
+    ],
+    [
+      "split verdict",
+      "random-19"
+    ],
+    [
+      "native applicability",
+      "random-19"
+    ],
+    [
+      "independent native replay",
+      "random-19"
+    ],
+    [
+      "P2 cross replay",
+      "random-19"
+    ],
+    [
+      "native budget",
+      "random-19"
+    ],
+    [
+      "cnf equivalence",
+      "random-20"
+    ],
+    [
+      "alpha bridge",
+      "random-20"
+    ],
+    [
+      "cnf equivalence",
+      "random-20"
+    ],
+    [
+      "alpha bridge",
+      "random-20"
+    ],
+    [
+      "split coverage",
+      "random-20"
+    ],
+    [
+      "split verdict",
+      "random-20"
+    ],
+    [
+      "native applicability",
+      "random-20"
+    ],
+    [
+      "independent native replay",
+      "random-20"
+    ],
+    [
+      "P2 cross replay",
+      "random-20"
+    ],
+    [
+      "native budget",
+      "random-20"
+    ],
+    [
+      "cnf equivalence",
+      "random-21"
+    ],
+    [
+      "alpha bridge",
+      "random-21"
+    ],
+    [
+      "cnf equivalence",
+      "random-21"
+    ],
+    [
+      "alpha bridge",
+      "random-21"
+    ],
+    [
+      "cnf equivalence",
+      "random-21"
+    ],
+    [
+      "alpha bridge",
+      "random-21"
+    ],
+    [
+      "cnf equivalence",
+      "random-21"
+    ],
+    [
+      "alpha bridge",
+      "random-21"
+    ],
+    [
+      "cnf equivalence",
+      "random-21"
+    ],
+    [
+      "alpha bridge",
+      "random-21"
+    ],
+    [
+      "cnf equivalence",
+      "random-21"
+    ],
+    [
+      "alpha bridge",
+      "random-21"
+    ],
+    [
+      "cnf equivalence",
+      "random-21"
+    ],
+    [
+      "alpha bridge",
+      "random-21"
+    ],
+    [
+      "cnf equivalence",
+      "random-21"
+    ],
+    [
+      "alpha bridge",
+      "random-21"
+    ],
+    [
+      "split coverage",
+      "random-21"
+    ],
+    [
+      "split verdict",
+      "random-21"
+    ],
+    [
+      "countermodel",
+      "random-21"
+    ],
+    [
+      "native applicability",
+      "random-21"
+    ],
+    [
+      "cnf equivalence",
+      "random-22"
+    ],
+    [
+      "alpha bridge",
+      "random-22"
+    ],
+    [
+      "cnf equivalence",
+      "random-22"
+    ],
+    [
+      "alpha bridge",
+      "random-22"
+    ],
+    [
+      "split coverage",
+      "random-22"
+    ],
+    [
+      "split verdict",
+      "random-22"
+    ],
+    [
+      "native applicability",
+      "random-22"
+    ],
+    [
+      "independent native replay",
+      "random-22"
+    ],
+    [
+      "P2 cross replay",
+      "random-22"
+    ],
+    [
+      "native budget",
+      "random-22"
+    ],
+    [
+      "cnf equivalence",
+      "random-23"
+    ],
+    [
+      "alpha bridge",
+      "random-23"
+    ],
+    [
+      "cnf equivalence",
+      "random-23"
+    ],
+    [
+      "alpha bridge",
+      "random-23"
+    ],
+    [
+      "cnf equivalence",
+      "random-23"
+    ],
+    [
+      "alpha bridge",
+      "random-23"
+    ],
+    [
+      "cnf equivalence",
+      "random-23"
+    ],
+    [
+      "alpha bridge",
+      "random-23"
+    ],
+    [
+      "cnf equivalence",
+      "random-23"
+    ],
+    [
+      "alpha bridge",
+      "random-23"
+    ],
+    [
+      "cnf equivalence",
+      "random-23"
+    ],
+    [
+      "alpha bridge",
+      "random-23"
+    ],
+    [
+      "cnf equivalence",
+      "random-23"
+    ],
+    [
+      "alpha bridge",
+      "random-23"
+    ],
+    [
+      "cnf equivalence",
+      "random-23"
+    ],
+    [
+      "alpha bridge",
+      "random-23"
+    ],
+    [
+      "cnf equivalence",
+      "random-23"
+    ],
+    [
+      "alpha bridge",
+      "random-23"
+    ],
+    [
+      "cnf equivalence",
+      "random-23"
+    ],
+    [
+      "alpha bridge",
+      "random-23"
+    ],
+    [
+      "cnf equivalence",
+      "random-23"
+    ],
+    [
+      "alpha bridge",
+      "random-23"
+    ],
+    [
+      "cnf equivalence",
+      "random-23"
+    ],
+    [
+      "alpha bridge",
+      "random-23"
+    ],
+    [
+      "cnf equivalence",
+      "random-23"
+    ],
+    [
+      "alpha bridge",
+      "random-23"
+    ],
+    [
+      "cnf equivalence",
+      "random-23"
+    ],
+    [
+      "alpha bridge",
+      "random-23"
+    ],
+    [
+      "cnf equivalence",
+      "random-23"
+    ],
+    [
+      "alpha bridge",
+      "random-23"
+    ],
+    [
+      "cnf equivalence",
+      "random-23"
+    ],
+    [
+      "alpha bridge",
+      "random-23"
+    ],
+    [
+      "split coverage",
+      "random-23"
+    ],
+    [
+      "split verdict",
+      "random-23"
+    ],
+    [
+      "native applicability",
+      "random-23"
+    ],
+    [
+      "independent native replay",
+      "random-23"
+    ],
+    [
+      "P2 cross replay",
+      "random-23"
+    ],
+    [
+      "native budget",
+      "random-23"
+    ],
+    [
+      "cnf equivalence",
+      "random-24"
+    ],
+    [
+      "alpha bridge",
+      "random-24"
+    ],
+    [
+      "cnf equivalence",
+      "random-24"
+    ],
+    [
+      "alpha bridge",
+      "random-24"
+    ],
+    [
+      "split coverage",
+      "random-24"
+    ],
+    [
+      "split verdict",
+      "random-24"
+    ],
+    [
+      "countermodel",
+      "random-24"
+    ],
+    [
+      "native applicability",
+      "random-24"
+    ],
+    [
+      "cnf equivalence",
+      "random-25"
+    ],
+    [
+      "alpha bridge",
+      "random-25"
+    ],
+    [
+      "cnf equivalence",
+      "random-25"
+    ],
+    [
+      "alpha bridge",
+      "random-25"
+    ],
+    [
+      "cnf equivalence",
+      "random-25"
+    ],
+    [
+      "alpha bridge",
+      "random-25"
+    ],
+    [
+      "cnf equivalence",
+      "random-25"
+    ],
+    [
+      "alpha bridge",
+      "random-25"
+    ],
+    [
+      "cnf equivalence",
+      "random-25"
+    ],
+    [
+      "alpha bridge",
+      "random-25"
+    ],
+    [
+      "cnf equivalence",
+      "random-25"
+    ],
+    [
+      "alpha bridge",
+      "random-25"
+    ],
+    [
+      "cnf equivalence",
+      "random-25"
+    ],
+    [
+      "alpha bridge",
+      "random-25"
+    ],
+    [
+      "cnf equivalence",
+      "random-25"
+    ],
+    [
+      "alpha bridge",
+      "random-25"
+    ],
+    [
+      "split coverage",
+      "random-25"
+    ],
+    [
+      "split verdict",
+      "random-25"
+    ],
+    [
+      "native applicability",
+      "random-25"
+    ],
+    [
+      "independent native replay",
+      "random-25"
+    ],
+    [
+      "P2 cross replay",
+      "random-25"
+    ],
+    [
+      "native budget",
+      "random-25"
+    ],
+    [
+      "cnf equivalence",
+      "random-26"
+    ],
+    [
+      "alpha bridge",
+      "random-26"
+    ],
+    [
+      "cnf equivalence",
+      "random-26"
+    ],
+    [
+      "alpha bridge",
+      "random-26"
+    ],
+    [
+      "cnf equivalence",
+      "random-26"
+    ],
+    [
+      "alpha bridge",
+      "random-26"
+    ],
+    [
+      "cnf equivalence",
+      "random-26"
+    ],
+    [
+      "alpha bridge",
+      "random-26"
+    ],
+    [
+      "cnf equivalence",
+      "random-26"
+    ],
+    [
+      "alpha bridge",
+      "random-26"
+    ],
+    [
+      "cnf equivalence",
+      "random-26"
+    ],
+    [
+      "alpha bridge",
+      "random-26"
+    ],
+    [
+      "cnf equivalence",
+      "random-26"
+    ],
+    [
+      "alpha bridge",
+      "random-26"
+    ],
+    [
+      "cnf equivalence",
+      "random-26"
+    ],
+    [
+      "alpha bridge",
+      "random-26"
+    ],
+    [
+      "split coverage",
+      "random-26"
+    ],
+    [
+      "split verdict",
+      "random-26"
+    ],
+    [
+      "native applicability",
+      "random-26"
+    ],
+    [
+      "independent native replay",
+      "random-26"
+    ],
+    [
+      "P2 cross replay",
+      "random-26"
+    ],
+    [
+      "native budget",
+      "random-26"
+    ],
+    [
+      "cnf equivalence",
+      "random-27"
+    ],
+    [
+      "alpha bridge",
+      "random-27"
+    ],
+    [
+      "cnf equivalence",
+      "random-27"
+    ],
+    [
+      "alpha bridge",
+      "random-27"
+    ],
+    [
+      "split coverage",
+      "random-27"
+    ],
+    [
+      "split verdict",
+      "random-27"
+    ],
+    [
+      "countermodel",
+      "random-27"
+    ],
+    [
+      "native applicability",
+      "random-27"
+    ],
+    [
+      "cnf equivalence",
+      "random-28"
+    ],
+    [
+      "alpha bridge",
+      "random-28"
+    ],
+    [
+      "cnf equivalence",
+      "random-28"
+    ],
+    [
+      "alpha bridge",
+      "random-28"
+    ],
+    [
+      "split coverage",
+      "random-28"
+    ],
+    [
+      "split verdict",
+      "random-28"
+    ],
+    [
+      "native applicability",
+      "random-28"
+    ],
+    [
+      "independent native replay",
+      "random-28"
+    ],
+    [
+      "P2 cross replay",
+      "random-28"
+    ],
+    [
+      "native budget",
+      "random-28"
+    ],
+    [
+      "cnf equivalence",
+      "random-29"
+    ],
+    [
+      "alpha bridge",
+      "random-29"
+    ],
+    [
+      "cnf equivalence",
+      "random-29"
+    ],
+    [
+      "alpha bridge",
+      "random-29"
+    ],
+    [
+      "split coverage",
+      "random-29"
+    ],
+    [
+      "split verdict",
+      "random-29"
+    ],
+    [
+      "native applicability",
+      "random-29"
+    ],
+    [
+      "independent native replay",
+      "random-29"
+    ],
+    [
+      "P2 cross replay",
+      "random-29"
+    ],
+    [
+      "native budget",
+      "random-29"
+    ],
+    [
+      "cnf equivalence",
+      "random-30"
+    ],
+    [
+      "alpha bridge",
+      "random-30"
+    ],
+    [
+      "cnf equivalence",
+      "random-30"
+    ],
+    [
+      "alpha bridge",
+      "random-30"
+    ],
+    [
+      "split coverage",
+      "random-30"
+    ],
+    [
+      "split verdict",
+      "random-30"
+    ],
+    [
+      "countermodel",
+      "random-30"
+    ],
+    [
+      "native applicability",
+      "random-30"
+    ],
+    [
+      "cnf equivalence",
+      "random-31"
+    ],
+    [
+      "alpha bridge",
+      "random-31"
+    ],
+    [
+      "cnf equivalence",
+      "random-31"
+    ],
+    [
+      "alpha bridge",
+      "random-31"
+    ],
+    [
+      "cnf equivalence",
+      "random-31"
+    ],
+    [
+      "alpha bridge",
+      "random-31"
+    ],
+    [
+      "cnf equivalence",
+      "random-31"
+    ],
+    [
+      "alpha bridge",
+      "random-31"
+    ],
+    [
+      "split coverage",
+      "random-31"
+    ],
+    [
+      "split verdict",
+      "random-31"
+    ],
+    [
+      "native applicability",
+      "random-31"
+    ],
+    [
+      "independent native replay",
+      "random-31"
+    ],
+    [
+      "P2 cross replay",
+      "random-31"
+    ],
+    [
+      "native budget",
+      "random-31"
+    ],
+    [
+      "cnf equivalence",
+      "random-32"
+    ],
+    [
+      "alpha bridge",
+      "random-32"
+    ],
+    [
+      "cnf equivalence",
+      "random-32"
+    ],
+    [
+      "alpha bridge",
+      "random-32"
+    ],
+    [
+      "cnf equivalence",
+      "random-32"
+    ],
+    [
+      "alpha bridge",
+      "random-32"
+    ],
+    [
+      "cnf equivalence",
+      "random-32"
+    ],
+    [
+      "alpha bridge",
+      "random-32"
+    ],
+    [
+      "cnf equivalence",
+      "random-32"
+    ],
+    [
+      "alpha bridge",
+      "random-32"
+    ],
+    [
+      "cnf equivalence",
+      "random-32"
+    ],
+    [
+      "alpha bridge",
+      "random-32"
+    ],
+    [
+      "cnf equivalence",
+      "random-32"
+    ],
+    [
+      "alpha bridge",
+      "random-32"
+    ],
+    [
+      "cnf equivalence",
+      "random-32"
+    ],
+    [
+      "alpha bridge",
+      "random-32"
+    ],
+    [
+      "split coverage",
+      "random-32"
+    ],
+    [
+      "split verdict",
+      "random-32"
+    ],
+    [
+      "native applicability",
+      "random-32"
+    ],
+    [
+      "independent native replay",
+      "random-32"
+    ],
+    [
+      "P2 cross replay",
+      "random-32"
+    ],
+    [
+      "native budget",
+      "random-32"
+    ],
+    [
+      "cnf equivalence",
+      "random-33"
+    ],
+    [
+      "alpha bridge",
+      "random-33"
+    ],
+    [
+      "cnf equivalence",
+      "random-33"
+    ],
+    [
+      "alpha bridge",
+      "random-33"
+    ],
+    [
+      "split coverage",
+      "random-33"
+    ],
+    [
+      "split verdict",
+      "random-33"
+    ],
+    [
+      "countermodel",
+      "random-33"
+    ],
+    [
+      "native applicability",
+      "random-33"
+    ],
+    [
+      "cnf equivalence",
+      "random-34"
+    ],
+    [
+      "alpha bridge",
+      "random-34"
+    ],
+    [
+      "cnf equivalence",
+      "random-34"
+    ],
+    [
+      "alpha bridge",
+      "random-34"
+    ],
+    [
+      "cnf equivalence",
+      "random-34"
+    ],
+    [
+      "alpha bridge",
+      "random-34"
+    ],
+    [
+      "cnf equivalence",
+      "random-34"
+    ],
+    [
+      "alpha bridge",
+      "random-34"
+    ],
+    [
+      "cnf equivalence",
+      "random-34"
+    ],
+    [
+      "alpha bridge",
+      "random-34"
+    ],
+    [
+      "cnf equivalence",
+      "random-34"
+    ],
+    [
+      "alpha bridge",
+      "random-34"
+    ],
+    [
+      "cnf equivalence",
+      "random-34"
+    ],
+    [
+      "alpha bridge",
+      "random-34"
+    ],
+    [
+      "cnf equivalence",
+      "random-34"
+    ],
+    [
+      "alpha bridge",
+      "random-34"
+    ],
+    [
+      "split coverage",
+      "random-34"
+    ],
+    [
+      "split verdict",
+      "random-34"
+    ],
+    [
+      "native applicability",
+      "random-34"
+    ],
+    [
+      "independent native replay",
+      "random-34"
+    ],
+    [
+      "P2 cross replay",
+      "random-34"
+    ],
+    [
+      "native budget",
+      "random-34"
+    ],
+    [
+      "cnf equivalence",
+      "random-35"
+    ],
+    [
+      "alpha bridge",
+      "random-35"
+    ],
+    [
+      "cnf equivalence",
+      "random-35"
+    ],
+    [
+      "alpha bridge",
+      "random-35"
+    ],
+    [
+      "split coverage",
+      "random-35"
+    ],
+    [
+      "split verdict",
+      "random-35"
+    ],
+    [
+      "native applicability",
+      "random-35"
+    ],
+    [
+      "independent native replay",
+      "random-35"
+    ],
+    [
+      "P2 cross replay",
+      "random-35"
+    ],
+    [
+      "native budget",
+      "random-35"
+    ],
+    [
+      "cnf equivalence",
+      "random-36"
+    ],
+    [
+      "alpha bridge",
+      "random-36"
+    ],
+    [
+      "cnf equivalence",
+      "random-36"
+    ],
+    [
+      "alpha bridge",
+      "random-36"
+    ],
+    [
+      "cnf equivalence",
+      "random-36"
+    ],
+    [
+      "alpha bridge",
+      "random-36"
+    ],
+    [
+      "cnf equivalence",
+      "random-36"
+    ],
+    [
+      "alpha bridge",
+      "random-36"
+    ],
+    [
+      "cnf equivalence",
+      "random-36"
+    ],
+    [
+      "alpha bridge",
+      "random-36"
+    ],
+    [
+      "cnf equivalence",
+      "random-36"
+    ],
+    [
+      "alpha bridge",
+      "random-36"
+    ],
+    [
+      "cnf equivalence",
+      "random-36"
+    ],
+    [
+      "alpha bridge",
+      "random-36"
+    ],
+    [
+      "cnf equivalence",
+      "random-36"
+    ],
+    [
+      "alpha bridge",
+      "random-36"
+    ],
+    [
+      "split coverage",
+      "random-36"
+    ],
+    [
+      "split verdict",
+      "random-36"
+    ],
+    [
+      "countermodel",
+      "random-36"
+    ],
+    [
+      "native applicability",
+      "random-36"
+    ],
+    [
+      "cnf equivalence",
+      "random-37"
+    ],
+    [
+      "alpha bridge",
+      "random-37"
+    ],
+    [
+      "cnf equivalence",
+      "random-37"
+    ],
+    [
+      "alpha bridge",
+      "random-37"
+    ],
+    [
+      "split coverage",
+      "random-37"
+    ],
+    [
+      "split verdict",
+      "random-37"
+    ],
+    [
+      "native applicability",
+      "random-37"
+    ],
+    [
+      "independent native replay",
+      "random-37"
+    ],
+    [
+      "P2 cross replay",
+      "random-37"
+    ],
+    [
+      "native budget",
+      "random-37"
+    ],
+    [
+      "cnf equivalence",
+      "random-38"
+    ],
+    [
+      "alpha bridge",
+      "random-38"
+    ],
+    [
+      "cnf equivalence",
+      "random-38"
+    ],
+    [
+      "alpha bridge",
+      "random-38"
+    ],
+    [
+      "cnf equivalence",
+      "random-38"
+    ],
+    [
+      "alpha bridge",
+      "random-38"
+    ],
+    [
+      "cnf equivalence",
+      "random-38"
+    ],
+    [
+      "alpha bridge",
+      "random-38"
+    ],
+    [
+      "split coverage",
+      "random-38"
+    ],
+    [
+      "split verdict",
+      "random-38"
+    ],
+    [
+      "native applicability",
+      "random-38"
+    ],
+    [
+      "independent native replay",
+      "random-38"
+    ],
+    [
+      "P2 cross replay",
+      "random-38"
+    ],
+    [
+      "native budget",
+      "random-38"
+    ],
+    [
+      "cnf equivalence",
+      "random-39"
+    ],
+    [
+      "alpha bridge",
+      "random-39"
+    ],
+    [
+      "cnf equivalence",
+      "random-39"
+    ],
+    [
+      "alpha bridge",
+      "random-39"
+    ],
+    [
+      "split coverage",
+      "random-39"
+    ],
+    [
+      "split verdict",
+      "random-39"
+    ],
+    [
+      "countermodel",
+      "random-39"
+    ],
+    [
+      "native applicability",
+      "random-39"
+    ],
+    [
+      "cnf equivalence",
+      "random-40"
+    ],
+    [
+      "alpha bridge",
+      "random-40"
+    ],
+    [
+      "cnf equivalence",
+      "random-40"
+    ],
+    [
+      "alpha bridge",
+      "random-40"
+    ],
+    [
+      "cnf equivalence",
+      "random-40"
+    ],
+    [
+      "alpha bridge",
+      "random-40"
+    ],
+    [
+      "cnf equivalence",
+      "random-40"
+    ],
+    [
+      "alpha bridge",
+      "random-40"
+    ],
+    [
+      "cnf equivalence",
+      "random-40"
+    ],
+    [
+      "alpha bridge",
+      "random-40"
+    ],
+    [
+      "cnf equivalence",
+      "random-40"
+    ],
+    [
+      "alpha bridge",
+      "random-40"
+    ],
+    [
+      "cnf equivalence",
+      "random-40"
+    ],
+    [
+      "alpha bridge",
+      "random-40"
+    ],
+    [
+      "cnf equivalence",
+      "random-40"
+    ],
+    [
+      "alpha bridge",
+      "random-40"
+    ],
+    [
+      "split coverage",
+      "random-40"
+    ],
+    [
+      "split verdict",
+      "random-40"
+    ],
+    [
+      "native applicability",
+      "random-40"
+    ],
+    [
+      "independent native replay",
+      "random-40"
+    ],
+    [
+      "P2 cross replay",
+      "random-40"
+    ],
+    [
+      "native budget",
+      "random-40"
+    ],
+    [
+      "cnf equivalence",
+      "random-41"
+    ],
+    [
+      "alpha bridge",
+      "random-41"
+    ],
+    [
+      "cnf equivalence",
+      "random-41"
+    ],
+    [
+      "alpha bridge",
+      "random-41"
+    ],
+    [
+      "cnf equivalence",
+      "random-41"
+    ],
+    [
+      "alpha bridge",
+      "random-41"
+    ],
+    [
+      "cnf equivalence",
+      "random-41"
+    ],
+    [
+      "alpha bridge",
+      "random-41"
+    ],
+    [
+      "cnf equivalence",
+      "random-41"
+    ],
+    [
+      "alpha bridge",
+      "random-41"
+    ],
+    [
+      "cnf equivalence",
+      "random-41"
+    ],
+    [
+      "alpha bridge",
+      "random-41"
+    ],
+    [
+      "cnf equivalence",
+      "random-41"
+    ],
+    [
+      "alpha bridge",
+      "random-41"
+    ],
+    [
+      "cnf equivalence",
+      "random-41"
+    ],
+    [
+      "alpha bridge",
+      "random-41"
+    ],
+    [
+      "cnf equivalence",
+      "random-41"
+    ],
+    [
+      "alpha bridge",
+      "random-41"
+    ],
+    [
+      "cnf equivalence",
+      "random-41"
+    ],
+    [
+      "alpha bridge",
+      "random-41"
+    ],
+    [
+      "cnf equivalence",
+      "random-41"
+    ],
+    [
+      "alpha bridge",
+      "random-41"
+    ],
+    [
+      "cnf equivalence",
+      "random-41"
+    ],
+    [
+      "alpha bridge",
+      "random-41"
+    ],
+    [
+      "cnf equivalence",
+      "random-41"
+    ],
+    [
+      "alpha bridge",
+      "random-41"
+    ],
+    [
+      "cnf equivalence",
+      "random-41"
+    ],
+    [
+      "alpha bridge",
+      "random-41"
+    ],
+    [
+      "cnf equivalence",
+      "random-41"
+    ],
+    [
+      "alpha bridge",
+      "random-41"
+    ],
+    [
+      "cnf equivalence",
+      "random-41"
+    ],
+    [
+      "alpha bridge",
+      "random-41"
+    ],
+    [
+      "split coverage",
+      "random-41"
+    ],
+    [
+      "split verdict",
+      "random-41"
+    ],
+    [
+      "native applicability",
+      "random-41"
+    ],
+    [
+      "independent native replay",
+      "random-41"
+    ],
+    [
+      "P2 cross replay",
+      "random-41"
+    ],
+    [
+      "native budget",
+      "random-41"
+    ],
+    [
+      "cnf equivalence",
+      "random-42"
+    ],
+    [
+      "alpha bridge",
+      "random-42"
+    ],
+    [
+      "cnf equivalence",
+      "random-42"
+    ],
+    [
+      "alpha bridge",
+      "random-42"
+    ],
+    [
+      "split coverage",
+      "random-42"
+    ],
+    [
+      "split verdict",
+      "random-42"
+    ],
+    [
+      "countermodel",
+      "random-42"
+    ],
+    [
+      "native applicability",
+      "random-42"
+    ],
+    [
+      "cnf equivalence",
+      "random-43"
+    ],
+    [
+      "alpha bridge",
+      "random-43"
+    ],
+    [
+      "cnf equivalence",
+      "random-43"
+    ],
+    [
+      "alpha bridge",
+      "random-43"
+    ],
+    [
+      "cnf equivalence",
+      "random-43"
+    ],
+    [
+      "alpha bridge",
+      "random-43"
+    ],
+    [
+      "cnf equivalence",
+      "random-43"
+    ],
+    [
+      "alpha bridge",
+      "random-43"
+    ],
+    [
+      "split coverage",
+      "random-43"
+    ],
+    [
+      "split verdict",
+      "random-43"
+    ],
+    [
+      "native applicability",
+      "random-43"
+    ],
+    [
+      "independent native replay",
+      "random-43"
+    ],
+    [
+      "P2 cross replay",
+      "random-43"
+    ],
+    [
+      "native budget",
+      "random-43"
+    ],
+    [
+      "cnf equivalence",
+      "random-44"
+    ],
+    [
+      "alpha bridge",
+      "random-44"
+    ],
+    [
+      "cnf equivalence",
+      "random-44"
+    ],
+    [
+      "alpha bridge",
+      "random-44"
+    ],
+    [
+      "cnf equivalence",
+      "random-44"
+    ],
+    [
+      "alpha bridge",
+      "random-44"
+    ],
+    [
+      "cnf equivalence",
+      "random-44"
+    ],
+    [
+      "alpha bridge",
+      "random-44"
+    ],
+    [
+      "cnf equivalence",
+      "random-44"
+    ],
+    [
+      "alpha bridge",
+      "random-44"
+    ],
+    [
+      "cnf equivalence",
+      "random-44"
+    ],
+    [
+      "alpha bridge",
+      "random-44"
+    ],
+    [
+      "cnf equivalence",
+      "random-44"
+    ],
+    [
+      "alpha bridge",
+      "random-44"
+    ],
+    [
+      "cnf equivalence",
+      "random-44"
+    ],
+    [
+      "alpha bridge",
+      "random-44"
+    ],
+    [
+      "cnf equivalence",
+      "random-44"
+    ],
+    [
+      "alpha bridge",
+      "random-44"
+    ],
+    [
+      "cnf equivalence",
+      "random-44"
+    ],
+    [
+      "alpha bridge",
+      "random-44"
+    ],
+    [
+      "cnf equivalence",
+      "random-44"
+    ],
+    [
+      "alpha bridge",
+      "random-44"
+    ],
+    [
+      "cnf equivalence",
+      "random-44"
+    ],
+    [
+      "alpha bridge",
+      "random-44"
+    ],
+    [
+      "cnf equivalence",
+      "random-44"
+    ],
+    [
+      "alpha bridge",
+      "random-44"
+    ],
+    [
+      "cnf equivalence",
+      "random-44"
+    ],
+    [
+      "alpha bridge",
+      "random-44"
+    ],
+    [
+      "cnf equivalence",
+      "random-44"
+    ],
+    [
+      "alpha bridge",
+      "random-44"
+    ],
+    [
+      "cnf equivalence",
+      "random-44"
+    ],
+    [
+      "alpha bridge",
+      "random-44"
+    ],
+    [
+      "split coverage",
+      "random-44"
+    ],
+    [
+      "split verdict",
+      "random-44"
+    ],
+    [
+      "native applicability",
+      "random-44"
+    ],
+    [
+      "independent native replay",
+      "random-44"
+    ],
+    [
+      "P2 cross replay",
+      "random-44"
+    ],
+    [
+      "native budget",
+      "random-44"
+    ],
+    [
+      "cnf equivalence",
+      "random-45"
+    ],
+    [
+      "alpha bridge",
+      "random-45"
+    ],
+    [
+      "cnf equivalence",
+      "random-45"
+    ],
+    [
+      "alpha bridge",
+      "random-45"
+    ],
+    [
+      "split coverage",
+      "random-45"
+    ],
+    [
+      "split verdict",
+      "random-45"
+    ],
+    [
+      "countermodel",
+      "random-45"
+    ],
+    [
+      "native applicability",
+      "random-45"
+    ],
+    [
+      "cnf equivalence",
+      "random-46"
+    ],
+    [
+      "alpha bridge",
+      "random-46"
+    ],
+    [
+      "cnf equivalence",
+      "random-46"
+    ],
+    [
+      "alpha bridge",
+      "random-46"
+    ],
+    [
+      "split coverage",
+      "random-46"
+    ],
+    [
+      "split verdict",
+      "random-46"
+    ],
+    [
+      "native applicability",
+      "random-46"
+    ],
+    [
+      "independent native replay",
+      "random-46"
+    ],
+    [
+      "P2 cross replay",
+      "random-46"
+    ],
+    [
+      "native budget",
+      "random-46"
+    ],
+    [
+      "cnf equivalence",
+      "random-47"
+    ],
+    [
+      "alpha bridge",
+      "random-47"
+    ],
+    [
+      "cnf equivalence",
+      "random-47"
+    ],
+    [
+      "alpha bridge",
+      "random-47"
+    ],
+    [
+      "split coverage",
+      "random-47"
+    ],
+    [
+      "split verdict",
+      "random-47"
+    ],
+    [
+      "native applicability",
+      "random-47"
+    ],
+    [
+      "independent native replay",
+      "random-47"
+    ],
+    [
+      "P2 cross replay",
+      "random-47"
+    ],
+    [
+      "native budget",
+      "random-47"
+    ],
+    [
+      "cnf equivalence",
+      "random-48"
+    ],
+    [
+      "alpha bridge",
+      "random-48"
+    ],
+    [
+      "cnf equivalence",
+      "random-48"
+    ],
+    [
+      "alpha bridge",
+      "random-48"
+    ],
+    [
+      "cnf equivalence",
+      "random-48"
+    ],
+    [
+      "alpha bridge",
+      "random-48"
+    ],
+    [
+      "cnf equivalence",
+      "random-48"
+    ],
+    [
+      "alpha bridge",
+      "random-48"
+    ],
+    [
+      "cnf equivalence",
+      "random-48"
+    ],
+    [
+      "alpha bridge",
+      "random-48"
+    ],
+    [
+      "cnf equivalence",
+      "random-48"
+    ],
+    [
+      "alpha bridge",
+      "random-48"
+    ],
+    [
+      "cnf equivalence",
+      "random-48"
+    ],
+    [
+      "alpha bridge",
+      "random-48"
+    ],
+    [
+      "cnf equivalence",
+      "random-48"
+    ],
+    [
+      "alpha bridge",
+      "random-48"
+    ],
+    [
+      "split coverage",
+      "random-48"
+    ],
+    [
+      "split verdict",
+      "random-48"
+    ],
+    [
+      "countermodel",
+      "random-48"
+    ],
+    [
+      "native applicability",
+      "random-48"
+    ],
+    [
+      "cnf equivalence",
+      "random-49"
+    ],
+    [
+      "alpha bridge",
+      "random-49"
+    ],
+    [
+      "cnf equivalence",
+      "random-49"
+    ],
+    [
+      "alpha bridge",
+      "random-49"
+    ],
+    [
+      "cnf equivalence",
+      "random-49"
+    ],
+    [
+      "alpha bridge",
+      "random-49"
+    ],
+    [
+      "cnf equivalence",
+      "random-49"
+    ],
+    [
+      "alpha bridge",
+      "random-49"
+    ],
+    [
+      "cnf equivalence",
+      "random-49"
+    ],
+    [
+      "alpha bridge",
+      "random-49"
+    ],
+    [
+      "cnf equivalence",
+      "random-49"
+    ],
+    [
+      "alpha bridge",
+      "random-49"
+    ],
+    [
+      "cnf equivalence",
+      "random-49"
+    ],
+    [
+      "alpha bridge",
+      "random-49"
+    ],
+    [
+      "cnf equivalence",
+      "random-49"
+    ],
+    [
+      "alpha bridge",
+      "random-49"
+    ],
+    [
+      "cnf equivalence",
+      "random-49"
+    ],
+    [
+      "alpha bridge",
+      "random-49"
+    ],
+    [
+      "cnf equivalence",
+      "random-49"
+    ],
+    [
+      "alpha bridge",
+      "random-49"
+    ],
+    [
+      "cnf equivalence",
+      "random-49"
+    ],
+    [
+      "alpha bridge",
+      "random-49"
+    ],
+    [
+      "cnf equivalence",
+      "random-49"
+    ],
+    [
+      "alpha bridge",
+      "random-49"
+    ],
+    [
+      "cnf equivalence",
+      "random-49"
+    ],
+    [
+      "alpha bridge",
+      "random-49"
+    ],
+    [
+      "cnf equivalence",
+      "random-49"
+    ],
+    [
+      "alpha bridge",
+      "random-49"
+    ],
+    [
+      "cnf equivalence",
+      "random-49"
+    ],
+    [
+      "alpha bridge",
+      "random-49"
+    ],
+    [
+      "cnf equivalence",
+      "random-49"
+    ],
+    [
+      "alpha bridge",
+      "random-49"
+    ],
+    [
+      "split coverage",
+      "random-49"
+    ],
+    [
+      "split verdict",
+      "random-49"
+    ],
+    [
+      "native applicability",
+      "random-49"
+    ],
+    [
+      "independent native replay",
+      "random-49"
+    ],
+    [
+      "P2 cross replay",
+      "random-49"
+    ],
+    [
+      "native budget",
+      "random-49"
+    ],
+    [
+      "cnf equivalence",
+      "random-50"
+    ],
+    [
+      "alpha bridge",
+      "random-50"
+    ],
+    [
+      "cnf equivalence",
+      "random-50"
+    ],
+    [
+      "alpha bridge",
+      "random-50"
+    ],
+    [
+      "cnf equivalence",
+      "random-50"
+    ],
+    [
+      "alpha bridge",
+      "random-50"
+    ],
+    [
+      "cnf equivalence",
+      "random-50"
+    ],
+    [
+      "alpha bridge",
+      "random-50"
+    ],
+    [
+      "cnf equivalence",
+      "random-50"
+    ],
+    [
+      "alpha bridge",
+      "random-50"
+    ],
+    [
+      "cnf equivalence",
+      "random-50"
+    ],
+    [
+      "alpha bridge",
+      "random-50"
+    ],
+    [
+      "cnf equivalence",
+      "random-50"
+    ],
+    [
+      "alpha bridge",
+      "random-50"
+    ],
+    [
+      "cnf equivalence",
+      "random-50"
+    ],
+    [
+      "alpha bridge",
+      "random-50"
+    ],
+    [
+      "split coverage",
+      "random-50"
+    ],
+    [
+      "split verdict",
+      "random-50"
+    ],
+    [
+      "native applicability",
+      "random-50"
+    ],
+    [
+      "independent native replay",
+      "random-50"
+    ],
+    [
+      "P2 cross replay",
+      "random-50"
+    ],
+    [
+      "native budget",
+      "random-50"
+    ],
+    [
+      "cnf equivalence",
+      "random-51"
+    ],
+    [
+      "alpha bridge",
+      "random-51"
+    ],
+    [
+      "cnf equivalence",
+      "random-51"
+    ],
+    [
+      "alpha bridge",
+      "random-51"
+    ],
+    [
+      "cnf equivalence",
+      "random-51"
+    ],
+    [
+      "alpha bridge",
+      "random-51"
+    ],
+    [
+      "cnf equivalence",
+      "random-51"
+    ],
+    [
+      "alpha bridge",
+      "random-51"
+    ],
+    [
+      "cnf equivalence",
+      "random-51"
+    ],
+    [
+      "alpha bridge",
+      "random-51"
+    ],
+    [
+      "cnf equivalence",
+      "random-51"
+    ],
+    [
+      "alpha bridge",
+      "random-51"
+    ],
+    [
+      "cnf equivalence",
+      "random-51"
+    ],
+    [
+      "alpha bridge",
+      "random-51"
+    ],
+    [
+      "cnf equivalence",
+      "random-51"
+    ],
+    [
+      "alpha bridge",
+      "random-51"
+    ],
+    [
+      "split coverage",
+      "random-51"
+    ],
+    [
+      "split verdict",
+      "random-51"
+    ],
+    [
+      "countermodel",
+      "random-51"
+    ],
+    [
+      "native applicability",
+      "random-51"
+    ],
+    [
+      "cnf equivalence",
+      "random-52"
+    ],
+    [
+      "alpha bridge",
+      "random-52"
+    ],
+    [
+      "cnf equivalence",
+      "random-52"
+    ],
+    [
+      "alpha bridge",
+      "random-52"
+    ],
+    [
+      "cnf equivalence",
+      "random-52"
+    ],
+    [
+      "alpha bridge",
+      "random-52"
+    ],
+    [
+      "cnf equivalence",
+      "random-52"
+    ],
+    [
+      "alpha bridge",
+      "random-52"
+    ],
+    [
+      "split coverage",
+      "random-52"
+    ],
+    [
+      "split verdict",
+      "random-52"
+    ],
+    [
+      "native applicability",
+      "random-52"
+    ],
+    [
+      "independent native replay",
+      "random-52"
+    ],
+    [
+      "P2 cross replay",
+      "random-52"
+    ],
+    [
+      "native budget",
+      "random-52"
+    ],
+    [
+      "cnf equivalence",
+      "random-53"
+    ],
+    [
+      "alpha bridge",
+      "random-53"
+    ],
+    [
+      "cnf equivalence",
+      "random-53"
+    ],
+    [
+      "alpha bridge",
+      "random-53"
+    ],
+    [
+      "split coverage",
+      "random-53"
+    ],
+    [
+      "split verdict",
+      "random-53"
+    ],
+    [
+      "native applicability",
+      "random-53"
+    ],
+    [
+      "independent native replay",
+      "random-53"
+    ],
+    [
+      "P2 cross replay",
+      "random-53"
+    ],
+    [
+      "native budget",
+      "random-53"
+    ],
+    [
+      "cnf equivalence",
+      "random-54"
+    ],
+    [
+      "alpha bridge",
+      "random-54"
+    ],
+    [
+      "cnf equivalence",
+      "random-54"
+    ],
+    [
+      "alpha bridge",
+      "random-54"
+    ],
+    [
+      "cnf equivalence",
+      "random-54"
+    ],
+    [
+      "alpha bridge",
+      "random-54"
+    ],
+    [
+      "cnf equivalence",
+      "random-54"
+    ],
+    [
+      "alpha bridge",
+      "random-54"
+    ],
+    [
+      "split coverage",
+      "random-54"
+    ],
+    [
+      "split verdict",
+      "random-54"
+    ],
+    [
+      "native applicability",
+      "random-54"
+    ],
+    [
+      "independent native replay",
+      "random-54"
+    ],
+    [
+      "P2 cross replay",
+      "random-54"
+    ],
+    [
+      "native budget",
+      "random-54"
+    ],
+    [
+      "cnf equivalence",
+      "random-55"
+    ],
+    [
+      "alpha bridge",
+      "random-55"
+    ],
+    [
+      "cnf equivalence",
+      "random-55"
+    ],
+    [
+      "alpha bridge",
+      "random-55"
+    ],
+    [
+      "cnf equivalence",
+      "random-55"
+    ],
+    [
+      "alpha bridge",
+      "random-55"
+    ],
+    [
+      "cnf equivalence",
+      "random-55"
+    ],
+    [
+      "alpha bridge",
+      "random-55"
+    ],
+    [
+      "cnf equivalence",
+      "random-55"
+    ],
+    [
+      "alpha bridge",
+      "random-55"
+    ],
+    [
+      "cnf equivalence",
+      "random-55"
+    ],
+    [
+      "alpha bridge",
+      "random-55"
+    ],
+    [
+      "cnf equivalence",
+      "random-55"
+    ],
+    [
+      "alpha bridge",
+      "random-55"
+    ],
+    [
+      "cnf equivalence",
+      "random-55"
+    ],
+    [
+      "alpha bridge",
+      "random-55"
+    ],
+    [
+      "cnf equivalence",
+      "random-55"
+    ],
+    [
+      "alpha bridge",
+      "random-55"
+    ],
+    [
+      "cnf equivalence",
+      "random-55"
+    ],
+    [
+      "alpha bridge",
+      "random-55"
+    ],
+    [
+      "cnf equivalence",
+      "random-55"
+    ],
+    [
+      "alpha bridge",
+      "random-55"
+    ],
+    [
+      "cnf equivalence",
+      "random-55"
+    ],
+    [
+      "alpha bridge",
+      "random-55"
+    ],
+    [
+      "cnf equivalence",
+      "random-55"
+    ],
+    [
+      "alpha bridge",
+      "random-55"
+    ],
+    [
+      "cnf equivalence",
+      "random-55"
+    ],
+    [
+      "alpha bridge",
+      "random-55"
+    ],
+    [
+      "cnf equivalence",
+      "random-55"
+    ],
+    [
+      "alpha bridge",
+      "random-55"
+    ],
+    [
+      "cnf equivalence",
+      "random-55"
+    ],
+    [
+      "alpha bridge",
+      "random-55"
+    ],
+    [
+      "split coverage",
+      "random-55"
+    ],
+    [
+      "split verdict",
+      "random-55"
+    ],
+    [
+      "native applicability",
+      "random-55"
+    ],
+    [
+      "independent native replay",
+      "random-55"
+    ],
+    [
+      "P2 cross replay",
+      "random-55"
+    ],
+    [
+      "native budget",
+      "random-55"
+    ],
+    [
+      "cnf equivalence",
+      "random-56"
+    ],
+    [
+      "alpha bridge",
+      "random-56"
+    ],
+    [
+      "cnf equivalence",
+      "random-56"
+    ],
+    [
+      "alpha bridge",
+      "random-56"
+    ],
+    [
+      "cnf equivalence",
+      "random-56"
+    ],
+    [
+      "alpha bridge",
+      "random-56"
+    ],
+    [
+      "cnf equivalence",
+      "random-56"
+    ],
+    [
+      "alpha bridge",
+      "random-56"
+    ],
+    [
+      "split coverage",
+      "random-56"
+    ],
+    [
+      "split verdict",
+      "random-56"
+    ],
+    [
+      "native applicability",
+      "random-56"
+    ],
+    [
+      "independent native replay",
+      "random-56"
+    ],
+    [
+      "P2 cross replay",
+      "random-56"
+    ],
+    [
+      "native budget",
+      "random-56"
+    ],
+    [
+      "cnf equivalence",
+      "random-57"
+    ],
+    [
+      "alpha bridge",
+      "random-57"
+    ],
+    [
+      "cnf equivalence",
+      "random-57"
+    ],
+    [
+      "alpha bridge",
+      "random-57"
+    ],
+    [
+      "split coverage",
+      "random-57"
+    ],
+    [
+      "split verdict",
+      "random-57"
+    ],
+    [
+      "countermodel",
+      "random-57"
+    ],
+    [
+      "native applicability",
+      "random-57"
+    ],
+    [
+      "cnf equivalence",
+      "random-58"
+    ],
+    [
+      "alpha bridge",
+      "random-58"
+    ],
+    [
+      "cnf equivalence",
+      "random-58"
+    ],
+    [
+      "alpha bridge",
+      "random-58"
+    ],
+    [
+      "split coverage",
+      "random-58"
+    ],
+    [
+      "split verdict",
+      "random-58"
+    ],
+    [
+      "native applicability",
+      "random-58"
+    ],
+    [
+      "independent native replay",
+      "random-58"
+    ],
+    [
+      "P2 cross replay",
+      "random-58"
+    ],
+    [
+      "native budget",
+      "random-58"
+    ],
+    [
+      "cnf equivalence",
+      "random-59"
+    ],
+    [
+      "alpha bridge",
+      "random-59"
+    ],
+    [
+      "cnf equivalence",
+      "random-59"
+    ],
+    [
+      "alpha bridge",
+      "random-59"
+    ],
+    [
+      "cnf equivalence",
+      "random-59"
+    ],
+    [
+      "alpha bridge",
+      "random-59"
+    ],
+    [
+      "cnf equivalence",
+      "random-59"
+    ],
+    [
+      "alpha bridge",
+      "random-59"
+    ],
+    [
+      "cnf equivalence",
+      "random-59"
+    ],
+    [
+      "alpha bridge",
+      "random-59"
+    ],
+    [
+      "cnf equivalence",
+      "random-59"
+    ],
+    [
+      "alpha bridge",
+      "random-59"
+    ],
+    [
+      "cnf equivalence",
+      "random-59"
+    ],
+    [
+      "alpha bridge",
+      "random-59"
+    ],
+    [
+      "cnf equivalence",
+      "random-59"
+    ],
+    [
+      "alpha bridge",
+      "random-59"
+    ],
+    [
+      "split coverage",
+      "random-59"
+    ],
+    [
+      "split verdict",
+      "random-59"
+    ],
+    [
+      "native applicability",
+      "random-59"
+    ],
+    [
+      "independent native replay",
+      "random-59"
+    ],
+    [
+      "P2 cross replay",
+      "random-59"
+    ],
+    [
+      "native budget",
+      "random-59"
+    ],
+    [
+      "tamper",
+      "split"
+    ],
+    [
+      "tamper",
+      "split"
+    ],
+    [
+      "tamper",
+      "split"
+    ],
+    [
+      "tamper",
+      "forged witness"
+    ],
+    [
+      "tamper",
+      "wrong goal"
+    ],
+    [
+      "tamper",
+      "missing step"
+    ],
+    [
+      "tamper",
+      "wrong endpoint"
+    ],
+    [
+      "budget",
+      "cnf cap"
+    ],
+    [
+      "budget",
+      "branch cap"
+    ],
+    [
+      "budget",
+      "atom cap"
+    ],
+    [
+      "budget",
+      "depth cap"
+    ],
+    [
+      "budget",
+      "size cap"
+    ],
+    [
+      "budget",
+      "step cap"
+    ],
+    [
+      "budget",
+      "verification cap"
+    ],
+    [
+      "scaling",
+      "raw cnf 1"
+    ],
+    [
+      "scaling",
+      "branch 1"
+    ],
+    [
+      "scaling",
+      "raw cnf 2"
+    ],
+    [
+      "scaling",
+      "branch 2"
+    ],
+    [
+      "scaling",
+      "raw cnf 3"
+    ],
+    [
+      "scaling",
+      "branch 3"
+    ],
+    [
+      "scaling",
+      "raw cnf 4"
+    ],
+    [
+      "scaling",
+      "branch 4"
+    ],
+    [
+      "scaling",
+      "raw cnf 5"
+    ],
+    [
+      "scaling",
+      "branch 5"
+    ],
+    [
+      "scaling",
+      "raw cnf 6"
+    ],
+    [
+      "scaling",
+      "branch 6"
+    ],
+    [
+      "scaling tautology",
+      "raw cnf 1"
+    ],
+    [
+      "scaling tautology",
+      "branch 1"
+    ],
+    [
+      "scaling tautology",
+      "bridge 1"
+    ],
+    [
+      "scaling tautology",
+      "independent replay 1"
+    ],
+    [
+      "scaling tautology",
+      "P2 replay 1"
+    ],
+    [
+      "scaling tautology",
+      "raw cnf 2"
+    ],
+    [
+      "scaling tautology",
+      "branch 2"
+    ],
+    [
+      "scaling tautology",
+      "bridge 2"
+    ],
+    [
+      "scaling tautology",
+      "independent replay 2"
+    ],
+    [
+      "scaling tautology",
+      "P2 replay 2"
+    ],
+    [
+      "scaling tautology",
+      "raw cnf 3"
+    ],
+    [
+      "scaling tautology",
+      "branch 3"
+    ],
+    [
+      "scaling tautology",
+      "bridge 3"
+    ],
+    [
+      "scaling tautology",
+      "independent replay 3"
+    ],
+    [
+      "scaling tautology",
+      "P2 replay 3"
+    ],
+    [
+      "scaling tautology",
+      "raw cnf 4"
+    ],
+    [
+      "scaling tautology",
+      "branch 4"
+    ],
+    [
+      "scaling tautology",
+      "bridge 4"
+    ],
+    [
+      "scaling tautology",
+      "independent replay 4"
+    ],
+    [
+      "scaling tautology",
+      "P2 replay 4"
+    ],
+    [
+      "scaling tautology",
+      "raw cnf 5"
+    ],
+    [
+      "scaling tautology",
+      "branch 5"
+    ],
+    [
+      "scaling tautology",
+      "bridge 5"
+    ],
+    [
+      "scaling tautology",
+      "independent replay 5"
+    ],
+    [
+      "scaling tautology",
+      "P2 replay 5"
+    ]
+  ],
+  "bounds": {
+    "atoms": 12,
+    "size": 512,
+    "depth": 32,
+    "clauses": 4096,
+    "literals": 65536,
+    "steps": 20000,
+    "branches": 8191
+  }
+}

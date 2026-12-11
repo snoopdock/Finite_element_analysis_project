@@ -1,0 +1,128 @@
+{
+  "assertions": {
+    "range_restricted_closure": 512,
+    "rule_trace_replay": 512,
+    "closure_idempotence": 512,
+    "budget_unknown": 1,
+    "forged_rule_delta": 1,
+    "positive_constraint_quantifier": 256,
+    "negative_constraint_quantifier": 256,
+    "core_retraction_witness": 1,
+    "core_constraint_discriminator": 1,
+    "constraint_does_not_assert": 1,
+    "inference_repairs_obligation": 1,
+    "negative_violation_persists": 1,
+    "evolution_intermediate_guard": 1,
+    "existential_trigger_active": 16,
+    "fresh_witness": 16,
+    "context_leak": 1,
+    "cross_box_shared_identity": 1,
+    "owner_binding": 1,
+    "pg_completion_vs_valuation": 1008,
+    "pg_countercompletion": 628,
+    "classical_vs_direct": 1,
+    "explicit_conflict": 1,
+    "unknown_not_negative": 1,
+    "polarity_order": 1,
+    "module_monotonicity": 1,
+    "module_violation": 1,
+    "approximation_not_entailment": 1,
+    "retrieval_difference_not_negation": 1
+  },
+  "total": 3735,
+  "closure_cases": 512,
+  "closure_round_histogram": {
+    "0": 171,
+    "1": 303,
+    "2": 38
+  },
+  "constraint_cases": 256,
+  "positive_constraint_satisfied": 137,
+  "negative_constraint_satisfied": 161,
+  "pg_query_cases": 1008,
+  "pg_yes": 380,
+  "pg_no": 628,
+  "existential_chain": [
+    {
+      "steps": 1,
+      "concepts": 2,
+      "atoms": 3
+    },
+    {
+      "steps": 2,
+      "concepts": 3,
+      "atoms": 5
+    },
+    {
+      "steps": 3,
+      "concepts": 4,
+      "atoms": 7
+    },
+    {
+      "steps": 4,
+      "concepts": 5,
+      "atoms": 9
+    },
+    {
+      "steps": 5,
+      "concepts": 6,
+      "atoms": 11
+    },
+    {
+      "steps": 6,
+      "concepts": 7,
+      "atoms": 13
+    },
+    {
+      "steps": 7,
+      "concepts": 8,
+      "atoms": 15
+    },
+    {
+      "steps": 8,
+      "concepts": 9,
+      "atoms": 17
+    },
+    {
+      "steps": 9,
+      "concepts": 10,
+      "atoms": 19
+    },
+    {
+      "steps": 10,
+      "concepts": 11,
+      "atoms": 21
+    },
+    {
+      "steps": 11,
+      "concepts": 12,
+      "atoms": 23
+    },
+    {
+      "steps": 12,
+      "concepts": 13,
+      "atoms": 25
+    },
+    {
+      "steps": 13,
+      "concepts": 14,
+      "atoms": 27
+    },
+    {
+      "steps": 14,
+      "concepts": 15,
+      "atoms": 29
+    },
+    {
+      "steps": 15,
+      "concepts": 16,
+      "atoms": 31
+    },
+    {
+      "steps": 16,
+      "concepts": 17,
+      "atoms": 33
+    }
+  ],
+  "limitations": "Finite flat relational examples; fixed named domains; PG test completes unary p only, r positive-only queries with minimal r extension; no full NTG compiler, core finder, unrestricted chase, FRC decision procedure, general PG arity/type hierarchy or production integration. Countercompletion is bounded profile evidence, not an independent arbitrary-FOL solver."
+}
