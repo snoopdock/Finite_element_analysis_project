@@ -1,6 +1,6 @@
 [graphify extract] --force: full re-scan, semantic cache reads skipped
-[graphify extract] scanning /tmp/branch-graphify-worktree-6_k7wh_n/main
-[graphify extract] --code-only: skipping 140 non-code file(s) (113 docs, 27 papers, 0 images) — no LLM extraction
+[graphify extract] scanning /tmp/branch-graphify-worktree-njqfc8ys/main
+[graphify extract] --code-only: skipping 141 non-code file(s) (114 docs, 27 papers, 0 images) — no LLM extraction
 [graphify extract] found 387 code, 0 docs, 0 papers, 0 images
 [graphify extract] 27 file(s) not classified (no supported extension or shebang), skipped: .git, .gitignore, .gitkeep, BasicTest.lean, Contracts.lean, Convergence.lean (+21 more)
 [graphify extract] AST extraction on 387 code files...
@@ -10,7 +10,7 @@
   AST extraction: 300/387 uncached files (77%) [4 workers]
   AST extraction: 387/387 uncached files (100%) [4 workers]
   warning: 3 code file(s) yielded no symbols (0.00 MB) — a data file, or source this extractor models no symbols for: audit_engine/semantic_audit/graph/analysis/__init__.py, audit_engine/semantic_audit/graph/queries/__init__.py, pyproject.toml
-[graphify extract] AST extraction incomplete for 2 source(s): /tmp/branch-graphify-worktree-6_k7wh_n/main/branch-graphify-results/latest/main/graph.json, /tmp/branch-graphify-worktree-6_k7wh_n/main/branch-graphify-results/latest/stage1-section-uuids/graph.json; failed sources will not replace saved AST records and remain pending for retry.
+[graphify extract] AST extraction incomplete for 2 source(s): /tmp/branch-graphify-worktree-njqfc8ys/main/branch-graphify-results/latest/main/graph.json, /tmp/branch-graphify-worktree-njqfc8ys/main/branch-graphify-results/latest/stage1-section-uuids/graph.json; failed sources will not replace saved AST records and remain pending for retry.
 [graphify extract] wrote /home/runner/work/_temp/branch-graphify-results/latest/main/graphify-out/graph.json: 6546 nodes, 10830 edges, 477 communities
 [graphify extract] wrote /home/runner/work/_temp/branch-graphify-results/latest/main/graphify-out/.graphify_analysis.json
 [graphify extract] next: run `graphify cluster-only /home/runner/work/_temp/branch-graphify-results/latest/main` to generate GRAPH_REPORT.md and name communities
