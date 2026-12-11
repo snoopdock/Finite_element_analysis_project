@@ -242,6 +242,12 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
     terminal_profile=profile("G3.0.99")
     assert terminal_profile["target_tests"]==bound_profile["target_tests"]+[terminal_gate]
     assert terminal_profile["regression"]==bound_profile["regression"]
+    checkpoint_gate="tests/structural_organization/test_oi10_r4c2c1_checkpoint_intent.py"
+    checkpoint_profile=profile("G3.0.100")
+    assert checkpoint_profile["target_tests"]==terminal_profile["target_tests"]+[checkpoint_gate]
+    assert checkpoint_profile["regression"]==terminal_profile["regression"]
+    assert len(modules)==497 and set(checkpoint_profile["target_tests"])<=modules
+    modules=modules-{checkpoint_gate}
     assert len(modules)==496 and set(terminal_profile["target_tests"])<=modules
     modules=modules-{terminal_gate}
     assert len(modules)==495 and set(bound_profile["target_tests"])<=modules
@@ -323,7 +329,7 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
         "source":git("rev-parse","HEAD").decode().strip(),
         "baseline_modules":87,"added_existing_modules":20,"scope_gate_modules":1,
         "tracked_test_modules":471,"target_modules":108,"deferred_modules":363,
-        "current_tracked_test_modules":496,"current_target_modules":133,"model_gate":model_gate,"journal_gate":journal_gate,"bound_gate":bound_gate,"terminal_gate":terminal_gate,
+        "current_tracked_test_modules":497,"current_target_modules":134,"model_gate":model_gate,"journal_gate":journal_gate,"bound_gate":bound_gate,"terminal_gate":terminal_gate,"checkpoint_gate":checkpoint_gate,
         "next_gate":added_gate,"conservative_gate":conservative_gate,"certificate_gate":certificate_gate,
         "transition_gate":transition_gate,"order_gate":order_gate,"contract_gate":contract_gate,"decision_gate":decision_gate,"ordered_gate":ordered_gate,"canonical_gate":canonical_gate,"qualification_gate":qualification_gate,"catalog_gate":catalog_gate,"replay_gate":replay_gate,"archive_gate":archive_gate,"planning_gate":planning_gate,"integration_gate":integration_gate,"consumer_gate":consumer_gate,"admission_gate":admission_gate,"preparation_gate":preparation_gate,"lifecycle_gate":lifecycle_gate,"detached_lifecycle_gate":detached_gate,"route_gate":route_gate,
         "root_test_modules":68,"root_deferred_paths":sorted(root_modules),

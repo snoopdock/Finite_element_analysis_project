@@ -793,6 +793,15 @@ F2J5_CLOSURE_ORIGINALS = {
 # R3e.4 candidate and R3e.3 measured acceptance recorded atomically.
 # R3e.5 qualification and R3e.4 acceptance recorded atomically.
 # OI-10 R4b and prior decision/acceptance documentation deltas.
+OI10_R4C2C1_ORIGINALS = {
+    "docs/audit-engine/AE-46-S1.21-OI-10-R4c.2b.2-Terminal-Evidence-and-Recovery.md": "293bcfbbe82317c098cffe0d4d89b7cfeeb12af5",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "a2becf52676140639436dbc9d8cb9530c99f7917",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "9331c0d461ccc9d531aea9b2e30dd7b2d4782c0a",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "b952ffaaf5a40c659e2e899d77e3a6f8acefbedb",
+    "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "6bec9eafe8297f3f44421dacf61555590d6f8169",
+}
+OI10_R4C2C1_ADDITIONS = {"docs/audit-engine/AE-46-S1.21-OI-10-R4c.2c.1-Independent-Checkpoint-Intent.md", "tests/structural_organization/test_oi10_r4c2c1_checkpoint_intent.py", "validation/profiles/G3.0.100.yaml"}
+OI10_R4C2B2_MEASURED_TREE = "eff122a0aa7f4b656a727acb19cd38fc6e9d427c"
 OI10_R4C2B2_ORIGINALS = {
     "docs/audit-engine/AE-46-S1.21-OI-10-R4c.2b.1-Envelope-Bound-Journal-Admission.md": "601620afb3d2ebcb5580368d9ec58a2df0d3814e",
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "b8ff54480fe9cfa70de76c25d977d02d02e9b770",
@@ -1698,7 +1707,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2756
+EXPECTED_ENTRY_COUNT = 2759
 
 
 def blob_id(data):
@@ -1792,7 +1801,9 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
-    measured_bound = restore_rows(rows, OI10_R4C2B2_ORIGINALS, OI10_R4C2B2_ADDITIONS)
+    measured_terminal = restore_rows(rows, OI10_R4C2C1_ORIGINALS, OI10_R4C2C1_ADDITIONS)
+    assert git_tree(measured_terminal) == OI10_R4C2B2_MEASURED_TREE
+    measured_bound = restore_rows(measured_terminal, OI10_R4C2B2_ORIGINALS, OI10_R4C2B2_ADDITIONS)
     assert git_tree(measured_bound) == OI10_R4C2B1_MEASURED_TREE
     measured_journal = restore_rows(measured_bound, OI10_R4C2B1_ORIGINALS, OI10_R4C2B1_ADDITIONS)
     assert git_tree(measured_journal) == OI10_R4C2A_MEASURED_TREE
@@ -1921,6 +1932,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_r4c2c1_reconstructed_measured_r4c2b2_tree", OI10_R4C2B2_MEASURED_TREE)
     record_testsuite_property("oi10_r4c2b2_reconstructed_measured_r4c2b1_tree", OI10_R4C2B1_MEASURED_TREE)
     record_testsuite_property("oi10_r4c2b1_reconstructed_measured_r4c2a_tree", OI10_R4C2A_MEASURED_TREE)
     record_testsuite_property("oi10_r4c2a_reconstructed_measured_r4c1_tree", OI10_R4C1_MEASURED_TREE)
@@ -2785,6 +2797,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert terminal["target_tests"] == bound["target_tests"] + ["tests/structural_organization/test_oi10_r4c2b2_terminal_evidence.py"]
     assert len(set(terminal["target_tests"])) == 133
     assert terminal["regression"] == bound["regression"]
+    checkpoint = profile("G3.0.100")
+    assert checkpoint["id"] == "G3.0.100"
+    assert checkpoint["target_tests"] == terminal["target_tests"] + ["tests/structural_organization/test_oi10_r4c2c1_checkpoint_intent.py"]
+    assert len(set(checkpoint["target_tests"])) == 134
+    assert checkpoint["regression"] == terminal["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():
