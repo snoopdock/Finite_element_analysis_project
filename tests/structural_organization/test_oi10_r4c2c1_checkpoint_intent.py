@@ -126,7 +126,14 @@ class Checkpoint:
                 return self._reconcile_locked(s,db)
 
     def complete(self,statement,signature,evidence,*,expected_head,cut=None):
-        """Terminal-only pilot; proof checked BEFORE durable intent."""
+        """Terminal-only public pilot; proof checked BEFORE durable intent."""
+        def event(_):
+            return dict(kind="terminal",at=time_ns(),statement=statement.hex(),
+                        signature=signature,evidence=evidence.hex())
+        return self._commit_event(event,expected_head=expected_head,cut=cut)
+
+    def _commit_event(self,make_event,*,expected_head,cut=None):
+        """Private cooperative event seam; validate before exact successor intent."""
         need(bound.digest(expected_head),"checkpoint_required")
         with self._journal() as (db,s):
             with self._db() as adb:
@@ -134,8 +141,10 @@ class Checkpoint:
                 need(m is None,"checkpoint_pending")
                 need((n,h)==(s["sequence"],s["head"]),"checkpoint_divergence")
                 need(h==expected_head,"checkpoint_mismatch")
-                e=dict(kind="terminal",at=time_ns(),statement=statement.hex(),
-                       signature=signature,evidence=evidence.hex())
+                e=make_event(s)
+                if e is None:
+                    need(cut is None,"noop_cut")
+                    return s
                 self.journal._apply(s,e)
                 body=pilot.wire(e)
                 need(n+1<=pilot.MAX_EVENTS and len(body)<=pilot.MAX_BODY,"journal_bound")

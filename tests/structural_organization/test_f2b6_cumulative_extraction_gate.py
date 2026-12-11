@@ -793,6 +793,16 @@ F2J5_CLOSURE_ORIGINALS = {
 # R3e.4 candidate and R3e.3 measured acceptance recorded atomically.
 # R3e.5 qualification and R3e.4 acceptance recorded atomically.
 # OI-10 R4b and prior decision/acceptance documentation deltas.
+OI10_R4C2C2_ORIGINALS = {
+    "docs/audit-engine/AE-46-S1.21-OI-10-R4c.2c.1-Independent-Checkpoint-Intent.md": "aee45f5920aeafdafb678106fb4520ab6e36222e",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "bd122b1dbfd61c82b48c5d865a4ea866a83a8333",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "02bd5ed4f74dd517a6f3cdbe159eeb714cc94416",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "ba83a897c2639104e9e1319cfa11eebe16533470",
+    "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "a8091378422b9b549eb845e9cbcc683a37615042",
+    "tests/structural_organization/test_oi10_r4c2c1_checkpoint_intent.py": "b277f42b3047e4f85e1ea59cf49f4bcfdd06095d",
+}
+OI10_R4C2C2_ADDITIONS = {"docs/audit-engine/AE-46-S1.21-OI-10-R4c.2c.2-Full-Journal-Checkpoint-Coverage.md", "tests/structural_organization/test_oi10_r4c2c2_full_checkpoint.py", "validation/profiles/G3.0.101.yaml"}
+OI10_R4C2C1_MEASURED_TREE = "3e4038f43e593e82295ceb28c8edff0795de2bdb"
 OI10_R4C2C1_ORIGINALS = {
     "docs/audit-engine/AE-46-S1.21-OI-10-R4c.2b.2-Terminal-Evidence-and-Recovery.md": "293bcfbbe82317c098cffe0d4d89b7cfeeb12af5",
     "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "a2becf52676140639436dbc9d8cb9530c99f7917",
@@ -1707,7 +1717,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2759
+EXPECTED_ENTRY_COUNT = 2762
 
 
 def blob_id(data):
@@ -1801,7 +1811,9 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
-    measured_terminal = restore_rows(rows, OI10_R4C2C1_ORIGINALS, OI10_R4C2C1_ADDITIONS)
+    measured_checkpoint = restore_rows(rows, OI10_R4C2C2_ORIGINALS, OI10_R4C2C2_ADDITIONS)
+    assert git_tree(measured_checkpoint) == OI10_R4C2C1_MEASURED_TREE
+    measured_terminal = restore_rows(measured_checkpoint, OI10_R4C2C1_ORIGINALS, OI10_R4C2C1_ADDITIONS)
     assert git_tree(measured_terminal) == OI10_R4C2B2_MEASURED_TREE
     measured_bound = restore_rows(measured_terminal, OI10_R4C2B2_ORIGINALS, OI10_R4C2B2_ADDITIONS)
     assert git_tree(measured_bound) == OI10_R4C2B1_MEASURED_TREE
@@ -1932,6 +1944,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_r4c2c2_reconstructed_measured_r4c2c1_tree", OI10_R4C2C1_MEASURED_TREE)
     record_testsuite_property("oi10_r4c2c1_reconstructed_measured_r4c2b2_tree", OI10_R4C2B2_MEASURED_TREE)
     record_testsuite_property("oi10_r4c2b2_reconstructed_measured_r4c2b1_tree", OI10_R4C2B1_MEASURED_TREE)
     record_testsuite_property("oi10_r4c2b1_reconstructed_measured_r4c2a_tree", OI10_R4C2A_MEASURED_TREE)
@@ -2802,6 +2815,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert checkpoint["target_tests"] == terminal["target_tests"] + ["tests/structural_organization/test_oi10_r4c2c1_checkpoint_intent.py"]
     assert len(set(checkpoint["target_tests"])) == 134
     assert checkpoint["regression"] == terminal["regression"]
+    full_checkpoint = profile("G3.0.101")
+    assert full_checkpoint["id"] == "G3.0.101"
+    assert full_checkpoint["target_tests"] == checkpoint["target_tests"] + ["tests/structural_organization/test_oi10_r4c2c2_full_checkpoint.py"]
+    assert len(set(full_checkpoint["target_tests"])) == 135
+    assert full_checkpoint["regression"] == checkpoint["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():
