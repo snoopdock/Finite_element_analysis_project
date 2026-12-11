@@ -1,0 +1,113 @@
+{
+  "schema": "oi10-r4c3-p6b-graph2/v1",
+  "original_plan_sha256": "47bbc23b39668581f55b059ace2795d1ba7cb24d3879c1519535f10165620c30",
+  "original_campaign": 48851607117,
+  "original_artifacts": {
+    "baseline": 16559379875,
+    "candidate": 16559754878
+  },
+  "original_collection_count": 729,
+  "original_nodeids_sha256": "843a5f623b45bbb29817eab2fe0a1cf85c398c54999ed71913ce339e26693f82",
+  "workload_module": "tests/semantic_graph/test_m74_full_repository_task_campaign.py",
+  "workload_blob": "d5a616f9db751bd7b6221aeed8fdefee670cbafb",
+  "faulthandler_timeout_seconds": 60,
+  "batches": {
+    "before": {
+      "paths": [
+        "tests/semantic_graph/test_g71_structural_reasoning.py",
+        "tests/semantic_graph/test_g72_reasoning_change_review.py",
+        "tests/semantic_graph/test_g73_reasoning_document_review.py",
+        "tests/semantic_graph/test_gb011_snap_python39_compat.py",
+        "tests/semantic_graph/test_gb01_optional_native_backends.py",
+        "tests/semantic_graph/test_ge01_domain_integration.py",
+        "tests/semantic_graph/test_ge02_persistent_domain_state.py",
+        "tests/semantic_graph/test_ge03_impact_analysis.py",
+        "tests/semantic_graph/test_ge03_native_impact_analysis.py",
+        "tests/semantic_graph/test_ge04_section_impact_integration.py",
+        "tests/semantic_graph/test_m1_adapter_protocol_networkx.py",
+        "tests/semantic_graph/test_m72_task_suitability_campaign.py",
+        "tests/semantic_graph/test_m73_campaign_dossier.py",
+        "tests/semantic_graph/test_m74_detached_native_conformance_dossier.py"
+      ],
+      "nodeid": null,
+      "expected_count": 343,
+      "nodeids_sha256": "79e6922fc55d01560563834003907ec2e0bcb6e234a03a6c4d28637e449c0650",
+      "timeout_seconds": 1500
+    },
+    "after": {
+      "paths": [
+        "tests/semantic_graph/test_m74_repository_side_effects.py",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py",
+        "tests/semantic_graph/test_m7510_coverage_dossier.py",
+        "tests/semantic_graph/test_m7511_dossier_verification.py",
+        "tests/semantic_graph/test_m7512_source_inventory.py",
+        "tests/semantic_graph/test_m7513_extractor_execution.py",
+        "tests/semantic_graph/test_m7513_git_object_source_integration.py",
+        "tests/semantic_graph/test_m7514_execution_obligation_reconciliation.py",
+        "tests/semantic_graph/test_m7515_typed_evidence.py",
+        "tests/semantic_graph/test_m7516_semantic_qualification.py",
+        "tests/semantic_graph/test_m7517_qualification_reconciliation.py",
+        "tests/semantic_graph/test_m7518_qualification_reconciliation_store.py",
+        "tests/semantic_graph/test_m7519_qualification_reconciliation_currentness.py",
+        "tests/semantic_graph/test_m7520_qualification_consumer_gate.py",
+        "tests/semantic_graph/test_m7521_qualification_reconciliation_consumer.py",
+        "tests/semantic_graph/test_m7522_qualification_consumer_inventory.py",
+        "tests/semantic_graph/test_m7523_obligation_composition.py",
+        "tests/semantic_graph/test_m7524_persisted_composition_orchestrator.py",
+        "tests/semantic_graph/test_m7525_cross_store_consistency.py",
+        "tests/semantic_graph/test_m7526_cross_layer_snapshot_provenance.py",
+        "tests/semantic_graph/test_m7527_cross_layer_provenance_consumer_inventory.py"
+      ],
+      "nodeid": null,
+      "expected_count": 381,
+      "nodeids_sha256": "d7c077fdcf470a38f7ce82c7c41c7636402900ee42677533313cf41c1c767525",
+      "timeout_seconds": 1500
+    },
+    "networkx": {
+      "paths": [
+        "tests/semantic_graph/test_m74_full_repository_task_campaign.py"
+      ],
+      "nodeid": "tests/semantic_graph/test_m74_full_repository_task_campaign.py::test_m74_full_repository_source_derived_task_campaign[networkx]",
+      "expected_count": 1,
+      "nodeids_sha256": "33b7d3a50be37eac39ba0cab7b1b8b3be96d3eab508dadfa1d77596c502dc6ea",
+      "timeout_seconds": 600
+    },
+    "scipy": {
+      "paths": [
+        "tests/semantic_graph/test_m74_full_repository_task_campaign.py"
+      ],
+      "nodeid": "tests/semantic_graph/test_m74_full_repository_task_campaign.py::test_m74_full_repository_source_derived_task_campaign[scipy]",
+      "expected_count": 1,
+      "nodeids_sha256": "61a8fe0726f463cae988bd26978c14198de2008fe05962c6cabc23ee0232c051",
+      "timeout_seconds": 600
+    },
+    "igraph": {
+      "paths": [
+        "tests/semantic_graph/test_m74_full_repository_task_campaign.py"
+      ],
+      "nodeid": "tests/semantic_graph/test_m74_full_repository_task_campaign.py::test_m74_full_repository_source_derived_task_campaign[igraph]",
+      "expected_count": 1,
+      "nodeids_sha256": "92b04fd2d0f146742598c1efbad8882326beb192fe0da6450c3972e4baee1d35",
+      "timeout_seconds": 600
+    },
+    "graph-tool": {
+      "paths": [
+        "tests/semantic_graph/test_m74_full_repository_task_campaign.py"
+      ],
+      "nodeid": "tests/semantic_graph/test_m74_full_repository_task_campaign.py::test_m74_full_repository_source_derived_task_campaign[graph-tool]",
+      "expected_count": 1,
+      "nodeids_sha256": "07b96bf254490aa3b8ac724d11ee362e4c1ef00127cbf9d145e5caa9b9e42d7f",
+      "timeout_seconds": 600
+    },
+    "snap": {
+      "paths": [
+        "tests/semantic_graph/test_m74_full_repository_task_campaign.py"
+      ],
+      "nodeid": "tests/semantic_graph/test_m74_full_repository_task_campaign.py::test_m74_full_repository_source_derived_task_campaign[snap]",
+      "expected_count": 1,
+      "nodeids_sha256": "6205a8ee95e8a460c8a691c88661e69f0e8a8a1b0257749ee984bebfd6fbf6db",
+      "timeout_seconds": 600
+    }
+  }
+}

@@ -261,10 +261,29 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
     p6a_profile=profile("G3.0.104")
     assert p6a_profile["target_tests"]==p6_profile["target_tests"]
     assert p6a_profile["regression"]==p6_profile["regression"]
+    p6b_profile=profile("G3.0.105")
+    assert p6b_profile["target_tests"]==p6a_profile["target_tests"]
+    assert p6b_profile["regression"]==p6a_profile["regression"]
     p6=json.loads(git("show","HEAD:docs/audit-engine/regression-campaign/p6-paired-plan.json"))
     assert p6["schema"]=="oi10-r4c3-p6-paired/v1"
     p6_batches=p6["deferred_batches"]
     assert len(p6_batches)==13
+    p6b=json.loads(git("show","HEAD:docs/audit-engine/regression-campaign/p6b-graph2-plan.json"))
+    assert p6b["schema"]=="oi10-r4c3-p6b-graph2/v1"
+    assert p6b["original_plan_sha256"]==hashlib.sha256(git("show","HEAD:docs/audit-engine/regression-campaign/p6-paired-plan.json")).hexdigest()
+    split=p6b["batches"]
+    workload=p6b["workload_module"]
+    backends=("networkx","scipy","igraph","graph-tool","snap")
+    assert set(split)=={"before","after",*backends}
+    assert split["before"]["paths"]+[workload]+split["after"]["paths"]==p6_batches["graph-2"]
+    assert len(split["before"]["paths"])==14 and len(split["after"]["paths"])==22
+    assert split["before"]["expected_count"]==343 and split["after"]["expected_count"]==381
+    assert all(split[b]["paths"]==[workload] and split[b]["expected_count"]==1 and
+               split[b]["nodeid"]==workload+"::test_m74_full_repository_source_derived_task_campaign["+b+"]"
+               for b in backends)
+    assert sum(x["expected_count"] for x in split.values())==729==p6b["original_collection_count"]
+    assert tracked[workload]==p6b["workload_blob"]
+    assert all(len(x["nodeids_sha256"])==64 for x in split.values())
     p6_paths=[p for batch in p6_batches.values() for p in batch]
     assert len(p6_paths)==len(set(p6_paths))==363
     assert set(p6_paths)==modules-set(promotion_profile["target_tests"])
@@ -361,7 +380,7 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
         "source":git("rev-parse","HEAD").decode().strip(),
         "baseline_modules":87,"added_existing_modules":20,"scope_gate_modules":1,
         "tracked_test_modules":471,"target_modules":108,"deferred_modules":363,
-        "current_tracked_test_modules":498,"current_target_modules":135,"promotion_profile":"G3.0.102","promotion_regression_requested_by_profile":True,"p6_profile":"G3.0.103","p6a_profile":"G3.0.104","p6_batch_count":13,"p6_deferred_paths":363,"model_gate":model_gate,"journal_gate":journal_gate,"bound_gate":bound_gate,"terminal_gate":terminal_gate,"checkpoint_gate":checkpoint_gate,"full_checkpoint_gate":full_checkpoint_gate,
+        "current_tracked_test_modules":498,"current_target_modules":135,"promotion_profile":"G3.0.102","promotion_regression_requested_by_profile":True,"p6_profile":"G3.0.103","p6a_profile":"G3.0.104","p6b_profile":"G3.0.105","p6b_graph2_expected_nodes":729,"p6_batch_count":13,"p6_deferred_paths":363,"model_gate":model_gate,"journal_gate":journal_gate,"bound_gate":bound_gate,"terminal_gate":terminal_gate,"checkpoint_gate":checkpoint_gate,"full_checkpoint_gate":full_checkpoint_gate,
         "next_gate":added_gate,"conservative_gate":conservative_gate,"certificate_gate":certificate_gate,
         "transition_gate":transition_gate,"order_gate":order_gate,"contract_gate":contract_gate,"decision_gate":decision_gate,"ordered_gate":ordered_gate,"canonical_gate":canonical_gate,"qualification_gate":qualification_gate,"catalog_gate":catalog_gate,"replay_gate":replay_gate,"archive_gate":archive_gate,"planning_gate":planning_gate,"integration_gate":integration_gate,"consumer_gate":consumer_gate,"admission_gate":admission_gate,"preparation_gate":preparation_gate,"lifecycle_gate":lifecycle_gate,"detached_lifecycle_gate":detached_gate,"route_gate":route_gate,
         "root_test_modules":68,"root_deferred_paths":sorted(root_modules),
