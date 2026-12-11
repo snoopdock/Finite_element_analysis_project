@@ -1,0 +1,78 @@
+name: OI-10 P6 Paired Regression Diagnostics
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  batch:
+    name: P6 ${{ matrix.variant }} / ${{ matrix.batch }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        variant: [baseline, candidate]
+        batch: [targeted, root-1, root-2, root-3, audit-1, audit-2, audit-3, graph-1, graph-2, graph-3, assurance-1, assurance-2, structure-1, structure-2]
+    steps:
+      - name: Checkout frozen test source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.variant == 'baseline' && '6c16834ceb8bf293cb40b3078d307482350f36e1' || '929e7e5a216656c86e4fa91547118b21e954642a' }}
+          path: source
+          persist-credentials: false
+
+      - name: Checkout pinned diagnostic control
+        uses: actions/checkout@v4
+        with:
+          ref: 6f559873b5073f4a27aa9a183601bddad19c38ce
+          path: control
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Record source identity and install dependencies
+        shell: bash
+        env:
+          CONTROL_COMMIT: 6f559873b5073f4a27aa9a183601bddad19c38ce
+        run: |
+          set -euo pipefail
+          mkdir -p p6-evidence
+          {
+            test "$(git -C control rev-parse HEAD)" = "$CONTROL_COMMIT"
+            echo "control_commit=$(git -C control rev-parse HEAD)"
+            echo "source_commit=$(git -C source rev-parse HEAD)"
+            echo "source_tree=$(git -C source rev-parse 'HEAD^{tree}')"
+            python --version
+            python -m pip install -r source/requirements.txt
+            python -m pip install 'jsonschema>=4.20,<5'
+          } 2>&1 | tee p6-evidence/setup.log
+
+      - name: Run source-bound diagnostic batch
+        shell: bash
+        env:
+          P6_VARIANT: ${{ matrix.variant }}
+          P6_BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          python control/docs/audit-engine/regression-campaign/run_p6_batch.py \
+            --source source \
+            --plan control/docs/audit-engine/regression-campaign/p6-paired-plan.json \
+            --variant "$P6_VARIANT" \
+            --batch "$P6_BATCH" \
+            --evidence p6-evidence
+
+      - name: Upload diagnostic evidence even when batch fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p6-${{ matrix.variant }}-${{ matrix.batch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: p6-evidence/
+          if-no-files-found: warn
+          retention-days: 30
