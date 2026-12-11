@@ -258,6 +258,9 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
     p6_profile=profile("G3.0.103")
     assert p6_profile["target_tests"]==promotion_profile["target_tests"]
     assert p6_profile["regression"]=={"enabled":False,"path":"tests/"}
+    p6a_profile=profile("G3.0.104")
+    assert p6a_profile["target_tests"]==p6_profile["target_tests"]
+    assert p6a_profile["regression"]==p6_profile["regression"]
     p6=json.loads(git("show","HEAD:docs/audit-engine/regression-campaign/p6-paired-plan.json"))
     assert p6["schema"]=="oi10-r4c3-p6-paired/v1"
     p6_batches=p6["deferred_batches"]
@@ -358,7 +361,7 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
         "source":git("rev-parse","HEAD").decode().strip(),
         "baseline_modules":87,"added_existing_modules":20,"scope_gate_modules":1,
         "tracked_test_modules":471,"target_modules":108,"deferred_modules":363,
-        "current_tracked_test_modules":498,"current_target_modules":135,"promotion_profile":"G3.0.102","promotion_regression_requested_by_profile":True,"p6_profile":"G3.0.103","p6_batch_count":13,"p6_deferred_paths":363,"model_gate":model_gate,"journal_gate":journal_gate,"bound_gate":bound_gate,"terminal_gate":terminal_gate,"checkpoint_gate":checkpoint_gate,"full_checkpoint_gate":full_checkpoint_gate,
+        "current_tracked_test_modules":498,"current_target_modules":135,"promotion_profile":"G3.0.102","promotion_regression_requested_by_profile":True,"p6_profile":"G3.0.103","p6a_profile":"G3.0.104","p6_batch_count":13,"p6_deferred_paths":363,"model_gate":model_gate,"journal_gate":journal_gate,"bound_gate":bound_gate,"terminal_gate":terminal_gate,"checkpoint_gate":checkpoint_gate,"full_checkpoint_gate":full_checkpoint_gate,
         "next_gate":added_gate,"conservative_gate":conservative_gate,"certificate_gate":certificate_gate,
         "transition_gate":transition_gate,"order_gate":order_gate,"contract_gate":contract_gate,"decision_gate":decision_gate,"ordered_gate":ordered_gate,"canonical_gate":canonical_gate,"qualification_gate":qualification_gate,"catalog_gate":catalog_gate,"replay_gate":replay_gate,"archive_gate":archive_gate,"planning_gate":planning_gate,"integration_gate":integration_gate,"consumer_gate":consumer_gate,"admission_gate":admission_gate,"preparation_gate":preparation_gate,"lifecycle_gate":lifecycle_gate,"detached_lifecycle_gate":detached_gate,"route_gate":route_gate,
         "root_test_modules":68,"root_deferred_paths":sorted(root_modules),
