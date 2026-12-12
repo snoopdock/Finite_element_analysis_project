@@ -793,6 +793,16 @@ F2J5_CLOSURE_ORIGINALS = {
 # R3e.4 candidate and R3e.3 measured acceptance recorded atomically.
 # R3e.5 qualification and R3e.4 acceptance recorded atomically.
 # OI-10 R4b and prior decision/acceptance documentation deltas.
+OI10_R4C3P6E3_ORIGINALS = {
+    "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "a4491dc8b166813c1f9f73aa136620944aff32e0",
+    "tests/structural_organization/test_f2k6b2e_production_u.py": "ceca2e7e580ef06650618afcbe8b1c86bc3094e4",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "d505a6375ddfedfbd99e9eae91c614acabf14e00",
+    "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "73430a72236432c432f7816a732e03029cadf378",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "817445a2f6d2a0640ea3b5e76a3ea2f24bdd88a0",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "ea198aa745de299d8d5f18dd3f72e59fd0b1a30b",
+}
+OI10_R4C3P6E3_ADDITIONS = {"docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P6e3-Snapshot-Witness.md", "tests/structural_organization/test_oi10_r4c3p6e3_snapshot_witness.py", "validation/profiles/G3.0.109.yaml"}
+OI10_R4C3P6E_MEASURED_TREE = "ae62b64825b57f3f4073d1a1719f2fd42427eab0"
 OI10_R4C3P6E_ORIGINALS = {
     "tests/structural_organization/test_f2k6c2_mutation_conformance.py": "faf255f72cd388d47f6d01ee2a8f01e2d5af5022",
     "tests/structural_organization/test_f2k6c3_consumer_conformance.py": "bce93ba7d4fd98c1279f039eaf7a6670d6057d02",
@@ -1785,7 +1795,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2784
+EXPECTED_ENTRY_COUNT = 2787
 
 
 def blob_id(data):
@@ -1879,7 +1889,9 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
-    observed_p6d = restore_rows(rows, OI10_R4C3P6E_ORIGINALS, OI10_R4C3P6E_ADDITIONS)
+    measured_p6e = restore_rows(rows, OI10_R4C3P6E3_ORIGINALS, OI10_R4C3P6E3_ADDITIONS)
+    assert git_tree(measured_p6e) == OI10_R4C3P6E_MEASURED_TREE
+    observed_p6d = restore_rows(measured_p6e, OI10_R4C3P6E_ORIGINALS, OI10_R4C3P6E_ADDITIONS)
     assert git_tree(observed_p6d) == OI10_R4C3P6D_OBSERVED_TREE
     measured_p6c = restore_rows(observed_p6d, OI10_R4C3P6D_ORIGINALS, OI10_R4C3P6D_ADDITIONS)
     assert git_tree(measured_p6c) == OI10_R4C3P6C_MEASURED_TREE
@@ -2026,6 +2038,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_r4c3p6e3_reconstructed_measured_p6e_tree", OI10_R4C3P6E_MEASURED_TREE)
     record_testsuite_property("oi10_r4c3p6e_reconstructed_observed_p6d_tree", OI10_R4C3P6D_OBSERVED_TREE)
     record_testsuite_property("oi10_r4c3p6d_reconstructed_measured_p6c_tree", OI10_R4C3P6C_MEASURED_TREE)
     record_testsuite_property("oi10_r4c3p6c_reconstructed_measured_p6b_tree", OI10_R4C3P6B_MEASURED_TREE)
@@ -2942,6 +2955,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert p6e["target_tests"] == p6d["target_tests"] + ["tests/structural_organization/test_oi10_r4c3p6e_migration_and_guards.py"]
     assert len(set(p6e["target_tests"])) == 138
     assert p6e["regression"] == p6d["regression"]
+    p6e3 = profile("G3.0.109")
+    assert p6e3["id"] == "G3.0.109"
+    assert p6e3["target_tests"] == p6e["target_tests"] + ["tests/structural_organization/test_oi10_r4c3p6e3_snapshot_witness.py"]
+    assert len(set(p6e3["target_tests"])) == 139
+    assert p6e3["regression"] == p6e["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

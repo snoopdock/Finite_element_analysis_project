@@ -79,6 +79,110 @@ def _clone_validated_graph(graph: SemanticGraph) -> SemanticGraph:
     return SemanticGraph(nodes=nodes, edges=edges)
 
 
+# P6e.3 exact ordered witness; no fingerprint caching by object identity.
+_P6E_FINGERPRINT = graph_fingerprint
+_P6E_TO_DICT = SemanticGraph.to_dict
+_P6E_IDENTITY_BINDINGS = tuple(
+    (name, graph_fingerprint.__globals__[name])
+    for name in ("_canonical_json", "_sort_graph_records", "deterministic_id")
+)
+_P6E_JSON_DUMPS = graph_fingerprint.__globals__["json"].dumps
+_P6E_SHA256 = graph_fingerprint.__globals__["hashlib"].sha256
+_P6E_UNSUPPORTED = object()
+
+
+def _p6e_plain_payload(graph):
+    """Only ordinary model records with the original projection are eligible."""
+    if (type(graph) is not SemanticGraph or SemanticGraph.to_dict is not _P6E_TO_DICT
+            or "to_dict" in vars(graph) or type(graph.nodes) is not list
+            or type(graph.edges) is not list):
+        return _P6E_UNSUPPORTED
+    if any(type(node) is not SemanticNode or type(node.node_id) is not str
+           or type(node.entity_type) is not str for node in graph.nodes):
+        return _P6E_UNSUPPORTED
+    if any(type(edge) is not SemanticEdge or type(edge.source_id) is not str
+           or type(edge.target_id) is not str or type(edge.relation_type) is not str
+           for edge in graph.edges):
+        return _P6E_UNSUPPORTED
+    return graph.to_dict()
+
+
+def _p6e_freeze(value):
+    """Detached, ordered and type-exact witness of the supported JSON subset."""
+    kind = type(value)
+    if kind is dict:
+        if any(type(key) is not str for key in value):
+            raise ValueError("unsupported witness key")
+        return (dict, tuple((key, _p6e_freeze(item)) for key, item in value.items()))
+    if kind is list:
+        return (list, tuple(_p6e_freeze(item) for item in value))
+    if kind is float:
+        # hex distinguishes signed zero; non-finite values use legacy path.
+        encoded = value.hex()
+        if encoded in ("nan", "inf", "-inf"):
+            raise ValueError("unsupported witness float")
+        return (float, encoded)
+    if kind in (str, int, bool, type(None)):
+        return (kind, value)
+    raise ValueError("unsupported witness value")
+
+
+def _p6e_equal(value, witness):
+    """No overloaded equality, approximate numeric comparison, or aliases."""
+    kind, expected = witness
+    if type(value) is not kind:
+        return False
+    if kind is dict:
+        return len(value) == len(expected) and all(
+            type(key) is str and key == old_key and _p6e_equal(item, old_item)
+            for (key, item), (old_key, old_item) in zip(value.items(), expected)
+        )
+    if kind is list:
+        return len(value) == len(expected) and all(
+            _p6e_equal(item, old_item) for item, old_item in zip(value, expected)
+        )
+    if kind is float:
+        return value.hex() == expected
+    return value == expected
+
+
+def _p6e_original_bindings():
+    return (graph_fingerprint is _P6E_FINGERPRINT
+            and _P6E_FINGERPRINT.__globals__["json"].dumps is _P6E_JSON_DUMPS
+            and _P6E_FINGERPRINT.__globals__["hashlib"].sha256 is _P6E_SHA256
+            and all(_P6E_FINGERPRINT.__globals__.get(name) is original
+                    for name, original in _P6E_IDENTITY_BINDINGS))
+
+
+def _p6e_capture(graph, expected):
+    if not _p6e_original_bindings():
+        return None
+    payload = _p6e_plain_payload(graph)
+    if payload is _P6E_UNSUPPORTED:
+        return None
+    try:
+        witness = _p6e_freeze(payload)
+    except (ValueError, RecursionError):
+        return None
+    # Independently bind the detached witness to the original digest once.
+    if graph_fingerprint(graph) != expected or not _p6e_equal(_p6e_plain_payload(graph), witness):
+        return None
+    return (expected, witness)
+
+
+def _p6e_matches(graph, captured, expected):
+    if captured is None or not _p6e_original_bindings() or captured[0] != expected:
+        return False
+    try:
+        payload = _p6e_plain_payload(graph)
+        return payload is not _P6E_UNSUPPORTED and _p6e_equal(payload, captured[1])
+    except (AttributeError, TypeError, ValueError, RecursionError):
+        return False
+
+
+# End P6e.3 ordered witness.
+
+
 class NetworkXGraphTraversalEngine(GraphTraversalEngine):
     """Deterministic traversal over a NetworkX MultiDiGraph projection.
 
@@ -93,6 +197,7 @@ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
         # The caller graph remains a mutation witness, not live query state.
         self._caller_graph = graph
         self._source_fingerprint = graph_fingerprint(graph)
+        self._p6e_witness = _p6e_capture(graph, self._source_fingerprint)
         canonical_snapshot = _clone_validated_graph(graph)
         super().__init__(canonical_snapshot)
         self.verify_parity = bool(verify_parity)
@@ -154,9 +259,11 @@ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
         return "networkx"
 
     def _assert_source_unchanged(self, error_code: str) -> None:
-        if graph_fingerprint(self.graph) != self._source_fingerprint:
+        if (not _p6e_matches(self.graph, self._p6e_witness, self._source_fingerprint)
+                and graph_fingerprint(self.graph) != self._source_fingerprint):
             raise BackendProjectionError("canonical_snapshot_changed")
-        if graph_fingerprint(self._caller_graph) != self._source_fingerprint:
+        if (not _p6e_matches(self._caller_graph, self._p6e_witness, self._source_fingerprint)
+                and graph_fingerprint(self._caller_graph) != self._source_fingerprint):
             raise BackendProjectionError(error_code)
 
     def _attach_edge_occurrence_ids(self) -> None:

@@ -20,7 +20,8 @@ SOURCE = {
     # R4.2a candidate lifecycle revision; the measured U hash remains in
     # the historical inverse ledger and the R4.2a specification.
     "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "07291bdf723ac8ab64da143ce014a512f335650fa9f82a252afcc9c3f09c606f",
-    "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "4717bc7ec3410aeeb874dd00d6ce7c78818fb6d51daf46ddc531336ae0c5640c",
+    # P6e.3 candidate: historical identity independently reconstructed by the new gate.
+    "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "33270448bc6e173973cecbe708b127ac7b3b2d7b3723215a973e54c57b130fe3",
     "graph_engine/algorithms/bounded_traversal.py": "ca4e006e85222f5174d66ab6d03116b32b42dc7cf73d9d566fac09d48e1b5fbc"
 }
 TRACES = dict(line.split() for line in """shard_P1-1-0-2 377a6efd6ae241b3c41f874f7d534639526533116c2eb8a5297dfa4a42372f87
