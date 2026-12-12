@@ -70,3 +70,7 @@ Owner-directed methodology supersedes the earlier two-round ceiling: minimum thr
 
 ## 2026-12-12 — SG06 Pass 1
 [Report](supplemental-research/R6-SG/SG06/R6-SG_SG06_Pass1.md) completes scoped first-pass examination after owner continuation. Same approved caps: 12 named families, ≤20 expression vertices, ≤6 rewrite templates, acyclic, pure, explicit definedness. 8,788 small DAG configurations, 360,438 dependent assertions; seven local MF/OI groups pending three-pass reconciliation. Source SG-R08 exact 1998 report, not final chapter. P2/P3 and SG07 remain unopened, SG-R05 deferred separately. Canonical 144 PENDING, 452 historical groups unchanged; no production/Approach B/QF/S00 activation.
+
+
+## 2026-12-12 — SG06 Pass 2
+[Report](supplemental-research/R6-SG/SG06/R6-SG_SG06_Pass2.md) completes scoped second examination: sharing congruence lattice, exact term simulation, termination/confluence mode distinctions, source groundability qualification, finite tests and new analytic rank proof. 4216 dependent assertions (P1+P2 364654), 11 named test families, six symbolic templates for P2 in separate source systems; per-pass interpretation of cap and cumulative inventory difference disclosed, owner reconciliation pending. Seven local MF and seven OI groups, 14 each cumulative; canonical 144 PENDING, 452 historical groups unchanged. P3/SG07 not initiated, no production/Approach B/QF/S00 activation.

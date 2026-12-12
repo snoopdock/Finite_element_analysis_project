@@ -1,0 +1,88 @@
+{
+  "assertions": 4216,
+  "example_7_3": {
+    "edges": 4,
+    "normal_forms": [
+      "('g', ('b',), ('b',))"
+    ],
+    "states": 4
+  },
+  "families": {
+    "F01-carrier": 52,
+    "F02-collapse-order": 476,
+    "F03-lattice-bounds": 1428,
+    "F04-isolated-redex": 38,
+    "F05-directed-simulation": 317,
+    "F06-parallel-soundness": 501,
+    "F07-counterexamples": 6,
+    "F08-term-loop": 4,
+    "F09-closed-rank-reachability": 21,
+    "F10-rank-collapse": 408,
+    "F10-rank-proper": 960,
+    "F11-closed-convergence": 5
+  },
+  "lattices": [
+    {
+      "ordered_pairs": 4,
+      "positions": 3,
+      "term": "('g', ('a',), ('a',))",
+      "variants": 2
+    },
+    {
+      "ordered_pairs": 9,
+      "positions": 5,
+      "term": "('g', ('f', ('a',)), ('f', ('a',)))",
+      "variants": 3
+    },
+    {
+      "ordered_pairs": 289,
+      "positions": 7,
+      "term": "('g', ('g', ('a',), ('a',)), ('g', ('a',), ('a',)))",
+      "variants": 17
+    },
+    {
+      "ordered_pairs": 144,
+      "positions": 7,
+      "term": "('F', ('f', ('a',)), ('f', ('a',)), ('f', ('a',)))",
+      "variants": 12
+    },
+    {
+      "ordered_pairs": 16,
+      "positions": 7,
+      "term": "('g', ('g', ('a',), ('b',)), ('g', ('b',), ('a',)))",
+      "variants": 4
+    },
+    {
+      "ordered_pairs": 9,
+      "positions": 5,
+      "term": "('eq', ('f', ('a',)), ('f', ('a',)))",
+      "variants": 3
+    },
+    {
+      "ordered_pairs": 4,
+      "positions": 4,
+      "term": "('F', ('a',), ('b',), ('a',))",
+      "variants": 2
+    },
+    {
+      "ordered_pairs": 1,
+      "positions": 5,
+      "term": "('g', ('f', ('a',)), ('f', ('b',)))",
+      "variants": 1
+    }
+  ],
+  "ordered_pairs": 476,
+  "proper_graph_steps_checked": 167,
+  "rank_pair_collapses": 408,
+  "rank_proper_steps": 960,
+  "rank_reachability": {
+    "edges": 21,
+    "normal_forms": 1,
+    "states": 12
+  },
+  "rank_topological_graphs": 980,
+  "scope": "11 named families; six symbolic templates across separate systems; <=20 materialized vertices; no arbitrary TRS, RPO solver, symbolic partial guards, source identity or production adapter; finite selected lattices and reachability.",
+  "status": "PASS",
+  "term_step_start_variants": 241,
+  "variants": 44
+}
