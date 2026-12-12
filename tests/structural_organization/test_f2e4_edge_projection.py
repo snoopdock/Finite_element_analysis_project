@@ -104,6 +104,15 @@ def test_exact_production_delta_and_neutral_dependency():
     assert not any(isinstance(n,ast.Import) for n in ast.walk(leaf))
     path = OLD.replace(".","/")+".py"
     legacy = git(ROOT,"show","HEAD:"+path)
+    # P6d exact inverse: recover the measured F2e4-era identity implementation
+    # before applying the original two inverse operations below. No waiver.
+    new_tail = b"def _sort_graph_records(records, prefix):\n    \"\"\"Preserve the legacy total key, encoding only tied primary keys.\n\n    Every record is still encoded by the final canonical payload hash.\n    For non-plain-string identity fields retain the legacy eager ordering;\n    direct construction of the public mutable model need not validate IDs.\n    \"\"\"\n    keyed = [(prefix(record), record) for record in records]\n    if any(type(value) is not str for key, _ in keyed for value in key):\n        return sorted(records, key=lambda record: (*prefix(record), _canonical_json(record)))\n\n    keyed.sort(key=lambda pair: pair[0])\n    ordered = []\n    for _, group in groupby(keyed, key=lambda pair: pair[0]):\n        rows = [record for _, record in group]\n        if len(rows) > 1:\n            rows.sort(key=_canonical_json)\n        ordered.extend(rows)\n    return ordered\n\n\ndef graph_fingerprint(graph: SemanticGraph) -> str:\n    \"\"\"Return a content fingerprint independent of insertion ordering.\"\"\"\n\n    payload = graph.to_dict()\n    payload[\"nodes\"] = _sort_graph_records(\n        payload[\"nodes\"], lambda value: (value[\"id\"], value[\"type\"]),\n    )\n    payload[\"edges\"] = _sort_graph_records(\n        payload[\"edges\"], lambda value: (value[\"source\"], value[\"target\"], value[\"relation\"]),\n    )\n    return deterministic_id(\"graph\", payload, length=32)\n"
+    old_tail = b"def graph_fingerprint(graph: SemanticGraph) -> str:\n    \"\"\"Return a content fingerprint independent of insertion ordering.\"\"\"\n\n    payload = graph.to_dict()\n    payload[\"nodes\"] = sorted(\n        payload[\"nodes\"],\n        key=lambda value: (\n            value[\"id\"],\n            value[\"type\"],\n            _canonical_json(value),\n        ),\n    )\n    payload[\"edges\"] = sorted(\n        payload[\"edges\"],\n        key=lambda value: (\n            value[\"source\"],\n            value[\"target\"],\n            value[\"relation\"],\n            _canonical_json(value),\n        ),\n    )\n    return deterministic_id(\"graph\", payload, length=32)\n"
+    import_line = b"from itertools import groupby\n"
+    assert legacy.count(new_tail) == 1 and legacy.endswith(new_tail)
+    assert legacy.count(import_line) == 1
+    legacy = legacy.replace(new_tail, old_tail).replace(import_line, b"")
+    assert hashlib.sha1(b"blob "+str(len(legacy)).encode()+b"\0"+legacy).hexdigest() == "6f6e9c5599ecf0cd1523c3b2eebe645d924fbac8"
     # Exact inverse of the only two source edits, independently compare old blob.
     restored = legacy.replace(b"\nfrom graph_engine.model.edge_projection import project_edge_record\n",b"")
     assert restored != legacy
