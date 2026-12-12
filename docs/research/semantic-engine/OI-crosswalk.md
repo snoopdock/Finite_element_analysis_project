@@ -44,3 +44,7 @@ See Pre-review-R3.md A1–A8/C. SE-Q9 (expression/proposition/act/fact) -> S01/S
 
 ## SG05 and SG-R05 reconciliation — 2026-12-12
 [Reconciliation §3](SG05-three-pass-reconciliation.md#3-complete-research-oi-disposition) routes all 21 SG05 and seven separate SG-R05 P1 local OI groups through existing MRB/CRB packages and OI families. Fixed named restoration and explicit path/cover receipts advanced, native typed/core correspondence, source hardness proofs, independent checker, symbolic invariants, costs/history and full resource governance open. Alpha source access restored in prior pass; native CNF/Kalmár construction and source observations independently reviewable but unresolved. No official OI allocations, status changes or verified implementation defect claims.
+
+
+## SG06 three-pass reconciliation — 2026-12-12
+[Reconciliation §4](SG06-three-pass-reconciliation.md#4-complete-oi-crosswalk) routes all 21 SG06 local OI groups to existing MRB/CRB and research OI families. Exact sharing/rewrite, bounded unification and restricted scientific codec advanced; arbitrary typed/binding/guard/provenance semantics, full narrowing/termination/confluence, independent complete receipts, resource governance and actual engine correspondence remain open. P2 cumulative template exception retained in OI07 for owner disposition. No official implementation OI allocations, status changes or verified defect claims.

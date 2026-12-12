@@ -143,3 +143,7 @@ Reassess concrete consumer value, mathematical prerequisites, scope, cost/resour
 
 ## 2026-12-12 — SG05 and SG-R05 canonical triage
 [Crosswalk](../SG05-three-pass-reconciliation.md): CRB-002/004 retain typed/generic graph core, fixed named interpretation and actual source/adapter correspondence; CRB-007 retains grouped remediation authorization, history/cost/constraint boundary, actual consumers and migration. Verified paths and negative covers refer only to declared finite semantic instance, not proof of actual repository completeness or permission to execute. Related Alpha source findings separate, not generalized into quantified rules. No production adoption, official OI change or new package.
+
+
+## 2026-12-12 — SG06 term graph canonical triage
+[Crosswalk](../SG06-three-pass-reconciliation.md): CRB-002/004 retain typed/contextual operator identity, binding/units/theory and actual OpenMath/OMDoc/graph adapter correspondence; CRB-007 retains explicit occurrence provenance, transformation authority, source/consumer and migration, cost/history objectives and constraint boundaries. Equal unfolding, graph isomorphism, denotational equivalence and exact evidence identity remain separate. No universal maximal sharing policy or production codec adoption, no official OI status change. SG07 DPO profile remains separate and unopened.
