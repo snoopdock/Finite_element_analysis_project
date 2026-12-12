@@ -40,3 +40,7 @@ See Pre-review-R3.md A1–A8/C. SE-Q9 (expression/proposition/act/fact) -> S01/S
 
 ## SG04 three-pass reconciliation — 2026-12-12
 [SG04 §3](SG04-three-pass-reconciliation.md#3-complete-research-oi-disposition) retains and routes all 21 SG04 local research OI groups through existing MRB/CRB packages and OI families. Canonical routing complete; native topology, exact receipt independence, actual source/consumer and resource/coverage obligations remain. No official OI allocations, status changes or verified implementation defect claims.
+
+
+## SG05 and SG-R05 reconciliation — 2026-12-12
+[Reconciliation §3](SG05-three-pass-reconciliation.md#3-complete-research-oi-disposition) routes all 21 SG05 and seven separate SG-R05 P1 local OI groups through existing MRB/CRB packages and OI families. Fixed named restoration and explicit path/cover receipts advanced, native typed/core correspondence, source hardness proofs, independent checker, symbolic invariants, costs/history and full resource governance open. Alpha source access restored in prior pass; native CNF/Kalmár construction and source observations independently reviewable but unresolved. No official OI allocations, status changes or verified implementation defect claims.

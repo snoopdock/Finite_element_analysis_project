@@ -62,3 +62,7 @@ Owner-directed methodology supersedes the earlier two-round ceiling: minimum thr
 
 ## 2026-12-12 — SG04 canonical research intake
 [SG04 reconciliation](SG04-three-pass-reconciliation.md) closes scoped three-pass intake, not unrestricted Beta or engineering qualification. 136 active atomic candidates, 452 preserved historical groups; all 21 local MF and 21 OI groups routed. Depth-four/third-unary historical trace supplemental, no silent changes to original fixture caps. SG05 on owner continuation only: SG-R07, reuse SG-R03; range-restricted positive rules and constraints, ≤12 named families, ≤6 templates, ≤32 ground atoms, no fresh individuals. No extension to unrestricted chase. SG03 paused; Approach B/QF/S00 held.
+
+
+## 2026-12-12 — SG05 canonical research intake and SG06 readiness
+[Reconciliation](SG05-three-pass-reconciliation.md) closes scoped SG05 three-pass intake and separate SG-R05 P1 intake; 144 pending atomic candidates, 452 preserved historical groups, 28 local MF/OI keys each routed. No extension into unrestricted chase or production. SG-R05 full native CNF/Kalmár construction deferred; no SG03 full proof closure. SG06 source availability confirmed in Library, SG-R08 readable 66-page September 1998 report CSI-R9822, not verified identical to final 1999 chapter. SG06 on owner continuation only: reuse R5 OpenMath/OMDoc, ≤12 named fixtures, ≤20 expression vertices, ≤6 rewrite templates, acyclic, pure, explicit definedness. No SG06 pass initiated or new source lineage. S12 proposal held for SG08, Approach B/QF/S00 held.

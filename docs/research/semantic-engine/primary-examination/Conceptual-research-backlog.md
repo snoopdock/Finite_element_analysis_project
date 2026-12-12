@@ -139,3 +139,7 @@ Reassess concrete consumer value, mathematical prerequisites, scope, cost/resour
 
 ## 2026-12-12 — SG04 Beta canonical triage
 [SG04 crosswalk](../SG04-three-pass-reconciliation.md): CRB-002 retains exact scoped identity, graph/profile translation and native geometry vs segment serialization; CRB-001/004 retain modal/intensional and scientific context limitations, actual interpreter/adapter correspondence; CRB-007 retains future actual consumer census and migration obligations. Positive root-only bridge and contextual distinction are scoped candidates, not a universal model. No new package, official OI change or production adoption.
+
+
+## 2026-12-12 — SG05 and SG-R05 canonical triage
+[Crosswalk](../SG05-three-pass-reconciliation.md): CRB-002/004 retain typed/generic graph core, fixed named interpretation and actual source/adapter correspondence; CRB-007 retains grouped remediation authorization, history/cost/constraint boundary, actual consumers and migration. Verified paths and negative covers refer only to declared finite semantic instance, not proof of actual repository completeness or permission to execute. Related Alpha source findings separate, not generalized into quantified rules. No production adoption, official OI change or new package.
