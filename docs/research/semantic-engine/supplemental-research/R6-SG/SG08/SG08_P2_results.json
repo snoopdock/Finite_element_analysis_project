@@ -1,0 +1,44 @@
+{
+  "profile": "SG08-P2-v0",
+  "status": "PASS",
+  "counts": [
+    2760,
+    22,
+    8084,
+    67,
+    32,
+    27,
+    26,
+    5,
+    1,
+    3378,
+    192,
+    256
+  ],
+  "total": 14850,
+  "hosts": 257,
+  "dpo": {
+    "admitted": 782,
+    "refused": 250
+  },
+  "coverCases": 32,
+  "malformedCodecControls": 17,
+  "scopeControls": 3,
+  "limits": {
+    "families": 12,
+    "principalFamilies": 3,
+    "hostTerms": 2,
+    "hostEdges": 8,
+    "dpoTemplates": 4,
+    "scopeDepthCap": 2,
+    "groundAtoms": 3
+  },
+  "notes": [
+    "Dependent assertions; no general proof or native backend",
+    "C area AST not graph codec; actual depth 1",
+    "F08 F09 retained trivial discriminators only",
+    "DPO fixed renamed match and rule rows, no generic morphism oracle",
+    "Certificate context is pinned in code, not authenticated external input",
+    "No execution timeout or memory governance"
+  ]
+}

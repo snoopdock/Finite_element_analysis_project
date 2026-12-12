@@ -110,3 +110,7 @@ Owner supplied SG-R05 final published 25-page PDF, SHA256 4d456a41656346be6b61cb
 
 ## 2026-12-12 — SG08 Pass 1 synthesis evidence
 [Manifest and report](supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass1.md): reopened pinned R6 roadmap, SG01–07 reconciliations, SG01/02 LR3 selected sections, S07/S11-I3 selected R5 sections, MF bodies and S12 proposal. No fresh core PDF hash or full prior source collation, no new required source. Six exact ScholarGPT DOI records/abstracts (W2010883554, W1979514837, W4403214586, W2079370090, W2154286698, W1887871432); additional institution/CQ conceptual corroboration only. Web institutional/journal abstract cross-check; no fresh supplemental proof/PDF. Prior SG-R05, SG-R07, SG-R08 and GROOVE/Isabelle residuals remain. Pass 2 pending.
+
+
+## 2026-12-12 — SG08 Pass 2 final source correspondence
+[Pass 2](supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass2.md) reopens P1 corpus and selected canonical records; targeted supplied SG-R09 PDF pp6–8 (printed 88–90; figures 2–3 visually checked), SHA256 2b4fc8f81f03ee9b46817748a3a2a5f3c0cae53ab130e30df879e0b547749b03; SG-R08 PDF pp7–8 (printed 4–5; sharing diagram inspected), SHA256 986df1d956bd4cf5c61ebfe99743f37ba0b46abc4b53e0e3364b5e433a24e0dd. Six existing ScholarGPT DOI records/abstracts repeated, same LS2/4/5/8/9, institutional/journal corroboration. No new core source, no full new PDF collation, no 1998–1999 identity claim. Prior proof/visual/version residuals retained. SGFS v0.1 and S12 review complete as research outputs; no admission.

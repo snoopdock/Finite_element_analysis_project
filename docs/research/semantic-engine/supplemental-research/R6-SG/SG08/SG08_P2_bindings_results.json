@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "counts": {
+    "F03": 8,
+    "F07": 5,
+    "F10": 4942,
+    "F11": 5
+  },
+  "total": 4960,
+  "dpo": {
+    "cases": 1032,
+    "accepted": 782,
+    "refused": 250
+  },
+  "notes": [
+    "Same F03/F07/F10/F11 families and fixed inventory; not new independent observations",
+    "Direct producer vs incidence union/intersection certificate checker; version/host/rule/match binding, not authenticated history",
+    "No general serialization, proof assistant, graph library, resource or authority enforcement"
+  ]
+}
