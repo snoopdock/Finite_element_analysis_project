@@ -1,0 +1,59 @@
+{
+  "administrative_receipts": 154,
+  "arithmetic_dags": 340,
+  "arithmetic_receipts": 777,
+  "assertions": 32453,
+  "families": {
+    "F01-guard-match": 26892,
+    "F02-exact-replay": 777,
+    "F03-administrative": 154,
+    "F04-symbolic": 71,
+    "F05-unifier-sound": 60,
+    "F06-bounded-factor": 4113,
+    "F07-narrowing": 4,
+    "F08-narrowing-chain": 4,
+    "F09-structure-not-value": 2,
+    "F10-adversarial": 22,
+    "F11-budget": 2,
+    "F12-scientific-codec": 350,
+    "F12-valuation-binding": 2
+  },
+  "limits": "12 numbered families; six reused templates, separate profiles; graph states <=20 vertices; bounded occurrence views <=2048; restricted local-reference OpenMath profile; no arbitrary narrowing search, full source proof, symbolic arithmetic guards, standards conformance, production adapter or total resource bound",
+  "mutations_rejected": [
+    "wrong-digest",
+    "wrong-redex",
+    "bool-redex",
+    "wrong-binding",
+    "bool-binding",
+    "missing-path",
+    "extra-field",
+    "wrong-result",
+    "cycle",
+    "unreachable-row",
+    "bool-child",
+    "arity",
+    "missing-result",
+    "noninteger-child",
+    "partial-sharing",
+    "duplicate-key",
+    "truncated",
+    "nan",
+    "obligation-changed",
+    "wrong-collapse-map",
+    "unauthorized-collapse",
+    "no-op-collapse"
+  ],
+  "narrowing_example": {
+    "alpha_rename": "?r -> ?u",
+    "goal": "eq(f(?x),g(a,a))",
+    "proper_narrowing_steps": 2,
+    "solution": {
+      "?x": "a"
+    }
+  },
+  "profile": "SG06-P3-v0",
+  "status": "PASS",
+  "symbolic_receipts": 71,
+  "unifiable": 60,
+  "unification_pairs": 144
+}

@@ -74,3 +74,7 @@ Owner-directed methodology supersedes the earlier two-round ceiling: minimum thr
 
 ## 2026-12-12 — SG06 Pass 2
 [Report](supplemental-research/R6-SG/SG06/R6-SG_SG06_Pass2.md) completes scoped second examination: sharing congruence lattice, exact term simulation, termination/confluence mode distinctions, source groundability qualification, finite tests and new analytic rank proof. 4216 dependent assertions (P1+P2 364654), 11 named test families, six symbolic templates for P2 in separate source systems; per-pass interpretation of cap and cumulative inventory difference disclosed, owner reconciliation pending. Seven local MF and seven OI groups, 14 each cumulative; canonical 144 PENDING, 452 historical groups unchanged. P3/SG07 not initiated, no production/Approach B/QF/S00 activation.
+
+
+## 2026-12-12 — SG06 Pass 3
+[Report](supplemental-research/R6-SG/SG06/R6-SG_SG06_Pass3.md) closes scoped third pass: singleton narrowing/MGU replay, minimal vs maximal completeness, exact ordered sharing and occurrence receipts, guard and binder-free OpenMath subset. Twelve numbered families, six reused templates, admitted graph states <=20, 32453 dependent assertions, cumulative 397107; 21 provisional MF and 21 OI groups pending reconciliation. P2 cumulative-template scope ambiguity remains for owner review, P3 introduces no new template. Canonical 144 PENDING, 452 historical groups unchanged. No general search/negative proof or full source/standard/engine correspondence. SG07 not initiated, no production/Approach B/QF/S00 activation.
