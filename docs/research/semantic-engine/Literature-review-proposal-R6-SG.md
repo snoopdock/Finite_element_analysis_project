@@ -90,3 +90,7 @@ Owner-directed methodology supersedes the earlier two-round ceiling: minimum thr
 
 ## 2026-12-12 — SG07 Pass 2
 [Report](supplemental-research/R6-SG/SG07/R6-SG_SG07_Pass2.md) completes scoped second examination: independence and conflicts, fixed-context diamonds, nonconfluence witness, exact invariant precondition and semantic interference. Four cumulative templates unchanged, 12 numbered families, ≤12 vertices, bounded pairs. 113,403 P2 assertions, 164,084 cumulative dependent checks. 14 local MF and OI groups each, canonical 156/452 unchanged. Pass 3 independent serialized replay and coverage remain open. No SG08, production or Approach B/QF/S00 activation.
+
+
+## 2026-12-12 — SG07 Pass 3
+[Report](supplemental-research/R6-SG/SG07/R6-SG_SG07_Pass3.md) completes scoped three-pass examination, not canonical qualification. Fixed four cumulative executable templates, ≤12 vertices, 12 families; additional chosen ≤32 edges, ≤8 steps and byte/pair limits. 109,062 P3 and 273,146 cumulative dependent assertions, 18,159 exact event-reserved diamonds, 771 full snapshot censuses, six conflict types, ordinary join without strong join and nonconfluence discriminators. 21 local MF and 21 OI groups pending reconciliation, 156 atomic candidates PENDING and 452 historical groups unchanged. SG08 not initiated, S12/Approach B/QF/S00 held, SG-R05 deferred separately. No production or official OI change.

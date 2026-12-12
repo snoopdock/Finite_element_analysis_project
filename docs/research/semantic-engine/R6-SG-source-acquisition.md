@@ -98,3 +98,7 @@ Owner supplied SG-R05 final published 25-page PDF, SHA256 4d456a41656346be6b61cb
 
 ## SG07 Pass 2 source examination — 2026-12-12
 [Report](supplemental-research/R6-SG/SG07/R6-SG_SG07_Pass2.md). Exact SG-R09 registered PDF hash matched; §§2,6,7.2,8 reopened, p89 rendered and inspected. Tutorial explicitly omits critical-pair theory. ScholarGPT 36,729 matches, 25 retrieved, five lookups; Söldner/Plump 2024 §4 and Habel/Pennemann 2009 §7 selected text read, Habel/Müller/Plump 2001 and Plump 2005 abstracts inspected, NAC source metadata only. Web PDF screenshots failed. No full supplementary proofs or new mandatory source lineage. P1 leader-election finite-state source qualification remains open.
+
+
+## SG07 Pass 3 source record — 2026-12-12
+[Report](supplemental-research/R6-SG/SG07/R6-SG_SG07_Pass3.md). Exact SG-R09 22-page published chapter SHA256 2b4fc8f81f03ee9b46817748a3a2a5f3c0cae53ab130e30df879e0b547749b03 matched. Defs1–5, Prop1, §§4–5, Prop2, §§7–8 re-opened; PDF pp7–8/17–19 rendered, pp8/17 visually inspected. ScholarGPT W2786360878, W4403214586, W1606013113, W2079370090, W3119893265, W2159901860, W2129638526, W2164661513 retrieved; supplementary 2024 formalization and 2010 coverability selected full text, web screenshots failed. Extended DOI lookup 404 resolved by exact OpenAlex ID; full mechanized proof and actual GROOVE grammar not reproduced. No additional core lineage or PDF committed.

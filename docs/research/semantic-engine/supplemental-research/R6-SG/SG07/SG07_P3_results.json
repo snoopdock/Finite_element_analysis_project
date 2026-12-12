@@ -1,0 +1,161 @@
+{
+  "assertions": 109062,
+  "examples": {
+    "canonical_overlap_candidates": 86,
+    "combined_semantic_gate": "REJECTED",
+    "conflict_overlap_types": [
+      [
+        "delete_source",
+        "extend",
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        0
+      ],
+      [
+        "delete_source",
+        "subdivide",
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        0
+      ],
+      [
+        "extend",
+        "subdivide",
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        0
+      ],
+      [
+        "replace",
+        "delete_source",
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        0
+      ],
+      [
+        "replace",
+        "extend",
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        0
+      ],
+      [
+        "replace",
+        "subdivide",
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        0
+      ]
+    ],
+    "historical_edge_reuse": "REJECTED",
+    "historical_vertex_reuse": "REJECTED",
+    "nonconfluent_fork": [
+      {
+        "e": [
+          [
+            1,
+            0,
+            1,
+            "B"
+          ]
+        ],
+        "v": [
+          0,
+          1
+        ]
+      },
+      {
+        "e": [],
+        "v": [
+          1
+        ]
+      }
+    ],
+    "ordinary_join_loses_persistent_source": {
+      "joined_subdivide": {
+        "e": [
+          [
+            10,
+            5,
+            1,
+            "B"
+          ]
+        ],
+        "v": [
+          1,
+          5
+        ]
+      },
+      "persistent": [
+        0,
+        1
+      ],
+      "replace": {
+        "e": [
+          [
+            1,
+            0,
+            1,
+            "B"
+          ]
+        ],
+        "v": [
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "families": {
+    "F01 match census": 771,
+    "F02 single receipts": 5493,
+    "F03 semantic admission": 5493,
+    "F04 conflict classification": 23862,
+    "F05 forward history": 18159,
+    "F06 reverse history": 18159,
+    "F07 exact event tagged diamond": 18159,
+    "F08 historical survivor frame": 18159,
+    "F09 complete pair coverage": 772,
+    "F10 adversarial": 25,
+    "F11 semantic and history boundaries": 5,
+    "F12 budget and nonconfluence": 5
+  },
+  "hosts": 771,
+  "pairs": {
+    "conflict": 5703,
+    "independent": 18159,
+    "pairs": 23862
+  },
+  "profile": "SG07-P3-MONIC-DPO-v0",
+  "status": "PASS",
+  "templates": [
+    "replace",
+    "delete_source",
+    "extend",
+    "subdivide"
+  ]
+}
