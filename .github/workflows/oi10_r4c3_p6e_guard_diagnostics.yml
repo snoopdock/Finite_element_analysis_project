@@ -1,0 +1,75 @@
+name: OI-10 P6e NetworkX Guard Diagnostics
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  networkx-guard-profile:
+    name: P6e actual NetworkX workload (observational only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout exact diagnostic candidate
+        uses: actions/checkout@v4
+        with:
+          ref: d79e0a06d4cccef065de0469340f75b453f95dc2
+          path: source
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify source and install declared dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p p6e-evidence
+          {
+            test "$(git -C source rev-parse HEAD)" = "d79e0a06d4cccef065de0469340f75b453f95dc2"
+            test "$(git -C source rev-parse 'HEAD^{tree}')" = "ae62b64825b57f3f4073d1a1719f2fd42427eab0"
+            test "$(git -C source rev-parse HEAD:docs/audit-engine/regression-campaign/profile_p6e_workload.py)" = "8b4b1fca9c9e4d8738e1a43fbd219631931de416"
+            test "$(git -C source rev-parse HEAD:tests/semantic_graph/test_m74_full_repository_task_campaign.py)" = "d5a616f9db751bd7b6221aeed8fdefee670cbafb"
+            test -z "$(git -C source status --porcelain --untracked-files=no)"
+            echo "source_commit=$(git -C source rev-parse HEAD)"
+            echo "source_tree=$(git -C source rev-parse 'HEAD^{tree}')"
+            python --version
+            python -m pip install -r source/requirements.txt
+            python -m pip install 'jsonschema>=4.20,<5'
+            python -m pip freeze > p6e-evidence/dependencies.txt
+          } 2>&1 | tee p6e-evidence/setup.log
+
+      - name: Profile actual source-derived M7.4 workload
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$PWD/p6e-evidence"
+          export PYTHONDONTWRITEBYTECODE=1
+          set +e
+          timeout --signal=TERM --kill-after=5s 600s python source/docs/audit-engine/regression-campaign/profile_p6e_workload.py \
+            --backend networkx --output "$out/profile.json" > "$out/execution.log" 2>&1
+          rc=$?
+          set -e
+          printf 'exit_code=%s\nexecution_budget_seconds=600\nqualification=diagnostic_only\n' "$rc" > "$out/outcome.txt"
+          git -C source status --porcelain --untracked-files=no > "$out/tracked-source-status.txt"
+          tail -n 80 "$out/execution.log"
+          if test -f "$out/profile.json"; then
+            cat "$out/profile.json"
+          fi
+          (cd "$out"; find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          test ! -s "$out/tracked-source-status.txt"
+          test -f "$out/profile.json"
+          exit "$rc"
+
+      - name: Upload diagnostic evidence even on timeout
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p6e-networkx-profile-${{ github.run_id }}-${{ github.run_attempt }}
+          path: p6e-evidence/
+          if-no-files-found: error
+          retention-days: 30
