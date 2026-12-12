@@ -1,0 +1,137 @@
+{
+  "enumerated_topological_dags": 8788,
+  "families": {
+    "F01-valid-arity-root": 8794,
+    "F02-ordered-slots": 71497,
+    "F03-collapse-morphism": 8788,
+    "F04-unfolding-canonical": 17576,
+    "F05-copy-and-multiplicity": 8788,
+    "F06-evaluation": 79092,
+    "F07-sharing-cost": 79092,
+    "F08-guard-admission": 35624,
+    "F09-guarded-semantic-preservation": 25582,
+    "F10-parallel-rewrite": 25580,
+    "F11-native-rewrite-boundaries": 5,
+    "F12-symbolic-unfolding-growth": 20
+  },
+  "guard_counts": {
+    "add-zero accepted": 7425,
+    "div-self accepted": 11255,
+    "div-self refused": 9517,
+    "mul-zero accepted": 6900,
+    "mul-zero refused": 525
+  },
+  "limits": "12 fixture families; six templates; <=20 materialized graph vertices; finite small signature, no full hypergraph implementation or arbitrary TRS, exact rational strict partial semantics, bounded valuations, no actual repository adapter",
+  "profile": "SG06-P1-ORDERED-STRICT-RATIONAL-v0",
+  "python": "3.13.5",
+  "rewrite_counts": {
+    "add-zero": 7425,
+    "div-self": 11255,
+    "mul-zero": 6900
+  },
+  "scaling": [
+    {
+      "evaluated_vertices": 1,
+      "unfolded_occurrences": 1,
+      "vertices": 1
+    },
+    {
+      "evaluated_vertices": 2,
+      "unfolded_occurrences": 3,
+      "vertices": 2
+    },
+    {
+      "evaluated_vertices": 3,
+      "unfolded_occurrences": 7,
+      "vertices": 3
+    },
+    {
+      "evaluated_vertices": 4,
+      "unfolded_occurrences": 15,
+      "vertices": 4
+    },
+    {
+      "evaluated_vertices": 5,
+      "unfolded_occurrences": 31,
+      "vertices": 5
+    },
+    {
+      "evaluated_vertices": 6,
+      "unfolded_occurrences": 63,
+      "vertices": 6
+    },
+    {
+      "evaluated_vertices": 7,
+      "unfolded_occurrences": 127,
+      "vertices": 7
+    },
+    {
+      "evaluated_vertices": 8,
+      "unfolded_occurrences": 255,
+      "vertices": 8
+    },
+    {
+      "evaluated_vertices": 9,
+      "unfolded_occurrences": 511,
+      "vertices": 9
+    },
+    {
+      "evaluated_vertices": 10,
+      "unfolded_occurrences": 1023,
+      "vertices": 10
+    },
+    {
+      "evaluated_vertices": 11,
+      "unfolded_occurrences": 2047,
+      "vertices": 11
+    },
+    {
+      "evaluated_vertices": 12,
+      "unfolded_occurrences": 4095,
+      "vertices": 12
+    },
+    {
+      "evaluated_vertices": 13,
+      "unfolded_occurrences": 8191,
+      "vertices": 13
+    },
+    {
+      "evaluated_vertices": 14,
+      "unfolded_occurrences": 16383,
+      "vertices": 14
+    },
+    {
+      "evaluated_vertices": 15,
+      "unfolded_occurrences": 32767,
+      "vertices": 15
+    },
+    {
+      "evaluated_vertices": 16,
+      "unfolded_occurrences": 65535,
+      "vertices": 16
+    },
+    {
+      "evaluated_vertices": 17,
+      "unfolded_occurrences": 131071,
+      "vertices": 17
+    },
+    {
+      "evaluated_vertices": 18,
+      "unfolded_occurrences": 262143,
+      "vertices": 18
+    },
+    {
+      "evaluated_vertices": 19,
+      "unfolded_occurrences": 524287,
+      "vertices": 19
+    },
+    {
+      "evaluated_vertices": 20,
+      "unfolded_occurrences": 1048575,
+      "vertices": 20
+    }
+  ],
+  "status": "PASS",
+  "total_assertions": 360438,
+  "valuations_per_dag": 9
+}

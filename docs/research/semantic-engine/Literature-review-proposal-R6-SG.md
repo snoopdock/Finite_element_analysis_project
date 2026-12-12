@@ -66,3 +66,7 @@ Owner-directed methodology supersedes the earlier two-round ceiling: minimum thr
 
 ## 2026-12-12 — SG05 canonical research intake and SG06 readiness
 [Reconciliation](SG05-three-pass-reconciliation.md) closes scoped SG05 three-pass intake and separate SG-R05 P1 intake; 144 pending atomic candidates, 452 preserved historical groups, 28 local MF/OI keys each routed. No extension into unrestricted chase or production. SG-R05 full native CNF/Kalmár construction deferred; no SG03 full proof closure. SG06 source availability confirmed in Library, SG-R08 readable 66-page September 1998 report CSI-R9822, not verified identical to final 1999 chapter. SG06 on owner continuation only: reuse R5 OpenMath/OMDoc, ≤12 named fixtures, ≤20 expression vertices, ≤6 rewrite templates, acyclic, pure, explicit definedness. No SG06 pass initiated or new source lineage. S12 proposal held for SG08, Approach B/QF/S00 held.
+
+
+## 2026-12-12 — SG06 Pass 1
+[Report](supplemental-research/R6-SG/SG06/R6-SG_SG06_Pass1.md) completes scoped first-pass examination after owner continuation. Same approved caps: 12 named families, ≤20 expression vertices, ≤6 rewrite templates, acyclic, pure, explicit definedness. 8,788 small DAG configurations, 360,438 dependent assertions; seven local MF/OI groups pending three-pass reconciliation. Source SG-R08 exact 1998 report, not final chapter. P2/P3 and SG07 remain unopened, SG-R05 deferred separately. Canonical 144 PENDING, 452 historical groups unchanged; no production/Approach B/QF/S00 activation.
