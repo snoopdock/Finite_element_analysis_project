@@ -1,0 +1,95 @@
+name: OI-10 P6f.3c Execution Variability and Resource Attribution
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    name: P6f.3c / ${{ matrix.mode }} / ${{ matrix.backend }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - mode: control
+            backend: networkx
+          - mode: control
+            backend: scipy
+          - mode: control
+            backend: igraph
+          - mode: scoped
+            backend: networkx
+          - mode: scoped
+            backend: scipy
+          - mode: scoped
+            backend: igraph
+    steps:
+      - name: Checkout qualified G3.0.111 workload source
+        uses: actions/checkout@v4
+        with:
+          ref: 4b7b81c4093331a630534c19f2c4c40d20a1c050
+          path: source
+          persist-credentials: false
+
+      - name: Checkout separately pinned P6f.3c diagnostic
+        uses: actions/checkout@v4
+        with:
+          ref: 1d0658278565b5aafa9b77b95dfff1b309ce77ee
+          path: diagnostic
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify source identities and install declared dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p p6f3c-evidence
+          {
+            test "$(git -C source rev-parse HEAD)" = "4b7b81c4093331a630534c19f2c4c40d20a1c050"
+            test "$(git -C source rev-parse 'HEAD^{tree}')" = "06baf8be11b6b319d71112afc9dfea05b34c61e4"
+            test "$(git -C source rev-parse 'HEAD:tests/semantic_graph/test_m74_full_repository_task_campaign.py')" = "d5a616f9db751bd7b6221aeed8fdefee670cbafb"
+            test "$(git -C diagnostic rev-parse HEAD)" = "1d0658278565b5aafa9b77b95dfff1b309ce77ee"
+            test "$(git -C diagnostic rev-parse 'HEAD^{tree}')" = "3693b91e44b31f08daaf33240c263c02c51b7c27"
+            test "$(git -C diagnostic rev-parse 'HEAD:docs/audit-engine/regression-campaign/profile_p6f3c_workload.py')" = "17136272997fdf80eebdfc9356faddfc0cc08956"
+            test "$(git -C diagnostic hash-object 'docs/audit-engine/regression-campaign/profile_p6f3c_workload.py')" = "17136272997fdf80eebdfc9356faddfc0cc08956"
+            test -z "$(git -C source status --porcelain --untracked-files=no)"
+            test -z "$(git -C diagnostic status --porcelain --untracked-files=no)"
+            echo "source_commit=$(git -C source rev-parse HEAD)"
+            echo "source_tree=$(git -C source rev-parse 'HEAD^{tree}')"
+            echo "workload_blob=$(git -C source rev-parse 'HEAD:tests/semantic_graph/test_m74_full_repository_task_campaign.py')"
+            echo "diagnostic_commit=$(git -C diagnostic rev-parse HEAD)"
+            echo "diagnostic_blob=$(git -C diagnostic rev-parse 'HEAD:docs/audit-engine/regression-campaign/profile_p6f3c_workload.py')"
+            python --version
+            python -m pip install -r source/requirements.txt
+            python -m pip install 'jsonschema>=4.20,<5'
+          } 2>&1 | tee p6f3c-evidence/setup.log
+
+      - name: Execute bounded resource attribution
+        shell: bash
+        env:
+          MODE: ${{ matrix.mode }}
+          BACKEND: ${{ matrix.backend }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          python -B -u diagnostic/docs/audit-engine/regression-campaign/profile_p6f3c_workload.py \
+            --action supervise --source source --diagnostic diagnostic \
+            --mode "$MODE" --backend "$BACKEND" --output p6f3c-evidence
+
+      - name: Upload evidence even on timeout or crash
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p6f3c-${{ matrix.mode }}-${{ matrix.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: p6f3c-evidence/
+          if-no-files-found: warn
+          retention-days: 30
