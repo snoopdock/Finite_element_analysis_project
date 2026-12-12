@@ -1,0 +1,894 @@
+{
+  "schema": "MDP-M1b-graph-batch-v1",
+  "batch": "MDP-M1b-B03",
+  "source_ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+  "baseline": "db5c9393ca27ac3f5e37736d3300d8cae306ce76",
+  "scope": "Nine additional frozen documentation records read for mathematical intake; own candidate formalizations distinguished from original contract descriptions; not exhaustive statement enumeration, formal proof or actual code qualification.",
+  "sources": {
+    "FOUND": {
+      "id": "M1A-E-0760",
+      "path": "docs/wiki/Semantic_Graph_Foundations_and_G3_Evolution.md",
+      "blob": "9c0d144bea8bd2a8efa9aa079c01e0c461445ac5",
+      "lines": 106,
+      "read": "1–106",
+      "note": "Repository synthesis of three research directions; no fresh primary paper review."
+    },
+    "DELTA": {
+      "id": "M1A-E-0761",
+      "path": "docs/wiki/Semantic_Graph_Snapshot_and_Delta_Architecture.md",
+      "blob": "2e99ea978621e14501e23ab473cb98deff12821b",
+      "lines": 15,
+      "read": "1–15",
+      "note": "Historical snapshot and occurrence-identity limitation."
+    },
+    "LOCAL": {
+      "id": "M1A-E-0755",
+      "path": "docs/wiki/Incremental_Semantic_Audit_Impact_Propagation.md",
+      "blob": "0e2f83b0152b5d4c5de348dfab8051f59d130b95",
+      "lines": 40,
+      "read": "1–40",
+      "note": "Dependency footprint and conservative recheck principles."
+    },
+    "IMPACT": {
+      "id": "M1A-E-0175",
+      "path": "docs/audit-engine/AE-32C-E8.6-Advanced-Change-Set-Impact-and-Dependency-Analysis.md",
+      "blob": "b93acf8edc032ff669c0767d295c94fb03654010",
+      "lines": 100,
+      "read": "1–100",
+      "note": "Bounded multi-source impact and induced SCC source contract; historical tests not replayed."
+    },
+    "COMP": {
+      "id": "M1A-E-0243",
+      "path": "docs/audit-engine/AE-32C-M7.5.3-Scope-Bound-Completeness-and-Negative-Claims.md",
+      "blob": "287fd9da86418de26707e69db9f80d032a2faec0",
+      "lines": 119,
+      "read": "1–119",
+      "note": "Scoped completeness/admissibility; source-reported CI and limitations."
+    },
+    "PROV": {
+      "id": "M1A-E-0272",
+      "path": "docs/audit-engine/AE-32C-M7.5.4-Provenance-Dependencies-Freshness-and-Invalidation.md",
+      "blob": "1d9adc46c9d8ab74d2d10d03e1e27452aa55eb8a",
+      "lines": 152,
+      "read": "1–152",
+      "note": "Append-only provenance DAG and declared freshness; source-reported CI."
+    },
+    "SCHEMA": {
+      "id": "M1A-E-0389",
+      "path": "docs/audit-engine/AE-46-S1.12-GraphDelta-Schema-Conformance-Correction.md",
+      "blob": "a0b76437282947c253c54b8ccbc8d1b0bd1dd927",
+      "lines": 76,
+      "read": "1–76",
+      "note": "Historical structural schema correction, test not executed at recorded checkpoint."
+    },
+    "ADR": {
+      "id": "M1A-E-0661",
+      "path": "docs/decisions/ADR-079-bounded-multi-source-impact-and-dependency-cycles.md",
+      "blob": "2cb99d50b87e5c3a814a55a55676c68366cf0880",
+      "lines": 50,
+      "read": "1–50",
+      "note": "Filename ADR-079, internal heading ADR-049; preserve both, no resolution or status change."
+    },
+    "GE3": {
+      "id": "M1A-E-0099",
+      "path": "docs/architecture/GE-03_native_dependency_propagation.md",
+      "blob": "34f0ee5af3312e49e189748e4ff4d93602d9457a",
+      "lines": 37,
+      "read": "1–37",
+      "note": "Native verified-store comparison and report contract, not re-executed."
+    }
+  },
+  "items": [
+    {
+      "id": "MDP-G-B03-01",
+      "version": 1,
+      "locators": [
+        {
+          "source": "DELTA",
+          "lines": "3–12"
+        },
+        {
+          "source": "FOUND",
+          "lines": "73–85"
+        },
+        {
+          "source": "GE3",
+          "lines": "13–24"
+        }
+      ],
+      "type": "Definition / correspondence problem",
+      "title": "Versioned graph snapshot and evolution domain",
+      "statement": "Original snapshot binds graph content, semantic context, fingerprint and lineage; define admitted snapshot S=(G,c,l) with exact versioned content encoding and fingerprint as derived observation, not an independent mathematical identity axiom. An evolution query pins ordered before/after snapshots and operation profile.",
+      "limits": "Retain original four-field framing. Distinguish same content, same context, same lineage and same authoritative snapshot. Same topology under changed vocabulary need not preserve observation meaning. No cryptographic injectivity or atomic capture proved.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0062",
+        "MF-A-0135"
+      ],
+      "route": "REUSE_SCOPE_EXTENSION",
+      "relatedPrior": [
+        "MDP-G-B02-08",
+        "MDP-G-B02-13",
+        "MDP-G-B02-23"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B03-02",
+      "version": 1,
+      "locators": [
+        {
+          "source": "DELTA",
+          "lines": "12–14"
+        },
+        {
+          "source": "SCHEMA",
+          "lines": "49–57"
+        }
+      ],
+      "type": "Definition / proposition candidate",
+      "title": "Exact node delta in finite identified row maps",
+      "statement": "Own formalization of reported node addition/removal/modification: for finite unique ID→row maps B,A, additions have keys dom A\\dom B, removals dom B\\dom A, modifications are common keys with unequal typed rows. Together with unchanged common rows these form disjoint categories over dom B∪dom A; exact old/new rows and frame reconstruct A from B.",
+      "limits": "Check admissible grammar, unique raw identities, row equality, deleted endpoint references and separate snapshot context. Not actual GraphDelta implementation claim, nor DPO proof; no historical survival from equal ID alone.",
+      "relatedMF": [
+        "MF-A-0062",
+        "MF-A-0135",
+        "MF-A-0158",
+        "MF-A-0168"
+      ],
+      "route": "POTENTIALLY_DISTINCT_DELTA",
+      "relatedPrior": [
+        "MDP-G-B02-20",
+        "MDP-G-B02-21"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B03-03",
+      "version": 1,
+      "locators": [
+        {
+          "source": "DELTA",
+          "lines": "12–14"
+        },
+        {
+          "source": "SCHEMA",
+          "lines": "14–19,49–57"
+        }
+      ],
+      "type": "Definition / proposition candidate",
+      "title": "Parallel-edge multiset difference versus occurrence modification",
+      "statement": "Original profile treats edge modifications as removal plus addition because G2 lacks independent edge occurrence identity. Own candidate: for exact typed edge-row multiplicities m_B(r),m_A(r), removal d⁻(r)=max(m_B(r)−m_A(r),0), addition d⁺(r)=max(m_A(r)−m_B(r),0). Then m_A=m_B−d⁻+d⁺ with disjoint positive supports.",
+      "limits": "Assume exact row equality and finite multiset, not hash equality. This is canonical minimal count difference, not unique historical matching of occurrences or actual edit trace. Later persistent occurrence-ID profile requires separate definition; source mentions parallel multiplicity but does not state this formula.",
+      "relatedMF": [
+        "MF-A-0060",
+        "MF-A-0062",
+        "MF-A-0158",
+        "MF-A-0168"
+      ],
+      "route": "POTENTIALLY_DISTINCT_DELTA",
+      "relatedPrior": [
+        "MDP-G-B01-02",
+        "MDP-G-B01-10",
+        "MDP-G-B02-03",
+        "MDP-G-B02-15"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B03-04",
+      "version": 1,
+      "locators": [
+        {
+          "source": "SCHEMA",
+          "lines": "14–34,38–57"
+        },
+        {
+          "source": "DELTA",
+          "lines": "12–14"
+        }
+      ],
+      "type": "Proposition candidate / schema interpretation question",
+      "title": "Partial removal versus complete disappearance of a row class",
+      "statement": "Source identifies field fully_removed_edge_fingerprints. Proposed exact-row interpretation to check against actual implementation later: complete disappearance means m_B(r)>0 and m_A(r)=0, distinct from m_B(r)>m_A(r)>0. A reduction in one edge row class does not necessarily remove all eligible support between endpoints.",
+      "limits": "Do not assert the implementation field equals this predicate without source inspection; fingerprint groups need collision/equality policy. B01 support threshold is endpoint-pair eligibility, whereas row-class disappearance can leave parallel different rows. Retain both.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B01-02",
+        "MDP-G-B01-10",
+        "MDP-G-B02-03",
+        "MDP-G-B02-15"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B03-05",
+      "version": 1,
+      "locators": [
+        {
+          "source": "SCHEMA",
+          "lines": "12–47,61–75"
+        }
+      ],
+      "type": "Proposition / correspondence problem",
+      "title": "Serializer key inclusion is necessary but not sufficient for schema conformance",
+      "statement": "For closed object schema with explicitly allowed properties K, required keys Q⊆K and no additional/pattern properties, a serialized key set L must satisfy Q⊆L⊆K. Source correction adds emitted fully_removed_edge_fingerprints and an array item constraint. Own candidate: passing key inclusion alone does not establish value, nested or full-schema validity.",
+      "limits": "Source checkpoint did not run new test and expressly limits it to structural comparison; no new schema or test claim. Other topology/evolution output schemas deferred, retain exact paths and compatibility.",
+      "relatedMF": [
+        "MF-A-0053",
+        "MF-A-0055",
+        "MF-A-0062"
+      ],
+      "route": "RELATED_CORRESPONDENCE",
+      "relatedPrior": [
+        "MDP-G-B02-05",
+        "MDP-G-B02-17"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B03-06",
+      "version": 1,
+      "locators": [
+        {
+          "source": "IMPACT",
+          "lines": "13–30"
+        },
+        {
+          "source": "ADR",
+          "lines": "13–16,43–45"
+        }
+      ],
+      "type": "Proposition candidate",
+      "title": "Multi-source reachable union and attribution",
+      "statement": "For finite admitted source set S and fixed single-source impact relation I_s, complete aggregate U=∪_{s∈S}I_s and attribution A(v)={s∈S:v∈I_s}. Own count identity Σ_{v∈U}|A(v)|=Σ_{s∈S}|I_s|; overlap candidates have |A(v)|≥2. Each source's path, depth and evidence remain associated with its source.",
+      "limits": "Assume fixed source-specific ownership-resolution and eligibility; not simply all graph walks. Distinguish aggregate union from per-source incidence and unique evidence counts. No arbitrary budget allocation completeness or source-order theorem from union alone.",
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0044",
+        "MF-A-0060"
+      ],
+      "route": "POTENTIALLY_DISTINCT_AGGREGATION",
+      "relatedPrior": [
+        "MDP-G-B01-11",
+        "MDP-G-B01-12",
+        "MDP-G-B02-10"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B03-07",
+      "version": 1,
+      "locators": [
+        {
+          "source": "IMPACT",
+          "lines": "15–30,70–74"
+        },
+        {
+          "source": "ADR",
+          "lines": "15–16,44–45"
+        }
+      ],
+      "type": "Algorithmic / correspondence hypothesis",
+      "title": "Source-order normalization and budget-dependent aggregation",
+      "statement": "Exact unbounded set union is permutation invariant. Source sorts IDs before dividing global traversal budgets. Candidate determinism of bounded aggregate requires canonical source set/order, fixed deterministic allocation, fixed snapshot/constraints/query identity and deterministic per-source operations/merge.",
+      "limits": "Sorting alone does not prove complete allocation, equivalence to one shared traversal, or order-independent query IDs if those IDs encode input order. Source 1–25, 2000 visited,10000 steps,depth1–5 are historical contract bounds, not mathematical universals or new MDP resource limits.",
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "route": "POTENTIALLY_DISTINCT_BOUNDED_AGGREGATION",
+      "relatedPrior": [
+        "MDP-G-B01-14",
+        "MDP-G-B01-16",
+        "MDP-G-B01-17"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B03-08",
+      "version": 1,
+      "locators": [
+        {
+          "source": "IMPACT",
+          "lines": "22–30,44–56,94–99"
+        },
+        {
+          "source": "ADR",
+          "lines": "20,46–48"
+        }
+      ],
+      "type": "Proposition / negative boundary",
+      "title": "Partial impact union and incomplete attribution",
+      "statement": "If each returned J_s⊆I_s is independently sound for fixed S, then ∪J_s⊆∪I_s and returned A_J(v)⊆A(v). A checked shared-impact witness (two distinct sources) remains valid, while absent candidate or absent second source cannot establish no impact or no overlap.",
+      "limits": "Own scoped consequence of source truncation policy; full candidate classification may depend on owner/path and eligibility. Independently validate positive paths; incomplete source graph still blocks actual-world conclusions. Do not equate reported visited bound with exact coverage.",
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0028",
+        "MF-A-0042",
+        "MF-A-0052",
+        "MF-A-0094"
+      ],
+      "route": "REUSE_SCOPE_EXTENSION",
+      "relatedPrior": [
+        "MDP-G-B01-13",
+        "MDP-G-B01-14"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B03-09",
+      "version": 1,
+      "locators": [
+        {
+          "source": "IMPACT",
+          "lines": "32–46,96–99"
+        },
+        {
+          "source": "ADR",
+          "lines": "17–20,33–35"
+        }
+      ],
+      "type": "Definition / proposition candidate",
+      "title": "Induced impacted subgraph versus global cycle inventory",
+      "statement": "For impacted vertex set U⊆V and fixed eligible relation support A, the examined subgraph is (U,A∩(U×U)). A verified directed cycle within it is also a cycle in original admitted graph. Global SCCs/cycles can be missed by omitting vertices or relation types; induced SCC partition need not equal restrictions of global SCC blocks.",
+      "limits": "Own mathematical formulation of source scope; paths through omitted vertices can join U vertices globally but not locally. Scan caps and incomplete U separately. No cycle→harm or runtime reachability inference, no claim of global absence.",
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0044",
+        "MF-A-0094"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B01-01",
+        "MDP-G-B01-03",
+        "MDP-G-B01-04"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B03-10",
+      "version": 1,
+      "locators": [
+        {
+          "source": "ADR",
+          "lines": "33–39"
+        },
+        {
+          "source": "IMPACT",
+          "lines": "34–46,97"
+        }
+      ],
+      "type": "Combinatorial conjecture / deferred complexity topic",
+      "title": "Cycle existence versus elementary cycle enumeration",
+      "statement": "Retain source claim that elementary/simple-cycle count can grow exponentially; SCC cycle existence avoids enumerating all cycles. Future mathematical task define directed simple cycle equivalence (rotation, orientation, multiplicity), construct family/lower bound and distinguish output-sensitive enumeration from SCC computation.",
+      "limits": "No fresh construction or proof supplied by source; no blanket exponential lower bound for deciding existence, no algorithm or benchmark chosen. Preserve alternative all-cycle enumeration for future applications.",
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0160"
+      ],
+      "route": "DEFERRED_WITH_REASON",
+      "relatedPrior": [
+        "MDP-G-B01-03",
+        "MDP-G-B01-05",
+        "MDP-G-B01-16"
+      ],
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_REASON",
+      "reactivate": "When selected mathematical dependency, source examination or justified future application requires it; preserve original locator, evidence and reason."
+    },
+    {
+      "id": "MDP-G-B03-11",
+      "version": 1,
+      "locators": [
+        {
+          "source": "LOCAL",
+          "lines": "9–23"
+        },
+        {
+          "source": "PROV",
+          "lines": "12–14,74–87"
+        }
+      ],
+      "type": "Definition / proposition candidate",
+      "title": "Reverse-dependency invalidation as transitive closure",
+      "statement": "For fixed complete admitted recorded relation D⊆V×V oriented dependent→dependency and changed root r, define affected set {v≠r:(v,r)∈D⁺}; equivalent to nonroot reachable vertices in reverse support. Source explicitly excludes changed root from propagation; invalidation records for dependent artifacts only.",
+      "limits": "Recorded graph may omit dependencies; not proof all actual affected artifacts found. In source DAG no positive self path; root exclusion in other profiles explicit. Not a claim actual artifact false; no policy escalation.",
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0066",
+        "MF-A-0094"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B01-11",
+        "MDP-G-B01-12",
+        "MDP-G-B02-10"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B03-12",
+      "version": 1,
+      "locators": [
+        {
+          "source": "PROV",
+          "lines": "26,53–57"
+        }
+      ],
+      "type": "Proposition candidate",
+      "title": "Single-edge acyclicity admission criterion",
+      "statement": "Assume finite directed acyclic recorded dependency graph D. For proposed edge u→v with u≠v, D∪{(u,v)} is acyclic iff no directed path v→u exists in D. Self-dependency independently refused. Source checks reverse reachability before appending.",
+      "limits": "Own precise statement of source criterion; fixed prior graph and exact admitted edges. Does not repair already cyclic graph or guarantee serializability. Transaction concurrency requires separate operational proof.",
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0094"
+      ],
+      "route": "POTENTIALLY_DISTINCT_DAG_ADMISSION",
+      "relatedPrior": [
+        "MDP-G-B01-03",
+        "MDP-G-B01-07"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B03-13",
+      "version": 1,
+      "locators": [
+        {
+          "source": "PROV",
+          "lines": "53–57"
+        },
+        {
+          "source": "GE3",
+          "lines": "13–18,26–28"
+        }
+      ],
+      "type": "Counterexample / concurrency formalization",
+      "title": "Individually admissible insertions need not be jointly admissible",
+      "statement": "Source requires cycle check and append in one write transaction. Own motivating candidate counterexample: empty graph on distinct u,v; u→v and v→u each individually pass against same empty baseline, but their union is cyclic. Need serial or otherwise equivalent admission boundary for invariant preservation.",
+      "limits": "Not proof SQLite implementation provides isolation or crash safety. Retain exact transaction/storage/concurrency semantics for later qualification. Relation to structural independent but semantically unsafe batch must be checked later, not assume identical scope.",
+      "relatedMF": [
+        "MF-A-0062",
+        "MF-A-0135",
+        "MF-A-0094"
+      ],
+      "route": "POTENTIALLY_DISTINCT_COUNTEREXAMPLE",
+      "relatedPrior": [
+        "MDP-G-B02-13"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B03-14",
+      "version": 1,
+      "locators": [
+        {
+          "source": "LOCAL",
+          "lines": "25–39"
+        }
+      ],
+      "type": "Formalization / conditional proposition",
+      "title": "Operation-relative footprint and safe local reuse",
+      "statement": "Source permits local exclusion only under declared analysis footprint, relation filters, known sources/discovered nodes, depth and frontier. Candidate criterion for an observation f on fixed profile: if f factors through complete sufficient footprint p, then p(B)=p(A) implies f(B)=f(A).",
+      "limits": "Footprint must cover negative/frontier dependencies and insertion effects, not only observed witness edges. Path existence/shortest path more conservative; unknown/global analyses recheck. Actual parser, semantic-context and authority binding separate.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0066",
+        "MF-A-0062"
+      ],
+      "route": "REUSE_SCOPE_EXTENSION",
+      "relatedPrior": [
+        "MDP-G-B01-10",
+        "MDP-G-B01-22",
+        "MDP-G-B02-06"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B03-15",
+      "version": 1,
+      "locators": [
+        {
+          "source": "LOCAL",
+          "lines": "27–39"
+        },
+        {
+          "source": "IMPACT",
+          "lines": "17–21"
+        }
+      ],
+      "type": "Counterexample / scope refinement",
+      "title": "An unchanged witness need not preserve an optimal path result",
+      "statement": "Source warns new relation may change existence or shortest-path selection. Own example candidate: existing s→a→t length2 and insertion s→t under same eligible unit-hop profile, old path remains valid but shortest distance becomes1. Need frontier/full relevant incidence rather than selected path only.",
+      "limits": "Not a source-reported fixture or proof executed in MDP; exact s,a,t distinct and no old direct edge. Excluded relation changes may be irrelevant only if effective selector/context fixed and no other observation uses them.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0044",
+        "MF-A-0060",
+        "MF-A-0066"
+      ],
+      "route": "POTENTIALLY_DISTINCT_COUNTEREXAMPLE",
+      "relatedPrior": [
+        "MDP-G-B01-12",
+        "MDP-G-B01-13",
+        "MDP-G-B01-22"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B03-16",
+      "version": 1,
+      "locators": [
+        {
+          "source": "LOCAL",
+          "lines": "9–23,37–39"
+        },
+        {
+          "source": "FOUND",
+          "lines": "64–71,97–105"
+        },
+        {
+          "source": "PROV",
+          "lines": "83–87"
+        }
+      ],
+      "type": "Definition / epistemic boundary",
+      "title": "Inherited invalidation is not logical falsification",
+      "statement": "Direct graph change may invalidate analysis; dependency lineage propagates to receipt and finding reevaluation. Preserve old assertion and evidence. Invalidated means current reliance not established, not proof original proposition false. Source separates maturity, verification outcome and policy.",
+      "limits": "No truth-maintenance rule equating freshness with truth; dependency reachability is conservative review signal and may overapproximate actual changed answers. Domain authority and reissue separate.",
+      "relatedMF": [
+        "MF-A-0024",
+        "MF-A-0038",
+        "MF-A-0061",
+        "MF-A-0066",
+        "MF-A-0069"
+      ],
+      "route": "REUSE_SCOPE_EXTENSION",
+      "relatedPrior": [
+        "MDP-G-B02-08",
+        "MDP-G-B02-10",
+        "MDP-G-B02-19"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B03-17",
+      "version": 1,
+      "locators": [
+        {
+          "source": "COMP",
+          "lines": "16–34,45–65"
+        }
+      ],
+      "type": "Definition / certificate candidate",
+      "title": "Exact unit-manifest accounting and explicit empty scope",
+      "statement": "Given finite expected-unit manifest U and covered-unit manifest C with unique IDs, require known denominator |U|, exact C=U and evidence/method in matched predicate/scope/snapshot; zero units valid only with explicit zero denominator and enumeration evidence. Equal cardinality alone not equality of sets.",
+      "limits": "Example own: U={a},C={b}, both size1 but incorrect coverage. Structural equality establishes only enumerated universe, not semantically exhaustive source or per-unit successful evaluation. Missing/unsupported constructs refuse scoped admissibility.",
+      "relatedMF": [
+        "MF-A-0028",
+        "MF-A-0042",
+        "MF-A-0052"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B01-14",
+        "MDP-G-B02-19"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B03-18",
+      "version": 1,
+      "locators": [
+        {
+          "source": "COMP",
+          "lines": "8–12,34,101–114"
+        },
+        {
+          "source": "PROV",
+          "lines": "59–72,128–134"
+        }
+      ],
+      "type": "Counterexample / correspondence problem",
+      "title": "Complete recorded universe need not be complete actual universe",
+      "statement": "If declared U omits actual unit x and C=U, exact manifest equality can hold while actual coverage fails. Similarly dependency-manifest equality to recorded outgoing edges can hold while real dependency omitted. Own countermodel schema: intended universe U∪{x}, x∉U.",
+      "limits": "Retain separate expected-unit enumeration, source semantics, extraction and independent verification obligations. No false certainty from same flawed enumerator and checker; no actual omission alleged.",
+      "relatedMF": [
+        "MF-A-0014",
+        "MF-A-0028",
+        "MF-A-0038",
+        "MF-A-0052",
+        "MF-A-0094"
+      ],
+      "route": "REUSE_SCOPE_EXTENSION",
+      "relatedPrior": [
+        "MDP-G-B01-15",
+        "MDP-G-B02-22"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B03-19",
+      "version": 1,
+      "locators": [
+        {
+          "source": "COMP",
+          "lines": "45–67"
+        },
+        {
+          "source": "PROV",
+          "lines": "89–98"
+        }
+      ],
+      "type": "Formalization / admissibility contract",
+      "title": "Scoped negative inference requires exact obligation and explicit permission",
+      "statement": "Source negative-claim gate checks subject,predicate,scope,snapshot,completeness,evidence,unsupported assumptions,active invalidation and rule identity/permission; later wrapper requires matching FRESH claim ID. Positive gate result means encoded preconditions satisfied, not proposition false or rule executed.",
+      "limits": "Caller-supplied authorization boolean and freshness record not authenticated in these tranches. Distinguish mathematical complement on exact extension (MF-A-0028) from authorization and actual rule semantics. No global closed-world assumption; preserve unsupported and partial states.",
+      "relatedMF": [
+        "MF-A-0024",
+        "MF-A-0025",
+        "MF-A-0028",
+        "MF-A-0038",
+        "MF-A-0052",
+        "MF-A-0069"
+      ],
+      "route": "REUSE_SCOPE_EXTENSION",
+      "relatedPrior": [
+        "MDP-G-B01-14",
+        "MDP-G-B02-19"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B03-20",
+      "version": 1,
+      "locators": [
+        {
+          "source": "PROV",
+          "lines": "18–26,41–72"
+        }
+      ],
+      "type": "Definition / lifecycle state model",
+      "title": "Recorded freshness is a three-valued scoped status",
+      "statement": "Source FRESH requires manifest, exact match with current recorded outgoing dependency-edge IDs and no invalidation; INVALIDATED if any invalidation exists; UNKNOWN if absent/mismatched manifest and not invalidated. Own state model pins declared ledger observation time/version and prioritizes invalidation over manifest validity.",
+      "limits": "This is a stipulated lifecycle predicate, not three-valued propositional truth. Source does not check live expected_revision, authenticated change notifications or exhaustive real dependency inventory. Explicit empty closed manifest differs from missing.",
+      "relatedMF": [
+        "MF-A-0024",
+        "MF-A-0038",
+        "MF-A-0062",
+        "MF-A-0069"
+      ],
+      "route": "DEFINITION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B02-18",
+        "MDP-G-B02-23"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B03-21",
+      "version": 1,
+      "locators": [
+        {
+          "source": "PROV",
+          "lines": "70–87,100–104,128–138"
+        },
+        {
+          "source": "COMP",
+          "lines": "69–79"
+        }
+      ],
+      "type": "Proposition / correspondence hypothesis",
+      "title": "Append-only invalidation and versioned claim reissuance",
+      "statement": "For fixed identity and append-only event history, existence of an invalidation event is monotone under history extension. New dependency edge after closed manifest makes manifest mismatch absent new controlled manifest; new assessed claim uses new identity/version. Source claims repeat same change ID/payload idempotent and conflicting reuse rejected.",
+      "limits": "Mathematical monotonicity of existential history predicate separate from database persistence, transaction atomicity, identity collisions, actual freshness/authority. No reversal or deletion of original evidence; local schema migrations not distributed guarantees.",
+      "relatedMF": [
+        "MF-A-0024",
+        "MF-A-0061",
+        "MF-A-0062",
+        "MF-A-0069",
+        "MF-A-0168"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B02-13",
+        "MDP-G-B02-21"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B03-22",
+      "version": 1,
+      "locators": [
+        {
+          "source": "GE3",
+          "lines": "13–24,26–36"
+        },
+        {
+          "source": "FOUND",
+          "lines": "73–85"
+        }
+      ],
+      "type": "Formalization / evidence contract",
+      "title": "Ordered baseline comparison and no-prior-transition status",
+      "statement": "Source GE3 selects explicit candidate vs verified HEAD or latest recorded transition, verifies entire admitted store history and binds baseline/current/delta/report. At generation1 latest mode reports no_prior_transition and zero impacts; not equivalent to a checked equality of two distinct snapshots. Candidate reach reports review nodes/distances only.",
+      "limits": "Distinguish unavailable comparison, zero changes in verified comparison, bounded unknown, and actual no impact. Missing/corrupt state refusal, graph→document section mapping not available unless separately verified. No execution of GE3 or historical CI in this batch.",
+      "relatedMF": [
+        "MF-A-0014",
+        "MF-A-0025",
+        "MF-A-0062",
+        "MF-A-0135"
+      ],
+      "route": "RELATED_CORRESPONDENCE",
+      "relatedPrior": [
+        "MDP-G-B01-22",
+        "MDP-G-B02-13",
+        "MDP-G-B02-14"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B03-23",
+      "version": 1,
+      "locators": [
+        {
+          "source": "ADR",
+          "lines": "29–39"
+        },
+        {
+          "source": "IMPACT",
+          "lines": "48–68"
+        },
+        {
+          "source": "FOUND",
+          "lines": "34–48,87–105"
+        }
+      ],
+      "type": "Formalization / deferred research",
+      "title": "Structural indicators, learned candidate generation and risk calibration",
+      "statement": "Retain source alternatives: weighted risk requires calibrated outcome labels and validated structure→severity mapping; GNN/embedding assistance requires stable vocabulary, historical snapshots, verified labels and provenance. Structural cycle, overlap and incomplete indicators not scalar risk; missing TESTS edge not missing coverage.",
+      "limits": "No calibration model, scoring function, probability law or machine-learning evaluation chosen. Deferred for later mathematical/applicability selection, not discarded; no LLM authority or engineering activation.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0014",
+        "MF-A-0028",
+        "MF-A-0038",
+        "MF-A-0060",
+        "MF-A-0070"
+      ],
+      "route": "DEFERRED_WITH_REASON",
+      "relatedPrior": [
+        "MDP-G-B02-09",
+        "MDP-G-B02-19"
+      ],
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_REASON",
+      "reactivate": "When selected mathematical dependency, source examination or justified future application requires it; preserve original locator, evidence and reason."
+    },
+    {
+      "id": "MDP-G-B03-24",
+      "version": 1,
+      "locators": [
+        {
+          "source": "PROV",
+          "lines": "128–140"
+        },
+        {
+          "source": "LOCAL",
+          "lines": "27–39"
+        },
+        {
+          "source": "GE3",
+          "lines": "24–28"
+        },
+        {
+          "source": "SCHEMA",
+          "lines": "61–69"
+        }
+      ],
+      "type": "Formalization / deferred research",
+      "title": "Complete dependency discovery and trustworthy change feeds",
+      "statement": "Preserve unmet source requirements: semantic dependency completeness, authenticated change source, trusted live revision comparison, controlled reissue, actual graph→document mapping, distributed durability, schema coverage. Future task specify actual dependency relation vs declared overapproximation and admissible observer/notification contract; prove incremental reuse sound under that model.",
+      "limits": "Not resolved by finite traversal or manifest equality. Conservative recheck where prerequisites absent. No external registry, backup protocol, implementation or production OI created. Defer until selected mathematical dependency/application demands it.",
+      "relatedMF": [
+        "MF-A-0014",
+        "MF-A-0028",
+        "MF-A-0062",
+        "MF-A-0066",
+        "MF-A-0069",
+        "MF-A-0094"
+      ],
+      "route": "DEFERRED_WITH_REASON",
+      "relatedPrior": [
+        "MDP-G-B01-22",
+        "MDP-G-B01-23",
+        "MDP-G-B02-13",
+        "MDP-G-B02-14",
+        "MDP-G-B02-24"
+      ],
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_REASON",
+      "reactivate": "When selected mathematical dependency, source examination or justified future application requires it; preserve original locator, evidence and reason."
+    }
+  ],
+  "relatedCanonicalIds": [
+    "MF-A-0009",
+    "MF-A-0014",
+    "MF-A-0024",
+    "MF-A-0025",
+    "MF-A-0028",
+    "MF-A-0038",
+    "MF-A-0042",
+    "MF-A-0044",
+    "MF-A-0052",
+    "MF-A-0053",
+    "MF-A-0055",
+    "MF-A-0060",
+    "MF-A-0061",
+    "MF-A-0062",
+    "MF-A-0066",
+    "MF-A-0069",
+    "MF-A-0070",
+    "MF-A-0094",
+    "MF-A-0135",
+    "MF-A-0158",
+    "MF-A-0160",
+    "MF-A-0168"
+  ],
+  "prior_batches": [
+    "M1b-B01",
+    "M1b-B02"
+  ],
+  "readiness": "M1b in progress; deferred and original source material preserved."
+}
