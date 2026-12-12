@@ -1,0 +1,217 @@
+{
+  "checks": {
+    "F01": 1700,
+    "F02": 1568,
+    "F03": 3766,
+    "F04": 270,
+    "F05": 680,
+    "F06": 2690,
+    "F07": 2380,
+    "F08": 1702,
+    "F09": 3060,
+    "F10": 3400,
+    "F11": 1970,
+    "F12": 3920
+  },
+  "cross_family_assertions": 2,
+  "families": 12,
+  "limits": {
+    "F12_prop4": "Boolean composition only; no native graph constructed",
+    "domain_sizes": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "max_areas": 8,
+    "max_connectors": 10,
+    "max_depth": 3,
+    "max_segments": 8,
+    "max_spots": 8,
+    "signature": {
+      "P": 1,
+      "Q": 1,
+      "R": 2
+    }
+  },
+  "model_graph_cases": {
+    "F01": 680,
+    "F02": 784,
+    "F03": 1614,
+    "F04": 120,
+    "F05": 340,
+    "F06": 1076,
+    "F07": 1020,
+    "F08": 680,
+    "F09": 1360,
+    "F10": 1360,
+    "F11": 784,
+    "F12": 1568
+  },
+  "profile": "SG04-BETA-SCOPED-SEGMENTS-P1-v0",
+  "runtime": "3.13.5",
+  "status": "PASS",
+  "total_assertions": 27108,
+  "total_model_graph_cases": 11386,
+  "witnesses": {
+    "F01_separate_not_shared": {
+      "P": [
+        0
+      ],
+      "Q": [
+        1
+      ],
+      "R": [],
+      "n": 2
+    },
+    "F02_order_matters": {
+      "P": [
+        0
+      ],
+      "Q": [
+        1
+      ],
+      "R": [
+        [
+          0,
+          1
+        ]
+      ],
+      "n": 2
+    },
+    "F03_distinct_ids_not_inequality": {
+      "P": [
+        0
+      ],
+      "Q": [
+        0
+      ],
+      "R": [
+        [
+          0,
+          0
+        ]
+      ],
+      "n": 1
+    },
+    "F04_negation_scope": {
+      "P": [
+        0
+      ],
+      "Q": [],
+      "R": [],
+      "n": 2
+    },
+    "F05_vacuity": {
+      "P": [],
+      "Q": [],
+      "R": [],
+      "n": 1
+    },
+    "F06_dependent_not_uniform": {
+      "P": [
+        0
+      ],
+      "Q": [
+        1
+      ],
+      "R": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "n": 2
+    },
+    "F07_global_union_invalid": {
+      "P": [
+        0
+      ],
+      "Q": [
+        1
+      ],
+      "R": [],
+      "n": 2
+    },
+    "F08_scope_flattening": {
+      "P": [],
+      "Q": [
+        0
+      ],
+      "R": [],
+      "n": 2
+    },
+    "F09_intervening_content_blocks_collapse": {
+      "P": [
+        0
+      ],
+      "Q": [],
+      "R": [],
+      "n": 1
+    },
+    "F10_reverse_even_unsound": {
+      "P": [
+        0
+      ],
+      "Q": [
+        1
+      ],
+      "R": [],
+      "n": 2
+    },
+    "F10_reverse_odd_unsound": {
+      "P": [
+        0
+      ],
+      "Q": [
+        1
+      ],
+      "R": [],
+      "n": 2
+    },
+    "F11_capture_countermodel": {
+      "P": [
+        0
+      ],
+      "Q": [],
+      "R": [
+        [
+          0,
+          1
+        ]
+      ],
+      "n": 2
+    },
+    "F12_prop3_not_prop4": {
+      "P": [
+        0,
+        1
+      ],
+      "Q": [
+        0,
+        1
+      ],
+      "R": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "n": 2
+    },
+    "F12_prop4_not_prop3": {
+      "P": [],
+      "Q": [],
+      "R": [],
+      "n": 1
+    }
+  }
+}
