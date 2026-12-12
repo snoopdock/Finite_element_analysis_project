@@ -1,4 +1,4 @@
-name: OI-10 P6c Construction Workload Qualification
+name: OI-10 P6d Fingerprint Workload Qualification
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   workload:
-    name: P6c full repository / ${{ matrix.backend }}
+    name: P6d full repository / ${{ matrix.backend }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
@@ -20,7 +20,7 @@ jobs:
       - name: Checkout exact correction candidate
         uses: actions/checkout@v4
         with:
-          ref: 71c33b9e0ca67b940cf5fed24a31d97442523d1b
+          ref: 043f7e875b87c6194f9bd1bc82ec409b1d13f8ea
           path: source
           persist-credentials: false
 
@@ -35,8 +35,8 @@ jobs:
           set -euo pipefail
           mkdir -p p6-evidence
           {
-            test "$(git -C source rev-parse HEAD)" = "71c33b9e0ca67b940cf5fed24a31d97442523d1b"
-            test "$(git -C source rev-parse 'HEAD^{tree}')" = "7dd53df082ef7def40d732cfecd5412b95772abe"
+            test "$(git -C source rev-parse HEAD)" = "043f7e875b87c6194f9bd1bc82ec409b1d13f8ea"
+            test "$(git -C source rev-parse 'HEAD^{tree}')" = "1f89d857616c4d57389ac20ddbf21d4e9f7d5f74"
             test "$(git -C source rev-parse 'HEAD:tests/semantic_graph/test_m74_full_repository_task_campaign.py')" = "d5a616f9db751bd7b6221aeed8fdefee670cbafb"
             echo "source_commit=$(git -C source rev-parse HEAD)"
             echo "source_tree=$(git -C source rev-parse 'HEAD^{tree}')"
@@ -74,7 +74,7 @@ jobs:
           name = "test_m74_full_repository_source_derived_task_campaign[" + backend + "]"
           nodeid = test_path + "::" + name
           report = {
-              "schema": "oi10-r4c3-p6c-workload/v1",
+              "schema": "oi10-r4c3-p6d-workload/v1",
               "qualification": "bounded_actual_candidate_workload_not_promotion",
               "status": "error",
               "backend": backend,
@@ -92,8 +92,8 @@ jobs:
           }
           try:
               harness.require(backend in ("networkx", "scipy", "igraph"), "backend")
-              harness.require(report["source_commit"] == "71c33b9e0ca67b940cf5fed24a31d97442523d1b"
-                  and report["source_tree"] == "7dd53df082ef7def40d732cfecd5412b95772abe"
+              harness.require(report["source_commit"] == "043f7e875b87c6194f9bd1bc82ec409b1d13f8ea"
+                  and report["source_tree"] == "1f89d857616c4d57389ac20ddbf21d4e9f7d5f74"
                   and report["workload_blob"] == "d5a616f9db751bd7b6221aeed8fdefee670cbafb", "source_identity")
               harness.require(not harness.git(root, "status", "--porcelain", "--untracked-files=no"),
                   "source_not_clean")
@@ -160,7 +160,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p6c-${{ matrix.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: p6d-${{ matrix.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: p6-evidence/
           if-no-files-found: warn
           retention-days: 30
