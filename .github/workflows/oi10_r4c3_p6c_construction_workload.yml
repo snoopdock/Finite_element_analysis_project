@@ -20,7 +20,7 @@ jobs:
       - name: Checkout exact correction candidate
         uses: actions/checkout@v4
         with:
-          ref: aca2711cf50e2f6f1a19ed8ee38a7a30af94acb4
+          ref: 71c33b9e0ca67b940cf5fed24a31d97442523d1b
           path: source
           persist-credentials: false
 
@@ -35,8 +35,8 @@ jobs:
           set -euo pipefail
           mkdir -p p6-evidence
           {
-            test "$(git -C source rev-parse HEAD)" = "aca2711cf50e2f6f1a19ed8ee38a7a30af94acb4"
-            test "$(git -C source rev-parse 'HEAD^{tree}')" = "3bf50c1a42b814093e4f2ad93f056e1b3baff49f"
+            test "$(git -C source rev-parse HEAD)" = "71c33b9e0ca67b940cf5fed24a31d97442523d1b"
+            test "$(git -C source rev-parse 'HEAD^{tree}')" = "7dd53df082ef7def40d732cfecd5412b95772abe"
             test "$(git -C source rev-parse 'HEAD:tests/semantic_graph/test_m74_full_repository_task_campaign.py')" = "d5a616f9db751bd7b6221aeed8fdefee670cbafb"
             echo "source_commit=$(git -C source rev-parse HEAD)"
             echo "source_tree=$(git -C source rev-parse 'HEAD^{tree}')"
@@ -64,6 +64,7 @@ jobs:
 
           root = Path("source").resolve()
           out = Path("p6-evidence").resolve()
+          sys.dont_write_bytecode = True
           harness_path = root / "docs/audit-engine/regression-campaign/run_p6_batch.py"
           spec = importlib.util.spec_from_file_location("p6_harness", harness_path)
           harness = importlib.util.module_from_spec(spec)
@@ -91,8 +92,8 @@ jobs:
           }
           try:
               harness.require(backend in ("networkx", "scipy", "igraph"), "backend")
-              harness.require(report["source_commit"] == "aca2711cf50e2f6f1a19ed8ee38a7a30af94acb4"
-                  and report["source_tree"] == "3bf50c1a42b814093e4f2ad93f056e1b3baff49f"
+              harness.require(report["source_commit"] == "71c33b9e0ca67b940cf5fed24a31d97442523d1b"
+                  and report["source_tree"] == "7dd53df082ef7def40d732cfecd5412b95772abe"
                   and report["workload_blob"] == "d5a616f9db751bd7b6221aeed8fdefee670cbafb", "source_identity")
               harness.require(not harness.git(root, "status", "--porcelain", "--untracked-files=no"),
                   "source_not_clean")
