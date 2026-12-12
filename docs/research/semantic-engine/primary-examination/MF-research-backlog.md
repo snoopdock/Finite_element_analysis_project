@@ -153,3 +153,7 @@ Required: investigate under finite cap; unresolved means blocker, narrower scope
 
 ## 2026-12-11 — R6-SG pre-SG04 triage
 [Crosswalk](../R6-SG-pre-SG04-reconciliation.md) adds scoped MF-A-0112–0129 PENDING, not qualification or new package. MRB-001/005: general quantified, chase, atomic-negation proof/identity/arity boundaries; SG04 selected fragment, SG05 conditional finite expansion; Alpha full SG-R05 proof/native back-translation pending. MRB-010: role/core correspondence, negative certificates, translations, join structure, counting, weak product, source corrections; independent actual checker/consumer proof and resource controls. MRB-009: no blanket replay/atomization, six scripts replayed only. Other packages retained; no promotion or official OI closure. QF proposal reassessed after SG08 only.
+
+
+## 2026-12-12 — SG04 Beta canonical triage
+[SG04 crosswalk](../SG04-three-pass-reconciliation.md) adds seven scoped PENDING atomic records MF-A-0130–0136, 136 total. MRB-001 retains unrestricted quantified/modal/constant and full native Beta validity/completeness issues; MRB-010 retains independent proof and binding/normalization receipt qualification, actual scoped geometry/adapter correspondence, exact transformation checking and resource/coverage obligations. No full proof of SG-R05, no new package or official OI change. Existing MRB-005 for general infinitary/quantified recovery remains; SG05 restricted no-fresh-witness profile unchanged. 25-record S12 proposal held for SG08; no blanket requalification.

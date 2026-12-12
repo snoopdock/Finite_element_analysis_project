@@ -58,3 +58,7 @@ Owner-directed methodology supersedes the earlier two-round ceiling: minimum thr
 
 ## 2026-12-11 — pre-SG04 research consolidation
 [Current reconciliation](R6-SG-pre-SG04-reconciliation.md) supersedes historical status, not source acquisition scope. Owner three-pass amendment retained; no silent fixture-cap/lineage expansion. SG01/02 complete within scoped reports; SG03 exploratory passes archived, SG-R05 full proof outstanding and paused. SG-R03 three document-specific passes complete within selected coverage, support SG02/05. 129 PENDING atomic candidates; original 452 historical groups intact. Supplemental expanded experiments are research evidence, not proof of original cap conformance. SG04 entry owner continuation, source access and explicit scope. Research main; engineering stage1; Approach B/QF/S00 held.
+
+
+## 2026-12-12 — SG04 canonical research intake
+[SG04 reconciliation](SG04-three-pass-reconciliation.md) closes scoped three-pass intake, not unrestricted Beta or engineering qualification. 136 active atomic candidates, 452 preserved historical groups; all 21 local MF and 21 OI groups routed. Depth-four/third-unary historical trace supplemental, no silent changes to original fixture caps. SG05 on owner continuation only: SG-R07, reuse SG-R03; range-restricted positive rules and constraints, ≤12 named families, ≤6 templates, ≤32 ground atoms, no fresh individuals. No extension to unrestricted chase. SG03 paused; Approach B/QF/S00 held.

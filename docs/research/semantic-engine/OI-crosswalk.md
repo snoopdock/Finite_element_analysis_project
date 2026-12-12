@@ -36,3 +36,7 @@ See Pre-review-R3.md A1–A8/C. SE-Q9 (expression/proposition/act/fact) -> S01/S
 
 ## R6-SG pre-SG04 routing — 2026-12-11
 [Reconciliation §3](R6-SG-pre-SG04-reconciliation.md#3-oi-and-backlog-routing-research-only) maps all 21 SG-R03 local OI groups, retains SG03 deferred items and routes to existing MRB/CRB and research OI families. Source qualifications not verified stage1 defects. Existing official OIs unchanged; fresh source/caller census and independent qualification at S00. No new official OI numbers.
+
+
+## SG04 three-pass reconciliation — 2026-12-12
+[SG04 §3](SG04-three-pass-reconciliation.md#3-complete-research-oi-disposition) retains and routes all 21 SG04 local research OI groups through existing MRB/CRB packages and OI families. Canonical routing complete; native topology, exact receipt independence, actual source/consumer and resource/coverage obligations remain. No official OI allocations, status changes or verified implementation defect claims.
