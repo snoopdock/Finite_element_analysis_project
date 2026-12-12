@@ -1,0 +1,971 @@
+{
+  "adversarial_rejections": {
+    "binary_reversed_pegs": "peg identity not justified",
+    "collapse_extra_spot": "middle content",
+    "collapse_unanchored": "middle not single anchored",
+    "duplicate_ID": "unique ID",
+    "even_join": "join locality/parity",
+    "extra_occurrence_step_1": "exact edit frame mismatch",
+    "extra_occurrence_step_2": "exact edit frame mismatch",
+    "extra_occurrence_step_3": "exact edit frame mismatch",
+    "extra_occurrence_step_4": "exact edit frame mismatch",
+    "extra_occurrence_step_5": "exact edit frame mismatch",
+    "extra_occurrence_step_6": "exact edit frame mismatch",
+    "extra_occurrence_step_7": "exact edit frame mismatch",
+    "forged_witness_step_1": "witness fields",
+    "forged_witness_step_2": "witness fields",
+    "forged_witness_step_3": "witness fields",
+    "forged_witness_step_4": "witness fields",
+    "forged_witness_step_5": "witness fields",
+    "forged_witness_step_6": "witness fields",
+    "forged_witness_step_7": "witness fields",
+    "incomplete_copy_map": "complete copy map",
+    "invalid_crossing": "cross locality",
+    "odd_erase": "erase parity",
+    "odd_spot_erasure": "erase parity",
+    "reverse_source_scope": "predicate/scope mismatch",
+    "same_label_wrong_witness": "peg identity not justified",
+    "self_copy": "iteration scope",
+    "wrong_collapse_role": "exact edit frame mismatch",
+    "wrong_copy_predicate": "exact edit frame mismatch",
+    "wrong_extension_parent": "extension scope/parity",
+    "wrong_predicate_erased": "exact edit frame mismatch"
+  },
+  "assertions": {
+    "adversarial": 30,
+    "binary_roles": 1,
+    "budget": 7,
+    "exact_steps": 7,
+    "figure_oracle": 37440,
+    "history": 3,
+    "reversible_step": 18720,
+    "step_entailment": 32760,
+    "storage_order": 7,
+    "strict_direction_witnesses": 1,
+    "syllogism": 4680,
+    "trace": 5
+  },
+  "figure_model_evaluations": 37440,
+  "limits": {
+    "areas": 8,
+    "connectors": 10,
+    "depth": 4,
+    "domain": 4,
+    "segments": 8,
+    "spots": 8,
+    "trace_steps": 32
+  },
+  "models": 4680,
+  "profile": "SG04-BETA-SCOPED-REPLAY-P3-v0",
+  "python": "3.13.5",
+  "status": "PASS",
+  "strict_direction_countermodels": {
+    "step_2": {
+      "P": [],
+      "Q": [
+        0
+      ],
+      "T": [],
+      "n": 1
+    },
+    "step_4": {
+      "P": [
+        0
+      ],
+      "Q": [
+        0,
+        1
+      ],
+      "T": [
+        0
+      ],
+      "n": 2
+    },
+    "step_7": {
+      "P": [
+        0
+      ],
+      "Q": [],
+      "T": [
+        0
+      ],
+      "n": 1
+    }
+  },
+  "total_assertions": 93661,
+  "trace": {
+    "goal_figure": 22,
+    "premise_figure": 15,
+    "receipt": {
+      "checked": 7,
+      "status": "VERIFIED"
+    },
+    "states": [
+      [
+        [
+          "r",
+          "area",
+          null
+        ],
+        [
+          "a",
+          "area",
+          "r"
+        ],
+        [
+          "b",
+          "area",
+          "a"
+        ],
+        [
+          "x",
+          "seg",
+          "a"
+        ],
+        [
+          "y",
+          "seg",
+          "b"
+        ],
+        [
+          "p",
+          "spot",
+          "a",
+          "P",
+          [
+            "x"
+          ]
+        ],
+        [
+          "q",
+          "spot",
+          "b",
+          "Q",
+          [
+            "y"
+          ]
+        ],
+        [
+          "xy",
+          "cross",
+          "b",
+          "x",
+          "y"
+        ],
+        [
+          "s",
+          "area",
+          "r"
+        ],
+        [
+          "t",
+          "area",
+          "s"
+        ],
+        [
+          "u",
+          "seg",
+          "s"
+        ],
+        [
+          "v",
+          "seg",
+          "t"
+        ],
+        [
+          "q0",
+          "spot",
+          "s",
+          "Q",
+          [
+            "u"
+          ]
+        ],
+        [
+          "m0",
+          "spot",
+          "t",
+          "T",
+          [
+            "v"
+          ]
+        ],
+        [
+          "uv",
+          "cross",
+          "t",
+          "u",
+          "v"
+        ]
+      ],
+      [
+        [
+          "r",
+          "area",
+          null
+        ],
+        [
+          "a",
+          "area",
+          "r"
+        ],
+        [
+          "b",
+          "area",
+          "a"
+        ],
+        [
+          "x",
+          "seg",
+          "a"
+        ],
+        [
+          "y",
+          "seg",
+          "b"
+        ],
+        [
+          "p",
+          "spot",
+          "a",
+          "P",
+          [
+            "x"
+          ]
+        ],
+        [
+          "q",
+          "spot",
+          "b",
+          "Q",
+          [
+            "y"
+          ]
+        ],
+        [
+          "xy",
+          "cross",
+          "b",
+          "x",
+          "y"
+        ],
+        [
+          "s",
+          "area",
+          "r"
+        ],
+        [
+          "t",
+          "area",
+          "s"
+        ],
+        [
+          "u",
+          "seg",
+          "s"
+        ],
+        [
+          "v",
+          "seg",
+          "t"
+        ],
+        [
+          "q0",
+          "spot",
+          "s",
+          "Q",
+          [
+            "u"
+          ]
+        ],
+        [
+          "m0",
+          "spot",
+          "t",
+          "T",
+          [
+            "v"
+          ]
+        ],
+        [
+          "uv",
+          "cross",
+          "t",
+          "u",
+          "v"
+        ],
+        [
+          "c",
+          "area",
+          "b"
+        ],
+        [
+          "d",
+          "area",
+          "c"
+        ],
+        [
+          "z",
+          "seg",
+          "c"
+        ],
+        [
+          "w",
+          "seg",
+          "d"
+        ],
+        [
+          "q1",
+          "spot",
+          "c",
+          "Q",
+          [
+            "z"
+          ]
+        ],
+        [
+          "m1",
+          "spot",
+          "d",
+          "T",
+          [
+            "w"
+          ]
+        ],
+        [
+          "zw",
+          "cross",
+          "d",
+          "z",
+          "w"
+        ]
+      ],
+      [
+        [
+          "r",
+          "area",
+          null
+        ],
+        [
+          "a",
+          "area",
+          "r"
+        ],
+        [
+          "b",
+          "area",
+          "a"
+        ],
+        [
+          "x",
+          "seg",
+          "a"
+        ],
+        [
+          "y",
+          "seg",
+          "b"
+        ],
+        [
+          "p",
+          "spot",
+          "a",
+          "P",
+          [
+            "x"
+          ]
+        ],
+        [
+          "q",
+          "spot",
+          "b",
+          "Q",
+          [
+            "y"
+          ]
+        ],
+        [
+          "xy",
+          "cross",
+          "b",
+          "x",
+          "y"
+        ],
+        [
+          "c",
+          "area",
+          "b"
+        ],
+        [
+          "d",
+          "area",
+          "c"
+        ],
+        [
+          "z",
+          "seg",
+          "c"
+        ],
+        [
+          "w",
+          "seg",
+          "d"
+        ],
+        [
+          "q1",
+          "spot",
+          "c",
+          "Q",
+          [
+            "z"
+          ]
+        ],
+        [
+          "m1",
+          "spot",
+          "d",
+          "T",
+          [
+            "w"
+          ]
+        ],
+        [
+          "zw",
+          "cross",
+          "d",
+          "z",
+          "w"
+        ]
+      ],
+      [
+        [
+          "r",
+          "area",
+          null
+        ],
+        [
+          "a",
+          "area",
+          "r"
+        ],
+        [
+          "b",
+          "area",
+          "a"
+        ],
+        [
+          "x",
+          "seg",
+          "a"
+        ],
+        [
+          "y",
+          "seg",
+          "b"
+        ],
+        [
+          "p",
+          "spot",
+          "a",
+          "P",
+          [
+            "x"
+          ]
+        ],
+        [
+          "q",
+          "spot",
+          "b",
+          "Q",
+          [
+            "y"
+          ]
+        ],
+        [
+          "xy",
+          "cross",
+          "b",
+          "x",
+          "y"
+        ],
+        [
+          "c",
+          "area",
+          "b"
+        ],
+        [
+          "d",
+          "area",
+          "c"
+        ],
+        [
+          "z",
+          "seg",
+          "c"
+        ],
+        [
+          "w",
+          "seg",
+          "d"
+        ],
+        [
+          "q1",
+          "spot",
+          "c",
+          "Q",
+          [
+            "z"
+          ]
+        ],
+        [
+          "m1",
+          "spot",
+          "d",
+          "T",
+          [
+            "w"
+          ]
+        ],
+        [
+          "zw",
+          "cross",
+          "d",
+          "z",
+          "w"
+        ],
+        [
+          "h",
+          "seg",
+          "c"
+        ],
+        [
+          "yh",
+          "cross",
+          "c",
+          "y",
+          "h"
+        ]
+      ],
+      [
+        [
+          "r",
+          "area",
+          null
+        ],
+        [
+          "a",
+          "area",
+          "r"
+        ],
+        [
+          "b",
+          "area",
+          "a"
+        ],
+        [
+          "x",
+          "seg",
+          "a"
+        ],
+        [
+          "y",
+          "seg",
+          "b"
+        ],
+        [
+          "p",
+          "spot",
+          "a",
+          "P",
+          [
+            "x"
+          ]
+        ],
+        [
+          "q",
+          "spot",
+          "b",
+          "Q",
+          [
+            "y"
+          ]
+        ],
+        [
+          "xy",
+          "cross",
+          "b",
+          "x",
+          "y"
+        ],
+        [
+          "c",
+          "area",
+          "b"
+        ],
+        [
+          "d",
+          "area",
+          "c"
+        ],
+        [
+          "z",
+          "seg",
+          "c"
+        ],
+        [
+          "w",
+          "seg",
+          "d"
+        ],
+        [
+          "q1",
+          "spot",
+          "c",
+          "Q",
+          [
+            "z"
+          ]
+        ],
+        [
+          "m1",
+          "spot",
+          "d",
+          "T",
+          [
+            "w"
+          ]
+        ],
+        [
+          "zw",
+          "cross",
+          "d",
+          "z",
+          "w"
+        ],
+        [
+          "h",
+          "seg",
+          "c"
+        ],
+        [
+          "yh",
+          "cross",
+          "c",
+          "y",
+          "h"
+        ],
+        [
+          "hz",
+          "join",
+          "c",
+          "h",
+          "z"
+        ]
+      ],
+      [
+        [
+          "r",
+          "area",
+          null
+        ],
+        [
+          "a",
+          "area",
+          "r"
+        ],
+        [
+          "b",
+          "area",
+          "a"
+        ],
+        [
+          "x",
+          "seg",
+          "a"
+        ],
+        [
+          "y",
+          "seg",
+          "b"
+        ],
+        [
+          "p",
+          "spot",
+          "a",
+          "P",
+          [
+            "x"
+          ]
+        ],
+        [
+          "q",
+          "spot",
+          "b",
+          "Q",
+          [
+            "y"
+          ]
+        ],
+        [
+          "xy",
+          "cross",
+          "b",
+          "x",
+          "y"
+        ],
+        [
+          "c",
+          "area",
+          "b"
+        ],
+        [
+          "d",
+          "area",
+          "c"
+        ],
+        [
+          "z",
+          "seg",
+          "c"
+        ],
+        [
+          "w",
+          "seg",
+          "d"
+        ],
+        [
+          "m1",
+          "spot",
+          "d",
+          "T",
+          [
+            "w"
+          ]
+        ],
+        [
+          "zw",
+          "cross",
+          "d",
+          "z",
+          "w"
+        ],
+        [
+          "h",
+          "seg",
+          "c"
+        ],
+        [
+          "yh",
+          "cross",
+          "c",
+          "y",
+          "h"
+        ],
+        [
+          "hz",
+          "join",
+          "c",
+          "h",
+          "z"
+        ]
+      ],
+      [
+        [
+          "r",
+          "area",
+          null
+        ],
+        [
+          "a",
+          "area",
+          "r"
+        ],
+        [
+          "b",
+          "area",
+          "a"
+        ],
+        [
+          "x",
+          "seg",
+          "a"
+        ],
+        [
+          "y",
+          "seg",
+          "b"
+        ],
+        [
+          "p",
+          "spot",
+          "a",
+          "P",
+          [
+            "x"
+          ]
+        ],
+        [
+          "q",
+          "spot",
+          "b",
+          "Q",
+          [
+            "y"
+          ]
+        ],
+        [
+          "xy",
+          "cross",
+          "b",
+          "x",
+          "y"
+        ],
+        [
+          "w",
+          "seg",
+          "b"
+        ],
+        [
+          "m1",
+          "spot",
+          "b",
+          "T",
+          [
+            "w"
+          ]
+        ],
+        [
+          "zw",
+          "join",
+          "b",
+          "y",
+          "w"
+        ]
+      ],
+      [
+        [
+          "r",
+          "area",
+          null
+        ],
+        [
+          "a",
+          "area",
+          "r"
+        ],
+        [
+          "b",
+          "area",
+          "a"
+        ],
+        [
+          "x",
+          "seg",
+          "a"
+        ],
+        [
+          "y",
+          "seg",
+          "b"
+        ],
+        [
+          "p",
+          "spot",
+          "a",
+          "P",
+          [
+            "x"
+          ]
+        ],
+        [
+          "xy",
+          "cross",
+          "b",
+          "x",
+          "y"
+        ],
+        [
+          "w",
+          "seg",
+          "b"
+        ],
+        [
+          "m1",
+          "spot",
+          "b",
+          "T",
+          [
+            "w"
+          ]
+        ],
+        [
+          "zw",
+          "join",
+          "b",
+          "y",
+          "w"
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "iterate_closed_cut",
+        {
+          "map": {
+            "m0": "m1",
+            "q0": "q1",
+            "s": "c",
+            "t": "d",
+            "u": "z",
+            "uv": "zw",
+            "v": "w"
+          },
+          "source": "s",
+          "target": "b"
+        }
+      ],
+      [
+        "erase_cut",
+        {
+          "cut": "s"
+        }
+      ],
+      [
+        "extend",
+        {
+          "child": "c",
+          "cross": "yh",
+          "segment": "h",
+          "source": "y"
+        }
+      ],
+      [
+        "join_odd",
+        {
+          "id": "hz",
+          "left": "h",
+          "right": "z"
+        }
+      ],
+      [
+        "deiterate_spot",
+        {
+          "copy": "q1",
+          "source": "q"
+        }
+      ],
+      [
+        "collapse",
+        {
+          "middle": "c"
+        }
+      ],
+      [
+        "erase_spot",
+        {
+          "spot": "q"
+        }
+      ]
+    ]
+  }
+}
