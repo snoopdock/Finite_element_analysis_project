@@ -1,0 +1,2279 @@
+{
+  "schema": "MDP-M1a-source-manifest-v1",
+  "branch": "main",
+  "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+  "envelope": "All tracked blobs under docs/ plus text/document extensions md,rst,tex,pdf,bib,adoc,org,txt outside docs/; all other source code and assets untouched, available at pinned tree for later correspondence.",
+  "classification": "Preliminary path triage; no item qualification, no deletion, all records retained; UNREAD_FOR_EXTRACTION is not source unavailability.",
+  "records": [
+    {
+      "id": "M1A-M-0001",
+      "path": "PR_STAGE_REPORT.md",
+      "blob": "21840fbb315672c944b27ca3fe65faaf6b43708d",
+      "bytes": 2867,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0002",
+      "path": "README.md",
+      "blob": "6a34466b3041d483e677ccb2ba6085953ef19fe8",
+      "bytes": 21423,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0003",
+      "path": "STAGE5_STATUS.md",
+      "blob": "35ef28f0f4a7541399c079be564c55faf8adc4c8",
+      "bytes": 748,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0004",
+      "path": "STAGE_REPORT.md",
+      "blob": "e786a415dd699cb5a2f10fac68c13c34ad897b90",
+      "bytes": 3049,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0005",
+      "path": "branch-graphify-results/latest/main/GRAPH_REPORT.md",
+      "blob": "893034a6d3042d983b4428026058d4c96d144e62",
+      "bytes": 79588,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0006",
+      "path": "branch-graphify-results/latest/main/analysis-report.md",
+      "blob": "8124671b74afb0709bad7ac6c38597f3c0539c7a",
+      "bytes": 832,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0007",
+      "path": "branch-graphify-results/latest/stage1-section-uuids/GRAPH_REPORT.md",
+      "blob": "0cd78a854ec180606b0741a676560a76426eece1",
+      "bytes": 235795,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0008",
+      "path": "branch-graphify-results/latest/stage1-section-uuids/analysis-report.md",
+      "blob": "0f93c28cd3234936a3f1fca16a372382af7eb803",
+      "bytes": 849,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0009",
+      "path": "docs/G3.4.16_outcome_feedback_learning.md",
+      "blob": "9dfa0fdcf397b61438bec441bc23b939df396428",
+      "bytes": 261,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0010",
+      "path": "docs/audit-engine/AE-32A-architecture-and-wiring-audit.md",
+      "blob": "ea8235e542733d06e8065ae78c0a34ca5b70aadc",
+      "bytes": 3902,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0011",
+      "path": "docs/audit-engine/AE-32B-graph-grounded-evidence-tools.md",
+      "blob": "65b4209e0b24c99c5acb666a84adc0ac21f753ff",
+      "bytes": 6894,
+      "route": "G_SCREEN",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Provisional title/filename relevance, not a content classification or extraction."
+    },
+    {
+      "id": "M1A-M-0012",
+      "path": "docs/audit-engine/AE-32B-tool-catalog-example.json",
+      "blob": "42bf7e67b11076af3a143e0a9faf5de319552da2",
+      "bytes": 496,
+      "route": "EVIDENCE_CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Non-Markdown documentation/evidence, retain for linked investigation."
+    },
+    {
+      "id": "M1A-M-0013",
+      "path": "docs/audit-engine/AE-32C-Focused-Diagnostics-Workflow.md",
+      "blob": "9fd325f66df765584ba2d83eba4f313312c0b88d",
+      "bytes": 2182,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0014",
+      "path": "docs/audit-engine/AE-32C-Freshness-Guarded-Publication.md",
+      "blob": "6e38e98c0d11ac9601247e503caf838a767bdf3f",
+      "bytes": 7367,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0015",
+      "path": "docs/audit-engine/AE-32C-GitHub-Hosted-Snapshot-Implementation.md",
+      "blob": "16974dafb42596f523d612855e486980e9a945a7",
+      "bytes": 14357,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0016",
+      "path": "docs/audit-engine/AE-32C-Graph-Snapshot-Coverage.md",
+      "blob": "1437af9ede5a7671b97b3a7b8b8910176d220e5d",
+      "bytes": 9936,
+      "route": "G_SCREEN",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Provisional title/filename relevance, not a content classification or extraction."
+    },
+    {
+      "id": "M1A-M-0017",
+      "path": "docs/audit-engine/AE-32C-Phase-D-Exact-Commit-Validation-Gate.md",
+      "blob": "ff7a19d94dd7240d17016c68449ffbde47bc0d37",
+      "bytes": 3333,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0018",
+      "path": "docs/audit-engine/AE-32C-Phase-E3-Round-Robin-Workflow.md",
+      "blob": "b96b0039797f664c918da85f436b598245439ba3",
+      "bytes": 2120,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0019",
+      "path": "docs/audit-engine/AE-32C-Phase-E4-Provider-Protocol-and-Source-Support.md",
+      "blob": "d2664e4196bd8410c90c9346ad6193c071060b5f",
+      "bytes": 2808,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0020",
+      "path": "docs/audit-engine/AE-32C-Phase-E5-Independent-Conditions-Workflow.md",
+      "blob": "31f0d2444b39659dee15f33cf762bcfd65ba8ad8",
+      "bytes": 2403,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0021",
+      "path": "docs/audit-engine/AE-32C-Rule-Coverage-and-Finding-Provenance.md",
+      "blob": "6d0413d1722f19c034bab3c1b02a0acce6ac6f83",
+      "bytes": 9209,
+      "route": "G_SCREEN",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Provisional title/filename relevance, not a content classification or extraction."
+    },
+    {
+      "id": "M1A-M-0022",
+      "path": "docs/audit-engine/AE-32C-Trusted-Publisher-Design.md",
+      "blob": "af2cff07f1f9aa5167d372c97d8237e6f0b7041f",
+      "bytes": 24021,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0023",
+      "path": "docs/audit-engine/AE-32C-live-evaluation-workflow.md",
+      "blob": "3d0ddced736eef24c87bc0da9ef295ac53081aa8",
+      "bytes": 11665,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0024",
+      "path": "docs/audit-engine/AE-32C-provider-compatibility-preflight.md",
+      "blob": "005bd36d0be9e471d402aca7fe2a1d5c6b160ae1",
+      "bytes": 2294,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0025",
+      "path": "docs/audit-engine/AE-32C-v3-Batch-Gate-and-NaraRouter-JSON-Probe.md",
+      "blob": "3e61fc933381adcde3d8022cb9190b76c38bf5e2",
+      "bytes": 3660,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0026",
+      "path": "docs/audit-engine/G9.37-semantic-scholar-retirement-and-provider-benchmark.md",
+      "blob": "cf617f5c937ec529a2e1ce5112945205b127cbae",
+      "bytes": 4017,
+      "route": "G_SCREEN",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Provisional title/filename relevance, not a content classification or extraction."
+    },
+    {
+      "id": "M1A-M-0027",
+      "path": "docs/audit-engine/G9.39-llm-runtime-observability-and-provider-contract.md",
+      "blob": "a59fe443e68ccda02e375e5a514c2298cbbf8780",
+      "bytes": 2900,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0028",
+      "path": "docs/audit-engine/Graphify-Branch-Backend-Evidence-Protocol.md",
+      "blob": "9421d1f6d90286d64e1cb2e9c27e1a9e7a0b68bc",
+      "bytes": 4378,
+      "route": "G_SCREEN",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Provisional title/filename relevance, not a content classification or extraction."
+    },
+    {
+      "id": "M1A-M-0029",
+      "path": "docs/audit-engine/schemas/ae32c-graph-snapshot-manifest-v1.schema.json",
+      "blob": "2fd319fb6007b354d94c159a9931961ca0945ee1",
+      "bytes": 4608,
+      "route": "EVIDENCE_CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Non-Markdown documentation/evidence, retain for linked investigation."
+    },
+    {
+      "id": "M1A-M-0030",
+      "path": "docs/audit-engine/schemas/ae32c-source-snapshot-manifest-v1.schema.json",
+      "blob": "62954f7d331f9026d274cd99ec3d94fbb9728042",
+      "bytes": 6001,
+      "route": "EVIDENCE_CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Non-Markdown documentation/evidence, retain for linked investigation."
+    },
+    {
+      "id": "M1A-M-0031",
+      "path": "docs/operations/FEA-LLM-provider-benchmark.md",
+      "blob": "550abb37696ac0c3ead35f77f6aaf8320aa15f89",
+      "bytes": 788,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0032",
+      "path": "docs/research/mathematical-development/M0-establishment.md",
+      "blob": "ade294b989ded4f92af5c197320af251d6914934",
+      "bytes": 6436,
+      "route": "PROGRAMME_CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Programme governance, not mathematical extraction source; preserve."
+    },
+    {
+      "id": "M1A-M-0033",
+      "path": "docs/research/mathematical-development/Mathematical-Development-Programme.md",
+      "blob": "7139bf64d5d7dd2dddcd8d7cdff0a578b1f3f8f9",
+      "bytes": 27520,
+      "route": "PROGRAMME_CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Programme governance, not mathematical extraction source; preserve."
+    },
+    {
+      "id": "M1A-M-0034",
+      "path": "docs/research/mathematical-development/README.md",
+      "blob": "668338e0d8fb697e36160ef1a2a4fd59f63ee138",
+      "bytes": 2518,
+      "route": "PROGRAMME_CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Programme governance, not mathematical extraction source; preserve."
+    },
+    {
+      "id": "M1A-M-0035",
+      "path": "docs/research/mathematical-development/mathematical-qualification-protocol.md",
+      "blob": "ac915d869a5bf25c3c45d465f5985f41d383288c",
+      "bytes": 12489,
+      "route": "PROGRAMME_CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Programme governance, not mathematical extraction source; preserve."
+    },
+    {
+      "id": "M1A-M-0036",
+      "path": "docs/research/semantic-engine/Literature-review-proposal-R5.md",
+      "blob": "e3ce0c1fae25112c002340a1c7bc712c6f3c4afb",
+      "bytes": 28202,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0037",
+      "path": "docs/research/semantic-engine/Literature-review-proposal-R6-SG.md",
+      "blob": "435344b4d88a9ccc617f3294b6590b258bc3ba44",
+      "bytes": 31708,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0038",
+      "path": "docs/research/semantic-engine/OI-crosswalk.md",
+      "blob": "8b08bad671819011d97660b84bab46e86d20f14b",
+      "bytes": 8658,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0039",
+      "path": "docs/research/semantic-engine/Pre-review-R3.md",
+      "blob": "c5186b2457d3b555a2b86c58b875dc58002472a5",
+      "bytes": 12898,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0040",
+      "path": "docs/research/semantic-engine/R6-SG-overall-review.md",
+      "blob": "0f8f1649c2eba020c9b4b05e3c80c34c4316e490",
+      "bytes": 23787,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0041",
+      "path": "docs/research/semantic-engine/R6-SG-pre-SG04-reconciliation.md",
+      "blob": "8af464f9fe57846056e179c1be423850a82c6791",
+      "bytes": 16867,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0042",
+      "path": "docs/research/semantic-engine/R6-SG-source-acquisition.md",
+      "blob": "9822fb2d7015d2cb425573db1745f9049a042548",
+      "bytes": 31104,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0043",
+      "path": "docs/research/semantic-engine/README.md",
+      "blob": "3312f17dfbd471e5a62d4bcc6f1c5ad171154a74",
+      "bytes": 56984,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0044",
+      "path": "docs/research/semantic-engine/S01-LR1-foundations-of-meaning.md",
+      "blob": "dd72c971a800ae9f9ccbe1084442ee676db5329c",
+      "bytes": 19849,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0045",
+      "path": "docs/research/semantic-engine/S01.md",
+      "blob": "898d4be20075d9dd3765a14348e7a23103dade1a",
+      "bytes": 4537,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0046",
+      "path": "docs/research/semantic-engine/S02-LR1-graph-representations-of-meaning.md",
+      "blob": "3ba33387524fc1a23ed4644e32122dc4642484e2",
+      "bytes": 27959,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0047",
+      "path": "docs/research/semantic-engine/S02.md",
+      "blob": "b3f90a866a1bcc79ed99f5b2f7e36e3d46f4d8ae",
+      "bytes": 4900,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0048",
+      "path": "docs/research/semantic-engine/S03-I-Corcoran.md",
+      "blob": "f43d373d9f15bc2a78a4553f83c7540131a07cf8",
+      "bytes": 13330,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0049",
+      "path": "docs/research/semantic-engine/S03-I-I1-LR1-implication-and-consequence.md",
+      "blob": "4f4327e0a8a623db03b001e3ab32ba78e0f0123a",
+      "bytes": 26322,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0050",
+      "path": "docs/research/semantic-engine/S03-I2-LR1-finite-positive-inference.md",
+      "blob": "8b5c52c634f07e6c8035fe45ece98d9e62eba261",
+      "bytes": 24184,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0051",
+      "path": "docs/research/semantic-engine/S03.md",
+      "blob": "49159b3509318629695b63c3803d26be2016dae7",
+      "bytes": 5945,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0052",
+      "path": "docs/research/semantic-engine/S04-LR1-ontology-constraints-and-schemata.md",
+      "blob": "651bf9bf8f063315474be34ee3fa14cc314c0e4b",
+      "bytes": 23056,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0053",
+      "path": "docs/research/semantic-engine/S04.md",
+      "blob": "5f39afebbd78934fa00188d32f8970619b4865e8",
+      "bytes": 5434,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0054",
+      "path": "docs/research/semantic-engine/S05-LR1-structural-operational-denotational-correspondence.md",
+      "blob": "b4dc8791806ec31c3f1bd58a83500007e9703f8c",
+      "bytes": 17592,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0055",
+      "path": "docs/research/semantic-engine/S05.md",
+      "blob": "f52f3fe5f8dc84ace9b34c7fd38de47cef0ac3fb",
+      "bytes": 5052,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0056",
+      "path": "docs/research/semantic-engine/S06-LR1-information-recovery-abduction-discovery.md",
+      "blob": "8da86d20f4ee4cd1bf884f7bd0978517eb035a1e",
+      "bytes": 28463,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0057",
+      "path": "docs/research/semantic-engine/S06-S11-SKG16-supplement-reconciliation.md",
+      "blob": "7aeec8e4cdb3584019b3fbf9b7741209d82aac4e",
+      "bytes": 21054,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0058",
+      "path": "docs/research/semantic-engine/S06.md",
+      "blob": "0cf0eaf2213476f942d894d844bd954dc07fc2e3",
+      "bytes": 6070,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0059",
+      "path": "docs/research/semantic-engine/S07-LR1-identity-equivalence-and-context.md",
+      "blob": "7a5daff880fbcf7c6e50bb7497dab3e341dba0ad",
+      "bytes": 25596,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0060",
+      "path": "docs/research/semantic-engine/S07.md",
+      "blob": "4bd21ddeb003916d50632a1618c3fcb01525c283",
+      "bytes": 5416,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0061",
+      "path": "docs/research/semantic-engine/S08-B-B2-LR1-truth-maintenance.md",
+      "blob": "df111568fb2baf7e14757566bc32c75abe1b5178",
+      "bytes": 22942,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0062",
+      "path": "docs/research/semantic-engine/S08-B-B3-LR1-belief-revision.md",
+      "blob": "461ab58d6a151453501262d546c860fe4dbd1ab3",
+      "bytes": 18274,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0063",
+      "path": "docs/research/semantic-engine/S08-B-belief-systems.md",
+      "blob": "016b52862b2bff5b5b77dc5c0566d6c9b6b14b7f",
+      "bytes": 12402,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0064",
+      "path": "docs/research/semantic-engine/S08-LR1-epistemic-representation.md",
+      "blob": "111ef40205c684d333d7c0c7712defa888b10366",
+      "bytes": 24885,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0065",
+      "path": "docs/research/semantic-engine/S08.md",
+      "blob": "ac6b6329e8e4cb7b9f0c19db4b1e974822acab1b",
+      "bytes": 6026,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0066",
+      "path": "docs/research/semantic-engine/S09-LR1-llm-grounding-and-constrained-inference.md",
+      "blob": "8e37e0dca356c3e9e401f2907150cd30c05b801f",
+      "bytes": 30296,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0067",
+      "path": "docs/research/semantic-engine/S09.md",
+      "blob": "0413283648cf86ef7f258de3f15919584bc339ee",
+      "bytes": 6217,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0068",
+      "path": "docs/research/semantic-engine/S10-LR1-neurosymbolic-integration.md",
+      "blob": "b5b0a7f1d9e59253a5633b8e5a8065291826c242",
+      "bytes": 28178,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0069",
+      "path": "docs/research/semantic-engine/S10.md",
+      "blob": "701f3c15dbb80db94c39423dbea46d9b343fbab1",
+      "bytes": 5345,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0070",
+      "path": "docs/research/semantic-engine/S11-I3-LR1-software-scientific-correspondence.md",
+      "blob": "b279849705c1888abe2fee289236bdee6e9360ba",
+      "bytes": 36720,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0071",
+      "path": "docs/research/semantic-engine/S11.md",
+      "blob": "71fa861360f4c2452974d6a2b8e1e67b00e1c6d0",
+      "bytes": 6384,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0072",
+      "path": "docs/research/semantic-engine/S12-LR1-architectural-reconciliation.md",
+      "blob": "24446058fa05f0f4af8fd6bbeffbeb9fba6eb0cb",
+      "bytes": 30079,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0073",
+      "path": "docs/research/semantic-engine/S12.md",
+      "blob": "fa8f916af262fcd5f56569df7cc788302b3e4bf4",
+      "bytes": 7362,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0074",
+      "path": "docs/research/semantic-engine/SG01-LR1-representation-foundations.md",
+      "blob": "45622295b4c96043a3e21bb04f46c431b3416485",
+      "bytes": 19575,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0075",
+      "path": "docs/research/semantic-engine/SG01-LR2-formal-semantic-foundations.md",
+      "blob": "81fec9601acf509c8a198200310e5eab83a600ea",
+      "bytes": 20565,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0076",
+      "path": "docs/research/semantic-engine/SG01-LR3-computational-correspondence.md",
+      "blob": "f5a85eb0532fc4fa41585215fd6733ea9bc9693a",
+      "bytes": 31007,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0077",
+      "path": "docs/research/semantic-engine/SG01-three-pass-reconciliation.md",
+      "blob": "c60bdac24d593f2bebee6654786f729e41f65ae7",
+      "bytes": 5209,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0078",
+      "path": "docs/research/semantic-engine/SG02-LR1-conceptual-graphs.md",
+      "blob": "b5de1d8d4cd91ebe8689c4f2bd137b6c8b5900ec",
+      "bytes": 18994,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0079",
+      "path": "docs/research/semantic-engine/SG02-LR2-mathematical-foundations.md",
+      "blob": "dba11b2ef16d4d0a40b55d8510bc349d689477ea",
+      "bytes": 36194,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0080",
+      "path": "docs/research/semantic-engine/SG02-LR3-computational-correspondence.md",
+      "blob": "b462ed1d4ca79fc9477871a840b466a34aab4b8b",
+      "bytes": 25776,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0081",
+      "path": "docs/research/semantic-engine/SG04-three-pass-reconciliation.md",
+      "blob": "74bfaf717c92d6ee647509de7c7c83d098c517e3",
+      "bytes": 11727,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0082",
+      "path": "docs/research/semantic-engine/SG05-three-pass-reconciliation.md",
+      "blob": "c9efc1b7ef6c3f7dff20d5dec61c9098d45633f8",
+      "bytes": 15797,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0083",
+      "path": "docs/research/semantic-engine/SG06-three-pass-reconciliation.md",
+      "blob": "627818cb9034d91b796a14f725f4610bff849686",
+      "bytes": 17183,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0084",
+      "path": "docs/research/semantic-engine/SG07-three-pass-reconciliation.md",
+      "blob": "adb883f86850ffe506cd87a01d9f8cf6b8126f22",
+      "bytes": 20366,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0085",
+      "path": "docs/research/semantic-engine/SG08-three-pass-reconciliation.md",
+      "blob": "f06c3c21397d71614d05e4128fb82826c4ed6077",
+      "bytes": 12258,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0086",
+      "path": "docs/research/semantic-engine/SG08-two-pass-reconciliation.md",
+      "blob": "db22684c69976efedb7718c01b3062abdcf19f40",
+      "bytes": 3366,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0087",
+      "path": "docs/research/semantic-engine/SGFS-v0.1.md",
+      "blob": "8a56451404f71ea95fd01f934e6ba8c8043ecbbf",
+      "bytes": 23510,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0088",
+      "path": "docs/research/semantic-engine/Source-register.md",
+      "blob": "4252d1d3dd41c394aada2ab9ca7ccab33a034f64",
+      "bytes": 16778,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0089",
+      "path": "docs/research/semantic-engine/Source-review-R4.md",
+      "blob": "779c55592e7c3c86a28d3944746a6303dedac421",
+      "bytes": 35015,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0090",
+      "path": "docs/research/semantic-engine/primary-examination/Conceptual-research-backlog.md",
+      "blob": "21dcaccb67bdbb6519c5b831298a68584a8ec247",
+      "bytes": 17727,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0091",
+      "path": "docs/research/semantic-engine/primary-examination/MF-S12-qualification-proposal.md",
+      "blob": "0a9168362a1d60f72b09c2d5142b0833447e6bd2",
+      "bytes": 16689,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0092",
+      "path": "docs/research/semantic-engine/primary-examination/MF-formal-candidates.md",
+      "blob": "41ca05c7a142d17480a1e364ac36058201551842",
+      "bytes": 279303,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0093",
+      "path": "docs/research/semantic-engine/primary-examination/MF-record-standard.md",
+      "blob": "9d3b1db96c0cb2ec1c5e654704c51c4a8e0feec8",
+      "bytes": 6151,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0094",
+      "path": "docs/research/semantic-engine/primary-examination/MF-research-backlog.md",
+      "blob": "b806c3308147d4cabb13dd02acffd3b1c13e16bd",
+      "bytes": 26206,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0095",
+      "path": "docs/research/semantic-engine/primary-examination/MF-routing-index.md",
+      "blob": "7034c9ef6817a91e844ee2dd763716c338503308",
+      "bytes": 138777,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0096",
+      "path": "docs/research/semantic-engine/primary-examination/Mathematical-foundation-register.md",
+      "blob": "21b2485c04f6ff37199b2e72884f0c51bd48963f",
+      "bytes": 301963,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0097",
+      "path": "docs/research/semantic-engine/primary-examination/PE-01-U01-meanings-of-implication.md",
+      "blob": "6f98d7a08c7c514849b444929755da72dbcdcc23",
+      "bytes": 24473,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0098",
+      "path": "docs/research/semantic-engine/primary-examination/PE-02-U03-sentence-proposition-judgment-statement-fact.md",
+      "blob": "5096d00bb1d28e2226328e83392389861ede5257",
+      "bytes": 33804,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0099",
+      "path": "docs/research/semantic-engine/primary-examination/PE-03-U05-schema.md",
+      "blob": "6e549bcd78beac7ef30fc7fa66a4b8fb6aeef480",
+      "bytes": 14530,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0100",
+      "path": "docs/research/semantic-engine/primary-examination/PE-04-U07-truth-and-consequence-preservation.md",
+      "blob": "84e8ea4b6d9af2648e1809610d9a3a39dbbff6c0",
+      "bytes": 15640,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0101",
+      "path": "docs/research/semantic-engine/primary-examination/PE-05-U06-tarski-t-schema-tautology.md",
+      "blob": "e89a7e139c09a0ebc1e31f6e374d9f8313fdeaee",
+      "bytes": 23595,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0102",
+      "path": "docs/research/semantic-engine/primary-examination/PE-06-U13-surprises-in-logic.md",
+      "blob": "999a4f60858712d393c9d7dcf3fe40fc7c49fed4",
+      "bytes": 21862,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0103",
+      "path": "docs/research/semantic-engine/primary-examination/PE-07-U22-reasoning-about-knowledge-and-belief.md",
+      "blob": "22284266d4ffd0f4446a9683c49b771cf1141c85",
+      "bytes": 37859,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0104",
+      "path": "docs/research/semantic-engine/primary-examination/PE-08-U21-contraction-and-revision-functions.md",
+      "blob": "08d77a4f3fa2afcd184265d4778dd80c6e000432",
+      "bytes": 30521,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0105",
+      "path": "docs/research/semantic-engine/primary-examination/PE-09-U30-using-truth-maintenance-systems.md",
+      "blob": "dec1c1ee006cb3689e1c08c00c9bf7fb67c8da8f",
+      "bytes": 38632,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0106",
+      "path": "docs/research/semantic-engine/primary-examination/PE-10-U25-formal-epistemology.md",
+      "blob": "a4231629a817ba08c2a66e1c5c2c9049c7d067a0",
+      "bytes": 34278,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0107",
+      "path": "docs/research/semantic-engine/primary-examination/PE-11-U23-formal-representations-of-belief.md",
+      "blob": "92c5ab3db9145a12a315a95eac4f680098b73db4",
+      "bytes": 44609,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0108",
+      "path": "docs/research/semantic-engine/primary-examination/PE-12-U24-formal-representations-of-belief-historical.md",
+      "blob": "97b1633f4851c6ec8887650728bba4bf6a2476c2",
+      "bytes": 38728,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0109",
+      "path": "docs/research/semantic-engine/primary-examination/PE-13-U04-meanings-of-form.md",
+      "blob": "278511a473ce028931772925e7e97dc3dde6d295",
+      "bytes": 36151,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0110",
+      "path": "docs/research/semantic-engine/primary-examination/PE-14-U15-meanings-of-word.md",
+      "blob": "bbde7b91158fd9753be35491c73fd8e0ca6d7e93",
+      "bytes": 18599,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0111",
+      "path": "docs/research/semantic-engine/primary-examination/PE-15-U16-equality-and-identity.md",
+      "blob": "3f0eda3766b4eebd9bd0e5e44cfbe468c062f4e4",
+      "bytes": 24393,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0112",
+      "path": "docs/research/semantic-engine/primary-examination/PE-16-U02-meanings-of-implication-reprint.md",
+      "blob": "1d27b600b0491e3f536c90797bd9869e73645eab",
+      "bytes": 28236,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0113",
+      "path": "docs/research/semantic-engine/primary-examination/PE-17-U08-conditions-and-consequences.md",
+      "blob": "a88ee666722c884a81bfa45eaf68504ba8ae811a",
+      "bytes": 26386,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0114",
+      "path": "docs/research/semantic-engine/primary-examination/PE-18-U09-counterarguments-and-counterexamples.md",
+      "blob": "9ff035dd574e67bea2320d26feb14e71ba86e170",
+      "bytes": 24786,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0115",
+      "path": "docs/research/semantic-engine/primary-examination/PE-19-U10-complete-enumerative-inductions.md",
+      "blob": "f0a05d7707506b8a76edad1cbe18eb38287c0816",
+      "bytes": 23322,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0116",
+      "path": "docs/research/semantic-engine/primary-examination/PE-20-U11-information-recovery-problems.md",
+      "blob": "52ac270b6e432d54bfde4d5744b034c08df69543",
+      "bytes": 32705,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0117",
+      "path": "docs/research/semantic-engine/primary-examination/PE-21-U12-meanings-of-hypothesis.md",
+      "blob": "4248c8be3760d60e2867daaf27fbc75015ecb859",
+      "bytes": 20751,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0118",
+      "path": "docs/research/semantic-engine/primary-examination/PE-22-U14-meanings-of-non-sequitur.md",
+      "blob": "941e2433452e4e6e8a28fb14fe05f2a498e5aef4",
+      "bytes": 16091,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0119",
+      "path": "docs/research/semantic-engine/primary-examination/PE-23-U20-disbelief-logic-complements-belief-logic.md",
+      "blob": "8de6bb3bed3fcaefbc165beaa41370e216a91a57",
+      "bytes": 19424,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0120",
+      "path": "docs/research/semantic-engine/primary-examination/PE-24-U18-an-essay-on-knowledge-and-belief.md",
+      "blob": "d89e59ee77eb31e50630eed2de82451ff891560e",
+      "bytes": 24745,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0121",
+      "path": "docs/research/semantic-engine/primary-examination/PE-25-U19-investigating-knowledge-and-opinion.md",
+      "blob": "a4f5b9644599770a1d7e66e6b1d42694b2fa0e96",
+      "bytes": 27544,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0122",
+      "path": "docs/research/semantic-engine/primary-examination/PE-26-U17-lies-half-truths-and-falsehoods.md",
+      "blob": "4abfff51a44c838695fe11abc2917185e40a485d",
+      "bytes": 18731,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0123",
+      "path": "docs/research/semantic-engine/primary-examination/PE-27-U26-imprecision-and-representation-of-belief.md",
+      "blob": "74135d726c81ff70851ec13872174a7d9523efcc",
+      "bytes": 23806,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0124",
+      "path": "docs/research/semantic-engine/primary-examination/PE-28-U27-a-glimpse-of-truth-maintenance.md",
+      "blob": "61d55534a1d90502a9a0f5e994044905b2570425",
+      "bytes": 22031,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0125",
+      "path": "docs/research/semantic-engine/primary-examination/PE-29-U28-a-truth-maintenance-system.md",
+      "blob": "edb17ded2e2bdf2634c41253dc5bf6d221f46278",
+      "bytes": 23719,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0126",
+      "path": "docs/research/semantic-engine/primary-examination/PE-30-U29-an-assumption-based-tms.md",
+      "blob": "31f35e3f3dcd0dc17ca726b5514f15574965e9cb",
+      "bytes": 19996,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0127",
+      "path": "docs/research/semantic-engine/primary-examination/PE-31-U31-standards-for-belief-representations-in-llms.md",
+      "blob": "475d639686a02659f1a8da79edff13ad1e433f0a",
+      "bytes": 20804,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0128",
+      "path": "docs/research/semantic-engine/primary-examination/PE-32-U32-schemata-and-sequential-thought-processes-in-pdp-models.md",
+      "blob": "8f93f96a972f8a89efd22e772a952646784989fe",
+      "bytes": 25339,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0129",
+      "path": "docs/research/semantic-engine/primary-examination/Primary-examination-synthesis.md",
+      "blob": "6c1c00203b98a5b72a11720247cf152a0d10d19b",
+      "bytes": 35558,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0130",
+      "path": "docs/research/semantic-engine/primary-examination/README.md",
+      "blob": "581c8f240d48de647234bd80e91606df5b2c06b7",
+      "bytes": 9642,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0131",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/README.md",
+      "blob": "9ca36080bc3bd5619166399517049a1bb3fd1a12",
+      "bytes": 4343,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0132",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/R6-SG_SG-R03_Pass1.md",
+      "blob": "3ae8e60a9208a7e6b2d03585ce018aa9a0c07fdb",
+      "bytes": 27955,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0133",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/R6-SG_SG-R03_Pass2.md",
+      "blob": "90e6f0ee65c7fd169523e7d0018405e8ad3afd21",
+      "bytes": 31590,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0134",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/R6-SG_SG-R03_Pass3.md",
+      "blob": "b8ad994e5f53d4d32f5467214cc7b60ddc16e846",
+      "bytes": 37807,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0135",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/SG_R03_P1_discriminators.py",
+      "blob": "851d2536d795e31ea1c4343d2d0d592b29499e78",
+      "bytes": 7691,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0136",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/SG_R03_P1_results.json",
+      "blob": "885b131ce5051df4b076716b30d61eebeb3be423",
+      "bytes": 1080,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0137",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/SG_R03_P2_computations.py",
+      "blob": "cb119df1e99b2372e3caf22319b370ef3dbb249f",
+      "bytes": 14228,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0138",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/SG_R03_P2_results.json",
+      "blob": "8c3f8c60b0ba191cadce435d18da796906fa78a3",
+      "bytes": 2653,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0139",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/SG_R03_P3_extensions.py",
+      "blob": "8ce6a946a021f0899a33214d2c843cfc4fe909ea",
+      "bytes": 12341,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0140",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/SG_R03_P3_results.json",
+      "blob": "dbc20599481e933ad2ac2cd0ff18e99aa91cbf74",
+      "bytes": 2788,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0141",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R05/R6-SG_SG-R05_Pass1.md",
+      "blob": "f3a16755986fa97205eb7f3834597c9612d0e779",
+      "bytes": 14062,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0142",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R05/SG_R05_P1_forest_review.py",
+      "blob": "0f54730900868f403bdd7fc8192ea795613875e5",
+      "bytes": 4478,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0143",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R05/SG_R05_P1_results.json",
+      "blob": "2fddd629105ea44a00ae0e634fcecbca03dc0144",
+      "bytes": 1086,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0144",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG-R09-supplemental-research-proposal.md",
+      "blob": "2f735ee90a4103588102f67aa14f6a534e4161c0",
+      "bytes": 19496,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0145",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG-R09-three-pass-reconciliation.md",
+      "blob": "4d5bfde1144ad3d917422e2a12cdc937a4058665",
+      "bytes": 23436,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0146",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG-R09_Pass1.md",
+      "blob": "2766d605d26ad4def39d8c1f61c07016c3ad3923",
+      "bytes": 16772,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0147",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG-R09_Pass2.md",
+      "blob": "5d90bf3fa481bf0e8e63e407899bb600597b7204",
+      "bytes": 18928,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0148",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG-R09_Pass3.md",
+      "blob": "0ac7b07cabfa1f0cb41ca07c55b2a89e9d3e1827",
+      "bytes": 19654,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0149",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG_R09_P1_attributed.py",
+      "blob": "a83603d27e23934c57059514030a1b2ac0a6aaf9",
+      "bytes": 9094,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0150",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG_R09_P1_results.json",
+      "blob": "bb0ceee329b899a5f9a2dbe9702561fb39b19559",
+      "bytes": 1098,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0151",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG_R09_P2_guarded.py",
+      "blob": "b0b4ee19f27d2ae84868c8d0bb65a1b095341e15",
+      "bytes": 9160,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0152",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG_R09_P2_results.json",
+      "blob": "21ccb0b7f8ec8243c063541069caaa3b9ebdd3ae",
+      "bytes": 865,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0153",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG_R09_P3_results.json",
+      "blob": "0bbfd5e457ea5b24a58faa7bde2784be6e2f17ed",
+      "bytes": 1133,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0154",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG_R09_P3_temporal.py",
+      "blob": "0d63c8deeb2699ede0ad06f00c7750aae9c55e0a",
+      "bytes": 10702,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0155",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG03/R6-SG_SG03_Pass1.md",
+      "blob": "e1e336ea72a865c9f3b845e8c425f60427ac2fde",
+      "bytes": 13415,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0156",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG03/R6-SG_SG03_Pass2.md",
+      "blob": "270dda374c7b682e5936767cfdf50a0faa7c2978",
+      "bytes": 19996,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0157",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG03/R6-SG_SG03_Pass3.md",
+      "blob": "386abc456ed76b32e6fc51e1c4ca588012ca1b78",
+      "bytes": 20777,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0158",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG03/SG03_P1_discriminators.py",
+      "blob": "ed81a3c48ea34afbfcc6183a2c39b7ab67245b2a",
+      "bytes": 3744,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0159",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG03/SG03_P2_replay.py",
+      "blob": "cef928d84d9c08bd1bbac8773a9956f031e9a98e",
+      "bytes": 10586,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0160",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG03/SG03_P2_results.json",
+      "blob": "c25aa316c0a72230f4d02ae8ad5611eb47a00c05",
+      "bytes": 29466,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0161",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG03/SG03_P3_construct.py",
+      "blob": "3b32bd17e5f94b4470951af83115143348264db8",
+      "bytes": 14802,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0162",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG03/SG03_P3_results.json",
+      "blob": "09211e098498e77c69e9407f25008e9e9700dd77",
+      "bytes": 80320,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0163",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/R6-SG_SG04_Pass1.md",
+      "blob": "1a6c9046389b08ef94ba8083041c752243fb70e9",
+      "bytes": 22103,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0164",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/R6-SG_SG04_Pass2.md",
+      "blob": "cee6c05205b3725d2cd0904a439eaa5a4c06c4b3",
+      "bytes": 19826,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0165",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/R6-SG_SG04_Pass3.md",
+      "blob": "844f858627bc0fd0c67d712d29e468b4ccb937e6",
+      "bytes": 18840,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0166",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/SG04_P1_discriminators.py",
+      "blob": "19bda1270711cd4ce57cd9605f9b633c91bf9b16",
+      "bytes": 17066,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0167",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/SG04_P1_results.json",
+      "blob": "89597669b30d9d036623053ae4b67f006c3be1a6",
+      "bytes": 3090,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0168",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/SG04_P2_normalization.py",
+      "blob": "d04a044f7aa668eccfb9fc980b3337bc2f20e063",
+      "bytes": 10958,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0169",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/SG04_P2_results.json",
+      "blob": "886282bc6c5fc0a5303fe8ef6cb54e47043d8912",
+      "bytes": 2745,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0170",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/SG04_P3_replay.py",
+      "blob": "13606a2a88d414e0ef89074e76bde932813aacee",
+      "bytes": 15503,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0171",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/SG04_P3_results.json",
+      "blob": "64632d997f30d0cfb7d19e6340f62e5fe6ec5dda",
+      "bytes": 14709,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0172",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/R6-SG_SG05_Pass1.md",
+      "blob": "b8363e1761b19c666291df4d5110575843d6ec71",
+      "bytes": 16445,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0173",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/R6-SG_SG05_Pass2.md",
+      "blob": "e89fb74cee0574afb08b4444710764969b827274",
+      "bytes": 15521,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0174",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/R6-SG_SG05_Pass3.md",
+      "blob": "2e13427542e236f77671ffa2da7279b124f82cbf",
+      "bytes": 19463,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0175",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/SG05_P1_discriminators.py",
+      "blob": "1b13ec5d60a7421864e34920ec9f3615480d6cf7",
+      "bytes": 7975,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0176",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/SG05_P1_results.json",
+      "blob": "a7699591003d873725fbc4b2c9d597b4e4077a02",
+      "bytes": 763,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0177",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/SG05_P2_restoration.py",
+      "blob": "a44ac3e67afa159d627acc10e2a250608844a673",
+      "bytes": 11781,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0178",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/SG05_P2_results.json",
+      "blob": "ea9efecdec50e2d8482e9f9028fc02a6bc3ec78a",
+      "bytes": 1122,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0179",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/SG05_P3_certificates.py",
+      "blob": "69d1ae2c19334a5607585b8155969a7865bcefaa",
+      "bytes": 17654,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0180",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/SG05_P3_results.json",
+      "blob": "c2c5af96329ecc913c0a0f19d144e6cc791d6cfd",
+      "bytes": 12293,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0181",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/R6-SG_SG06_Pass1.md",
+      "blob": "9f174079d5b5977cd6dd56bafdf75542fa986588",
+      "bytes": 22740,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0182",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/R6-SG_SG06_Pass2.md",
+      "blob": "8e0eeea1876c4e52a61f83dcc61e980dc12a66c4",
+      "bytes": 32099,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0183",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/R6-SG_SG06_Pass3.md",
+      "blob": "eb3d3582352a70ac11a5d7b6eebe21167610f344",
+      "bytes": 27618,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0184",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/SG06_P1_discriminators.py",
+      "blob": "f3084eb2056a6c6a719e5fcbbd78b596d70d949b",
+      "bytes": 9979,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0185",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/SG06_P1_results.json",
+      "blob": "e08f619d32ea2b1a3992dc819bfb0188d52cf2cc",
+      "bytes": 3204,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0186",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/SG06_P2_lattice_rewriting.py",
+      "blob": "d28e97583964e92174574f68291953eb73723655",
+      "bytes": 12496,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0187",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/SG06_P2_results.json",
+      "blob": "0da37aa33269e9592806474c86d8560f3e018984",
+      "bytes": 2218,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0188",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/SG06_P3_receipts.py",
+      "blob": "5c919ae60118be6b959d4da93fcfe2bf28d979ca",
+      "bytes": 24255,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0189",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/SG06_P3_results.json",
+      "blob": "b2a339c5fc37b84b7a679816c6381eaf1dd23928",
+      "bytes": 1603,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0190",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/R6-SG_SG07_Pass1.md",
+      "blob": "d86b5af6797486487e9a57645aedcbc1a77aedd0",
+      "bytes": 20528,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0191",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/R6-SG_SG07_Pass2.md",
+      "blob": "ae97ee9964189b3fd5cd9495ec6e3dea20c690bb",
+      "bytes": 16861,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0192",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/R6-SG_SG07_Pass3.md",
+      "blob": "d52783ff5f6072b847dcc41e008d854e5bd44c40",
+      "bytes": 22291,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0193",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/SG07_P1_discriminators.py",
+      "blob": "99ae12840f485de910a509d199f9a79440269369",
+      "bytes": 9119,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0194",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/SG07_P1_results.json",
+      "blob": "9f325ce9df4acfe0f98a39181755691199eea995",
+      "bytes": 769,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0195",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/SG07_P2_independence.py",
+      "blob": "86d2ca37e1fdadf91e86531532cbe87ffa22c5f5",
+      "bytes": 6371,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0196",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/SG07_P2_results.json",
+      "blob": "db8a58c2e698d06cb05a2993c8c823ca209daf9d",
+      "bytes": 1504,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0197",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/SG07_P3_certificates.py",
+      "blob": "3a7a3af899f3af457fa37992e505e8b8f38c566e",
+      "bytes": 16768,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0198",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/SG07_P3_results.json",
+      "blob": "906b1a66ea97f817617985feb097bd9898618781",
+      "bytes": 2583,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0199",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass1.md",
+      "blob": "28ee962bfea2b2f1ecce8a277477dc14aeabb7b6",
+      "bytes": 34854,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0200",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass2.md",
+      "blob": "7510eca3981389810ec91e698f753d441b72d59e",
+      "bytes": 21145,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0201",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass3.md",
+      "blob": "923cfb24d17e9a0790b81b90197fce8ee291727a",
+      "bytes": 14137,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0202",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/SG08_P1_comparative.js",
+      "blob": "b8ecb467675986c78498217b29e767da01a49223",
+      "bytes": 11522,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0203",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/SG08_P1_results.json",
+      "blob": "04a95d1e9692ede1e389a39f9f7d8d1b0b69bdca",
+      "bytes": 980,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0204",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/SG08_P2_bindings.js",
+      "blob": "a0931a3ff3a4dfb7c13072bfc1d8c8ecb0911170",
+      "bytes": 6362,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0205",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/SG08_P2_bindings_results.json",
+      "blob": "a65fbb6c0d7c3fb1ffb24937b911d542902aedbf",
+      "bytes": 534,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0206",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/SG08_P2_comparative.js",
+      "blob": "d8c1049398298fbafde2d680c23ab3e44576e789",
+      "bytes": 12242,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0207",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/SG08_P2_results.json",
+      "blob": "2cb7fa03e6654c7133a90c60d04136c33256a2d4",
+      "bytes": 893,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0208",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/SG08_P3_adversarial.js",
+      "blob": "b773234c7c145c7778b15d8c298261f52856d0dc",
+      "bytes": 13267,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0209",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/SG08_P3_results.json",
+      "blob": "c9672c6533c178f9a6a5620dab195a25a3b834a8",
+      "bytes": 1045,
+      "route": "S_EVIDENCE",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing evidence attachment; use with parent report, replay only if later required."
+    },
+    {
+      "id": "M1A-M-0210",
+      "path": "docs/research/semantic-engine/supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass1.md",
+      "blob": "caef0bc97b354379ec7e96147d1a9c939830c9ad",
+      "bytes": 63741,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0211",
+      "path": "docs/research/semantic-engine/supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass2.md",
+      "blob": "dd4f3e380992d5c5bdeee5fd073bf00dc8843085",
+      "bytes": 42515,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0212",
+      "path": "docs/research/semantic-engine/supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass3.md",
+      "blob": "7808ac229b4dd57a99dae3a70ba2f08c92c50673",
+      "bytes": 70327,
+      "route": "S",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Existing semantic corpus, including plans, registers and reports; screen at M1d."
+    },
+    {
+      "id": "M1A-M-0213",
+      "path": "docs/research/semantic-scholar-retirement.md",
+      "blob": "b4531a61a16e828e706037e533dc59fa4464bd7a",
+      "bytes": 1627,
+      "route": "G_SCREEN",
+      "work": "QUEUED",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Provisional title/filename relevance, not a content classification or extraction."
+    },
+    {
+      "id": "M1A-M-0214",
+      "path": "output/guideline.tex",
+      "blob": "8f692d1f014e4a93add35cb03f02e5b6607b757c",
+      "bytes": 37618,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0215",
+      "path": "output/validation_report.md",
+      "blob": "fb17affdbb69c5da25a02b4c4c38638ae7e06ca4",
+      "bytes": 622,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0216",
+      "path": "requirements.txt",
+      "blob": "38c3a1e5d2007d9729126306598ba24fa10c94b2",
+      "bytes": 296,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0217",
+      "path": "scripts/_do_not_use.txt",
+      "blob": "c1b0730e0133447badcfd47fd144e254807b06e1",
+      "bytes": 1,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0218",
+      "path": "scripts/_hold.txt",
+      "blob": "dad951db7b05f369f231611c47df9ca974dea616",
+      "bytes": 4,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0219",
+      "path": "scripts/_hold2.txt",
+      "blob": "dad951db7b05f369f231611c47df9ca974dea616",
+      "bytes": 4,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0220",
+      "path": "scripts/_hold3.txt",
+      "blob": "dad951db7b05f369f231611c47df9ca974dea616",
+      "bytes": 4,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0221",
+      "path": "scripts/_panic.txt",
+      "blob": "79dbbb80ec4003a7fbd7a1993385d1a657782c1f",
+      "bytes": 5,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0222",
+      "path": "scripts/_reallystop.txt",
+      "blob": "a132e899b93561b2fae6dd66cdce5b816fc4aacc",
+      "bytes": 4,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0223",
+      "path": "scripts/_stop.txt",
+      "blob": "a132e899b93561b2fae6dd66cdce5b816fc4aacc",
+      "bytes": 4,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0224",
+      "path": "scripts/_tmp_note.txt",
+      "blob": "1c2f433de18bc8240b1b871e183178960fa43471",
+      "bytes": 3,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0225",
+      "path": "tools/branch-graphify/README.md",
+      "blob": "0c9e915266f85976fca89e17d061a80f9b4b0655",
+      "bytes": 3898,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0226",
+      "path": "tools/branch-graphify/requirements.txt",
+      "blob": "162b4832575495cb1873d3cb25fda73c530015e8",
+      "bytes": 19,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    },
+    {
+      "id": "M1A-M-0227",
+      "path": "validation/README.md",
+      "blob": "2c15bf66bb99eaabf8b11fe6d4ed9f96c8d59366",
+      "bytes": 233,
+      "route": "CONTEXT",
+      "work": "DEFERRED_WITH_REASON",
+      "read": "UNREAD_FOR_EXTRACTION",
+      "reason": "Unscreened or lower-priority source/context; reopen by citation, content lead or later demand, not judged irrelevant."
+    }
+  ]
+}

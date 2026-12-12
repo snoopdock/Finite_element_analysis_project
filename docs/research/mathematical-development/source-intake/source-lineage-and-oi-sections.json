@@ -1,0 +1,562 @@
+{
+  "schema": "MDP-M1a-source-lineage-v1",
+  "main_ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+  "stage_ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+  "source_register": "docs/research/semantic-engine/Source-register.md",
+  "r6_register": "docs/research/semantic-engine/R6-SG-source-acquisition.md",
+  "r6_hash_reference": "docs/research/semantic-engine/R6-SG-overall-review.md",
+  "r5_registered_sources": [
+    {
+      "id": "U01",
+      "line": 11,
+      "registered_file": "MeaningsofImplicationDialogos.PDF / 3f32643895e9",
+      "registered_role_and_scope": "C, S03-I §§1–9 and summary; original primary text; distinguish twelve senses plus §7 refinements, use/mention, factual presupposition.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U02",
+      "line": 12,
+      "registered_file": "CORMOI.1.pdf / cef5c4454d75",
+      "registered_role_and_scope": "R, same work; not independent evidence. [PE-16 edition comparison](primary-examination/PE-16-U02-meanings-of-implication-reprint.md): all spreads visually inspected; full fingerprint recorded, editorial Fermat note and stale cross-reference identified. Issue 9(25), Nov 1973 favored by reprint and indexed contents list, conflicting PhilArchive/OpenAlex 9(24) retained; original publisher issue cover not independently verified. Not diplomatic character-level collation.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U03",
+      "line": 13,
+      "registered_file": "CORSPJ-2.1.pdf",
+      "registered_role_and_scope": "C, S01 abstract, intro and distinctions; intensional proposition, expression, occurrence, statement act, judgment and fact; philosophical proposal, not mandatory ontology.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U04",
+      "line": 14,
+      "registered_file": "CORMOF.1.pdf / 3de64f0d408a",
+      "registered_role_and_scope": "C, S02/S07 introduction, logical form and alternative constituents; topological pattern versus logical form; schema equality not identity.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U05",
+      "line": 15,
+      "registered_file": "Schema Stanford.docx / 389db85566b4",
+      "registered_role_and_scope": "C, S04 §§1–2; template plus side condition, language and substitution rules, schema not instance.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U06",
+      "line": 16,
+      "registered_file": "tschema-tautology.pdf / c572bccab528",
+      "registered_role_and_scope": "R, S01/S04; propositional version and relational lambda conversion in specified language; not claim every truth schema syntactically tautological or that a truth label verifies a fact.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U07",
+      "line": 17,
+      "registered_file": "CORTAC-4.1.pdf",
+      "registered_role_and_scope": "R, S03-I; consequence preservation stronger than truth preservation at intended interpretation; examine example and background theory before transfer. Conference abstract, not full proof.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U08",
+      "line": 18,
+      "registered_file": "CORCAC-9.1.pdf / da89d0975e2e",
+      "registered_role_and_scope": "R, S03/S04; conditions vs propositions, necessity/sufficiency converses, joint sufficiency, extension vs intensional/logical consequence, causal/instrumental distinct.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U09",
+      "line": 19,
+      "registered_file": "CORCAC-8.1.pdf / f2939227f9da",
+      "registered_role_and_scope": "C, S03-I alongside U01/U07 (U07 short reference); same-form counterargument vs object counterexample; independently establish premises, falsity and form.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U10",
+      "line": 20,
+      "registered_file": "CORCEI.1.pdf / bbf36558aba1",
+      "registered_role_and_scope": "R, S04/S08; explicit domain exhaustiveness, n-completeness and n-inconsistency under paper's specific language assumptions; abstract only; no inference that finite snapshot exhausts universe.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U11",
+      "line": 21,
+      "registered_file": "CORIRP.1.pdf / c52a70d965dc",
+      "registered_role_and_scope": "C, S06 §§1–2 and selected restrictions/algorithms; information lost from premise to consequence, second consequence, trivial and standard conditional solutions, informational independence; not abduction.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U12",
+      "line": 22,
+      "registered_file": "CORMOH.1.pdf / 591d684bd2e4",
+      "registered_role_and_scope": "R, S06; open question relative to person/time distinct from premise, assumption, conjecture, antecedent; abstract.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U13",
+      "line": 23,
+      "registered_file": "CORSIL-3.1.pdf",
+      "registered_role_and_scope": "R, S06/S09; surprise relative to knower, hidden consequences not necessarily new logical information, definitions vs criteria; abstract.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U14",
+      "line": 24,
+      "registered_file": "CORMON.1.pdf",
+      "registered_role_and_scope": "R, S09; claimed consequence vs simply unrelated statement, and pragmatic irrelevance; abstract.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U15",
+      "line": 25,
+      "registered_file": "CORMOW.1.pdf",
+      "registered_role_and_scope": "R, S07; distinct type, repetition in type, physical inscription; abstract; analogous but not identical to graph occurrence contract.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U16",
+      "line": 26,
+      "registered_file": "COREAI-3.1.pdf / 6fedef3b4016",
+      "registered_role_and_scope": "R, S07; identity of entity vs equality of magnitude; abstract.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U17",
+      "line": 27,
+      "registered_file": "CORLHA-2.1.pdf / e936e8bf39b0",
+      "registered_role_and_scope": "D, S01/S09 optional; statement act vs truth, self-reference terminology; abstract. No LLM intent/lying attribution from incorrect output.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U18",
+      "line": 28,
+      "registered_file": "CORAEO.1.pdf / 9163b2442e26",
+      "registered_role_and_scope": "R, S01/S08; strict knowledge, opinion, certitude vs certainty; author preprint, overlapping U19, not independent evidence. Corcoran's “credence” here means groundless belief, unlike numeric credence in SEP.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U19",
+      "line": 29,
+      "registered_file": "CORIKA.1.pdf / dc8b34a3fd9f",
+      "registered_role_and_scope": "C, S08 core, abstract/preliminaries and beliefs/disbeliefs; propositional content vs attitude, knowledge/opinion, judgment and epistemic achievement; not proof of machine cognition.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U20",
+      "line": 30,
+      "registered_file": "CORDLC-4.1.pdf / bdab11987f38",
+      "registered_role_and_scope": "R, S08/S03-I; contrequence defined by consequence between negations; aduction falsity-preserving. No inverse entailment or conflation with abduction; abstract.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U21",
+      "line": 31,
+      "registered_file": "On the logic of theory change_ Contraction functions .pdf / 2b7beeb5c61c",
+      "registered_role_and_scope": "C, S08-B revision unit §§I–II, selected III; meet contraction failure, choice contraction, irredundant base vs theory, Levi identity; distinct from AGM 1985.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U22",
+      "line": 32,
+      "registered_file": "Reasoning about knowledge and belief_ a survey .pdf / 2d7ed1c94577",
+      "registered_role_and_scope": "C, S08 core, intro and weak-logics/omniscience sections; incomplete/inconsistent situations, belief cells, syntactic entities; no assumption of performance contest.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U23",
+      "line": 33,
+      "registered_file": "Stanford Formal Representation of Belief.docx / fbb76ef825d7",
+      "registered_role_and_scope": "R, S08 core §§1–2; §3–4 orient quantitative extension; full/partial belief, epistemic logic and AGM, imprecise probability and ranking; not a new paper.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U24",
+      "line": 34,
+      "registered_file": "Friends of SEP - pdf - Aug 09-1.pdf / 999eb315f05f",
+      "registered_role_and_scope": "D, historical edition of U23; compare ignorance/ranking only if material; not independent evidence or mandatory second reading.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U25",
+      "line": 35,
+      "registered_file": "formal-epistemology-jpl.pdf / fd1423c562ef",
+      "registered_role_and_scope": "R, S08 full belief/disbelief/suspension vs credence; possible conflict of coherence norms.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U26",
+      "line": 36,
+      "registered_file": "beliefRepDraft.pdf / d8ffa0254072",
+      "registered_role_and_scope": "D, S08 future quantitative uncertainty; finite possible-world assumptions, preface paradox, lower previsions. Draft status; no threshold or confidence policy from it.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U27",
+      "line": 37,
+      "registered_file": "0051.pdf / 94610343fc15",
+      "registered_role_and_scope": "C, S08-B maintenance unit, §§1–2 and selected mechanisms; node and justification, IN/OUT vs true/false, noncircular support, dependency-directed backtracking.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U28",
+      "line": 38,
+      "registered_file": "AIM-521.pdf / 536784b0534c",
+      "registered_role_and_scope": "R, same research lineage as U27, contents and pp.3–7 image excerpts; targeted §§2–4 during review; not independently replicated.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U29",
+      "line": 39,
+      "registered_file": "An assumption-based TMS -- Johan de Kleer;.pdf / 5f6ace7fea31",
+      "registered_role_and_scope": "C, S08-B maintenance unit §§3–4, labels, environments, nogoods, update algorithm and bounds; separate problem solver and maintenance, alternative contexts.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U30",
+      "line": 40,
+      "registered_file": "Using truth maintenance systems_ A tutorial.pdf / f150dd5b7db1",
+      "registered_role_and_scope": "R, S08-B maintenance; Fig.2 p.47 explicitly separates inference engine/TMS, KB and working memory; context and solver interaction; tutorial not performance proof.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U31",
+      "line": 41,
+      "registered_file": "2405.21030v2.pdf / 0c0044471e9f",
+      "registered_role_and_scope": "C, S09 §§3–5 and limitations; accuracy, coherence, uniformity, use; internal probes vs emitted assertions. Fig.1 on p.8 shows probe distinct from model. No claim to inspect closed API internal state.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    },
+    {
+      "id": "U32",
+      "line": 42,
+      "registered_file": "Chapter14.pdf",
+      "registered_role_and_scope": "C, S10 opening/constraint satisfaction and selected schema emergence examples; network-level patterns not single units, soft constraints not deductive consequence. No cognitive or LLM equivalence claimed.",
+      "access": "NOT_LOCALLY_REOPENED_IN_M1a",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original registered source retained; prior examination records available, original bytes not reverified here."
+    }
+  ],
+  "r6_mounted_sources": [
+    {
+      "id": "SG-R01",
+      "filename": "SG-R01 — William A. Woods (1975).pdf",
+      "sha256": "b4ece1fe79b9f8d6051e53792886ea5cc3cd9311141c00f8a9e04b583ca121d1",
+      "registered_hash_match": true,
+      "register_line": 7,
+      "access": "MOUNTED_HASH_VERIFIED_ONLY",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original source preserved in project; previous pass evidence used; targeted rereading only when needed. No new PDF collation."
+    },
+    {
+      "id": "SG-R02",
+      "filename": "SG-R02 - Handbook of Knowledge Representation.pdf",
+      "sha256": "85c70ecd67109a7b6d4d33bbcad13f6b92af1c1b26d1250c648c2848d39f1fc8",
+      "registered_hash_match": true,
+      "register_line": 8,
+      "access": "MOUNTED_HASH_VERIFIED_ONLY",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original source preserved in project; previous pass evidence used; targeted rereading only when needed. No new PDF collation."
+    },
+    {
+      "id": "SG-R03",
+      "filename": "SG-R03 — Chein and Mugnier (2009).pdf",
+      "sha256": "498a8fa8050f5e4957d3dd406cad161b9655baefdc9da31226178dd0df3c25f4",
+      "registered_hash_match": true,
+      "register_line": 9,
+      "access": "MOUNTED_HASH_VERIFIED_ONLY",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original source preserved in project; previous pass evidence used; targeted rereading only when needed. No new PDF collation."
+    },
+    {
+      "id": "SG-R04",
+      "filename": "SG-R04 — Charles Sanders Peirce (1906).pdf",
+      "sha256": "156fa0b61765524374f4998088c7729199e49a224f54024253c6f638424c100c",
+      "registered_hash_match": true,
+      "register_line": 10,
+      "access": "MOUNTED_HASH_VERIFIED_ONLY",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original source preserved in project; previous pass evidence used; targeted rereading only when needed. No new PDF collation."
+    },
+    {
+      "id": "SG-R05",
+      "filename": "SG-R05 — Gianluca Caterina, Rocco Gangle and Fernando Tohmé.pdf",
+      "sha256": "4d456a41656346be6b61cb9aa39609ab6d09188a3b0f309f9afa2d8cbdf652bf",
+      "registered_hash_match": true,
+      "register_line": 11,
+      "access": "MOUNTED_HASH_VERIFIED_ONLY",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original source preserved in project; previous pass evidence used; targeted rereading only when needed. No new PDF collation."
+    },
+    {
+      "id": "SG-R06",
+      "filename": "SG-R06 — Francesco Bellucci and Ahti-Veikko Pietarinen (2021).pdf",
+      "sha256": "cc1e29d09612e96c0480d157b91b00a50cdfb05260c99fe6beab70c45cd6a7e8",
+      "registered_hash_match": true,
+      "register_line": 12,
+      "access": "MOUNTED_HASH_VERIFIED_ONLY",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original source preserved in project; previous pass evidence used; targeted rereading only when needed. No new PDF collation."
+    },
+    {
+      "id": "SG-R07",
+      "filename": "SG-R07 — Jean-François Baget and Marie-Laure Mugnier (2002).pdf",
+      "sha256": "1c65b79e93c9fb024acb24a6c55b4b79f0a5318584b69b4de1c2ef3e6e5b4713",
+      "registered_hash_match": true,
+      "register_line": 13,
+      "access": "MOUNTED_HASH_VERIFIED_ONLY",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original source preserved in project; previous pass evidence used; targeted rereading only when needed. No new PDF collation."
+    },
+    {
+      "id": "SG-R08",
+      "filename": "SG-R08 — Detlef Plump (1999).pdf",
+      "sha256": "986df1d956bd4cf5c61ebfe99743f37ba0b46abc4b53e0e3364b5e433a24e0dd",
+      "registered_hash_match": true,
+      "register_line": 14,
+      "access": "MOUNTED_HASH_VERIFIED_ONLY",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original source preserved in project; previous pass evidence used; targeted rereading only when needed. No new PDF collation."
+    },
+    {
+      "id": "SG-R09",
+      "filename": "SG-R09 — Barbara König, Dennis Nolte, Julia Padberg and Arend Rensink (2018).pdf",
+      "sha256": "2b4fc8f81f03ee9b46817748a3a2a5f3c0cae53ab130e30df879e0b547749b03",
+      "registered_hash_match": true,
+      "register_line": 15,
+      "access": "MOUNTED_HASH_VERIFIED_ONLY",
+      "intake": "DEFERRED_WITH_REASON",
+      "reason": "Original source preserved in project; previous pass evidence used; targeted rereading only when needed. No new PDF collation."
+    }
+  ],
+  "project_notes": [
+    {
+      "filename": "001_graph_native_audit_engine.md",
+      "sha256": "9f45942d3abd57c83b93fcda729e8f0732b6da494e9849d431a59ef44fb29dc2",
+      "access": "MOUNTED_HASH_VERIFIED",
+      "read": "HEAD_AND_SECTION_MAP_ONLY",
+      "route": "G_L_S_CONTEXT",
+      "intake": "QUEUED_FOR_RELEVANT_SECTIONS",
+      "reason": "Retain project notes, including deferred proposals and original revision history."
+    },
+    {
+      "filename": "003_pluggable_llm_integration.md",
+      "sha256": "f209d60e478981518037690089205295cbd96ca9274d427a5784f6b50000a799",
+      "access": "MOUNTED_HASH_VERIFIED",
+      "read": "HEAD_AND_SECTION_MAP_ONLY",
+      "route": "G_L_S_CONTEXT",
+      "intake": "QUEUED_FOR_RELEVANT_SECTIONS",
+      "reason": "Retain project notes, including deferred proposals and original revision history."
+    },
+    {
+      "filename": "004_quantifying_remediation_decisions.md",
+      "sha256": "78fff1987a05fa03c3e77ef28327401d922bda0e8f3930e29f04b4de769ac2c8",
+      "access": "MOUNTED_HASH_VERIFIED",
+      "read": "HEAD_AND_SECTION_MAP_ONLY",
+      "route": "G_L_S_CONTEXT",
+      "intake": "QUEUED_FOR_RELEVANT_SECTIONS",
+      "reason": "Retain project notes, including deferred proposals and original revision history."
+    },
+    {
+      "filename": "005_formal_solver_portfolio.md",
+      "sha256": "b5258a6f779bf5827c2a4683465dd2aae3cab0db4c1ec5369cc114f460d3bf92",
+      "access": "MOUNTED_HASH_VERIFIED",
+      "read": "HEAD_AND_SECTION_MAP_ONLY",
+      "route": "G_L_S_CONTEXT",
+      "intake": "QUEUED_FOR_RELEVANT_SECTIONS",
+      "reason": "Retain project notes, including deferred proposals and original revision history."
+    },
+    {
+      "filename": "006_self_examination_termination.md",
+      "sha256": "13a5e6859b25b69df51c1d57d57ecbeced65c32c04f3b35515516703cd48eb72",
+      "access": "MOUNTED_HASH_VERIFIED",
+      "read": "HEAD_AND_SECTION_MAP_ONLY",
+      "route": "G_L_S_CONTEXT",
+      "intake": "QUEUED_FOR_RELEVANT_SECTIONS",
+      "reason": "Retain project notes, including deferred proposals and original revision history."
+    }
+  ],
+  "oi_file": "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md",
+  "oi_blob": "b1500732e3f81b0293f42b03a0c934bad6d4d539",
+  "oi_sections": [
+    {
+      "id": "GLB-COMMON-1",
+      "start": 701,
+      "end": 732,
+      "heading": "## OI-15 — GLB: Graph Logic Bug Discovery and semantic correspondence",
+      "route": "L",
+      "intake": "QUEUED_SECTION_SCREEN"
+    },
+    {
+      "id": "GLB-I",
+      "start": 733,
+      "end": 734,
+      "heading": "**I — Logic bug discovery / graph testing.** [Anthropic, Finding logic bugs](https://www.anthropic.com/research/finding-logic-bugs); [Testing Graph Database Engines via Query Partitioning](https://doi",
+      "route": "L",
+      "intake": "QUEUED_SECTION_SCREEN"
+    },
+    {
+      "id": "GLB-II",
+      "start": 735,
+      "end": 736,
+      "heading": "**II — Semantic representation and deterministic discovery.** Nimmer and Ernst, [Static verification of dynamically detected program invariants](https://doi.org/10.1016/S1571-0661(04)00256-7) (2001 wo",
+      "route": "L",
+      "intake": "QUEUED_SECTION_SCREEN"
+    },
+    {
+      "id": "GLB-III",
+      "start": 737,
+      "end": 743,
+      "heading": "**III — Formal semantics and abstraction (2026-12-06).** ScholarGPT/OpenAlex targeted searches plus primary-source inspection:",
+      "route": "L",
+      "intake": "QUEUED_SECTION_SCREEN"
+    },
+    {
+      "id": "GLB-COMMON-2",
+      "start": 744,
+      "end": 779,
+      "heading": "### Revision 3 semantic contracts and proposed mechanisms",
+      "route": "L",
+      "intake": "QUEUED_SECTION_SCREEN"
+    },
+    {
+      "id": "GLB-IV",
+      "start": 780,
+      "end": 834,
+      "heading": "### OI-15 research delta — Review IV: graph logic, constraints and entailment (2026-12-06)",
+      "route": "L",
+      "intake": "QUEUED_SECTION_SCREEN"
+    },
+    {
+      "id": "GLB-V",
+      "start": 835,
+      "end": 889,
+      "heading": "### OI-15 research delta — Review V: graph metamorphic testing, graph cutting and transformation correctness (2026-12-06)",
+      "route": "L",
+      "intake": "QUEUED_SECTION_SCREEN"
+    },
+    {
+      "id": "GLB-VI",
+      "start": 890,
+      "end": 947,
+      "heading": "### OI-15 research delta — Review VI: temporal logic, transition systems and behavioral verification (2026-12-06)",
+      "route": "L",
+      "intake": "QUEUED_SECTION_SCREEN"
+    },
+    {
+      "id": "GLB-VII",
+      "start": 948,
+      "end": 1006,
+      "heading": "### OI-15 research delta — Review VII: inductive logic programming and specification mining (2026-12-06)",
+      "route": "L",
+      "intake": "QUEUED_SECTION_SCREEN"
+    },
+    {
+      "id": "GLB-VIII",
+      "start": 1007,
+      "end": 1064,
+      "heading": "### OI-15 research delta — Review VIII: counterexample-guided synthesis, abstraction refinement and realizability (2026-12-06)",
+      "route": "L",
+      "intake": "QUEUED_SECTION_SCREEN"
+    },
+    {
+      "id": "GLB-IX",
+      "start": 1065,
+      "end": 1124,
+      "heading": "### OI-15 research delta — Review IX: proof graphs, argumentation and epistemic reasoning (2026-12-06)",
+      "route": "L",
+      "intake": "QUEUED_SECTION_SCREEN"
+    },
+    {
+      "id": "GLB-X",
+      "start": 1125,
+      "end": 1188,
+      "heading": "### OI-15 research delta — Review X: LLM-assisted semantic reasoning and verified oracle discovery (2026-12-06)",
+      "route": "L",
+      "intake": "QUEUED_SECTION_SCREEN"
+    },
+    {
+      "id": "GLB-XI",
+      "start": 1189,
+      "end": 1404,
+      "heading": "### OI-15 research delta — Review XI: architectural consolidation and finite implementation programme (2026-12-06)",
+      "route": "L",
+      "intake": "QUEUED_SECTION_SCREEN"
+    },
+    {
+      "id": "OTHER-OI-PRE",
+      "start": 1,
+      "end": 700,
+      "heading": "# AE-46 — Operational improvement backlog and deferred investigation register",
+      "route": "G_OI_CONTEXT",
+      "intake": "QUEUED_SECTION_SCREEN"
+    },
+    {
+      "id": "OTHER-OI-POST",
+      "start": 1405,
+      "end": 1691,
+      "heading": "F2k.6D.3a measured OI — PATH replay selector information loss: PathAnalyzer converts unrestricted None and explicit empty selector to identical list-valued parameters; replay reconstructs [] and admit",
+      "route": "G_OI_CONTEXT",
+      "intake": "QUEUED_SECTION_SCREEN"
+    }
+  ],
+  "boundary": "U/SG lineages, notes and OI sections are linked locators, not additional unique repository files or complete bibliographic inventory. Supplementary citations retained in archived reports. Do not copy third-party PDFs. No OI status change."
+}

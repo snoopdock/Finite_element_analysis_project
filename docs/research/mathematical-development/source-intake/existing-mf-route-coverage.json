@@ -1,0 +1,4359 @@
+{
+  "schema": "MDP-M1a-existing-MF-route-coverage-v1",
+  "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+  "atomic_file": "docs/research/semantic-engine/primary-examination/MF-formal-candidates.md",
+  "historical_file": "docs/research/semantic-engine/primary-examination/Mathematical-foundation-register.md",
+  "routing_file": "docs/research/semantic-engine/primary-examination/MF-routing-index.md",
+  "boundary": "Verified headings and one-to-one routing rows only; not proof, full semantic deduplication or source reading. Existing IDs and statuses preserved.",
+  "atomic": [
+    {
+      "id": "MF-A-0001",
+      "line": 5,
+      "title": "Model-set characterization of consequence",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0002",
+      "line": 11,
+      "title": "Finite positive Horn closure",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0003",
+      "line": 17,
+      "title": "Minimal-support membership in consistent assumption environments",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0004",
+      "line": 23,
+      "title": "Congruence criterion for a quotient operation",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0005",
+      "line": 29,
+      "title": "Finite probability feasibility as a convex hull",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0006",
+      "line": 35,
+      "title": "Pairwise feasibility need not imply joint probability feasibility",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0007",
+      "line": 41,
+      "title": "Finite global penalty bound",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0008",
+      "line": 47,
+      "title": "Preservation of grouped inference by a graph carrier",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0009",
+      "line": 72,
+      "title": "Resolved target factors through a representation exactly when fibers agree",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0010",
+      "line": 86,
+      "title": "Truth-label existence and uniqueness on a named sentence domain",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0011",
+      "line": 100,
+      "title": "Free-variable locality of satisfaction",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0012",
+      "line": 114,
+      "title": "Resolved truth status is preserved under consistent model-family refinement",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0013",
+      "line": 128,
+      "title": "Compositional evaluation preservation under primitive and operator correspondence",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0014",
+      "line": 142,
+      "title": "Evidence-grounding correspondence for source-linked interpreted claims",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0015",
+      "line": 160,
+      "title": "Lossless role-labelled incidence encoding of finite records",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0016",
+      "line": 174,
+      "title": "Direct-edge representation reversible on declared binary fragment",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0017",
+      "line": 188,
+      "title": "Independent qualifier projections do not preserve joint occurrence assignment",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0018",
+      "line": 202,
+      "title": "Whole-argument validity invariant under transported symbol renaming",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0019",
+      "line": 216,
+      "title": "Grouped positive rule decoding preserves closure when inventory fixed",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0020",
+      "line": 230,
+      "title": "Restriction of graph pattern matches by explicit injectivity policy",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0021",
+      "line": 244,
+      "title": "Bag projection counts full matches, not independent evidence",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0022",
+      "line": 258,
+      "title": "Existential quotient adjacency can introduce a nonliftable path",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0023",
+      "line": 276,
+      "title": "Scoped two-sign evidence projection and information order",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0024",
+      "line": 290,
+      "title": "Scope-local evidence selection and nonidentification by unscoped aggregation",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0025",
+      "line": 304,
+      "title": "Bounded checked results are not complete consequence sets",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0026",
+      "line": 318,
+      "title": "Finite classical CWA consistency criterion by intersection model",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0027",
+      "line": 332,
+      "title": "Consistent finite ground Horn theory admits a least-model CWA completion",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0028",
+      "line": 346,
+      "title": "Local absence-to-negation requires exact positive coverage in a fixed scope",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0029",
+      "line": 360,
+      "title": "Indefinite disjunctive information not recoverable from individual resolved statuses",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0030",
+      "line": 374,
+      "title": "Fixed Boolean lineage survival and minimal deletion cuts",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0031",
+      "line": 392,
+      "title": "Material conditional truth is insufficient for all-model entailment",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0032",
+      "line": 406,
+      "title": "Undischarged premise sufficiency for transfer of a checked deduction",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0033",
+      "line": 420,
+      "title": "Scoped cut and common-model restriction",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0034",
+      "line": 434,
+      "title": "Consequence preservation equals truth preservation at every admissible model",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0035",
+      "line": 448,
+      "title": "Counterargument relation as witness-restricted form equivalence",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0036",
+      "line": 462,
+      "title": "Countermodel and quantified-object witness have different verification obligations",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0037",
+      "line": 476,
+      "title": "Greatest sufficient background extension and nonvacuity",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0038",
+      "line": 490,
+      "title": "Conditional validity and factual admission are independent obligations",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0039",
+      "line": 508,
+      "title": "Finite function-free typed grounding bound",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0040",
+      "line": 522,
+      "title": "Ground Horn closure equals positive atomic consequence in its exact propositional profile",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0041",
+      "line": 536,
+      "title": "Grounded finite proof sequences characterize positive least closure",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0042",
+      "line": 550,
+      "title": "Derivability plus closure is an exact finite saturation certificate",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0043",
+      "line": 564,
+      "title": "Productive rule scheduling invariance and finite progress bound",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0044",
+      "line": 578,
+      "title": "Positive-length reachability correspondence for a specific rule schema",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0045",
+      "line": 592,
+      "title": "Semantic regime strengthening and entailment direction",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0046",
+      "line": 606,
+      "title": "Exact interval semantics for finite cardinality thresholds",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0047",
+      "line": 624,
+      "title": "Schema instance membership under shared substitution and side conditions",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0048",
+      "line": 638,
+      "title": "Capture avoidance is necessary for the usual substitution lemma",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0049",
+      "line": 652,
+      "title": "Existential entailment does not select a named witness",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0050",
+      "line": 666,
+      "title": "Ontology domain and range implications are not data-shape requirements",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0051",
+      "line": 680,
+      "title": "Object denotation cardinality versus identifier and occurrence cardinality",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0052",
+      "line": 694,
+      "title": "Graph-local conformance and actual-domain constraint correspondence",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0053",
+      "line": 708,
+      "title": "Constraint-preserving migration requires a commuting evaluation map",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0054",
+      "line": 722,
+      "title": "Conformance and entailment do not determine external truth",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0055",
+      "line": 740,
+      "title": "Exact partial quotient operation requires domain saturation and output congruence",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0056",
+      "line": 754,
+      "title": "Exact Boolean relational quotient requires saturation on every coordinate",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0057",
+      "line": 768,
+      "title": "Local outgoing lifting criterion for quotient walks",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0058",
+      "line": 782,
+      "title": "Metric tolerance is not a generally substitutive equivalence",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0059",
+      "line": 796,
+      "title": "Pure equality and disequality consistency and exact scoped identity queries",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0060",
+      "line": 810,
+      "title": "Common operation-relative observational equivalence",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0061",
+      "line": 824,
+      "title": "Current logical equivalence does not ensure revision equivalence",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0062",
+      "line": 838,
+      "title": "Version-bound round trip is an operation-specific identity obligation",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0063",
+      "line": 856,
+      "title": "Raw support antichain propagation and least fixed point",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0064",
+      "line": 870,
+      "title": "Exact consistency projection and minimal nogood restoration",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0065",
+      "line": 884,
+      "title": "Raw-label reuse for insertion and context selection",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0066",
+      "line": 898,
+      "title": "Dependency-frontier reset and clean-rebuild equivalence for raw positive labels",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0067",
+      "line": 912,
+      "title": "Consistency-pruned caches are insufficient for destructive rule retraction",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0068",
+      "line": 926,
+      "title": "Context-specific signed support and explicit conflict quarantine",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0069",
+      "line": 940,
+      "title": "Partial label coverage and version-bound restoration receipts",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0070",
+      "line": 954,
+      "title": "Maintenance and preference selection are distinct functions",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0071",
+      "line": 973,
+      "title": "Explicit base expansion and derived closure",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0072",
+      "line": 985,
+      "title": "Entailment-target contraction versus deletion",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0073",
+      "line": 997,
+      "title": "Maximal target-avoiding remainders",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0074",
+      "line": 1009,
+      "title": "Intersection of selected remainders and meet collapse",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0075",
+      "line": 1021,
+      "title": "Raw derivation kernels characterize support",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0076",
+      "line": 1033,
+      "title": "Kernel incision and maximal remainder duality",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0077",
+      "line": 1045,
+      "title": "Classical Levi identity transfer obligation",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0078",
+      "line": 1057,
+      "title": "Consolidation under protected commitments",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0079",
+      "line": 1069,
+      "title": "Unique authorized choice or explicit suspension",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0080",
+      "line": 1081,
+      "title": "Recovery versus provenance-preserving historical restoration",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0081",
+      "line": 1098,
+      "title": "Binary document incidence and Gram witness counts",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0082",
+      "line": 1110,
+      "title": "Conjunctive path-prefix and overlapping-window identity",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0083",
+      "line": 1122,
+      "title": "Weighted pairwise projection fails to determine joint witnesses",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0084",
+      "line": 1134,
+      "title": "Feasible count bounds depend on nested versus separate scopes",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0085",
+      "line": 1146,
+      "title": "Raw standardized-count score is directional and partial",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0086",
+      "line": 1158,
+      "title": "Uniform duplication changes standardized count but not empirical rates",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0087",
+      "line": 1170,
+      "title": "Strict monotone normalization preserves rank but not common fixed threshold",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0088",
+      "line": 1182,
+      "title": "Association confidence needs the full antecedent denominator",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0089",
+      "line": 1194,
+      "title": "Finite-population count moments under uniform subset sampling",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0090",
+      "line": 1206,
+      "title": "Context aggregation can reverse association direction",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0091",
+      "line": 1218,
+      "title": "Disjoint aligned shard counts add but nonlinear scores do not average",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0092",
+      "line": 1235,
+      "title": "Bounded labelled transition and denotation correspondence",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0093",
+      "line": 1247,
+      "title": "May and must event sets under trace-family inclusion",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0094",
+      "line": 1259,
+      "title": "Inductive reachable-state overapproximation",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0095",
+      "line": 1271,
+      "title": "Nonrelational interval abstraction loses repeated-operand correlation",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0096",
+      "line": 1288,
+      "title": "Exact finite Boolean recovery interval",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0097",
+      "line": 1300,
+      "title": "Restricted grammar and independence qualify recovery feasibility",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0098",
+      "line": 1312,
+      "title": "Sufficient competing explanations need not identify a unique cause",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0099",
+      "line": 1324,
+      "title": "Projected observed head fraction is a conditional finite lower bound",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0100",
+      "line": 1336,
+      "title": "Sparse filtered ranking can reverse complete-label preference",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0101",
+      "line": 1353,
+      "title": "Completed trie words characterize a fixed finite path language",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0102",
+      "line": 1365,
+      "title": "Graph-grounded path can fail typed target-relation support",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0103",
+      "line": 1377,
+      "title": "Token normalization and semantic answer event are distinct quantities",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0104",
+      "line": 1389,
+      "title": "Observational accuracy does not identify causal representation use",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0105",
+      "line": 1406,
+      "title": "Guarded two-by-two solver formula and exact residual certificate",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0106",
+      "line": 1418,
+      "title": "Consistent singular system has a nonunique affine solution family",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0107",
+      "line": 1430,
+      "title": "Invertible linear unit-coordinate transport preserves linear-system satisfaction",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0108",
+      "line": 1447,
+      "title": "Strict finite asynchronous ascent terminates in changes but may be locally suboptimal",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0109",
+      "line": 1459,
+      "title": "Overlapping proof events require joint-model aggregation",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0110",
+      "line": 1471,
+      "title": "Probability one need not imply validity over all admissible worlds",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0111",
+      "line": 1487,
+      "title": "Computable canonical form and decidability of equivalence",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0112",
+      "line": 1506,
+      "title": "Finite conjunctive-type antichain order and compatible meet",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0113",
+      "line": 1520,
+      "title": "Coreference class maps correspond to normalized BG homomorphisms",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0114",
+      "line": 1534,
+      "title": "Canonical-model entailment and countermodel duality for positive SGs",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0115",
+      "line": 1548,
+      "title": "Finite BG irredundant representatives and retraction",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0116",
+      "line": 1562,
+      "title": "Independent relation-occurrence witness fibers give weighted homomorphism counts",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0117",
+      "line": 1576,
+      "title": "Finite extensional filtering preserves solutions and exhaustive branching completes search",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0118",
+      "line": 1590,
+      "title": "Validated join-forest separator recurrence gives exact weighted counts",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0119",
+      "line": 1604,
+      "title": "Finite weak product realizes least common generalization of raw BGs",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0120",
+      "line": 1618,
+      "title": "Compatible partition alone does not certify a specified target mapping",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0121",
+      "line": 1632,
+      "title": "Nested graph homomorphism retains description owner and local assertion context",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0122",
+      "line": 1646,
+      "title": "Frontier-preserving existential rule step has a scoped derivation obligation",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0123",
+      "line": 1660,
+      "title": "Finite expansion gives full-graph deduction and consistency only under declared profile",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0124",
+      "line": 1674,
+      "title": "Quantified positive constraints require core semantics, not raw occurrence obligations",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0125",
+      "line": 1688,
+      "title": "Polarized classical deduction can lack one explicit homomorphism witness",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0126",
+      "line": 1702,
+      "title": "Alpha containment evaluation and context polarity",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0127",
+      "line": 1716,
+      "title": "Endpoint entailment does not certify claimed Alpha transformation",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0128",
+      "line": 1730,
+      "title": "Clause-wise native Alpha constructor proves tautological CNF endpoints",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0129",
+      "line": 1744,
+      "title": "Finite valuation partition certificates cover all total extensions",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0130",
+      "line": 1763,
+      "title": "Scoped Beta compositional satisfaction and interface-preserving replacement",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0131",
+      "line": 1777,
+      "title": "Area-local equality components admit anchor-preserving elimination",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0132",
+      "line": 1791,
+      "title": "Single-anchor intermediate area permits capture-free double-cut promotion",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0133",
+      "line": 1805,
+      "title": "Closed-cut iteration preserves Beta semantics with fresh exact copy",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0134",
+      "line": 1819,
+      "title": "Peg-preserving deiteration under ancestor-chain equality guards",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0135",
+      "line": 1833,
+      "title": "Exact scoped proof receipts require frame, history and obligation binding",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0136",
+      "line": 1847,
+      "title": "Positive root-only Beta quotient satisfaction equals relational model homomorphism",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0137",
+      "line": 1866,
+      "title": "Fixed-trigger restorability is decided at the least named relational closure",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0138",
+      "line": 1880,
+      "title": "Range-restricted positive constraint satisfaction via diagnostic closure equality",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0139",
+      "line": 1894,
+      "title": "Head splitting preserves positive closure but can destroy gated evolution reachability",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0140",
+      "line": 1908,
+      "title": "Saturated-state quotient preserves admissible positive RE reachability",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0141",
+      "line": 1922,
+      "title": "Exact positive paths and goal-free covers characterize finite saturated evolution decisions",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0142",
+      "line": 1936,
+      "title": "Cuts-only forest pruning preserves value and reversible reduction reaches Boolean normal forms",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0143",
+      "line": 1950,
+      "title": "Cuts-only directed entailment completeness requires a false-premise branch",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0144",
+      "line": 1964,
+      "title": "Canonical alternating-path witness need not survive admissible Alpha erasure",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0145",
+      "line": 1983,
+      "title": "Ordered access-word labels and sharing kernels characterize rooted term-graph isomorphism",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0146",
+      "line": 1997,
+      "title": "Admissible access-word congruences form the complete sharing lattice",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0147",
+      "line": 2011,
+      "title": "Pure strict partial evaluation commutes with unfolding and guarded context replacement",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0148",
+      "line": 2025,
+      "title": "One proper shared redex rewrite projects to a nonempty disjoint-occurrence term derivation",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0149",
+      "line": 2039,
+      "title": "Directed term reachability corresponds to graph rewriting with both administrative directions",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0150",
+      "line": 2053,
+      "title": "Rewrite termination transfer depends on proper and administrative relation modes",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0151",
+      "line": 2067,
+      "title": "Sharing-sensitive ranks can terminate graph rewriting while term rewriting loops",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0152",
+      "line": 2081,
+      "title": "Collapse-enabled normal forms and relation-qualified confluence correspondence",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0153",
+      "line": 2095,
+      "title": "Simultaneous graph substitution commutes with finite unfolding without fixing sharing",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0154",
+      "line": 2109,
+      "title": "Finite syntactic unification requires factorization, not merely equality after substitution",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0155",
+      "line": 2123,
+      "title": "Successful finite term-graph narrowing establishes an equational solution by composed substitution",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0156",
+      "line": 2137,
+      "title": "Forced maximal collapsing can defeat narrowing completeness despite normalization and confluence",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0157",
+      "line": 2156,
+      "title": "Sorted interface quotient realizes the graph pushout",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0158",
+      "line": 2170,
+      "title": "Monic fixed-match DPO has exact deletion context and interface-preserving replacement",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0159",
+      "line": 2184,
+      "title": "Evaluated RHS attributes must be constant on co-match fibers",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0160",
+      "line": 2198,
+      "title": "A vertex bound alone does not bound a multigraph transformation state space",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0161",
+      "line": 2212,
+      "title": "Mutual deletion-match disjointness yields a context-preserving DPO diamond",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0162",
+      "line": 2226,
+      "title": "Sequential independence requires transport in both preserved contexts",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0163",
+      "line": 2240,
+      "title": "Jointly covered conflict witnesses and complete fixed-snapshot pair census",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0164",
+      "line": 2254,
+      "title": "The fixed four-template DPO system admits a nonjoinable terminal fork",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0165",
+      "line": 2268,
+      "title": "Ordinary graph joinability can fail strong joinability through loss of persistent nodes",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0166",
+      "line": 2282,
+      "title": "Exact match-relative postcondition for surviving A-edge existence",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0167",
+      "line": 2296,
+      "title": "Structurally independent individually safe actions need not preserve an invariant in combination",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0168",
+      "line": 2310,
+      "title": "Historical no-reuse makes composed DPO tracks exact persistent-identity witnesses",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    },
+    {
+      "id": "MF-A-0169",
+      "line": 2324,
+      "title": "Exact role-labelled incidence transport of monic DPO applicability and frame",
+      "status": "PENDING",
+      "intake": "ALREADY_ROUTED_RECHECK_AT_M1d"
+    }
+  ],
+  "historical": [
+    {
+      "id": "MF-01-01",
+      "line": 38,
+      "route_line": 27,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-01-02",
+      "line": 41,
+      "route_line": 28,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-01-03",
+      "line": 44,
+      "route_line": 29,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-01-04",
+      "line": 47,
+      "route_line": 30,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-01-05",
+      "line": 50,
+      "route_line": 31,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-01-06",
+      "line": 53,
+      "route_line": 32,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-01-07",
+      "line": 58,
+      "route_line": 33,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-01-08",
+      "line": 61,
+      "route_line": 34,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-01-09",
+      "line": 64,
+      "route_line": 35,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-01-10",
+      "line": 67,
+      "route_line": 36,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-01-11",
+      "line": 70,
+      "route_line": 37,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-01-12",
+      "line": 73,
+      "route_line": 38,
+      "route": "S02",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-02-01",
+      "line": 80,
+      "route_line": 44,
+      "route": "S01",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-02-02",
+      "line": 83,
+      "route_line": 45,
+      "route": "S01",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-02-03",
+      "line": 86,
+      "route_line": 46,
+      "route": "S07",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-02-04",
+      "line": 89,
+      "route_line": 47,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-02-05",
+      "line": 92,
+      "route_line": 48,
+      "route": "S02",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-02-06",
+      "line": 95,
+      "route_line": 49,
+      "route": "S11",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-02-07",
+      "line": 98,
+      "route_line": 50,
+      "route": "S03",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-02-08",
+      "line": 101,
+      "route_line": 51,
+      "route": "S01",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-02-09",
+      "line": 104,
+      "route_line": 52,
+      "route": "S01",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-02-10",
+      "line": 107,
+      "route_line": 53,
+      "route": "S01",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-02-11",
+      "line": 110,
+      "route_line": 54,
+      "route": "S09",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-03-01",
+      "line": 117,
+      "route_line": 60,
+      "route": "S04",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-03-02",
+      "line": 120,
+      "route_line": 61,
+      "route": "S04",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-03-03",
+      "line": 123,
+      "route_line": 62,
+      "route": "S04",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-03-04",
+      "line": 126,
+      "route_line": 63,
+      "route": "S04",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-03-05",
+      "line": 129,
+      "route_line": 64,
+      "route": "S04",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-03-06",
+      "line": 132,
+      "route_line": 65,
+      "route": "S04",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-03-07",
+      "line": 135,
+      "route_line": 66,
+      "route": "S04",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-03-08",
+      "line": 138,
+      "route_line": 67,
+      "route": "S04",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-03-09",
+      "line": 141,
+      "route_line": 68,
+      "route": "S02",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-04-01",
+      "line": 148,
+      "route_line": 74,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-04-02",
+      "line": 151,
+      "route_line": 75,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-04-03",
+      "line": 154,
+      "route_line": 76,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-04-04",
+      "line": 157,
+      "route_line": 77,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-04-05",
+      "line": 160,
+      "route_line": 78,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-04-06",
+      "line": 163,
+      "route_line": 79,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-05-01",
+      "line": 170,
+      "route_line": 85,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-05-02",
+      "line": 173,
+      "route_line": 86,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-05-03",
+      "line": 176,
+      "route_line": 87,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-05-04",
+      "line": 179,
+      "route_line": 88,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-05-05",
+      "line": 182,
+      "route_line": 89,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-05-06",
+      "line": 185,
+      "route_line": 90,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-05-07",
+      "line": 188,
+      "route_line": 91,
+      "route": "S04",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-05-08",
+      "line": 191,
+      "route_line": 92,
+      "route": "S04",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-05-09",
+      "line": 194,
+      "route_line": 93,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-05-10",
+      "line": 197,
+      "route_line": 94,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-06-01",
+      "line": 204,
+      "route_line": 100,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-06-02",
+      "line": 207,
+      "route_line": 101,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-06-03",
+      "line": 210,
+      "route_line": 102,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-06-04",
+      "line": 213,
+      "route_line": 103,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-06-05",
+      "line": 216,
+      "route_line": 104,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-06-06",
+      "line": 219,
+      "route_line": 105,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-06-07",
+      "line": 222,
+      "route_line": 106,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-06-08",
+      "line": 225,
+      "route_line": 107,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-06-09",
+      "line": 228,
+      "route_line": 108,
+      "route": "S03",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-06-10",
+      "line": 231,
+      "route_line": 109,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-07-01",
+      "line": 275,
+      "route_line": 115,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-07-02",
+      "line": 278,
+      "route_line": 116,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-07-03",
+      "line": 281,
+      "route_line": 117,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-07-04",
+      "line": 284,
+      "route_line": 118,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-07-05",
+      "line": 287,
+      "route_line": 119,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-07-06",
+      "line": 290,
+      "route_line": 120,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-07-07",
+      "line": 293,
+      "route_line": 121,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-07-08",
+      "line": 296,
+      "route_line": 122,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-07-09",
+      "line": 299,
+      "route_line": 123,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-07-10",
+      "line": 302,
+      "route_line": 124,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-07-11",
+      "line": 305,
+      "route_line": 125,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-07-12",
+      "line": 308,
+      "route_line": 126,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-07-13",
+      "line": 311,
+      "route_line": 127,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-07-14",
+      "line": 314,
+      "route_line": 128,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-07-15",
+      "line": 317,
+      "route_line": 129,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-07-16",
+      "line": 320,
+      "route_line": 130,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-07-17",
+      "line": 323,
+      "route_line": 131,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-07-18",
+      "line": 326,
+      "route_line": 132,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-07-19",
+      "line": 329,
+      "route_line": 133,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-07-20",
+      "line": 332,
+      "route_line": 134,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-07-21",
+      "line": 335,
+      "route_line": 135,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-01",
+      "line": 348,
+      "route_line": 141,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-02",
+      "line": 351,
+      "route_line": 142,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-03",
+      "line": 354,
+      "route_line": 143,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-04",
+      "line": 357,
+      "route_line": 144,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-05",
+      "line": 360,
+      "route_line": 145,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-06",
+      "line": 363,
+      "route_line": 146,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-07",
+      "line": 366,
+      "route_line": 147,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-08",
+      "line": 369,
+      "route_line": 148,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-09",
+      "line": 372,
+      "route_line": 149,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-10",
+      "line": 375,
+      "route_line": 150,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-11",
+      "line": 378,
+      "route_line": 151,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-12",
+      "line": 381,
+      "route_line": 152,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-13",
+      "line": 384,
+      "route_line": 153,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-14",
+      "line": 387,
+      "route_line": 154,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-15",
+      "line": 390,
+      "route_line": 155,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-16",
+      "line": 393,
+      "route_line": 156,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-17",
+      "line": 396,
+      "route_line": 157,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-18",
+      "line": 399,
+      "route_line": 158,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-19",
+      "line": 402,
+      "route_line": 159,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-20",
+      "line": 405,
+      "route_line": 160,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-21",
+      "line": 408,
+      "route_line": 161,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-22",
+      "line": 411,
+      "route_line": 162,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-23",
+      "line": 414,
+      "route_line": 163,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-08-24",
+      "line": 417,
+      "route_line": 164,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-01",
+      "line": 430,
+      "route_line": 170,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-02",
+      "line": 433,
+      "route_line": 171,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-03",
+      "line": 436,
+      "route_line": 172,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-04",
+      "line": 439,
+      "route_line": 173,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-05",
+      "line": 442,
+      "route_line": 174,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-06",
+      "line": 445,
+      "route_line": 175,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-07",
+      "line": 448,
+      "route_line": 176,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-08",
+      "line": 451,
+      "route_line": 177,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-09",
+      "line": 454,
+      "route_line": 178,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-10",
+      "line": 457,
+      "route_line": 179,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-11",
+      "line": 460,
+      "route_line": 180,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-12",
+      "line": 463,
+      "route_line": 181,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-13",
+      "line": 466,
+      "route_line": 182,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-14",
+      "line": 469,
+      "route_line": 183,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-15",
+      "line": 472,
+      "route_line": 184,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-16",
+      "line": 475,
+      "route_line": 185,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-17",
+      "line": 478,
+      "route_line": 186,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-18",
+      "line": 481,
+      "route_line": 187,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-19",
+      "line": 484,
+      "route_line": 188,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-20",
+      "line": 487,
+      "route_line": 189,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-21",
+      "line": 490,
+      "route_line": 190,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-22",
+      "line": 493,
+      "route_line": 191,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-09-23",
+      "line": 496,
+      "route_line": 192,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-01",
+      "line": 509,
+      "route_line": 198,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-02",
+      "line": 512,
+      "route_line": 199,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-03",
+      "line": 515,
+      "route_line": 200,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-04",
+      "line": 518,
+      "route_line": 201,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-05",
+      "line": 521,
+      "route_line": 202,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-06",
+      "line": 524,
+      "route_line": 203,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-07",
+      "line": 527,
+      "route_line": 204,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-08",
+      "line": 530,
+      "route_line": 205,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-09",
+      "line": 533,
+      "route_line": 206,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-10",
+      "line": 536,
+      "route_line": 207,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-11",
+      "line": 539,
+      "route_line": 208,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-12",
+      "line": 542,
+      "route_line": 209,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-13",
+      "line": 545,
+      "route_line": 210,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-14",
+      "line": 548,
+      "route_line": 211,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-15",
+      "line": 551,
+      "route_line": 212,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-16",
+      "line": 554,
+      "route_line": 213,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-17",
+      "line": 557,
+      "route_line": 214,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-18",
+      "line": 560,
+      "route_line": 215,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-19",
+      "line": 563,
+      "route_line": 216,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-20",
+      "line": 566,
+      "route_line": 217,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-21",
+      "line": 569,
+      "route_line": 218,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-22",
+      "line": 572,
+      "route_line": 219,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-23",
+      "line": 575,
+      "route_line": 220,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-10-24",
+      "line": 578,
+      "route_line": 221,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-01",
+      "line": 591,
+      "route_line": 227,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-02",
+      "line": 594,
+      "route_line": 228,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-03",
+      "line": 597,
+      "route_line": 229,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-04",
+      "line": 600,
+      "route_line": 230,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-05",
+      "line": 603,
+      "route_line": 231,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-06",
+      "line": 606,
+      "route_line": 232,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-07",
+      "line": 609,
+      "route_line": 233,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-08",
+      "line": 612,
+      "route_line": 234,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-09",
+      "line": 615,
+      "route_line": 235,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-10",
+      "line": 618,
+      "route_line": 236,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-11",
+      "line": 621,
+      "route_line": 237,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-12",
+      "line": 624,
+      "route_line": 238,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-13",
+      "line": 627,
+      "route_line": 239,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-14",
+      "line": 630,
+      "route_line": 240,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-15",
+      "line": 633,
+      "route_line": 241,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-16",
+      "line": 636,
+      "route_line": 242,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-17",
+      "line": 639,
+      "route_line": 243,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-18",
+      "line": 642,
+      "route_line": 244,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-19",
+      "line": 645,
+      "route_line": 245,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-20",
+      "line": 648,
+      "route_line": 246,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-21",
+      "line": 651,
+      "route_line": 247,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-22",
+      "line": 654,
+      "route_line": 248,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-23",
+      "line": 657,
+      "route_line": 249,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-24",
+      "line": 660,
+      "route_line": 250,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-25",
+      "line": 663,
+      "route_line": 251,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-26",
+      "line": 666,
+      "route_line": 252,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-27",
+      "line": 669,
+      "route_line": 253,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-11-28",
+      "line": 672,
+      "route_line": 254,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-12-01",
+      "line": 685,
+      "route_line": 260,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-12-02",
+      "line": 688,
+      "route_line": 261,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-12-03",
+      "line": 691,
+      "route_line": 262,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-12-04",
+      "line": 694,
+      "route_line": 263,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-12-05",
+      "line": 697,
+      "route_line": 264,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-12-06",
+      "line": 700,
+      "route_line": 265,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-12-07",
+      "line": 703,
+      "route_line": 266,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-12-08",
+      "line": 706,
+      "route_line": 267,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-12-09",
+      "line": 709,
+      "route_line": 268,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-12-10",
+      "line": 712,
+      "route_line": 269,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-12-11",
+      "line": 715,
+      "route_line": 270,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-12-12",
+      "line": 718,
+      "route_line": 271,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-12-13",
+      "line": 721,
+      "route_line": 272,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-12-14",
+      "line": 724,
+      "route_line": 273,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-12-15",
+      "line": 727,
+      "route_line": 274,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-12-16",
+      "line": 730,
+      "route_line": 275,
+      "route": "S08-B revision",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-12-17",
+      "line": 733,
+      "route_line": 276,
+      "route": "S05",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-12-18",
+      "line": 736,
+      "route_line": 277,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-13-01",
+      "line": 749,
+      "route_line": 283,
+      "route": "S02",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-13-02",
+      "line": 752,
+      "route_line": 284,
+      "route": "S02",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-13-03",
+      "line": 755,
+      "route_line": 285,
+      "route": "S02",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-13-04",
+      "line": 758,
+      "route_line": 286,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-13-05",
+      "line": 761,
+      "route_line": 287,
+      "route": "S04",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-13-06",
+      "line": 764,
+      "route_line": 288,
+      "route": "S04",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-13-07",
+      "line": 767,
+      "route_line": 289,
+      "route": "S04",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-13-08",
+      "line": 770,
+      "route_line": 290,
+      "route": "S04",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-13-09",
+      "line": 773,
+      "route_line": 291,
+      "route": "S07",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-13-10",
+      "line": 776,
+      "route_line": 292,
+      "route": "S07",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-13-11",
+      "line": 779,
+      "route_line": 293,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-13-12",
+      "line": 782,
+      "route_line": 294,
+      "route": "S03",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-13-13",
+      "line": 785,
+      "route_line": 295,
+      "route": "S02",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-13-14",
+      "line": 788,
+      "route_line": 296,
+      "route": "S02",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-13-15",
+      "line": 791,
+      "route_line": 297,
+      "route": "S02",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-13-16",
+      "line": 794,
+      "route_line": 298,
+      "route": "S02",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-14-01",
+      "line": 807,
+      "route_line": 304,
+      "route": "S02",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-14-02",
+      "line": 810,
+      "route_line": 305,
+      "route": "S02",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-14-03",
+      "line": 813,
+      "route_line": 306,
+      "route": "S02",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-14-04",
+      "line": 816,
+      "route_line": 307,
+      "route": "S02",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-14-05",
+      "line": 819,
+      "route_line": 308,
+      "route": "S02",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-14-06",
+      "line": 822,
+      "route_line": 309,
+      "route": "S07",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-14-07",
+      "line": 825,
+      "route_line": 310,
+      "route": "S07",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-14-08",
+      "line": 828,
+      "route_line": 311,
+      "route": "S11",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-14-09",
+      "line": 831,
+      "route_line": 312,
+      "route": "S04",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-14-10",
+      "line": 834,
+      "route_line": 313,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-15-01",
+      "line": 847,
+      "route_line": 319,
+      "route": "S07",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-15-02",
+      "line": 850,
+      "route_line": 320,
+      "route": "S07",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-15-03",
+      "line": 853,
+      "route_line": 321,
+      "route": "S07",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-15-04",
+      "line": 856,
+      "route_line": 322,
+      "route": "S07",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-15-05",
+      "line": 859,
+      "route_line": 323,
+      "route": "S07",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-15-06",
+      "line": 862,
+      "route_line": 324,
+      "route": "S07",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-15-07",
+      "line": 865,
+      "route_line": 325,
+      "route": "S07",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-15-08",
+      "line": 868,
+      "route_line": 326,
+      "route": "S07",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-15-09",
+      "line": 871,
+      "route_line": 327,
+      "route": "S07",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-15-10",
+      "line": 874,
+      "route_line": 328,
+      "route": "S07",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-15-11",
+      "line": 877,
+      "route_line": 329,
+      "route": "S07",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-15-12",
+      "line": 880,
+      "route_line": 330,
+      "route": "S07",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-16-01",
+      "line": 893,
+      "route_line": 336,
+      "route": "S07",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-16-02",
+      "line": 896,
+      "route_line": 337,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-16-03",
+      "line": 899,
+      "route_line": 338,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-16-04",
+      "line": 902,
+      "route_line": 339,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-16-05",
+      "line": 905,
+      "route_line": 340,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-16-06",
+      "line": 908,
+      "route_line": 341,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-16-07",
+      "line": 911,
+      "route_line": 342,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-16-08",
+      "line": 914,
+      "route_line": 343,
+      "route": "S01",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-16-09",
+      "line": 917,
+      "route_line": 344,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-17-01",
+      "line": 930,
+      "route_line": 350,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-17-02",
+      "line": 933,
+      "route_line": 351,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-17-03",
+      "line": 936,
+      "route_line": 352,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-17-04",
+      "line": 939,
+      "route_line": 353,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-17-05",
+      "line": 942,
+      "route_line": 354,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-17-06",
+      "line": 945,
+      "route_line": 355,
+      "route": "S02",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-17-07",
+      "line": 948,
+      "route_line": 356,
+      "route": "S02",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-17-08",
+      "line": 951,
+      "route_line": 357,
+      "route": "S02",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-17-09",
+      "line": 954,
+      "route_line": 358,
+      "route": "S03",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-17-10",
+      "line": 957,
+      "route_line": 359,
+      "route": "S03",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-17-11",
+      "line": 960,
+      "route_line": 360,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-17-12",
+      "line": 963,
+      "route_line": 361,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-18-01",
+      "line": 976,
+      "route_line": 367,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-18-02",
+      "line": 979,
+      "route_line": 368,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-18-03",
+      "line": 982,
+      "route_line": 369,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-18-04",
+      "line": 985,
+      "route_line": 370,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-18-05",
+      "line": 988,
+      "route_line": 371,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-18-06",
+      "line": 991,
+      "route_line": 372,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-18-07",
+      "line": 994,
+      "route_line": 373,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-18-08",
+      "line": 997,
+      "route_line": 374,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-18-09",
+      "line": 1000,
+      "route_line": 375,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-18-10",
+      "line": 1003,
+      "route_line": 376,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-18-11",
+      "line": 1006,
+      "route_line": 377,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-19-01",
+      "line": 1019,
+      "route_line": 383,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-19-02",
+      "line": 1022,
+      "route_line": 384,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-19-03",
+      "line": 1025,
+      "route_line": 385,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-19-04",
+      "line": 1028,
+      "route_line": 386,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-19-05",
+      "line": 1031,
+      "route_line": 387,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-19-06",
+      "line": 1034,
+      "route_line": 388,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-19-07",
+      "line": 1037,
+      "route_line": 389,
+      "route": "S03",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-19-08",
+      "line": 1040,
+      "route_line": 390,
+      "route": "S03",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-19-09",
+      "line": 1043,
+      "route_line": 391,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-19-10",
+      "line": 1046,
+      "route_line": 392,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-20-01",
+      "line": 1059,
+      "route_line": 398,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-20-02",
+      "line": 1062,
+      "route_line": 399,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-20-03",
+      "line": 1065,
+      "route_line": 400,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-20-04",
+      "line": 1068,
+      "route_line": 401,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-20-05",
+      "line": 1071,
+      "route_line": 402,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-20-06",
+      "line": 1074,
+      "route_line": 403,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-20-07",
+      "line": 1077,
+      "route_line": 404,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-20-08",
+      "line": 1080,
+      "route_line": 405,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-20-09",
+      "line": 1083,
+      "route_line": 406,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-20-10",
+      "line": 1086,
+      "route_line": 407,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-20-11",
+      "line": 1089,
+      "route_line": 408,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-20-12",
+      "line": 1092,
+      "route_line": 409,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-20-13",
+      "line": 1095,
+      "route_line": 410,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-20-14",
+      "line": 1098,
+      "route_line": 411,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-21-01",
+      "line": 1111,
+      "route_line": 417,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-21-02",
+      "line": 1114,
+      "route_line": 418,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-21-03",
+      "line": 1117,
+      "route_line": 419,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-21-04",
+      "line": 1120,
+      "route_line": 420,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-21-05",
+      "line": 1123,
+      "route_line": 421,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-21-06",
+      "line": 1126,
+      "route_line": 422,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-21-07",
+      "line": 1129,
+      "route_line": 423,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-21-08",
+      "line": 1132,
+      "route_line": 424,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-21-09",
+      "line": 1135,
+      "route_line": 425,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-22-01",
+      "line": 1148,
+      "route_line": 431,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-22-02",
+      "line": 1151,
+      "route_line": 432,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-22-03",
+      "line": 1154,
+      "route_line": 433,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-22-04",
+      "line": 1157,
+      "route_line": 434,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-22-05",
+      "line": 1160,
+      "route_line": 435,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-22-06",
+      "line": 1163,
+      "route_line": 436,
+      "route": "S06",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-22-07",
+      "line": 1166,
+      "route_line": 437,
+      "route": "S03",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-22-08",
+      "line": 1169,
+      "route_line": 438,
+      "route": "S03",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-22-09",
+      "line": 1172,
+      "route_line": 439,
+      "route": "S03",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-22-10",
+      "line": 1175,
+      "route_line": 440,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-23-01",
+      "line": 1188,
+      "route_line": 446,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-23-02",
+      "line": 1191,
+      "route_line": 447,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-23-03",
+      "line": 1194,
+      "route_line": 448,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-23-04",
+      "line": 1197,
+      "route_line": 449,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-23-05",
+      "line": 1200,
+      "route_line": 450,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-23-06",
+      "line": 1203,
+      "route_line": 451,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-23-07",
+      "line": 1206,
+      "route_line": 452,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-23-08",
+      "line": 1209,
+      "route_line": 453,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-23-09",
+      "line": 1212,
+      "route_line": 454,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-23-10",
+      "line": 1215,
+      "route_line": 455,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-23-11",
+      "line": 1218,
+      "route_line": 456,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-23-12",
+      "line": 1221,
+      "route_line": 457,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-24-01",
+      "line": 1234,
+      "route_line": 463,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-24-02",
+      "line": 1237,
+      "route_line": 464,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-24-03",
+      "line": 1240,
+      "route_line": 465,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-24-04",
+      "line": 1243,
+      "route_line": 466,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-24-05",
+      "line": 1246,
+      "route_line": 467,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-24-06",
+      "line": 1249,
+      "route_line": 468,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-24-07",
+      "line": 1252,
+      "route_line": 469,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-24-08",
+      "line": 1255,
+      "route_line": 470,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-24-09",
+      "line": 1258,
+      "route_line": 471,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-24-10",
+      "line": 1261,
+      "route_line": 472,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-24-11",
+      "line": 1264,
+      "route_line": 473,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-24-12",
+      "line": 1267,
+      "route_line": 474,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-24-13",
+      "line": 1270,
+      "route_line": 475,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-24-14",
+      "line": 1273,
+      "route_line": 476,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-25-01",
+      "line": 1286,
+      "route_line": 482,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-25-02",
+      "line": 1289,
+      "route_line": 483,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-25-03",
+      "line": 1292,
+      "route_line": 484,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-25-04",
+      "line": 1295,
+      "route_line": 485,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-25-05",
+      "line": 1298,
+      "route_line": 486,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-25-06",
+      "line": 1301,
+      "route_line": 487,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-25-07",
+      "line": 1304,
+      "route_line": 488,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-25-08",
+      "line": 1307,
+      "route_line": 489,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-25-09",
+      "line": 1310,
+      "route_line": 490,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-25-10",
+      "line": 1313,
+      "route_line": 491,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-25-11",
+      "line": 1316,
+      "route_line": 492,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-25-12",
+      "line": 1319,
+      "route_line": 493,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-25-13",
+      "line": 1322,
+      "route_line": 494,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-26-01",
+      "line": 1335,
+      "route_line": 500,
+      "route": "S01",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-26-02",
+      "line": 1338,
+      "route_line": 501,
+      "route": "S01",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-26-03",
+      "line": 1341,
+      "route_line": 502,
+      "route": "S01",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-26-04",
+      "line": 1344,
+      "route_line": 503,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-26-05",
+      "line": 1347,
+      "route_line": 504,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-26-06",
+      "line": 1350,
+      "route_line": 505,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-26-07",
+      "line": 1353,
+      "route_line": 506,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-26-08",
+      "line": 1356,
+      "route_line": 507,
+      "route": "S03-I",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-26-09",
+      "line": 1359,
+      "route_line": 508,
+      "route": "S03",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-26-10",
+      "line": 1362,
+      "route_line": 509,
+      "route": "S03",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-27-01",
+      "line": 1375,
+      "route_line": 515,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-27-02",
+      "line": 1378,
+      "route_line": 516,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-27-03",
+      "line": 1381,
+      "route_line": 517,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-27-04",
+      "line": 1384,
+      "route_line": 518,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-27-05",
+      "line": 1387,
+      "route_line": 519,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-27-06",
+      "line": 1390,
+      "route_line": 520,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-27-07",
+      "line": 1393,
+      "route_line": 521,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-27-08",
+      "line": 1396,
+      "route_line": 522,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-27-09",
+      "line": 1399,
+      "route_line": 523,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-27-10",
+      "line": 1402,
+      "route_line": 524,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-27-11",
+      "line": 1405,
+      "route_line": 525,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-27-12",
+      "line": 1408,
+      "route_line": 526,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-27-13",
+      "line": 1411,
+      "route_line": 527,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-27-14",
+      "line": 1414,
+      "route_line": 528,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-27-15",
+      "line": 1417,
+      "route_line": 529,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-27-16",
+      "line": 1420,
+      "route_line": 530,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-27-17",
+      "line": 1423,
+      "route_line": 531,
+      "route": "S08",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-28-01",
+      "line": 1436,
+      "route_line": 537,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-28-02",
+      "line": 1439,
+      "route_line": 538,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-28-03",
+      "line": 1442,
+      "route_line": 539,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-28-04",
+      "line": 1445,
+      "route_line": 540,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-28-05",
+      "line": 1448,
+      "route_line": 541,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-28-06",
+      "line": 1451,
+      "route_line": 542,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-28-07",
+      "line": 1454,
+      "route_line": 543,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-28-08",
+      "line": 1457,
+      "route_line": 544,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-28-09",
+      "line": 1460,
+      "route_line": 545,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-28-10",
+      "line": 1463,
+      "route_line": 546,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-28-11",
+      "line": 1466,
+      "route_line": 547,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-28-12",
+      "line": 1469,
+      "route_line": 548,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-29-01",
+      "line": 1482,
+      "route_line": 554,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-29-02",
+      "line": 1485,
+      "route_line": 555,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-29-03",
+      "line": 1488,
+      "route_line": 556,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-29-04",
+      "line": 1491,
+      "route_line": 557,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-29-05",
+      "line": 1494,
+      "route_line": 558,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-29-06",
+      "line": 1497,
+      "route_line": 559,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-29-07",
+      "line": 1500,
+      "route_line": 560,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-29-08",
+      "line": 1503,
+      "route_line": 561,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-29-09",
+      "line": 1506,
+      "route_line": 562,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-29-10",
+      "line": 1509,
+      "route_line": 563,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-29-11",
+      "line": 1512,
+      "route_line": 564,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-29-12",
+      "line": 1515,
+      "route_line": 565,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-29-13",
+      "line": 1518,
+      "route_line": 566,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-29-14",
+      "line": 1521,
+      "route_line": 567,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-29-15",
+      "line": 1524,
+      "route_line": 568,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-29-16",
+      "line": 1527,
+      "route_line": 569,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-30-01",
+      "line": 1540,
+      "route_line": 575,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-30-02",
+      "line": 1543,
+      "route_line": 576,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-30-03",
+      "line": 1546,
+      "route_line": 577,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-30-04",
+      "line": 1549,
+      "route_line": 578,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-30-05",
+      "line": 1552,
+      "route_line": 579,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-30-06",
+      "line": 1555,
+      "route_line": 580,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-30-07",
+      "line": 1558,
+      "route_line": 581,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-30-08",
+      "line": 1561,
+      "route_line": 582,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-30-09",
+      "line": 1564,
+      "route_line": 583,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-30-10",
+      "line": 1567,
+      "route_line": 584,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-30-11",
+      "line": 1570,
+      "route_line": 585,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-30-12",
+      "line": 1573,
+      "route_line": 586,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-30-13",
+      "line": 1576,
+      "route_line": 587,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-30-14",
+      "line": 1579,
+      "route_line": 588,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-30-15",
+      "line": 1582,
+      "route_line": 589,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-30-16",
+      "line": 1585,
+      "route_line": 590,
+      "route": "S08-B maintenance",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-31-01",
+      "line": 1598,
+      "route_line": 596,
+      "route": "S09",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-31-02",
+      "line": 1601,
+      "route_line": 597,
+      "route": "S09",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-31-03",
+      "line": 1604,
+      "route_line": 598,
+      "route": "S09",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-31-04",
+      "line": 1607,
+      "route_line": 599,
+      "route": "S09",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-31-05",
+      "line": 1610,
+      "route_line": 600,
+      "route": "S09",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-31-06",
+      "line": 1613,
+      "route_line": 601,
+      "route": "S09",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-31-07",
+      "line": 1616,
+      "route_line": 602,
+      "route": "S09",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-31-08",
+      "line": 1619,
+      "route_line": 603,
+      "route": "S09",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-31-09",
+      "line": 1622,
+      "route_line": 604,
+      "route": "S09",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-31-10",
+      "line": 1625,
+      "route_line": 605,
+      "route": "S09",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-31-11",
+      "line": 1628,
+      "route_line": 606,
+      "route": "S09",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-31-12",
+      "line": 1631,
+      "route_line": 607,
+      "route": "S09",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-31-13",
+      "line": 1634,
+      "route_line": 608,
+      "route": "S09",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-31-14",
+      "line": 1637,
+      "route_line": 609,
+      "route": "S09",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-31-15",
+      "line": 1640,
+      "route_line": 610,
+      "route": "S09",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-32-01",
+      "line": 1653,
+      "route_line": 616,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-32-02",
+      "line": 1656,
+      "route_line": 617,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-32-03",
+      "line": 1659,
+      "route_line": 618,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-32-04",
+      "line": 1662,
+      "route_line": 619,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-32-05",
+      "line": 1665,
+      "route_line": 620,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-32-06",
+      "line": 1668,
+      "route_line": 621,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-32-07",
+      "line": 1671,
+      "route_line": 622,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-32-08",
+      "line": 1674,
+      "route_line": 623,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-32-09",
+      "line": 1677,
+      "route_line": 624,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-32-10",
+      "line": 1680,
+      "route_line": 625,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-32-11",
+      "line": 1683,
+      "route_line": 626,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-32-12",
+      "line": 1686,
+      "route_line": 627,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-32-13",
+      "line": 1689,
+      "route_line": 628,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-32-14",
+      "line": 1692,
+      "route_line": 629,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-32-15",
+      "line": 1695,
+      "route_line": 630,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-32-16",
+      "line": 1698,
+      "route_line": 631,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-32-17",
+      "line": 1701,
+      "route_line": 632,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    },
+    {
+      "id": "MF-32-18",
+      "line": 1704,
+      "route_line": 633,
+      "route": "S10",
+      "intake": "HISTORICAL_ROUTE_PRESENT_NOT_QUALIFIED"
+    }
+  ]
+}
