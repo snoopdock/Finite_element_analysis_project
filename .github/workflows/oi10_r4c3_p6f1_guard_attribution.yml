@@ -1,0 +1,238 @@
+name: OI-10 P6f.1 Guard Cost Attribution
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  observe:
+    name: P6f.1 observational guard attribution / ${{ matrix.backend }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        backend: [networkx, scipy, igraph]
+    steps:
+      - name: Checkout exact qualified P6e.3 workload source
+        uses: actions/checkout@v4
+        with:
+          ref: d5e1407a16d95b1dc078e56eafa34f7e8283e65b
+          path: source
+          persist-credentials: false
+
+      - name: Checkout separately pinned P6f.1 observer
+        uses: actions/checkout@v4
+        with:
+          ref: daefd16f3833d9abf926b144303d78f5b525d0e8
+          path: diagnostic
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify both source identities and install declared dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p p6f1-evidence
+          {
+            test "$(git -C source rev-parse HEAD)" = "d5e1407a16d95b1dc078e56eafa34f7e8283e65b"
+            test "$(git -C source rev-parse 'HEAD^{tree}')" = "09e1532412248dc316ae1b52df6fc495979433fa"
+            test "$(git -C source rev-parse 'HEAD:tests/semantic_graph/test_m74_full_repository_task_campaign.py')" = "d5a616f9db751bd7b6221aeed8fdefee670cbafb"
+            test "$(git -C diagnostic rev-parse HEAD)" = "daefd16f3833d9abf926b144303d78f5b525d0e8"
+            test "$(git -C diagnostic rev-parse 'HEAD^{tree}')" = "a90d431f60bc9022a0acd9b7c56f081ba80883bb"
+            test "$(git -C diagnostic rev-parse 'HEAD:docs/audit-engine/regression-campaign/profile_p6f1_workload.py')" = "6f0ffa1f1df5345171611bec1e6c6385e7bc661c"
+            test "$(git -C diagnostic hash-object 'docs/audit-engine/regression-campaign/profile_p6f1_workload.py')" = "6f0ffa1f1df5345171611bec1e6c6385e7bc661c"
+            test -z "$(git -C source status --porcelain --untracked-files=no)"
+            test -z "$(git -C diagnostic status --porcelain --untracked-files=no)"
+            echo "source_commit=$(git -C source rev-parse HEAD)"
+            echo "source_tree=$(git -C source rev-parse 'HEAD^{tree}')"
+            echo "workload_blob=$(git -C source rev-parse 'HEAD:tests/semantic_graph/test_m74_full_repository_task_campaign.py')"
+            echo "diagnostic_commit=$(git -C diagnostic rev-parse HEAD)"
+            echo "diagnostic_blob=$(git -C diagnostic rev-parse 'HEAD:docs/audit-engine/regression-campaign/profile_p6f1_workload.py')"
+            python --version
+            python -m pip install -r source/requirements.txt
+            python -m pip install 'jsonschema>=4.20,<5'
+          } 2>&1 | tee p6f1-evidence/setup.log
+
+      - name: Observe actual workload with retained partial checkpoints
+        shell: bash
+        env:
+          P6F1_BACKEND: ${{ matrix.backend }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib
+          import importlib.util
+          import json
+          import os
+          from collections import Counter
+          from pathlib import Path
+          import subprocess
+          import sys
+          import xml.etree.ElementTree as ET
+
+          root = Path("source").resolve()
+          diagnostic = Path("diagnostic").resolve()
+          out = Path("p6f1-evidence").resolve()
+          script = diagnostic / "docs/audit-engine/regression-campaign/profile_p6f1_workload.py"
+          harness_path = root / "docs/audit-engine/regression-campaign/run_p6_batch.py"
+          spec = importlib.util.spec_from_file_location("p6_harness", harness_path)
+          harness = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(harness)
+          backend = os.environ["P6F1_BACKEND"]
+          test_path = "tests/semantic_graph/test_m74_full_repository_task_campaign.py"
+          name = "test_m74_full_repository_source_derived_task_campaign[" + backend + "]"
+          node = test_path + "::" + name
+          def git(path, *args):
+              return subprocess.check_output(["git", "-C", str(path), *args]).decode().strip()
+
+          report = {
+              "schema": "oi10-r4c3-p6f1-diagnostic-envelope/v1",
+              "qualification": "diagnostic_only_not_promotion",
+              "backend": backend, "nodeid": node, "status": "error",
+              "execution_budget_seconds": 600,
+              "source_commit": git(root, "rev-parse", "HEAD"),
+              "source_tree": git(root, "rev-parse", "HEAD^{tree}"),
+              "workload_blob": git(root, "rev-parse", "HEAD:" + test_path),
+              "diagnostic_commit": git(diagnostic, "rev-parse", "HEAD"),
+              "diagnostic_tree": git(diagnostic, "rev-parse", "HEAD^{tree}"),
+              "diagnostic_blob": git(diagnostic, "hash-object", "docs/audit-engine/regression-campaign/profile_p6f1_workload.py"),
+              "diagnostic_script_sha256": harness.sha(script),
+              "runner_sha256": harness.sha(harness_path),
+              "github_run_id": os.getenv("GITHUB_RUN_ID"),
+              "github_run_attempt": os.getenv("GITHUB_RUN_ATTEMPT"),
+              "github_workflow_sha": os.getenv("GITHUB_WORKFLOW_SHA"),
+              "python": sys.version,
+              "requirements_sha256": harness.sha(root / "requirements.txt"),
+              "pyproject_sha256": harness.sha(root / "pyproject.toml"),
+          }
+          try:
+              harness.require(backend in ("networkx", "scipy", "igraph"), "backend")
+              harness.require(report["source_commit"] == "d5e1407a16d95b1dc078e56eafa34f7e8283e65b"
+                  and report["source_tree"] == "09e1532412248dc316ae1b52df6fc495979433fa"
+                  and report["workload_blob"] == "d5a616f9db751bd7b6221aeed8fdefee670cbafb"
+                  and report["diagnostic_commit"] == "daefd16f3833d9abf926b144303d78f5b525d0e8"
+                  and report["diagnostic_tree"] == "a90d431f60bc9022a0acd9b7c56f081ba80883bb"
+                  and report["diagnostic_blob"] == "6f0ffa1f1df5345171611bec1e6c6385e7bc661c", "source_identity")
+              harness.require(not git(root, "status", "--porcelain", "--untracked-files=no")
+                  and not git(diagnostic, "status", "--porcelain", "--untracked-files=no"),
+                  "source_not_clean")
+              harness.require(not os.getenv("PYTEST_ADDOPTS")
+                  and not os.getenv("AE32C_M74_BACKEND"), "unexpected_selection_override")
+              with (out / "dependencies.txt").open("wb") as stream:
+                  subprocess.run([sys.executable, "-m", "pip", "freeze", "--all"],
+                      stdout=stream, stderr=subprocess.STDOUT, check=True, timeout=60)
+              selftest = harness.run_command([sys.executable, "-B", str(script),
+                  "--self-test", "--output", str(out / "observer_self_test.json")],
+                  root, out / "observer_self_test.log", 30)
+              report["observer_self_test"] = selftest
+              harness.require(selftest["status"] == "passed", "observer_self_test")
+              harness.require(json.loads((out / "observer_self_test.json").read_text())["status"]
+                  == "passed", "observer_self_test_report")
+              collect = harness.run_command([sys.executable, "-m", "pytest", node,
+                  "--collect-only", "-q"], root, out / "collection.log", 180)
+              report["collection"] = collect
+              nodes = [line for line in (out / "collection.log").read_text(
+                  encoding="utf-8", errors="replace").splitlines()
+                  if line.startswith("tests/") and "::" in line]
+              harness.write_json(out / "collected_nodeids.json", nodes)
+              harness.require(collect["status"] == "passed" and nodes == [node],
+                  "exact_workload_collection")
+              run = harness.run_command([sys.executable, "-B", "-u", str(script),
+                  "--source", str(root), "--backend", backend, "--output",
+                  str(out / "profile.json")], root, out / "execution.log", 600)
+              report["execution"] = run
+              report["status"] = run["status"]
+              checkpoint = json.loads((out / "profile.json").read_text(encoding="utf-8"))
+              harness.require(checkpoint["schema"] == "oi10-r4c3-p6f1-observational-profile/v1"
+                  and checkpoint["source_commit"] == report["source_commit"]
+                  and checkpoint["source_tree"] == report["source_tree"]
+                  and checkpoint["workload_blob"] == report["workload_blob"]
+                  and checkpoint["diagnostic_script_sha256"] == report["diagnostic_script_sha256"]
+                  and checkpoint["nodeid"] == node and checkpoint["backend"] == backend
+                  and checkpoint["execution_budget_seconds"] == 600
+                  and checkpoint["github_run_id"] == report["github_run_id"]
+                  and checkpoint["github_run_attempt"] == report["github_run_attempt"]
+                  and checkpoint["github_workflow_sha"] == report["github_workflow_sha"],
+                  "checkpoint_identity")
+              dimensions = ("method", "caller", "backend", "boundary", "graph_role", "witness_state")
+              def key(row):
+                  return tuple(row[k] for k in dimensions)
+              methods = checkpoint["methods"]
+              pending = Counter(key(row) for row in checkpoint["in_flight"])
+              known = {key(row) for row in methods}
+              harness.require(len(known) == len(methods) and set(pending) <= known,
+                  "profile_row_identity")
+              for row in methods:
+                  harness.require(row["calls"] == row["returns"] + pending[key(row)]
+                      and row["returns"] == sum(row["outcomes"].values())
+                      and row["inclusive_seconds"] >= 0, "profile_count_reconciliation")
+              report["checkpoint"] = {"status": checkpoint["status"],
+                  "sequence": checkpoint["checkpoint_sequence"],
+                  "elapsed_seconds": checkpoint["elapsed_seconds"],
+                  "method_rows": len(methods), "in_flight": len(checkpoint["in_flight"]),
+                  "query_progress": checkpoint["query_progress"],
+                  "count_reconciled": True}
+              xml = out / "results.xml"
+              report["junit_counts"] = None
+              if xml.is_file():
+                  cases = list(ET.parse(xml).iter("testcase"))
+                  report["junit_counts"] = {
+                      "testcase_elements": len(cases),
+                      "failures": sum(c.find("failure") is not None for c in cases),
+                      "errors": sum(c.find("error") is not None for c in cases),
+                      "skipped": sum(c.find("skipped") is not None for c in cases),
+                  }
+                  harness.require(len(cases) == 1 and cases[0].get("name") == name
+                      and cases[0].get("file") == test_path, "workload_junit_identity")
+              if run["status"] == "passed":
+                  harness.require(checkpoint["status"] == "completed"
+                      and checkpoint["profile_hook_retained"] is True
+                      and not checkpoint["in_flight"] and report["junit_counts"] == {
+                      "testcase_elements": 1, "failures": 0, "errors": 0, "skipped": 0},
+                      "completed_observation_not_verified")
+              report["tracked_source_status_after"] = git(root,
+                  "status", "--porcelain", "--untracked-files=no")
+              report["tracked_diagnostic_status_after"] = git(diagnostic,
+                  "status", "--porcelain", "--untracked-files=no")
+              harness.require(not report["tracked_source_status_after"]
+                  and not report["tracked_diagnostic_status_after"], "tracked_source_changed")
+          except Exception as exc:
+              report["status"] = "error"
+              report["error"] = type(exc).__name__ + ": " + str(exc)
+          finally:
+              report["files"] = {p.name: {"sha256": harness.sha(p), "size_bytes": p.stat().st_size}
+                  for p in sorted(out.iterdir()) if p.is_file()
+                  and p.name not in ("batch_report.json", "batch_report.sha256")}
+              harness.write_json(out / "batch_report.json", report)
+              (out / "batch_report.sha256").write_text(
+                  harness.sha(out / "batch_report.json") + "  batch_report.json\n", encoding="ascii")
+              print(json.dumps(report, sort_keys=True), flush=True)
+              for log in ("observer_self_test.log", "collection.log", "execution.log"):
+                  p = out / log
+                  if p.is_file():
+                      with p.open("rb") as stream:
+                          stream.seek(max(0, p.stat().st_size - 24000))
+                          print(log + " tail:\n" + stream.read().decode("utf-8", errors="replace"))
+              checkpoint_file = out / "profile.json"
+              if checkpoint_file.is_file():
+                  print("Last observational checkpoint:\n" + checkpoint_file.read_text(), flush=True)
+          sys.exit(0 if report["status"] == "passed" else 1)
+          PY
+
+      - name: Upload diagnostic evidence even on timeout
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p6f1-${{ matrix.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: p6f1-evidence/
+          if-no-files-found: warn
+          retention-days: 30
