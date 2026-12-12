@@ -66,3 +66,7 @@ Owner supplied SG-R05 final published 25-page PDF, SHA256 4d456a41656346be6b61cb
 
 ## SG05 Pass 2 — source re-examination (2026-12-12)
 [Report](supplemental-research/R6-SG/SG05/R6-SG_SG05_Pass2.md). SG-R07 journal-layout arXiv text §§6–7, Properties 8/11/12, Theorems 12/14 and Table 1 text collated; screenshots failed, HAL raw visual collation remains open. Apparent p457 prose mislabels SRC consistency DP; Thm.14 and Table 1 p459 give coNP consistency, DP deduction. No author-confirmed erratum or independent full hardness reconstruction. SG-R03 supplied 427-page book hash matched; Ch.11 pp.322–327 reopened, pp.324/327 visually inspected. ScholarGPT DOI records W1887871432/W4250976236 confirmed after own proofs/experiments. No new core source, no PDF committed; SG-R05 deferred separately.
+
+
+## SG05 Pass 3 source record — 2026-12-12
+[Report](supplemental-research/R6-SG/SG05/R6-SG_SG05_Pass3.md). SG-R07 arXiv journal-layout text Properties 8–12 and Thms.12/14 reopened, screenshot and publisher PDF retrieval failed; visual collation/full hardness reconstructions remain open. SG-R03 supplied PDF hash matched, Definition 11.5 p326 and Properties 11.9–11.10 re-examined; printed pp324/327 rendered and inspected. ScholarGPT W1887871432/W4250976236 confirmed; supplementary Padon et al. (2016), DOI 10.1145/2837614.2837640, W2296031223 retrieved in search and introduction/overview inspected, first page screenshot checked. Inductive invariant analogy only, no added core lineage or imported decidability theorem. No source PDFs committed.

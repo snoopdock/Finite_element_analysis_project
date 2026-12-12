@@ -1,0 +1,658 @@
+{
+  "RE_configurations": 7680,
+  "base_outcomes": {
+    "VERIFIED_INITIAL_INCONSISTENT": 3168,
+    "VERIFIED_REACHABLE": 3128,
+    "VERIFIED_UNREACHABLE": 1384
+  },
+  "counts": {
+    "F01": 48,
+    "F02": 192,
+    "F03": 48,
+    "F04": 5,
+    "F05": 195,
+    "F06": 192,
+    "F07": 192,
+    "F08": 79,
+    "F09": 768,
+    "F10": 195,
+    "F11": 192,
+    "F12": 23052
+  },
+  "families": 12,
+  "max_cover_states": 64,
+  "max_path_steps": 2,
+  "max_verifier_ticks": 513,
+  "mutation_rejections": [
+    "wrong_digest",
+    "wrong_kind",
+    "boolean_initial",
+    "wrong_initial",
+    "wrong_goal_binding",
+    "empty_path",
+    "wrong_from",
+    "bool_rule",
+    "wrong_rule",
+    "wrong_binding",
+    "missing_binding",
+    "fresh_individual",
+    "false_delta",
+    "bool_delta",
+    "wrong_to",
+    "missing_closure",
+    "omit_initial",
+    "omit_successor",
+    "duplicate_state",
+    "bool_state",
+    "outside_universe",
+    "goal_in_cover",
+    "empty_cover",
+    "false_inconsistent",
+    "false_consistent",
+    "unclosed_cover",
+    "inadmissible_cover",
+    "spliced_second_step",
+    "reordered_path",
+    "partial_group_head",
+    "omit_deep_state",
+    "changed_problem_goal",
+    "changed_problem_evolution",
+    "changed_problem_initial",
+    "changed_problem_constraints",
+    "duplicate_json_key",
+    "truncated_json",
+    "nonfinite_json",
+    "array_json"
+  ],
+  "outcomes": {
+    "VERIFIED_INITIAL_INCONSISTENT": 3376,
+    "VERIFIED_REACHABLE": 3512,
+    "VERIFIED_UNREACHABLE": 1473
+  },
+  "profile": "SG05-P3-FIXED-NAMED-CERT-v0",
+  "status": "PASS",
+  "total_assertions": 25158,
+  "universe_atoms": 14,
+  "witnesses": {
+    "grouped_and_split": {
+      "grouped": {
+        "constraints": [
+          [
+            "+",
+            [
+              [
+                "A",
+                "?x"
+              ]
+            ],
+            [
+              [
+                "B",
+                "?x"
+              ]
+            ]
+          ],
+          [
+            "+",
+            [
+              [
+                "B",
+                "?x"
+              ]
+            ],
+            [
+              [
+                "A",
+                "?x"
+              ]
+            ]
+          ]
+        ],
+        "evolution": [
+          [
+            [
+              [
+                "C",
+                "?x"
+              ]
+            ],
+            [
+              [
+                "A",
+                "?x"
+              ],
+              [
+                "B",
+                "?x"
+              ]
+            ]
+          ]
+        ],
+        "goal": [
+          [
+            "A",
+            "a"
+          ],
+          [
+            "B",
+            "a"
+          ]
+        ],
+        "initial": 16,
+        "profile": "SG05-P3-FIXED-NAMED-CERT-v0",
+        "rules": []
+      },
+      "grouped_certificate": {
+        "goal_binding": {},
+        "initial_closure": 16,
+        "initial_trace": [],
+        "kind": "PATH",
+        "path": [
+          {
+            "binding": {
+              "?x": "a"
+            },
+            "closure_trace": [],
+            "delta": 5,
+            "from": 16,
+            "rule": 0,
+            "to": 21
+          }
+        ],
+        "problem": "ddf079c1ab18a35a9496be046dd12af5bd4454b4096dd5cf1c683fe098e602aa"
+      },
+      "split": {
+        "constraints": [
+          [
+            "+",
+            [
+              [
+                "A",
+                "?x"
+              ]
+            ],
+            [
+              [
+                "B",
+                "?x"
+              ]
+            ]
+          ],
+          [
+            "+",
+            [
+              [
+                "B",
+                "?x"
+              ]
+            ],
+            [
+              [
+                "A",
+                "?x"
+              ]
+            ]
+          ]
+        ],
+        "evolution": [
+          [
+            [
+              [
+                "C",
+                "?x"
+              ]
+            ],
+            [
+              [
+                "A",
+                "?x"
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                "C",
+                "?x"
+              ]
+            ],
+            [
+              [
+                "B",
+                "?x"
+              ]
+            ]
+          ]
+        ],
+        "goal": [
+          [
+            "A",
+            "a"
+          ],
+          [
+            "B",
+            "a"
+          ]
+        ],
+        "initial": 16,
+        "profile": "SG05-P3-FIXED-NAMED-CERT-v0",
+        "rules": []
+      },
+      "split_certificate": {
+        "initial_closure": 16,
+        "initial_trace": [],
+        "kind": "COVER",
+        "problem": "351cd5c18c2f14582dfaf05938cc8a576aca10cd92088eda7ee44c0c16647deb",
+        "states": [
+          16
+        ]
+      }
+    },
+    "initial_inconsistent": {
+      "certificate": {
+        "initial_closure": 1,
+        "initial_trace": [],
+        "kind": "INITIAL_INCONSISTENT",
+        "problem": "3adb8734682f91abe6a07b57b9fa6354d2c49213f2a66a5e64a2a7044a07094e"
+      },
+      "instance": {
+        "constraints": [
+          [
+            "+",
+            [
+              [
+                "A",
+                "?x"
+              ]
+            ],
+            [
+              [
+                "B",
+                "?x"
+              ]
+            ]
+          ]
+        ],
+        "evolution": [],
+        "goal": [
+          [
+            "A",
+            "a"
+          ]
+        ],
+        "initial": 1,
+        "profile": "SG05-P3-FIXED-NAMED-CERT-v0",
+        "rules": []
+      }
+    },
+    "negative": {
+      "certificate": {
+        "initial_closure": 1,
+        "initial_trace": [],
+        "kind": "COVER",
+        "problem": "aa0af3283c79788eeafb24a1499dc5a509d683c376654bcacef4c12317a1ea08",
+        "states": [
+          1,
+          5
+        ]
+      },
+      "instance": {
+        "constraints": [],
+        "evolution": [
+          [
+            [
+              [
+                "A",
+                "?x"
+              ]
+            ],
+            [
+              [
+                "B",
+                "?x"
+              ]
+            ]
+          ]
+        ],
+        "goal": [
+          [
+            "C",
+            "a"
+          ]
+        ],
+        "initial": 1,
+        "profile": "SG05-P3-FIXED-NAMED-CERT-v0",
+        "rules": []
+      }
+    },
+    "positive": {
+      "certificate": {
+        "goal_binding": {},
+        "initial_closure": 1,
+        "initial_trace": [],
+        "kind": "PATH",
+        "path": [
+          {
+            "binding": {
+              "?x": "a"
+            },
+            "closure_trace": [
+              {
+                "binding": {
+                  "?x": "a"
+                },
+                "delta": 16,
+                "rule": 0
+              }
+            ],
+            "delta": 4,
+            "from": 1,
+            "rule": 0,
+            "to": 21
+          }
+        ],
+        "problem": "4890667410f10f6369cf649bdd23224e3417a29c1fdcbe4e2b5ce9838eec6b95"
+      },
+      "instance": {
+        "constraints": [],
+        "evolution": [
+          [
+            [
+              [
+                "A",
+                "?x"
+              ]
+            ],
+            [
+              [
+                "B",
+                "?x"
+              ]
+            ]
+          ]
+        ],
+        "goal": [
+          [
+            "C",
+            "a"
+          ]
+        ],
+        "initial": 1,
+        "profile": "SG05-P3-FIXED-NAMED-CERT-v0",
+        "rules": [
+          [
+            [
+              [
+                "B",
+                "?x"
+              ]
+            ],
+            [
+              [
+                "C",
+                "?x"
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    "strict_cover": {
+      "certificate": {
+        "initial_closure": 1,
+        "initial_trace": [],
+        "kind": "COVER",
+        "problem": "aa0af3283c79788eeafb24a1499dc5a509d683c376654bcacef4c12317a1ea08",
+        "states": [
+          1,
+          5,
+          13
+        ]
+      },
+      "instance": {
+        "constraints": [],
+        "evolution": [
+          [
+            [
+              [
+                "A",
+                "?x"
+              ]
+            ],
+            [
+              [
+                "B",
+                "?x"
+              ]
+            ]
+          ]
+        ],
+        "goal": [
+          [
+            "C",
+            "a"
+          ]
+        ],
+        "initial": 1,
+        "profile": "SG05-P3-FIXED-NAMED-CERT-v0",
+        "rules": []
+      }
+    },
+    "two_step": {
+      "certificate": {
+        "goal_binding": {},
+        "initial_closure": 1,
+        "initial_trace": [],
+        "kind": "PATH",
+        "path": [
+          {
+            "binding": {
+              "?x": "a"
+            },
+            "closure_trace": [],
+            "delta": 4,
+            "from": 1,
+            "rule": 0,
+            "to": 5
+          },
+          {
+            "binding": {
+              "?x": "a"
+            },
+            "closure_trace": [],
+            "delta": 16,
+            "from": 5,
+            "rule": 1,
+            "to": 21
+          }
+        ],
+        "problem": "ea78791af75efc52e76c1aaaa737d172c8a5f013456a079112a79b8c6d32812c"
+      },
+      "instance": {
+        "constraints": [],
+        "evolution": [
+          [
+            [
+              [
+                "A",
+                "?x"
+              ]
+            ],
+            [
+              [
+                "B",
+                "?x"
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                "B",
+                "?x"
+              ]
+            ],
+            [
+              [
+                "C",
+                "?x"
+              ]
+            ]
+          ]
+        ],
+        "goal": [
+          [
+            "C",
+            "a"
+          ]
+        ],
+        "initial": 1,
+        "profile": "SG05-P3-FIXED-NAMED-CERT-v0",
+        "rules": []
+      }
+    },
+    "wide_cover": {
+      "certificate": {
+        "initial_closure": 0,
+        "initial_trace": [],
+        "kind": "COVER",
+        "problem": "f8026137f6e754b1c772d48a598d10c1846a021e66074692323a1bec4d39ec37",
+        "states": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ]
+      },
+      "instance": {
+        "constraints": [],
+        "evolution": [
+          [
+            [],
+            [
+              [
+                "A",
+                "a"
+              ]
+            ]
+          ],
+          [
+            [],
+            [
+              [
+                "A",
+                "b"
+              ]
+            ]
+          ],
+          [
+            [],
+            [
+              [
+                "B",
+                "a"
+              ]
+            ]
+          ],
+          [
+            [],
+            [
+              [
+                "B",
+                "b"
+              ]
+            ]
+          ],
+          [
+            [],
+            [
+              [
+                "C",
+                "a"
+              ]
+            ]
+          ],
+          [
+            [],
+            [
+              [
+                "C",
+                "b"
+              ]
+            ]
+          ]
+        ],
+        "goal": [
+          [
+            "R",
+            "a",
+            "b"
+          ]
+        ],
+        "initial": 0,
+        "profile": "SG05-P3-FIXED-NAMED-CERT-v0",
+        "rules": []
+      }
+    }
+  }
+}
