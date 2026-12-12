@@ -1,0 +1,41 @@
+{
+  "profile": "SG08-P1-PORTFOLIO-v0",
+  "status": "PASS",
+  "counts": {
+    "F01": 3341,
+    "F02": 7,
+    "F03": 1285,
+    "F04": 50,
+    "F05": 22,
+    "F06": 17,
+    "F07": 31,
+    "F08": 12,
+    "F09": 5,
+    "F10": 3378,
+    "F11": 38,
+    "F12": 258
+  },
+  "total": 8444,
+  "hosts": 257,
+  "dpo": {
+    "admitted": 782,
+    "refused": 250
+  },
+  "limits": {
+    "families": 12,
+    "principalFamilies": 3,
+    "terms": 2,
+    "hostEdges": 8,
+    "dpoTemplates": 4,
+    "termVertices": 3,
+    "groundAtoms": 3,
+    "scopeDepth": 1
+  },
+  "notes": [
+    "Dependent assertions; no universal proof from counts",
+    "B decoder exact on generated image and selected malformed slots, not generic raw parser",
+    "C root record codec; nested scope tested by finite formulas, not general C decoder",
+    "DPO incidence lift uses typed exact-image subgraphs and prescribed fresh IDs, not arbitrary graph matching",
+    "No external source authenticity or production adapter"
+  ]
+}

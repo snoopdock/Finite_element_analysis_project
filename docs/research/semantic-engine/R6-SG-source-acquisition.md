@@ -106,3 +106,7 @@ Owner supplied SG-R05 final published 25-page PDF, SHA256 4d456a41656346be6b61cb
 
 ## 2026-12-12 — SG07 consolidation and SG08 source readiness
 [Reconciliation](SG07-three-pass-reconciliation.md): SG-R09 mounted 22-page published chapter SHA256 2b4fc8f81f03ee9b46817748a3a2a5f3c0cae53ab130e30df879e0b547749b03 freshly matches registered intake. Nine research artifact hashes checked against exact local evidence packages. No fresh full primary review or experiment; prior supplementary proof/visual, nonmonic context and actual GROOVE grammar gaps remain. SG08 uses existing SG01–07 and R5 sources, no new core source required or acquired. SG-R05 full native proof and SG-R07 visual/hardness, SG-R08 final-version/narrowing and SG06 scope exceptions retained as profile restrictions. No PDF committed; no synthesis initiated.
+
+
+## 2026-12-12 — SG08 Pass 1 synthesis evidence
+[Manifest and report](supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass1.md): reopened pinned R6 roadmap, SG01–07 reconciliations, SG01/02 LR3 selected sections, S07/S11-I3 selected R5 sections, MF bodies and S12 proposal. No fresh core PDF hash or full prior source collation, no new required source. Six exact ScholarGPT DOI records/abstracts (W2010883554, W1979514837, W4403214586, W2079370090, W2154286698, W1887871432); additional institution/CQ conceptual corroboration only. Web institutional/journal abstract cross-check; no fresh supplemental proof/PDF. Prior SG-R05, SG-R07, SG-R08 and GROOVE/Isabelle residuals remain. Pass 2 pending.
