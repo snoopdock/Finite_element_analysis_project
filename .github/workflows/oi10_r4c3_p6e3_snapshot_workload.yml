@@ -1,0 +1,166 @@
+name: OI-10 P6e.3 Snapshot Witness Workload Qualification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  workload:
+    name: P6e.3 full repository / ${{ matrix.backend }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        backend: [networkx, scipy, igraph]
+    steps:
+      - name: Checkout exact correction candidate
+        uses: actions/checkout@v4
+        with:
+          ref: d5e1407a16d95b1dc078e56eafa34f7e8283e65b
+          path: source
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify source and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p p6-evidence
+          {
+            test "$(git -C source rev-parse HEAD)" = "d5e1407a16d95b1dc078e56eafa34f7e8283e65b"
+            test "$(git -C source rev-parse 'HEAD^{tree}')" = "09e1532412248dc316ae1b52df6fc495979433fa"
+            test "$(git -C source rev-parse 'HEAD:tests/semantic_graph/test_m74_full_repository_task_campaign.py')" = "d5a616f9db751bd7b6221aeed8fdefee670cbafb"
+            echo "source_commit=$(git -C source rev-parse HEAD)"
+            echo "source_tree=$(git -C source rev-parse 'HEAD^{tree}')"
+            echo "workload_blob=$(git -C source rev-parse 'HEAD:tests/semantic_graph/test_m74_full_repository_task_campaign.py')"
+            python --version
+            python -m pip install -r source/requirements.txt
+            python -m pip install 'jsonschema>=4.20,<5'
+          } 2>&1 | tee p6-evidence/setup.log
+
+      - name: Execute actual full-repository workload with retained evidence
+        shell: bash
+        env:
+          P6_BACKEND: ${{ matrix.backend }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib
+          import importlib.util
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import xml.etree.ElementTree as ET
+
+          root = Path("source").resolve()
+          out = Path("p6-evidence").resolve()
+          sys.dont_write_bytecode = True
+          harness_path = root / "docs/audit-engine/regression-campaign/run_p6_batch.py"
+          spec = importlib.util.spec_from_file_location("p6_harness", harness_path)
+          harness = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(harness)
+          backend = os.environ["P6_BACKEND"]
+          test_path = "tests/semantic_graph/test_m74_full_repository_task_campaign.py"
+          name = "test_m74_full_repository_source_derived_task_campaign[" + backend + "]"
+          nodeid = test_path + "::" + name
+          report = {
+              "schema": "oi10-r4c3-p6e3-workload/v1",
+              "qualification": "bounded_actual_candidate_workload_not_promotion",
+              "status": "error",
+              "backend": backend,
+              "nodeid": nodeid,
+              "source_commit": harness.git(root, "rev-parse", "HEAD").decode().strip(),
+              "source_tree": harness.git(root, "rev-parse", "HEAD^{tree}").decode().strip(),
+              "workload_blob": harness.git(root, "rev-parse", "HEAD:" + test_path).decode().strip(),
+              "runner_sha256": harness.sha(harness_path),
+              "github_run_id": os.getenv("GITHUB_RUN_ID"),
+              "github_run_attempt": os.getenv("GITHUB_RUN_ATTEMPT"),
+              "github_workflow_sha": os.getenv("GITHUB_WORKFLOW_SHA"),
+              "python": sys.version,
+              "requirements_sha256": harness.sha(root / "requirements.txt"),
+              "pyproject_sha256": harness.sha(root / "pyproject.toml"),
+          }
+          try:
+              harness.require(backend in ("networkx", "scipy", "igraph"), "backend")
+              harness.require(report["source_commit"] == "d5e1407a16d95b1dc078e56eafa34f7e8283e65b"
+                  and report["source_tree"] == "09e1532412248dc316ae1b52df6fc495979433fa"
+                  and report["workload_blob"] == "d5a616f9db751bd7b6221aeed8fdefee670cbafb", "source_identity")
+              harness.require(not harness.git(root, "status", "--porcelain", "--untracked-files=no"),
+                  "source_not_clean")
+              harness.require(not os.getenv("PYTEST_ADDOPTS")
+                  and not os.getenv("AE32C_M74_BACKEND"), "unexpected_selection_override")
+              with (out / "dependencies.txt").open("wb") as stream:
+                  subprocess.run([sys.executable, "-m", "pip", "freeze", "--all"],
+                      stdout=stream, stderr=subprocess.STDOUT, check=True, timeout=60)
+              argv = [sys.executable, "-m", "pytest", nodeid]
+              collect = harness.run_command(argv + ["--collect-only", "-q"], root,
+                  out / "collection.log", 180)
+              report["collection"] = collect
+              nodes = [line for line in (out / "collection.log").read_text(
+                  encoding="utf-8", errors="replace").splitlines()
+                  if line.startswith("tests/") and "::" in line]
+              harness.write_json(out / "collected_nodeids.json", nodes)
+              harness.require(collect["status"] == "passed" and nodes == [nodeid],
+                  "exact_workload_collection")
+              run = harness.run_command(argv + ["-s", "-o", "faulthandler_timeout=60",
+                  "-vv", "-ra", "--tb=short", "--durations=20", "-o", "junit_family=xunit1",
+                  "--junitxml", str(out / "results.xml")], root, out / "execution.log", 600)
+              report["execution"] = run
+              report["status"] = run["status"]
+              xml = out / "results.xml"
+              report["junit_counts"] = None
+              if xml.is_file():
+                  cases = list(ET.parse(xml).iter("testcase"))
+                  report["junit_counts"] = {
+                      "testcase_elements": len(cases),
+                      "failures": sum(c.find("failure") is not None for c in cases),
+                      "errors": sum(c.find("error") is not None for c in cases),
+                      "skipped": sum(c.find("skipped") is not None for c in cases),
+                  }
+                  harness.require(len(cases) == 1 and cases[0].get("name") == name
+                      and cases[0].get("file") == test_path, "workload_junit_identity")
+              if run["status"] == "passed":
+                  harness.require(report["junit_counts"] == {
+                      "testcase_elements": 1, "failures": 0, "errors": 0, "skipped": 0},
+                      "workload_not_executed_and_passed")
+              report["tracked_source_status_after"] = harness.git(
+                  root, "status", "--porcelain", "--untracked-files=no").decode()
+              harness.require(not report["tracked_source_status_after"], "tracked_source_changed")
+          except Exception as exc:
+              report["status"] = "error"
+              report["error"] = type(exc).__name__ + ": " + str(exc)
+          finally:
+              report["files"] = {p.name: {"sha256": harness.sha(p), "size_bytes": p.stat().st_size}
+                  for p in sorted(out.iterdir()) if p.is_file()
+                  and p.name not in ("batch_report.json", "batch_report.sha256")}
+              harness.write_json(out / "batch_report.json", report)
+              (out / "batch_report.sha256").write_text(
+                  harness.sha(out / "batch_report.json") + "  batch_report.json\n", encoding="ascii")
+              print(json.dumps(report, sort_keys=True), flush=True)
+              for log in ("collection.log", "execution.log"):
+                  p = out / log
+                  if p.is_file():
+                      with p.open("rb") as stream:
+                          stream.seek(max(0, p.stat().st_size - 24000))
+                          print(log + " tail:\n" + stream.read().decode("utf-8", errors="replace"))
+          sys.exit(0 if report["status"] == "passed" else 1)
+          PY
+
+      - name: Upload workload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p6e3-${{ matrix.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: p6-evidence/
+          if-no-files-found: warn
+          retention-days: 30
