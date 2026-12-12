@@ -86,3 +86,7 @@ Owner-directed methodology supersedes the earlier two-round ceiling: minimum thr
 
 ## 2026-12-12 — SG07 Pass 1
 [Report](supplemental-research/R6-SG/SG07/R6-SG_SG07_Pass1.md) completes scoped first-pass examination: finite monic DPO, exact gluing and admissibility, 12 families, 771 host configurations, 4 fixed executable templates (replace, delete_source, extend, subdivide), <=12 vertices, 50681 dependent assertions. Retain four-template inventory cumulatively; source examples beyond this scope analytic only. Seven local MF and seven OI groups pending reconciliation, canonical 156 PENDING/452 historical unchanged. P2/P3 and SG08 unopened, SG-R05 deferred, Approach B/QF/S00 held, no production changes.
+
+
+## 2026-12-12 — SG07 Pass 2
+[Report](supplemental-research/R6-SG/SG07/R6-SG_SG07_Pass2.md) completes scoped second examination: independence and conflicts, fixed-context diamonds, nonconfluence witness, exact invariant precondition and semantic interference. Four cumulative templates unchanged, 12 numbered families, ≤12 vertices, bounded pairs. 113,403 P2 assertions, 164,084 cumulative dependent checks. 14 local MF and OI groups each, canonical 156/452 unchanged. Pass 3 independent serialized replay and coverage remain open. No SG08, production or Approach B/QF/S00 activation.

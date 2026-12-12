@@ -1,0 +1,100 @@
+{
+  "assertions": 113403,
+  "conflict_overlap_types": 6,
+  "families": {
+    "F01 residual equivalence": 23862,
+    "F02 fixed-context diamond": 18159,
+    "F03 survivor frame": 18159,
+    "F04 vertex cap": 18159,
+    "F05 edge delta": 18159,
+    "F06 conflict witness": 5703,
+    "F07 overlap applicability": 5703,
+    "F08 complete conflict overlap types": 1,
+    "F09 semantic independence counterexample": 1,
+    "F10 exact preservation condition": 5493,
+    "F11 overlap conflict": 3,
+    "F12 repeated event": 1
+  },
+  "hosts": 771,
+  "overlaps": [
+    [
+      "delete_source",
+      "extend",
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      0
+    ],
+    [
+      "delete_source",
+      "subdivide",
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      0
+    ],
+    [
+      "extend",
+      "subdivide",
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      0
+    ],
+    [
+      "replace",
+      "delete_source",
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      0
+    ],
+    [
+      "replace",
+      "extend",
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      0
+    ],
+    [
+      "replace",
+      "subdivide",
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      0
+    ]
+  ],
+  "pairs": {
+    "conflicting": 5703,
+    "independent": 18159,
+    "pairs": 23862
+  },
+  "profile": "SG07-P2-MONIC-DPO-v0",
+  "status": "PASS",
+  "templates": [
+    "replace",
+    "delete_source",
+    "extend",
+    "subdivide"
+  ]
+}

@@ -94,3 +94,7 @@ Owner supplied SG-R05 final published 25-page PDF, SHA256 4d456a41656346be6b61cb
 
 ## SG07 Pass 1 source record — 2026-12-12
 [Report](supplemental-research/R6-SG/SG07/R6-SG_SG07_Pass1.md). Exact SG-R09 22-page published chapter SHA256 2b4fc8f81f03ee9b46817748a3a2a5f3c0cae53ab130e30df879e0b547749b03 matched; §§1–8 extracted, PDF pp7–8 and 13 visually inspected (Figs1–3,6). Prop1 x≠y verified visually; p98 finite-state qualification (parallel message multiplicity) not author-confirmed erratum, actual bundled GROOVE grammar not retrieved/run. ScholarGPT 1879 results/25 retrieved, 8 targeted lookups (7 successful; book DOI lookup 404), selected publisher abstracts. Söldner/Plump 2024 W4403214586 mechanised DPO and Fritsche et al. 2026 W4396945168 repair-ranking abstract context; Habel/Pennemann and Habel/Müller/Plump, Löwe, Plump 2005 related records. No full supplementary proofs or mandatory new lineage, no PDF committed.
+
+
+## SG07 Pass 2 source examination — 2026-12-12
+[Report](supplemental-research/R6-SG/SG07/R6-SG_SG07_Pass2.md). Exact SG-R09 registered PDF hash matched; §§2,6,7.2,8 reopened, p89 rendered and inspected. Tutorial explicitly omits critical-pair theory. ScholarGPT 36,729 matches, 25 retrieved, five lookups; Söldner/Plump 2024 §4 and Habel/Pennemann 2009 §7 selected text read, Habel/Müller/Plump 2001 and Plump 2005 abstracts inspected, NAC source metadata only. Web PDF screenshots failed. No full supplementary proofs or new mandatory source lineage. P1 leader-election finite-state source qualification remains open.
