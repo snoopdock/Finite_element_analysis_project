@@ -114,3 +114,8 @@ Owner supplied SG-R05 final published 25-page PDF, SHA256 4d456a41656346be6b61cb
 
 ## 2026-12-12 — SG08 Pass 2 final source correspondence
 [Pass 2](supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass2.md) reopens P1 corpus and selected canonical records; targeted supplied SG-R09 PDF pp6–8 (printed 88–90; figures 2–3 visually checked), SHA256 2b4fc8f81f03ee9b46817748a3a2a5f3c0cae53ab130e30df879e0b547749b03; SG-R08 PDF pp7–8 (printed 4–5; sharing diagram inspected), SHA256 986df1d956bd4cf5c61ebfe99743f37ba0b46abc4b53e0e3364b5e433a24e0dd. Six existing ScholarGPT DOI records/abstracts repeated, same LS2/4/5/8/9, institutional/journal corroboration. No new core source, no full new PDF collation, no 1998–1999 identity claim. Prior proof/visual/version residuals retained. SGFS v0.1 and S12 review complete as research outputs; no admission.
+
+
+## 2026-12-12 — SG08 exceptional Pass 3 source correspondence
+
+Same six ScholarGPT DOI records/abstracts retrieved, same LS2/LS4/LS5/LS8/LS9. Targeted published Söldner–Plump 2024 PDF textual Thms 3.8–3.9 printed 3:25–3:27 (https://lmcs.episciences.org/14420/pdf), independent university published-version mirror; screenshot access failed for publisher and mirror, no fresh visual collation claimed. Habel–Pennemann publisher abstract checked. No new core lineage, no fresh complete SG-R01–09 review or hash verification; SG-R08 report/final edition and earlier source/proof/visual residuals remain. [P3 report §5](supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass3.md). No source-backed theorem upgraded to qualified.

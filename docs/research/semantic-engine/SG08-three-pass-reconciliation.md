@@ -1,0 +1,7 @@
+# SG08 — exceptional three-pass reconciliation
+
+2026-12-12 | ACCEPTED_WITHIN_SCOPE research only. Owner authorized P3, superseding SG08-specific two-round stop only. [P1](supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass1.md), [P2](supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass2.md), [P3](supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass3.md), [SGFS v0.1](SGFS-v0.1.md).
+
+P1 8444 and P2 19810 historical dependent checks not replayed; P3 10697 checks twice identical in same environment; cumulative 38951 reported. 257 same hosts, four same DPO templates, 1032 match cases/782 admitted/250 refused, 5466 mutations, 576 result combinations. Seven previous checker boundary counterexamples reproduced and refused with added admission gates. No new comparative family, source lineage or template; eight existing families exercised. Same six ScholarGPT records/abstracts and five LS codes; selected published Söldner–Plump theorem text, screenshot attempts failed. No full prior source review or Isabelle execution. P3 report records limits.
+
+169 atomic and 452 historical groups unchanged, all PENDING; no new candidate or official OI. S12 original 25/conditional 24 membership retained; RR canonical receipt rule proposed to align exactly with MF-A-0044, RE alternative explicitly separate. Prior SG03/SG06 residuals unresolved, SG07 actual adapter/guard/history and resource governance open. No QF/S00/Approach B/Supervisor/engineering authorization. Stop at three passes.

@@ -1,0 +1,39 @@
+{
+  "profile": "SG08-P3-v0",
+  "status": "PASS",
+  "counts": {
+    "F01": 1862,
+    "F03": 5,
+    "F04": 4,
+    "F06": 257,
+    "F07": 455,
+    "F10": 7536,
+    "F11": 577,
+    "F12": 1
+  },
+  "total": 10697,
+  "hosts": 257,
+  "dpo": {
+    "cases": 1032,
+    "accepted": 782,
+    "refused": 250,
+    "mutations": 5466
+  },
+  "outcomeCombinations": 576,
+  "priorBoundaryCounterexamples": [
+    "F03 string IDs",
+    "F03 duplicate record IDs",
+    "F04 string atom",
+    "F07 string snapshot",
+    "F10 recycled deleted ID",
+    "F10 historical allocated ID",
+    "F10 unsupported self-consistent version"
+  ],
+  "notes": [
+    "Exact selected P2 functions transcribed; oldValid preserves acceptance predicate and changes failure message only",
+    "F11 old consumer lacks evidence inputs, limitation not violation of prevalidated-call contract",
+    "F12 schema discriminator only; general proof in report",
+    "Same hosts/templates, not generic backend or parser",
+    "Ledger completeness/authenticity and grounding externally assumed"
+  ]
+}

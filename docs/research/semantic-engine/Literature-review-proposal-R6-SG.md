@@ -106,3 +106,8 @@ Owner-directed methodology supersedes the earlier two-round ceiling: minimum thr
 
 ## 2026-12-12 — SG08 Pass 2 and scoped synthesis close
 [Reconciliation](SG08-two-pass-reconciliation.md), [SGFS v0.1](SGFS-v0.1.md), [Pass 2](supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass2.md). Two rounds/12 shared fixture families/3 principal families, P2 19,810 dependent assertions across two scripts each repeated identically in same environment, four original DPO templates; no new core lineage. One distinct pending candidate 0169; 168 prior bodies and 452 historical groups preserved, 169 PENDING. S12 original 25 retained, narrower 24 proposed conditional on exact positive-length read-only B operation; owner review, no freeze. Prior SG03/SG06 residuals, actual adapter, budget, source completeness and independent qualification open. No third SG08 round, Approach B/QF/S00/Supervisor/engineering held.
+
+
+## 2026-12-12 — SG08 exceptional Pass 3
+
+Owner explicitly authorized third synthesis pass (SG08 only). [P3 report](supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass3.md), [three-pass reconciliation](SG08-three-pass-reconciliation.md), [SGFS v0.1 with P3 clarification](SGFS-v0.1.md). Seven P2 checker boundary counterexamples, 10,697 dependent assertions twice identical, same 257 hosts/four templates, no new family/source; 38,951 cumulative reported, not independent proofs. All 169 atomic and 452 historical groups preserved, no new candidate. S12 RR proof inventory aligned with MF-A-0044, 25/24 proposals unchanged and not frozen. Research accepted within scope; actual adapters, provenance/coverage and independent qualification open. Prior SG03/SG06 residuals retained; no additional pass or engineering/QF/S00/Approach B/Supervisor activation.
