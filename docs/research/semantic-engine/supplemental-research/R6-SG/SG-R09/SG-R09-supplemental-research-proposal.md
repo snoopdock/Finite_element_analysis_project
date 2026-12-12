@@ -77,3 +77,7 @@ SG07/SG08 remain closed within declared research scope. Current 169 pending atom
 
 ## 2026-12-12 — Pass 1 outcome
 [Pass 1](SG-R09_Pass1.md) completed within supplementary research scope. Two distinct source-example rule templates, three of eight families, 1116 assertions including 518 adverse controls; exact PDF and script/results integrity. No new canonical ID; all previous candidate dispositions PENDING. P2 proposed next, reuse existing templates where possible and no more than two additional cumulative supplementary templates; preserve caps. P3 native GROOVE archive unresolved. Establishment commit cd02a9a49082f45efdd9920e9790e5a462e6978c actual parent ac2e28adc68ec8c4bb8b87c7845977b23656cdf4 (intervening Graphify snapshots preserved; preceding proposal's parent 3110d7f was preparation baseline). No new qualification/engineering.
+
+
+## 2026-12-12 — Pass 2 outcome
+[Pass 2](SG-R09_Pass2.md) complete within supplementary research scope. Four cumulative executable templates (shift,sum_product,inc,double), six of eight named families, 3461 new dependent checks; P1 1116 regression exact and excluded from new total. No new canonical ID; all previous candidate dispositions PENDING. P3 may reuse fixed inventory only; new templates require explicit scope amendment. Native GROOVE archive unresolved, no fresh archive retry in P2. Preserve execution timeout and all other scope/qualification fences. No engineering or SG07/08 reopening.

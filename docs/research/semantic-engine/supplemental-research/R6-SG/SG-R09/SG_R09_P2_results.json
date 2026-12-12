@@ -1,0 +1,39 @@
+{
+  "profile": "SG-R09-P2-v1",
+  "status": "PASS",
+  "counts": {
+    "S04": 43,
+    "S05": 913,
+    "S06": 2505
+  },
+  "total": 3461,
+  "stats": {
+    "guard_pairs": 3,
+    "both_orders": 2,
+    "unequal_orders": 2,
+    "blocked_orders": 1,
+    "nac_cases": 160,
+    "nac_refused": 100,
+    "produce_forbid": 50,
+    "censuses": 400,
+    "mixed": 52,
+    "empty": 24,
+    "unknown": 1,
+    "joint_unsafe": 16,
+    "mutations": 9
+  },
+  "limits": {
+    "vertices": 6,
+    "edges": 12,
+    "values": "0..16",
+    "new_templates": 2,
+    "cumulative_templates": 4,
+    "max_steps": 2,
+    "inventory": "inc,double only"
+  },
+  "notes": [
+    "Dependent checks; finite selected census, no general NAC compiler or invariant proof.",
+    "P1 shift reused, no new shift template.",
+    "Unknown on value cap or incomplete census; no authority or historical ledger."
+  ]
+}
