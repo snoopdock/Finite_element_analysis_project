@@ -1,0 +1,149 @@
+{
+  "assertions": {
+    "F01": 1702,
+    "F02": 1570,
+    "F03": 4307,
+    "F04": 2724,
+    "F05": 681,
+    "F06": 2154,
+    "F07": 7187,
+    "F08": 1362,
+    "F09": 6232,
+    "F10": 2042,
+    "F11": 1963,
+    "F12": 3140
+  },
+  "bounds": {
+    "F12_prop4": "Boolean composition only; no native graph constructed",
+    "domain_sizes": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "max_areas": 8,
+    "max_connectors": 10,
+    "max_depth": 3,
+    "max_segments": 8,
+    "max_spots": 8,
+    "signature": {
+      "P": 1,
+      "Q": 1,
+      "R": 2
+    }
+  },
+  "cases": {
+    "F01": 680,
+    "F02": 784,
+    "F03": 1614,
+    "F04": 1360,
+    "F05": 340,
+    "F06": 1076,
+    "F07": 1020,
+    "F08": 680,
+    "F09": 2772,
+    "F10": 680,
+    "F11": 784,
+    "F12": 1568
+  },
+  "cross_family_assertions": 1,
+  "details": {
+    "collapse_admitted": {
+      "blank": {
+        "middle_transport": {},
+        "promoted_area": "r",
+        "removed_areas": [
+          "a",
+          "b"
+        ]
+      },
+      "blank_through": {
+        "middle_transport": {
+          "u": "x"
+        },
+        "promoted_area": "r",
+        "removed_areas": [
+          "a",
+          "b"
+        ]
+      },
+      "inner_child_preserved": {
+        "middle_transport": {
+          "u": "x"
+        },
+        "promoted_area": "r",
+        "removed_areas": [
+          "a",
+          "b"
+        ]
+      },
+      "odd_parent": {
+        "middle_transport": {
+          "n_u": "n_x"
+        },
+        "promoted_area": "a",
+        "removed_areas": [
+          "n_a",
+          "n_b"
+        ]
+      },
+      "two_anchors_separate": {
+        "middle_transport": {
+          "u": "x",
+          "v": "y"
+        },
+        "promoted_area": "r",
+        "removed_areas": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    "collapse_rejections": [
+      "unbound or multiple anchors",
+      "unbound or multiple anchors",
+      "not empty intermediary",
+      "not empty intermediary",
+      "not empty intermediary"
+    ],
+    "open_boundary_cases": 4802
+  },
+  "families": 12,
+  "p1_regression_assertions": 27108,
+  "p1_script_sha256": "3545cdb8baf73673e1c61c1204f0d91308025293feb36044ae0d0b485c3685cb",
+  "profile": "SG04-BETA-SCOPED-SEGMENTS-P2-v0",
+  "runtime": "3.13.5",
+  "status": "PASS",
+  "total_assertions": 35065,
+  "total_cases": 13358,
+  "witnesses": {
+    "F07_global_merge": {
+      "P": [
+        0
+      ],
+      "Q": [
+        1
+      ],
+      "R": [],
+      "n": 2
+    },
+    "F09_multi_anchor_guard": {
+      "P": [
+        0
+      ],
+      "Q": [
+        1
+      ],
+      "R": [],
+      "n": 2
+    },
+    "F09_unbound_universal_vs_existential": {
+      "P": [
+        0
+      ],
+      "Q": [],
+      "R": [],
+      "n": 2
+    }
+  }
+}

@@ -50,3 +50,7 @@ Current SG-R03 PDF 427 pages, SHA256 498a8fa8050f5e4957d3dd406cad161b9655baefdc9
 
 ## SG04 first-pass source record — 2026-12-12
 [SG04 P1](supplemental-research/R6-SG/SG04/R6-SG_SG04_Pass1.md). Owner-supplied SG-R04 original 55 pages reopened, SHA256 156fa0b61765524374f4998088c7729199e49a224f54024253c6f638424c100c matches intake; selected original diagrams inspected. SG-R06 publisher HTML §§1–6 read, exact DOI confirmed ScholarGPT W3158995209, SG-R04 W2090696193; previous SG-R06 Library copy located but raw/image access refused, publisher PDF screenshots unavailable. No new lineages, no raw source PDFs in Git, no full modern diagram collation.
+
+
+## SG04 Pass 2 source re-examination — 2026-12-12
+[Report](supplemental-research/R6-SG/SG04/R6-SG_SG04_Pass2.md). SG-R04 supplied 55-page source reopened and hash matched; selected original conventions and transformation figures inspected. SG-R06 publisher HTML §§4–6 and notes 4/13 re-examined; ScholarGPT exact DOI records W2090696193 and W3158995209 confirmed after independent reconstruction. Bologna PDF URL still inaccessible, modern image/raw byte collation deferred. No new core sources, no PDFs committed. Our normalizer/collapse theorem is a restricted reconstruction, not a source-reported native calculus.
