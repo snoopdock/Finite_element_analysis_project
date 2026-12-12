@@ -1,0 +1,28 @@
+{
+  "schema": "oi10-r4c3-p6e-test-migration/v1",
+  "historical_evidence_status": "historical measurements retained; current outcomes require new execution",
+  "records": [
+    {
+      "path": "tests/structural_organization/test_f2e4_edge_projection.py",
+      "historical_commit": "3a4683c587aea02da406189d0b975d101a726d0b",
+      "historical_blob": "04cfb7fe5bda05b5fa1fb52f0ae36e2be4e6b565",
+      "current_commit": "043f7e875b87c6194f9bd1bc82ec409b1d13f8ea",
+      "current_blob": "5c30881b7ff753cabfe05c2af43e111901d2d5a2",
+      "old_span": "    # Exact inverse of the only two source edits, independently compare old blob.",
+      "new_span": "    # P6d exact inverse: recover the measured F2e4-era identity implementation\n    # before applying the original two inverse operations below. No waiver.\n    new_tail = b\"def _sort_graph_records(records, prefix):\\n    \\\"\\\"\\\"Preserve the legacy total key, encoding only tied primary keys.\\n\\n    Every record is still encoded by the final canonical payload hash.\\n    For non-plain-string identity fields retain the legacy eager ordering;\\n    direct construction of the public mutable model need not validate IDs.\\n    \\\"\\\"\\\"\\n    keyed = [(prefix(record), record) for record in records]\\n    if any(type(value) is not str for key, _ in keyed for value in key):\\n        return sorted(records, key=lambda record: (*prefix(record), _canonical_json(record)))\\n\\n    keyed.sort(key=lambda pair: pair[0])\\n    ordered = []\\n    for _, group in groupby(keyed, key=lambda pair: pair[0]):\\n        rows = [record for _, record in group]\\n        if len(rows) > 1:\\n            rows.sort(key=_canonical_json)\\n        ordered.extend(rows)\\n    return ordered\\n\\n\\ndef graph_fingerprint(graph: SemanticGraph) -> str:\\n    \\\"\\\"\\\"Return a content fingerprint independent of insertion ordering.\\\"\\\"\\\"\\n\\n    payload = graph.to_dict()\\n    payload[\\\"nodes\\\"] = _sort_graph_records(\\n        payload[\\\"nodes\\\"], lambda value: (value[\\\"id\\\"], value[\\\"type\\\"]),\\n    )\\n    payload[\\\"edges\\\"] = _sort_graph_records(\\n        payload[\\\"edges\\\"], lambda value: (value[\\\"source\\\"], value[\\\"target\\\"], value[\\\"relation\\\"]),\\n    )\\n    return deterministic_id(\\\"graph\\\", payload, length=32)\\n\"\n    old_tail = b\"def graph_fingerprint(graph: SemanticGraph) -> str:\\n    \\\"\\\"\\\"Return a content fingerprint independent of insertion ordering.\\\"\\\"\\\"\\n\\n    payload = graph.to_dict()\\n    payload[\\\"nodes\\\"] = sorted(\\n        payload[\\\"nodes\\\"],\\n        key=lambda value: (\\n            value[\\\"id\\\"],\\n            value[\\\"type\\\"],\\n            _canonical_json(value),\\n        ),\\n    )\\n    payload[\\\"edges\\\"] = sorted(\\n        payload[\\\"edges\\\"],\\n        key=lambda value: (\\n            value[\\\"source\\\"],\\n            value[\\\"target\\\"],\\n            value[\\\"relation\\\"],\\n            _canonical_json(value),\\n        ),\\n    )\\n    return deterministic_id(\\\"graph\\\", payload, length=32)\\n\"\n    import_line = b\"from itertools import groupby\\n\"\n    assert legacy.count(new_tail) == 1 and legacy.endswith(new_tail)\n    assert legacy.count(import_line) == 1\n    legacy = legacy.replace(new_tail, old_tail).replace(import_line, b\"\")\n    assert hashlib.sha1(b\"blob \"+str(len(legacy)).encode()+b\"\\0\"+legacy).hexdigest() == \"6f6e9c5599ecf0cd1523c3b2eebe645d924fbac8\"\n    # Exact inverse of the only two source edits, independently compare old blob.",
+      "scope": "test_exact_production_delta_and_neutral_dependency",
+      "historical_cases": 5
+    },
+    {
+      "path": "tests/structural_organization/test_f2k6c2_mutation_conformance.py",
+      "historical_commit": "043f7e875b87c6194f9bd1bc82ec409b1d13f8ea",
+      "historical_blob": "faf255f72cd388d47f6d01ee2a8f01e2d5af5022",
+      "current_commit": null,
+      "current_blob": "646da806e333aa256f53d94f9f2412a34345dbdb",
+      "old_span": "    for path,sha,count in RESTORED:\n        assert prior.blob(path) == sha and count > 0\n",
+      "new_span": "    from test_oi10_r4c3p6e_migration_and_guards import verify_migration\n    for path,sha,count in RESTORED:\n        assert count > 0\n        if path == \"tests/structural_organization/test_f2e4_edge_projection.py\":\n            verify_migration(path, sha)\n        else:\n            assert prior.blob(path) == sha\n",
+      "scope": "test_migration_inventory",
+      "historical_cases": null
+    }
+  ]
+}

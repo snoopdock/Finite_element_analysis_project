@@ -138,8 +138,13 @@ def test_migration_inventory(record_testsuite_property):
     assert sum(r[2] for r in RESTORED) == 318
     assert prior.targets("G3.0.57") == prior.targets("G3.0.56")+restored+[
         "tests/structural_organization/test_f2k6c2_mutation_conformance.py"]
+    from test_oi10_r4c3p6e_migration_and_guards import verify_migration
     for path,sha,count in RESTORED:
-        assert prior.blob(path) == sha and count > 0
+        assert count > 0
+        if path == "tests/structural_organization/test_f2e4_edge_projection.py":
+            verify_migration(path, sha)
+        else:
+            assert prior.blob(path) == sha
     assert all((ROOT/path).is_file() for path in PENDING)
     assert prior.blob("tests/structural_organization/test_f2k5a_reference_qualification.py") == "1f30eb1162f5c1106409d4d853f97d22d215c364"
     emit(record_testsuite_property,"migration",{"previously_measured_modules":RESTORED,

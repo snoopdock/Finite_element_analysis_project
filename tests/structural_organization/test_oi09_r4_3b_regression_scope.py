@@ -261,6 +261,13 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
     p6d_profile=profile("G3.0.107")
     assert p6d_profile["target_tests"]==p6c_profile["target_tests"]+[p6d_gate]
     assert p6d_profile["regression"]==p6c_profile["regression"]
+    p6e_gate="tests/structural_organization/test_oi10_r4c3p6e_migration_and_guards.py"
+    p6e_profile=profile("G3.0.108")
+    assert p6e_profile["target_tests"]==p6d_profile["target_tests"]+[p6e_gate]
+    assert p6e_profile["regression"]==p6d_profile["regression"]
+    assert len(modules)==501 and set(p6e_profile["target_tests"])<=modules
+    assert len(modules-set(p6e_profile["target_tests"]))==363
+    modules=modules-{p6e_gate}
     assert len(modules)==500 and set(p6d_profile["target_tests"])<=modules
     assert len(modules-set(p6d_profile["target_tests"]))==363
     modules=modules-{p6d_gate}
@@ -394,7 +401,7 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
         "source":git("rev-parse","HEAD").decode().strip(),
         "baseline_modules":87,"added_existing_modules":20,"scope_gate_modules":1,
         "tracked_test_modules":471,"target_modules":108,"deferred_modules":363,
-        "current_tracked_test_modules":500,"current_target_modules":137,"p6d_profile":"G3.0.107","p6d_gate":p6d_gate,"p6c_profile":"G3.0.106","p6c_gate":p6c_gate,"promotion_profile":"G3.0.102","promotion_regression_requested_by_profile":True,"p6_profile":"G3.0.103","p6a_profile":"G3.0.104","p6b_profile":"G3.0.105","p6b_graph2_expected_nodes":729,"p6_batch_count":13,"p6_deferred_paths":363,"model_gate":model_gate,"journal_gate":journal_gate,"bound_gate":bound_gate,"terminal_gate":terminal_gate,"checkpoint_gate":checkpoint_gate,"full_checkpoint_gate":full_checkpoint_gate,
+        "current_tracked_test_modules":501,"current_target_modules":138,"p6e_profile":"G3.0.108","p6e_gate":p6e_gate,"p6d_profile":"G3.0.107","p6d_gate":p6d_gate,"p6c_profile":"G3.0.106","p6c_gate":p6c_gate,"promotion_profile":"G3.0.102","promotion_regression_requested_by_profile":True,"p6_profile":"G3.0.103","p6a_profile":"G3.0.104","p6b_profile":"G3.0.105","p6b_graph2_expected_nodes":729,"p6_batch_count":13,"p6_deferred_paths":363,"model_gate":model_gate,"journal_gate":journal_gate,"bound_gate":bound_gate,"terminal_gate":terminal_gate,"checkpoint_gate":checkpoint_gate,"full_checkpoint_gate":full_checkpoint_gate,
         "next_gate":added_gate,"conservative_gate":conservative_gate,"certificate_gate":certificate_gate,
         "transition_gate":transition_gate,"order_gate":order_gate,"contract_gate":contract_gate,"decision_gate":decision_gate,"ordered_gate":ordered_gate,"canonical_gate":canonical_gate,"qualification_gate":qualification_gate,"catalog_gate":catalog_gate,"replay_gate":replay_gate,"archive_gate":archive_gate,"planning_gate":planning_gate,"integration_gate":integration_gate,"consumer_gate":consumer_gate,"admission_gate":admission_gate,"preparation_gate":preparation_gate,"lifecycle_gate":lifecycle_gate,"detached_lifecycle_gate":detached_gate,"route_gate":route_gate,
         "root_test_modules":68,"root_deferred_paths":sorted(root_modules),

@@ -155,7 +155,9 @@ for _path,_name,_procedure in SELECTED:
 
 def test_current_migration_inventory(record_testsuite_property):
     production.pin()
-    assert first.blob("tests/structural_organization/test_f2k6c2_mutation_conformance.py") == "faf255f72cd388d47f6d01ee2a8f01e2d5af5022"
+    from test_oi10_r4c3p6e_migration_and_guards import verify_migration
+    verify_migration("tests/structural_organization/test_f2k6c2_mutation_conformance.py",
+                     "faf255f72cd388d47f6d01ee2a8f01e2d5af5022")
     assert first.blob(WHOLE[0]) == WHOLE[1]
     paths = [r[0] for r in PARTIAL]
     assert len(paths) == len(set(paths)) == 8
