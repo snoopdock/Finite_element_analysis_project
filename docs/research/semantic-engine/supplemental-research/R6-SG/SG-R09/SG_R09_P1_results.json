@@ -1,0 +1,63 @@
+{
+  "profile": "SG-R09-P1-v1",
+  "status": "PASS",
+  "counts": {
+    "S01": 131,
+    "S02": 62,
+    "S03": 923
+  },
+  "total": 1116,
+  "figure4": {
+    "admitted": 51,
+    "refused": 75,
+    "mutations": 518
+  },
+  "figure5": {
+    "collapsed_admitted": 2,
+    "collapsed_refused": 3,
+    "distinct_admitted": 25
+  },
+  "source_example": {
+    "V": [
+      "u",
+      "v",
+      "w"
+    ],
+    "E": [
+      [
+        "a",
+        "u",
+        "v",
+        "A",
+        13
+      ],
+      [
+        "c",
+        "u",
+        "w",
+        "A",
+        5
+      ],
+      [
+        "newB",
+        "v",
+        "v",
+        "B",
+        7
+      ]
+    ]
+  },
+  "limits": {
+    "vertices": 6,
+    "edges": 12,
+    "input_samples": "0..4 plus 7,6,5",
+    "values": "0..16",
+    "templates": 2,
+    "steps": 1
+  },
+  "notes": [
+    "Dependent assertions; bounded fixed source diagrams, not generic DPO.",
+    "Producer and arithmetic oracle share admission grammar; no actual source/ledger trust.",
+    "Partial exact integer division is an isolated evaluator extension, not a third rewrite template."
+  ]
+}
