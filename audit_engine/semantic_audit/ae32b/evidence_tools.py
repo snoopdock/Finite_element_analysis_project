@@ -960,6 +960,46 @@ def build_tool_definitions() -> list[dict[str, Any]]:
     ]
 
 
+class _ConstructionGraph(SemanticGraph):
+    """Private append-only graph construction, not a public graph cache.
+
+    RepositoryEvidenceTools creates ordinary string IDs and admits every
+    node and edge through the inherited validation methods. Node attributes
+    may be updated during extraction; identity and membership may not.
+    Finish transfers the ordered lists to the ordinary mutable graph model
+    before any service or externally observable snapshot is initialized.
+    """
+
+    def __init__(self) -> None:
+        super().__init__()
+        self._nodes_by_id: dict[str, SemanticNode] = {}
+
+    def add_node(self, node: SemanticNode) -> None:
+        # Internal construction IDs are plain strings. Do not silently use
+        # custom equality/hash semantics as dictionary identity.
+        if isinstance(node.node_id, str) and type(node.node_id) is not str:
+            raise ValueError("Construction node IDs must be plain strings.")
+        super().add_node(node)
+        self._nodes_by_id[node.node_id] = node
+
+    def get_node(self, node_id: str) -> SemanticNode | None:
+        if type(node_id) is not str:
+            return super().get_node(node_id)
+        return self._nodes_by_id.get(node_id)
+
+    def finish(self) -> SemanticGraph:
+        # Detect accidental bypass of append-only membership or identity
+        # during construction. Attributes and order remain those of the
+        # original canonical lists, never dictionary iteration order.
+        if len(self.nodes) != len(self._nodes_by_id) or any(
+            type(node.node_id) is not str
+            or self._nodes_by_id.get(node.node_id) is not node
+            for node in self.nodes
+        ):
+            raise ValueError("Construction graph node index diverged.")
+        return SemanticGraph(nodes=self.nodes, edges=self.edges)
+
+
 class RepositoryEvidenceTools:
     """Build a deterministic source graph and expose safe, bounded query tools."""
 
@@ -1014,7 +1054,7 @@ class RepositoryEvidenceTools:
         # same-size edit that races immediately after its first read cannot
         # silently produce a mixed repository snapshot.
         self._validate_loaded_source_snapshot()
-        self.graph = SemanticGraph()
+        self.graph = _ConstructionGraph()
         self.node_metadata: dict[str, dict[str, Any]] = {}
         self.file_nodes: dict[str, str] = {}
         self.module_nodes: dict[str, str] = {}
@@ -1026,6 +1066,7 @@ class RepositoryEvidenceTools:
         self._edge_keys: set[str] = set()
         self.call_graph_stats: dict[str, Any] = {}
         self._build_graph()
+        self.graph = self.graph.finish()
         if self.skipped_non_utf8_files or self.structured_record_issues or self.module_identity_issues:
             self.evidence_index_status = "incomplete"
         self._context_backend_bypasses: Counter[str] = Counter()
