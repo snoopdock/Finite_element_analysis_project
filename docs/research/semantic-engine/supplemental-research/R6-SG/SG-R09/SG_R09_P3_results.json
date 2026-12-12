@@ -1,0 +1,45 @@
+{
+  "profile": "SG-R09-P3-v1",
+  "status": "PASS_SCOPED_NATIVE_BLOCKED",
+  "counts": {
+    "S07": 804,
+    "S08": 10
+  },
+  "total": 814,
+  "stats": {
+    "projection_cases": 400,
+    "closed_censuses": 25,
+    "states_across_censuses": 64,
+    "arcs_across_censuses": 64,
+    "temporal_vectors": 256,
+    "raw_terminating": 16,
+    "raw_nonterminating": 9,
+    "mutations": 7,
+    "partial_cases": 3,
+    "symmetry_classes": 15
+  },
+  "candidate_examinations": 1200,
+  "example": {
+    "start": [
+      0,
+      1
+    ],
+    "AG_P": true,
+    "AG_EF_Q": true,
+    "AF_Q": false,
+    "universal_GF_Q": false
+  },
+  "limits": {
+    "depth": 8,
+    "states": 2048,
+    "candidate_examinations": 10000,
+    "new_templates": 0,
+    "cumulative_templates": 4
+  },
+  "notes": [
+    "Selected inc/double only, complete cases double-only; no full four-rule state-space claim.",
+    "Direct row oracle transcribed from P2 semantics, not exact P1/P2 script replay.",
+    "Raw transitions and deadlock totalization separated; no fairness assumed.",
+    "Native GROOVE archive unavailable; S08 count discriminator not protocol execution."
+  ]
+}

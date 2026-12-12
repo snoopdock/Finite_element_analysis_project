@@ -81,3 +81,7 @@ SG07/SG08 remain closed within declared research scope. Current 169 pending atom
 
 ## 2026-12-12 — Pass 2 outcome
 [Pass 2](SG-R09_Pass2.md) complete within supplementary research scope. Four cumulative executable templates (shift,sum_product,inc,double), six of eight named families, 3461 new dependent checks; P1 1116 regression exact and excluded from new total. No new canonical ID; all previous candidate dispositions PENDING. P3 may reuse fixed inventory only; new templates require explicit scope amendment. Native GROOVE archive unresolved, no fresh archive retry in P2. Preserve execution timeout and all other scope/qualification fences. No engineering or SG07/08 reopening.
+
+
+## 2026-12-12 — Pass 3 outcome
+[Pass 3](SG-R09_Pass3.md): scoped reference and source reassessment complete; native GROOVE subtask BLOCKED_WITH_OWNER, exact archive unavailable at both URLs. All four existing templates preserved, eight named families touched, S08 native not completed; 814 new dependent checks, 5391 cumulative reported. Prior P1/P2 counts not freshly replayed. No new candidate or status promotion. Three-pass canonical reconciliation pending; no further pass, source substitution, timeout expansion, engineering or qualification inferred. Native grammar may require separate bounded scope and exact version if provided.
