@@ -147,3 +147,7 @@ Reassess concrete consumer value, mathematical prerequisites, scope, cost/resour
 
 ## 2026-12-12 — SG06 term graph canonical triage
 [Crosswalk](../SG06-three-pass-reconciliation.md): CRB-002/004 retain typed/contextual operator identity, binding/units/theory and actual OpenMath/OMDoc/graph adapter correspondence; CRB-007 retains explicit occurrence provenance, transformation authority, source/consumer and migration, cost/history objectives and constraint boundaries. Equal unfolding, graph isomorphism, denotational equivalence and exact evidence identity remain separate. No universal maximal sharing policy or production codec adoption, no official OI status change. SG07 DPO profile remains separate and unopened.
+
+
+## 2026-12-12 — SG07 conceptual triage and SG08 readiness
+[Crosswalk](../SG07-three-pass-reconciliation.md): CRB-002/004 retain typed multigraph, ordered role/edge occurrence and semantic interpretation/adapter mapping; CRB-007 retains historical ledger and actual occurrence identity, transaction/concurrency correspondence, semantic preservation boundaries, source/consumer and remediation authority/cost/repair ranking. Structural admissibility, exact frame, context-preserving iso, strong joinability, semantic preservation and authorization are distinct. SG08 compares the existing three-family portfolio and specialized profiles; explicit unsupported and loss boundaries, no universal representation/production migration. No official OI status change. SG08 not initiated.

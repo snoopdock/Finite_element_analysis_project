@@ -48,3 +48,7 @@ See Pre-review-R3.md A1–A8/C. SE-Q9 (expression/proposition/act/fact) -> S01/S
 
 ## SG06 three-pass reconciliation — 2026-12-12
 [Reconciliation §4](SG06-three-pass-reconciliation.md#4-complete-oi-crosswalk) routes all 21 SG06 local OI groups to existing MRB/CRB and research OI families. Exact sharing/rewrite, bounded unification and restricted scientific codec advanced; arbitrary typed/binding/guard/provenance semantics, full narrowing/termination/confluence, independent complete receipts, resource governance and actual engine correspondence remain open. P2 cumulative template exception retained in OI07 for owner disposition. No official implementation OI allocations, status changes or verified defect claims.
+
+
+## SG07 three-pass reconciliation — 2026-12-12
+[Reconciliation §3](SG07-three-pass-reconciliation.md#3-complete-oi-crosswalk) routes all 21 SG07 research OI groups through existing MRB/CRB and OI families. Fixed monic replay, exact event-reserved diamonds, snapshot census and persistent-node counterexamples advanced. General nonmonic/guarded/attributed DPO, critical-pair and strong-joinability verification, actual adapters, authenticated history, complete resources and repair authority remain open. No official implementation OI allocations, status changes or verified production defects. SG08 scoped synthesis may compare declared evidence, not waive unresolved prerequisites.
