@@ -49,6 +49,11 @@ def reconstruct(raw_manifest, current):
     records = manifest["records"]
     assert len(records) == 3 and {row["path"] for row in records} == set(HISTORICAL)
     assert set(current) == set(HISTORICAL)
+    # P6f.4c explicitly reconstructs the exact intermediate U qualification
+    # source before the original P6f.3 inverse; its old manifest is unchanged.
+    from test_oi10_r4c3p6f4c_native_integrity import inverse_source
+    current = dict(current)
+    current[PIN] = inverse_source(PIN, current[PIN])
     restored = {}
     for row in records:
         path = row["path"]

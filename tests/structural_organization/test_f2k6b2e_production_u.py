@@ -25,6 +25,11 @@ SOURCE = {
     "graph_engine/model/snapshot_integrity.py": "8413251cb74b3b585d7282ae15637ad73c38d06df214e296acbf575344a126e3",
     "graph_engine/algorithms/bounded_traversal.py": "ca4e006e85222f5174d66ab6d03116b32b42dc7cf73d9d566fac09d48e1b5fbc"
 }
+# Keep the intermediate R4.2a SOURCE literal above. This is the explicit
+# current disposition, not a replacement of historical evidence.
+P6F4C_ADAPTER_PATH = "audit_engine/semantic_audit/graph/backend/adapter_traversal.py"
+P6F4C_HISTORICAL_ADAPTER_SHA256 = SOURCE[P6F4C_ADAPTER_PATH]
+SOURCE = {**SOURCE, P6F4C_ADAPTER_PATH: "1b569e6e93b480400a0200cf2491b2a147681cee1376d88faf975ae1909a7301"}
 TRACES = dict(line.split() for line in """shard_P1-1-0-2 377a6efd6ae241b3c41f874f7d534639526533116c2eb8a5297dfa4a42372f87
 shard_P1-2-0-16 895bf3bfb8111aa0afadb46c2272d9a2867786f7b7519453ce328bd26fb4b4df
 shard_P1-3-0-64 1d9d1fb9f6a873a6b059b1844adcc5786a5e46e78b2d29d5180640d9ab50db6c
@@ -109,8 +114,16 @@ def emit(record,label,value):
         "baseline_report_sha256":REPORT,"production_source_sha256":SOURCE,**value}))
 
 
+def _assert_current_sources(read):
+    from test_oi10_r4c3p6f4c_native_integrity import inverse_source
+    raw = {p: read(p) for p in SOURCE}
+    assert {p: hashlib.sha256(value).hexdigest() for p, value in raw.items()} == SOURCE
+    previous = inverse_source(P6F4C_ADAPTER_PATH, raw[P6F4C_ADAPTER_PATH])
+    assert hashlib.sha256(previous).hexdigest() == P6F4C_HISTORICAL_ADAPTER_SHA256
+
+
 def pin():
-    assert {p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in SOURCE} == SOURCE
+    _assert_current_sources(lambda p: (ROOT/p).read_bytes())
 
 
 def test_actual_production_source(record_testsuite_property):
@@ -236,12 +249,12 @@ def installed(tmp_path_factory):
     with zipfile.ZipFile(wheel) as z:
         assert z.testzip() is None
         assert not any(p.startswith("tests/") for p in z.namelist())
-        assert {p:hashlib.sha256(z.read(p)).hexdigest() for p in SOURCE} == SOURCE
+        _assert_current_sources(z.read)
     target,outside = tmp/"installed",tmp/"outside"
     outside.mkdir()
     f1.command([sys.executable,"-I","-m","pip","--isolated","install",
         "--no-index","--no-deps","--target",target,wheel],outside,timeout=240)
-    assert {p:hashlib.sha256((target/p).read_bytes()).hexdigest() for p in SOURCE} == SOURCE
+    _assert_current_sources(lambda p: (target/p).read_bytes())
     return target,outside,f1.digest(wheel)
 
 

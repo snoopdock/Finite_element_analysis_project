@@ -7,6 +7,7 @@ interpretation. Every query is compared with the pure-Python reference engine.
 from __future__ import annotations
 
 from graph_engine.algorithms import bounded_traversal as _traversal_kernel
+from graph_engine.model import snapshot_integrity as _snapshot_integrity
 
 from collections import defaultdict
 from importlib import metadata as importlib_metadata
@@ -28,6 +29,60 @@ from audit_engine.semantic_audit.graph.backend.execution_context import BackendE
 from audit_engine.semantic_audit.graph.backend.optional_backend_support import (
     BackendUnavailableError, make_projection,
 )
+
+
+# P6f.4c: the general native consumer retains its own live verifier authority.
+# Keep the neutral representation independent of audit and native libraries.
+_P6F4C_FINGERPRINT = graph_fingerprint
+_P6F4C_TO_DICT = SemanticGraph.to_dict
+_P6F4C_IDENTITY_BINDINGS = tuple(
+    (name, graph_fingerprint.__globals__[name])
+    for name in ("_canonical_json", "_sort_graph_records", "deterministic_id", "json", "hashlib")
+)
+_P6F4C_JSON_DUMPS = graph_fingerprint.__globals__["json"].dumps
+_P6F4C_SHA256 = graph_fingerprint.__globals__["hashlib"].sha256
+_P6F4C_NEUTRAL_BINDINGS = tuple(
+    (name, getattr(_snapshot_integrity, name))
+    for name in ("plain_payload", "freeze_ordered", "equal_ordered",
+                 "capture_witness", "matches_witness", "UNSUPPORTED")
+)
+
+
+def _p6f4c_bindings_current():
+    return (graph_fingerprint is _P6F4C_FINGERPRINT
+            and SemanticGraph.to_dict is _P6F4C_TO_DICT
+            and all(_P6F4C_FINGERPRINT.__globals__.get(name) is original
+                    for name, original in _P6F4C_IDENTITY_BINDINGS)
+            and _P6F4C_FINGERPRINT.__globals__["json"].dumps is _P6F4C_JSON_DUMPS
+            and _P6F4C_FINGERPRINT.__globals__["hashlib"].sha256 is _P6F4C_SHA256
+            and all(getattr(_snapshot_integrity, name, None) is original
+                    for name, original in _P6F4C_NEUTRAL_BINDINGS))
+
+
+def _p6f4c_payload(graph):
+    return _snapshot_integrity.plain_payload(graph, _P6F4C_TO_DICT)
+
+
+def _p6f4c_capture(graph, expected):
+    return _snapshot_integrity.capture_witness(
+        graph, expected, bindings_current=_p6f4c_bindings_current,
+        payload_of=_p6f4c_payload, freeze=_snapshot_integrity.freeze_ordered,
+        equal=_snapshot_integrity.equal_ordered, fingerprint=graph_fingerprint,
+    )
+
+
+def _p6f4c_matches(graph, captured, expected):
+    if captured is None:
+        return False
+    try:
+        return _snapshot_integrity.matches_witness(
+            graph, captured, expected, bindings_current=_p6f4c_bindings_current,
+            payload_of=_p6f4c_payload, equal=_snapshot_integrity.equal_ordered,
+        )
+    except Exception:
+        # An optimization-only failure is a miss. The caller still executes
+        # the original live verifier, outside this exception boundary.
+        return False
 
 
 class NativeAdapterProjectionError(RuntimeError):
@@ -164,6 +219,13 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
             # Fail during construction if the native projection is already corrupt.
             # The complete audit is repeated before and after every bounded query.
             self._build_adjacency()
+            # Preserve the complete legacy initial projection audit (including
+            # both live source guards) before attempting the optional capture.
+            self._p6f4c_witness = None
+            try:
+                self._p6f4c_witness = _p6f4c_capture(self._caller_graph, self._source_fingerprint)
+            except Exception:
+                self._p6f4c_witness = None
         except BaseException:
             # Projection/export failure after adapter acquisition must close
             # external resources synchronously, not wait for finalization.
@@ -184,9 +246,12 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
         # The traversal and reference engine use the private pinned copy.
         # Also inspect the original caller-owned object at operation boundaries
         # so a changed source cannot silently seed a later query.
-        if graph_fingerprint(self.graph) != self._source_fingerprint:
+        captured = getattr(self, "_p6f4c_witness", None)
+        if (not _p6f4c_matches(self.graph, captured, self._source_fingerprint)
+                and graph_fingerprint(self.graph) != self._source_fingerprint):
             raise NativeAdapterProjectionError("canonical_snapshot_changed")
-        if graph_fingerprint(self._caller_graph) != self._source_fingerprint:
+        if (not _p6f4c_matches(self._caller_graph, captured, self._source_fingerprint)
+                and graph_fingerprint(self._caller_graph) != self._source_fingerprint):
             raise NativeAdapterProjectionError(error_code)
 
     def _build_adjacency(self):

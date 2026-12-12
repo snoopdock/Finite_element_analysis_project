@@ -1,0 +1,70 @@
+{
+  "schema": "oi10-p6f4c-adapter-and-consumer-migration/v1",
+  "historical_commit": "d6c9516a20b95d59a6cd0c4260fc66102545285d",
+  "historical_tree": "8f43bb163adb89180a473c69cfa108bdc759fd23",
+  "records": [
+    {
+      "path": "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+      "historical_blob": "2bb6f60d2bf95de788bbd1da74fb52d0c6fa5002",
+      "current_blob": "b004a3671501be2e4a8a39841a22eea3588e5fc9",
+      "historical_sha256": "07291bdf723ac8ab64da143ce014a512f335650fa9f82a252afcc9c3f09c606f",
+      "current_sha256": "1b569e6e93b480400a0200cf2491b2a147681cee1376d88faf975ae1909a7301",
+      "edits": [
+        {
+          "old": "from graph_engine.algorithms import bounded_traversal as _traversal_kernel\n",
+          "new": "from graph_engine.algorithms import bounded_traversal as _traversal_kernel\nfrom graph_engine.model import snapshot_integrity as _snapshot_integrity\n"
+        },
+        {
+          "old": "\n\nclass NativeAdapterProjectionError(RuntimeError):",
+          "new": "\n\n# P6f.4c: the general native consumer retains its own live verifier authority.\n# Keep the neutral representation independent of audit and native libraries.\n_P6F4C_FINGERPRINT = graph_fingerprint\n_P6F4C_TO_DICT = SemanticGraph.to_dict\n_P6F4C_IDENTITY_BINDINGS = tuple(\n    (name, graph_fingerprint.__globals__[name])\n    for name in (\"_canonical_json\", \"_sort_graph_records\", \"deterministic_id\", \"json\", \"hashlib\")\n)\n_P6F4C_JSON_DUMPS = graph_fingerprint.__globals__[\"json\"].dumps\n_P6F4C_SHA256 = graph_fingerprint.__globals__[\"hashlib\"].sha256\n_P6F4C_NEUTRAL_BINDINGS = tuple(\n    (name, getattr(_snapshot_integrity, name))\n    for name in (\"plain_payload\", \"freeze_ordered\", \"equal_ordered\",\n                 \"capture_witness\", \"matches_witness\", \"UNSUPPORTED\")\n)\n\n\ndef _p6f4c_bindings_current():\n    return (graph_fingerprint is _P6F4C_FINGERPRINT\n            and SemanticGraph.to_dict is _P6F4C_TO_DICT\n            and all(_P6F4C_FINGERPRINT.__globals__.get(name) is original\n                    for name, original in _P6F4C_IDENTITY_BINDINGS)\n            and _P6F4C_FINGERPRINT.__globals__[\"json\"].dumps is _P6F4C_JSON_DUMPS\n            and _P6F4C_FINGERPRINT.__globals__[\"hashlib\"].sha256 is _P6F4C_SHA256\n            and all(getattr(_snapshot_integrity, name, None) is original\n                    for name, original in _P6F4C_NEUTRAL_BINDINGS))\n\n\ndef _p6f4c_payload(graph):\n    return _snapshot_integrity.plain_payload(graph, _P6F4C_TO_DICT)\n\n\ndef _p6f4c_capture(graph, expected):\n    return _snapshot_integrity.capture_witness(\n        graph, expected, bindings_current=_p6f4c_bindings_current,\n        payload_of=_p6f4c_payload, freeze=_snapshot_integrity.freeze_ordered,\n        equal=_snapshot_integrity.equal_ordered, fingerprint=graph_fingerprint,\n    )\n\n\ndef _p6f4c_matches(graph, captured, expected):\n    if captured is None:\n        return False\n    try:\n        return _snapshot_integrity.matches_witness(\n            graph, captured, expected, bindings_current=_p6f4c_bindings_current,\n            payload_of=_p6f4c_payload, equal=_snapshot_integrity.equal_ordered,\n        )\n    except Exception:\n        # An optimization-only failure is a miss. The caller still executes\n        # the original live verifier, outside this exception boundary.\n        return False\n\n\nclass NativeAdapterProjectionError(RuntimeError):"
+        },
+        {
+          "old": "            self._build_adjacency()\n        except BaseException:",
+          "new": "            self._build_adjacency()\n            # Preserve the complete legacy initial projection audit (including\n            # both live source guards) before attempting the optional capture.\n            self._p6f4c_witness = None\n            try:\n                self._p6f4c_witness = _p6f4c_capture(self._caller_graph, self._source_fingerprint)\n            except Exception:\n                self._p6f4c_witness = None\n        except BaseException:"
+        },
+        {
+          "old": "        if graph_fingerprint(self.graph) != self._source_fingerprint:\n            raise NativeAdapterProjectionError(\"canonical_snapshot_changed\")\n        if graph_fingerprint(self._caller_graph) != self._source_fingerprint:\n            raise NativeAdapterProjectionError(error_code)",
+          "new": "        captured = getattr(self, \"_p6f4c_witness\", None)\n        if (not _p6f4c_matches(self.graph, captured, self._source_fingerprint)\n                and graph_fingerprint(self.graph) != self._source_fingerprint):\n            raise NativeAdapterProjectionError(\"canonical_snapshot_changed\")\n        if (not _p6f4c_matches(self._caller_graph, captured, self._source_fingerprint)\n                and graph_fingerprint(self._caller_graph) != self._source_fingerprint):\n            raise NativeAdapterProjectionError(error_code)"
+        }
+      ]
+    },
+    {
+      "path": "tests/structural_organization/test_f2k6b2e_production_u.py",
+      "historical_blob": "0501fd7f92ecdb6d8e3eb3c1a02decbf9c7e96d6",
+      "current_blob": "7f5f8d93a4ebbbb6ab430878b644710ffe054777",
+      "historical_sha256": "bd7cc77a4d8e728d0c64aebdc55d668d05721d587e6548c1805eda48b014a34f",
+      "current_sha256": "f8306bbee393d6039655a5ede15fb180399218dc42a1b5dbf4b074baa9836308",
+      "edits": [
+        {
+          "old": "}\nTRACES = dict(line.split()",
+          "new": "}\n# Keep the intermediate R4.2a SOURCE literal above. This is the explicit\n# current disposition, not a replacement of historical evidence.\nP6F4C_ADAPTER_PATH = \"audit_engine/semantic_audit/graph/backend/adapter_traversal.py\"\nP6F4C_HISTORICAL_ADAPTER_SHA256 = SOURCE[P6F4C_ADAPTER_PATH]\nSOURCE = {**SOURCE, P6F4C_ADAPTER_PATH: \"1b569e6e93b480400a0200cf2491b2a147681cee1376d88faf975ae1909a7301\"}\nTRACES = dict(line.split()"
+        },
+        {
+          "old": "def pin():\n    assert {p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in SOURCE} == SOURCE",
+          "new": "def _assert_current_sources(read):\n    from test_oi10_r4c3p6f4c_native_integrity import inverse_source\n    raw = {p: read(p) for p in SOURCE}\n    assert {p: hashlib.sha256(value).hexdigest() for p, value in raw.items()} == SOURCE\n    previous = inverse_source(P6F4C_ADAPTER_PATH, raw[P6F4C_ADAPTER_PATH])\n    assert hashlib.sha256(previous).hexdigest() == P6F4C_HISTORICAL_ADAPTER_SHA256\n\n\ndef pin():\n    _assert_current_sources(lambda p: (ROOT/p).read_bytes())"
+        },
+        {
+          "old": "        assert {p:hashlib.sha256(z.read(p)).hexdigest() for p in SOURCE} == SOURCE",
+          "new": "        _assert_current_sources(z.read)"
+        },
+        {
+          "old": "    assert {p:hashlib.sha256((target/p).read_bytes()).hexdigest() for p in SOURCE} == SOURCE",
+          "new": "    _assert_current_sources(lambda p: (target/p).read_bytes())"
+        }
+      ]
+    },
+    {
+      "path": "tests/structural_organization/test_oi10_r4c3p6f3_neutral_integrity.py",
+      "historical_blob": "61dd683d2eff3b8ef214e9b1b449263aee9e12bb",
+      "current_blob": "c7d09aa2f507789070bc3379e316f46029693603",
+      "historical_sha256": "3449894e63a1b9ff4346890aaa232b54a10987cae96ec3b0b1fea14118e8e5bc",
+      "current_sha256": "6d382f66108a0fb89851df9933b0a5b091788bd448b00fcf636d1d5d3249e3f9",
+      "edits": [
+        {
+          "old": "    assert set(current) == set(HISTORICAL)\n    restored = {}",
+          "new": "    assert set(current) == set(HISTORICAL)\n    # P6f.4c explicitly reconstructs the exact intermediate U qualification\n    # source before the original P6f.3 inverse; its old manifest is unchanged.\n    from test_oi10_r4c3p6f4c_native_integrity import inverse_source\n    current = dict(current)\n    current[PIN] = inverse_source(PIN, current[PIN])\n    restored = {}"
+        }
+      ]
+    }
+  ]
+}
