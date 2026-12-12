@@ -38,6 +38,7 @@ F2E4_FILES = {"graph_engine/model/edge_projection.py"}
 F2I3A_FILES = {"graph_engine/contracts/selector_preparation.py"}
 F2J4_FILES = {"graph_engine/algorithms/__init__.py", "graph_engine/algorithms/strong_components.py"}
 F2K6_FILES = {"graph_engine/algorithms/bounded_traversal.py"}
+P6F3_FILES = {"graph_engine/model/snapshot_integrity.py"}
 OI09_R3_1_FILES = {"audit_engine/semantic_audit/graph/analysis/intent_capture.py"}
 OI09_R3_2A_FILES = {"audit_engine/semantic_audit/evolution/intent_replay.py"}
 OI09_R3_2B_FILES = {"audit_engine/semantic_audit/evolution/legacy_intent.py"}
@@ -54,7 +55,7 @@ OI10_R3E2_FILES = {"audit_engine/semantic_audit/evolution/envelope_admission.py"
 OI10_R3E3_FILES = {"audit_engine/semantic_audit/evolution/envelope_preparation.py"}
 OI10_R3E4_FILES = {"audit_engine/semantic_audit/evolution/envelope_lifecycle.py"}
 OI10_R4B_FILES = {"audit_engine/semantic_audit/integration/envelope_route_assessment.py"}
-REQUIRED = {MODEL, ENUM} | SCHEMAS | GE_FILES | F2C_FILES | F2D5_FILES | F2E4_FILES | F2I3A_FILES | F2J4_FILES | F2K6_FILES | OI09_R3_1_FILES | OI09_R3_2A_FILES | OI09_R3_2B_FILES | OI09_R3_2C1_FILES | OI09_R3_2C2_FILES | OI10_R2_FILES | OI10_R3C4A_FILES | OI10_R3C4B_FILES | OI10_R3D1_FILES | OI10_R3D2_FILES | OI10_R3D3_FILES | OI10_R3D4_FILES | OI10_R3E2_FILES | OI10_R3E3_FILES | OI10_R3E4_FILES | OI10_R4B_FILES
+REQUIRED = {MODEL, ENUM} | SCHEMAS | GE_FILES | F2C_FILES | F2D5_FILES | F2E4_FILES | F2I3A_FILES | F2J4_FILES | F2K6_FILES | P6F3_FILES | OI09_R3_1_FILES | OI09_R3_2A_FILES | OI09_R3_2B_FILES | OI09_R3_2C1_FILES | OI09_R3_2C2_FILES | OI10_R2_FILES | OI10_R3C4A_FILES | OI10_R3C4B_FILES | OI10_R3D1_FILES | OI10_R3D2_FILES | OI10_R3D3_FILES | OI10_R3D4_FILES | OI10_R3E2_FILES | OI10_R3E3_FILES | OI10_R3E4_FILES | OI10_R4B_FILES
 # Sorted JSON member-list digests from verified G3.0.2 artifact 15565334736.
 BASELINE_WHEEL_MEMBERS = "6a2debdb0dda3159f9154f500ca4a2df00b548149ae5428dc79e640b4a1ef2e5"
 BASELINE_SDIST_MEMBERS = "e8bd0389a804898c50dbddb83428fbdafe463b1d4a894ec7d8bee4026aa20aa6"
@@ -160,6 +161,12 @@ def test_f1_narrow_stdlib_boundary_with_negative_controls():
     assert any(isinstance(n, ast.ImportFrom) and n.module == "graph_engine.model.semantic_graph"
                and [(a.name, a.asname) for a in n.names] == [("SemanticEdge", None)]
                for n in ast.walk(ast.parse(leaf)))
+    witness = git("show", "HEAD:graph_engine/model/snapshot_integrity.py").decode("utf-8")
+    imports = [n for n in ast.walk(ast.parse(witness)) if isinstance(n, (ast.Import, ast.ImportFrom))]
+    assert len(imports) == 1 and isinstance(imports[0], ast.ImportFrom)
+    assert imports[0].module == "graph_engine.model.semantic_graph" and imports[0].level == 0
+    assert [(a.name, a.asname) for a in imports[0].names] == [
+        ("SemanticGraph", None), ("SemanticNode", None), ("SemanticEdge", None)]
 
 
 @pytest.mark.parametrize("name", ["../outside", "/absolute", "a/../../outside", "a\\b"])
@@ -229,12 +236,13 @@ def check_members(names):
     names = set(names)
     assert REQUIRED <= names, sorted(REQUIRED - names)
     assert not any(n.startswith("audit_engine/decision_ledger/records/") for n in names)
-    assert {n for n in names if n.startswith("graph_engine/")} == GE_FILES | F2C_FILES | F2D5_FILES | F2E4_FILES | F2I3A_FILES | F2J4_FILES | F2K6_FILES
+    assert {n for n in names if n.startswith("graph_engine/")} == GE_FILES | F2C_FILES | F2D5_FILES | F2E4_FILES | F2I3A_FILES | F2J4_FILES | F2K6_FILES | P6F3_FILES
     assert not any(n.endswith(".pyc") or "/__pycache__/" in n for n in names)
     assert not (DOMAIN_DATA & names)
 
 
 INSTALL_PROBE = r"""
+import hashlib
 import importlib.metadata
 import importlib.util
 import json
@@ -246,6 +254,8 @@ for name in ("networkx", "scipy", "igraph", "graph_tool", "snap", "rdflib"):
     assert importlib.util.find_spec(name) is None, name
 order = sys.argv[1]
 if order == "new-first":
+    from graph_engine.model import snapshot_integrity
+    assert not any(n == "audit_engine" or n.startswith("audit_engine.") for n in sys.modules)
     from graph_engine.model.edge_projection import project_edge_record
     assert not any(n == "audit_engine" or n.startswith("audit_engine.") for n in sys.modules)
     from graph_engine.queries.membership import missing_node_ids
@@ -262,6 +272,10 @@ else:
     assert OldDirection is CanonicalDirection
     from audit_engine.semantic_audit.core import semantic_graph as legacy
     from graph_engine.model.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge
+from graph_engine.model import snapshot_integrity
+witness_file = Path(snapshot_integrity.__file__).resolve()
+assert witness_file.is_relative_to(Path(sys.prefix).resolve())
+assert hashlib.sha256(witness_file.read_bytes()).hexdigest() == "8413251cb74b3b585d7282ae15637ad73c38d06df214e296acbf575344a126e3"
 from graph_engine.queries.membership import missing_node_ids
 assert missing_node_ids(type('Graph', (), {'has_node': lambda self, n: n == 'a'})(), ['a', ' b ', ' b ']) == [' b ', ' b ']
 assert Path(sys.modules[missing_node_ids.__module__].__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
@@ -282,6 +296,11 @@ graph.add_edge(SemanticEdge("a", "a", "R"))
 assert graph.to_dict() == {"nodes": [{"id": "a", "type": "T", "attributes": {}, "metadata": {}}],
                            "edges": [{"source": "a", "target": "a", "relation": "R",
                                       "attributes": {}, "metadata": {}}]}
+payload = snapshot_integrity.plain_payload(graph, SemanticGraph.to_dict)
+witness = snapshot_integrity.freeze_ordered(payload)
+assert snapshot_integrity.equal_ordered(payload, witness)
+graph.nodes[0].attributes["changed"] = True
+assert not snapshot_integrity.equal_ordered(graph.to_dict(), witness)
 assert pickle.loads(b"caudit_engine.semantic_audit.core.semantic_graph\nSemanticGraph\n.") is SemanticGraph
 assert pickle.loads(b"caudit_engine.semantic_audit.graph.analysis.models\nTraversalDirection\n.") is TraversalDirection
 for cls in (SemanticGraph, SemanticNode, SemanticEdge, TraversalDirection):
@@ -291,7 +310,9 @@ assert not ({"networkx", "scipy", "igraph", "graph_tool", "snap", "rdflib"} & se
 print(json.dumps({"distribution": importlib.metadata.version("fea_pipeline"),
                   "defining_modules": {cls.__name__: cls.__module__ for cls in
                                        (SemanticGraph, SemanticNode, SemanticEdge, TraversalDirection)},
-                  "optional_backends_absent": True, "legacy_imports": "passed"}, sort_keys=True))
+                  "optional_backends_absent": True, "legacy_imports": "passed",
+                  "snapshot_integrity_installed_sha256": hashlib.sha256(witness_file.read_bytes()).hexdigest(),
+                  "snapshot_integrity_mutation_probe": "passed"}, sort_keys=True))
 """
 
 
@@ -360,9 +381,9 @@ def test_f1_clean_distribution_baseline(tmp_path, record_testsuite_property):
     assert direct["metadata_requirements"] == indirect["metadata_requirements"]
     # Compare exact old membership after removing the five F1 and two F2c additions.
     # Builder/metadata layout drift is a reviewable failure, not silently normalized.
-    assert member_digest(set(names) - GE_FILES - F2C_FILES - F2D5_FILES - F2E4_FILES - F2I3A_FILES - F2J4_FILES - F2K6_FILES - OI09_R3_1_FILES - OI09_R3_2A_FILES - OI09_R3_2B_FILES - OI09_R3_2C1_FILES - OI09_R3_2C2_FILES - OI10_R2_FILES - OI10_R3C4A_FILES - OI10_R3C4B_FILES - OI10_R3D1_FILES - OI10_R3D2_FILES - OI10_R3D3_FILES - OI10_R3D4_FILES - OI10_R3E2_FILES - OI10_R3E3_FILES - OI10_R3E4_FILES - OI10_R4B_FILES) == BASELINE_SDIST_MEMBERS
+    assert member_digest(set(names) - GE_FILES - F2C_FILES - F2D5_FILES - F2E4_FILES - F2I3A_FILES - F2J4_FILES - F2K6_FILES - P6F3_FILES - OI09_R3_1_FILES - OI09_R3_2A_FILES - OI09_R3_2B_FILES - OI09_R3_2C1_FILES - OI09_R3_2C2_FILES - OI10_R2_FILES - OI10_R3C4A_FILES - OI10_R3C4B_FILES - OI10_R3D1_FILES - OI10_R3D2_FILES - OI10_R3D3_FILES - OI10_R3D4_FILES - OI10_R3E2_FILES - OI10_R3E3_FILES - OI10_R3E4_FILES - OI10_R4B_FILES) == BASELINE_SDIST_MEMBERS
     for wheel in (direct, indirect):
-        assert member_digest(set(wheel["members"]) - GE_FILES - F2C_FILES - F2D5_FILES - F2E4_FILES - F2I3A_FILES - F2J4_FILES - F2K6_FILES - OI09_R3_1_FILES - OI09_R3_2A_FILES - OI09_R3_2B_FILES - OI09_R3_2C1_FILES - OI09_R3_2C2_FILES - OI10_R2_FILES - OI10_R3C4A_FILES - OI10_R3C4B_FILES - OI10_R3D1_FILES - OI10_R3D2_FILES - OI10_R3D3_FILES - OI10_R3D4_FILES - OI10_R3E2_FILES - OI10_R3E3_FILES - OI10_R3E4_FILES - OI10_R4B_FILES) == BASELINE_WHEEL_MEMBERS
+        assert member_digest(set(wheel["members"]) - GE_FILES - F2C_FILES - F2D5_FILES - F2E4_FILES - F2I3A_FILES - F2J4_FILES - F2K6_FILES - P6F3_FILES - OI09_R3_1_FILES - OI09_R3_2A_FILES - OI09_R3_2B_FILES - OI09_R3_2C1_FILES - OI09_R3_2C2_FILES - OI10_R2_FILES - OI10_R3C4A_FILES - OI10_R3C4B_FILES - OI10_R3D1_FILES - OI10_R3D2_FILES - OI10_R3D3_FILES - OI10_R3D4_FILES - OI10_R3E2_FILES - OI10_R3E3_FILES - OI10_R3E4_FILES - OI10_R4B_FILES) == BASELINE_WHEEL_MEMBERS
     baseline_config = ["Requires-Python: >=3.11", "Requires-Dist: requests<3.0.0,>=2.31.0",
                        "Requires-Dist: pyyaml<7.0.0,>=6.0.0", "Requires-Dist: cryptography<47.0.0,>=44.0.0",
                        "Provides-Extra: dev", 'Requires-Dist: pytest>=7.0.0; extra == "dev"',

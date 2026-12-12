@@ -793,6 +793,16 @@ F2J5_CLOSURE_ORIGINALS = {
 # R3e.4 candidate and R3e.3 measured acceptance recorded atomically.
 # R3e.5 qualification and R3e.4 acceptance recorded atomically.
 # OI-10 R4b and prior decision/acceptance documentation deltas.
+OI10_R4C3P6F3A_ORIGINALS = {
+    "tests/structural_organization/test_f1_packaging_baseline.py": "12578ba999346caaf7fd0ed11ec2b7c981f88448",
+    "tests/structural_organization/test_f2b3_packaging_integrity.py": "ac2f335a4ce355393bc963b65ebb194a49c0cbdc",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "16a2840b2f4ca87ccb20fce8981ebb71d8304f7f",
+    "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "39b5cd212800340d18d5f351ec9961c291f00e00",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "1b3ca2d170a9edf18476b6e9415f55c7e74ba22e",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "6c4b389a4186dbb683b05fb704dd7952ca74be52",
+}
+OI10_R4C3P6F3A_ADDITIONS = {"docs/audit-engine/regression-campaign/p6f3a-packaging-migration.json", "tests/structural_organization/test_oi10_r4c3p6f3a_packaging_contract.py", "validation/profiles/G3.0.111.yaml", "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P6f3a-Packaging-Contract-Reconciliation.md"}
+OI10_R4C3P6F3_OBSERVED_TREE = "ae543c9cea9cbb664b01b62a6b9e992b62a1e6bd"
 OI10_R4C3P6F3_ORIGINALS = {
     "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "6e50002a9e428a3af66403dca03129e9099d5297",
     "tests/structural_organization/test_f2k6b2e_production_u.py": "46b1ad7ff27a010748f76e315635ad92085190e1",
@@ -1827,7 +1837,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2797
+EXPECTED_ENTRY_COUNT = 2801
 
 
 def blob_id(data):
@@ -1921,7 +1931,9 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
-    specified_p6f2 = restore_rows(rows, OI10_R4C3P6F3_ORIGINALS, OI10_R4C3P6F3_ADDITIONS)
+    observed_p6f3 = restore_rows(rows, OI10_R4C3P6F3A_ORIGINALS, OI10_R4C3P6F3A_ADDITIONS)
+    assert git_tree(observed_p6f3) == OI10_R4C3P6F3_OBSERVED_TREE
+    specified_p6f2 = restore_rows(observed_p6f3, OI10_R4C3P6F3_ORIGINALS, OI10_R4C3P6F3_ADDITIONS)
     assert git_tree(specified_p6f2) == OI10_R4C3P6F2_SPEC_TREE
     observed_p6f1b = restore_rows(specified_p6f2, OI10_R4C3P6F2_ORIGINALS, OI10_R4C3P6F2_ADDITIONS)
     assert git_tree(observed_p6f1b) == OI10_R4C3P6F1B_OBSERVED_TREE
@@ -2078,6 +2090,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_r4c3p6f3a_reconstructed_observed_p6f3_tree", OI10_R4C3P6F3_OBSERVED_TREE)
     record_testsuite_property("oi10_r4c3p6f3_reconstructed_specified_p6f2_tree", OI10_R4C3P6F2_SPEC_TREE)
     record_testsuite_property("oi10_r4c3p6f2_reconstructed_observed_p6f1b_tree", OI10_R4C3P6F1B_OBSERVED_TREE)
     record_testsuite_property("oi10_r4c3p6f1b_reconstructed_observed_p6f1_tree", OI10_R4C3P6F1_OBSERVED_TREE)
@@ -3009,6 +3022,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert p6f3["target_tests"] == p6e3["target_tests"] + ["tests/structural_organization/test_oi10_r4c3p6f3_neutral_integrity.py"]
     assert len(set(p6f3["target_tests"])) == 140
     assert p6f3["regression"] == p6e3["regression"]
+    p6f3a = profile("G3.0.111")
+    assert p6f3a["id"] == "G3.0.111"
+    assert p6f3a["target_tests"] == p6f3["target_tests"] + ["tests/structural_organization/test_oi10_r4c3p6f3a_packaging_contract.py"]
+    assert len(set(p6f3a["target_tests"])) == 141
+    assert p6f3a["regression"] == p6f3["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

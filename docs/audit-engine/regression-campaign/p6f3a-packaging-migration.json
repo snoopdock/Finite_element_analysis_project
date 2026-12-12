@@ -1,0 +1,74 @@
+{
+  "schema": "oi10-p6f3a-package-contract/v1",
+  "historical_commit": "51c49643e934c0cf822a7f5619eb2898ede306d4",
+  "authorized_member": "graph_engine/model/snapshot_integrity.py",
+  "authorized_member_blob": "c2ce596f2b3c5cfe38a82df91fbab98576946506",
+  "records": [
+    {
+      "path": "tests/structural_organization/test_f1_packaging_baseline.py",
+      "historical_blob": "12578ba999346caaf7fd0ed11ec2b7c981f88448",
+      "current_blob": "62070c980766ea35011a8696444fcc65e9e5e41c",
+      "edits": [
+        {
+          "old": "F2K6_FILES = {\"graph_engine/algorithms/bounded_traversal.py\"}",
+          "new": "F2K6_FILES = {\"graph_engine/algorithms/bounded_traversal.py\"}\nP6F3_FILES = {\"graph_engine/model/snapshot_integrity.py\"}"
+        },
+        {
+          "old": "REQUIRED = {MODEL, ENUM} | SCHEMAS | GE_FILES | F2C_FILES | F2D5_FILES | F2E4_FILES | F2I3A_FILES | F2J4_FILES | F2K6_FILES | OI09_R3_1_FILES | OI09_R3_2A_FILES | OI09_R3_2B_FILES | OI09_R3_2C1_FILES | OI09_R3_2C2_FILES | OI10_R2_FILES | OI10_R3C4A_FILES | OI10_R3C4B_FILES | OI10_R3D1_FILES | OI10_R3D2_FILES | OI10_R3D3_FILES | OI10_R3D4_FILES | OI10_R3E2_FILES | OI10_R3E3_FILES | OI10_R3E4_FILES | OI10_R4B_FILES",
+          "new": "REQUIRED = {MODEL, ENUM} | SCHEMAS | GE_FILES | F2C_FILES | F2D5_FILES | F2E4_FILES | F2I3A_FILES | F2J4_FILES | F2K6_FILES | P6F3_FILES | OI09_R3_1_FILES | OI09_R3_2A_FILES | OI09_R3_2B_FILES | OI09_R3_2C1_FILES | OI09_R3_2C2_FILES | OI10_R2_FILES | OI10_R3C4A_FILES | OI10_R3C4B_FILES | OI10_R3D1_FILES | OI10_R3D2_FILES | OI10_R3D3_FILES | OI10_R3D4_FILES | OI10_R3E2_FILES | OI10_R3E3_FILES | OI10_R3E4_FILES | OI10_R4B_FILES"
+        },
+        {
+          "old": "    assert {n for n in names if n.startswith(\"graph_engine/\")} == GE_FILES | F2C_FILES | F2D5_FILES | F2E4_FILES | F2I3A_FILES | F2J4_FILES | F2K6_FILES",
+          "new": "    assert {n for n in names if n.startswith(\"graph_engine/\")} == GE_FILES | F2C_FILES | F2D5_FILES | F2E4_FILES | F2I3A_FILES | F2J4_FILES | F2K6_FILES | P6F3_FILES"
+        },
+        {
+          "old": "    assert member_digest(set(names) - GE_FILES - F2C_FILES - F2D5_FILES - F2E4_FILES - F2I3A_FILES - F2J4_FILES - F2K6_FILES - OI09_R3_1_FILES - OI09_R3_2A_FILES - OI09_R3_2B_FILES - OI09_R3_2C1_FILES - OI09_R3_2C2_FILES - OI10_R2_FILES - OI10_R3C4A_FILES - OI10_R3C4B_FILES - OI10_R3D1_FILES - OI10_R3D2_FILES - OI10_R3D3_FILES - OI10_R3D4_FILES - OI10_R3E2_FILES - OI10_R3E3_FILES - OI10_R3E4_FILES - OI10_R4B_FILES) == BASELINE_SDIST_MEMBERS",
+          "new": "    assert member_digest(set(names) - GE_FILES - F2C_FILES - F2D5_FILES - F2E4_FILES - F2I3A_FILES - F2J4_FILES - F2K6_FILES - P6F3_FILES - OI09_R3_1_FILES - OI09_R3_2A_FILES - OI09_R3_2B_FILES - OI09_R3_2C1_FILES - OI09_R3_2C2_FILES - OI10_R2_FILES - OI10_R3C4A_FILES - OI10_R3C4B_FILES - OI10_R3D1_FILES - OI10_R3D2_FILES - OI10_R3D3_FILES - OI10_R3D4_FILES - OI10_R3E2_FILES - OI10_R3E3_FILES - OI10_R3E4_FILES - OI10_R4B_FILES) == BASELINE_SDIST_MEMBERS"
+        },
+        {
+          "old": "        assert member_digest(set(wheel[\"members\"]) - GE_FILES - F2C_FILES - F2D5_FILES - F2E4_FILES - F2I3A_FILES - F2J4_FILES - F2K6_FILES - OI09_R3_1_FILES - OI09_R3_2A_FILES - OI09_R3_2B_FILES - OI09_R3_2C1_FILES - OI09_R3_2C2_FILES - OI10_R2_FILES - OI10_R3C4A_FILES - OI10_R3C4B_FILES - OI10_R3D1_FILES - OI10_R3D2_FILES - OI10_R3D3_FILES - OI10_R3D4_FILES - OI10_R3E2_FILES - OI10_R3E3_FILES - OI10_R3E4_FILES - OI10_R4B_FILES) == BASELINE_WHEEL_MEMBERS",
+          "new": "        assert member_digest(set(wheel[\"members\"]) - GE_FILES - F2C_FILES - F2D5_FILES - F2E4_FILES - F2I3A_FILES - F2J4_FILES - F2K6_FILES - P6F3_FILES - OI09_R3_1_FILES - OI09_R3_2A_FILES - OI09_R3_2B_FILES - OI09_R3_2C1_FILES - OI09_R3_2C2_FILES - OI10_R2_FILES - OI10_R3C4A_FILES - OI10_R3C4B_FILES - OI10_R3D1_FILES - OI10_R3D2_FILES - OI10_R3D3_FILES - OI10_R3D4_FILES - OI10_R3E2_FILES - OI10_R3E3_FILES - OI10_R3E4_FILES - OI10_R4B_FILES) == BASELINE_WHEEL_MEMBERS"
+        },
+        {
+          "old": "               for n in ast.walk(ast.parse(leaf)))\n\n\n@pytest.mark.parametrize",
+          "new": "               for n in ast.walk(ast.parse(leaf)))\n    witness = git(\"show\", \"HEAD:graph_engine/model/snapshot_integrity.py\").decode(\"utf-8\")\n    imports = [n for n in ast.walk(ast.parse(witness)) if isinstance(n, (ast.Import, ast.ImportFrom))]\n    assert len(imports) == 1 and isinstance(imports[0], ast.ImportFrom)\n    assert imports[0].module == \"graph_engine.model.semantic_graph\" and imports[0].level == 0\n    assert [(a.name, a.asname) for a in imports[0].names] == [\n        (\"SemanticGraph\", None), (\"SemanticNode\", None), (\"SemanticEdge\", None)]\n\n\n@pytest.mark.parametrize"
+        },
+        {
+          "old": "INSTALL_PROBE = r\"\"\"\nimport importlib.metadata",
+          "new": "INSTALL_PROBE = r\"\"\"\nimport hashlib\nimport importlib.metadata"
+        },
+        {
+          "old": "if order == \"new-first\":\n    from graph_engine.model.edge_projection",
+          "new": "if order == \"new-first\":\n    from graph_engine.model import snapshot_integrity\n    assert not any(n == \"audit_engine\" or n.startswith(\"audit_engine.\") for n in sys.modules)\n    from graph_engine.model.edge_projection"
+        },
+        {
+          "old": "from graph_engine.queries.membership import missing_node_ids\nassert missing_node_ids",
+          "new": "from graph_engine.model import snapshot_integrity\nwitness_file = Path(snapshot_integrity.__file__).resolve()\nassert witness_file.is_relative_to(Path(sys.prefix).resolve())\nassert hashlib.sha256(witness_file.read_bytes()).hexdigest() == \"8413251cb74b3b585d7282ae15637ad73c38d06df214e296acbf575344a126e3\"\nfrom graph_engine.queries.membership import missing_node_ids\nassert missing_node_ids"
+        },
+        {
+          "old": "assert pickle.loads(b\"caudit_engine.semantic_audit.core.semantic_graph\\nSemanticGraph\\n.\") is SemanticGraph",
+          "new": "payload = snapshot_integrity.plain_payload(graph, SemanticGraph.to_dict)\nwitness = snapshot_integrity.freeze_ordered(payload)\nassert snapshot_integrity.equal_ordered(payload, witness)\ngraph.nodes[0].attributes[\"changed\"] = True\nassert not snapshot_integrity.equal_ordered(graph.to_dict(), witness)\nassert pickle.loads(b\"caudit_engine.semantic_audit.core.semantic_graph\\nSemanticGraph\\n.\") is SemanticGraph"
+        },
+        {
+          "old": "\"optional_backends_absent\": True, \"legacy_imports\": \"passed\"}, sort_keys=True))",
+          "new": "\"optional_backends_absent\": True, \"legacy_imports\": \"passed\",\n                  \"snapshot_integrity_installed_sha256\": hashlib.sha256(witness_file.read_bytes()).hexdigest(),\n                  \"snapshot_integrity_mutation_probe\": \"passed\"}, sort_keys=True))"
+        }
+      ]
+    },
+    {
+      "path": "tests/structural_organization/test_f2b3_packaging_integrity.py",
+      "historical_blob": "ac2f335a4ce355393bc963b65ebb194a49c0cbdc",
+      "current_blob": "de763da8d2006c3b344f1d33a177eacf01b8c59a",
+      "edits": [
+        {
+          "old": "    additions = f1.F2C_FILES | f1.F2D5_FILES | f1.F2E4_FILES | f1.F2I3A_FILES | f1.F2J4_FILES | f1.F2K6_FILES | f1.OI09_R3_1_FILES | f1.OI09_R3_2A_FILES | f1.OI09_R3_2B_FILES | f1.OI09_R3_2C1_FILES | f1.OI09_R3_2C2_FILES | f1.OI10_R2_FILES | f1.OI10_R3C4A_FILES | f1.OI10_R3C4B_FILES | f1.OI10_R3D1_FILES | f1.OI10_R3D2_FILES | f1.OI10_R3D3_FILES | f1.OI10_R3D4_FILES | f1.OI10_R3E2_FILES | f1.OI10_R3E3_FILES | f1.OI10_R3E4_FILES | f1.OI10_R4B_FILES",
+          "new": "    additions = f1.F2C_FILES | f1.F2D5_FILES | f1.F2E4_FILES | f1.F2I3A_FILES | f1.F2J4_FILES | f1.F2K6_FILES | f1.P6F3_FILES | f1.OI09_R3_1_FILES | f1.OI09_R3_2A_FILES | f1.OI09_R3_2B_FILES | f1.OI09_R3_2C1_FILES | f1.OI09_R3_2C2_FILES | f1.OI10_R2_FILES | f1.OI10_R3C4A_FILES | f1.OI10_R3C4B_FILES | f1.OI10_R3D1_FILES | f1.OI10_R3D2_FILES | f1.OI10_R3D3_FILES | f1.OI10_R3D4_FILES | f1.OI10_R3E2_FILES | f1.OI10_R3E3_FILES | f1.OI10_R3E4_FILES | f1.OI10_R4B_FILES"
+        },
+        {
+          "old": "    assert len(additions) == 27 == sum(map(len, (f1.F2C_FILES, f1.F2D5_FILES, f1.F2E4_FILES, f1.F2I3A_FILES, f1.F2J4_FILES, f1.F2K6_FILES, f1.OI09_R3_1_FILES, f1.OI09_R3_2A_FILES, f1.OI09_R3_2B_FILES, f1.OI09_R3_2C1_FILES, f1.OI09_R3_2C2_FILES, f1.OI10_R2_FILES, f1.OI10_R3C4A_FILES, f1.OI10_R3C4B_FILES, f1.OI10_R3D1_FILES, f1.OI10_R3D2_FILES, f1.OI10_R3D3_FILES, f1.OI10_R3D4_FILES, f1.OI10_R3E2_FILES, f1.OI10_R3E3_FILES, f1.OI10_R3E4_FILES, f1.OI10_R4B_FILES)))",
+          "new": "    assert len(additions) == 28 == sum(map(len, (f1.F2C_FILES, f1.F2D5_FILES, f1.F2E4_FILES, f1.F2I3A_FILES, f1.F2J4_FILES, f1.F2K6_FILES, f1.P6F3_FILES, f1.OI09_R3_1_FILES, f1.OI09_R3_2A_FILES, f1.OI09_R3_2B_FILES, f1.OI09_R3_2C1_FILES, f1.OI09_R3_2C2_FILES, f1.OI10_R2_FILES, f1.OI10_R3C4A_FILES, f1.OI10_R3C4B_FILES, f1.OI10_R3D1_FILES, f1.OI10_R3D2_FILES, f1.OI10_R3D3_FILES, f1.OI10_R3D4_FILES, f1.OI10_R3E2_FILES, f1.OI10_R3E3_FILES, f1.OI10_R3E4_FILES, f1.OI10_R4B_FILES)))"
+        }
+      ]
+    }
+  ]
+}
