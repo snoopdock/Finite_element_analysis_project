@@ -1,0 +1,436 @@
+{
+  "schema": "MDP-M1b-graph-batch-v1",
+  "batch": "MDP-M1b-B01",
+  "source_ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+  "manifest_commit": "cd2c4769c337ab094e24c8878dc0a305ee8b2800",
+  "scope": "First three pinned graph source records; selected mathematical sections; not full extraction of long engineering records, not canonical IDs or independent qualification.",
+  "sources": {
+    "SCC": {
+      "manifest_id": "M1A-E-0447",
+      "path": "docs/audit-engine/AE-46-S1.20-F2j.1-SCC-Computational-Boundary.md",
+      "blob": "5ee98f331dcbc2176f44ff94563ef117515867fd",
+      "scope": "Selected lines 73–97,111–131,180–237,375–429; other ranges deferred (later engineering chronology and source/implementation details remain preserved).",
+      "status": "READ_SELECTED_EXTRACTED_PARTIAL"
+    },
+    "BFS": {
+      "manifest_id": "M1A-E-0448",
+      "path": "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md",
+      "blob": "66974134fd42ac107b5522844c7230500217c9b0",
+      "scope": "Selected lines 24–37,135–173,241–260,320–324; remaining 1146-line record, including bibliography, later engineering research and trace/cap qualification, deferred for later extraction.",
+      "status": "READ_SELECTED_EXTRACTED_PARTIAL"
+    },
+    "INT": {
+      "manifest_id": "M1A-E-0513",
+      "path": "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P6f-Literature-Review-and-Finite-Roadmap.md",
+      "blob": "cfbdd525957340ea2a53cb1a03ef83f2bd9bf036",
+      "scope": "Entire 49-line record retrieved and read for its mathematical basis and references; linked source papers/engineering contracts and later P7 remain deferred.",
+      "status": "READ_SELECTED_EXTRACTED_IN_DECLARED_SCOPE"
+    }
+  },
+  "items": [
+    {
+      "id": "MDP-G-B01-01",
+      "source": "SCC",
+      "lines": "115–117",
+      "type": "Proposition candidate",
+      "title": "Reflexive mutual reachability and unique SCC partition",
+      "statement": "For finite admitted vertex set V and directed binary support A⊆V×V, define R=A* (zero-length allowed), u~v iff R(u,v)∧R(v,u). Then ~ is an equivalence and its classes uniquely characterize the full SCC partition, including isolates and empty V.",
+      "limits": "Use explicit reflexive convention; positive-length self-reachability differs. Exact partition includes unique membership, no empty/foreign blocks. Source uses path concatenation argument; proof review pending.",
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0060"
+      ],
+      "route": "DISTINCT_SCOPE_REVIEW",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-02",
+      "source": "SCC",
+      "lines": "115,235",
+      "type": "Proposition candidate / counterexample",
+      "title": "Support projection preserves partition, not occurrence evidence",
+      "statement": "For fixed V and eligibility, c(u,v) is the number of admitted occurrences and A={(u,v):c(u,v)>0}. Same A implies same SCC partition; different multiplicities can leave A unchanged while changing occurrence-sensitive counts or identity inputs.",
+      "limits": "Only partition under fixed eligible support. Two identical parallel edges vs one demonstrate loss of occurrence count; report/identity equality needs independent contract. No claim digest necessarily changes (collision possible).",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-03",
+      "source": "SCC",
+      "lines": "115",
+      "type": "Proposition candidate",
+      "title": "Cyclic SCC criterion",
+      "statement": "On the full SCC partition of the admitted finite directed support, a block with more than one vertex contains a nonempty directed cycle; a singleton is cyclic iff its vertex has an eligible self-loop.",
+      "limits": "Not enumeration of elementary cycles or claim every edge is a defect. Zero-length mutual reach does not establish a cycle.",
+      "relatedMF": [
+        "MF-A-0044"
+      ],
+      "route": "DISTINCT_SCOPE_REVIEW",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-04",
+      "source": "SCC",
+      "lines": "119–121,192–204",
+      "type": "Proposition / certificate candidate",
+      "title": "Exact SCC partition by rooted connectivity and acyclic condensation",
+      "statement": "For a proposed exact partition of V, require for each block root-directed outward and inward spanning witnesses (actual admitted endpoints/occurrences and decreasing parent ranks) and a strict increasing quotient rank on every cross-block edge. Existence of these certificates iff the partition is the true SCC partition.",
+      "limits": "Check raw cover before normalizing, all cross-block edges, witness orientation and ranks, exact fixed input. Strong connectivity alone allows split SCCs; quotient acyclicity alone permits overmerge. Source provides necessity/sufficiency sketch, finite 531/2595 experiment, not qualified proof.",
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0042",
+        "MF-A-0094",
+        "MF-A-0135"
+      ],
+      "route": "POTENTIALLY_DISTINCT_CERTIFICATE",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-05",
+      "source": "SCC",
+      "lines": "119,125",
+      "type": "Algorithmic bound candidate",
+      "title": "Certificate checking versus actual graph work",
+      "statement": "Indexed exact SCC certificate checks can be O(n+m) in admitted vertex and occurrence counts under bounded primitive lookup/arithmetic, while sorting and payload validation add cost. Repeated component-by-occurrence scan may require O(km) membership tests.",
+      "limits": "Separate abstract operation counts, data representation, actual sorting, payload lengths, hashes, allocation and I/O. Source cost sketch; no actual bound on whole engine runtime.",
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0160"
+      ],
+      "route": "DISTINCT_COST_MODEL_REVIEW",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-06",
+      "source": "SCC",
+      "lines": "182–188",
+      "type": "Algorithmic refinement conjecture / obligations",
+      "title": "Two-pass DFS/Kosaraju stable-loop invariants",
+      "statement": "At stable first-pass loop heads discovered vertices partition into completed and distinct active frames, active stack follows directed edges, cursor prefix already discovered; unique finishing order covers V. For distinct true SCCs C→D, max finish rank(C)>max finish rank(D). Reverse search in decreasing finish order on unassigned vertices returns exactly one SCC and emits a topological block order in this particular algorithm.",
+      "limits": "Do not assert transient microstates or all native outputs follow this order. Need general proof of invariants, finishing rank and refinement to concrete iterative code; source evidence finite, abstract Why3 proof not deployed Python proof.",
+      "relatedMF": [
+        "MF-A-0092",
+        "MF-A-0094",
+        "MF-A-0060"
+      ],
+      "route": "POTENTIALLY_DISTINCT_ALGORITHM",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-07",
+      "source": "SCC",
+      "lines": "224–226",
+      "type": "Proposition candidate",
+      "title": "Exact SCC merge after one support insertion",
+      "statement": "Fix V and eligible binary support; old condensation DAG D. Insert new support arc a→b with old blocks X,Y. If X=Y or Y cannot reach X in D, partition unchanged. Otherwise merge exactly Reach_D(Y)∩CoReach_D(X), both including zero-length reach; all other blocks unchanged.",
+      "limits": "Single support insertion, not arbitrary occurrence addition or batch/scope/label change; quotient edges/rank may change. Source proof sketch and finite toggle experiment; general proof still pending.",
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0057",
+        "MF-A-0094"
+      ],
+      "route": "POTENTIALLY_DISTINCT_UPDATE",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-08",
+      "source": "SCC",
+      "lines": "224–226",
+      "type": "Proposition candidate",
+      "title": "Exact SCC restriction after one support deletion",
+      "statement": "Fix V and eligible binary support. Removing an inter-block support arc cannot change SCC membership. Removing an internal support arc can split only that old block; compute SCCs on the induced surviving support of that block, preserving all other blocks.",
+      "limits": "Deletion means last admitted occurrence of support pair; no mixed/scope/vertex changes. Batch updates require current sequential state or exact recomputation. Source finite comparison shares closure primitive for deletion.",
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0066"
+      ],
+      "route": "POTENTIALLY_DISTINCT_UPDATE",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-09",
+      "source": "SCC",
+      "lines": "226",
+      "type": "Counterexample candidate",
+      "title": "One graph edit can have global component impact",
+      "statement": "A directed chain of arbitrary length on n≥2 vertices has singleton SCCs; adding final→initial closes a directed cycle and merges all n blocks; deleting that support arc splits them again.",
+      "limits": "Refutes a fixed local affected-radius or small-output-change assumption under these inputs; not a universal dynamic-algorithm lower bound. Keep deferred incremental complexity literature.",
+      "relatedMF": [
+        "MF-A-0066",
+        "MF-A-0160"
+      ],
+      "route": "DISTINCT_COUNTEREXAMPLE_REVIEW",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-10",
+      "source": "SCC",
+      "lines": "229–237",
+      "type": "Correspondence / formalization problem",
+      "title": "SCC reuse requires separate support and evidence contracts",
+      "statement": "Define occurrence-level support delta by threshold c(u,v)>0; transitions 2→1 versus 1→0 differ. Partition reuse conditional on exact admitted V/support equivalence or checked delta; occurrence/report reconstruction, fresh source/context admission, caps and receipt identity separate.",
+      "limits": "Old partition equality does not imply unchanged report, order, scan acceptance, evidence or authority. Source-specific identity/cap/replay observations are not general theorem. Deferred dynamic maintenance pilot retained.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0062",
+        "MF-A-0066",
+        "MF-A-0135"
+      ],
+      "route": "RELATED_CORRESPONDENCE",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-11",
+      "source": "BFS",
+      "lines": "135–141",
+      "type": "Definition / formalization",
+      "title": "Oriented occurrence traversal and effective selector",
+      "statement": "Admitted finite directed attributed multigraph M=(V,E,src,tgt,rel,payload) with unique occurrence tokens, actual ordered eligible incidence lists C(u), root s, admitted effective relation set R, direction OUT/IN/BOTH. BOTH includes two directions of nonloop token and one incidence for loop; binary support H forgets multiplicity/order. None means all, empty means none. δ(s,s)=0.",
+      "limits": "Fixed stable snapshot/selector and complete eligible lists. Raw API coercion/stateful selectors outside profile; order and occurrence identity not inferred from digest. Distinguish E* distances from MF-A-0044 E+.",
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "route": "DEFINITION_REVIEW",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-12",
+      "source": "BFS",
+      "lines": "143–147",
+      "type": "Proposition / algorithm correctness candidate",
+      "title": "Shortest first discoveries and exact exhausted radius",
+      "statement": "In static finite admitted unit-hop traversal using FIFO, mark before enqueue, complete ordered eligible adjacency, no skipped work followed by resumption, root label 0 and parent label increments by one: every discovered label is shortest-hop distance, including successful stopped prefix; on clean exhaustion with depth D, reached set is {v:δ(s,v)≤D}.",
+      "limits": "D=∞ gives full reflexive reach set. Interruption caps stop entire walk; no claim under mutations, missing adjacency, alternative scheduling or skipped expansion. Root may be excluded from published hits but belongs to internal S. Proof sketch in source.",
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0042",
+        "MF-A-0094"
+      ],
+      "route": "POTENTIALLY_DISTINCT_BFS",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-13",
+      "source": "BFS",
+      "lines": "151–157",
+      "type": "Proposition / certificate candidate",
+      "title": "Exact shortest-distance/radius certificate A",
+      "statement": "Let S⊆V contain s, d(s)=0, every v≠s has positive integer d(v)≤D and an eligible oriented parent from u∈S with d(v)=d(u)+1. Every independently enumerated admissible incidence out of u∈S with d(u)<D has v∈S and d(v)≤d(u)+1. Existence of such a certificate iff S is exact radius and d exact distances.",
+      "limits": "Parent descent gives upper path bound; independently checked closure/inequality forces shortest paths included. D=∞ tests every reached outgoing incidence. No unique parent or observed examination proof. Need exact admissible inventory and theorem review.",
+      "relatedMF": [
+        "MF-A-0042",
+        "MF-A-0044",
+        "MF-A-0094"
+      ],
+      "route": "POTENTIALLY_DISTINCT_CERTIFICATE",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-14",
+      "source": "BFS",
+      "lines": "147,254",
+      "type": "Proposition specialization / negative boundary",
+      "title": "Partial reachability witnesses do not establish completeness",
+      "statement": "A_partial for truncated admitted traversal checks valid discovered domain, individual shortest labels and valid parent paths against independent oracle; absence of target is not nonreachability or radius completeness unless separate exact negative proof.",
+      "limits": "A_partial weaker than exhausted certificate A; partial positive witness can remain valid. A cutoff flag, failure, empty hit list or meeting numeric cap does not itself prove closure.",
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0042",
+        "MF-A-0094",
+        "MF-A-0141"
+      ],
+      "route": "REUSE_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-15",
+      "source": "BFS",
+      "lines": "159–161,252–260,322",
+      "type": "Formalization / correspondence problem",
+      "title": "Distinguish radius certificate A, ordered execution prefix B and actual observation C",
+      "statement": "A verifies mathematical result, B validates permitted event prefix for fixed ordered source/request and independent next-event relation, C binds reached actual operation, return tokens, effect events, version and trusted observer. A fabricated conforming B may satisfy A/B without real backend invocation.",
+      "limits": "B includes retrieval vs examination, step cap before increment, visited cap after examination/projecting, phase faults and terminal state. C is external correspondence under declared trust and completeness/noninterference, not another mathematical result predicate. No execution proof from hash, counters or shared parity.",
+      "relatedMF": [
+        "MF-A-0062",
+        "MF-A-0092",
+        "MF-A-0135"
+      ],
+      "route": "RELATED_CORRESPONDENCE",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-16",
+      "source": "BFS",
+      "lines": "149",
+      "type": "Algorithmic bound candidate",
+      "title": "Finite traversal transition counts and path-copy cost",
+      "statement": "For fixed finite admitted graph and complete finite adjacency lists, mark-on-discovery bounds dequeues by |V| and candidate iterations by Σexpanded |C(u)|, ≤|E| for OUT/IN and ≤2|E| for BOTH (subtract eligible loop count when all endpoints expand). Copying all parent paths can be Θ(n²) total path length on chain.",
+      "limits": "Counts abstract steps/records under explicit unit-cost assumptions, not all CPU/RSS/wall time; arbitrary callback, retrieval, hashing, selector, sorting, serialization and exceptions require separate contract. Source bound sketch.",
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0160"
+      ],
+      "route": "DISTINCT_COST_MODEL_REVIEW",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-17",
+      "source": "BFS",
+      "lines": "26–32,137–139,165–167",
+      "type": "Counterexample / representation hypothesis",
+      "title": "Support and sorted payload fingerprint do not determine exact occurrence-order trace",
+      "statement": "In fixed eligible graph, equal-key parallel occurrences can retain provider order under stable sorting; permuting those occurrences preserves support and an order-independent canonical serialization but may change selected parent occurrence and event/evidence order.",
+      "limits": "Source reports this boundary, mathematical witness to be formulated with distinct payloads and exact stable tie order. No blanket permutation invariance for full output; actual legacy serializer/occurrence mapping must be checked. Digest collision-free equality not assumed.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-18",
+      "source": "BFS",
+      "lines": "243–258",
+      "type": "Formalization / refinement obligation",
+      "title": "Observable transitions cannot disappear through stuttering or deferred effects",
+      "statement": "Concrete-to-abstract relation at stated stable phase boundaries requires concrete steps map to zero or more permitted abstract steps while preserving observable event order; stutter cannot conceal effect/fault. Moving synchronous evidence projection after traversal may alter exception/counter/order behavior unless purity/totality or authorized semantic change proved.",
+      "limits": "Refinement, termination/divergence and exception preservation distinct. Source describes candidate exclusion test, not a proof of concrete implementation. Retain alternatives rejected for present compatibility as deferred profiles.",
+      "relatedMF": [
+        "MF-A-0092",
+        "MF-A-0060",
+        "MF-A-0135"
+      ],
+      "route": "RELATED_CORRESPONDENCE",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-19",
+      "source": "INT",
+      "lines": "24",
+      "type": "Conjecture / lower-bound formalization",
+      "title": "Exact deterministic mutable-state change detection worst case",
+      "statement": "Source lower-bound claim: S independently changeable identity-affecting inspectable locations, no trusted index or other distinguishing evidence, stable admissible values. Any exact deterministic equality/change detector that would accept equality but can leave a relevant location uninspected has indistinguishable states differing only at that location; worst-case Ω(S) inspections under location-probe model.",
+      "limits": "Define exact baseline, admitted independent changes, probe/adversary model, equality vs digest semantics, unit probe cost and stable observation. Not universal cryptographic lower bound, no claim of collision-free legacy hash. Needs formalization and independent proof.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "route": "POTENTIALLY_DISTINCT_LOWER_BOUND",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-20",
+      "source": "INT",
+      "lines": "24",
+      "type": "Conjecture requiring additional assumptions",
+      "title": "Repeated k live integrity checks",
+      "statement": "Source states Ω(kS) worst-case repeated checks under same assumptions. Treat as separate formalization: need k independently relevant observation boundaries where unmediated admissible changes may occur, no trusted event/version evidence or proved immutability, each comparison exact and required.",
+      "limits": "Single-check Ω(S) alone does not establish Ω(kS) for a genuinely immutable snapshot, amortized trusted index or no mutation opportunity. Do not silently strengthen lower bound; retain original and narrower proof obligation.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "route": "SCOPE_CLARIFICATION_REQUIRED",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-21",
+      "source": "INT",
+      "lines": "24–26",
+      "type": "Proposition / correspondence hypothesis",
+      "title": "Ordered exact witness sufficient but not necessary for canonical serialization equality",
+      "statement": "Under supported typed payload grammar and exact legacy serializer, equal ordered witness implies equal canonical serialization; converse not required (different ordering can serialize canonically equal). Candidate witness costs O(S) inspections/storage under bounded primitive costs; variable-size values/sorting add cost.",
+      "limits": "Need explicit witness map, serializer domain, type-sensitive equality and conditional result proof. Digest equality not exact content equality; no blind use of ordinary dict equality, shallow freeze, generation counter or hash as complete mutation detector.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-22",
+      "source": "INT",
+      "lines": "24–26,45",
+      "type": "Correspondence / application hypothesis",
+      "title": "Incremental result must correspond to clean rebuild",
+      "statement": "Candidate contract R_inc(G,Δ,q)=R_rebuild(G+Δ,q) for exact admitted graph delta/query and declared full protected result observation (including order, evidence, budget/refusal, provenance and incompleteness), independent rebuild oracle.",
+      "limits": "Not proof every incremental method satisfies equality; need exact Δ, source/identity version, observations, dependency completeness, cancellation and authorization. Existing MF-A-0066 addresses narrower raw-label rule deletion, not all graph computations.",
+      "relatedMF": [
+        "MF-A-0060",
+        "MF-A-0066",
+        "MF-A-0062"
+      ],
+      "route": "RELATED_CORRESPONDENCE",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B01-23",
+      "source": "INT",
+      "lines": "9–18,20,26,45",
+      "type": "Formalization / deferred research topic",
+      "title": "Persistent snapshots, authenticated deltas and unmediated alias mutation",
+      "statement": "Preserve literature leads on immutable/versioned snapshots, structural sharing, linearizability, self-adjusting computation, demand-driven dependencies, incremental graph computation, incremental cryptography and mutation journals. Define future model of ownership, reachable mutable state and trusted update mediation before applying persistence or incremental identity results.",
+      "limits": "Separate update-known-delta from detecting unmediated changes; read-only view/frozen wrapper may expose mutable nested data. Original P7 separate research only; no new architecture, code or source theorem verification. Deferred until selected operation or applicability requires it.",
+      "relatedMF": [
+        "MF-A-0062",
+        "MF-A-0066",
+        "MF-A-0009"
+      ],
+      "route": "DEFERRED_WITH_REASON",
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_REASON"
+    }
+  ],
+  "relatedCanonicalIds": [
+    "MF-A-0009",
+    "MF-A-0025",
+    "MF-A-0042",
+    "MF-A-0044",
+    "MF-A-0057",
+    "MF-A-0060",
+    "MF-A-0062",
+    "MF-A-0066",
+    "MF-A-0092",
+    "MF-A-0094",
+    "MF-A-0135",
+    "MF-A-0141",
+    "MF-A-0160"
+  ],
+  "readiness": "M1b in progress; preserve all source ranges and deferred topics, no promotion or deletion."
+}
