@@ -1,0 +1,59 @@
+{
+  "P1_regression_assertions": 2229,
+  "RE_configurations": 7680,
+  "counts": {
+    "F01": 16,
+    "F02": 192,
+    "F03": 16,
+    "F04": 5,
+    "F05": 1920,
+    "F06": 1920,
+    "F07": 1152,
+    "F08": 1933,
+    "F09": 4096,
+    "F10": 2304,
+    "F11": 1922,
+    "F12": 23043
+  },
+  "domain": [
+    "a",
+    "b"
+  ],
+  "families": 12,
+  "limits": "finite named monotone set semantics; tests share schema and variable enumeration; no core or topology, actual backend, general complexity proof or fresh witness.",
+  "profile": "SG05-P2-FIXED-NAMED-v0",
+  "python": "3.13.5",
+  "restoration_configurations": 1920,
+  "status": "PASS",
+  "total_assertions": 38519,
+  "universe_atoms": 14,
+  "witnesses": {
+    "grouped_vs_split": {
+      "grouped": 2,
+      "split": 1,
+      "with_inference_repair": 2
+    },
+    "repair_creates_unrestorable": {
+      "after_first_repair": [
+        [
+          "A",
+          "a"
+        ],
+        [
+          "B",
+          "a"
+        ]
+      ],
+      "initial": [
+        [
+          "A",
+          "a"
+        ]
+      ],
+      "missing": [
+        "C",
+        "a"
+      ]
+    }
+  }
+}
