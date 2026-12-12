@@ -1,0 +1,54 @@
+{
+  "assertions": {
+    "all_prune_orders_agree": 2056,
+    "canonical_path_counterexample": 1,
+    "constant_clause_caveat": 1,
+    "false_premise_repair": 2056,
+    "native_reduction_endpoint": 2056,
+    "native_rule_semantics": 8828,
+    "native_rule_witness": 8828,
+    "native_trace_continuity": 2056,
+    "pruning_not_single_primitive": 1
+  },
+  "canonical_path_counterexample": {
+    "after": [
+      [
+        [
+          [
+            []
+          ]
+        ],
+        []
+      ]
+    ],
+    "before": [
+      [
+        [
+          []
+        ]
+      ],
+      [
+        [
+          []
+        ]
+      ]
+    ],
+    "new_path": [
+      1
+    ],
+    "old_path": [
+      0,
+      0,
+      0
+    ]
+  },
+  "false_forests": 1455,
+  "forest_count": 2056,
+  "limits": "ordered syntax; no general Alpha completeness constructor; false premise repair uses explicit WO/DC argument in report; no native geometric parser",
+  "max_cuts": 8,
+  "native_reduction_steps": 8828,
+  "profile": "SG-R05-P1-ORDERED-FORESTS-v0",
+  "status": "PASS",
+  "total_assertions": 25883,
+  "true_forests": 601
+}

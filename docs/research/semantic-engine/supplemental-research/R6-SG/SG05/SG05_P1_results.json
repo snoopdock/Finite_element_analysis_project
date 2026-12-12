@@ -1,0 +1,38 @@
+{
+  "cases": {
+    "F01": 256,
+    "F02": 256,
+    "F03": 256,
+    "F05": 64,
+    "F06": 256,
+    "F07": 64,
+    "F09": 256,
+    "F10": 256
+  },
+  "counts": {
+    "F01": 256,
+    "F02": 256,
+    "F03": 256,
+    "F04": 5,
+    "F05": 96,
+    "F06": 768,
+    "F07": 64,
+    "F08": 7,
+    "F09": 256,
+    "F10": 256,
+    "F11": 5,
+    "F12": 4
+  },
+  "families": 12,
+  "grouped_action": {
+    "group_reachable": 2,
+    "same_unconstrained_closure": true,
+    "split_reachable": 1
+  },
+  "limitations": "fixed named view, no generic core finder, equality/type order, arbitrary serialized input, full SG complexity or actual backend",
+  "profile": "SG05-P1-FIXED-NAMED-v0",
+  "python": "3.13.5",
+  "status": "PASS",
+  "total_assertions": 2229,
+  "universe_atoms": 14
+}
