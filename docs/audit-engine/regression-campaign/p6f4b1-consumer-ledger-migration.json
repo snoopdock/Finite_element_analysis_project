@@ -1,0 +1,39 @@
+{
+  "schema": "oi10-p6f4b1-consumer-ledger-migration/v1",
+  "historical_commit": "9bd319c3a9942327378735d5f1177d678539ba70",
+  "engine_blob": "8f45666ca9423bc621026a464022da0d3e4ce636",
+  "intermediate_engine_blob": "d3b30d6cf52cb8160eb936c9be0f5b8d6679b44c",
+  "historical_engine_blob": "ffd87a826eb67fe40f6a9a25d2b501410bc38511",
+  "records": [
+    {
+      "path": "tests/structural_organization/test_f2j1_scc_boundary.py",
+      "historical_blob": "6df4b9688e64dfd6012c6e284c3e3090d08c7cf7",
+      "current_blob": "aef4790694b8ad662cc88149cd228cc756850835",
+      "edits": [
+        {
+          "old": "    current_pins[inverse.R4_2A_ENGINE_PATH] = inverse.R4_2A_CURRENT_ENGINE_BLOB",
+          "new": "    # The intermediate R4.2a pin remains immutable; verify both inverses below.\n    current_pins[inverse.R4_2A_ENGINE_PATH] = inverse.P6F4B_ENGINE_BLOB"
+        },
+        {
+          "old": "            assert blob_id(inverse.r4_2a_inverse_engine(raw)) == PINS[path]",
+          "new": "            intermediate = inverse.p6f4b_inverse_engine(raw)\n            assert blob_id(intermediate) == inverse.R4_2A_CURRENT_ENGINE_BLOB\n            assert blob_id(inverse.r4_2a_inverse_engine(intermediate)) == PINS[path]"
+        }
+      ]
+    },
+    {
+      "path": "tests/structural_organization/test_oi09_r2b1_legacy_binding.py",
+      "historical_blob": "ff4e652fbf25157fcc345d2fd09bbd2ec7443356",
+      "current_blob": "53ac3c909362df86d9367d2c867188645bdb7e40",
+      "edits": [
+        {
+          "old": "    current_pins[ledger.R4_2A_ENGINE_PATH] = ledger.R4_2A_CURRENT_ENGINE_BLOB",
+          "new": "    # The intermediate R4.2a pin remains immutable; verify both inverses below.\n    current_pins[ledger.R4_2A_ENGINE_PATH] = ledger.P6F4B_ENGINE_BLOB"
+        },
+        {
+          "old": "        historical = ledger.r4_2a_inverse_engine(committed) if path == ledger.R4_2A_ENGINE_PATH else committed",
+          "new": "        if path == ledger.R4_2A_ENGINE_PATH:\n            intermediate = ledger.p6f4b_inverse_engine(committed)\n            assert ledger.blob_id(intermediate) == ledger.R4_2A_CURRENT_ENGINE_BLOB\n            historical = ledger.r4_2a_inverse_engine(intermediate)\n        else:\n            historical = committed"
+        }
+      ]
+    }
+  ]
+}

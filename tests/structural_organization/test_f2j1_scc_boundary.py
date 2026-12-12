@@ -87,13 +87,16 @@ def test_source_and_literal_consumer_ledger(record_testsuite_property):
     import test_f2b6_cumulative_extraction_gate as inverse
     current_pins = dict(PINS)
     assert PINS[inverse.R4_2A_ENGINE_PATH] == inverse.R4_2A_HISTORICAL_ENGINE_BLOB
-    current_pins[inverse.R4_2A_ENGINE_PATH] = inverse.R4_2A_CURRENT_ENGINE_BLOB
+    # The intermediate R4.2a pin remains immutable; verify both inverses below.
+    current_pins[inverse.R4_2A_ENGINE_PATH] = inverse.P6F4B_ENGINE_BLOB
     for path, oid in current_pins.items():
         raw = (ROOT / path).read_bytes()
         assert blob_id(raw) == oid
         assert git("rev-parse", "HEAD:" + path).strip() == oid
         if path == inverse.R4_2A_ENGINE_PATH:
-            assert blob_id(inverse.r4_2a_inverse_engine(raw)) == PINS[path]
+            intermediate = inverse.p6f4b_inverse_engine(raw)
+            assert blob_id(intermediate) == inverse.R4_2A_CURRENT_ENGINE_BLOB
+            assert blob_id(inverse.r4_2a_inverse_engine(intermediate)) == PINS[path]
     # Screen committed Python text at the tested SHA, including tests and
     # tools. This is not resolution of dynamic calls or opaque consumers.
     output = git("grep", "-n", "-E",
