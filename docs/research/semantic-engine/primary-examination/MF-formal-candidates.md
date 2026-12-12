@@ -1857,3 +1857,120 @@ One new PENDING candidate, MF-A-0111; 111 active records total. Prior 110 unchan
 **Proposed relations:** REQUIRES MF-A-0131; RELATED_TO MF-A-0113, MF-A-0114, MF-A-0116, MF-A-0015, MF-A-0125.
 
 **Limits and next qualification/correspondence task:** Typed BG vocabulary/markers/coref and actual adapter transport remain MRB-010/CRB-002/004. Not complete model of extracted inventory, cuts, inequality, alternation or all-model entailment.
+
+
+# SG05 and related SG-R05 reconciliation — 2026-12-12 (append-only)
+
+**Revision delta:** 136 prior atomic records preserved; five SG05 scoped additions MF-A-0137–0141 and three separate SG-R05 source-audit additions MF-A-0142–0144; 144 active atomic candidates, 452 historical groups unchanged. [Reconciliation](../SG05-three-pass-reconciliation.md). All PENDING; no engineering admission or independent qualification. No resumed SG-R05 pass or SG06.
+
+## MF-A-0137 — Fixed-trigger restorability is decided at the least named relational closure
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition (restricted specialization). **Unit:** SG05/SG08. **Provenance:** SG-R07 §§6–7, Prop.8/11; SG-R03 Def.11.3, Prop.11.9; SG05 P1 §§5–6, P2 §4 restoration, P3 §4. [Crosswalk](../SG05-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Finite complete declared atom universe U on fixed named individuals, additive positive range-restricted rules R, positive constraints T⇒∃z O with all trigger bindings preserved and extension values in D, negative forbidden positive conjunctions. No deletion, identity change or core folding. For G R-reachable from F, v is a specific triggered violation in G, not just a constraint ID.
+
+**Statement/problem:** L_R(G)=L_R(F) since F⊆G⊆L_R(F). Each fixed positive trigger violation v at G is R-restorable iff the same binding has an extension in L_R(F). A negative match persists under all additions, so is never R-restorable. Every violation in every reachable state restorable iff the exact least closure satisfies all constraints. Along additive paths, final satisfaction of negative constraints implies satisfaction at every earlier state; not so for positive constraints.
+
+**Argument/evidence:** Monotonicity and idempotence give closure invariance; fixed positive extension witnesses persist, and L is finitely reachable. If L violates a constraint, that violation cannot be restored from L; if L satisfies all, every reachable violation is restored there. Counterexample F={A(a)}, R:A→B, C:A requires B and B requires C; initial violation repaired but closure violates second. P2 1,920 restoration configurations, quantified relational and negative persistence checks. P3 initial inconsistency separate.
+
+**Proposed relations:** SPECIALIZES MF-A-0123 within fixed named semantics; REQUIRES MF-A-0002, MF-A-0042; RELATED_TO MF-A-0043, MF-A-0052, MF-A-0124.
+
+**Limits and next qualification/correspondence task:** No general graph-core or existential chase correspondence; closure absence not external factual absence. Constraint violation never licenses new facts. Verify exact domain, grounding, trigger extension, complete closure and separate source/consumer qualification.
+
+## MF-A-0138 — Range-restricted positive constraint satisfaction via diagnostic closure equality
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition (our restricted reconstruction). **Unit:** SG05. **Provenance:** SG05 P2 §4 diagnostic closure comparison; P3 F07; SG-R07 constraint/restoration discussion and SG-R03 Ch.11 contextual. [Crosswalk](../SG05-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Same finite positive fixed U/R profile. Positive constraints K: T⇒O with Var(O)⊆Var(T), all grounded heads in U. Interpret K as grouped rules only in an explicitly non-authoritative diagnostic copy. X=L_R(F), Z=L_{R∪K}(F).
+
+**Statement/problem:** X satisfies every constraint K iff X=Z. The difference Z\X is a diagnostic consequence of the expanded theory, not evidence that these atoms follow from R or must all be directly inserted.
+
+**Argument/evidence:** If X satisfies K, X is closed under R∪K, so Z⊆X. Rule inclusion gives X⊆Z. Conversely equality implies K-closure. P2 1,152 F07 checks; P3 192 F07 checks. Existential extension-variable constraint A(x)⇒∃y R(x,y) cannot be compiled as universal head grounding for every y.
+
+**Proposed relations:** REQUIRES MF-A-0042; RELATED_TO MF-A-0052, MF-A-0054, MF-A-0071, MF-A-0124, MF-A-0137.
+
+**Limits and next qualification/correspondence task:** No negative or fresh existential-head constraints in this equivalence; no repair minimality, source fact authority, actual SHACL/SG core or automatic remediation adoption.
+
+## MF-A-0139 — Head splitting preserves positive closure but can destroy gated evolution reachability
+
+**Version/date:** 1 / 2026-12-12. **Type:** Counterexample / proposition. **Unit:** SG05/SG07. **Provenance:** SG-R07 §7 range-restricted rules discussion; SG05 P1 grouped-rule discriminator, P2 §4 grouped/split and boundary, P3 F05/F12. [Crosswalk](../SG05-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Fixed finite U, positive grouped rule b→h with h a finite set. Compare replacing it by rules b→{a} for each a∈h. In inference, all rules can fire additively without interim constraint gate. In evolution, each grouped action is indivisible and every admitted world is checked; distinguish raw SEC-style gate from R-saturated SREC-style gate.
+
+**Statement/problem:** Splitting head preserves T_R and least inference closure but need not preserve admissible evolution reachability. F={C(a)}, grouped C(x)→A(x)∧B(x); C constraints A⇒B and B⇒A. Grouped action reaches valid F∪{A(a),B(a)}; either split action yields invalid intermediate state. With separate authorized inference A→B and saturated gate, evolution C→A may succeed; that is a different declared transition profile.
+
+**Argument/evidence:** Ground union of enabled head atoms is the same before/after splitting, so fixed points coincide. Explicit two split successors each violate a constraint and grouped successor satisfies both. P1 two vs one reachable states; P2/P3 grouped/raw/saturated checks. Negative endpoint persistence separately MF-A-0137.
+
+**Proposed relations:** RELATED_TO MF-A-0019, MF-A-0043, MF-A-0092, MF-A-0122, MF-A-0124, MF-A-0137, MF-A-0135.
+
+**Limits and next qualification/correspondence task:** No arbitrary rule decomposition for constraint-sensitive paths, atomic database transaction guarantee, deletion or costs. Preserve action identity, complete head, constraint gate and authority. Not a confirmed repo remediation defect.
+
+## MF-A-0140 — Saturated-state quotient preserves admissible positive RE reachability
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition (our restricted reconstruction). **Unit:** SG05/SG08. **Provenance:** SG-R03 Def.11.5 p326, Props.11.9–11.10; SG-R07 §6 SREC; SG05 P2 quotient theorem, P3 §§3–4. [Crosswalk](../SG05-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Fixed finite named U, fixed positive additive R and E with complete grouped head instances, closure L=L_R, constraints checked on L at initial world and every evolution boundary; inference prefixes need not each satisfy C. Raw macro F⇒_R*P⇒_E G with admitted L(F),L(G). Goal depends only on closure, not history/cost. Every finite least closure derivable.
+
+**Statement/problem:** F~G iff L(F)=L(G). On saturated consistent X define X→Y iff enabled grounded E b⊆X, Y=L(X∪h), C(Y). For consistent L(F0), Reach_norm(L(F0))={L(G):G reachable by raw macros from F0}. Inference-only steps remain in the same class. Closure-stutters may be dropped for state reachability.
+
+**Argument/evidence:** Forward: P⊆L(F)=X; enabled body in P enabled in X. For any H, L(P∪H)=L(L(P)∪H), by monotonicity/idempotence and closure containing P. Thus same successor closure and C. Reverse: derive X from F by finite R-prefix then apply same grounded E action. Induct along paths. P2 compares exact reachable closure-image sets across 7,680 configurations; P3 verdict agreement on same product. No arbitrary raw-state validation correspondence.
+
+**Proposed relations:** REQUIRES MF-A-0002, MF-A-0042, MF-A-0137 for declared consistency profile; RELATED_TO MF-A-0004, MF-A-0057, MF-A-0060, MF-A-0092, MF-A-0123, MF-A-0139.
+
+**Limits and next qualification/correspondence task:** No cost/trace/provenance/count preservation, negative bodies, history guards, deletion or varying rule set. Initial inconsistent state distinct; actual raw graph and generic core/source correspondence pending. Quotient does not grant authorization.
+
+## MF-A-0141 — Exact positive paths and goal-free covers characterize finite saturated evolution decisions
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition / certificate specialization. **Unit:** SG05/SG07/SG08. **Provenance:** SG05 P3 §§4–7; MF-A-0094 general inductive cover; SG-R03 Def.11.5 and SG-R07 SREC semantics; Padon et al. (2016) DOI 10.1145/2837614.2837640 contextual only. [Crosswalk](../SG05-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** MF-A-0140 fixed profile with admitted consistent X0=L(F0), positive existential conjunctive goal q on closed states, complete finite template grounding; V set of C-consistent saturated subsets of U. External obligation pins domain, signatures, F0,R,E,C,q and profile. Exact closure receipts MF-A-0042.
+
+**Statement/problem:** Reachability iff a finite exact path receipt exists (zero steps permitted), with exact initial closure, each enabled shared binding, entire productive head delta, exact successor saturation, C at every boundary, final goal witness. Nonreachability iff there exists K⊆V containing X0, excluding q on every member, and closed under ALL admitted normalized successors (including self-loops). A cover need not equal Reach; initial inconsistency is separate. Receipt rejection or cutoff is not a reachability decision.
+
+**Argument/evidence:** Path soundness by replay and induction; existence by choosing finite productive R traces and dropping closure stutters. Cover induction by MF-A-0094; completeness choose finite exact reachable set if goal unreachable. P3 8,361 receipts, 7,680 reference comparisons (3,128 reachable,1,384 unreachable,3,168 initially inconsistent), 39 named mutations, largest cover 64. Strict cover example extra unreachable B(b) allowed. Six independent actions yield 2^6 states, any explicit cover includes all reachable states; no symbolic-language lower bound. Digest is exact input binding, not authenticated source evidence.
+
+**Proposed relations:** SPECIALIZES MF-A-0094 to normalized transition/profile and adds finite witness existence; REQUIRES MF-A-0042, MF-A-0140; RELATED_TO MF-A-0025, MF-A-0032, MF-A-0036, MF-A-0062, MF-A-0129, MF-A-0135.
+
+**Limits and next qualification/correspondence task:** Do not conflate state cover with exact enumeration, optimum/cost or arbitrary FOL negation. Independently enumerate grounding and check inadmissible successors; proof of checker correctness, serialized decoder, external instance authority, full resource accounting and compact symbolic invariant language pending. Counts not independent statistical observations.
+
+## MF-A-0142 — Cuts-only forest pruning preserves value and reversible reduction reaches Boolean normal forms
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition (source-based reconstruction). **Unit:** SG03/SG08; SG-R05 separate. **Provenance:** SG-R05 pp.6–9, Lemma 1, Procedure 1, Thm.1; P1 §4A/§6; SG03 MF-A-0126. [Crosswalk](../SG05-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Finite ordered forest of nonintersecting Alpha cuts with implicit sheet conjunction, no atoms. Each node value l=1−product(child labels); leaf 0. Preterminal has at least one leaf child. Native reversible calling/deiteration of duplicate empty cuts and uninterrupted double-cut crossing allowed in all areas with exact scope.
+
+**Statement/problem:** Pruning any preterminal subtree removes a true conjunct, preserves forest truth and surviving ancestor labels, and strictly reduces cut count. All maximal pruning orders have same terminal Boolean value (not necessarily identical forest). Separately, bottom-up reversible normalization reduces each forest to blank e if true or one empty cut c if false; each primitive step decreases cuts.
+
+**Argument/evidence:** Recurrence: leaf child makes parent true; neutral conjunct deletion preserves surrounding value. Terminal forest has only leaves (or none). Bottom-up normalize each interior to e or c, delete duplicate leaf siblings by calling, remove a double cut with exactly one empty-cut child by crossing; normalize outer forest likewise. 2,056 ordered forests ≤8 cuts, 8,828 reversible steps, 25,883 total SG-R05 checks across obligations. Pruning itself need not be a single primitive transformation.
+
+**Proposed relations:** REQUIRES MF-A-0126 for semantics; RELATED_TO MF-A-0127, MF-A-0111, MF-A-0135.
+
+**Limits and next qualification/correspondence task:** Do not infer identical occurrence records or general Alpha proof search. p15 leaf label 1 contradicts recurrence; source observation, not confirmed erratum. Primitive replay independence, general macro proof and geometric correspondence remain pending.
+
+## MF-A-0143 — Cuts-only directed entailment completeness requires a false-premise branch
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition (source-proof repair). **Unit:** SG03; SG-R05 separate. **Provenance:** SG-R05 Thm.2 p10; P1 §4B, §6; source theorem conclusion retained, reconstructed proof. [Crosswalk](../SG05-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Finite cuts-only Alpha forests G,H, semantic entailment V(G)=1⇒V(H)=1; MF-A-0142 reversible normal forms, Write Odd (WO) and Double Cut removal (DC−). No variables.
+
+**Statement/problem:** If G⊨H then G⊢H. If G true, H true and reversible reductions through e suffice. If G false, reduce G reversibly to c=[]; insert [H] into odd interior via WO to obtain [[H]], then DC− yields H. Reversible-only proof via e does not handle false G (e.g. []⊨e).
+
+**Argument/evidence:** Truth-valued normal forms by MF-A-0142 and explicit two-step false-premise derivation, verified for every tested target forest in 2,056-forest suite. Distinguish source statement from reconstructed correction; no independent qualification.
+
+**Proposed relations:** REQUIRES MF-A-0142; RELATED_TO MF-A-0001, MF-A-0034, MF-A-0126, MF-A-0127.
+
+**Limits and next qualification/correspondence task:** No complete variable-bearing CNF or Kalmár constructor. Source proof gap is not a refutation of theorem statement or author-confirmed erratum. Actual primitive profile and native diagram correspondence pending.
+
+## MF-A-0144 — Canonical alternating-path witness need not survive admissible Alpha erasure
+
+**Version/date:** 1 / 2026-12-12. **Type:** Counterexample / source observation. **Unit:** SG03/SG07; SG-R05 separate. **Provenance:** SG-R05 Thm.4 pp13–14, Lemma3 p11; SG-R05 P1 §4C and targeted fixture. [Crosswalk](../SG05-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Cuts-only single ordered tree root r depth1; two chains r→a→b→c and r→d→e→f. Leaves c,f depth4 label0, b,e label1, a,d label0, r label1. Canonical path shortest then leftmost alternating sequence. Erase Even allows deleting subtree e at depth3 within area d depth2.
+
+**Statement/problem:** Initially canonical path r,a,b,c. After admissible deletion of e and f, d becomes leaf, r remains true, and canonical path becomes r,d, neither original nor its prefix. Thus even after correcting source initial V(G*)=0 to 1, strengthened canonical-path preservation claim fails. Semantic soundness of Erase Even does not fail.
+
+**Argument/evidence:** Compute recurrence before/after and compare ordered path lengths. Source's sign and canonical-witness assertions separated; P1 targeted counterexample. General parity proof of soundness remains MF-A-0126.
+
+**Proposed relations:** RELATED_TO MF-A-0126, MF-A-0127, MF-A-0142; REFUTES only the literal strengthened source canonical-path claim under stated definitions.
+
+**Limits and next qualification/correspondence task:** Independent review of source definitions/errata and exact occurrence witness transport pending. Do not equate value preservation with stability of a chosen canonical witness, or treat as repository defect.
