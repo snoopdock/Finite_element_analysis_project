@@ -1,0 +1,852 @@
+{
+  "schema": "MDP-M1b-graph-batch-v1",
+  "batch": "MDP-M1b-B02",
+  "source_ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+  "baseline": "c40dabeb6a2107bad73e426ff70433acecf7ac13",
+  "scope": "Eight pinned graph documentation records, all lines retrieved and examined for relevant mathematical and conceptual content; not exhaustive statement enumeration, external-source review or proof qualification.",
+  "sources": {
+    "WIKI": {
+      "id": "M1A-E-0754",
+      "path": "docs/wiki/Graph_Theoretic_Modeling_of_Large_Scale_Semantic_Networks_Review_and_Impact.md",
+      "blob": "bef0e506c9e22b516464f5cae82a93ba215def12",
+      "lines": 84,
+      "read": "1–84",
+      "note": "Repository review of Bales and Johnson (2006), DOI 10.1016/j.jbi.2005.10.007; not fresh paper examination."
+    },
+    "GE1": {
+      "id": "M1A-E-0096",
+      "path": "docs/architecture/GE-01_graph_identity_and_domain_integration.md",
+      "blob": "04765a55c34b9b42a483ab69e7d96685164649ce",
+      "lines": 90,
+      "read": "1–90",
+      "note": "Historical candidate contract; not new acceptance or current source inspection."
+    },
+    "GE2": {
+      "id": "M1A-E-0097",
+      "path": "docs/architecture/GE-02_persistent_graph_snapshots_and_incremental_updates.md",
+      "blob": "fdc401389b8bbb72d23e838dfc24c3719c1d637a",
+      "lines": 70,
+      "read": "1–70",
+      "note": "Historical persistence and review-only update proposal."
+    },
+    "CORE": {
+      "id": "M1A-E-0109",
+      "path": "docs/architecture/semantic_graph_contract.md",
+      "blob": "22ef04b79803bdb908b11828ae6858b6525be4f9",
+      "lines": 615,
+      "read": "1–615",
+      "note": "G2.5 draft; vocabulary and preservation requirements, not current normative mathematical selection."
+    },
+    "SCHEMA": {
+      "id": "M1A-E-0110",
+      "path": "docs/architecture/semantic_graph_schema_v1.md",
+      "blob": "94d05b1471375f581b74a82d371de28d81ffcc7f",
+      "lines": 426,
+      "read": "1–426",
+      "note": "G1.5 draft; original tuple/field names preserved."
+    },
+    "CODEC": {
+      "id": "M1A-E-0427",
+      "path": "docs/audit-engine/AE-46-S1.20-F2e.2-Identity-Contract-and-Consumer-Ledger.md",
+      "blob": "be4c159fb527048935788377bcaddf3b067ac4cb",
+      "lines": 95,
+      "read": "1–95",
+      "note": "Legacy identity characterization and proposed experimental restricted codec; measured historical reader tranche only."
+    },
+    "PROJ": {
+      "id": "M1A-E-0276",
+      "path": "docs/audit-engine/AE-32C-M7.5.42u-Detached-Typed-Observation-Projection.md",
+      "blob": "f12ac9315b8bdee93b79b3c3f229bab845a4a3ba",
+      "lines": 110,
+      "read": "1–110",
+      "note": "Detached projection source record; recorded CI results, not replayed."
+    },
+    "CHECK": {
+      "id": "M1A-E-0278",
+      "path": "docs/audit-engine/AE-32C-M7.5.42v-Independent-Projection-Delta-Verifier.md",
+      "blob": "8f011fb7c44eeb0ac47f480b3f481998411f43cc",
+      "lines": 152,
+      "read": "1–152",
+      "note": "Separate verifier derivation under shared trusted helpers; recorded tests, not independent mathematical proof."
+    }
+  },
+  "items": [
+    {
+      "id": "MDP-G-B02-01",
+      "version": 1,
+      "locators": [
+        {
+          "source": "SCHEMA",
+          "lines": "34–50"
+        },
+        {
+          "source": "CORE",
+          "lines": "42–80,86–166"
+        }
+      ],
+      "type": "Definition / formalization problem",
+      "title": "Typed attributed multigraph carrier and sort structure",
+      "statement": "Original schema G=(V,E,R,A,M) and list-backed node/edge records. Proposed formalization question: specify distinct vertex and edge occurrence carriers, endpoint maps s,t:E→V, relation/type maps, attribute and metadata domains, and well-formedness of finite records; include loops/isolates and parallel occurrences explicitly where admitted.",
+      "limits": "Source tuple leaves endpoint maps and domains implicit; do not identify lists, sets, occurrences and denoted objects. B01-11 already defines a restricted traversal profile; general carrier still to reconcile.",
+      "relatedMF": [
+        "MF-A-0015",
+        "MF-A-0016",
+        "MF-A-0051",
+        "MF-A-0062"
+      ],
+      "route": "SPECIALIZATION_OR_DEFINITION_REVIEW",
+      "relatedB01": [
+        "MDP-G-B01-11"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B02-02",
+      "version": 1,
+      "locators": [
+        {
+          "source": "CORE",
+          "lines": "86–110"
+        },
+        {
+          "source": "SCHEMA",
+          "lines": "77–85"
+        },
+        {
+          "source": "GE1",
+          "lines": "14–25,35–45"
+        }
+      ],
+      "type": "Definition / identity adequacy",
+      "title": "Graph-local identifiers and source/entity denotation",
+      "statement": "Graph-local unique node IDs and reversible native indices are distinct from entity identity across audits or domains. GE1 proposes canonical UUID/map-key equality, namespaced scientific/audit IDs and opaque source identifiers; source equality and scientific denotation require separate correspondence.",
+      "limits": "Original 'same entity' stable-ID aspiration does not prove a unique-name axiom or cross-version identity. Namespace and hash-based bindings require collision handling; exact domain and authority not selected.",
+      "relatedMF": [
+        "MF-A-0051",
+        "MF-A-0060",
+        "MF-A-0062",
+        "MF-A-0014"
+      ],
+      "route": "REUSE_SCOPE_EXTENSION",
+      "relatedB01": [],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B02-03",
+      "version": 1,
+      "locators": [
+        {
+          "source": "CORE",
+          "lines": "136–166"
+        },
+        {
+          "source": "SCHEMA",
+          "lines": "130–148"
+        },
+        {
+          "source": "CODEC",
+          "lines": "52–58"
+        }
+      ],
+      "type": "Formalization / ambiguity",
+      "title": "Edge content equality versus occurrence identity",
+      "statement": "Early draft identifies edge by source,target,relation plus optional payload; later codec explicitly separates content and occurrence identity. Candidate resolution: a content map from occurrences to typed rows may be noninjective, so identical content can represent distinct occurrence tokens.",
+      "limits": "Retain original phrasing and later distinction, do not edit old draft. Need exact multiplicity, ordering and history semantics; no inference that payload hash is unique or that no duplicates exist.",
+      "relatedMF": [
+        "MF-A-0016",
+        "MF-A-0021",
+        "MF-A-0051",
+        "MF-A-0062"
+      ],
+      "route": "RELATED_SCOPE_CONFLICT",
+      "relatedB01": [
+        "MDP-G-B01-02",
+        "MDP-G-B01-10",
+        "MDP-G-B01-17"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B02-04",
+      "version": 1,
+      "locators": [
+        {
+          "source": "CORE",
+          "lines": "170–241"
+        },
+        {
+          "source": "SCHEMA",
+          "lines": "221–294"
+        }
+      ],
+      "type": "Definition / ontological design question",
+      "title": "Attributes, metadata and provenance roles",
+      "statement": "Source distinguishes descriptions of represented objects/relations from record, extraction and processing context. Formalization question: declare separate field roles and provenance relations (entity/activity/agent, source span, extraction, time, transformations, uncertainty).",
+      "limits": "Not a theorem that every field has one universal role; examples include confidence in attributes and uncertainty in provenance. No PROV-O adoption or confidence calculus. Preserve alternatives and source terminology.",
+      "relatedMF": [
+        "MF-A-0014",
+        "MF-A-0024",
+        "MF-A-0062"
+      ],
+      "route": "DEFINITION_REVIEW",
+      "relatedB01": [],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B02-05",
+      "version": 1,
+      "locators": [
+        {
+          "source": "CORE",
+          "lines": "245–292,573–592"
+        },
+        {
+          "source": "SCHEMA",
+          "lines": "55–75,295–312,356–363"
+        }
+      ],
+      "type": "Formalization / migration question",
+      "title": "Versioned schema fields and explicit decoding",
+      "statement": "G1.5 node serialized 'kind' differs from G2.5 'type'; in-memory node_id/entity_type and source_id/target_id/relation_type map to serialized id/type and source/target/relation. Need versioned admissible grammars and exact encode/decode/migration contracts.",
+      "limits": "Not a claim runtime currently accepts either spelling, nor a defect diagnosis. Preserve both drafts; compare exact reader/versions in later applicability. Existing MF-A-0062 covers version-bound roundtrip; MF-A-0053 constraint compatibility.",
+      "relatedMF": [
+        "MF-A-0053",
+        "MF-A-0062",
+        "MF-A-0016"
+      ],
+      "route": "REUSE_SCOPE_EXTENSION",
+      "relatedB01": [],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B02-06",
+      "version": 1,
+      "locators": [
+        {
+          "source": "CORE",
+          "lines": "296–421"
+        },
+        {
+          "source": "SCHEMA",
+          "lines": "313–355"
+        }
+      ],
+      "type": "Correspondence hypothesis",
+      "title": "Lossless or operation-relative backend projection",
+      "statement": "For declared representation map p:X→Y, a reversible mapping of node IDs is necessary for exact node recovery on its image but insufficient for recovering relation types, occurrences, attributes, metadata or semantic meaning. Require exact side data or declared losses and operation-specific observation factorization.",
+      "limits": "Different supported profiles may preserve different results. Source draft lists fields and loss reporting; does not prove full injectivity or arbitrary native operation correctness. Compare B01-02/17 and SGFS portfolio later.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0015",
+        "MF-A-0016",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "route": "REUSE_SCOPE_EXTENSION",
+      "relatedB01": [
+        "MDP-G-B01-02",
+        "MDP-G-B01-17"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B02-07",
+      "version": 1,
+      "locators": [
+        {
+          "source": "CORE",
+          "lines": "357–386,401–421"
+        },
+        {
+          "source": "SCHEMA",
+          "lines": "130–148"
+        }
+      ],
+      "type": "Formalization / lossy-projection question",
+      "title": "Numerical and RDF representations need separate loss contracts",
+      "statement": "Source proposes matrix/sparse representation and reversible node-index mapping; RDF resource/predicate/object mapping is optional. Investigate when a declared matrix/triple projection retains binary support but loses parallel occurrence payload, multiplicity, context or isolated entities.",
+      "limits": "Source does not define a concrete aggregation policy; no universal assertion all matrix/RDF encodings lose information. Exact side mapping and typed interpretation can preserve more; retain deferred RDF/OWL and numerical alternatives.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0016",
+        "MF-A-0017",
+        "MF-A-0021",
+        "MF-A-0051",
+        "MF-A-0060"
+      ],
+      "route": "DEFERRED_WITH_REASON",
+      "relatedB01": [
+        "MDP-G-B01-02"
+      ],
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_REASON",
+      "reactivate": "When source screening, required mathematical dependency, or explicitly selected application demands this profile; retain exact source and reason."
+    },
+    {
+      "id": "MDP-G-B02-08",
+      "version": 1,
+      "locators": [
+        {
+          "source": "WIKI",
+          "lines": "7–40,52–53,82–83"
+        },
+        {
+          "source": "CORE",
+          "lines": "38,447–465,596–614"
+        },
+        {
+          "source": "SCHEMA",
+          "lines": "11,215–219,336–355"
+        }
+      ],
+      "type": "Formalization / epistemic boundary",
+      "title": "Graph content, interpretation context and authority are distinct",
+      "statement": "Earlier drafts call canonical graph a source of truth for representation; wiki distinguishes graph-content fingerprint from semantic interpretation context and topology from ontology/policy. Candidate observation depends on declared graph and interpretation contract; graph equality alone does not determine truth, meaning or authority.",
+      "limits": "Do not conflate internal canonical representation with external truth. Same graph bytes can be interpreted under distinct relation meanings; validate actual source/context and obligation before findings. Not a general philosophical theorem.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0014",
+        "MF-A-0038",
+        "MF-A-0054",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "route": "RELATED_SCOPE_CONFLICT",
+      "relatedB01": [],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B02-09",
+      "version": 1,
+      "locators": [
+        {
+          "source": "WIKI",
+          "lines": "42–50,69–80"
+        }
+      ],
+      "type": "Counterexample / research question",
+      "title": "Topological measurements are not normative or semantic judgments",
+      "statement": "Retain source's negative distinctions: centrality not scientific importance, high degree not correctness, shortest structural path not necessarily executable program path, clustering not semantic validity. Proposed qualification requires specifying metric, semantic target and model/correspondence; baseline shifts are review leads rather than violations.",
+      "limits": "No mathematical metric/threshold or behavioral model given in source. No proof that healthy graphs are scale-free/small-world. Preserve centrality, clustering, motifs, hubs and longitudinal topology research deferred, not discarded.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0022",
+        "MF-A-0038",
+        "MF-A-0054",
+        "MF-A-0060"
+      ],
+      "route": "DEFERRED_WITH_REASON",
+      "relatedB01": [
+        "MDP-G-B01-12"
+      ],
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_REASON",
+      "reactivate": "When source screening, required mathematical dependency, or explicitly selected application demands this profile; retain exact source and reason."
+    },
+    {
+      "id": "MDP-G-B02-10",
+      "version": 1,
+      "locators": [
+        {
+          "source": "WIKI",
+          "lines": "55–67"
+        },
+        {
+          "source": "GE2",
+          "lines": "22–27,54–59"
+        }
+      ],
+      "type": "Formalization / application hypothesis",
+      "title": "Structural change and review-only dependency reach",
+      "statement": "Compare pinned graph snapshots by entity, typed relation, component, reachability, neighborhood, degree and context changes. GE2 uses bounded reverse traversal of declared dependency relation to propose review candidates; generic SCIENTIFIC_RELATION does not entail directional dependency.",
+      "limits": "Delta definitions and completeness conditional on identity, vocabulary, exact projection and caps. Structural reachability not causal inference, entailment or edit authority. No automatic findings; preserve all proposed topology-delta measures.",
+      "relatedMF": [
+        "MF-A-0051",
+        "MF-A-0052",
+        "MF-A-0060",
+        "MF-A-0066"
+      ],
+      "route": "RELATED_CORRESPONDENCE",
+      "relatedB01": [
+        "MDP-G-B01-07",
+        "MDP-G-B01-08",
+        "MDP-G-B01-10",
+        "MDP-G-B01-22"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B02-11",
+      "version": 1,
+      "locators": [
+        {
+          "source": "GE1",
+          "lines": "14–47"
+        }
+      ],
+      "type": "Definition / correspondence hypothesis",
+      "title": "Tagged disjoint union of domain views",
+      "statement": "GE1 maps scientific and audit records through domain tags and rejects collisions instead of silently merging names. Candidate formalization: disjoint union of tagged admitted IDs, exact source record correspondence and referential integrity; cross-domain relation assertion retains unverified original type as attribute.",
+      "limits": "Tagging can distinguish domains but does not prove injectivity within a domain, hash uniqueness, identity of denotations, or fact truth. Reversible mapping only under exact ID grammar; preserve CITES_STRUCTURALLY vs PROVES/SUPPORTED_BY distinction.",
+      "relatedMF": [
+        "MF-A-0014",
+        "MF-A-0015",
+        "MF-A-0016",
+        "MF-A-0038",
+        "MF-A-0051",
+        "MF-A-0062"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedB01": [],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B02-12",
+      "version": 1,
+      "locators": [
+        {
+          "source": "GE1",
+          "lines": "35–47"
+        },
+        {
+          "source": "GE2",
+          "lines": "12–30,61–68"
+        },
+        {
+          "source": "PROJ",
+          "lines": "47–58"
+        }
+      ],
+      "type": "Correspondence / transition contract",
+      "title": "Detached projection and immutable input frame",
+      "statement": "A projection can return new graph records while preserving all admitted original input records and refusing conflicting identity/dangling references. Formalize equality of typed records, ownership/alias scope, input frame and failure outcome; observable nonmutation is distinct from mathematical output equality.",
+      "limits": "Source claims deep copies or independent verification in particular designs; no general proof against mutation, aliases, exceptions or concurrency. Compare B01 integrity and MF DPO frame without pretending these are DPO rewrites.",
+      "relatedMF": [
+        "MF-A-0060",
+        "MF-A-0062",
+        "MF-A-0135",
+        "MF-A-0158"
+      ],
+      "route": "RELATED_CORRESPONDENCE",
+      "relatedB01": [
+        "MDP-G-B01-18",
+        "MDP-G-B01-23"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B02-13",
+      "version": 1,
+      "locators": [
+        {
+          "source": "GE2",
+          "lines": "15–30,61–69"
+        },
+        {
+          "source": "CODEC",
+          "lines": "43–50,80"
+        }
+      ],
+      "type": "Formalization / deferred research",
+      "title": "Persistent snapshots, reproducibility and atomic publication",
+      "statement": "Model append-only content-addressed objects, commits, transitions and selected HEAD; candidate read check reconstructs chain and deltas, validates canonical bytes/hashes. Repeated identical inputs claimed idempotent, updates use expected-HEAD CAS and atomic publication after objects synced.",
+      "limits": "Need exact transaction/crash/concurrency model and reference equivalence. Structural persistence is not proof of linearizability, atomic durability, arbitrary history or trusted origin. Stale lock refusal retained; advanced concurrency and publication deferred.",
+      "relatedMF": [
+        "MF-A-0062",
+        "MF-A-0066",
+        "MF-A-0135",
+        "MF-A-0168"
+      ],
+      "route": "DEFERRED_WITH_REASON",
+      "relatedB01": [
+        "MDP-G-B01-22",
+        "MDP-G-B01-23"
+      ],
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_REASON",
+      "reactivate": "When source screening, required mathematical dependency, or explicitly selected application demands this profile; retain exact source and reason."
+    },
+    {
+      "id": "MDP-G-B02-14",
+      "version": 1,
+      "locators": [
+        {
+          "source": "GE2",
+          "lines": "28–30"
+        },
+        {
+          "source": "GE1",
+          "lines": "24–25,46–47"
+        },
+        {
+          "source": "CODEC",
+          "lines": "47–49,58,80"
+        },
+        {
+          "source": "CHECK",
+          "lines": "79–92"
+        }
+      ],
+      "type": "Counterexample / security correspondence",
+      "title": "Self-consistent digests do not prove source authenticity or expected content",
+      "statement": "Original contracts distinguish digest checks from trusted origin, and report rehashed inconsistent record refusal. Formalization: if verifier's only reference is a replaceable store and replaceable root, a substituted internally consistent history may satisfy internal consistency predicates; external anchor/source correspondence needed for intended identity.",
+      "limits": "Not cryptographic attack construction, not claim all authenticated stores forgeable. State trust model; exact comparison to independent expected records differs from recomputed receipt digest. Historical one-generation fixture not arbitrary history evidence.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0014",
+        "MF-A-0038",
+        "MF-A-0062",
+        "MF-A-0135",
+        "MF-A-0168"
+      ],
+      "route": "RELATED_CORRESPONDENCE",
+      "relatedB01": [
+        "MDP-G-B01-15",
+        "MDP-G-B01-19"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B02-15",
+      "version": 1,
+      "locators": [
+        {
+          "source": "CODEC",
+          "lines": "52–58"
+        }
+      ],
+      "type": "Definition / compatibility obligation",
+      "title": "Order invariance, multiplicity and preimage equality in legacy codec",
+      "statement": "Legacy graph fingerprint sorts complete serialized records; input collection permutation need not change preimage, while repeated records remain in the sorted list. Distinguish exact preimage equality, content digest equality, isomorphism, semantic context and occurrence identity.",
+      "limits": "Restrict to admitted stable encodable records and exact legacy JSON behavior (including allow_nan, nonnormalized Unicode and shallow alias caveats). Sorting is not atomic snapshot capture. Actual producer/reader compatibility later; no hash-injectivity claim.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedB01": [
+        "MDP-G-B01-17",
+        "MDP-G-B01-21"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B02-16",
+      "version": 1,
+      "locators": [
+        {
+          "source": "CODEC",
+          "lines": "58"
+        }
+      ],
+      "type": "Proposition candidate / probability model",
+      "title": "Truncated digest birthday approximation",
+      "statement": "Source: width w in hex digits corresponds to b=4w bits (24/28/32→96/112/128); for n distinct inputs under ideal independent uniform b-bit outputs, approximate collision probability n(n−1)/(2·2^b) when small. Proposed M2 task: specify probability space, exact event (at least one collision), derive exact finite expression and approximation error/domain.",
+      "limits": "Not actual SHA-256 security proof, no estimate for encoding collisions, adversarial or nonindependent inputs, mutable state or malformed payload. Distinct preimages may share digest; never use approximation as exact equality check. New derivation not performed.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0062"
+      ],
+      "route": "POTENTIALLY_DISTINCT_PROBABILITY",
+      "relatedB01": [],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B02-17",
+      "version": 1,
+      "locators": [
+        {
+          "source": "CODEC",
+          "lines": "60–68"
+        }
+      ],
+      "type": "Definition / conjecture",
+      "title": "Restricted typed canonical preimage grammar",
+      "statement": "Experimental profile: null, Boolean, Unicode scalar strings subject to chosen restricted I-JSON constraints, safe-range exact integers, ordered arrays, unique string-key objects; reject floats, unsupported types, cyclic inputs, invalid keys and unsupported strings. Canonical encoding with UTF-16 key order, UTF-8 bytes, explicit frame/version/domain separation. Candidate injectivity: equal admitted values iff equal canonical preimages under specified typed equality and grammar.",
+      "limits": "No full RFC 8785 conformance; specify noncharacters, escaping, duplicate-key check before collapse, bounds, exact frame, independent vectors; Boolean distinct from integer. Injectivity of serialization not digest injectivity. No production migration or solver selection.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0055",
+        "MF-A-0062"
+      ],
+      "route": "POTENTIALLY_DISTINCT_CODEC",
+      "relatedB01": [
+        "MDP-G-B01-21"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B02-18",
+      "version": 1,
+      "locators": [
+        {
+          "source": "CODEC",
+          "lines": "11,41–68,78–80,94"
+        }
+      ],
+      "type": "Formalization / reader correspondence",
+      "title": "Namespace, version and consumer bindings",
+      "statement": "Separate content, occurrence, semantic context, effective request, execution and publication identities. Same namespace/width does not imply same preimage fields; legacy reader and versioned experimental reader require explicit binding/migration. Source counts direct literal uses, not all dynamic callers.",
+      "limits": "Exact producer/reader pair, version, unsupported refusal, field/qualified-name/alias/monkeypatch behavior, store bytes and external consumers require separate evidence. Historical census not mathematical proof of closure. No in-place rehash migration.",
+      "relatedMF": [
+        "MF-A-0060",
+        "MF-A-0062",
+        "MF-A-0135"
+      ],
+      "route": "RELATED_CORRESPONDENCE",
+      "relatedB01": [
+        "MDP-G-B01-15"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B02-19",
+      "version": 1,
+      "locators": [
+        {
+          "source": "PROJ",
+          "lines": "17–45"
+        },
+        {
+          "source": "CHECK",
+          "lines": "43–60,94–106"
+        }
+      ],
+      "type": "Definition / ontology and mapping contract",
+      "title": "Typed observation projection without truth promotion",
+      "statement": "Projection's admitted observation types, typed record nodes, occurrence/candidate/outcome/obligation/gap relations and explicit allowlist preserve distinction between structurally observed records and semantic acceptance. No fabricated file node, no SUPPORTS/PROVES/VERIFIED_BY/SATISFIES/ACCEPTED_AS_EVIDENCE promotion.",
+      "limits": "Source versioned policy, not universal ontology or theorem. Coverage denominator and obligation binding preserved; record types and relations are candidate ontology/structural vocabulary for future A2. Retain all original categories and exact allowed/prohibited lists in source.",
+      "relatedMF": [
+        "MF-A-0014",
+        "MF-A-0024",
+        "MF-A-0028",
+        "MF-A-0038",
+        "MF-A-0052",
+        "MF-A-0054"
+      ],
+      "route": "REUSE_SCOPE_EXTENSION",
+      "relatedB01": [],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B02-20",
+      "version": 1,
+      "locators": [
+        {
+          "source": "PROJ",
+          "lines": "43–58"
+        },
+        {
+          "source": "CHECK",
+          "lines": "62–77"
+        }
+      ],
+      "type": "Proposition / certificate formalization",
+      "title": "Exact detached delta by compatible typed record union",
+      "statement": "Candidate reconstruction: base and independently required contribution are finite typed ID→row maps per sort; admit common keys only with identical rows, validate unique keys and endpoints. Expected output is compatible union; new keys exactly contribution keys minus base keys, base rows unchanged. Equality of whole output to expected union equivalent to frame and exact-addition checks, under this map grammar.",
+      "limits": "Explicit edge identity/multiplicity profile essential; do not collapse multigraph parallel occurrences or duplicate raw keys before validation. Source's independent comparison is not a DPO theorem; derivation of desired contribution, canonicalizer and actual graph correspondence separate. Proof qualification pending.",
+      "relatedMF": [
+        "MF-A-0015",
+        "MF-A-0016",
+        "MF-A-0062",
+        "MF-A-0135",
+        "MF-A-0158"
+      ],
+      "route": "POTENTIALLY_DISTINCT_CERTIFICATE",
+      "relatedB01": [],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B02-21",
+      "version": 1,
+      "locators": [
+        {
+          "source": "PROJ",
+          "lines": "43–58"
+        },
+        {
+          "source": "CHECK",
+          "lines": "75–77"
+        }
+      ],
+      "type": "Proposition / operational distinction",
+      "title": "Idempotent compatible replay versus identity conflict",
+      "statement": "Within fixed finite typed maps and fixed compatible contribution C, applying compatible union with C twice gives the same row map as once. Reused matching keys need not count as new additions; same key/different content is inadmissible. Source claims exact generated-node replay idempotent.",
+      "limits": "Algebraic map-level candidate reconstruction, not replay across changed source/receipt/context or an actual claim entire operation including receipt remains identical after changing base. Check edge occurrence and receipt policy; no historical reuse authority.",
+      "relatedMF": [
+        "MF-A-0060",
+        "MF-A-0062",
+        "MF-A-0135",
+        "MF-A-0168"
+      ],
+      "route": "POTENTIALLY_DISTINCT_REPLAY",
+      "relatedB01": [
+        "MDP-G-B01-10"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B02-22",
+      "version": 1,
+      "locators": [
+        {
+          "source": "CHECK",
+          "lines": "11–17,19–60,79–108"
+        }
+      ],
+      "type": "Formalization / negative evidence boundary",
+      "title": "Independent expected graph versus producer receipt",
+      "statement": "Separate source-admission verification, independent desired-delta derivation, exact graph comparison and receipt verification. Counts/digest agreement alone cannot establish expected graph; correct graph plus wrong receipt must also fail specified acceptance.",
+      "limits": "Producer/checker may share source envelope verification, canonical serialization and policy constants. Separate derivation is not independent proof of these common assumptions or source completeness. Preserve adversarial examples (extra/missing rows, equal counts wrong graph, malformed identity, authority promotion).",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0014",
+        "MF-A-0038",
+        "MF-A-0062",
+        "MF-A-0135"
+      ],
+      "route": "RELATED_CORRESPONDENCE",
+      "relatedB01": [
+        "MDP-G-B01-15"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B02-23",
+      "version": 1,
+      "locators": [
+        {
+          "source": "PROJ",
+          "lines": "39–45,60–68,89–107"
+        },
+        {
+          "source": "CHECK",
+          "lines": "17,94–106,145–151"
+        }
+      ],
+      "type": "Formalization / versioned binding",
+      "title": "Derived graph content does not inherit authoritative snapshot identity",
+      "statement": "Original receipt binds base snapshot and resulting graph-content digest separately; derived projection is not a newly captured snapshot under legacy v1. Snapshot v2 and ledger rebinding separate contracts; preserved coverage denominator/obligation identity is not expanded evidence coverage or semantic approval.",
+      "limits": "No automatic snapshot rebinding, publication, rule satisfaction or integration. Future proof requires exact state/version, coverage and consumer authority correspondence; not activated here.",
+      "relatedMF": [
+        "MF-A-0014",
+        "MF-A-0024",
+        "MF-A-0038",
+        "MF-A-0053",
+        "MF-A-0062",
+        "MF-A-0135"
+      ],
+      "route": "RELATED_CORRESPONDENCE",
+      "relatedB01": [
+        "MDP-G-B01-10",
+        "MDP-G-B01-15"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B02-24",
+      "version": 1,
+      "locators": [
+        {
+          "source": "CORE",
+          "lines": "425–465,515–539"
+        },
+        {
+          "source": "SCHEMA",
+          "lines": "313–363"
+        },
+        {
+          "source": "GE2",
+          "lines": "54–59"
+        }
+      ],
+      "type": "Formalization / deferred research",
+      "title": "Representation mutation, synchronization and domain-independent operation",
+      "statement": "Backend projection is derived state; source requires explicit canonical modification/synchronization and producer-neutral admission. Retain unresolved graph-level metadata, domain vocabulary, ordering, formal provenance, roundtrip, loss reporting, LLM uncertainty and future document-section feedback.",
+      "limits": "Historical architectural preferences, not proof canonical mutation semantics correct or global universal representation exists. Defer formal synchronization/authority and domain-specific application to later packages, preserving old draft and unresolved requirements.",
+      "relatedMF": [
+        "MF-A-0053",
+        "MF-A-0055",
+        "MF-A-0060",
+        "MF-A-0062",
+        "MF-A-0135",
+        "MF-A-0169"
+      ],
+      "route": "DEFERRED_WITH_REASON",
+      "relatedB01": [
+        "MDP-G-B01-18",
+        "MDP-G-B01-23"
+      ],
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_REASON",
+      "reactivate": "When source screening, required mathematical dependency, or explicitly selected application demands this profile; retain exact source and reason."
+    }
+  ],
+  "relatedCanonicalIds": [
+    "MF-A-0009",
+    "MF-A-0014",
+    "MF-A-0015",
+    "MF-A-0016",
+    "MF-A-0017",
+    "MF-A-0021",
+    "MF-A-0022",
+    "MF-A-0024",
+    "MF-A-0028",
+    "MF-A-0038",
+    "MF-A-0051",
+    "MF-A-0052",
+    "MF-A-0053",
+    "MF-A-0054",
+    "MF-A-0055",
+    "MF-A-0060",
+    "MF-A-0062",
+    "MF-A-0066",
+    "MF-A-0135",
+    "MF-A-0158",
+    "MF-A-0168",
+    "MF-A-0169"
+  ],
+  "prior_batch": "M1b-B01",
+  "readiness": "M1b in progress; original source lineages and deferred questions preserved."
+}
