@@ -85,3 +85,7 @@ SG07/SG08 remain closed within declared research scope. Current 169 pending atom
 
 ## 2026-12-12 — Pass 3 outcome
 [Pass 3](SG-R09_Pass3.md): scoped reference and source reassessment complete; native GROOVE subtask BLOCKED_WITH_OWNER, exact archive unavailable at both URLs. All four existing templates preserved, eight named families touched, S08 native not completed; 814 new dependent checks, 5391 cumulative reported. Prior P1/P2 counts not freshly replayed. No new candidate or status promotion. Three-pass canonical reconciliation pending; no further pass, source substitution, timeout expansion, engineering or qualification inferred. Native grammar may require separate bounded scope and exact version if provided.
+
+
+## 2026-12-12 — Canonical supplementary closure
+[Reconciliation](SG-R09-three-pass-reconciliation.md) complete within declared scope. All nine original pass artifacts preserved, 5391 dependent checks, 21 local MF routes to 31 existing atomic IDs, 169/452 registers unchanged, exact P3 capped replay reproduced (not counted). Eight families touched; S08 native subtask remains BLOCKED_WITH_OWNER. No fourth pass or new template; 4/4 cumulative. Proposed SGFS addendum and S12 scope clarification do not widen matrix or tranche. Native source correspondence requires exact archive/version and separate scope for any native run; no source substitution. Owner review of SGFS/S12, independent reviewer and disposition of remaining source/proof residuals next. No QF/S00 or engineering activation.
