@@ -6,6 +6,8 @@ from __future__ import annotations
 import copy
 from dataclasses import replace
 
+from graph_engine.model import snapshot_integrity as _snapshot_integrity
+
 from audit_engine.semantic_audit.core.semantic_graph import SemanticGraph
 from audit_engine.semantic_audit.graph.queries import GraphQuery, QueryType, validate_query
 
@@ -19,6 +21,53 @@ from .path import PathAnalyzer
 from .results import GraphAnalysisResult
 from .structural import StructuralAnalyzer
 from .traversal import GraphTraversalEngine
+
+
+# P6f.4b: the outer consumer owns its legacy verifier binding and policy.
+# Keep the neutral representation independent of audit and native libraries.
+_P6F4B_FINGERPRINT = graph_fingerprint
+_P6F4B_TO_DICT = SemanticGraph.to_dict
+_P6F4B_IDENTITY_BINDINGS = tuple(
+    (name, graph_fingerprint.__globals__[name])
+    for name in ("_canonical_json", "_sort_graph_records", "deterministic_id", "json", "hashlib")
+)
+_P6F4B_JSON_DUMPS = graph_fingerprint.__globals__["json"].dumps
+_P6F4B_SHA256 = graph_fingerprint.__globals__["hashlib"].sha256
+_P6F4B_NEUTRAL_BINDINGS = tuple(
+    (name, getattr(_snapshot_integrity, name))
+    for name in ("plain_payload", "freeze_ordered", "equal_ordered",
+                 "capture_witness", "matches_witness", "UNSUPPORTED")
+)
+
+
+def _p6f4b_bindings_current():
+    return (graph_fingerprint is _P6F4B_FINGERPRINT
+            and SemanticGraph.to_dict is _P6F4B_TO_DICT
+            and all(_P6F4B_FINGERPRINT.__globals__.get(name) is original
+                    for name, original in _P6F4B_IDENTITY_BINDINGS)
+            and _P6F4B_FINGERPRINT.__globals__["json"].dumps is _P6F4B_JSON_DUMPS
+            and _P6F4B_FINGERPRINT.__globals__["hashlib"].sha256 is _P6F4B_SHA256
+            and all(getattr(_snapshot_integrity, name, None) is original
+                    for name, original in _P6F4B_NEUTRAL_BINDINGS))
+
+
+def _p6f4b_payload(graph):
+    return _snapshot_integrity.plain_payload(graph, _P6F4B_TO_DICT)
+
+
+def _p6f4b_capture(graph, expected):
+    return _snapshot_integrity.capture_witness(
+        graph, expected, bindings_current=_p6f4b_bindings_current,
+        payload_of=_p6f4b_payload, freeze=_snapshot_integrity.freeze_ordered,
+        equal=_snapshot_integrity.equal_ordered, fingerprint=graph_fingerprint,
+    )
+
+
+def _p6f4b_matches(graph, captured, expected):
+    return _snapshot_integrity.matches_witness(
+        graph, captured, expected, bindings_current=_p6f4b_bindings_current,
+        payload_of=_p6f4b_payload, equal=_snapshot_integrity.equal_ordered,
+    )
 
 
 def _create_traversal_engine(
@@ -88,6 +137,16 @@ class GraphAnalysisEngine:
                 QueryType.PATH: PathAnalyzer(self.graph, traversal_engine=self.traversal_engine),
                 QueryType.IMPACT: ImpactAnalyzer(self.graph, traversal_engine=self.traversal_engine),
             }
+            # Only after all legacy construction/admission operations succeed.
+            # Capture is optional, not a new admission or verification boundary.
+            self._p6f4b_witness = None
+            try:
+                self._p6f4b_witness = _p6f4b_capture(self._caller_graph, self._source_fingerprint)
+            except Exception:
+                # A failure of this additional optimization-only operation
+                # cannot replace a legacy constructor outcome. All reached
+                # guards still use the live original verifier on a miss.
+                self._p6f4b_witness = None
         except BaseException:
             self.close()
             raise
@@ -103,9 +162,12 @@ class GraphAnalysisEngine:
             close()
 
     def _assert_snapshot_unchanged(self, boundary: str) -> None:
-        if graph_fingerprint(self.graph) != self._source_fingerprint:
+        captured = getattr(self, "_p6f4b_witness", None)
+        if (not _p6f4b_matches(self.graph, captured, self._source_fingerprint)
+                and graph_fingerprint(self.graph) != self._source_fingerprint):
             raise RuntimeError(f"canonical_snapshot_changed:{boundary}")
-        if graph_fingerprint(self._caller_graph) != self._source_fingerprint:
+        if (not _p6f4b_matches(self._caller_graph, captured, self._source_fingerprint)
+                and graph_fingerprint(self._caller_graph) != self._source_fingerprint):
             raise RuntimeError(f"canonical_graph_changed:{boundary}")
 
     def _analysis_execution_metadata(

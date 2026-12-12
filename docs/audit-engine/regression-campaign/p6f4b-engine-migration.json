@@ -1,0 +1,25 @@
+{
+  "schema": "oi10-p6f4b-engine-migration/v1",
+  "historical_commit": "272ea21b707c1e84ad89cd6d2c9a909abc538684",
+  "path": "audit_engine/semantic_audit/graph/analysis/engine.py",
+  "historical_blob": "d3b30d6cf52cb8160eb936c9be0f5b8d6679b44c",
+  "current_blob": "8f45666ca9423bc621026a464022da0d3e4ce636",
+  "edits": [
+    {
+      "old": "from dataclasses import replace\n",
+      "new": "from dataclasses import replace\n\nfrom graph_engine.model import snapshot_integrity as _snapshot_integrity\n"
+    },
+    {
+      "old": "\n\ndef _create_traversal_engine(",
+      "new": "\n\n# P6f.4b: the outer consumer owns its legacy verifier binding and policy.\n# Keep the neutral representation independent of audit and native libraries.\n_P6F4B_FINGERPRINT = graph_fingerprint\n_P6F4B_TO_DICT = SemanticGraph.to_dict\n_P6F4B_IDENTITY_BINDINGS = tuple(\n    (name, graph_fingerprint.__globals__[name])\n    for name in (\"_canonical_json\", \"_sort_graph_records\", \"deterministic_id\", \"json\", \"hashlib\")\n)\n_P6F4B_JSON_DUMPS = graph_fingerprint.__globals__[\"json\"].dumps\n_P6F4B_SHA256 = graph_fingerprint.__globals__[\"hashlib\"].sha256\n_P6F4B_NEUTRAL_BINDINGS = tuple(\n    (name, getattr(_snapshot_integrity, name))\n    for name in (\"plain_payload\", \"freeze_ordered\", \"equal_ordered\",\n                 \"capture_witness\", \"matches_witness\", \"UNSUPPORTED\")\n)\n\n\ndef _p6f4b_bindings_current():\n    return (graph_fingerprint is _P6F4B_FINGERPRINT\n            and SemanticGraph.to_dict is _P6F4B_TO_DICT\n            and all(_P6F4B_FINGERPRINT.__globals__.get(name) is original\n                    for name, original in _P6F4B_IDENTITY_BINDINGS)\n            and _P6F4B_FINGERPRINT.__globals__[\"json\"].dumps is _P6F4B_JSON_DUMPS\n            and _P6F4B_FINGERPRINT.__globals__[\"hashlib\"].sha256 is _P6F4B_SHA256\n            and all(getattr(_snapshot_integrity, name, None) is original\n                    for name, original in _P6F4B_NEUTRAL_BINDINGS))\n\n\ndef _p6f4b_payload(graph):\n    return _snapshot_integrity.plain_payload(graph, _P6F4B_TO_DICT)\n\n\ndef _p6f4b_capture(graph, expected):\n    return _snapshot_integrity.capture_witness(\n        graph, expected, bindings_current=_p6f4b_bindings_current,\n        payload_of=_p6f4b_payload, freeze=_snapshot_integrity.freeze_ordered,\n        equal=_snapshot_integrity.equal_ordered, fingerprint=graph_fingerprint,\n    )\n\n\ndef _p6f4b_matches(graph, captured, expected):\n    return _snapshot_integrity.matches_witness(\n        graph, captured, expected, bindings_current=_p6f4b_bindings_current,\n        payload_of=_p6f4b_payload, equal=_snapshot_integrity.equal_ordered,\n    )\n\n\ndef _create_traversal_engine("
+    },
+    {
+      "old": "                QueryType.IMPACT: ImpactAnalyzer(self.graph, traversal_engine=self.traversal_engine),\n            }\n        except BaseException:",
+      "new": "                QueryType.IMPACT: ImpactAnalyzer(self.graph, traversal_engine=self.traversal_engine),\n            }\n            # Only after all legacy construction/admission operations succeed.\n            # Capture is optional, not a new admission or verification boundary.\n            self._p6f4b_witness = None\n            try:\n                self._p6f4b_witness = _p6f4b_capture(self._caller_graph, self._source_fingerprint)\n            except Exception:\n                # A failure of this additional optimization-only operation\n                # cannot replace a legacy constructor outcome. All reached\n                # guards still use the live original verifier on a miss.\n                self._p6f4b_witness = None\n        except BaseException:"
+    },
+    {
+      "old": "        if graph_fingerprint(self.graph) != self._source_fingerprint:\n            raise RuntimeError(f\"canonical_snapshot_changed:{boundary}\")\n        if graph_fingerprint(self._caller_graph) != self._source_fingerprint:\n            raise RuntimeError(f\"canonical_graph_changed:{boundary}\")",
+      "new": "        captured = getattr(self, \"_p6f4b_witness\", None)\n        if (not _p6f4b_matches(self.graph, captured, self._source_fingerprint)\n                and graph_fingerprint(self.graph) != self._source_fingerprint):\n            raise RuntimeError(f\"canonical_snapshot_changed:{boundary}\")\n        if (not _p6f4b_matches(self._caller_graph, captured, self._source_fingerprint)\n                and graph_fingerprint(self._caller_graph) != self._source_fingerprint):\n            raise RuntimeError(f\"canonical_graph_changed:{boundary}\")"
+    }
+  ]
+}

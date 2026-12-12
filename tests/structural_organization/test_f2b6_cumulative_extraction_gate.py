@@ -793,6 +793,15 @@ F2J5_CLOSURE_ORIGINALS = {
 # R3e.4 candidate and R3e.3 measured acceptance recorded atomically.
 # R3e.5 qualification and R3e.4 acceptance recorded atomically.
 # OI-10 R4b and prior decision/acceptance documentation deltas.
+OI10_R4C3P6F4B_ORIGINALS = {
+    "audit_engine/semantic_audit/graph/analysis/engine.py": "d3b30d6cf52cb8160eb936c9be0f5b8d6679b44c",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "9bb009cf2746ed12bc04bf2aad865d129be8032c",
+    "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "c4f06aa3bc16ef76eb3477b4cea33d0b3b93dba1",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "57d6c43f7b6b4281455a6a30b5c1ab03e1a19182",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "8c653f32c020de03fcaee660e3f047cc7957edfc",
+}
+OI10_R4C3P6F4B_ADDITIONS = {"docs/audit-engine/regression-campaign/p6f4b-engine-migration.json", "tests/structural_organization/test_oi10_r4c3p6f4b_outer_integrity.py", "validation/profiles/G3.0.112.yaml", "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P6f4b-Outer-Analysis-Integrity-Integration.md"}
+OI10_R4C3P6F4A_SPEC_TREE = "e35fdc90881c9cf2232f0a434613b1e888b573fe"
 OI10_R4C3P6F4A_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "4d843cbc5081bc3b5c04fd85cd6b7874a3959aa5",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "5664e0207aa5b6fda24b95e4b24e2e30f905b8e8",
@@ -1858,7 +1867,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2808
+EXPECTED_ENTRY_COUNT = 2812
 
 
 def blob_id(data):
@@ -1932,12 +1941,45 @@ R4_2A_HISTORICAL_ENGINE_BLOB = "ffd87a826eb67fe40f6a9a25d2b501410bc38511"
 R4_2A_CURRENT_ENGINE_BLOB = "d3b30d6cf52cb8160eb936c9be0f5b8d6679b44c"
 
 
+P6F4B_ENGINE_BLOB = "8f45666ca9423bc621026a464022da0d3e4ce636"
+P6F4B_ENGINE_MIGRATION = "docs/audit-engine/regression-campaign/p6f4b-engine-migration.json"
+P6F4B_ENGINE_MIGRATION_BLOB = "f9f890216366c87d613d09ae7112d0bad79a1841"
+
+
+def p6f4b_inverse_engine(raw, manifest_raw=None):
+    """Exact source migration before the existing R4.2a historical inverse."""
+    if manifest_raw is None:
+        manifest_raw = (ROOT / P6F4B_ENGINE_MIGRATION).read_bytes()
+    assert blob_id(manifest_raw) == P6F4B_ENGINE_MIGRATION_BLOB
+    record = json.loads(manifest_raw)
+    assert record["schema"] == "oi10-p6f4b-engine-migration/v1"
+    assert record["historical_commit"] == "272ea21b707c1e84ad89cd6d2c9a909abc538684"
+    assert record["path"] == R4_2A_ENGINE_PATH
+    assert record["historical_blob"] == R4_2A_CURRENT_ENGINE_BLOB
+    assert record["current_blob"] == P6F4B_ENGINE_BLOB == blob_id(raw)
+    restored = raw
+    for edit in reversed(record["edits"]):
+        before, after = edit["old"].encode(), edit["new"].encode()
+        assert restored.count(after) == 1
+        restored = restored.replace(after, before, 1)
+    assert blob_id(restored) == R4_2A_CURRENT_ENGINE_BLOB
+    forward = restored
+    for edit in record["edits"]:
+        before, after = edit["old"].encode(), edit["new"].encode()
+        assert forward.count(before) == 1
+        forward = forward.replace(before, after, 1)
+    assert forward == raw
+    return restored
+
+
 def r4_2a_inverse_engine(raw):
     """Undo only the measured R4.2a analyzer ownership/close change.
 
     Validate exact current bytes, exact lifecycle wrapper and historical blob.
     No historical object or network access required.
     """
+    if blob_id(raw) == P6F4B_ENGINE_BLOB:
+        raw = p6f4b_inverse_engine(raw)
     assert blob_id(raw) == R4_2A_CURRENT_ENGINE_BLOB
     start = raw.index(b"        try:\n            self.graph = self.traversal_engine.graph")
     end = raw.index(b"\n    def _assert_snapshot_unchanged", start)
@@ -1952,7 +1994,9 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
-    observed_p6f3c = restore_rows(rows, OI10_R4C3P6F4A_ORIGINALS, OI10_R4C3P6F4A_ADDITIONS)
+    specified_p6f4a = restore_rows(rows, OI10_R4C3P6F4B_ORIGINALS, OI10_R4C3P6F4B_ADDITIONS)
+    assert git_tree(specified_p6f4a) == OI10_R4C3P6F4A_SPEC_TREE
+    observed_p6f3c = restore_rows(specified_p6f4a, OI10_R4C3P6F4A_ORIGINALS, OI10_R4C3P6F4A_ADDITIONS)
     assert git_tree(observed_p6f3c) == OI10_R4C3P6F3C_OBSERVED_TREE
     observed_p6f3b = restore_rows(observed_p6f3c, OI10_R4C3P6F3C_ORIGINALS, OI10_R4C3P6F3C_ADDITIONS)
     assert git_tree(observed_p6f3b) == OI10_R4C3P6F3B_OBSERVED_TREE
@@ -2117,6 +2161,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_r4c3p6f4b_reconstructed_specified_p6f4a_tree", OI10_R4C3P6F4A_SPEC_TREE)
     record_testsuite_property("oi10_r4c3p6f4a_reconstructed_observed_p6f3c_tree", OI10_R4C3P6F3C_OBSERVED_TREE)
     record_testsuite_property("oi10_r4c3p6f3c_reconstructed_observed_p6f3b_tree", OI10_R4C3P6F3B_OBSERVED_TREE)
     record_testsuite_property("oi10_r4c3p6f3b_reconstructed_qualified_p6f3a_tree", OI10_R4C3P6F3A_QUALIFIED_TREE)
@@ -3057,6 +3102,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert p6f3a["target_tests"] == p6f3["target_tests"] + ["tests/structural_organization/test_oi10_r4c3p6f3a_packaging_contract.py"]
     assert len(set(p6f3a["target_tests"])) == 141
     assert p6f3a["regression"] == p6f3["regression"]
+    p6f4b = profile("G3.0.112")
+    assert p6f4b["id"] == "G3.0.112"
+    assert p6f4b["target_tests"] == p6f3a["target_tests"] + ["tests/structural_organization/test_oi10_r4c3p6f4b_outer_integrity.py"]
+    assert len(set(p6f4b["target_tests"])) == 142
+    assert p6f4b["regression"] == p6f3a["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():
