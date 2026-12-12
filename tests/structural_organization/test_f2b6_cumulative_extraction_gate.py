@@ -793,6 +793,17 @@ F2J5_CLOSURE_ORIGINALS = {
 # R3e.4 candidate and R3e.3 measured acceptance recorded atomically.
 # R3e.5 qualification and R3e.4 acceptance recorded atomically.
 # OI-10 R4b and prior decision/acceptance documentation deltas.
+OI10_R4C3P6F3_ORIGINALS = {
+    "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "6e50002a9e428a3af66403dca03129e9099d5297",
+    "tests/structural_organization/test_f2k6b2e_production_u.py": "46b1ad7ff27a010748f76e315635ad92085190e1",
+    "tests/structural_organization/test_oi10_r4c3p6e3_snapshot_witness.py": "612d39778f92ab7ee323bab6c4884329e1c23e3a",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "bd320fe6341661f33311c3a38ba0cfb2a5451982",
+    "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "e5e53b290103c631d78472c213d6295660e79f58",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "89bcbe78274cec87e2bb25057f401eacfa3b5657",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "e2aa75753deaf61f1659239975c770ab9ed41be9",
+}
+OI10_R4C3P6F3_ADDITIONS = {"graph_engine/model/snapshot_integrity.py", "docs/audit-engine/regression-campaign/p6f3-source-migration.json", "tests/structural_organization/test_oi10_r4c3p6f3_neutral_integrity.py", "validation/profiles/G3.0.110.yaml", "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P6f3-Neutral-Integrity-Extraction.md"}
+OI10_R4C3P6F2_SPEC_TREE = "124eca5d2c01a3615fb6d51af6be3c5569d38e82"
 OI10_R4C3P6F2_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "71a64bdbff856ea9adab34f6c92d4e03f8a88b78",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "42e8fb10082332451122af90b5850ca514cdd645",
@@ -1816,7 +1827,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2792
+EXPECTED_ENTRY_COUNT = 2797
 
 
 def blob_id(data):
@@ -1910,7 +1921,9 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
-    observed_p6f1b = restore_rows(rows, OI10_R4C3P6F2_ORIGINALS, OI10_R4C3P6F2_ADDITIONS)
+    specified_p6f2 = restore_rows(rows, OI10_R4C3P6F3_ORIGINALS, OI10_R4C3P6F3_ADDITIONS)
+    assert git_tree(specified_p6f2) == OI10_R4C3P6F2_SPEC_TREE
+    observed_p6f1b = restore_rows(specified_p6f2, OI10_R4C3P6F2_ORIGINALS, OI10_R4C3P6F2_ADDITIONS)
     assert git_tree(observed_p6f1b) == OI10_R4C3P6F1B_OBSERVED_TREE
     observed_p6f1 = restore_rows(observed_p6f1b, OI10_R4C3P6F1B_ORIGINALS, OI10_R4C3P6F1B_ADDITIONS)
     assert git_tree(observed_p6f1) == OI10_R4C3P6F1_OBSERVED_TREE
@@ -2065,6 +2078,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_r4c3p6f3_reconstructed_specified_p6f2_tree", OI10_R4C3P6F2_SPEC_TREE)
     record_testsuite_property("oi10_r4c3p6f2_reconstructed_observed_p6f1b_tree", OI10_R4C3P6F1B_OBSERVED_TREE)
     record_testsuite_property("oi10_r4c3p6f1b_reconstructed_observed_p6f1_tree", OI10_R4C3P6F1_OBSERVED_TREE)
     record_testsuite_property("oi10_r4c3p6f1_reconstructed_measured_p6e3_tree", OI10_R4C3P6E3_MEASURED_TREE)
@@ -2990,6 +3004,11 @@ def test_cumulative_profile_is_exact_ordered_superset():
     assert p6e3["target_tests"] == p6e["target_tests"] + ["tests/structural_organization/test_oi10_r4c3p6e3_snapshot_witness.py"]
     assert len(set(p6e3["target_tests"])) == 139
     assert p6e3["regression"] == p6e["regression"]
+    p6f3 = profile("G3.0.110")
+    assert p6f3["id"] == "G3.0.110"
+    assert p6f3["target_tests"] == p6e3["target_tests"] + ["tests/structural_organization/test_oi10_r4c3p6f3_neutral_integrity.py"]
+    assert len(set(p6f3["target_tests"])) == 140
+    assert p6f3["regression"] == p6e3["regression"]
 
 
 def test_exact_runtime_relocation_and_dependency_direction():

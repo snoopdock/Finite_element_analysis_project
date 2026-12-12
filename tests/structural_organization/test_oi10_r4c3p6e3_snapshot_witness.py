@@ -26,7 +26,8 @@ def exact_replace(raw, before, after):
 
 
 def test_exact_runtime_and_production_test_inverse(record_testsuite_property):
-    raw = (ROOT / RUNTIME).read_bytes()
+    from test_oi10_r4c3p6f3_neutral_integrity import historical_sources
+    raw, historical_pin = historical_sources()
     assert hashlib.sha256(raw).hexdigest() == NEW_HASH
     start = raw.index(b"# P6e.3 exact ordered witness;")
     end = raw.index(b"class NetworkXGraphTraversalEngine", start)
@@ -42,7 +43,7 @@ def test_exact_runtime_and_production_test_inverse(record_testsuite_property):
         after = b"        if graph_fingerprint(" + graph + b") != self._source_fingerprint:"
         restored = exact_replace(restored, before, after)
     assert hashlib.sha256(restored).hexdigest() == OLD_HASH
-    pin = (ROOT / PRODUCTION_TEST).read_bytes()
+    pin = historical_pin
     assert hashlib.sha256(pin).hexdigest() == "f1c4c256d6e29169502754c8087d34879c714f6ba8c45b0daa22463be6c80c22"
     pin = exact_replace(pin, b"    # P6e.3 candidate: historical identity independently reconstructed by the new gate.\n", b"")
     pin = exact_replace(pin, NEW_HASH.encode(), OLD_HASH.encode())

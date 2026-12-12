@@ -1,0 +1,49 @@
+{
+  "schema": "oi10-p6f3-source-migration/v1",
+  "historical_commit": "e469dd8852667f641d34505a0e0214af4ad576ed",
+  "neutral_path": "graph_engine/model/snapshot_integrity.py",
+  "neutral_sha256": "8413251cb74b3b585d7282ae15637ad73c38d06df214e296acbf575344a126e3",
+  "records": [
+    {
+      "path": "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+      "old_sha256": "33270448bc6e173973cecbe708b127ac7b3b2d7b3723215a973e54c57b130fe3",
+      "new_sha256": "f35d48a2f2b893a165d2efe0ce554082254a7f56f2c9cd8837d2d084c6a53451",
+      "edits": [
+        {
+          "old": "from graph_engine.algorithms import bounded_traversal as _traversal_kernel\n",
+          "new": "from graph_engine.algorithms import bounded_traversal as _traversal_kernel\nfrom graph_engine.model import snapshot_integrity as _snapshot_integrity\n"
+        },
+        {
+          "old": "# P6e.3 exact ordered witness; no fingerprint caching by object identity.\n_P6E_FINGERPRINT = graph_fingerprint\n_P6E_TO_DICT = SemanticGraph.to_dict\n_P6E_IDENTITY_BINDINGS = tuple(\n    (name, graph_fingerprint.__globals__[name])\n    for name in (\"_canonical_json\", \"_sort_graph_records\", \"deterministic_id\")\n)\n_P6E_JSON_DUMPS = graph_fingerprint.__globals__[\"json\"].dumps\n_P6E_SHA256 = graph_fingerprint.__globals__[\"hashlib\"].sha256\n_P6E_UNSUPPORTED = object()\n\n\ndef _p6e_plain_payload(graph):\n    \"\"\"Only ordinary model records with the original projection are eligible.\"\"\"\n    if (type(graph) is not SemanticGraph or SemanticGraph.to_dict is not _P6E_TO_DICT\n            or \"to_dict\" in vars(graph) or type(graph.nodes) is not list\n            or type(graph.edges) is not list):\n        return _P6E_UNSUPPORTED\n    if any(type(node) is not SemanticNode or type(node.node_id) is not str\n           or type(node.entity_type) is not str for node in graph.nodes):\n        return _P6E_UNSUPPORTED\n    if any(type(edge) is not SemanticEdge or type(edge.source_id) is not str\n           or type(edge.target_id) is not str or type(edge.relation_type) is not str\n           for edge in graph.edges):\n        return _P6E_UNSUPPORTED\n    return graph.to_dict()\n\n\ndef _p6e_freeze(value):\n    \"\"\"Detached, ordered and type-exact witness of the supported JSON subset.\"\"\"\n    kind = type(value)\n    if kind is dict:\n        if any(type(key) is not str for key in value):\n            raise ValueError(\"unsupported witness key\")\n        return (dict, tuple((key, _p6e_freeze(item)) for key, item in value.items()))\n    if kind is list:\n        return (list, tuple(_p6e_freeze(item) for item in value))\n    if kind is float:\n        # hex distinguishes signed zero; non-finite values use legacy path.\n        encoded = value.hex()\n        if encoded in (\"nan\", \"inf\", \"-inf\"):\n            raise ValueError(\"unsupported witness float\")\n        return (float, encoded)\n    if kind in (str, int, bool, type(None)):\n        return (kind, value)\n    raise ValueError(\"unsupported witness value\")\n\n\ndef _p6e_equal(value, witness):\n    \"\"\"No overloaded equality, approximate numeric comparison, or aliases.\"\"\"\n    kind, expected = witness\n    if type(value) is not kind:\n        return False\n    if kind is dict:\n        return len(value) == len(expected) and all(\n            type(key) is str and key == old_key and _p6e_equal(item, old_item)\n            for (key, item), (old_key, old_item) in zip(value.items(), expected)\n        )\n    if kind is list:\n        return len(value) == len(expected) and all(\n            _p6e_equal(item, old_item) for item, old_item in zip(value, expected)\n        )\n    if kind is float:\n        return value.hex() == expected\n    return value == expected\n\n\ndef _p6e_original_bindings():\n    return (graph_fingerprint is _P6E_FINGERPRINT\n            and _P6E_FINGERPRINT.__globals__[\"json\"].dumps is _P6E_JSON_DUMPS\n            and _P6E_FINGERPRINT.__globals__[\"hashlib\"].sha256 is _P6E_SHA256\n            and all(_P6E_FINGERPRINT.__globals__.get(name) is original\n                    for name, original in _P6E_IDENTITY_BINDINGS))\n\n\ndef _p6e_capture(graph, expected):\n    if not _p6e_original_bindings():\n        return None\n    payload = _p6e_plain_payload(graph)\n    if payload is _P6E_UNSUPPORTED:\n        return None\n    try:\n        witness = _p6e_freeze(payload)\n    except (ValueError, RecursionError):\n        return None\n    # Independently bind the detached witness to the original digest once.\n    if graph_fingerprint(graph) != expected or not _p6e_equal(_p6e_plain_payload(graph), witness):\n        return None\n    return (expected, witness)\n\n\ndef _p6e_matches(graph, captured, expected):\n    if captured is None or not _p6e_original_bindings() or captured[0] != expected:\n        return False\n    try:\n        payload = _p6e_plain_payload(graph)\n        return payload is not _P6E_UNSUPPORTED and _p6e_equal(payload, captured[1])\n    except (AttributeError, TypeError, ValueError, RecursionError):\n        return False\n\n\n# End P6e.3 ordered witness.\n\n\n",
+          "new": "# P6f.3 compatibility facade; legacy identity authority remains local.\n_P6E_FINGERPRINT = graph_fingerprint\n_P6E_TO_DICT = SemanticGraph.to_dict\n_P6E_IDENTITY_BINDINGS = tuple(\n    (name, graph_fingerprint.__globals__[name])\n    for name in (\"_canonical_json\", \"_sort_graph_records\", \"deterministic_id\")\n)\n_P6E_JSON_DUMPS = graph_fingerprint.__globals__[\"json\"].dumps\n_P6E_SHA256 = graph_fingerprint.__globals__[\"hashlib\"].sha256\n_P6E_UNSUPPORTED = _snapshot_integrity.UNSUPPORTED\n_p6e_freeze = _snapshot_integrity.freeze_ordered\n_p6e_equal = _snapshot_integrity.equal_ordered\n\n\ndef _p6e_plain_payload(graph):\n    return _snapshot_integrity.plain_payload(graph, _P6E_TO_DICT)\n\n\ndef _p6e_original_bindings():\n    return (graph_fingerprint is _P6E_FINGERPRINT\n            and _P6E_FINGERPRINT.__globals__[\"json\"].dumps is _P6E_JSON_DUMPS\n            and _P6E_FINGERPRINT.__globals__[\"hashlib\"].sha256 is _P6E_SHA256\n            and all(_P6E_FINGERPRINT.__globals__.get(name) is original\n                    for name, original in _P6E_IDENTITY_BINDINGS))\n\n\ndef _p6e_capture(graph, expected):\n    return _snapshot_integrity.capture_witness(\n        graph, expected, bindings_current=_p6e_original_bindings,\n        payload_of=_p6e_plain_payload, freeze=_p6e_freeze, equal=_p6e_equal,\n        fingerprint=graph_fingerprint,\n    )\n\n\ndef _p6e_matches(graph, captured, expected):\n    return _snapshot_integrity.matches_witness(\n        graph, captured, expected, bindings_current=_p6e_original_bindings,\n        payload_of=_p6e_plain_payload, equal=_p6e_equal,\n    )\n\n\n# End P6f.3 compatibility facade.\n\n\n"
+        }
+      ]
+    },
+    {
+      "path": "tests/structural_organization/test_f2k6b2e_production_u.py",
+      "old_sha256": "f1c4c256d6e29169502754c8087d34879c714f6ba8c45b0daa22463be6c80c22",
+      "new_sha256": "bd7cc77a4d8e728d0c64aebdc55d668d05721d587e6548c1805eda48b014a34f",
+      "edits": [
+        {
+          "old": "    # P6e.3 candidate: historical identity independently reconstructed by the new gate.\n    \"audit_engine/semantic_audit/graph/backend/networkx_traversal.py\": \"33270448bc6e173973cecbe708b127ac7b3b2d7b3723215a973e54c57b130fe3\",",
+          "new": "    # P6f.3 candidate: original P6e.3 bytes reconstructed by the migration gate.\n    \"audit_engine/semantic_audit/graph/backend/networkx_traversal.py\": \"f35d48a2f2b893a165d2efe0ce554082254a7f56f2c9cd8837d2d084c6a53451\",\n    \"graph_engine/model/snapshot_integrity.py\": \"8413251cb74b3b585d7282ae15637ad73c38d06df214e296acbf575344a126e3\","
+        }
+      ]
+    },
+    {
+      "path": "tests/structural_organization/test_oi10_r4c3p6e3_snapshot_witness.py",
+      "old_sha256": "f79fe964be0b3b5b07b446616548cfdf7d60101539294d5d0d80934f8101b919",
+      "new_sha256": "9e248442cb7f06f40dd94ade76e1563805ca9c8ed93bbdaad01b6af2b4acf636",
+      "edits": [
+        {
+          "old": "    raw = (ROOT / RUNTIME).read_bytes()",
+          "new": "    from test_oi10_r4c3p6f3_neutral_integrity import historical_sources\n    raw, historical_pin = historical_sources()"
+        },
+        {
+          "old": "    pin = (ROOT / PRODUCTION_TEST).read_bytes()",
+          "new": "    pin = historical_pin"
+        }
+      ]
+    }
+  ]
+}
