@@ -1754,3 +1754,106 @@ One new PENDING candidate, MF-A-0111; 111 active records total. Prior 110 unchan
 **Proposed relations:** RELATED_TO MF-A-0001, MF-A-0025, MF-A-0029, MF-A-0036, MF-A-0126, MF-A-0128.
 
 **Limits and next qualification/correspondence task:** Independent coverage/partial evaluator, actual goal binding, certificate bytes/time/memory and full published construction pending.
+
+
+# SG04 Beta three-pass reconciliation — 2026-12-12 (append-only)
+
+**Revision delta:** 129 prior records preserved; seven scoped PENDING candidates MF-A-0130–0136; 136 active atomic records, 452 historical groups unchanged. [SG04 reconciliation](../SG04-three-pass-reconciliation.md). Four provisional B groups split by distinct claims, not quota. No independent qualification or engineering admission.
+
+## MF-A-0130 — Scoped Beta compositional satisfaction and interface-preserving replacement
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition (our reconstruction). **Unit:** SG04/SG08. **Provenance:** SG04 P1 LS8 A,C–E; P2 §§3–4,6; P3 §5; SG-R04 pp.530–536; SG-R06 §§4–6 (notation context, not attribution of theorem). [Crosswalk](../SG04-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Finite rooted area tree, pairwise fresh segment IDs X_a, ordered local predicates P_a, local joins J_a, immediate-parent crossings C_a, children b. Classical nonempty D, actual equality, function-free relational signature, no constants; root no incoming crossings. Parent environment e assigns referenced parent segments. No raw geometry claim.
+
+**Statement/problem:** F_a=∃X_a(∧P_a∧∧J_a∧∧C_a∧∧_b ¬F_b). Direct recursive satisfaction equals FOL satisfaction for every admissible boundary assignment. Pointwise interface equivalence permits capture-free replacement in fixed enclosing contexts. Pointwise implication propagates forward at even cut depth and reverses at odd depth, for unchanged interfaces and surrounding binders. Adding a local conjunct strengthens the local formula. Consistent fresh renaming and same-block permutation preserve satisfaction.
+
+**Argument/evidence:** Induct on area height: existential assignments and local ordered atoms/equalities coincide, then children coincide by induction. Contextual transport follows from monotonicity of existential closure and conjunction and antitonicity of negation. P1 11,386 graph/model evaluations, 27,108 checks; P2 4,802 open-boundary cases; P3 historical trace. Shared validator and semantics, not mechanized proof. Retain P1 shared/separate/distinct witness, mixed quantifier and four-scope countermodels.
+
+**Proposed relations:** RELATED_TO MF-A-0011, MF-A-0013, MF-A-0015, MF-A-0048, MF-A-0062, MF-A-0126, MF-A-0121. Extends Alpha polarity argument with explicit binding, not equivalence to positive NTG.
+
+**Limits and next qualification/correspondence task:** Check grammar, interface and capture transport for actual adapters. Open-interface equivalence stronger than agreement in one closed context. No full native topology, modal/province semantics, general validity decision or complete calculus.
+
+## MF-A-0131 — Area-local equality components admit anchor-preserving elimination
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition (our reconstruction). **Unit:** SG04/SG08. **Provenance:** SG04 P1 LS8 B, P2 §§4–5; SG-R04 pp.530–531; SG-R06 §4/note13 contextual. [Crosswalk](../SG04-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** MF-A-0130 grammar. For fixed e, partition X_a by local equality joins. A_K is set of distinct original parent segment IDs attached to component K. Choose local retained existential representative r_K when A_K empty; otherwise choose r_K in A_K. Transport descendant references capture-free; do not impose new parent equality.
+
+**Statement/problem:** Substitute component representatives, eliminate redundant binders/joins/crossings, retain anchored component guard ∧_{x∈A_K\{r_K}}(r_K=x) inside area a. Reduced open formula pointwise equivalent; for fixed e, local satisfying assignments biject to satisfying assignments of retained unanchored representatives, conditional on residual guards. Not an occurrence bijection. Dropping or hoisting multi-anchor guard is unsound.
+
+**Argument/evidence:** Chains force common value; zero anchors retain choice, one fixes value, many require agreement. Restrict/extend assignments by representative; recurse on child interfaces. Countermodel D={0,1},P={0},Q={1}: ∃x,y(P(x)∧Q(y)∧¬∃u,v(u=x∧v=y∧u=v)) true, global x=y merge false. P2 4,802 cases checked generated AST; P1/P2 equality fixtures.
+
+**Proposed relations:** REQUIRES MF-A-0130; RELATED_TO MF-A-0051, MF-A-0055, MF-A-0056, MF-A-0059, MF-A-0113. QUALIFIES transfer of positive quotient to negative contexts, not refutation of MF-A-0113.
+
+**Limits and next qualification/correspondence task:** Preserve original graph and class/anchor/guard/binding receipt. Independent receipt checker, generalized boundary grammar, arbitrary inputs and backend correspondence pending. Distinct handles not inequality.
+
+## MF-A-0132 — Single-anchor intermediate area permits capture-free double-cut promotion
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition (sufficient rule, our reconstruction). **Unit:** SG04/SG07. **Provenance:** SG-R04 p.538; SG04 P2 §5, P3 §§4–5 Fig.20→21. [Crosswalk](../SG04-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Parent p has cut child m with exactly one child i; m has no spots. Each m local component has exactly one distinct original parent anchor. MF-A-0130 grammar, fresh surviving/promoted IDs and capture-free transport; preserve unrelated parent conjuncts and descendants.
+
+**Statement/problem:** Eliminate intermediate components, convert inner crossings to local equalities with transported anchors, promote inner binders/spots/joins into p and reparent descendants with correct bindings. Pointwise equivalence in both even and odd enclosing contexts. Conditions sufficient, not necessary.
+
+**Argument/evidence:** MF-A-0131 reduces T_m(e) to ¬T_i under uniquely fixed middle values; no residual guards. Double negation cancels; fresh inner binders absent from other conjuncts permit A∧∃y B ≡ ∃y(A∧B). Unanchored middle yields ¬∃u¬P(u)=∀u P(u), not ∃u P(u); multi-anchor yields ¬∃u(u=x∧u=y∧¬H(u)) ≡ x≠y∨H(x). P2 five admitted/five refused; P3 historical collapse and wrong-peg rejection.
+
+**Proposed relations:** REQUIRES MF-A-0130, MF-A-0131; RELATED_TO MF-A-0048, MF-A-0126, MF-A-0127, MF-A-0062.
+
+**Limits and next qualification/correspondence task:** Not full native permission, inverse constructor or necessary condition. Refusing an equivalent unsupported edit does not disprove semantics. Exact geometry and independent checker pending.
+
+## MF-A-0133 — Closed-cut iteration preserves Beta semantics with fresh exact copy
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition (sufficient rule, our reconstruction). **Unit:** SG04/SG07. **Provenance:** SG-R04 p.536, Figs.15–16 pp.542–544; SG04 P3 §§4–5 iterate_closed_cut. [Crosswalk](../SG04-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** MF-A-0130 grammar. Cut s denotes conjunct B=¬F_s in containing area a; s subtree has no incoming free crossing, B closed. Target t is a or descendant outside s subtree. Complete injective fresh row copy preserves pegs, internal equality and containment; original survives, unrelated frame unchanged.
+
+**Statement/problem:** Adding copied cut to t preserves pointwise satisfaction of a and hence root. Shape/label matching alone is insufficient for exact copy authority.
+
+**Argument/evidence:** B false makes a body false regardless of edit; B true makes inserted conjunct neutral for every assignment in t. Context congruence by MF-A-0130. P3 Fig.15→16, 4,680 forward and reverse checks for step; invalid self-interior, incomplete map and altered predicate rejected.
+
+**Proposed relations:** REQUIRES MF-A-0130; RELATED_TO MF-A-0011, MF-A-0015, MF-A-0047, MF-A-0062, MF-A-0127.
+
+**Limits and next qualification/correspondence task:** General open-subgraph copying and native ligature topology unestablished. Fresh exact map is chosen sufficient receipt condition.
+
+## MF-A-0134 — Peg-preserving deiteration under ancestor-chain equality guards
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition (sufficient rule, our reconstruction). **Unit:** SG04/SG07. **Provenance:** SG-R04 p.536, Figs.19–20 pp.542–544; SG04 P3 §5 deiterate_spot; P1 LS8 C/D, P2 §6. [Crosswalk](../SG04-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** MF-A-0130 grammar. Surviving source spot P(x_1,…,x_k) in same/ancestor area of target P(y_1,…,y_k), distinct occurrences, same symbol/arity. Each corresponding ordered peg pair connected by local equality and parent-child crossing conjuncts along that single ancestor chain. Delete target only; keep all binders, guard witnesses and other rows. No sibling guard imports.
+
+**Statement/problem:** Deiteration preserves pointwise source-area satisfaction and enclosing contexts. Same label or unordered argument set alone insufficient.
+
+**Argument/evidence:** For assignments with surviving source predicate false, source body already false. For source predicate true, descend chain: any false surviving equality guard makes its area's conjunctive body false independently of the edit; when all guards hold, paired peg values coincide and target predicate is true. Induct back through existential closures and cuts. Same-area case conjunction redundancy. P3 Fig.19→20, 4,680 forward/reverse evaluations; wrong binding, reverse scope and binary peg reversal refused. Binary fixture structural only.
+
+**Proposed relations:** REQUIRES MF-A-0130; RELATED_TO MF-A-0015, MF-A-0047, MF-A-0059, MF-A-0127, MF-A-0131.
+
+**Limits and next qualification/correspondence task:** No unconditional global equality, arbitrary open-graph deiteration or complete native calculus. Independently qualify guard-path proof and actual source/target binding witness.
+
+## MF-A-0135 — Exact scoped proof receipts require frame, history and obligation binding
+
+**Version/date:** 1 / 2026-12-12. **Type:** Formalization problem / conditional proposition. **Unit:** SG04/SG07/SG08. **Provenance:** SG04 P3 §§3–6, §8 B4; SG-R04 pp.535–544 historical context; our receipt policy. [Crosswalk](../SG04-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Fixed versioned typed row grammar and restricted R. State ID→row map (storage order irrelevant). Receipt pins G0,Gn and ordered (pre,rule,witness,post); exact permitted delta, well-formed states, unchanged frame and continuity. New IDs have not appeared earlier in trace under chosen history policy. Step budget separate.
+
+**Statement/problem:** Accepted iff all declared steps reconstruct exact post with valid side conditions, chain matches both endpoints and history policy. Conditional on soundness of admitted rules, acceptance implies G0⊨Gn by transitivity. Converse not asserted. Step-local validity does not imply history policy or obligation match. Cutoff UNKNOWN_BUDGET, not refutation. Global freshness/exact endpoint policies not logically necessary for every sound calculus.
+
+**Argument/evidence:** P3 7 exact steps, 7 storage-order checks, 30 adversarial rejections, 5 trace checks, 3 history checks, 7 cutoff checks. Semantically equivalent wrong peg rejected; otherwise valid step reusing deleted ID rejected at trace level. Historical seven-step reconstruction: strict direction countermodels steps 2,4,7. Reuse 0032 for more general justified premise transport.
+
+**Proposed relations:** RELATED_TO MF-A-0032, MF-A-0034, MF-A-0047, MF-A-0060, MF-A-0062, MF-A-0127, MF-A-0025, MF-A-0036, MF-A-0092; conditional on soundness of selected rules, MF-A-0130–0134 for this trace.
+
+**Limits and next qualification/correspondence task:** Independent expected-delta checker, serialization, receipt integrity, arbitrary inputs, resource/time/memory, actual proof obligation binding pending. No search completeness or production admission.
+
+## MF-A-0136 — Positive root-only Beta quotient satisfaction equals relational model homomorphism
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition (restricted bridge, our reconstruction). **Unit:** SG02/SG04/SG08. **Provenance:** SG04 P2 §6; SG-R03 Ch.3–4 related positive SG results only; P1 shared witness and ordered incidence fixtures. [Crosswalk](../SG04-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** One affirmative root with no children/cuts, existential segments X, local equality joins and ordered unary/binary predicate occurrences. Complete classical relational M over nonempty D, no constants or extra vocabulary axioms. Q carrier every local equality class including isolates, relation sets ordered quotient tuples; allow empty query and empty map.
+
+**Statement/problem:** M satisfies graph iff relation-preserving map Q→M exists; fixed-model satisfying segment assignments biject to such maps. Duplicate atom occurrences may collapse in relation sets, no occurrence-witness count claim. Distinct from graph-to-graph entailment.
+
+**Argument/evidence:** MF-A-0131 with no anchors reduces assignments to maps on classes. Tuple predicate truth equals relational preservation; isolated classes retain existential obligation, empty conjunction/map explicit. P1/P2 support constituent semantics; no separate general cross-compiler experiment in reconciliation.
+
+**Proposed relations:** REQUIRES MF-A-0131; RELATED_TO MF-A-0113, MF-A-0114, MF-A-0116, MF-A-0015, MF-A-0125.
+
+**Limits and next qualification/correspondence task:** Typed BG vocabulary/markers/coref and actual adapter transport remain MRB-010/CRB-002/004. Not complete model of extracted inventory, cuts, inequality, alternation or all-model entailment.
