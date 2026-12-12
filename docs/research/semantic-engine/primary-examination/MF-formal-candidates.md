@@ -1974,3 +1974,176 @@ One new PENDING candidate, MF-A-0111; 111 active records total. Prior 110 unchan
 **Proposed relations:** RELATED_TO MF-A-0126, MF-A-0127, MF-A-0142; REFUTES only the literal strengthened source canonical-path claim under stated definitions.
 
 **Limits and next qualification/correspondence task:** Independent review of source definitions/errata and exact occurrence witness transport pending. Do not equate value preservation with stability of a chosen canonical witness, or treat as repository defect.
+
+
+# SG06 term graphs three-pass reconciliation — 2026-12-12 (append-only)
+
+**Revision delta:** 144 prior records preserved; twelve scoped PENDING candidates MF-A-0145–0156; 156 active atomic records, 452 historical groups unchanged. [SG06 reconciliation](../SG06-three-pass-reconciliation.md). Reuse existing general receipt, quotient, guard, closure and coverage records rather than duplicate. No independent qualification or engineering admission.
+
+## MF-A-0145 — Ordered access-word labels and sharing kernels characterize rooted term-graph isomorphism
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition (our reconstruction). **Unit:** SG06/SG07/SG08. **Provenance:** SG-R08 Def.3.1/3.5, Lemma3.6; SG06 P1 §§3.1,3.5, P2 §2, P3 §4. [Crosswalk](../SG06-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Finite rooted reachable acyclic ordered first-order graph, one defining operator per vertex, fixed arity, nullary variables distinguished by their declared labels. Access word p is valid sequence of argument slots, including empty root path. K_G(p,q) iff follow_G(p)=follow_G(q).
+
+**Statement/problem:** Root-preserving label/slot graph isomorphism iff equal access-word domains, equal labels at corresponding words and equal K kernels. Equal labels alone characterize unfolding, not structure. Multiplicity of a vertex is number of paths reaching it, not indegree. Unfolded size N(v)=1+sum_i N(child_i), counting repeated slots. n-vertex shared binary doubling chain has 2^n−1 occurrences.
+
+**Argument/evidence:** Map vertex reached by p to vertex reached by p in H; kernel equality gives well-defined bijection, path extension gives ordered edges, root reachability covers all nodes. Converse by following slots. Size recurrence by tree recursion. P1 8,788 DAGs and 20 symbolic levels (20 vertices -> 1,048,575 occurrences); P3 wrong-sharing rejection and 1,002 main receipts using occurrence view.
+
+**Proposed relations:** RELATED_TO MF-A-0015, MF-A-0009, MF-A-0060, MF-A-0062, MF-A-0116, MF-A-0135.
+
+**Limits and next qualification/correspondence task:** Isomorphism ignores permitted storage renaming; not identity of source occurrences, types/contexts or denotations. No cyclic or multi-root theorem. Explicit path views may expand exponentially; compact certificates and actual adapter correspondence pending.
+
+## MF-A-0146 — Admissible access-word congruences form the complete sharing lattice
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition (source theorem with reconstruction). **Unit:** SG06/SG08. **Provenance:** SG-R08 Def.3.5, Lemmas3.8–9, Thm.3.11; SG06 P1 §3.2, P2 §2, P3 §4. [Crosswalk](../SG06-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Fixed finite first-order term t. E equivalence on positions P(t), p E q implies identical subterms and pi E qi for each child slot. Quotient on E classes with induced head and ordered child tuple.
+
+**Statement/problem:** Admissible E correspond bijectively up to rooted ordered graph isomorphism to sharing variants of t. Root-slot collapse morphism G→H exists iff K_G⊆K_H and is then unique. For inclusion order meet is intersection, join equivalence closure of union; discrete and equal-subterm partitions are extremes. Plump's collapse order reverses inclusion (tree greatest). Copy inverse of proper collapse. Proper collapse factors into finitely many pair-generated congruence merges.
+
+**Argument/evidence:** Representative independent labels and child tuples; proper subterm size strictly decreases, ensuring acyclicity. All graph vertices reachable; MF-A-0145 identifies quotient. Intersections retain constraints; equivalence chains lift along each slot, so joins retain constraints. Empty family uses extreme. Pair merges inside target kernel until reached. P2 eight lattices, 44 variants, 476 ordered pairs and 1,428 bound checks; P3 154 administrative receipts.
+
+**Proposed relations:** REQUIRES MF-A-0145; RELATED_TO MF-A-0004, MF-A-0009, MF-A-0111, MF-A-0115, MF-A-0120.
+
+**Limits and next qualification/correspondence task:** Not the BG hom-equivalence lattice or a quotient by algebraic equality. No claim collapse preserves arbitrary transformation behavior. Verify exact map, properness, occurrence provenance and actual graph backend; no arbitrary cyclic graph extension.
+
+## MF-A-0147 — Pure strict partial evaluation commutes with unfolding and guarded context replacement
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition (restricted reconstruction). **Unit:** SG06/SG08. **Provenance:** SG06 P1 §§3.3–3.4, P3 §4; SG-R08 total-algebra setting contextual only; R5 S07 and S11. [Crosswalk](../SG06-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** MF-A-0145 carrier with fixed pure deterministic strict partial algebra, single environment rho, totalized values D∪{undefined}; all operators strict in undefined. Guard is a declared subset of environments, not a sampled success flag.
+
+**Statement/problem:** Memoized graph evaluation at v equals recursive evaluation of U_G(v), including definedness. If l,r agree as lifted denotations for every rho in guard D, simultaneous replacement of corresponding nonoverlapping occurrences preserves lifted root value in those environments under the same interpretation. In strict rational profile 0+x→x unconditional, 0*x→0 iff x defined, x/x→1 iff x defined and nonzero (for equality of lifted values). Structural match remains separate.
+
+**Argument/evidence:** Induct on height; equal ordered lifted child values feed identical operator. Context replacement by same induction; guard algebra direct. At x=0, x/x and 0*(1/x) undefined while proposed constants defined. P1 79,092 valuation cases and 25,580 accepted applications; P3 777 arithmetic receipts and changed-valuation rebind rejection. Memoization visits each vertex once, not constant bit cost.
+
+**Proposed relations:** SPECIALIZES MF-A-0013; RELATED_TO MF-A-0034, MF-A-0038, MF-A-0055, MF-A-0060, MF-A-0105, MF-A-0107, MF-A-0145.
+
+**Limits and next qualification/correspondence task:** No impure, nondeterministic, floating-point, binder, units or nonstrict profile transfer. Finite valuation checks not universal guard proofs. Cache keys need interpretation/environment/context; actual scientific codec and formal proof pending.
+
+## MF-A-0148 — One proper shared redex rewrite projects to a nonempty disjoint-occurrence term derivation
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition (source-based reconstruction). **Unit:** SG06/SG07. **Provenance:** SG-R08 Def.4.3–4.5, Thm.4.6 pp19–20; SG06 P1 §3.4, P2 §3, P3 §4. [Crosswalk](../SG06-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Fixed finite acyclic rooted first-order ordered term graph and TRS, lhs nonvariable, rhs variables from lhs; native pattern shares repeated lhs variables (same vertex), distinct pattern variables may identify. Proper step redirects all incoming slots and root, fresh RHS operator occurrences except reused variable subgraphs, GC removes only unreachable vertices. Local arithmetic replacement may intentionally reuse zero under distinct pinned profile.
+
+**Statement/problem:** At matched vertex v, root-access fiber P_G(v) is nonempty and prefix-free. Proper graph rewrite unfolds to simultaneous replacements at precisely P_G(v), serializable into |P_G(v)| ordinary term steps, even if endpoints equal. Exact structural receipt additionally checks post-labels and sharing kernel: all copies of the rewritten redex share the same fresh tag family, and surviving/reused vertex identity classes retained. Equal unfolding alone insufficient.
+
+**Argument/evidence:** Prefix overlap would imply nonempty return path to v; disjoint tree replacements commute. Induct above redex positions; fresh RHS and reused bound nodes induce expected tags, GC does not change reachable unfolding. P1 25,580 parallel checks, P2 167 proper step cases, P3 1,002 main receipts including 777 arithmetic and 71 symbolic. Wrong sharing f(a)→g(a,a) rejected despite same unfolding.
+
+**Proposed relations:** REQUIRES MF-A-0145; RELATED_TO MF-A-0047, MF-A-0057, MF-A-0092, MF-A-0127, MF-A-0135, MF-A-0139.
+
+**Limits and next qualification/correspondence task:** Native match need not be injective; do not transfer to injective DPO without proof. One occurrence edit requires path isolation or different semantics. Exact ID/provenance frame not proved by up-to-iso receipt. General hypergraph gluing and independent mechanized verifier pending.
+
+## MF-A-0149 — Directed term reachability corresponds to graph rewriting with both administrative directions
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition (source theorem with reconstruction). **Unit:** SG06/SG07/SG08. **Provenance:** SG-R08 Lemma5.1, Thm.5.2, Cor.5.3 pp25–27; SG06 P2 §3, P1 §3. [Crosswalk](../SG06-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** T ordinary first-order term rewriting, P proper graph rewriting per MF-A-0148, C proper collapse, K inverse proper copy, PC=P∪C, PK=P∪K, PB=P∪C∪K; Q on unfolding-equivalence classes uses one P between representatives. Finite acyclic graph carriers, no guards.
+
+**Statement/problem:** U(G) T* U(H) iff G PB* H, equivalently [G] Q* [H]. C/K preserve unfolding, not positive term steps. Symmetric convertibility corresponds under PC or PK individually, not general directed reachability. Native repeated variable matching may fail on unshared eq(a,a); shared duplication f(x)→g(x,x), a→b may prevent independent g(a,b) target under P.
+
+**Argument/evidence:** Copy to tree; collapse only repeated lhs variable roots/descendants within selected term redex, no outside merges, redex one path. P then projects to single T step; copy to tree and collapse to desired target sharing. Compose. Reverse by MF-A-0148 and invariant unfolding. Symmetric closure permits both administrative directions. P2 38 term steps, 241 representative-start cases, not separately executed copy engines for each.
+
+**Proposed relations:** REQUIRES MF-A-0146, MF-A-0148; RELATED_TO MF-A-0057, MF-A-0092, MF-A-0120, MF-A-0139, MF-A-0140.
+
+**Limits and next qualification/correspondence task:** No arbitrary scheduler completeness, cost, step count or history correspondence; weak/strong graph-reducibility and orthogonality/linearity hypotheses source-specific. Copy/collapse loops possible. Guarded, cyclic and general DPO profiles not covered.
+
+## MF-A-0150 — Rewrite termination transfer depends on proper and administrative relation modes
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition (source theorem with reconstruction). **Unit:** SG06/SG07/SG08. **Provenance:** SG-R08 Thm.6.1–6.2, Cor.6.3/6.6, §§6.2–6.3; SG06 P2 §4; Plump 1997 DOI 10.1007/BFb0029989. [Crosswalk](../SG06-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Relations MF-A-0149, proper C strictly shrinks vertex count and K strictly increases it at fixed unfolded term; Q steps require one proper P. T terminates on admitted first-order terms, not just selected ground sample.
+
+**Statement/problem:** T termination implies P, PC, PK and Q termination, not PB. PB permits alternating collapse/copy on g(a,a) even without T rules. For right-linear TRS, PC termination implies T termination. Acyclicity of each state is not termination of transition relation.
+
+**Argument/evidence:** If infinite P-bearing steps, project to infinite positive T sequence. Otherwise C-only or K-only tail impossible by strict count decrease or increase bounded by fixed unfolded size. Right-linear tree simulation leaves tree after proper step because pre-collapse repeated variable sharing disappears or has one RHS use; infinite T lifts to PC+. RPO ground-instance test must establish groundability (1997 source assumes a constant); h(x)→h(h(x)) in signature without constants illustrates vacuity; well-precedence/wqo and exact modularity premises retained as source qualifications.
+
+**Proposed relations:** REQUIRES MF-A-0149; RELATED_TO MF-A-0025, MF-A-0043, MF-A-0094, MF-A-0108, MF-A-0123.
+
+**Limits and next qualification/correspondence task:** No general termination decision, arbitrary ground sampling proof, universal RPO solver or arbitrary module combination. Groundability observation not author-confirmed erratum. Finite-state closed coverage and rank proof are separate; keep UNKNOWN on incomplete resource coverage.
+
+## MF-A-0151 — Sharing-sensitive ranks can terminate graph rewriting while term rewriting loops
+
+**Version/date:** 1 / 2026-12-12. **Type:** Counterexample / proposition (two specified systems). **Unit:** SG06/SG07. **Provenance:** SG-R08 Ex.6.1 p30–31 and Ex.7.3 p41; SG06 P2 §§4.2,5. [Crosswalk](../SG06-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Two separate signatures and ordinary native P/PC rules, no guards or extra rules: A: F(a,b,x)→F(x,x,x), a→b. B: f(x)→g(x,x), a→b, g(a,b)→f(a). Finite acyclic graphs, standard fresh RHS/GC.
+
+**Statement/problem:** T nonterminating in each, PC terminating. A rank tau=m+n+p (#F nodes with distinct first two children, #a, #vertices). B rank W=sum of per-vertex weights a=2, b/variable=1, f=4, g shared child=3, g distinct children=7. All admitted P/C steps strictly decrease their corresponding natural rank.
+
+**Argument/evidence:** A term loop F(a,b,a)→F(a,a,a)→F(a,b,a); F rewrite strictly lowers m, a→b lowers n, collapse lowers p, no other component increases. B term loop f(a)→g(a,a)→g(a,b)→f(a); graph f→g 4→3, a→b 2→1, g(a,b)→f(a) 7→at most 6 including fresh a. Other parents cannot become less shared; GC only lowers rank. Collapse merges equal labels, can only lower weights of parents. P2 960 proper/408 collapse tests on 980 A DAGs; A selected 12-state/21-edge graph; B 4-state/4-edge closure, new B rank analytic, not 1,368 tests for B.
+
+**Proposed relations:** RELATED_TO MF-A-0108, MF-A-0148, MF-A-0150, MF-A-0092.
+
+**Limits and next qualification/correspondence task:** Specific counterexamples, not general rank synthesis or cost claims. P2 template inventory expands cumulative corpus; supplemental source experiments do not authorize deployment. Check general proof independently and actual transition implementation.
+
+## MF-A-0152 — Collapse-enabled normal forms and relation-qualified confluence correspondence
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition / counterexample (source-based reconstruction). **Unit:** SG06/SG07/SG08. **Provenance:** SG-R08 Thm.7.1, Lemma7.2, Thm.7.3, Cor.7.4, Ex.7.5, Thm.7.12; SG06 P2 §5. [Crosswalk](../SG06-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Relations and carrier MF-A-0149. Normalizing means every state has some normal form. Unique normal forms means convertible normal forms identical (up to graph iso or term equality respectively).
+
+**Statement/problem:** NF_PC(G) iff fully collapsed G and NF_T(U(G)). PC unique normal forms iff T unique normal forms. PC confluent implies T confluent; if PC normalizing, converse holds. T convergent implies PC convergent. PB confluence iff Q confluence iff T confluence. Plain P strict confluence can fail even for convergent T: f(x)→g(x,x), f(a)→g(a,a) produce different shared/unshared irreducible graphs from f(a).
+
+**Argument/evidence:** Fully collapsed makes repeated equal subterms same vertex so any T redex matches; converse by proper simulation. Convertible normal forms correspond via symmetric reachability and unique full collapse. Church–Rosser via conversion proves PC→T; normalizing plus uniqueness joins both branches; PB/Q by directed correspondence. Counterexample term interpretation I(a)=1,I(g(s,t))=I(s)+I(t)+1,I(f(s))=2I(s)+2 decreases; unique recursive f-free NF map. Both P endpoints irreducible yet C joins. P2 tested fork and join; general critical-pair results source-reported.
+
+**Proposed relations:** REQUIRES MF-A-0146, MF-A-0149, MF-A-0150; RELATED_TO MF-A-0060, MF-A-0120, MF-A-0139.
+
+**Limits and next qualification/correspondence task:** Strict graph and modulo-bisimilarity confluence distinct. Unique NF without normalization insufficient. Newman requires termination. Finite TRS with PC termination admits source critical-pair decision, not unrestricted terminating graph transformation; exact overlap/modularity proof pending, no SG07 claim.
+
+## MF-A-0153 — Simultaneous graph substitution commutes with finite unfolding without fixing sharing
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition (source-based reconstruction). **Unit:** SG06/SG08. **Provenance:** SG-R08 Def.8.1 p46; SG06 P3 §2. [Crosswalk](../SG06-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Finite first-order acyclic graph G; simultaneous graph substitution alpha replaces each source variable vertex by separate copy of its range graph, identified at that vertex. A shared variable vertex receives one copy, distinct vertices with same variable name receive separate copies. Unmapped variable unchanged; finite acyclic ranges; no recursive application inside image.
+
+**Statement/problem:** U(G alpha)=U(G) alpha_term. Distinct graph substitutions with same unfolded term substitution can yield different sharing; substitution composition induces ordinary term substitution composition in application order, not necessarily identical graph records.
+
+**Argument/evidence:** Induct on source vertex height: variable case unfolds to assigned range term; compound by ordered child induction. Simultaneous application and renaming preserve scope for binder-free language. P3 selected singleton substitutions, tree-valued ranges and composed two-step example; full graph range generality source-defined, not tested.
+
+**Proposed relations:** REQUIRES MF-A-0145; RELATED_TO MF-A-0047, MF-A-0048, MF-A-0018, MF-A-0062, MF-A-0146.
+
+**Limits and next qualification/correspondence task:** Source excludes identity substitution pairs, not every self-containing image; finite-term unification occurs check is separate. No binders, capture or arbitrary multi-node substitution codec, complete history/freshness or provenance verification.
+
+## MF-A-0154 — Finite syntactic unification requires factorization, not merely equality after substitution
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition (standard theorem reconstruction). **Unit:** SG06/SG08. **Provenance:** SG-R08 Def.8.2 and Thm.8.3 context; SG06 P3 §2 and F05/F06. [Crosswalk](../SG06-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Finite free first-order terms over fixed arities, finite equation set, simultaneous substitutions; relevant variables V. MGU sigma means unifier and every unifier tau factors as sigma rho on V.
+
+**Statement/problem:** Equation deletion, equal-head decomposition, unequal-head rejection, and variable elimination x=t with x not in t preserve unifier factorization through accumulated substitution. Occurs equation x=f(...x...) has no finite syntactic unifier. Solved form provides MGU; two-way factorization of a submitted unifier and reference MGU establishes equal generality on V. Ground instance unifier can be strictly less general.
+
+**Argument/evidence:** Decomposition equivalent by free constructor equality; every unifier of x=t factors through binding, remaining equations transformed; orient variables and eliminate, lexicographic unsolved-variable count then equation constructor size decreases (orientation handled once per equation). Occurs failure by strict finite size. P3 144 ordered pairs, 60 unifiable, 4,113 bounded ground factor checks; reference algorithm shared with checker, no second independent unifier. g(x,x)=g(y,z) ground all=a not MGU.
+
+**Proposed relations:** RELATED_TO MF-A-0047, MF-A-0048, MF-A-0117, MF-A-0153.
+
+**Limits and next qualification/correspondence task:** Standard syntactic theorem, not new discovery or arbitrary equational unification. Bounded factor checks do not prove completeness. No rational-tree/cyclic, typed, AC, binder or arbitrary guard unification. Independent solver and formal checker pending.
+
+## MF-A-0155 — Successful finite term-graph narrowing establishes an equational solution by composed substitution
+
+**Version/date:** 1 / 2026-12-12. **Type:** Proposition (source soundness reconstruction). **Unit:** SG06/SG08. **Provenance:** SG-R08 Def.8.2/Thm.8.3, Fig21; SG06 P3 §2; Habel–Plump 1999 companion DOI 10.1007/3-540-48483-3_11. [Crosswalk](../SG06-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Finite first-order unguarded TRS with fresh rule variants, distinguished outer equality-test eq and true (not elsewhere ordinary rules). Source narrowing chooses nonvariable redex set U, graph substitution induces MGU of its unfolded subterms and lhs; collapse redex preimage exactly transported U; proper rewrite. Prototype singleton U, finite tree ranges.
+
+**Statement/problem:** For each step G→H with induced alpha, U(G) alpha T+ U(H). Along finite successful path to true, compose substitutions in application order and restrict to original goal variables, obtaining sides convertible under R. Does not imply uniqueness, completeness or interpreted truth absent sound equational rules.
+
+**Argument/evidence:** Use MF-A-0153, collapse invariance and MF-A-0148; ordinary unguarded rewriting stable under subsequent substitutions, so lift earlier steps through later substitutions. Distinguished equality rule implies instantiated sides joinable. P3 selected direct and two-step successful narrowing, explicit fresh variant rename and composed solution; checks whole singleton preimage and MGU. Source Figure21 six steps source-reported, not executed.
+
+**Proposed relations:** REQUIRES MF-A-0146, MF-A-0148, MF-A-0153, MF-A-0154; RELATED_TO MF-A-0032, MF-A-0047, MF-A-0135.
+
+**Limits and next qualification/correspondence task:** General lifting/completeness not reconstructed; multiple U, shared ranges, history freshness, full serialized composed trace and independent verification pending. No general arithmetic/conditional equation solver. Guard transport through substitutions separate.
+
+## MF-A-0156 — Forced maximal collapsing can defeat narrowing completeness despite normalization and confluence
+
+**Version/date:** 1 / 2026-12-12. **Type:** Counterexample / source qualification. **Unit:** SG06/SG08. **Provenance:** SG-R08 Ex.8.4 Fig24, Thms.8.3/8.6/8.8; SG06 P3 §3; Habel–Plump 1999 §§4–7. [Crosswalk](../SG06-three-pass-reconciliation.md). **Parents:** no new historical PE group. **Disposition:** PENDING; reviewer unassigned; work QUEUED for bounded qualification; engineering admission NONE.
+
+**Setting/assumptions:** Base signature g binary, a,b constants, variables, rules g(x,y)→g(a,a), a→b, g(a,b)→b; ordinary equality goal, fresh RHS constants distinct before collapse. Maximal collapse before every proper rewrite; compare unrestricted PC.
+
+**Statement/problem:** Unrestricted PC normalizing/confluent in base profile, yet maximal strategy cannot solve ground g(a,a)=?b. Source sufficient completeness: unrestricted/minimal narrowing with PC normalization+confluence; maximal with PC termination+confluence. Generality of solution modulo R, not merely syntactic factorization. Basic strategy tracks allowed descendants, not simply innermost matching; companion gives qualified stronger conditions.
+
+**Argument/evidence:** Unrestricted rewrite one a then g(a,b)→b. Forced collapse merges the a nodes before rewrite, so both change to b, reset creates a copies collapsed again; no g(a,b). For normalization choose reset with distinct fresh a then one rewrite; variables unchanged, a→b. N(g(s,t))=b,N(a)=N(b)=b,N(x)=x; every rule preserves N, normal forms fix N, unique fully collapsed representative yields PC confluence. Analytic counterexample only, no executable inventory added. Source basic/minimal-basic completeness under innermost normalization+confluence, right-linear tree-start variant, maximal-basic under termination+confluence remain source-reported.
+
+**Proposed relations:** REQUIRES MF-A-0149, MF-A-0152, MF-A-0155; RELATED_TO MF-A-0057, MF-A-0060, MF-A-0139, MF-A-0150.
+
+**Limits and next qualification/correspondence task:** Sufficient not necessary strategy conditions. No arbitrary maximal sharing optimization, minimal cost guarantee, lifting/strategy completeness proof, basic-node tracker or complete search. Companion visual collation incomplete; no author-confirmed erratum to survey.
