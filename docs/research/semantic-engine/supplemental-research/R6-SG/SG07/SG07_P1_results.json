@@ -1,0 +1,34 @@
+{
+  "assertions": 50681,
+  "extension_steps": 8,
+  "families": {
+    "F01 match coverage": 3084,
+    "F02 exact morphism": 7184,
+    "F03 dangling admission": 7184,
+    "F04 left pushout": 5493,
+    "F05 right pushout": 5493,
+    "F06 preserved frame": 5493,
+    "F07 exact change": 5493,
+    "F08 freshness": 5493,
+    "F09 vertex cap": 5493,
+    "F10 malformed/refused": 4,
+    "F11 universal gluing": 257,
+    "F12 semantic distinction": 10
+  },
+  "hosts": 771,
+  "outcomes": {
+    "delete_source:DANGLING": 1691,
+    "delete_source:OK": 105,
+    "extend:OK": 1796,
+    "replace:OK": 1796,
+    "subdivide:OK": 1796
+  },
+  "profile": "SG07-P1-MONIC-DPO-v0",
+  "status": "PASS",
+  "templates": [
+    "replace",
+    "delete_source",
+    "extend",
+    "subdivide"
+  ]
+}

@@ -82,3 +82,7 @@ Owner-directed methodology supersedes the earlier two-round ceiling: minimum thr
 
 ## 2026-12-12 — SG06 canonical research intake and SG07 readiness
 [Reconciliation](SG06-three-pass-reconciliation.md) closes scoped three-pass intake, not general rewrite/narrowing proof qualification. 156 atomic candidates PENDING, 452 historical groups preserved; 21 MF and 21 OI keys each routed. P1 six, P2 six, P3 reuses P1 six, union nine distinct templates: treat three extra P2 templates as supplemental scope-deviation evidence, not retroactive owner approval; no cap-compliant subset count claimed. SG07 source exact registered 2018 publisher chapter available. SG07 on owner continuation only: original DPO profile, injective match, ≤12 named fixtures, ≤12 vertices, ≤4 transformation templates (no cumulative expansion presumed), bounded steps, disposable snapshots, no production mutation. SG-R05 deferred, S12 held for SG08, Approach B/QF/S00 held.
+
+
+## 2026-12-12 — SG07 Pass 1
+[Report](supplemental-research/R6-SG/SG07/R6-SG_SG07_Pass1.md) completes scoped first-pass examination: finite monic DPO, exact gluing and admissibility, 12 families, 771 host configurations, 4 fixed executable templates (replace, delete_source, extend, subdivide), <=12 vertices, 50681 dependent assertions. Retain four-template inventory cumulatively; source examples beyond this scope analytic only. Seven local MF and seven OI groups pending reconciliation, canonical 156 PENDING/452 historical unchanged. P2/P3 and SG08 unopened, SG-R05 deferred, Approach B/QF/S00 held, no production changes.
