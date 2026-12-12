@@ -991,12 +991,15 @@ class _ConstructionGraph(SemanticGraph):
         # Detect accidental bypass of append-only membership or identity
         # during construction. Attributes and order remain those of the
         # original canonical lists, never dictionary iteration order.
-        if len(self.nodes) != len(self._nodes_by_id) or any(
-            type(node.node_id) is not str
-            or self._nodes_by_id.get(node.node_id) is not node
-            for node in self.nodes
-        ):
+        if len(self.nodes) != len(self._nodes_by_id):
             raise ValueError("Construction graph node index diverged.")
+        seen: set[str] = set()
+        for node in self.nodes:
+            node_id = node.node_id
+            if (type(node_id) is not str or node_id in seen
+                    or self._nodes_by_id.get(node_id) is not node):
+                raise ValueError("Construction graph node index diverged.")
+            seen.add(node_id)
         return SemanticGraph(nodes=self.nodes, edges=self.edges)
 
 

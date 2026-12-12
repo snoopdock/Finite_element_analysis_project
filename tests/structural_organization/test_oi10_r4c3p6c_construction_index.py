@@ -111,6 +111,15 @@ def test_finish_refuses_bypassed_membership(bypass):
         graph.nodes[0] = SemanticNode("a", "Entity")
     with pytest.raises(ValueError, match="Construction graph node index diverged"):
         graph.finish()
+    if bypass == "replace":
+        # Equal length and matching object references are insufficient if
+        # one list entry aliases another and silently loses an identity.
+        graph = et._ConstructionGraph()
+        graph.add_node(SemanticNode("a", "Entity"))
+        graph.add_node(SemanticNode("b", "Entity"))
+        graph.nodes[1] = graph.nodes[0]
+        with pytest.raises(ValueError, match="Construction graph node index diverged"):
+            graph.finish()
 
 
 class LinearConstruction(SemanticGraph):
