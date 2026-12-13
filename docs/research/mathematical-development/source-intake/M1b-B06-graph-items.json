@@ -1,0 +1,494 @@
+{
+  "schema": "MDP-M1b-graph-batch-v1",
+  "batch": "MDP-M1b-B06",
+  "source_ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+  "baseline": "3ab0733620045743c322b67dcd4546d78c30d173",
+  "scope": "Eight frozen source records; six full for relevant intake, two selected. No proof or replay.",
+  "sources": {
+    "R1": {
+      "id": "M1A-E-0477",
+      "path": "docs/audit-engine/AE-46-S1.21-OI-10-R1-Path-Frontier-Characterization.md",
+      "blob": "0d59b6673671ee01078e4082dad9b3ae95b50f23",
+      "lines": 44,
+      "read": "1–44",
+      "status": "READ_FOR_RELEVANT_INTAKE"
+    },
+    "R2": {
+      "id": "M1A-E-0478",
+      "path": "docs/audit-engine/AE-46-S1.21-OI-10-R2-Conservative-Path-Policy.md",
+      "blob": "d24470fbe872d1cada8692b6591f3a400344cc00",
+      "lines": 39,
+      "read": "1–39",
+      "status": "READ_FOR_RELEVANT_INTAKE"
+    },
+    "CERT": {
+      "id": "M1A-E-0479",
+      "path": "docs/audit-engine/AE-46-S1.21-OI-10-R3a-Frontier-Certificate.md",
+      "blob": "0f176de7fc3aa99c73e9b5ad698786bc138fec34",
+      "lines": 38,
+      "read": "1–38",
+      "status": "READ_FOR_RELEVANT_INTAKE"
+    },
+    "TRANS": {
+      "id": "M1A-E-0480",
+      "path": "docs/audit-engine/AE-46-S1.21-OI-10-R3b-Frontier-Transition-Predicate.md",
+      "blob": "6df7be006ddd03efc1f7e60377e463fae39cb7b3",
+      "lines": 29,
+      "read": "1–29",
+      "status": "READ_FOR_RELEVANT_INTAKE"
+    },
+    "ID": {
+      "id": "M1A-E-0482",
+      "path": "docs/audit-engine/AE-46-S1.21-OI-10-R3c.2-Formal-Identity-Contracts.md",
+      "blob": "c8c0f479d09251f15abd4dddb03d8e38d300db49",
+      "lines": 42,
+      "read": "1–42",
+      "status": "READ_FOR_RELEVANT_INTAKE"
+    },
+    "GUARD": {
+      "id": "M1A-E-0516",
+      "path": "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P6f2-Shared-Graph-Integrity-Contract.md",
+      "blob": "4931adae1fa5f0be15113d950525b5c79db20060",
+      "lines": 145,
+      "read": "21–44,70–119",
+      "status": "READ_SELECTED_EXTRACTED_PARTIAL"
+    },
+    "NEURAL": {
+      "id": "M1A-E-0753",
+      "path": "docs/wiki/Graph_Neural_Networks_Meet_Neural_Symbolic_Computing_Review_and_Impact.md",
+      "blob": "395903851923ef9993e07623faf9fc79a59e9ee7",
+      "lines": 77,
+      "read": "1–77",
+      "status": "READ_FOR_RELEVANT_INTAKE"
+    },
+    "STREAM": {
+      "id": "M1A-E-0217",
+      "path": "docs/audit-engine/AE-32C-M7.4-SNAP-Bounded-Streaming-Transport-Design.md",
+      "blob": "146cfa84c9fc2aee97a18b2ee10637513ba76251",
+      "lines": 178,
+      "read": "1–100",
+      "status": "READ_SELECTED_EXTRACTED_PARTIAL"
+    }
+  },
+  "items": [
+    {
+      "id": "MDP-G-B06-01",
+      "version": 1,
+      "locators": [
+        {
+          "source": "R1",
+          "lines": "14–32,39–43"
+        },
+        {
+          "source": "R2",
+          "lines": "7–9"
+        }
+      ],
+      "type": "Counterexample / correspondence",
+      "title": "Selected witness is not a complete change-dependency frontier",
+      "statement": "Source reports eight false-CURRENT cases across reference and NetworkX: previously absent path becomes length2 in three directions, or a positive path shortens 3→2 via an omitted frontier. For fixed finite unweighted eligible scope, existence of old witness does not determine dependencies of shortestness or absence.",
+      "limits": "Historical characterization, not newly observed defect. Retain actual source controls and distinguish complete graph-relative radius from provenance and actual execution.",
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0060",
+        "MF-A-0066"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "relatedPrior": [
+        "MDP-G-B03-14",
+        "MDP-G-B03-15",
+        "MDP-G-B05-10"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "At M1e reconciliation and selected M2."
+    },
+    {
+      "id": "MDP-G-B06-02",
+      "version": 1,
+      "locators": [
+        {
+          "source": "R2",
+          "lines": "5–22"
+        }
+      ],
+      "type": "Proposition / application hypothesis",
+      "title": "Conservative global recheck overapproximates changed path observations",
+      "statement": "For exact before/after admitted graph and fixed context/request, if represented change detection is complete for the intended observation, rechecking every supplied predecessor-bound PATH artifact on nonempty represented changes cannot omit a changed supplied observation. A no-op is safe only relative to sufficient identity/equivalence.",
+      "limits": "Conditional; source order-insensitive alias counterexample limits premise. No completeness over omitted artifacts or hidden context, no execution or authority. Over-scheduling retained as acceptable alternative.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0066",
+        "MF-A-0094"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B03-14",
+        "MDP-G-B03-18"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "At M1e reconciliation and selected M2."
+    },
+    {
+      "id": "MDP-G-B06-03",
+      "version": 1,
+      "locators": [
+        {
+          "source": "CERT",
+          "lines": "7–18,24"
+        },
+        {
+          "source": "TRANS",
+          "lines": "7"
+        }
+      ],
+      "type": "Proposition / source proof reconstruction",
+      "title": "Root-parent-closure certificate and checker cost",
+      "statement": "Source gives exact finite truncated unit-hop distance certificate: root0, all other labels integer1..k, eligible parent at preceding depth, closure and distance inequality over every eligible incidence out of reached vertices below k. Parent descent gives a path and induction along shortest paths gives completeness and exact labels. Source proof addresses k=0. Checker O(|V|+|E|+|S|) expected hash lookups, not whole runtime.",
+      "limits": "Preserve source's analytic proof sketch and finite evidence, no independent qualification. Exact snapshot, typed labels, full inventory; parent representative need not be actual occurrence selected. Same mathematical family as B01-13, retain alias pending reconciliation.",
+      "relatedMF": [
+        "MF-A-0042",
+        "MF-A-0044",
+        "MF-A-0094"
+      ],
+      "route": "LIKELY_REUSE_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B01-13",
+        "MDP-G-B05-10"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "At M1e reconciliation and selected M2."
+    },
+    {
+      "id": "MDP-G-B06-04",
+      "version": 1,
+      "locators": [
+        {
+          "source": "TRANS",
+          "lines": "7–11,19"
+        }
+      ],
+      "type": "Proposition candidate",
+      "title": "Transported frontier certificate sufficient but not necessary for distance equality",
+      "statement": "Given checked predecessor labels d and parents P and fixed finite scope/context, independently verify same d,P in successor against complete eligible incidence inventory. If accepted, exact bounded distance labels and reached sets coincide by certificate soundness. If old parent removed but equal-length alternative remains, distance equality can hold while transport fails.",
+      "limits": "No old receipt rewriting. Refusal means equality unestablished, not unequal; source target proof conditional on certificate theorem. Not actual native transcript or task omission authorization.",
+      "relatedMF": [
+        "MF-A-0042",
+        "MF-A-0044",
+        "MF-A-0060"
+      ],
+      "route": "POTENTIALLY_DISTINCT_TRANSITION",
+      "relatedPrior": [
+        "MDP-G-B01-13",
+        "MDP-G-B03-14"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "At M1e reconciliation and selected M2."
+    },
+    {
+      "id": "MDP-G-B06-05",
+      "version": 1,
+      "locators": [
+        {
+          "source": "TRANS",
+          "lines": "9–15,28"
+        }
+      ],
+      "type": "Proposition / negative boundary",
+      "title": "Active incidence bag agreement does not imply ordered execution equality",
+      "statement": "With transported exact labels, compare unordered multiset of full oriented eligible records with origin label < k. Equality establishes same active bag under fixed profile, not ordered event equality or selected witness. Source measured reversed insertion order for different-payload parallel edges with same graph/snapshot/analysis aliases, labels and active bag but different evidence.",
+      "limits": "Canonical record bytes rather than digest equality; retain BOTH loop convention. Scans both snapshots; no delta-only complexity or safe omission. Not a hash collision attack.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B01-17",
+        "MDP-G-B02-03",
+        "MDP-G-B04-14"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "At M1e reconciliation and selected M2."
+    },
+    {
+      "id": "MDP-G-B06-06",
+      "version": 1,
+      "locators": [
+        {
+          "source": "ID",
+          "lines": "9–24,34,41"
+        }
+      ],
+      "type": "Definition / equivalence hierarchy",
+      "title": "Structural, full-record, declared-execution and artifact equivalences",
+      "statement": "Source S named typed node set + edge triple multiset; M full record multisets; I effective intent; E exact ordered declared input plus query/context/backend/producer; A exact artifact; W selected observation. E equality implies M then S for fixed well-formed profile; A equality implies W for deterministic projection. Reverses not general. Each equality induces equivalence on admitted represented domain.",
+      "limits": "E equality implies output equality only with adequate input and determinism; context and attempt separate. Source six permutations give S/M/ordered/legacy/full/distance classes 1/1/6/1/2/1 in fixture only. No universal identity policy selected.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0055",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "route": "REUSE_SCOPE_EXTENSION",
+      "relatedPrior": [
+        "MDP-G-B02-18",
+        "MDP-G-B04-12"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "At M1e reconciliation and selected M2."
+    },
+    {
+      "id": "MDP-G-B06-07",
+      "version": 1,
+      "locators": [
+        {
+          "source": "ID",
+          "lines": "20–30"
+        },
+        {
+          "source": "TRANS",
+          "lines": "11,15"
+        }
+      ],
+      "type": "Proposition / correspondence",
+      "title": "Reuse key must refine observation kernel",
+      "statement": "For deterministic total F on admitted D and fixed W, input equivalence ~ licenses equal W(F(x)) exactly when ~ is contained in ker(W∘F). For partial F specify definedness/refusal in codomain. Proof of this factorization condition does not authorize historical artifact reuse.",
+      "limits": "Related to MF-A-0009 finite resolved scope and MF-A-0060; actual F adequacy, versions, context, lifecycle and provenance separate. No equality of graph alias alone. Retain original source formulation.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0055",
+        "MF-A-0060"
+      ],
+      "route": "LIKELY_REUSE_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B03-14",
+        "MDP-G-B04-05"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "At M1e reconciliation and selected M2."
+    },
+    {
+      "id": "MDP-G-B06-08",
+      "version": 1,
+      "locators": [
+        {
+          "source": "GUARD",
+          "lines": "25–39"
+        }
+      ],
+      "type": "Proposition / refinement candidate",
+      "title": "Exact typed witness hit plus legacy fallback preserves declared guard predicate",
+      "statement": "Source legacy L compares F(G) to expected e; candidate accepts on eligible exact ordered witness match bound to e and unchanged serialization context, otherwise evaluates original L. Own proof obligation: hit implies L, and fallback reproduces original outcome; for stable supported values and same deterministic serialization binding, typed recursive witness equality implies equal canonical preimage.",
+      "limits": "Domain exact ordinary list/dict/scalars, finite float hex signed zero; unsupported/subclass/cycle/overdepth falls back. Preserve exceptions, order, owned-before-caller and callback boundaries. No proof of collision-free digest, atomicity or arbitrary custom behavior.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0055",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "route": "POTENTIALLY_DISTINCT_REFINEMENT",
+      "relatedPrior": [
+        "MDP-G-B01-21",
+        "MDP-G-B04-19"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "At M1e reconciliation and selected M2."
+    },
+    {
+      "id": "MDP-G-B06-09",
+      "version": 1,
+      "locators": [
+        {
+          "source": "GUARD",
+          "lines": "41–44,74–102,106"
+        }
+      ],
+      "type": "Counterexample / safety model",
+      "title": "Boundary checks do not observe all transient or native-only mutations",
+      "statement": "Own example: mutate a value and restore between two discrete exact equality checks; both checks pass yet intermediate state differs. Source excludes concurrent mutation and private tampering, flags native Python equality int/bool and signed zero as static concern not reproduced defect. Distinct source, projection and parity obligations at reached boundaries.",
+      "limits": "Do not claim source proved native-only vulnerability. Preserve all legacy reached checks and asymmetry; common implementation does not justify coalescing frequency. Need separate ownership/atomicity argument.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0094",
+        "MF-A-0135"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B01-19",
+        "MDP-G-B04-20",
+        "MDP-G-B05-04"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "At M1e reconciliation and selected M2."
+    },
+    {
+      "id": "MDP-G-B06-10",
+      "version": 1,
+      "locators": [
+        {
+          "source": "GUARD",
+          "lines": "108–118"
+        }
+      ],
+      "type": "Formalization / deferred complexity",
+      "title": "Probe lower bound, persistence and mediated index alternatives",
+      "statement": "Source explicitly states Ω(S) exact unrestricted mutable inspection and Ω(kS) repeated independent checks when mutation can occur between them, under declared unit-cost model. Preserve ordered witness O(S) storage, fallback and sort cost; immutable/persistent and mediated incremental index are separate models.",
+      "limits": "No new proof or timing inference, repeated lower bound conditional on independent opportunities and no trusted reusable evidence. Merkle root not replacement for legacy SHA-256. Retain B01-19/20/23 links.",
+      "relatedMF": [
+        "MF-A-0060",
+        "MF-A-0062",
+        "MF-A-0160"
+      ],
+      "route": "DEFERRED_WITH_REASON",
+      "relatedPrior": [
+        "MDP-G-B01-19",
+        "MDP-G-B01-20",
+        "MDP-G-B01-23"
+      ],
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_REASON",
+      "reactivate": "When selected dependency or justified application requires this exact profile."
+    },
+    {
+      "id": "MDP-G-B06-11",
+      "version": 1,
+      "locators": [
+        {
+          "source": "STREAM",
+          "lines": "14–27,42–65"
+        }
+      ],
+      "type": "Definition / protocol invariant candidate",
+      "title": "Complete ordered streaming initialization before graph construction",
+      "statement": "Source begin/chunk/commit protocol with separate node/edge indexed streams. Own finite sequence model: accepting only next expected index, declared counts and bounded valid records, and committing only after complete exact expected stream comparison can establish ordered reconstruction; digest checks require independently pinned expected commitments and declared trust.",
+      "limits": "Design status at source, not implementation acceptance. Node/edge identity and endpoint validation before construction, discard pending on errors, no partial query or automatic fallback. Cryptographic digest equality not mathematical injectivity.",
+      "relatedMF": [
+        "MF-A-0042",
+        "MF-A-0062",
+        "MF-A-0135"
+      ],
+      "route": "POTENTIALLY_DISTINCT_PROTOCOL",
+      "relatedPrior": [
+        "MDP-G-B02-06",
+        "MDP-G-B05-08"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "At M1e reconciliation and selected M2."
+    },
+    {
+      "id": "MDP-G-B06-12",
+      "version": 1,
+      "locators": [
+        {
+          "source": "STREAM",
+          "lines": "67–81"
+        }
+      ],
+      "type": "Proposition / certificate candidate",
+      "title": "Paged readback exact coverage and record correspondence",
+      "statement": "For expected ordered sequence of length n, pages with exact indexed disjoint ranges covering [0,n) and matching expected record at every index reconstruct the entire sequence. Count alone insufficient if overlap/missing indexes allowed. Source requires single-use audit ID, fresh pre/post readback, exact comparison.",
+      "limits": "Own reconstruction; source proposes byte-bounded pages and complete audit, not arbitrary graph decoder proof. Actual native readback correspondence, stable snapshot, error/refusal, independent expected inventory remain separate.",
+      "relatedMF": [
+        "MF-A-0028",
+        "MF-A-0042",
+        "MF-A-0062"
+      ],
+      "route": "POTENTIALLY_DISTINCT_CERTIFICATE",
+      "relatedPrior": [
+        "MDP-G-B03-17",
+        "MDP-G-B04-03"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "At M1e reconciliation and selected M2."
+    },
+    {
+      "id": "MDP-G-B06-13",
+      "version": 1,
+      "locators": [
+        {
+          "source": "STREAM",
+          "lines": "29–40,79–99"
+        }
+      ],
+      "type": "Formalization / resource boundary",
+      "title": "Per-frame cap does not bound aggregate resource use",
+      "statement": "For arbitrary number of frames each ≤B bytes, sum may exceed B or any fixed aggregate bound. Need independent aggregate byte/count/time limits and peak memory/construction envelope. Source design 1MiB frames, 512KiB target payload, 200000 nodes,1000000 occurrences, aggregate threshold then unselected.",
+      "limits": "Historical design targets only; no new limits or current SNAP status. Bounded transfer not proof of native memory safety, cancellation or actual execution. Remaining test/implementation lines101–178 deferred.",
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0160"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B01-16",
+        "MDP-G-B04-08"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "At M1e reconciliation and selected M2."
+    },
+    {
+      "id": "MDP-G-B06-14",
+      "version": 1,
+      "locators": [
+        {
+          "source": "NEURAL",
+          "lines": "5–25,27–53,57–76"
+        }
+      ],
+      "type": "Formalization / deferred research",
+      "title": "Neural-symbolic candidate generation and authority",
+      "statement": "Repository review of Lamb et al. arXiv:2003.00330v7 preserves relational inductive bias, message passing, attention, ranking, missing-edge hypotheses and hybrid neural-symbolic profiles. Proposed candidate-vs-verified relation boundary: learned output yields hypothesis, not automatically an admitted canonical fact.",
+      "limits": "Review of paper, not direct paper reading or proof of model soundness. No GNN training, calibration, embedding, neural proof or automatic promotion adopted. Future model-specific invariance, uncertainty, labels and evaluation before use.",
+      "relatedMF": [
+        "MF-A-0014",
+        "MF-A-0060"
+      ],
+      "route": "DEFERRED_WITH_REASON",
+      "relatedPrior": [
+        "MDP-G-B03-23",
+        "MDP-G-B02-09"
+      ],
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_REASON",
+      "reactivate": "When selected dependency or justified application requires this exact profile."
+    }
+  ],
+  "relatedCanonicalIds": [
+    "MF-A-0009",
+    "MF-A-0014",
+    "MF-A-0025",
+    "MF-A-0028",
+    "MF-A-0042",
+    "MF-A-0044",
+    "MF-A-0055",
+    "MF-A-0060",
+    "MF-A-0062",
+    "MF-A-0066",
+    "MF-A-0094",
+    "MF-A-0135",
+    "MF-A-0160"
+  ],
+  "prior_batches": [
+    "MDP-M1b-B01",
+    "MDP-M1b-B02",
+    "MDP-M1b-B03",
+    "MDP-M1b-B04",
+    "MDP-M1b-B05"
+  ],
+  "readiness": "INITIAL_G_PASS_COMPLETE_WITH_EXPLICIT_RESIDUALS; M1b not exhaustive, transition M1c proposed"
+}
