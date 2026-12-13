@@ -289,6 +289,19 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
     p6f4c_profile=profile("G3.0.114")
     assert p6f4c_profile["target_tests"]==p6f4b1_profile["target_tests"]+[p6f4c_gate]
     assert p6f4c_profile["regression"]==p6f4b1_profile["regression"]
+    # P7.1a extends the current scope by exactly one declared targeted module.
+    # Reconstruct the original P6f scope before executing its unchanged checks.
+    p7_1a_gate="tests/structural_organization/test_oi10_p7_1a_constructor_census.py"
+    p7_1a_profile=profile("G3.0.115")
+    assert p7_1a_profile["target_tests"]==p6f4c_profile["target_tests"]+[p7_1a_gate]
+    assert p7_1a_profile["regression"]==p6f4c_profile["regression"]
+    assert p7_1a_gate not in p6f4c_profile["target_tests"]
+    assert len(modules)==508 and len(set(p7_1a_profile["target_tests"]))==145
+    assert set(p7_1a_profile["target_tests"])<=modules
+    current_deferred=modules-set(p7_1a_profile["target_tests"])
+    modules=modules-{p7_1a_gate}
+    assert current_deferred==modules-set(p6f4c_profile["target_tests"])
+    assert len(current_deferred)==363
     assert len(modules)==507 and set(p6f4c_profile["target_tests"])<=modules
     assert len(modules-set(p6f4c_profile["target_tests"]))==363
     modules=modules-{p6f4c_gate}
@@ -443,7 +456,7 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
         "source":git("rev-parse","HEAD").decode().strip(),
         "baseline_modules":87,"added_existing_modules":20,"scope_gate_modules":1,
         "tracked_test_modules":471,"target_modules":108,"deferred_modules":363,
-        "current_tracked_test_modules":507,"current_target_modules":144,"p6f4c_profile":"G3.0.114","p6f4c_gate":p6f4c_gate,"p6f4b1_profile":"G3.0.113","p6f4b1_gate":p6f4b1_gate,"p6f4b_profile":"G3.0.112","p6f4b_gate":p6f4b_gate,"p6f3a_profile":"G3.0.111","p6f3a_gate":p6f3a_gate,"p6f3_profile":"G3.0.110","p6f3_gate":p6f3_gate,"p6e3_profile":"G3.0.109","p6e3_gate":p6e3_gate,"p6e_profile":"G3.0.108","p6e_gate":p6e_gate,"p6d_profile":"G3.0.107","p6d_gate":p6d_gate,"p6c_profile":"G3.0.106","p6c_gate":p6c_gate,"promotion_profile":"G3.0.102","promotion_regression_requested_by_profile":True,"p6_profile":"G3.0.103","p6a_profile":"G3.0.104","p6b_profile":"G3.0.105","p6b_graph2_expected_nodes":729,"p6_batch_count":13,"p6_deferred_paths":363,"model_gate":model_gate,"journal_gate":journal_gate,"bound_gate":bound_gate,"terminal_gate":terminal_gate,"checkpoint_gate":checkpoint_gate,"full_checkpoint_gate":full_checkpoint_gate,
+        "current_tracked_test_modules":508,"current_target_modules":145,"p7_1a_profile":"G3.0.115","p7_1a_gate":p7_1a_gate,"p6f4c_tracked_test_modules":507,"p6f4c_target_modules":144,"p6f4c_profile":"G3.0.114","p6f4c_gate":p6f4c_gate,"p6f4b1_profile":"G3.0.113","p6f4b1_gate":p6f4b1_gate,"p6f4b_profile":"G3.0.112","p6f4b_gate":p6f4b_gate,"p6f3a_profile":"G3.0.111","p6f3a_gate":p6f3a_gate,"p6f3_profile":"G3.0.110","p6f3_gate":p6f3_gate,"p6e3_profile":"G3.0.109","p6e3_gate":p6e3_gate,"p6e_profile":"G3.0.108","p6e_gate":p6e_gate,"p6d_profile":"G3.0.107","p6d_gate":p6d_gate,"p6c_profile":"G3.0.106","p6c_gate":p6c_gate,"promotion_profile":"G3.0.102","promotion_regression_requested_by_profile":True,"p6_profile":"G3.0.103","p6a_profile":"G3.0.104","p6b_profile":"G3.0.105","p6b_graph2_expected_nodes":729,"p6_batch_count":13,"p6_deferred_paths":363,"model_gate":model_gate,"journal_gate":journal_gate,"bound_gate":bound_gate,"terminal_gate":terminal_gate,"checkpoint_gate":checkpoint_gate,"full_checkpoint_gate":full_checkpoint_gate,
         "next_gate":added_gate,"conservative_gate":conservative_gate,"certificate_gate":certificate_gate,
         "transition_gate":transition_gate,"order_gate":order_gate,"contract_gate":contract_gate,"decision_gate":decision_gate,"ordered_gate":ordered_gate,"canonical_gate":canonical_gate,"qualification_gate":qualification_gate,"catalog_gate":catalog_gate,"replay_gate":replay_gate,"archive_gate":archive_gate,"planning_gate":planning_gate,"integration_gate":integration_gate,"consumer_gate":consumer_gate,"admission_gate":admission_gate,"preparation_gate":preparation_gate,"lifecycle_gate":lifecycle_gate,"detached_lifecycle_gate":detached_gate,"route_gate":route_gate,
         "root_test_modules":68,"root_deferred_paths":sorted(root_modules),
