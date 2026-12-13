@@ -1,0 +1,3178 @@
+{
+  "schema": "MDP-M1d-semantic-batch-v1",
+  "batch": "MDP-M1d-B09",
+  "source_ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+  "baseline": "7c901bf4064d692b8f2b9dee4f68ab0bd2f356f5",
+  "sources": {
+    "M1A-M-0041": {
+      "path": "docs/research/semantic-engine/R6-SG-pre-SG04-reconciliation.md",
+      "blob": "8af464f9fe57846056e179c1be423850a82c6791",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "state": "READ_PARTIAL",
+      "range": "5–63,92–127; all SG-R03 MF/OI routes, Alpha MF body rows not examined"
+    },
+    "M1A-M-0042": {
+      "path": "docs/research/semantic-engine/R6-SG-source-acquisition.md",
+      "blob": "9822fb2d7015d2cb425573db1745f9049a042548",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "state": "READ_PARTIAL",
+      "range": "1–50; subsequent unit entries deferred"
+    },
+    "M1A-M-0131": {
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/README.md",
+      "blob": "9ca36080bc3bd5619166399517049a1bb3fd1a12",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "state": "READ_FOR_INTAKE",
+      "range": "1–36 full for intake; historical replay and hash claims not freshly rerun"
+    },
+    "M1A-M-0132": {
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/R6-SG_SG-R03_Pass1.md",
+      "blob": "3ae8e60a9208a7e6b2d03585ce018aa9a0c07fdb",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "state": "READ_PARTIAL",
+      "range": "19–107 and selected OI rows; historical source metadata/replay not independently audited"
+    },
+    "M1A-M-0133": {
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/R6-SG_SG-R03_Pass2.md",
+      "blob": "90e6f0ee65c7fd169523e7d0018405e8ad3afd21",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "state": "READ_PARTIAL",
+      "range": "11–120 selected substantive sections; no primary reread or replay"
+    },
+    "M1A-M-0134": {
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/R6-SG_SG-R03_Pass3.md",
+      "blob": "b8ad994e5f53d4d32f5467214cc7b60ddc16e846",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "state": "READ_PARTIAL",
+      "range": "26–142 selected substantive sections including Ch9–13 and OI routing; source/secondary bibliography not independently audited"
+    },
+    "M1A-M-0092": {
+      "path": "docs/research/semantic-engine/primary-examination/MF-formal-candidates.md",
+      "blob": "41ca05c7a142d17480a1e364ac36058201551842",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "state": "READ_PARTIAL",
+      "range": "MF-A-0118–0125 setting, statement, relations, limits; other crosswalk links existence only"
+    }
+  },
+  "scope": "Selected SG-R03 supplemental P1–P3, pre-SG04 historical reconciliation, source acquisition and recovered manifest. No primary PDF reread, code replay, raw archive rehash, actual backend audit or qualification.",
+  "reuse": [
+    {
+      "id": "MF-A-0118",
+      "title": "Validated join-forest separator recurrence gives exact weighted counts",
+      "basis": "Selected atomic body and corresponding SG-R03 source-specific report; preserve historical proof boundary",
+      "route": "REUSE_EXISTING_CANONICAL_NO_NEW_ID",
+      "status": "PENDING"
+    },
+    {
+      "id": "MF-A-0119",
+      "title": "Finite weak product realizes least common generalization of raw BGs",
+      "basis": "Selected atomic body and corresponding SG-R03 source-specific report; preserve historical proof boundary",
+      "route": "REUSE_EXISTING_CANONICAL_NO_NEW_ID",
+      "status": "PENDING"
+    },
+    {
+      "id": "MF-A-0120",
+      "title": "Compatible partition alone does not certify a specified target mapping",
+      "basis": "Selected atomic body and corresponding SG-R03 source-specific report; preserve historical proof boundary",
+      "route": "REUSE_EXISTING_CANONICAL_NO_NEW_ID",
+      "status": "PENDING"
+    },
+    {
+      "id": "MF-A-0121",
+      "title": "Nested graph homomorphism retains description owner and local assertion context",
+      "basis": "Selected atomic body and corresponding SG-R03 source-specific report; preserve historical proof boundary",
+      "route": "REUSE_EXISTING_CANONICAL_NO_NEW_ID",
+      "status": "PENDING"
+    },
+    {
+      "id": "MF-A-0122",
+      "title": "Frontier-preserving existential rule step has a scoped derivation obligation",
+      "basis": "Selected atomic body and corresponding SG-R03 source-specific report; preserve historical proof boundary",
+      "route": "REUSE_EXISTING_CANONICAL_NO_NEW_ID",
+      "status": "PENDING"
+    },
+    {
+      "id": "MF-A-0123",
+      "title": "Finite expansion gives full-graph deduction and consistency only under declared profile",
+      "basis": "Selected atomic body and corresponding SG-R03 source-specific report; preserve historical proof boundary",
+      "route": "REUSE_EXISTING_CANONICAL_NO_NEW_ID",
+      "status": "PENDING"
+    },
+    {
+      "id": "MF-A-0124",
+      "title": "Quantified positive constraints require core semantics, not raw occurrence obligations",
+      "basis": "Selected atomic body and corresponding SG-R03 source-specific report; preserve historical proof boundary",
+      "route": "REUSE_EXISTING_CANONICAL_NO_NEW_ID",
+      "status": "PENDING"
+    },
+    {
+      "id": "MF-A-0125",
+      "title": "Polarized classical deduction can lack one explicit homomorphism witness",
+      "basis": "Selected atomic body and corresponding SG-R03 source-specific report; preserve historical proof boundary",
+      "route": "REUSE_EXISTING_CANONICAL_NO_NEW_ID",
+      "status": "PENDING"
+    }
+  ],
+  "items": [
+    {
+      "id": "MDP-S-B09-01",
+      "version": 1,
+      "title": "Domain guards and empty-scope constraints in CSP reduction",
+      "type": "Proposition / scope refinement",
+      "parents": [],
+      "locators": [
+        {
+          "source": "M1A-M-0133",
+          "lines": "13–21,77–80"
+        }
+      ],
+      "statement": "For finite extensional CSP, domain D_x is enforced by a unary table Dom_x containing exactly D_x; attach one per variable (including isolated variables), preserving all assignments bijectively under a target-value encoding with unique value representatives. An isolated variable with D_x={a} in common target {a,b} otherwise incorrectly gains b. A zero-variable constraint has either the sole empty tuple or no tuple; check separately if source BG forbids nullary relations.",
+      "limits": "No general reverse compiler tested; finite explicit tables, repeated variable positions checked, no succinct-encoding bound or silent Boolean head creation. Distinguish assignment and occurrence count.",
+      "relatedMF": [
+        "MF-A-0116",
+        "MF-A-0117",
+        "MF-A-0015",
+        "MF-A-0021"
+      ],
+      "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Reconcile full local/atomic statements at M1e; retain distinct obligations only."
+    },
+    {
+      "id": "MDP-S-B09-02",
+      "version": 1,
+      "title": "Complete separator equality versus unary support",
+      "type": "Counterexample / recurrence scope",
+      "parents": [],
+      "locators": [
+        {
+          "source": "M1A-M-0133",
+          "lines": "27–33,87–90"
+        }
+      ],
+      "statement": "Two extensional tables on the same scope {x,y}: A={(0,0),(1,1)}, B={(0,1),(1,0)}. All unary projections equal {0,1}, but A∩B=∅. Two bags form a valid join tree; exact separator semijoin on (x,y) detects inconsistency. A pair of unary projections is insufficient.",
+      "limits": "Reuses MF-A-0118, not new core theorem; source scope hypergraph can be acyclic while incidence graph cyclic. No arbitrary cyclic or width admission.",
+      "relatedMF": [
+        "MF-A-0118",
+        "MF-A-0117",
+        "MF-A-0006"
+      ],
+      "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Reconcile full local/atomic statements at M1e; retain distinct obligations only."
+    },
+    {
+      "id": "MDP-S-B09-03",
+      "version": 1,
+      "title": "Running-intersection recognition by intersection-weight equality",
+      "type": "Proposition / finite metadata",
+      "parents": [],
+      "locators": [
+        {
+          "source": "M1A-M-0133",
+          "lines": "29–33"
+        }
+      ],
+      "statement": "Given finite bags B_i, construct intersection graph on bags with edge weight |B_i∩B_j| for nonempty intersections. For any spanning forest with one tree per connected component, total weight equals Σ_x e_x where e_x is number of forest edges between bags containing x. If k_x bags contain x, e_x≤k_x−1. Equality with Σ_{x:k_x>0}(k_x−1) holds iff every x induces a connected subtree, exactly running intersection. Thus a maximum-weight spanning forest reaches this bound iff some join forest exists. Isolated domain variables still separate.",
+      "limits": "Scoped reconstruction of cited maximum-tree recognition; no practical speed or general hypergraph-width theorem. Empty scopes prechecked; forest must actually span components, not arbitrary edge selection.",
+      "relatedMF": [
+        "MF-A-0118",
+        "MF-A-0117"
+      ],
+      "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Reconcile full local/atomic statements at M1e; retain distinct obligations only."
+    },
+    {
+      "id": "MDP-S-B09-04",
+      "version": 1,
+      "title": "Compact exact counts versus output enumeration",
+      "type": "Proposition / combinatorics",
+      "parents": [],
+      "locators": [
+        {
+          "source": "M1A-M-0133",
+          "lines": "33,90"
+        }
+      ],
+      "statement": "For chain query with k edges and k+1 concepts, target two generic compatible nodes with exactly two occurrences of every ordered binary tuple (loops included), any concept assignment admissible. Concept count 2^(k+1); independent relation choices give full map count 2^(2k+1). At k=64 counts 2^65 and 2^129. Explicit complete enumeration requires at least one output per counted object; binary count bit lengths k+2 and 2k+2.",
+      "limits": "Historical scaling family not rerun; exact counting does not imply efficient arbitrary projection, enumeration or bounded bit complexity in other encodings. No performance competition.",
+      "relatedMF": [
+        "MF-A-0116",
+        "MF-A-0118",
+        "MF-A-0021"
+      ],
+      "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Reconcile full local/atomic statements at M1e; retain distinct obligations only."
+    },
+    {
+      "id": "MDP-S-B09-05",
+      "version": 1,
+      "title": "Answer projection and conjunctive query containment direction",
+      "type": "Proposition / scoped reduction",
+      "parents": [],
+      "locators": [
+        {
+          "source": "M1A-M-0133",
+          "lines": "15–19,80"
+        }
+      ],
+      "statement": "For same-arity positive function-free conjunctive queries over fixed relational vocabulary, a body homomorphism q→q' fixing constants and transporting the ordered answer tuple gives ans(q')⊆ans(q) in every structure, by composition of assignments. Repeated identical atoms preserve Boolean logical truth but duplicate occurrence representation may multiply full witness lifts. Boolean head requires empty answer tuple, not unsupported nullary relation.",
+      "limits": "Source-reported converse theorem requires exact vocabulary/head assumptions, not qualified here. No general query containment engine, bag containment or projected count equivalence.",
+      "relatedMF": [
+        "MF-A-0114",
+        "MF-A-0116",
+        "MF-A-0001",
+        "MF-A-0021"
+      ],
+      "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Reconcile full local/atomic statements at M1e; retain distinct obligations only."
+    },
+    {
+      "id": "MDP-S-B09-06",
+      "version": 1,
+      "title": "Weak product requires all compatible argument-fiber choices",
+      "type": "Counterexample / scope extension",
+      "parents": [],
+      "locators": [
+        {
+          "source": "M1A-M-0133",
+          "lines": "67–73"
+        }
+      ],
+      "statement": "Let a,b be below incomparable u,v below top; G one a-concept with r-loop and H one b-concept with r-loop. Weak product has two concept representatives u,v for the pair and four ordered r-tuples, including cross tuples. Query r(x_u,y_v) maps to both inputs but not to product with only diagonal loops: u/v constraints force different product representatives. For fixed input relation pair and chosen upper relation label, number of product occurrences is product of corresponding argument-fiber sizes.",
+      "limits": "Reuses 0119; no unique factorization, arbitrary normality or signature compatibility. Raw finite BG only. Historical 411 probes not rerun. Explicit growth depends on arity.",
+      "relatedMF": [
+        "MF-A-0119",
+        "MF-A-0112",
+        "MF-A-0115"
+      ],
+      "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Reconcile full local/atomic statements at M1e; retain distinct obligations only."
+    },
+    {
+      "id": "MDP-S-B09-07",
+      "version": 1,
+      "title": "Core retraction and equivalence versus historical identity",
+      "type": "Proposition / scope refinement",
+      "parents": [],
+      "locators": [
+        {
+          "source": "M1A-M-0132",
+          "lines": "35–43,79–83"
+        },
+        {
+          "source": "M1A-M-0133",
+          "lines": "81"
+        }
+      ],
+      "statement": "If core K⊆G and homomorphism p:G→K exist, restriction a=p|K is an automorphism (under finite irredundant BG hypotheses); r=a^(-1)∘p fixes K, hence inclusion i satisfies r∘i=id_K and (i∘r)^2=i∘r. This provides a semantic retraction, not recovery of deleted occurrences or exact history. Infinite meet-semilattice with top need not have joins: two incomparable a,b above bottom with strictly descending chain c_n above both and no other upper bounds.",
+      "limits": "Historical inverse-folding and lattice proof issues preserved; 0119 supplies raw finite BG construction only. No source-author errata adjudication or actual simplification.",
+      "relatedMF": [
+        "MF-A-0115",
+        "MF-A-0119",
+        "MF-A-0062"
+      ],
+      "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Reconcile full local/atomic statements at M1e; retain distinct obligations only."
+    },
+    {
+      "id": "MDP-S-B09-08",
+      "version": 1,
+      "title": "Context-root and owner-preserving mapping",
+      "type": "Proposition / profile boundary",
+      "parents": [],
+      "locators": [
+        {
+          "source": "M1A-M-0134",
+          "lines": "26–36,104"
+        }
+      ],
+      "statement": "In a nested positive graph a box map and local entity maps must preserve root and owner arcs: descr(J,c,K) maps to descr(f(J),g_J(c),f(K)). Shared entity x across boxes does not imply P(x,root) from P(x,child). Root-preserving and internal-root matching have distinct admissible domains; a match of child content alone supplies neither owner nor root correspondence.",
+      "limits": "Reuse 0121. No full NTG compiler or modal/Beta semantics; historical owner-index issue retained, no primary verification. Context fact flattening is scoped counterexample.",
+      "relatedMF": [
+        "MF-A-0121",
+        "MF-A-0113",
+        "MF-A-0017"
+      ],
+      "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Reconcile full local/atomic statements at M1e; retain distinct obligations only."
+    },
+    {
+      "id": "MDP-S-B09-09",
+      "version": 1,
+      "title": "Existential rule freshness and repeated head witness coupling",
+      "type": "Counterexample / scope refinement",
+      "parents": [],
+      "locators": [
+        {
+          "source": "M1A-M-0134",
+          "lines": "40–46"
+        }
+      ],
+      "statement": "From H(a) and ∀x(H(x)⇒∃z(P(x,z)∧Q(x,z))) derive a shared existential head, not an arbitrary named witness. Splitting the head into independent existentials weakens the conclusion: D={0,1}, P(a,0),Q(a,1) only, separate existentials true but shared head false. Conversely a rule with independent witnesses does not license joining them. Fresh syntactic ID is not model-level inequality.",
+      "limits": "Reuse 0122; preserve frontier and whole-head binding, no arbitrary actual referent or independent backward head unification. General piece resolution deferred.",
+      "relatedMF": [
+        "MF-A-0122",
+        "MF-A-0048",
+        "MF-A-0049",
+        "MF-A-0113"
+      ],
+      "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Reconcile full local/atomic statements at M1e; retain distinct obligations only."
+    },
+    {
+      "id": "MDP-S-B09-10",
+      "version": 1,
+      "title": "Finite-expansion nonclosure under rule-set union",
+      "type": "Proposition / deferred chase profile",
+      "parents": [],
+      "locators": [
+        {
+          "source": "M1A-M-0134",
+          "lines": "48–54"
+        }
+      ],
+      "statement": "Consider rules R1:A(x)⇒∃y(s(x,y)∧B(y)), R2:B(x)⇒A(x). For each alone and finite starting facts, a finite restricted application profile suffices (R1 adds only B, never new A; R2 has fixed existing nodes). Together, from A(a) generate ever longer strictly forward chains of fresh witnesses. Each finite derived chain has active terminal trigger; arbitrarily long directed paths cannot map into a finite strictly forward chain, so no finite full graph in that derivation family.",
+      "limits": "Scope exact positive rules, initial chain seed, normalized generic witness semantics and no extra rules. Retain source fes/strategy distinction; not proof for arbitrary chase variants, cycles or SCCs. Defer general termination admission and equality interaction.",
+      "relatedMF": [
+        "MF-A-0123",
+        "MF-A-0122",
+        "MF-A-0043"
+      ],
+      "route": "DEFERRED_RESEARCH_PROFILE",
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_TRIGGER",
+      "reactivate": "Select exact consumer/profile and reopen required source and proof before qualification."
+    },
+    {
+      "id": "MDP-S-B09-11",
+      "version": 1,
+      "title": "Finite ground-atom bound with strict additive updates",
+      "type": "Proposition / scope extension",
+      "parents": [],
+      "locators": [
+        {
+          "source": "M1A-M-0134",
+          "lines": "46,52,106"
+        }
+      ],
+      "statement": "For fixed finite domain D, vocabulary P with arities a_p, atom universe M=Σ_p |D|^a_p, include unary label facts if represented separately. Starting F0⊆universe, each strictly productive monotone round adds ≥1 distinct atom; at most M−|F0| productive rounds, plus optional no-change test. If each step is licensed and output closed under complete ground inventory, least closure equality follows.",
+      "limits": "Reuse 0002/0042. Not raw graph bound if labels mutate in-place, new constants or witnesses appear, or normalization deletes occurrences. Operational work per round and actual termination budget separate; historical transitivity512 fixtures not rerun.",
+      "relatedMF": [
+        "MF-A-0123",
+        "MF-A-0002",
+        "MF-A-0039",
+        "MF-A-0042"
+      ],
+      "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Reconcile full local/atomic statements at M1e; retain distinct obligations only."
+    },
+    {
+      "id": "MDP-S-B09-12",
+      "version": 1,
+      "title": "Negative forbidden-pattern persistence and empty added interdiction",
+      "type": "Proposition / scoped constraint",
+      "parents": [],
+      "locators": [
+        {
+          "source": "M1A-M-0134",
+          "lines": "60–68,105"
+        }
+      ],
+      "statement": "Given homomorphism i:F→F' (e.g. additive inclusion), if forbidden W→F then composition gives W→F'; negative violation persists. For negative constraint trigger T⊆W with W=T (empty added interdiction), any trigger match extends trivially, so negative constraint satisfied iff no T→F. Positive W=T holds vacuously for every trigger mapping. Empty addition differs from empty whole pattern.",
+      "limits": "No nonmonotone edits, removal, change of labels/semantics or actual repair inference. Source empty-obligation wording retained as qualification, not author-confirmed correction.",
+      "relatedMF": [
+        "MF-A-0124",
+        "MF-A-0114",
+        "MF-A-0034"
+      ],
+      "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Reconcile full local/atomic statements at M1e; retain distinct obligations only."
+    },
+    {
+      "id": "MDP-S-B09-13",
+      "version": 1,
+      "title": "Admissible evolution path versus endpoint conformance",
+      "type": "Counterexample / temporal scope",
+      "parents": [],
+      "locators": [
+        {
+          "source": "M1A-M-0134",
+          "lines": "58–70"
+        }
+      ],
+      "statement": "Fixed positive obligation ∀x(A(x)⇒∃y(r(x,y)∧B(y))) under complete occurrence interpretation on distinct fixed named entities: F0={B(b)}, F1=F0∪{A(a)}, F2=F1∪{r(a,b)}. F0 and F2 satisfy; F1 violates. Even monotone additions do not ensure path-wide positive constraint satisfaction. FEC requires every visited state, including endpoints, satisfy its declared core constraint profile; this example with fixed names also discriminates that profile.",
+      "limits": "No actual repository edit/rollback, FRC general decision or rule restoration equivalence. Prior temporal evidence and 0124 retained. Historical fixture not replayed.",
+      "relatedMF": [
+        "MF-A-0124",
+        "MF-A-0092",
+        "MF-A-0094",
+        "MF-A-0052"
+      ],
+      "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Reconcile full local/atomic statements at M1e; retain distinct obligations only."
+    },
+    {
+      "id": "MDP-S-B09-14",
+      "version": 1,
+      "title": "Completion-dependent witnesses versus uniform witness",
+      "type": "Proposition / quantifier boundary",
+      "parents": [],
+      "locators": [
+        {
+          "source": "M1A-M-0134",
+          "lines": "76–84,107–109"
+        }
+      ],
+      "statement": "In H={r(a,b),r(b,c),P(a),¬P(c)} with P(b) unknown, every allowed classical completion has witness for ∃x,y(r(x,y)∧P(x)∧¬P(y)): if P(b), (b,c); otherwise (a,b). Neither pair works in both minimal-r completions. ∀completion∃map does not imply ∃map∀completion. Direct witness retrieval and classical entailment differ.",
+      "limits": "Reuse 0125; no general full PG completion/intuitionistic solver. Exact source identity, unused names, arity, consistency and completion universe require qualification. No unsupported negation or actual factual admission.",
+      "relatedMF": [
+        "MF-A-0125",
+        "MF-A-0029",
+        "MF-A-0036",
+        "MF-A-0049"
+      ],
+      "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Reconcile full local/atomic statements at M1e; retain distinct obligations only."
+    },
+    {
+      "id": "MDP-S-B09-15",
+      "version": 1,
+      "title": "Polarity order reverses subtype inclusion",
+      "type": "Proposition / scope refinement",
+      "parents": [],
+      "locators": [
+        {
+          "source": "M1A-M-0134",
+          "lines": "78–84"
+        }
+      ],
+      "statement": "If interpreted binary or k-ary predicates R⊆S over common domain, tuple membership R entails S, while ¬S entails ¬R. Thus positive type order preserved, negative type order reversed. Positive R(t) together with negative S(t) is inconsistent under the inclusion. Positive S(t) and negative R(t) may coexist when t∈S\\R.",
+      "limits": "No closed-world assumption, global inconsistency explosion policy, or inference from syntactic banned labels alone. Source PG identity and negation profile explicit; no automatic transfer from earlier positive SG.",
+      "relatedMF": [
+        "MF-A-0125",
+        "MF-A-0045",
+        "MF-A-0050"
+      ],
+      "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Reconcile full local/atomic statements at M1e; retain distinct obligations only."
+    },
+    {
+      "id": "MDP-S-B09-16",
+      "version": 1,
+      "title": "Empty assignment is a valid Boolean-query witness",
+      "type": "Counterexample / operational correspondence",
+      "parents": [],
+      "locators": [
+        {
+          "source": "M1A-M-0134",
+          "lines": "84,114"
+        }
+      ],
+      "statement": "For finite zero-variable query with all ground atoms satisfied, the set of satisfying substitutions is {∅}, cardinality one. Existence test must inspect presence of a witness, not its payload truthiness. Python any([{}]) is False despite one valid empty mapping. Conversely unsatisfied query yields empty set. Distinguish no result, empty assignment, unsupported query and resource cutoff.",
+      "limits": "Historical P3 ground-query truthiness defect corrected in research script, not a new current production bug. No code change or replay here.",
+      "relatedMF": [
+        "MF-A-0116",
+        "MF-A-0125",
+        "MF-A-0025"
+      ],
+      "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Reconcile full local/atomic statements at M1e; retain distinct obligations only."
+    },
+    {
+      "id": "MDP-S-B09-17",
+      "version": 1,
+      "title": "Module monotonicity and signature closure",
+      "type": "Proposition / deferred annotation profile",
+      "parents": [],
+      "locators": [
+        {
+          "source": "M1A-M-0134",
+          "lines": "86–90"
+        }
+      ],
+      "statement": "Let vocabulary module m(g) be monotone in graph-type order. Inclusion m(g')⊆m(g) does not imply either module is closed under signature dependencies: module containing binary predicate r but excluding its required argument type A is a counterexample if signature closure required. Exact validation needs explicit dependency closure and graph-type admission, not just monotonicity.",
+      "limits": "Source module semantics and plausible schema templates distinct from asserted facts/rules. Defer full ontology/module and annotation profile until selected consumer need; no silent type insertion.",
+      "relatedMF": [
+        "MF-A-0121",
+        "MF-A-0050",
+        "MF-A-0052"
+      ],
+      "route": "DEFERRED_RESEARCH_PROFILE",
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_TRIGGER",
+      "reactivate": "Select exact consumer/profile and reopen required source and proof before qualification."
+    },
+    {
+      "id": "MDP-S-B09-18",
+      "version": 1,
+      "title": "Approximate retrieval and answer-set subtraction authority",
+      "type": "Counterexample / deferred transformation profile",
+      "parents": [],
+      "locators": [
+        {
+          "source": "M1A-M-0134",
+          "lines": "88–90"
+        }
+      ],
+      "statement": "If admissible transform t adds an edge r(a,b) absent from annotation A, transformed t(A) may entail query Q=r(a,b) while A does not entail Q. For exact retrieval sets E(Q), E(Q)\\E(Q') means Q' not returned under declared search mode, not explicit ¬Q' asserted. Transformation ranking requires chosen admissibility and preorder, not logical entailment of original source.",
+      "limits": "Defer general ranking/optimization and transformation correctness; no arbitrary edit authority or approximation score as evidence. Identity minimal alone does not establish unique best transform unless ranking and equivalence specified.",
+      "relatedMF": [
+        "MF-A-0121",
+        "MF-A-0053",
+        "MF-A-0034",
+        "MF-A-0108"
+      ],
+      "route": "DEFERRED_RESEARCH_PROFILE",
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_TRIGGER",
+      "reactivate": "Select exact consumer/profile and reopen required source and proof before qualification."
+    }
+  ],
+  "semantic_source_routes": [
+    {
+      "id": "M1A-M-0036",
+      "path": "docs/research/semantic-engine/Literature-review-proposal-R5.md",
+      "blob": "e3ce0c1fae25112c002340a1c7bc712c6f3c4afb",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0037",
+      "path": "docs/research/semantic-engine/Literature-review-proposal-R6-SG.md",
+      "blob": "435344b4d88a9ccc617f3294b6590b258bc3ba44",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "roadmap 15–49, later heading inventory only"
+    },
+    {
+      "id": "M1A-M-0038",
+      "path": "docs/research/semantic-engine/OI-crosswalk.md",
+      "blob": "8b08bad671819011d97660b84bab46e86d20f14b",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0039",
+      "path": "docs/research/semantic-engine/Pre-review-R3.md",
+      "blob": "c5186b2457d3b555a2b86c58b875dc58002472a5",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0040",
+      "path": "docs/research/semantic-engine/R6-SG-overall-review.md",
+      "blob": "0f8f1649c2eba020c9b4b05e3c80c34c4316e490",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "selected substantive sections 5–97, source and scope review; underlying artifacts not reopened"
+    },
+    {
+      "id": "M1A-M-0041",
+      "path": "docs/research/semantic-engine/R6-SG-pre-SG04-reconciliation.md",
+      "blob": "8af464f9fe57846056e179c1be423850a82c6791",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "5–63,92–127; all SG-R03 MF/OI routes, Alpha MF body rows not examined"
+    },
+    {
+      "id": "M1A-M-0042",
+      "path": "docs/research/semantic-engine/R6-SG-source-acquisition.md",
+      "blob": "9822fb2d7015d2cb425573db1745f9049a042548",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "1–50; subsequent unit entries deferred"
+    },
+    {
+      "id": "M1A-M-0043",
+      "path": "docs/research/semantic-engine/README.md",
+      "blob": "3312f17dfbd471e5a62d4bcc6f1c5ad171154a74",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0044",
+      "path": "docs/research/semantic-engine/S01-LR1-foundations-of-meaning.md",
+      "blob": "dd72c971a800ae9f9ccbe1084442ee676db5329c",
+      "route": "S",
+      "state": "READ_FOR_INTAKE",
+      "reason": "1–102"
+    },
+    {
+      "id": "M1A-M-0045",
+      "path": "docs/research/semantic-engine/S01.md",
+      "blob": "898d4be20075d9dd3765a14348e7a23103dade1a",
+      "route": "S",
+      "state": "READ_FOR_INTAKE",
+      "reason": "full"
+    },
+    {
+      "id": "M1A-M-0046",
+      "path": "docs/research/semantic-engine/S02-LR1-graph-representations-of-meaning.md",
+      "blob": "3ba33387524fc1a23ed4644e32122dc4642484e2",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "1–77,165–168; code not substantively reviewed"
+    },
+    {
+      "id": "M1A-M-0047",
+      "path": "docs/research/semantic-engine/S02.md",
+      "blob": "b3f90a866a1bcc79ed99f5b2f7e36e3d46f4d8ae",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0048",
+      "path": "docs/research/semantic-engine/S03-I-Corcoran.md",
+      "blob": "f43d373d9f15bc2a78a4553f83c7540131a07cf8",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0049",
+      "path": "docs/research/semantic-engine/S03-I-I1-LR1-implication-and-consequence.md",
+      "blob": "4f4327e0a8a623db03b001e3ab32ba78e0f0123a",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "1–88,136–139; code not substantively reviewed"
+    },
+    {
+      "id": "M1A-M-0050",
+      "path": "docs/research/semantic-engine/S03-I2-LR1-finite-positive-inference.md",
+      "blob": "8b5c52c634f07e6c8035fe45ece98d9e62eba261",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "1–56,150–153; code not substantively reviewed"
+    },
+    {
+      "id": "M1A-M-0051",
+      "path": "docs/research/semantic-engine/S03.md",
+      "blob": "49159b3509318629695b63c3803d26be2016dae7",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0052",
+      "path": "docs/research/semantic-engine/S04-LR1-ontology-constraints-and-schemata.md",
+      "blob": "651bf9bf8f063315474be34ee3fa14cc314c0e4b",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "selected substantive sections 14–36,38–73,129–132; replay not audited"
+    },
+    {
+      "id": "M1A-M-0053",
+      "path": "docs/research/semantic-engine/S04.md",
+      "blob": "5f39afebbd78934fa00188d32f8970619b4865e8",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0054",
+      "path": "docs/research/semantic-engine/S05-LR1-structural-operational-denotational-correspondence.md",
+      "blob": "b4dc8791806ec31c3f1bd58a83500007e9703f8c",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "1–36,264–269; replay/output body not audited"
+    },
+    {
+      "id": "M1A-M-0055",
+      "path": "docs/research/semantic-engine/S05.md",
+      "blob": "f52f3fe5f8dc84ace9b34c7fd38de47cef0ac3fb",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0056",
+      "path": "docs/research/semantic-engine/S06-LR1-information-recovery-abduction-discovery.md",
+      "blob": "8da86d20f4ee4cd1bf884f7bd0978517eb035a1e",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "1–65,385–392; replay listing not audited"
+    },
+    {
+      "id": "M1A-M-0057",
+      "path": "docs/research/semantic-engine/S06-S11-SKG16-supplement-reconciliation.md",
+      "blob": "7aeec8e4cdb3584019b3fbf9b7741209d82aac4e",
+      "route": "S",
+      "state": "READ_FOR_INTAKE",
+      "reason": "1–109; reconciliation only, not three original reports or PDF"
+    },
+    {
+      "id": "M1A-M-0058",
+      "path": "docs/research/semantic-engine/S06.md",
+      "blob": "0cf0eaf2213476f942d894d844bd954dc07fc2e3",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0059",
+      "path": "docs/research/semantic-engine/S07-LR1-identity-equivalence-and-context.md",
+      "blob": "7a5daff880fbcf7c6e50bb7497dab3e341dba0ad",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "selected substantive sections 14–36,38–65,129–132; replay not audited"
+    },
+    {
+      "id": "M1A-M-0060",
+      "path": "docs/research/semantic-engine/S07.md",
+      "blob": "4bd21ddeb003916d50632a1618c3fcb01525c283",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0061",
+      "path": "docs/research/semantic-engine/S08-B-B2-LR1-truth-maintenance.md",
+      "blob": "df111568fb2baf7e14757566bc32c75abe1b5178",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "14–36,38–59,158–161; replay not audited"
+    },
+    {
+      "id": "M1A-M-0062",
+      "path": "docs/research/semantic-engine/S08-B-B3-LR1-belief-revision.md",
+      "blob": "461ab58d6a151453501262d546c860fe4dbd1ab3",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "5–45,204–209; replay not audited"
+    },
+    {
+      "id": "M1A-M-0063",
+      "path": "docs/research/semantic-engine/S08-B-belief-systems.md",
+      "blob": "016b52862b2bff5b5b77dc5c0566d6c9b6b14b7f",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0064",
+      "path": "docs/research/semantic-engine/S08-LR1-epistemic-representation.md",
+      "blob": "111ef40205c684d333d7c0c7712defa888b10366",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "selected substantive sections 14–36,38–81,147–150; replay not audited"
+    },
+    {
+      "id": "M1A-M-0065",
+      "path": "docs/research/semantic-engine/S08.md",
+      "blob": "ac6b6329e8e4cb7b9f0c19db4b1e974822acab1b",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0066",
+      "path": "docs/research/semantic-engine/S09-LR1-llm-grounding-and-constrained-inference.md",
+      "blob": "8e37e0dca356c3e9e401f2907150cd30c05b801f",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "5–86,355–359; replay listing not audited"
+    },
+    {
+      "id": "M1A-M-0067",
+      "path": "docs/research/semantic-engine/S09.md",
+      "blob": "0413283648cf86ef7f258de3f15919584bc339ee",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0068",
+      "path": "docs/research/semantic-engine/S10-LR1-neurosymbolic-integration.md",
+      "blob": "b5b0a7f1d9e59253a5633b8e5a8065291826c242",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "5–11,25–86,400–415; replay and other reading sections not audited"
+    },
+    {
+      "id": "M1A-M-0069",
+      "path": "docs/research/semantic-engine/S10.md",
+      "blob": "701f3c15dbb80db94c39423dbea46d9b343fbab1",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0070",
+      "path": "docs/research/semantic-engine/S11-I3-LR1-software-scientific-correspondence.md",
+      "blob": "b279849705c1888abe2fee289236bdee6e9360ba",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "selected substantive sections 8–76,519–534; replay not audited"
+    },
+    {
+      "id": "M1A-M-0071",
+      "path": "docs/research/semantic-engine/S11.md",
+      "blob": "71fa861360f4c2452974d6a2b8e1e67b00e1c6d0",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0072",
+      "path": "docs/research/semantic-engine/S12-LR1-architectural-reconciliation.md",
+      "blob": "24446058fa05f0f4af8fd6bbeffbeb9fba6eb0cb",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "selected substantive sections 1–121,123–144; historic stage1 references not reopened"
+    },
+    {
+      "id": "M1A-M-0073",
+      "path": "docs/research/semantic-engine/S12.md",
+      "blob": "fa8f916af262fcd5f56569df7cc788302b3e4bf4",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0074",
+      "path": "docs/research/semantic-engine/SG01-LR1-representation-foundations.md",
+      "blob": "45622295b4c96043a3e21bb04f46c431b3416485",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "5–57; historical replay not audited"
+    },
+    {
+      "id": "M1A-M-0075",
+      "path": "docs/research/semantic-engine/SG01-LR2-formal-semantic-foundations.md",
+      "blob": "81fec9601acf509c8a198200310e5eab83a600ea",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "15–103; source manifest headings only, no primary reread"
+    },
+    {
+      "id": "M1A-M-0076",
+      "path": "docs/research/semantic-engine/SG01-LR3-computational-correspondence.md",
+      "blob": "f5a85eb0532fc4fa41585215fd6733ea9bc9693a",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "5–67,341–356; code not audited"
+    },
+    {
+      "id": "M1A-M-0077",
+      "path": "docs/research/semantic-engine/SG01-three-pass-reconciliation.md",
+      "blob": "c60bdac24d593f2bebee6654786f729e41f65ae7",
+      "route": "S",
+      "state": "READ_FOR_INTAKE",
+      "reason": "1–30 entire reconciliation"
+    },
+    {
+      "id": "M1A-M-0078",
+      "path": "docs/research/semantic-engine/SG02-LR1-conceptual-graphs.md",
+      "blob": "b5de1d8d4cd91ebe8689c4f2bd137b6c8b5900ec",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "11–48,98–112; replay not audited"
+    },
+    {
+      "id": "M1A-M-0079",
+      "path": "docs/research/semantic-engine/SG02-LR2-mathematical-foundations.md",
+      "blob": "dba11b2ef16d4d0a40b55d8510bc349d689477ea",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "17–94,220–238; code not audited"
+    },
+    {
+      "id": "M1A-M-0080",
+      "path": "docs/research/semantic-engine/SG02-LR3-computational-correspondence.md",
+      "blob": "b462ed1d4ca79fc9477871a840b466a34aab4b8b",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "5–50; code not audited"
+    },
+    {
+      "id": "M1A-M-0081",
+      "path": "docs/research/semantic-engine/SG04-three-pass-reconciliation.md",
+      "blob": "74bfaf717c92d6ee647509de7c7c83d098c517e3",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0082",
+      "path": "docs/research/semantic-engine/SG05-three-pass-reconciliation.md",
+      "blob": "c9efc1b7ef6c3f7dff20d5dec61c9098d45633f8",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0083",
+      "path": "docs/research/semantic-engine/SG06-three-pass-reconciliation.md",
+      "blob": "627818cb9034d91b796a14f725f4610bff849686",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0084",
+      "path": "docs/research/semantic-engine/SG07-three-pass-reconciliation.md",
+      "blob": "adb883f86850ffe506cd87a01d9f8cf6b8126f22",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0085",
+      "path": "docs/research/semantic-engine/SG08-three-pass-reconciliation.md",
+      "blob": "f06c3c21397d71614d05e4128fb82826c4ed6077",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0086",
+      "path": "docs/research/semantic-engine/SG08-two-pass-reconciliation.md",
+      "blob": "db22684c69976efedb7718c01b3062abdcf19f40",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0087",
+      "path": "docs/research/semantic-engine/SGFS-v0.1.md",
+      "blob": "8a56451404f71ea95fd01f934e6ba8c8043ecbbf",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "selected substantive sections 1–93, all eight SGFS sections and addenda"
+    },
+    {
+      "id": "M1A-M-0088",
+      "path": "docs/research/semantic-engine/Source-register.md",
+      "blob": "4252d1d3dd41c394aada2ab9ca7ccab33a034f64",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0089",
+      "path": "docs/research/semantic-engine/Source-review-R4.md",
+      "blob": "779c55592e7c3c86a28d3944746a6303dedac421",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0090",
+      "path": "docs/research/semantic-engine/primary-examination/Conceptual-research-backlog.md",
+      "blob": "21dcaccb67bdbb6519c5b831298a68584a8ec247",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0091",
+      "path": "docs/research/semantic-engine/primary-examination/MF-S12-qualification-proposal.md",
+      "blob": "0a9168362a1d60f72b09c2d5142b0833447e6bd2",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "selected sections 1–97, including all 25/24 selection rows and later addenda"
+    },
+    {
+      "id": "M1A-M-0092",
+      "path": "docs/research/semantic-engine/primary-examination/MF-formal-candidates.md",
+      "blob": "41ca05c7a142d17480a1e364ac36058201551842",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "all headings, parent/disposition fields; selected bodies 0001–0014,0023,0024,0037,0038,0046,0055,0060,0068,0096,0097,0104,0110; 0081–0091 metadata; B02 selected atomic bodies and related cross-stream records; B03 selected bodies MF-A-0047–0062,0092–0095; related identifiers existence only; B04 selected MF-A-0081–0091,0096–0100 statements, assumptions and limits; other identifiers existence only; B05 selected statements/assumptions/limits MF-A-0023–0030,0063–0080; other links existence only; B06 MF-A-0101–0110 statements, assumptions and limits; other links existence only; B07 selected bodies MF-A-0008,0015,0016,0032,0042,0044,0053,0062,0102,0169; explicit prerequisite metadata for 25 selected candidates; other links existence only; B08 MF-A-0111–0125 setting, statement, proposed relations and limits; reuse 0111–0117, 0118–0125 retained for supplement; other links existence only; B09 MF-A-0118–0125 setting, statement, relations, limits; other crosswalk links existence only"
+    },
+    {
+      "id": "M1A-M-0093",
+      "path": "docs/research/semantic-engine/primary-examination/MF-record-standard.md",
+      "blob": "9d3b1db96c0cb2ec1c5e654704c51c4a8e0feec8",
+      "route": "S",
+      "state": "READ_FOR_INTAKE",
+      "reason": "full"
+    },
+    {
+      "id": "M1A-M-0094",
+      "path": "docs/research/semantic-engine/primary-examination/MF-research-backlog.md",
+      "blob": "b806c3308147d4cabb13dd02acffd3b1c13e16bd",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0095",
+      "path": "docs/research/semantic-engine/primary-examination/MF-routing-index.md",
+      "blob": "7034c9ef6817a91e844ee2dd763716c338503308",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "preamble, PE-01 examples, all S01 rows; all route rows structurally"
+    },
+    {
+      "id": "M1A-M-0096",
+      "path": "docs/research/semantic-engine/primary-examination/Mathematical-foundation-register.md",
+      "blob": "21b2485c04f6ff37199b2e72884f0c51bd48963f",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "76–111,909–915,1331–1342; all group headings structurally; B02 selected historical bodies at recorded locators; B03 selected S04/S05/S07 historical bodies; locators recorded; B04 selected S06 historical bodies; locators recorded; B05 selected historical bodies at item locators; B06 selected historical bodies, locators below"
+    },
+    {
+      "id": "M1A-M-0097",
+      "path": "docs/research/semantic-engine/primary-examination/PE-01-U01-meanings-of-implication.md",
+      "blob": "6f98d7a08c7c514849b444929755da72dbcdcc23",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0098",
+      "path": "docs/research/semantic-engine/primary-examination/PE-02-U03-sentence-proposition-judgment-statement-fact.md",
+      "blob": "5096d00bb1d28e2226328e83392389861ede5257",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "headings;64,86–92,106,121"
+    },
+    {
+      "id": "M1A-M-0099",
+      "path": "docs/research/semantic-engine/primary-examination/PE-03-U05-schema.md",
+      "blob": "6e549bcd78beac7ef30fc7fa66a4b8fb6aeef480",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0100",
+      "path": "docs/research/semantic-engine/primary-examination/PE-04-U07-truth-and-consequence-preservation.md",
+      "blob": "84e8ea4b6d9af2648e1809610d9a3a39dbbff6c0",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0101",
+      "path": "docs/research/semantic-engine/primary-examination/PE-05-U06-tarski-t-schema-tautology.md",
+      "blob": "e89a7e139c09a0ebc1e31f6e374d9f8313fdeaee",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0102",
+      "path": "docs/research/semantic-engine/primary-examination/PE-06-U13-surprises-in-logic.md",
+      "blob": "999a4f60858712d393c9d7dcf3fe40fc7c49fed4",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0103",
+      "path": "docs/research/semantic-engine/primary-examination/PE-07-U22-reasoning-about-knowledge-and-belief.md",
+      "blob": "22284266d4ffd0f4446a9683c49b771cf1141c85",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0104",
+      "path": "docs/research/semantic-engine/primary-examination/PE-08-U21-contraction-and-revision-functions.md",
+      "blob": "08d77a4f3fa2afcd184265d4778dd80c6e000432",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0105",
+      "path": "docs/research/semantic-engine/primary-examination/PE-09-U30-using-truth-maintenance-systems.md",
+      "blob": "dec1c1ee006cb3689e1c08c00c9bf7fb67c8da8f",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0106",
+      "path": "docs/research/semantic-engine/primary-examination/PE-10-U25-formal-epistemology.md",
+      "blob": "a4231629a817ba08c2a66e1c5c2c9049c7d067a0",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0107",
+      "path": "docs/research/semantic-engine/primary-examination/PE-11-U23-formal-representations-of-belief.md",
+      "blob": "92c5ab3db9145a12a315a95eac4f680098b73db4",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0108",
+      "path": "docs/research/semantic-engine/primary-examination/PE-12-U24-formal-representations-of-belief-historical.md",
+      "blob": "97b1633f4851c6ec8887650728bba4bf6a2476c2",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0109",
+      "path": "docs/research/semantic-engine/primary-examination/PE-13-U04-meanings-of-form.md",
+      "blob": "278511a473ce028931772925e7e97dc3dde6d295",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0110",
+      "path": "docs/research/semantic-engine/primary-examination/PE-14-U15-meanings-of-word.md",
+      "blob": "bbde7b91158fd9753be35491c73fd8e0ca6d7e93",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0111",
+      "path": "docs/research/semantic-engine/primary-examination/PE-15-U16-equality-and-identity.md",
+      "blob": "3f0eda3766b4eebd9bd0e5e44cfbe468c062f4e4",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0112",
+      "path": "docs/research/semantic-engine/primary-examination/PE-16-U02-meanings-of-implication-reprint.md",
+      "blob": "1d27b600b0491e3f536c90797bd9869e73645eab",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "headings;7,27,47"
+    },
+    {
+      "id": "M1A-M-0113",
+      "path": "docs/research/semantic-engine/primary-examination/PE-17-U08-conditions-and-consequences.md",
+      "blob": "a88ee666722c884a81bfa45eaf68504ba8ae811a",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0114",
+      "path": "docs/research/semantic-engine/primary-examination/PE-18-U09-counterarguments-and-counterexamples.md",
+      "blob": "9ff035dd574e67bea2320d26feb14e71ba86e170",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0115",
+      "path": "docs/research/semantic-engine/primary-examination/PE-19-U10-complete-enumerative-inductions.md",
+      "blob": "f0a05d7707506b8a76edad1cbe18eb38287c0816",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0116",
+      "path": "docs/research/semantic-engine/primary-examination/PE-20-U11-information-recovery-problems.md",
+      "blob": "52ac270b6e432d54bfde4d5744b034c08df69543",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0117",
+      "path": "docs/research/semantic-engine/primary-examination/PE-21-U12-meanings-of-hypothesis.md",
+      "blob": "4248c8be3760d60e2867daaf27fbc75015ecb859",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0118",
+      "path": "docs/research/semantic-engine/primary-examination/PE-22-U14-meanings-of-non-sequitur.md",
+      "blob": "941e2433452e4e6e8a28fb14fe05f2a498e5aef4",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0119",
+      "path": "docs/research/semantic-engine/primary-examination/PE-23-U20-disbelief-logic-complements-belief-logic.md",
+      "blob": "8de6bb3bed3fcaefbc165beaa41370e216a91a57",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0120",
+      "path": "docs/research/semantic-engine/primary-examination/PE-24-U18-an-essay-on-knowledge-and-belief.md",
+      "blob": "d89e59ee77eb31e50630eed2de82451ff891560e",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0121",
+      "path": "docs/research/semantic-engine/primary-examination/PE-25-U19-investigating-knowledge-and-opinion.md",
+      "blob": "a4f5b9644599770a1d7e66e6b1d42694b2fa0e96",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0122",
+      "path": "docs/research/semantic-engine/primary-examination/PE-26-U17-lies-half-truths-and-falsehoods.md",
+      "blob": "4abfff51a44c838695fe11abc2917185e40a485d",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "headings;7,9–17,39"
+    },
+    {
+      "id": "M1A-M-0123",
+      "path": "docs/research/semantic-engine/primary-examination/PE-27-U26-imprecision-and-representation-of-belief.md",
+      "blob": "74135d726c81ff70851ec13872174a7d9523efcc",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0124",
+      "path": "docs/research/semantic-engine/primary-examination/PE-28-U27-a-glimpse-of-truth-maintenance.md",
+      "blob": "61d55534a1d90502a9a0f5e994044905b2570425",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0125",
+      "path": "docs/research/semantic-engine/primary-examination/PE-29-U28-a-truth-maintenance-system.md",
+      "blob": "edb17ded2e2bdf2634c41253dc5bf6d221f46278",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0126",
+      "path": "docs/research/semantic-engine/primary-examination/PE-30-U29-an-assumption-based-tms.md",
+      "blob": "31f35e3f3dcd0dc17ca726b5514f15574965e9cb",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0127",
+      "path": "docs/research/semantic-engine/primary-examination/PE-31-U31-standards-for-belief-representations-in-llms.md",
+      "blob": "475d639686a02659f1a8da79edff13ad1e433f0a",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0128",
+      "path": "docs/research/semantic-engine/primary-examination/PE-32-U32-schemata-and-sequential-thought-processes-in-pdp-models.md",
+      "blob": "8f93f96a972f8a89efd22e772a952646784989fe",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0129",
+      "path": "docs/research/semantic-engine/primary-examination/Primary-examination-synthesis.md",
+      "blob": "6c1c00203b98a5b72a11720247cf152a0d10d19b",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0130",
+      "path": "docs/research/semantic-engine/primary-examination/README.md",
+      "blob": "581c8f240d48de647234bd80e91606df5b2c06b7",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0131",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/README.md",
+      "blob": "9ca36080bc3bd5619166399517049a1bb3fd1a12",
+      "route": "S",
+      "state": "READ_FOR_INTAKE",
+      "reason": "1–36 full for intake; historical replay and hash claims not freshly rerun"
+    },
+    {
+      "id": "M1A-M-0132",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/R6-SG_SG-R03_Pass1.md",
+      "blob": "3ae8e60a9208a7e6b2d03585ce018aa9a0c07fdb",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "19–107 and selected OI rows; historical source metadata/replay not independently audited"
+    },
+    {
+      "id": "M1A-M-0133",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/R6-SG_SG-R03_Pass2.md",
+      "blob": "90e6f0ee65c7fd169523e7d0018405e8ad3afd21",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "11–120 selected substantive sections; no primary reread or replay"
+    },
+    {
+      "id": "M1A-M-0134",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/R6-SG_SG-R03_Pass3.md",
+      "blob": "b8ad994e5f53d4d32f5467214cc7b60ddc16e846",
+      "route": "S",
+      "state": "READ_PARTIAL",
+      "reason": "26–142 selected substantive sections including Ch9–13 and OI routing; source/secondary bibliography not independently audited"
+    },
+    {
+      "id": "M1A-M-0135",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/SG_R03_P1_discriminators.py",
+      "blob": "851d2536d795e31ea1c4343d2d0d592b29499e78",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0136",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/SG_R03_P1_results.json",
+      "blob": "885b131ce5051df4b076716b30d61eebeb3be423",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0137",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/SG_R03_P2_computations.py",
+      "blob": "cb119df1e99b2372e3caf22319b370ef3dbb249f",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0138",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/SG_R03_P2_results.json",
+      "blob": "8c3f8c60b0ba191cadce435d18da796906fa78a3",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0139",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/SG_R03_P3_extensions.py",
+      "blob": "8ce6a946a021f0899a33214d2c843cfc4fe909ea",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0140",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/SG_R03_P3_results.json",
+      "blob": "dbc20599481e933ad2ac2cd0ff18e99aa91cbf74",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0141",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R05/R6-SG_SG-R05_Pass1.md",
+      "blob": "f3a16755986fa97205eb7f3834597c9612d0e779",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0142",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R05/SG_R05_P1_forest_review.py",
+      "blob": "0f54730900868f403bdd7fc8192ea795613875e5",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0143",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R05/SG_R05_P1_results.json",
+      "blob": "2fddd629105ea44a00ae0e634fcecbca03dc0144",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0144",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG-R09-supplemental-research-proposal.md",
+      "blob": "2f735ee90a4103588102f67aa14f6a534e4161c0",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0145",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG-R09-three-pass-reconciliation.md",
+      "blob": "4d5bfde1144ad3d917422e2a12cdc937a4058665",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0146",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG-R09_Pass1.md",
+      "blob": "2766d605d26ad4def39d8c1f61c07016c3ad3923",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0147",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG-R09_Pass2.md",
+      "blob": "5d90bf3fa481bf0e8e63e407899bb600597b7204",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0148",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG-R09_Pass3.md",
+      "blob": "0ac7b07cabfa1f0cb41ca07c55b2a89e9d3e1827",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0149",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG_R09_P1_attributed.py",
+      "blob": "a83603d27e23934c57059514030a1b2ac0a6aaf9",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0150",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG_R09_P1_results.json",
+      "blob": "bb0ceee329b899a5f9a2dbe9702561fb39b19559",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0151",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG_R09_P2_guarded.py",
+      "blob": "b0b4ee19f27d2ae84868c8d0bb65a1b095341e15",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0152",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG_R09_P2_results.json",
+      "blob": "21ccb0b7f8ec8243c063541069caaa3b9ebdd3ae",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0153",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG_R09_P3_results.json",
+      "blob": "0bbfd5e457ea5b24a58faa7bde2784be6e2f17ed",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0154",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG_R09_P3_temporal.py",
+      "blob": "0d63c8deeb2699ede0ad06f00c7750aae9c55e0a",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0155",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG03/R6-SG_SG03_Pass1.md",
+      "blob": "e1e336ea72a865c9f3b845e8c425f60427ac2fde",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0156",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG03/R6-SG_SG03_Pass2.md",
+      "blob": "270dda374c7b682e5936767cfdf50a0faa7c2978",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0157",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG03/R6-SG_SG03_Pass3.md",
+      "blob": "386abc456ed76b32e6fc51e1c4ca588012ca1b78",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0158",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG03/SG03_P1_discriminators.py",
+      "blob": "ed81a3c48ea34afbfcc6183a2c39b7ab67245b2a",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0159",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG03/SG03_P2_replay.py",
+      "blob": "cef928d84d9c08bd1bbac8773a9956f031e9a98e",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0160",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG03/SG03_P2_results.json",
+      "blob": "c25aa316c0a72230f4d02ae8ad5611eb47a00c05",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0161",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG03/SG03_P3_construct.py",
+      "blob": "3b32bd17e5f94b4470951af83115143348264db8",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0162",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG03/SG03_P3_results.json",
+      "blob": "09211e098498e77c69e9407f25008e9e9700dd77",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0163",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/R6-SG_SG04_Pass1.md",
+      "blob": "1a6c9046389b08ef94ba8083041c752243fb70e9",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0164",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/R6-SG_SG04_Pass2.md",
+      "blob": "cee6c05205b3725d2cd0904a439eaa5a4c06c4b3",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0165",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/R6-SG_SG04_Pass3.md",
+      "blob": "844f858627bc0fd0c67d712d29e468b4ccb937e6",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0166",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/SG04_P1_discriminators.py",
+      "blob": "19bda1270711cd4ce57cd9605f9b633c91bf9b16",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0167",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/SG04_P1_results.json",
+      "blob": "89597669b30d9d036623053ae4b67f006c3be1a6",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0168",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/SG04_P2_normalization.py",
+      "blob": "d04a044f7aa668eccfb9fc980b3337bc2f20e063",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0169",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/SG04_P2_results.json",
+      "blob": "886282bc6c5fc0a5303fe8ef6cb54e47043d8912",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0170",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/SG04_P3_replay.py",
+      "blob": "13606a2a88d414e0ef89074e76bde932813aacee",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0171",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/SG04_P3_results.json",
+      "blob": "64632d997f30d0cfb7d19e6340f62e5fe6ec5dda",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0172",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/R6-SG_SG05_Pass1.md",
+      "blob": "b8363e1761b19c666291df4d5110575843d6ec71",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0173",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/R6-SG_SG05_Pass2.md",
+      "blob": "e89fb74cee0574afb08b4444710764969b827274",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0174",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/R6-SG_SG05_Pass3.md",
+      "blob": "2e13427542e236f77671ffa2da7279b124f82cbf",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0175",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/SG05_P1_discriminators.py",
+      "blob": "1b13ec5d60a7421864e34920ec9f3615480d6cf7",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0176",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/SG05_P1_results.json",
+      "blob": "a7699591003d873725fbc4b2c9d597b4e4077a02",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0177",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/SG05_P2_restoration.py",
+      "blob": "a44ac3e67afa159d627acc10e2a250608844a673",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0178",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/SG05_P2_results.json",
+      "blob": "ea9efecdec50e2d8482e9f9028fc02a6bc3ec78a",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0179",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/SG05_P3_certificates.py",
+      "blob": "69d1ae2c19334a5607585b8155969a7865bcefaa",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0180",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/SG05_P3_results.json",
+      "blob": "c2c5af96329ecc913c0a0f19d144e6cc791d6cfd",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0181",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/R6-SG_SG06_Pass1.md",
+      "blob": "9f174079d5b5977cd6dd56bafdf75542fa986588",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0182",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/R6-SG_SG06_Pass2.md",
+      "blob": "8e0eeea1876c4e52a61f83dcc61e980dc12a66c4",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0183",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/R6-SG_SG06_Pass3.md",
+      "blob": "eb3d3582352a70ac11a5d7b6eebe21167610f344",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0184",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/SG06_P1_discriminators.py",
+      "blob": "f3084eb2056a6c6a719e5fcbbd78b596d70d949b",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0185",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/SG06_P1_results.json",
+      "blob": "e08f619d32ea2b1a3992dc819bfb0188d52cf2cc",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0186",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/SG06_P2_lattice_rewriting.py",
+      "blob": "d28e97583964e92174574f68291953eb73723655",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0187",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/SG06_P2_results.json",
+      "blob": "0da37aa33269e9592806474c86d8560f3e018984",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0188",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/SG06_P3_receipts.py",
+      "blob": "5c919ae60118be6b959d4da93fcfe2bf28d979ca",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0189",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/SG06_P3_results.json",
+      "blob": "b2a339c5fc37b84b7a679816c6381eaf1dd23928",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0190",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/R6-SG_SG07_Pass1.md",
+      "blob": "d86b5af6797486487e9a57645aedcbc1a77aedd0",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0191",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/R6-SG_SG07_Pass2.md",
+      "blob": "ae97ee9964189b3fd5cd9495ec6e3dea20c690bb",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0192",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/R6-SG_SG07_Pass3.md",
+      "blob": "d52783ff5f6072b847dcc41e008d854e5bd44c40",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0193",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/SG07_P1_discriminators.py",
+      "blob": "99ae12840f485de910a509d199f9a79440269369",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0194",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/SG07_P1_results.json",
+      "blob": "9f325ce9df4acfe0f98a39181755691199eea995",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0195",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/SG07_P2_independence.py",
+      "blob": "86d2ca37e1fdadf91e86531532cbe87ffa22c5f5",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0196",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/SG07_P2_results.json",
+      "blob": "db8a58c2e698d06cb05a2993c8c823ca209daf9d",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0197",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/SG07_P3_certificates.py",
+      "blob": "3a7a3af899f3af457fa37992e505e8b8f38c566e",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0198",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/SG07_P3_results.json",
+      "blob": "906b1a66ea97f817617985feb097bd9898618781",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0199",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass1.md",
+      "blob": "28ee962bfea2b2f1ecce8a277477dc14aeabb7b6",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0200",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass2.md",
+      "blob": "7510eca3981389810ec91e698f753d441b72d59e",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0201",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass3.md",
+      "blob": "923cfb24d17e9a0790b81b90197fce8ee291727a",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0202",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/SG08_P1_comparative.js",
+      "blob": "b8ecb467675986c78498217b29e767da01a49223",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0203",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/SG08_P1_results.json",
+      "blob": "04a95d1e9692ede1e389a39f9f7d8d1b0b69bdca",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0204",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/SG08_P2_bindings.js",
+      "blob": "a0931a3ff3a4dfb7c13072bfc1d8c8ecb0911170",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0205",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/SG08_P2_bindings_results.json",
+      "blob": "a65fbb6c0d7c3fb1ffb24937b911d542902aedbf",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0206",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/SG08_P2_comparative.js",
+      "blob": "d8c1049398298fbafde2d680c23ab3e44576e789",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0207",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/SG08_P2_results.json",
+      "blob": "2cb7fa03e6654c7133a90c60d04136c33256a2d4",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0208",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/SG08_P3_adversarial.js",
+      "blob": "b773234c7c145c7778b15d8c298261f52856d0dc",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0209",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/SG08_P3_results.json",
+      "blob": "c9672c6533c178f9a6a5620dab195a25a3b834a8",
+      "route": "S_EVIDENCE",
+      "state": "DEFERRED_LINKED_EVIDENCE",
+      "reason": "Read/replay when linked claim requires; preserve original."
+    },
+    {
+      "id": "M1A-M-0210",
+      "path": "docs/research/semantic-engine/supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass1.md",
+      "blob": "caef0bc97b354379ec7e96147d1a9c939830c9ad",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0211",
+      "path": "docs/research/semantic-engine/supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass2.md",
+      "blob": "dd4f3e380992d5c5bdeee5fd073bf00dc8843085",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    },
+    {
+      "id": "M1A-M-0212",
+      "path": "docs/research/semantic-engine/supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass3.md",
+      "blob": "7808ac229b4dd57a99dae3a70ba2f08c92c50673",
+      "route": "S",
+      "state": "QUEUED_SEMANTIC_CONTENT",
+      "reason": "Unread in B01; bounded later S, SG/SKG or PE follow-up; no relevance verdict."
+    }
+  ],
+  "historical_frontier": [],
+  "historical_sg_r03_mf_routes": [
+    {
+      "local_id": "SG-R03-P1-MF01",
+      "line": 29,
+      "cells": [
+        "Def.2.1–2.5",
+        "Reuse/refine",
+        "MF-A-0015,MF-A-0016; MF-A-0113",
+        "Typed incidence, roles, arity, repeated arguments; actual carrier proof pending."
+      ],
+      "canonical_ids": [
+        "MF-A-0015",
+        "MF-A-0016",
+        "MF-A-0113"
+      ],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P1-MF02",
+      "line": 30,
+      "cells": [
+        "Def.2.8–2.9; Thms.4.1–4.3",
+        "Consolidate",
+        "MF-A-0113,MF-A-0114; MF-A-0020,MF-A-0034",
+        "Q→H while H entails Q; full ordered map, not isomorphism."
+      ],
+      "canonical_ids": [
+        "MF-A-0113",
+        "MF-A-0114",
+        "MF-A-0020",
+        "MF-A-0034"
+      ],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P1-MF03",
+      "line": 31,
+      "cells": [
+        "Thm.2.1; Prop.2.9",
+        "New scoped theorem",
+        "MF-A-0115; MF-A-0111,MF-A-0060,MF-A-0061,MF-A-0062",
+        "Core uniqueness up to isomorphism, inverse folding, no provenance deletion."
+      ],
+      "canonical_ids": [
+        "MF-A-0115",
+        "MF-A-0111",
+        "MF-A-0060",
+        "MF-A-0061",
+        "MF-A-0062"
+      ],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P1-MF04",
+      "line": 32,
+      "cells": [
+        "Def.3.2–3.10,3.19–3.21; Thm.3.1",
+        "Consolidate",
+        "MF-A-0112,MF-A-0113; MF-A-0004,MF-A-0055,MF-A-0056,MF-A-0062",
+        "Antichain meet and compatible class normalization; no invented primitive subtype."
+      ],
+      "canonical_ids": [
+        "MF-A-0112",
+        "MF-A-0113",
+        "MF-A-0004",
+        "MF-A-0055",
+        "MF-A-0056",
+        "MF-A-0062"
+      ],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P1-MF05",
+      "line": 33,
+      "cells": [
+        "Def.4.5; Lemmas4.1–4.2",
+        "New scoped theorem",
+        "MF-A-0114; MF-A-0001,MF-A-0036,MF-A-0049",
+        "Positive semantic duality; canonical countermodel not explicit negation."
+      ],
+      "canonical_ids": [
+        "MF-A-0114",
+        "MF-A-0001",
+        "MF-A-0036",
+        "MF-A-0049"
+      ],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P1-MF06",
+      "line": 34,
+      "cells": [
+        "Def.4.1,4.6–4.7; Thms.4.3,4.5",
+        "Reuse/qualify",
+        "MF-A-0050,MF-A-0051,MF-A-0059,MF-A-0060,MF-A-0045; MF-A-0114",
+        "Φ vs Ψ; source top/UNA/bans and absent constants residual."
+      ],
+      "canonical_ids": [
+        "MF-A-0050",
+        "MF-A-0051",
+        "MF-A-0059",
+        "MF-A-0060",
+        "MF-A-0045",
+        "MF-A-0114"
+      ],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P1-MF07",
+      "line": 35,
+      "cells": [
+        "§2.2.3; Ch.5–7",
+        "Reuse/refine",
+        "MF-A-0021,MF-A-0025,MF-A-0060; MF-A-0116,MF-A-0118",
+        "Decision, witness, count, projection, applicability and cutoff separate."
+      ],
+      "canonical_ids": [
+        "MF-A-0021",
+        "MF-A-0025",
+        "MF-A-0060",
+        "MF-A-0116",
+        "MF-A-0118"
+      ],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P2-MF01",
+      "line": 36,
+      "cells": [
+        "Def.5.1; Thms.5.1–5.6",
+        "Reuse/refine",
+        "MF-A-0009,MF-A-0021,MF-A-0053,MF-A-0062; MF-A-0116,MF-A-0117",
+        "Decision vs parsimonious vs witness reduction; reverse domains/isolates and Boolean head guards."
+      ],
+      "canonical_ids": [
+        "MF-A-0009",
+        "MF-A-0021",
+        "MF-A-0053",
+        "MF-A-0062",
+        "MF-A-0116",
+        "MF-A-0117"
+      ],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P2-MF02",
+      "line": 37,
+      "cells": [
+        "§5.4.3; Prop.7.5",
+        "New scoped proposition",
+        "MF-A-0116; MF-A-0020,MF-A-0021",
+        "Exact independent fibers; not independent-evidence count."
+      ],
+      "canonical_ids": [
+        "MF-A-0116",
+        "MF-A-0020",
+        "MF-A-0021"
+      ],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P2-MF03",
+      "line": 38,
+      "cells": [
+        "Def.6.6; Props.6.3,6.5",
+        "New scoped proposition",
+        "MF-A-0117; MF-A-0025,MF-A-0043",
+        "Pruning sound, termination finite, nonempty support insufficient."
+      ],
+      "canonical_ids": [
+        "MF-A-0117",
+        "MF-A-0025",
+        "MF-A-0043"
+      ],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P2-MF04",
+      "line": 39,
+      "cells": [
+        "Def.7.2; Props.7.8–7.10",
+        "New scoped proposition",
+        "MF-A-0118; MF-A-0117,MF-A-0116",
+        "Running intersection, full separator tuples; weighted not projected-distinct count."
+      ],
+      "canonical_ids": [
+        "MF-A-0118",
+        "MF-A-0117",
+        "MF-A-0116"
+      ],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P2-MF05",
+      "line": 40,
+      "cells": [
+        "Prop.2.10; Def.8.2; Props.8.2–8.3",
+        "New reconstruction",
+        "MF-A-0119; MF-A-0115,MF-A-0112",
+        "Raw finite weak product all minimal upper labels and cross-fiber tuples."
+      ],
+      "canonical_ids": [
+        "MF-A-0119",
+        "MF-A-0115",
+        "MF-A-0112"
+      ],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P2-MF06",
+      "line": 41,
+      "cells": [
+        "Thm.8.1; Prop.8.9",
+        "New counterexample",
+        "MF-A-0120; MF-A-0015,MF-A-0055,MF-A-0056",
+        "Compatible partition insufficient for specified map."
+      ],
+      "canonical_ids": [
+        "MF-A-0120",
+        "MF-A-0015",
+        "MF-A-0055",
+        "MF-A-0056"
+      ],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P2-MF07",
+      "line": 42,
+      "cells": [
+        "§8.1–8.5",
+        "Reuse + defer merge profile",
+        "MF-A-0119,MF-A-0115,MF-A-0120; MF-A-0034,MF-A-0053,MF-A-0108",
+        "Maximal vs maximum; actual joins and optimization deferred SG07/MRB-010."
+      ],
+      "canonical_ids": [
+        "MF-A-0119",
+        "MF-A-0115",
+        "MF-A-0120",
+        "MF-A-0034",
+        "MF-A-0053",
+        "MF-A-0108"
+      ],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P3-MF01",
+      "line": 43,
+      "cells": [
+        "Def.9.12; Thm.9.1",
+        "New scoped theorem",
+        "MF-A-0121; MF-A-0017,MF-A-0024,MF-A-0062",
+        "Owner and context maps; no leakage or Alpha equivalence."
+      ],
+      "canonical_ids": [
+        "MF-A-0121",
+        "MF-A-0017",
+        "MF-A-0024",
+        "MF-A-0062"
+      ],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P3-MF02",
+      "line": 44,
+      "cells": [
+        "Defs.10.6–10.7; Thms.10.1–10.2",
+        "New scoped rule candidate",
+        "MF-A-0122; MF-A-0019,MF-A-0041,MF-A-0042,MF-A-0048,MF-A-0049",
+        "Frontier, fresh witness, delta/normalization; no source evidence fabrication."
+      ],
+      "canonical_ids": [
+        "MF-A-0122",
+        "MF-A-0019",
+        "MF-A-0041",
+        "MF-A-0042",
+        "MF-A-0048",
+        "MF-A-0049"
+      ],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P3-MF03",
+      "line": 45,
+      "cells": [
+        "Def.10.12; Props.10.5–10.10",
+        "New scoped theorem",
+        "MF-A-0123; MF-A-0025,MF-A-0039,MF-A-0042,MF-A-0043",
+        "Fullness/finite expansion vs runtime stop; SCC/chase restriction."
+      ],
+      "canonical_ids": [
+        "MF-A-0123",
+        "MF-A-0025",
+        "MF-A-0039",
+        "MF-A-0042",
+        "MF-A-0043"
+      ],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P3-MF04",
+      "line": 46,
+      "cells": [
+        "Defs.11.1–11.3; Prop.11.9",
+        "New scoped proposition",
+        "MF-A-0124,MF-A-0123; MF-A-0050,MF-A-0052,MF-A-0053",
+        "Quantified core vs occurrence constraints; restoration and negative pattern."
+      ],
+      "canonical_ids": [
+        "MF-A-0124",
+        "MF-A-0123",
+        "MF-A-0050",
+        "MF-A-0052",
+        "MF-A-0053"
+      ],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P3-MF05",
+      "line": 47,
+      "cells": [
+        "Defs.11.4–11.5",
+        "Reuse/refine",
+        "MF-A-0092,MF-A-0093,MF-A-0094,MF-A-0052,MF-A-0071; MF-A-0124",
+        "Admissible path each state; endpoints insufficient; additive evolution not general edits."
+      ],
+      "canonical_ids": [
+        "MF-A-0092",
+        "MF-A-0093",
+        "MF-A-0094",
+        "MF-A-0052",
+        "MF-A-0071",
+        "MF-A-0124"
+      ],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P3-MF06",
+      "line": 48,
+      "cells": [
+        "Defs.12.5–12.9; Thms.12.2,12.3,12.7",
+        "New scoped theorem/counterexample",
+        "MF-A-0125; MF-A-0023,MF-A-0028,MF-A-0029,MF-A-0036,MF-A-0045,MF-A-0049",
+        "Polarity order, explicit vs absent negative, ∀completion∃map not one witness."
+      ],
+      "canonical_ids": [
+        "MF-A-0125",
+        "MF-A-0023",
+        "MF-A-0028",
+        "MF-A-0029",
+        "MF-A-0036",
+        "MF-A-0045",
+        "MF-A-0049"
+      ],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P3-MF07",
+      "line": 49,
+      "cells": [
+        "Defs.13.1–13.3; §13.3.2",
+        "Reuse/refine + defer annotation profile",
+        "MF-A-0014,MF-A-0009,MF-A-0034,MF-A-0053,MF-A-0060,MF-A-0062; MF-A-0121",
+        "Module inclusion declared; suggestions not facts; transformed retrieval not original entailment."
+      ],
+      "canonical_ids": [
+        "MF-A-0014",
+        "MF-A-0009",
+        "MF-A-0034",
+        "MF-A-0053",
+        "MF-A-0060",
+        "MF-A-0062",
+        "MF-A-0121"
+      ],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    }
+  ],
+  "historical_sg_r03_oi_routes": [
+    {
+      "local_id": "SG-R03-P1-OI01",
+      "line": 98,
+      "cells": [
+        "MRB-010; OI-09/13/14",
+        "Ordered role adapter and independent round trip"
+      ],
+      "canonical_ids": [],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P1-OI02",
+      "line": 99,
+      "cells": [
+        "CRB-002, MRB-010; OI-09/13/14",
+        "Marker/UNA/coref/provenance"
+      ],
+      "canonical_ids": [],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P1-OI03",
+      "line": 100,
+      "cells": [
+        "MRB-001/010; OI-15 C7",
+        "Bans vs inconsistency, top/empty and declared ontology"
+      ],
+      "canonical_ids": [],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P1-OI04",
+      "line": 101,
+      "cells": [
+        "MRB-010",
+        "Weak product reconstructed, inverse folding/source errata independent review"
+      ],
+      "canonical_ids": [],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P1-OI05",
+      "line": 102,
+      "cells": [
+        "MRB-010; OI-02/03/06/08/11",
+        "Independent verifier, negative receipts, budgets"
+      ],
+      "canonical_ids": [],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P1-OI06",
+      "line": 103,
+      "cells": [
+        "MRB-010",
+        "P2 advanced CSP/tractability; actual structural recognition open"
+      ],
+      "canonical_ids": [],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P1-OI07",
+      "line": 104,
+      "cells": [
+        "MRB-010, CRB-007",
+        "Routing done; independent qualification and actual correspondence pending"
+      ],
+      "canonical_ids": [],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P2-OI01",
+      "line": 105,
+      "cells": [
+        "MRB-010; OI-09/13/14",
+        "Translation fidelity/output modes"
+      ],
+      "canonical_ids": [],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P2-OI02",
+      "line": 106,
+      "cells": [
+        "MRB-010; OI-02/03/06/08/11",
+        "Negative certs, memory/time/abort"
+      ],
+      "canonical_ids": [],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P2-OI03",
+      "line": 107,
+      "cells": [
+        "MRB-010",
+        "Width, recognition, semantic optimization"
+      ],
+      "canonical_ids": [],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P2-OI04",
+      "line": 108,
+      "cells": [
+        "MRB-010, CRB-002",
+        "Raw product scope; extended SG/signature and core open"
+      ],
+      "canonical_ids": [],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P2-OI05",
+      "line": 109,
+      "cells": [
+        "MRB-010, CRB-002/007",
+        "Merge policy and label/partition replay"
+      ],
+      "canonical_ids": [],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P2-OI06",
+      "line": 110,
+      "cells": [
+        "MRB-010",
+        "Source corrections preserved; no confirmed errata"
+      ],
+      "canonical_ids": [],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P2-OI07",
+      "line": 111,
+      "cells": [
+        "MRB-001/005/010",
+        "P3 extensions examined; exact source obligations remain"
+      ],
+      "canonical_ids": [],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P3-OI01",
+      "line": 112,
+      "cells": [
+        "MRB-010, CRB-002; OI-09/13/14",
+        "Full NTG scoped encoding"
+      ],
+      "canonical_ids": [],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P3-OI02",
+      "line": 113,
+      "cells": [
+        "MRB-001/005/010; OI-15 C7",
+        "Existential replay and source proof"
+      ],
+      "canonical_ids": [],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P3-OI03",
+      "line": 114,
+      "cells": [
+        "MRB-001/005/010; OI-02/03/06/08/11",
+        "Termination, chase, resource governance"
+      ],
+      "canonical_ids": [],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P3-OI04",
+      "line": 115,
+      "cells": [
+        "MRB-010; OI-15 C7",
+        "Positive core/occurrence obligations and restoration"
+      ],
+      "canonical_ids": [],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P3-OI05",
+      "line": 116,
+      "cells": [
+        "MRB-010, CRB-007; OI-05/07/15",
+        "Path checks, remediation authority, rollback"
+      ],
+      "canonical_ids": [],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P3-OI06",
+      "line": 117,
+      "cells": [
+        "MRB-001/010; OI-10/15 C7",
+        "PG polarity/identity/completion/arity"
+      ],
+      "canonical_ids": [],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    },
+    {
+      "local_id": "SG-R03-P3-OI07",
+      "line": 118,
+      "cells": [
+        "MRB-010, CRB-001/002/004/007; OI-15 C10",
+        "Modular annotation/approximation authority"
+      ],
+      "canonical_ids": [],
+      "state": "HISTORICAL_ROUTE_RETAINED_NOT_QUALIFIED"
+    }
+  ],
+  "remaining_text_partition": [
+    {
+      "key": "SG-P01",
+      "title": "SG01/SG02 representation and conceptual graphs",
+      "scope": "Next B08; split SG01 and SG02/SG-R03 as needed. Exact role-labelled carrier, normalized typed CG, projection and finite matching. No native claim.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": []
+    },
+    {
+      "key": "SG-P02",
+      "title": "SG03 Alpha and SG-R05",
+      "scope": "Boolean regions, cuts, proof steps and cuts-only forests; native proof and source-specific P2/P3 unresolved.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": [
+        {
+          "id": "M1A-M-0141",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R05/R6-SG_SG-R05_Pass1.md",
+          "blob": "f3a16755986fa97205eb7f3834597c9612d0e779"
+        },
+        {
+          "id": "M1A-M-0155",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG03/R6-SG_SG03_Pass1.md",
+          "blob": "e1e336ea72a865c9f3b845e8c425f60427ac2fde"
+        },
+        {
+          "id": "M1A-M-0156",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG03/R6-SG_SG03_Pass2.md",
+          "blob": "270dda374c7b682e5936767cfdf50a0faa7c2978"
+        },
+        {
+          "id": "M1A-M-0157",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG03/R6-SG_SG03_Pass3.md",
+          "blob": "386abc456ed76b32e6fc51e1c4ca588012ca1b78"
+        }
+      ]
+    },
+    {
+      "key": "SG-P03",
+      "title": "SG04 Beta",
+      "scope": "Scoped existential/coreference, region binding, proof obligations. Modern figure and depth-four/third-unary scope limits.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": [
+        {
+          "id": "M1A-M-0081",
+          "path": "docs/research/semantic-engine/SG04-three-pass-reconciliation.md",
+          "blob": "74bfaf717c92d6ee647509de7c7c83d098c517e3"
+        },
+        {
+          "id": "M1A-M-0163",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/R6-SG_SG04_Pass1.md",
+          "blob": "1a6c9046389b08ef94ba8083041c752243fb70e9"
+        },
+        {
+          "id": "M1A-M-0164",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/R6-SG_SG04_Pass2.md",
+          "blob": "cee6c05205b3725d2cd0904a439eaa5a4c06c4b3"
+        },
+        {
+          "id": "M1A-M-0165",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/R6-SG_SG04_Pass3.md",
+          "blob": "844f858627bc0fd0c67d712d29e468b4ccb937e6"
+        }
+      ]
+    },
+    {
+      "key": "SG-P04",
+      "title": "SG05 rules and constraints",
+      "scope": "Named positive closure versus gated evolution, restoration and negative certificates; no unrestricted fresh existential.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": [
+        {
+          "id": "M1A-M-0082",
+          "path": "docs/research/semantic-engine/SG05-three-pass-reconciliation.md",
+          "blob": "c9efc1b7ef6c3f7dff20d5dec61c9098d45633f8"
+        },
+        {
+          "id": "M1A-M-0172",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/R6-SG_SG05_Pass1.md",
+          "blob": "b8363e1761b19c666291df4d5110575843d6ec71"
+        },
+        {
+          "id": "M1A-M-0173",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/R6-SG_SG05_Pass2.md",
+          "blob": "e89fb74cee0574afb08b4444710764969b827274"
+        },
+        {
+          "id": "M1A-M-0174",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/R6-SG_SG05_Pass3.md",
+          "blob": "2e13427542e236f77671ffa2da7279b124f82cbf"
+        }
+      ]
+    },
+    {
+      "key": "SG-P05",
+      "title": "SG06 term graphs",
+      "scope": "Unfolding, sharing, strict evaluation, rewrites, confluence and narrowing; preserve nine-vs-six template deviation.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": [
+        {
+          "id": "M1A-M-0083",
+          "path": "docs/research/semantic-engine/SG06-three-pass-reconciliation.md",
+          "blob": "627818cb9034d91b796a14f725f4610bff849686"
+        },
+        {
+          "id": "M1A-M-0181",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/R6-SG_SG06_Pass1.md",
+          "blob": "9f174079d5b5977cd6dd56bafdf75542fa986588"
+        },
+        {
+          "id": "M1A-M-0182",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/R6-SG_SG06_Pass2.md",
+          "blob": "8e0eeea1876c4e52a61f83dcc61e980dc12a66c4"
+        },
+        {
+          "id": "M1A-M-0183",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/R6-SG_SG06_Pass3.md",
+          "blob": "eb3d3582352a70ac11a5d7b6eebe21167610f344"
+        }
+      ]
+    },
+    {
+      "key": "SG-P06",
+      "title": "SG07 monic graph transformation",
+      "scope": "Pushout/interface, dangling, frame/track, critical overlap, independence and strong join; no unrestricted DPO.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": [
+        {
+          "id": "M1A-M-0084",
+          "path": "docs/research/semantic-engine/SG07-three-pass-reconciliation.md",
+          "blob": "adb883f86850ffe506cd87a01d9f8cf6b8126f22"
+        },
+        {
+          "id": "M1A-M-0190",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/R6-SG_SG07_Pass1.md",
+          "blob": "d86b5af6797486487e9a57645aedcbc1a77aedd0"
+        },
+        {
+          "id": "M1A-M-0191",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/R6-SG_SG07_Pass2.md",
+          "blob": "ae97ee9964189b3fd5cd9495ec6e3dea20c690bb"
+        },
+        {
+          "id": "M1A-M-0192",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/R6-SG_SG07_Pass3.md",
+          "blob": "d52783ff5f6072b847dcc41e008d854e5bd44c40"
+        }
+      ]
+    },
+    {
+      "key": "SG-P07",
+      "title": "SG-R09 supplemental attributed/temporal",
+      "scope": "Guard and NAC, attribute fibers, temporal and abstraction obligations; native original grammar blocked.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": [
+        {
+          "id": "M1A-M-0144",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG-R09-supplemental-research-proposal.md",
+          "blob": "2f735ee90a4103588102f67aa14f6a534e4161c0"
+        },
+        {
+          "id": "M1A-M-0145",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG-R09-three-pass-reconciliation.md",
+          "blob": "4d5bfde1144ad3d917422e2a12cdc937a4058665"
+        },
+        {
+          "id": "M1A-M-0146",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG-R09_Pass1.md",
+          "blob": "2766d605d26ad4def39d8c1f61c07016c3ad3923"
+        },
+        {
+          "id": "M1A-M-0147",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG-R09_Pass2.md",
+          "blob": "5d90bf3fa481bf0e8e63e407899bb600597b7204"
+        },
+        {
+          "id": "M1A-M-0148",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG-R09_Pass3.md",
+          "blob": "0ac7b07cabfa1f0cb41ca07c55b2a89e9d3e1827"
+        }
+      ]
+    },
+    {
+      "key": "SG-P08",
+      "title": "SG08 synthesis and adversarial clarification",
+      "scope": "Profile matrix, receipt/refusal, RR/RE, representation transport; preserve exceptional third-pass authorization.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": [
+        {
+          "id": "M1A-M-0085",
+          "path": "docs/research/semantic-engine/SG08-three-pass-reconciliation.md",
+          "blob": "f06c3c21397d71614d05e4128fb82826c4ed6077"
+        },
+        {
+          "id": "M1A-M-0086",
+          "path": "docs/research/semantic-engine/SG08-two-pass-reconciliation.md",
+          "blob": "db22684c69976efedb7718c01b3062abdcf19f40"
+        },
+        {
+          "id": "M1A-M-0199",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass1.md",
+          "blob": "28ee962bfea2b2f1ecce8a277477dc14aeabb7b6"
+        },
+        {
+          "id": "M1A-M-0200",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass2.md",
+          "blob": "7510eca3981389810ec91e698f753d441b72d59e"
+        },
+        {
+          "id": "M1A-M-0201",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass3.md",
+          "blob": "923cfb24d17e9a0790b81b90197fce8ee291727a"
+        }
+      ]
+    },
+    {
+      "key": "SG-P09",
+      "title": "SKG16 original passes",
+      "scope": "Three original report bodies, reconcile with B04 crosswalk and evidence limits; no automatic fourth pass.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": [
+        {
+          "id": "M1A-M-0210",
+          "path": "docs/research/semantic-engine/supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass1.md",
+          "blob": "caef0bc97b354379ec7e96147d1a9c939830c9ad"
+        },
+        {
+          "id": "M1A-M-0211",
+          "path": "docs/research/semantic-engine/supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass2.md",
+          "blob": "dd4f3e380992d5c5bdeee5fd073bf00dc8843085"
+        },
+        {
+          "id": "M1A-M-0212",
+          "path": "docs/research/semantic-engine/supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass3.md",
+          "blob": "7808ac229b4dd57a99dae3a70ba2f08c92c50673"
+        }
+      ]
+    },
+    {
+      "key": "S-RES-01",
+      "title": "R5 packet and roadmap residuals",
+      "scope": "Remaining packet-level routing, crosswalk, source register and selected roadmap. Metadata not content closure.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": [
+        {
+          "id": "M1A-M-0036",
+          "path": "docs/research/semantic-engine/Literature-review-proposal-R5.md",
+          "blob": "e3ce0c1fae25112c002340a1c7bc712c6f3c4afb"
+        },
+        {
+          "id": "M1A-M-0038",
+          "path": "docs/research/semantic-engine/OI-crosswalk.md",
+          "blob": "8b08bad671819011d97660b84bab46e86d20f14b"
+        },
+        {
+          "id": "M1A-M-0039",
+          "path": "docs/research/semantic-engine/Pre-review-R3.md",
+          "blob": "c5186b2457d3b555a2b86c58b875dc58002472a5"
+        },
+        {
+          "id": "M1A-M-0047",
+          "path": "docs/research/semantic-engine/S02.md",
+          "blob": "b3f90a866a1bcc79ed99f5b2f7e36e3d46f4d8ae"
+        },
+        {
+          "id": "M1A-M-0048",
+          "path": "docs/research/semantic-engine/S03-I-Corcoran.md",
+          "blob": "f43d373d9f15bc2a78a4553f83c7540131a07cf8"
+        },
+        {
+          "id": "M1A-M-0051",
+          "path": "docs/research/semantic-engine/S03.md",
+          "blob": "49159b3509318629695b63c3803d26be2016dae7"
+        },
+        {
+          "id": "M1A-M-0053",
+          "path": "docs/research/semantic-engine/S04.md",
+          "blob": "5f39afebbd78934fa00188d32f8970619b4865e8"
+        },
+        {
+          "id": "M1A-M-0055",
+          "path": "docs/research/semantic-engine/S05.md",
+          "blob": "f52f3fe5f8dc84ace9b34c7fd38de47cef0ac3fb"
+        },
+        {
+          "id": "M1A-M-0058",
+          "path": "docs/research/semantic-engine/S06.md",
+          "blob": "0cf0eaf2213476f942d894d844bd954dc07fc2e3"
+        },
+        {
+          "id": "M1A-M-0060",
+          "path": "docs/research/semantic-engine/S07.md",
+          "blob": "4bd21ddeb003916d50632a1618c3fcb01525c283"
+        },
+        {
+          "id": "M1A-M-0063",
+          "path": "docs/research/semantic-engine/S08-B-belief-systems.md",
+          "blob": "016b52862b2bff5b5b77dc5c0566d6c9b6b14b7f"
+        },
+        {
+          "id": "M1A-M-0065",
+          "path": "docs/research/semantic-engine/S08.md",
+          "blob": "ac6b6329e8e4cb7b9f0c19db4b1e974822acab1b"
+        },
+        {
+          "id": "M1A-M-0067",
+          "path": "docs/research/semantic-engine/S09.md",
+          "blob": "0413283648cf86ef7f258de3f15919584bc339ee"
+        },
+        {
+          "id": "M1A-M-0069",
+          "path": "docs/research/semantic-engine/S10.md",
+          "blob": "701f3c15dbb80db94c39423dbea46d9b343fbab1"
+        },
+        {
+          "id": "M1A-M-0071",
+          "path": "docs/research/semantic-engine/S11.md",
+          "blob": "71fa861360f4c2452974d6a2b8e1e67b00e1c6d0"
+        },
+        {
+          "id": "M1A-M-0073",
+          "path": "docs/research/semantic-engine/S12.md",
+          "blob": "fa8f916af262fcd5f56569df7cc788302b3e4bf4"
+        },
+        {
+          "id": "M1A-M-0088",
+          "path": "docs/research/semantic-engine/Source-register.md",
+          "blob": "4252d1d3dd41c394aada2ab9ca7ccab33a034f64"
+        },
+        {
+          "id": "M1A-M-0089",
+          "path": "docs/research/semantic-engine/Source-review-R4.md",
+          "blob": "779c55592e7c3c86a28d3944746a6303dedac421"
+        }
+      ]
+    },
+    {
+      "key": "S-RES-02",
+      "title": "Primary examination residual PE-01–12",
+      "scope": "Targeted historical source review and deduplication, not wholesale replay.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": [
+        {
+          "id": "M1A-M-0097",
+          "path": "docs/research/semantic-engine/primary-examination/PE-01-U01-meanings-of-implication.md",
+          "blob": "6f98d7a08c7c514849b444929755da72dbcdcc23"
+        },
+        {
+          "id": "M1A-M-0099",
+          "path": "docs/research/semantic-engine/primary-examination/PE-03-U05-schema.md",
+          "blob": "6e549bcd78beac7ef30fc7fa66a4b8fb6aeef480"
+        },
+        {
+          "id": "M1A-M-0100",
+          "path": "docs/research/semantic-engine/primary-examination/PE-04-U07-truth-and-consequence-preservation.md",
+          "blob": "84e8ea4b6d9af2648e1809610d9a3a39dbbff6c0"
+        },
+        {
+          "id": "M1A-M-0101",
+          "path": "docs/research/semantic-engine/primary-examination/PE-05-U06-tarski-t-schema-tautology.md",
+          "blob": "e89a7e139c09a0ebc1e31f6e374d9f8313fdeaee"
+        },
+        {
+          "id": "M1A-M-0102",
+          "path": "docs/research/semantic-engine/primary-examination/PE-06-U13-surprises-in-logic.md",
+          "blob": "999a4f60858712d393c9d7dcf3fe40fc7c49fed4"
+        },
+        {
+          "id": "M1A-M-0103",
+          "path": "docs/research/semantic-engine/primary-examination/PE-07-U22-reasoning-about-knowledge-and-belief.md",
+          "blob": "22284266d4ffd0f4446a9683c49b771cf1141c85"
+        },
+        {
+          "id": "M1A-M-0104",
+          "path": "docs/research/semantic-engine/primary-examination/PE-08-U21-contraction-and-revision-functions.md",
+          "blob": "08d77a4f3fa2afcd184265d4778dd80c6e000432"
+        },
+        {
+          "id": "M1A-M-0105",
+          "path": "docs/research/semantic-engine/primary-examination/PE-09-U30-using-truth-maintenance-systems.md",
+          "blob": "dec1c1ee006cb3689e1c08c00c9bf7fb67c8da8f"
+        },
+        {
+          "id": "M1A-M-0106",
+          "path": "docs/research/semantic-engine/primary-examination/PE-10-U25-formal-epistemology.md",
+          "blob": "a4231629a817ba08c2a66e1c5c2c9049c7d067a0"
+        },
+        {
+          "id": "M1A-M-0107",
+          "path": "docs/research/semantic-engine/primary-examination/PE-11-U23-formal-representations-of-belief.md",
+          "blob": "92c5ab3db9145a12a315a95eac4f680098b73db4"
+        },
+        {
+          "id": "M1A-M-0108",
+          "path": "docs/research/semantic-engine/primary-examination/PE-12-U24-formal-representations-of-belief-historical.md",
+          "blob": "97b1633f4851c6ec8887650728bba4bf6a2476c2"
+        }
+      ]
+    },
+    {
+      "key": "S-RES-03",
+      "title": "Primary examination residual PE-13–22",
+      "scope": "Targeted historical source review and deduplication, not wholesale replay.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": [
+        {
+          "id": "M1A-M-0109",
+          "path": "docs/research/semantic-engine/primary-examination/PE-13-U04-meanings-of-form.md",
+          "blob": "278511a473ce028931772925e7e97dc3dde6d295"
+        },
+        {
+          "id": "M1A-M-0110",
+          "path": "docs/research/semantic-engine/primary-examination/PE-14-U15-meanings-of-word.md",
+          "blob": "bbde7b91158fd9753be35491c73fd8e0ca6d7e93"
+        },
+        {
+          "id": "M1A-M-0111",
+          "path": "docs/research/semantic-engine/primary-examination/PE-15-U16-equality-and-identity.md",
+          "blob": "3f0eda3766b4eebd9bd0e5e44cfbe468c062f4e4"
+        },
+        {
+          "id": "M1A-M-0113",
+          "path": "docs/research/semantic-engine/primary-examination/PE-17-U08-conditions-and-consequences.md",
+          "blob": "a88ee666722c884a81bfa45eaf68504ba8ae811a"
+        },
+        {
+          "id": "M1A-M-0114",
+          "path": "docs/research/semantic-engine/primary-examination/PE-18-U09-counterarguments-and-counterexamples.md",
+          "blob": "9ff035dd574e67bea2320d26feb14e71ba86e170"
+        },
+        {
+          "id": "M1A-M-0115",
+          "path": "docs/research/semantic-engine/primary-examination/PE-19-U10-complete-enumerative-inductions.md",
+          "blob": "f0a05d7707506b8a76edad1cbe18eb38287c0816"
+        },
+        {
+          "id": "M1A-M-0116",
+          "path": "docs/research/semantic-engine/primary-examination/PE-20-U11-information-recovery-problems.md",
+          "blob": "52ac270b6e432d54bfde4d5744b034c08df69543"
+        },
+        {
+          "id": "M1A-M-0117",
+          "path": "docs/research/semantic-engine/primary-examination/PE-21-U12-meanings-of-hypothesis.md",
+          "blob": "4248c8be3760d60e2867daaf27fbc75015ecb859"
+        },
+        {
+          "id": "M1A-M-0118",
+          "path": "docs/research/semantic-engine/primary-examination/PE-22-U14-meanings-of-non-sequitur.md",
+          "blob": "941e2433452e4e6e8a28fb14fe05f2a498e5aef4"
+        }
+      ]
+    },
+    {
+      "key": "S-RES-04",
+      "title": "Primary examination residual PE-23–32",
+      "scope": "Targeted historical source review and deduplication, not wholesale replay.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": [
+        {
+          "id": "M1A-M-0119",
+          "path": "docs/research/semantic-engine/primary-examination/PE-23-U20-disbelief-logic-complements-belief-logic.md",
+          "blob": "8de6bb3bed3fcaefbc165beaa41370e216a91a57"
+        },
+        {
+          "id": "M1A-M-0120",
+          "path": "docs/research/semantic-engine/primary-examination/PE-24-U18-an-essay-on-knowledge-and-belief.md",
+          "blob": "d89e59ee77eb31e50630eed2de82451ff891560e"
+        },
+        {
+          "id": "M1A-M-0121",
+          "path": "docs/research/semantic-engine/primary-examination/PE-25-U19-investigating-knowledge-and-opinion.md",
+          "blob": "a4f5b9644599770a1d7e66e6b1d42694b2fa0e96"
+        },
+        {
+          "id": "M1A-M-0123",
+          "path": "docs/research/semantic-engine/primary-examination/PE-27-U26-imprecision-and-representation-of-belief.md",
+          "blob": "74135d726c81ff70851ec13872174a7d9523efcc"
+        },
+        {
+          "id": "M1A-M-0124",
+          "path": "docs/research/semantic-engine/primary-examination/PE-28-U27-a-glimpse-of-truth-maintenance.md",
+          "blob": "61d55534a1d90502a9a0f5e994044905b2570425"
+        },
+        {
+          "id": "M1A-M-0125",
+          "path": "docs/research/semantic-engine/primary-examination/PE-29-U28-a-truth-maintenance-system.md",
+          "blob": "edb17ded2e2bdf2634c41253dc5bf6d221f46278"
+        },
+        {
+          "id": "M1A-M-0126",
+          "path": "docs/research/semantic-engine/primary-examination/PE-30-U29-an-assumption-based-tms.md",
+          "blob": "31f35e3f3dcd0dc17ca726b5514f15574965e9cb"
+        },
+        {
+          "id": "M1A-M-0127",
+          "path": "docs/research/semantic-engine/primary-examination/PE-31-U31-standards-for-belief-representations-in-llms.md",
+          "blob": "475d639686a02659f1a8da79edff13ad1e433f0a"
+        },
+        {
+          "id": "M1A-M-0128",
+          "path": "docs/research/semantic-engine/primary-examination/PE-32-U32-schemata-and-sequential-thought-processes-in-pdp-models.md",
+          "blob": "8f93f96a972f8a89efd22e772a952646784989fe"
+        }
+      ]
+    },
+    {
+      "key": "S-RES-05",
+      "title": "Research register/backlog/synthesis residuals",
+      "scope": "Other registry, synthesis, research backlog and index content; preserve exact source identity.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": [
+        {
+          "id": "M1A-M-0043",
+          "path": "docs/research/semantic-engine/README.md",
+          "blob": "3312f17dfbd471e5a62d4bcc6f1c5ad171154a74"
+        },
+        {
+          "id": "M1A-M-0090",
+          "path": "docs/research/semantic-engine/primary-examination/Conceptual-research-backlog.md",
+          "blob": "21dcaccb67bdbb6519c5b831298a68584a8ec247"
+        },
+        {
+          "id": "M1A-M-0094",
+          "path": "docs/research/semantic-engine/primary-examination/MF-research-backlog.md",
+          "blob": "b806c3308147d4cabb13dd02acffd3b1c13e16bd"
+        },
+        {
+          "id": "M1A-M-0129",
+          "path": "docs/research/semantic-engine/primary-examination/Primary-examination-synthesis.md",
+          "blob": "6c1c00203b98a5b72a11720247cf152a0d10d19b"
+        },
+        {
+          "id": "M1A-M-0130",
+          "path": "docs/research/semantic-engine/primary-examination/README.md",
+          "blob": "581c8f240d48de647234bd80e91606df5b2c06b7"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "prior_graph": 129,
+    "prior_logic": 129,
+    "prior_semantic": 107,
+    "new_semantic_groups": 18,
+    "semantic_groups": 125,
+    "combined_provisional_groups": 383,
+    "existing_reuse": 8,
+    "queued": 15,
+    "deferred": 3,
+    "canonical_candidates": 169,
+    "historical_groups": 452,
+    "canonical_delta": 0,
+    "semantic_manifest_total": 177,
+    "semantic_text": 126,
+    "semantic_evidence": 51,
+    "new_distinct_ids_with_reading": 6,
+    "new_read_for_intake": 1,
+    "new_partial": 5,
+    "distinct_ids_with_reading": 87,
+    "read_for_intake": 45,
+    "partial": 42,
+    "unread_semantic_text": 85,
+    "linked_evidence_deferred": 51,
+    "cross_stream_residual": 106,
+    "graph_residual": 239,
+    "packet_counts": {
+      "SG-P01": 0,
+      "SG-P02": 4,
+      "SG-P03": 4,
+      "SG-P04": 4,
+      "SG-P05": 4,
+      "SG-P06": 4,
+      "SG-P07": 5,
+      "SG-P08": 5,
+      "SG-P09": 3,
+      "S-RES-01": 18,
+      "S-RES-02": 11,
+      "S-RES-03": 9,
+      "S-RES-04": 9,
+      "S-RES-05": 5
+    },
+    "historical_sg_r03_mf_routes": 21,
+    "historical_sg_r03_oi_routes": 21
+  },
+  "source_anomalies": [
+    {
+      "source": "M1A-M-0132",
+      "lines": "71–83",
+      "note": "Source-reported inverse folding, insufficient general meet/top lattice inference, canonical model dummy/top, marker/ban semantics, formula/figure discrepancy; retain previous B08 qualifications."
+    },
+    {
+      "source": "M1A-M-0133",
+      "lines": "67–81",
+      "note": "Weak product reconstruction raw finite BG only; literal Thm8.1(2) specified-map counterexamples, Prop8.9 relation restriction omission, c2h isolated domain, duplicate atoms/Boolean head. No author-confirmed errata."
+    },
+    {
+      "source": "M1A-M-0134",
+      "lines": "102–114",
+      "note": "Owner index pi_J vs pi_K, empty added negative interdiction, label-strengthening measure, PG dummy/identity/arity, corrected empty-substitution truthiness in historical research code. No current production bug assertion."
+    },
+    {
+      "source": "M1A-M-0041",
+      "lines": "15–19,124–127",
+      "note": "Historical source hashes and replay claims, scope exceedance in SG-R03 and Alpha, not fresh verification. 21 historical SG-R03 OI routes preserved, no OI closure."
+    },
+    {
+      "source": "M1A-M-0042",
+      "lines": "20–48",
+      "note": "Acquisition record for all nine supplied lineages; SG-R07 garbled text and SG-R08 1998 report/1999 chapter version gap retained. Later unit sections not examined in B09."
+    }
+  ],
+  "readiness": "M1d IN_PROGRESS. SG-P01 has no unread queued text, not exhaustive source closure. Next B10 SG-P02 Alpha and SG-R05; inspect exact queued text and preserve native-proof scope and historical authorizations. Later SG05 must reconcile 0122–0125 without assuming implementation or full proof."
+}
