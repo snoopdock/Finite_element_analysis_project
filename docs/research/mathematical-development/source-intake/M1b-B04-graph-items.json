@@ -1,0 +1,840 @@
+{
+  "schema": "MDP-M1b-graph-batch-v1",
+  "batch": "MDP-M1b-B04",
+  "source_ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+  "baseline": "9ff490c3f8c8c984164ed43da9748896cf6a370f",
+  "scope": "Ten frozen records; nine full and one selected lines 1–109 of 164; preliminary mathematical intake only.",
+  "sources": {
+    "CAP": {
+      "id": "M1A-E-0586",
+      "path": "docs/decisions/ADR-012-semantic-graph-backend-capability-registry.md",
+      "blob": "c11038c6f294a1209feec6c537cdcaa85d55ac86",
+      "lines": 47,
+      "read": "1–47",
+      "status": "READ_FOR_RELEVANT_INTAKE"
+    },
+    "RES": {
+      "id": "M1A-E-0591",
+      "path": "docs/decisions/ADR-017-backend-execution-result-contract.md",
+      "blob": "7ad28f183acde91d6af7f50a5d88a9ab5011696b",
+      "lines": 78,
+      "read": "1–78",
+      "status": "READ_FOR_RELEVANT_INTAKE"
+    },
+    "NAT": {
+      "id": "M1A-E-0624",
+      "path": "docs/decisions/ADR-045-unified-native-graph-adapter-traversal.md",
+      "blob": "398f8d8d7650647fb282e429800d433ab8c1a9fe",
+      "lines": 26,
+      "read": "1–26",
+      "status": "READ_FOR_RELEVANT_INTAKE"
+    },
+    "CONF": {
+      "id": "M1A-E-0630",
+      "path": "docs/decisions/ADR-048-native-graph-backend-conformance.md",
+      "blob": "02ff1ceac5a69c6c1c8d852097132510b65055a7",
+      "lines": 36,
+      "read": "1–36",
+      "status": "READ_FOR_RELEVANT_INTAKE"
+    },
+    "E85": {
+      "id": "M1A-E-0174",
+      "path": "docs/audit-engine/AE-32C-E8.5-Native-Graph-Backend-Conformance.md",
+      "blob": "77502fae501b29c8a6d478088721f4a0ab793e13",
+      "lines": 130,
+      "read": "1–130",
+      "status": "READ_FOR_RELEVANT_INTAKE"
+    },
+    "E881": {
+      "id": "M1A-E-0178",
+      "path": "docs/audit-engine/AE-32C-E8.8.1-NetworkX-Native-Adjacency-and-Repository-Conformance.md",
+      "blob": "1e9937229f4f4a03248989d3a53d3605a5bbf03a",
+      "lines": 164,
+      "read": "1–109",
+      "status": "READ_SELECTED_EXTRACTED_PARTIAL"
+    },
+    "INT": {
+      "id": "M1A-E-0423",
+      "path": "docs/audit-engine/AE-46-S1.20-F2d.3-Effective-Intent-and-Reader-Contracts.md",
+      "blob": "61f0e57f25bba589cee901a5cef272551411422b",
+      "lines": 69,
+      "read": "1–69",
+      "status": "READ_FOR_RELEVANT_INTAKE"
+    },
+    "WIT": {
+      "id": "M1A-E-0431",
+      "path": "docs/audit-engine/AE-46-S1.20-F2f.2-Neutral-Witness-and-Consumer-Projection-Specification.md",
+      "blob": "06501058c36e6bdf2e25c35c07b638f446cd5f2f",
+      "lines": 89,
+      "read": "1–89",
+      "status": "READ_FOR_RELEVANT_INTAKE"
+    },
+    "OP": {
+      "id": "M1A-E-0442",
+      "path": "docs/audit-engine/AE-46-S1.20-F2h.2-Minimal-Computational-Operation-Contract.md",
+      "blob": "36633526d42f94b998af308b84173ddc2d75f904",
+      "lines": 37,
+      "read": "1–37",
+      "status": "READ_FOR_RELEVANT_INTAKE"
+    },
+    "ADM": {
+      "id": "M1A-E-0444",
+      "path": "docs/audit-engine/AE-46-S1.20-F2i.1-Shared-Traversal-Admission-Characterization.md",
+      "blob": "46f55ce84d1aa0a9b9d521a042d69e03d25116b2",
+      "lines": 67,
+      "read": "1–67",
+      "status": "READ_FOR_RELEVANT_INTAKE"
+    }
+  },
+  "items": [
+    {
+      "id": "MDP-G-B04-01",
+      "version": 1,
+      "locators": [
+        {
+          "source": "CAP",
+          "lines": "29–46"
+        },
+        {
+          "source": "CONF",
+          "lines": "9–21"
+        },
+        {
+          "source": "E85",
+          "lines": "7–17,44–54"
+        }
+      ],
+      "type": "Definition / correspondence problem",
+      "title": "Capability declaration versus operational capability",
+      "statement": "Define declared capability relation C_dec(b,p,o), where b includes backend/version/environment, p is admitted profile and o operation. Actual capability C_act requires a suitable realization with independently checked correspondence on that profile. Registration, importability, projection, query parity and runtime acceptance are distinct predicates.",
+      "limits": "No implication from registry presence to execution or correctness. Source profiles historical; no current installed-library assessment or ranking. Potential future capability ontology.",
+      "relatedMF": [
+        "MF-A-0060",
+        "MF-A-0062",
+        "MF-A-0014"
+      ],
+      "route": "DEFINITION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B02-06"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B04-02",
+      "version": 1,
+      "locators": [
+        {
+          "source": "RES",
+          "lines": "16–29,50–77"
+        },
+        {
+          "source": "CAP",
+          "lines": "29–46"
+        }
+      ],
+      "type": "Definition / representation contract",
+      "title": "Common result envelope with backend-specific payload",
+      "statement": "Source result envelope contains native artifact, backend identity/metadata, provenance, transformations and loss report. Own formalization as tagged sum of backend result domains with shared typed observations, not a claim all native payloads are identical or can be losslessly decoded.",
+      "limits": "Distinguish envelope grammar from mathematical interpretation, correspondence and authentication. Preserve RDF and sparse numerical result alternatives.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B02-06",
+        "MDP-G-B02-07",
+        "MDP-G-B02-18"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B04-03",
+      "version": 1,
+      "locators": [
+        {
+          "source": "NAT",
+          "lines": "12–22"
+        },
+        {
+          "source": "E85",
+          "lines": "21–42"
+        }
+      ],
+      "type": "Proposition / correspondence hypothesis",
+      "title": "Exact native read-back on a declared graph profile",
+      "statement": "Let e_b encode canonical graph G and d_b decode actual native representation with necessary side data. Exact read-back requires d_b(e_b(G))=G under stated typed equality, including isolated nodes and edge occurrence payload/multiplicity. This does not establish operation commutation.",
+      "limits": "Own mathematical formulation of source gate. Raw uniqueness, ordered occurrence inventory and runtime binding separate; equality of digests insufficient. No universal backend claim.",
+      "relatedMF": [
+        "MF-A-0015",
+        "MF-A-0016",
+        "MF-A-0062",
+        "MF-A-0009"
+      ],
+      "route": "REUSE_SCOPE_EXTENSION",
+      "relatedPrior": [
+        "MDP-G-B02-01",
+        "MDP-G-B02-06",
+        "MDP-G-B02-15"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B04-04",
+      "version": 1,
+      "locators": [
+        {
+          "source": "NAT",
+          "lines": "16"
+        },
+        {
+          "source": "CONF",
+          "lines": "33–35"
+        },
+        {
+          "source": "E85",
+          "lines": "44–54"
+        }
+      ],
+      "type": "Formalization / deferred representation profile",
+      "title": "Hybrid CSR plus semantic side channel",
+      "statement": "Represent a finite labelled multigraph by a pair (M,S) with M native sparse adjacency and S exact occurrence/metadata side data. Require explicit decoder and consistency between M's supported adjacency semantics and S; matrix alone need not determine labelled parallel occurrences.",
+      "limits": "No claim particular SciPy aggregation, zero/weight convention or storage ordering established from these sources. No proof all sparse encodings lossy. Defer exact numerical profile and native support theorem until selected.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0016",
+        "MF-A-0021",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "route": "DEFERRED_WITH_REASON",
+      "relatedPrior": [
+        "MDP-G-B01-02",
+        "MDP-G-B02-07"
+      ],
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_REASON",
+      "reactivate": "When selected mathematical prerequisite, justified source screening or application requires this profile; retain exact source and reason."
+    },
+    {
+      "id": "MDP-G-B04-05",
+      "version": 1,
+      "locators": [
+        {
+          "source": "CONF",
+          "lines": "13–27"
+        },
+        {
+          "source": "E85",
+          "lines": "32–42,114–125"
+        },
+        {
+          "source": "NAT",
+          "lines": "14–22"
+        }
+      ],
+      "type": "Proposition / equivalence formalization",
+      "title": "Operation-relative backend commutation",
+      "statement": "For admitted (G,q), define reference observation O(G,q) and decoded backend result h_b(F_b(e_b(G),q_b)). Exact operation equivalence on profile requires equal observations for every admitted input, including refusal/definedness, ordered evidence and bounds when contract includes them.",
+      "limits": "Own formula; e_b read-back alone insufficient. Finite parity tests are evidence only on tested inputs, not proof for every graph. Distinguish observation families and protected legacy output; independent result checker needed.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0055",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "route": "REUSE_SCOPE_EXTENSION",
+      "relatedPrior": [
+        "MDP-G-B01-15",
+        "MDP-G-B02-06"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B04-06",
+      "version": 1,
+      "locators": [
+        {
+          "source": "E85",
+          "lines": "9–17,32–42,100–125"
+        },
+        {
+          "source": "CONF",
+          "lines": "9–19,25–35"
+        }
+      ],
+      "type": "Formalization / negative evidence boundary",
+      "title": "Finite conformance versus universally quantified correctness",
+      "statement": "Source fixture contains five nodes, eight occurrences, parallel edges, loop, cycle and isolate; seven traversal cases repeated twice. Agreement on tested (G,q) pairs cannot establish universal agreement on unrestricted inputs without a general proof or checked exhaustive finite domain. Deterministic repeat is distinct from independent oracle.",
+      "limits": "Own formal distinction, historical 14/14 per supported local backend not new run. Mock API, real projection and actual runtime compatibility separate. Preserve optional skips and source-specific SNAP hold; no current status claim.",
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0042",
+        "MF-A-0060",
+        "MF-A-0092"
+      ],
+      "route": "RELATED_CORRESPONDENCE",
+      "relatedPrior": [
+        "MDP-G-B01-15",
+        "MDP-G-B02-22",
+        "MDP-G-B03-18"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B04-07",
+      "version": 1,
+      "locators": [
+        {
+          "source": "E881",
+          "lines": "31–51"
+        },
+        {
+          "source": "NAT",
+          "lines": "14–22"
+        }
+      ],
+      "type": "Definition / refinement obligation",
+      "title": "Hybrid native adjacency versus native whole algorithm",
+      "statement": "Source uses NetworkX succ/pred to retrieve occurrence adjacency while AE-32 implements BFS ordering, limits and evidence. Define separate primitive adjacency correspondence and traversal-control correctness; observing native adjacency is not observing native bfs_edges invocation.",
+      "limits": "Exact occurrence mapping, native lookup and actual executed algorithm must be separately observed; local lookup may coexist with full projection audit/reference work. No new proof or performance claim.",
+      "relatedMF": [
+        "MF-A-0060",
+        "MF-A-0092",
+        "MF-A-0014"
+      ],
+      "route": "RELATED_CORRESPONDENCE",
+      "relatedPrior": [
+        "MDP-G-B01-05",
+        "MDP-G-B01-15",
+        "MDP-G-B01-16"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B04-08",
+      "version": 1,
+      "locators": [
+        {
+          "source": "E881",
+          "lines": "44–51,59–69"
+        },
+        {
+          "source": "OP",
+          "lines": "15–18"
+        },
+        {
+          "source": "ADM",
+          "lines": "9,25–29"
+        }
+      ],
+      "type": "Definition / cost-model question",
+      "title": "Counters measure different work populations",
+      "statement": "Separate attempts, admitted operations, adjacency retrievals, occurrences read, examined traversal events, visited nodes, projection audits, parity calls and publication. A visited/step bound in abstract traversal does not bound preprocessing, comparison, I/O or resource consumption of whole execution.",
+      "limits": "Source exact unit definitions must be pinned for a chosen counter profile; no universal conservation identity across scopes. Preserve finite-step and integrity lower-bound routes.",
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0092",
+        "MF-A-0135"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B01-16",
+        "MDP-G-B01-19",
+        "MDP-G-B01-20"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B04-09",
+      "version": 1,
+      "locators": [
+        {
+          "source": "INT",
+          "lines": "9,17–24,62–63"
+        },
+        {
+          "source": "OP",
+          "lines": "12–13,36"
+        }
+      ],
+      "type": "Definition / scope distinction",
+      "title": "ALL, SET(empty), omission and null are distinct at admission",
+      "statement": "Candidate tagged selector L=ALL or SET(T), T a finite label set. Eligibility for edge label l is true for ALL and l∈T for SET(T); empty SET admits none. Omission resolves a versioned default, null treatment depends on admitted public profile.",
+      "limits": "Do not import prospective strict rejection of null into legacy behavior. In fixed finite label universe ALL and SET(all labels) may share eligibility but remain distinct intent; B01 traversal selector reused provisionally.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0055"
+      ],
+      "route": "REUSE_SCOPE_EXTENSION",
+      "relatedPrior": [
+        "MDP-G-B01-11"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B04-10",
+      "version": 1,
+      "locators": [
+        {
+          "source": "INT",
+          "lines": "19,24,46,64"
+        },
+        {
+          "source": "OP",
+          "lines": "13,24,36"
+        }
+      ],
+      "type": "Proposition / equivalence formalization",
+      "title": "Relation-list quotient preserves eligibility, not submitted order",
+      "statement": "For finite sequences of stable labels define q(L)=set(L). Membership test factors through q, hence permutations/repetitions preserve that predicate. Ordered submission, exact wire identity, observed call arguments and other operations may differ.",
+      "limits": "Own elementary formulation, not universal execution equality. Stateful string conversion, ordered choice, duplicate observations and unsupported inputs excluded. Relate to MF-A-0009/0060 without duplicate allocation.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B01-11",
+        "MDP-G-B01-17",
+        "MDP-G-B02-15"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B04-11",
+      "version": 1,
+      "locators": [
+        {
+          "source": "INT",
+          "lines": "7–9,48–58,62–64"
+        },
+        {
+          "source": "OP",
+          "lines": "36"
+        }
+      ],
+      "type": "Counterexample / nonrecoverability candidate",
+      "title": "Legacy collapsed selector cannot determine successor replay",
+      "statement": "Two legacy STRUCTURAL requests with same ID/source on edgeless graph (omitted/default-all vs explicit empty) produce identical predecessor records in source account. On successor with one eligible outgoing edge their discoveries differ. If projection P identifies two inputs while target replay R differs, no deterministic R=d∘P can realize both.",
+      "limits": "Source counterexample conditional on actual legacy projection/fixture; no digest collision required. Preserve original bytes and unknown intent rather than invent defaults. Also retain unbounded-depth-to-default loss.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B02-05",
+        "MDP-G-B02-18",
+        "MDP-G-B03-22"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B04-12",
+      "version": 1,
+      "locators": [
+        {
+          "source": "INT",
+          "lines": "11–24,28–37,50–58"
+        },
+        {
+          "source": "OP",
+          "lines": "11–14"
+        }
+      ],
+      "type": "Formalization / identity lanes",
+      "title": "Submitted request, effective plan, execution and publication",
+      "statement": "Define typed maps from admitted submitted request and versioned consumer profile to effective plan; execution binds snapshot/context, actual calls, executor/version and occurrence; publication binds execution/outcome/coverage. Many submissions may share plan. Same plan on changed graph is a different occurrence.",
+      "limits": "Source prospective identities not adopted; canonical preimage equality separate from digest equality and raw byte provenance. Do not recover wire spellings lost before normalization. Strict portable domain not retroactive public restriction.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0062",
+        "MF-A-0135"
+      ],
+      "route": "RELATED_CORRESPONDENCE",
+      "relatedPrior": [
+        "MDP-G-B02-17",
+        "MDP-G-B02-18",
+        "MDP-G-B02-23"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B04-13",
+      "version": 1,
+      "locators": [
+        {
+          "source": "INT",
+          "lines": "48–58"
+        },
+        {
+          "source": "OP",
+          "lines": "14,17,28"
+        }
+      ],
+      "type": "Formalization / deferred profile",
+      "title": "Adaptive composite operation versus static plan",
+      "statement": "Source IMPACT consumer selects ownership-derived seeds and budget allocation before/after observed results; record actual child calls with parent occurrence, ordinal and phase. A static list of initial arguments cannot in general represent adaptive control decisions without transition policy and observations.",
+      "limits": "Not impossibility of all static encodings of adaptive programs. Need exact policy, branching, bounds and receipt semantics. No generalized IMPACT or scientific planner selected; preserve as deferred profile.",
+      "relatedMF": [
+        "MF-A-0060",
+        "MF-A-0092",
+        "MF-A-0135"
+      ],
+      "route": "DEFERRED_WITH_REASON",
+      "relatedPrior": [
+        "MDP-G-B03-06",
+        "MDP-G-B03-07"
+      ],
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_REASON",
+      "reactivate": "When selected mathematical prerequisite, justified source screening or application requires this profile; retain exact source and reason."
+    },
+    {
+      "id": "MDP-G-B04-14",
+      "version": 1,
+      "locators": [
+        {
+          "source": "WIT",
+          "lines": "43–49,61–72"
+        }
+      ],
+      "type": "Definition / occurrence-event distinction",
+      "title": "Snapshot-local occurrence references and examination events",
+      "statement": "Source witness keys an occurrence by snapshot and index, event by per-walk ordinal. Same occurrence may be examined in multiple expansions; equal rows at different indices remain distinct. Own formal model has occurrence map e:E_v→row and event map a:J→E_v with noninjective a allowed; event includes orientation, depth, disposition.",
+      "limits": "Snapshot-local index not durable cross-snapshot identity; event membership and ordering require exact inventory. Do not deduplicate events by content ID. No mathematical claim of all native iteration conventions.",
+      "relatedMF": [
+        "MF-A-0016",
+        "MF-A-0021",
+        "MF-A-0062",
+        "MF-A-0168"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B01-11",
+        "MDP-G-B01-17",
+        "MDP-G-B02-03"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B04-15",
+      "version": 1,
+      "locators": [
+        {
+          "source": "WIT",
+          "lines": "30–36,61–72"
+        }
+      ],
+      "type": "Proposition / noninjectivity candidate",
+      "title": "No universal left inverse for lossy witness projection",
+      "statement": "For declared full witness domain W and legacy projection P, if distinct witnesses w1≠w2 have P(w1)=P(w2), no function D satisfies D∘P=id_W. Source observes omission of exact duplicate occurrence and examination events, orientation representative loss and parameter collapse.",
+      "limits": "General set-theoretic candidate already related to factorization; actual counterexample profiles and exact equality need qualification. Do not conflate content-level selection, byte binding and exact history. Fresh computation is new execution.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0062",
+        "MF-A-0060"
+      ],
+      "route": "REUSE_SCOPE_EXTENSION",
+      "relatedPrior": [
+        "MDP-G-B01-15",
+        "MDP-G-B01-17",
+        "MDP-G-B02-03"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B04-16",
+      "version": 1,
+      "locators": [
+        {
+          "source": "WIT",
+          "lines": "49–57"
+        },
+        {
+          "source": "INT",
+          "lines": "37"
+        },
+        {
+          "source": "OP",
+          "lines": "15–16"
+        }
+      ],
+      "type": "Definition / outcome contract",
+      "title": "Termination reason and target decision are orthogonal",
+      "statement": "Separate exhausted within declared depth/filter, step limit, visited limit and refusal from FOUND/NOT_FOUND/UNKNOWN. Own scope criterion: valid positive path may establish existence despite truncation; no-match only for exact admitted scope with checked complete search/negative certificate.",
+      "limits": "Root=target semantics profile-specific; no implicit reflexivity. Exhaustion within finite depth not global absence. Witness validity not alone shortestness. Reuse earlier A/B/C and completeness candidates.",
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0028",
+        "MF-A-0042",
+        "MF-A-0044",
+        "MF-A-0141"
+      ],
+      "route": "REUSE_SCOPE_EXTENSION",
+      "relatedPrior": [
+        "MDP-G-B01-13",
+        "MDP-G-B01-14",
+        "MDP-G-B03-19"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B04-17",
+      "version": 1,
+      "locators": [
+        {
+          "source": "WIT",
+          "lines": "32–35,53–57,69–74,78–86"
+        }
+      ],
+      "type": "Formalization / evidence semantics",
+      "title": "Registry binding and verification state do not establish computation",
+      "statement": "Source scoped controls: original registry refuses altered bytes; newly generated registry can accept its declared bytes without checking possible traversal orientation; both CONFIRMED and REFUTED can have VALIDATED evidence. Define separate predicates for byte binding, admissible graph-relative witness, actual operation, proposition decision and maturity.",
+      "limits": "Historical finite findings, not arbitrary bypass or production flaw assertion. Independent expected obligation and actual observed trace separate. Source grounding, context recognition and authority needed.",
+      "relatedMF": [
+        "MF-A-0014",
+        "MF-A-0038",
+        "MF-A-0060",
+        "MF-A-0135"
+      ],
+      "route": "RELATED_CORRESPONDENCE",
+      "relatedPrior": [
+        "MDP-G-B01-15",
+        "MDP-G-B02-19",
+        "MDP-G-B02-22",
+        "MDP-G-B03-20"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B04-18",
+      "version": 1,
+      "locators": [
+        {
+          "source": "ADM",
+          "lines": "27–29,35–37,45–56"
+        },
+        {
+          "source": "OP",
+          "lines": "11–12"
+        }
+      ],
+      "type": "Counterexample / stateful input formalization",
+      "title": "One-shot selector reuse can invalidate parity comparison",
+      "statement": "Source reports actual NetworkX/SciPy one-shot selector parity failure but reiterable selector success. Own model: consuming iterator i yields label sequence L and state exhausted; second consumption gives empty. Two operations nominally called with same object need not receive equal effective arguments.",
+      "limits": "Distinguish iterator state from stable mathematical set, reference parity input correspondence from native algorithm defect. Do not disable parity or claim normalization-before-adjacency is compatible. Preserve measured diagnostic no-parity controls only.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0055",
+        "MF-A-0060",
+        "MF-A-0092"
+      ],
+      "route": "POTENTIALLY_DISTINCT_COUNTEREXAMPLE",
+      "relatedPrior": [
+        "MDP-G-B01-11",
+        "MDP-G-B01-15",
+        "MDP-G-B01-18"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B04-19",
+      "version": 1,
+      "locators": [
+        {
+          "source": "ADM",
+          "lines": "27–37,45"
+        },
+        {
+          "source": "OP",
+          "lines": "16,36"
+        }
+      ],
+      "type": "Formalization / partial operation equivalence",
+      "title": "Admission order, effects and competing faults",
+      "statement": "Source admission order direction→membership→depth→visited→step→adjacency→selector→walk→evidence; native attempt wraps this. Model ordered partial transitions and observable failures; moving a validation can change first error or whether prior effects occur. Bool, fractional/nonfinite depth and stringification show annotations not runtime domain proof.",
+      "limits": "Do not make strict typed proposed domain replacement without compatibility decision. Stateful label conversion can differ per call; require exact error/effect semantics. No fresh experiment or production fix.",
+      "relatedMF": [
+        "MF-A-0055",
+        "MF-A-0060",
+        "MF-A-0092",
+        "MF-A-0135"
+      ],
+      "route": "POTENTIALLY_DISTINCT_REFINEMENT",
+      "relatedPrior": [
+        "MDP-G-B01-18"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B04-20",
+      "version": 1,
+      "locators": [
+        {
+          "source": "ADM",
+          "lines": "31–33,41–45,60–66"
+        },
+        {
+          "source": "WIT",
+          "lines": "55"
+        }
+      ],
+      "type": "Counterexample / state isolation obligation",
+      "title": "Mutable fixture aliases can invalidate repeated experiment assumptions",
+      "statement": "Source reports published(index) returned global fixture by reference and mutation changed later inputs; deepcopy correction restored pristine fixture and repeated positive bundle. Own abstract counterexample: read two references to same mutable record, modify through one, other no longer denotes original value.",
+      "limits": "Separate mathematical reproducibility under fixed inputs from execution isolation and test-harness correction. No claim historical process tracing or all deep copies safe for arbitrary objects; preserve original and corrected evidence.",
+      "relatedMF": [
+        "MF-A-0060",
+        "MF-A-0062",
+        "MF-A-0092"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B01-19",
+        "MDP-G-B02-12",
+        "MDP-G-B02-13"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B04-21",
+      "version": 1,
+      "locators": [
+        {
+          "source": "E881",
+          "lines": "53–107"
+        },
+        {
+          "source": "WIT",
+          "lines": "32–33"
+        },
+        {
+          "source": "OP",
+          "lines": "15–18"
+        }
+      ],
+      "type": "Correspondence / source-grounding contract",
+      "title": "Graph-surfaced source path is not a verified source read",
+      "statement": "Source chain index→canonical graph→native projection→bounded query→path/hash metadata→validated source read→evidence. Need independent mapping of path/snapshot/bytes and read scope. Native graph operation cannot infer actual code execution or access authority. Historical trace_execution_context/find_workflow_context remained separate routes.",
+      "limits": "Source E8.8.1 historical integration gap not current status; no repository-backed test replay. Distinguish orchestrator prefetch vs model request, source evidence vs graph result. No LLM/backend authority.",
+      "relatedMF": [
+        "MF-A-0014",
+        "MF-A-0038",
+        "MF-A-0062",
+        "MF-A-0135"
+      ],
+      "route": "RELATED_CORRESPONDENCE",
+      "relatedPrior": [
+        "MDP-G-B01-15",
+        "MDP-G-B02-08",
+        "MDP-G-B03-18"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e reconciliation and selected M2 qualification."
+    },
+    {
+      "id": "MDP-G-B04-22",
+      "version": 1,
+      "locators": [
+        {
+          "source": "E85",
+          "lines": "54–85,108–125"
+        },
+        {
+          "source": "CONF",
+          "lines": "18–21,30–35"
+        },
+        {
+          "source": "E881",
+          "lines": "12–13,93–107"
+        }
+      ],
+      "type": "Formalization / deferred research",
+      "title": "Native compatibility, alternative environments and capability-specific proof",
+      "statement": "Preserve native library/version/environment, optional install failure, fake-module tests, separate RDF subsystem and detached runtime compatibility as future capability profiles. Adapter presence, successful import, actual primitive execution, result equivalence and accepted environment all distinct.",
+      "limits": "SNAP source matrix/availability was historical; no fresh external verification or current runtime conclusion. E881 remainder lines110–164 deferred unread including further environment/validation roadmap. Future targeted native examination only by selected operation; no speed ranking.",
+      "relatedMF": [
+        "MF-A-0060",
+        "MF-A-0062",
+        "MF-A-0014"
+      ],
+      "route": "DEFERRED_WITH_REASON",
+      "relatedPrior": [
+        "MDP-G-B02-06",
+        "MDP-G-B02-07"
+      ],
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_REASON",
+      "reactivate": "When selected mathematical prerequisite, justified source screening or application requires this profile; retain exact source and reason."
+    }
+  ],
+  "relatedCanonicalIds": [
+    "MF-A-0009",
+    "MF-A-0014",
+    "MF-A-0015",
+    "MF-A-0016",
+    "MF-A-0021",
+    "MF-A-0025",
+    "MF-A-0028",
+    "MF-A-0038",
+    "MF-A-0042",
+    "MF-A-0044",
+    "MF-A-0055",
+    "MF-A-0060",
+    "MF-A-0062",
+    "MF-A-0092",
+    "MF-A-0135",
+    "MF-A-0141",
+    "MF-A-0168"
+  ],
+  "prior_batches": [
+    "M1b-B01",
+    "M1b-B02",
+    "M1b-B03"
+  ],
+  "readiness": "M1b IN_PROGRESS"
+}
