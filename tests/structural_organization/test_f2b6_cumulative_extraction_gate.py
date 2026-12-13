@@ -795,6 +795,13 @@ F2J5_CLOSURE_ORIGINALS = {
 # OI-10 R4b and prior decision/acceptance documentation deltas.
 # P6f acceptance and P7.1a investigation-only documentation.
 # Preserve the failed census tree and its regression-scope consumer exactly.
+OI10_P7_1A_AUDIT_TEST_PREDECESSOR_TREE = "b8520073e0c1cb39c8b71b371b35f67820257fa6"
+OI10_P7_1A_AUDIT_TEST_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "ee0c557050468c7e7be25e2310044f94c90a3133",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c6ae54d58a342bd6d64e5188067d85c92d10269c",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "055f40634be6b0ac4163e1c6a96843e5c17a04b2",
+}
+OI10_P7_1A_AUDIT_TEST_ADDITIONS = {"docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1a-Semantic-Audit-Test-Classification-49169030590.md"}
 OI10_P7_1A_VERIFICATION_TEST_PREDECESSOR_TREE = "e9a31f16432d4e10f638b2dbf85cc00a97d302bd"
 OI10_P7_1A_VERIFICATION_TEST_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "8c5721a033419190c05af98b78d10d404ffeaeaf",
@@ -1989,7 +1996,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2850
+EXPECTED_ENTRY_COUNT = 2851
 
 
 def blob_id(data):
@@ -2116,7 +2123,9 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
-    accepted_evolution = restore_rows(rows, OI10_P7_1A_VERIFICATION_TEST_ORIGINALS, OI10_P7_1A_VERIFICATION_TEST_ADDITIONS)
+    accepted_verification = restore_rows(rows, OI10_P7_1A_AUDIT_TEST_ORIGINALS, OI10_P7_1A_AUDIT_TEST_ADDITIONS)
+    assert git_tree(accepted_verification) == OI10_P7_1A_AUDIT_TEST_PREDECESSOR_TREE
+    accepted_evolution = restore_rows(accepted_verification, OI10_P7_1A_VERIFICATION_TEST_ORIGINALS, OI10_P7_1A_VERIFICATION_TEST_ADDITIONS)
     assert git_tree(accepted_evolution) == OI10_P7_1A_VERIFICATION_TEST_PREDECESSOR_TREE
     accepted_tools = restore_rows(accepted_evolution, OI10_P7_1A_EVOLUTION_TEST_ORIGINALS, OI10_P7_1A_EVOLUTION_TEST_ADDITIONS)
     assert git_tree(accepted_tools) == OI10_P7_1A_EVOLUTION_TEST_PREDECESSOR_TREE
@@ -2315,6 +2324,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_p7_1a_audit_reconstructed_verification_tree", OI10_P7_1A_AUDIT_TEST_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1a_verification_reconstructed_evolution_tree", OI10_P7_1A_VERIFICATION_TEST_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1a_evolution_reconstructed_tool_tree", OI10_P7_1A_EVOLUTION_TEST_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1a_tool_reconstructed_classification_tree", OI10_P7_1A_TOOL_PREDECESSOR_TREE)
