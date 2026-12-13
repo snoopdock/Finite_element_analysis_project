@@ -795,6 +795,13 @@ F2J5_CLOSURE_ORIGINALS = {
 # OI-10 R4b and prior decision/acceptance documentation deltas.
 # P6f acceptance and P7.1a investigation-only documentation.
 # Preserve the failed census tree and its regression-scope consumer exactly.
+OI10_P7_1A_STRUCTURAL_TEST_PREDECESSOR_TREE = "8376784fefd37eb7997c3c525206b4001d20eddc"
+OI10_P7_1A_STRUCTURAL_TEST_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "5b6807267a640051b487223c210246989fcf7a34",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "309216d51d09b8fbdac106173acee63f46f8eb56",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "41ca2ff5c8000638010a411dabe8188ebd170088",
+}
+OI10_P7_1A_STRUCTURAL_TEST_ADDITIONS = {"docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1a-Structural-Organization-Direct-Completion-49177521049.md"}
 OI10_P7_1A_SEMANTIC_GRAPH_TEST_PREDECESSOR_TREE = "c3f07bf1059891c3c4faf4e4f938bd36284d9f8f"
 OI10_P7_1A_SEMANTIC_GRAPH_TEST_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "ce8d8f4b7869f9791ce000d335184b596c210247",
@@ -2017,7 +2024,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2854
+EXPECTED_ENTRY_COUNT = 2855
 
 
 def blob_id(data):
@@ -2144,7 +2151,9 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
-    accepted_scientific = restore_rows(rows, OI10_P7_1A_SEMANTIC_GRAPH_TEST_ORIGINALS, OI10_P7_1A_SEMANTIC_GRAPH_TEST_ADDITIONS)
+    accepted_semantic = restore_rows(rows, OI10_P7_1A_STRUCTURAL_TEST_ORIGINALS, OI10_P7_1A_STRUCTURAL_TEST_ADDITIONS)
+    assert git_tree(accepted_semantic) == OI10_P7_1A_STRUCTURAL_TEST_PREDECESSOR_TREE
+    accepted_scientific = restore_rows(accepted_semantic, OI10_P7_1A_SEMANTIC_GRAPH_TEST_ORIGINALS, OI10_P7_1A_SEMANTIC_GRAPH_TEST_ADDITIONS)
     assert git_tree(accepted_scientific) == OI10_P7_1A_SEMANTIC_GRAPH_TEST_PREDECESSOR_TREE
     accepted_native = restore_rows(accepted_scientific, OI10_P7_1A_SCIENTIFIC_TEST_ORIGINALS, OI10_P7_1A_SCIENTIFIC_TEST_ADDITIONS)
     assert git_tree(accepted_native) == OI10_P7_1A_SCIENTIFIC_TEST_PREDECESSOR_TREE
@@ -2351,6 +2360,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_p7_1a_structural_reconstructed_semantic_tree", OI10_P7_1A_STRUCTURAL_TEST_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1a_semantic_graph_reconstructed_scientific_tree", OI10_P7_1A_SEMANTIC_GRAPH_TEST_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1a_scientific_reconstructed_native_tree", OI10_P7_1A_SCIENTIFIC_TEST_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1a_native_reconstructed_audit_tree", OI10_P7_1A_NATIVE_TEST_PREDECESSOR_TREE)
