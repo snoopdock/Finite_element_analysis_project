@@ -1,0 +1,1655 @@
+{
+  "schema": "MDP-M1c-logic-batch-v1",
+  "batch": "MDP-M1c-B05",
+  "source_ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+  "baseline": "bc5842bc332377fa38fa7d610c093deba000f285",
+  "scope": "Same frozen M1A-E-0374 composite; GLB X–XI, 280 line positions incl interleaved F2k notes at 1183/1186. Full review section intake; no primary source rereading or experiment rerun.",
+  "sources": {
+    "GLB-X": {
+      "id": "M1A-E-0374",
+      "section": "GLB-X",
+      "path": "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md",
+      "blob": "b1500732e3f81b0293f42b03a0c934bad6d4d539",
+      "read": "1125–1188",
+      "status": "READ_FOR_RELEVANT_INTAKE_SECTION"
+    },
+    "GLB-XI": {
+      "id": "M1A-E-0374",
+      "section": "GLB-XI",
+      "path": "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md",
+      "blob": "b1500732e3f81b0293f42b03a0c934bad6d4d539",
+      "read": "1189–1404",
+      "status": "READ_FOR_RELEVANT_INTAKE_SECTION"
+    }
+  },
+  "items": [
+    {
+      "id": "MDP-L-B05-01",
+      "version": 1,
+      "type": "Logic / substitution",
+      "title": "Universal reusable oracle template validity",
+      "locators": [
+        {
+          "source": "GLB-X",
+          "lines": "1131"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1142"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1169"
+        }
+      ],
+      "statement": "For typed template pair (T1,T2), admitted substitutions θ∈Θ and graph domain Dθ, require ∀θ∈Θ ∀G∈Dθ R(F(T1θ,G),F(T2θ,G)). This is distinct from validating one instantiated pair.",
+      "limits": "Historical Argus CAQ approach in SQL, not general graph theorem. Require compatible deterministic, missing/null, empty result, identity, multiplicity, capture and domain semantics. Empty Θ or Dθ vacuity separate.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0013",
+        "MF-A-0037",
+        "MF-A-0047",
+        "MF-A-0048",
+        "MF-A-0060"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-18",
+        "MDP-L-B02-19",
+        "MDP-L-B04-01"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-02",
+      "version": 1,
+      "type": "Correspondence / proof obligation",
+      "title": "Template instantiation and substitution correspondence",
+      "locators": [
+        {
+          "source": "GLB-X",
+          "lines": "1131"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1142"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1169"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1178"
+        }
+      ],
+      "statement": "A universal template result transfers to a concrete instance only if its binding is in Θ, the concrete input belongs to Dθ, and translation/evaluation preserve the typed template semantics. Substituting a nullable or effectful expression outside a pure total profile is not licensed.",
+      "limits": "Historical outer-join/virtual-column limitation retained, no adoption of SQL proof. Per-instance independent checking required.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0013",
+        "MF-A-0047",
+        "MF-A-0048",
+        "MF-A-0053",
+        "MF-A-0055"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-14",
+        "MDP-L-B04-15"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-03",
+      "version": 1,
+      "type": "Logic / model correspondence",
+      "title": "Formalization fidelity as implication ordering",
+      "locators": [
+        {
+          "source": "GLB-X",
+          "lines": "1133"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1143"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1170"
+        }
+      ],
+      "statement": "For authorized formal reference P and candidate Q on a common nonempty admissible domain, equivalence requires P⇒Q and Q⇒P. If only P⇒Q, Q is weaker; if only Q⇒P, Q is stronger. Failure of both yields incomparability when checked distinguishing models exist.",
+      "limits": "Informal requirement has no automatic formal reference; independent authorized interpretation required. Proving Q alone does not prove P. Unknown implication not refutation.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0001",
+        "MF-A-0031",
+        "MF-A-0034",
+        "MF-A-0036",
+        "MF-A-0052"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-06",
+        "MDP-L-B04-26"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-04",
+      "version": 1,
+      "type": "Logic / counterexample",
+      "title": "Antecedent strengthening and consequent weakening",
+      "locators": [
+        {
+          "source": "GLB-X",
+          "lines": "1133"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1143"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1178"
+        }
+      ],
+      "statement": "For Boolean A,B,C, (A⇒B)⇒((A∧C)⇒B) and (A⇒B)⇒(A⇒(B∨C)). Hence adding assumptions or weakening the conclusion may produce an easier but insufficient theorem. Example A=true,B=false,C=false for first implication's nonconverse.",
+      "limits": "Scoped classical formulas only; quantifiers, arithmetic types and missing values must bind separately. Inconsistent assumptions make entailment vacuous; failure to prove contradiction does not prove satisfiability.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0031",
+        "MF-A-0032",
+        "MF-A-0037",
+        "MF-A-0038"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-05",
+        "MDP-L-B04-01"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-05",
+      "version": 1,
+      "type": "Correspondence / evidence",
+      "title": "Independent formal proof, fidelity and admission",
+      "locators": [
+        {
+          "source": "GLB-X",
+          "lines": "1133"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1143–1145"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1170"
+        }
+      ],
+      "statement": "A checked proof of Γ⊢Q establishes its scoped encoded judgment under admitted proof semantics. Source claim P needs checked interpretation and assumption discharge; admission further requires authority and current evidence. These conditions are not supplied by a proof-shaped artifact or model agreement.",
+      "limits": "Historical autoformalization results not replicated. Arithmetic domain, omitted positivity and natural subtraction examples preserved as transfer warnings.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0013",
+        "MF-A-0032",
+        "MF-A-0038",
+        "MF-A-0052",
+        "MF-A-0135"
+      ],
+      "relatedPrior": [
+        "MDP-L-B04-15",
+        "MDP-L-B04-26"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-06",
+      "version": 1,
+      "type": "Graph / relation strength",
+      "title": "Distance monotonicity versus reachability monotonicity",
+      "locators": [
+        {
+          "source": "GLB-X",
+          "lines": "1136"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1143"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1170"
+        }
+      ],
+      "statement": "For directed unweighted graphs G⊆G' on same vertices, extended distance dG'≤dG follows if old paths remain valid. It implies finite-before⇒finite-after, but the latter does not constrain finite distances. Thus reachability monotonicity is strictly weaker on generic distance outputs.",
+      "limits": "Infinity is mathematical unreachable, not error/timeout. Validity for reference is distinct from discrimination of faulty outputs; no actual backend claim.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0060",
+        "MF-A-0092"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-15",
+        "MDP-L-B02-21",
+        "MDP-L-B04-13"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-07",
+      "version": 1,
+      "type": "Historical experiment / combinatorics",
+      "title": "Exhaustive three-vertex insertion domain",
+      "locators": [
+        {
+          "source": "GLB-X",
+          "lines": "1136"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1170"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1178"
+        }
+      ],
+      "statement": "For n labeled vertices with directed simple loopless edges, m=n(n−1) possible edges, 2^m graphs, m·2^(m−1) absent-edge insertion pairs (m≥1), and m²·2^(m−1) ordered distinct-endpoint comparisons. For n=3:64 graphs,192 insertions,1152 comparisons. Source reports 600 comparisons reachable before insertion.",
+      "limits": "General counting formula is scoped reconstruction; n=3 counts historical. Exact finite fixture scope, not sample of deployed graphs or bound on actual computation.",
+      "formulation": "Historical source-reported experiment, not rerun; scoped reconstruction where explicitly indicated.",
+      "relatedMF": [
+        "MF-A-0039",
+        "MF-A-0092",
+        "MF-A-0160"
+      ],
+      "relatedPrior": [
+        "MDP-L-B03-18",
+        "MDP-L-B02-17"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-08",
+      "version": 1,
+      "type": "Historical experiment / counterexample",
+      "title": "Edge-count mutant and weaker oracle discrimination",
+      "locators": [
+        {
+          "source": "GLB-X",
+          "lines": "1136"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1170"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1178"
+        }
+      ],
+      "statement": "Historical BFS fixture defines d_bad=d+|E| for finite d and infinity otherwise. Reference violations of nonincrease and reachability monotonicity both zero; mutant nonincrease failures 552, reachability failures zero. First witness E={0→1}, add 0→2, endpoints(0,1), reference 1→1, mutant 2→3.",
+      "limits": "Executed source report 2026-12-06, not rerun. Not an actual LLM or backend mistake, bug rate or proof of full correctness. Absolute known answers necessary.",
+      "formulation": "Historical source-reported experiment, not rerun; scoped reconstruction where explicitly indicated.",
+      "relatedMF": [
+        "MF-A-0036",
+        "MF-A-0060",
+        "MF-A-0092"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-15",
+        "MDP-L-B04-13"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-09",
+      "version": 1,
+      "type": "Lineage / invalidation",
+      "title": "Reusable oracle dependency amplification",
+      "locators": [
+        {
+          "source": "GLB-X",
+          "lines": "1131"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1146"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1171"
+        }
+      ],
+      "statement": "For template version t and dependent findings F_t, invalidating t withdraws any current support that requires t; findings with another independently adequate derivation may survive after rechecking. Count distinct confirmed causes separately from report multiplicity.",
+      "limits": "Reverse dependency completeness and currentness required. Invalidated support not necessarily false conclusion; no independent probability claim.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0030",
+        "MF-A-0061",
+        "MF-A-0066",
+        "MF-A-0075",
+        "MF-A-0135"
+      ],
+      "relatedPrior": [
+        "MDP-L-B04-24",
+        "MDP-L-B04-25"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-10",
+      "version": 1,
+      "type": "Evaluation / scope",
+      "title": "Oracle construction versus reached discrimination",
+      "locators": [
+        {
+          "source": "GLB-X",
+          "lines": "1132"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1148"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1174"
+        }
+      ],
+      "statement": "A reported detection requires admissible input, reached operation, qualified oracle and independently adjudicated discrepancy. Generation success, compilation, execution, mutant killing, and correct finding are distinct populations; raw count of generated oracles is not a detection rate.",
+      "limits": "TOGLL historical reported proxy labels and counts retained; observed stable release not verified intent. Separate prefix-only implicit detection from explicit oracle effect.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0088",
+        "MF-A-0099",
+        "MF-A-0104"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-24",
+        "MDP-L-B03-27"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-11",
+      "version": 1,
+      "type": "Evaluation / counting",
+      "title": "Repeated-run unions and attribution",
+      "locators": [
+        {
+          "source": "GLB-X",
+          "lines": "1134"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1148"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1174"
+        }
+      ],
+      "statement": "For runs r with checked defect sets D_r, total unique rediscoveries =|⋃D_r|, not Σ|D_r|. For a fixed common defect universe, union count can exceed each run count. Solver confirmation and source-review discovery are distinct credited mechanisms.",
+      "limits": "No independence or general discovery probability inferred from repeated union. Historical Anthropic benchmark, blind/supplied strata and patched-proxy limitations retained.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0088",
+        "MF-A-0091",
+        "MF-A-0099",
+        "MF-A-0104"
+      ],
+      "relatedPrior": [
+        "MDP-L-B03-27"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-12",
+      "version": 1,
+      "type": "Open research profile",
+      "title": "Matched comparison, leakage and incremental value",
+      "locators": [
+        {
+          "source": "GLB-X",
+          "lines": "1131–1134"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1148–1149"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1174–1176"
+        }
+      ],
+      "statement": "Compare deterministic baseline, source-review proposals, graph-grounded proposals and verified template portfolio on a common admitted task profile, independent labels, matched exposure/budget and declared costs. Additional mechanisms require separately evidenced incremental value.",
+      "limits": "No new efficacy estimate, causal attribution or leakage-free claim. Bibliographic discrepancy Zhong given names retained unresolved; source metrics historical, not project forecasts. Statistical design and cost model deferred.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0088",
+        "MF-A-0089",
+        "MF-A-0099",
+        "MF-A-0104"
+      ],
+      "relatedPrior": [
+        "MDP-L-B03-27",
+        "MDP-L-B04-14"
+      ],
+      "route": "DEFERRED_RESEARCH_PROFILE",
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_TRIGGER",
+      "reactivate": "Reopen primary sources and profile in M1e or selected M2–M4; retain original alternatives."
+    },
+    {
+      "id": "MDP-L-B05-13",
+      "version": 1,
+      "type": "Logic / admission",
+      "title": "Well-formed proposal versus semantic admissibility",
+      "locators": [
+        {
+          "source": "GLB-X",
+          "lines": "1141"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1144–1145"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1172"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1175"
+        }
+      ],
+      "statement": "Let S be syntactic validity, R reference correspondence, V verified obligation and A independent authority. S alone implies none of R,V,A; admission is conditioned on required conjunction under fixed policy. Shared model agreement does not establish V.",
+      "limits": "No executable control from untrusted content; preserve proposed versus operational context, ABSTAIN/HOLD and protected verifier. Not new authority policy.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0014",
+        "MF-A-0038",
+        "MF-A-0052",
+        "MF-A-0054",
+        "MF-A-0135"
+      ],
+      "relatedPrior": [
+        "MDP-L-B04-26",
+        "MDP-L-B04-27"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-14",
+      "version": 1,
+      "type": "Correspondence / resource",
+      "title": "Replay, nondeterminism and aggregate budgets",
+      "locators": [
+        {
+          "source": "GLB-X",
+          "lines": "1147"
+        },
+        {
+          "source": "GLB-X",
+          "lines": "1173"
+        }
+      ],
+      "statement": "Replaying captured proposal output differs from fresh nondeterministic inference; equivalence of resulting observations needs a declared relation. Per-attempt cap does not bound aggregate work without a bound on attempts and all downstream stages.",
+      "limits": "Provider version, identity, truncation, retries, cancellation and late results separate. No claim of remote termination or new invocation approval.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0060",
+        "MF-A-0061",
+        "MF-A-0092",
+        "MF-A-0160"
+      ],
+      "relatedPrior": [
+        "MDP-L-B03-14",
+        "MDP-L-B03-28"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-15",
+      "version": 1,
+      "type": "Correspondence / composition",
+      "title": "End-to-end composition of qualified correspondence",
+      "locators": [
+        {
+          "source": "GLB-XI",
+          "lines": "1198"
+        },
+        {
+          "source": "GLB-XI",
+          "lines": "1201"
+        },
+        {
+          "source": "GLB-XI",
+          "lines": "1232"
+        },
+        {
+          "source": "GLB-XI",
+          "lines": "1266"
+        }
+      ],
+      "statement": "For source s, extraction E, operation F, result interpretation W and authoritative target P, require W(F(E(s)))=P(s) on admitted scope; local correct steps only imply end-to-end result when intermediate domains and observation meanings compose.",
+      "limits": "Saltzer analogy, not a universal architecture theorem. Actual operation receipt, source correspondence, obligation and evidence authority distinct. No new code assessment.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0013",
+        "MF-A-0014",
+        "MF-A-0052",
+        "MF-A-0053",
+        "MF-A-0060"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-14",
+        "MDP-L-B04-26"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-16",
+      "version": 1,
+      "type": "Logic / evidence",
+      "title": "Defeaters versus logical negation",
+      "locators": [
+        {
+          "source": "GLB-XI",
+          "lines": "1199"
+        },
+        {
+          "source": "GLB-XI",
+          "lines": "1234"
+        },
+        {
+          "source": "GLB-XI",
+          "lines": "1382–1383"
+        }
+      ],
+      "statement": "Loss of a premise or existence of unresolved objection removes or weakens justification for an affected argument, not necessarily truth of its conclusion. Absence of registered objections cannot establish that all relevant objections were examined.",
+      "limits": "Historical Assurance 2.0 review; no implementation maturity or exhaustive discovery claim. Separate possible defeater, checked contradiction, lack of support and authorized decision.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0023",
+        "MF-A-0028",
+        "MF-A-0032",
+        "MF-A-0054"
+      ],
+      "relatedPrior": [
+        "MDP-L-B04-27",
+        "MDP-L-B04-28"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-17",
+      "version": 1,
+      "type": "Definition / correspondence",
+      "title": "Exact bounded graph profile and refusal boundary",
+      "locators": [
+        {
+          "source": "GLB-XI",
+          "lines": "1236–1240"
+        },
+        {
+          "source": "GLB-XI",
+          "lines": "1340–1347"
+        }
+      ],
+      "statement": "Initial MVS domain is directed simple unweighted graphs, distinct labeled endpoints and exact edge membership. Computation is partial outside declared profile; unsupported loop/multiedge inputs must not be collapsed into accepted graph values. Unreachable is a tagged result distinct from failure.",
+      "limits": "MVS proposed, not actual graph API qualification. Rich canonical model retained; no graph slicing or arbitrary source extraction in scope.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0055",
+        "MF-A-0056",
+        "MF-A-0060",
+        "MF-A-0092"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-01",
+        "MDP-L-B02-21"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-18",
+      "version": 1,
+      "type": "Historical experiment / reference",
+      "title": "Independent finite path reference and absolute known answers",
+      "locators": [
+        {
+          "source": "GLB-XI",
+          "lines": "1242–1251"
+        }
+      ],
+      "statement": "For 3 distinct vertices a,b,c, d(a,b)=1 if edge a→b exists, else 2 if a→c and c→b exist, else infinity. All 64 graphs ×6 endpoints=384 absolute values. Historical enumeration by direct/via-third paths differs algorithmically from Review X BFS and reproduces 1152 insertion comparisons.",
+      "limits": "No graph library or repository import in historical experiment. Shared mathematical specification remains; independent production correspondence needed. Not secret holdout.",
+      "formulation": "Historical source-reported experiment, not rerun; scoped reconstruction where explicitly indicated.",
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0060",
+        "MF-A-0092"
+      ],
+      "relatedPrior": [
+        "MDP-L-B05-07",
+        "MDP-L-B05-08"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-19",
+      "version": 1,
+      "type": "Historical experiment / counterexample",
+      "title": "Oracle discrimination matrix and constant mutants",
+      "locators": [
+        {
+          "source": "GLB-XI",
+          "lines": "1243–1251"
+        },
+        {
+          "source": "GLB-XI",
+          "lines": "1260–1261"
+        }
+      ],
+      "statement": "Historical columns (nonincrease,equality,nondecrease,reachability violations,absolute mismatches): reference (0,288,288,0,0); edge-count (552,792,240,0,240); symmetrized (0,264,264,0,126); zero (0,0,0,0,384); infinity (0,0,0,0,240). Relational tests alone can admit wrong constants or direction-insensitive outputs.",
+      "limits": "Historical executed finite experiment not rerun; absolute checks necessary in this portfolio but finite correctness does not generalize. Preserve exact matrix and denominators.",
+      "formulation": "Historical source-reported experiment, not rerun; scoped reconstruction where explicitly indicated.",
+      "relatedMF": [
+        "MF-A-0060",
+        "MF-A-0092",
+        "MF-A-0104"
+      ],
+      "relatedPrior": [
+        "MDP-L-B05-06",
+        "MDP-L-B05-08"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-20",
+      "version": 1,
+      "type": "Logic / version space",
+      "title": "Finite candidate discovery versus fixed test execution",
+      "locators": [
+        {
+          "source": "GLB-XI",
+          "lines": "1240"
+        },
+        {
+          "source": "GLB-XI",
+          "lines": "1251"
+        },
+        {
+          "source": "GLB-XI",
+          "lines": "1263"
+        }
+      ],
+      "statement": "For declared four initial relation candidates (distance ≤,=,≥ and reachability monotonicity), observations of unchanged distance may leave all consistent; distance-decrease examples eliminate equality and nondecrease for correct reference. Nonincrease and reachability remain; independent specification distinguishes intended observation.",
+      "limits": "Finite survival not universal proof or normative admission. Discovery must generate candidates and separating witnesses, not merely execute known rules.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0038",
+        "MF-A-0097",
+        "MF-A-0098"
+      ],
+      "relatedPrior": [
+        "MDP-L-B03-21",
+        "MDP-L-B04-13"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-21",
+      "version": 1,
+      "type": "Combinatorics / resource",
+      "title": "Finite campaign counting versus enforced resources",
+      "locators": [
+        {
+          "source": "GLB-XI",
+          "lines": "1253"
+        },
+        {
+          "source": "GLB-XI",
+          "lines": "1266"
+        }
+      ],
+      "statement": "With 64 graphs,192 insertions,1152 ordered endpoint comparisons, total operation call budget depends on baseline reuse, transformations, validation, retries and eager work. Proposed cap 5000 calls is a design limit, not capacity evidence. Count actual calls and refuse over-envelope campaigns.",
+      "limits": "No claim of termination from finite fixture count; measured environment and enforcement needed, wall/memory limits unset. Context notes at 1183/1186 retain eager read/observer issues.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0043",
+        "MF-A-0092",
+        "MF-A-0160"
+      ],
+      "relatedPrior": [
+        "MDP-L-B03-14",
+        "MDP-L-B05-14"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-22",
+      "version": 1,
+      "type": "Graph / structural candidate",
+      "title": "Delivery prerequisite graph and bounded topological ordering",
+      "locators": [
+        {
+          "source": "GLB-XI",
+          "lines": "1270–1285"
+        },
+        {
+          "source": "GLB-XI",
+          "lines": "1302–1308"
+        },
+        {
+          "source": "GLB-XI",
+          "lines": "1396"
+        }
+      ],
+      "statement": "For declared finite prerequisite DAG, any topological order places prerequisites before dependent packages. Historical C0–C5 minimum, C6/C7 after C5, C8 after both C6/C7, C9/C10/C11 optional after C5; additional profile/authority gates not encoded by bare edges.",
+      "limits": "GLB delivery C0–C11 is not MDP computational C-series or GLB.0–11. Acyclicity is structural, not proof of feasibility or acceptance; no automatic implementation.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0079",
+        "MF-A-0092"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-08"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-23",
+      "version": 1,
+      "type": "Set / traceability",
+      "title": "Exact issue allocation as a finite partition",
+      "locators": [
+        {
+          "source": "GLB-XI",
+          "lines": "1272–1285"
+        },
+        {
+          "source": "GLB-XI",
+          "lines": "1310–1396"
+        }
+      ],
+      "statement": "For O={1,…,79} and primary package sets P_j, exact allocation requires ⋃P_j=O and P_j∩P_k=∅ for j≠k, with each crosswalk entry agreeing with package assignment. This is a record-coverage invariant, not closure of any mathematical or engineering issue.",
+      "limits": "All 79 OIs remain OPEN/DEFERRED. Primary owner does not erase crosscut obligations or replace original issue text. Historical structural verification plus new document-level reconciliation only.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0015",
+        "MF-A-0028",
+        "MF-A-0052"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-04",
+        "MDP-L-B05-22"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-24",
+      "version": 1,
+      "type": "Logic / admission",
+      "title": "Conjunctive acceptance and noncompensatory gates",
+      "locators": [
+        {
+          "source": "GLB-XI",
+          "lines": "1255–1266"
+        },
+        {
+          "source": "GLB-XI",
+          "lines": "1400–1402"
+        }
+      ],
+      "statement": "For mandatory obligations g_i under fixed scope, qualification requires all applicable g_i to be established with sufficient evidence, not average score or count. A documented unsupported input can be correct refusal behavior without establishing computational conformance for that input.",
+      "limits": "Proposed GLB gates C0–C5 unpassed. Structure, behavior, source, receipts, packaging and resource constraints distinct; no authority or proof from hash alone.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0037",
+        "MF-A-0038",
+        "MF-A-0052",
+        "MF-A-0079",
+        "MF-A-0135"
+      ],
+      "relatedPrior": [
+        "MDP-L-B04-14",
+        "MDP-L-B04-26"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-25",
+      "version": 1,
+      "type": "Structural / correspondence",
+      "title": "Responsibility separation and protected evidence flow",
+      "locators": [
+        {
+          "source": "GLB-XI",
+          "lines": "1201"
+        },
+        {
+          "source": "GLB-XI",
+          "lines": "1219–1234"
+        },
+        {
+          "source": "GLB-XI",
+          "lines": "1400"
+        }
+      ],
+      "statement": "Directed authorized flow graph→analysis→observation→obligation→verifier→receipt→rule→finding preserves distinct evidence and decision objects. A structural path bypass can violate a declared dependency policy even if example outputs match.",
+      "limits": "Historical proposed architecture and reuse mapping not current census; feedback orchestration not reverse imports; six families not six new schemas. No new implementation or Supervisor acceptance.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0013",
+        "MF-A-0014",
+        "MF-A-0038",
+        "MF-A-0052",
+        "MF-A-0135"
+      ],
+      "relatedPrior": [
+        "MDP-L-B05-15",
+        "MDP-L-B04-26"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+    },
+    {
+      "id": "MDP-L-B05-26",
+      "version": 1,
+      "type": "Open research profile",
+      "title": "Advanced assurance and extension profiles",
+      "locators": [
+        {
+          "source": "GLB-XI",
+          "lines": "1195–1199"
+        },
+        {
+          "source": "GLB-XI",
+          "lines": "1203–1217"
+        },
+        {
+          "source": "GLB-XI",
+          "lines": "1302–1308"
+        },
+        {
+          "source": "GLB-XI",
+          "lines": "1400"
+        }
+      ],
+      "statement": "Retain richer temporal, semantic abstraction, synthesis, argumentation, optional model research and remediation as independently qualified profiles; dependency graph alone cannot settle mathematical soundness, operational fit or incremental value.",
+      "limits": "Primary literature and current code not re-inspected; Parnas full text unavailable historically, Saltzer screenshot failed, Assurance 2.0 targeted. Keep all 79 residuals and historical source links; defer individual proof/application gates.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+      "relatedMF": [
+        "MF-A-0038",
+        "MF-A-0052",
+        "MF-A-0079",
+        "MF-A-0092"
+      ],
+      "relatedPrior": [
+        "MDP-L-B05-12",
+        "MDP-L-B05-22"
+      ],
+      "route": "DEFERRED_RESEARCH_PROFILE",
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_TRIGGER",
+      "reactivate": "Reopen primary sources and profile in M1e or selected M2–M4; retain original alternatives."
+    }
+  ],
+  "relatedCanonicalIds": [
+    "MF-A-0001",
+    "MF-A-0013",
+    "MF-A-0014",
+    "MF-A-0015",
+    "MF-A-0023",
+    "MF-A-0028",
+    "MF-A-0030",
+    "MF-A-0031",
+    "MF-A-0032",
+    "MF-A-0034",
+    "MF-A-0036",
+    "MF-A-0037",
+    "MF-A-0038",
+    "MF-A-0039",
+    "MF-A-0043",
+    "MF-A-0044",
+    "MF-A-0047",
+    "MF-A-0048",
+    "MF-A-0052",
+    "MF-A-0053",
+    "MF-A-0054",
+    "MF-A-0055",
+    "MF-A-0056",
+    "MF-A-0060",
+    "MF-A-0061",
+    "MF-A-0066",
+    "MF-A-0075",
+    "MF-A-0079",
+    "MF-A-0088",
+    "MF-A-0089",
+    "MF-A-0091",
+    "MF-A-0092",
+    "MF-A-0097",
+    "MF-A-0098",
+    "MF-A-0099",
+    "MF-A-0104",
+    "MF-A-0135",
+    "MF-A-0160"
+  ],
+  "prior_graph_batches": 6,
+  "coverage": {
+    "newly_partially_examined_manifest_records": 0,
+    "examined_section_count": 2,
+    "section_line_positions": 280,
+    "cumulative_examined_section_count": 13,
+    "cumulative_section_line_positions": 704,
+    "remaining_glb_reviews": 0,
+    "remaining_lineage_segments": 2,
+    "prior_graph_intake": 129,
+    "prior_logic_intake": 103,
+    "new_logic_intake": 26,
+    "logic_intake": 129,
+    "combined_provisional_groups": 258,
+    "canonical_candidates": 169,
+    "canonical_delta": 0,
+    "queued": 24,
+    "deferred": 2,
+    "distinct_source_ids_with_reading": 46,
+    "read_for_intake": 39,
+    "partial": 7,
+    "residual": [
+      {
+        "section": "OTHER-OI-PRE",
+        "lines": "1–700",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "M1e or explicit source lead"
+      },
+      {
+        "section": "OTHER-OI-POST",
+        "lines": "1405–1691",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "M1e or explicit source lead"
+      }
+    ],
+    "cross_stream_residual": "106 provisional L/S routes remain content-unexamined as a population; 239 deferred G records and other B06 dispositions preserved; revisit at M1d/M1e for family/dependency/conflict/source leads. Initial GLB review intake complete, not exhaustive M1c."
+  },
+  "structural_crosswalk": {
+    "source": "GLB-XI lines1272–1285 and1314–1394",
+    "packages": [
+      {
+        "id": "C0",
+        "responsibility": "Scope, reuse and protected contracts",
+        "phase": "minimum",
+        "prerequisites": [],
+        "issues": [
+          8,
+          11,
+          14,
+          70,
+          79
+        ]
+      },
+      {
+        "id": "C1",
+        "responsibility": "Canonical profile and computational correspondence",
+        "phase": "minimum",
+        "prerequisites": [
+          "C0"
+        ],
+        "issues": [
+          1,
+          5,
+          12,
+          13,
+          18,
+          19,
+          24,
+          26,
+          32
+        ]
+      },
+      {
+        "id": "C2",
+        "responsibility": "Oracle qualification and deterministic execution",
+        "phase": "minimum",
+        "prerequisites": [
+          "C1"
+        ],
+        "issues": [
+          6,
+          25,
+          27,
+          28,
+          30,
+          31,
+          72,
+          73,
+          74
+        ]
+      },
+      {
+        "id": "C3",
+        "responsibility": "Evidence, lifecycle and read-only findings",
+        "phase": "minimum",
+        "prerequisites": [
+          "C1",
+          "C2"
+        ],
+        "issues": [
+          22,
+          38,
+          40,
+          61,
+          62,
+          63,
+          66,
+          67,
+          68
+        ]
+      },
+      {
+        "id": "C4",
+        "responsibility": "Bounded candidate discovery",
+        "phase": "minimum",
+        "prerequisites": [
+          "C2",
+          "C3"
+        ],
+        "issues": [
+          2,
+          3,
+          4,
+          9,
+          10,
+          43,
+          44,
+          45,
+          46,
+          48,
+          51
+        ]
+      },
+      {
+        "id": "C5",
+        "responsibility": "Independent evaluation and report-only handoff",
+        "phase": "minimum",
+        "prerequisites": [
+          "C4"
+        ],
+        "issues": [
+          50,
+          77
+        ]
+      },
+      {
+        "id": "C6",
+        "responsibility": "Temporal and behavioral verification",
+        "phase": "extension",
+        "prerequisites": [
+          "C5"
+        ],
+        "issues": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          39,
+          41,
+          42,
+          47,
+          49
+        ]
+      },
+      {
+        "id": "C7",
+        "responsibility": "Semantic abstraction and logical inference",
+        "phase": "extension",
+        "prerequisites": [
+          "C5"
+        ],
+        "issues": [
+          7,
+          15,
+          16,
+          17,
+          20,
+          21,
+          23,
+          29,
+          56
+        ]
+      },
+      {
+        "id": "C8",
+        "responsibility": "Solver-backed synthesis and realizability",
+        "phase": "optional",
+        "prerequisites": [
+          "C6",
+          "C7"
+        ],
+        "issues": [
+          52,
+          53,
+          54,
+          55,
+          57,
+          58,
+          60
+        ]
+      },
+      {
+        "id": "C9",
+        "responsibility": "Extended argumentation",
+        "phase": "optional",
+        "prerequisites": [
+          "C5"
+        ],
+        "issues": [
+          64,
+          65
+        ]
+      },
+      {
+        "id": "C10",
+        "responsibility": "Separately authorized LLM research",
+        "phase": "optional",
+        "prerequisites": [
+          "C5"
+        ],
+        "issues": [
+          71,
+          75,
+          76,
+          78
+        ]
+      },
+      {
+        "id": "C11",
+        "responsibility": "Controlled remediation and self-examination",
+        "phase": "optional",
+        "prerequisites": [
+          "C5"
+        ],
+        "issues": [
+          59,
+          69
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "issue": 1,
+        "primary": "C1",
+        "treatment": "Pin exact inventory and graph mapping; defer general extraction completeness."
+      },
+      {
+        "issue": 2,
+        "primary": "C4",
+        "treatment": "Separate descriptive candidates from authorized normative obligations in C4; no automatic promotion."
+      },
+      {
+        "issue": 3,
+        "primary": "C4",
+        "treatment": "Publish finite grammar and excluded cases; not a claim of exhaustive intent discovery."
+      },
+      {
+        "issue": 4,
+        "primary": "C4",
+        "treatment": "Count opportunities, including zero/unknown; no vacuous assurance."
+      },
+      {
+        "issue": 5,
+        "primary": "C1",
+        "treatment": "Declare direction/identity and supported path composition; no heterogeneous inference."
+      },
+      {
+        "issue": 6,
+        "primary": "C2",
+        "treatment": "Independent path enumerator and reached mutants; no backend consensus as truth."
+      },
+      {
+        "issue": 7,
+        "primary": "C7",
+        "treatment": "No concrete feasibility claim from static paths; add correlated source replay in C7."
+      },
+      {
+        "issue": 8,
+        "primary": "C0",
+        "treatment": "Explicit authority and unresolved intent; do not infer specification from behavior."
+      },
+      {
+        "issue": 9,
+        "primary": "C4",
+        "treatment": "Explicit domain/work/time limits from C0; complete enumeration only within stated cap."
+      },
+      {
+        "issue": 10,
+        "primary": "C4",
+        "treatment": "Hard requirements never discarded by frequency or score; retain rare negative controls."
+      },
+      {
+        "issue": 11,
+        "primary": "C0",
+        "treatment": "Report-only protected policy; no verifier creates finding or gate permission."
+      },
+      {
+        "issue": 12,
+        "primary": "C1",
+        "treatment": "Pin versions and invalidate on changes; C3 checks receipt currentness."
+      },
+      {
+        "issue": 13,
+        "primary": "C1",
+        "treatment": "Exact finite synthetic profile only; no unqualified abstraction or absence claim."
+      },
+      {
+        "issue": 14,
+        "primary": "C0",
+        "treatment": "Separate status axes from outset; unknown never false/pass."
+      },
+      {
+        "issue": 15,
+        "primary": "C7",
+        "treatment": "Reject unknown alias/summary identity; C7 qualifies correlations."
+      },
+      {
+        "issue": 16,
+        "primary": "C7",
+        "treatment": "Defer CEGAR; enforce bounded calls from C0; prove refinement separately."
+      },
+      {
+        "issue": 17,
+        "primary": "C7",
+        "treatment": "Version any mapping/proof, invalidate; advanced abstraction reuse deferred."
+      },
+      {
+        "issue": 18,
+        "primary": "C1",
+        "treatment": "Exact canonical identity and set/occurrence semantics; decline unsupported projections."
+      },
+      {
+        "issue": 19,
+        "primary": "C1",
+        "treatment": "Reuse scope-bound completeness; no repository-wide negative claim; check explicit scope."
+      },
+      {
+        "issue": 20,
+        "primary": "C7",
+        "treatment": "Check nonempty finite domain and simple rule overlap; full entailment in C7."
+      },
+      {
+        "issue": 21,
+        "primary": "C7",
+        "treatment": "No recursive or negated rule language in minimum; C7 separately qualifies."
+      },
+      {
+        "issue": 22,
+        "primary": "C3",
+        "treatment": "Bind evidence to source and dependencies; reuse currentness contracts; no recursion claim."
+      },
+      {
+        "issue": 23,
+        "primary": "C7",
+        "treatment": "No ontology witness as source evidence; defer ontology inference entirely."
+      },
+      {
+        "issue": 24,
+        "primary": "C1",
+        "treatment": "Finite profile correspondence and unsupported/limit status; no general query compilation."
+      },
+      {
+        "issue": 25,
+        "primary": "C2",
+        "treatment": "Known-answer path enumeration plus independent relation checks; strong negative controls."
+      },
+      {
+        "issue": 26,
+        "primary": "C1",
+        "treatment": "Simple directed unweighted path profile; refuse loops/parallel edges initially, no collapse."
+      },
+      {
+        "issue": 27,
+        "primary": "C2",
+        "treatment": "Explicit result type; no bag/set/aggregate transfer; C2 limited transformations."
+      },
+      {
+        "issue": 28,
+        "primary": "C2",
+        "treatment": "Validate each input/transform; no arbitrary composition; bound replay."
+      },
+      {
+        "issue": 29,
+        "primary": "C7",
+        "treatment": "No slicing in minimum; full graph under cap; later property-specific cuts."
+      },
+      {
+        "issue": 30,
+        "primary": "C2",
+        "treatment": "Immutable input/output snapshots; clean recompute; no incremental claims yet."
+      },
+      {
+        "issue": 31,
+        "primary": "C2",
+        "treatment": "Record eligible/reached/checked/refused counts and weak oracle controls."
+      },
+      {
+        "issue": 32,
+        "primary": "C1",
+        "treatment": "Tagged unreachable vs error; integer distance, no floating-point or nondeterministic tie claims."
+      },
+      {
+        "issue": 33,
+        "primary": "C6",
+        "treatment": "No general temporal logic in minimum; C6 distinguishes safety, liveness and trace semantics."
+      },
+      {
+        "issue": 34,
+        "primary": "C6",
+        "treatment": "Track applicability now; C6 qualifies event scope activation and delimiters."
+      },
+      {
+        "issue": 35,
+        "primary": "C6",
+        "treatment": "Bind attempt/generation/receipt now; C6 qualifies repeated/foreign events."
+      },
+      {
+        "issue": 36,
+        "primary": "C6",
+        "treatment": "No worker-internal attestation from RPC; C6 qualifies causal observation."
+      },
+      {
+        "issue": 37,
+        "primary": "C6",
+        "treatment": "Defer model checker and general temporal monitor; independent tiny reference before use."
+      },
+      {
+        "issue": 38,
+        "primary": "C3",
+        "treatment": "Minimum detached output has currentness/cancel fence; no production writer; actual atomic effect tests before integration."
+      },
+      {
+        "issue": 39,
+        "primary": "C6",
+        "treatment": "Operational bounds mandatory now; mathematical progress/fairness verification deferred to C6."
+      },
+      {
+        "issue": 40,
+        "primary": "C3",
+        "treatment": "End-to-end limits and actual stop cause from C0; distinguish local stop/remote effects."
+      },
+      {
+        "issue": 41,
+        "primary": "C6",
+        "treatment": "Minimum no streaming obligation monitor; never evict pending as success in C6."
+      },
+      {
+        "issue": 42,
+        "primary": "C6",
+        "treatment": "No trace slicing or hyperproperty claim; separate preservation contract later."
+      },
+      {
+        "issue": 43,
+        "primary": "C4",
+        "treatment": "Independent expected labels vs actual observations; conflict/unknown typed."
+      },
+      {
+        "issue": 44,
+        "primary": "C4",
+        "treatment": "Retain tied hypotheses and grammar limits; no simplicity-as-intent."
+      },
+      {
+        "issue": 45,
+        "primary": "C4",
+        "treatment": "Initially enumerate without pruning; prove pruning soundness before enablement."
+      },
+      {
+        "issue": 46,
+        "primary": "C4",
+        "treatment": "Generate only admissible finite fixtures, independently label and replay."
+      },
+      {
+        "issue": 47,
+        "primary": "C6",
+        "treatment": "Defer temporal mining; C6 qualifies binding, prefix and opportunity metrics."
+      },
+      {
+        "issue": 48,
+        "primary": "C4",
+        "treatment": "Classify descriptive refutation, actual violation, oracle fault and unresolved distinctly."
+      },
+      {
+        "issue": 49,
+        "primary": "C6",
+        "treatment": "No learned transition model in minimum; C6 qualifies state merge and exceptional traces."
+      },
+      {
+        "issue": 50,
+        "primary": "C5",
+        "treatment": "Separate development, locked evaluation, mutations and label provenance."
+      },
+      {
+        "issue": 51,
+        "primary": "C4",
+        "treatment": "Bound frontier and all calls; no stale sample-equivalence cache."
+      },
+      {
+        "issue": 52,
+        "primary": "C8",
+        "treatment": "Reuse fixed authorized specification and typed grammar; general synthesis deferred."
+      },
+      {
+        "issue": 53,
+        "primary": "C8",
+        "treatment": "Finite progress measure and replay; C8 CEGIS only after prerequisite models."
+      },
+      {
+        "issue": 54,
+        "primary": "C8",
+        "treatment": "Validate implication constraints, not arbitrary endpoint labels; C8 ICE."
+      },
+      {
+        "issue": 55,
+        "primary": "C8",
+        "treatment": "Finite exhaustive no-candidate result only; formal unrealizability deferred."
+      },
+      {
+        "issue": 56,
+        "primary": "C7",
+        "treatment": "Diagnose observation collision; C7 refines only with checked preservation."
+      },
+      {
+        "issue": 57,
+        "primary": "C8",
+        "treatment": "No permanent pruning by sample equality; C8 versioned proof and invalidation."
+      },
+      {
+        "issue": 58,
+        "primary": "C8",
+        "treatment": "No synthesized source edits; C8 candidate-only transforms and independent qualification."
+      },
+      {
+        "issue": 59,
+        "primary": "C11",
+        "treatment": "Hard feasibility before cost; no optimization in minimum; separate authorized repair."
+      },
+      {
+        "issue": 60,
+        "primary": "C8",
+        "treatment": "Independent encoding/teacher/checker controls; protected verifier from C0."
+      },
+      {
+        "issue": 61,
+        "primary": "C3",
+        "treatment": "Reified required-premise vs alternative records; no generic path as proof."
+      },
+      {
+        "issue": 62,
+        "primary": "C3",
+        "treatment": "Boolean finite lineage only initially; optional richer algebra/recursion deferred."
+      },
+      {
+        "issue": 63,
+        "primary": "C3",
+        "treatment": "Record shared roots and common-mode risks; no independence probability claim."
+      },
+      {
+        "issue": 64,
+        "primary": "C9",
+        "treatment": "Reuse existing typed defeaters now; C9 qualifies graph attack construction."
+      },
+      {
+        "issue": 65,
+        "primary": "C9",
+        "treatment": "Do not compute preferred/stable in minimum; C9 bounded grounded/extension semantics."
+      },
+      {
+        "issue": 66,
+        "primary": "C3",
+        "treatment": "Current vs historical status, alternative support; explicit invalidation and replay."
+      },
+      {
+        "issue": 67,
+        "primary": "C3",
+        "treatment": "Bind exact claim, artifact and evidence to existing obligation/receipt; no fabricated proof."
+      },
+      {
+        "issue": 68,
+        "primary": "C3",
+        "treatment": "Conflict/unresolved blocks authority; failed proof not negation."
+      },
+      {
+        "issue": 69,
+        "primary": "C11",
+        "treatment": "Protected checker/gate enforced from C0; advanced self-exam only C11."
+      },
+      {
+        "issue": 70,
+        "primary": "C0",
+        "treatment": "ABSTAIN/HOLD unchanged; optional offline discovery requires separate approval."
+      },
+      {
+        "issue": 71,
+        "primary": "C10",
+        "treatment": "Typed untrusted proposal and references only in C10; no raw execution."
+      },
+      {
+        "issue": 72,
+        "primary": "C2",
+        "treatment": "Minimum fixed typed template bindings; universal richer substitutions deferred."
+      },
+      {
+        "issue": 73,
+        "primary": "C2",
+        "treatment": "Check formal reference and scope independently; no weakened property substitute."
+      },
+      {
+        "issue": 74,
+        "primary": "C2",
+        "treatment": "Version oracle and dependent results; fail closed on invalidation before scaling."
+      },
+      {
+        "issue": 75,
+        "primary": "C10",
+        "treatment": "No model/no egress in minimum; explicit scoped remote policy in C10."
+      },
+      {
+        "issue": 76,
+        "primary": "C10",
+        "treatment": "Provider lifecycle not required in minimum; C10 bounded replay and cancellation."
+      },
+      {
+        "issue": 77,
+        "primary": "C5",
+        "treatment": "Blind/informed split and lineage-separated labels; no leakage proof by assertion."
+      },
+      {
+        "issue": 78,
+        "primary": "C10",
+        "treatment": "No model judge or consensus grants acceptance; C10 independent checking."
+      },
+      {
+        "issue": 79,
+        "primary": "C0",
+        "treatment": "Review incremental value at C5; defer capabilities without measured need."
+      }
+    ],
+    "verified": "79 unique issue IDs exactly 1..79, identical primary package allocation in both tables, 12 packages with prerequisites earlier in listed topological order; documentation structure only; all OPEN/DEFERRED"
+  },
+  "readiness": "Initial bounded M1c GLB review intake complete; not exhaustive M1c. Next M1d semantic intake from frozen manifest, residual L/S and G screening/reconciliation at M1e. No proof or engineering admission.",
+  "extraction_baseline": "5a7fb722435aa1c85832f7110b4175ab83369aaf",
+  "publication_note": "Concurrent Graphify-only commit preserved; programme index unchanged between baselines."
+}
