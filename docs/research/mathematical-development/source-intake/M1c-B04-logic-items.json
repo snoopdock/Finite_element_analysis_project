@@ -1,0 +1,1201 @@
+{
+  "schema": "MDP-M1c-logic-batch-v1",
+  "batch": "MDP-M1c-B04",
+  "source_ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+  "baseline": "1713f04861a85a57e01d73a13470acc3433da8a8",
+  "scope": "Same frozen M1A-E-0374 composite source; GLB VIII–IX, 118 line positions including contextual 6D.2 note line1062. Historical source extraction, no fresh proof or execution.",
+  "sources": {
+    "GLB-VIII": {
+      "id": "M1A-E-0374",
+      "section": "GLB-VIII",
+      "path": "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md",
+      "blob": "b1500732e3f81b0293f42b03a0c934bad6d4d539",
+      "read": "1007–1064",
+      "status": "READ_FOR_RELEVANT_INTAKE_SECTION"
+    },
+    "GLB-IX": {
+      "id": "M1A-E-0374",
+      "section": "GLB-IX",
+      "path": "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md",
+      "blob": "b1500732e3f81b0293f42b03a0c934bad6d4d539",
+      "read": "1065–1124",
+      "status": "READ_FOR_RELEVANT_INTAKE_SECTION"
+    }
+  },
+  "items": [
+    {
+      "id": "MDP-L-B04-01",
+      "version": 1,
+      "type": "Logic / definition",
+      "title": "Grammar-relative synthesis and fixed obligations",
+      "locators": [
+        {
+          "source": "GLB-VIII",
+          "lines": "1013"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1021–1022"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1048"
+        }
+      ],
+      "statement": "For admitted domain D, theory T, grammar language H and fixed specification Φ, synthesis seeks h∈H with ∀x∈D Φ(h,x). Changing D, T, H or Φ changes the problem; an empty D makes universal satisfaction vacuous.",
+      "limits": "Separate discovery, CEGIS, ICE, CEGAR and remediation; grammar membership and source realization do not follow from solver satisfaction. Historical SyGuS profile only.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0037",
+        "MF-A-0038",
+        "MF-A-0039",
+        "MF-A-0097"
+      ],
+      "relatedPrior": [
+        "MDP-L-B03-17",
+        "MDP-L-B03-18"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-02",
+      "version": 1,
+      "type": "Order / termination",
+      "title": "CEGIS version-space descent",
+      "locators": [
+        {
+          "source": "GLB-VIII",
+          "lines": "1013"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1023"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1049"
+        }
+      ],
+      "statement": "For fixed finite H and accumulated validated counterexamples E, let V(E)={h∈H:∀x∈E Φ(h,x)}. A genuine counterexample to current h∈V(E) yields V(E∪{x})⊊V(E). At most |H| distinct candidates can be rejected before exhaustion.",
+      "limits": "Requires sound evaluation, preserved constraints, complete candidate enumeration for no-solution, and terminating solver calls for algorithmic termination; finite candidate count is not a time bound.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0043",
+        "MF-A-0097",
+        "MF-A-0160"
+      ],
+      "relatedPrior": [
+        "MDP-L-B03-21",
+        "MDP-L-B03-28"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-03",
+      "version": 1,
+      "type": "Equivalence / refinement",
+      "title": "Sample equivalence versus contextual equivalence",
+      "locators": [
+        {
+          "source": "GLB-VIII",
+          "lines": "1013"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1028"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1053"
+        }
+      ],
+      "statement": "Define h∼E g iff evaluations agree for every x∈E under fixed semantics. E⊆E' implies ∼E'⊆∼E. Equal sample behavior need not imply global contextual equivalence; pruning one representative may be unsound after adding examples unless alternatives are recoverable.",
+      "limits": "Require type, evaluation order, error and arithmetic profile; preserve enumeration restart/reopening. Permanent pruning needs a different proof.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0055",
+        "MF-A-0060",
+        "MF-A-0061",
+        "MF-A-0111"
+      ],
+      "relatedPrior": [
+        "MDP-L-B03-21",
+        "MDP-L-B03-28"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-04",
+      "version": 1,
+      "type": "Logic / inductive invariant",
+      "title": "Initiation, consecution and safety sufficiency",
+      "locators": [
+        {
+          "source": "GLB-VIII",
+          "lines": "1014"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1024"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1050"
+        }
+      ],
+      "statement": "For initial I, transition R, bad B and candidate H⊆S, require I⊆H, R[H]⊆H, H∩B=∅. These imply Reach(I)⊆H and safety in the declared transition model.",
+      "limits": "Model correspondence remains separate; safety can hold even if a particular candidate is not inductive. No new proof qualification.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0092",
+        "MF-A-0094",
+        "MF-A-0141"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-11",
+        "MDP-L-B03-10"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-05",
+      "version": 1,
+      "type": "Logic / counterexample",
+      "title": "ICE feedback is a relational constraint",
+      "locators": [
+        {
+          "source": "GLB-VIII",
+          "lines": "1014"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1024"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1050"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1058"
+        }
+      ],
+      "statement": "Initiation failure at s requires H(s); safety-sufficiency failure at s requires ¬H(s); failed consecution at (s,t) requires H(s)⇒H(t). The last permits excluding s or including t; neither endpoint is arbitrarily forced by the implication alone.",
+      "limits": "Proof-state labels are not actual reachability labels; teacher honesty and transition correspondence are required. Multi-premise/multi-location extensions not reduced to binary edges without qualification.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0036",
+        "MF-A-0038",
+        "MF-A-0094",
+        "MF-A-0141"
+      ],
+      "relatedPrior": [
+        "MDP-L-B03-17",
+        "MDP-L-B03-25"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-06",
+      "version": 1,
+      "type": "Graph / closure",
+      "title": "Least solution of finite ICE implication constraints",
+      "locators": [
+        {
+          "source": "GLB-VIII",
+          "lines": "1024"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1050"
+        }
+      ],
+      "statement": "For finite S, required positives P, forbidden negatives N and implication edges E, let C=Reach_E(P) including P. A satisfying set H must contain C and avoid N. Such H exists iff C∩N=∅; C is then least by inclusion.",
+      "limits": "Unrestricted subsets, positive unary implications only. Restricted grammar may fail to express C or any satisfying H; multi-premise Horn closure is a different profile.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0002",
+        "MF-A-0040",
+        "MF-A-0041",
+        "MF-A-0044",
+        "MF-A-0094"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-07",
+        "MDP-L-B03-10"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-07",
+      "version": 1,
+      "type": "Historical experiment / counting",
+      "title": "Five-state invariant enumeration",
+      "locators": [
+        {
+          "source": "GLB-VIII",
+          "lines": "1017"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1024"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1050"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1058"
+        }
+      ],
+      "statement": "Source reports S={start,ready,optional,successor,bad}, I={start}, B={bad}, edges start→ready, ready→ready, optional→successor, successor→successor, bad→bad. Of 32 subsets, 8 meet initiation/safety, 6 also satisfy optional→successor, and 3 also satisfy start→ready. Exactly three fully inductive safe sets: {start,ready}, {start,ready,successor}, {start,ready,optional,successor}.",
+      "limits": "Historical executed synthetic enumeration 2026-12-06, not rerun. Optional region unreachable; count is not actual repository or solver performance.",
+      "formulation": "Source-reported historical executed experiment; not rerun.",
+      "relatedMF": [
+        "MF-A-0094",
+        "MF-A-0141"
+      ],
+      "relatedPrior": [
+        "MDP-L-B03-10"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-08",
+      "version": 1,
+      "type": "Historical experiment / representation",
+      "title": "Observation-constrained invariant expressibility",
+      "locators": [
+        {
+          "source": "GLB-VIII",
+          "lines": "1017"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1026"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1052"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1058"
+        }
+      ],
+      "statement": "For observation map o:S→O, predicates of form o⁻¹(Q) are constant on fibers. In the five-state model o(start)=0,o(ready)=o(bad)=1,o(optional)=2,o(successor)=3. Initiation and consecution force ready into H; fiber saturation forces bad into H, contradicting safety. Source reports 0 of 16 observation subsets feasible although concrete safety holds.",
+      "limits": "Historical enumeration not rerun. Splitting ready/bad restores an expressible invariant in this model, not a guarantee for arbitrary refinement or grammars.",
+      "formulation": "Source-reported historical executed experiment; not rerun.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0055",
+        "MF-A-0056",
+        "MF-A-0094",
+        "MF-A-0095"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-10",
+        "MDP-L-B01-20"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-09",
+      "version": 1,
+      "type": "Graph / candidate extension",
+      "title": "Least closure with forced observation fibers",
+      "locators": [
+        {
+          "source": "GLB-VIII",
+          "lines": "1024"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1026"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1052"
+        }
+      ],
+      "statement": "For unrestricted observation-subset predicates and unary implications, augment E by both directions between states in each observation fiber. Then reachable closure of required positives under augmented E is least saturated inductive set; feasibility iff it avoids forbidden negatives.",
+      "limits": "Scoped reconstruction extending the source's fiber collision example, not author theorem attribution. Finite state, fixed observation, unrestricted subset grammar and exact edges required; efficient quotient construction and proof deferred to M2–M4.",
+      "formulation": "Scoped intake reconstruction extending source; not independent proof or author attribution.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0044",
+        "MF-A-0055",
+        "MF-A-0057",
+        "MF-A-0094"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-20",
+        "MDP-L-B03-10"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-10",
+      "version": 1,
+      "type": "Logic / quantifiers",
+      "title": "Finite-sample unrealizability certificate",
+      "locators": [
+        {
+          "source": "GLB-VIII",
+          "lines": "1015"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1025"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1051"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1058"
+        }
+      ],
+      "statement": "If some finite E⊆D has ∀h∈H ∃x∈E ¬Φ(h,x), then ∀h∈H ∃x∈D ¬Φ(h,x). Converse can fail for infinite H: integer constant c required greater than every integer x; each finite E admits a c but the whole D does not.",
+      "limits": "Historical Hu et al. result; complete candidate exclusion and faithful encoding needed. For finite H with each h refutable a finite witness set exists, but obtaining it is not guaranteed.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0001",
+        "MF-A-0025",
+        "MF-A-0036",
+        "MF-A-0097"
+      ],
+      "relatedPrior": [
+        "MDP-L-B03-13",
+        "MDP-L-B03-18"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-11",
+      "version": 1,
+      "type": "Open research profile",
+      "title": "Synchronized grammar evaluation and negative certificate encoding",
+      "locators": [
+        {
+          "source": "GLB-VIII",
+          "lines": "1015"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1025"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1051"
+        }
+      ],
+      "statement": "Represent a single grammar expression evaluated across all sample inputs; independent per-input expression choices change the quantifier order. Historical Hu et al. reduction encodes shared expression evaluation as nondeterministic recursive program reachability.",
+      "limits": "Full encoding theorem, recursion, soundness direction and solver capabilities require primary-text qualification. Preserve nope reported 59/132 restricted LIA variants; no performance transfer or general decidability claim.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0013",
+        "MF-A-0036",
+        "MF-A-0092",
+        "MF-A-0141"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-14",
+        "MDP-L-B03-13"
+      ],
+      "route": "DEFERRED_RESEARCH_PROFILE",
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_TRIGGER",
+      "reactivate": "Reopen primary sources and qualify profile at M1e or selected M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-12",
+      "version": 1,
+      "type": "Abstraction / correspondence",
+      "title": "Coupled refinement without weakening specification",
+      "locators": [
+        {
+          "source": "GLB-VIII",
+          "lines": "1022"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1026"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1052"
+        }
+      ],
+      "statement": "For reachable behavior R and overapproximations C,C', a sound sharpening obeys R⊆C'⊆C in a common concrete universe. A refined observation partition may enlarge the expressible predicate family via finer fibers, while the fixed authoritative specification remains unchanged.",
+      "limits": "State inclusion alone not path-level CEGAR proof. Separate abstraction changes, grammar enlargement, source repair and true counterexample. Nested budgets and termination separately required.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0012",
+        "MF-A-0094",
+        "MF-A-0095"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-20",
+        "MDP-L-B03-13"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-13",
+      "version": 1,
+      "type": "Logic / testing",
+      "title": "Synthesized oracle validity versus discrimination",
+      "locators": [
+        {
+          "source": "GLB-VIII",
+          "lines": "1027"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1054"
+        }
+      ],
+      "statement": "An always-true relation satisfies every observed pair but cannot detect any violation. Synthesis of a relation R requires both validity on intended transformations and a separately declared discrimination objective/known-answer controls.",
+      "limits": "No automatic approval of boundary summaries or repair proposals. Independent source realization, admissibility and nonvacuity required.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0037",
+        "MF-A-0038",
+        "MF-A-0060",
+        "MF-A-0092"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-15",
+        "MDP-L-B02-24"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-14",
+      "version": 1,
+      "type": "Optimization / certificate",
+      "title": "Feasibility before optimality",
+      "locators": [
+        {
+          "source": "GLB-VIII",
+          "lines": "1015"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1029"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1055"
+        }
+      ],
+      "statement": "For feasible set F={h∈H:∀x∈D Φ(h,x)} and declared cost c, h* is optimal iff h*∈F and no g∈F has c(g)<c(h*). Feasible best-so-far is not an optimality certificate.",
+      "limits": "Preserve ties/Pareto alternatives and hard noncompensatory requirements. No scalar score overrides safety, authority or coverage; no library performance competition.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0007",
+        "MF-A-0079",
+        "MF-A-0098",
+        "MF-A-0108"
+      ],
+      "relatedPrior": [
+        "MDP-L-B03-18",
+        "MDP-L-B03-27"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-15",
+      "version": 1,
+      "type": "Correspondence / evidence",
+      "title": "Synthesis witness binding and independent checker",
+      "locators": [
+        {
+          "source": "GLB-VIII",
+          "lines": "1021"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1023"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1030"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1056"
+        }
+      ],
+      "statement": "A SAT witness must satisfy the actual encoded violation predicate under declared theory and map to the claimed domain. UNSAT certificate concerns its bound formula; it does not alone show encoding fidelity. Grammar and specification version bind every feedback decision.",
+      "limits": "Shared encoding faults can defeat both candidate and verifier; preserve checked status versus reported result, malformed/unknown/late outcomes. No arbitrary executable candidates.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0013",
+        "MF-A-0036",
+        "MF-A-0052",
+        "MF-A-0135"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-14",
+        "MDP-L-B03-13"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-16",
+      "version": 1,
+      "type": "Logic / hypergraph",
+      "title": "Conjunctive inference and alternative proof structure",
+      "locators": [
+        {
+          "source": "GLB-IX",
+          "lines": "1071"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1083–1084"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1110"
+        }
+      ],
+      "statement": "For rule application with premise set P and conclusion c, derivability requires every premise in P, not one path into c. Alternative applications may each suffice. Reified application vertex or typed hyperedge must preserve premises, substitutions and scope.",
+      "limits": "Grounded roots and valid inference rules separate; cyclic derivation relation not proof by itself. Invalid proof does not refute conclusion.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0008",
+        "MF-A-0015",
+        "MF-A-0019",
+        "MF-A-0032",
+        "MF-A-0041"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-07",
+        "MDP-L-B02-11"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-17",
+      "version": 1,
+      "type": "Argumentation / definition",
+      "title": "Defense operator and extension definitions",
+      "locators": [
+        {
+          "source": "GLB-IX",
+          "lines": "1071"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1077"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1087"
+        }
+      ],
+      "statement": "For finite argument graph (A,R), D(S)={a:∀b(bRa⇒∃c∈S cRb)}. Conflict-free: no internal attack. Admissible: conflict-free and S⊆D(S). Complete: admissible and S=D(S). Preferred: inclusion-maximal admissible. Stable: conflict-free and attacks every outsider.",
+      "limits": "Historical Dung semantics; graph-relative argument acceptance not premise truth or authority. Attacks must be independently scoped; incomplete objections limit conclusions.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0002",
+        "MF-A-0043",
+        "MF-A-0079"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-07"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-18",
+      "version": 1,
+      "type": "Fixed point / argumentation",
+      "title": "Grounded defense iteration and least complete extension",
+      "locators": [
+        {
+          "source": "GLB-IX",
+          "lines": "1071"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1077"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1087"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1114"
+        }
+      ],
+      "statement": "D is monotone under subset order: any defender in S remains in supersets. On finite A, iteration from ∅ ascends and stabilizes. Historical Dung result identifies grounded extension as least complete extension, hence intersection of complete extensions.",
+      "limits": "Monotone iteration fixed graph only; identification with complete extensions needs admissibility proof, not monotonicity alone. No independent theorem qualification.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0002",
+        "MF-A-0042",
+        "MF-A-0043"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-12",
+        "MDP-L-B02-07"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-19",
+      "version": 1,
+      "type": "Historical experiment / counterexample",
+      "title": "Grounded versus skeptical preferred acceptance",
+      "locators": [
+        {
+          "source": "GLB-IX",
+          "lines": "1077"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1087"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1114"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1120"
+        }
+      ],
+      "statement": "Source reports enumeration of 512 labeled three-node digraphs with loops, all 8 subsets per graph: 0 grounded/intersection-complete mismatches; 123 grounded/intersection-preferred differences; 282 graphs lack stable extensions. Example edges 1→2,2→1,2→2, isolated 0 gives grounded {0}, complete {0},{0,1}, unique preferred/stable {0,1}.",
+      "limits": "Historical synthetic exhaustive enumeration not rerun; not distribution of project disputes or proof of general theorem. Algorithms share defense definition; independent known answers needed.",
+      "formulation": "Source-reported historical executed experiment; not rerun.",
+      "relatedMF": [
+        "MF-A-0043",
+        "MF-A-0079",
+        "MF-A-0098"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-07"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-20",
+      "version": 1,
+      "type": "Logic / nonvacuity",
+      "title": "Extension quantifiers and nonexistence",
+      "locators": [
+        {
+          "source": "GLB-IX",
+          "lines": "1071"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1077"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1087"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1114"
+        }
+      ],
+      "statement": "For nonempty family Ext of selected extensions, credulous acceptance is membership in ⋃Ext and skeptical acceptance in ⋂Ext. Empty Ext makes a universal condition vacuous, not affirmative assurance. A self-attacking singleton has no stable extension.",
+      "limits": "Explicit regime and completeness required; grounded empty is distinct from no stable extension. No epistemic or normative truth inferred.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0037",
+        "MF-A-0079",
+        "MF-A-0093"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-16",
+        "MDP-L-B03-05"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-21",
+      "version": 1,
+      "type": "Graph / evolution",
+      "title": "Nonmonotone revision across attack graphs",
+      "locators": [
+        {
+          "source": "GLB-IX",
+          "lines": "1077"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1088"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1115"
+        }
+      ],
+      "statement": "Grounded acceptance is not monotone under graph extension: isolated A gives {A}; add B→A gives {B}; add C→B gives {A,C}. Fixed-graph monotonicity of D does not imply monotonicity across versions.",
+      "limits": "Historical example; preserve original and current dispositions separately, revalidate after evidence/attack changes. No generic incremental algorithm claim.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0061",
+        "MF-A-0070",
+        "MF-A-0080"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-22",
+        "MDP-L-B02-23"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-22",
+      "version": 1,
+      "type": "Algebra / representation",
+      "title": "Positive provenance semiring operations",
+      "locators": [
+        {
+          "source": "GLB-IX",
+          "lines": "1072"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1085"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1111"
+        }
+      ],
+      "statement": "For positive relational algebra with annotations in commutative semiring K, alternative derivations combine by + and joint inputs by ×; N[X] retains polynomial multiplicity. Boolean availability is a different projection; e.g. x+x≠x in N[X] but equal under Boolean idempotent addition.",
+      "limits": "Historical Green et al. profile; token identity, multiplicity and supported fragment needed. Semiring values not probability or independence without extra assumptions.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0015",
+        "MF-A-0030",
+        "MF-A-0063",
+        "MF-A-0116"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-11"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-23",
+      "version": 1,
+      "type": "Open research profile",
+      "title": "Recursive provenance and potentially infinite proof multiplicity",
+      "locators": [
+        {
+          "source": "GLB-IX",
+          "lines": "1072"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1085"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1111"
+        }
+      ],
+      "statement": "With positive rules a←base and a←a, a can have finite grounded truth while infinitely many derivation trees arise by repeated application. Finite polynomial representation need not retain all multiplicities.",
+      "limits": "Historical formal-power-series/omega-continuity result requires later examination. Negation, aggregates, absence and defeasible provenance separately qualify; no naive path counting.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0002",
+        "MF-A-0041",
+        "MF-A-0063",
+        "MF-A-0160"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-07",
+        "MDP-L-B03-20"
+      ],
+      "route": "DEFERRED_RESEARCH_PROFILE",
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_TRIGGER",
+      "reactivate": "Reopen primary sources and qualify profile at M1e or selected M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-24",
+      "version": 1,
+      "type": "Historical experiment / Boolean lineage",
+      "title": "Shared-root support and minimal disabling sets",
+      "locators": [
+        {
+          "source": "GLB-IX",
+          "lines": "1079"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1085–1086"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1112"
+        }
+      ],
+      "statement": "For P=(r∧a)∨(r∧b)=r∧(a∨b), source reports all 8 failure subsets tested: support survives ∅,{a},{b}; fails {r},{a,b},{r,a},{r,b},{r,a,b}. Inclusion-minimal disabling sets {r} and {a,b}.",
+      "limits": "Historical executed synthetic experiment not rerun. Boolean availability not truth probability, independence or actual common-mode fault; completeness of root inventory critical.",
+      "formulation": "Source-reported historical executed experiment; not rerun.",
+      "relatedMF": [
+        "MF-A-0030",
+        "MF-A-0063",
+        "MF-A-0075",
+        "MF-A-0076",
+        "MF-A-0109"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-11"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-25",
+      "version": 1,
+      "type": "Combinatorics / candidate extension",
+      "title": "Minimal disabling sets as hitting sets",
+      "locators": [
+        {
+          "source": "GLB-IX",
+          "lines": "1086"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1112"
+        }
+      ],
+      "statement": "For finite nonempty complete family S of positive conjunctive supports, loss set D disables all supports iff ∀s∈S D∩s≠∅. Inclusion-minimal disabling sets are minimal hitting sets of S. An empty support cannot be disabled by root deletion.",
+      "limits": "Scoped reconstruction; distinguish inclusion-minimal from minimum-cardinality and graph vertex cuts. Unknown roots and nonmonotone dependencies invalidate transfer.",
+      "formulation": "Scoped intake reconstruction extending source; not independent proof or author attribution.",
+      "relatedMF": [
+        "MF-A-0030",
+        "MF-A-0075",
+        "MF-A-0076"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-11",
+        "MDP-L-B03-18"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-26",
+      "version": 1,
+      "type": "Correspondence / trust boundary",
+      "title": "Proof-carrying evidence and statement binding",
+      "locators": [
+        {
+          "source": "GLB-IX",
+          "lines": "1073"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1089–1090"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1116"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1118"
+        }
+      ],
+      "statement": "A certificate checker verifies a proof against a particular formula, assumptions and theory. Transfer to repository claim requires an independently justified mapping from pinned source/semantic obligation to that formula, plus binding of artifact and verifier identities. Proof of a different formula cannot substitute.",
+      "limits": "Historical PCC analogy, not implementation. Signature/hash authenticates identity/integrity under trust assumptions, not truth. No blanket cheap proof checking claim.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0013",
+        "MF-A-0032",
+        "MF-A-0036",
+        "MF-A-0052",
+        "MF-A-0135"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-14",
+        "MDP-L-B03-13"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-27",
+      "version": 1,
+      "type": "Logic / open research",
+      "title": "Epistemic status product and conflict diagnosis",
+      "locators": [
+        {
+          "source": "GLB-IX",
+          "lines": "1083"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1087"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1090–1091"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1113"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1117"
+        }
+      ],
+      "statement": "Represent verification status, support coverage, argumentation label, authority, freshness and execution status as distinct typed coordinates. Checked contrary claims under common semantics trigger diagnosis; missing support is not negation.",
+      "limits": "Paraconsistent/modal/epistemic calculi deferred; no general truth algebra selected, no explosion from conflicting evidence and no arbitrary priority. Scope mismatch may not be contradiction.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0010",
+        "MF-A-0023",
+        "MF-A-0038",
+        "MF-A-0054",
+        "MF-A-0068"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-15",
+        "MDP-L-B03-17"
+      ],
+      "route": "DEFERRED_RESEARCH_PROFILE",
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_TRIGGER",
+      "reactivate": "Reopen primary sources and qualify profile at M1e or selected M2–M4."
+    },
+    {
+      "id": "MDP-L-B04-28",
+      "version": 1,
+      "type": "Representation / preservation",
+      "title": "Proof slicing and lineage completeness",
+      "locators": [
+        {
+          "source": "GLB-IX",
+          "lines": "1084–1085"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1092"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1110"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1118"
+        },
+        {
+          "source": "GLB-IX",
+          "lines": "1120"
+        }
+      ],
+      "statement": "A slice certifying one derivation must retain every conjunctive premise, admissible root, rule application and scope mapping for that derivation. It need not retain all alternative derivations; thus proof sufficiency differs from complete lineage or all disabling cuts.",
+      "limits": "Bounded acyclic certificate profile; recursive proof/circuit semantics, explanation optimality and resource bounds separate. No heuristic acceptance or auto-authorization.",
+      "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0008",
+        "MF-A-0009",
+        "MF-A-0030",
+        "MF-A-0041",
+        "MF-A-0135"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-08",
+        "MDP-L-B02-21"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+    }
+  ],
+  "relatedCanonicalIds": [
+    "MF-A-0001",
+    "MF-A-0002",
+    "MF-A-0007",
+    "MF-A-0008",
+    "MF-A-0009",
+    "MF-A-0010",
+    "MF-A-0012",
+    "MF-A-0013",
+    "MF-A-0015",
+    "MF-A-0019",
+    "MF-A-0023",
+    "MF-A-0025",
+    "MF-A-0030",
+    "MF-A-0032",
+    "MF-A-0036",
+    "MF-A-0037",
+    "MF-A-0038",
+    "MF-A-0039",
+    "MF-A-0040",
+    "MF-A-0041",
+    "MF-A-0042",
+    "MF-A-0043",
+    "MF-A-0044",
+    "MF-A-0052",
+    "MF-A-0054",
+    "MF-A-0055",
+    "MF-A-0056",
+    "MF-A-0057",
+    "MF-A-0060",
+    "MF-A-0061",
+    "MF-A-0063",
+    "MF-A-0068",
+    "MF-A-0070",
+    "MF-A-0075",
+    "MF-A-0076",
+    "MF-A-0079",
+    "MF-A-0080",
+    "MF-A-0092",
+    "MF-A-0093",
+    "MF-A-0094",
+    "MF-A-0095",
+    "MF-A-0097",
+    "MF-A-0098",
+    "MF-A-0108",
+    "MF-A-0109",
+    "MF-A-0111",
+    "MF-A-0116",
+    "MF-A-0135",
+    "MF-A-0141",
+    "MF-A-0160"
+  ],
+  "prior_graph_batches": 6,
+  "coverage": {
+    "newly_partially_examined_manifest_records": 0,
+    "examined_section_count": 2,
+    "section_line_positions": 118,
+    "cumulative_examined_section_count": 11,
+    "cumulative_section_line_positions": 424,
+    "remaining_glb_reviews": 2,
+    "remaining_lineage_segments": 4,
+    "prior_graph_intake": 129,
+    "prior_logic_intake": 75,
+    "new_logic_intake": 28,
+    "logic_intake": 103,
+    "combined_provisional_groups": 232,
+    "canonical_candidates": 169,
+    "canonical_delta": 0,
+    "queued": 25,
+    "deferred": 3,
+    "distinct_source_ids_with_reading": 46,
+    "read_for_intake": 39,
+    "partial": 7,
+    "residual": [
+      {
+        "section": "GLB-X",
+        "lines": "1125–1188",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "Subsequent M1c bounded intake"
+      },
+      {
+        "section": "GLB-XI",
+        "lines": "1189–1404",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "Subsequent M1c bounded intake"
+      },
+      {
+        "section": "OTHER-OI-PRE",
+        "lines": "1–700",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "M1e or explicit source lead"
+      },
+      {
+        "section": "OTHER-OI-POST",
+        "lines": "1405–1691",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "M1e or explicit source lead"
+      }
+    ]
+  },
+  "readiness": "M1c IN_PROGRESS; next Review X and XI subject to source density; no proof or engineering admission",
+  "extraction_baseline": "c7e57aea4c7109118076c8ba3cf032cd5ca222c5",
+  "publication_note": "Concurrent Graphify-only commit preserved; programme index unchanged between baselines."
+}
