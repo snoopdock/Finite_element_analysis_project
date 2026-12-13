@@ -793,6 +793,13 @@ F2J5_CLOSURE_ORIGINALS = {
 # R3e.4 candidate and R3e.3 measured acceptance recorded atomically.
 # R3e.5 qualification and R3e.4 acceptance recorded atomically.
 # OI-10 R4b and prior decision/acceptance documentation deltas.
+OI10_R4C3P6F5A_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "126516cbd82eeea8050a0179534eabbd2fda87c3",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "faec258fe14933a3d6f7dbb48f64d78cd62d3be7",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "a8405e33de863b7cbbb6a18a70af6054e4af7a28",
+}
+OI10_R4C3P6F5A_ADDITIONS = {"docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P6f5a-Wider-Regression-Dossier.md", "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P6f4f-Decision-49106359443.md", "docs/audit-engine/regression-campaign/p6f5a-regression-plan.json", "docs/audit-engine/regression-campaign/p6f5a-graph2-plan.json"}
+OI10_R4C3P6F4F_DIAGNOSTIC_TREE = "f10d671a2e922bda68456ff4fed23745393da587"
 OI10_R4C3P6F4F_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "21707df66b4a0b0a68fd16d042767ac4fd96e8d9",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "3251553cb77fb38bb80b272e22b0df01f89a85f3",
@@ -1909,7 +1916,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2828
+EXPECTED_ENTRY_COUNT = 2832
 
 
 def blob_id(data):
@@ -2036,7 +2043,9 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
-    diagnostic_p6f4e = restore_rows(rows, OI10_R4C3P6F4F_ORIGINALS, OI10_R4C3P6F4F_ADDITIONS)
+    diagnostic_p6f4f = restore_rows(rows, OI10_R4C3P6F5A_ORIGINALS, OI10_R4C3P6F5A_ADDITIONS)
+    assert git_tree(diagnostic_p6f4f) == OI10_R4C3P6F4F_DIAGNOSTIC_TREE
+    diagnostic_p6f4e = restore_rows(diagnostic_p6f4f, OI10_R4C3P6F4F_ORIGINALS, OI10_R4C3P6F4F_ADDITIONS)
     assert git_tree(diagnostic_p6f4e) == OI10_R4C3P6F4E_DIAGNOSTIC_TREE
     diagnostic_p6f4d = restore_rows(diagnostic_p6f4e, OI10_R4C3P6F4E_ORIGINALS, OI10_R4C3P6F4E_ADDITIONS)
     assert git_tree(diagnostic_p6f4d) == OI10_R4C3P6F4D_DIAGNOSTIC_TREE
@@ -2213,6 +2222,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_r4c3p6f5a_reconstructed_p6f4f_diagnostic_tree", OI10_R4C3P6F4F_DIAGNOSTIC_TREE)
     record_testsuite_property("oi10_r4c3p6f4f_reconstructed_p6f4e_diagnostic_tree", OI10_R4C3P6F4E_DIAGNOSTIC_TREE)
     record_testsuite_property("oi10_r4c3p6f4e_reconstructed_p6f4d_diagnostic_tree", OI10_R4C3P6F4D_DIAGNOSTIC_TREE)
     record_testsuite_property("oi10_r4c3p6f4d_reconstructed_qualified_p6f4c_tree", OI10_R4C3P6F4C_QUALIFIED_TREE)
