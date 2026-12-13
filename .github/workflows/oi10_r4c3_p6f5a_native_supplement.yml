@@ -1,0 +1,213 @@
+name: OI-10 P6f.5a Native Environment Supplement
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oi10-p6f5a-native-supplement
+  cancel-in-progress: false
+
+jobs:
+  graph-tool-native:
+    name: P6f.5a native / ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      CONDA_OVERRIDE_ARCHSPEC: x86_64
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        group: [graph-tool-g4, graph-tool-task, graph-tool-legacy]
+    steps:
+      - name: Initialize evidence directory
+        run: mkdir -p p6f5a-native-evidence
+      - name: Checkout exact qualified source
+        uses: actions/checkout@v4
+        with:
+          ref: 59d2cb29f0bed1f3e071cf6f33e10b5aae96e90c
+          path: source
+          persist-credentials: false
+      - name: Checkout exact separate diagnostic
+        uses: actions/checkout@v4
+        with:
+          ref: 6ddbea5082e9a9672ee943b84f2b902c8702539e
+          path: diagnostic
+          persist-credentials: false
+      - name: Verify fixed source and diagnostic identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            test "$(git -C source rev-parse HEAD)" = "59d2cb29f0bed1f3e071cf6f33e10b5aae96e90c"
+            test "$(git -C source rev-parse 'HEAD^{tree}')" = "324a97b60c67530726ce1522bb41d4de071cbd42"
+            test "$(git -C diagnostic rev-parse HEAD)" = "6ddbea5082e9a9672ee943b84f2b902c8702539e"
+            test "$(git -C diagnostic rev-parse 'HEAD^{tree}')" = "a4989deb806032c4d1752cb459a6551f7c165189"
+            test "$(git -C diagnostic rev-parse 'HEAD:docs/audit-engine/regression-campaign/run_p6f5a_native_supplement.py')" = "a16019c59bc908525b540114afb0d4ec8e89d90b"
+            test "$(git -C diagnostic hash-object 'docs/audit-engine/regression-campaign/run_p6f5a_native_supplement.py')" = "a16019c59bc908525b540114afb0d4ec8e89d90b"
+            test "$(git -C diagnostic rev-parse 'HEAD:docs/audit-engine/regression-campaign/p6f5a-native-supplement.json')" = "a7799a9ddf8ed6ec979ba4b0e7a145a9a92aeb44"
+            test "$(git -C diagnostic hash-object 'docs/audit-engine/regression-campaign/p6f5a-native-supplement.json')" = "a7799a9ddf8ed6ec979ba4b0e7a145a9a92aeb44"
+            test "$(git -C diagnostic rev-parse 'HEAD:docs/audit-engine/regression-campaign/run_p6_batch.py')" = "66c955dfe8400cc20a02a8b2363fd52b3340d701"
+            test "$(git -C diagnostic hash-object 'docs/audit-engine/regression-campaign/run_p6_batch.py')" = "66c955dfe8400cc20a02a8b2363fd52b3340d701"
+            test -z "$(git -C source status --porcelain --untracked-files=no)"
+            test -z "$(git -C diagnostic status --porcelain --untracked-files=no)"
+            echo "source_commit=$(git -C source rev-parse HEAD)"
+            echo "source_tree=$(git -C source rev-parse 'HEAD^{tree}')"
+            echo "diagnostic_commit=$(git -C diagnostic rev-parse HEAD)"
+            echo "diagnostic_tree=$(git -C diagnostic rev-parse 'HEAD^{tree}')"
+          } 2>&1 | tee p6f5a-native-evidence/source-verification.log
+      - name: Provision existing graph-tool environment
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: source/.github/environments/e85-graph-tool.yml
+          environment-name: ae32c-p6f5a-graph-tool
+          cache-environment: false
+          init-shell: bash
+      - name: Verify generic build and record dependencies
+        shell: micromamba-shell {0}
+        run: |
+          set -euo pipefail
+          {
+            micromamba install -y -n ae32c-p6f5a-graph-tool -c conda-forge pip jsonschema 'cryptography>=44,<47'
+            PACKAGE="$(micromamba list --explicit -n ae32c-p6f5a-graph-tool | grep 'graph-tool-base-' | tail -n 1)"
+            case "$PACKAGE" in
+              *"_100.conda") echo "Verified generic x86-64 graph-tool build: $PACKAGE" ;;
+              *) echo "Unexpected graph-tool build: $PACKAGE" >&2; exit 1 ;;
+            esac
+            python --version
+            python -c "import graph_tool; print(graph_tool.__version__)"
+            micromamba list --explicit -n ae32c-p6f5a-graph-tool
+          } 2>&1 | tee p6f5a-native-evidence/setup.log
+      - name: Execute exact native supplemental identities
+        shell: micromamba-shell {0}
+        env:
+          GROUP: ${{ matrix.group }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          python -B -u diagnostic/docs/audit-engine/regression-campaign/run_p6f5a_native_supplement.py \
+            --source source --diagnostic diagnostic --output p6f5a-native-evidence --group "$GROUP"
+      - name: Upload evidence even on failure or timeout
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p6f5a-native-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: p6f5a-native-evidence/
+          if-no-files-found: error
+          retention-days: 30
+
+  snap-isolated-worker:
+    name: P6f.5a native / ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        group: [snap-g4, snap-task, snap-allocation]
+    env:
+      AE32C_SNAP_WORKER_IMAGE: ae32c-snap-worker:p6f5a-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - name: Initialize evidence directory
+        run: mkdir -p p6f5a-native-evidence
+      - name: Checkout exact qualified source
+        uses: actions/checkout@v4
+        with:
+          ref: 59d2cb29f0bed1f3e071cf6f33e10b5aae96e90c
+          path: source
+          persist-credentials: false
+      - name: Checkout exact separate diagnostic
+        uses: actions/checkout@v4
+        with:
+          ref: 6ddbea5082e9a9672ee943b84f2b902c8702539e
+          path: diagnostic
+          persist-credentials: false
+      - name: Verify fixed source and diagnostic identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            test "$(git -C source rev-parse HEAD)" = "59d2cb29f0bed1f3e071cf6f33e10b5aae96e90c"
+            test "$(git -C source rev-parse 'HEAD^{tree}')" = "324a97b60c67530726ce1522bb41d4de071cbd42"
+            test "$(git -C diagnostic rev-parse HEAD)" = "6ddbea5082e9a9672ee943b84f2b902c8702539e"
+            test "$(git -C diagnostic rev-parse 'HEAD^{tree}')" = "a4989deb806032c4d1752cb459a6551f7c165189"
+            test "$(git -C diagnostic rev-parse 'HEAD:docs/audit-engine/regression-campaign/run_p6f5a_native_supplement.py')" = "a16019c59bc908525b540114afb0d4ec8e89d90b"
+            test "$(git -C diagnostic hash-object 'docs/audit-engine/regression-campaign/run_p6f5a_native_supplement.py')" = "a16019c59bc908525b540114afb0d4ec8e89d90b"
+            test "$(git -C diagnostic rev-parse 'HEAD:docs/audit-engine/regression-campaign/p6f5a-native-supplement.json')" = "a7799a9ddf8ed6ec979ba4b0e7a145a9a92aeb44"
+            test "$(git -C diagnostic hash-object 'docs/audit-engine/regression-campaign/p6f5a-native-supplement.json')" = "a7799a9ddf8ed6ec979ba4b0e7a145a9a92aeb44"
+            test "$(git -C diagnostic rev-parse 'HEAD:docs/audit-engine/regression-campaign/run_p6_batch.py')" = "66c955dfe8400cc20a02a8b2363fd52b3340d701"
+            test "$(git -C diagnostic hash-object 'docs/audit-engine/regression-campaign/run_p6_batch.py')" = "66c955dfe8400cc20a02a8b2363fd52b3340d701"
+            test -z "$(git -C source status --porcelain --untracked-files=no)"
+            test -z "$(git -C diagnostic status --porcelain --untracked-files=no)"
+            echo "source_commit=$(git -C source rev-parse HEAD)"
+            echo "source_tree=$(git -C source rev-parse 'HEAD^{tree}')"
+            echo "diagnostic_commit=$(git -C diagnostic rev-parse HEAD)"
+            echo "diagnostic_tree=$(git -C diagnostic rev-parse 'HEAD^{tree}')"
+          } 2>&1 | tee p6f5a-native-evidence/source-verification.log
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install declared dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            python --version
+            python -m pip install -r source/requirements.txt 'jsonschema>=4.20,<5'
+            python -m pip check
+          } 2>&1 | tee p6f5a-native-evidence/setup.log
+      - name: Build and verify dedicated SNAP image
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            docker build --pull --file source/.github/snap-worker/Dockerfile --tag "$AE32C_SNAP_WORKER_IMAGE" source
+            IMAGE_ID="$(docker image inspect "$AE32C_SNAP_WORKER_IMAGE" --format '{{.Id}}')"
+            [[ "$IMAGE_ID" =~ ^sha256:[0-9a-f]{64}$ ]]
+            test -z "$(docker ps -aq --filter "ancestor=$IMAGE_ID")"
+            echo "AE32C_SNAP_WORKER_IMAGE_ID=$IMAGE_ID" >> "$GITHUB_ENV"
+            echo "SNAP image: $IMAGE_ID"
+          } 2>&1 | tee p6f5a-native-evidence/snap-setup.log
+      - name: Execute exact native supplemental identities
+        shell: bash
+        env:
+          GROUP: ${{ matrix.group }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          python -B -u diagnostic/docs/audit-engine/regression-campaign/run_p6f5a_native_supplement.py \
+            --source source --diagnostic diagnostic --output p6f5a-native-evidence --group "$GROUP"
+      - name: Check and remove remaining dedicated worker containers
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p p6f5a-native-evidence
+          {
+            if [[ -z "${AE32C_SNAP_WORKER_IMAGE_ID:-}" ]]; then
+              echo "No verified worker image configured; no cleanup claim."
+              exit 0
+            fi
+            IDS="$(docker ps -aq --filter "ancestor=$AE32C_SNAP_WORKER_IMAGE_ID")"
+            if [[ -n "$IDS" ]]; then
+              echo "Residual container IDs after execution:"
+              printf '%s\n' "$IDS"
+              while IFS= read -r ID; do
+                docker rm --force "$ID"
+              done <<< "$IDS"
+            fi
+            test -z "$(docker ps -aq --filter "ancestor=$AE32C_SNAP_WORKER_IMAGE_ID")"
+            echo "No residual containers for the verified job image."
+          } 2>&1 | tee p6f5a-native-evidence/snap-post-execution-cleanup.log
+      - name: Upload evidence even on failure or timeout
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p6f5a-native-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: p6f5a-native-evidence/
+          if-no-files-found: error
+          retention-days: 30
