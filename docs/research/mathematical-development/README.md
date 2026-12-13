@@ -132,3 +132,8 @@ No production code changes, new branch, official OI disposition, S12 freeze, QF/
 ## 2026-12-13 — M1d-B11 Beta mathematical intake
 
 [Report](source-intake/M1d-B11-semantic-extraction.md), [ledger](source-intake/M1d-B11-semantic-items.json). 7 reuse decisions,14 PENDING groups (12 queued,2 deferred); G129+L129+S153=411. 95 source IDs (50 full,45 partial),77 unread texts,51 linked evidence deferred. 21 MF/21 OI historical routes retained. SG-P03 zero unread texts, not native-proof qualification. Next B12 SG-P04. No production or canonical change.
+
+
+## 2026-12-13 — M1d-B12 graph rules and constraints mathematical intake
+
+[Report](source-intake/M1d-B12-semantic-extraction.md), [ledger](source-intake/M1d-B12-semantic-items.json). 8 reuse decisions (5 SG05,3 supplementary Alpha),16 PENDING groups (14 queued,2 deferred); G129+L129+S169=427. 99 source IDs (51 full,48 partial),73 unread texts,51 evidence deferred. Preserve21 SG05 MF/21 OI and7+7 related SG-R05 routes. Supplement B10 reuse for 0142–0144, no new Alpha groups. SG-P04 zero unread texts, not qualification. Next B13 SG-P05 term graphs. No production or canonical change.
