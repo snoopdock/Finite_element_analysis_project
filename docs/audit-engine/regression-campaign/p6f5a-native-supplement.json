@@ -1,0 +1,141 @@
+{
+  "schema": "oi10-p6f5a-native-supplement/v1",
+  "source_commit": "59d2cb29f0bed1f3e071cf6f33e10b5aae96e90c",
+  "source_tree": "324a97b60c67530726ce1522bb41d4de071cbd42",
+  "basis": {
+    "run": 49107492998,
+    "after": 16672873840,
+    "graph1": 16673422814,
+    "graph3": 16672888841
+  },
+  "source_pins": {
+    "tests/semantic_graph/test_e83_multi_backend_traversal.py": "bfe6404e6e17e3bc009486db7435cc3321ba1030",
+    "tests/semantic_graph/test_e85_native_backend_conformance.py": "e26d84ddeaa1e9365bd41395a461c81cbc86eacd",
+    "tests/semantic_graph/test_m74_repository_side_effects.py": "1577d5d28041ca83450dfcb9c411e6d2c003b38e",
+    "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py": "36a04d96c1b72fde0ec80de69988335ed0d3153b",
+    "tests/semantic_graph/test_m74_task_suitability_acceptance.py": "1be4879afdfe9b0bc1fc8d4a8745b0f5bcb8a133",
+    "tests/semantic_graph/test_snap_worker_docker_lifecycle.py": "e9633b56f1e0868eeafa8c227f427b0c4198ec3e"
+  },
+  "collection_timeout_seconds": 180,
+  "execution_timeout_seconds": 1500,
+  "groups": {
+    "graph-tool-g4": {
+      "nodeids": [
+        "tests/semantic_graph/test_m74_repository_side_effects.py::test_g4_repository_evidence_operations_are_byte_and_mode_read_only[graph-tool]",
+        "tests/semantic_graph/test_m74_repository_side_effects.py::test_g4_repository_queries_use_constructed_snapshot_after_external_edit[graph-tool]",
+        "tests/semantic_graph/test_m74_repository_side_effects.py::test_g4_source_edit_during_active_read_query_preserves_pinned_snapshot[graph-tool]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_analysis_engine_and_all_analyzers_share_one_owned_snapshot[graph-tool]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_analysis_orchestrator_rejects_caller_mutation_after_analysis[graph-tool]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_caller_mutation_after_final_postflight_cannot_change_pinned_query_result[graph-tool]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_canonical_mutation_during_native_adjacency_query_fails_closed[graph-tool]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_corrupted_local_edge_occurrence_payload_fails_closed[graph-tool]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_engine_owned_canonical_snapshot_mutation_fails_closed[graph-tool]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_evidence_provenance_is_detached_from_graph_and_serialized_copies[graph-tool]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_missing_native_occurrence_is_rejected_by_reference_parity[graph-tool]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_off_neighborhood_native_mutation_during_query_fails_postflight[graph-tool]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_off_neighborhood_native_projection_corruption_fails_before_bounded_query[graph-tool]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_projection_snapshot_is_deeply_isolated_and_stale_canonical_fails_closed[graph-tool]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_repeated_queries_and_fresh_projection_reconstruction_are_stable[graph-tool]"
+      ],
+      "count": 15,
+      "nodeids_sha256": "c143c8c92097012609fef3de7401e92e28918ae093bfac208296967e89735b27"
+    },
+    "graph-tool-task": {
+      "nodeids": [
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_bounded_queries_report_incomplete_instead_of_false_completion[dependency-graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_bounded_queries_report_incomplete_instead_of_false_completion[path-graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_controlled_repository_incident_workload_exercises_all_public_audit_tasks[graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_fem_repository_workload_exercises_all_public_audit_tasks[graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_impact_cycle_scan_budget_is_explicitly_incomplete[graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_impact_duplicate_and_oversized_change_sets_fail_closed[graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_impact_global_change_set_budgets_are_deterministic_and_incomplete[graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_impact_multi_source_attribution_ownership_and_cycle_evidence[graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_public_analyzer_path_matches_reference_and_uses_native_backend[dependency-graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_public_analyzer_path_matches_reference_and_uses_native_backend[path-graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_public_analyzer_path_matches_reference_and_uses_native_backend[structural-graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261101-dense_local_neighborhood-graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261101-disconnected_components-graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261101-hub_impact-graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261101-parallel_evidence-graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261101-sparse_dependency-graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261102-dense_local_neighborhood-graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261102-disconnected_components-graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261102-hub_impact-graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261102-parallel_evidence-graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261102-sparse_dependency-graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_structural_direction_and_self_loop_semantics[A-constraints0-expected_nodes0-expected_edges0-graph-tool]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_structural_direction_and_self_loop_semantics[C-constraints1-expected_nodes1-expected_edges1-graph-tool]"
+      ],
+      "count": 23,
+      "nodeids_sha256": "5194ec19e12df59c592edbdb631520fd9c3987162977987815abab018e54c8a2"
+    },
+    "snap-g4": {
+      "nodeids": [
+        "tests/semantic_graph/test_m74_repository_side_effects.py::test_g4_repository_evidence_operations_are_byte_and_mode_read_only[snap]",
+        "tests/semantic_graph/test_m74_repository_side_effects.py::test_g4_repository_queries_use_constructed_snapshot_after_external_edit[snap]",
+        "tests/semantic_graph/test_m74_repository_side_effects.py::test_g4_snap_close_serializes_against_a_pending_query_and_query_fails_closed",
+        "tests/semantic_graph/test_m74_repository_side_effects.py::test_g4_source_edit_during_active_read_query_preserves_pinned_snapshot[snap]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_analysis_engine_and_all_analyzers_share_one_owned_snapshot[snap]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_analysis_orchestrator_rejects_caller_mutation_after_analysis[snap]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_caller_mutation_after_final_postflight_cannot_change_pinned_query_result[snap]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_canonical_mutation_during_native_adjacency_query_fails_closed[snap]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_corrupted_local_edge_occurrence_payload_fails_closed[snap]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_engine_owned_canonical_snapshot_mutation_fails_closed[snap]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_evidence_provenance_is_detached_from_graph_and_serialized_copies[snap]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_missing_native_occurrence_is_rejected_by_reference_parity[snap]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_off_neighborhood_native_mutation_during_query_fails_postflight[snap]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_off_neighborhood_native_projection_corruption_fails_before_bounded_query[snap]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_projection_snapshot_is_deeply_isolated_and_stale_canonical_fails_closed[snap]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_repeated_queries_and_fresh_projection_reconstruction_are_stable[snap]",
+        "tests/semantic_graph/test_m74_snapshot_mutation_integrity.py::test_g4_snap_worker_projection_audit_is_refreshed_before_and_after_query[snap]"
+      ],
+      "count": 17,
+      "nodeids_sha256": "e2e19f69d2540f6bae04efcc3c641c01fc8d9182e0a9191f4826d25d3a3d79db"
+    },
+    "snap-task": {
+      "nodeids": [
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_bounded_queries_report_incomplete_instead_of_false_completion[dependency-snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_bounded_queries_report_incomplete_instead_of_false_completion[path-snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_controlled_repository_incident_workload_exercises_all_public_audit_tasks[snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_fem_repository_workload_exercises_all_public_audit_tasks[snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_impact_cycle_scan_budget_is_explicitly_incomplete[snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_impact_duplicate_and_oversized_change_sets_fail_closed[snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_impact_global_change_set_budgets_are_deterministic_and_incomplete[snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_impact_multi_source_attribution_ownership_and_cycle_evidence[snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_public_analyzer_path_matches_reference_and_uses_native_backend[dependency-snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_public_analyzer_path_matches_reference_and_uses_native_backend[path-snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_public_analyzer_path_matches_reference_and_uses_native_backend[structural-snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261101-dense_local_neighborhood-snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261101-disconnected_components-snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261101-hub_impact-snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261101-parallel_evidence-snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261101-sparse_dependency-snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261102-dense_local_neighborhood-snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261102-disconnected_components-snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261102-hub_impact-snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261102-parallel_evidence-snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261102-sparse_dependency-snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_structural_direction_and_self_loop_semantics[A-constraints0-expected_nodes0-expected_edges0-snap]",
+        "tests/semantic_graph/test_m74_task_suitability_acceptance.py::test_m74_structural_direction_and_self_loop_semantics[C-constraints1-expected_nodes1-expected_edges1-snap]"
+      ],
+      "count": 23,
+      "nodeids_sha256": "89132a5d8603b63cd20c6d716b08dd92bd15c1f65cd94f9a1df927f8cbc07d87"
+    },
+    "graph-tool-legacy": {
+      "nodeids": [
+        "tests/semantic_graph/test_e83_multi_backend_traversal.py::test_graph_tool_repository_conformance_routes_context_tools_through_native_adjacency",
+        "tests/semantic_graph/test_e83_multi_backend_traversal.py::test_real_optional_native_backend_query_when_installed[graph-tool-graph_tool]",
+        "tests/semantic_graph/test_e85_native_backend_conformance.py::test_native_backend_conformance_when_library_is_installed[graph-tool]"
+      ],
+      "count": 3,
+      "nodeids_sha256": "aea2f3dde11d539f2a534fc49a4ed861cbb8680ed2cfbfcd7fbd3b283d39f3e2"
+    },
+    "snap-allocation": {
+      "nodeids": [
+        "tests/semantic_graph/test_snap_worker_docker_lifecycle.py::test_snap_native_attribute_read_allocation_experiment"
+      ],
+      "count": 1,
+      "nodeids_sha256": "95ddc5c7f8cbb7224539b0cf91c63828ab9bedd4f32ce468f7feeab7f4657e63"
+    }
+  }
+}
