@@ -127,3 +127,8 @@ No production code changes, new branch, official OI disposition, S12 freeze, QF/
 ## 2026-12-13 — M1d tenth semantic mathematical intake (B10)
 
 [Existential Graphs Alpha and native diagrammatic proof mathematics](source-intake/M1d-B10-semantic-extraction.md), [local intake, historical routes and updated partition](source-intake/M1d-B10-semantic-items.json). 4 existing reuse decisions,14 PENDING groups (10 queued,4 deferred); G129 + L129 + S139=397. Four new source IDs read for intake,91 total (49 full,42 partial);81 queued semantic texts,51 evidence deferred. Preserve21 SG03 and7 SG-R05 historical MF routes and local OI residuals. SG-P02 no unread queued texts, not native-proof closure. Constant forest reduction, directed entailment, canonical witness counterexample, CNF and valuation counts retained; source-native bridges and discharge deferred. Historical experiments and discrepancies not rerun or primary reread. All169 atomic/452 historical unchanged. Next B11 Beta. No qualification, canonical allocation, engineering or OI change.
+
+
+## 2026-12-13 — M1d-B11 Beta mathematical intake
+
+[Report](source-intake/M1d-B11-semantic-extraction.md), [ledger](source-intake/M1d-B11-semantic-items.json). 7 reuse decisions,14 PENDING groups (12 queued,2 deferred); G129+L129+S153=411. 95 source IDs (50 full,45 partial),77 unread texts,51 linked evidence deferred. 21 MF/21 OI historical routes retained. SG-P03 zero unread texts, not native-proof qualification. Next B12 SG-P04. No production or canonical change.
