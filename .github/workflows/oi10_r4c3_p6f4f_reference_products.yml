@@ -1,0 +1,76 @@
+name: OI-10 P6f.4f Reference Product Attribution
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oi10-p6f4f-fixed-attribution
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    name: P6f.4f / reference product attribution
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact qualified workload source
+        uses: actions/checkout@v4
+        with:
+          ref: 59d2cb29f0bed1f3e071cf6f33e10b5aae96e90c
+          path: source
+          persist-credentials: false
+      - name: Checkout exact separate diagnostic
+        uses: actions/checkout@v4
+        with:
+          ref: d365759e2e78b1e1b078ac14ea6914d1b9f3e3b3
+          path: diagnostic
+          persist-credentials: false
+      - name: Verify source and diagnostic identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p p6f4f-evidence
+          {
+            test "$(git -C source rev-parse HEAD)" = "59d2cb29f0bed1f3e071cf6f33e10b5aae96e90c"
+            test "$(git -C source rev-parse 'HEAD^{tree}')" = "324a97b60c67530726ce1522bb41d4de071cbd42"
+            test "$(git -C diagnostic rev-parse HEAD)" = "d365759e2e78b1e1b078ac14ea6914d1b9f3e3b3"
+            test "$(git -C diagnostic rev-parse 'HEAD^{tree}')" = "f10d671a2e922bda68456ff4fed23745393da587"
+            test "$(git -C diagnostic rev-parse 'HEAD:docs/audit-engine/regression-campaign/profile_p6f4f_reference_products.py')" = "6a701dc68187a7ca4cd86a53afa46a5ed498c97f"
+            test "$(git -C diagnostic hash-object 'docs/audit-engine/regression-campaign/profile_p6f4f_reference_products.py')" = "6a701dc68187a7ca4cd86a53afa46a5ed498c97f"
+            test -z "$(git -C source status --porcelain --untracked-files=no)"
+            test -z "$(git -C diagnostic status --porcelain --untracked-files=no)"
+            echo "source=59d2cb29f0bed1f3e071cf6f33e10b5aae96e90c"
+            echo "diagnostic=d365759e2e78b1e1b078ac14ea6914d1b9f3e3b3"
+          } 2>&1 | tee p6f4f-evidence/source-verification.log
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install declared dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            python --version
+            python -m pip install -r source/requirements.txt 'jsonschema>=4.20,<5'
+            python -m pip check
+          } 2>&1 | tee p6f4f-evidence/setup.log
+      - name: Attribute reached reference result identity computations
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          python -B -u diagnostic/docs/audit-engine/regression-campaign/profile_p6f4f_reference_products.py \
+            --source source --diagnostic diagnostic --output p6f4f-evidence
+      - name: Upload evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p6f4f-reference-${{ github.run_id }}-${{ github.run_attempt }}
+          path: p6f4f-evidence/
+          if-no-files-found: error
+          retention-days: 30
