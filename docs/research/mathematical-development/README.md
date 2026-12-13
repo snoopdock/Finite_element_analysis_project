@@ -152,3 +152,8 @@ No production code changes, new branch, official OI disposition, S12 freeze, QF/
 ## 2026-12-13 — M1d-B15 attributed transformation and temporal mathematical intake
 
 [Report](source-intake/M1d-B15-semantic-extraction.md), [ledger](source-intake/M1d-B15-semantic-items.json). 31 existing related/reuse decisions,15 PENDING groups (12 queued,3 deferred); G129+L129+S216=474. 112 source IDs (55 full,57 partial),60 unread texts,51 linked evidence deferred. Preserve21 SG-R09 local MF routes and five consolidated OI rows. SG-P07 zero unread queued texts, native S08 BLOCKED_WITH_OWNER; historical checker admission findings and four-template supplemental cap retained. Next B16 SG-P08 synthesis. No production or canonical change.
+
+
+## 2026-12-14 — MDP-HOLD-001: suspended after B15 at owner request
+
+**Resume at M1d-B16 / SG-P08 (not started).** [Suspension and resumption record](MDP-M1d-B15-suspension-and-resumption.md) · [machine checkpoint](MDP-M1d-B15-suspension-and-resumption.json). Pin B15 commit 8ab1cbfb8b7e4c76fa9d9c014c981346d9588027, frozen source refs, 474 provisional groups and exact 60 unread semantic texts. Separate source recovery/GROOVE investigation proposed, not started by this record. Keep historical dispositions and original manifests intact; resume by owner instruction without requiring every optional acquisition. No qualification, production or stage1 change.

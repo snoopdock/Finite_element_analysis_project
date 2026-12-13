@@ -1,0 +1,602 @@
+{
+  "schema": "MDP-suspension-checkpoint-v1",
+  "id": "MDP-HOLD-001",
+  "date": "2026-12-14",
+  "state": "SUSPENDED_BY_OWNER",
+  "reason": "Owner requests durable resumption record before separate source acquisition and GROOVE examination; no examination authorized by this checkpoint.",
+  "branch": "main",
+  "publication_parent": "33366b78017af7edbbb15bbe1850dd038d0d3237",
+  "stage1_observed_at_checkpoint": "625a337dc45d156b7dc0940ef226efe06cf4ed60",
+  "frozen_sources": {
+    "main": "2c308643cd677ac554170c102f4c5d2613e09b21",
+    "stage1": "9bd319c3a9942327378735d5f1177d678539ba70"
+  },
+  "last_completed": {
+    "batch": "M1d-B15",
+    "commit": "8ab1cbfb8b7e4c76fa9d9c014c981346d9588027",
+    "report": {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B15-semantic-extraction.md",
+      "blob": "5ccf906ce15a0520e67a4beab238f15b76c2e961"
+    },
+    "ledger": {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B15-semantic-items.json",
+      "blob": "2a29ea74752ec328a0c7ecb8d4cb2a4a8ad60d70"
+    },
+    "scope": "bounded intake only; all candidates pending"
+  },
+  "coverage": {
+    "prior_graph": 129,
+    "prior_logic": 129,
+    "prior_semantic": 201,
+    "new_semantic_groups": 15,
+    "semantic_groups": 216,
+    "combined_provisional_groups": 474,
+    "existing_reuse": 31,
+    "queued": 12,
+    "deferred": 3,
+    "canonical_candidates": 169,
+    "historical_groups": 452,
+    "canonical_delta": 0,
+    "semantic_manifest_total": 177,
+    "semantic_text": 126,
+    "semantic_evidence": 51,
+    "new_distinct_ids_with_reading": 5,
+    "new_read_for_intake": 2,
+    "new_partial": 3,
+    "distinct_ids_with_reading": 112,
+    "read_for_intake": 55,
+    "partial": 57,
+    "unread_semantic_text": 60,
+    "linked_evidence_deferred": 51,
+    "cross_stream_residual": 106,
+    "graph_residual": 239,
+    "packet_counts": {
+      "SG-P01": 0,
+      "SG-P02": 0,
+      "SG-P03": 0,
+      "SG-P04": 0,
+      "SG-P05": 0,
+      "SG-P06": 0,
+      "SG-P07": 0,
+      "SG-P08": 5,
+      "SG-P09": 3,
+      "S-RES-01": 18,
+      "S-RES-02": 11,
+      "S-RES-03": 9,
+      "S-RES-04": 9,
+      "S-RES-05": 5
+    },
+    "historical_alpha_mf_routes": 21,
+    "historical_sg_r05_mf_routes": 7,
+    "historical_beta_mf_routes": 21,
+    "historical_beta_oi_routes": 21,
+    "historical_sg05_mf_routes": 21,
+    "historical_sg05_oi_routes": 21,
+    "related_sg_r05_mf_routes": 7,
+    "related_sg_r05_oi_routes": 7,
+    "historical_sg06_mf_routes": 21,
+    "historical_sg06_oi_routes": 21,
+    "historical_sg07_mf_routes": 21,
+    "historical_sg07_oi_routes": 21,
+    "historical_sg_r09_mf_routes": 21,
+    "historical_sg_r09_consolidated_oi_rows": 5,
+    "cumulative_queued_reported": 408,
+    "cumulative_deferred_reported": 66,
+    "cumulative_semantic_reuse_reported": 210,
+    "counts_note": "Cumulative dispositions and reuse totals carried from B15 status; not a new all-batch recount."
+  },
+  "next": {
+    "batch": "M1d-B16",
+    "packet": {
+      "key": "SG-P08",
+      "title": "SG08 synthesis and adversarial clarification",
+      "scope": "Profile matrix, receipt/refusal, RR/RE, representation transport; preserve exceptional third-pass authorization.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": [
+        {
+          "id": "M1A-M-0085",
+          "path": "docs/research/semantic-engine/SG08-three-pass-reconciliation.md",
+          "blob": "f06c3c21397d71614d05e4128fb82826c4ed6077"
+        },
+        {
+          "id": "M1A-M-0086",
+          "path": "docs/research/semantic-engine/SG08-two-pass-reconciliation.md",
+          "blob": "db22684c69976efedb7718c01b3062abdcf19f40"
+        },
+        {
+          "id": "M1A-M-0199",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass1.md",
+          "blob": "28ee962bfea2b2f1ecce8a277477dc14aeabb7b6"
+        },
+        {
+          "id": "M1A-M-0200",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass2.md",
+          "blob": "7510eca3981389810ec91e698f753d441b72d59e"
+        },
+        {
+          "id": "M1A-M-0201",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass3.md",
+          "blob": "923cfb24d17e9a0790b81b90197fce8ee291727a"
+        }
+      ]
+    },
+    "canonical_screen": "MF-A-0169 plus related existing records",
+    "subjects": [
+      "A/B/C representation portfolio",
+      "13-operation E/P/U matrix",
+      "identity lanes, exact image and operation-relative transport",
+      "receipt, admission and coverage boundaries",
+      "SG08 clarifications and qualification proposals"
+    ],
+    "state": "NOT_STARTED"
+  },
+  "remaining_text_partition": [
+    {
+      "key": "SG-P01",
+      "title": "SG01/SG02 representation and conceptual graphs",
+      "scope": "Next B08; split SG01 and SG02/SG-R03 as needed. Exact role-labelled carrier, normalized typed CG, projection and finite matching. No native claim.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": []
+    },
+    {
+      "key": "SG-P02",
+      "title": "SG03 Alpha and SG-R05",
+      "scope": "Boolean regions, cuts, proof steps and cuts-only forests; native proof and source-specific P2/P3 unresolved.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": []
+    },
+    {
+      "key": "SG-P03",
+      "title": "SG04 Beta",
+      "scope": "Scoped existential/coreference, region binding, proof obligations. Modern figure and depth-four/third-unary scope limits.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": []
+    },
+    {
+      "key": "SG-P04",
+      "title": "SG05 rules and constraints",
+      "scope": "Named positive closure versus gated evolution, restoration and negative certificates; no unrestricted fresh existential.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": []
+    },
+    {
+      "key": "SG-P05",
+      "title": "SG06 term graphs",
+      "scope": "Unfolding, sharing, strict evaluation, rewrites, confluence and narrowing; preserve nine-vs-six template deviation.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": []
+    },
+    {
+      "key": "SG-P06",
+      "title": "SG07 monic graph transformation",
+      "scope": "Pushout/interface, dangling, frame/track, critical overlap, independence and strong join; no unrestricted DPO.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": []
+    },
+    {
+      "key": "SG-P07",
+      "title": "SG-R09 supplemental attributed/temporal",
+      "scope": "Guard and NAC, attribute fibers, temporal and abstraction obligations; native original grammar blocked.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": []
+    },
+    {
+      "key": "SG-P08",
+      "title": "SG08 synthesis and adversarial clarification",
+      "scope": "Profile matrix, receipt/refusal, RR/RE, representation transport; preserve exceptional third-pass authorization.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": [
+        {
+          "id": "M1A-M-0085",
+          "path": "docs/research/semantic-engine/SG08-three-pass-reconciliation.md",
+          "blob": "f06c3c21397d71614d05e4128fb82826c4ed6077"
+        },
+        {
+          "id": "M1A-M-0086",
+          "path": "docs/research/semantic-engine/SG08-two-pass-reconciliation.md",
+          "blob": "db22684c69976efedb7718c01b3062abdcf19f40"
+        },
+        {
+          "id": "M1A-M-0199",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass1.md",
+          "blob": "28ee962bfea2b2f1ecce8a277477dc14aeabb7b6"
+        },
+        {
+          "id": "M1A-M-0200",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass2.md",
+          "blob": "7510eca3981389810ec91e698f753d441b72d59e"
+        },
+        {
+          "id": "M1A-M-0201",
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass3.md",
+          "blob": "923cfb24d17e9a0790b81b90197fce8ee291727a"
+        }
+      ]
+    },
+    {
+      "key": "SG-P09",
+      "title": "SKG16 original passes",
+      "scope": "Three original report bodies, reconcile with B04 crosswalk and evidence limits; no automatic fourth pass.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": [
+        {
+          "id": "M1A-M-0210",
+          "path": "docs/research/semantic-engine/supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass1.md",
+          "blob": "caef0bc97b354379ec7e96147d1a9c939830c9ad"
+        },
+        {
+          "id": "M1A-M-0211",
+          "path": "docs/research/semantic-engine/supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass2.md",
+          "blob": "dd4f3e380992d5c5bdeee5fd073bf00dc8843085"
+        },
+        {
+          "id": "M1A-M-0212",
+          "path": "docs/research/semantic-engine/supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass3.md",
+          "blob": "7808ac229b4dd57a99dae3a70ba2f08c92c50673"
+        }
+      ]
+    },
+    {
+      "key": "S-RES-01",
+      "title": "R5 packet and roadmap residuals",
+      "scope": "Remaining packet-level routing, crosswalk, source register and selected roadmap. Metadata not content closure.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": [
+        {
+          "id": "M1A-M-0036",
+          "path": "docs/research/semantic-engine/Literature-review-proposal-R5.md",
+          "blob": "e3ce0c1fae25112c002340a1c7bc712c6f3c4afb"
+        },
+        {
+          "id": "M1A-M-0038",
+          "path": "docs/research/semantic-engine/OI-crosswalk.md",
+          "blob": "8b08bad671819011d97660b84bab46e86d20f14b"
+        },
+        {
+          "id": "M1A-M-0039",
+          "path": "docs/research/semantic-engine/Pre-review-R3.md",
+          "blob": "c5186b2457d3b555a2b86c58b875dc58002472a5"
+        },
+        {
+          "id": "M1A-M-0047",
+          "path": "docs/research/semantic-engine/S02.md",
+          "blob": "b3f90a866a1bcc79ed99f5b2f7e36e3d46f4d8ae"
+        },
+        {
+          "id": "M1A-M-0048",
+          "path": "docs/research/semantic-engine/S03-I-Corcoran.md",
+          "blob": "f43d373d9f15bc2a78a4553f83c7540131a07cf8"
+        },
+        {
+          "id": "M1A-M-0051",
+          "path": "docs/research/semantic-engine/S03.md",
+          "blob": "49159b3509318629695b63c3803d26be2016dae7"
+        },
+        {
+          "id": "M1A-M-0053",
+          "path": "docs/research/semantic-engine/S04.md",
+          "blob": "5f39afebbd78934fa00188d32f8970619b4865e8"
+        },
+        {
+          "id": "M1A-M-0055",
+          "path": "docs/research/semantic-engine/S05.md",
+          "blob": "f52f3fe5f8dc84ace9b34c7fd38de47cef0ac3fb"
+        },
+        {
+          "id": "M1A-M-0058",
+          "path": "docs/research/semantic-engine/S06.md",
+          "blob": "0cf0eaf2213476f942d894d844bd954dc07fc2e3"
+        },
+        {
+          "id": "M1A-M-0060",
+          "path": "docs/research/semantic-engine/S07.md",
+          "blob": "4bd21ddeb003916d50632a1618c3fcb01525c283"
+        },
+        {
+          "id": "M1A-M-0063",
+          "path": "docs/research/semantic-engine/S08-B-belief-systems.md",
+          "blob": "016b52862b2bff5b5b77dc5c0566d6c9b6b14b7f"
+        },
+        {
+          "id": "M1A-M-0065",
+          "path": "docs/research/semantic-engine/S08.md",
+          "blob": "ac6b6329e8e4cb7b9f0c19db4b1e974822acab1b"
+        },
+        {
+          "id": "M1A-M-0067",
+          "path": "docs/research/semantic-engine/S09.md",
+          "blob": "0413283648cf86ef7f258de3f15919584bc339ee"
+        },
+        {
+          "id": "M1A-M-0069",
+          "path": "docs/research/semantic-engine/S10.md",
+          "blob": "701f3c15dbb80db94c39423dbea46d9b343fbab1"
+        },
+        {
+          "id": "M1A-M-0071",
+          "path": "docs/research/semantic-engine/S11.md",
+          "blob": "71fa861360f4c2452974d6a2b8e1e67b00e1c6d0"
+        },
+        {
+          "id": "M1A-M-0073",
+          "path": "docs/research/semantic-engine/S12.md",
+          "blob": "fa8f916af262fcd5f56569df7cc788302b3e4bf4"
+        },
+        {
+          "id": "M1A-M-0088",
+          "path": "docs/research/semantic-engine/Source-register.md",
+          "blob": "4252d1d3dd41c394aada2ab9ca7ccab33a034f64"
+        },
+        {
+          "id": "M1A-M-0089",
+          "path": "docs/research/semantic-engine/Source-review-R4.md",
+          "blob": "779c55592e7c3c86a28d3944746a6303dedac421"
+        }
+      ]
+    },
+    {
+      "key": "S-RES-02",
+      "title": "Primary examination residual PE-01–12",
+      "scope": "Targeted historical source review and deduplication, not wholesale replay.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": [
+        {
+          "id": "M1A-M-0097",
+          "path": "docs/research/semantic-engine/primary-examination/PE-01-U01-meanings-of-implication.md",
+          "blob": "6f98d7a08c7c514849b444929755da72dbcdcc23"
+        },
+        {
+          "id": "M1A-M-0099",
+          "path": "docs/research/semantic-engine/primary-examination/PE-03-U05-schema.md",
+          "blob": "6e549bcd78beac7ef30fc7fa66a4b8fb6aeef480"
+        },
+        {
+          "id": "M1A-M-0100",
+          "path": "docs/research/semantic-engine/primary-examination/PE-04-U07-truth-and-consequence-preservation.md",
+          "blob": "84e8ea4b6d9af2648e1809610d9a3a39dbbff6c0"
+        },
+        {
+          "id": "M1A-M-0101",
+          "path": "docs/research/semantic-engine/primary-examination/PE-05-U06-tarski-t-schema-tautology.md",
+          "blob": "e89a7e139c09a0ebc1e31f6e374d9f8313fdeaee"
+        },
+        {
+          "id": "M1A-M-0102",
+          "path": "docs/research/semantic-engine/primary-examination/PE-06-U13-surprises-in-logic.md",
+          "blob": "999a4f60858712d393c9d7dcf3fe40fc7c49fed4"
+        },
+        {
+          "id": "M1A-M-0103",
+          "path": "docs/research/semantic-engine/primary-examination/PE-07-U22-reasoning-about-knowledge-and-belief.md",
+          "blob": "22284266d4ffd0f4446a9683c49b771cf1141c85"
+        },
+        {
+          "id": "M1A-M-0104",
+          "path": "docs/research/semantic-engine/primary-examination/PE-08-U21-contraction-and-revision-functions.md",
+          "blob": "08d77a4f3fa2afcd184265d4778dd80c6e000432"
+        },
+        {
+          "id": "M1A-M-0105",
+          "path": "docs/research/semantic-engine/primary-examination/PE-09-U30-using-truth-maintenance-systems.md",
+          "blob": "dec1c1ee006cb3689e1c08c00c9bf7fb67c8da8f"
+        },
+        {
+          "id": "M1A-M-0106",
+          "path": "docs/research/semantic-engine/primary-examination/PE-10-U25-formal-epistemology.md",
+          "blob": "a4231629a817ba08c2a66e1c5c2c9049c7d067a0"
+        },
+        {
+          "id": "M1A-M-0107",
+          "path": "docs/research/semantic-engine/primary-examination/PE-11-U23-formal-representations-of-belief.md",
+          "blob": "92c5ab3db9145a12a315a95eac4f680098b73db4"
+        },
+        {
+          "id": "M1A-M-0108",
+          "path": "docs/research/semantic-engine/primary-examination/PE-12-U24-formal-representations-of-belief-historical.md",
+          "blob": "97b1633f4851c6ec8887650728bba4bf6a2476c2"
+        }
+      ]
+    },
+    {
+      "key": "S-RES-03",
+      "title": "Primary examination residual PE-13–22",
+      "scope": "Targeted historical source review and deduplication, not wholesale replay.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": [
+        {
+          "id": "M1A-M-0109",
+          "path": "docs/research/semantic-engine/primary-examination/PE-13-U04-meanings-of-form.md",
+          "blob": "278511a473ce028931772925e7e97dc3dde6d295"
+        },
+        {
+          "id": "M1A-M-0110",
+          "path": "docs/research/semantic-engine/primary-examination/PE-14-U15-meanings-of-word.md",
+          "blob": "bbde7b91158fd9753be35491c73fd8e0ca6d7e93"
+        },
+        {
+          "id": "M1A-M-0111",
+          "path": "docs/research/semantic-engine/primary-examination/PE-15-U16-equality-and-identity.md",
+          "blob": "3f0eda3766b4eebd9bd0e5e44cfbe468c062f4e4"
+        },
+        {
+          "id": "M1A-M-0113",
+          "path": "docs/research/semantic-engine/primary-examination/PE-17-U08-conditions-and-consequences.md",
+          "blob": "a88ee666722c884a81bfa45eaf68504ba8ae811a"
+        },
+        {
+          "id": "M1A-M-0114",
+          "path": "docs/research/semantic-engine/primary-examination/PE-18-U09-counterarguments-and-counterexamples.md",
+          "blob": "9ff035dd574e67bea2320d26feb14e71ba86e170"
+        },
+        {
+          "id": "M1A-M-0115",
+          "path": "docs/research/semantic-engine/primary-examination/PE-19-U10-complete-enumerative-inductions.md",
+          "blob": "f0a05d7707506b8a76edad1cbe18eb38287c0816"
+        },
+        {
+          "id": "M1A-M-0116",
+          "path": "docs/research/semantic-engine/primary-examination/PE-20-U11-information-recovery-problems.md",
+          "blob": "52ac270b6e432d54bfde4d5744b034c08df69543"
+        },
+        {
+          "id": "M1A-M-0117",
+          "path": "docs/research/semantic-engine/primary-examination/PE-21-U12-meanings-of-hypothesis.md",
+          "blob": "4248c8be3760d60e2867daaf27fbc75015ecb859"
+        },
+        {
+          "id": "M1A-M-0118",
+          "path": "docs/research/semantic-engine/primary-examination/PE-22-U14-meanings-of-non-sequitur.md",
+          "blob": "941e2433452e4e6e8a28fb14fe05f2a498e5aef4"
+        }
+      ]
+    },
+    {
+      "key": "S-RES-04",
+      "title": "Primary examination residual PE-23–32",
+      "scope": "Targeted historical source review and deduplication, not wholesale replay.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": [
+        {
+          "id": "M1A-M-0119",
+          "path": "docs/research/semantic-engine/primary-examination/PE-23-U20-disbelief-logic-complements-belief-logic.md",
+          "blob": "8de6bb3bed3fcaefbc165beaa41370e216a91a57"
+        },
+        {
+          "id": "M1A-M-0120",
+          "path": "docs/research/semantic-engine/primary-examination/PE-24-U18-an-essay-on-knowledge-and-belief.md",
+          "blob": "d89e59ee77eb31e50630eed2de82451ff891560e"
+        },
+        {
+          "id": "M1A-M-0121",
+          "path": "docs/research/semantic-engine/primary-examination/PE-25-U19-investigating-knowledge-and-opinion.md",
+          "blob": "a4f5b9644599770a1d7e66e6b1d42694b2fa0e96"
+        },
+        {
+          "id": "M1A-M-0123",
+          "path": "docs/research/semantic-engine/primary-examination/PE-27-U26-imprecision-and-representation-of-belief.md",
+          "blob": "74135d726c81ff70851ec13872174a7d9523efcc"
+        },
+        {
+          "id": "M1A-M-0124",
+          "path": "docs/research/semantic-engine/primary-examination/PE-28-U27-a-glimpse-of-truth-maintenance.md",
+          "blob": "61d55534a1d90502a9a0f5e994044905b2570425"
+        },
+        {
+          "id": "M1A-M-0125",
+          "path": "docs/research/semantic-engine/primary-examination/PE-29-U28-a-truth-maintenance-system.md",
+          "blob": "edb17ded2e2bdf2634c41253dc5bf6d221f46278"
+        },
+        {
+          "id": "M1A-M-0126",
+          "path": "docs/research/semantic-engine/primary-examination/PE-30-U29-an-assumption-based-tms.md",
+          "blob": "31f35e3f3dcd0dc17ca726b5514f15574965e9cb"
+        },
+        {
+          "id": "M1A-M-0127",
+          "path": "docs/research/semantic-engine/primary-examination/PE-31-U31-standards-for-belief-representations-in-llms.md",
+          "blob": "475d639686a02659f1a8da79edff13ad1e433f0a"
+        },
+        {
+          "id": "M1A-M-0128",
+          "path": "docs/research/semantic-engine/primary-examination/PE-32-U32-schemata-and-sequential-thought-processes-in-pdp-models.md",
+          "blob": "8f93f96a972f8a89efd22e772a952646784989fe"
+        }
+      ]
+    },
+    {
+      "key": "S-RES-05",
+      "title": "Research register/backlog/synthesis residuals",
+      "scope": "Other registry, synthesis, research backlog and index content; preserve exact source identity.",
+      "status": "PROPOSED_BOUNDED_INTAKE_NOT_QUALIFICATION",
+      "sources": [
+        {
+          "id": "M1A-M-0043",
+          "path": "docs/research/semantic-engine/README.md",
+          "blob": "3312f17dfbd471e5a62d4bcc6f1c5ad171154a74"
+        },
+        {
+          "id": "M1A-M-0090",
+          "path": "docs/research/semantic-engine/primary-examination/Conceptual-research-backlog.md",
+          "blob": "21dcaccb67bdbb6519c5b831298a68584a8ec247"
+        },
+        {
+          "id": "M1A-M-0094",
+          "path": "docs/research/semantic-engine/primary-examination/MF-research-backlog.md",
+          "blob": "b806c3308147d4cabb13dd02acffd3b1c13e16bd"
+        },
+        {
+          "id": "M1A-M-0129",
+          "path": "docs/research/semantic-engine/primary-examination/Primary-examination-synthesis.md",
+          "blob": "6c1c00203b98a5b72a11720247cf152a0d10d19b"
+        },
+        {
+          "id": "M1A-M-0130",
+          "path": "docs/research/semantic-engine/primary-examination/README.md",
+          "blob": "581c8f240d48de647234bd80e91606df5b2c06b7"
+        }
+      ]
+    }
+  ],
+  "interruption": {
+    "state": "SOURCE_ACQUISITION_AND_REPRODUCIBILITY_PREPARATION",
+    "groove": {
+      "archive": {
+        "name": "leader-election.gps.zip",
+        "sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71",
+        "provenance": "User supplied; hash and static inspection reported in preceding conversation, not recomputed in this checkpoint; raw archive not persisted in Git by this task.",
+        "status": "ACQUIRED_STATIC_EXAMINATION_REPORTED_NATIVE_UNVERIFIED"
+      },
+      "historical_status": "Historical SG-R09 S08 BLOCKED_WITH_OWNER retained as recorded; acquisition obstacle superseded in conversation only; native verification pending.",
+      "source_repo": "https://github.com/nl-utwente-groove/code",
+      "historical_tag": "release-5_7_0",
+      "historical_commit": "ef6db92181efb45a4a482c78668d147cf62fc002",
+      "historical_commit_date": "2017-05-19",
+      "grammar_version": "3.6",
+      "grammar_tool_marker": "5.7.0+",
+      "modern_release": "release-8_0_0",
+      "historical_binary": "Not established; source tag accessible; exact compatible version/build/runtime and grammar interpretation not qualified.",
+      "track_A": "Historical source/build, grammar semantics, native bounded reproduction of AG !twoLeaders, AG EF hasLeader, universal GF hasLeader false; distinguish deadlock, actual cycles, fairness and state quotient; record source correspondence and any failures.",
+      "track_B": "Contemporary architecture and actual operation mapping, only after separate authorization; no integration or adoption."
+    },
+    "acquisition_queue": [
+      {
+        "item": "Detlef Plump, Term Graph Rewriting, final 1999 chapter",
+        "doi": "10.1142/9789812815149_0001",
+        "status": "OPTIONAL_TARGETED_ACQUISITION",
+        "note": "1998 report already acquired; exact edition collation pending."
+      },
+      {
+        "item": "Baget and Mugnier 2002, Extensions of Simple Conceptual Graphs: The Complexity of Rules and Constraints",
+        "doi": "10.1613/jair.918",
+        "status": "OPTIONAL_CLEAN_COPY",
+        "note": "Existing HAL copy poor text extraction; no new lineage."
+      },
+      {
+        "item": "Habel and Plump narrowing companion literature and other attributed/nested-condition references",
+        "status": "OPTIONAL_NOT_AUTHORIZED_CORE_EXPANSION",
+        "note": "Verify bibliographic identity before intake; no additional acquisition quota."
+      }
+    ],
+    "supplementary_paper": "Ghamarian et al., Modelling and analysis using GROOVE, DOI 10.1007/s10009-011-0186-x; user supplied sttt2011.pdf, distinct older model, not substitute for 2018 grammar."
+  },
+  "resume_conditions": [
+    "Owner explicitly resumes MDP after interruption, irrespective of optional source acquisition completion; unresolved results remain deferred with triggers.",
+    "Read charter, qualification protocol, this checkpoint and latest programme index; verify B15 artifacts against pinned blobs and reconcile intervening additive records.",
+    "Do not silently rebase frozen M1a source manifests or add recovered literature to the original denominator; record separately versioned supplemental intake if authorized.",
+    "Verify five B16 source blobs from frozen main and inspect selected substantive text and canonical bodies before recording routes.",
+    "Maintain full/partial/deferred source distinctions; do not treat route or source acquisition as proof; preserve all historical deviations and OI findings.",
+    "Publish B16 only on main after fresh base tree SHA retrieval and recursive tree diff, non-force expected-head update and post-publication verification; stage1 read-only.",
+    "Continue B17 SG-P09 then remaining S-RES packets; M1e reconciliation before M2–M5, A1–A4, C1–C5 per charter; no automatic qualification, SGFS/S12 adoption, QF/S00 or engineering activation."
+  ],
+  "unchanged": [
+    "Canonical 169 atomic and 452 historical groups",
+    "No official OI disposition",
+    "No production code, stage1 write, branch creation, raw source upload, native execution or scope expansion"
+  ],
+  "verification": {
+    "b15_blobs_match_original": true,
+    "next_packet_blobs_verified": 5,
+    "remaining_partition_exact": true,
+    "method": "Current checkpoint reads; prior static archive findings explicitly carried forward."
+  }
+}
