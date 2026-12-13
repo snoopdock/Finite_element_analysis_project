@@ -1,0 +1,1166 @@
+{
+  "schema": "MDP-M1c-logic-batch-v1",
+  "batch": "MDP-M1c-B03",
+  "source_ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+  "baseline": "fcad81a82cedc65d7afc3b88c177644a223d76c3",
+  "scope": "Same frozen composite M1A-E-0374; GLB VI–VII, 117 line positions including contextual F2k note at line1004. Historical literature and experiments only.",
+  "sources": {
+    "GLB-VI": {
+      "id": "M1A-E-0374",
+      "section": "GLB-VI",
+      "path": "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md",
+      "blob": "b1500732e3f81b0293f42b03a0c934bad6d4d539",
+      "read": "890–947",
+      "status": "READ_FOR_RELEVANT_INTAKE_SECTION"
+    },
+    "GLB-VII": {
+      "id": "M1A-E-0374",
+      "section": "GLB-VII",
+      "path": "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md",
+      "blob": "b1500732e3f81b0293f42b03a0c934bad6d4d539",
+      "read": "948–1006",
+      "status": "READ_FOR_RELEVANT_INTAKE_SECTION"
+    }
+  },
+  "items": [
+    {
+      "id": "MDP-L-B03-01",
+      "version": 1,
+      "type": "Topology / definition",
+      "title": "Safety and liveness in prefix topology",
+      "locators": [
+        {
+          "source": "GLB-VI",
+          "lines": "896"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "905"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "932"
+        }
+      ],
+      "statement": "For infinite trace universe Σ^ω, safety P means each trace outside P has a finite prefix with no extension in P. Liveness means each finite prefix admits at least one extension in P. With prefix-cylinder topology these correspond to closed and dense sets respectively.",
+      "limits": "Historical Alpern–Schneider account; specify trace alphabet and whether universe is restricted to system-realizable executions. Terminated-run stuttering is a modeling choice.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0092",
+        "MF-A-0094"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-18"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-02",
+      "version": 1,
+      "type": "Topology / candidate identity",
+      "title": "Safety–liveness decomposition",
+      "locators": [
+        {
+          "source": "GLB-VI",
+          "lines": "896"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "905"
+        }
+      ],
+      "statement": "For property P and closure C=cl(P), define L=P∪(Σ^ω\\C). Then P=C∩L; L is dense in the prefix topology because any nonempty open cylinder disjoint from P lies outside C, and any cylinder meeting P meets L.",
+      "limits": "Historical theorem reported in Review VI, not independently qualified here. Does not supply an effective or useful decomposition for arbitrary representations.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0001",
+        "MF-A-0092",
+        "MF-A-0094"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-11"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-03",
+      "version": 1,
+      "type": "Logic / information order",
+      "title": "Finite-prefix verdicts and extension persistence",
+      "locators": [
+        {
+          "source": "GLB-VI",
+          "lines": "898"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "909"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "932"
+        }
+      ],
+      "statement": "For finite word u with nonempty infinite extension set Ext(u), define T if Ext(u)⊆P, F if Ext(u)∩P=∅, U otherwise. For extension uv, Ext(uv)⊆Ext(u), so definite verdicts persist under the same interpretation.",
+      "limits": "Closed finite words have separate semantics; unknown observation completeness or resource failure not a temporal truth value. Relative feasible extension sets require nonemptiness.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0012",
+        "MF-A-0023",
+        "MF-A-0093"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-14",
+        "MDP-L-B01-15"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-04",
+      "version": 1,
+      "type": "Logic / quantification",
+      "title": "Monitorability versus inevitable decision",
+      "locators": [
+        {
+          "source": "GLB-VI",
+          "lines": "898"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "905"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "932"
+        }
+      ],
+      "statement": "Monitorability in the reported prefix sense requires ∀u∃v such that uv is a good or bad prefix. This differs from every infinite execution eventually encountering a decisive prefix. F q has good prefixes after q, while an execution never seeing q can remain inconclusive indefinitely.",
+      "limits": "Unrestricted alphabet and usual infinite LTL interpretation. Global recurring response G(p⇒F q) is nonmonitorable in unrestricted traces; restrict system/clock assumptions before transferring.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0092",
+        "MF-A-0093"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-21"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-05",
+      "version": 1,
+      "type": "Definition / nonvacuity",
+      "title": "Scope boundaries and activation",
+      "locators": [
+        {
+          "source": "GLB-VI",
+          "lines": "897"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "906"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "933"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "943"
+        }
+      ],
+      "statement": "Parameterize scope by activation and end events, endpoint inclusion, nested/repeated activation and behavior on missing delimiters. Universal obligations over no applicable occurrences are vacuous; report activation separately.",
+      "limits": "Between and after-until are different policies. State and event scope semantics differ. Do not treat missing event inventory as empty scope.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0037",
+        "MF-A-0038",
+        "MF-A-0088"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-05"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-06",
+      "version": 1,
+      "type": "Relation / cardinality",
+      "title": "Correlated response and occurrence matching",
+      "locators": [
+        {
+          "source": "GLB-VI",
+          "lines": "897"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "906–907"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "934"
+        }
+      ],
+      "statement": "For trigger occurrences T and response occurrences R, define allowed relation E⊆T×R using identity, scope and order. ∀t∈T∃r∈R E(t,r) does not imply existence of an injective matching covering T; two triggers may share one response.",
+      "limits": "If one-to-one response required, declare separate matching obligation; strict precedence, simultaneous response, retries and multiplicities are distinct.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0017",
+        "MF-A-0021",
+        "MF-A-0051",
+        "MF-A-0083"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-01"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-07",
+      "version": 1,
+      "type": "Temporal / witness",
+      "title": "Deadline response as safety under clock assumptions",
+      "locators": [
+        {
+          "source": "GLB-VI",
+          "lines": "896"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "906–907"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "939"
+        }
+      ],
+      "statement": "For trigger at τ, deadline τ+Δ and required response within declared interval, a complete observation through a trustworthy time beyond expiry with no matching response can be finite violation evidence.",
+      "limits": "Clock progress, boundary inclusion, effective deadline and observation completeness required. No claim that wall-clock waiting alone proves absence or child termination.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0028",
+        "MF-A-0036",
+        "MF-A-0092"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-04"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-08",
+      "version": 1,
+      "type": "Correspondence / partial order",
+      "title": "Event observation and causal adequacy",
+      "locators": [
+        {
+          "source": "GLB-VI",
+          "lines": "904"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "907–908"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "935"
+        }
+      ],
+      "statement": "For observation map O from executions to event records, exact temporal verdict recovery for property W requires W constant on fibers of O within scope. Causal precedence is not inferred merely from wall-clock timestamps or equal payloads.",
+      "limits": "Separate static dependency, model transition, causal event and proof graphs. Observer transparency and relevant completeness need independent evidence.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0014",
+        "MF-A-0060",
+        "MF-A-0092"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-02"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-09",
+      "version": 1,
+      "type": "State / evidence",
+      "title": "Monitor retention and typed terminal verdicts",
+      "locators": [
+        {
+          "source": "GLB-VI",
+          "lines": "909"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "940"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "943"
+        }
+      ],
+      "statement": "If monitor state retains unresolved obligations P(u), discarding a pending item without an equivalent preserved summary can merge prefixes with different future verdicts. Require future-observation equivalence for such compression.",
+      "limits": "Retention budget, restart and authenticated close remain independent. No silent eviction, no Boolean collapse of incomplete/resource statuses.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0055",
+        "MF-A-0060",
+        "MF-A-0135"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-15"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-10",
+      "version": 1,
+      "type": "Graph / verification",
+      "title": "Finite-state reachability and shortest bad prefix",
+      "locators": [
+        {
+          "source": "GLB-VI",
+          "lines": "900"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "910"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "936–937"
+        }
+      ],
+      "statement": "For finite transition graph with initial set I and bad set B, safety within the model holds iff Reach(I)∩B=∅. BFS in a unit-transition explicit graph finds minimum transition-count bad prefix. An incomplete search is not a complete certificate.",
+      "limits": "Reachability model correspondence, feasible replay, exhaustive successor inventory and resources separate. Historical BFS experiment preserved in next item.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0092",
+        "MF-A-0094",
+        "MF-A-0141"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-11",
+        "MDP-L-B01-18"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-11",
+      "version": 1,
+      "type": "Historical counterexample / transition guard",
+      "title": "Cancellation/publication fencing",
+      "locators": [
+        {
+          "source": "GLB-VI",
+          "lines": "900"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "911"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "937"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "943"
+        }
+      ],
+      "statement": "Historical state (checked,cancelled,published), initial 000. Check only at 000; cancel if not cancelled/published; publish if checked and not published. BFS reported 6 states/5 transitions and bad trace check,cancel,publish (111). Adding ¬cancelled to atomic publish guard reports 5 states/4 transitions and no bad state.",
+      "limits": "Executed synthetic BFS reported 2026-12-06, not rerun. Atomic modeled guard is not actual transactional or concurrent proof. Effective cancellation ordering, generation/ABA, current policy, evidence and uniqueness remain obligations.",
+      "formulation": "Historical executed synthetic experiment reported by source; not rerun.",
+      "relatedMF": [
+        "MF-A-0092",
+        "MF-A-0094",
+        "MF-A-0141",
+        "MF-A-0167"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-18",
+        "MDP-L-B02-23"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-12",
+      "version": 1,
+      "type": "Automata / graph",
+      "title": "Büchi product and accepting cycles",
+      "locators": [
+        {
+          "source": "GLB-VI",
+          "lines": "910"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "936"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "943"
+        }
+      ],
+      "statement": "For finite transition model and Büchi automaton recognizing violating traces, a counterexample exists in the faithful product iff a reachable accepting state lies on a nonempty directed cycle (ordinary single Büchi acceptance, infinite path semantics). Witness consists of reachable prefix and repeatable loop.",
+      "limits": "Singleton SCC without self-loop insufficient. Generalized acceptance, fairness, terminal stuttering and abstract path correspondence separately qualify. No new automata construction.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0092",
+        "MF-A-0141"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-18",
+        "MDP-L-B02-08"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-13",
+      "version": 1,
+      "type": "Logic / completeness",
+      "title": "Bounded counterexample exclusion",
+      "locators": [
+        {
+          "source": "GLB-VI",
+          "lines": "910"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "936"
+        }
+      ],
+      "statement": "If a faithful encoding of bad traces of length ≤k is unsatisfiable, it excludes those traces only. A complete finite reachability diameter bound, induction or other completeness certificate is needed for global safety.",
+      "limits": "SAT result needs replay; UNSAT proof/encoding qualification and solver UNKNOWN separate. Infinite LTL lasso bound is different from state-safety bound.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0036",
+        "MF-A-0094",
+        "MF-A-0141"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-19"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-14",
+      "version": 1,
+      "type": "Order / progress",
+      "title": "Termination, fairness and ranking",
+      "locators": [
+        {
+          "source": "GLB-VI",
+          "lines": "912"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "938"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "943"
+        }
+      ],
+      "statement": "A strict descent in a well-founded order at every nonterminal step precludes infinite execution. Finite states alone do not ensure this: a reachable nonterminal self-loop permits an infinite run. Fairness can exclude specified schedules only when explicitly assumed.",
+      "limits": "Neutral transitions, blocking, retry, cleanup and wall-clock bounds separately prove. Safety of always-refuse does not imply admissible service.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0043",
+        "MF-A-0108",
+        "MF-A-0150",
+        "MF-A-0151"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-12",
+        "MDP-L-B01-21"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-15",
+      "version": 1,
+      "type": "Correspondence / counterexample",
+      "title": "Stutter and causal trace transformations",
+      "locators": [
+        {
+          "source": "GLB-VI",
+          "lines": "913"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "941"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "943"
+        }
+      ],
+      "statement": "For a declared observation property W, admissible trace transformation T must satisfy W(T(t))=W(t) to preserve verdict. Inserting duplicate states may alter next-sensitive X p: word with first state ¬p, second p becomes ¬p,¬p,p.",
+      "limits": "Stutter equivalence for specific LTL fragments, causal reorder and irrelevant event projection require separately scoped proofs; preserve identities and fairness.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0092"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-20"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-16",
+      "version": 1,
+      "type": "Open research profile",
+      "title": "Relational temporal properties",
+      "locators": [
+        {
+          "source": "GLB-VI",
+          "lines": "913"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "941"
+        }
+      ],
+      "statement": "Noninterference and related cross-run properties quantify over pairs or families of traces, not merely one observed word. Preserve common input/output projection, admissible pairs and comparison regime for later formalization.",
+      "limits": "Hyperproperty formalism, quantifier structure and monitorability not qualified; defer richer formalisms.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0092",
+        "MF-A-0104"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-02"
+      ],
+      "route": "DEFERRED_RESEARCH_PROFILE",
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_TRIGGER",
+      "reactivate": "Reopen sources and qualify profile at M1e or selected M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-17",
+      "version": 1,
+      "type": "Logic / definition",
+      "title": "Learning targets and label authority",
+      "locators": [
+        {
+          "source": "GLB-VII",
+          "lines": "954"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "962–963"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "989"
+        }
+      ],
+      "statement": "For target kind τ, background B and labeled examples E+,E−, a definite-program candidate H is consistent with the learning task if B∪H entails each positive and does not entail each negative. This non-entailment is not explicit logical negation.",
+      "limits": "Observed and authorized normative labels are distinct targets. Unknown, conflict, infeasibility and unsupported inputs do not become negatives. Historical Popper assumes independent background and no noisy labels.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0001",
+        "MF-A-0028",
+        "MF-A-0038",
+        "MF-A-0054"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-06"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-18",
+      "version": 1,
+      "type": "Enumeration / optimization",
+      "title": "Finite hypothesis bias and objective relativity",
+      "locators": [
+        {
+          "source": "GLB-VII",
+          "lines": "954"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "964"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "990"
+        }
+      ],
+      "statement": "For finite grammar-generated hypothesis set H and objective c, optimum over consistent candidates minimizes c on that set only. Minimal total literals does not establish semantic uniqueness, intent or safety. Finiteness needs finite symbol/parameter domains and syntactic bounds.",
+      "limits": "Predicate invention, recursion and unbounded synthesis separate profiles. Grammar exhaustion is not proof of no intended specification.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0039",
+        "MF-A-0097",
+        "MF-A-0098",
+        "MF-A-0160"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-04"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-19",
+      "version": 1,
+      "type": "Order / logic",
+      "title": "Entailment-ordered pruning",
+      "locators": [
+        {
+          "source": "GLB-VII",
+          "lines": "954"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "965"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "991"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "999"
+        }
+      ],
+      "statement": "For fixed B and positive semantics define H1≼H2 if consequences of B∪H1 are included in consequences of B∪H2 on target examples. If H2 misses reliable positive e then every H1≼H2 misses e; if H1 entails reliable negative e then every H2 above H1 entails e.",
+      "limits": "Require exact consequence order and unchanged background/examples; UNKNOWN not failure. No blanket transfer to negation/aggregates or arbitrary syntax inclusion.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0001",
+        "MF-A-0034",
+        "MF-A-0045",
+        "MF-A-0061"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-06"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-20",
+      "version": 1,
+      "type": "Counterexample / deferred profile",
+      "title": "Nonseparable components and recursive pruning",
+      "locators": [
+        {
+          "source": "GLB-VII",
+          "lines": "954"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "965"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "991"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "999"
+        }
+      ],
+      "statement": "Example with background edge(a,b), edge(b,c): recursive clause reach(x,z)←edge(x,y),reach(y,z) derives no reach facts alone, but together with base reach(x,y)←edge(x,y) derives reach(a,c). Isolated failure need not justify elimination.",
+      "limits": "Illustrative reconstruction; Popper separability/optimality theorem conditions require primary-source qualification. Defer full safe pruning characterization.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0002",
+        "MF-A-0040",
+        "MF-A-0041",
+        "MF-A-0063"
+      ],
+      "relatedPrior": [
+        "MDP-L-B02-07"
+      ],
+      "route": "DEFERRED_RESEARCH_PROFILE",
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_TRIGGER",
+      "reactivate": "Reopen sources and qualify profile at M1e or selected M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-21",
+      "version": 1,
+      "type": "Set / identifiability",
+      "title": "Version space and distinguishing input",
+      "locators": [
+        {
+          "source": "GLB-VII",
+          "lines": "958"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "966"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "990–992"
+        }
+      ],
+      "statement": "For H finite, V(E)={h∈H: h agrees with all reliable labels in E}. Adding a consistent reliable label filters V; disagreement set for h,g is {x:h(x)≠g(x)}. Distinction requires feasible x and reliable target-specific label.",
+      "limits": "Unknown probe does not filter. Candidate frequencies are not calibrated probabilities; equivalence on feasible scope may prevent distinction.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0097",
+        "MF-A-0098",
+        "MF-A-0104",
+        "MF-A-0111"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-03"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-22",
+      "version": 1,
+      "type": "Historical enumeration / counterexample",
+      "title": "Observed versus normative hypothesis conflict",
+      "locators": [
+        {
+          "source": "GLB-VII",
+          "lines": "958"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "963"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "966"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "989–990"
+        }
+      ],
+      "statement": "Historical Boolean conjunction grammar over C,F,A has 8 subsets. Training 111→T,011→F,101→F retains C∧F and C∧F∧A. Probe 110 unknown retains both; observed T selects first, normative F selects second; mixing conflicting labels in one deterministic target leaves zero.",
+      "limits": "Executed synthetic enumeration reported 2026-12-06, not rerun. No actual repository publication rule, nor global optimality or intent inferred. Distinguishing input feasibility and independent authority remain required.",
+      "formulation": "Historical executed synthetic experiment reported by source; not rerun.",
+      "relatedMF": [
+        "MF-A-0038",
+        "MF-A-0097",
+        "MF-A-0098",
+        "MF-A-0104"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-03",
+        "MDP-L-B02-05"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-23",
+      "version": 1,
+      "type": "Logic / counting",
+      "title": "Temporal binding and strict response",
+      "locators": [
+        {
+          "source": "GLB-VII",
+          "lines": "955"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "967"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "993"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "999"
+        }
+      ],
+      "statement": "Template with m event variables over n admissible labels has at most n^m assignments before restrictions when repeated bindings allowed. G(a⇒F a) is tautological under ordinary inclusive F; G(a⇒X F a) requires a strictly later a.",
+      "limits": "Finite closed log, terminal extension and open-prefix semantics distinct; bounded grammar does not bound actual evaluation cost.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0039",
+        "MF-A-0088",
+        "MF-A-0092"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-04"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-24",
+      "version": 1,
+      "type": "Statistics / scope",
+      "title": "Support denominators and syntactic interestingness",
+      "locators": [
+        {
+          "source": "GLB-VII",
+          "lines": "955"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "967"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "993"
+        }
+      ],
+      "statement": "For supported simple template and eligible opportunities O, report satisfied count s, violations v, unknown u, and exclusions separately; if O≠∅, empirical s/|O| is not calibrated correctness or authority. No eligible opportunities yields no empirical rate.",
+      "limits": "Historical Texada zero-support convention confidence=1 not adopted. Arbitrary-formula interestingness approximate and may differ for equivalent syntax. No aggregation across incompatible scopes.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0088",
+        "MF-A-0090",
+        "MF-A-0091",
+        "MF-A-0099"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-05",
+        "MDP-L-B01-23"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-25",
+      "version": 1,
+      "type": "Witness / logic",
+      "title": "Directed counterexamples and adjudication",
+      "locators": [
+        {
+          "source": "GLB-VII",
+          "lines": "956"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "968"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "994"
+        }
+      ],
+      "statement": "A checked feasible example contradicting universal descriptive h refutes h in scope. If the same checked behavior violates an independently authorized applicable obligation, preserve the obligation and investigate the behavior instead. Invalid oracle and spurious abstraction require different repairs.",
+      "limits": "No automatic constraint deletion, policy change or source repair. Directed generation only under isolation; historical DICE efficacy not transferred.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0036",
+        "MF-A-0038",
+        "MF-A-0052",
+        "MF-A-0092"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-19"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-26",
+      "version": 1,
+      "type": "Automata / representation",
+      "title": "Learned state merging and continuation equivalence",
+      "locators": [
+        {
+          "source": "GLB-VII",
+          "lines": "956"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "969"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "995"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "999"
+        }
+      ],
+      "statement": "For histories u,v, merging them for future behavior W is exact only when W(uw)=W(vw) for every common admissible continuation w and admissibility agrees. Finite observed trace agreement does not establish this.",
+      "limits": "Finite-state learning and regular-language assumptions deferred; distinguish observed/generalized edges, preserve exceptions and history-dependent guards. No conformance claim from DICE.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0055",
+        "MF-A-0060",
+        "MF-A-0092",
+        "MF-A-0111"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-17",
+        "MDP-L-B02-23"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-27",
+      "version": 1,
+      "type": "Evaluation / deferred profile",
+      "title": "Evaluation leakage and noncompensatory objectives",
+      "locators": [
+        {
+          "source": "GLB-VII",
+          "lines": "956"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "970"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "996"
+        }
+      ],
+      "statement": "Empirical F1=2TP/(2TP+FP+FN) when denominator positive; high aggregate F1 can coexist with failure on rare critical class. Protected hard requirements cannot be replaced by a scalar score unless explicitly justified.",
+      "limits": "Historical DICE scores retained in source; no new estimates. Split by lineage/family/seed/version; label leakage and observer purity independent. Defer estimands and statistical design.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0088",
+        "MF-A-0089",
+        "MF-A-0099",
+        "MF-A-0104"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-23"
+      ],
+      "route": "DEFERRED_RESEARCH_PROFILE",
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_TRIGGER",
+      "reactivate": "Reopen sources and qualify profile at M1e or selected M2–M4."
+    },
+    {
+      "id": "MDP-L-B03-28",
+      "version": 1,
+      "type": "Evidence / resource",
+      "title": "Version-bound pruning and termination",
+      "locators": [
+        {
+          "source": "GLB-VII",
+          "lines": "955"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "965"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "971"
+        },
+        {
+          "source": "GLB-VII",
+          "lines": "997"
+        }
+      ],
+      "statement": "For cache key equivalence ∼, reuse of prune decision Q requires x∼y⇒Q(x)=Q(y), including background, grammar, labels, scope and evaluator. Finite H bounds distinct enumerated candidates only if each enumeration/evaluation terminates and search progress is enforced.",
+      "limits": "Time limits, cancellation, unsupported and incomplete search are not no-solution. Preserve stale pruning and memoization invalidation; no autonomous work.",
+      "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0043",
+        "MF-A-0060",
+        "MF-A-0061",
+        "MF-A-0160"
+      ],
+      "relatedPrior": [
+        "MDP-L-B01-21",
+        "MDP-L-B01-22"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+    }
+  ],
+  "relatedCanonicalIds": [
+    "MF-A-0001",
+    "MF-A-0002",
+    "MF-A-0009",
+    "MF-A-0012",
+    "MF-A-0014",
+    "MF-A-0017",
+    "MF-A-0021",
+    "MF-A-0023",
+    "MF-A-0025",
+    "MF-A-0028",
+    "MF-A-0034",
+    "MF-A-0036",
+    "MF-A-0037",
+    "MF-A-0038",
+    "MF-A-0039",
+    "MF-A-0040",
+    "MF-A-0041",
+    "MF-A-0043",
+    "MF-A-0044",
+    "MF-A-0045",
+    "MF-A-0051",
+    "MF-A-0052",
+    "MF-A-0054",
+    "MF-A-0055",
+    "MF-A-0060",
+    "MF-A-0061",
+    "MF-A-0063",
+    "MF-A-0083",
+    "MF-A-0088",
+    "MF-A-0089",
+    "MF-A-0090",
+    "MF-A-0091",
+    "MF-A-0092",
+    "MF-A-0093",
+    "MF-A-0094",
+    "MF-A-0097",
+    "MF-A-0098",
+    "MF-A-0099",
+    "MF-A-0104",
+    "MF-A-0108",
+    "MF-A-0111",
+    "MF-A-0135",
+    "MF-A-0141",
+    "MF-A-0150",
+    "MF-A-0151",
+    "MF-A-0160",
+    "MF-A-0167"
+  ],
+  "prior_graph_batches": 6,
+  "coverage": {
+    "newly_partially_examined_manifest_records": 0,
+    "examined_section_count": 2,
+    "section_line_positions": 117,
+    "cumulative_examined_section_count": 9,
+    "cumulative_section_line_positions": 306,
+    "remaining_glb_reviews": 4,
+    "remaining_lineage_segments": 6,
+    "prior_graph_intake": 129,
+    "prior_logic_intake": 47,
+    "new_logic_intake": 28,
+    "logic_intake": 75,
+    "combined_provisional_groups": 204,
+    "canonical_candidates": 169,
+    "canonical_delta": 0,
+    "queued": 25,
+    "deferred": 3,
+    "distinct_source_ids_with_reading": 46,
+    "read_for_intake": 39,
+    "partial": 7,
+    "residual": [
+      {
+        "section": "GLB-VIII",
+        "lines": "1007–1064",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "Subsequent M1c bounded intake"
+      },
+      {
+        "section": "GLB-IX",
+        "lines": "1065–1124",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "Subsequent M1c bounded intake"
+      },
+      {
+        "section": "GLB-X",
+        "lines": "1125–1188",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "Subsequent M1c bounded intake"
+      },
+      {
+        "section": "GLB-XI",
+        "lines": "1189–1404",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "Subsequent M1c bounded intake"
+      },
+      {
+        "section": "OTHER-OI-PRE",
+        "lines": "1–700",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "M1e or explicit source lead"
+      },
+      {
+        "section": "OTHER-OI-POST",
+        "lines": "1405–1691",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "M1e or explicit source lead"
+      }
+    ]
+  },
+  "readiness": "M1c IN_PROGRESS; next GLB VIII–IX, no proof or engineering admission"
+}
