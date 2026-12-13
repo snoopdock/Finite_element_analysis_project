@@ -1,0 +1,1090 @@
+{
+  "schema": "MDP-M1c-logic-batch-v1",
+  "batch": "MDP-M1c-B01",
+  "source_ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+  "baseline": "e53d0c6ef100b9eb993ff054f2125cf1197aaf65",
+  "scope": "One frozen composite record; five exact sections, 79 line positions. Source report extraction, not new primary-paper review.",
+  "sources": {
+    "GLB-COMMON-1": {
+      "id": "M1A-E-0374",
+      "section": "GLB-COMMON-1",
+      "path": "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md",
+      "blob": "b1500732e3f81b0293f42b03a0c934bad6d4d539",
+      "read": "701–732",
+      "status": "READ_FOR_RELEVANT_INTAKE_SECTION"
+    },
+    "GLB-I": {
+      "id": "M1A-E-0374",
+      "section": "GLB-I",
+      "path": "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md",
+      "blob": "b1500732e3f81b0293f42b03a0c934bad6d4d539",
+      "read": "733–734",
+      "status": "READ_FOR_RELEVANT_INTAKE_SECTION"
+    },
+    "GLB-II": {
+      "id": "M1A-E-0374",
+      "section": "GLB-II",
+      "path": "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md",
+      "blob": "b1500732e3f81b0293f42b03a0c934bad6d4d539",
+      "read": "735–736",
+      "status": "READ_FOR_RELEVANT_INTAKE_SECTION"
+    },
+    "GLB-III": {
+      "id": "M1A-E-0374",
+      "section": "GLB-III",
+      "path": "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md",
+      "blob": "b1500732e3f81b0293f42b03a0c934bad6d4d539",
+      "read": "737–743",
+      "status": "READ_FOR_RELEVANT_INTAKE_SECTION"
+    },
+    "GLB-COMMON-2": {
+      "id": "M1A-E-0374",
+      "section": "GLB-COMMON-2",
+      "path": "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md",
+      "blob": "b1500732e3f81b0293f42b03a0c934bad6d4d539",
+      "read": "744–779",
+      "status": "READ_FOR_RELEVANT_INTAKE_SECTION"
+    }
+  },
+  "items": [
+    {
+      "id": "MDP-L-B01-01",
+      "version": 1,
+      "type": "Definition / correspondence",
+      "title": "Authorized semantic violation versus anomaly",
+      "locators": [
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "706–708"
+        },
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "716–717"
+        },
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "722"
+        },
+        {
+          "source": "GLB-II",
+          "lines": "735"
+        }
+      ],
+      "statement": "For authoritative domain X, applicability A(x) and justified obligation P(x), the candidate violation set is {x∈X | A(x) ∧ ¬P(x)}. Admission also requires authority and checked source realization. An unusual represented pattern is not sufficient.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "This is a proposed scoped definition, not a universal definition of all defects or evidence that a deployed bug exists.",
+      "relatedMF": [
+        "MF-A-0038",
+        "MF-A-0052"
+      ],
+      "relatedPrior": [
+        "MDP-G-B02-08",
+        "MDP-G-B02-09"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+    },
+    {
+      "id": "MDP-L-B01-02",
+      "version": 1,
+      "type": "Representation / correspondence",
+      "title": "Four semantic views and adequacy of observation",
+      "locators": [
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "706–708"
+        },
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "721"
+        },
+        {
+          "source": "GLB-II",
+          "lines": "735"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "746"
+        }
+      ],
+      "statement": "Intended, implemented, represented and observed semantics need separate domains and versioned relations. For a resolved target P and representation r, exact recovery of P requires constancy on fibers of r. A failed correspondence may be a representation fault rather than a source violation.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Do not presume total maps, equal authority, or global recoverability. Fault domains are not proven mutually exclusive.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0014",
+        "MF-A-0052"
+      ],
+      "relatedPrior": [
+        "MDP-G-B02-06",
+        "MDP-G-B02-19"
+      ],
+      "route": "REUSE_CANDIDATE",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+    },
+    {
+      "id": "MDP-L-B01-03",
+      "version": 1,
+      "type": "Hypothesis / counterexample",
+      "title": "Empirical invariance does not imply normative validity",
+      "locators": [
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "708"
+        },
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "722–723"
+        },
+        {
+          "source": "GLB-II",
+          "lines": "735"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "758"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "760"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "764"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "766"
+        }
+      ],
+      "statement": "For observed T⊂D, ∀x∈T P(x) does not in general imply ∀x∈D P(x), and even the latter cannot supply authorization. Illustration: D={0,1}, T={0}, P(x)=(x=0). A systematic incorrect behavior can satisfy a mined descriptive predicate.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Illustrative reconstruction; no empirical estimates or assertion that authorization is a logical theorem. Keep discovery, verification, applicability and authority separate.",
+      "relatedMF": [
+        "MF-A-0034",
+        "MF-A-0036",
+        "MF-A-0038"
+      ],
+      "relatedPrior": [
+        "MDP-G-B04-06",
+        "MDP-G-B02-09"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+    },
+    {
+      "id": "MDP-L-B01-04",
+      "version": 1,
+      "type": "Enumeration / bound",
+      "title": "Finite hypothesis grammar and excluded properties",
+      "locators": [
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "717"
+        },
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "723"
+        },
+        {
+          "source": "GLB-II",
+          "lines": "735"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "759"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "765"
+        }
+      ],
+      "statement": "For m finite primitive tokens and strings of length at most k, the syntactic candidate count is at most Σ_{i=0}^k m^i before well-formedness filtering. A finite grammar alone may generate infinitely many strings without length/depth and parameter bounds. Exhaustion of a grammar is not exhaustion of all properties.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Illustrative finite-token profile; semantic parameter domains, candidate enumeration completeness, equivalence and resource cost need separate definition. Rare obligations not excluded by frequency.",
+      "relatedMF": [
+        "MF-A-0039",
+        "MF-A-0097",
+        "MF-A-0160"
+      ],
+      "relatedPrior": [
+        "MDP-G-B06-13"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+    },
+    {
+      "id": "MDP-L-B01-05",
+      "version": 1,
+      "type": "Logic / nonvacuity",
+      "title": "Conditional truth and applicable population",
+      "locators": [
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "717"
+        },
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "722–723"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "749"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "760"
+        }
+      ],
+      "statement": "For fixed finite D and A,P, the universal A⇒P holds if the violating set is empty, including when A has empty extension. Report |{x:A(x)}| separately; an unknown applicable population cannot be equated with zero. A zero denominator gives no empirical satisfaction rate.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Classical illustrative profile, not an argument that vacuous propositions are false. Applicability and coverage may themselves be unresolved.",
+      "relatedMF": [
+        "MF-A-0037",
+        "MF-A-0038",
+        "MF-A-0088"
+      ],
+      "relatedPrior": [
+        "MDP-G-B03-17"
+      ],
+      "route": "REUSE_CANDIDATE",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+    },
+    {
+      "id": "MDP-L-B01-06",
+      "version": 1,
+      "type": "Testing / correspondence",
+      "title": "Metamorphic relations constrain paired observations",
+      "locators": [
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "718–720"
+        },
+        {
+          "source": "GLB-I",
+          "lines": "733"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "762"
+        }
+      ],
+      "statement": "For operation F, admissible source x, transformation T and declared relation R, a metamorphic obligation is R(F(x),F(T(x))) under its preconditions. Failure falsifies that obligation for the measured pair if both executions and oracle are faithful. Passing does not prove F correct.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Do not transfer database-specific transformation theorems to repository operations. Review V will examine specific relation classes; all B05 profiles retained.",
+      "relatedMF": [
+        "MF-A-0060",
+        "MF-A-0092"
+      ],
+      "relatedPrior": [
+        "MDP-G-B05-11",
+        "MDP-G-B05-12",
+        "MDP-G-B05-13",
+        "MDP-G-B05-14",
+        "MDP-G-B05-15",
+        "MDP-G-B05-16",
+        "MDP-G-B05-17",
+        "MDP-G-B05-18"
+      ],
+      "route": "REUSE_CANDIDATE",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+    },
+    {
+      "id": "MDP-L-B01-07",
+      "version": 1,
+      "type": "Testing / counterexample",
+      "title": "Backend agreement and common-mode error",
+      "locators": [
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "708"
+        },
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "719"
+        },
+        {
+          "source": "GLB-I",
+          "lines": "733"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "762"
+        }
+      ],
+      "statement": "Agreement f(x)=g(x) on shared scope does not imply either equals intended F(x); e.g. both constant 0 while F(x)=1. Adapter receipts also do not establish actual native execution. Independent expected values and witnessed mutation activation address distinct obligations.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Independence is scoped, not guaranteed by different libraries or languages. No performance comparison, measured fault or new experiment.",
+      "relatedMF": [
+        "MF-A-0092",
+        "MF-A-0135"
+      ],
+      "relatedPrior": [
+        "MDP-G-B04-05",
+        "MDP-G-B04-06",
+        "MDP-G-B05-09",
+        "MDP-G-B05-20"
+      ],
+      "route": "REUSE_CANDIDATE",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+    },
+    {
+      "id": "MDP-L-B01-08",
+      "version": 1,
+      "type": "Representation / preservation",
+      "title": "Operation-specific slicing and graph cutting",
+      "locators": [
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "720"
+        },
+        {
+          "source": "GLB-I",
+          "lines": "733"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "757"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "769"
+        }
+      ],
+      "statement": "For slice S(G) and observation W(G), exact recovery requires W factor through S on stated scope. An induced subgraph can lose a path through an omitted intermediate node; boundary summaries may suffice only for a defined operation and proof.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Illustrative path example a→b→c, omit b; no general graph-cutting oracle or new literature theorem asserted. Specific Review V cutting obligations deferred to B02.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0022",
+        "MF-A-0060"
+      ],
+      "relatedPrior": [
+        "MDP-G-B03-09",
+        "MDP-G-B03-14"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+    },
+    {
+      "id": "MDP-L-B01-09",
+      "version": 1,
+      "type": "Logic / composition",
+      "title": "Typed relation composition is not arbitrary transitivity",
+      "locators": [
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "716"
+        },
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "721"
+        },
+        {
+          "source": "GLB-II",
+          "lines": "735"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "761"
+        }
+      ],
+      "statement": "A path of relations R:A→B and S:B→C supports membership in S∘R when shared witness is valid. Deriving a named target T requires S∘R⊆T under admitted semantics; path existence alone cannot establish that rule.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Set-relational illustrative profile, not a claim all graph edges are composable or transitive. Preserve identity, direction, type and witness scope.",
+      "relatedMF": [
+        "MF-A-0013",
+        "MF-A-0102"
+      ],
+      "relatedPrior": [
+        "MDP-G-B02-01",
+        "MDP-G-B02-19"
+      ],
+      "route": "REUSE_CANDIDATE",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+    },
+    {
+      "id": "MDP-L-B01-10",
+      "version": 1,
+      "type": "Abstraction / definition",
+      "title": "Exact, over-, under- and unqualified representation",
+      "locators": [
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "721"
+        },
+        {
+          "source": "GLB-III",
+          "lines": "738"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "746"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "769"
+        }
+      ],
+      "statement": "For fixed concrete target set R and concretized abstract result C, exact means C=R, overapproximation R⊆C, underapproximation C⊆R; neither inclusion follows from an unqualified label. With R⊆C, C∩B=∅ suffices for safety; with C⊆R a member of C∩B supplies a model-level bad state.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Set-based reconstruction for common universe and fixed bad-state predicate. Source correspondence and witness/trace realization remain obligations; no blanket polarity across all queries.",
+      "relatedMF": [
+        "MF-A-0028",
+        "MF-A-0052",
+        "MF-A-0094"
+      ],
+      "relatedPrior": [
+        "MDP-G-B06-02"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+    },
+    {
+      "id": "MDP-L-B01-11",
+      "version": 1,
+      "type": "Abstraction / invariant",
+      "title": "Inductive reachable-state cover",
+      "locators": [
+        {
+          "source": "GLB-III",
+          "lines": "738"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "746"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "749"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "769"
+        }
+      ],
+      "statement": "For transition relation → and initial set I, I⊆A and post(A)⊆A imply Reach(I)⊆A. If A∩B=∅, no reachable state lies in B. Abstract transfer needs appropriate concretization, initial inclusion and post simulation.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Direct reuse candidate for MF-A-0094 and related finite cover certificate MF-A-0141; no independent proof or new fixed-point algorithm claimed.",
+      "relatedMF": [
+        "MF-A-0094",
+        "MF-A-0141"
+      ],
+      "relatedPrior": [
+        "MDP-G-B03-14"
+      ],
+      "route": "REUSE_CANDIDATE",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+    },
+    {
+      "id": "MDP-L-B01-12",
+      "version": 1,
+      "type": "Abstraction / termination",
+      "title": "Finite-height ascent and widening are different obligations",
+      "locators": [
+        {
+          "source": "GLB-III",
+          "lines": "738"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "746"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "749"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "772"
+        }
+      ],
+      "statement": "In finite-height partially ordered domain with bottom and monotone self-map F, iterating from bottom yields an ascending chain and eventually a fixed point if each evaluation terminates. An arbitrary initial element or widening needs its own conditions; a checked sound inductive cover need not be a least fixed point.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Do not transfer semantic convergence to wall-clock stopping. Retain widening design and precision/termination qualifications for later M2–M4.",
+      "relatedMF": [
+        "MF-A-0043",
+        "MF-A-0094",
+        "MF-A-0108"
+      ],
+      "relatedPrior": [
+        "MDP-G-B04-16"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+    },
+    {
+      "id": "MDP-L-B01-13",
+      "version": 1,
+      "type": "Counterexample / state space",
+      "title": "Finite graph carrier need not bound concrete state space",
+      "locators": [
+        {
+          "source": "GLB-III",
+          "lines": "738"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "746"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "765"
+        }
+      ],
+      "statement": "A one-vertex control graph with self-loop labeled x:=x+1 and unbounded integer x initially 0 can represent infinitely many distinct reachable concrete states (v,n), n≥0.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Illustrative transition system distinct from edge-multiplicity growth MF-A-0160; finite carrier, bounded grammar, finite concrete state and terminating execution are not interchangeable.",
+      "relatedMF": [
+        "MF-A-0092",
+        "MF-A-0160"
+      ],
+      "relatedPrior": [],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+    },
+    {
+      "id": "MDP-L-B01-14",
+      "version": 1,
+      "type": "Logic / information order",
+      "title": "Definite versus indefinite semantics",
+      "locators": [
+        {
+          "source": "GLB-III",
+          "lines": "739"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "747"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "770"
+        }
+      ],
+      "statement": "For nonempty represented concrete model family K and a fixed Boolean query, all true gives T, all false F, otherwise U. In the information order U≤T and U≤F (T,F incomparable), restricting to nonempty K'⊆K preserves definite values.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Illustrative model-family formulation, not an asserted equivalence to every three-valued shape logic theorem or arbitrary abstract evaluation. Empty family, conflict, timeout and authority separately.",
+      "relatedMF": [
+        "MF-A-0012",
+        "MF-A-0023",
+        "MF-A-0093"
+      ],
+      "relatedPrior": [],
+      "route": "REUSE_CANDIDATE",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+    },
+    {
+      "id": "MDP-L-B01-15",
+      "version": 1,
+      "type": "Logic / missingness",
+      "title": "Truth indeterminacy and computational/evidential status",
+      "locators": [
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "722"
+        },
+        {
+          "source": "GLB-III",
+          "lines": "739"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "747"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "768–770"
+        }
+      ],
+      "statement": "A semantic valuation in {T,F,U}, coverage state, execution state, conflict state and authority are distinct coordinates. A projection onto a single UNKNOWN label may lose distinctions needed by later decisions.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Proposed typed product representation; not every Cartesian tuple is admissible, nor a chosen production truth algebra. Absence requires certified applicable scope.",
+      "relatedMF": [
+        "MF-A-0010",
+        "MF-A-0023",
+        "MF-A-0028",
+        "MF-A-0038"
+      ],
+      "relatedPrior": [
+        "MDP-G-B03-19",
+        "MDP-G-B03-20",
+        "MDP-G-B04-16"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+    },
+    {
+      "id": "MDP-L-B01-16",
+      "version": 1,
+      "type": "Abstraction / quantifiers",
+      "title": "May and must require a common identity and trace family",
+      "locators": [
+        {
+          "source": "GLB-III",
+          "lines": "739"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "747"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "771"
+        }
+      ],
+      "statement": "For nonempty concrete family K with common event domain, May(K)=⋃E(k), Must(K)=⋂E(k). If K⊆K' then May(K)⊆May(K') and Must(K')⊆Must(K). Must over an empty family is not evidence of concrete existence.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Mappings and entity quantifiers must be declared; summary-node must claims are not automatically shared concrete identity. Scope and actual trace evidence distinct.",
+      "relatedMF": [
+        "MF-A-0051",
+        "MF-A-0093"
+      ],
+      "relatedPrior": [
+        "MDP-G-B02-02",
+        "MDP-G-B02-03"
+      ],
+      "route": "REUSE_CANDIDATE",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+    },
+    {
+      "id": "MDP-L-B01-17",
+      "version": 1,
+      "type": "Counterexample / correlation",
+      "title": "Edgewise possibility is not whole-path feasibility",
+      "locators": [
+        {
+          "source": "GLB-III",
+          "lines": "739–740"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "747"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "749"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "763"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "771"
+        }
+      ],
+      "statement": "Illustration: on unchanged Boolean b, edge s→u requires b and u→t requires ¬b. Both edges are individually feasible for some initial choice, but the joined path has no feasible valuation. A summary quotient may also join incompatible concrete representatives.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Requires preserved b across steps. Distinguish correlation loss from invalid source, genuine bypass and general nonliftable quotient path.",
+      "relatedMF": [
+        "MF-A-0017",
+        "MF-A-0022",
+        "MF-A-0057",
+        "MF-A-0095"
+      ],
+      "relatedPrior": [
+        "MDP-G-B03-08"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+    },
+    {
+      "id": "MDP-L-B01-18",
+      "version": 1,
+      "type": "Witness / correspondence",
+      "title": "Concrete counterexample requires a checked whole trace",
+      "locators": [
+        {
+          "source": "GLB-III",
+          "lines": "740"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "748–749"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "763"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "775"
+        }
+      ],
+      "statement": "For proposed trace s0,…,sn, require s0∈I, each (si,si+1)∈→, and sn∈B. Abstract path realization additionally requires every concrete state match its abstract position and faithful pinned source realization.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Reconstruction for state safety and finite path; temporal liveness, fairness and input semantics separate. A valid counterexample to a model does not authorize a finding about a different artifact.",
+      "relatedMF": [
+        "MF-A-0036",
+        "MF-A-0092",
+        "MF-A-0135",
+        "MF-A-0141"
+      ],
+      "relatedPrior": [
+        "MDP-G-B05-08"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+    },
+    {
+      "id": "MDP-L-B01-19",
+      "version": 1,
+      "type": "Abstraction / refinement",
+      "title": "Spurious path, genuine witness and unknown are distinct",
+      "locators": [
+        {
+          "source": "GLB-III",
+          "lines": "740"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "748"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "763"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "772"
+        }
+      ],
+      "statement": "Let Φπ encode initial conditions, every correlated transition, abstract-position mapping and target violation for path π. A checked satisfying model gives a feasible concrete path relative to faithful encoding; checked unsatisfiability excludes that path in scope. UNKNOWN gives neither.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Unsatisfiability of an encoding is not path infeasibility if correspondence is unsound. No automatic deletion of edges or source edits; no solver implementation.",
+      "relatedMF": [
+        "MF-A-0036",
+        "MF-A-0092",
+        "MF-A-0135",
+        "MF-A-0141"
+      ],
+      "relatedPrior": [
+        "MDP-G-B04-16"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+    },
+    {
+      "id": "MDP-L-B01-20",
+      "version": 1,
+      "type": "Abstraction / refinement",
+      "title": "Sound abstraction refinement and progress",
+      "locators": [
+        {
+          "source": "GLB-III",
+          "lines": "740"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "746–749"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "772"
+        }
+      ],
+      "statement": "For refinements expressed in a common concrete universe, a sharper overapproximation C' with R⊆C'⊆C preserves sound coverage; excluding an identified spurious path requires path-level, not merely state-set, conditions. Refinement must preserve initial and concrete transitions under the new abstraction.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Set inclusion is not a complete CEGAR progress theorem. Defer predicate splitting, shortest infeasible prefix, transfer design and completeness conditions to Review VIII intake and M2–M4.",
+      "relatedMF": [
+        "MF-A-0012",
+        "MF-A-0094",
+        "MF-A-0141"
+      ],
+      "relatedPrior": [],
+      "route": "DEFERRED_RESEARCH_PROFILE",
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_REASON",
+      "reactivate": "When later GLB review resolves scope, or M1e/M2 requires this family; preserve full original source."
+    },
+    {
+      "id": "MDP-L-B01-21",
+      "version": 1,
+      "type": "Search / decision",
+      "title": "Budgeted CEGAR stop is not a proof",
+      "locators": [
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "723"
+        },
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "727"
+        },
+        {
+          "source": "GLB-III",
+          "lines": "738"
+        },
+        {
+          "source": "GLB-III",
+          "lines": "740"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "748–749"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "772"
+        }
+      ],
+      "statement": "For a bounded loop, distinguish checked safety, checked concrete violation, no admissible refinement, budget exhaustion and error. Finite successful refinements alone do not bound all computations or justify either truth verdict. Proof of completeness requires separate finite domain and progress/coverage conditions.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Retain operational resource/cancellation as separate policy obligations; no unbounded-program decision claim. More detailed synthesis and realizability in Review VIII.",
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0141",
+        "MF-A-0160"
+      ],
+      "relatedPrior": [
+        "MDP-G-B04-16",
+        "MDP-G-B05-19",
+        "MDP-G-B06-13"
+      ],
+      "route": "RELATED_SCOPE_EXTENSION",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+    },
+    {
+      "id": "MDP-L-B01-22",
+      "version": 1,
+      "type": "Evidence / invalidation",
+      "title": "Abstraction version and evidence reuse",
+      "locators": [
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "746"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "748–749"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "768"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "773"
+        }
+      ],
+      "statement": "For fixed observation W and computation F, a reuse equivalence on versioned inputs must refine ker(W∘F); new abstraction may change both query semantics and feasible witness checking. Version equality alone is not a proof of correspondence.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Bind source, abstraction, mapping, initial coverage, encoding and checked witness. Invalidation is not falsification; no cache implementation proposed.",
+      "relatedMF": [
+        "MF-A-0060",
+        "MF-A-0061",
+        "MF-A-0135"
+      ],
+      "relatedPrior": [
+        "MDP-G-B03-11",
+        "MDP-G-B03-16",
+        "MDP-G-B06-07"
+      ],
+      "route": "REUSE_CANDIDATE",
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+    },
+    {
+      "id": "MDP-L-B01-23",
+      "version": 1,
+      "type": "Evaluation / open problem",
+      "title": "Discovery quality, rarity and evaluation independence",
+      "locators": [
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "725"
+        },
+        {
+          "source": "GLB-II",
+          "lines": "735"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "762"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "766"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "775"
+        }
+      ],
+      "statement": "A discovery evaluation requires declared population, applicability, independent labels, per-class confusion counts and cost/coverage. Frequency of observations cannot alone determine criticality or obligation authority; protected evaluation must be separated from adaptation.",
+      "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+      "limits": "Deferred mathematical profile: define estimands, sampling assumptions, zero denominators, uncertainty and protected holdout before comparison. No numerical efficacy, calibration or sample-size claim.",
+      "relatedMF": [
+        "MF-A-0088",
+        "MF-A-0089",
+        "MF-A-0099",
+        "MF-A-0104"
+      ],
+      "relatedPrior": [
+        "MDP-G-B03-23",
+        "MDP-G-B06-14"
+      ],
+      "route": "DEFERRED_RESEARCH_PROFILE",
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_REASON",
+      "reactivate": "When later GLB review resolves scope, or M1e/M2 requires this family; preserve full original source."
+    }
+  ],
+  "relatedCanonicalIds": [
+    "MF-A-0009",
+    "MF-A-0010",
+    "MF-A-0012",
+    "MF-A-0013",
+    "MF-A-0014",
+    "MF-A-0017",
+    "MF-A-0022",
+    "MF-A-0023",
+    "MF-A-0025",
+    "MF-A-0028",
+    "MF-A-0034",
+    "MF-A-0036",
+    "MF-A-0037",
+    "MF-A-0038",
+    "MF-A-0039",
+    "MF-A-0043",
+    "MF-A-0051",
+    "MF-A-0052",
+    "MF-A-0057",
+    "MF-A-0060",
+    "MF-A-0061",
+    "MF-A-0088",
+    "MF-A-0089",
+    "MF-A-0092",
+    "MF-A-0093",
+    "MF-A-0094",
+    "MF-A-0095",
+    "MF-A-0097",
+    "MF-A-0099",
+    "MF-A-0102",
+    "MF-A-0104",
+    "MF-A-0108",
+    "MF-A-0135",
+    "MF-A-0141",
+    "MF-A-0160"
+  ],
+  "prior_graph_batches": 6,
+  "coverage": {
+    "newly_partially_examined_manifest_records": 1,
+    "examined_section_count": 5,
+    "section_line_positions": 79,
+    "remaining_glb_reviews": 8,
+    "remaining_lineage_segments": 10,
+    "prior_graph_intake": 129,
+    "logic_intake": 23,
+    "combined_provisional_groups": 152,
+    "canonical_candidates": 169,
+    "canonical_delta": 0,
+    "queued": 21,
+    "deferred": 2,
+    "residual": [
+      {
+        "section": "GLB-IV",
+        "lines": "780–834",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "Subsequent M1c bounded intake"
+      },
+      {
+        "section": "GLB-V",
+        "lines": "835–889",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "Subsequent M1c bounded intake"
+      },
+      {
+        "section": "GLB-VI",
+        "lines": "890–947",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "Subsequent M1c bounded intake"
+      },
+      {
+        "section": "GLB-VII",
+        "lines": "948–1006",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "Subsequent M1c bounded intake"
+      },
+      {
+        "section": "GLB-VIII",
+        "lines": "1007–1064",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "Subsequent M1c bounded intake"
+      },
+      {
+        "section": "GLB-IX",
+        "lines": "1065–1124",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "Subsequent M1c bounded intake"
+      },
+      {
+        "section": "GLB-X",
+        "lines": "1125–1188",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "Subsequent M1c bounded intake"
+      },
+      {
+        "section": "GLB-XI",
+        "lines": "1189–1404",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "Subsequent M1c bounded intake"
+      },
+      {
+        "section": "OTHER-OI-PRE",
+        "lines": "1–700",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "M1e or explicit source lead"
+      },
+      {
+        "section": "OTHER-OI-POST",
+        "lines": "1405–1691",
+        "status": "NOT_EXAMINED_IN_THIS_BATCH",
+        "reactivate": "M1e or explicit source lead"
+      }
+    ]
+  },
+  "readiness": "M1c IN_PROGRESS; next GLB IV–V subject to bounded scope; no proof or engineering admission"
+}
