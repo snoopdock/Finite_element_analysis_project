@@ -147,3 +147,8 @@ No production code changes, new branch, official OI disposition, S12 freeze, QF/
 ## 2026-12-13 — M1d-B14 algebraic graph transformation mathematical intake
 
 [Report](source-intake/M1d-B14-semantic-extraction.md), [ledger](source-intake/M1d-B14-semantic-items.json). 12 reuse decisions,16 PENDING groups (14 queued,2 deferred); G129+L129+S201=459. 107 source IDs (53 full,54 partial),65 unread texts,51 evidence deferred. Preserve21 SG07 MF/21 OI routes, exact four-template scope, persistent-track/semantic gate and multigraph state-space qualifications. SG-P06 zero unread queued texts, not qualification. Next B15 SG-P07 attributed/temporal source scope. No production or canonical change.
+
+
+## 2026-12-13 — M1d-B15 attributed transformation and temporal mathematical intake
+
+[Report](source-intake/M1d-B15-semantic-extraction.md), [ledger](source-intake/M1d-B15-semantic-items.json). 31 existing related/reuse decisions,15 PENDING groups (12 queued,3 deferred); G129+L129+S216=474. 112 source IDs (55 full,57 partial),60 unread texts,51 linked evidence deferred. Preserve21 SG-R09 local MF routes and five consolidated OI rows. SG-P07 zero unread queued texts, native S08 BLOCKED_WITH_OWNER; historical checker admission findings and four-template supplemental cap retained. Next B16 SG-P08 synthesis. No production or canonical change.
