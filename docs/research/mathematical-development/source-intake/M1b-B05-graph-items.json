@@ -1,0 +1,792 @@
+{
+  "schema": "MDP-M1b-graph-batch-v1",
+  "batch": "MDP-M1b-B05",
+  "source_ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+  "baseline": "58da94deac0b07390123e7de3a04aa7cc052fe88",
+  "scope": "Seven frozen records; six full for relevant intake and ADJ lines1–89 of110. Source-derived contracts and own candidate formalizations; no proof or replay.",
+  "sources": {
+    "G1": {
+      "id": "M1A-E-0434",
+      "path": "docs/audit-engine/AE-46-S1.20-F2g.1-Analyzer-Binding-and-Autonomy-Boundary.md",
+      "blob": "8cb4313738e80b9bcf0e47a4524af9934b12f2c9",
+      "lines": 34,
+      "read": "1–34",
+      "status": "READ_FOR_RELEVANT_INTAKE"
+    },
+    "G2": {
+      "id": "M1A-E-0435",
+      "path": "docs/audit-engine/AE-46-S1.20-F2g.2-Per-Call-Analyzer-Binding-Contract.md",
+      "blob": "c1a1df8b448aca4c526a87cd3355734ca59b30f4",
+      "lines": 58,
+      "read": "1–58",
+      "status": "READ_FOR_RELEVANT_INTAKE"
+    },
+    "R1": {
+      "id": "M1A-E-0436",
+      "path": "docs/audit-engine/AE-46-S1.20-F2g.3-Detached-Analyzer-Binding-Qualification.md",
+      "blob": "6b14379f3432baf5475ceb5a5955e37486aa0674",
+      "lines": 34,
+      "read": "1–34",
+      "status": "READ_FOR_RELEVANT_INTAKE"
+    },
+    "R2": {
+      "id": "M1A-E-0437",
+      "path": "docs/audit-engine/AE-46-S1.20-F2g.3-R2-Technical-Review-and-Verification-Boundary.md",
+      "blob": "34a3fc1dee6dc0b6542ac1404e329b9201a0e9cf",
+      "lines": 56,
+      "read": "1–56",
+      "status": "READ_FOR_RELEVANT_INTAKE"
+    },
+    "R3": {
+      "id": "M1A-E-0438",
+      "path": "docs/audit-engine/AE-46-S1.20-F2g.3-R3-Recoverable-Evidence-Bundle.md",
+      "blob": "1a0a79dc1e2d3e263666dd40c8b32971e056044b",
+      "lines": 28,
+      "read": "1–28",
+      "status": "READ_FOR_RELEVANT_INTAKE"
+    },
+    "R4": {
+      "id": "M1A-E-0439",
+      "path": "docs/audit-engine/AE-46-S1.20-F2g.3-R4-Independent-and-Metamorphic-Qualification.md",
+      "blob": "c9fa2806694d2c30a9a41caa0441f77defd95274",
+      "lines": 22,
+      "read": "1–22",
+      "status": "READ_FOR_RELEVANT_INTAKE"
+    },
+    "ADJ": {
+      "id": "M1A-E-0440",
+      "path": "docs/audit-engine/AE-46-S1.20-F2g.4-Integration-Adjudication.md",
+      "blob": "a8dc445675b31bae5b941c4f38d4153f06a24dbd",
+      "lines": 110,
+      "read": "1–89",
+      "status": "READ_SELECTED_EXTRACTED_PARTIAL"
+    }
+  },
+  "items": [
+    {
+      "id": "MDP-G-B05-01",
+      "version": 1,
+      "locators": [
+        {
+          "source": "G1",
+          "lines": "15–19,31"
+        },
+        {
+          "source": "G2",
+          "lines": "13–17,23"
+        }
+      ],
+      "type": "Definition / correspondence hypothesis",
+      "title": "Per-call binding as a typed obligation",
+      "statement": "A call obligation binds admitted request, effective plan, exact ordered snapshot, context, operation, traversal binding and call token. Result header agreement is a necessary gate under this contract, not proof of payload correctness.",
+      "limits": "Historical deliberate foreign result/context drift controls characterize restricted routes, not external exploitability. Pin admission and expected obligation independently of result; token not authentication.",
+      "relatedMF": [
+        "MF-A-0014",
+        "MF-A-0060",
+        "MF-A-0062",
+        "MF-A-0135"
+      ],
+      "route": "RELATED_CORRESPONDENCE",
+      "relatedPrior": [
+        "MDP-G-B04-12",
+        "MDP-G-B04-17"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e and selected M2."
+    },
+    {
+      "id": "MDP-G-B05-02",
+      "version": 1,
+      "locators": [
+        {
+          "source": "G2",
+          "lines": "16–23"
+        },
+        {
+          "source": "R2",
+          "lines": "9–21"
+        }
+      ],
+      "type": "Counterexample / certificate boundary",
+      "title": "Intermediate correctness does not establish final projection correctness",
+      "statement": "Own candidate countermodel: checker accepts intermediate result y, then unchecked metadata transformation m changes a protected field in published z=m(y). Acceptance of y does not entail validity of z unless m preserves the full required predicate. Source R2 paired false backend and extra approval metadata controls motivate final comparison.",
+      "limits": "No generic assertion every metadata merge harmful. Check actual final bytes against independent expected projection and no unmediated callback before publication, with explicit trusted boundary.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0038",
+        "MF-A-0060",
+        "MF-A-0135"
+      ],
+      "route": "POTENTIALLY_DISTINCT_COUNTEREXAMPLE",
+      "relatedPrior": [
+        "MDP-G-B02-22",
+        "MDP-G-B04-17"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e and selected M2."
+    },
+    {
+      "id": "MDP-G-B05-03",
+      "version": 1,
+      "locators": [
+        {
+          "source": "R2",
+          "lines": "13–21"
+        },
+        {
+          "source": "G2",
+          "lines": "20–23"
+        }
+      ],
+      "type": "Definition / observational equivalence",
+      "title": "Typed identity versus serialized value equality",
+      "statement": "Distinct enum classes or subclasses can encode identical values; equality of selected serialized fields need not imply exact runtime type or behavioral substitutability. Formalize typed observation including exact class where contract requires it.",
+      "limits": "Source finite paired faults; not universal requirement to reject subclasses. Distinguish representation equality from behavior, domain and actual compatibility.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0055",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B02-17",
+        "MDP-G-B04-05"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e and selected M2."
+    },
+    {
+      "id": "MDP-G-B05-04",
+      "version": 1,
+      "locators": [
+        {
+          "source": "R2",
+          "lines": "12,21,47"
+        },
+        {
+          "source": "ADJ",
+          "lines": "78–86"
+        }
+      ],
+      "type": "Proposition candidate / transition invariant",
+      "title": "Latched first fault and attempt eligibility",
+      "statement": "Own abstract state fault flag f initially false, updated f'=f∨detected_fault. If every publish transition requires f=false and all relevant faults mediated, no execution that latched a fault can later publish success for that attempt.",
+      "limits": "Requires complete mediation, nonresetting state, protected checker and exact attempt identity. Not a theorem about undetected faults, arbitrary Python tampering or retries under new IDs.",
+      "relatedMF": [
+        "MF-A-0094",
+        "MF-A-0135"
+      ],
+      "route": "POTENTIALLY_DISTINCT_INVARIANT",
+      "relatedPrior": [
+        "MDP-G-B04-19"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e and selected M2."
+    },
+    {
+      "id": "MDP-G-B05-05",
+      "version": 1,
+      "locators": [
+        {
+          "source": "G2",
+          "lines": "18–19"
+        },
+        {
+          "source": "R2",
+          "lines": "12,21"
+        },
+        {
+          "source": "ADJ",
+          "lines": "83–84"
+        }
+      ],
+      "type": "Definition / conservation proposition candidate",
+      "title": "Disjoint attempt accounting at stable boundaries",
+      "statement": "Own candidate partition: each recorded attempt is rejected before admission, or admitted; admitted attempts partition into pending, completed, failed (if these exhaustive disjoint states are chosen). At stable boundaries A=R+I and I=P+C+F. At terminal quiescence P=0. Preserve construction/execution/checking phase, latched refusal.",
+      "limits": "These are proposed population identities, not exact source counter names or equations verified by source code. Cancellation/other statuses require explicit partition extension; no interleaving in original synchronous profile. No inference of resource bound from counts.",
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0092",
+        "MF-A-0135"
+      ],
+      "route": "POTENTIALLY_DISTINCT_ACCOUNTING",
+      "relatedPrior": [
+        "MDP-G-B04-08",
+        "MDP-G-B04-19"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e and selected M2."
+    },
+    {
+      "id": "MDP-G-B05-06",
+      "version": 1,
+      "locators": [
+        {
+          "source": "G1",
+          "lines": "9–13"
+        },
+        {
+          "source": "R2",
+          "lines": "47"
+        },
+        {
+          "source": "ADJ",
+          "lines": "86–88"
+        }
+      ],
+      "type": "Formalization / deferred controller",
+      "title": "Publication safety versus termination and operational autonomy",
+      "statement": "Source AE-AUTO-01 normative machine terminal dispositions. Own temporal model: safety forbids publication without checked obligation; liveness requires eventual allowed terminal state only under specified controller, enforceable bounds and scheduling assumptions. Neither follows merely from finite fixture graph or headless test.",
+      "limits": "Human mathematical qualification is outside active authorized runtime cycle. Preserve protected governance, cancellation, late-result fencing, bounded retry and runtime assurance; no whole-engine autonomy or temporal proof.",
+      "relatedMF": [
+        "MF-A-0094",
+        "MF-A-0150",
+        "MF-A-0160"
+      ],
+      "route": "DEFERRED_WITH_REASON",
+      "relatedPrior": [
+        "MDP-G-B04-16"
+      ],
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_REASON",
+      "reactivate": "When selected mathematical dependency or justified application requires the profile; preserve source and reason."
+    },
+    {
+      "id": "MDP-G-B05-07",
+      "version": 1,
+      "locators": [
+        {
+          "source": "G2",
+          "lines": "15,19–21"
+        },
+        {
+          "source": "R1",
+          "lines": "19"
+        },
+        {
+          "source": "R2",
+          "lines": "16,21"
+        },
+        {
+          "source": "ADJ",
+          "lines": "80–86"
+        }
+      ],
+      "type": "Formalization / deferred trust model",
+      "title": "Read-only route mapping is not isolation",
+      "statement": "Source explicit copied factory mapping and trusted synchronous producer. Own model distinguish immutable mapping from authority over referenced callable/state/checker. Complete mediation and noninterference need declared trust boundary beyond graph correctness.",
+      "limits": "No malicious code isolation demonstrated; future protected checker and worker resource envelope separately scoped. Preserve alternate persistent/fresh/stateless routes.",
+      "relatedMF": [
+        "MF-A-0038",
+        "MF-A-0062",
+        "MF-A-0135"
+      ],
+      "route": "DEFERRED_WITH_REASON",
+      "relatedPrior": [
+        "MDP-G-B02-12",
+        "MDP-G-B02-13"
+      ],
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_REASON",
+      "reactivate": "When selected mathematical dependency or justified application requires the profile; preserve source and reason."
+    },
+    {
+      "id": "MDP-G-B05-08",
+      "version": 1,
+      "locators": [
+        {
+          "source": "R3",
+          "lines": "7–13"
+        },
+        {
+          "source": "R2",
+          "lines": "14,45"
+        },
+        {
+          "source": "ADJ",
+          "lines": "84"
+        }
+      ],
+      "type": "Definition / certificate structure",
+      "title": "Recoverable evidence bundle and external expected binding",
+      "statement": "Source fixed ordered six byte roles request,snapshot,plan,witness,final result,receipt; manifest role,size,digest plus contract. Define separately integrity predicate I, cross-record correspondence predicate C and external expected binding B. Candidate acceptance requires all three in declared domain.",
+      "limits": "Digest only relative to reference; rehashed contradiction or substituted internally consistent alternative not equivalent to expected instance. Original byte thresholds and eight-record retention are experimental, not production guarantees. No durable transaction.",
+      "relatedMF": [
+        "MF-A-0014",
+        "MF-A-0062",
+        "MF-A-0135"
+      ],
+      "route": "RELATED_CORRESPONDENCE",
+      "relatedPrior": [
+        "MDP-G-B02-14",
+        "MDP-G-B04-12",
+        "MDP-G-B04-17"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e and selected M2."
+    },
+    {
+      "id": "MDP-G-B05-09",
+      "version": 1,
+      "locators": [
+        {
+          "source": "R1",
+          "lines": "19–23"
+        },
+        {
+          "source": "R3",
+          "lines": "9"
+        },
+        {
+          "source": "R4",
+          "lines": "9"
+        },
+        {
+          "source": "R2",
+          "lines": "25–27,45"
+        }
+      ],
+      "type": "Formalization / verifier dependency graph",
+      "title": "Algorithmic oracle independence is scoped",
+      "statement": "Define checker dependency inventory (grammar, extraction, reference algorithm, projection, serializer, trusted runtime). R4 simple-path enumeration differs from BFS/layer scan but shares input model; R3 reader reuses legacy projection/reference. Own candidate: agreement cannot exclude an error common to all shared dependencies.",
+      "limits": "Not a numerical measure of independence. Distinguish mathematical checker soundness, model correspondence and runtime protection; preserve source literature on certifying algorithms and end-to-end verification.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0014",
+        "MF-A-0042",
+        "MF-A-0092"
+      ],
+      "route": "RELATED_CORRESPONDENCE",
+      "relatedPrior": [
+        "MDP-G-B02-22",
+        "MDP-G-B04-06"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e and selected M2."
+    },
+    {
+      "id": "MDP-G-B05-10",
+      "version": 1,
+      "locators": [
+        {
+          "source": "R4",
+          "lines": "9"
+        },
+        {
+          "source": "R2",
+          "lines": "45"
+        }
+      ],
+      "type": "Proposition / algorithm candidate",
+      "title": "Cycle deletion and exhaustive simple-path oracle",
+      "statement": "For finite admitted unit-edge directed support with source s and distinct target t, every finite s→t walk can be shortened by deleting closed subwalks to a simple path of length ≤|V|−1. Thus enumerate simple sequences through min(D,|V|−1) for exact radius and shortest distance on full eligible support; include root distance zero separately.",
+      "limits": "Positive-length self-reach is different. No visit/step truncation, complete adjacency, fixed direction/filter, path witness occurrence checking separate. Source ≤6 vertices deliberately factorial oracle not general efficiency claim.",
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0042",
+        "MF-A-0094"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B01-12",
+        "MDP-G-B01-13"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e and selected M2."
+    },
+    {
+      "id": "MDP-G-B05-11",
+      "version": 1,
+      "locators": [
+        {
+          "source": "R4",
+          "lines": "9,13"
+        },
+        {
+          "source": "R2",
+          "lines": "33,47"
+        }
+      ],
+      "type": "Definition / proof obligation",
+      "title": "Metamorphic relation is a scoped relation on paired observations",
+      "statement": "Own formalization: for admitted x,T(x), precondition H(x,T), relation R_T(O(x),O(T(x))) must be justified independently of implementation. Violating valid R_T refutes at least one corresponding computation or premises; passing relation does not establish both outputs correct.",
+      "limits": "No assumption that all transforms preserve every observation or detect every bug. Exact domain, transformation, relation and independent expected result needed; same incorrect constant output can pass equality-based checks.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0055"
+      ],
+      "route": "POTENTIALLY_DISTINCT_FORMALIZATION",
+      "relatedPrior": [
+        "MDP-G-B04-05",
+        "MDP-G-B04-06"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e and selected M2."
+    },
+    {
+      "id": "MDP-G-B05-12",
+      "version": 1,
+      "locators": [
+        {
+          "source": "R4",
+          "lines": "13"
+        }
+      ],
+      "type": "Proposition candidate",
+      "title": "Isolated-vertex extension preserves root distances",
+      "statement": "For fixed source in original V, append fresh isolated vertex z with no eligible incidence and leave original graph/selector unchanged. Reachable set and distances on original V unchanged; z unreachable from s.",
+      "limits": "Full mathematical result, not arbitrary budget-dependent behavior, graph identity, preprocessing, coverage denominator or receipt equality. Source paired fixture, general argument pending.",
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0060"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B01-12",
+        "MDP-G-B02-06"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e and selected M2."
+    },
+    {
+      "id": "MDP-G-B05-13",
+      "version": 1,
+      "locators": [
+        {
+          "source": "R4",
+          "lines": "13"
+        }
+      ],
+      "type": "Proposition candidate",
+      "title": "Bijective vertex renaming preserves distances equivariantly",
+      "statement": "Given bijection φ:V→V' preserving directed eligible adjacency and mapped source, δ'(φ(s),φ(v))=δ(s,v), including unreachable ∞; reached set maps under φ.",
+      "limits": "Assume exact renamed labels/payloads if eligibility depends on them, no collisions and no source-specific policy change. Lexical tie-breaking, serialized IDs and traces may differ; not literal output equality.",
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B01-12",
+        "MDP-G-B02-11"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e and selected M2."
+    },
+    {
+      "id": "MDP-G-B05-14",
+      "version": 1,
+      "locators": [
+        {
+          "source": "R4",
+          "lines": "13"
+        },
+        {
+          "source": "R4",
+          "lines": "9"
+        }
+      ],
+      "type": "Proposition / scope refinement",
+      "title": "Duplicate eligible occurrence preserves support but not event counts",
+      "statement": "Adding exact duplicate eligible edge occurrence without altering support preserves unbounded/full-depth distance and reachability observations. Source fixture measured +1 examined occurrence; general event delta depends on orientation, expansion, loop convention and caps.",
+      "limits": "Do not extrapolate +1 to BOTH or truncated walks: both endpoints may expand, or neither. Duplicate can consume bound and change partial discoveries. Preserve occurrence counts as separate observation.",
+      "relatedMF": [
+        "MF-A-0021",
+        "MF-A-0044",
+        "MF-A-0060"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B01-02",
+        "MDP-G-B01-16",
+        "MDP-G-B04-14"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e and selected M2."
+    },
+    {
+      "id": "MDP-G-B05-15",
+      "version": 1,
+      "locators": [
+        {
+          "source": "R4",
+          "lines": "13"
+        },
+        {
+          "source": "R4",
+          "lines": "9"
+        }
+      ],
+      "type": "Proposition / scope refinement",
+      "title": "Edge-order permutation preserves complete distances, not trace identity",
+      "statement": "Reordering occurrence list with unchanged eligible support and full admitted traversal preserves exact distance/radius observation; ordered snapshot changes when distinct rows actually permuted. Chosen parent, exact ordered events and digest preimages may change.",
+      "limits": "No invariance under arbitrary truncation or stateful filters; no claim digest necessarily changes or permutation of identical rows observable. Source reversal case only.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0044",
+        "MF-A-0060"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B01-17",
+        "MDP-G-B04-10"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e and selected M2."
+    },
+    {
+      "id": "MDP-G-B05-16",
+      "version": 1,
+      "locators": [
+        {
+          "source": "R4",
+          "lines": "13"
+        }
+      ],
+      "type": "Proposition / scope refinement",
+      "title": "Explicit empty filter gives no eligible traversal events",
+      "statement": "With fixed admitted source and effective SET(∅), eligible support empty. Complete reflexive reached set {s}, non-source hits empty, no examined eligible events; original graph snapshot unchanged relative to selector change.",
+      "limits": "Source counts eligible events, not full projection audit or input validation. Compare source=target convention and unsupported inputs separately; no new runtime claim.",
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0060",
+        "MF-A-0025"
+      ],
+      "route": "REUSE_SCOPE_EXTENSION",
+      "relatedPrior": [
+        "MDP-G-B01-11",
+        "MDP-G-B04-09"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e and selected M2."
+    },
+    {
+      "id": "MDP-G-B05-17",
+      "version": 1,
+      "locators": [
+        {
+          "source": "R4",
+          "lines": "13"
+        }
+      ],
+      "type": "Proposition candidate",
+      "title": "Adding an excluded edge preserves fixed-filter support",
+      "statement": "Under fixed exact relation selector R, add occurrence with label outside R, unchanged vertices and existing rows. Eligible support unchanged; complete reachability and distances unchanged.",
+      "limits": "No claim full snapshot, graph fingerprint, preprocessing counters, source extraction, context or receipt unchanged. If selector changes or policy uses excluded edge, not applicable.",
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B03-14",
+        "MDP-G-B04-10"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e and selected M2."
+    },
+    {
+      "id": "MDP-G-B05-18",
+      "version": 1,
+      "locators": [
+        {
+          "source": "R4",
+          "lines": "13"
+        }
+      ],
+      "type": "Proposition candidate",
+      "title": "Expanding eligibility yields monotone full reach and nonincreasing distance",
+      "statement": "For fixed finite V, source and unit-edge direction, A⊆A' implies Reach_A(s)⊆Reach_A'(s), δ_A'(s,v)≤δ_A(s,v) with ∞ for unreachable. At fixed D, radius set inclusion follows. Strict increase only if new reachable vertex within scope.",
+      "limits": "Source R→ALL strict fixture, general monotonicity not strict. Under fixed resource limits traversal ordering may change and partial result inclusion fail; no guarantee identical traces or evidence.",
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0025",
+        "MF-A-0060"
+      ],
+      "route": "POTENTIALLY_DISTINCT_MONOTONICITY",
+      "relatedPrior": [
+        "MDP-G-B01-12",
+        "MDP-G-B03-08"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e and selected M2."
+    },
+    {
+      "id": "MDP-G-B05-19",
+      "version": 1,
+      "locators": [
+        {
+          "source": "R4",
+          "lines": "13,21"
+        },
+        {
+          "source": "R1",
+          "lines": "23"
+        }
+      ],
+      "type": "Definition / decision contract",
+      "title": "Exact exhaustion at a numeric budget and target outcome",
+      "statement": "Source four literal boundary cases distinguish found-before-limit, unknown at limit, exhaustion exactly at limit, visited-limit refusal. Own candidate status relation: reaching numeric cap alone does not determine whether eligible work remains; prove next-event/exhaustion predicate separately. Checked target may be FOUND despite partial coverage.",
+      "limits": "No universal status mapping independent of profile. Source (1,2,STEP_LIMIT,FOUND,completed), (1,2,STEP_LIMIT,UNKNOWN,incomplete), (2,3,EXHAUSTED,FOUND,completed), (1,1,VISITED_LIMIT,UNKNOWN,incomplete). Not fresh experiments.",
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0028",
+        "MF-A-0042",
+        "MF-A-0141"
+      ],
+      "route": "REUSE_SCOPE_EXTENSION",
+      "relatedPrior": [
+        "MDP-G-B01-14",
+        "MDP-G-B04-16"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e and selected M2."
+    },
+    {
+      "id": "MDP-G-B05-20",
+      "version": 1,
+      "locators": [
+        {
+          "source": "R3",
+          "lines": "19–27"
+        },
+        {
+          "source": "G2",
+          "lines": "33–51"
+        },
+        {
+          "source": "R4",
+          "lines": "13"
+        }
+      ],
+      "type": "Formalization / experimental validity",
+      "title": "Negative test must establish stimulus and preconditions",
+      "statement": "Source failed witness mutation accessed nonexistent event; no forged witness reached checker. Distinguish collection failure, stimulus construction failure, delivered invalid input, checker refusal and acceptance. Own candidate gate: a negative case provides evidence of checker rejection only if intended admissible baseline, exact transformation and actual delivery established.",
+      "limits": "Preserve historical failure and dedicated corrected fixture. B04-20 records later source-level alias mechanism; no historical process trace. Other source incidents include helper import and altered historical object literal; preserve original evidence rather than imply production fault.",
+      "relatedMF": [
+        "MF-A-0014",
+        "MF-A-0062",
+        "MF-A-0092"
+      ],
+      "route": "RELATED_CORRESPONDENCE",
+      "relatedPrior": [
+        "MDP-G-B04-20",
+        "MDP-G-B04-21"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e and selected M2."
+    },
+    {
+      "id": "MDP-G-B05-21",
+      "version": 1,
+      "locators": [
+        {
+          "source": "ADJ",
+          "lines": "9–29,39–49,70–86"
+        }
+      ],
+      "type": "Counterexample / substitutability question",
+      "title": "Restricted successful reference does not establish replacement compatibility",
+      "statement": "Source seven measured differences: request IDs, memory identity/collision, retention, lifetime, IMPACT, native telemetry and context. Own candidate formalization: for required public domain D and protected observations O, replacement must cover D and agree on O including failure/effects; if reference rejects a required admitted case, full substitution fails.",
+      "limits": "Negative integration decision scoped to original candidate, not impossibility of future seam. Preserve R1–R4 and persistent/fresh/stateless alternatives. No current architecture assessment.",
+      "relatedMF": [
+        "MF-A-0055",
+        "MF-A-0060",
+        "MF-A-0062",
+        "MF-A-0135"
+      ],
+      "route": "SPECIALIZATION_REVIEW",
+      "relatedPrior": [
+        "MDP-G-B04-05",
+        "MDP-G-B04-12",
+        "MDP-G-B04-13"
+      ],
+      "math_status": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2",
+      "reactivate": "During M1e and selected M2."
+    },
+    {
+      "id": "MDP-G-B05-22",
+      "version": 1,
+      "locators": [
+        {
+          "source": "R2",
+          "lines": "15–18,37–41,47"
+        },
+        {
+          "source": "R3",
+          "lines": "9,13"
+        },
+        {
+          "source": "ADJ",
+          "lines": "84–86"
+        }
+      ],
+      "type": "Formalization / deferred research",
+      "title": "Atomic publication, retention, recoverability and late-result fencing",
+      "statement": "Source local insertion of checked owned bytes and capacity refusal; later durable transaction, crash consistency, bounded attempt journal, idempotent retry and cancellation remain open. Formal model must distinguish committed record, attempt history, reader availability and external authorized identity.",
+      "limits": "No derivation of linearizability, durability or enforceable memory/time from local synchronous fixture or eight-record cap. Preserve literature and candidate alternate models for future selected dependency.",
+      "relatedMF": [
+        "MF-A-0062",
+        "MF-A-0135",
+        "MF-A-0168"
+      ],
+      "route": "DEFERRED_WITH_REASON",
+      "relatedPrior": [
+        "MDP-G-B02-13",
+        "MDP-G-B03-21"
+      ],
+      "math_status": "PENDING",
+      "work": "DEFERRED_WITH_REASON",
+      "reactivate": "When selected mathematical dependency or justified application requires the profile; preserve source and reason."
+    }
+  ],
+  "relatedCanonicalIds": [
+    "MF-A-0009",
+    "MF-A-0014",
+    "MF-A-0021",
+    "MF-A-0025",
+    "MF-A-0028",
+    "MF-A-0038",
+    "MF-A-0042",
+    "MF-A-0044",
+    "MF-A-0055",
+    "MF-A-0060",
+    "MF-A-0062",
+    "MF-A-0092",
+    "MF-A-0094",
+    "MF-A-0135",
+    "MF-A-0141",
+    "MF-A-0150",
+    "MF-A-0160",
+    "MF-A-0168"
+  ],
+  "prior_batches": [
+    "M1b-B01",
+    "M1b-B02",
+    "M1b-B03",
+    "M1b-B04"
+  ],
+  "readiness": "M1b IN_PROGRESS"
+}
