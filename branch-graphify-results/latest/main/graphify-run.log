@@ -1,17 +1,17 @@
 [graphify extract] --force: full re-scan, semantic cache reads skipped
-[graphify extract] scanning /tmp/branch-graphify-worktree-qdsadblm/main
-[graphify extract] --code-only: skipping 178 non-code file(s) (147 docs, 31 papers, 0 images) — no LLM extraction
-[graphify extract] found 444 code, 0 docs, 0 papers, 0 images
+[graphify extract] scanning /tmp/branch-graphify-worktree-31ftk3aq/main
+[graphify extract] --code-only: skipping 179 non-code file(s) (148 docs, 31 papers, 0 images) — no LLM extraction
+[graphify extract] found 445 code, 0 docs, 0 papers, 0 images
 [graphify extract] 27 file(s) not classified (no supported extension or shebang), skipped: .git, .gitignore, .gitkeep, BasicTest.lean, Contracts.lean, Convergence.lean (+21 more)
-[graphify extract] AST extraction on 444 code files...
-  AST cache: 0/444 files served from cache (0%); 444 to extract
-  AST extraction: 100/444 uncached files (22%) [4 workers]
-  AST extraction: 200/444 uncached files (45%) [4 workers]
-  AST extraction: 300/444 uncached files (67%) [4 workers]
-  AST extraction: 400/444 uncached files (90%) [4 workers]
-  AST extraction: 444/444 uncached files (100%) [4 workers]
+[graphify extract] AST extraction on 445 code files...
+  AST cache: 0/445 files served from cache (0%); 445 to extract
+  AST extraction: 100/445 uncached files (22%) [4 workers]
+  AST extraction: 200/445 uncached files (44%) [4 workers]
+  AST extraction: 300/445 uncached files (67%) [4 workers]
+  AST extraction: 400/445 uncached files (89%) [4 workers]
+  AST extraction: 445/445 uncached files (100%) [4 workers]
   warning: 3 code file(s) yielded no symbols (0.00 MB) — a data file, or source this extractor models no symbols for: audit_engine/semantic_audit/graph/analysis/__init__.py, audit_engine/semantic_audit/graph/queries/__init__.py, pyproject.toml
-[graphify extract] AST extraction incomplete for 2 source(s): /tmp/branch-graphify-worktree-qdsadblm/main/branch-graphify-results/latest/main/graph.json, /tmp/branch-graphify-worktree-qdsadblm/main/branch-graphify-results/latest/stage1-section-uuids/graph.json; failed sources will not replace saved AST records and remain pending for retry.
+[graphify extract] AST extraction incomplete for 2 source(s): /tmp/branch-graphify-worktree-31ftk3aq/main/branch-graphify-results/latest/main/graph.json, /tmp/branch-graphify-worktree-31ftk3aq/main/branch-graphify-results/latest/stage1-section-uuids/graph.json; failed sources will not replace saved AST records and remain pending for retry.
 [graphify extract] wrote /home/runner/work/_temp/branch-graphify-results/latest/main/graphify-out/graph.json: 7330 nodes, 12312 edges, 492 communities
 [graphify extract] wrote /home/runner/work/_temp/branch-graphify-results/latest/main/graphify-out/.graphify_analysis.json
 [graphify extract] next: run `graphify cluster-only /home/runner/work/_temp/branch-graphify-results/latest/main` to generate GRAPH_REPORT.md and name communities
