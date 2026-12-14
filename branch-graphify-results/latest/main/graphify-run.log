@@ -1,5 +1,5 @@
 [graphify extract] --force: full re-scan, semantic cache reads skipped
-[graphify extract] scanning /tmp/branch-graphify-worktree-ul8g9xqv/main
+[graphify extract] scanning /tmp/branch-graphify-worktree-pc448kj4/main
 [graphify extract] --code-only: skipping 215 non-code file(s) (184 docs, 31 papers, 0 images) — no LLM extraction
 [graphify extract] found 482 code, 0 docs, 0 papers, 0 images
 [graphify extract] 27 file(s) not classified (no supported extension or shebang), skipped: .git, .gitignore, .gitkeep, BasicTest.lean, Contracts.lean, Convergence.lean (+21 more)
@@ -11,7 +11,7 @@
   AST extraction: 400/482 uncached files (82%) [4 workers]
   AST extraction: 482/482 uncached files (100%) [4 workers]
   warning: 3 code file(s) yielded no symbols (0.00 MB) — a data file, or source this extractor models no symbols for: audit_engine/semantic_audit/graph/analysis/__init__.py, audit_engine/semantic_audit/graph/queries/__init__.py, pyproject.toml
-[graphify extract] AST extraction incomplete for 2 source(s): /tmp/branch-graphify-worktree-ul8g9xqv/main/branch-graphify-results/latest/main/graph.json, /tmp/branch-graphify-worktree-ul8g9xqv/main/branch-graphify-results/latest/stage1-section-uuids/graph.json; failed sources will not replace saved AST records and remain pending for retry.
+[graphify extract] AST extraction incomplete for 2 source(s): /tmp/branch-graphify-worktree-pc448kj4/main/branch-graphify-results/latest/main/graph.json, /tmp/branch-graphify-worktree-pc448kj4/main/branch-graphify-results/latest/stage1-section-uuids/graph.json; failed sources will not replace saved AST records and remain pending for retry.
 [graphify extract] wrote /home/runner/work/_temp/branch-graphify-results/latest/main/graphify-out/graph.json: 7725 nodes, 12822 edges, 516 communities
 [graphify extract] wrote /home/runner/work/_temp/branch-graphify-results/latest/main/graphify-out/.graphify_analysis.json
 [graphify extract] next: run `graphify cluster-only /home/runner/work/_temp/branch-graphify-results/latest/main` to generate GRAPH_REPORT.md and name communities
