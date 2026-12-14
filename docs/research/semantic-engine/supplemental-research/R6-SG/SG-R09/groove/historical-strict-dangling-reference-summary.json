@@ -1,0 +1,125 @@
+{
+  "status": "PASS_CONDITIONAL_PROJECTED_REFERENCE",
+  "profile": "G02.3b-original-grammar-configured-algebra-strict-dangling",
+  "grammarSHA256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71",
+  "predecessor": "e1e62a3abcc695abe0efc70104bee1673bd060b8",
+  "states": 240,
+  "arcs": 806,
+  "phaseStates": [
+    120,
+    120
+  ],
+  "byPhase": [
+    {
+      "create-msg": 154,
+      "discard": 130,
+      "forward": 172,
+      "leader": 24
+    },
+    {
+      "create-msg": 154,
+      "forward": 172
+    }
+  ],
+  "observations": {
+    "hasLeader": 120,
+    "hasMsg": 238,
+    "twoLeaders": 0
+  },
+  "transformerDeadlocks": [
+    "1,4,4,4,4"
+  ],
+  "rawDeletion": {
+    "pre": 480,
+    "post": 240
+  },
+  "blockedTotals": {
+    "del-proc": 720
+  },
+  "constructiveWitnesses": 240,
+  "maximumConstructiveLength": 15,
+  "maximumBfsDepth": 15,
+  "frontier": 0,
+  "limits": {
+    "states": 1000,
+    "arcs": 10000
+  },
+  "tests": [
+    "BFS equals explicit product carrier",
+    "closure and reachable arc targets",
+    "two independently encoded full relations agree",
+    "analytic transition counts",
+    "synthetic discard2 dangling witness",
+    "strict state validation and malformed carrier rejection",
+    "semantic mutation discrimination",
+    "original projected cycle replay"
+  ],
+  "assertionCounts": {
+    "unique projected arc": 806,
+    "immutable source": 240,
+    "full carrier coverage": 1,
+    "closed frontier": 1,
+    "graph round trip": 240,
+    "renamed carrier round trip": 240,
+    "per-state attributed oracle correspondence": 240,
+    "renamed oracle correspondence": 240,
+    "unmatched attribute witness": 720,
+    "constructive witness target": 240,
+    "BFS parent witness": 240,
+    "constructive witness step": 1800,
+    "full labelled relation equality": 1,
+    "240 states 806 arcs": 1,
+    "phase rule counts": 2,
+    "unique transformer deadlock": 1,
+    "discard2 blocked by nr": 1,
+    "no admitted discard2 in fixture": 1,
+    "fixture excluded from reachable carrier": 1,
+    "implicit-delete mutant admits discard2": 1,
+    "invalid state rejected": 7,
+    "invalid graph rejected": 6,
+    "mutation caught NAC ignored (symbolic-control surrogate, not TERM interpreter)": 1,
+    "mutation caught owner-local instead of global NAC": 1,
+    "mutation caught implicit dangling-edge deletion": 1,
+    "mutation caught forbidden wrap of message 2": 1,
+    "same count wrong labelled relation rejected": 1,
+    "projected cycle closes without leader": 1
+  },
+  "assertions": 5036,
+  "mutations": [
+    {
+      "name": "NAC ignored (symbolic-control surrogate, not TERM interpreter)",
+      "source": "0,0,2,0,0",
+      "rule": "create-msg",
+      "message": 2,
+      "invalidTargets": 1
+    },
+    {
+      "name": "owner-local instead of global NAC",
+      "source": "0,0,3,0,0",
+      "rule": "create-msg",
+      "message": 2,
+      "invalidTargets": 1
+    },
+    {
+      "name": "implicit dangling-edge deletion",
+      "source": "0,0,0,0,0",
+      "rule": "del-proc",
+      "message": 2,
+      "invalidTargets": 1
+    },
+    {
+      "name": "forbidden wrap of message 2",
+      "source": "0,0,4,0,0",
+      "rule": "forward",
+      "message": 2,
+      "invalidTargets": 1
+    },
+    {
+      "name": "same-size wrong labelled relation",
+      "source": "0,0,0,0,0",
+      "rule": "create-msg",
+      "message": 1
+    }
+  ],
+  "scope": "Conditional projected relation only; no native GTS exploration, property transition multiplicities or CTL/LTL qualification."
+}
