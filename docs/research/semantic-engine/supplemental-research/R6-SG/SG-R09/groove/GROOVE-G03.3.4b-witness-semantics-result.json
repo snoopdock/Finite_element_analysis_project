@@ -1,0 +1,36 @@
+{
+  "counts": {
+    "anchor_maps": 5406,
+    "collapse_commuting_diagrams": 3816,
+    "comatch_entries": 8938,
+    "comatches": 3816,
+    "full_pattern_maps": 10812,
+    "match_edge_entries": 27480,
+    "morphism_edge_entries": 121645,
+    "morphism_node_entries": 89784,
+    "morphisms": 9222,
+    "property_representative_agreement": 1590,
+    "property_representatives": 1590
+  },
+  "property_candidate_histogram": {
+    "hasLeader|0": 541,
+    "hasLeader|1": 540,
+    "hasMsg|0": 31,
+    "hasMsg|1": 160,
+    "hasMsg|2": 360,
+    "hasMsg|3": 380,
+    "hasMsg|4": 150,
+    "twoLeaders|0": 1081
+  },
+  "scope": "Original grammar reachable typed graphs; selected comatch not full RHS map; isomorphism reconstructed from unique semantic IDs, not native internal iso object; source explains relevance pruning, no new native alternative enumeration.",
+  "status": "PASS_SCOPED_WITNESS_SEMANTICS",
+  "symmetry_by_rule": {
+    "create-msg|false": 1108,
+    "del-proc|false": 377,
+    "del-proc|true": 473,
+    "discard|true": 501,
+    "forward|false": 1096,
+    "forward|true": 112,
+    "leader|false": 149
+  }
+}
