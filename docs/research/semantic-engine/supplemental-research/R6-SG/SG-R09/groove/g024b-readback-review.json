@@ -1,0 +1,48 @@
+{
+  "status": "PASS_SCOPED_TEMPORAL_REFERENCE_READBACK",
+  "implementation_commit": "94561d574572649fb9f6ade2dffbe92dd2a70445",
+  "recoverability_paths": 480,
+  "lasso_records": 16,
+  "deadlock_paths": 2,
+  "edge_checks": 858,
+  "ctl_sets": 16,
+  "fair_scc_per_profile": [
+    {
+      "owner": 0,
+      "states": 24,
+      "cyclic": true,
+      "continuous_action_enabled": true,
+      "internal_action_taken": false
+    },
+    {
+      "owner": 1,
+      "states": 24,
+      "cyclic": true,
+      "continuous_action_enabled": true,
+      "internal_action_taken": false
+    },
+    {
+      "owner": 2,
+      "states": 24,
+      "cyclic": true,
+      "continuous_action_enabled": true,
+      "internal_action_taken": false
+    },
+    {
+      "owner": 3,
+      "states": 24,
+      "cyclic": true,
+      "continuous_action_enabled": true,
+      "internal_action_taken": false
+    },
+    {
+      "owner": 4,
+      "states": 24,
+      "cyclic": true,
+      "continuous_action_enabled": true,
+      "internal_action_taken": false
+    }
+  ],
+  "condensation_acyclic": true,
+  "scope": "Separate readback replay and fairness certificate checks; not second full evaluator execution."
+}
