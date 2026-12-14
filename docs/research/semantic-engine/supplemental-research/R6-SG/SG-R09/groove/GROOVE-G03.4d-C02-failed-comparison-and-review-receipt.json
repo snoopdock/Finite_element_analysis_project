@@ -1,0 +1,247 @@
+{
+  "status": "FAILED_REFERENCE_COMPARISON",
+  "run": 49381847148,
+  "job": 151982341889,
+  "dispatch_sha": "f529fdeffd7198a4de706638fcfd7dfa6f8151e1",
+  "attempt": 1,
+  "log_lines": 1095,
+  "artifact": {
+    "id": 16803418835,
+    "bytes": 463535,
+    "sha256": "bed444ce2a0b2e00bb8059b57437a077240da5c959d1c7de4af0d5fdbe7f0b0d",
+    "unique_entries": 27,
+    "crc_verified": true,
+    "expires": "2026-12-28T20:12:30Z",
+    "components": {
+      "native-ltl-receipt.json": "5f7de219124ba93fb93330d7a6a034c3d89291462fc8b4156e61ec0bc0642260",
+      "ltl-comparison.json": "5b8212452c3cd49e177429b661d4d35865d03cc701c89f97326e3dc48fd2d690",
+      "native-ltl.log": "4dad20cf0511b86a5b0b33c226a27bbb7a7732e7579bfc8044132066ae164dc0",
+      "grammar-inventory.json": "cb74ff707638b36a1c028634ed5a1e29f7727d447cb1495ccafbf0a1e96fe196",
+      "grammar-after-inventory.json": "cb74ff707638b36a1c028634ed5a1e29f7727d447cb1495ccafbf0a1e96fe196"
+    }
+  },
+  "regressions": [
+    8,
+    7,
+    19,
+    13,
+    19
+  ],
+  "javac_exit": 0,
+  "native_exit": 0,
+  "verification_exit": 1,
+  "bounded_refused_open": 8,
+  "native_log_lines": 95687,
+  "native_log_bytes": 3844127,
+  "grammar_unchanged": true,
+  "closed_states": 1081,
+  "occurrences": 5406,
+  "dispatch_delta": "four commits, eleven generated graphify files and one C01 reconciliation report; eight selected implementation/reference pins unchanged",
+  "hosted_dispositions": [
+    [
+      "LTL-01",
+      "QUALIFIED_POSITIVE"
+    ],
+    [
+      "LTL-02",
+      "QUALIFIED_NEGATIVE"
+    ],
+    [
+      "LTL-03",
+      "QUALIFIED_NEGATIVE"
+    ],
+    [
+      "LTL-04",
+      "QUALIFIED_POSITIVE"
+    ],
+    [
+      "LTL-05",
+      "EVIDENCE_REVIEW_REQUIRED: unsupported guard atom hasMsghasLeader"
+    ],
+    [
+      "DX-LTL-01",
+      "QUALIFIED_NEGATIVE"
+    ],
+    [
+      "DX-LTL-02",
+      "EVIDENCE_REVIEW_REQUIRED: unsupported guard atom hasMsg!hasLeader"
+    ]
+  ],
+  "guard_label_source": {
+    "commit": "77cf7e7b46933bba7a14f1ddb00babd8e86df414",
+    "blob": "42a78fef26dff2d93a731e46f4ded1125fccee07",
+    "observations": [
+      [
+        "-/[!hasMsghasLeader]",
+        34
+      ],
+      [
+        "-/[!hasMsg!hasLeader]",
+        17
+      ]
+    ],
+    "scope": "Native text formatting defect, structured guard enabling and mathematical results agree in original artifact."
+  },
+  "post_hoc": {
+    "status": "PASS_POST_HOC_SCOPED_LTL_ARTIFACT_REVIEW",
+    "method": "Separate local review using copied corrected helpers and previous exact graph projection; all five core relation fingerprints, all seven product support/acceptance and native projected witnesses checked; not full committed verifier or fresh native run.",
+    "review_script_sha256": "9ea8e01930985d23fb2d3156174124615776093f8111f9a1e7dfc0a79d9a5b70",
+    "result_sha256": "5bcc3a5acfd4cca7ee428579dcfe501c9a7a457bebe3c2b5a3e9e3e5fadac51a",
+    "cells": [
+      [
+        "LTL-01",
+        true,
+        1081,
+        3849,
+        0,
+        1081,
+        1081,
+        4515,
+        3849,
+        146,
+        666
+      ],
+      [
+        "LTL-02",
+        false,
+        690,
+        2499,
+        111,
+        19,
+        0,
+        19,
+        19,
+        0,
+        0
+      ],
+      [
+        "LTL-03",
+        false,
+        1771,
+        8847,
+        111,
+        44,
+        2,
+        46,
+        46,
+        0,
+        0
+      ],
+      [
+        "LTL-04",
+        true,
+        1595,
+        6496,
+        0,
+        1595,
+        1595,
+        7136,
+        6496,
+        141,
+        640
+      ],
+      [
+        "LTL-05",
+        false,
+        1192,
+        4045,
+        5,
+        143,
+        111,
+        298,
+        260,
+        14,
+        38
+      ],
+      [
+        "DX-LTL-01",
+        false,
+        1595,
+        6496,
+        32,
+        24,
+        4,
+        28,
+        28,
+        0,
+        0
+      ],
+      [
+        "DX-LTL-02",
+        false,
+        1128,
+        3971,
+        1,
+        29,
+        5,
+        29,
+        29,
+        0,
+        0
+      ]
+    ],
+    "cell_columns": [
+      "id",
+      "reference_and_native",
+      "full_states",
+      "full_support",
+      "accepting_sccs",
+      "native_states",
+      "native_closed",
+      "raw_edges",
+      "native_support",
+      "repeated_expansions",
+      "duplicate_excess"
+    ],
+    "native_negative_witnesses": 5,
+    "positive_closures": 2,
+    "terminal_diagnostic": {
+      "prefix_edges": 4,
+      "final_key": "-|0|0000",
+      "native_projected_cycle": [],
+      "explicit_cycle": [
+        "C"
+      ],
+      "accepting_lift": true
+    },
+    "relation_blobs": {
+      "actions": "91f74937e9d296bde24142bdc0868f638d967ad7",
+      "support": "c68692a4c9edaa78fb8644dd4d9c984a67f51817",
+      "properties": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+      "completion": "7d362ef862ce3152d97277021307be348a9f6919",
+      "state_projection": "49751b94b1ddb2796e44ff0071145569fbdd31ec"
+    }
+  },
+  "fixtures": {
+    "different_target": {
+      "equals_both": true,
+      "hashes": [
+        605479719,
+        -1063385398
+      ],
+      "reflexive": true,
+      "foreign_type_equal": false
+    },
+    "append_identical": 2,
+    "null_equals": "java.lang.NullPointerException",
+    "null_next": "java.lang.NullPointerException",
+    "null_closed_lookup": "java.lang.NullPointerException"
+  },
+  "generator": {
+    "exit": 1,
+    "explicit_rejection": "Temporal goals are handled by the model checking actions, not by exploration",
+    "sha256": "829ec9ab6a4e9c776e315caacbccad52fdaa55856977c5415b7d9fc99a22a662"
+  },
+  "correction": {
+    "inspector_blob": "99935f5e3aa5aefac3c278adfd1739f05778f1fc",
+    "tests_blob": "4bf9063972f438ced025f0dd05f2d4da339e5d64",
+    "local_controls": 27,
+    "controls_log_sha256": "578e38cc96efb712e6dbea8d71b4eb32bbb019a65cb1e335073510d2c211338a",
+    "normalized_helper_fnv1a": "20ea6f62",
+    "normalized_formula_function_fnv1a": "1517ce53",
+    "scheduled_hosted_tests": 74,
+    "java_unchanged": true,
+    "reference_unchanged": true
+  },
+  "disposition": "C02_CORRECTION_AWAITING_HOSTED_VALIDATION"
+}
