@@ -44,6 +44,12 @@ jobs:
         run: |
           set -o pipefail
           python3 "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/test_admission_pins.py" 2>&1 | tee "$EVIDENCE/pin-regression.log"
+      - name: Check native evidence comparison regression tests
+        env:
+          EVIDENCE: ${{ runner.temp }}/groove-g023c-evidence
+        run: |
+          set -o pipefail
+          python3 "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/test_native_comparison.py" 2>&1 | tee "$EVIDENCE/comparison-regression.log"
       - name: Requalify admission and execute bounded native exploration
         env:
           EVIDENCE: ${{ runner.temp }}/groove-g023c-evidence
