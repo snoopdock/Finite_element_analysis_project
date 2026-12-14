@@ -105,7 +105,7 @@ public class ModernLtl extends ModernBfs {
         line("LTL_FORMULA",id,enc(formula),20261214);
         try{
             var f=Formula.parse(formula);f.check(g);
-            line("LTL_AST",id,enc(ModernCtl.ast(f)),enc(f.neg().toLtlFormula()));
+            line("LTL_AST",id,enc(ModernCtl.ast(f)),enc(ModernCtl.ast(f.neg())));
             strategy.setProperty(formula);strategy.setAcceptor(acceptor);
             acceptor.prepare(g);strategy.setGTS(g);strategy.setHalt(acceptor::done);
             try{strategy.play();line("LTL_RUN",id,"RETURNED");}
