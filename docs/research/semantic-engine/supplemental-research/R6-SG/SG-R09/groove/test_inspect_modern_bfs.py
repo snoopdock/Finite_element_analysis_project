@@ -60,6 +60,17 @@ def fixture():
     return '\n'.join(lines)+'\n'
 
 
+def guard_fixture():
+    s=fixture().replace('C\t0\tcreate-msg\t1','C\t0\tcreate-msg\t0').replace('C\t0\tforward\t0','C\t0\tforward\t1')
+    s=s.replace('P\t1\t0\tcreate-msg','P\t1\t0\tforward').replace('EVENT\t1\t0\t1\tcreate-msg','EVENT\t1\t0\t1\tforward').replace('T\t1\t0\t1\tcreate-msg','T\t1\t0\t1\tforward')
+    s=s.replace('COMATCH_RECONSTRUCTION\tproof\t1\t0\t30\n','')
+    for scope,kind in [('proof','pattern'),('transition','proof')]:
+        prefix=f'{scope}\t1\t{kind}'
+        s=s.replace(f'MAP\t{prefix}\ttrue\t2\t1\n',f'MAP\t{prefix}\ttrue\t3\t1\n')
+        s+=f'MN\t{prefix}\t6\t99\tYm9vbA==\nMV\t{prefix}\t6\t99\tYm9vbA==\tdHJ1ZQ==\ttrue\tdHJ1ZQ==\tdHJ1ZQ==\n'
+    return s
+
+
 class IntegrityTests(unittest.TestCase):
     def test_complete(self):
         r=verify(fixture())
@@ -109,6 +120,34 @@ class IntegrityTests(unittest.TestCase):
 
     def test_wrong_creator_key(self):
         self.rejected('COMATCH_RECONSTRUCTION\tproof\t1\t0\t30','COMATCH_RECONSTRUCTION\tproof\t1\t9\t30','creator comatch reconstruction image')
+
+    def test_algebraic_guard(self):
+        self.assertEqual(verify(guard_fixture())['algebraic_guard_images'],2)
+
+    def test_missing_guard_evidence(self):
+        s=guard_fixture(); row=next(l for l in s.splitlines() if l.startswith('MV\tproof\t'))
+        with self.assertRaisesRegex(ValueError,'node image scope'):
+            verify(s.replace(row+'\n','',1))
+
+    def test_false_guard(self):
+        s=guard_fixture().replace('Ym9vbA==\tdHJ1ZQ==\ttrue','Ym9vbA==\tZmFsc2U=\ttrue',1)
+        with self.assertRaisesRegex(ValueError,'guard value evidence'):
+            verify(s)
+
+    def test_wrong_guard_identity(self):
+        s=guard_fixture().replace('MV\tproof\t1\tpattern\t6\t99','MV\tproof\t1\tpattern\t6\t98',1)
+        with self.assertRaisesRegex(ValueError,'guard value evidence'):
+            verify(s)
+
+    def test_extraneous_guard(self):
+        s=guard_fixture()+'MV\tproof\t1\tpattern\t7\t99\tYm9vbA==\tdHJ1ZQ==\ttrue\tdHJ1ZQ==\tdHJ1ZQ==\n'
+        with self.assertRaisesRegex(ValueError,'unused or mis-scoped guard evidence'):
+            verify(s)
+
+    def test_guard_key_removed(self):
+        s=guard_fixture().replace('MAP\tproof\t1\tpattern\ttrue\t3\t1','MAP\tproof\t1\tpattern\ttrue\t2\t1').replace('MN\tproof\t1\tpattern\t6\t99\tYm9vbA==\n','')
+        with self.assertRaisesRegex(ValueError,'guard rule node coverage'):
+            verify(s)
 
     def test_unreachable_state(self):
         s=fixture().replace('EVENT\t1\t0\t1\tcreate-msg','EVENT\t1\t0\t0\tcreate-msg').replace('T\t1\t0\t1\tcreate-msg','T\t1\t0\t0\tcreate-msg')
