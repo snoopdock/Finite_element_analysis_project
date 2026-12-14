@@ -1,0 +1,142 @@
+{
+  "source": "Parsed JSON printed in complete GitHub job log; not independent artifact byte verification",
+  "run_id": 49197563747,
+  "job_id": 151347113276,
+  "artifact": {
+    "id": 16711495428,
+    "size": 25606,
+    "reported_sha256": "7c3a22cc4dddc2b57384cc602288d18c9dd1df318d5136acfbb6e28a18d724d4"
+  },
+  "receipt": {
+    "algebra_boundary_complete": true,
+    "alias_class": [
+      "RAW_ENDPOINT_ALIAS_BLOCKED_BY_DANGLING"
+    ],
+    "applications": 65,
+    "attempts": [
+      {
+        "curl_exit": 0,
+        "input": "binary",
+        "url": "https://downloads.sourceforge.net/project/groove/groove/5.7.0/groove-5_7_0-bin.zip"
+      },
+      {
+        "accepted": true,
+        "expected": {
+          "bytes": 32988998,
+          "sha256": "c8f879793d0936543963bb849ffc82109cfc6c796c115a42f79db4c50a50bd93"
+        },
+        "input": "binary",
+        "observed": {
+          "bytes": 32988998,
+          "sha256": "c8f879793d0936543963bb849ffc82109cfc6c796c115a42f79db4c50a50bd93"
+        },
+        "source": "https://downloads.sourceforge.net/project/groove/groove/5.7.0/groove-5_7_0-bin.zip"
+      },
+      {
+        "curl_exit": 0,
+        "input": "grammar",
+        "url": "https://raw.githubusercontent.com/nl-utwente-groove/nl-utwente-groove.github.io/69cd2db92679c5378eeb5e199372d1e265c1cd95/grammars/leader-election.gps.zip"
+      },
+      {
+        "accepted": true,
+        "expected": {
+          "bytes": 8139,
+          "sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71"
+        },
+        "input": "grammar",
+        "observed": {
+          "bytes": 8139,
+          "sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71"
+        },
+        "source": "https://raw.githubusercontent.com/nl-utwente-groove/nl-utwente-groove.github.io/69cd2db92679c5378eeb5e199372d1e265c1cd95/grammars/leader-election.gps.zip"
+      }
+    ],
+    "checks": 696,
+    "dangling_probes": [
+      "initial-delete\tdel-proc\traw=4\tadmitted=0",
+      "delete-with-message\tdel-proc\traw=4\tadmitted=0",
+      "synthetic-alias\tdel-proc\traw=2\tadmitted=0",
+      "synthetic-discard2\tdiscard2\traw=1\tadmitted=0"
+    ],
+    "expected_inputs": {
+      "binary": {
+        "bytes": 32988998,
+        "sha256": "c8f879793d0936543963bb849ffc82109cfc6c796c115a42f79db4c50a50bd93"
+      },
+      "grammar": {
+        "bytes": 8139,
+        "sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71"
+      }
+    },
+    "grammar_unchanged": true,
+    "gts_initial_matches": 4,
+    "nac_census": [
+      "NAC_CENSUS\treused-direct\traw=4\tproofs=4\tdeltas=[P1:M1, P2:M2, P3:M3, P4:M4]",
+      "NAC_CENSUS\tfresh-direct\traw=4\tproofs=4\tdeltas=[P1:M1, P2:M2, P3:M3, P4:M4]",
+      "NAC_CENSUS\tdirect-on-gts-host\traw=3\tproofs=3\tdeltas=[P1:M1, P3:M3, P4:M4]",
+      "NAC_GTS_CENSUS\tfresh-gts\tapplications=3\tdeltas=[P1:M1, P3:M3, P4:M4]",
+      "NAC_PATH_COMPARISON\t[P1:M1, P2:M2, P3:M3, P4:M4]\t[P1:M1, P2:M2, P3:M3, P4:M4]\t[P1:M1, P3:M3, P4:M4]\t[P1:M1, P3:M3, P4:M4]",
+      "NAC_CENSUS\tconverted-symbolic-host\traw=3\tproofs=3\tdeltas=[P1:M1, P3:M3, P4:M4]",
+      "NAC_CENSUS\tnormalised-direct\traw=3\tproofs=3\tdeltas=[P1:M1, P3:M3, P4:M4]"
+    ],
+    "nac_diagnostic_complete": true,
+    "native_exit": 0,
+    "profile": "G02.2",
+    "run": {
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_RUN_ID": "49197563747",
+      "GITHUB_SHA": "d7abebaf52244508124e0a18755515df196fc66b",
+      "ImageVersion": "20261129.29.1"
+    },
+    "semantic_profile": "original-grammar-configured-algebra-strict-dangling-C04",
+    "stage": "COMPLETE",
+    "status": "PASS_SCOPED_HISTORICAL_ADMISSION"
+  },
+  "selected_native_log_lines": [
+    "VERSION\t5.7.0\t1.8.0_514",
+    "GRAPH\tstart\t[C, C:count=4, P1, P1:follower, P1>next>P2, P2, P2:follower, P2>next>P3, P3, P3:follower, P3>next>P4, P4, P4:follower, P4>next>P1]",
+    "BLOCKED_CANDIDATE\tinitial-delete\tdel-proc\t3\t[nr]\t[n3--nr-->jint:3]\tNode map: {n1=n3, n2=n4, n0=n2}; Edge map: {n1--follower-->n1=n3--follower-->n3, n1--next-->n2=n3--next-->n4, n0--next-->n1=n2--next-->n3} Valuation: {}",
+    "BLOCKED_CANDIDATE\tinitial-delete\tdel-proc\t2\t[nr]\t[n2--nr-->jint:2]\tNode map: {n1=n2, n2=n3, n0=n1}; Edge map: {n1--follower-->n1=n2--follower-->n2, n1--next-->n2=n2--next-->n3, n0--next-->n1=n1--next-->n2} Valuation: {}",
+    "BLOCKED_CANDIDATE\tinitial-delete\tdel-proc\t4\t[nr]\t[n4--nr-->jint:4]\tNode map: {n1=n4, n2=n1, n0=n3}; Edge map: {n1--follower-->n1=n4--follower-->n4, n1--next-->n2=n4--next-->n1, n0--next-->n1=n3--next-->n4} Valuation: {}",
+    "BLOCKED_CANDIDATE\tinitial-delete\tdel-proc\t1\t[nr]\t[n1--nr-->jint:1]\tNode map: {n1=n1, n2=n2, n0=n4}; Edge map: {n1--follower-->n1=n1--follower-->n1, n1--next-->n2=n1--next-->n2, n0--next-->n1=n4--next-->n1} Valuation: {}",
+    "DANGLING_PROBE\tinitial-delete\tdel-proc\traw=4\tadmitted=0",
+    "GRAPH\tcreate2\t[C, C:count=4, M2, P1, P1:follower, P1>next>P2, P2, P2:follower, P2>has>M2, P2>next>P3, P3, P3:follower, P3>next>P4, P4, P4:follower, P4>next>P1]",
+    "GRAPH\tsymbolic-create2\t[C, C:count=4, M2, P1, P1:follower, P1>next>P2, P2, P2:follower, P2>has>M2, P2>next>P3, P3, P3:follower, P3>next>P4, P4, P4:follower, P4>next>P1]",
+    "NAC_CENSUS\treused-direct\traw=4\tproofs=4\tdeltas=[P1:M1, P2:M2, P3:M3, P4:M4]",
+    "GRAPH\tfresh-create2\t[C, C:count=4, M2, P1, P1:follower, P1>next>P2, P2, P2:follower, P2>has>M2, P2>next>P3, P3, P3:follower, P3>next>P4, P4, P4:follower, P4>next>P1]",
+    "NAC_CENSUS\tfresh-direct\traw=4\tproofs=4\tdeltas=[P1:M1, P2:M2, P3:M3, P4:M4]",
+    "NAC_CENSUS\tdirect-on-gts-host\traw=3\tproofs=3\tdeltas=[P1:M1, P3:M3, P4:M4]",
+    "NAC_GTS_CENSUS\tfresh-gts\tapplications=3\tdeltas=[P1:M1, P3:M3, P4:M4]",
+    "NAC_PATH_COMPARISON\t[P1:M1, P2:M2, P3:M3, P4:M4]\t[P1:M1, P2:M2, P3:M3, P4:M4]\t[P1:M1, P3:M3, P4:M4]\t[P1:M1, P3:M3, P4:M4]",
+    "NAC_CENSUS\tconverted-symbolic-host\traw=3\tproofs=3\tdeltas=[P1:M1, P3:M3, P4:M4]",
+    "NAC_CENSUS\tnormalised-direct\traw=3\tproofs=3\tdeltas=[P1:M1, P3:M3, P4:M4]",
+    "C04_ALGEBRA_BOUNDARY_PASS",
+    "BLOCKED_CANDIDATE\tdelete-with-message\tdel-proc\t3\t[nr]\t[n3--nr-->jint:3]\tNode map: {n1=n3, n2=n4, n0=n2}; Edge map: {n1--follower-->n1=n3--follower-->n3, n1--next-->n2=n3--next-->n4, n0--next-->n1=n2--next-->n3} Valuation: {}",
+    "BLOCKED_CANDIDATE\tdelete-with-message\tdel-proc\t2\t[has, nr]\t[n2--has-->n20, n2--nr-->jint:2]\tNode map: {n1=n2, n2=n3, n0=n1}; Edge map: {n1--follower-->n1=n2--follower-->n2, n1--next-->n2=n2--next-->n3, n0--next-->n1=n1--next-->n2} Valuation: {}",
+    "BLOCKED_CANDIDATE\tdelete-with-message\tdel-proc\t4\t[nr]\t[n4--nr-->jint:4]\tNode map: {n1=n4, n2=n1, n0=n3}; Edge map: {n1--follower-->n1=n4--follower-->n4, n1--next-->n2=n4--next-->n1, n0--next-->n1=n3--next-->n4} Valuation: {}",
+    "BLOCKED_CANDIDATE\tdelete-with-message\tdel-proc\t1\t[nr]\t[n1--nr-->jint:1]\tNode map: {n1=n1, n2=n2, n0=n4}; Edge map: {n1--follower-->n1=n1--follower-->n1, n1--next-->n2=n1--next-->n2, n0--next-->n1=n4--next-->n1} Valuation: {}",
+    "DANGLING_PROBE\tdelete-with-message\tdel-proc\traw=4\tadmitted=0",
+    "GRAPH\tforward2-to3\t[C, C:count=4, M2, P1, P1:follower, P1>next>P2, P2, P2:follower, P2>next>P3, P3, P3:follower, P3>has>M2, P3>next>P4, P4, P4:follower, P4>next>P1]",
+    "GRAPH\tforward2-to4\t[C, C:count=4, M2, P1, P1:follower, P1>next>P2, P2, P2:follower, P2>next>P3, P3, P3:follower, P3>next>P4, P4, P4:follower, P4>has>M2, P4>next>P1]",
+    "GRAPH\tdiscard2-at1\t[C, C:count=4, P1, P1:follower, P1>next>P2, P2, P2:follower, P2>next>P3, P3, P3:follower, P3>next>P4, P4, P4:follower, P4>next>P1]",
+    "GRAPH\tcreate1\t[C, C:count=4, M1, P1, P1:follower, P1>has>M1, P1>next>P2, P2, P2:follower, P2>next>P3, P3, P3:follower, P3>next>P4, P4, P4:follower, P4>next>P1]",
+    "GRAPH\tforward1-to2\t[C, C:count=4, M1, P1, P1:follower, P1>next>P2, P2, P2:follower, P2>has>M1, P2>next>P3, P3, P3:follower, P3>next>P4, P4, P4:follower, P4>next>P1]",
+    "GRAPH\tforward1-to3\t[C, C:count=4, M1, P1, P1:follower, P1>next>P2, P2, P2:follower, P2>next>P3, P3, P3:follower, P3>has>M1, P3>next>P4, P4, P4:follower, P4>next>P1]",
+    "GRAPH\tforward1-to4\t[C, C:count=4, M1, P1, P1:follower, P1>next>P2, P2, P2:follower, P2>next>P3, P3, P3:follower, P3>next>P4, P4, P4:follower, P4>has>M1, P4>next>P1]",
+    "GRAPH\telect1\t[C, C:count=4, P1, P1:leader, P1>next>P2, P2, P2:follower, P2>next>P3, P3, P3:follower, P3>next>P4, P4, P4:follower]",
+    "GRAPH\tsynthetic-two-process\t[C, C:count=4, P1, P1:follower, P1>next>P4, P4, P4:follower, P4>next>P1]",
+    "BLOCKED_CANDIDATE\tsynthetic-alias\tdel-proc\t4\t[nr]\t[n4--nr-->jint:4]\tNode map: {n1=n4, n2=n1, n0=n1}; Edge map: {n1--follower-->n1=n4--follower-->n4, n1--next-->n2=n4--next-->n1, n0--next-->n1=n1--next-->n4} Valuation: {}",
+    "BLOCKED_CANDIDATE\tsynthetic-alias\tdel-proc\t1\t[nr]\t[n1--nr-->jint:1]\tNode map: {n1=n1, n2=n4, n0=n4}; Edge map: {n1--follower-->n1=n1--follower-->n1, n1--next-->n2=n1--next-->n4, n0--next-->n1=n4--next-->n1} Valuation: {}",
+    "DANGLING_PROBE\tsynthetic-alias\tdel-proc\traw=2\tadmitted=0",
+    "ALIAS_CLASS\tRAW_ENDPOINT_ALIAS_BLOCKED_BY_DANGLING",
+    "GRAPH\tcreate4-after-election\t[C, C:count=4, M4, P1, P1:leader, P1>next>P2, P2, P2:follower, P2>next>P3, P3, P3:follower, P3>next>P4, P4, P4:follower, P4>has>M4]",
+    "GRAPH\tsynthetic-discard2\t[C, C:count=4, M4, P1, P1:leader, P1>next>P2, P2, P2:follower, P2>next>P3, P3, P3:follower, P3>next>P4, P4, P4:follower, P4>has>M4, P4>next>P1]",
+    "BLOCKED_CANDIDATE\tsynthetic-discard2\tdiscard2\t4\t[nr]\t[n50--nr-->jint:4]\tNode map: {n2=n1, n0=n4, n1=n50}; Edge map: {n2--leader-->n2=n1--leader-->n1, n0--next-->n2=n4--next-->n1, n0--has-->n1=n4--has-->n50} Valuation: {}",
+    "DANGLING_PROBE\tsynthetic-discard2\tdiscard2\traw=1\tadmitted=0",
+    "GTS_MATCH\tcreate-msg\tNode map: {n1=n1, x4=jint:1}; Edge map: {} Valuation: {}",
+    "GTS_MATCH\tcreate-msg\tNode map: {n1=n2, x4=jint:2}; Edge map: {} Valuation: {}",
+    "GTS_MATCH\tcreate-msg\tNode map: {n1=n3, x4=jint:3}; Edge map: {} Valuation: {}",
+    "GTS_MATCH\tcreate-msg\tNode map: {n1=n4, x4=jint:4}; Edge map: {} Valuation: {}",
+    "G02.2_PASS\tchecks=696\tapplications=65\tGTS_initial_matches=4"
+  ]
+}
