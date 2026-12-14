@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
 """Synthetic product and lasso controls; no native verdict claims."""
 import unittest
-from inspect_modern_ltl import guard_mask, accepting_lasso, evaluate_lasso, check_graph_word, lift_word, compare_product
+from inspect_modern_ltl import guard_mask, accepting_lasso, evaluate_lasso, check_graph_word, lift_word, compare_product, check_source_asts
 
 class ProductControls(unittest.TestCase):
+    def test_public_negation_ast(self):
+        check_source_asts('EVENTUALLY(P[hasLeader])','NOT(EVENTUALLY(P[hasLeader]))')
+    def test_reject_wrong_negation_ast(self):
+        with self.assertRaisesRegex(ValueError,'negated source AST mismatch'):
+            check_source_asts('EVENTUALLY(P[hasLeader])','NOT(ALWAYS(P[hasLeader]))')
+    def test_reject_empty_source_ast(self):
+        with self.assertRaisesRegex(ValueError,'negated source AST mismatch'):
+            check_source_asts('','NOT()')
     def test_guard_true(self):
         self.assertEqual(guard_mask('-/[]'),255)
     def test_guard_conjunction(self):
