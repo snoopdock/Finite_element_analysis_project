@@ -92,8 +92,36 @@ public class ModernBfs {
         }
     }
     static void application(String scope,String id,RuleApplication app){
-        morphism(scope,id,app.getMorphism());
-        var co=app.getComatch();
+        var nativeMorphism=app.getMorphism();
+        morphism(scope,id,nativeMorphism);
+        // GROOVE 8.0.0 collectComatch reads the constructor-supplied
+        // addedNodes array, not the lazily generated effect. For this
+        // original grammar only create-msg can create a node on this
+        // carrier. Reconstruct the SAME application with its actual target
+        // and uniquely identified created object; do not generate a target
+        // from the mathematical reference or invent a general coanchor order.
+        var creators=app.getRule().getCreatorNodes();
+        RuleApplication witness=app;
+        if(creators.length>0){
+            need(app.getRule().getQualName().toString().equals("create-msg")&&creators.length==1,
+                "unsupported creator coanchor cardinality");
+            HostGraph src=app.getSource(),dst=app.getTarget();
+            List<HostNode> added=dst.nodeSet().stream()
+                .filter(n->!(n instanceof ValueNode)&&!src.nodeSet().contains(n)).toList();
+            need(added.size()==1&&added.get(0).getType().equals(creators[0].getType())
+                &&added.get(0).getType().label().text().equals("Msg"),"unique native created Msg");
+            HostNode created=added.get(0);
+            witness=new RuleApplication(app.getEvent(),src,dst,new HostNode[]{created});
+            need(witness.getTarget()==dst&&witness.getSource()==src,"reconstructed application graph identity");
+            var reconstructed=witness.getMorphism();
+            need(reconstructed.nodeMap().equals(nativeMorphism.nodeMap())
+                &&reconstructed.edgeMap().equals(nativeMorphism.edgeMap()),"reconstructed morphism mismatch");
+            var creatorImages=witness.getComatch().get(creators[0]);
+            need(creatorImages!=null&&creatorImages.size()==1&&creatorImages.contains(created),
+                "creator comatch image mismatch");
+            line("COMATCH_RECONSTRUCTION",scope,id,creators[0].getNumber(),created.getNumber());
+        }
+        var co=witness.getComatch();
         line("COMATCH",scope,id,co.size());
         for(var e:co.entrySet()){
             var images=e.getValue();line("CN",scope,id,e.getKey().getNumber(),images==null?"-":images.stream().map(n->Integer.toString(n.getNumber())).sorted().toList());
