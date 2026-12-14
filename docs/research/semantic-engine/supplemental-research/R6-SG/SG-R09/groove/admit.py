@@ -122,7 +122,7 @@ def main():
             cp=[str((root/'bin'/x).resolve()) for x in mf.get('Class-Path','').split() if (root/'bin'/x).is_file()]
             if str(root/'bin'/'groove-5_7_0.jar') not in cp:raise RuntimeError('core JAR absent in manifest classpath')
             classes=work/'classes';classes.mkdir()
-            rc=run('javac',['javac','-encoding','UTF-8','-cp',os.pathsep.join(cp),'-d',str(classes),str(HERE/'HistoricalAdmission.java')],60)
+            rc=run('javac',['javac','-encoding','UTF-8','-cp',os.pathsep.join(cp),'-d',str(classes),str(HERE/'HistoricalAdmission.java'),str(HERE/'HistoricalNacDiagnostic.java')],60)
             if rc:raise RuntimeError('Historical Java probe compilation failed')
             receipt['stage']='NATIVE_ADMISSION';save()
             try:
@@ -135,6 +135,8 @@ def main():
             log=(evidence/'native-admission.log').read_text(errors='replace')
             print(log)
             marker=re.findall(r'^G02\.2_PASS\tchecks=(\d+)\tapplications=(\d+)\tGTS_initial_matches=(\d+)$',log,re.M)
+            receipt['nac_diagnostic_complete']=log.splitlines().count('NAC_C03_DIAGNOSTIC_COMPLETE')==1
+            receipt['nac_census']=[line for line in log.splitlines() if line.startswith(('NAC_CENSUS\t','NAC_GTS_CENSUS\t','NAC_PATH_COMPARISON\t'))]
             receipt['native_exit']=rc
             if rc or not receipt['grammar_unchanged'] or len(marker)!=1:raise RuntimeError('Native admission not established; examine log and grammar diff')
             checks,applications,gts=map(int,marker[0])

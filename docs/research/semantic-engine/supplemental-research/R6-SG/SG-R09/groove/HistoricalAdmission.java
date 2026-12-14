@@ -171,6 +171,7 @@ public class HistoricalAdmission {
         census(start,"create-msg",createExpected(s,1,2,3,4));
         blockedCandidates("initial-delete",start,"del-proc",blocked(1,2,3,4),false);
         Set<String> s2=change(s,new String[]{},"M2","P2>has>M2");HostGraph h=select("create2",start,"create-msg",s2);count(h,"hasMsg",1);
+        HistoricalNacDiagnostic.investigate(args[0],h,s,s2);
         census(h,"create-msg",createExpected(s2,1,3,4));Map<Integer,Set<String>> held=blocked(1,2,3,4);held.put(2,rows("nr","has"));blockedCandidates("delete-with-message",h,"del-proc",held,false);
         Set<String> s3=change(s2,new String[]{"P2>has>M2"},"P3>has>M2");h=select("forward2-to3",h,"forward",s3);census(h,"create-msg",createExpected(s3,1,3,4));
         Set<String> s4=change(s3,new String[]{"P3>has>M2"},"P4>has>M2");h=select("forward2-to4",h,"forward",s4);
