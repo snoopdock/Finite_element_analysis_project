@@ -113,6 +113,8 @@ def verify(text):
     need(set(maps)==expected_maps,'map coverage')
     def edge_exists(graph,num,src,label,dst):
         return any(e[0]==num and e[1]==src and e[3]==label and e[4]==dst for e in edges[graph])
+    guard_values=index('MV',10,lambda r:tuple(r[:4]))
+    consumed_guards=set()
     for key,m in maps.items():
         scope,i,kind=key
         s=p[i][1] if scope=='proof' else t[i][1] if scope=='transition' else property_ids[i]
@@ -120,8 +122,19 @@ def verify(text):
         need(m[3] in {'true','false'} and len(map_n[key])==int(m[4]) and len(map_e[key])==int(m[5]),'map count')
         need(m[3]=='true' or (scope=='transition' and kind=='proof' and int(m[4])+int(m[5])==0),'missing required map')
         need(len({r[0] for r in map_n[key]})==len(map_n[key]),'duplicate rule node image')
-        need(all(r[1] in nodes[g] for r in map_n[key]),'node image scope')
+        rule=p[i][2] if scope=='proof' else t[i][3] if scope=='transition' else None
+        guard_rule=(scope=='proof' and kind=='pattern' or scope=='transition' and kind=='proof') and rule in {'forward','discard','leader'}
+        if guard_rule:
+            need(sum(r[0]=='6' and r[2]=='Ym9vbA==' for r in map_n[key])==1,'guard rule node coverage')
+        for r in map_n[key]:
+            if r[1] in nodes[g]:
+                continue
+            vk=(*key,r[0])
+            need(guard_rule and r[0]=='6' and r[2]=='Ym9vbA==' and vk in guard_values,'node image scope')
+            need(guard_values[vk][4:]==[r[1],'Ym9vbA==','dHJ1ZQ==','true','dHJ1ZQ==','dHJ1ZQ=='],'guard value evidence')
+            consumed_guards.add(vk)
         need(all(edge_exists(g,*r[4:8]) for r in map_e[key]),'edge image scope')
+    need(consumed_guards==set(guard_values),'unused or mis-scoped guard evidence')
     morph=index('MORPH',4,lambda r:tuple(r[:2]))
     mn=defaultdict(list);me=defaultdict(list)
     for tag,length,group in [('HN',4,mn),('HE',10,me)]:
@@ -162,7 +175,7 @@ def verify(text):
     return {'status':'PASS_NATIVE_EXPORT_INTEGRITY_NOT_REFERENCE_CORRESPONDENCE',
             'states':ns,'gts_transitions':ne,'direct_applications':np,
             'raw_graphs':len(gs),'structured_maps':len(maps),'morphisms':len(morph),
-            'comatches':len(co),'creator_reconstructions':len(reconstructed),'missing_transition_proof_maps':sum(r[3]=='false' for r in maps.values()),
+            'algebraic_guard_images':len(consumed_guards),'comatches':len(co),'creator_reconstructions':len(reconstructed),'missing_transition_proof_maps':sum(r[3]=='false' for r in maps.values()),
             'gts_rule_occurrences':dict(sorted(rule_counts.items())),
             'direct_rule_occurrences':{n:sum(int(r[2]) for k,r in c.items() if k[1]==n) for n in sorted(TRANS)},
             'property_binding_counts':{n:sum(int(r[2]) for k,r in q.items() if k[1]==n) for n in sorted(PROPS)},
