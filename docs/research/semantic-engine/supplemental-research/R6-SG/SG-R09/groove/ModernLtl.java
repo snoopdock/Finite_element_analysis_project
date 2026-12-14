@@ -120,7 +120,7 @@ public class ModernLtl extends ModernBfs {
     }
     static void fixtures(GTS g){
         GraphTransition e=g.startState().getTransitions().stream().filter(t->t.getRole()==EdgeRole.BINARY).findFirst().orElseThrow();
-        var a=new BuchiLocation(100),b=new BuchiLocation(101),c=new BuchiLocation(102);
+        var a=new BuchiLocation(100);var b=new BuchiLocation(101);var c=new BuchiLocation(102);
         var s=new ProductState(e.source(),a);var t=new ProductState(e.target(),b);var u=new ProductState(e.target(),c);
         var x=new ProductTransition(s,e,t);var y=new ProductTransition(s,e,u);
         line("FIXTURE","different-target",x.equals(y),y.equals(x),x.hashCode(),y.hashCode(),x.equals(x),x.equals("not a transition"));
