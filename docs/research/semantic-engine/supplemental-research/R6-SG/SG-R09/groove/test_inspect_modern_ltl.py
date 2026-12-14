@@ -1,9 +1,32 @@
 #!/usr/bin/env python3
 """Synthetic product and lasso controls; no native verdict claims."""
 import unittest
-from inspect_modern_ltl import guard_mask, accepting_lasso, evaluate_lasso, check_graph_word, lift_word, compare_product, check_source_asts
+import base64
+from collections import defaultdict
+from inspect_modern_ltl import guard_mask, accepting_lasso, evaluate_lasso, check_graph_word, lift_word, compare_product, check_source_asts, inspect_formula
 
 class ProductControls(unittest.TestCase):
+    def test_negative_raw_edge_census_not_occurrence_id(self):
+        # A single recorded edge with occurrence ID 42 is still ONE edge.
+        enc=lambda s:base64.b64encode(s.encode()).decode()
+        fid='fixture';f='F hasLeader';p='0:0'
+        r=defaultdict(list,{
+            'LTL_FORMULA':[[fid,enc(f),'20261214']],
+            'LTL_AST':[[fid,enc('EVENTUALLY(P[hasLeader])'),enc('NOT(EVENTUALLY(P[hasLeader]))')]],
+            'P_ROOT':[[fid,p]],'B_NODE':[[fid,'0','true']],
+            'B_EDGE':[[fid,'0','0','85',enc('-/[!hasLeader]')]],
+            'P_NODE':[[fid,p,'false','0','true','1']],
+            'P_EDGE':[[fid,p,p,'42']],
+            'P_CENSUS':[[fid,'1','0','1','1','1','true','false']],
+            'EXPAND':[[fid,p,'1','0','1']],
+            'LTL_RUN':[[fid,'RETURNED']],
+            'LTL_RESULT':[[fid,'false','1','1','true',enc('violation')]],
+            'LASSO':[[fid,'cycle','0','42']]})
+        gs={'0':(None,None,None,(0,0,0))}
+        trans={'42':['42','0','0','forward','false','BINARY']}
+        result=inspect_formula(fid,f,['F','hasLeader'],False,r,{'0':'fixture'},gs,trans,'0',set())
+        self.assertEqual(result['disposition'],'QUALIFIED_NEGATIVE')
+        self.assertEqual(result['native_product']['raw_edges'],1)
     def test_native_concatenated_guard_34(self):
         self.assertEqual(guard_mask('-/[!hasMsghasLeader]'),34)
     def test_native_concatenated_guard_17(self):
