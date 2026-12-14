@@ -72,10 +72,29 @@ public class ModernBfs {
         }
         for(HostEdge e:h.edgeSet())line("E",scope,id,e.getNumber(),e.source().getNumber(),e.label().getRole().name(),enc(e.label().text()),e.target().getNumber());
     }
-    static void pattern(String scope,String id,String kind,RuleToHostMap m){
+    static void pattern(String scope,String id,String kind,RuleToHostMap m,HostGraph h){
         line("MAP",scope,id,kind,m!=null,m==null?0:m.nodeMap().size(),m==null?0:m.edgeMap().size());
         if(m==null)return;
-        for(var e:m.nodeMap().entrySet())line("MN",scope,id,kind,e.getKey().getNumber(),e.getValue().getNumber(),enc(e.getKey().getType().label().text()));
+        for(var e:m.nodeMap().entrySet()){
+            var key=e.getKey();var image=e.getValue();
+            line("MN",scope,id,kind,key.getNumber(),image.getNumber(),enc(key.getType().label().text()));
+            if(!h.nodeSet().contains(image)){
+                // Match algebra can produce values outside the stored graph.
+                // This profile admits only the Boolean true test constant.
+                need(image instanceof ValueNode && key instanceof VariableNode,
+                    "out-of-graph non-algebraic match image");
+                ValueNode value=(ValueNode)image;VariableNode variable=(VariableNode)key;
+                var family=grammar.getProperties().getAlgebraFamily();
+                need(variable.hasConstant()&&variable.getSort()==value.getSort()
+                    &&value.getSort().toString().equals("bool")
+                    &&value.getAlgebra()==family.getAlgebra(value.getSort())
+                    &&Boolean.TRUE.equals(value.toJavaValue()),"unsupported off-graph value");
+                Object constant=family.toValue(variable.getConstant());
+                need(Boolean.TRUE.equals(constant)&&constant.equals(value.getValue()),"guard constant mismatch");
+                line("MV",scope,id,kind,key.getNumber(),image.getNumber(),
+                    enc(value.getSort()),enc(value.toJavaValue()),true,enc(constant),enc(value.getSymbol()));
+            }
+        }
         for(var e:m.edgeMap().entrySet()){
             RuleEdge a=e.getKey();HostEdge b=e.getValue();
             line("ME",scope,id,kind,a.getNumber(),a.source().getNumber(),enc(a.label().text()),a.target().getNumber(),
@@ -137,7 +156,7 @@ public class ModernBfs {
             boolean ok=r.getProver().isValidPatternMap(h,t.getPatternMap());
             if(ok)admittedRaw++;
             line("RAW_MATCH",label,index,ok);
-            pattern("replay-raw",label+"-"+index++,"pattern",t.getPatternMap());
+            pattern("replay-raw",label+"-"+index++,"pattern",t.getPatternMap(),h);
         }
         var matches=r.getProver().getAllMatches(h);
         line("REPLAY_COUNT",label,name,candidates.size(),admittedRaw,matches.size());
@@ -145,7 +164,7 @@ public class ModernBfs {
             need(++proofs<=200,"replay application cap");String id=label+"-"+proofs;
             var app=new RuleApplication(new nl.utwente.groove.transform.Record(grammar,h.getFactory()).getEvent(p),h);
             var target=app.getTarget();
-            raw("replay-target",id,target);pattern("replay-proof",id,"pattern",p.getPatternMap());
+            raw("replay-target",id,target);pattern("replay-proof",id,"pattern",p.getPatternMap(),h);
             application("replay-proof",id,app);
             boolean hit=ModernAdmission.project(target).equals(expected);
             line("REPLAY_APPLICATION",label,id,name,hit,enc(ModernAdmission.project(target)));
@@ -227,7 +246,7 @@ public class ModernBfs {
             for(String name:new TreeSet<>(PROPS)){
                 var p=rule(name).getProver().getAllMatches(h);
                 line("Q",id,name,p.size());
-                int i=0;for(Proof q:p)pattern("property",id+"-"+name+"-"+i++,"pattern",q.getPatternMap());
+                int i=0;for(Proof q:p)pattern("property",id+"-"+name+"-"+i++,"pattern",q.getPatternMap(),h);
             }
             for(String name:new TreeSet<>(TRANS)){
                 var r=rule(name);var matches=r.getProver().getAllMatches(h);
@@ -238,7 +257,7 @@ public class ModernBfs {
                 }
                 for(Proof p:matches){
                     need(++proofs<=PROOF_CAP,"native direct proof cap");String pid=Integer.toString(proofs);
-                    line("P",pid,id,name);pattern("proof",pid,"pattern",p.getPatternMap());
+                    line("P",pid,id,name);pattern("proof",pid,"pattern",p.getPatternMap(),h);
                     var app=new RuleApplication(new nl.utwente.groove.transform.Record(grammar,h.getFactory()).getEvent(p),h);
                     raw("proof-target",pid,app.getTarget());application("proof",pid,app);
                     need(ModernAdmission.snapshot(h).equals(before),"direct application mutated retained source");
@@ -249,9 +268,9 @@ public class ModernBfs {
                 line("T",tid,id,r.target().getNumber(),r.getAction().getQualName(),r.getAction().isProperty(),r.getRole().name(),
                     r.isPublicStep(),r.isInnerStep(),r.isPartialStep(),r.isSymmetry(),enc(r.getStep()),enc(r.text(true)));
                 try{
-                    pattern("transition",tid,"anchor",r.getEvent().getAnchorMap());
+                    pattern("transition",tid,"anchor",r.getEvent().getAnchorMap(),h);
                     var proof=r.getProof();
-                    pattern("transition",tid,"proof",proof==null?null:proof.getPatternMap());
+                    pattern("transition",tid,"proof",proof==null?null:proof.getPatternMap(),h);
                     morphism("transition",tid,r.getMorphism());
                 }catch(RuntimeException ex){exportErrors++;line("EXPORT_ERROR",tid,enc(ex));}
             }
