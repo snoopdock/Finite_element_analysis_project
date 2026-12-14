@@ -1,0 +1,76 @@
+{
+  "profile": "G03.3.5",
+  "disposition": "PASS_SCOPED_MODERN_GRAPH_AND_TRANSFORMATION_CLOSURE",
+  "repository_admission": "NEW_COMMIT_READBACK_REQUIRED",
+  "baseline": "738f54472a456a727c9939f703c2cd3f904e9b77",
+  "local_dossier": {
+    "sha256": "7318ade317a16a4b7c368f2e0e6823e62b99600640787cfd2d6d9e8ea389d3dc",
+    "prior_disposition": "PASS_SCOPED_MODERN_GRAPH_AND_TRANSFORMATION_CLOSURE_LOCAL_DOSSIER",
+    "prior_repository_status": "PENDING_CONNECTOR_UNAVAILABLE"
+  },
+  "portable_bundle": {
+    "filename": "GROOVE-G03.3.5-closure-evidence.zip",
+    "sha256": "3d307d8e460998cf221fad7003a4a18d259918d4f9abe9c8f158861ce0dca379",
+    "bytes": 4030295,
+    "files": 22,
+    "location": "local user-downloadable evidence; not committed binary",
+    "manifest_recheck": "21/21 entries matched"
+  },
+  "artifact_pins": [
+    {
+      "id": 16784087033,
+      "run": 49340935689,
+      "bytes": 71188,
+      "entries": 25,
+      "sha256": "5c10dce9f8ebb1509129867805c2a48651af6854045acdbdc140847e164a9398",
+      "status": "FAILED_EXPORT_INTEGRITY"
+    },
+    {
+      "id": 16785386576,
+      "run": 49342578388,
+      "bytes": 20666,
+      "entries": 19,
+      "sha256": "012f0e5c2c288758854d36735507ceb41313d03284a75d1a17bd82b4a2af029e",
+      "status": "FAILED_COMPILE"
+    },
+    {
+      "id": 16790200412,
+      "run": 49349369165,
+      "bytes": 2001757,
+      "entries": 25,
+      "sha256": "cb0c9ab073fefee8e89c0873a0a9ab35589bf0134485d0e53bd37a41384944f9",
+      "status": "FAILED_EXPORT_INTEGRITY"
+    },
+    {
+      "id": 16791064559,
+      "run": 49356535149,
+      "bytes": 2023285,
+      "entries": 25,
+      "sha256": "a284f7f3ee30ddcfebe9d2ae4fb5a7971ad2bc4124261712fc8cd41849d0eeaf",
+      "status": "PASS_NATIVE_CLOSURE_EXPORT_PENDING_REFERENCE_COMPARISON"
+    }
+  ],
+  "prior_reproduction": {
+    "core_json_exact": true,
+    "witness_json_exact": true,
+    "integrity_tests_passed": 19,
+    "previous_witness_controls_reported_passed": 9,
+    "fresh_witness_controls_completed": 3,
+    "fresh_witness_suite_status": "INTERRUPTED_LOCAL_EXECUTION_LIMIT"
+  },
+  "reports": {
+    "GROOVE-G03.3.1-modern-carrier-and-rule-derivation.md": "97ada62bacc776423c44863731975172bbde018f",
+    "GROOVE-G03.3.2-frozen-modern-reachable-reference.md": "c954feca8599892347b4dbf4deafd974d8726c7e",
+    "GROOVE-G03.3.3-hosted-closure-result.md": "0be0e3262bce2af975abda312ada1549d27095fb",
+    "GROOVE-G03.3.4a-core-correspondence.md": "315d2c8e39fae1074d7f0d989f381fa51cb0f1e7",
+    "GROOVE-G03.3.4b-witness-semantics-and-property-quotient.md": "981a666d314fcea7c48ee14510ce0fb7a96137a0"
+  },
+  "scope": {
+    "branch": "main",
+    "MDP_HOLD_001": "UNCHANGED",
+    "temporal": "NOT_QUALIFIED",
+    "production": false,
+    "native_jvm_reexecution": false,
+    "binary_rebuild": false
+  }
+}
