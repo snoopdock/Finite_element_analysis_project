@@ -1,0 +1,209 @@
+PF_REJECT	RyAo
+PF_REJECT	QUcgaGFzTGVhZGVy
+PF_B	1	0	false
+PF_A	1	0	0	0	LS9bXQ==
+PF_G	1	0	0	true
+PF_G	1	1	0	true
+PF_G	1	2	0	true
+PF_G	1	3	0	true
+PF_G	1	4	0	true
+PF_G	1	5	0	true
+PF_G	1	6	0	true
+PF_G	1	7	0	true
+PF_A	1	1	0	1	LS9bdHdvTGVhZGVyc10=
+PF_L	1	1	twoLeaders	false
+PF_G	1	0	1	false
+PF_G	1	1	1	false
+PF_G	1	2	1	false
+PF_G	1	3	1	false
+PF_G	1	4	1	true
+PF_G	1	5	1	true
+PF_G	1	6	1	true
+PF_G	1	7	1	true
+PF_B	1	1	true
+PF_A	1	2	1	1	LS9bXQ==
+PF_G	1	0	2	true
+PF_G	1	1	2	true
+PF_G	1	2	2	true
+PF_G	1	3	2	true
+PF_G	1	4	2	true
+PF_G	1	5	2	true
+PF_G	1	6	2	true
+PF_G	1	7	2	true
+PF_START	1	0
+AUTOMATON_PREFLIGHT	1	RyAhdHdvTGVhZGVycw==	2	3	24
+PF_B	2	0	true
+PF_A	2	0	0	0	LS9bIWhhc0xlYWRlcl0=
+PF_L	2	0	hasLeader	true
+PF_G	2	0	0	true
+PF_G	2	1	0	false
+PF_G	2	2	0	true
+PF_G	2	3	0	false
+PF_G	2	4	0	true
+PF_G	2	5	0	false
+PF_G	2	6	0	true
+PF_G	2	7	0	false
+PF_START	2	0
+AUTOMATON_PREFLIGHT	2	RiBoYXNMZWFkZXI=	1	1	8
+PF_B	3	0	false
+PF_A	3	0	0	0	LS9bXQ==
+PF_G	3	0	0	true
+PF_G	3	1	0	true
+PF_G	3	2	0	true
+PF_G	3	3	0	true
+PF_G	3	4	0	true
+PF_G	3	5	0	true
+PF_G	3	6	0	true
+PF_G	3	7	0	true
+PF_A	3	1	0	1	LS9bIWhhc0xlYWRlcl0=
+PF_L	3	1	hasLeader	true
+PF_G	3	0	1	true
+PF_G	3	1	1	false
+PF_G	3	2	1	true
+PF_G	3	3	1	false
+PF_G	3	4	1	true
+PF_G	3	5	1	false
+PF_G	3	6	1	true
+PF_G	3	7	1	false
+PF_B	3	1	true
+PF_A	3	2	1	1	LS9bIWhhc0xlYWRlcl0=
+PF_L	3	2	hasLeader	true
+PF_G	3	0	2	true
+PF_G	3	1	2	false
+PF_G	3	2	2	true
+PF_G	3	3	2	false
+PF_G	3	4	2	true
+PF_G	3	5	2	false
+PF_G	3	6	2	true
+PF_G	3	7	2	false
+PF_START	3	0
+AUTOMATON_PREFLIGHT	3	R0YgaGFzTGVhZGVy	2	3	24
+PF_B	4	0	false
+PF_A	4	0	0	0	LS9bXQ==
+PF_G	4	0	0	true
+PF_G	4	1	0	true
+PF_G	4	2	0	true
+PF_G	4	3	0	true
+PF_G	4	4	0	true
+PF_G	4	5	0	true
+PF_G	4	6	0	true
+PF_G	4	7	0	true
+PF_A	4	1	0	1	LS9baGFzTGVhZGVyXQ==
+PF_L	4	1	hasLeader	false
+PF_G	4	0	1	false
+PF_G	4	1	1	true
+PF_G	4	2	1	false
+PF_G	4	3	1	true
+PF_G	4	4	1	false
+PF_G	4	5	1	true
+PF_G	4	6	1	false
+PF_G	4	7	1	true
+PF_B	4	1	false
+PF_A	4	2	1	1	LS9bXQ==
+PF_G	4	0	2	true
+PF_G	4	1	2	true
+PF_G	4	2	2	true
+PF_G	4	3	2	true
+PF_G	4	4	2	true
+PF_G	4	5	2	true
+PF_G	4	6	2	true
+PF_G	4	7	2	true
+PF_A	4	3	1	2	LS9bIWhhc0xlYWRlcl0=
+PF_L	4	3	hasLeader	true
+PF_G	4	0	3	true
+PF_G	4	1	3	false
+PF_G	4	2	3	true
+PF_G	4	3	3	false
+PF_G	4	4	3	true
+PF_G	4	5	3	false
+PF_G	4	6	3	true
+PF_G	4	7	3	false
+PF_B	4	2	true
+PF_A	4	4	2	2	LS9bXQ==
+PF_G	4	0	4	true
+PF_G	4	1	4	true
+PF_G	4	2	4	true
+PF_G	4	3	4	true
+PF_G	4	4	4	true
+PF_G	4	5	4	true
+PF_G	4	6	4	true
+PF_G	4	7	4	true
+PF_START	4	0
+AUTOMATON_PREFLIGHT	4	RyAoIWhhc0xlYWRlciB8IEcgaGFzTGVhZGVyKQ==	3	5	40
+PF_B	5	0	false
+PF_A	5	0	0	0	LS9bXQ==
+PF_G	5	0	0	true
+PF_G	5	1	0	true
+PF_G	5	2	0	true
+PF_G	5	3	0	true
+PF_G	5	4	0	true
+PF_G	5	5	0	true
+PF_G	5	6	0	true
+PF_G	5	7	0	true
+PF_A	5	1	0	1	LS9bIWhhc01zZ2hhc0xlYWRlcl0=
+PF_L	5	1	hasMsg	true
+PF_L	5	1	hasLeader	false
+PF_G	5	0	1	false
+PF_G	5	1	1	true
+PF_G	5	2	1	false
+PF_G	5	3	1	false
+PF_G	5	4	1	false
+PF_G	5	5	1	true
+PF_G	5	6	1	false
+PF_G	5	7	1	false
+PF_B	5	1	false
+PF_A	5	2	1	2	LS9bIWhhc01zZ10=
+PF_L	5	2	hasMsg	true
+PF_G	5	0	2	true
+PF_G	5	1	2	true
+PF_G	5	2	2	false
+PF_G	5	3	2	false
+PF_G	5	4	2	true
+PF_G	5	5	2	true
+PF_G	5	6	2	false
+PF_G	5	7	2	false
+PF_B	5	2	true
+PF_A	5	3	2	2	LS9bXQ==
+PF_G	5	0	3	true
+PF_G	5	1	3	true
+PF_G	5	2	3	true
+PF_G	5	3	3	true
+PF_G	5	4	3	true
+PF_G	5	5	3	true
+PF_G	5	6	3	true
+PF_G	5	7	3	true
+PF_START	5	0
+AUTOMATON_PREFLIGHT	5	RyAoIWhhc0xlYWRlciB8IGhhc01zZyB8IFggaGFzTXNnKQ==	3	4	32
+PF_B	6	0	false
+PF_A	6	0	0	0	LS9bXQ==
+PF_G	6	0	0	true
+PF_G	6	1	0	true
+PF_G	6	2	0	true
+PF_G	6	3	0	true
+PF_G	6	4	0	true
+PF_G	6	5	0	true
+PF_G	6	6	0	true
+PF_G	6	7	0	true
+PF_A	6	1	0	1	LS9baGFzTGVhZGVyXQ==
+PF_L	6	1	hasLeader	false
+PF_G	6	0	1	false
+PF_G	6	1	1	true
+PF_G	6	2	1	false
+PF_G	6	3	1	true
+PF_G	6	4	1	false
+PF_G	6	5	1	true
+PF_G	6	6	1	false
+PF_G	6	7	1	true
+PF_B	6	1	true
+PF_A	6	2	1	1	LS9bXQ==
+PF_G	6	0	2	true
+PF_G	6	1	2	true
+PF_G	6	2	2	true
+PF_G	6	3	2	true
+PF_G	6	4	2	true
+PF_G	6	5	2	true
+PF_G	6	6	2	true
+PF_G	6	7	2	true
+PF_START	6	0
+AUTOMATON_PREFLIGHT	6	RyAhaGFzTGVhZGVy	2	3	24
+PREFLIGHT_COMPLETE	TRANSLATION_AND_GUARDS_ONLY

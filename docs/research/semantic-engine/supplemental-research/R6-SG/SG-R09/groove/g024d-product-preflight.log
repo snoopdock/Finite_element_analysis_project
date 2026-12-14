@@ -1,0 +1,15 @@
+SYNTHETIC_PRODUCT 1 True 240 807 guard_receipts 720
+SYNTHETIC_PRODUCT 2 False 144 480 guard_receipts 240
+SYNTHETIC_PRODUCT 3 False 384 1767 guard_receipts 720
+SYNTHETIC_PRODUCT 4 True 359 1457 guard_receipts 1200
+SYNTHETIC_PRODUCT 5 True 244 811 guard_receipts 960
+SYNTHETIC_PRODUCT 6 False 359 1457 guard_receipts 720
+guard inversion rejected: Buchi guard truth
+missing guard rejected: guard coverage
+missing product edge rejected: positive product exhaustion
+property as progression rejected: native product subset and multiplicity
+false completion rejected: native product subset and multiplicity
+open positive rejected: positive product exhaustion
+missing native result rejected: negative native accepting lasso missing
+wrong verdict rejected: native verdict vs exhaustive product
+8/8 negative controls rejected; synthetic product evidence only
