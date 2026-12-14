@@ -1,0 +1,91 @@
+{
+  "archive_bytes": 45707,
+  "archive_sha256": "40bf3aa011bf37134c1c2a9abc23f73b10d7913e97b013c79e28c4eb95169af6",
+  "closure": [
+    "false",
+    "false",
+    "false",
+    "0",
+    "240",
+    "1164"
+  ],
+  "crc_verified": true,
+  "files": 11,
+  "frozen_certificate_file_checked_on_host_not_locally": true,
+  "grammar_inventory_equal": true,
+  "grammar_inventory_sha256": "44d132a9e981bc109ac7fe8fa99f650fc5e9c239c3cfea6598b35dd99dbf87c5",
+  "local_recomputed_marks_and_controls_equal_hosted": true,
+  "mark_counts": {
+    "ATOM-hasLeader": {
+      "initial": false,
+      "satisfying": 120
+    },
+    "ATOM-hasMsg": {
+      "initial": false,
+      "satisfying": 238
+    },
+    "ATOM-twoLeaders": {
+      "initial": false,
+      "satisfying": 0
+    },
+    "CTL-01": {
+      "initial": true,
+      "satisfying": 240
+    },
+    "CTL-02": {
+      "initial": true,
+      "satisfying": 240
+    },
+    "CTL-03": {
+      "initial": false,
+      "satisfying": 120
+    },
+    "CTL-04": {
+      "initial": true,
+      "satisfying": 120
+    },
+    "CTL-05": {
+      "initial": true,
+      "satisfying": 240
+    },
+    "CTL-06": {
+      "initial": false,
+      "satisfying": 119
+    }
+  },
+  "native_id_mismatches_vs_g023e": 155,
+  "offline_marks_and_controls_equal_live": true,
+  "operator_mismatches": [
+    "false -> false",
+    "false <- false",
+    "false <- true",
+    "false <-> true",
+    "true -> false",
+    "true <-> false"
+  ],
+  "raw_log_bytes": 326953,
+  "raw_log_sha256": "6f1c36cf536ccba3bdcbc2a5fb22d0870dc2367ab5c811c1b88a543161c61f51",
+  "receipt_verification_equal_artifact": true,
+  "records": {
+    "BOOL": 12,
+    "CLOSURE": 1,
+    "COMPLETE": 1,
+    "Dec 14, 2026 11:37:09 AM java.util.prefs.FileSystemPreferences$1 run": 1,
+    "E": 4304,
+    "INFO: Created user preferences directory.": 1,
+    "MARK": 2160,
+    "MODE": 1,
+    "MODEL": 1,
+    "N": 2812,
+    "Q": 720,
+    "REJECT": 2,
+    "S": 240,
+    "T": 1164,
+    "VERDICT": 9
+  },
+  "roles": {
+    "BINARY": 806,
+    "FLAG": 358
+  },
+  "verifier_blob": "ad6666747c092e9293024f65a32d323b7ff7d157"
+}
