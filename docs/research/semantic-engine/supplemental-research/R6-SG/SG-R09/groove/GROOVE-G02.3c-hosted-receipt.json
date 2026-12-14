@@ -1,0 +1,210 @@
+{
+  "run_id": 49201233593,
+  "job_id": 151359056087,
+  "artifact": {
+    "id": 16712891673,
+    "bytes": 115131,
+    "sha256": "76eb0973e97671a8e2ec06fc3a050d1180d266d817b37172a74adfd1147e4a85",
+    "crc_verified": true,
+    "files": 24
+  },
+  "receipt_source": "JSON parsed from job log; downloaded artifact receipt comparison and inventory verified locally",
+  "receipt": {
+    "admission_status": "PASS_SCOPED_HISTORICAL_ADMISSION",
+    "algebra_boundary_complete": true,
+    "alias_class": [
+      "RAW_ENDPOINT_ALIAS_BLOCKED_BY_DANGLING"
+    ],
+    "applications": 65,
+    "attempts": [
+      {
+        "curl_exit": 0,
+        "input": "binary",
+        "url": "https://downloads.sourceforge.net/project/groove/groove/5.7.0/groove-5_7_0-bin.zip"
+      },
+      {
+        "accepted": true,
+        "expected": {
+          "bytes": 32988998,
+          "sha256": "c8f879793d0936543963bb849ffc82109cfc6c796c115a42f79db4c50a50bd93"
+        },
+        "input": "binary",
+        "observed": {
+          "bytes": 32988998,
+          "sha256": "c8f879793d0936543963bb849ffc82109cfc6c796c115a42f79db4c50a50bd93"
+        },
+        "source": "https://downloads.sourceforge.net/project/groove/groove/5.7.0/groove-5_7_0-bin.zip"
+      },
+      {
+        "curl_exit": 0,
+        "input": "grammar",
+        "url": "https://raw.githubusercontent.com/nl-utwente-groove/nl-utwente-groove.github.io/69cd2db92679c5378eeb5e199372d1e265c1cd95/grammars/leader-election.gps.zip"
+      },
+      {
+        "accepted": true,
+        "expected": {
+          "bytes": 8139,
+          "sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71"
+        },
+        "input": "grammar",
+        "observed": {
+          "bytes": 8139,
+          "sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71"
+        },
+        "source": "https://raw.githubusercontent.com/nl-utwente-groove/nl-utwente-groove.github.io/69cd2db92679c5378eeb5e199372d1e265c1cd95/grammars/leader-election.gps.zip"
+      }
+    ],
+    "checks": 696,
+    "comparison": {
+      "actual_frame_ids": [
+        "1",
+        "2"
+      ],
+      "anomalies": [],
+      "applications": 1164,
+      "extra_arcs": [],
+      "extra_states": [],
+      "invalid_projections": {},
+      "missing_arcs": [],
+      "missing_states": [],
+      "native_closed_export": true,
+      "native_distinct_projected_transformer_arcs": 806,
+      "native_projected_states": 240,
+      "native_states": 240,
+      "native_transformer_counts": {
+        "create-msg": 308,
+        "discard": 130,
+        "forward": 344,
+        "leader": 24
+      },
+      "native_transformer_deadlocks": [
+        "239"
+      ],
+      "native_transitions": 1164,
+      "native_zero_outdegree": [],
+      "nontrivial_fibres": {},
+      "per_native_state_differences": [],
+      "prime_frame_ids": [
+        "0"
+      ],
+      "projected_relation_agrees": true,
+      "property_observations": {
+        "hasLeader": 120,
+        "hasMsg": 238,
+        "twoLeaders": 0
+      },
+      "property_transition_counts": {
+        "hasLeader": 120,
+        "hasMsg": 238
+      },
+      "raw_blocked_candidates": {
+        "del-proc": 720,
+        "discard2": 0
+      },
+      "rounds": 16,
+      "scope": "Preliminary G02.3c comparison; G02.3d/e independent reconciliation pending.",
+      "start_projection": "0,0,0,0,0"
+    },
+    "comparison_exit": 0,
+    "dangling_probes": [
+      "initial-delete\tdel-proc\traw=4\tadmitted=0",
+      "delete-with-message\tdel-proc\traw=4\tadmitted=0",
+      "synthetic-alias\tdel-proc\traw=2\tadmitted=0",
+      "synthetic-discard2\tdiscard2\traw=1\tadmitted=0"
+    ],
+    "expected_inputs": {
+      "binary": {
+        "bytes": 32988998,
+        "sha256": "c8f879793d0936543963bb849ffc82109cfc6c796c115a42f79db4c50a50bd93"
+      },
+      "grammar": {
+        "bytes": 8139,
+        "sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71"
+      }
+    },
+    "exploration_exit": 0,
+    "grammar_unchanged": true,
+    "grammar_unchanged_after_exploration": true,
+    "gts_initial_matches": 4,
+    "nac_census": [
+      "NAC_CENSUS\treused-direct\traw=4\tproofs=4\tdeltas=[P1:M1, P2:M2, P3:M3, P4:M4]",
+      "NAC_CENSUS\tfresh-direct\traw=4\tproofs=4\tdeltas=[P1:M1, P2:M2, P3:M3, P4:M4]",
+      "NAC_CENSUS\tdirect-on-gts-host\traw=3\tproofs=3\tdeltas=[P1:M1, P3:M3, P4:M4]",
+      "NAC_GTS_CENSUS\tfresh-gts\tapplications=3\tdeltas=[P1:M1, P3:M3, P4:M4]",
+      "NAC_PATH_COMPARISON\t[P1:M1, P2:M2, P3:M3, P4:M4]\t[P1:M1, P2:M2, P3:M3, P4:M4]\t[P1:M1, P3:M3, P4:M4]\t[P1:M1, P3:M3, P4:M4]",
+      "NAC_CENSUS\tconverted-symbolic-host\traw=3\tproofs=3\tdeltas=[P1:M1, P3:M3, P4:M4]",
+      "NAC_CENSUS\tnormalised-direct\traw=3\tproofs=3\tdeltas=[P1:M1, P3:M3, P4:M4]"
+    ],
+    "nac_diagnostic_complete": true,
+    "native_exit": 0,
+    "profile": "G02.3c",
+    "run": {
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_RUN_ID": "49201233593",
+      "GITHUB_SHA": "53ac87edfbf3cbc36acba300eacafb81f273b1d0",
+      "ImageVersion": "20261129.29.1"
+    },
+    "semantic_profile": "original-grammar-configured-algebra-strict-dangling-C04",
+    "stage": "COMPLETE",
+    "status": "PASS_SCOPED_NATIVE_EXPLORATION"
+  },
+  "independent_review": {
+    "artifact_sha256": "76eb0973e97671a8e2ec06fc3a050d1180d266d817b37172a74adfd1147e4a85",
+    "raw_log_sha256": "0973f176bf6684d67a7f49e802566c81a63097247790a1eb0a3e5e46a8488aa9",
+    "raw_log_bytes": 2074925,
+    "records": {
+      "PROFILE": 1,
+      "APPLY": 1164,
+      "ROUND": 16,
+      "BEGIN_EXPORT": 1,
+      "S": 240,
+      "N": 2812,
+      "E": 4304,
+      "TYPECHECK": 240,
+      "T": 1164,
+      "W": 1164,
+      "Q": 720,
+      "D": 480,
+      "END_EXPORT": 1,
+      "G02_3C_NATIVE_CLOSED": 1
+    },
+    "transformer_arc_set_equals_independent_product": 806,
+    "exact_property_self_loops": 358,
+    "applied_anchor_step_reconciled": 1164,
+    "morphism_checked": {
+      "create-msg": 308,
+      "hasMsg": 238,
+      "forward": 344,
+      "discard": 130,
+      "leader": 24,
+      "hasLeader": 120
+    },
+    "proof_node_entries": 3962,
+    "proof_edge_entries": 2788,
+    "symmetry_by_rule": {
+      "create-msg/false": 39,
+      "hasMsg/false": 238,
+      "forward/false": 176,
+      "create-msg/true": 269,
+      "discard/true": 130,
+      "forward/true": 168,
+      "leader/false": 24,
+      "hasLeader/false": 120
+    },
+    "state239": [
+      1,
+      4,
+      4,
+      4,
+      4
+    ],
+    "state239_transitions": [
+      "hasLeader",
+      "hasMsg"
+    ],
+    "max_depth": 15,
+    "native_state_coverage": 240,
+    "control_stack_empty": true,
+    "grammar_inventory_equal": true
+  }
+}
