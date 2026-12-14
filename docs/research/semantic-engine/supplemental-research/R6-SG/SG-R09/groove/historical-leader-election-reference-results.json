@@ -1,0 +1,426 @@
+{
+  "grammarSHA256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71",
+  "method": "V8 JavaScript reference model, exact same function serialized into sibling source; not native",
+  "results": [
+    {
+      "policy": "injective",
+      "status": "COMPLETE_CONDITIONAL_REFERENCE_NOT_NATIVE",
+      "states": 1020,
+      "transitions": 3643,
+      "deadlocks": 17,
+      "maxMessages": 4,
+      "maxProcesses": 4,
+      "leaderStates": 510,
+      "statesReachingLeader": 1020,
+      "AG_not_twoLeaders": true,
+      "AG_EF_hasLeader": true,
+      "universal_GF_hasLeader": false,
+      "rawLasso": [
+        {
+          "from": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "rule": "create-msg",
+          "match": [
+            2
+          ],
+          "to": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "from": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ]
+          ],
+          "rule": "forward",
+          "match": [
+            2,
+            2,
+            3
+          ],
+          "to": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "from": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              0
+            ]
+          ],
+          "rule": "forward",
+          "match": [
+            3,
+            2,
+            4
+          ],
+          "to": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              1
+            ],
+            [
+              0,
+              4,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "from": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              1
+            ],
+            [
+              0,
+              4,
+              0,
+              0
+            ]
+          ],
+          "rule": "discard",
+          "match": [
+            4,
+            2,
+            1
+          ],
+          "to": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "limits": {
+        "states": 50000,
+        "transitions": 500000
+      }
+    },
+    {
+      "policy": "preserved-endpoint-alias",
+      "status": "COMPLETE_CONDITIONAL_REFERENCE_NOT_NATIVE",
+      "states": 1080,
+      "transitions": 3812,
+      "deadlocks": 32,
+      "maxMessages": 4,
+      "maxProcesses": 4,
+      "leaderStates": 540,
+      "statesReachingLeader": 1080,
+      "AG_not_twoLeaders": true,
+      "AG_EF_hasLeader": true,
+      "universal_GF_hasLeader": false,
+      "rawLasso": [
+        {
+          "from": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "rule": "create-msg",
+          "match": [
+            2
+          ],
+          "to": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "from": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ]
+          ],
+          "rule": "forward",
+          "match": [
+            2,
+            2,
+            3
+          ],
+          "to": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "from": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              0
+            ]
+          ],
+          "rule": "forward",
+          "match": [
+            3,
+            2,
+            4
+          ],
+          "to": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              1
+            ],
+            [
+              0,
+              4,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "from": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              1
+            ],
+            [
+              0,
+              4,
+              0,
+              0
+            ]
+          ],
+          "rule": "discard",
+          "match": [
+            4,
+            2,
+            1
+          ],
+          "to": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "limits": {
+        "states": 50000,
+        "transitions": 500000
+      }
+    }
+  ]
+}
