@@ -1,0 +1,670 @@
+{
+  "status": "PASS_EXACT_FIXED_POPULATION_SUBRELATION_AND_SCOPED_TEMPORAL_RECONCILIATION",
+  "scope": {
+    "historical": {
+      "grammar_sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71",
+      "binary_sha256": "c8f879793d0936543963bb849ffc82109cfc6c796c115a42f79db4c50a50bd93",
+      "reference_relation_blob": "502296b81330c12f25c8f73930865018dbff3468",
+      "start_graph": "start-4",
+      "algebra": "DEFAULT",
+      "check_dangling": true,
+      "check_isomorphism": true,
+      "collapse": true,
+      "java_version": "1.8.0_514",
+      "gts_mode": "QUALIFIED_CLOSED_GTS"
+    },
+    "modern": {
+      "closure_commit": "4f994a441605d6f5e4c4cba0d62452a4374c024a",
+      "profile_reconciliation_blob": "acc6b097832eeaf5f7146560bc9e1c25e825400d",
+      "source_commit": "77cf7e7b46933bba7a14f1ddb00babd8e86df414",
+      "binary_sha256": "faf6e67488dacb7b553c7b2ea49a4d3f02d5cba3617d78de90bd66a9c940b152",
+      "grammar_sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71",
+      "native_artifact_id": 16791064559,
+      "native_artifact_sha256": "a284f7f3ee30ddcfebe9d2ae4fb5a7971ad2bc4124261712fc8cd41849d0eeaf",
+      "initial": "1234|0|0000",
+      "states": 1081,
+      "inputs": {
+        "modern-reachable-states.tsv": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+        "modern-reachable-actions.tsv": "91f74937e9d296bde24142bdc0868f638d967ad7",
+        "modern-reachable-support.tsv": "c68692a4c9edaa78fb8644dd4d9c984a67f51817",
+        "modern-reachable-properties.tsv": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+        "modern-reachable-completion.tsv": "7d362ef862ce3152d97277021307be348a9f6919",
+        "g024a-temporal-contract.json": "7f8df272b92968d193741980376c969277aab207"
+      }
+    },
+    "authorizes_new_execution": false
+  },
+  "embedding": {
+    "map": "phase,o1,o2,o3,o4 -> 1234|phase|o1o2o3o4",
+    "historical_states": 240,
+    "modern_states": 1081,
+    "full_population_states": 240,
+    "internal_occurrences": 806,
+    "internal_rule_counts": {
+      "create-msg": 308,
+      "discard": 130,
+      "forward": 344,
+      "leader": 24
+    },
+    "embedded_property_loops": 358,
+    "exiting_occurrences": 360,
+    "exit_source_states": 215,
+    "entering_occurrences": 0,
+    "exit_rule_counts": {
+      "del-proc": 360
+    },
+    "all_population_flows": {
+      "4->4": 806,
+      "4->3": 360,
+      "3->3": 1396,
+      "3->2": 396,
+      "2->2": 685,
+      "2->1": 90,
+      "1->1": 79,
+      "1->0": 4
+    },
+    "historical_deadlock": "1234|1|4444",
+    "modern_successors_of_historical_deadlock": [
+      [
+        "1234|1|4444",
+        "del-proc",
+        "1,2,3",
+        "134|1|4444"
+      ],
+      [
+        "1234|1|4444",
+        "del-proc",
+        "2,3,4",
+        "124|1|4444"
+      ]
+    ],
+    "modern_completion_on_historical_deadlock": false,
+    "closure": "Induced full-population transformer subrelation exactly historical under message projection; not successor-closed in modern full graph; historical completion must be recomputed after restriction.",
+    "initial_exits": [
+      [
+        "1234|0|0000",
+        "del-proc",
+        "1,2,3",
+        "134|0|0000"
+      ],
+      [
+        "1234|0|0000",
+        "del-proc",
+        "2,3,4",
+        "124|0|0000"
+      ],
+      [
+        "1234|0|0000",
+        "del-proc",
+        "3,4,1",
+        "123|0|0000"
+      ],
+      [
+        "1234|0|0000",
+        "del-proc",
+        "4,1,2",
+        "234|0|0000"
+      ]
+    ]
+  },
+  "temporal": {
+    "historical_cells": 32,
+    "modern_cells": 48,
+    "paired_reference_cells": 32,
+    "changed": [
+      {
+        "id": "CTL-02",
+        "formula": "AG EF hasLeader",
+        "historical_profile": "N",
+        "modern_profile": "N_TOTAL",
+        "historical": true,
+        "modern": false,
+        "historical_count": 240,
+        "modern_count": 988,
+        "changed": true,
+        "scope": "TOTAL_OBSERVATION_ANALOGUE_NOT_IDENTICAL_NATIVE_RELATION"
+      },
+      {
+        "id": "CTL-08",
+        "formula": "AG !nativeDeadlock",
+        "historical_profile": "N",
+        "modern_profile": "N_TOTAL",
+        "historical": true,
+        "modern": false,
+        "historical_count": 240,
+        "modern_count": 988,
+        "changed": true,
+        "scope": "TOTAL_OBSERVATION_ANALOGUE_NOT_IDENTICAL_NATIVE_RELATION"
+      },
+      {
+        "id": "LTL-02",
+        "formula": "F hasLeader",
+        "historical_profile": "WF1_N",
+        "modern_profile": "WF1_CLASS_N_TOTAL",
+        "historical": true,
+        "modern": false,
+        "historical_count": null,
+        "modern_count": null,
+        "changed": true,
+        "scope": "DIFFERENT_FAIRNESS_OBLIGATIONS"
+      },
+      {
+        "id": "LTL-03",
+        "formula": "GF hasLeader",
+        "historical_profile": "WF1_N",
+        "modern_profile": "WF1_CLASS_N_TOTAL",
+        "historical": true,
+        "modern": false,
+        "historical_count": null,
+        "modern_count": null,
+        "changed": true,
+        "scope": "DIFFERENT_FAIRNESS_OBLIGATIONS"
+      },
+      {
+        "id": "CTL-02",
+        "formula": "AG EF hasLeader",
+        "historical_profile": "T",
+        "modern_profile": "T",
+        "historical": true,
+        "modern": false,
+        "historical_count": 240,
+        "modern_count": 988,
+        "changed": true,
+        "scope": "TOTAL_TRANSFORMER_PROFILE_DIFFERENT_GRAPH"
+      },
+      {
+        "id": "CTL-06",
+        "formula": "AG (!hasLeader | hasMsg | AX hasMsg)",
+        "historical_profile": "T",
+        "modern_profile": "T",
+        "historical": true,
+        "modern": false,
+        "historical_count": 240,
+        "modern_count": 788,
+        "changed": true,
+        "scope": "TOTAL_TRANSFORMER_PROFILE_DIFFERENT_GRAPH"
+      },
+      {
+        "id": "CTL-08",
+        "formula": "AG !nativeDeadlock",
+        "historical_profile": "T",
+        "modern_profile": "T",
+        "historical": true,
+        "modern": false,
+        "historical_count": 240,
+        "modern_count": 988,
+        "changed": true,
+        "scope": "TOTAL_TRANSFORMER_PROFILE_DIFFERENT_GRAPH"
+      },
+      {
+        "id": "LTL-05",
+        "formula": "G (!hasLeader | hasMsg | X hasMsg)",
+        "historical_profile": "T",
+        "modern_profile": "T",
+        "historical": true,
+        "modern": false,
+        "historical_count": null,
+        "modern_count": null,
+        "changed": true,
+        "scope": "TOTAL_TRANSFORMER_PROFILE_DIFFERENT_GRAPH"
+      },
+      {
+        "id": "LTL-02",
+        "formula": "F hasLeader",
+        "historical_profile": "WF1_T",
+        "modern_profile": "WF1_CLASS_T",
+        "historical": true,
+        "modern": false,
+        "historical_count": null,
+        "modern_count": null,
+        "changed": true,
+        "scope": "DIFFERENT_FAIRNESS_OBLIGATIONS"
+      },
+      {
+        "id": "LTL-03",
+        "formula": "GF hasLeader",
+        "historical_profile": "WF1_T",
+        "modern_profile": "WF1_CLASS_T",
+        "historical": true,
+        "modern": false,
+        "historical_count": null,
+        "modern_count": null,
+        "changed": true,
+        "scope": "DIFFERENT_FAIRNESS_OBLIGATIONS"
+      }
+    ],
+    "pairs": [
+      {
+        "id": "CTL-01",
+        "formula": "AG !twoLeaders",
+        "historical_profile": "N",
+        "modern_profile": "N_TOTAL",
+        "historical": true,
+        "modern": true,
+        "historical_count": 240,
+        "modern_count": 1081,
+        "changed": false,
+        "scope": "TOTAL_OBSERVATION_ANALOGUE_NOT_IDENTICAL_NATIVE_RELATION"
+      },
+      {
+        "id": "CTL-02",
+        "formula": "AG EF hasLeader",
+        "historical_profile": "N",
+        "modern_profile": "N_TOTAL",
+        "historical": true,
+        "modern": false,
+        "historical_count": 240,
+        "modern_count": 988,
+        "changed": true,
+        "scope": "TOTAL_OBSERVATION_ANALOGUE_NOT_IDENTICAL_NATIVE_RELATION"
+      },
+      {
+        "id": "CTL-03",
+        "formula": "AF hasLeader",
+        "historical_profile": "N",
+        "modern_profile": "N_TOTAL",
+        "historical": false,
+        "modern": false,
+        "historical_count": 120,
+        "modern_count": 540,
+        "changed": false,
+        "scope": "TOTAL_OBSERVATION_ANALOGUE_NOT_IDENTICAL_NATIVE_RELATION"
+      },
+      {
+        "id": "CTL-04",
+        "formula": "EG !hasLeader",
+        "historical_profile": "N",
+        "modern_profile": "N_TOTAL",
+        "historical": true,
+        "modern": true,
+        "historical_count": 120,
+        "modern_count": 541,
+        "changed": false,
+        "scope": "TOTAL_OBSERVATION_ANALOGUE_NOT_IDENTICAL_NATIVE_RELATION"
+      },
+      {
+        "id": "CTL-05",
+        "formula": "AG (!hasLeader | AG hasLeader)",
+        "historical_profile": "N",
+        "modern_profile": "N_TOTAL",
+        "historical": true,
+        "modern": true,
+        "historical_count": 240,
+        "modern_count": 1081,
+        "changed": false,
+        "scope": "TOTAL_OBSERVATION_ANALOGUE_NOT_IDENTICAL_NATIVE_RELATION"
+      },
+      {
+        "id": "CTL-06",
+        "formula": "AG (!hasLeader | hasMsg | AX hasMsg)",
+        "historical_profile": "N",
+        "modern_profile": "N_TOTAL",
+        "historical": false,
+        "modern": false,
+        "historical_count": 119,
+        "modern_count": 704,
+        "changed": false,
+        "scope": "TOTAL_OBSERVATION_ANALOGUE_NOT_IDENTICAL_NATIVE_RELATION"
+      },
+      {
+        "id": "CTL-07",
+        "formula": "EF transformerDeadlock",
+        "historical_profile": "N",
+        "modern_profile": "N_TOTAL",
+        "historical": true,
+        "modern": true,
+        "historical_count": 240,
+        "modern_count": 1081,
+        "changed": false,
+        "scope": "TOTAL_OBSERVATION_ANALOGUE_NOT_IDENTICAL_NATIVE_RELATION"
+      },
+      {
+        "id": "CTL-08",
+        "formula": "AG !nativeDeadlock",
+        "historical_profile": "N",
+        "modern_profile": "N_TOTAL",
+        "historical": true,
+        "modern": false,
+        "historical_count": 240,
+        "modern_count": 988,
+        "changed": true,
+        "scope": "TOTAL_OBSERVATION_ANALOGUE_NOT_IDENTICAL_NATIVE_RELATION"
+      },
+      {
+        "id": "LTL-01",
+        "formula": "G !twoLeaders",
+        "historical_profile": "N",
+        "modern_profile": "N_TOTAL",
+        "historical": true,
+        "modern": true,
+        "historical_count": null,
+        "modern_count": null,
+        "changed": false,
+        "scope": "TOTAL_OBSERVATION_ANALOGUE_NOT_IDENTICAL_NATIVE_RELATION"
+      },
+      {
+        "id": "LTL-02",
+        "formula": "F hasLeader",
+        "historical_profile": "N",
+        "modern_profile": "N_TOTAL",
+        "historical": false,
+        "modern": false,
+        "historical_count": null,
+        "modern_count": null,
+        "changed": false,
+        "scope": "TOTAL_OBSERVATION_ANALOGUE_NOT_IDENTICAL_NATIVE_RELATION"
+      },
+      {
+        "id": "LTL-03",
+        "formula": "GF hasLeader",
+        "historical_profile": "N",
+        "modern_profile": "N_TOTAL",
+        "historical": false,
+        "modern": false,
+        "historical_count": null,
+        "modern_count": null,
+        "changed": false,
+        "scope": "TOTAL_OBSERVATION_ANALOGUE_NOT_IDENTICAL_NATIVE_RELATION"
+      },
+      {
+        "id": "LTL-04",
+        "formula": "G (!hasLeader | G hasLeader)",
+        "historical_profile": "N",
+        "modern_profile": "N_TOTAL",
+        "historical": true,
+        "modern": true,
+        "historical_count": null,
+        "modern_count": null,
+        "changed": false,
+        "scope": "TOTAL_OBSERVATION_ANALOGUE_NOT_IDENTICAL_NATIVE_RELATION"
+      },
+      {
+        "id": "LTL-05",
+        "formula": "G (!hasLeader | hasMsg | X hasMsg)",
+        "historical_profile": "N",
+        "modern_profile": "N_TOTAL",
+        "historical": false,
+        "modern": false,
+        "historical_count": null,
+        "modern_count": null,
+        "changed": false,
+        "scope": "TOTAL_OBSERVATION_ANALOGUE_NOT_IDENTICAL_NATIVE_RELATION"
+      },
+      {
+        "id": "LTL-06",
+        "formula": "G !transformerDeadlock",
+        "historical_profile": "N",
+        "modern_profile": "N_TOTAL",
+        "historical": false,
+        "modern": false,
+        "historical_count": null,
+        "modern_count": null,
+        "changed": false,
+        "scope": "TOTAL_OBSERVATION_ANALOGUE_NOT_IDENTICAL_NATIVE_RELATION"
+      },
+      {
+        "id": "LTL-02",
+        "formula": "F hasLeader",
+        "historical_profile": "WF1_N",
+        "modern_profile": "WF1_CLASS_N_TOTAL",
+        "historical": true,
+        "modern": false,
+        "historical_count": null,
+        "modern_count": null,
+        "changed": true,
+        "scope": "DIFFERENT_FAIRNESS_OBLIGATIONS"
+      },
+      {
+        "id": "LTL-03",
+        "formula": "GF hasLeader",
+        "historical_profile": "WF1_N",
+        "modern_profile": "WF1_CLASS_N_TOTAL",
+        "historical": true,
+        "modern": false,
+        "historical_count": null,
+        "modern_count": null,
+        "changed": true,
+        "scope": "DIFFERENT_FAIRNESS_OBLIGATIONS"
+      },
+      {
+        "id": "CTL-01",
+        "formula": "AG !twoLeaders",
+        "historical_profile": "T",
+        "modern_profile": "T",
+        "historical": true,
+        "modern": true,
+        "historical_count": 240,
+        "modern_count": 1081,
+        "changed": false,
+        "scope": "TOTAL_TRANSFORMER_PROFILE_DIFFERENT_GRAPH"
+      },
+      {
+        "id": "CTL-02",
+        "formula": "AG EF hasLeader",
+        "historical_profile": "T",
+        "modern_profile": "T",
+        "historical": true,
+        "modern": false,
+        "historical_count": 240,
+        "modern_count": 988,
+        "changed": true,
+        "scope": "TOTAL_TRANSFORMER_PROFILE_DIFFERENT_GRAPH"
+      },
+      {
+        "id": "CTL-03",
+        "formula": "AF hasLeader",
+        "historical_profile": "T",
+        "modern_profile": "T",
+        "historical": false,
+        "modern": false,
+        "historical_count": 120,
+        "modern_count": 544,
+        "changed": false,
+        "scope": "TOTAL_TRANSFORMER_PROFILE_DIFFERENT_GRAPH"
+      },
+      {
+        "id": "CTL-04",
+        "formula": "EG !hasLeader",
+        "historical_profile": "T",
+        "modern_profile": "T",
+        "historical": true,
+        "modern": true,
+        "historical_count": 120,
+        "modern_count": 537,
+        "changed": false,
+        "scope": "TOTAL_TRANSFORMER_PROFILE_DIFFERENT_GRAPH"
+      },
+      {
+        "id": "CTL-05",
+        "formula": "AG (!hasLeader | AG hasLeader)",
+        "historical_profile": "T",
+        "modern_profile": "T",
+        "historical": true,
+        "modern": true,
+        "historical_count": 240,
+        "modern_count": 1081,
+        "changed": false,
+        "scope": "TOTAL_TRANSFORMER_PROFILE_DIFFERENT_GRAPH"
+      },
+      {
+        "id": "CTL-06",
+        "formula": "AG (!hasLeader | hasMsg | AX hasMsg)",
+        "historical_profile": "T",
+        "modern_profile": "T",
+        "historical": true,
+        "modern": false,
+        "historical_count": 240,
+        "modern_count": 788,
+        "changed": true,
+        "scope": "TOTAL_TRANSFORMER_PROFILE_DIFFERENT_GRAPH"
+      },
+      {
+        "id": "CTL-07",
+        "formula": "EF transformerDeadlock",
+        "historical_profile": "T",
+        "modern_profile": "T",
+        "historical": true,
+        "modern": true,
+        "historical_count": 240,
+        "modern_count": 1081,
+        "changed": false,
+        "scope": "TOTAL_TRANSFORMER_PROFILE_DIFFERENT_GRAPH"
+      },
+      {
+        "id": "CTL-08",
+        "formula": "AG !nativeDeadlock",
+        "historical_profile": "T",
+        "modern_profile": "T",
+        "historical": true,
+        "modern": false,
+        "historical_count": 240,
+        "modern_count": 988,
+        "changed": true,
+        "scope": "TOTAL_TRANSFORMER_PROFILE_DIFFERENT_GRAPH"
+      },
+      {
+        "id": "LTL-01",
+        "formula": "G !twoLeaders",
+        "historical_profile": "T",
+        "modern_profile": "T",
+        "historical": true,
+        "modern": true,
+        "historical_count": null,
+        "modern_count": null,
+        "changed": false,
+        "scope": "TOTAL_TRANSFORMER_PROFILE_DIFFERENT_GRAPH"
+      },
+      {
+        "id": "LTL-02",
+        "formula": "F hasLeader",
+        "historical_profile": "T",
+        "modern_profile": "T",
+        "historical": false,
+        "modern": false,
+        "historical_count": null,
+        "modern_count": null,
+        "changed": false,
+        "scope": "TOTAL_TRANSFORMER_PROFILE_DIFFERENT_GRAPH"
+      },
+      {
+        "id": "LTL-03",
+        "formula": "GF hasLeader",
+        "historical_profile": "T",
+        "modern_profile": "T",
+        "historical": false,
+        "modern": false,
+        "historical_count": null,
+        "modern_count": null,
+        "changed": false,
+        "scope": "TOTAL_TRANSFORMER_PROFILE_DIFFERENT_GRAPH"
+      },
+      {
+        "id": "LTL-04",
+        "formula": "G (!hasLeader | G hasLeader)",
+        "historical_profile": "T",
+        "modern_profile": "T",
+        "historical": true,
+        "modern": true,
+        "historical_count": null,
+        "modern_count": null,
+        "changed": false,
+        "scope": "TOTAL_TRANSFORMER_PROFILE_DIFFERENT_GRAPH"
+      },
+      {
+        "id": "LTL-05",
+        "formula": "G (!hasLeader | hasMsg | X hasMsg)",
+        "historical_profile": "T",
+        "modern_profile": "T",
+        "historical": true,
+        "modern": false,
+        "historical_count": null,
+        "modern_count": null,
+        "changed": true,
+        "scope": "TOTAL_TRANSFORMER_PROFILE_DIFFERENT_GRAPH"
+      },
+      {
+        "id": "LTL-06",
+        "formula": "G !transformerDeadlock",
+        "historical_profile": "T",
+        "modern_profile": "T",
+        "historical": false,
+        "modern": false,
+        "historical_count": null,
+        "modern_count": null,
+        "changed": false,
+        "scope": "TOTAL_TRANSFORMER_PROFILE_DIFFERENT_GRAPH"
+      },
+      {
+        "id": "LTL-02",
+        "formula": "F hasLeader",
+        "historical_profile": "WF1_T",
+        "modern_profile": "WF1_CLASS_T",
+        "historical": true,
+        "modern": false,
+        "historical_count": null,
+        "modern_count": null,
+        "changed": true,
+        "scope": "DIFFERENT_FAIRNESS_OBLIGATIONS"
+      },
+      {
+        "id": "LTL-03",
+        "formula": "GF hasLeader",
+        "historical_profile": "WF1_T",
+        "modern_profile": "WF1_CLASS_T",
+        "historical": true,
+        "modern": false,
+        "historical_count": null,
+        "modern_count": null,
+        "changed": true,
+        "scope": "DIFFERENT_FAIRNESS_OBLIGATIONS"
+      }
+    ],
+    "native_historical": 11,
+    "native_modern": 17,
+    "comparison": "Reference initial verdicts only across declared analogues; different carriers, totalization and fairness; not solver correctness score."
+  },
+  "baseline": "93a17a785bdd4ffe079843300bb2d99b56f64b4b",
+  "input_blobs": {
+    "historical-strict-dangling-reference-relation.json": "502296b81330c12f25c8f73930865018dbff3468",
+    "modern-reachable-states.tsv": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+    "modern-reachable-actions.tsv": "91f74937e9d296bde24142bdc0868f638d967ad7",
+    "modern-reachable-support.tsv": "c68692a4c9edaa78fb8644dd4d9c984a67f51817",
+    "modern-reachable-properties.tsv": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+    "modern-reachable-completion.tsv": "7d362ef862ce3152d97277021307be348a9f6919",
+    "g024e-capability-boundary.json": "d8467411939e297d3ebbc0a7f68e5829686af09d",
+    "g034e-capability-boundary.json": "ddacaf65383460d7367e6b289cb6f3335e4bb26a",
+    "modern-reachable-summary.json": "1c3a13c53adbf0d5f82952d12215dedf799e4ba6"
+  },
+  "corruption_controls": [
+    {
+      "name": "missing historical arc",
+      "rejected": true,
+      "reason": "carrier census"
+    },
+    {
+      "name": "changed internal binding",
+      "rejected": true,
+      "reason": "exact internal message-labelled multiset"
+    },
+    {
+      "name": "changed property valuation",
+      "rejected": true,
+      "reason": "embedded valuations"
+    },
+    {
+      "name": "missing completion",
+      "rejected": true,
+      "reason": "modern completion domain"
+    },
+    {
+      "name": "native fairness promotion",
+      "rejected": true,
+      "reason": "native census"
+    },
+    {
+      "name": "wrong binary identity",
+      "rejected": true,
+      "reason": "scope identity"
+    }
+  ]
+}
