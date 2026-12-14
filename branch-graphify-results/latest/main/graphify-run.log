@@ -1,28 +1,28 @@
 [graphify extract] --force: full re-scan, semantic cache reads skipped
-[graphify extract] scanning /tmp/branch-graphify-worktree-j701l2r8/main
-[graphify extract] --code-only: skipping 234 non-code file(s) (203 docs, 31 papers, 0 images) — no LLM extraction
-[graphify extract] found 528 code, 0 docs, 0 papers, 0 images
-[graphify extract] 32 file(s) not classified (no supported extension or shebang), skipped: .git, .gitignore, .gitkeep, BasicTest.lean, Contracts.lean, Convergence.lean (+26 more)
-[graphify extract] AST extraction on 528 code files...
-  AST cache: 0/528 files served from cache (0%); 528 to extract
-  AST extraction: 100/528 uncached files (18%) [4 workers]
-  AST extraction: 200/528 uncached files (37%) [4 workers]
-  AST extraction: 300/528 uncached files (56%) [4 workers]
-  AST extraction: 400/528 uncached files (75%) [4 workers]
-  AST extraction: 500/528 uncached files (94%) [4 workers]
-  AST extraction: 528/528 uncached files (100%) [4 workers]
-  warning: 3 code file(s) yielded no symbols (0.00 MB) — a data file, or source this extractor models no symbols for: audit_engine/semantic_audit/graph/analysis/__init__.py, audit_engine/semantic_audit/graph/queries/__init__.py, pyproject.toml
-[graphify extract] AST extraction incomplete for 2 source(s): /tmp/branch-graphify-worktree-j701l2r8/main/branch-graphify-results/latest/main/graph.json, /tmp/branch-graphify-worktree-j701l2r8/main/branch-graphify-results/latest/stage1-section-uuids/graph.json; failed sources will not replace saved AST records and remain pending for retry.
-[graphify extract] wrote /home/runner/work/_temp/branch-graphify-results/latest/main/graphify-out/graph.json: 8179 nodes, 13899 edges, 534 communities
+[graphify extract] scanning /tmp/branch-graphify-worktree-xcpcsc8_/main
+[graphify extract] --code-only: skipping 235 non-code file(s) (204 docs, 31 papers, 0 images) — no LLM extraction
+[graphify extract] found 531 code, 0 docs, 0 papers, 0 images
+[graphify extract] 35 file(s) not classified (no supported extension or shebang), skipped: .git, .gitignore, .gitkeep, BasicTest.lean, Contracts.lean, Convergence.lean (+29 more)
+[graphify extract] AST extraction on 531 code files...
+  AST cache: 0/531 files served from cache (0%); 531 to extract
+  AST extraction: 100/531 uncached files (18%) [4 workers]
+  AST extraction: 200/531 uncached files (37%) [4 workers]
+  AST extraction: 300/531 uncached files (56%) [4 workers]
+  AST extraction: 400/531 uncached files (75%) [4 workers]
+  AST extraction: 500/531 uncached files (94%) [4 workers]
+  AST extraction: 531/531 uncached files (100%) [4 workers]
+  warning: 4 code file(s) yielded no symbols (0.01 MB) — a data file, or source this extractor models no symbols for: audit_engine/semantic_audit/graph/analysis/__init__.py, audit_engine/semantic_audit/graph/queries/__init__.py, docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g024d-c01-success-review.py, pyproject.toml
+[graphify extract] AST extraction incomplete for 2 source(s): /tmp/branch-graphify-worktree-xcpcsc8_/main/branch-graphify-results/latest/main/graph.json, /tmp/branch-graphify-worktree-xcpcsc8_/main/branch-graphify-results/latest/stage1-section-uuids/graph.json; failed sources will not replace saved AST records and remain pending for retry.
+[graphify extract] wrote /home/runner/work/_temp/branch-graphify-results/latest/main/graphify-out/graph.json: 8180 nodes, 13907 edges, 546 communities
 [graphify extract] wrote /home/runner/work/_temp/branch-graphify-results/latest/main/graphify-out/.graphify_analysis.json
 [graphify extract] next: run `graphify cluster-only /home/runner/work/_temp/branch-graphify-results/latest/main` to generate GRAPH_REPORT.md and name communities
 
 
 --- cluster-only ---
 Loading existing graph...
-Graph: 8179 nodes, 13899 edges
+Graph: 8180 nodes, 13907 edges
 Re-clustering...
-Graph has 8179 nodes (above 5000 limit). Building aggregated community view...
-graph.html written (aggregated: 534 community nodes, 911 cross-community edges)
+Graph has 8180 nodes (above 5000 limit). Building aggregated community view...
+graph.html written (aggregated: 546 community nodes, 962 cross-community edges)
 Tip: run with --obsidian for full node-level detail.
-Done - 534 communities. GRAPH_REPORT.md, graph.json and graph.html updated.
+Done - 546 communities. GRAPH_REPORT.md, graph.json and graph.html updated.
