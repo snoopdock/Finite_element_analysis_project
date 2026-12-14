@@ -45,10 +45,10 @@ jobs:
           EVIDENCE: ${{ runner.temp }}/groove-g032b-evidence
         run: |
           set -o pipefail
-          PYTHONPATH="docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/" python3 -c 'from pathlib import Path; import tempfile; from modern_semantics_fixtures import generate,check_fixtures; t=tempfile.TemporaryDirectory(); p=Path(t.name); print(generate(p)); assert check_fixtures(p)==7' 2>&1 | tee "$EVIDENCE/fixture-regression.log"
+          python3 "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/test_modern_semantics_fixtures.py" 2>&1 | tee "$EVIDENCE/fixture-regression.log"
       - name: Compile Python admission harness
         run: |
-          python3 -m py_compile "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/admit_semantics.py" "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/modern_semantics_fixtures.py" "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/modern_classpath.py" "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/test_modern_classpath.py"
+          python3 -m py_compile "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/admit_semantics.py" "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/modern_semantics_fixtures.py" "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/test_modern_semantics_fixtures.py" "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/modern_classpath.py" "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/test_modern_classpath.py"
       - name: Verify pinned distribution and execute bounded compatibility discriminators
         env:
           EVIDENCE: ${{ runner.temp }}/groove-g032b-evidence
