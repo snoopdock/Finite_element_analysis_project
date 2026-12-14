@@ -1,0 +1,451 @@
+{
+  "status": "PASS_RESEARCH_EVIDENCE_CLASSIFIER",
+  "cases": 89,
+  "checks": [
+    {
+      "name": "reference CTL-01/N",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native CTL-01/N",
+      "expected": "NATIVE_SCOPED_EVIDENCE",
+      "observed": "NATIVE_SCOPED_EVIDENCE"
+    },
+    {
+      "name": "reference CTL-02/N",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native CTL-02/N",
+      "expected": "NATIVE_SCOPED_EVIDENCE",
+      "observed": "NATIVE_SCOPED_EVIDENCE"
+    },
+    {
+      "name": "reference CTL-03/N",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native CTL-03/N",
+      "expected": "NATIVE_SCOPED_EVIDENCE",
+      "observed": "NATIVE_SCOPED_EVIDENCE"
+    },
+    {
+      "name": "reference CTL-04/N",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native CTL-04/N",
+      "expected": "NATIVE_SCOPED_EVIDENCE",
+      "observed": "NATIVE_SCOPED_EVIDENCE"
+    },
+    {
+      "name": "reference CTL-05/N",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native CTL-05/N",
+      "expected": "NATIVE_SCOPED_EVIDENCE",
+      "observed": "NATIVE_SCOPED_EVIDENCE"
+    },
+    {
+      "name": "reference CTL-06/N",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native CTL-06/N",
+      "expected": "NATIVE_SCOPED_EVIDENCE",
+      "observed": "NATIVE_SCOPED_EVIDENCE"
+    },
+    {
+      "name": "reference CTL-07/N",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native CTL-07/N",
+      "expected": "NOT_NATIVE_QUALIFIED",
+      "observed": "NOT_NATIVE_QUALIFIED"
+    },
+    {
+      "name": "reference CTL-08/N",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native CTL-08/N",
+      "expected": "NOT_NATIVE_QUALIFIED",
+      "observed": "NOT_NATIVE_QUALIFIED"
+    },
+    {
+      "name": "reference LTL-01/N",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native LTL-01/N",
+      "expected": "NOT_NATIVE_QUALIFIED",
+      "observed": "NOT_NATIVE_QUALIFIED"
+    },
+    {
+      "name": "reference LTL-02/N",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native LTL-02/N",
+      "expected": "NOT_NATIVE_QUALIFIED",
+      "observed": "NOT_NATIVE_QUALIFIED"
+    },
+    {
+      "name": "reference LTL-03/N",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native LTL-03/N",
+      "expected": "NOT_NATIVE_QUALIFIED",
+      "observed": "NOT_NATIVE_QUALIFIED"
+    },
+    {
+      "name": "reference LTL-04/N",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native LTL-04/N",
+      "expected": "NOT_NATIVE_QUALIFIED",
+      "observed": "NOT_NATIVE_QUALIFIED"
+    },
+    {
+      "name": "reference LTL-05/N",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native LTL-05/N",
+      "expected": "NOT_NATIVE_QUALIFIED",
+      "observed": "NOT_NATIVE_QUALIFIED"
+    },
+    {
+      "name": "reference LTL-06/N",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native LTL-06/N",
+      "expected": "NOT_NATIVE_QUALIFIED",
+      "observed": "NOT_NATIVE_QUALIFIED"
+    },
+    {
+      "name": "reference LTL-02/WF1_N",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native LTL-02/WF1_N",
+      "expected": "NOT_NATIVE_QUALIFIED",
+      "observed": "NOT_NATIVE_QUALIFIED"
+    },
+    {
+      "name": "reference LTL-03/WF1_N",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native LTL-03/WF1_N",
+      "expected": "NOT_NATIVE_QUALIFIED",
+      "observed": "NOT_NATIVE_QUALIFIED"
+    },
+    {
+      "name": "reference CTL-01/T",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native CTL-01/T",
+      "expected": "NOT_NATIVE_QUALIFIED",
+      "observed": "NOT_NATIVE_QUALIFIED"
+    },
+    {
+      "name": "reference CTL-02/T",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native CTL-02/T",
+      "expected": "NOT_NATIVE_QUALIFIED",
+      "observed": "NOT_NATIVE_QUALIFIED"
+    },
+    {
+      "name": "reference CTL-03/T",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native CTL-03/T",
+      "expected": "NOT_NATIVE_QUALIFIED",
+      "observed": "NOT_NATIVE_QUALIFIED"
+    },
+    {
+      "name": "reference CTL-04/T",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native CTL-04/T",
+      "expected": "NOT_NATIVE_QUALIFIED",
+      "observed": "NOT_NATIVE_QUALIFIED"
+    },
+    {
+      "name": "reference CTL-05/T",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native CTL-05/T",
+      "expected": "NOT_NATIVE_QUALIFIED",
+      "observed": "NOT_NATIVE_QUALIFIED"
+    },
+    {
+      "name": "reference CTL-06/T",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native CTL-06/T",
+      "expected": "NOT_NATIVE_QUALIFIED",
+      "observed": "NOT_NATIVE_QUALIFIED"
+    },
+    {
+      "name": "reference CTL-07/T",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native CTL-07/T",
+      "expected": "NOT_NATIVE_QUALIFIED",
+      "observed": "NOT_NATIVE_QUALIFIED"
+    },
+    {
+      "name": "reference CTL-08/T",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native CTL-08/T",
+      "expected": "NOT_NATIVE_QUALIFIED",
+      "observed": "NOT_NATIVE_QUALIFIED"
+    },
+    {
+      "name": "reference LTL-01/T",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native LTL-01/T",
+      "expected": "NATIVE_SCOPED_EVIDENCE",
+      "observed": "NATIVE_SCOPED_EVIDENCE"
+    },
+    {
+      "name": "reference LTL-02/T",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native LTL-02/T",
+      "expected": "NATIVE_SCOPED_EVIDENCE",
+      "observed": "NATIVE_SCOPED_EVIDENCE"
+    },
+    {
+      "name": "reference LTL-03/T",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native LTL-03/T",
+      "expected": "NATIVE_SCOPED_EVIDENCE",
+      "observed": "NATIVE_SCOPED_EVIDENCE"
+    },
+    {
+      "name": "reference LTL-04/T",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native LTL-04/T",
+      "expected": "NATIVE_SCOPED_EVIDENCE",
+      "observed": "NATIVE_SCOPED_EVIDENCE"
+    },
+    {
+      "name": "reference LTL-05/T",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native LTL-05/T",
+      "expected": "NATIVE_SCOPED_EVIDENCE",
+      "observed": "NATIVE_SCOPED_EVIDENCE"
+    },
+    {
+      "name": "reference LTL-06/T",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native LTL-06/T",
+      "expected": "NOT_NATIVE_QUALIFIED",
+      "observed": "NOT_NATIVE_QUALIFIED"
+    },
+    {
+      "name": "reference LTL-02/WF1_T",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native LTL-02/WF1_T",
+      "expected": "NOT_NATIVE_QUALIFIED",
+      "observed": "NOT_NATIVE_QUALIFIED"
+    },
+    {
+      "name": "reference LTL-03/WF1_T",
+      "expected": "REFERENCE_ONLY",
+      "observed": "REFERENCE_ONLY"
+    },
+    {
+      "name": "native LTL-03/WF1_T",
+      "expected": "NOT_NATIVE_QUALIFIED",
+      "observed": "NOT_NATIVE_QUALIFIED"
+    },
+    {
+      "name": "additional completion diagnostic",
+      "expected": "DIAGNOSTIC_ONLY",
+      "observed": "DIAGNOSTIC_ONLY"
+    },
+    {
+      "name": "diagnostic cannot masquerade as frozen LTL-06",
+      "expected": "OUT_OF_SCOPE",
+      "observed": "OUT_OF_SCOPE"
+    },
+    {
+      "name": "single CTL CLI control",
+      "expected": "DIAGNOSTIC_ONLY",
+      "observed": "DIAGNOSTIC_ONLY"
+    },
+    {
+      "name": "general CTL CLI blocked",
+      "expected": "OUT_OF_SCOPE",
+      "observed": "OUT_OF_SCOPE"
+    },
+    {
+      "name": "historical LTL CLI blocked",
+      "expected": "UNQUALIFIED_CONFIRMED_DEFECT",
+      "observed": "UNQUALIFIED_CONFIRMED_DEFECT"
+    },
+    {
+      "name": "raw CTL implication blocked",
+      "expected": "UNQUALIFIED_CONFIRMED_DEFECT",
+      "observed": "UNQUALIFIED_CONFIRMED_DEFECT"
+    },
+    {
+      "name": "raw CTL reverse implication blocked",
+      "expected": "UNQUALIFIED_CONFIRMED_DEFECT",
+      "observed": "UNQUALIFIED_CONFIRMED_DEFECT"
+    },
+    {
+      "name": "raw CTL equivalence blocked",
+      "expected": "UNQUALIFIED_CONFIRMED_DEFECT",
+      "observed": "UNQUALIFIED_CONFIRMED_DEFECT"
+    },
+    {
+      "name": "no formula alias or normalization",
+      "expected": "OUT_OF_SCOPE",
+      "observed": "OUT_OF_SCOPE"
+    },
+    {
+      "name": "wrong logic",
+      "expected": "OUT_OF_SCOPE",
+      "observed": "OUT_OF_SCOPE"
+    },
+    {
+      "name": "wrong route",
+      "expected": "OUT_OF_SCOPE",
+      "observed": "OUT_OF_SCOPE"
+    },
+    {
+      "name": "untested generator",
+      "expected": "OUT_OF_SCOPE",
+      "observed": "OUT_OF_SCOPE"
+    },
+    {
+      "name": "unknown formula",
+      "expected": "OUT_OF_SCOPE",
+      "observed": "OUT_OF_SCOPE"
+    },
+    {
+      "name": "missing profile",
+      "expected": "OUT_OF_SCOPE",
+      "observed": "OUT_OF_SCOPE"
+    },
+    {
+      "name": "missing scope",
+      "expected": "OUT_OF_SCOPE",
+      "observed": "OUT_OF_SCOPE"
+    },
+    {
+      "name": "scope mismatch grammar_sha256",
+      "expected": "OUT_OF_SCOPE",
+      "observed": "OUT_OF_SCOPE"
+    },
+    {
+      "name": "scope mismatch binary_sha256",
+      "expected": "OUT_OF_SCOPE",
+      "observed": "OUT_OF_SCOPE"
+    },
+    {
+      "name": "scope mismatch reference_relation_blob",
+      "expected": "OUT_OF_SCOPE",
+      "observed": "OUT_OF_SCOPE"
+    },
+    {
+      "name": "scope mismatch start_graph",
+      "expected": "OUT_OF_SCOPE",
+      "observed": "OUT_OF_SCOPE"
+    },
+    {
+      "name": "scope mismatch algebra",
+      "expected": "OUT_OF_SCOPE",
+      "observed": "OUT_OF_SCOPE"
+    },
+    {
+      "name": "scope mismatch check_dangling",
+      "expected": "OUT_OF_SCOPE",
+      "observed": "OUT_OF_SCOPE"
+    },
+    {
+      "name": "scope mismatch check_isomorphism",
+      "expected": "OUT_OF_SCOPE",
+      "observed": "OUT_OF_SCOPE"
+    },
+    {
+      "name": "scope mismatch collapse",
+      "expected": "OUT_OF_SCOPE",
+      "observed": "OUT_OF_SCOPE"
+    },
+    {
+      "name": "scope mismatch java_version",
+      "expected": "OUT_OF_SCOPE",
+      "observed": "OUT_OF_SCOPE"
+    },
+    {
+      "name": "scope mismatch gts_mode",
+      "expected": "OUT_OF_SCOPE",
+      "observed": "OUT_OF_SCOPE"
+    }
+  ]
+}

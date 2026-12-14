@@ -1,0 +1,538 @@
+{
+  "status": "PASS_SCOPED_TEMPORAL_CORRESPONDENCE",
+  "checks": 410,
+  "cells": [
+    {
+      "id": "CTL-01",
+      "logic": "CTL",
+      "formula": "AG !twoLeaders",
+      "profile": "N",
+      "verdict": true,
+      "satisfying_states": 240,
+      "qualification": "NATIVE_SCOPED"
+    },
+    {
+      "id": "CTL-02",
+      "logic": "CTL",
+      "formula": "AG EF hasLeader",
+      "profile": "N",
+      "verdict": true,
+      "satisfying_states": 240,
+      "qualification": "NATIVE_SCOPED"
+    },
+    {
+      "id": "CTL-03",
+      "logic": "CTL",
+      "formula": "AF hasLeader",
+      "profile": "N",
+      "verdict": false,
+      "satisfying_states": 120,
+      "qualification": "NATIVE_SCOPED"
+    },
+    {
+      "id": "CTL-04",
+      "logic": "CTL",
+      "formula": "EG !hasLeader",
+      "profile": "N",
+      "verdict": true,
+      "satisfying_states": 120,
+      "qualification": "NATIVE_SCOPED"
+    },
+    {
+      "id": "CTL-05",
+      "logic": "CTL",
+      "formula": "AG (!hasLeader | AG hasLeader)",
+      "profile": "N",
+      "verdict": true,
+      "satisfying_states": 240,
+      "qualification": "NATIVE_SCOPED"
+    },
+    {
+      "id": "CTL-06",
+      "logic": "CTL",
+      "formula": "AG (!hasLeader | hasMsg | AX hasMsg)",
+      "profile": "N",
+      "verdict": false,
+      "satisfying_states": 119,
+      "qualification": "NATIVE_SCOPED"
+    },
+    {
+      "id": "CTL-07",
+      "logic": "CTL",
+      "formula": "EF transformerDeadlock",
+      "profile": "N",
+      "verdict": true,
+      "satisfying_states": 240,
+      "qualification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-08",
+      "logic": "CTL",
+      "formula": "AG !nativeDeadlock",
+      "profile": "N",
+      "verdict": true,
+      "satisfying_states": 240,
+      "qualification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-01",
+      "logic": "LTL",
+      "formula": "G !twoLeaders",
+      "profile": "N",
+      "verdict": true,
+      "qualification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-02",
+      "logic": "LTL",
+      "formula": "F hasLeader",
+      "profile": "N",
+      "verdict": false,
+      "qualification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-03",
+      "logic": "LTL",
+      "formula": "GF hasLeader",
+      "profile": "N",
+      "verdict": false,
+      "qualification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-04",
+      "logic": "LTL",
+      "formula": "G (!hasLeader | G hasLeader)",
+      "profile": "N",
+      "verdict": true,
+      "qualification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-05",
+      "logic": "LTL",
+      "formula": "G (!hasLeader | hasMsg | X hasMsg)",
+      "profile": "N",
+      "verdict": false,
+      "qualification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-06",
+      "logic": "LTL",
+      "formula": "G !transformerDeadlock",
+      "profile": "N",
+      "verdict": false,
+      "qualification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-02",
+      "logic": "LTL",
+      "formula": "F hasLeader",
+      "profile": "WF1_N",
+      "verdict": true,
+      "qualification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-03",
+      "logic": "LTL",
+      "formula": "GF hasLeader",
+      "profile": "WF1_N",
+      "verdict": true,
+      "qualification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-01",
+      "logic": "CTL",
+      "formula": "AG !twoLeaders",
+      "profile": "T",
+      "verdict": true,
+      "satisfying_states": 240,
+      "qualification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-02",
+      "logic": "CTL",
+      "formula": "AG EF hasLeader",
+      "profile": "T",
+      "verdict": true,
+      "satisfying_states": 240,
+      "qualification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-03",
+      "logic": "CTL",
+      "formula": "AF hasLeader",
+      "profile": "T",
+      "verdict": false,
+      "satisfying_states": 120,
+      "qualification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-04",
+      "logic": "CTL",
+      "formula": "EG !hasLeader",
+      "profile": "T",
+      "verdict": true,
+      "satisfying_states": 120,
+      "qualification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-05",
+      "logic": "CTL",
+      "formula": "AG (!hasLeader | AG hasLeader)",
+      "profile": "T",
+      "verdict": true,
+      "satisfying_states": 240,
+      "qualification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-06",
+      "logic": "CTL",
+      "formula": "AG (!hasLeader | hasMsg | AX hasMsg)",
+      "profile": "T",
+      "verdict": true,
+      "satisfying_states": 240,
+      "qualification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-07",
+      "logic": "CTL",
+      "formula": "EF transformerDeadlock",
+      "profile": "T",
+      "verdict": true,
+      "satisfying_states": 240,
+      "qualification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-08",
+      "logic": "CTL",
+      "formula": "AG !nativeDeadlock",
+      "profile": "T",
+      "verdict": true,
+      "satisfying_states": 240,
+      "qualification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-01",
+      "logic": "LTL",
+      "formula": "G !twoLeaders",
+      "profile": "T",
+      "verdict": true,
+      "qualification": "NATIVE_SCOPED"
+    },
+    {
+      "id": "LTL-02",
+      "logic": "LTL",
+      "formula": "F hasLeader",
+      "profile": "T",
+      "verdict": false,
+      "qualification": "NATIVE_SCOPED"
+    },
+    {
+      "id": "LTL-03",
+      "logic": "LTL",
+      "formula": "GF hasLeader",
+      "profile": "T",
+      "verdict": false,
+      "qualification": "NATIVE_SCOPED"
+    },
+    {
+      "id": "LTL-04",
+      "logic": "LTL",
+      "formula": "G (!hasLeader | G hasLeader)",
+      "profile": "T",
+      "verdict": true,
+      "qualification": "NATIVE_SCOPED"
+    },
+    {
+      "id": "LTL-05",
+      "logic": "LTL",
+      "formula": "G (!hasLeader | hasMsg | X hasMsg)",
+      "profile": "T",
+      "verdict": true,
+      "qualification": "NATIVE_SCOPED"
+    },
+    {
+      "id": "LTL-06",
+      "logic": "LTL",
+      "formula": "G !transformerDeadlock",
+      "profile": "T",
+      "verdict": false,
+      "qualification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-02",
+      "logic": "LTL",
+      "formula": "F hasLeader",
+      "profile": "WF1_T",
+      "verdict": true,
+      "qualification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-03",
+      "logic": "LTL",
+      "formula": "GF hasLeader",
+      "profile": "WF1_T",
+      "verdict": true,
+      "qualification": "REFERENCE_ONLY"
+    }
+  ],
+  "fairness": {
+    "N": {
+      "blocked_components": [
+        {
+          "owner": 0,
+          "size": 24,
+          "unmet": {
+            "rule": "create-msg",
+            "message": 1,
+            "phase": 0,
+            "owner": 0
+          }
+        },
+        {
+          "owner": 1,
+          "size": 24,
+          "unmet": {
+            "rule": "forward",
+            "message": 1,
+            "phase": 0,
+            "owner": 1
+          }
+        },
+        {
+          "owner": 2,
+          "size": 24,
+          "unmet": {
+            "rule": "forward",
+            "message": 1,
+            "phase": 0,
+            "owner": 2
+          }
+        },
+        {
+          "owner": 3,
+          "size": 24,
+          "unmet": {
+            "rule": "forward",
+            "message": 1,
+            "phase": 0,
+            "owner": 3
+          }
+        },
+        {
+          "owner": 4,
+          "size": 24,
+          "unmet": {
+            "rule": "leader",
+            "message": 1,
+            "phase": 0,
+            "owner": 4
+          }
+        }
+      ],
+      "nonvacuity": {
+        "prefix": 5,
+        "cycle": 1
+      },
+      "leader_free_message2_cycle": 4,
+      "qualification": "REFERENCE_ONLY"
+    },
+    "T": {
+      "blocked_components": [
+        {
+          "owner": 0,
+          "size": 24,
+          "unmet": {
+            "rule": "create-msg",
+            "message": 1,
+            "phase": 0,
+            "owner": 0
+          }
+        },
+        {
+          "owner": 1,
+          "size": 24,
+          "unmet": {
+            "rule": "forward",
+            "message": 1,
+            "phase": 0,
+            "owner": 1
+          }
+        },
+        {
+          "owner": 2,
+          "size": 24,
+          "unmet": {
+            "rule": "forward",
+            "message": 1,
+            "phase": 0,
+            "owner": 2
+          }
+        },
+        {
+          "owner": 3,
+          "size": 24,
+          "unmet": {
+            "rule": "forward",
+            "message": 1,
+            "phase": 0,
+            "owner": 3
+          }
+        },
+        {
+          "owner": 4,
+          "size": 24,
+          "unmet": {
+            "rule": "leader",
+            "message": 1,
+            "phase": 0,
+            "owner": 4
+          }
+        }
+      ],
+      "nonvacuity": {
+        "prefix": 15,
+        "cycle": 1
+      },
+      "leader_free_message2_cycle": 4,
+      "qualification": "REFERENCE_ONLY"
+    }
+  },
+  "native_witnesses": [
+    {
+      "index": 2,
+      "prefix": 6,
+      "cycle": 2,
+      "kind": "RECONSTRUCTED_NATIVE_PRODUCT",
+      "completion": false
+    },
+    {
+      "index": 3,
+      "prefix": 2,
+      "cycle": 2,
+      "kind": "RECONSTRUCTED_NATIVE_PRODUCT",
+      "completion": false
+    },
+    {
+      "index": 6,
+      "prefix": 20,
+      "cycle": 1,
+      "kind": "RECONSTRUCTED_NATIVE_PRODUCT",
+      "completion": true
+    }
+  ],
+  "totals": {
+    "steps": 949,
+    "appends": 3490,
+    "excess": 292,
+    "repeated": 73,
+    "guards": 4560
+  },
+  "raw_boolean_failures": [
+    "false -> false",
+    "false <- false",
+    "false <- true",
+    "false <-> true",
+    "true -> false",
+    "true <-> false"
+  ],
+  "counts": {
+    "frozen": 32,
+    "native_scoped": 11,
+    "reference_only": 21,
+    "fairness_reference_only": 4,
+    "extra_native_diagnostic": 1
+  },
+  "scope": {
+    "binary_sha256": "c8f879793d0936543963bb849ffc82109cfc6c796c115a42f79db4c50a50bd93",
+    "grammar_sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71",
+    "historical_source_commit": "ef6db92181efb45a4a482c78668d147cf62fc002",
+    "initial": "0,0,0,0,0",
+    "states": 240,
+    "profiles": {
+      "N": 1164,
+      "T": 807
+    },
+    "deadlock": "1,4,4,4,4",
+    "ctl_route": "CTLMarker custom live GTS Model facade",
+    "ltl_route": "LTLStrategy + CycleAcceptor on closed GTS"
+  },
+  "cli": {
+    "ctl_control": "SINGLE_DIAGNOSTIC_PASS",
+    "ltl": "UNQUALIFIED_CONFIRMED_DEFECT"
+  },
+  "adversarial_controls": [
+    {
+      "name": "changed CTL semantic set",
+      "rejected": true,
+      "reason": "native CTL exact set CTL-06"
+    },
+    {
+      "name": "wrong path-profile verdict",
+      "rejected": true,
+      "reason": "reference verdict LTL-05/T"
+    },
+    {
+      "name": "positive frontier open",
+      "rejected": true,
+      "reason": "positive LTL closure receipt"
+    },
+    {
+      "name": "broken native product cycle",
+      "rejected": true,
+      "reason": "native product lasso acceptance"
+    },
+    {
+      "name": "hidden Boolean defect",
+      "rejected": true,
+      "reason": "Boolean receipt false -> false"
+    },
+    {
+      "name": "false CLI result claimed",
+      "rejected": true,
+      "reason": "CLI diagnostics"
+    },
+    {
+      "name": "fair action generalized",
+      "rejected": true,
+      "reason": "fair actions"
+    },
+    {
+      "name": "unaccounted stored occurrence",
+      "rejected": true,
+      "reason": "expansion receipt correspondence"
+    },
+    {
+      "name": "missing frozen cell",
+      "rejected": true,
+      "reason": "Cannot read properties of undefined (reading 'satisfying')"
+    },
+    {
+      "name": "missing native formula",
+      "rejected": true,
+      "reason": "LTL census"
+    },
+    {
+      "name": "wrong grammar identity",
+      "rejected": true,
+      "reason": "archive pins"
+    },
+    {
+      "name": "fair witness broken",
+      "rejected": true,
+      "reason": "semantic lasso fair nonvacuity"
+    }
+  ],
+  "inputs": {
+    "g024a-temporal-contract.json": "7f8df272b92968d193741980376c969277aab207",
+    "g024b-temporal-summary.json": "7204faf46624af6c0723572d2bfab79eb4ed43c8",
+    "g024b-temporal-certificates.json": "a33635615f95fd853f50b7ea0e41409914c9783f",
+    "g024b-temporal-witnesses.json": "399ccdad3ea773829b3a7585b1447846cdc091e6",
+    "historical-strict-dangling-reference-relation.json": "502296b81330c12f25c8f73930865018dbff3468",
+    "GROOVE-G02.4c-hosted-receipt.json": "30f56919bcd395e25c3775e37aa8445c66fef906",
+    "GROOVE-G02.4d-hosted-receipt.json": "7b072829e1ca75e527774ec8b96a41026e8fdd79",
+    "g024d-c01-success-review.json": "ba088541164bc17deaaa1464e39b80f1b4286308",
+    "g024d-hosted-cli-ctl-control.log": "fc05220b685be41605d5d601e79149f2a31aed65",
+    "g024d-hosted-cli-ltl-temporal.log": "9a712ab09570ea800a1a8c681b259969ec3fee8a",
+    "g024d-hosted-cli-ltl-constant.log": "3939c967f832494d9023b31fe08526804d537300"
+  }
+}
