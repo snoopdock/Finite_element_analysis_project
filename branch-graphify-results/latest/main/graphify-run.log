@@ -1,28 +1,28 @@
 [graphify extract] --force: full re-scan, semantic cache reads skipped
-[graphify extract] scanning /tmp/branch-graphify-worktree-gl73an4s/main
+[graphify extract] scanning /tmp/branch-graphify-worktree-4mc7e3_y/main
 [graphify extract] --code-only: skipping 257 non-code file(s) (226 docs, 31 papers, 0 images) — no LLM extraction
-[graphify extract] found 587 code, 0 docs, 0 papers, 0 images
+[graphify extract] found 589 code, 0 docs, 0 papers, 0 images
 [graphify extract] 40 file(s) not classified (no supported extension or shebang), skipped: .git, .gitignore, .gitkeep, BasicTest.lean, Contracts.lean, Convergence.lean (+34 more)
-[graphify extract] AST extraction on 587 code files...
-  AST cache: 0/587 files served from cache (0%); 587 to extract
-  AST extraction: 100/587 uncached files (17%) [4 workers]
-  AST extraction: 200/587 uncached files (34%) [4 workers]
-  AST extraction: 300/587 uncached files (51%) [4 workers]
-  AST extraction: 400/587 uncached files (68%) [4 workers]
-  AST extraction: 500/587 uncached files (85%) [4 workers]
-  AST extraction: 587/587 uncached files (100%) [4 workers]
+[graphify extract] AST extraction on 589 code files...
+  AST cache: 0/589 files served from cache (0%); 589 to extract
+  AST extraction: 100/589 uncached files (16%) [4 workers]
+  AST extraction: 200/589 uncached files (33%) [4 workers]
+  AST extraction: 300/589 uncached files (50%) [4 workers]
+  AST extraction: 400/589 uncached files (67%) [4 workers]
+  AST extraction: 500/589 uncached files (84%) [4 workers]
+  AST extraction: 589/589 uncached files (100%) [4 workers]
   warning: 4 code file(s) yielded no symbols (0.01 MB) — a data file, or source this extractor models no symbols for: audit_engine/semantic_audit/graph/analysis/__init__.py, audit_engine/semantic_audit/graph/queries/__init__.py, docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g024d-c01-success-review.py, pyproject.toml
-[graphify extract] AST extraction incomplete for 2 source(s): /tmp/branch-graphify-worktree-gl73an4s/main/branch-graphify-results/latest/main/graph.json, /tmp/branch-graphify-worktree-gl73an4s/main/branch-graphify-results/latest/stage1-section-uuids/graph.json; failed sources will not replace saved AST records and remain pending for retry.
-[graphify extract] wrote /home/runner/work/_temp/branch-graphify-results/latest/main/graphify-out/graph.json: 8736 nodes, 15229 edges, 537 communities
+[graphify extract] AST extraction incomplete for 2 source(s): /tmp/branch-graphify-worktree-4mc7e3_y/main/branch-graphify-results/latest/main/graph.json, /tmp/branch-graphify-worktree-4mc7e3_y/main/branch-graphify-results/latest/stage1-section-uuids/graph.json; failed sources will not replace saved AST records and remain pending for retry.
+[graphify extract] wrote /home/runner/work/_temp/branch-graphify-results/latest/main/graphify-out/graph.json: 8763 nodes, 15255 edges, 543 communities
 [graphify extract] wrote /home/runner/work/_temp/branch-graphify-results/latest/main/graphify-out/.graphify_analysis.json
 [graphify extract] next: run `graphify cluster-only /home/runner/work/_temp/branch-graphify-results/latest/main` to generate GRAPH_REPORT.md and name communities
 
 
 --- cluster-only ---
 Loading existing graph...
-Graph: 8736 nodes, 15229 edges
+Graph: 8763 nodes, 15255 edges
 Re-clustering...
-Graph has 8736 nodes (above 5000 limit). Building aggregated community view...
-graph.html written (aggregated: 537 community nodes, 891 cross-community edges)
+Graph has 8763 nodes (above 5000 limit). Building aggregated community view...
+graph.html written (aggregated: 543 community nodes, 986 cross-community edges)
 Tip: run with --obsidian for full node-level detail.
-Done - 537 communities. GRAPH_REPORT.md, graph.json and graph.html updated.
+Done - 543 communities. GRAPH_REPORT.md, graph.json and graph.html updated.
