@@ -1,0 +1,47 @@
+{
+  "artifact_sha256": "76eb0973e97671a8e2ec06fc3a050d1180d266d817b37172a74adfd1147e4a85",
+  "log_sha256": "0973f176bf6684d67a7f49e802566c81a63097247790a1eb0a3e5e46a8488aa9",
+  "max_depth": 15,
+  "mutations": {
+    "application anchor mismatch": "application witness correspondence",
+    "blocked admission": "blocked rule census",
+    "closure marker mismatch": "closure markers",
+    "edge-role corruption": "edge role",
+    "false numerical guard": "compiled guard result",
+    "missing compiled proof edge": "compiled LHS edge coverage",
+    "missing preserved edge": "exact preserved edge domain",
+    "open state": "control or status",
+    "query multiplicity": "query existential receipt",
+    "value carrier": "node identity or algebra",
+    "wrong control step": "application witness correspondence",
+    "wrong morphism identity": "partial node map",
+    "wrong proof binding": "anchor restriction",
+    "wrong rule label": "transition class"
+  },
+  "proof_edges": 2788,
+  "proof_nodes": 3962,
+  "property_loops": 358,
+  "reidentified_transitions": 0,
+  "round_records": 16,
+  "state239": [
+    1,
+    4,
+    4,
+    4,
+    4
+  ],
+  "states": 240,
+  "status": "PASS_SCOPED_STRUCTURAL_CORRESPONDENCE",
+  "symmetry": {
+    "create-msg/false": 39,
+    "create-msg/true": 269,
+    "discard/true": 130,
+    "forward/false": 176,
+    "forward/true": 168,
+    "hasLeader/false": 120,
+    "hasMsg/false": 238,
+    "leader/false": 24
+  },
+  "transformer_arcs": 806,
+  "witnesses": 1164
+}
