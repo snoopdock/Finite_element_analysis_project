@@ -1,7 +1,7 @@
 {
   "profile": "G03.3.5",
   "disposition": "PASS_SCOPED_MODERN_GRAPH_AND_TRANSFORMATION_CLOSURE",
-  "repository_admission": "NEW_COMMIT_READBACK_REQUIRED",
+  "repository_admission": "COMMITTED_AND_READBACK_VERIFIED",
   "baseline": "738f54472a456a727c9939f703c2cd3f904e9b77",
   "local_dossier": {
     "sha256": "7318ade317a16a4b7c368f2e0e6823e62b99600640787cfd2d6d9e8ea389d3dc",
@@ -72,5 +72,14 @@
     "production": false,
     "native_jvm_reexecution": false,
     "binary_rebuild": false
+  },
+  "closure_report": {
+    "commit": "4f994a441605d6f5e4c4cba0d62452a4374c024a",
+    "blob": "cf52e5ba128ad407fa7e1416bf9085c7baf21e7e"
+  },
+  "temporal_specification": {
+    "commit": "ae00f0c736351516d8279c6b226556c1308f68e4",
+    "manifest_blob": "277b6d43dc660fb46e1abfe83c5d3b787f5fc392",
+    "status": "SPECIFICATION_FROZEN_NOT_VERDICT"
   }
 }
