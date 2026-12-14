@@ -1,0 +1,381 @@
+{
+  "status": "FAILED_COMPILE_PRESERVE_C02_EVIDENCE",
+  "receipt": {
+    "attempts": [
+      {
+        "curl_exit": 0,
+        "input": "binary",
+        "url": "https://github.com/nl-utwente-groove/code/releases/download/release-8_0_0/groove-8_0_0-bin.zip"
+      },
+      {
+        "accepted": true,
+        "expected": {
+          "bytes": 40844507,
+          "sha256": "faf6e67488dacb7b553c7b2ea49a4d3f02d5cba3617d78de90bd66a9c940b152"
+        },
+        "input": "binary",
+        "observed": {
+          "bytes": 40844507,
+          "sha256": "faf6e67488dacb7b553c7b2ea49a4d3f02d5cba3617d78de90bd66a9c940b152"
+        },
+        "source": "https://github.com/nl-utwente-groove/code/releases/download/release-8_0_0/groove-8_0_0-bin.zip"
+      },
+      {
+        "curl_exit": 0,
+        "input": "grammar",
+        "url": "https://raw.githubusercontent.com/nl-utwente-groove/nl-utwente-groove.github.io/69cd2db92679c5378eeb5e199372d1e265c1cd95/grammars/leader-election.gps.zip"
+      },
+      {
+        "accepted": true,
+        "expected": {
+          "bytes": 8139,
+          "sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71"
+        },
+        "input": "grammar",
+        "observed": {
+          "bytes": 8139,
+          "sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71"
+        },
+        "source": "https://raw.githubusercontent.com/nl-utwente-groove/nl-utwente-groove.github.io/69cd2db92679c5378eeb5e199372d1e265c1cd95/grammars/leader-election.gps.zip"
+      }
+    ],
+    "error": "Modern BFS compilation failed",
+    "expected_inputs": {
+      "binary": {
+        "bytes": 40844507,
+        "sha256": "faf6e67488dacb7b553c7b2ea49a4d3f02d5cba3617d78de90bd66a9c940b152"
+      },
+      "grammar": {
+        "bytes": 8139,
+        "sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71"
+      }
+    },
+    "javac_exit": 1,
+    "probe_classpath": [
+      {
+        "bytes": 6202713,
+        "path": "lib/groove-8.0.0.jar",
+        "sha256": "6b3b71e2973956b972a93aa061448fefbb72cd4d303349ca05bea737252d75b9"
+      },
+      {
+        "bytes": 242337,
+        "path": "lib/opencsv-5.12.0.jar",
+        "sha256": "f1c55d80a92c8ecfe3f15fb71785d5b156f3674cb5b9ad55dcfd378ffeed2960"
+      },
+      {
+        "bytes": 702952,
+        "path": "lib/commons-lang3-3.18.0.jar",
+        "sha256": "4eeeae8d20c078abb64b015ec158add383ac581571cddc45c68f0c9ae0230720"
+      },
+      {
+        "bytes": 259067,
+        "path": "lib/commons-text-1.13.1.jar",
+        "sha256": "76434bd2dd778ab140d84b3c6ffa40c40fe6219909f5ed1d8b8977c5ae8e50c8"
+      },
+      {
+        "bytes": 246806,
+        "path": "lib/commons-beanutils-1.11.0.jar",
+        "sha256": "9e44ba68ec9a3f21286fa2a8bbb003b735c0f69101bb43144b79f4f8aaa74709"
+      },
+      {
+        "bytes": 588337,
+        "path": "lib/commons-collections-3.2.2.jar",
+        "sha256": "eeeae917917144a68a741d4c0dff66aa5c5c5fd85593ff217bced3fc8ca783b8"
+      },
+      {
+        "bytes": 898652,
+        "path": "lib/commons-collections4-4.5.0.jar",
+        "sha256": "00f93263c267be201b8ae521b44a7137271b16688435340bf629db1bac0a5845"
+      },
+      {
+        "bytes": 128941,
+        "path": "lib/jakarta.xml.bind-api-3.0.1.jar",
+        "sha256": "b8fb4bee3ff5b5c1ef77144d8411316018d7bbd41fcf1ede0646f7978546b867"
+      },
+      {
+        "bytes": 62154,
+        "path": "lib/jakarta.activation-2.0.1.jar",
+        "sha256": "b9e24b7dd6e07495562ea96531be3130c96dba4d78e1dfd88adbbdebf4332871"
+      },
+      {
+        "bytes": 139727,
+        "path": "lib/jaxb-core-3.0.2.jar",
+        "sha256": "f9a360b939597643b2676e35fc497afb561d20e8a513128a5c0070366db11bbd"
+      },
+      {
+        "bytes": 72003,
+        "path": "lib/txw2-3.0.2.jar",
+        "sha256": "b4bcf94fb0a759456e2521724513baec94b78e93127544af162e3cff08d93343"
+      },
+      {
+        "bytes": 29896,
+        "path": "lib/istack-commons-runtime-4.0.1.jar",
+        "sha256": "9f91115f449384886f572bd62c8812ee1004273d4b5c85cac65179ad4c16990f"
+      },
+      {
+        "bytes": 913701,
+        "path": "lib/jaxb-runtime-3.0.2.jar",
+        "sha256": "7b3a3784b9c6e343a8d38fc108602ba810177f03f2d8d1e7258b1cef7fd9d4c7"
+      },
+      {
+        "bytes": 1016186,
+        "path": "lib/flatlaf-3.7.2.jar",
+        "sha256": "917aff3963c88d797d0fd9b9ccbd70f7681c101df9d11c59e2bc7a3a6c0fabf4"
+      },
+      {
+        "bytes": 296115,
+        "path": "lib/jgraph-5.13.0.0.jar",
+        "sha256": "e42f37890cbe5129e922363b5da490e267a5491ac080a526825612144e843346"
+      },
+      {
+        "bytes": 417640,
+        "path": "lib/picocli-4.7.7.jar",
+        "sha256": "f86e30fffd10d2b13b8caa8d4b237a7ee61f2ffccf5b1941de718b765d235bf8"
+      },
+      {
+        "bytes": 8067357,
+        "path": "lib/groovy-5.0.7.jar",
+        "sha256": "82a6c00e293aeb98aa66aebfee716de3eb5f110f724471cecf6c306029c57452"
+      },
+      {
+        "bytes": 1340341,
+        "path": "lib/rsyntaxtextarea-3.6.3.jar",
+        "sha256": "5d81946b70a97fa5ea6884295a7fdd2a703cc3b0ef944796c7c696b4395413f6"
+      },
+      {
+        "bytes": 2456317,
+        "path": "lib/antlr-complete-3.5.2.jar",
+        "sha256": "26ca659f47d77384f518cf2b6463892fcd4f0b0d4d8c0de2addf697e63e7326b"
+      },
+      {
+        "bytes": 287425,
+        "path": "lib/gunit-3.5.2.jar",
+        "sha256": "86b863f8f64fee211f91b88789bbad915a2b9e1fcbbaabc63af3bd14627d732a"
+      },
+      {
+        "bytes": 1117248,
+        "path": "lib/antlrworks-1.5.2.jar",
+        "sha256": "34f87993c73b1c68d8c2f097abd3983846b5bf6ccf85a2ed4d284375228b4e89"
+      },
+      {
+        "bytes": 148627,
+        "path": "lib/stringtemplate-3.2.1.jar",
+        "sha256": "f66ce72e965e5301cb0f020e54d2ba6ad76feb91b3cbfc30dbbf00c06a6df6d7"
+      },
+      {
+        "bytes": 118407,
+        "path": "lib/forms-1.2.1.jar",
+        "sha256": "df801e4d1ced23fbabd70d02d685179bf47894a9305787ed3a4dab5b58d030a9"
+      },
+      {
+        "bytes": 27689,
+        "path": "lib/org.eclipse.jdt.annotation-2.2.700.jar",
+        "sha256": "525b777435de57aa8f7d140d552ddc40ad9c6ad753f9d2bab7dd2101de60e431"
+      },
+      {
+        "bytes": 1402973,
+        "path": "lib/org.eclipse.emf.ecore-2.41.0.jar",
+        "sha256": "c2473ebf30c2e8daf446638913257b8c3f5219a35318f3679c234482dd23228b"
+      },
+      {
+        "bytes": 1567821,
+        "path": "lib/org.eclipse.osgi-3.23.100.jar",
+        "sha256": "9164f40fd0b424caf21ca6518186d2af82691f2a8de452f8a7d290b955280a21"
+      },
+      {
+        "bytes": 403427,
+        "path": "lib/org.eclipse.emf.common-2.41.0.jar",
+        "sha256": "754ac9ca2302101c3b1e00cf31fe435b972b1793c46cf321ab628ad50e85b313"
+      },
+      {
+        "bytes": 255045,
+        "path": "lib/org.eclipse.emf.ecore.xmi-2.39.0.jar",
+        "sha256": "f9340cbec677ea84b9dbb35717d62efc188bd8bc45eba11eaf2b7cc606ff413d"
+      },
+      {
+        "bytes": 4286619,
+        "path": "lib/batik-all-1.17.jar",
+        "sha256": "174b616d93ea4dab9a6d0c23c1ab5f146123c0ee2534087931607f9ee1253191"
+      },
+      {
+        "bytes": 85686,
+        "path": "lib/xml-apis-ext-1.3.04.jar",
+        "sha256": "d0b4887dc34d57de49074a58affad439a013d0baffa1a8034f8ef2a5ea191646"
+      },
+      {
+        "bytes": 678189,
+        "path": "lib/xmlgraphics-commons-2.9.jar",
+        "sha256": "2ebd333ab2a624514793c336e3af086608673286fe37ba1e639e0ac3e1b58be2"
+      },
+      {
+        "bytes": 4421451,
+        "path": "lib/fop-core-2.9.jar",
+        "sha256": "1baa3ff38b966cbfbb1577045cdb0c39da2ef39ef337f482642f89c32e84ed0c"
+      },
+      {
+        "bytes": 485992,
+        "path": "lib/batik-anim-1.17.jar",
+        "sha256": "67d9d691ecec857ac3628fbd2167c201940d3c4b65ab7386484ac730cb8cf9ea"
+      },
+      {
+        "bytes": 330640,
+        "path": "lib/batik-css-1.17.jar",
+        "sha256": "dcf9a902bd0c4b1a84ac0561d7b66052bc93381c4923a5bc5602290c1c82b779"
+      },
+      {
+        "bytes": 10244,
+        "path": "lib/batik-ext-1.17.jar",
+        "sha256": "8267fc60b4a5b0f2afa7dcfdad40beb0e723d6a19b66b8e24bc37c2ec6dc5450"
+      },
+      {
+        "bytes": 76812,
+        "path": "lib/batik-parser-1.17.jar",
+        "sha256": "5e448bbfaf6127567f41f698ee25ad79b844363071c12d1175896c78891717d7"
+      },
+      {
+        "bytes": 6670,
+        "path": "lib/batik-shared-resources-1.17.jar",
+        "sha256": "5d74182b9ca19ecd8d4814f2ff4b42a4aeea6e18977e905cc84e8a6f81940c9f"
+      },
+      {
+        "bytes": 230456,
+        "path": "lib/batik-svg-dom-1.17.jar",
+        "sha256": "19347218a490670c4b9d2cd15a45155c1af9f41e77f7eada99eb94dbb90be8e3"
+      },
+      {
+        "bytes": 127142,
+        "path": "lib/batik-util-1.17.jar",
+        "sha256": "a1e4f743c8b80ac682edd4b397faa4ac42de591343036324c80ee8f22973c976"
+      },
+      {
+        "bytes": 8436,
+        "path": "lib/batik-constants-1.17.jar",
+        "sha256": "75db00180bde4ef5caee3916d6f65e5045051d59cf51d57e673c03969d7bbbcd"
+      },
+      {
+        "bytes": 11427,
+        "path": "lib/batik-i18n-1.17.jar",
+        "sha256": "d5a64680363e7b36b3f28c34a3a536d76e847f77cec0740aab7c799a67b52d8b"
+      },
+      {
+        "bytes": 424429,
+        "path": "lib/batik-awt-util-1.17.jar",
+        "sha256": "7fe38f9451eb94575214323261c8192b63f1dfd2610659255fbbbbfde94a2a66"
+      },
+      {
+        "bytes": 704814,
+        "path": "lib/batik-bridge-1.17.jar",
+        "sha256": "3bd027e19a0be2496c2c3950152525c91461a7d081edbd828bb3d2d269ec5870"
+      },
+      {
+        "bytes": 24654,
+        "path": "lib/batik-script-1.17.jar",
+        "sha256": "2ccbb4bd6d5a630fb7d26f0dd3118d4742f7bae0e972ee672130e803f672950c"
+      },
+      {
+        "bytes": 33826,
+        "path": "lib/batik-xml-1.17.jar",
+        "sha256": "fbcc2300066ac4042876c52c327acdf0b515962f1690400ed7a78ed2c0d4c1b4"
+      },
+      {
+        "bytes": 72555,
+        "path": "lib/batik-extension-1.17.jar",
+        "sha256": "618df01da8e4056662add3b0dbcb3a8c6cd46c5b21a48a04d4db7b1dcf193e79"
+      },
+      {
+        "bytes": 192067,
+        "path": "lib/batik-gvt-1.17.jar",
+        "sha256": "93f4e4a844cafc5b3d5731a299bc00cf14404026ddcb1d749d29ca79486b4b90"
+      },
+      {
+        "bytes": 129208,
+        "path": "lib/batik-transcoder-1.17.jar",
+        "sha256": "1f69e986b46e91f707cf13143f4e2e930b9f60a697858dbabdbab5cb86cd5a0f"
+      },
+      {
+        "bytes": 112314,
+        "path": "lib/batik-codec-1.17.jar",
+        "sha256": "6434a48717b69f05986866653e75d52840f812cd2bc27a5bf5d88aee95e4121f"
+      },
+      {
+        "bytes": 44639,
+        "path": "lib/fop-events-2.9.jar",
+        "sha256": "e1d741336a7aab7cfd7f0613c703dec0e931cb1fe0b77380a9748cf445f5ceb6"
+      },
+      {
+        "bytes": 179721,
+        "path": "lib/qdox-1.12.jar",
+        "sha256": "f9d7ad96f70d69e9c06c10e515b878f33810f1ad677cce9f6ae6772778d570ab"
+      },
+      {
+        "bytes": 25725,
+        "path": "lib/fop-util-2.9.jar",
+        "sha256": "7c9cf03e1e3c2af4794312256070829e13f2451bb64c972993c60597993d043f"
+      },
+      {
+        "bytes": 327135,
+        "path": "lib/commons-io-2.11.0.jar",
+        "sha256": "961b2f6d87dbacc5d54abf45ab7a6e2495f89b75598962d8c723cea9bc210908"
+      },
+      {
+        "bytes": 38015,
+        "path": "lib/commons-logging-1.0.4.jar",
+        "sha256": "e94af49749384c11f5aa50e8d0f5fe679be771295b52030338d32843c980351e"
+      },
+      {
+        "bytes": 1567313,
+        "path": "lib/fontbox-2.0.27.jar",
+        "sha256": "dc7429868aaf3d313c524b9aab846a405e89ca4927f35762ca4d1a60bce1d7f4"
+      },
+      {
+        "bytes": 446507,
+        "path": "lib/gnuprologjava-0.2.6.1.jar",
+        "sha256": "17ea399188a41a6b00a00bd6ef187ff63860ffa397642d9265080f59e946f3f0"
+      },
+      {
+        "bytes": 136618,
+        "path": "lib/ltl2buchi-2010.12.1.jar",
+        "sha256": "73a23aa6519123cf0f12aa86596e5071e774f5d7443ab691fc824a643470ccca"
+      },
+      {
+        "bytes": 22328,
+        "path": "lib/groove-gxl-3.0.1.jar",
+        "sha256": "bf4c6f08decf7314f90b52bc22a05ed91a785d71b29b515c4ccee4e2ac4a71e5"
+      }
+    ],
+    "profile": "G03.3.3",
+    "run": {
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_RUN_ID": "49342578388",
+      "GITHUB_SHA": "41467fd34a29730d448dc0d39ae54aa3440b2a8f",
+      "ImageVersion": "20261129.29.1"
+    },
+    "stage": "COMPILE",
+    "status": "FAILED_COMPILE"
+  },
+  "run": 49342578388,
+  "job": 151841647002,
+  "artifact": {
+    "id": 16785386576,
+    "bytes": 20666,
+    "sha256": "012f0e5c2c288758854d36735507ceb41313d03284a75d1a17bd82b4a2af029e",
+    "entries": 19,
+    "crc_verified": true,
+    "independently_rehashed": true,
+    "expires": "2026-12-28T17:02:59Z"
+  },
+  "regressions": {
+    "archive_pins": 8,
+    "classpath": 7,
+    "export_integrity": 13
+  },
+  "scope": "Compile failed before native replay, bounded control or exhaustive exploration. C01 native runtime reconstruction remains unvalidated.",
+  "compiler_diagnostic": [
+    "/home/runner/work/Finite_element_analysis_project/Finite_element_analysis_project/docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/ModernBfs.java:110: error: incompatible types: List<CAP#1> cannot be converted to List<HostNode>",
+    "                .filter(n->!(n instanceof ValueNode)&&!src.nodeSet().contains(n)).toList();",
+    "                                                                                        ^",
+    "  where CAP#1 is a fresh type-variable:",
+    "    CAP#1 extends HostNode from capture of ? extends HostNode",
+    "1 error"
+  ]
+}
