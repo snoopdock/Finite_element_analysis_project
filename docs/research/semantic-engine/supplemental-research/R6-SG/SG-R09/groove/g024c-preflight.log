@@ -1,0 +1,10 @@
+missing marking rejected: state coverage CTL-01
+wrong marking rejected: native marking mismatch CTL-01
+wrong Boolean result rejected: Boolean control mismatch
+missing completion rejected: native execution completion
+wrong mode rejected: native execution completion
+SYNTHETIC live-format preflight only: passed
+native role corruption rejected: native transition role
+open frontier rejected: native closure
+wrong value algebra rejected: node identity or algebra
+8/8 targeted corruptions rejected; no live execution or frozen-file comparison performed by this test.

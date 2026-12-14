@@ -1,0 +1,42 @@
+# G02.4c — Historical native CTL binary preflight and live qualification protocol
+
+2026-12-14 | Separate GROOVE investigation, intended for main only. MDP-HOLD-001 unchanged. Status: OFFLINE_BINARY_CONFIRMED_LIVE_GTS_PENDING. This change package has not been committed or dispatched: repository connector unavailable in the current session, container DNS could not resolve raw.githubusercontent.com. No repository writes performed. Prior G02.4b source/certificate/contract blob identities are retained from the completed investigation, not freshly fetched in this session.
+
+## Evidence and reproducible execution
+
+Exact owner-supplied distribution groove-5_7_0-bin.zip, 32988998 bytes, SHA-256 c8f879793d0936543963bb849ffc82109cfc6c796c115a42f79db4c50a50bd93, independently rehashed. Exact G02.3e artifact groove-g023e-historical-1.zip, SHA-256 0f6413b92dee25062c5eadac27b224b2a55f04cf95790d8ce403897b922c3ef0; 25 unique files, ZIP CRC verified. Its builtin-bfs.log SHA-256 dc685358a2fbd6f3804cc59d6aa4336ac3e0f4802bdd5fc7ac0167a58dc30623. Prior native closure receipt retained. No new historical grammar acquisition or live GTS exploration in this step. Java 21.0.12.1 locally available, not Java 8. Exact HistoricalCtl.java compiled with javac --release 8 against original jars; replay executed twice, including original Generator manifest classpath order, missing historical JUnit 4.8.2 entry excluded (no dependency installation); outputs byte-identical. Actual binary version 5.7.0. Output log SHA-256 1f1a71b07ccccd0d8832363ab13e64e6c22c79065b1ec5d43f9b796f52df70f2. Native class CTLMarker, actual historical Formula.parse(Logic.CTL).toCtlFormula(), custom public Model facade over PlainGraph, constructed from archived transitions including original text(true) labels; this is not live GTSModel or ModelChecker.jar CLI. The formula suite uses only ordinary rule propositions and Boolean constants, no special state markers except initial state designation. Exact label.text() semantics, transition EdgeRole census and Java8 behavior remain live gates. JAR bytecode javap -p -c independently corroborated the suspect source operators: computeImplies copies second operand and fills false bits from first; computeEquiv compares first operand to itself.
+
+Offline replay commands (with exact historic JAR distribution unpacked and its manifest classpath resolved; use platform classpath separator):
+
+    python verify_g024c.py prepare-replay /path/to/groove-g023e-historical-1.zip replay.tsv
+    javac --release 8 -cp <manifest-classpath> -d classes HistoricalCtl.java
+    java -Djava.awt.headless=true -Xmx1024m -cp <classes-and-manifest-classpath> HistoricalCtl replay replay.tsv > replay.log
+    python verify_g024c.py verify-replay /path/to/groove-g023e-historical-1.zip result.json --log replay.log
+    python test_g024c_evidence.py /path/to/groove-g023e-historical-1.zip replay.log
+
+Java8 javac uses -source 8 -target 8 instead of --release. Source files and exact local log, result, and preflight log included. No raw distribution or prior evidence archive duplicated in package.
+
+## Binary-confirmed defect (G02.4a-L02)
+
+12 constant truth-table cases across ->, <-, <-> tested using native parser and CTLMarker, each checked at all 240 states for constant consistency; six violate standard semantics and exactly match predicted defective implementation. Implication and reverse implication both behave as OR; equivalence always true. Explicit safe formulations using !, &, | all 12 mathematically correct. Invalid `AG (` and path-unquantified `F hasLeader` rejected. Raw operators never silently rewritten. Defect is observed on the pinned distributed binary in archive-replay mode under Java21; live Java8 replication pending. Do not generalize to modern GROOVE, LTL translation, or all formula operators. No source patch. Treat raw CTL implication/reverse implication/equivalence as unqualified for this historical profile until corrected/qualified; explicit safe forms have scoped positive evidence. L03/L04 remain for G02.4d; no official MDP OI allocation.
+
+## Actual CTL marking results
+
+240 states and 1164 archived labelled arcs reconstructed. Semantic projection rebuilt independently from actual host node/edge records and checked against exact source-derived product relation (240/806 transformers plus 358 property loops). All states reachable, total relation; direct property census checked. Independent Python fixed-point computation on exact N relation, not native checker output or count-only comparison, matched every native semantic marking. 2160 marking records across three atoms and six primary formulas, 1440 CTL formula-state verdicts. CTL-06 false initially, 119 satisfying states, compared with G02.4b T prediction 240. Exact G02.4b committed certificate file unavailable in session; the offline comparison is against independently recomputed mathematical sets and reported prior predictions, not a claim of fresh exact file comparison. Live verifier requires exact committed file blobs and exact set agreement.
+
+| ID | Formula | Initial | Satisfying |
+|---|---|---|---:|
+| CTL-01 | AG !twoLeaders | true | 240 |
+| CTL-02 | AG EF hasLeader | true | 240 |
+| CTL-03 | AF hasLeader | false | 120 |
+| CTL-04 | EG !hasLeader | true | 120 |
+| CTL-05 | AG (!hasLeader \| AG hasLeader) | true | 240 |
+| CTL-06 | AG (!hasLeader \| hasMsg \| AX hasMsg) | false | 119 |
+
+Atoms hasLeader 120, hasMsg 238, twoLeaders 0, all false initially. Full semantic satisfaction sets in g024c-offline-result.json. Reference-only CTL-07/08 not native targets. No fair CTL/LTL or native LTL verdict.
+
+Eight deliberately corrupted evidence variants rejected: missing marking, wrong marking, wrong Boolean result, missing completion, wrong mode, role corruption, open frontier, wrong value algebra. Last three exercised synthetic live-format adaptation of prior archive (roles inferred, not observed), explicitly not live evidence. Python scripts syntax-compiled; workflow YAML parsed locally (not GitHub runner validation). Historical classpath manifest validated with actual binary. No exact original grammar archive locally, no actual Java8 runtime locally, no hosted acquisition test in this step.
+
+## Remaining live qualification workflow
+
+New .github/workflows/groove_historical_ctl_qualification.yml (workflow_dispatch, main, read-only permissions, pinned actions, 15min). run_g024c.py verifies exact binary and original grammar SHA-256 and byte lengths (pinned university website repository commit 69cd2db92679c5378eeb5e199372d1e265c1cd95); safe extract; unchanged grammar inventory; Java8 only, historical manifest classpath without missing test JUnit; compiler limit 60s, native 180s/1024 MiB, passive native listener caps 1000 state additions and 10000 transition additions, verification 60s. No stopping at expected counts. Controller is a separate small implementation, not an invocation of G02.3e controller or its full requalification suite. Native BFS with NoStateAcceptor bound 0 must exhaust, no open states, no residual matches, all state status/type checks and actual runtime profile. New live exporter preserves raw typed graph carriers, control texts, actual role, actual label.text(), direct query census, exact state/transition identity in run and all native marks. Check native transformer/property edge roles explicitly (expected BINARY 806, FLAG 358), exact relation and per-state mark sets. Actual CTLMarker through custom live Model facade (not private GTSModel, no arbitrary special-label support); CLI route remains unqualified. Raw operator diagnostics separate from primary suite; successful scoped receipt requires actual defect pattern and all safe controls, not a claim defective operators are mathematically correct. Full native transition proof/morphism validation is inherited from prior qualified relation, not repeated by this CTL-specific exporter; exact projected transition multiplicity and carriers checked anew. Frozen input identities: contract 7f8df272b92968d193741980376c969277aab207, relation 502296b81330c12f25c8f73930865018dbff3468, G02.4b certificate a33635615f95fd853f50b7ea0e41409914c9783f. Verify all three exact Git blobs from dispatched checkout, compare full marks against independent Python result and exact frozen N sets. Any acquisition/closure/parser/mismatch/timeout fails qualification; always upload evidence. Stage1, previous code, frozen MDP and native grammar not modified by package. Hosted execution and review required before G02.4c closure or G02.4d.
