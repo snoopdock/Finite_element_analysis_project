@@ -109,7 +109,8 @@ public class HistoricalNacDiagnostic extends HistoricalAdmission {
             Set<String> onGts=direct("direct-on-gts-host",selected.getGraph());
             Set<String> viaGts=gtsCensus("fresh-gts",selected);
             System.out.println("NAC_PATH_COMPARISON\t"+reused+"\t"+isolated+"\t"+onGts+"\t"+viaGts);
-            // No acceptance of the old uniqueness assumption is inferred from this diagnostic.
+            require(reused.equals(rows("P1:M1","P2:M2","P3:M3","P4:M4"))&&isolated.equals(reused),"C04 symbolic negative control reproduces duplicate");
+            require(onGts.equals(rows("P1:M1","P3:M3","P4:M4"))&&viaGts.equals(onGts),"C04 concrete GTS control excludes duplicate");
             System.out.println("NAC_C03_DIAGNOSTIC_COMPLETE");
         } finally {grammar=original;}
     }

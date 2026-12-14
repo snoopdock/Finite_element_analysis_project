@@ -137,6 +137,7 @@ def main():
             marker=re.findall(r'^G02\.2_PASS\tchecks=(\d+)\tapplications=(\d+)\tGTS_initial_matches=(\d+)$',log,re.M)
             receipt['nac_diagnostic_complete']=log.splitlines().count('NAC_C03_DIAGNOSTIC_COMPLETE')==1
             receipt['nac_census']=[line for line in log.splitlines() if line.startswith(('NAC_CENSUS\t','NAC_GTS_CENSUS\t','NAC_PATH_COMPARISON\t'))]
+            receipt['algebra_boundary_complete']=log.splitlines().count('C04_ALGEBRA_BOUNDARY_PASS')==1
             receipt['native_exit']=rc
             if rc or not receipt['grammar_unchanged'] or len(marker)!=1:raise RuntimeError('Native admission not established; examine log and grammar diff')
             checks,applications,gts=map(int,marker[0])
@@ -148,11 +149,12 @@ def main():
                 'synthetic-discard2\tdiscard2\traw=1\tadmitted=0']
             alias=re.findall(r'^ALIAS_CLASS\t(.+)$',log,re.M)
             if (checks<35 or not 0<applications<=200 or gts!=4 or dangling!=expected_dangling
+                    or not receipt['nac_diagnostic_complete'] or not receipt['algebra_boundary_complete']
                     or alias!=['RAW_ENDPOINT_ALIAS_BLOCKED_BY_DANGLING']):
                 raise RuntimeError('Probe coverage or dangling obstruction not established')
             receipt.update(status='PASS_SCOPED_HISTORICAL_ADMISSION',checks=checks,applications=applications,
                            gts_initial_matches=gts,alias_class=alias,dangling_probes=dangling,
-                           semantic_profile='original-grammar-strict-dangling-C02',stage='COMPLETE')
+                           semantic_profile='original-grammar-configured-algebra-strict-dangling-C04',stage='COMPLETE')
     except Exception as exc:
         receipt.update(status='FAILED_'+receipt['stage'],error=str(exc))
     finally:

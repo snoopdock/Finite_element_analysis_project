@@ -5,6 +5,7 @@ import groove.grammar.model.*;
 import groove.grammar.host.*;
 import groove.grammar.type.*;
 import groove.graph.EdgeRole;
+import groove.algebra.AlgebraFamily;
 import groove.grammar.rule.*;
 import groove.match.TreeMatch;
 import groove.transform.*;
@@ -15,6 +16,13 @@ import java.util.*;
 public class HistoricalAdmission {
     static int checks=0, applications=0;
     static Grammar grammar;
+    static boolean executableOnly=false;
+    static void assertFamily(HostGraph h,AlgebraFamily family,String label){
+        int values=0;
+        for(HostNode n:h.nodeSet())if(n instanceof ValueNode){ValueNode v=(ValueNode)n;require(v.getAlgebra()==family.getAlgebra(v.getSort()),label+" algebra "+v);values++;}
+        require(values>0,label+" nonvacuous value carrier");
+    }
+    static void executable(HostGraph h,String label){if(executableOnly)assertFamily(h,grammar.getProperties().getAlgebraFamily(),label);}
     static final int CAP=200;
     static void require(boolean ok,String msg) {
         if(!ok) throw new IllegalStateException(msg);
@@ -74,12 +82,13 @@ public class HistoricalAdmission {
     }
     static List<HostGraph> targets(String label,HostGraph h,String name){
         List<HostGraph> result=new ArrayList<HostGraph>();
+        executable(h,label+" source");
         Collection<Proof> matches=rule(name).getAllMatches(h,null);
         System.out.println("MATCHES\t"+label+"\t"+name+"\t"+matches.size());
         for(Proof p:matches){
             if(++applications>CAP)throw new IllegalStateException("application budget exceeded");
             RuleApplication app=new RuleApplication(p.newEvent(new groove.transform.Record(grammar,h.getFactory())),h);
-            HostGraph t=app.getTarget(); project(t);result.add(t);
+            HostGraph t=app.getTarget(); executable(t,label+" target");project(t);result.add(t);
             System.out.println("WITNESS\t"+label+"\t"+name+"\t"+p.getPatternMap()+"\t"+app.getMorphism()+"\t"+project(t));
         }
         return result;
@@ -92,6 +101,7 @@ public class HistoricalAdmission {
         HostGraph t=matches.get(0);dump(label,t);return t;
     }
     static void count(HostGraph h,String name,int expected){
+        executable(h,name+" query host");
         int n=rule(name).getAllMatches(h,null).size();System.out.println("OBSERVE\t"+name+"\t"+n);
         require(n==expected,name+" expected match count "+expected);
     }
@@ -103,6 +113,7 @@ public class HistoricalAdmission {
     static Set<String> deleted(Set<String> s,int pred,int victim,int succ){return change(s,new String[]{"P"+pred+">next>P"+victim,"P"+victim+">next>P"+succ,"P"+victim,"P"+victim+":follower"},"P"+pred+">next>P"+succ);}
     // Raw condition matches are diagnostic only. Never apply a rejected map.
     static void blockedCandidates(String label,HostGraph h,String name,Map<Integer,Set<String>> expected,boolean endpointAlias){
+        executable(h,label+" dangling host");
         Rule r=rule(name);Map<Integer,Set<String>> actual=new TreeMap<Integer,Set<String>>();
         List<TreeMatch> raw=r.getMatcher(h.isSimple()).findAll(h,null);
         require(r.getEraserNodes().length==1,label+" exactly one eraser node");
@@ -164,14 +175,35 @@ public class HistoricalAdmission {
         TypeGraph type=grammar.getTypeGraph();for(TypeNode n:type.nodeSet())System.out.println("TYPE_NODE\t"+n.label().toParsableString());
         for(TypeEdge e:type.edgeSet())System.out.println("TYPE_EDGE\t"+e.source().label().toParsableString()+"\t"+e.label().toParsableString()+"\t"+e.target().label().toParsableString());
         require(!type.isImplicit()&&type.getNode("type:Proc")!=null&&type.getNode("type:Msg")!=null&&type.getNode("type:Counter")!=null,"explicit type carrier");
-        HostGraph start=grammar.getStartGraph();dump("start",start);
+        HostGraph resource=grammar.getStartGraph();
+        require(props.getAlgebraFamily()==AlgebraFamily.DEFAULT,"effective Java algebra");
+        assertFamily(resource,AlgebraFamily.TERM,"resource");
+        List<String> resourceBefore=HistoricalNacDiagnostic.snapshot(resource);
+        HostGraph start=resource.clone(props.getAlgebraFamily());start.setFixed();
+        executableOnly=true;executable(start,"execution-start");dump("start",start);
+        require(project(resource).equals(project(start)),"algebra conversion preserves initial projection");
+        require(HistoricalNacDiagnostic.snapshot(resource).equals(resourceBefore),"resource unchanged by conversion");
         Set<String> s=rows("C","C:count=4","P1","P2","P3","P4","P1:follower","P2:follower","P3:follower","P4:follower","P1>next>P2","P2>next>P3","P3>next>P4","P4>next>P1");
         require(project(start).equals(s),"exact initial projected ring");
         for(String n:new String[]{"first-proc","forward","discard","discard2","leader","hasLeader","hasMsg","twoLeaders"})count(start,n,0);
         census(start,"create-msg",createExpected(s,1,2,3,4));
         blockedCandidates("initial-delete",start,"del-proc",blocked(1,2,3,4),false);
         Set<String> s2=change(s,new String[]{},"M2","P2>has>M2");HostGraph h=select("create2",start,"create-msg",s2);count(h,"hasMsg",1);
-        HistoricalNacDiagnostic.investigate(args[0],h,s,s2);
+        // Preserve the C03 counterexample on its original, symbolic resource path.
+        executableOnly=false;
+        try {
+            HostGraph symbolicHeld=select("symbolic-create2",resource,"create-msg",s2);
+            assertFamily(symbolicHeld,AlgebraFamily.TERM,"symbolic-held");
+            HistoricalNacDiagnostic.investigate(args[0],symbolicHeld,s,s2);
+            HostGraph converted=symbolicHeld.clone(props.getAlgebraFamily());converted.setFixed();
+            assertFamily(converted,AlgebraFamily.DEFAULT,"converted-held");
+            require(project(converted).equals(s2),"held graph conversion preserves projection");
+            Set<String> convertedDeltas=HistoricalNacDiagnostic.direct("converted-symbolic-host",converted);
+            Set<String> executableDeltas=HistoricalNacDiagnostic.direct("normalised-direct",h);
+            require(convertedDeltas.equals(rows("P1:M1","P3:M3","P4:M4"))&&executableDeltas.equals(convertedDeltas),"algebra conversion restores expected NAC admission");
+            System.out.println("C04_ALGEBRA_BOUNDARY_PASS");
+        } finally {executableOnly=true;}
+        executable(h,"normalised-held");
         census(h,"create-msg",createExpected(s2,1,3,4));Map<Integer,Set<String>> held=blocked(1,2,3,4);held.put(2,rows("nr","has"));blockedCandidates("delete-with-message",h,"del-proc",held,false);
         Set<String> s3=change(s2,new String[]{"P2>has>M2"},"P3>has>M2");h=select("forward2-to3",h,"forward",s3);census(h,"create-msg",createExpected(s3,1,3,4));
         Set<String> s4=change(s3,new String[]{"P3>has>M2"},"P4>has>M2");h=select("forward2-to4",h,"forward",s4);
@@ -191,13 +223,13 @@ public class HistoricalAdmission {
         require(project(discardFixture).equals(change(project(withMessage),new String[]{},"P4>next>P1")),"synthetic discard2 structure");
         dump("synthetic-discard2",discardFixture);blockedCandidates("synthetic-discard2",discardFixture,"discard2",blocked(4),false);
         require(project(start).equals(s)&&project(h).equals(e),"original source graphs unchanged by synthetic diagnostics");
-        GTS gts=new GTS(grammar);GraphState gs=gts.startState();require(project(gs.getGraph()).equals(s),"GTS initial host agrees");
+        GTS gts=new GTS(grammar);GraphState gs=gts.startState();executable(gs.getGraph(),"GTS start");require(project(gs.getGraph()).equals(s),"GTS initial host agrees");
         Set<Set<String>> expectedGts=createExpected(s,1,2,3,4);
         Set<Set<String>> actualGts=new HashSet<Set<String>>();int nGts=0;
         for(MatchResult m:new ArrayList<MatchResult>(gs.getMatches())){
             if(++applications>CAP)throw new IllegalStateException("application budget exceeded");
             String n=m.getAction().getQualName().toString();require(n.equals("create-msg"),"initial GTS action is create-msg");System.out.println("GTS_MATCH\t"+n+"\t"+m.getEvent().getAnchorMap());
-            RuleTransition t=gs.applyMatch(m);require(!t.target().isError(),"GTS target not error");actualGts.add(project(t.target().getGraph()));nGts++;
+            RuleTransition t=gs.applyMatch(m);require(!t.target().isError(),"GTS target not error");executable(t.target().getGraph(),"GTS target");actualGts.add(project(t.target().getGraph()));nGts++;
         }
         require(nGts==4&&actualGts.equals(expectedGts),"native GTS initial outgoing successor coverage");
         System.out.println("G02.2_PASS\tchecks="+checks+"\tapplications="+applications+"\tGTS_initial_matches="+nGts);
