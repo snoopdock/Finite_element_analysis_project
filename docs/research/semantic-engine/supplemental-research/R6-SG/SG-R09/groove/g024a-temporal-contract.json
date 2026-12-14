@@ -1,0 +1,270 @@
+{
+  "schema": "G02.4a-temporal-contract-v1",
+  "status": "SPECIFIED_PENDING_EXECUTABLE_AND_NATIVE_VERIFICATION",
+  "baseline": {
+    "qualification_commit": "14a84ad5096ac5bd9f4a35cf7a0d24631ebdc576",
+    "reference_git_blob": "502296b81330c12f25c8f73930865018dbff3468",
+    "grammar_sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71",
+    "binary_sha256": "c8f879793d0936543963bb849ffc82109cfc6c796c115a42f79db4c50a50bd93",
+    "historical_source_commit": "ef6db92181efb45a4a482c78668d147cf62fc002",
+    "states": 240,
+    "transformer_arcs": 806,
+    "property_loops": 358,
+    "initial": "0,0,0,0,0",
+    "transformer_deadlock": "1,4,4,4,4"
+  },
+  "profiles": {
+    "N": {
+      "description": "Native full relation; 806 transformer arcs plus 358 observed property loops; no artificial loops; universal infinite paths; no fairness.",
+      "native_route": "CTL GTSModel + CTLMarker (source-derived, binary qualification pending)",
+      "edges": 1164
+    },
+    "T": {
+      "description": "Transformer relation, plus one artificial completion loop at transformer deadlock; infinite paths; no fairness. Property truth retained.",
+      "native_route": "LTLStrategy binary-edge progression + final-state artificial self-loop (source-derived, binary qualification pending)",
+      "edges": 807
+    },
+    "WF1_N": {
+      "description": "N restricted to weakly fair paths for individually identified pre-election message-1 actions.",
+      "base": "N",
+      "fairness": "For each action a: FG enabled(a) implies GF taken(a)."
+    },
+    "WF1_T": {
+      "description": "T restricted to weakly fair paths for individually identified pre-election message-1 actions.",
+      "base": "T",
+      "fairness": "For each action a: FG enabled(a) implies GF taken(a)."
+    }
+  },
+  "atoms": {
+    "hasLeader": "b=1",
+    "hasMsg": "some owner is nonzero",
+    "twoLeaders": "false on qualified carrier",
+    "transformerDeadlock": "no outgoing transformer before completion",
+    "nativeDeadlock": "no outgoing native edge before completion",
+    "enabledRule": "exists outgoing actual transformer with that rule; not chosen action"
+  },
+  "fair_actions": [
+    {
+      "rule": "create-msg",
+      "message": 1,
+      "phase": 0,
+      "owner": 0
+    },
+    {
+      "rule": "forward",
+      "message": 1,
+      "phase": 0,
+      "owner": 1
+    },
+    {
+      "rule": "forward",
+      "message": 1,
+      "phase": 0,
+      "owner": 2
+    },
+    {
+      "rule": "forward",
+      "message": 1,
+      "phase": 0,
+      "owner": 3
+    },
+    {
+      "rule": "leader",
+      "message": 1,
+      "phase": 0,
+      "owner": 4
+    }
+  ],
+  "properties": [
+    {
+      "id": "CTL-01",
+      "logic": "CTL",
+      "formula": "AG !twoLeaders",
+      "expected": {
+        "N": true,
+        "T": true
+      },
+      "basis": "no state has two leaders"
+    },
+    {
+      "id": "CTL-02",
+      "logic": "CTL",
+      "formula": "AG EF hasLeader",
+      "expected": {
+        "N": true,
+        "T": true
+      },
+      "basis": "from every pre-election configuration create/advance/elect message 1; already-elected states satisfy EF at time zero"
+    },
+    {
+      "id": "CTL-03",
+      "logic": "CTL",
+      "formula": "AF hasLeader",
+      "expected": {
+        "N": false,
+        "T": false
+      },
+      "basis": "repeat create/forward/forward/discard of message 2"
+    },
+    {
+      "id": "CTL-04",
+      "logic": "CTL",
+      "formula": "EG !hasLeader",
+      "expected": {
+        "N": true,
+        "T": true
+      },
+      "basis": "same leader-free infinite path"
+    },
+    {
+      "id": "CTL-05",
+      "logic": "CTL",
+      "formula": "AG (!hasLeader | AG hasLeader)",
+      "expected": {
+        "N": true,
+        "T": true
+      },
+      "basis": "leader flag irreversible"
+    },
+    {
+      "id": "CTL-06",
+      "logic": "CTL",
+      "formula": "AG (!hasLeader | hasMsg | AX hasMsg)",
+      "expected": {
+        "N": false,
+        "T": true
+      },
+      "basis": "post-election empty state has a property loop in N, but every transformer successor creates a message in T"
+    },
+    {
+      "id": "CTL-07",
+      "logic": "CTL",
+      "formula": "EF transformerDeadlock",
+      "expected": {
+        "N": true,
+        "T": true
+      },
+      "route": "reference_only",
+      "basis": "all messages can accumulate at P4 after election"
+    },
+    {
+      "id": "CTL-08",
+      "logic": "CTL",
+      "formula": "AG !nativeDeadlock",
+      "expected": {
+        "N": true,
+        "T": true
+      },
+      "route": "reference_only",
+      "basis": "native relation has no zero-outdegree state; atom fixed before completion"
+    },
+    {
+      "id": "LTL-01",
+      "logic": "LTL",
+      "formula": "G !twoLeaders",
+      "expected": {
+        "N": true,
+        "T": true
+      },
+      "basis": "invariant"
+    },
+    {
+      "id": "LTL-02",
+      "logic": "LTL",
+      "formula": "F hasLeader",
+      "expected": {
+        "N": false,
+        "T": false,
+        "WF1_N": true,
+        "WF1_T": true
+      },
+      "basis": "leader-free cycle; weak fairness on individual message-1 actions forces election"
+    },
+    {
+      "id": "LTL-03",
+      "logic": "LTL",
+      "formula": "GF hasLeader",
+      "expected": {
+        "N": false,
+        "T": false,
+        "WF1_N": true,
+        "WF1_T": true
+      },
+      "basis": "irreversible leader and LTL-02"
+    },
+    {
+      "id": "LTL-04",
+      "logic": "LTL",
+      "formula": "G (!hasLeader | G hasLeader)",
+      "expected": {
+        "N": true,
+        "T": true
+      },
+      "basis": "irreversible leader"
+    },
+    {
+      "id": "LTL-05",
+      "logic": "LTL",
+      "formula": "G (!hasLeader | hasMsg | X hasMsg)",
+      "expected": {
+        "N": false,
+        "T": true
+      },
+      "basis": "post-election empty state; native loop versus compulsory creation in T"
+    },
+    {
+      "id": "LTL-06",
+      "logic": "LTL",
+      "formula": "G !transformerDeadlock",
+      "expected": {
+        "N": false,
+        "T": false
+      },
+      "route": "reference_only",
+      "basis": "reachable transformer deadlock persists under both path relations"
+    }
+  ],
+  "native_operator_controls": {
+    "logic": "CTL",
+    "mandatory": [
+      {
+        "formula": "false -> false",
+        "standard": true,
+        "source_prediction": false
+      },
+      {
+        "formula": "true -> false",
+        "standard": false,
+        "source_prediction": true
+      },
+      {
+        "formula": "true <-> false",
+        "standard": false,
+        "source_prediction": true
+      },
+      {
+        "formula": "false <-> true",
+        "standard": false,
+        "source_prediction": true
+      },
+      {
+        "formula": "!false | false",
+        "standard": true,
+        "source_prediction": true
+      },
+      {
+        "formula": "!true | false",
+        "standard": false,
+        "source_prediction": false
+      }
+    ],
+    "rule": "run raw operators as separate diagnostics, record discrepancies, use ! & | for primary suite; never rewrite and claim original native operator passed"
+  },
+  "witness_contract": {
+    "reachability": "run-qualified native IDs plus semantic keys, labelled edges, initial prefix; check each edge against frozen relation",
+    "infinite": "finite prefix and nonempty cycle with exact closure and proposition trace; mark native property vs synthetic completion",
+    "fairness": "evaluate enabled and taken on entire repeated cycle; distinguish rule name from rule-instance action",
+    "positive": "complete satisfying-state sets / fixed point iterations for CTL; exhaustive finite product or checked property-specific SCC certificate for supported LTL fragment; no general LTL claim",
+    "unknown": "parser error, nonclosure, bound, timeout, interruption, missing witness, semantic mismatch, unsupported property; never infer satisfied from empty output or exit 0"
+  }
+}
