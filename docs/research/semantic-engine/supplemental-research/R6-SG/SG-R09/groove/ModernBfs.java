@@ -106,7 +106,7 @@ public class ModernBfs {
             need(app.getRule().getQualName().toString().equals("create-msg")&&creators.length==1,
                 "unsupported creator coanchor cardinality");
             HostGraph src=app.getSource(),dst=app.getTarget();
-            List<HostNode> added=dst.nodeSet().stream()
+            List<? extends HostNode> added=dst.nodeSet().stream()
                 .filter(n->!(n instanceof ValueNode)&&!src.nodeSet().contains(n)).toList();
             need(added.size()==1&&added.get(0).getType().equals(creators[0].getType())
                 &&added.get(0).getType().label().text().equals("Msg"),"unique native created Msg");
