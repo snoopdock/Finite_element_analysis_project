@@ -1,0 +1,28 @@
+# G03.3.4a — Exact native core graph and action correspondence
+
+2026-12-14 | Supplemental GROOVE research on main; MDP-HOLD-001 unchanged. Disposition PASS_EXACT_NATIVE_CORE_RELATIONS. This is the first bounded subgate of G03.3.4, not complete morphism/property-proof qualification.
+
+Input: G03.3.3 successful artifact 16791064559, SHA256 a284f7f3ee30ddcfebe9d2ae4fb5a7971ad2bc4124261712fc8cd41849d0eeaf, run 49356535149, job 151891779033. See [native closure result](GROOVE-G03.3.3-hosted-closure-result.md). [compare_modern_core.py](compare_modern_core.py) Git blob 6809890f522f2eed0e4ac69a68a9cb85b8e65b3c (local git hash-object matches repository readback); independent Python parser executed on downloaded artifact. [Result JSON](GROOVE-G03.3.4a-core-correspondence-result.json). Uses only typed native records and frozen reference fingerprints, not mathematical transition generation. Requires exact qualified artifact hash and ZIP CRC/unique entries. C03 independent integrity verifier separately rerun and passed. No new JVM execution.
+
+## Graph and control projection
+
+All 4897 raw graph inventories (1081 retained state graphs, 3816 native direct targets) interpreted with explicit object type, stored int value and symbol, attribute coverage, typed flags, edge roles, endpoints, unique semantic IDs and shared value identity. Counter exactly 4, process flags complete, ring/path topology matches carrier invariants, one holder per live message, holder ID >= message ID, leader is minimal live process if elected. No discarded structural row, unused value node or unsupported label accepted. 1081 unique retained canonical state keys, all reachable from actual initial state. Two prime/actual frame-and-stack classes, common prime frame, both stacks empty, final control class agrees with transformer deadlock. This is a scoped observed control projection, not arbitrary controlled-grammar equivalence.
+
+## Action and property comparison
+
+Read actual native rule-local match node numbers to reconstruct semantic binding from source graph's process/message IDs. Verify rule image types, creation number binding, numeric guard operands and predicate, explicit native off-graph Boolean evidence. Independently construct (source key, rule, binding, target key) rows from direct native proofs and actual GTS transitions; exact Counter equality, 3816 distinct occurrences, no duplicate row. Compare ASCII lexical sorted headerless UTF-8 LF TSV blobs to frozen mathematical references. The projection does not depend on arbitrary native state IDs. Results:
+
+| Relation | Rows | Exact Git blob |
+|---|---:|---|
+| Native action occurrence rows | 3816 | 91f74937e9d296bde24142bdc0868f638d967ad7 |
+| Rule-labelled transformer support | 3804 | c68692a4c9edaa78fb8644dd4d9c984a67f51817 |
+| Property truth-labelled loops | 1590 | 930ff557f5e2dbb4035be7659214ddf70f14e634 |
+| Artificial deadlock-completion loops | 33 | 7d362ef862ce3152d97277021307be348a9f6919 |
+| State key / three structural property binding counts / shortest depth | 1081 | 49751b94b1ddb2796e44ff0071145569fbdd31ec |
+
+Four full relation blobs are exactly G03.3.2 frozen files. State projection is obtained independently from first five columns of frozen state TSV (full blob f4d9b4a7326cc3d37a65a855233656d8bd11fa90): fetched pinned file, recomputed full Git blob and projected sorted rows with separate V8 SHA1 implementation tested against abc known vector. Projection fingerprint exactly matches Python native projection. Parent selection not re-derived here: prior reference contains deterministic shortest-parent tie-breaking; full native action equality and shortest-depth equality support existence, not a new claim of identical native traversal order. Reference support/property/completion blobs also recomputed from fetched text independently. No alteration of frozen reference. Comparison uses Git blob identity as content fingerprint, not formal proof of hash collision impossibility.
+
+Native shortest distance layers 0..15 = 1,8,27,54,80,111,128,138,137,123,106,76,52,28,10,2. All 33 native final states coincide with transformer deadlocks. Property truth support obtained independently from native graph structure and matches exact FLAG transition relation; direct native property proof presence equivalent to truth. Structural candidate binding totals 540/2620/0, native admitted proof counts 540/1050/0. No completion loop counted as native transition. G03.3-L04 exact transformer binding/event/support relation now established within original grammar profile; G03.3-L07 denominator difference preserved, cause remains open. Native graph and action set agreement is stronger than aggregate counts; no temporal verdict yet.
+
+## Remaining scope
+Complete G03.3.4 requires independent verification of native edge-match incidence and label roles, surviving node/edge morphism semantics, actual comatch relations and symmetry/target-collapse representation; property proof identity and anchoring mechanism must be investigated rather than inferring from count equality. Core comparator intentionally does not assert these checks, nor general-purpose rule/node numbering equivalence, source-to-binary rebuild or fresh native reexecution. Comparator executed successfully on exact frozen artifact; no new corruption suite for this comparator yet. 19 C03 verifier tests remain distinct. Next gate G03.3.4b witness semantics/property quotient examination, then G03.3.5 consolidated dossier, G03.4 temporal qualification. No new workflow required for this artifact-based subgate, no production or stage1 changes, no official MDP OI allocation or resumption.
