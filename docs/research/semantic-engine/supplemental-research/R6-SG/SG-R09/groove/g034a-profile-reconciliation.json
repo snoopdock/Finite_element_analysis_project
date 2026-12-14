@@ -1,0 +1,55 @@
+{
+  "status": "PASS_TEMPORAL_INPUT_PROFILE_RECONCILIATION",
+  "source_commit": "4f994a441605d6f5e4c4cba0d62452a4374c024a",
+  "input_blobs": {
+    "modern-reachable-states.tsv": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+    "modern-reachable-actions.tsv": "91f74937e9d296bde24142bdc0868f638d967ad7",
+    "modern-reachable-support.tsv": "c68692a4c9edaa78fb8644dd4d9c984a67f51817",
+    "modern-reachable-properties.tsv": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+    "modern-reachable-completion.tsv": "7d362ef862ce3152d97277021307be348a9f6919",
+    "g024a-temporal-contract.json": "7f8df272b92968d193741980376c969277aab207"
+  },
+  "profiles": {
+    "A_RAW": {
+      "labelled_support": 3804,
+      "unlabelled_pairs": 3804,
+      "zero_outdegree": 33,
+      "reachable": 1081
+    },
+    "N_RAW": {
+      "labelled_support": 5394,
+      "unlabelled_pairs": 4847,
+      "zero_outdegree": 1,
+      "reachable": 1081
+    },
+    "T": {
+      "labelled_support": 3837,
+      "unlabelled_pairs": 3837,
+      "zero_outdegree": 0,
+      "reachable": 1081
+    },
+    "N_TOTAL": {
+      "labelled_support": 5395,
+      "unlabelled_pairs": 4848,
+      "zero_outdegree": 0,
+      "reachable": 1081
+    }
+  },
+  "transformer_deadlocks": 33,
+  "native_deadlocks": [
+    "-|0|0000"
+  ],
+  "observation_completion": [
+    [
+      "-|0|0000",
+      "native-deadlock-completion",
+      "-|0|0000"
+    ]
+  ],
+  "property_truth": {
+    "hasLeader": 540,
+    "hasMsg": 1050,
+    "twoLeaders": 0
+  },
+  "scope": "Executed V8 relation reconciliation from pinned frozen data, already exactly matched native artifact at G03.3.4. No temporal formulas evaluated or JVM run."
+}
