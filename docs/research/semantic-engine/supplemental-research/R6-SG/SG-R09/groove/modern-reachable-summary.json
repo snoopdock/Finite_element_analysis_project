@@ -1,0 +1,195 @@
+{
+  "status": "PASS_CONDITIONAL_REACHABLE_REFERENCE_NOT_NATIVE",
+  "initial": "1234|0|0000",
+  "states": 1081,
+  "actionOccurrences": 3816,
+  "labelledSupport": 3804,
+  "unlabelledSupport": 3804,
+  "byPopulation": {
+    "0": 1,
+    "1": 60,
+    "2": 300,
+    "3": 480,
+    "4": 240
+  },
+  "byElection": {
+    "0": 541,
+    "1": 540
+  },
+  "ruleCounts": {
+    "add-proc": 0,
+    "first-proc": 0,
+    "create-msg": 1108,
+    "del-proc": 850,
+    "forward": 1208,
+    "discard": 501,
+    "discard2": 0,
+    "leader": 149
+  },
+  "propertyTruth": {
+    "hasLeader": 540,
+    "hasMsg": 1050,
+    "twoLeaders": 0
+  },
+  "propertyBindingCounts": {
+    "hasLeader": 540,
+    "hasMsg": 2620,
+    "twoLeaders": 0
+  },
+  "propertyLoopSupport": 1590,
+  "transformerSelfLoopOccurrences": 34,
+  "transformerSelfLoopSupport": 22,
+  "transformerSelfLoopStates": 22,
+  "transformerDeadlocks": 33,
+  "deadlocksWithLeader": 32,
+  "deadlockCompletionEdges": 33,
+  "nRelationLabelledSupport": 5394,
+  "tRelationLabelledSupport": 3837,
+  "singletonDeletionOccurrences": 4,
+  "selfElectionOccurrences": 15,
+  "maximumDiscoveryDepth": 15,
+  "frontierRemaining": 0,
+  "reachabilityCertificates": 1080,
+  "closureChecks": 1081,
+  "corruptionControls": 6,
+  "emptyReachable": true,
+  "emptyShortestTrace": [
+    "1234|0|0000\tdel-proc\t1,2,3\t134|0|0000",
+    "134|0|0000\tdel-proc\t1,3,4\t14|0|0000",
+    "14|0|0000\tdel-proc\t1,4,1\t1|0|0000",
+    "1|0|0000\tdel-proc\t1,1,1\t-|0|0000"
+  ],
+  "selfLoopExample": {
+    "arc": "4|0|4000\tforward\t4,1,4\t4|0|4000",
+    "trace": [
+      "1234|0|0000\tcreate-msg\t1\t1234|0|1000",
+      "1234|0|1000\tdel-proc\t1,2,3\t134|0|1000",
+      "134|0|1000\tdel-proc\t1,3,4\t14|0|1000",
+      "14|0|1000\tforward\t1,1,4\t14|0|4000",
+      "14|0|4000\tdel-proc\t4,1,4\t4|0|4000"
+    ]
+  },
+  "budgets": {
+    "states": 50000,
+    "actionOccurrences": 500000
+  },
+  "scope": "Conditional source-derived transformer relation; property truth loops and deadlock completion separate; no native or temporal verdict.",
+  "crossCheck": {
+    "status": "PASS_EXACT_THREE_IMPLEMENTATION_AND_FIXED_POINT_AGREEMENT",
+    "sourceBlob": "1ef4cc7449c78d1bcc6dc26581ef2917b2a7de76",
+    "priorDomainBlob": "4f45adac51ec8ad5bb40256bcc80f4dc4e5263b3",
+    "states": 1081,
+    "actions": 3816,
+    "propertyLoops": 1590,
+    "deadlockCompletion": 33,
+    "shortestDistanceLayers": [
+      1,
+      8,
+      27,
+      54,
+      80,
+      111,
+      128,
+      138,
+      137,
+      123,
+      106,
+      76,
+      52,
+      28,
+      10,
+      2
+    ],
+    "fixedPointDepth": 15,
+    "distinctSupportMultiplicityHistogram": {
+      "1": 3794,
+      "2": 8,
+      "3": 2
+    },
+    "multiplicityGroups": [
+      {
+        "support": "3|0|3300\tforward\t3|0|3300",
+        "occurrences": 2,
+        "bindings": [
+          "3,1,3",
+          "3,2,3"
+        ]
+      },
+      {
+        "support": "3|0|3330\tforward\t3|0|3330",
+        "occurrences": 2,
+        "bindings": [
+          "3,1,3",
+          "3,2,3"
+        ]
+      },
+      {
+        "support": "4|0|0440\tforward\t4|0|0440",
+        "occurrences": 2,
+        "bindings": [
+          "4,2,4",
+          "4,3,4"
+        ]
+      },
+      {
+        "support": "4|0|0444\tforward\t4|0|0444",
+        "occurrences": 2,
+        "bindings": [
+          "4,2,4",
+          "4,3,4"
+        ]
+      },
+      {
+        "support": "4|0|4040\tforward\t4|0|4040",
+        "occurrences": 2,
+        "bindings": [
+          "4,1,4",
+          "4,3,4"
+        ]
+      },
+      {
+        "support": "4|0|4044\tforward\t4|0|4044",
+        "occurrences": 2,
+        "bindings": [
+          "4,1,4",
+          "4,3,4"
+        ]
+      },
+      {
+        "support": "4|0|4400\tforward\t4|0|4400",
+        "occurrences": 2,
+        "bindings": [
+          "4,1,4",
+          "4,2,4"
+        ]
+      },
+      {
+        "support": "4|0|4404\tforward\t4|0|4404",
+        "occurrences": 2,
+        "bindings": [
+          "4,1,4",
+          "4,2,4"
+        ]
+      },
+      {
+        "support": "4|0|4440\tforward\t4|0|4440",
+        "occurrences": 3,
+        "bindings": [
+          "4,1,4",
+          "4,2,4",
+          "4,3,4"
+        ]
+      },
+      {
+        "support": "4|0|4444\tforward\t4|0|4444",
+        "occurrences": 3,
+        "bindings": [
+          "4,1,4",
+          "4,2,4",
+          "4,3,4"
+        ]
+      }
+    ],
+    "method": "Explicit BFS compared against both compact and relational G03.3.1 generators over the full prior invariant carrier; independent round-wise set fixed point and distance comparison, exact sorted row equality."
+  }
+}
