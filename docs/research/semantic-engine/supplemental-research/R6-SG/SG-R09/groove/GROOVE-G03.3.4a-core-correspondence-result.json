@@ -1,0 +1,47 @@
+{
+  "control_frame_stack_classes": 2,
+  "deadlock_completion": 33,
+  "depth_layers": {
+    "0": 1,
+    "1": 8,
+    "2": 27,
+    "3": 54,
+    "4": 80,
+    "5": 111,
+    "6": 128,
+    "7": 138,
+    "8": 137,
+    "9": 123,
+    "10": 106,
+    "11": 76,
+    "12": 52,
+    "13": 28,
+    "14": 10,
+    "15": 2
+  },
+  "direct_and_gts_occurrences": 3816,
+  "frozen_relation_git_blobs": {
+    "actions": "91f74937e9d296bde24142bdc0868f638d967ad7",
+    "completion": "7d362ef862ce3152d97277021307be348a9f6919",
+    "properties": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+    "support": "c68692a4c9edaa78fb8644dd4d9c984a67f51817"
+  },
+  "graph_projections": 4897,
+  "labelled_support": 3804,
+  "max_shortest_distance": 15,
+  "native_property_proofs": {
+    "hasLeader": 540,
+    "hasMsg": 1050,
+    "twoLeaders": 0
+  },
+  "property_support": 1590,
+  "scope": "Core graph and action projection. Full morphism preservation and property proof quotient mechanism not verified.",
+  "state_key_property_depth_projection_git_blob": "49751b94b1ddb2796e44ff0071145569fbdd31ec",
+  "state_keys": 1081,
+  "status": "PASS_EXACT_NATIVE_CORE_RELATIONS",
+  "structural_property_bindings": {
+    "hasLeader": 540,
+    "hasMsg": 2620,
+    "twoLeaders": 0
+  }
+}
