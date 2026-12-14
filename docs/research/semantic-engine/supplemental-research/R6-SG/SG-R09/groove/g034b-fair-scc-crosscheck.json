@@ -1,0 +1,34 @@
+{
+  "status": "PASS_INDEPENDENT_FAIR_SCC_READBACK",
+  "input_blobs": {
+    "g034a-temporal-contract.json": "277b6d43dc660fb46e1abfe83c5d3b787f5fc392",
+    "g034b-reference-certificates.json": "ba155ce4f592ae75b1a167a000091401002002be",
+    "g034b-reference-summary.json": "2f957c022c29b332b880dbac98f1a9df37bf9b93",
+    "modern-reachable-actions.tsv": "91f74937e9d296bde24142bdc0868f638d967ad7",
+    "modern-reachable-properties.tsv": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+    "modern-reachable-completion.tsv": "7d362ef862ce3152d97277021307be348a9f6919"
+  },
+  "method": "per-state forward reachability and mutual-reachability partition; independent exact component/justice comparison with Kosaraju certificate; occurrence membership and lasso justice recheck",
+  "results": {
+    "WF1_CLASS_T": {
+      "leader_free_states": 541,
+      "cyclic_components": 111,
+      "justice_accepting": 65,
+      "justice_rejecting": 46,
+      "exact_component_and_justice_match": true,
+      "empty_witness_prefix": 4,
+      "empty_cycle": 1,
+      "elected_prefix": 12
+    },
+    "WF1_CLASS_N_TOTAL": {
+      "leader_free_states": 541,
+      "cyclic_components": 115,
+      "justice_accepting": 69,
+      "justice_rejecting": 46,
+      "exact_component_and_justice_match": true,
+      "empty_witness_prefix": 4,
+      "empty_cycle": 1,
+      "elected_prefix": 11
+    }
+  }
+}
