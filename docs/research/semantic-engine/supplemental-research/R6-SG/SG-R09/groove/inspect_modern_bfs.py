@@ -150,10 +150,19 @@ def verify(text):
             need(value.startswith('[') and value.endswith(']'),'comatch format')
             values=value[1:-1].split(', ') if value!='[]' else []
             need(all(v in nodes[('proof-target',key[1])] for v in values),'comatch node scope')
+    reconstructed=index('COMATCH_RECONSTRUCTION',4,lambda r:tuple(r[:2]))
+    need(set(reconstructed)=={('proof',i) for i,r in p.items() if r[2]=='create-msg'},
+         'creator reconstruction coverage')
+    for key,row in reconstructed.items():
+        _,i,creator,image=row
+        src=('state',p[i][1]);dst=('proof-target',i)
+        new_objects={n for n,v in nodes[dst].items() if v[0]=='OBJECT' and n not in nodes[src]}
+        need(new_objects=={image} and nodes[dst][image][1]=='TXNn','created Msg identity')
+        need([creator,'['+image+']'] in cn[key],'creator comatch reconstruction image')
     return {'status':'PASS_NATIVE_EXPORT_INTEGRITY_NOT_REFERENCE_CORRESPONDENCE',
             'states':ns,'gts_transitions':ne,'direct_applications':np,
             'raw_graphs':len(gs),'structured_maps':len(maps),'morphisms':len(morph),
-            'comatches':len(co),'missing_transition_proof_maps':sum(r[3]=='false' for r in maps.values()),
+            'comatches':len(co),'creator_reconstructions':len(reconstructed),'missing_transition_proof_maps':sum(r[3]=='false' for r in maps.values()),
             'gts_rule_occurrences':dict(sorted(rule_counts.items())),
             'direct_rule_occurrences':{n:sum(int(r[2]) for k,r in c.items() if k[1]==n) for n in sorted(TRANS)},
             'property_binding_counts':{n:sum(int(r[2]) for k,r in q.items() if k[1]==n) for n in sorted(PROPS)},
