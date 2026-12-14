@@ -1,0 +1,45 @@
+{
+  "status": "FAILED_COMPILE",
+  "run": 49379247860,
+  "job": 151973106811,
+  "dispatch_sha": "bcdd0af75b1a8ec6027d78a67553f239316b66dc",
+  "attempt": 1,
+  "log_lines": 745,
+  "artifact": {
+    "id": 16802247809,
+    "bytes": 21544,
+    "sha256": "2c718b44a981209d23ac3f3dfb833f39d710eb677cd7564890e32533b6931c23",
+    "unique_entries": 21,
+    "crc_verified": true,
+    "expires": "2026-12-28T19:59:45Z"
+  },
+  "runtime": "PASS_SCOPED_CLI",
+  "java": "21.0.13.1+2-LTS",
+  "regressions": [
+    8,
+    7,
+    19,
+    13,
+    16
+  ],
+  "python_compile": "pass",
+  "javac_exit": 1,
+  "failed_stage": "COMPILE",
+  "javac_log_sha256": "78ad364a48d79715f2815230fd07d11dfaf89aa1736a19e343245101b1dc1b59",
+  "original_receipt_sha256": "03233afdba020886412b2e8db69016f292bb5b30013dc14ee6228e9d9bf5b1c3",
+  "error": "ModernLtl.java:108: toLtlFormula() is not public in nl.utwente.groove.verify.Formula; cannot be accessed from outside package",
+  "native_execution": false,
+  "native_verdicts": 0,
+  "grammar_inventory_files": 15,
+  "grammar_after_inventory": "not reached",
+  "dispatch_delta": "two generated graphify commits, eight generated files",
+  "correction": {
+    "java_blob": "c87ff98d70359647008768ee9e31f4459b3c7ce5",
+    "inspector_blob": "f5086b6d1d84adce16a2320a857109bb734eb9d6",
+    "tests_blob": "f1fc793c48acf4e26ba2db282c282e05ebdd78ed",
+    "local_helper_tests": 19,
+    "local_test_log_sha256": "0b1e9beb1e3c420f87b9cf5e4ae3eec6c163f54f927ebdeb925b7485e2840259",
+    "scope": "isolated Java access reproduction and public API substitute; Python helper controls, no full native compile or execution"
+  },
+  "disposition": "C01_CORRECTION_AWAITING_HOSTED_VALIDATION"
+}
