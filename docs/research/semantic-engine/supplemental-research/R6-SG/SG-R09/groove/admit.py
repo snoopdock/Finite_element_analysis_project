@@ -138,8 +138,37 @@ def main():
             receipt['native_exit']=rc
             if rc or not receipt['grammar_unchanged'] or len(marker)!=1:raise RuntimeError('Native admission not established; examine log and grammar diff')
             checks,applications,gts=map(int,marker[0])
-            if checks<35 or not 0<applications<=200 or gts!=8:raise RuntimeError('Probe coverage not established')
-            receipt.update(status='PASS_SCOPED_HISTORICAL_ADMISSION',checks=checks,applications=applications,gts_initial_matches=gts,alias_class=re.findall(r'^ALIAS_CLASS\t(.+)$',log,re.M),stage='COMPLETE')
+            dangling=re.findall(r'^DANGLING_PROBE\t([^\r\n]+)
+    except Exception as exc:
+        receipt.update(status='FAILED_'+receipt['stage'],error=str(exc))
+    finally:
+        save(); print(json.dumps(receipt,indent=2,sort_keys=True))
+    return 0 if receipt['status']=='PASS_SCOPED_HISTORICAL_ADMISSION' else 1
+
+
+if __name__=='__main__':raise SystemExit(main())
+,log,re.M)
+            expected_dangling=[
+                'initial-delete\tdel-proc\traw=4\tadmitted=0',
+                'delete-with-message\tdel-proc\traw=4\tadmitted=0',
+                'synthetic-alias\tdel-proc\traw=2\tadmitted=0',
+                'synthetic-discard2\tdiscard2\traw=1\tadmitted=0']
+            alias=re.findall(r'^ALIAS_CLASS\t(.+)
+    except Exception as exc:
+        receipt.update(status='FAILED_'+receipt['stage'],error=str(exc))
+    finally:
+        save(); print(json.dumps(receipt,indent=2,sort_keys=True))
+    return 0 if receipt['status']=='PASS_SCOPED_HISTORICAL_ADMISSION' else 1
+
+
+if __name__=='__main__':raise SystemExit(main())
+,log,re.M)
+            if (checks<35 or not 0<applications<=200 or gts!=4 or dangling!=expected_dangling
+                    or alias!=['RAW_ENDPOINT_ALIAS_BLOCKED_BY_DANGLING']):
+                raise RuntimeError('Probe coverage or dangling obstruction not established')
+            receipt.update(status='PASS_SCOPED_HISTORICAL_ADMISSION',checks=checks,applications=applications,
+                           gts_initial_matches=gts,alias_class=alias,dangling_probes=dangling,
+                           semantic_profile='original-grammar-strict-dangling-C02',stage='COMPLETE')
     except Exception as exc:
         receipt.update(status='FAILED_'+receipt['stage'],error=str(exc))
     finally:
