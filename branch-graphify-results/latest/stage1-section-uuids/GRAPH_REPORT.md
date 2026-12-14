@@ -1,4 +1,4 @@
-# Graph Report - stage1-section-uuids  (2026-12-13)
+# Graph Report - stage1-section-uuids  (2026-12-14)
 
 ## Corpus Check
 - cluster-only mode — file stats not available
@@ -9,7 +9,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d94da4d6`
+- Built from commit: `d1c02306`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
