@@ -141,10 +141,10 @@ def main():
                 receipt['native_exit']=run('native-ltl',command+['complete'],180,cwd=root/'bin')
                 log=(evidence/'native-ltl.log').read_text(errors='replace')
                 print('\n'.join(l for l in log.splitlines() if l.startswith(('LTL_RUN\t','LTL_RESULT\t','P_CENSUS\t','LTL_EXPORT_ERROR\t','FIXTURE\t','LTL_END\t'))));save()
-                # Separate on-the-fly Generator route, not a closed-product certificate.
+                # Separate Generator temporal-goal admission discriminator (source predicts rejection).
                 receipt['stage']='GENERATOR_DIAGNOSTICS';save()
                 cli=['java','-Djava.awt.headless=true','-Xmx1024m','-jar',str(root/'bin'/'Generator.jar')]
-                opts=['-seed','20261214','-x','goal=ltl:F hasLeader outcome=violate',str(gps)]
+                opts=['-seed','20261214','-x','goal="ltl:F hasLeader" outcome=violate',str(gps)]
                 code=run('generator-ltl',cli+opts,60,cwd=root/'bin')
                 out=(evidence/'generator-ltl.log').read_text(errors='replace')
                 receipt['generator']={'exit':code,'argv':opts,'output_sha256':qualify.fingerprint(evidence/'generator-ltl.log')['sha256']}
