@@ -26,6 +26,8 @@ def fixture():
     graph('state',0,10,11,100)
     graph('state',1,20,21,200)
     graph('proof-target',1,30,31,300)
+    # A unique newly created object in the direct target is the Msg.
+    lines[lines.index('N\tproof-target\t1\t30\tOBJECT\topaque\t-\ttrue\t-')]='N\tproof-target\t1\t30\tOBJECT\tTXNn\t-\ttrue\t-'
     add('P',1,0,'create-msg')
     add('EVENT',1,0,1,'create-msg','BINARY')
     add('EVENT',2,1,1,'hasMsg','FLAG')
@@ -52,6 +54,7 @@ def fixture():
     morph('transition',2,20,21,200,20,21,200)
     add('COMATCH','proof',1,1)
     add('CN','proof',1,0,'[30]')
+    add('COMATCH_RECONSTRUCTION','proof',1,0,30)
     add('BFS_END',2,2,2,1,0,0)
     add('G03.3.3_NATIVE_CLOSED',2,2,1)
     return '\n'.join(lines)+'\n'
@@ -64,6 +67,7 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(r['gts_transitions'],2)
         self.assertEqual(r['direct_applications'],1)
         self.assertEqual(r['structured_maps'],6)
+        self.assertEqual(r['creator_reconstructions'],1)
         self.assertEqual(r['missing_transition_proof_maps'],1)
         self.assertEqual(r['property_truth_states']['hasMsg'],1)
 
@@ -96,6 +100,15 @@ class IntegrityTests(unittest.TestCase):
 
     def test_missing_map(self):
         self.rejected('MAP\ttransition\t2\tproof\tfalse\t0\t0\n','','map coverage')
+
+    def test_missing_creator_reconstruction(self):
+        self.rejected('COMATCH_RECONSTRUCTION\tproof\t1\t0\t30\n','','creator reconstruction coverage')
+
+    def test_wrong_creator_image(self):
+        self.rejected('COMATCH_RECONSTRUCTION\tproof\t1\t0\t30','COMATCH_RECONSTRUCTION\tproof\t1\t0\t31','created Msg identity')
+
+    def test_wrong_creator_key(self):
+        self.rejected('COMATCH_RECONSTRUCTION\tproof\t1\t0\t30','COMATCH_RECONSTRUCTION\tproof\t1\t9\t30','creator comatch reconstruction image')
 
     def test_unreachable_state(self):
         s=fixture().replace('EVENT\t1\t0\t1\tcreate-msg','EVENT\t1\t0\t0\tcreate-msg').replace('T\t1\t0\t1\tcreate-msg','T\t1\t0\t0\tcreate-msg')
