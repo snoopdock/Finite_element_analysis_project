@@ -76,16 +76,20 @@ public class ModernAdmission {
         }
         return r;
     }
-    static void dump(String label,HostGraph h){
-        System.out.println("GRAPH\t"+label+"\t"+project(h));
+    static List<String> snapshot(HostGraph h){
         List<String> raw=new ArrayList<String>();
         for(HostNode n:h.nodeSet())raw.add("node "+n.getNumber()+" "+n.getType().label().toParsableString()+(n instanceof ValueNode?" value="+((ValueNode)n).getSymbol():""));
         for(HostEdge e:h.edgeSet())raw.add("edge "+e.source().getNumber()+" "+e.label().toParsableString()+" "+e.target().getNumber());
-        Collections.sort(raw);for(String s:raw)System.out.println("RAW\t"+label+"\t"+s);
+        Collections.sort(raw);return raw;
+    }
+    static void dump(String label,HostGraph h){
+        System.out.println("GRAPH\t"+label+"\t"+project(h));
+        for(String row:snapshot(h))System.out.println("RAW\t"+label+"\t"+row);
     }
     static List<HostGraph> targets(String label,HostGraph h,String name){
         List<HostGraph> result=new ArrayList<HostGraph>();
         executable(h,label+" source");
+        List<String> before=snapshot(h);
         Collection<Proof> matches=rule(name).getProver().getAllMatches(h);
         System.out.println("MATCHES\t"+label+"\t"+name+"\t"+matches.size());
         for(Proof p:matches){
@@ -93,6 +97,8 @@ public class ModernAdmission {
             RuleApplication app=new RuleApplication(new nl.utwente.groove.transform.Record(grammar,h.getFactory()).getEvent(p),h);
             HostGraph t=app.getTarget(); executable(t,label+" target");project(t);result.add(t);
             System.out.println("WITNESS\t"+label+"\t"+name+"\t"+p.getPatternMap()+"\t"+app.getMorphism()+"\t"+project(t));
+            dump(label+"-"+name+"-application-"+applications,t);
+            require(snapshot(h).equals(before),label+" raw source unchanged");
         }
         return result;
     }
@@ -194,13 +200,13 @@ public class ModernAdmission {
         require(!props.isInjective(),"effective noninjective matching");
         require(props.isCheckIsomorphism(),"effective isomorphism checking");
         System.out.println("EFFECTIVE\tgrammarVersion="+props.getGrammarVersion()+"\tsemantics="+props.getSemantics()+"\tstoredIDs="+props.isUseStoredNodeIds()+"\tmatchBound="+props.getMatchBound()+"\tregexp="+props.getRegExpMatching()+"\texploration="+ExploreType.ofGrammar(model));
-        var resourceBefore=project(resource);
+        var resourceBefore=snapshot(resource);
         GTS gts=new GTS(grammar);GraphState gs=gts.startState();
         HostGraph start=gs.getGraph();
         executableOnly=true;executable(start,"execution-start");dump("start",start);
         require(start.isSimple(),"actual host simple graph");
         require(project(resource).equals(project(start)),"resource and actual GTS initial projection");
-        require(project(resource).equals(resourceBefore),"resource unchanged by initial execution preparation");
+        require(snapshot(resource).equals(resourceBefore),"resource unchanged by initial execution preparation");
         Set<String> s=rows("C","C:count=4","P1","P2","P3","P4","P1:follower","P2:follower","P3:follower","P4:follower","P1>next>P2","P2>next>P3","P3>next>P4","P4>next>P1");
         require(project(start).equals(s),"exact initial projected ring");
         for(String n:new String[]{"first-proc","forward","discard","discard2","leader","hasLeader","hasMsg","twoLeaders"})count(start,n,0);
@@ -217,7 +223,7 @@ public class ModernAdmission {
         Set<String> e=change(s,new String[]{},"M1","P1>has>M1");h=select("create1",start,"create-msg",e);
         for(int i=1;i<4;i++){e=change(e,new String[]{"P"+i+">has>M1"},"P"+(i+1)+">has>M1");h=select("forward1-to"+(i+1),h,"forward",e);}
         e=change(e,new String[]{"P4>has>M1","M1","P4>next>P1","P1:follower"},"P1:leader");h=select("elect1",h,"leader",e);count(h,"hasLeader",1);count(h,"twoLeaders",0);count(h,"hasMsg",0);
-        // A two-process ring is not reachable by the blocked deletion rules in this bounded trace.
+        // Synthetic two-process ring; no reachability claim is made by constructing this fixture.
         Set<HostNode> omitted=new HashSet<HostNode>(Arrays.asList(proc(start,2),proc(start,3)));
         HostGraph pair=fixture(start,"synthetic-two-process",omitted,1,4);
         Set<String> d=deleted(deleted(s,1,2,3),1,3,4);require(project(pair).equals(d),"synthetic two-process ring structure");dump("synthetic-two-process",pair);
@@ -249,6 +255,7 @@ public class ModernAdmission {
             System.out.println("GTS_MATCH\t"+n+"\t"+m.getEvent().getAnchorMap());
             RuleTransition t=gs.applyMatch(m);require(!t.target().isError(),"GTS target not error");
             executable(t.target().getGraph(),"GTS target");
+            dump("GTS-"+n+"-"+nGts,t.target().getGraph());
             require(actualGts.computeIfAbsent(n,k->new HashSet<>()).add(project(t.target().getGraph())),"distinct projected successor per rule");
             nGts++;
         }
