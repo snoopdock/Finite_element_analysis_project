@@ -1,0 +1,690 @@
+{
+  "status": "PASS_CONDITIONAL_FINITE_DOMAIN_DERIVATION_NOT_NATIVE",
+  "domainStates": 1081,
+  "domainByPopulation": {
+    "0": 1,
+    "1": 60,
+    "2": 300,
+    "3": 480,
+    "4": 240
+  },
+  "subsetDomainCounts": {
+    "1": 4,
+    "2": 8,
+    "3": 16,
+    "4": 32,
+    "empty": 1,
+    "1,2": 12,
+    "1,3": 24,
+    "2,3": 36,
+    "1,2,3": 48,
+    "1,4": 48,
+    "2,4": 72,
+    "1,2,4": 96,
+    "3,4": 108,
+    "1,3,4": 144,
+    "2,3,4": 192,
+    "1,2,3,4": 240
+  },
+  "domainActionOccurrences": 3816,
+  "domainRuleCounts": {
+    "create-msg": 1108,
+    "del-proc": 850,
+    "leader": 149,
+    "forward": 1208,
+    "discard": 501
+  },
+  "domainTransformerSelfLoops": 34,
+  "domainDeadlocks": 33,
+  "discriminatorCounts": {
+    "singletonDeletion": 4,
+    "selfElection": 15,
+    "selfForward": 34
+  },
+  "roundtrips": 1081,
+  "relationalAgreement": 1081,
+  "corruptionControls": 8,
+  "initialActions": [
+    {
+      "rule": "create-msg",
+      "match": [
+        1
+      ],
+      "t": {
+        "p": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "elected": false,
+        "h": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "rule": "del-proc",
+      "match": [
+        4,
+        1,
+        2
+      ],
+      "t": {
+        "p": [
+          2,
+          3,
+          4
+        ],
+        "elected": false,
+        "h": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "rule": "create-msg",
+      "match": [
+        2
+      ],
+      "t": {
+        "p": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "elected": false,
+        "h": [
+          0,
+          2,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "rule": "del-proc",
+      "match": [
+        1,
+        2,
+        3
+      ],
+      "t": {
+        "p": [
+          1,
+          3,
+          4
+        ],
+        "elected": false,
+        "h": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "rule": "create-msg",
+      "match": [
+        3
+      ],
+      "t": {
+        "p": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "elected": false,
+        "h": [
+          0,
+          0,
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "rule": "del-proc",
+      "match": [
+        2,
+        3,
+        4
+      ],
+      "t": {
+        "p": [
+          1,
+          2,
+          4
+        ],
+        "elected": false,
+        "h": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "rule": "create-msg",
+      "match": [
+        4
+      ],
+      "t": {
+        "p": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "elected": false,
+        "h": [
+          0,
+          0,
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "rule": "del-proc",
+      "match": [
+        3,
+        4,
+        1
+      ],
+      "t": {
+        "p": [
+          1,
+          2,
+          3
+        ],
+        "elected": false,
+        "h": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "emptyTrace": {
+    "trace": [
+      {
+        "source": {
+          "p": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "elected": false,
+          "h": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rule": "del-proc",
+        "match": [
+          3,
+          4,
+          1
+        ],
+        "target": {
+          "p": [
+            1,
+            2,
+            3
+          ],
+          "elected": false,
+          "h": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source": {
+          "p": [
+            1,
+            2,
+            3
+          ],
+          "elected": false,
+          "h": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rule": "del-proc",
+        "match": [
+          2,
+          3,
+          1
+        ],
+        "target": {
+          "p": [
+            1,
+            2
+          ],
+          "elected": false,
+          "h": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source": {
+          "p": [
+            1,
+            2
+          ],
+          "elected": false,
+          "h": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rule": "del-proc",
+        "match": [
+          1,
+          2,
+          1
+        ],
+        "target": {
+          "p": [
+            1
+          ],
+          "elected": false,
+          "h": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source": {
+          "p": [
+            1
+          ],
+          "elected": false,
+          "h": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rule": "del-proc",
+        "match": [
+          1,
+          1,
+          1
+        ],
+        "target": {
+          "p": [],
+          "elected": false,
+          "h": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "terminal": {
+      "p": [],
+      "elected": false,
+      "h": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "aliasTrace": {
+    "trace": [
+      {
+        "source": {
+          "p": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "elected": false,
+          "h": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rule": "create-msg",
+        "match": [
+          1
+        ],
+        "target": {
+          "p": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "elected": false,
+          "h": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source": {
+          "p": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "elected": false,
+          "h": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "rule": "forward",
+        "match": [
+          1,
+          1,
+          2
+        ],
+        "target": {
+          "p": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "elected": false,
+          "h": [
+            2,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source": {
+          "p": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "elected": false,
+          "h": [
+            2,
+            0,
+            0,
+            0
+          ]
+        },
+        "rule": "del-proc",
+        "match": [
+          4,
+          1,
+          2
+        ],
+        "target": {
+          "p": [
+            2,
+            3,
+            4
+          ],
+          "elected": false,
+          "h": [
+            2,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source": {
+          "p": [
+            2,
+            3,
+            4
+          ],
+          "elected": false,
+          "h": [
+            2,
+            0,
+            0,
+            0
+          ]
+        },
+        "rule": "del-proc",
+        "match": [
+          3,
+          4,
+          2
+        ],
+        "target": {
+          "p": [
+            2,
+            3
+          ],
+          "elected": false,
+          "h": [
+            2,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source": {
+          "p": [
+            2,
+            3
+          ],
+          "elected": false,
+          "h": [
+            2,
+            0,
+            0,
+            0
+          ]
+        },
+        "rule": "del-proc",
+        "match": [
+          2,
+          3,
+          2
+        ],
+        "target": {
+          "p": [
+            2
+          ],
+          "elected": false,
+          "h": [
+            2,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source": {
+          "p": [
+            2
+          ],
+          "elected": false,
+          "h": [
+            2,
+            0,
+            0,
+            0
+          ]
+        },
+        "rule": "forward",
+        "match": [
+          2,
+          1,
+          2
+        ],
+        "target": {
+          "p": [
+            2
+          ],
+          "elected": false,
+          "h": [
+            2,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source": {
+          "p": [
+            2
+          ],
+          "elected": false,
+          "h": [
+            2,
+            0,
+            0,
+            0
+          ]
+        },
+        "rule": "create-msg",
+        "match": [
+          2
+        ],
+        "target": {
+          "p": [
+            2
+          ],
+          "elected": false,
+          "h": [
+            2,
+            2,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source": {
+          "p": [
+            2
+          ],
+          "elected": false,
+          "h": [
+            2,
+            2,
+            0,
+            0
+          ]
+        },
+        "rule": "leader",
+        "match": [
+          2,
+          2,
+          2
+        ],
+        "target": {
+          "p": [
+            2
+          ],
+          "elected": true,
+          "h": [
+            2,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source": {
+          "p": [
+            2
+          ],
+          "elected": true,
+          "h": [
+            2,
+            0,
+            0,
+            0
+          ]
+        },
+        "rule": "create-msg",
+        "match": [
+          2
+        ],
+        "target": {
+          "p": [
+            2
+          ],
+          "elected": true,
+          "h": [
+            2,
+            2,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "terminal": {
+      "p": [
+        2
+      ],
+      "elected": true,
+      "h": [
+        2,
+        2,
+        0,
+        0
+      ]
+    }
+  },
+  "scope": "All invariant-carrier states, not reachable-state BFS. Native singleton deletion, self-forward, self-election and full proof/GTS correspondence still pending."
+}
