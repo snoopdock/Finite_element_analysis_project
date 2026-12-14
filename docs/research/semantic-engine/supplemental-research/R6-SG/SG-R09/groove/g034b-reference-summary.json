@@ -1,0 +1,719 @@
+{
+  "status": "PASS_SCOPED_MODERN_TEMPORAL_REFERENCE",
+  "counts": {
+    "primary": 48,
+    "ctl_primary": 32,
+    "ctl_probes": 24,
+    "ltl_ordinary": 12,
+    "ltl_fair": 4,
+    "boolean_standard_pairs": 12,
+    "unique_state_sets": 127,
+    "negative_ltl_witnesses": 12,
+    "corruption_controls": 10
+  },
+  "ctl": [
+    {
+      "id": "CTL-01",
+      "profile": "A_RAW",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    },
+    {
+      "id": "CTL-01",
+      "profile": "N_RAW",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    },
+    {
+      "id": "CTL-01",
+      "profile": "T",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    },
+    {
+      "id": "CTL-01",
+      "profile": "N_TOTAL",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    },
+    {
+      "id": "CTL-02",
+      "profile": "A_RAW",
+      "initial": false,
+      "count": 988,
+      "set": "S02"
+    },
+    {
+      "id": "CTL-02",
+      "profile": "N_RAW",
+      "initial": false,
+      "count": 988,
+      "set": "S02"
+    },
+    {
+      "id": "CTL-02",
+      "profile": "T",
+      "initial": false,
+      "count": 988,
+      "set": "S02"
+    },
+    {
+      "id": "CTL-02",
+      "profile": "N_TOTAL",
+      "initial": false,
+      "count": 988,
+      "set": "S02"
+    },
+    {
+      "id": "CTL-03",
+      "profile": "A_RAW",
+      "initial": false,
+      "count": 544,
+      "set": "S03"
+    },
+    {
+      "id": "CTL-03",
+      "profile": "N_RAW",
+      "initial": false,
+      "count": 540,
+      "set": "S04"
+    },
+    {
+      "id": "CTL-03",
+      "profile": "T",
+      "initial": false,
+      "count": 544,
+      "set": "S03"
+    },
+    {
+      "id": "CTL-03",
+      "profile": "N_TOTAL",
+      "initial": false,
+      "count": 540,
+      "set": "S04"
+    },
+    {
+      "id": "CTL-04",
+      "profile": "A_RAW",
+      "initial": true,
+      "count": 537,
+      "set": "S05"
+    },
+    {
+      "id": "CTL-04",
+      "profile": "N_RAW",
+      "initial": true,
+      "count": 541,
+      "set": "S06"
+    },
+    {
+      "id": "CTL-04",
+      "profile": "T",
+      "initial": true,
+      "count": 537,
+      "set": "S05"
+    },
+    {
+      "id": "CTL-04",
+      "profile": "N_TOTAL",
+      "initial": true,
+      "count": 541,
+      "set": "S06"
+    },
+    {
+      "id": "CTL-05",
+      "profile": "A_RAW",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    },
+    {
+      "id": "CTL-05",
+      "profile": "N_RAW",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    },
+    {
+      "id": "CTL-05",
+      "profile": "T",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    },
+    {
+      "id": "CTL-05",
+      "profile": "N_TOTAL",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    },
+    {
+      "id": "CTL-06",
+      "profile": "A_RAW",
+      "initial": false,
+      "count": 788,
+      "set": "S07"
+    },
+    {
+      "id": "CTL-06",
+      "profile": "N_RAW",
+      "initial": false,
+      "count": 704,
+      "set": "S08"
+    },
+    {
+      "id": "CTL-06",
+      "profile": "T",
+      "initial": false,
+      "count": 788,
+      "set": "S07"
+    },
+    {
+      "id": "CTL-06",
+      "profile": "N_TOTAL",
+      "initial": false,
+      "count": 704,
+      "set": "S08"
+    },
+    {
+      "id": "CTL-07",
+      "profile": "A_RAW",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    },
+    {
+      "id": "CTL-07",
+      "profile": "N_RAW",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    },
+    {
+      "id": "CTL-07",
+      "profile": "T",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    },
+    {
+      "id": "CTL-07",
+      "profile": "N_TOTAL",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    },
+    {
+      "id": "CTL-08",
+      "profile": "A_RAW",
+      "initial": false,
+      "count": 988,
+      "set": "S02"
+    },
+    {
+      "id": "CTL-08",
+      "profile": "N_RAW",
+      "initial": false,
+      "count": 988,
+      "set": "S02"
+    },
+    {
+      "id": "CTL-08",
+      "profile": "T",
+      "initial": false,
+      "count": 988,
+      "set": "S02"
+    },
+    {
+      "id": "CTL-08",
+      "profile": "N_TOTAL",
+      "initial": false,
+      "count": 988,
+      "set": "S02"
+    },
+    {
+      "id": "DX-01",
+      "profile": "A_RAW",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    },
+    {
+      "id": "DX-01",
+      "profile": "N_RAW",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    },
+    {
+      "id": "DX-01",
+      "profile": "T",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    },
+    {
+      "id": "DX-01",
+      "profile": "N_TOTAL",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    },
+    {
+      "id": "DX-02",
+      "profile": "A_RAW",
+      "initial": false,
+      "count": 33,
+      "set": "S09"
+    },
+    {
+      "id": "DX-02",
+      "profile": "N_RAW",
+      "initial": false,
+      "count": 1,
+      "set": "S10"
+    },
+    {
+      "id": "DX-02",
+      "profile": "T",
+      "initial": false,
+      "count": 0,
+      "set": "S11"
+    },
+    {
+      "id": "DX-02",
+      "profile": "N_TOTAL",
+      "initial": false,
+      "count": 0,
+      "set": "S11"
+    },
+    {
+      "id": "DX-03",
+      "profile": "A_RAW",
+      "initial": true,
+      "count": 1048,
+      "set": "S12"
+    },
+    {
+      "id": "DX-03",
+      "profile": "N_RAW",
+      "initial": true,
+      "count": 1080,
+      "set": "S13"
+    },
+    {
+      "id": "DX-03",
+      "profile": "T",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    },
+    {
+      "id": "DX-03",
+      "profile": "N_TOTAL",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    },
+    {
+      "id": "DX-04",
+      "profile": "A_RAW",
+      "initial": false,
+      "count": 0,
+      "set": "S11"
+    },
+    {
+      "id": "DX-04",
+      "profile": "N_RAW",
+      "initial": false,
+      "count": 0,
+      "set": "S11"
+    },
+    {
+      "id": "DX-04",
+      "profile": "T",
+      "initial": false,
+      "count": 0,
+      "set": "S11"
+    },
+    {
+      "id": "DX-04",
+      "profile": "N_TOTAL",
+      "initial": false,
+      "count": 0,
+      "set": "S11"
+    },
+    {
+      "id": "DX-05",
+      "profile": "A_RAW",
+      "initial": false,
+      "count": 0,
+      "set": "S11"
+    },
+    {
+      "id": "DX-05",
+      "profile": "N_RAW",
+      "initial": false,
+      "count": 0,
+      "set": "S11"
+    },
+    {
+      "id": "DX-05",
+      "profile": "T",
+      "initial": false,
+      "count": 0,
+      "set": "S11"
+    },
+    {
+      "id": "DX-05",
+      "profile": "N_TOTAL",
+      "initial": false,
+      "count": 0,
+      "set": "S11"
+    },
+    {
+      "id": "DX-06",
+      "profile": "A_RAW",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    },
+    {
+      "id": "DX-06",
+      "profile": "N_RAW",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    },
+    {
+      "id": "DX-06",
+      "profile": "T",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    },
+    {
+      "id": "DX-06",
+      "profile": "N_TOTAL",
+      "initial": true,
+      "count": 1081,
+      "set": "S01"
+    }
+  ],
+  "ltl": [
+    {
+      "id": "LTL-01",
+      "profile": "T",
+      "initial": true,
+      "method": "reachable bad-state search",
+      "certificate": {
+        "bad_states": 0
+      },
+      "witness": null
+    },
+    {
+      "id": "LTL-01",
+      "profile": "N_TOTAL",
+      "initial": true,
+      "method": "reachable bad-state search",
+      "certificate": {
+        "bad_states": 0
+      },
+      "witness": null
+    },
+    {
+      "id": "LTL-02",
+      "profile": "T",
+      "initial": false,
+      "method": "induced leader-free cyclic SCC",
+      "certificate": {
+        "cyclic_components": 111,
+        "accepting_reachable": 111
+      },
+      "witness": "LTL-02|T"
+    },
+    {
+      "id": "LTL-02",
+      "profile": "N_TOTAL",
+      "initial": false,
+      "method": "induced leader-free cyclic SCC",
+      "certificate": {
+        "cyclic_components": 115,
+        "accepting_reachable": 115
+      },
+      "witness": "LTL-02|N_TOTAL"
+    },
+    {
+      "id": "LTL-02",
+      "profile": "WF1_CLASS_T",
+      "initial": false,
+      "method": "induced leader-free SCC with occurrence-class justice",
+      "certificate": {
+        "cyclic_components": 111,
+        "accepting_reachable": 65
+      },
+      "witness": "LTL-02|WF1_CLASS_T"
+    },
+    {
+      "id": "LTL-02",
+      "profile": "WF1_CLASS_N_TOTAL",
+      "initial": false,
+      "method": "induced leader-free SCC with occurrence-class justice",
+      "certificate": {
+        "cyclic_components": 115,
+        "accepting_reachable": 69
+      },
+      "witness": "LTL-02|WF1_CLASS_N_TOTAL"
+    },
+    {
+      "id": "LTL-03",
+      "profile": "T",
+      "initial": false,
+      "method": "induced leader-free cyclic SCC",
+      "certificate": {
+        "cyclic_components": 111,
+        "accepting_reachable": 111
+      },
+      "witness": "LTL-03|T"
+    },
+    {
+      "id": "LTL-03",
+      "profile": "N_TOTAL",
+      "initial": false,
+      "method": "induced leader-free cyclic SCC",
+      "certificate": {
+        "cyclic_components": 115,
+        "accepting_reachable": 115
+      },
+      "witness": "LTL-03|N_TOTAL"
+    },
+    {
+      "id": "LTL-03",
+      "profile": "WF1_CLASS_T",
+      "initial": false,
+      "method": "induced leader-free SCC with occurrence-class justice",
+      "certificate": {
+        "cyclic_components": 111,
+        "accepting_reachable": 65
+      },
+      "witness": "LTL-03|WF1_CLASS_T"
+    },
+    {
+      "id": "LTL-03",
+      "profile": "WF1_CLASS_N_TOTAL",
+      "initial": false,
+      "method": "induced leader-free SCC with occurrence-class justice",
+      "certificate": {
+        "cyclic_components": 115,
+        "accepting_reachable": 69
+      },
+      "witness": "LTL-03|WF1_CLASS_N_TOTAL"
+    },
+    {
+      "id": "LTL-04",
+      "profile": "T",
+      "initial": true,
+      "method": "reachable leader-to-nonleader path search",
+      "certificate": {
+        "leader_states_checked": 540,
+        "loss_found": false
+      },
+      "witness": null
+    },
+    {
+      "id": "LTL-04",
+      "profile": "N_TOTAL",
+      "initial": true,
+      "method": "reachable leader-to-nonleader path search",
+      "certificate": {
+        "leader_states_checked": 540,
+        "loss_found": false
+      },
+      "witness": null
+    },
+    {
+      "id": "LTL-05",
+      "profile": "T",
+      "initial": false,
+      "method": "reachable violating next-edge search",
+      "certificate": {
+        "violating_occurrences": 6
+      },
+      "witness": "LTL-05|T"
+    },
+    {
+      "id": "LTL-05",
+      "profile": "N_TOTAL",
+      "initial": false,
+      "method": "reachable violating next-edge search",
+      "certificate": {
+        "violating_occurrences": 21
+      },
+      "witness": "LTL-05|N_TOTAL"
+    },
+    {
+      "id": "LTL-06",
+      "profile": "T",
+      "initial": false,
+      "method": "reachable bad-state search",
+      "certificate": {
+        "bad_states": 33
+      },
+      "witness": "LTL-06|T"
+    },
+    {
+      "id": "LTL-06",
+      "profile": "N_TOTAL",
+      "initial": false,
+      "method": "reachable bad-state search",
+      "certificate": {
+        "bad_states": 33
+      },
+      "witness": "LTL-06|N_TOTAL"
+    }
+  ],
+  "boolean": [
+    {
+      "id": "B01",
+      "standard": true,
+      "raw_source_prediction": true,
+      "safe_source_prediction": true,
+      "native": "NOT_EXECUTED"
+    },
+    {
+      "id": "B02",
+      "standard": true,
+      "raw_source_prediction": true,
+      "safe_source_prediction": true,
+      "native": "NOT_EXECUTED"
+    },
+    {
+      "id": "B03",
+      "standard": false,
+      "raw_source_prediction": false,
+      "safe_source_prediction": false,
+      "native": "NOT_EXECUTED"
+    },
+    {
+      "id": "B04",
+      "standard": true,
+      "raw_source_prediction": true,
+      "safe_source_prediction": true,
+      "native": "NOT_EXECUTED"
+    },
+    {
+      "id": "B05",
+      "standard": true,
+      "raw_source_prediction": true,
+      "safe_source_prediction": true,
+      "native": "NOT_EXECUTED"
+    },
+    {
+      "id": "B06",
+      "standard": false,
+      "raw_source_prediction": false,
+      "safe_source_prediction": false,
+      "native": "NOT_EXECUTED"
+    },
+    {
+      "id": "B07",
+      "standard": true,
+      "raw_source_prediction": true,
+      "safe_source_prediction": true,
+      "native": "NOT_EXECUTED"
+    },
+    {
+      "id": "B08",
+      "standard": true,
+      "raw_source_prediction": true,
+      "safe_source_prediction": true,
+      "native": "NOT_EXECUTED"
+    },
+    {
+      "id": "B09",
+      "standard": true,
+      "raw_source_prediction": true,
+      "safe_source_prediction": true,
+      "native": "NOT_EXECUTED"
+    },
+    {
+      "id": "B10",
+      "standard": false,
+      "raw_source_prediction": true,
+      "safe_source_prediction": false,
+      "native": "NOT_EXECUTED"
+    },
+    {
+      "id": "B11",
+      "standard": false,
+      "raw_source_prediction": true,
+      "safe_source_prediction": false,
+      "native": "NOT_EXECUTED"
+    },
+    {
+      "id": "B12",
+      "standard": true,
+      "raw_source_prediction": true,
+      "safe_source_prediction": true,
+      "native": "NOT_EXECUTED"
+    }
+  ],
+  "controls": [
+    {
+      "name": "missing CTL cell",
+      "rejected": true,
+      "reason": "cell coverage"
+    },
+    {
+      "name": "duplicate CTL cell",
+      "rejected": true,
+      "reason": "duplicate cells"
+    },
+    {
+      "name": "wrong satisfaction set",
+      "rejected": true,
+      "reason": "CTL set mismatch"
+    },
+    {
+      "name": "wrong initial verdict",
+      "rejected": true,
+      "reason": "CTL set mismatch"
+    },
+    {
+      "name": "missing LTL witness",
+      "rejected": true,
+      "reason": "missing lasso"
+    },
+    {
+      "name": "broken cycle",
+      "rejected": true,
+      "reason": "empty cycle"
+    },
+    {
+      "name": "fabricated occurrence",
+      "rejected": true,
+      "reason": "witness occurrence/continuity"
+    },
+    {
+      "name": "changed fair justice",
+      "rejected": true,
+      "reason": "lasso verdict/justice"
+    },
+    {
+      "name": "wrong fair verdict",
+      "rejected": true,
+      "reason": "LTL verdict/certificate"
+    },
+    {
+      "name": "premature Boolean native verdict",
+      "rejected": true,
+      "reason": "Boolean controls"
+    }
+  ],
+  "scope": "V8 execution on pinned reference data; exact CTL round/worklist comparison; ordinary LTL fragment graph-search vs CTL translations; fairness SCC vs explicit empty-state lassos; no native temporal execution."
+}
