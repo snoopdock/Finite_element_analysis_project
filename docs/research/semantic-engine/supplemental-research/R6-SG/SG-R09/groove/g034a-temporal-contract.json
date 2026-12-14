@@ -1,0 +1,1141 @@
+{
+  "schema": "G03.4a-modern-temporal-contract-v1",
+  "status": "FROZEN_SPECIFICATION_NOT_TEMPORAL_VERDICT",
+  "baseline": {
+    "closure_commit": "4f994a441605d6f5e4c4cba0d62452a4374c024a",
+    "profile_reconciliation_blob": "acc6b097832eeaf5f7146560bc9e1c25e825400d",
+    "source_commit": "77cf7e7b46933bba7a14f1ddb00babd8e86df414",
+    "binary_sha256": "faf6e67488dacb7b553c7b2ea49a4d3f02d5cba3617d78de90bd66a9c940b152",
+    "grammar_sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71",
+    "native_artifact_id": 16791064559,
+    "native_artifact_sha256": "a284f7f3ee30ddcfebe9d2ae4fb5a7971ad2bc4124261712fc8cd41849d0eeaf",
+    "initial": "1234|0|0000",
+    "states": 1081,
+    "inputs": {
+      "modern-reachable-states.tsv": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+      "modern-reachable-actions.tsv": "91f74937e9d296bde24142bdc0868f638d967ad7",
+      "modern-reachable-support.tsv": "c68692a4c9edaa78fb8644dd4d9c984a67f51817",
+      "modern-reachable-properties.tsv": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+      "modern-reachable-completion.tsv": "7d362ef862ce3152d97277021307be348a9f6919",
+      "g024a-temporal-contract.json": "7f8df272b92968d193741980376c969277aab207"
+    }
+  },
+  "atoms": {
+    "hasLeader": "true iff elected bit 1; corroborate Q",
+    "hasMsg": "true iff any nonzero owner; corroborate Q",
+    "twoLeaders": "false on qualified carrier; corroborate absence in Q",
+    "transformerDeadlock": "zero outgoing A before completion",
+    "nativeDeadlock": "zero outgoing N_RAW before completion",
+    "constants": "Boolean true/false"
+  },
+  "profiles": {
+    "A_RAW": {
+      "labelled_support": 3804,
+      "unlabelled_pairs": 3804,
+      "zero_outdegree": 33,
+      "reachable": 1081,
+      "relation": "A",
+      "paths": "maximal finite or infinite",
+      "logic": [
+        "CTL"
+      ]
+    },
+    "N_RAW": {
+      "labelled_support": 5394,
+      "unlabelled_pairs": 4847,
+      "zero_outdegree": 1,
+      "reachable": 1081,
+      "relation": "A union Q",
+      "paths": "maximal finite or infinite",
+      "logic": [
+        "CTL"
+      ]
+    },
+    "T": {
+      "labelled_support": 3837,
+      "unlabelled_pairs": 3837,
+      "zero_outdegree": 0,
+      "reachable": 1081,
+      "relation": "A union C_A",
+      "paths": "infinite",
+      "logic": [
+        "CTL",
+        "LTL"
+      ]
+    },
+    "N_TOTAL": {
+      "labelled_support": 5395,
+      "unlabelled_pairs": 4848,
+      "zero_outdegree": 0,
+      "reachable": 1081,
+      "relation": "A union Q union C_N",
+      "paths": "infinite",
+      "logic": [
+        "CTL",
+        "LTL"
+      ]
+    },
+    "WF1_CLASS_T": {
+      "base": "T",
+      "logic": [
+        "LTL"
+      ],
+      "fairness": "WF1_CLASS"
+    },
+    "WF1_CLASS_N_TOTAL": {
+      "base": "N_TOTAL",
+      "logic": [
+        "LTL"
+      ],
+      "fairness": "WF1_CLASS"
+    }
+  },
+  "completion": {
+    "C_A": "frozen 33 artificial deadlock-completion loops at A_RAW deadlocks",
+    "C_N": [
+      [
+        "-|0|0000",
+        "native-deadlock-completion",
+        "-|0|0000"
+      ]
+    ],
+    "rule": "only zero outdegree in corresponding raw relation; not native events or enabled actions"
+  },
+  "semantics": {
+    "edge_support": "state-pair successor set for CTL/state-LTL; retain labels/concrete occurrences separately for witnesses/fairness",
+    "ctl": {
+      "not": "S minus X",
+      "and": "intersection",
+      "or": "union",
+      "EX": "Pre_exists X",
+      "AX": "Pre_all X, vacuous at zero successor",
+      "EU": "least fixed point Y union (X intersect Pre_exists Z)",
+      "AU": "least fixed point Y union (X intersect NonDead intersect Pre_all Z)",
+      "EF": "EU(true,X)",
+      "AF": "AU(true,X)",
+      "AG": "not EF(not X)",
+      "EG": "not AF(not X); equivalent greatest fixed point X intersect (Dead union Pre_exists Z)",
+      "raw_boundary": "explicit maximal-path strong eventual/until, weak universal next, existential next requires edge; not silently using infinite-only semantics"
+    },
+    "ltl": {
+      "profiles": [
+        "T",
+        "N_TOTAL"
+      ],
+      "quantification": "all infinite paths from actual initial state; state propositions evaluated at source position 0 and each subsequent state; X next position; F some position >= current; G every position >= current; GF infinitely often",
+      "negative": "reachable nonempty closed cycle plus prefix and proposition violation; explicit native/derived completion identity",
+      "positive": "complete independently checked finite product or formula-specific sound and complete reachability/SCC proof for exact frozen fragment; absence of returned counterexample alone insufficient"
+    }
+  },
+  "fairness": {
+    "name": "WF1_CLASS",
+    "scope": "REFERENCE_ONLY, modern adaptation of historical owner-indexed five progress obligations; class predicates not individual binding identities",
+    "justice": "For each class a, FG enabled(a) implies GF taken(a); enabled iff at least one actual outgoing action occurrence satisfies class predicate; taken iff traversed actual occurrence belongs to class. Q and C never take a class. A labelled support edge with multiple occurrence bindings requires occurrence-level selection.",
+    "classes": [
+      {
+        "id": "create1",
+        "phase": 0,
+        "rule": "create-msg",
+        "binding": [
+          1
+        ],
+        "owner": 0
+      },
+      {
+        "id": "forward1_at1",
+        "phase": 0,
+        "rule": "forward",
+        "message": 1,
+        "source_owner": 1
+      },
+      {
+        "id": "forward1_at2",
+        "phase": 0,
+        "rule": "forward",
+        "message": 1,
+        "source_owner": 2
+      },
+      {
+        "id": "forward1_at3",
+        "phase": 0,
+        "rule": "forward",
+        "message": 1,
+        "source_owner": 3
+      },
+      {
+        "id": "elect1_at4",
+        "phase": 0,
+        "rule": "leader",
+        "message": 1,
+        "source_owner": 4
+      }
+    ],
+    "note": "For forward/leader match source owner from binding first coordinate and message from second; source phase from state key. No fairness over deletions; empty state disables all five. Do not copy historical fair verdicts or imply rule-name justice. Check fair-path nonvacuity, reachable recurrent SCCs or accepting lassos using exact occurrence classes."
+  },
+  "formulas": [
+    {
+      "id": "CTL-01",
+      "logic": "CTL",
+      "text": "AG !twoLeaders",
+      "ast": [
+        "AG",
+        [
+          "not",
+          "twoLeaders"
+        ]
+      ],
+      "historical_id": "CTL-01",
+      "derived_atoms": false
+    },
+    {
+      "id": "CTL-02",
+      "logic": "CTL",
+      "text": "AG EF hasLeader",
+      "ast": [
+        "AG",
+        [
+          "EF",
+          "hasLeader"
+        ]
+      ],
+      "historical_id": "CTL-02",
+      "derived_atoms": false
+    },
+    {
+      "id": "CTL-03",
+      "logic": "CTL",
+      "text": "AF hasLeader",
+      "ast": [
+        "AF",
+        "hasLeader"
+      ],
+      "historical_id": "CTL-03",
+      "derived_atoms": false
+    },
+    {
+      "id": "CTL-04",
+      "logic": "CTL",
+      "text": "EG !hasLeader",
+      "ast": [
+        "EG",
+        [
+          "not",
+          "hasLeader"
+        ]
+      ],
+      "historical_id": "CTL-04",
+      "derived_atoms": false
+    },
+    {
+      "id": "CTL-05",
+      "logic": "CTL",
+      "text": "AG (!hasLeader | AG hasLeader)",
+      "ast": [
+        "AG",
+        [
+          "or",
+          [
+            "not",
+            "hasLeader"
+          ],
+          [
+            "AG",
+            "hasLeader"
+          ]
+        ]
+      ],
+      "historical_id": "CTL-05",
+      "derived_atoms": false
+    },
+    {
+      "id": "CTL-06",
+      "logic": "CTL",
+      "text": "AG (!hasLeader | hasMsg | AX hasMsg)",
+      "ast": [
+        "AG",
+        [
+          "or",
+          [
+            "or",
+            [
+              "not",
+              "hasLeader"
+            ],
+            "hasMsg"
+          ],
+          [
+            "AX",
+            "hasMsg"
+          ]
+        ]
+      ],
+      "historical_id": "CTL-06",
+      "derived_atoms": false
+    },
+    {
+      "id": "CTL-07",
+      "logic": "CTL",
+      "text": "EF transformerDeadlock",
+      "ast": [
+        "EF",
+        "transformerDeadlock"
+      ],
+      "historical_id": "CTL-07",
+      "derived_atoms": true
+    },
+    {
+      "id": "CTL-08",
+      "logic": "CTL",
+      "text": "AG !nativeDeadlock",
+      "ast": [
+        "AG",
+        [
+          "not",
+          "nativeDeadlock"
+        ]
+      ],
+      "historical_id": "CTL-08",
+      "derived_atoms": true
+    },
+    {
+      "id": "LTL-01",
+      "logic": "LTL",
+      "text": "G !twoLeaders",
+      "ast": [
+        "G",
+        [
+          "not",
+          "twoLeaders"
+        ]
+      ],
+      "historical_id": "LTL-01",
+      "derived_atoms": false
+    },
+    {
+      "id": "LTL-02",
+      "logic": "LTL",
+      "text": "F hasLeader",
+      "ast": [
+        "F",
+        "hasLeader"
+      ],
+      "historical_id": "LTL-02",
+      "derived_atoms": false
+    },
+    {
+      "id": "LTL-03",
+      "logic": "LTL",
+      "text": "GF hasLeader",
+      "ast": [
+        "G",
+        [
+          "F",
+          "hasLeader"
+        ]
+      ],
+      "historical_id": "LTL-03",
+      "derived_atoms": false
+    },
+    {
+      "id": "LTL-04",
+      "logic": "LTL",
+      "text": "G (!hasLeader | G hasLeader)",
+      "ast": [
+        "G",
+        [
+          "or",
+          [
+            "not",
+            "hasLeader"
+          ],
+          [
+            "G",
+            "hasLeader"
+          ]
+        ]
+      ],
+      "historical_id": "LTL-04",
+      "derived_atoms": false
+    },
+    {
+      "id": "LTL-05",
+      "logic": "LTL",
+      "text": "G (!hasLeader | hasMsg | X hasMsg)",
+      "ast": [
+        "G",
+        [
+          "or",
+          [
+            "or",
+            [
+              "not",
+              "hasLeader"
+            ],
+            "hasMsg"
+          ],
+          [
+            "X",
+            "hasMsg"
+          ]
+        ]
+      ],
+      "historical_id": "LTL-05",
+      "derived_atoms": false
+    },
+    {
+      "id": "LTL-06",
+      "logic": "LTL",
+      "text": "G !transformerDeadlock",
+      "ast": [
+        "G",
+        [
+          "not",
+          "transformerDeadlock"
+        ]
+      ],
+      "historical_id": "LTL-06",
+      "derived_atoms": true
+    }
+  ],
+  "cells": [
+    {
+      "formula_id": "CTL-01",
+      "profile": "A_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_ACTUAL_GTS",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-01",
+      "profile": "N_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-01",
+      "profile": "T",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-01",
+      "profile": "N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-02",
+      "profile": "A_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_ACTUAL_GTS",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-02",
+      "profile": "N_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-02",
+      "profile": "T",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-02",
+      "profile": "N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-03",
+      "profile": "A_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_ACTUAL_GTS",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-03",
+      "profile": "N_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-03",
+      "profile": "T",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-03",
+      "profile": "N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-04",
+      "profile": "A_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_ACTUAL_GTS",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-04",
+      "profile": "N_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-04",
+      "profile": "T",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-04",
+      "profile": "N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-05",
+      "profile": "A_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_ACTUAL_GTS",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-05",
+      "profile": "N_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-05",
+      "profile": "T",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-05",
+      "profile": "N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-06",
+      "profile": "A_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_ACTUAL_GTS",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-06",
+      "profile": "N_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-06",
+      "profile": "T",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-06",
+      "profile": "N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-07",
+      "profile": "A_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-07",
+      "profile": "N_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-07",
+      "profile": "T",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-07",
+      "profile": "N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-08",
+      "profile": "A_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-08",
+      "profile": "N_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-08",
+      "profile": "T",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "CTL-08",
+      "profile": "N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "LTL-01",
+      "profile": "T",
+      "reference": "REQUIRED",
+      "native_candidate": "LTL_STRATEGY_CLOSED_GTS",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "LTL-01",
+      "profile": "N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "LTL-02",
+      "profile": "T",
+      "reference": "REQUIRED",
+      "native_candidate": "LTL_STRATEGY_CLOSED_GTS",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "LTL-02",
+      "profile": "N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "LTL-02",
+      "profile": "WF1_CLASS_T",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "LTL-02",
+      "profile": "WF1_CLASS_N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "LTL-03",
+      "profile": "T",
+      "reference": "REQUIRED",
+      "native_candidate": "LTL_STRATEGY_CLOSED_GTS",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "LTL-03",
+      "profile": "N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "LTL-03",
+      "profile": "WF1_CLASS_T",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "LTL-03",
+      "profile": "WF1_CLASS_N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "LTL-04",
+      "profile": "T",
+      "reference": "REQUIRED",
+      "native_candidate": "LTL_STRATEGY_CLOSED_GTS",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "LTL-04",
+      "profile": "N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "LTL-05",
+      "profile": "T",
+      "reference": "REQUIRED",
+      "native_candidate": "LTL_STRATEGY_CLOSED_GTS",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "LTL-05",
+      "profile": "N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "LTL-06",
+      "profile": "T",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "LTL-06",
+      "profile": "N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    }
+  ],
+  "deadlock_probes": [
+    {
+      "id": "DX-01",
+      "logic": "CTL",
+      "text": "AX true",
+      "ast": [
+        "AX",
+        true
+      ]
+    },
+    {
+      "id": "DX-02",
+      "logic": "CTL",
+      "text": "AX false",
+      "ast": [
+        "AX",
+        false
+      ]
+    },
+    {
+      "id": "DX-03",
+      "logic": "CTL",
+      "text": "EX true",
+      "ast": [
+        "EX",
+        true
+      ]
+    },
+    {
+      "id": "DX-04",
+      "logic": "CTL",
+      "text": "EX false",
+      "ast": [
+        "EX",
+        false
+      ]
+    },
+    {
+      "id": "DX-05",
+      "logic": "CTL",
+      "text": "AF false",
+      "ast": [
+        "AF",
+        false
+      ]
+    },
+    {
+      "id": "DX-06",
+      "logic": "CTL",
+      "text": "EG true",
+      "ast": [
+        "EG",
+        true
+      ]
+    }
+  ],
+  "deadlock_probe_cells": [
+    {
+      "formula_id": "DX-01",
+      "profile": "A_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_ACTUAL_GTS",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-01",
+      "profile": "N_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-01",
+      "profile": "T",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-01",
+      "profile": "N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-02",
+      "profile": "A_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_ACTUAL_GTS",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-02",
+      "profile": "N_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-02",
+      "profile": "T",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-02",
+      "profile": "N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-03",
+      "profile": "A_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_ACTUAL_GTS",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-03",
+      "profile": "N_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-03",
+      "profile": "T",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-03",
+      "profile": "N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-04",
+      "profile": "A_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_ACTUAL_GTS",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-04",
+      "profile": "N_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-04",
+      "profile": "T",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-04",
+      "profile": "N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-05",
+      "profile": "A_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_ACTUAL_GTS",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-05",
+      "profile": "N_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-05",
+      "profile": "T",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-05",
+      "profile": "N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-06",
+      "profile": "A_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_ACTUAL_GTS",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-06",
+      "profile": "N_RAW",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-06",
+      "profile": "T",
+      "reference": "REQUIRED",
+      "native_candidate": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+      "verdict_status": "NOT_EVALUATED"
+    },
+    {
+      "formula_id": "DX-06",
+      "profile": "N_TOTAL",
+      "reference": "REQUIRED",
+      "native_candidate": "REFERENCE_ONLY",
+      "verdict_status": "NOT_EVALUATED"
+    }
+  ],
+  "boolean_controls": [
+    {
+      "id": "B01",
+      "raw": "false -> false",
+      "safe": "!false | false",
+      "standard": true,
+      "source_prediction_raw": true,
+      "source_prediction_safe": true,
+      "actual_native": "NOT_EXECUTED",
+      "profile": "A_RAW"
+    },
+    {
+      "id": "B02",
+      "raw": "false -> true",
+      "safe": "!false | true",
+      "standard": true,
+      "source_prediction_raw": true,
+      "source_prediction_safe": true,
+      "actual_native": "NOT_EXECUTED",
+      "profile": "A_RAW"
+    },
+    {
+      "id": "B03",
+      "raw": "true -> false",
+      "safe": "!true | false",
+      "standard": false,
+      "source_prediction_raw": false,
+      "source_prediction_safe": false,
+      "actual_native": "NOT_EXECUTED",
+      "profile": "A_RAW"
+    },
+    {
+      "id": "B04",
+      "raw": "true -> true",
+      "safe": "!true | true",
+      "standard": true,
+      "source_prediction_raw": true,
+      "source_prediction_safe": true,
+      "actual_native": "NOT_EXECUTED",
+      "profile": "A_RAW"
+    },
+    {
+      "id": "B05",
+      "raw": "false <- false",
+      "safe": "!false | false",
+      "standard": true,
+      "source_prediction_raw": true,
+      "source_prediction_safe": true,
+      "actual_native": "NOT_EXECUTED",
+      "profile": "A_RAW"
+    },
+    {
+      "id": "B06",
+      "raw": "false <- true",
+      "safe": "!true | false",
+      "standard": false,
+      "source_prediction_raw": false,
+      "source_prediction_safe": false,
+      "actual_native": "NOT_EXECUTED",
+      "profile": "A_RAW"
+    },
+    {
+      "id": "B07",
+      "raw": "true <- false",
+      "safe": "!false | true",
+      "standard": true,
+      "source_prediction_raw": true,
+      "source_prediction_safe": true,
+      "actual_native": "NOT_EXECUTED",
+      "profile": "A_RAW"
+    },
+    {
+      "id": "B08",
+      "raw": "true <- true",
+      "safe": "!true | true",
+      "standard": true,
+      "source_prediction_raw": true,
+      "source_prediction_safe": true,
+      "actual_native": "NOT_EXECUTED",
+      "profile": "A_RAW"
+    },
+    {
+      "id": "B09",
+      "raw": "false <-> false",
+      "safe": "(false & false) | (!false & !false)",
+      "standard": true,
+      "source_prediction_raw": true,
+      "source_prediction_safe": true,
+      "actual_native": "NOT_EXECUTED",
+      "profile": "A_RAW"
+    },
+    {
+      "id": "B10",
+      "raw": "false <-> true",
+      "safe": "(false & true) | (!false & !true)",
+      "standard": false,
+      "source_prediction_raw": true,
+      "source_prediction_safe": false,
+      "actual_native": "NOT_EXECUTED",
+      "profile": "A_RAW"
+    },
+    {
+      "id": "B11",
+      "raw": "true <-> false",
+      "safe": "(true & false) | (!true & !false)",
+      "standard": false,
+      "source_prediction_raw": true,
+      "source_prediction_safe": false,
+      "actual_native": "NOT_EXECUTED",
+      "profile": "A_RAW"
+    },
+    {
+      "id": "B12",
+      "raw": "true <-> true",
+      "safe": "(true & true) | (!true & !true)",
+      "standard": true,
+      "source_prediction_raw": true,
+      "source_prediction_safe": true,
+      "actual_native": "NOT_EXECUTED",
+      "profile": "A_RAW"
+    }
+  ],
+  "denominators": {
+    "primary": 48,
+    "ctl": 32,
+    "ordinary_ltl": 12,
+    "fair_ltl": 4,
+    "deadlock_probe_cells": 24,
+    "boolean_raw": 12,
+    "boolean_safe": 12
+  },
+  "diagnostics": {
+    "separate_from_primary": [
+      "LTL G !hasLeader terminal completion case",
+      "ModelChecker CTL CLI full closure vs custom -g; -ltl unsupported-route discriminator",
+      "Generator LTL and direct API separated",
+      "ProductTransition same source/graph edge different Buchi target equals/hash; null completion comparisons and closed-state lookup",
+      "ProductState repeated expansion append accounting"
+    ],
+    "native_evidence": "actual JVM with original grammar/binary pins; record parser AST/raw operator, flags/progression/valuation, full CTL satisfaction key sets, product state/edge identities, guard checks, closed/open counts, negative accepting lasso, null completion and native raw projected lasso separately; preserve failures, no silent rewrite or coverage promotion",
+    "unknown": "unsupported/parser error, missing certificate, bound, timeout, interruption, semantic discrepancy or unclosed required product -> UNKNOWN/FAILED/UNQUALIFIED, never satisfied by exit code or empty result"
+  },
+  "scope": "Separate modern research on main; historical 32 cells frozen unchanged; no temporal verdict, MDP hold unchanged.",
+  "specification_checks": {
+    "counts": {
+      "ctl": 32,
+      "ordinary_ltl": 12,
+      "fair_ltl": 4
+    },
+    "controls": [
+      {
+        "name": "missing cell",
+        "rejected": true
+      },
+      {
+        "name": "duplicate cell",
+        "rejected": true
+      },
+      {
+        "name": "LTL raw relation",
+        "rejected": true
+      },
+      {
+        "name": "fair native promotion",
+        "rejected": true
+      },
+      {
+        "name": "premature verdict",
+        "rejected": true
+      },
+      {
+        "name": "wrong native completion",
+        "rejected": true
+      }
+    ],
+    "method": "V8 manifest validation and six mutations; no temporal evaluation, no persistent general schema validator."
+  }
+}
