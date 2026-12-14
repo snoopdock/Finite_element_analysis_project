@@ -1,0 +1,51 @@
+{
+  "status": "PASS_REFERENCE_TERMINAL_DIAGNOSTIC",
+  "formula": "GF (hasLeader | hasMsg)",
+  "profile": "T",
+  "initial": false,
+  "no_observation_states": 16,
+  "cyclic_states": [
+    "-|0|0000"
+  ],
+  "method": "per-state positive-length reachability on induced no-H/no-M T support; all recurrence must occur at counter-only state; explicit reachable prefix and completion",
+  "prefix": [
+    [
+      "1234|0|0000",
+      "del-proc",
+      "1,2,3",
+      "134|0|0000"
+    ],
+    [
+      "134|0|0000",
+      "del-proc",
+      "1,3,4",
+      "14|0|0000"
+    ],
+    [
+      "14|0|0000",
+      "del-proc",
+      "1,4,1",
+      "1|0|0000"
+    ],
+    [
+      "1|0|0000",
+      "del-proc",
+      "1,1,1",
+      "-|0|0000"
+    ]
+  ],
+  "cycle": [
+    [
+      "-|0|0000",
+      "deadlock-completion",
+      null,
+      "-|0|0000"
+    ]
+  ],
+  "inputs": {
+    "modern-reachable-states.tsv": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+    "modern-reachable-actions.tsv": "91f74937e9d296bde24142bdc0868f638d967ad7",
+    "modern-reachable-completion.tsv": "7d362ef862ce3152d97277021307be348a9f6919"
+  },
+  "scope": "Additional diagnostic outside frozen primary denominator; no native verdict."
+}
