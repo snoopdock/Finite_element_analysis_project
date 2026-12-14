@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Synthetic product and lasso controls; no native verdict claims."""
+import unittest
+from inspect_modern_ltl import guard_mask, accepting_lasso, evaluate_lasso, check_graph_word, lift_word, compare_product
+
+class ProductControls(unittest.TestCase):
+    def test_guard_true(self):
+        self.assertEqual(guard_mask('-/[]'),255)
+    def test_guard_conjunction(self):
+        self.assertEqual(guard_mask('-/[hasLeader,!hasMsg]'),(1<<1)|(1<<5))
+    def test_guard_unknown(self):
+        with self.assertRaisesRegex(ValueError,'unsupported guard atom'):guard_mask('-/[unknown]')
+    def test_accepting_self_loop(self):
+        w,n,a=accepting_lasso('a',{'a':[('a','1')]},{'a'})
+        self.assertEqual((w,n,a),({'prefix':[],'cycle':[('a','a','1')]},1,1))
+    def test_accepting_acyclic(self):
+        self.assertIsNone(accepting_lasso('a',{'a':[('b','1')],'b':[('b','2')]},{'a'})[0])
+    def test_unreachable_acceptance(self):
+        self.assertIsNone(accepting_lasso('a',{'a':[('a','1')],'b':[('b','2')]},{'b'})[0])
+    def test_nontrivial_accepting_cycle(self):
+        w,_,a=accepting_lasso('a',{'a':[('b','1')],'b':[('c','2')],'c':[('b','3')]},{'c'})
+        self.assertEqual(a,1);self.assertEqual(w['prefix'][-1][1],'c');self.assertEqual(w['cycle'][-1][1],'c')
+    def test_source_word_temporal_evaluation(self):
+        self.assertFalse(evaluate_lasso(['F','hasLeader'],[0,0],1))
+        self.assertTrue(evaluate_lasso(['G',['F','hasLeader']],[0,1],1))
+        self.assertFalse(evaluate_lasso(['G',['or','hasMsg',['X','hasMsg']]],[2,0],1))
+    def tiny(self):
+        gs={'0':(None,None,None,(0,0,0)),'1':(None,None,None,(1,0,0))}
+        trans={'1':['1','0','1','leader','false','BINARY'],'2':['2','1','1','hasLeader','true','FLAG']}
+        return gs,trans,{'1'}
+    def test_terminal_completion(self):
+        gs,t,d=self.tiny()
+        self.assertEqual(check_graph_word(['1'],[],'0',t,d,gs,['G',['not','hasLeader']]),(['C'],False))
+    def test_reject_empty_cycle_nonfinal(self):
+        gs,t,d=self.tiny()
+        with self.assertRaisesRegex(ValueError,'empty cycle not at final'):check_graph_word([],[],'0',t,d,gs,['F','hasLeader'])
+    def test_reject_flag_as_progress(self):
+        gs,t,d=self.tiny()
+        with self.assertRaisesRegex(ValueError,'native cycle occurrence'):check_graph_word(['1'],['2'],'0',t,d,gs,['F','hasLeader'])
+    def test_reject_disconnected_prefix(self):
+        gs,t,d=self.tiny()
+        with self.assertRaisesRegex(ValueError,'native prefix occurrence'):check_graph_word(['2'],[],'0',t,d,gs,['F','hasLeader'])
+    def test_lift_requires_acceptance(self):
+        o={'0:0':[('1:0','1')],'1:0':[('1:0','C')]}
+        self.assertIsNotNone(lift_word('0:0',o,['1'],['C'],{'1:0'}))
+        self.assertIsNone(lift_word('0:0',o,['1'],['C'],{'0:0'}))
+    def test_lift_requires_exact_occurrence(self):
+        o={'0:0':[('1:0','1')],'1:0':[('1:0','C')]}
+        self.assertIsNone(lift_word('0:0',o,['999'],['C'],{'1:0'}))
+    def test_full_product_distinct_occurrences(self):
+        gs,t,d=self.tiny();t['3']=['3','0','1','leader','false','BINARY']
+        root,n,out,accept=compare_product('0','0',{'0':True},[('0','0',255,'-/[]')],gs,t,d)
+        self.assertEqual(n,{'0:0','1:0'});self.assertEqual(out['0:0'],[('1:0','1'),('1:0','3')])
+        self.assertEqual(out['1:0'],[('1:0','C')]);self.assertEqual(accept,n)
+    def test_disabled_guard(self):
+        gs,t,d=self.tiny()
+        _,n,out,_=compare_product('0','0',{'0':True},[('0','0',guard_mask('-/[hasLeader]'),'-/[hasLeader]')],gs,t,d)
+        self.assertEqual(n,{'0:0'});self.assertEqual(out['0:0'],[])
+
+if __name__=='__main__':unittest.main(verbosity=2)
