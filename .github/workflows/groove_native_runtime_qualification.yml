@@ -33,10 +33,11 @@ jobs:
     env:
       GROOVE_VERSION: ${{ matrix.version }}
       HISTORICAL_SOURCE: ${{ inputs.historical_source }}
-      EVIDENCE: ${{ runner.temp }}/groove-g021-evidence
     steps:
       - name: Initialise diagnostic evidence
         shell: bash
+        env:
+          EVIDENCE: ${{ runner.temp }}/groove-g021-evidence
         run: |
           mkdir -p "$EVIDENCE"
           printf 'commit=%s\nrun=%s\nattempt=%s\nversion=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GROOVE_VERSION" > "$EVIDENCE/job-context.txt"
@@ -52,6 +53,8 @@ jobs:
           check-latest: false
       - name: Verify pinned distribution and run CLI qualification
         shell: bash
+        env:
+          EVIDENCE: ${{ runner.temp }}/groove-g021-evidence
         run: |
           python3 "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/qualify.py" --version "$GROOVE_VERSION" --source "$HISTORICAL_SOURCE" --evidence "$EVIDENCE"
       - name: Publish diagnostic evidence even on failure
@@ -59,6 +62,6 @@ jobs:
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: groove-g021-${{ matrix.version }}-${{ github.run_attempt }}
-          path: ${{ env.EVIDENCE }}/
+          path: ${{ runner.temp }}/groove-g021-evidence/
           if-no-files-found: error
           retention-days: 14
