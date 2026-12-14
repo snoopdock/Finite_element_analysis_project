@@ -1,0 +1,639 @@
+{
+  "status": "PASS_SCOPED_NATIVE_CTL_WITH_EXPLICIT_EQUIVALENCE_EXCLUSION",
+  "run": 49374179104,
+  "job": 151954863218,
+  "dispatch_sha": "0ce8d9374e233a1187d7a2a6b38fa4fcb61a5a60",
+  "attempt": 1,
+  "workflow_conclusion": "success",
+  "job_steps_passed": 14,
+  "job_log_lines": 917,
+  "intervening_commit": "one generated graphify commit, nine generated files only",
+  "dispatched_pins_verified": 10,
+  "artifact": {
+    "id": 16799739223,
+    "bytes": 566619,
+    "sha256": "8580fad2916085cbf423ba9c8fa024b01f35df34bbae0561d83ea5fd01fd7f72",
+    "unique_entries": 28,
+    "crc_verified": true,
+    "expires": "2026-12-28T19:34:57Z",
+    "component_sha256": {
+      "native-ctl.log": "87887db61fc02916db49284a914a7ddf64c6423ef13abd30bfa051569dc81212",
+      "bounded-ctl.log": "7db53c99f7e33e6551a2c04f5e2c3f39175ceaca7ea7f12a444b67f3b27cb170",
+      "native-ctl-receipt.json": "78c2b50c448ab4bb256444f6224e40d3a50bf234f48bef4db52dd96558d128a2",
+      "ctl-comparison.json": "dbcc227cbcf21a74c673df8121bf5c09ce763dcf5b0f0386f9cc1a7cce8df7ba",
+      "grammar-inventory.json": "cb74ff707638b36a1c028634ed5a1e29f7727d447cb1495ccafbf0a1e96fe196",
+      "grammar-after-inventory.json": "cb74ff707638b36a1c028634ed5a1e29f7727d447cb1495ccafbf0a1e96fe196"
+    }
+  },
+  "native": {
+    "java": "21.0.13.1+2-LTS",
+    "runtime": "PASS_SCOPED_CLI",
+    "regressions": [
+      8,
+      7,
+      19,
+      13
+    ],
+    "javac_exit": 0,
+    "native_exit": 0,
+    "verification_exit": 0,
+    "bounded_refused_open": 8,
+    "closed_states": 1081,
+    "open_states": 0,
+    "errors": 0,
+    "occurrences": 5406,
+    "transformer_occurrences": 3816,
+    "flag_occurrences": 1590,
+    "completion": 33,
+    "grammar_unchanged": true,
+    "grammar_files": 15,
+    "log_lines": 129867,
+    "sat_rows": 39162,
+    "typed_nodes": 10638,
+    "typed_edges": 14961,
+    "pattern_maps": 5406,
+    "pattern_edge_entries": 12987,
+    "native_guard_images": 1858
+  },
+  "independent_review": {
+    "script_sha256": "31d987b7b661ef57fad726c58a2cc09d445f04b7d5ec11ed373081e5836fc847",
+    "result_sha256": "6853092225ed47e82c4b21a853eab4d803adbedccef2efb3480287ae4e9ad0ca",
+    "core_projection_blob": "6809890f522f2eed0e4ac69a68a9cb85b8e65b3c",
+    "method": "Local Python independent graph/proof/facade reconstruction and direct set evaluation of native converted AST; separate V8 SHA1 rehash and exact fingerprint check against frozen 24 CTL sets. Exact full committed inspector not rerun locally; local helper controls 13/13 passed on previous prefix copy. No JVM reexecution.",
+    "relation_blobs": {
+      "actions": "91f74937e9d296bde24142bdc0868f638d967ad7",
+      "support": "c68692a4c9edaa78fb8644dd4d9c984a67f51817",
+      "properties": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+      "completion": "7d362ef862ce3152d97277021307be348a9f6919",
+      "state_projection": "49751b94b1ddb2796e44ff0071145569fbdd31ec"
+    },
+    "frozen_certificate_blob": "ba155ce4f592ae75b1a167a000091401002002be",
+    "ctl_set_fingerprints_verified": 24,
+    "cell_fingerprint_encoding": "ASCII sorted canonical keys, one per line, LF final newline for nonempty set; Git blob SHA1",
+    "local_script_and_result": "retained in local portable evidence package, not committed as new repository verifier"
+  },
+  "cells": [
+    {
+      "route": "A_RAW",
+      "id": "CTL-01",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "CTL-02",
+      "count": 988,
+      "initial": false,
+      "observed_set_blob": "3228afdb67b665b2b68612af7aab4d300a8be68d",
+      "reference_set_blob": "3228afdb67b665b2b68612af7aab4d300a8be68d",
+      "match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "CTL-03",
+      "count": 544,
+      "initial": false,
+      "observed_set_blob": "2d82c645969a339a3564f96051319a89972f7034",
+      "reference_set_blob": "2d82c645969a339a3564f96051319a89972f7034",
+      "match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "CTL-04",
+      "count": 537,
+      "initial": true,
+      "observed_set_blob": "a15a59e7269637bf3310f475e0ec5864bfeb2156",
+      "reference_set_blob": "a15a59e7269637bf3310f475e0ec5864bfeb2156",
+      "match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "CTL-05",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "CTL-06",
+      "count": 788,
+      "initial": false,
+      "observed_set_blob": "6d4f2bb9c923642e1af23c9e602adf15c6bd4deb",
+      "reference_set_blob": "6d4f2bb9c923642e1af23c9e602adf15c6bd4deb",
+      "match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "DX-01",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "DX-02",
+      "count": 33,
+      "initial": false,
+      "observed_set_blob": "6f4dae3898d02306fe3d7e3def2075273c34c9c9",
+      "reference_set_blob": "6f4dae3898d02306fe3d7e3def2075273c34c9c9",
+      "match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "DX-03",
+      "count": 1048,
+      "initial": true,
+      "observed_set_blob": "e1034df2306535772c4f439f2b40965c6abe52f7",
+      "reference_set_blob": "e1034df2306535772c4f439f2b40965c6abe52f7",
+      "match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "DX-04",
+      "count": 0,
+      "initial": false,
+      "observed_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "reference_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "DX-05",
+      "count": 0,
+      "initial": false,
+      "observed_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "reference_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "DX-06",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "ATOM-hasLeader",
+      "count": 540,
+      "initial": false,
+      "observed_set_blob": "7244e5293a9ef93379146f7a55c3a7aa51fc0e72",
+      "reference_set_blob": "7244e5293a9ef93379146f7a55c3a7aa51fc0e72",
+      "match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "ATOM-hasMsg",
+      "count": 1050,
+      "initial": false,
+      "observed_set_blob": "ae18a8592de52848f44a69299416f887893b241a",
+      "reference_set_blob": "ae18a8592de52848f44a69299416f887893b241a",
+      "match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "ATOM-twoLeaders",
+      "count": 0,
+      "initial": false,
+      "observed_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "reference_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "match": true
+    },
+    {
+      "route": "T",
+      "id": "CTL-01",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true
+    },
+    {
+      "route": "T",
+      "id": "CTL-02",
+      "count": 988,
+      "initial": false,
+      "observed_set_blob": "3228afdb67b665b2b68612af7aab4d300a8be68d",
+      "reference_set_blob": "3228afdb67b665b2b68612af7aab4d300a8be68d",
+      "match": true
+    },
+    {
+      "route": "T",
+      "id": "CTL-03",
+      "count": 544,
+      "initial": false,
+      "observed_set_blob": "2d82c645969a339a3564f96051319a89972f7034",
+      "reference_set_blob": "2d82c645969a339a3564f96051319a89972f7034",
+      "match": true
+    },
+    {
+      "route": "T",
+      "id": "CTL-04",
+      "count": 537,
+      "initial": true,
+      "observed_set_blob": "a15a59e7269637bf3310f475e0ec5864bfeb2156",
+      "reference_set_blob": "a15a59e7269637bf3310f475e0ec5864bfeb2156",
+      "match": true
+    },
+    {
+      "route": "T",
+      "id": "CTL-05",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true
+    },
+    {
+      "route": "T",
+      "id": "CTL-06",
+      "count": 788,
+      "initial": false,
+      "observed_set_blob": "6d4f2bb9c923642e1af23c9e602adf15c6bd4deb",
+      "reference_set_blob": "6d4f2bb9c923642e1af23c9e602adf15c6bd4deb",
+      "match": true
+    },
+    {
+      "route": "T",
+      "id": "DX-01",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true
+    },
+    {
+      "route": "T",
+      "id": "DX-02",
+      "count": 0,
+      "initial": false,
+      "observed_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "reference_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "match": true
+    },
+    {
+      "route": "T",
+      "id": "DX-03",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true
+    },
+    {
+      "route": "T",
+      "id": "DX-04",
+      "count": 0,
+      "initial": false,
+      "observed_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "reference_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "match": true
+    },
+    {
+      "route": "T",
+      "id": "DX-05",
+      "count": 0,
+      "initial": false,
+      "observed_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "reference_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "match": true
+    },
+    {
+      "route": "T",
+      "id": "DX-06",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true
+    },
+    {
+      "route": "T",
+      "id": "ATOM-hasLeader",
+      "count": 540,
+      "initial": false,
+      "observed_set_blob": "7244e5293a9ef93379146f7a55c3a7aa51fc0e72",
+      "reference_set_blob": "7244e5293a9ef93379146f7a55c3a7aa51fc0e72",
+      "match": true
+    },
+    {
+      "route": "T",
+      "id": "ATOM-hasMsg",
+      "count": 1050,
+      "initial": false,
+      "observed_set_blob": "ae18a8592de52848f44a69299416f887893b241a",
+      "reference_set_blob": "ae18a8592de52848f44a69299416f887893b241a",
+      "match": true
+    },
+    {
+      "route": "T",
+      "id": "ATOM-twoLeaders",
+      "count": 0,
+      "initial": false,
+      "observed_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "reference_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B01-raw",
+      "formula": "false -> false",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B01-safe",
+      "formula": "!false | false",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B02-raw",
+      "formula": "false -> true",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B02-safe",
+      "formula": "!false | true",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B03-raw",
+      "formula": "true -> false",
+      "count": 0,
+      "initial": false,
+      "observed_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "reference_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "match": true,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B03-safe",
+      "formula": "!true | false",
+      "count": 0,
+      "initial": false,
+      "observed_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "reference_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "match": true,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B04-raw",
+      "formula": "true -> true",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B04-safe",
+      "formula": "!true | true",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B05-raw",
+      "formula": "false <- false",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B05-safe",
+      "formula": "!false | false",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B06-raw",
+      "formula": "false <- true",
+      "count": 0,
+      "initial": false,
+      "observed_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "reference_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "match": true,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B06-safe",
+      "formula": "!true | false",
+      "count": 0,
+      "initial": false,
+      "observed_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "reference_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "match": true,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B07-raw",
+      "formula": "true <- false",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B07-safe",
+      "formula": "!false | true",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B08-raw",
+      "formula": "true <- true",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B08-safe",
+      "formula": "!true | true",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B09-raw",
+      "formula": "false <-> false",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B09-safe",
+      "formula": "(false & false) | (!false & !false)",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B10-raw",
+      "formula": "false <-> true",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "match": false,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B10-safe",
+      "formula": "(false & true) | (!false & !true)",
+      "count": 0,
+      "initial": false,
+      "observed_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "reference_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "match": true,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B11-raw",
+      "formula": "true <-> false",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "match": false,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B11-safe",
+      "formula": "(true & false) | (!true & !false)",
+      "count": 0,
+      "initial": false,
+      "observed_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "reference_set_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "match": true,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B12-raw",
+      "formula": "true <-> true",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true,
+      "source_prediction_match": true
+    },
+    {
+      "route": "A_RAW",
+      "id": "B12-safe",
+      "formula": "(true & true) | (!true & !true)",
+      "count": 1081,
+      "initial": true,
+      "observed_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "reference_set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+      "match": true,
+      "source_prediction_match": true
+    }
+  ],
+  "cli": [
+    {
+      "route": "directory",
+      "exit": 0,
+      "states": 1081,
+      "transitions": 5406,
+      "formula": "EF hasLeader",
+      "reported": "satisfied",
+      "log_sha256": "5294a4ff3a27e1f537b2f78acf47327c538de9c59943f6faf37c95c72837f348"
+    },
+    {
+      "route": "bounded-custom",
+      "exit": 0,
+      "states": 9,
+      "transitions": 8,
+      "formula": "EF hasLeader",
+      "reported": "violated",
+      "log_sha256": "1b2b08c443cc8a7f4b5dc3c67412cce363edfc7116f49479fd7ea69d0ca6c8ca",
+      "qualification": "NOT_CLOSED_MODEL_VERDICT"
+    },
+    {
+      "route": "unsupported-ltl",
+      "exit": 1,
+      "reported": null,
+      "log_sha256": "678f4ed2d538e238e847d1bfc66d2484d94ea3fadb5f396c5a5c34c1e47b107d"
+    }
+  ],
+  "scope": "12 primary CTL cells qualified, 12 probes and 6 atom controls qualified, 10/12 raw Boolean and 12/12 safe controls standard-correct. No native N-profile, derived-atom, LTL or fairness admission. MDP-HOLD-001 unchanged."
+}
