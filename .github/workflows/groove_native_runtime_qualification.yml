@@ -1,0 +1,64 @@
+name: GROOVE - G02.1 Native Runtime Qualification
+
+on:
+  workflow_dispatch:
+    inputs:
+      historical_source:
+        description: Historical 5.7.0 acquisition policy (modern always uses GitHub)
+        required: true
+        default: auto
+        type: choice
+        options:
+          - auto
+          - sourceforge
+          - repository
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    name: GROOVE ${{ matrix.version }} / Java ${{ matrix.java }}
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: '5_7_0'
+            java: '8'
+          - version: '8_0_0'
+            java: '21'
+    env:
+      GROOVE_VERSION: ${{ matrix.version }}
+      HISTORICAL_SOURCE: ${{ inputs.historical_source }}
+      EVIDENCE: ${{ runner.temp }}/groove-g021-evidence
+    steps:
+      - name: Initialise diagnostic evidence
+        shell: bash
+        run: |
+          mkdir -p "$EVIDENCE"
+          printf 'commit=%s\nrun=%s\nattempt=%s\nversion=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GROOVE_VERSION" > "$EVIDENCE/job-context.txt"
+      - name: Checkout dispatched commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Set up isolated Temurin runtime
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          check-latest: false
+      - name: Verify pinned distribution and run CLI qualification
+        shell: bash
+        run: |
+          python3 "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/qualify.py" --version "$GROOVE_VERSION" --source "$HISTORICAL_SOURCE" --evidence "$EVIDENCE"
+      - name: Publish diagnostic evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: groove-g021-${{ matrix.version }}-${{ github.run_attempt }}
+          path: ${{ env.EVIDENCE }}/
+          if-no-files-found: error
+          retention-days: 14
