@@ -4,6 +4,20 @@ import unittest
 from inspect_modern_ltl import guard_mask, accepting_lasso, evaluate_lasso, check_graph_word, lift_word, compare_product, check_source_asts
 
 class ProductControls(unittest.TestCase):
+    def test_native_concatenated_guard_34(self):
+        self.assertEqual(guard_mask('-/[!hasMsghasLeader]'),34)
+    def test_native_concatenated_guard_17(self):
+        self.assertEqual(guard_mask('-/[!hasMsg!hasLeader]'),17)
+    def test_concatenated_all_three(self):
+        self.assertEqual(guard_mask('-/[hasLeader!hasMsgtwoLeaders]'),32)
+    def test_concatenated_unknown_suffix(self):
+        with self.assertRaisesRegex(ValueError,'unsupported guard literal sequence'):guard_mask('-/[hasLeaderunknown]')
+    def test_mixed_delimiter_rejected(self):
+        with self.assertRaisesRegex(ValueError,'unsupported guard literal sequence'):guard_mask('-/[hasLeader,!hasMsgtwoLeaders]')
+    def test_empty_literal_rejected(self):
+        with self.assertRaisesRegex(ValueError,'unsupported guard literal sequence'):guard_mask('-/[hasLeader,]')
+    def test_double_negation_rejected(self):
+        with self.assertRaisesRegex(ValueError,'unsupported guard literal sequence'):guard_mask('-/[!!hasLeader]')
     def test_public_negation_ast(self):
         check_source_asts('EVENTUALLY(P[hasLeader])','NOT(EVENTUALLY(P[hasLeader]))')
     def test_reject_wrong_negation_ast(self):
@@ -17,7 +31,7 @@ class ProductControls(unittest.TestCase):
     def test_guard_conjunction(self):
         self.assertEqual(guard_mask('-/[hasLeader,!hasMsg]'),(1<<1)|(1<<5))
     def test_guard_unknown(self):
-        with self.assertRaisesRegex(ValueError,'unsupported guard atom'):guard_mask('-/[unknown]')
+        with self.assertRaisesRegex(ValueError,'unsupported guard literal sequence'):guard_mask('-/[unknown]')
     def test_accepting_self_loop(self):
         w,n,a=accepting_lasso('a',{'a':[('a','1')]},{'a'})
         self.assertEqual((w,n,a),({'prefix':[],'cycle':[('a','a','1')]},1,1))
