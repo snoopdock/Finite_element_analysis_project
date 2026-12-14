@@ -272,10 +272,14 @@ def compare_product(root,broot,bs,be,gs,trans,dead):
     accept={p for p in seen if bs[p.split(':')[1]]}
     return proot,seen,out,accept
 
+def check_source_asts(raw,negated):
+    need(bool(raw) and negated=='NOT('+raw+')','negated source AST mismatch')
+
 def inspect_formula(id,f,ast,expected,rows,keys,gs,trans,root,dead):
     def group(tag):return [r[1:] for r in rows[tag] if r[0]==id]
     fr=group('LTL_FORMULA');need(len(fr)==1 and dec(fr[0][0])==f,'formula input')
-    aa=group('LTL_AST');need(len(aa)==1 and all(dec(x) for x in aa[0]),'native AST')
+    aa=group('LTL_AST');need(len(aa)==1 and len(aa[0])==2,'native AST')
+    check_source_asts(*(dec(x) for x in aa[0]))
     br=group('P_ROOT');need(len(br)==1,'product root')
     proot=br[0][0];need(proot.split(':')[0]==root,'product graph root')
     bs={k:v=='true' for k,v in group('B_NODE')};need(len(bs)==len(group('B_NODE')),'Buchi identity')
@@ -344,7 +348,7 @@ def inspect_formula(id,f,ast,expected,rows,keys,gs,trans,root,dead):
         disposition='QUALIFIED_POSITIVE' if int(opened)==0 and hasnext=='false' and interrupted=='false' and set(pn)==fullnodes and not missing_closed else 'UNQUALIFIED_POSITIVE_PRODUCT_INCOMPLETE'
     else:
         disposition='QUALIFIED_NEGATIVE' if projection and not projection['formula_value'] and lift is not None and interrupted=='false' and not missing_closed else 'UNQUALIFIED_NEGATIVE_WITNESS'
-    return {'id':id,'formula':f,'reference':expected,'native':nativevalue,'disposition':disposition,'full_product':{'states':len(fullnodes),'support':sum(map(len,full.values())),'sccs':components,'accepting_sccs':accepting,'value':fullvalue,'witness':witness},'native_product':{'states':len(pn),'closed':int(closed),'open':int(opened),'raw_edges':int(e),'support':len(raw),'duplicate_excess':sum(raw.values())-len(raw),'repeated_expansions':repeat,'edges_appended_on_repeats':added,'missing_closed_support':missing_closed,'has_next':hasnext,'interrupted':interrupted},'native_projection':projection,'native_error':native_error,'native_run':run,'export_errors':err,'raw_ast':dec(aa[0][0]),'negated_translator_ast':dec(aa[0][1])}
+    return {'id':id,'formula':f,'reference':expected,'native':nativevalue,'disposition':disposition,'full_product':{'states':len(fullnodes),'support':sum(map(len,full.values())),'sccs':components,'accepting_sccs':accepting,'value':fullvalue,'witness':witness},'native_product':{'states':len(pn),'closed':int(closed),'open':int(opened),'raw_edges':int(e),'support':len(raw),'duplicate_excess':sum(raw.values())-len(raw),'repeated_expansions':repeat,'edges_appended_on_repeats':added,'missing_closed_support':missing_closed,'has_next':hasnext,'interrupted':interrupted},'native_projection':projection,'native_error':native_error,'native_run':run,'export_errors':err,'raw_ast':dec(aa[0][0]),'negated_source_ast':dec(aa[0][1])}
 
 def verify(log,data):
     rows,keys,gs,trans,root,dead=core(log,data)
