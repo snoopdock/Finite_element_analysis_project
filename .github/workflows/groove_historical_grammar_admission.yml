@@ -38,6 +38,12 @@ jobs:
           distribution: temurin
           java-version: '8'
           check-latest: false
+      - name: Check archive pin regression tests
+        env:
+          EVIDENCE: ${{ runner.temp }}/groove-g022-evidence
+        run: |
+          set -o pipefail
+          python3 "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/test_admission_pins.py" 2>&1 | tee "$EVIDENCE/pin-regression.log"
       - name: Verify original archives and execute bounded native admission
         env:
           EVIDENCE: ${{ runner.temp }}/groove-g022-evidence

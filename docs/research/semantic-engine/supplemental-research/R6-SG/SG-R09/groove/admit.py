@@ -14,9 +14,32 @@ import zipfile
 import qualify
 
 HERE = Path(__file__).resolve().parent
-GRAMMAR_SHA = 'a2a1f146c3d689001d96f02acd9fa468520a2a6ca57e754bd331b3ec5ce71'
+GRAMMAR_SHA = 'a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71'
 GRAMMAR_URL = 'https://raw.githubusercontent.com/nl-utwente-groove/nl-utwente-groove.github.io/69cd2db92679c5378eeb5e199372d1e265c1cd95/grammars/leader-election.gps.zip'
 GRAMMAR_NAMES = {'add-proc.gpr','create-msg.gpr','del-proc.gpr','discard.gpr','discard2.gpr','first-proc.gpr','forward.gpr','hasLeader.gpr','hasMsg.gpr','leader.gpr','start-4.gst','start.gst','system.properties','twoLeaders.gpr','type.gty'}
+
+
+def validate_pin(expected):
+    if (set(expected) != {'bytes', 'sha256'} or
+            type(expected['bytes']) is not int or expected['bytes'] <= 0 or
+            not isinstance(expected['sha256'], str) or
+            re.fullmatch(r'[0-9a-f]{64}', expected['sha256']) is None):
+        raise ValueError('Malformed expected archive fingerprint: '+repr(expected))
+    return expected
+
+
+def compare_fingerprints(observed, expected):
+    validate_pin(expected)
+    return observed == expected
+
+
+def validate_grammar_pin():
+    expected = validate_pin({'bytes': 8139, 'sha256': GRAMMAR_SHA})
+    # This prior G01 evidence record is independent of the G02.2 transcription.
+    reference = json.loads((HERE/'historical-leader-election-reference-results.json').read_text())
+    if expected['sha256'] != reference['grammarSHA256']:
+        raise ValueError('Grammar pin disagrees with G01 reference evidence')
+    return expected
 
 
 def main():
@@ -28,7 +51,7 @@ def main():
     args = parser.parse_args()
     evidence = args.evidence.resolve()
     evidence.mkdir(parents=True, exist_ok=True)
-    receipt = {'profile':'G02.2','status':'INCOMPLETE','stage':'ACQUISITION','attempts':[],
+    receipt = {'profile':'G02.2','status':'INCOMPLETE','stage':'PIN_VALIDATION','attempts':[],
                'run':{k:os.getenv(k) for k in ('GITHUB_SHA','GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT','ImageVersion')}}
     def save():
         (evidence/'admission-receipt.json').write_text(json.dumps(receipt,indent=2,sort_keys=True)+'\n')
@@ -40,10 +63,11 @@ def main():
                 log.write(b'\nTIMEOUT\n');code=124
         return code
     def acquire(name,local,urls,expected,work,fallback=None):
+        validate_pin(expected)
         def accept(p,source):
             observed=qualify.fingerprint(p)
-            ok=observed==expected
-            receipt['attempts'].append({'input':name,'source':source,'observed':observed,'accepted':ok})
+            ok=compare_fingerprints(observed,expected)
+            receipt['attempts'].append({'input':name,'source':source,'expected':expected,'observed':observed,'accepted':ok})
             save()
             return ok
         if local is not None:
@@ -73,11 +97,15 @@ def main():
         return {p.relative_to(root).as_posix():qualify.fingerprint(p) for p in sorted(root.rglob('*')) if p.is_file()}
     save()
     try:
+        grammar_pin=validate_grammar_pin()
+        _,size,sha,urls=qualify.PROFILES['5_7_0']
+        binary_pin=validate_pin({'bytes':size,'sha256':sha})
+        receipt['expected_inputs']={'binary':binary_pin,'grammar':grammar_pin}
+        receipt['stage']='ACQUISITION';save()
         with tempfile.TemporaryDirectory(prefix='g022-') as td:
             work=Path(td)
-            _,size,sha,urls=qualify.PROFILES['5_7_0']
-            binary=acquire('binary',args.archive,urls if args.source!='repository' else [],{'bytes':size,'sha256':sha},work,qualify.FALLBACK if args.source!='sourceforge' else None)
-            grammar_zip=acquire('grammar',args.grammar,[GRAMMAR_URL],{'bytes':8139,'sha256':GRAMMAR_SHA},work)
+            binary=acquire('binary',args.archive,urls if args.source!='repository' else [],binary_pin,work,qualify.FALLBACK if args.source!='sourceforge' else None)
+            grammar_zip=acquire('grammar',args.grammar,[GRAMMAR_URL],grammar_pin,work)
             receipt['stage']='RUNTIME_REQUALIFICATION';save()
             rc=run('runtime-requalification',['python3',str(HERE/'qualify.py'),'--version','5_7_0','--archive',str(binary),'--evidence',str(evidence/'runtime')],180)
             if rc:raise RuntimeError('G02.1 requalification failed')
