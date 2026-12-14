@@ -1,0 +1,39 @@
+#!/usr/bin/env node
+"use strict";
+const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
+function reconcile(d){
+ const need=(x,msg)=>{if(!x)throw Error(msg)}, json=p=>JSON.parse(d[p]), rows=p=>d[p].trimEnd().split("\n").map(x=>x.split("\t")), sorted=a=>a.slice().sort(), eq=(a,b)=>JSON.stringify(sorted(a))===JSON.stringify(sorted(b)), key=a=>a.join("\t"), uniq=(a,msg)=>{need(new Set(a).size===a.length,msg);return new Set(a)}, tally=a=>{let o={};for(let k of a)o[k]=(o[k]||0)+1;return o};
+ const hist=json("historical-strict-dangling-reference-relation.json"), hcap=json("g024e-capability-boundary.json"), mcap=json("g034e-capability-boundary.json"), sum=json("modern-reachable-summary.json");
+ const ms=rows("modern-reachable-states.tsv"), ma=rows("modern-reachable-actions.tsv"), sup=rows("modern-reachable-support.tsv"), q=rows("modern-reachable-properties.tsv"), c=rows("modern-reachable-completion.tsv");
+ const embed=s=>"1234|"+s.split(",")[0]+"|"+s.split(",").slice(1).join("");
+ const full=ms.filter(x=>x[0].startsWith("1234|")), fset=uniq(full.map(x=>x[0]),"full stratum duplicates"), all=uniq(ms.map(x=>x[0]),"state duplicates");
+ need(hist.states.length===240&&hist.arcs.length===806&&all.size===1081&&ma.length===3816,"carrier census");
+ need(eq(hist.states.map(x=>embed(x.key)),[...fset]),"exact carrier embedding");
+ const hs=new Map(hist.states.map(x=>[embed(x.key),x])), mm=new Map(ms.map(x=>[x[0],x]));
+ for(const [k,s] of hs){need(s.key===[s.phase,...s.owners].join(","),"historical key");const m=mm.get(k);need(Boolean(Number(m[1]))===s.properties.hasLeader&&Boolean(Number(m[2]))===s.properties.hasMsg&&Boolean(Number(m[3]))===s.properties.twoLeaders,"embedded valuations")}
+ need(ma.every(x=>all.has(x[0])&&all.has(x[3])),"endpoint scope");uniq(ma.map(key),"action occurrence duplicates");need(eq([...new Set(ma.map(([s,r,b,t])=>key([s,r,t])))],sup.map(key)),"modern support");
+ const inside=ma.filter(x=>fset.has(x[0])&&fset.has(x[3])), exit=ma.filter(x=>fset.has(x[0])&&!fset.has(x[3])), entry=ma.filter(x=>!fset.has(x[0])&&fset.has(x[3]));
+ const harcs=hist.arcs.map(x=>key([embed(x.source),x.rule,String(x.message),embed(x.target)]));
+ const projected=inside.map(([s,r,b,t])=>{need(["create-msg","forward","discard","leader"].includes(r),"unexpected internal rule");return key([s,r,b.split(",")[r==="create-msg"?0:1],t])});
+ need(eq(harcs,projected),"exact internal message-labelled multiset");
+ need(eq(hist.states.flatMap(x=>Object.entries(x.properties).filter(([a,v])=>v).map(([a])=>key([embed(x.key),a,embed(x.key)]))),q.filter(x=>fset.has(x[0])).map(key)),"embedded Q");
+ need(exit.length>0&&exit.every(x=>x[1]==="del-proc")&&entry.length===0,"stratum boundary");
+ const hdead=hist.states.filter(x=>x.transformer_outdegree===0).map(x=>embed(x.key));need(hdead.length===1,"historical deadlock");
+ const out=new Map([...all].map(s=>[s,[]]));for(const e of ma)out.get(e[0]).push(e);
+ const dead=[...all].filter(s=>!out.get(s).length);need(eq(dead,c.map(x=>x[0]))&&dead.length===33,"modern completion domain");
+ const formerDeadOut=out.get(hdead[0]);need(formerDeadOut.length>0&&formerDeadOut.every(x=>x[1]==="del-proc"),"historical completion no longer applicable");
+ const reach=(start,edges)=>{let o=new Map();for(const e of edges){if(!o.has(e[0]))o.set(e[0],[]);o.get(e[0]).push(e[3])}let q=[start],seen=new Set(q);for(let i=0;i<q.length;i++)for(let v of o.get(q[i])||[])if(!seen.has(v)){seen.add(v);q.push(v)}return seen};
+ need(reach("1234|0|0000",inside).size===240&&reach("1234|0|0000",ma).size===1081,"reachability");
+ const histRecords=hcap.records,modernRecords=mcap.cells;need(histRecords.length===32&&modernRecords.length===48,"temporal denominator");
+ need(hcap.scope.grammar_sha256===mcap.scope.grammar_sha256&&hcap.scope.binary_sha256!==mcap.scope.binary_sha256,"scope identity");
+ need(histRecords.filter(x=>x.qualification==="NATIVE_SCOPED").length===11&&modernRecords.filter(x=>x.native).length===17,"native census");need(mcap.authorizes_new_execution===false,"authorization");
+ const temporal=histRecords.map(h=>{let target={N:"N_TOTAL",T:"T",WF1_N:"WF1_CLASS_N_TOTAL",WF1_T:"WF1_CLASS_T"}[h.profile];let m=modernRecords.find(x=>x.id===h.id&&x.profile===target);need(m&&m.formula===h.formula&&m.logic===h.logic,"formula pairing");return {id:h.id,formula:h.formula,historical_profile:h.profile,modern_profile:target,historical:h.verdict,modern:m.reference.verdict,historical_count:h.satisfying_states??null,modern_count:m.reference.count??null,changed:h.verdict!==m.reference.verdict,scope:h.profile.startsWith("WF")?"DIFFERENT_FAIRNESS_OBLIGATIONS":h.profile==="N"?"TOTAL_OBSERVATION_ANALOGUE_NOT_IDENTICAL_NATIVE_RELATION":"TOTAL_TRANSFORMER_PROFILE_DIFFERENT_GRAPH"}});
+ const histOut=Object.fromEntries(hist.states.map(x=>[embed(x.key),x.transformer_outdegree]));for(const [k,n] of Object.entries(histOut))need(inside.filter(e=>e[0]===k).length===n,"historical outdegree");
+ const population=s=>s.split("|")[0]==="-"?0:s.split("|")[0].length;
+ const populationFlows=tally(ma.map(e=>population(e[0])+"->"+population(e[3])));need(ma.every(e=>population(e[3])<=population(e[0])),"population monotonicity");
+ need(sum.states===all.size&&sum.actionOccurrences===ma.length&&sum.labelledSupport===sup.length&&sum.propertyLoopSupport===q.length,"modern summary");
+ return {status:"PASS_EXACT_FIXED_POPULATION_SUBRELATION_AND_SCOPED_TEMPORAL_RECONCILIATION",scope:{historical:hcap.scope,modern:mcap.scope,authorizes_new_execution:false},embedding:{map:"phase,o1,o2,o3,o4 -> 1234|phase|o1o2o3o4",historical_states:hist.states.length,modern_states:all.size,full_population_states:fset.size,internal_occurrences:inside.length,internal_rule_counts:tally(inside.map(x=>x[1])),embedded_property_loops:q.filter(x=>fset.has(x[0])).length,exiting_occurrences:exit.length,exit_source_states:new Set(exit.map(x=>x[0])).size,entering_occurrences:entry.length,exit_rule_counts:tally(exit.map(x=>x[1])),all_population_flows:populationFlows,historical_deadlock:hdead[0],modern_successors_of_historical_deadlock:formerDeadOut,modern_completion_on_historical_deadlock:c.some(x=>x[0]===hdead[0]),closure:"Induced full-population transformer subrelation exactly historical under message projection; not successor-closed in modern full graph; historical completion must be recomputed after restriction.",initial_exits:exit.filter(x=>x[0]==="1234|0|0000")},temporal:{historical_cells:32,modern_cells:48,paired_reference_cells:temporal.length,changed:temporal.filter(x=>x.changed),pairs:temporal,native_historical:11,native_modern:17,comparison:"Reference initial verdicts only across declared analogues; different carriers, totalization and fairness; not solver correctness score."}};
+}
+const pins={"historical-strict-dangling-reference-relation.json":"502296b81330c12f25c8f73930865018dbff3468","modern-reachable-states.tsv":"f4d9b4a7326cc3d37a65a855233656d8bd11fa90","modern-reachable-actions.tsv":"91f74937e9d296bde24142bdc0868f638d967ad7","modern-reachable-support.tsv":"c68692a4c9edaa78fb8644dd4d9c984a67f51817","modern-reachable-properties.tsv":"930ff557f5e2dbb4035be7659214ddf70f14e634","modern-reachable-completion.tsv":"7d362ef862ce3152d97277021307be348a9f6919","g024e-capability-boundary.json":"d8467411939e297d3ebbc0a7f68e5829686af09d","g034e-capability-boundary.json":"ddacaf65383460d7367e6b289cb6f3335e4bb26a","modern-reachable-summary.json":"1c3a13c53adbf0d5f82952d12215dedf799e4ba6"};
+if(require.main===module){let d={};for(const [p,h] of Object.entries(pins)){const b=fs.readFileSync(path.join(process.argv[2]||__dirname,p));if(crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex")!==h)throw Error("pin "+p);d[p]=b.toString("utf8")}console.log(JSON.stringify(reconcile(d),null,2))}
+module.exports={reconcile};
