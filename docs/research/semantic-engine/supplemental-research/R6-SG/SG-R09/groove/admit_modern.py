@@ -12,6 +12,7 @@ import subprocess
 import tempfile
 import zipfile
 import qualify
+from modern_classpath import resolve_probe_classpath
 
 HERE = Path(__file__).resolve().parent
 GRAMMAR_SHA = 'a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71'
@@ -115,19 +116,20 @@ def main():
             if set(before)!=GRAMMAR_NAMES:raise RuntimeError('Grammar file inventory mismatch')
             (evidence/'grammar-inventory.json').write_text(json.dumps(before,indent=2,sort_keys=True)+'\n')
             shutil.copyfile(gps/'system.properties',evidence/'original-system.properties')
-            receipt['stage']='COMPILE';save()
+            receipt['stage']='CLASSPATH_ADMISSION';save()
             # Match the distributed CLI manifest rather than adding arbitrary lib versions.
             _,mf=qualify.manifest(root/'bin'/'Generator.jar')
-            manifest_paths=[(root/'bin'/x).resolve() for x in mf.get('Class-Path','').split()]
-            if any(not x.is_relative_to(root.resolve()) or not x.is_file() for x in manifest_paths):
-                raise RuntimeError('Manifest classpath entry missing or outside distribution')
+            manifest_paths=resolve_probe_classpath(root,mf)
             cp=list(map(str,manifest_paths))
             receipt['probe_classpath']=[{'path':x.relative_to(root.resolve()).as_posix(),**qualify.fingerprint(x)} for x in manifest_paths]
             save()
-            if str(root/'bin'/'groove-8_0_0.jar') not in cp:raise RuntimeError('core JAR absent in manifest classpath')
+            receipt['stage']='COMPILE';save()
             classes=work/'classes';classes.mkdir()
             rc=run('javac',['javac','-encoding','UTF-8','-cp',os.pathsep.join(cp),'-d',str(classes),str(HERE/'ModernAdmission.java')],60)
-            if rc:raise RuntimeError('Modern Java probe compilation failed')
+            receipt['javac_exit']=rc;save()
+            if rc:
+                print((evidence/'javac.log').read_text(errors='replace'))
+                raise RuntimeError('Modern Java probe compilation failed')
             receipt['stage']='NATIVE_ADMISSION';save()
             try:
                 rc=run('native-admission',['java','-Djava.awt.headless=true','-Xmx1024m','-cp',os.pathsep.join([str(classes)]+cp),'ModernAdmission',str(gps)],180,cwd=root/'bin')
