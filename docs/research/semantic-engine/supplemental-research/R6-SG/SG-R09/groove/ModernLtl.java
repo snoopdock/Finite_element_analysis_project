@@ -17,7 +17,8 @@ public class ModernLtl extends ModernBfs {
         {"LTL-01","G !twoLeaders"},{"LTL-02","F hasLeader"},
         {"LTL-03","GF hasLeader"},{"LTL-04","G (!hasLeader | G hasLeader)"},
         {"LTL-05","G (!hasLeader | hasMsg | X hasMsg)"},
-        {"DX-LTL-01","G !hasLeader"}
+        {"DX-LTL-01","G !hasLeader"},
+        {"DX-LTL-02","GF (hasLeader | hasMsg)"}
     };
     static final String[] ATOMS={"hasLeader","hasMsg","twoLeaders"};
     static final int PRODUCT_STATE_CAP=50000, PRODUCT_EDGE_CAP=500000;
