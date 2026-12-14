@@ -196,7 +196,9 @@ public class ModernLtl extends ModernBfs {
         for(var pair:CELLS){
             runFormula(g,ids,pair[0],pair[1]);
             need(g.nodeSet().size()==states.size()&&g.edgeSet().equals(ids.keySet())&&open(g)==0,"GTS changed during LTL");
-            for(GraphState s:states)need(snapshots.get(s).equals(ModernAdmission.snapshot(s.getGraph()))&&s.isClosed()&&s.isFull()&&!s.isError(),"graph or closure changed during LTL");
+            for(GraphState s:states)need(snapshots.get(s).equals(ModernAdmission.snapshot(s.getGraph()))&&
+                Status.Flag.KNOWN.reset(status.get(s))==Status.Flag.KNOWN.reset(s.getStatus())&&
+                s.isClosed()&&s.isFull()&&!s.isError(),"graph or non-KNOWN status changed during LTL");
         }
         fixtures(g);
         line("LTL_END",states.size(),ids.size(),open(g),c.states,c.edges);
