@@ -147,7 +147,8 @@ def main():
                 opts=['-seed','20261214','-x','goal="ltl:F hasLeader" outcome=violate',str(gps)]
                 code=run('generator-ltl',cli+opts,60,cwd=root/'bin')
                 out=(evidence/'generator-ltl.log').read_text(errors='replace')
-                receipt['generator']={'exit':code,'argv':opts,'output_sha256':qualify.fingerprint(evidence/'generator-ltl.log')['sha256']}
+                receipt['generator']={'exit':code,'argv':opts,'output_sha256':qualify.fingerprint(evidence/'generator-ltl.log')['sha256'],
+                    'source_predicted_rejection':code!=0 and 'Temporal goals are handled by the model checking actions' in out}
                 print('\n'.join(out.splitlines()[-40:]));save()
             finally:
                 after=inventory(gps)
@@ -167,9 +168,9 @@ def main():
             if receipt['bounded_exit'] or not receipt['bounded_rejected']:
                 receipt['stage']='BOUNDED_CONTROL'
                 raise RuntimeError('Bounded LTL refusal not established')
-            if receipt['generator']['exit']==124:
+            if receipt['generator']['exit']==124 or not receipt['generator']['source_predicted_rejection']:
                 receipt['stage']='GENERATOR_DIAGNOSTICS'
-                raise RuntimeError('Generator LTL diagnostic timed out')
+                raise RuntimeError('Generator LTL admission prediction not reconciled; examine diagnostic')
             receipt.update(status='PASS_SCOPED_LTL_PENDING_INDEPENDENT_ARTIFACT_REVIEW',stage='COMPLETE')
     except Exception as exc:
         receipt.update(status='FAILED_'+receipt['stage'],error=str(exc))
