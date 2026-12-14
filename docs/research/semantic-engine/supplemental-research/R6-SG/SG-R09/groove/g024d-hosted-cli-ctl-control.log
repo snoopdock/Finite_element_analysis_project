@@ -1,0 +1,22 @@
+Grammar:	leader-election
+Start graph:	start-4
+Control:	main
+Exploration:	bfs / none / infinite
+Timestamp:	Mon Dec 14 13:16:49 UTC 2026
+
+Progress: (s = 100 states, t = 100 transitions):
+  tttstttttsttt
+
+Time (ms):          225
+Space (kB):         816
+
+States:       240
+Transitions:  1164
+
+No result states found
+
+Model checking outcome (for the initial state of the model):
+    AG !twoLeaders : satisfied
+
+** Model Checking Time (ms):	27
+** Total Running Time (ms):	815

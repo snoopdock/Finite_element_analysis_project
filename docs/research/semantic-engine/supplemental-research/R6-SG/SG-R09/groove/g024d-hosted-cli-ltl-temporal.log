@@ -1,0 +1,2 @@
+Error: groove.util.parse.FormatException: Temporal operator 'F' should be nested inside path quantifier in CTL formula
+Usage: "ModelChecker [-ctl prop] [-ef flags] [-h] [-ltl prop] [-v level] [-g args | model]"

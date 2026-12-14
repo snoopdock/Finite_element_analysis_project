@@ -1,0 +1,967 @@
+{
+  "binary_sha256": "c8f879793d0936543963bb849ffc82109cfc6c796c115a42f79db4c50a50bd93",
+  "cli": [
+    {
+      "exit": 0,
+      "log_sha256": "ba40d73779fbee2fc1813d6e9081fe4197d880b74f864298024e5be84c8d6bbe",
+      "probe": "ctl-control",
+      "qualification": "DIAGNOSTIC_ONLY_REQUIRES_REVIEW",
+      "timeout": false
+    },
+    {
+      "exit": 1,
+      "log_sha256": "5e31fdcc1bcda64bbcbb56e2e91fa169fc4a25268646693b3a2916487d82e1f1",
+      "probe": "ltl-temporal",
+      "qualification": "DIAGNOSTIC_ONLY_REQUIRES_REVIEW",
+      "timeout": false
+    },
+    {
+      "exit": 0,
+      "log_sha256": "6676ab21c0fa03ee8ac61a27eeb7e7e1cbc53025bee7f9f59a075bc173b0badd",
+      "probe": "ltl-constant",
+      "qualification": "DIAGNOSTIC_ONLY_REQUIRES_REVIEW",
+      "timeout": false
+    }
+  ],
+  "formulas": [
+    {
+      "diagnostic": false,
+      "formula": "G !twoLeaders",
+      "index": 1,
+      "log_sha256": "a629d8ac794a2b9879a5cc26566ec31f305b099601826b2277e4cc3ae5d2be5d",
+      "native_message": "No counterexample found for G !twoLeaders",
+      "native_product_lasso": null,
+      "reference": true,
+      "role_counts": {
+        "BINARY": 806,
+        "FLAG": 358
+      },
+      "stats": {
+        "accepting_locations": [
+          "1"
+        ],
+        "automaton_edges": 3,
+        "automaton_locations": 2,
+        "complete_product_edges": 807,
+        "complete_product_states": 240,
+        "expansion_audit": {
+          "distinct_product_edges": 807,
+          "excess_over_single_expansion": 120,
+          "native_append_occurrences": 927,
+          "observed_expansion_steps": 270,
+          "repeated_nonempty_expansion_blocks": 30
+        },
+        "guard_receipts": 720,
+        "native_open": 0,
+        "native_product_edges": 927,
+        "native_product_states": 240,
+        "native_result_states": [],
+        "native_result_transitions": [],
+        "native_steps": 270
+      },
+      "status": "PASS_SCOPED_LTL_FORMULA",
+      "verdict": true
+    },
+    {
+      "diagnostic": false,
+      "formula": "F hasLeader",
+      "index": 2,
+      "log_sha256": "aec859a4fe5fcd36c1020f8c8c61fe4a4d6211b0371a4c82b6a343bfb464b8ba",
+      "native_message": "F hasLeader is violated; counterexample: [s0, s3, s12, s25, s45, s58, s84, s100]",
+      "native_product_lasso": {
+        "classification": "reconstructed from actual native product edges, not engine-emitted lasso",
+        "cycle": [
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 4,
+            "product_source": "24",
+            "product_target": "25",
+            "rule": "create-msg",
+            "source": "0,2,4,3,0",
+            "target": "0,2,4,3,4"
+          },
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 4,
+            "product_source": "25",
+            "product_target": "24",
+            "rule": "discard",
+            "source": "0,2,4,3,4",
+            "target": "0,2,4,3,0"
+          }
+        ],
+        "entry": "24",
+        "prefix": [
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 2,
+            "product_source": "0",
+            "product_target": "3",
+            "rule": "create-msg",
+            "source": "0,0,0,0,0",
+            "target": "0,0,2,0,0"
+          },
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 2,
+            "product_source": "3",
+            "product_target": "8",
+            "rule": "forward",
+            "source": "0,0,2,0,0",
+            "target": "0,0,3,0,0"
+          },
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 1,
+            "product_source": "8",
+            "product_target": "11",
+            "rule": "create-msg",
+            "source": "0,0,3,0,0",
+            "target": "0,1,3,0,0"
+          },
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 1,
+            "product_source": "11",
+            "product_target": "15",
+            "rule": "forward",
+            "source": "0,1,3,0,0",
+            "target": "0,2,3,0,0"
+          },
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 3,
+            "product_source": "15",
+            "product_target": "17",
+            "rule": "create-msg",
+            "source": "0,2,3,0,0",
+            "target": "0,2,3,3,0"
+          },
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 2,
+            "product_source": "17",
+            "product_target": "24",
+            "rule": "forward",
+            "source": "0,2,3,3,0",
+            "target": "0,2,4,3,0"
+          }
+        ]
+      },
+      "reference": false,
+      "role_counts": {
+        "BINARY": 806,
+        "FLAG": 358
+      },
+      "stats": {
+        "accepting_locations": [
+          "0"
+        ],
+        "automaton_edges": 1,
+        "automaton_locations": 1,
+        "complete_product_edges": 480,
+        "complete_product_states": 144,
+        "expansion_audit": {
+          "distinct_product_edges": 29,
+          "excess_over_single_expansion": 0,
+          "native_append_occurrences": 29,
+          "observed_expansion_steps": 8,
+          "repeated_nonempty_expansion_blocks": 0
+        },
+        "guard_receipts": 240,
+        "native_open": 29,
+        "native_product_edges": 29,
+        "native_product_states": 29,
+        "native_result_states": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "3"
+          ],
+          [
+            "2",
+            "12"
+          ],
+          [
+            "3",
+            "25"
+          ],
+          [
+            "4",
+            "45"
+          ],
+          [
+            "5",
+            "58"
+          ],
+          [
+            "6",
+            "84"
+          ],
+          [
+            "7",
+            "100"
+          ]
+        ],
+        "native_result_transitions": [
+          [
+            "0",
+            "0",
+            "3",
+            "create-msg",
+            "BINARY"
+          ],
+          [
+            "1",
+            "3",
+            "12",
+            "forward",
+            "BINARY"
+          ],
+          [
+            "2",
+            "12",
+            "25",
+            "create-msg",
+            "BINARY"
+          ],
+          [
+            "3",
+            "25",
+            "45",
+            "forward",
+            "BINARY"
+          ],
+          [
+            "4",
+            "45",
+            "58",
+            "create-msg",
+            "BINARY"
+          ],
+          [
+            "5",
+            "58",
+            "84",
+            "forward",
+            "BINARY"
+          ],
+          [
+            "6",
+            "84",
+            "100",
+            "create-msg",
+            "BINARY"
+          ]
+        ],
+        "native_steps": 8
+      },
+      "status": "PASS_SCOPED_LTL_FORMULA",
+      "verdict": false
+    },
+    {
+      "diagnostic": false,
+      "formula": "GF hasLeader",
+      "index": 3,
+      "log_sha256": "c708ad492db14395a29ac228682374d60b8de4f9a04b2f16efcc41d3d19466d5",
+      "native_message": "GF hasLeader is violated; counterexample: [s0, s1, s7, s15]",
+      "native_product_lasso": {
+        "classification": "reconstructed from actual native product edges, not engine-emitted lasso",
+        "cycle": [
+          {
+            "buchi_source": "1",
+            "buchi_target": "1",
+            "message": 4,
+            "product_source": "11",
+            "product_target": "17",
+            "rule": "create-msg",
+            "source": "0,1,0,3,0",
+            "target": "0,1,0,3,4"
+          },
+          {
+            "buchi_source": "1",
+            "buchi_target": "1",
+            "message": 4,
+            "product_source": "17",
+            "product_target": "11",
+            "rule": "discard",
+            "source": "0,1,0,3,4",
+            "target": "0,1,0,3,0"
+          }
+        ],
+        "entry": "11",
+        "prefix": [
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 3,
+            "product_source": "0",
+            "product_target": "5",
+            "rule": "create-msg",
+            "source": "0,0,0,0,0",
+            "target": "0,0,0,3,0"
+          },
+          {
+            "buchi_source": "0",
+            "buchi_target": "1",
+            "message": 1,
+            "product_source": "5",
+            "product_target": "11",
+            "rule": "create-msg",
+            "source": "0,0,0,3,0",
+            "target": "0,1,0,3,0"
+          }
+        ]
+      },
+      "reference": false,
+      "role_counts": {
+        "BINARY": 806,
+        "FLAG": 358
+      },
+      "stats": {
+        "accepting_locations": [
+          "1"
+        ],
+        "automaton_edges": 3,
+        "automaton_locations": 2,
+        "complete_product_edges": 1767,
+        "complete_product_states": 384,
+        "expansion_audit": {
+          "distinct_product_edges": 22,
+          "excess_over_single_expansion": 0,
+          "native_append_occurrences": 22,
+          "observed_expansion_steps": 4,
+          "repeated_nonempty_expansion_blocks": 0
+        },
+        "guard_receipts": 720,
+        "native_open": 22,
+        "native_product_edges": 22,
+        "native_product_states": 22,
+        "native_result_states": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "2",
+            "7"
+          ],
+          [
+            "3",
+            "15"
+          ]
+        ],
+        "native_result_transitions": [
+          [
+            "0",
+            "0",
+            "1",
+            "create-msg",
+            "BINARY"
+          ],
+          [
+            "1",
+            "1",
+            "7",
+            "create-msg",
+            "BINARY"
+          ],
+          [
+            "2",
+            "7",
+            "15",
+            "create-msg",
+            "BINARY"
+          ]
+        ],
+        "native_steps": 4
+      },
+      "status": "PASS_SCOPED_LTL_FORMULA",
+      "verdict": false
+    },
+    {
+      "diagnostic": false,
+      "formula": "G (!hasLeader | G hasLeader)",
+      "index": 4,
+      "log_sha256": "797346fbddc4da485746f651ccb8e045b5031c2de4461be7c2345d3c4f51dae8",
+      "native_message": "No counterexample found for G (!hasLeader | G hasLeader)",
+      "native_product_lasso": null,
+      "reference": true,
+      "role_counts": {
+        "BINARY": 806,
+        "FLAG": 358
+      },
+      "stats": {
+        "accepting_locations": [
+          "2"
+        ],
+        "automaton_edges": 5,
+        "automaton_locations": 3,
+        "complete_product_edges": 1457,
+        "complete_product_states": 359,
+        "expansion_audit": {
+          "distinct_product_edges": 1457,
+          "excess_over_single_expansion": 76,
+          "native_append_occurrences": 1533,
+          "observed_expansion_steps": 378,
+          "repeated_nonempty_expansion_blocks": 19
+        },
+        "guard_receipts": 1200,
+        "native_open": 0,
+        "native_product_edges": 1533,
+        "native_product_states": 359,
+        "native_result_states": [],
+        "native_result_transitions": [],
+        "native_steps": 378
+      },
+      "status": "PASS_SCOPED_LTL_FORMULA",
+      "verdict": true
+    },
+    {
+      "diagnostic": false,
+      "formula": "G (!hasLeader | hasMsg | X hasMsg)",
+      "index": 5,
+      "log_sha256": "4c2e3f1642cbcca9d484c7fa7457fbb0df48f70b32fc9be3c8c6a3bf42895d3b",
+      "native_message": "No counterexample found for G (!hasLeader | hasMsg | X hasMsg)",
+      "native_product_lasso": null,
+      "reference": true,
+      "role_counts": {
+        "BINARY": 806,
+        "FLAG": 358
+      },
+      "stats": {
+        "accepting_locations": [
+          "2"
+        ],
+        "automaton_edges": 4,
+        "automaton_locations": 3,
+        "complete_product_edges": 811,
+        "complete_product_states": 244,
+        "expansion_audit": {
+          "distinct_product_edges": 811,
+          "excess_over_single_expansion": 96,
+          "native_append_occurrences": 907,
+          "observed_expansion_steps": 268,
+          "repeated_nonempty_expansion_blocks": 24
+        },
+        "guard_receipts": 960,
+        "native_open": 0,
+        "native_product_edges": 907,
+        "native_product_states": 244,
+        "native_result_states": [],
+        "native_result_transitions": [],
+        "native_steps": 268
+      },
+      "status": "PASS_SCOPED_LTL_FORMULA",
+      "verdict": true
+    },
+    {
+      "diagnostic": true,
+      "formula": "G !hasLeader",
+      "index": 6,
+      "log_sha256": "e4d74c0cf0f0ef39d49a9c715fb76467c3e1c4708ba1065b63376bf218f66dc0",
+      "native_message": "G !hasLeader is violated; counterexample: [s0, s2, s10, s15, s33, s55, s79, s102, s67, s48, s70, s85, s107, s132, s155, s179, s199, s211, s226, s235, s239]",
+      "native_product_lasso": {
+        "classification": "reconstructed from actual native product edges, not engine-emitted lasso",
+        "cycle": [
+          {
+            "buchi_source": "1",
+            "buchi_target": "1",
+            "message": null,
+            "product_source": "64",
+            "product_target": "64",
+            "rule": "@completion",
+            "source": "1,4,4,4,4",
+            "target": "1,4,4,4,4"
+          }
+        ],
+        "entry": "64",
+        "prefix": [
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 4,
+            "product_source": "0",
+            "product_target": "2",
+            "rule": "create-msg",
+            "source": "0,0,0,0,0",
+            "target": "0,0,0,0,4"
+          },
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 1,
+            "product_source": "2",
+            "product_target": "7",
+            "rule": "create-msg",
+            "source": "0,0,0,0,4",
+            "target": "0,1,0,0,4"
+          },
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 3,
+            "product_source": "7",
+            "product_target": "8",
+            "rule": "create-msg",
+            "source": "0,1,0,0,4",
+            "target": "0,1,0,3,4"
+          },
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 1,
+            "product_source": "8",
+            "product_target": "14",
+            "rule": "forward",
+            "source": "0,1,0,3,4",
+            "target": "0,2,0,3,4"
+          },
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 1,
+            "product_source": "14",
+            "product_target": "17",
+            "rule": "forward",
+            "source": "0,2,0,3,4",
+            "target": "0,3,0,3,4"
+          },
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 1,
+            "product_source": "17",
+            "product_target": "22",
+            "rule": "forward",
+            "source": "0,3,0,3,4",
+            "target": "0,4,0,3,4"
+          },
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 3,
+            "product_source": "22",
+            "product_target": "25",
+            "rule": "forward",
+            "source": "0,4,0,3,4",
+            "target": "0,4,0,4,4"
+          },
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 3,
+            "product_source": "25",
+            "product_target": "29",
+            "rule": "discard",
+            "source": "0,4,0,4,4",
+            "target": "0,4,0,0,4"
+          },
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 4,
+            "product_source": "29",
+            "product_target": "32",
+            "rule": "discard",
+            "source": "0,4,0,0,4",
+            "target": "0,4,0,0,0"
+          },
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 2,
+            "product_source": "32",
+            "product_target": "34",
+            "rule": "create-msg",
+            "source": "0,4,0,0,0",
+            "target": "0,4,2,0,0"
+          },
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 3,
+            "product_source": "34",
+            "product_target": "36",
+            "rule": "create-msg",
+            "source": "0,4,2,0,0",
+            "target": "0,4,2,3,0"
+          },
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 2,
+            "product_source": "36",
+            "product_target": "39",
+            "rule": "forward",
+            "source": "0,4,2,3,0",
+            "target": "0,4,3,3,0"
+          },
+          {
+            "buchi_source": "0",
+            "buchi_target": "0",
+            "message": 1,
+            "product_source": "39",
+            "product_target": "45",
+            "rule": "leader",
+            "source": "0,4,3,3,0",
+            "target": "1,0,3,3,0"
+          },
+          {
+            "buchi_source": "0",
+            "buchi_target": "1",
+            "message": 2,
+            "product_source": "45",
+            "product_target": "53",
+            "rule": "forward",
+            "source": "1,0,3,3,0",
+            "target": "1,0,4,3,0"
+          },
+          {
+            "buchi_source": "1",
+            "buchi_target": "1",
+            "message": 1,
+            "product_source": "53",
+            "product_target": "55",
+            "rule": "create-msg",
+            "source": "1,0,4,3,0",
+            "target": "1,1,4,3,0"
+          },
+          {
+            "buchi_source": "1",
+            "buchi_target": "1",
+            "message": 3,
+            "product_source": "55",
+            "product_target": "58",
+            "rule": "forward",
+            "source": "1,1,4,3,0",
+            "target": "1,1,4,4,0"
+          },
+          {
+            "buchi_source": "1",
+            "buchi_target": "1",
+            "message": 4,
+            "product_source": "58",
+            "product_target": "60",
+            "rule": "create-msg",
+            "source": "1,1,4,4,0",
+            "target": "1,1,4,4,4"
+          },
+          {
+            "buchi_source": "1",
+            "buchi_target": "1",
+            "message": 1,
+            "product_source": "60",
+            "product_target": "62",
+            "rule": "forward",
+            "source": "1,1,4,4,4",
+            "target": "1,2,4,4,4"
+          },
+          {
+            "buchi_source": "1",
+            "buchi_target": "1",
+            "message": 1,
+            "product_source": "62",
+            "product_target": "63",
+            "rule": "forward",
+            "source": "1,2,4,4,4",
+            "target": "1,3,4,4,4"
+          },
+          {
+            "buchi_source": "1",
+            "buchi_target": "1",
+            "message": 1,
+            "product_source": "63",
+            "product_target": "64",
+            "rule": "forward",
+            "source": "1,3,4,4,4",
+            "target": "1,4,4,4,4"
+          }
+        ]
+      },
+      "reference": false,
+      "role_counts": {
+        "BINARY": 806,
+        "FLAG": 358
+      },
+      "stats": {
+        "accepting_locations": [
+          "1"
+        ],
+        "automaton_edges": 3,
+        "automaton_locations": 2,
+        "complete_product_edges": 1457,
+        "complete_product_states": 359,
+        "expansion_audit": {
+          "distinct_product_edges": 72,
+          "excess_over_single_expansion": 0,
+          "native_append_occurrences": 72,
+          "observed_expansion_steps": 21,
+          "repeated_nonempty_expansion_blocks": 0
+        },
+        "guard_receipts": 720,
+        "native_open": 61,
+        "native_product_edges": 72,
+        "native_product_states": 65,
+        "native_result_states": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "10"
+          ],
+          [
+            "3",
+            "15"
+          ],
+          [
+            "4",
+            "33"
+          ],
+          [
+            "5",
+            "55"
+          ],
+          [
+            "6",
+            "79"
+          ],
+          [
+            "7",
+            "102"
+          ],
+          [
+            "8",
+            "67"
+          ],
+          [
+            "9",
+            "48"
+          ],
+          [
+            "10",
+            "70"
+          ],
+          [
+            "11",
+            "85"
+          ],
+          [
+            "12",
+            "107"
+          ],
+          [
+            "13",
+            "132"
+          ],
+          [
+            "14",
+            "155"
+          ],
+          [
+            "15",
+            "179"
+          ],
+          [
+            "16",
+            "199"
+          ],
+          [
+            "17",
+            "211"
+          ],
+          [
+            "18",
+            "226"
+          ],
+          [
+            "19",
+            "235"
+          ],
+          [
+            "20",
+            "239"
+          ]
+        ],
+        "native_result_transitions": [
+          [
+            "0",
+            "0",
+            "2",
+            "create-msg",
+            "BINARY"
+          ],
+          [
+            "1",
+            "2",
+            "10",
+            "create-msg",
+            "BINARY"
+          ],
+          [
+            "2",
+            "10",
+            "15",
+            "create-msg",
+            "BINARY"
+          ],
+          [
+            "3",
+            "15",
+            "33",
+            "forward",
+            "BINARY"
+          ],
+          [
+            "4",
+            "33",
+            "55",
+            "forward",
+            "BINARY"
+          ],
+          [
+            "5",
+            "55",
+            "79",
+            "forward",
+            "BINARY"
+          ],
+          [
+            "6",
+            "79",
+            "102",
+            "forward",
+            "BINARY"
+          ],
+          [
+            "7",
+            "102",
+            "67",
+            "discard",
+            "BINARY"
+          ],
+          [
+            "8",
+            "67",
+            "48",
+            "discard",
+            "BINARY"
+          ],
+          [
+            "9",
+            "48",
+            "70",
+            "create-msg",
+            "BINARY"
+          ],
+          [
+            "10",
+            "70",
+            "85",
+            "create-msg",
+            "BINARY"
+          ],
+          [
+            "11",
+            "85",
+            "107",
+            "forward",
+            "BINARY"
+          ],
+          [
+            "12",
+            "107",
+            "132",
+            "leader",
+            "BINARY"
+          ],
+          [
+            "13",
+            "132",
+            "155",
+            "forward",
+            "BINARY"
+          ],
+          [
+            "14",
+            "155",
+            "179",
+            "create-msg",
+            "BINARY"
+          ],
+          [
+            "15",
+            "179",
+            "199",
+            "forward",
+            "BINARY"
+          ],
+          [
+            "16",
+            "199",
+            "211",
+            "create-msg",
+            "BINARY"
+          ],
+          [
+            "17",
+            "211",
+            "226",
+            "forward",
+            "BINARY"
+          ],
+          [
+            "18",
+            "226",
+            "235",
+            "forward",
+            "BINARY"
+          ],
+          [
+            "19",
+            "235",
+            "239",
+            "forward",
+            "BINARY"
+          ]
+        ],
+        "native_steps": 21
+      },
+      "status": "PASS_SCOPED_LTL_FORMULA",
+      "verdict": false
+    }
+  ],
+  "grammar_sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71",
+  "grammar_unchanged": true,
+  "known_missing_classpath": [
+    "lib/junit-4_8_2.jar"
+  ],
+  "run": {
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "49294865192",
+    "GITHUB_SHA": "c0b41f408a3e7a9a5eb60060ed74b0f12237b3f4"
+  },
+  "stage": "COMPLETE",
+  "status": "PASS_SCOPED_HISTORICAL_LTL_CAMPAIGN"
+}
