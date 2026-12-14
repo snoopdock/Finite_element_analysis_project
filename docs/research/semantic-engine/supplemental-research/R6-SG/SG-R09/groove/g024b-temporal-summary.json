@@ -1,0 +1,267 @@
+{
+  "status": "PASS_SCOPED_TEMPORAL_REFERENCE",
+  "contract_blob": "7f8df272b92968d193741980376c969277aab207",
+  "reference_blob": "502296b81330c12f25c8f73930865018dbff3468",
+  "profiles": {
+    "N": {
+      "states": 240,
+      "edges": 1164
+    },
+    "T": {
+      "states": 240,
+      "edges": 807
+    }
+  },
+  "evaluations": {
+    "CTL-01/N": {
+      "formula": "AG !twoLeaders",
+      "verdict": true,
+      "satisfying": 240
+    },
+    "CTL-02/N": {
+      "formula": "AG EF hasLeader",
+      "verdict": true,
+      "satisfying": 240
+    },
+    "CTL-03/N": {
+      "formula": "AF hasLeader",
+      "verdict": false,
+      "satisfying": 120
+    },
+    "CTL-04/N": {
+      "formula": "EG !hasLeader",
+      "verdict": true,
+      "satisfying": 120
+    },
+    "CTL-05/N": {
+      "formula": "AG (!hasLeader | AG hasLeader)",
+      "verdict": true,
+      "satisfying": 240
+    },
+    "CTL-06/N": {
+      "formula": "AG (!hasLeader | hasMsg | AX hasMsg)",
+      "verdict": false,
+      "satisfying": 119
+    },
+    "CTL-07/N": {
+      "formula": "EF transformerDeadlock",
+      "verdict": true,
+      "satisfying": 240
+    },
+    "CTL-08/N": {
+      "formula": "AG !nativeDeadlock",
+      "verdict": true,
+      "satisfying": 240
+    },
+    "LTL-01/N": {
+      "formula": "G !twoLeaders",
+      "verdict": true
+    },
+    "LTL-02/N": {
+      "formula": "F hasLeader",
+      "verdict": false
+    },
+    "LTL-02/WF1_N": {
+      "formula": "F hasLeader",
+      "verdict": true
+    },
+    "LTL-03/N": {
+      "formula": "GF hasLeader",
+      "verdict": false
+    },
+    "LTL-03/WF1_N": {
+      "formula": "GF hasLeader",
+      "verdict": true
+    },
+    "LTL-04/N": {
+      "formula": "G (!hasLeader | G hasLeader)",
+      "verdict": true
+    },
+    "LTL-05/N": {
+      "formula": "G (!hasLeader | hasMsg | X hasMsg)",
+      "verdict": false
+    },
+    "LTL-06/N": {
+      "formula": "G !transformerDeadlock",
+      "verdict": false
+    },
+    "CTL-01/T": {
+      "formula": "AG !twoLeaders",
+      "verdict": true,
+      "satisfying": 240
+    },
+    "CTL-02/T": {
+      "formula": "AG EF hasLeader",
+      "verdict": true,
+      "satisfying": 240
+    },
+    "CTL-03/T": {
+      "formula": "AF hasLeader",
+      "verdict": false,
+      "satisfying": 120
+    },
+    "CTL-04/T": {
+      "formula": "EG !hasLeader",
+      "verdict": true,
+      "satisfying": 120
+    },
+    "CTL-05/T": {
+      "formula": "AG (!hasLeader | AG hasLeader)",
+      "verdict": true,
+      "satisfying": 240
+    },
+    "CTL-06/T": {
+      "formula": "AG (!hasLeader | hasMsg | AX hasMsg)",
+      "verdict": true,
+      "satisfying": 240
+    },
+    "CTL-07/T": {
+      "formula": "EF transformerDeadlock",
+      "verdict": true,
+      "satisfying": 240
+    },
+    "CTL-08/T": {
+      "formula": "AG !nativeDeadlock",
+      "verdict": true,
+      "satisfying": 240
+    },
+    "LTL-01/T": {
+      "formula": "G !twoLeaders",
+      "verdict": true
+    },
+    "LTL-02/T": {
+      "formula": "F hasLeader",
+      "verdict": false
+    },
+    "LTL-02/WF1_T": {
+      "formula": "F hasLeader",
+      "verdict": true
+    },
+    "LTL-03/T": {
+      "formula": "GF hasLeader",
+      "verdict": false
+    },
+    "LTL-03/WF1_T": {
+      "formula": "GF hasLeader",
+      "verdict": true
+    },
+    "LTL-04/T": {
+      "formula": "G (!hasLeader | G hasLeader)",
+      "verdict": true
+    },
+    "LTL-05/T": {
+      "formula": "G (!hasLeader | hasMsg | X hasMsg)",
+      "verdict": true
+    },
+    "LTL-06/T": {
+      "formula": "G !transformerDeadlock",
+      "verdict": false
+    }
+  },
+  "booleanTruthTable": [
+    {
+      "formula": "false -> false",
+      "standard": true,
+      "sourcePrediction": false
+    },
+    {
+      "formula": "false <- false",
+      "standard": true,
+      "sourcePrediction": false
+    },
+    {
+      "formula": "false <-> false",
+      "standard": true,
+      "sourcePrediction": true
+    },
+    {
+      "formula": "false -> true",
+      "standard": true,
+      "sourcePrediction": true
+    },
+    {
+      "formula": "false <- true",
+      "standard": false,
+      "sourcePrediction": true
+    },
+    {
+      "formula": "false <-> true",
+      "standard": false,
+      "sourcePrediction": true
+    },
+    {
+      "formula": "true -> false",
+      "standard": false,
+      "sourcePrediction": true
+    },
+    {
+      "formula": "true <- false",
+      "standard": true,
+      "sourcePrediction": true
+    },
+    {
+      "formula": "true <-> false",
+      "standard": false,
+      "sourcePrediction": true
+    },
+    {
+      "formula": "true -> true",
+      "standard": true,
+      "sourcePrediction": true
+    },
+    {
+      "formula": "true <- true",
+      "standard": true,
+      "sourcePrediction": true
+    },
+    {
+      "formula": "true <-> true",
+      "standard": true,
+      "sourcePrediction": true
+    }
+  ],
+  "assertionCounts": {
+    "unique initial carrier": 1,
+    "pinned cardinalities": 1,
+    "exact qualified product relation": 1,
+    "predicate and carrier integrity": 240,
+    "transformer census integrity": 240,
+    "raw transformer deadlock": 1,
+    "property census": 1,
+    "all states reachable": 2,
+    "monotone fixed point": 104,
+    "EF fixed point vs BFS": 2,
+    "SCC partition": 15,
+    "SCC mutual reachability": 675,
+    "EG fixed point vs SCC": 2,
+    "AF duality": 2,
+    "supported LTL exact syntax": 12,
+    "nonempty lasso cycle": 11,
+    "cycle edge validation": 29,
+    "lasso closes": 11,
+    "lasso violates exact formula": 7,
+    "prefix edge validation": 56,
+    "recoverability witness exists": 480,
+    "recoverability path edge": 720,
+    "recoverability reaches leader": 480,
+    "deadlock reachable": 2,
+    "fair nonvacuity": 2,
+    "message2 cycle edge": 8,
+    "unfair genuine-transformer lasso": 2,
+    "rule-name weak fairness insufficient": 2,
+    "frozen prediction agreement": 32,
+    "Boolean truth table": 12,
+    "frozen Boolean control": 6,
+    "synthetic CTL semantics": 6,
+    "unknown proposition rejected": 1,
+    "invalid syntax rejected": 1,
+    "unsupported LTL rejected": 1,
+    "missing completion rejected": 1,
+    "property loop in T rejected": 1,
+    "partial relation rejected": 1,
+    "global stutter rejected": 1,
+    "edge order invariance": 8
+  },
+  "totalAssertions": 3180,
+  "scope": "Declared CTL fragment and six exact LTL formulas; fair LTL-02/03 only. No native checker execution."
+}
