@@ -371,8 +371,17 @@ def verify(log,data):
             result.append({'id':id,'formula':f,'reference':expected,'disposition':'EVIDENCE_REVIEW_REQUIRED','error':str(e)})
     fix=unique(rows['FIXTURE'],lambda r:r[0],'fixture')
     need(set(fix)=={'different-target','append-identical','null-equals','null-next','null-closed-lookup'},'fixture coverage')
+    # Fixture failures are expected source-derived capability exclusions, not conformance passes.
+    dt=fix['different-target']
+    need(len(dt)==7 and all(v in {'true','false'} for v in [dt[1],dt[2],dt[5],dt[6]]),'equality fixture fields')
+    prediction={
+        'different-target':dt[1:3]==['true','true'] and int(dt[3])!=int(dt[4]) and dt[5:]==['true','false'],
+        'append-identical':fix['append-identical'][1:]==['2']}
+    for name in ('null-equals','null-next','null-closed-lookup'):
+        prediction[name]=fix[name][1:]==['EXCEPTION','java.lang.NullPointerException']
+    fixture_dispositions={k:('SOURCE_PREDICTION_CONFIRMED_CAPABILITY_EXCLUSION' if v else 'SOURCE_PREDICTION_DELTA_REVIEW') for k,v in prediction.items()}
     qualified=sum(r['disposition'].startswith('QUALIFIED_') for r in result[:5])
-    return {'status':'PASS_SCOPED_NATIVE_LTL_PENDING_ARTIFACT_REVIEW' if qualified==5 and all(r['disposition'].startswith('QUALIFIED_') for r in result[5:]) else 'REVIEW_NATIVE_LTL_DISCREPANCY','qualified_primary':qualified,'primary':5,'diagnostics':2,'cells':result,'fixtures':fix,'state_keys':len(keys),'transformer_occurrences':sum(r[5]=='BINARY' for r in trans.values()),'property_occurrences':sum(r[5]=='FLAG' for r in trans.values()),'scope':'Closed GTS direct LTLStrategy and actual automaton; independent full product and lift of native projected witness, not extraction of original search-stack trail; fixture results separate.'}
+    return {'status':'PASS_SCOPED_NATIVE_LTL_PENDING_ARTIFACT_REVIEW' if qualified==5 and all(r['disposition'].startswith('QUALIFIED_') for r in result[5:]) and all(prediction.values()) else 'REVIEW_NATIVE_LTL_DISCREPANCY','qualified_primary':qualified,'primary':5,'diagnostics':2,'cells':result,'fixtures':fix,'fixture_dispositions':fixture_dispositions,'state_keys':len(keys),'transformer_occurrences':sum(r[5]=='BINARY' for r in trans.values()),'property_occurrences':sum(r[5]=='FLAG' for r in trans.values()),'scope':'Closed GTS direct LTLStrategy and actual automaton; independent full product and lift of native projected witness, not extraction of original search-stack trail; fixture results separate.'}
 
 if __name__=='__main__':
     result=verify(Path(sys.argv[1]).read_text(),pinned())
