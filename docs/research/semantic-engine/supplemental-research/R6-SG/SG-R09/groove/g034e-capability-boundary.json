@@ -1,0 +1,815 @@
+{
+  "schema": "G03.4e-temporal-evidence-boundary-v1",
+  "status": "PASS_SCOPED_TEMPORAL_CORRESPONDENCE",
+  "scope": {
+    "closure_commit": "4f994a441605d6f5e4c4cba0d62452a4374c024a",
+    "profile_reconciliation_blob": "acc6b097832eeaf5f7146560bc9e1c25e825400d",
+    "source_commit": "77cf7e7b46933bba7a14f1ddb00babd8e86df414",
+    "binary_sha256": "faf6e67488dacb7b553c7b2ea49a4d3f02d5cba3617d78de90bd66a9c940b152",
+    "grammar_sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71",
+    "native_artifact_id": 16791064559,
+    "native_artifact_sha256": "a284f7f3ee30ddcfebe9d2ae4fb5a7971ad2bc4124261712fc8cd41849d0eeaf",
+    "initial": "1234|0|0000",
+    "states": 1081,
+    "inputs": {
+      "modern-reachable-states.tsv": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+      "modern-reachable-actions.tsv": "91f74937e9d296bde24142bdc0868f638d967ad7",
+      "modern-reachable-support.tsv": "c68692a4c9edaa78fb8644dd4d9c984a67f51817",
+      "modern-reachable-properties.tsv": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+      "modern-reachable-completion.tsv": "7d362ef862ce3152d97277021307be348a9f6919",
+      "g024a-temporal-contract.json": "7f8df272b92968d193741980376c969277aab207"
+    }
+  },
+  "counts": {
+    "primary": 48,
+    "reference": 48,
+    "native": 17,
+    "native_ctl": 12,
+    "native_ltl": 5,
+    "reference_only": 31
+  },
+  "diagnostics": {
+    "native_ctl_probes": 12,
+    "native_atoms": 6,
+    "raw_boolean": 12,
+    "safe_boolean": 12,
+    "native_ltl_diagnostics": 2
+  },
+  "raw_boolean_excluded": [
+    "B10-raw",
+    "B11-raw",
+    "raw EQUIV operator"
+  ],
+  "cells": [
+    {
+      "id": "CTL-01",
+      "logic": "CTL",
+      "formula": "AG !twoLeaders",
+      "profile": "A_RAW",
+      "reference": {
+        "verdict": true,
+        "count": 1081,
+        "set": "S01"
+      },
+      "native": {
+        "route": "CTL_MARKER_ACTUAL_GTS",
+        "verdict": true,
+        "set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+        "count": 1081
+      },
+      "classification": "SCOPED_NATIVE_AND_REFERENCE"
+    },
+    {
+      "id": "CTL-01",
+      "logic": "CTL",
+      "formula": "AG !twoLeaders",
+      "profile": "N_RAW",
+      "reference": {
+        "verdict": true,
+        "count": 1081,
+        "set": "S01"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-01",
+      "logic": "CTL",
+      "formula": "AG !twoLeaders",
+      "profile": "T",
+      "reference": {
+        "verdict": true,
+        "count": 1081,
+        "set": "S01"
+      },
+      "native": {
+        "route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "verdict": true,
+        "set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+        "count": 1081
+      },
+      "classification": "SCOPED_NATIVE_AND_REFERENCE"
+    },
+    {
+      "id": "CTL-01",
+      "logic": "CTL",
+      "formula": "AG !twoLeaders",
+      "profile": "N_TOTAL",
+      "reference": {
+        "verdict": true,
+        "count": 1081,
+        "set": "S01"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-02",
+      "logic": "CTL",
+      "formula": "AG EF hasLeader",
+      "profile": "A_RAW",
+      "reference": {
+        "verdict": false,
+        "count": 988,
+        "set": "S02"
+      },
+      "native": {
+        "route": "CTL_MARKER_ACTUAL_GTS",
+        "verdict": false,
+        "set_blob": "3228afdb67b665b2b68612af7aab4d300a8be68d",
+        "count": 988
+      },
+      "classification": "SCOPED_NATIVE_AND_REFERENCE"
+    },
+    {
+      "id": "CTL-02",
+      "logic": "CTL",
+      "formula": "AG EF hasLeader",
+      "profile": "N_RAW",
+      "reference": {
+        "verdict": false,
+        "count": 988,
+        "set": "S02"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-02",
+      "logic": "CTL",
+      "formula": "AG EF hasLeader",
+      "profile": "T",
+      "reference": {
+        "verdict": false,
+        "count": 988,
+        "set": "S02"
+      },
+      "native": {
+        "route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "verdict": false,
+        "set_blob": "3228afdb67b665b2b68612af7aab4d300a8be68d",
+        "count": 988
+      },
+      "classification": "SCOPED_NATIVE_AND_REFERENCE"
+    },
+    {
+      "id": "CTL-02",
+      "logic": "CTL",
+      "formula": "AG EF hasLeader",
+      "profile": "N_TOTAL",
+      "reference": {
+        "verdict": false,
+        "count": 988,
+        "set": "S02"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-03",
+      "logic": "CTL",
+      "formula": "AF hasLeader",
+      "profile": "A_RAW",
+      "reference": {
+        "verdict": false,
+        "count": 544,
+        "set": "S03"
+      },
+      "native": {
+        "route": "CTL_MARKER_ACTUAL_GTS",
+        "verdict": false,
+        "set_blob": "2d82c645969a339a3564f96051319a89972f7034",
+        "count": 544
+      },
+      "classification": "SCOPED_NATIVE_AND_REFERENCE"
+    },
+    {
+      "id": "CTL-03",
+      "logic": "CTL",
+      "formula": "AF hasLeader",
+      "profile": "N_RAW",
+      "reference": {
+        "verdict": false,
+        "count": 540,
+        "set": "S04"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-03",
+      "logic": "CTL",
+      "formula": "AF hasLeader",
+      "profile": "T",
+      "reference": {
+        "verdict": false,
+        "count": 544,
+        "set": "S03"
+      },
+      "native": {
+        "route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "verdict": false,
+        "set_blob": "2d82c645969a339a3564f96051319a89972f7034",
+        "count": 544
+      },
+      "classification": "SCOPED_NATIVE_AND_REFERENCE"
+    },
+    {
+      "id": "CTL-03",
+      "logic": "CTL",
+      "formula": "AF hasLeader",
+      "profile": "N_TOTAL",
+      "reference": {
+        "verdict": false,
+        "count": 540,
+        "set": "S04"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-04",
+      "logic": "CTL",
+      "formula": "EG !hasLeader",
+      "profile": "A_RAW",
+      "reference": {
+        "verdict": true,
+        "count": 537,
+        "set": "S05"
+      },
+      "native": {
+        "route": "CTL_MARKER_ACTUAL_GTS",
+        "verdict": true,
+        "set_blob": "a15a59e7269637bf3310f475e0ec5864bfeb2156",
+        "count": 537
+      },
+      "classification": "SCOPED_NATIVE_AND_REFERENCE"
+    },
+    {
+      "id": "CTL-04",
+      "logic": "CTL",
+      "formula": "EG !hasLeader",
+      "profile": "N_RAW",
+      "reference": {
+        "verdict": true,
+        "count": 541,
+        "set": "S06"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-04",
+      "logic": "CTL",
+      "formula": "EG !hasLeader",
+      "profile": "T",
+      "reference": {
+        "verdict": true,
+        "count": 537,
+        "set": "S05"
+      },
+      "native": {
+        "route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "verdict": true,
+        "set_blob": "a15a59e7269637bf3310f475e0ec5864bfeb2156",
+        "count": 537
+      },
+      "classification": "SCOPED_NATIVE_AND_REFERENCE"
+    },
+    {
+      "id": "CTL-04",
+      "logic": "CTL",
+      "formula": "EG !hasLeader",
+      "profile": "N_TOTAL",
+      "reference": {
+        "verdict": true,
+        "count": 541,
+        "set": "S06"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-05",
+      "logic": "CTL",
+      "formula": "AG (!hasLeader | AG hasLeader)",
+      "profile": "A_RAW",
+      "reference": {
+        "verdict": true,
+        "count": 1081,
+        "set": "S01"
+      },
+      "native": {
+        "route": "CTL_MARKER_ACTUAL_GTS",
+        "verdict": true,
+        "set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+        "count": 1081
+      },
+      "classification": "SCOPED_NATIVE_AND_REFERENCE"
+    },
+    {
+      "id": "CTL-05",
+      "logic": "CTL",
+      "formula": "AG (!hasLeader | AG hasLeader)",
+      "profile": "N_RAW",
+      "reference": {
+        "verdict": true,
+        "count": 1081,
+        "set": "S01"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-05",
+      "logic": "CTL",
+      "formula": "AG (!hasLeader | AG hasLeader)",
+      "profile": "T",
+      "reference": {
+        "verdict": true,
+        "count": 1081,
+        "set": "S01"
+      },
+      "native": {
+        "route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "verdict": true,
+        "set_blob": "c43e910e07839d54fd7e724767eaf516a73fd837",
+        "count": 1081
+      },
+      "classification": "SCOPED_NATIVE_AND_REFERENCE"
+    },
+    {
+      "id": "CTL-05",
+      "logic": "CTL",
+      "formula": "AG (!hasLeader | AG hasLeader)",
+      "profile": "N_TOTAL",
+      "reference": {
+        "verdict": true,
+        "count": 1081,
+        "set": "S01"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-06",
+      "logic": "CTL",
+      "formula": "AG (!hasLeader | hasMsg | AX hasMsg)",
+      "profile": "A_RAW",
+      "reference": {
+        "verdict": false,
+        "count": 788,
+        "set": "S07"
+      },
+      "native": {
+        "route": "CTL_MARKER_ACTUAL_GTS",
+        "verdict": false,
+        "set_blob": "6d4f2bb9c923642e1af23c9e602adf15c6bd4deb",
+        "count": 788
+      },
+      "classification": "SCOPED_NATIVE_AND_REFERENCE"
+    },
+    {
+      "id": "CTL-06",
+      "logic": "CTL",
+      "formula": "AG (!hasLeader | hasMsg | AX hasMsg)",
+      "profile": "N_RAW",
+      "reference": {
+        "verdict": false,
+        "count": 704,
+        "set": "S08"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-06",
+      "logic": "CTL",
+      "formula": "AG (!hasLeader | hasMsg | AX hasMsg)",
+      "profile": "T",
+      "reference": {
+        "verdict": false,
+        "count": 788,
+        "set": "S07"
+      },
+      "native": {
+        "route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "verdict": false,
+        "set_blob": "6d4f2bb9c923642e1af23c9e602adf15c6bd4deb",
+        "count": 788
+      },
+      "classification": "SCOPED_NATIVE_AND_REFERENCE"
+    },
+    {
+      "id": "CTL-06",
+      "logic": "CTL",
+      "formula": "AG (!hasLeader | hasMsg | AX hasMsg)",
+      "profile": "N_TOTAL",
+      "reference": {
+        "verdict": false,
+        "count": 704,
+        "set": "S08"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-07",
+      "logic": "CTL",
+      "formula": "EF transformerDeadlock",
+      "profile": "A_RAW",
+      "reference": {
+        "verdict": true,
+        "count": 1081,
+        "set": "S01"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-07",
+      "logic": "CTL",
+      "formula": "EF transformerDeadlock",
+      "profile": "N_RAW",
+      "reference": {
+        "verdict": true,
+        "count": 1081,
+        "set": "S01"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-07",
+      "logic": "CTL",
+      "formula": "EF transformerDeadlock",
+      "profile": "T",
+      "reference": {
+        "verdict": true,
+        "count": 1081,
+        "set": "S01"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-07",
+      "logic": "CTL",
+      "formula": "EF transformerDeadlock",
+      "profile": "N_TOTAL",
+      "reference": {
+        "verdict": true,
+        "count": 1081,
+        "set": "S01"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-08",
+      "logic": "CTL",
+      "formula": "AG !nativeDeadlock",
+      "profile": "A_RAW",
+      "reference": {
+        "verdict": false,
+        "count": 988,
+        "set": "S02"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-08",
+      "logic": "CTL",
+      "formula": "AG !nativeDeadlock",
+      "profile": "N_RAW",
+      "reference": {
+        "verdict": false,
+        "count": 988,
+        "set": "S02"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-08",
+      "logic": "CTL",
+      "formula": "AG !nativeDeadlock",
+      "profile": "T",
+      "reference": {
+        "verdict": false,
+        "count": 988,
+        "set": "S02"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "CTL-08",
+      "logic": "CTL",
+      "formula": "AG !nativeDeadlock",
+      "profile": "N_TOTAL",
+      "reference": {
+        "verdict": false,
+        "count": 988,
+        "set": "S02"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-01",
+      "logic": "LTL",
+      "formula": "G !twoLeaders",
+      "profile": "T",
+      "reference": {
+        "verdict": true,
+        "witness": null
+      },
+      "native": {
+        "route": "LTL_STRATEGY_CLOSED_GTS",
+        "verdict": true,
+        "complete_product_states": 1081,
+        "complete_support": 3849,
+        "accepting_sccs": 0,
+        "witness_kind": "CLOSED_PRODUCT"
+      },
+      "classification": "SCOPED_NATIVE_AND_REFERENCE"
+    },
+    {
+      "id": "LTL-01",
+      "logic": "LTL",
+      "formula": "G !twoLeaders",
+      "profile": "N_TOTAL",
+      "reference": {
+        "verdict": true,
+        "witness": null
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-02",
+      "logic": "LTL",
+      "formula": "F hasLeader",
+      "profile": "T",
+      "reference": {
+        "verdict": false,
+        "witness": "LTL-02|T"
+      },
+      "native": {
+        "route": "LTL_STRATEGY_CLOSED_GTS",
+        "verdict": false,
+        "complete_product_states": 690,
+        "complete_support": 2499,
+        "accepting_sccs": 111,
+        "witness_kind": "NATIVE_PROJECTED_LASSO_WITH_ACCEPTING_LIFT"
+      },
+      "classification": "SCOPED_NATIVE_AND_REFERENCE"
+    },
+    {
+      "id": "LTL-02",
+      "logic": "LTL",
+      "formula": "F hasLeader",
+      "profile": "N_TOTAL",
+      "reference": {
+        "verdict": false,
+        "witness": "LTL-02|N_TOTAL"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-02",
+      "logic": "LTL",
+      "formula": "F hasLeader",
+      "profile": "WF1_CLASS_T",
+      "reference": {
+        "verdict": false,
+        "witness": "LTL-02|WF1_CLASS_T"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-02",
+      "logic": "LTL",
+      "formula": "F hasLeader",
+      "profile": "WF1_CLASS_N_TOTAL",
+      "reference": {
+        "verdict": false,
+        "witness": "LTL-02|WF1_CLASS_N_TOTAL"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-03",
+      "logic": "LTL",
+      "formula": "GF hasLeader",
+      "profile": "T",
+      "reference": {
+        "verdict": false,
+        "witness": "LTL-03|T"
+      },
+      "native": {
+        "route": "LTL_STRATEGY_CLOSED_GTS",
+        "verdict": false,
+        "complete_product_states": 1771,
+        "complete_support": 8847,
+        "accepting_sccs": 111,
+        "witness_kind": "NATIVE_PROJECTED_LASSO_WITH_ACCEPTING_LIFT"
+      },
+      "classification": "SCOPED_NATIVE_AND_REFERENCE"
+    },
+    {
+      "id": "LTL-03",
+      "logic": "LTL",
+      "formula": "GF hasLeader",
+      "profile": "N_TOTAL",
+      "reference": {
+        "verdict": false,
+        "witness": "LTL-03|N_TOTAL"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-03",
+      "logic": "LTL",
+      "formula": "GF hasLeader",
+      "profile": "WF1_CLASS_T",
+      "reference": {
+        "verdict": false,
+        "witness": "LTL-03|WF1_CLASS_T"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-03",
+      "logic": "LTL",
+      "formula": "GF hasLeader",
+      "profile": "WF1_CLASS_N_TOTAL",
+      "reference": {
+        "verdict": false,
+        "witness": "LTL-03|WF1_CLASS_N_TOTAL"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-04",
+      "logic": "LTL",
+      "formula": "G (!hasLeader | G hasLeader)",
+      "profile": "T",
+      "reference": {
+        "verdict": true,
+        "witness": null
+      },
+      "native": {
+        "route": "LTL_STRATEGY_CLOSED_GTS",
+        "verdict": true,
+        "complete_product_states": 1595,
+        "complete_support": 6496,
+        "accepting_sccs": 0,
+        "witness_kind": "CLOSED_PRODUCT"
+      },
+      "classification": "SCOPED_NATIVE_AND_REFERENCE"
+    },
+    {
+      "id": "LTL-04",
+      "logic": "LTL",
+      "formula": "G (!hasLeader | G hasLeader)",
+      "profile": "N_TOTAL",
+      "reference": {
+        "verdict": true,
+        "witness": null
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-05",
+      "logic": "LTL",
+      "formula": "G (!hasLeader | hasMsg | X hasMsg)",
+      "profile": "T",
+      "reference": {
+        "verdict": false,
+        "witness": "LTL-05|T"
+      },
+      "native": {
+        "route": "LTL_STRATEGY_CLOSED_GTS",
+        "verdict": false,
+        "complete_product_states": 1192,
+        "complete_support": 4045,
+        "accepting_sccs": 5,
+        "witness_kind": "NATIVE_PROJECTED_LASSO_WITH_ACCEPTING_LIFT"
+      },
+      "classification": "SCOPED_NATIVE_AND_REFERENCE"
+    },
+    {
+      "id": "LTL-05",
+      "logic": "LTL",
+      "formula": "G (!hasLeader | hasMsg | X hasMsg)",
+      "profile": "N_TOTAL",
+      "reference": {
+        "verdict": false,
+        "witness": "LTL-05|N_TOTAL"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-06",
+      "logic": "LTL",
+      "formula": "G !transformerDeadlock",
+      "profile": "T",
+      "reference": {
+        "verdict": false,
+        "witness": "LTL-06|T"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    },
+    {
+      "id": "LTL-06",
+      "logic": "LTL",
+      "formula": "G !transformerDeadlock",
+      "profile": "N_TOTAL",
+      "reference": {
+        "verdict": false,
+        "witness": "LTL-06|N_TOTAL"
+      },
+      "native": null,
+      "classification": "REFERENCE_ONLY"
+    }
+  ],
+  "restrictions": [
+    "No arbitrary formula equivalence or native promotion",
+    "A_RAW actual GTS and T explicit CTL facade distinct",
+    "LTL direct closed GTS T only",
+    "N_RAW/N_TOTAL and WF1_CLASS reference-only",
+    "Derived deadlock atoms reference-only",
+    "Raw CTL equivalence excluded",
+    "Custom bounded ModelChecker result not a closed-model verdict",
+    "ModelChecker -ltl unsupported; Generator temporal goal rejected",
+    "Native guard labels not generally lossless; scoped parser only",
+    "ProductTransition equals/hash unsuitable for semantic identity",
+    "Null API failures verified; explicit completion tag mandatory",
+    "Preserve raw append multiplicity and semantic support separately",
+    "Native projected lasso needs independently verified accepting lift",
+    "No on-the-fly/GUI or generalized translator qualification"
+  ],
+  "authorizes_new_execution": false,
+  "input_blobs": {
+    "g034a-temporal-contract.json": "277b6d43dc660fb46e1abfe83c5d3b787f5fc392",
+    "g034b-reference-certificates.json": "ba155ce4f592ae75b1a167a000091401002002be",
+    "g034b-reference-summary.json": "2f957c022c29b332b880dbac98f1a9df37bf9b93",
+    "GROOVE-G03.4c-hosted-ctl-receipt.json": "374b979a56c2d88355417fbde7f285168682bae2",
+    "GROOVE-G03.4d-hosted-ltl-receipt.json": "a094c5df6628a8e03ea46aaf40bd36c48b076c8c",
+    "GROOVE-G03.4d-C02-failed-comparison-and-review-receipt.json": "7d239d8232069a8e665b6f72be3f05edb5a1b87a"
+  },
+  "corruption_controls": [
+    {
+      "name": "missing primary",
+      "rejected": true,
+      "reason": "contract denominator"
+    },
+    {
+      "name": "duplicate primary",
+      "rejected": true,
+      "reason": "contract denominator"
+    },
+    {
+      "name": "fair native promotion",
+      "rejected": true,
+      "reason": "LTL correspondence"
+    },
+    {
+      "name": "changed CTL set",
+      "rejected": true,
+      "reason": "CTL correspondence"
+    },
+    {
+      "name": "changed LTL verdict",
+      "rejected": true,
+      "reason": "retained failure/reproduction"
+    },
+    {
+      "name": "missing witness",
+      "rejected": true,
+      "reason": "witness gate"
+    },
+    {
+      "name": "erase failed status",
+      "rejected": true,
+      "reason": "retained failure/reproduction"
+    },
+    {
+      "name": "hide raw failure",
+      "rejected": true,
+      "reason": "raw exclusions"
+    }
+  ]
+}
