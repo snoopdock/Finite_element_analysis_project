@@ -1,0 +1,54 @@
+name: GROOVE - G02.2 Historical Grammar Admission
+
+on:
+  workflow_dispatch:
+    inputs:
+      historical_source:
+        description: Historical archive acquisition policy
+        type: choice
+        required: true
+        default: auto
+        options:
+          - auto
+          - sourceforge
+          - repository
+
+permissions:
+  contents: read
+
+jobs:
+  admit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Initialise evidence
+        env:
+          EVIDENCE: ${{ runner.temp }}/groove-g022-evidence
+        run: |
+          mkdir -p "$EVIDENCE"
+          printf 'commit=%s\nrun=%s\nattempt=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$EVIDENCE/job-context.txt"
+      - name: Checkout dispatched commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Set up Java 8
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '8'
+          check-latest: false
+      - name: Verify original archives and execute bounded native admission
+        env:
+          EVIDENCE: ${{ runner.temp }}/groove-g022-evidence
+          HISTORICAL_SOURCE: ${{ inputs.historical_source }}
+        run: |
+          python3 "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/admit.py" --source "$HISTORICAL_SOURCE" --evidence "$EVIDENCE"
+      - name: Preserve diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: groove-g022-historical-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/groove-g022-evidence/
+          if-no-files-found: error
+          retention-days: 14
