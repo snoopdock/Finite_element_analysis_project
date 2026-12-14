@@ -1,0 +1,447 @@
+{
+  "schema": "G04.1-research-inventory-receipt-v1",
+  "execution": "V8 function execution against pinned GitHub-reported manifest blob; standalone Node wrapper not executed",
+  "source_pin_readback": "18/18 matched in preceding connector readback at checkpoint; not independent byte rehash",
+  "initial_failed_attempt": "Incorrectly expected scopes.modern.authorizes_new_execution; actual flag is scopes.authorizes_new_execution. Stopped before writes; exact source reread and corrected.",
+  "contract": {
+    "anchor": {
+      "blob": "f42a63c39a23ef10712a4652cf2395bce9770c7e",
+      "checkpoint": "1286d7a774e597353e412607ab8a23495b6c9244",
+      "manifest": "g035-consolidated-capability-boundary.json"
+    },
+    "authorizes_new_execution": false,
+    "input_pins": {
+      "GROOVE-G02.3e-hosted-closure-result.md": "b22b79805b384444c1bb54708219c2b7a3bcc59e",
+      "GROOVE-G02.4e-temporal-correspondence-and-qualification-dossier.md": "00c59b92eb7d746a47f29612b45bc73a7565b726",
+      "GROOVE-G03.1-modern-source-and-runtime-reconciliation.md": "02d07c5b90ac5438097bcc36b696c0e0dfb75aa3",
+      "GROOVE-G03.2a-hosted-differential-admission-result.md": "ad01f1169b5af7a1153196a58e841a8d2fb52a68",
+      "GROOVE-G03.2b-hosted-compatibility-result.md": "cd939b170ab5fc79a8d479d7caeecde8f6a7c38a",
+      "GROOVE-G03.3.5-consolidated-closure-dossier.md": "cf52e5ba128ad407fa7e1416bf9085c7baf21e7e",
+      "GROOVE-G03.4e-consolidated-modern-temporal-dossier.md": "23f70e2cc2389e016db557136860998dadc8b432",
+      "g024e-capability-boundary.json": "d8467411939e297d3ebbc0a7f68e5829686af09d",
+      "g034e-capability-boundary.json": "ddacaf65383460d7367e6b289cb6f3335e4bb26a",
+      "g035-cross-profile-correspondence.js": "f3d0ccdfa0c7310e563c36e5b0f1c54e7cb22b70",
+      "g035-cross-profile-correspondence.json": "301f56ca31a2afea43c1cf1b9499bce623e6a205",
+      "historical-strict-dangling-reference-relation.json": "502296b81330c12f25c8f73930865018dbff3468",
+      "modern-reachable-actions.tsv": "91f74937e9d296bde24142bdc0868f638d967ad7",
+      "modern-reachable-completion.tsv": "7d362ef862ce3152d97277021307be348a9f6919",
+      "modern-reachable-properties.tsv": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+      "modern-reachable-states.tsv": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+      "modern-reachable-summary.json": "1c3a13c53adbf0d5f82952d12215dedf799e4ba6",
+      "modern-reachable-support.tsv": "c68692a4c9edaa78fb8644dd4d9c984a67f51817"
+    },
+    "mdp_hold": "UNCHANGED",
+    "production": false,
+    "purpose": "RESEARCH_INVENTORY_CITATION",
+    "rows": [
+      {
+        "capability": "runtime",
+        "historical": "SCOPED_HISTORICAL_JAVA8_CLI_NATIVE",
+        "modern": "SCOPED_MODERN_JAVA21_CLI_NATIVE",
+        "obligation": "Separate distribution/runtime/source pins; no source-to-binary rebuild, dependency or security certification.",
+        "prospective_work": [
+          "G04.1",
+          "G04.6"
+        ]
+      },
+      {
+        "capability": "grammar_admission",
+        "historical": "SCOPED_ORIGINAL_GRAMMAR_3_6",
+        "modern": "SCOPED_ORIGINAL_GRAMMAR_3_6_EFFECTIVE_SPO_SIMPLE",
+        "obligation": "Record raw archive and effective configuration; in-memory repair distinct from persisted migration.",
+        "prospective_work": [
+          "G04.1",
+          "G04.3"
+        ]
+      },
+      {
+        "capability": "rewrite_semantics",
+        "historical": "SCOPED_STRICT_DANGLING_FIXED_POPULATION",
+        "modern": "SCOPED_STRICT_DANGLING_DYNAMIC_POPULATION",
+        "obligation": "No interchangeable engines. Explicit value/structural dangling and alias policy; confirm effective semantics on admission.",
+        "prospective_work": [
+          "G04.3"
+        ]
+      },
+      {
+        "capability": "compatibility_fixtures",
+        "historical": "NOT_GENERAL_QUALIFICATION",
+        "modern": "33_SCOPED_NATIVE_CASES",
+        "obligation": "SPO/DPO, edge bundles, repair and IDs tested only as fixtures; concurrent loading, migration roundtrip and named/legacy fallback open.",
+        "prospective_work": [
+          "G04.3",
+          "G04.6"
+        ]
+      },
+      {
+        "capability": "reachable_relation",
+        "historical": "SCOPED_240_STATES_806_ARCS",
+        "modern": "SCOPED_1081_STATES_3816_OCCURRENCES",
+        "obligation": "Exact message-labelled embedding but 360 exits; preserve occurrence and support separately; closure required.",
+        "prospective_work": [
+          "G04.2",
+          "G04.4"
+        ]
+      },
+      {
+        "capability": "match_and_morphism",
+        "historical": "SCOPED_STRUCTURAL_COMPOSITE_WITNESS",
+        "modern": "SCOPED_DIRECT_SURVIVOR_MAP_AND_TARGET_DIAGRAM",
+        "obligation": "Separate rule-local IDs, graph-local nodes/edges, direct targets and retained targets. Modern quotient is independently reconstructed, not extracted internal isomorphism; no generic full RHS or morphism theorem.",
+        "prospective_work": [
+          "G04.2",
+          "G04.3"
+        ]
+      },
+      {
+        "capability": "creator_comatch",
+        "historical": "NOT_GENERAL_QUALIFICATION",
+        "modern": "SCOPED_RECONSTRUCTED_NATIVE_CREATOR_WITNESS",
+        "obligation": "Fresh creator API failure preserved; selected reconstruction only when actual new object unique and map equality verified.",
+        "prospective_work": [
+          "G04.3"
+        ]
+      },
+      {
+        "capability": "algebraic_guard",
+        "historical": "SCOPED_NATIVE_TYPED_GUARDS",
+        "modern": "SCOPED_NATIVE_OFF_GRAPH_BOOLEAN_IMAGES",
+        "obligation": "Graph membership and match image scope differ. No insertion or fabricated image.",
+        "prospective_work": [
+          "G04.3"
+        ]
+      },
+      {
+        "capability": "property_proofs",
+        "historical": "SCOPED_OBSERVATION_WITH_GENERAL_ENUMERATION_OPEN",
+        "modern": "SCOPED_REPRESENTATIVE_CENSUS_SOURCE_EXPLAINED",
+        "obligation": "Keep structural candidate, relevant proof, event and truth-loop support separate; no arbitrary property enumeration claim.",
+        "prospective_work": [
+          "G04.4"
+        ]
+      },
+      {
+        "capability": "temporal_ctl",
+        "historical": "SIX_N_PROFILE_CELLS",
+        "modern": "TWELVE_A_RAW_AND_T_PROFILE_CELLS",
+        "obligation": "Exact formula/profile/route and complete satisfaction sets only; explicit raw/completed successor semantics.",
+        "prospective_work": [
+          "G04.5"
+        ]
+      },
+      {
+        "capability": "temporal_ltl",
+        "historical": "FIVE_T_PROFILE_CELLS_AND_ONE_DIAGNOSTIC",
+        "modern": "FIVE_T_PROFILE_CELLS_AND_TWO_DIAGNOSTICS",
+        "obligation": "Closed GTS direct strategy only; independently verify full product or accepted native counterexample lift.",
+        "prospective_work": [
+          "G04.5"
+        ]
+      },
+      {
+        "capability": "raw_boolean",
+        "historical": "SIX_OF_TWELVE_STANDARD_CORRECT",
+        "modern": "TEN_OF_TWELVE_STANDARD_CORRECT",
+        "obligation": "Historical implication/follows/equivalence excluded; modern raw equivalence excluded. Safe controls 12/12 on both; not general normalization admission.",
+        "prospective_work": [
+          "G04.5",
+          "G04.6"
+        ]
+      },
+      {
+        "capability": "fairness",
+        "historical": "REFERENCE_ONLY_INDIVIDUAL_ACTIONS",
+        "modern": "REFERENCE_ONLY_ACTION_CLASSES",
+        "obligation": "Do not transfer fairness obligations or verdicts, and never silently assume fairness.",
+        "prospective_work": [
+          "G04.5"
+        ]
+      },
+      {
+        "capability": "cli",
+        "historical": "CTL_DIAGNOSTIC_ONLY_LTL_UNQUALIFIED",
+        "modern": "CTL_DIAGNOSTIC_ONLY_LTL_REJECTED",
+        "obligation": "Modern custom bounded exit 0 gives incomplete-model verdict; ordinary Generator temporal goal rejected. No broad CLI or on-the-fly/GUI admission.",
+        "prospective_work": [
+          "G04.4",
+          "G04.6"
+        ]
+      },
+      {
+        "capability": "product_api",
+        "historical": "SOURCE_ONLY_EQUALITY_RISK_NATIVE_APPEND",
+        "modern": "VERIFIED_EQUALITY_HASH_NULL_AND_APPEND_RESTRICTIONS",
+        "obligation": "Use explicit endpoint and occurrence identities, completion tags and independent guard/acceptance evidence; guard text not generally lossless.",
+        "prospective_work": [
+          "G04.5",
+          "G04.6"
+        ]
+      },
+      {
+        "capability": "production_adapter",
+        "historical": "NOT_AUTHORIZED",
+        "modern": "NOT_AUTHORIZED",
+        "obligation": "Evidence inventory only; MDP-HOLD-001 unchanged. New adapter implementation and production policy require separately authorized work.",
+        "prospective_work": [
+          "G04.6",
+          "G04.7"
+        ]
+      }
+    ],
+    "schema": "G04.1-research-inventory-contract-v1",
+    "scopes": {
+      "authorizes_new_execution": false,
+      "historical": {
+        "algebra": "DEFAULT",
+        "binary_sha256": "c8f879793d0936543963bb849ffc82109cfc6c796c115a42f79db4c50a50bd93",
+        "check_dangling": true,
+        "check_isomorphism": true,
+        "collapse": true,
+        "grammar_sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71",
+        "gts_mode": "QUALIFIED_CLOSED_GTS",
+        "java_version": "1.8.0_514",
+        "reference_relation_blob": "502296b81330c12f25c8f73930865018dbff3468",
+        "start_graph": "start-4"
+      },
+      "modern": {
+        "binary_sha256": "faf6e67488dacb7b553c7b2ea49a4d3f02d5cba3617d78de90bd66a9c940b152",
+        "closure_commit": "4f994a441605d6f5e4c4cba0d62452a4374c024a",
+        "grammar_sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71",
+        "initial": "1234|0|0000",
+        "inputs": {
+          "g024a-temporal-contract.json": "7f8df272b92968d193741980376c969277aab207",
+          "modern-reachable-actions.tsv": "91f74937e9d296bde24142bdc0868f638d967ad7",
+          "modern-reachable-completion.tsv": "7d362ef862ce3152d97277021307be348a9f6919",
+          "modern-reachable-properties.tsv": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+          "modern-reachable-states.tsv": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+          "modern-reachable-support.tsv": "c68692a4c9edaa78fb8644dd4d9c984a67f51817"
+        },
+        "native_artifact_id": 16791064559,
+        "native_artifact_sha256": "a284f7f3ee30ddcfebe9d2ae4fb5a7971ad2bc4124261712fc8cd41849d0eeaf",
+        "profile_reconciliation_blob": "acc6b097832eeaf5f7146560bc9e1c25e825400d",
+        "source_commit": "77cf7e7b46933bba7a14f1ddb00babd8e86df414",
+        "states": 1081
+      }
+    }
+  },
+  "tests": {
+    "valid_records": [
+      "runtime/historical",
+      "runtime/modern",
+      "grammar_admission/historical",
+      "grammar_admission/modern",
+      "rewrite_semantics/historical",
+      "rewrite_semantics/modern",
+      "compatibility_fixtures/historical",
+      "compatibility_fixtures/modern",
+      "reachable_relation/historical",
+      "reachable_relation/modern",
+      "match_and_morphism/historical",
+      "match_and_morphism/modern",
+      "creator_comatch/historical",
+      "creator_comatch/modern",
+      "algebraic_guard/historical",
+      "algebraic_guard/modern",
+      "property_proofs/historical",
+      "property_proofs/modern",
+      "temporal_ctl/historical",
+      "temporal_ctl/modern",
+      "temporal_ltl/historical",
+      "temporal_ltl/modern",
+      "raw_boolean/historical",
+      "raw_boolean/modern",
+      "fairness/historical",
+      "fairness/modern",
+      "cli/historical",
+      "cli/modern",
+      "product_api/historical",
+      "product_api/modern",
+      "production_adapter/historical",
+      "production_adapter/modern"
+    ],
+    "negative_controls": [
+      {
+        "name": "execution request",
+        "expected": "PURPOSE_OUTSIDE_GATE",
+        "actual": "PURPOSE_OUTSIDE_GATE",
+        "rejected": true
+      },
+      {
+        "name": "production request",
+        "expected": "PURPOSE_OUTSIDE_GATE",
+        "actual": "PURPOSE_OUTSIDE_GATE",
+        "rejected": true
+      },
+      {
+        "name": "reference as native proof",
+        "expected": "PURPOSE_OUTSIDE_GATE",
+        "actual": "PURPOSE_OUTSIDE_GATE",
+        "rejected": true
+      },
+      {
+        "name": "wrong source commit",
+        "expected": "ANCHOR_MISMATCH",
+        "actual": "ANCHOR_MISMATCH",
+        "rejected": true
+      },
+      {
+        "name": "wrong manifest identity",
+        "expected": "ANCHOR_MISMATCH",
+        "actual": "ANCHOR_MISMATCH",
+        "rejected": true
+      },
+      {
+        "name": "unknown profile",
+        "expected": "UNKNOWN_PROFILE",
+        "actual": "UNKNOWN_PROFILE",
+        "rejected": true
+      },
+      {
+        "name": "cross-profile substitution",
+        "expected": "SCOPE_MISMATCH",
+        "actual": "SCOPE_MISMATCH",
+        "rejected": true
+      },
+      {
+        "name": "binary substitution",
+        "expected": "SCOPE_MISMATCH",
+        "actual": "SCOPE_MISMATCH",
+        "rejected": true
+      },
+      {
+        "name": "grammar substitution",
+        "expected": "SCOPE_MISMATCH",
+        "actual": "SCOPE_MISMATCH",
+        "rejected": true
+      },
+      {
+        "name": "historical runtime substitution",
+        "expected": "SCOPE_MISMATCH",
+        "actual": "SCOPE_MISMATCH",
+        "rejected": true
+      },
+      {
+        "name": "invented modern runtime field",
+        "expected": "SCOPE_MISMATCH",
+        "actual": "SCOPE_MISMATCH",
+        "rejected": true
+      },
+      {
+        "name": "missing scope field",
+        "expected": "SCOPE_MISMATCH",
+        "actual": "SCOPE_MISMATCH",
+        "rejected": true
+      },
+      {
+        "name": "extra scope field",
+        "expected": "SCOPE_MISMATCH",
+        "actual": "SCOPE_MISMATCH",
+        "rejected": true
+      },
+      {
+        "name": "unknown capability",
+        "expected": "UNKNOWN_CAPABILITY",
+        "actual": "UNKNOWN_CAPABILITY",
+        "rejected": true
+      },
+      {
+        "name": "forged approval flag",
+        "expected": "REQUEST_SHAPE",
+        "actual": "REQUEST_SHAPE",
+        "rejected": true
+      },
+      {
+        "name": "missing purpose",
+        "expected": "REQUEST_SHAPE",
+        "actual": "REQUEST_SHAPE",
+        "rejected": true
+      },
+      {
+        "name": "native fairness promotion",
+        "expected": "DISPOSITION_MISMATCH",
+        "actual": "DISPOSITION_MISMATCH",
+        "rejected": true
+      },
+      {
+        "name": "raw equivalence promotion",
+        "expected": "DISPOSITION_MISMATCH",
+        "actual": "DISPOSITION_MISMATCH",
+        "rejected": true
+      },
+      {
+        "name": "full historical-modern equivalence promotion",
+        "expected": "DISPOSITION_MISMATCH",
+        "actual": "DISPOSITION_MISMATCH",
+        "rejected": true
+      },
+      {
+        "name": "production status promotion",
+        "expected": "DISPOSITION_MISMATCH",
+        "actual": "DISPOSITION_MISMATCH",
+        "rejected": true
+      },
+      {
+        "name": "historical source-only risk promotion",
+        "expected": "DISPOSITION_MISMATCH",
+        "actual": "DISPOSITION_MISMATCH",
+        "rejected": true
+      },
+      {
+        "name": "contract-level execution promotion",
+        "expected": "CONTRACT_BOUNDARY",
+        "actual": "CONTRACT_BOUNDARY",
+        "rejected": true
+      },
+      {
+        "name": "scope-level execution promotion",
+        "expected": "CONTRACT_BOUNDARY",
+        "actual": "CONTRACT_BOUNDARY",
+        "rejected": true
+      },
+      {
+        "name": "MDP resumption",
+        "expected": "CONTRACT_BOUNDARY",
+        "actual": "CONTRACT_BOUNDARY",
+        "rejected": true
+      },
+      {
+        "name": "source execution promotion",
+        "expected": "source authority boundary",
+        "actual": "source authority boundary",
+        "rejected": true
+      },
+      {
+        "name": "missing capability",
+        "expected": "capability coverage",
+        "actual": "capability coverage",
+        "rejected": true
+      },
+      {
+        "name": "duplicate capability",
+        "expected": "capability coverage",
+        "actual": "capability coverage",
+        "rejected": true
+      },
+      {
+        "name": "missing input pin",
+        "expected": "pin coverage",
+        "actual": "pin coverage",
+        "rejected": true
+      },
+      {
+        "name": "source scope escalation",
+        "expected": "scope boundary",
+        "actual": "scope boundary",
+        "rejected": true
+      }
+    ]
+  },
+  "counts": {
+    "exact_records": 32,
+    "rejected_controls": 29
+  },
+  "status": "PASS_SCOPED_RESEARCH_INVENTORY_CONTRACT",
+  "production": false,
+  "authorizes_new_execution": false,
+  "mdp_hold": "UNCHANGED"
+}
