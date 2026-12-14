@@ -123,15 +123,25 @@ EDGE_CAP=500000
 
 def valuation(g):return sum(1<<i for i,n in enumerate(g[3]) if n)
 def guard_mask(label):
-    # Pinned BuchiLabel.computeText action/[comma-separated literals].
+    # Scoped literal vocabulary has disjoint names. Native BuchiLabel.computeText
+    # fails to advance its first-literal flag, producing concatenated literals.
+    # Accept both the observed concatenated and documented comma forms, never
+    # infer a guard from its exported mask. Consume every character.
     need('/[' in label and label.endswith(']'),'Buchi label format')
     body=label.rsplit('/[',1)[1][:-1]
-    literals=body.split(',') if body else []
+    atom_pattern=r'!?(?:hasLeader|hasMsg|twoLeaders)(?:\(\))?'
+    if not body:
+        literals=[]
+    elif ',' in body:
+        literals=body.split(',')
+        need(all(re.fullmatch(atom_pattern,l) for l in literals),'unsupported guard literal sequence '+body)
+    else:
+        literals=re.findall(atom_pattern,body)
+        need(''.join(literals)==body,'unsupported guard literal sequence '+body)
     parsed=[]
     for lit in literals:
         neg=lit.startswith('!');a=lit[1:] if neg else lit
         if a.endswith('()'):a=a[:-2]
-        need(a in ATOMS,'unsupported guard atom '+a)
         parsed.append((ATOMS.index(a),neg))
     return sum(1<<v for v in range(8) if all(bool(v&(1<<i))!=neg for i,neg in parsed))
 
@@ -311,8 +321,8 @@ def inspect_formula(id,f,ast,expected,rows,keys,gs,trans,root,dead):
             missing=set(full[p])-set(observed[p])
             if missing:missing_closed.append([p,sorted(missing)])
     counts=group('P_CENSUS');need(len(counts)==1,'product census')
-    n,closed,e,retained,opened,hasnext,interrupted=counts[0]
-    need(int(n)==int(retained)==len(pn) and int(closed)==sum(r[1]=='true' for r in pn.values()) and int(opened)==len(pn)-int(closed) and int(e)==sum(raw.values()),'native product census')
+    n,closed,raw_edge_count,retained,opened,hasnext,interrupted=counts[0]
+    need(int(n)==int(retained)==len(pn) and int(closed)==sum(r[1]=='true' for r in pn.values()) and int(opened)==len(pn)-int(closed) and int(raw_edge_count)==sum(raw.values()),'native product census')
     exp=group('EXPAND');last={};repeat=0;added=0
     for p,k,b,a in exp:
         need(p in pn,'expanded foreign product state')
@@ -348,7 +358,7 @@ def inspect_formula(id,f,ast,expected,rows,keys,gs,trans,root,dead):
         disposition='QUALIFIED_POSITIVE' if int(opened)==0 and hasnext=='false' and interrupted=='false' and set(pn)==fullnodes and not missing_closed else 'UNQUALIFIED_POSITIVE_PRODUCT_INCOMPLETE'
     else:
         disposition='QUALIFIED_NEGATIVE' if projection and not projection['formula_value'] and lift is not None and interrupted=='false' and not missing_closed else 'UNQUALIFIED_NEGATIVE_WITNESS'
-    return {'id':id,'formula':f,'reference':expected,'native':nativevalue,'disposition':disposition,'full_product':{'states':len(fullnodes),'support':sum(map(len,full.values())),'sccs':components,'accepting_sccs':accepting,'value':fullvalue,'witness':witness},'native_product':{'states':len(pn),'closed':int(closed),'open':int(opened),'raw_edges':int(e),'support':len(raw),'duplicate_excess':sum(raw.values())-len(raw),'repeated_expansions':repeat,'edges_appended_on_repeats':added,'missing_closed_support':missing_closed,'has_next':hasnext,'interrupted':interrupted},'native_projection':projection,'native_error':native_error,'native_run':run,'export_errors':err,'raw_ast':dec(aa[0][0]),'negated_source_ast':dec(aa[0][1])}
+    return {'id':id,'formula':f,'reference':expected,'native':nativevalue,'disposition':disposition,'full_product':{'states':len(fullnodes),'support':sum(map(len,full.values())),'sccs':components,'accepting_sccs':accepting,'value':fullvalue,'witness':witness},'native_product':{'states':len(pn),'closed':int(closed),'open':int(opened),'raw_edges':int(raw_edge_count),'support':len(raw),'duplicate_excess':sum(raw.values())-len(raw),'repeated_expansions':repeat,'edges_appended_on_repeats':added,'missing_closed_support':missing_closed,'has_next':hasnext,'interrupted':interrupted},'native_projection':projection,'native_error':native_error,'native_run':run,'export_errors':err,'raw_ast':dec(aa[0][0]),'negated_source_ast':dec(aa[0][1])}
 
 def verify(log,data):
     rows,keys,gs,trans,root,dead=core(log,data)
