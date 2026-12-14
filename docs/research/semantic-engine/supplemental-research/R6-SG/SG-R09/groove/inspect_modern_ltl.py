@@ -353,7 +353,17 @@ def verify(log,data):
     # Additional terminal/acceptance diagnostic: G !H false since reachable H exists and T total.
     need(any(g[3][0] for g in gs.values()),'diagnostic reachable election')
     fs.append(('DX-LTL-01','G !hasLeader',['G',['not','hasLeader']],False))
-    need(len(fs)==6 and {r[0] for r in rows['LTL_FORMULA']}=={f[0] for f in fs},'formula coverage')
+    # GF(H or M) can fail only through a recurrent cycle with neither atom.
+    # In this exact graph such a cycle must be the empty-carrier completion.
+    noobs={s for s,g in gs.items() if not (g[3][0] or g[3][1])}
+    noedges=defaultdict(list)
+    for e,r in trans.items():
+        if r[5]=='BINARY' and r[1] in noobs and r[2] in noobs:noedges[r[1]].append((r[2],e))
+    for s in dead&noobs:noedges[s].append((s,'C'))
+    recurrent=set().union(*(c for c in scc(noobs,noedges) if len(c)>1 or any(t==s for s in c for t,e in noedges[s])))
+    need({keys[s] for s in recurrent}=={'-|0|0000'},'terminal discriminator recurrence')
+    fs.append(('DX-LTL-02','GF (hasLeader | hasMsg)',['G',['F',['or','hasLeader','hasMsg']]],False))
+    need(len(fs)==7 and {r[0] for r in rows['LTL_FORMULA']}=={f[0] for f in fs},'formula coverage')
     result=[]
     for id,f,ast,expected in fs:
         try:result.append(inspect_formula(id,f,ast,expected,rows,keys,gs,trans,root,dead))
@@ -362,7 +372,7 @@ def verify(log,data):
     fix=unique(rows['FIXTURE'],lambda r:r[0],'fixture')
     need(set(fix)=={'different-target','append-identical','null-equals','null-next','null-closed-lookup'},'fixture coverage')
     qualified=sum(r['disposition'].startswith('QUALIFIED_') for r in result[:5])
-    return {'status':'PASS_SCOPED_NATIVE_LTL_PENDING_ARTIFACT_REVIEW' if qualified==5 and result[-1]['disposition'].startswith('QUALIFIED_') else 'REVIEW_NATIVE_LTL_DISCREPANCY','qualified_primary':qualified,'primary':5,'diagnostics':1,'cells':result,'fixtures':fix,'state_keys':len(keys),'transformer_occurrences':sum(r[5]=='BINARY' for r in trans.values()),'property_occurrences':sum(r[5]=='FLAG' for r in trans.values()),'scope':'Closed GTS direct LTLStrategy and actual automaton; independent full product and lift of native projected witness, not extraction of original search-stack trail; fixture results separate.'}
+    return {'status':'PASS_SCOPED_NATIVE_LTL_PENDING_ARTIFACT_REVIEW' if qualified==5 and all(r['disposition'].startswith('QUALIFIED_') for r in result[5:]) else 'REVIEW_NATIVE_LTL_DISCREPANCY','qualified_primary':qualified,'primary':5,'diagnostics':2,'cells':result,'fixtures':fix,'state_keys':len(keys),'transformer_occurrences':sum(r[5]=='BINARY' for r in trans.values()),'property_occurrences':sum(r[5]=='FLAG' for r in trans.values()),'scope':'Closed GTS direct LTLStrategy and actual automaton; independent full product and lift of native projected witness, not extraction of original search-stack trail; fixture results separate.'}
 
 if __name__=='__main__':
     result=verify(Path(sys.argv[1]).read_text(),pinned())
