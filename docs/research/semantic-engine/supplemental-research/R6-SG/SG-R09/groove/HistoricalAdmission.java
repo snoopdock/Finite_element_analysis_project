@@ -119,7 +119,7 @@ public class HistoricalAdmission {
         for(String n:new String[]{"create-msg","del-proc","discard","discard2","first-proc","forward","leader"})require(!rule(n).isProperty(),n+" is transformer");
         TypeGraph type=grammar.getTypeGraph();for(TypeNode n:type.nodeSet())System.out.println("TYPE_NODE\t"+n.label().toParsableString());
         for(TypeEdge e:type.edgeSet())System.out.println("TYPE_EDGE\t"+e.source().label().toParsableString()+"\t"+e.label().toParsableString()+"\t"+e.target().label().toParsableString());
-        require(!type.isImplicit()&&type.getNode("Proc")!=null&&type.getNode("Msg")!=null&&type.getNode("Counter")!=null,"explicit type carrier");
+        require(!type.isImplicit()&&type.getNode("type:Proc")!=null&&type.getNode("type:Msg")!=null&&type.getNode("type:Counter")!=null,"explicit type carrier");
         HostGraph start=grammar.getStartGraph();dump("start",start);
         Set<String> s=rows("C","C:count=4","P1","P2","P3","P4","P1:follower","P2:follower","P3:follower","P4:follower","P1>next>P2","P2>next>P3","P3>next>P4","P4>next>P1");
         require(project(start).equals(s),"exact initial projected ring");
