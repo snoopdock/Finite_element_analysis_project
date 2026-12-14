@@ -1,0 +1,18 @@
+SYNTHETIC_PRODUCT 1 True 240 807 guard_receipts 720
+SYNTHETIC_PRODUCT 2 False 144 480 guard_receipts 240
+SYNTHETIC_PRODUCT 3 False 384 1767 guard_receipts 720
+SYNTHETIC_PRODUCT 4 True 359 1457 guard_receipts 1200
+SYNTHETIC_PRODUCT 5 True 244 811 guard_receipts 960
+SYNTHETIC_PRODUCT 6 False 359 1457 guard_receipts 720
+guard inversion rejected: Buchi guard truth
+missing guard rejected: guard coverage
+missing product edge rejected: append ledger vs stored product multiplicity
+property as progression rejected: append ledger vs stored product multiplicity
+false completion rejected: append ledger vs stored product multiplicity
+open positive rejected: positive product exhaustion
+missing native result rejected: negative native accepting lasso missing
+wrong verdict rejected: expansion stop chronology
+unexplained append rejected: append delta census
+missing step rejected: expansion step coverage
+closed append rejected: closed-source append or unseen closed source
+11/11 negative controls rejected; synthetic product evidence only

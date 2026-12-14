@@ -19,9 +19,26 @@ public class HistoricalLtl extends HistoricalCtl {
     static final int PRODUCT_CAP=10000, PRODUCT_EDGE_CAP=100000;
     static class Observed extends LTLStrategy {
         int steps;
+        final CycleAcceptor observedAcceptor;
+        Observed(CycleAcceptor acceptor){this.observedAcceptor=acceptor;}
         @Override public GraphState doNext() throws InterruptedException {
+            ProductState p=getNextState();need(p!=null,"missing next product state");
+            boolean closed=p.isClosed();
+            List<ProductTransition> before=new ArrayList<>(p.outTransitions());
             GraphState s=super.doNext();
-            need(++steps<=PRODUCT_CAP&&getStateSet().stateCount()<=PRODUCT_CAP&&ProductTransition.getTransitionCount()<=PRODUCT_EDGE_CAP,"product budget");return s;
+            need(++steps<=PRODUCT_CAP&&getStateSet().stateCount()<=PRODUCT_CAP&&ProductTransition.getTransitionCount()<=PRODUCT_EDGE_CAP,"product budget");
+            List<ProductTransition> after=p.outTransitions();
+            need(s==p.getGraphState()&&after.size()>=before.size(),"expansion identity or append size");
+            for(int i=0;i<before.size();i++)need(before.get(i)==after.get(i),"stored edge replaced during expansion");
+            line("STEP",steps,p.getGraphState().getNumber(),p.getBuchiLocation().getNumber(),closed,before.size(),after.size(),observedAcceptor.done());
+            for(int i=before.size();i<after.size();i++){
+                ProductTransition t=after.get(i);ProductState q=t.target();GraphTransition e=t.graphTransition();
+                need(t.source()==p,"append source");
+                if(e==null)need(p.getGraphState()==q.getGraphState(),"append completion endpoint");
+                else need(e.getRole()==EdgeRole.BINARY&&e.source()==p.getGraphState()&&e.target()==q.getGraphState(),"append progression");
+                line("APPEND",steps,q.getGraphState().getNumber(),q.getBuchiLocation().getNumber(),e==null?"@completion":e.getAction().getQualName());
+            }
+            return s;
         }
         ProductState root(){return getStartState();}
         int count(){return getStateSet().stateCount();}
@@ -68,7 +85,7 @@ public class HistoricalLtl extends HistoricalCtl {
         line("PRODUCT",0,begin.getNumber(),ltl.count(),count,ltl.open(),ltl.steps,ltl.hasNext(),ltl.isInterrupted(),acceptor.done(),result.size());
     }
     static void checkLtl(GTS g,int index){
-        Observed ltl=new Observed();ltl.setProperty(LTL[index]);CycleAcceptor a=CycleAcceptor.PROTOTYPE.newAcceptor(1);ltl.setGTS(g);ltl.setAcceptor(a);line("FORMULA",index+1,enc(LTL[index]));ltl.play();
+        CycleAcceptor a=CycleAcceptor.PROTOTYPE.newAcceptor(1);Observed ltl=new Observed(a);ltl.setProperty(LTL[index]);ltl.setGTS(g);ltl.setAcceptor(a);line("FORMULA",index+1,enc(LTL[index]));ltl.play();
         need(!ltl.isInterrupted()&&!Thread.currentThread().isInterrupted(),"interrupted LTL");need(a.done()?!a.getResult().isEmpty():(!ltl.hasNext()&&ltl.open()==0&&a.getResult().isEmpty()),"ambiguous search stop");
         exportProduct(ltl,g,a);line("MESSAGE",enc(ltl.getMessage()));
     }

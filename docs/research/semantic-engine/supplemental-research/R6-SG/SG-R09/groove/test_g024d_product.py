@@ -39,6 +39,14 @@ for i in range(1,7):
                 edges.append((seen[s,b],seen[k],rule))
     z['P']=[[seen[s,b],s,b,'true','0'] for s,b in q];z['X']=[list(e) for e in edges];want=i in (1,4,5)
     z['PRODUCT']=[['0',bstart,str(len(q)),str(len(edges)),'0',str(len(q)),'false','false',str(not want).lower(),str(int(not want))]]
+    # Synthetic one-expansion-per-source ledger; not native search chronology.
+    es=defaultdict(list)
+    for x,y,rule in edges:es[x].append((y,rule))
+    inv={ident:pair for pair,ident in seen.items()}
+    for k,(s,b) in enumerate(q,1):
+        block=es[seen[s,b]]
+        z['STEP'].append([str(k),s,b,'false','0',str(len(block)),str(not want and k==len(q)).lower()])
+        for target,rule in block:z['APPEND'].append([str(k),*inv[target],rule])
     if not want:z['RS']=[['0',start]] # synthetic dummy receipt, not a native result path
     verdict,w,pp,stats=l.verify_product(z,set(P),start,model,labels,i);need(verdict==want,'preflight reference verdict')
     if w:l.check_lasso(w,pp,P,i)
@@ -58,4 +66,7 @@ reject('false completion',lambda z:z['X'][0].__setitem__(2,'@completion'),2)
 reject('open positive',lambda z:(z['P'][0].__setitem__(3,'false'),z['PRODUCT'][0].__setitem__(4,'1')),1)
 reject('missing native result',lambda z:(z['RS'].clear(),z['PRODUCT'][0].__setitem__(9,'0')),2)
 reject('wrong verdict',lambda z:z['PRODUCT'][0].__setitem__(8,'false'),2)
-print('8/8 negative controls rejected; synthetic product evidence only')
+reject('unexplained append',lambda z:z['APPEND'].append(z['APPEND'][0][:]),1)
+reject('missing step',lambda z:z['STEP'].pop(),1)
+reject('closed append',lambda z:z['STEP'][0].__setitem__(3,'true'),1)
+print('11/11 negative controls rejected; synthetic product evidence only')

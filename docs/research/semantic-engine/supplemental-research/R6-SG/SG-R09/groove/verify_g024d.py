@@ -7,6 +7,7 @@ from collections import Counter, defaultdict, deque
 import json
 from pathlib import Path
 import verify_g024c as v
+from g024d_expansion_audit import verify_expansions
 
 HERE=Path(__file__).resolve().parent
 SUMMARY='7204faf46624af6c0723572d2bfab79eb4ed43c8'
@@ -74,7 +75,8 @@ def verify_product(r,states,start,model_edges,labels,index):
     actual=Counter();observed=[]
     for a,b,rule in r['X']:
         need(a in P and b in P,'product edge endpoint');actual[P[a],P[b],rule]+=1;observed.append((a,b,rule))
-    need(len(observed)==int(m) and not actual-expected and set(P.values())<=reached,'native product subset and multiplicity')
+    need(len(observed)==int(m) and set(P.values())<=reached,'native product count and carrier subset')
+    expansion=verify_expansions(r,P,expected,actual,int(steps),done=='true')
     # Every exported native state must be reachable by observed product edges.
     nativeout=defaultdict(list)
     for e in observed:nativeout[e[0]].append(e)
@@ -89,10 +91,10 @@ def verify_product(r,states,start,model_edges,labels,index):
     verdict=done=='false';need(verdict==(entire is None),'native verdict vs exhaustive product')
     rs=r['RS'];rt=r['RT'];need(len(rs)==int(resultsize) and all(int(i)==j and s in states for j,(i,s) in enumerate(rs)),'native result states');need(all(int(i)==j and a in states and b in states and role in ('BINARY','FLAG') for j,(i,a,b,rule,role) in enumerate(rt)),'native result transitions')
     if verdict:
-        need(hasnext=='false' and int(opened)==0 and not rs and not rt and native is None and set(P.values())==reached and actual==expected,'positive product exhaustion')
+        need(hasnext=='false' and int(opened)==0 and not rs and not rt and native is None and set(P.values())==reached and set(actual)==set(expected),'positive product exhaustion')
     else:
         need(rs and native is not None,'negative native accepting lasso missing')
-    return verdict,native,P,{'automaton_locations':len(B),'automaton_edges':len(A),'guard_receipts':len(guards),'native_product_states':len(P),'native_product_edges':len(observed),'native_open':int(opened),'native_steps':int(steps),'complete_product_states':len(reached),'complete_product_edges':sum(expected.values()),'native_result_states':rs,'native_result_transitions':rt,'accepting_locations':sorted(b for b in B if B[b])}
+    return verdict,native,P,{'automaton_locations':len(B),'automaton_edges':len(A),'guard_receipts':len(guards),'native_product_states':len(P),'native_product_edges':len(observed),'native_open':int(opened),'native_steps':int(steps),'complete_product_states':len(reached),'complete_product_edges':sum(expected.values()),'native_result_states':rs,'native_result_transitions':rt,'accepting_locations':sorted(b for b in B if B[b]),'expansion_audit':expansion}
 
 def check_lasso(lasso,P,projection,index):
     def convert(e):
