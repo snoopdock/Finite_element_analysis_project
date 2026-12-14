@@ -1,6 +1,6 @@
 [graphify extract] --force: full re-scan, semantic cache reads skipped
-[graphify extract] scanning /tmp/branch-graphify-worktree-2_x5ycf7/main
-[graphify extract] --code-only: skipping 216 non-code file(s) (185 docs, 31 papers, 0 images) — no LLM extraction
+[graphify extract] scanning /tmp/branch-graphify-worktree-z_0bd5wz/main
+[graphify extract] --code-only: skipping 217 non-code file(s) (186 docs, 31 papers, 0 images) — no LLM extraction
 [graphify extract] found 483 code, 0 docs, 0 papers, 0 images
 [graphify extract] 27 file(s) not classified (no supported extension or shebang), skipped: .git, .gitignore, .gitkeep, BasicTest.lean, Contracts.lean, Convergence.lean (+21 more)
 [graphify extract] AST extraction on 483 code files...
@@ -11,17 +11,17 @@
   AST extraction: 400/483 uncached files (82%) [4 workers]
   AST extraction: 483/483 uncached files (100%) [4 workers]
   warning: 3 code file(s) yielded no symbols (0.00 MB) — a data file, or source this extractor models no symbols for: audit_engine/semantic_audit/graph/analysis/__init__.py, audit_engine/semantic_audit/graph/queries/__init__.py, pyproject.toml
-[graphify extract] AST extraction incomplete for 2 source(s): /tmp/branch-graphify-worktree-2_x5ycf7/main/branch-graphify-results/latest/main/graph.json, /tmp/branch-graphify-worktree-2_x5ycf7/main/branch-graphify-results/latest/stage1-section-uuids/graph.json; failed sources will not replace saved AST records and remain pending for retry.
-[graphify extract] wrote /home/runner/work/_temp/branch-graphify-results/latest/main/graphify-out/graph.json: 7739 nodes, 12864 edges, 519 communities
+[graphify extract] AST extraction incomplete for 2 source(s): /tmp/branch-graphify-worktree-z_0bd5wz/main/branch-graphify-results/latest/main/graph.json, /tmp/branch-graphify-worktree-z_0bd5wz/main/branch-graphify-results/latest/stage1-section-uuids/graph.json; failed sources will not replace saved AST records and remain pending for retry.
+[graphify extract] wrote /home/runner/work/_temp/branch-graphify-results/latest/main/graphify-out/graph.json: 7744 nodes, 12886 edges, 523 communities
 [graphify extract] wrote /home/runner/work/_temp/branch-graphify-results/latest/main/graphify-out/.graphify_analysis.json
 [graphify extract] next: run `graphify cluster-only /home/runner/work/_temp/branch-graphify-results/latest/main` to generate GRAPH_REPORT.md and name communities
 
 
 --- cluster-only ---
 Loading existing graph...
-Graph: 7739 nodes, 12864 edges
+Graph: 7744 nodes, 12886 edges
 Re-clustering...
-Graph has 7739 nodes (above 5000 limit). Building aggregated community view...
-graph.html written (aggregated: 519 community nodes, 884 cross-community edges)
+Graph has 7744 nodes (above 5000 limit). Building aggregated community view...
+graph.html written (aggregated: 523 community nodes, 937 cross-community edges)
 Tip: run with --obsidian for full node-level detail.
-Done - 519 communities. GRAPH_REPORT.md, graph.json and graph.html updated.
+Done - 523 communities. GRAPH_REPORT.md, graph.json and graph.html updated.
