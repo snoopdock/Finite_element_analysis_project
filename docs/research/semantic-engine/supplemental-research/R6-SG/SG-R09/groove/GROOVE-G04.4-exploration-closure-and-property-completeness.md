@@ -1,0 +1,34 @@
+# G04.4 — Exploration closure, property evaluation and completeness
+
+2026-12-15 | Prospective main supplemental research only | MDP-HOLD-001 unchanged.
+
+## 1. Baseline and contract
+
+G04.3 5882912fa42fedfa6e23855b61ad2c2c75901665, ten pinned inputs read back and matched connector-reported Git blob IDs. Historical G02.3e and modern G03.3.3/G03.3.5 native closure evidence reopened, not reexecuted. Native historical bounded control stopped with one open state; modern bounded control discovered nine states, eight events and eight open. Both rejected; full scoped native explorations previously closed. Preserve native status, effective exploration strategy, interruption, acceptor/budget stops, open/error/partial/internal state semantics and proof enumeration policy separately. No exit code, state count or artifact digest alone proves closure.
+
+For an exact finite transition model, start with initial set I, discovered carrier D, fully expanded subset X, verified occurrence multiset A. Require I subset D, endpoints in D, soundness of every row, reachability of each state via A, and exact successor occurrence enumeration for each state in X. Full closure requires X=D and no unaccounted errors/limits or semantic omissions. If successor oracle is correct, reachability plus successor closure proves D equals least reachable fixed point: induction on path length proves every reachable state in D, and reachability gives reverse inclusion. This is a conditional mathematical claim, not a generic native completeness proof. For infinite carriers or unsupported rules, bounded results remain partial; no timeout increase or implicit completion. State identity, binding multiplicity and semantic profiles remain those of G04.1–3.
+
+## 2. Executed finite model
+A compact coordinate-based oracle derived from inherited G03.3.1 rule semantics independently enumerates from initial 1234|0|0000 without consulting frozen target counts. Historical mode disables deletion under scoped strict attributed dangling, preserves fixed population and projects to original phase/owner keys and message binding; modern mode admits structural deletion when follower predecessor/successor exist and no held message. This is not a new independent grammar compilation; assumptions shared with previous mathematical models. Resource guards 50000 states/500000 occurrences apply only to reference code. No new native limits. Exact full modern/historical state and occurrence rows matched frozen datasets; all modern shortest ranks and 1080 parent occurrence certificates checked; historical per-state property and outdegree census matched. Modern deadlock completion exactly equals derived transformer deadlock domain, not native events.
+
+| Model | States | Transformer occurrences | Transformer deadlocks | Max rank |
+|---|---:|---:|---:|---:|
+| Historical | 240 | 806 | 1 | 15 |
+| Modern | 1081 | 3816 | 33 | 15 |
+
+## 3. G04.4-L01 — state saturation is not exploration closure
+All 17 expansion boundaries (0–16) independently inspected on the modern mathematical relation. At boundary k states of rank <=k are discovered, rank <k expanded; only edges from expanded sources recorded. At 15 all 1081 states discovered, only 3813/3816 occurrences, 2 open states, both false deadlocks if wrongly treated as closed. Missing occurrences all target already discovered states:
+- 234|1|4444 ; del-proc ; 2,3,4 ; 24|1|4444
+- 1234|1|4444 ; del-proc ; 1,2,3 ; 134|1|4444
+- 1234|1|4444 ; del-proc ; 2,3,4 ; 124|1|4444
+At 16 full 3816 occurrences, 0 open, 33 verified deadlocks. At 4 no leader found among 170 discovered, but existential reachability remains UNKNOWN; at 5 a positive verified witness exists. At depth 15 even knowing expected state count is insufficient. Verify exact successor census and frontier, not endpoints/count alone. All depth records retained in receipt. No new native bounded experiment.
+
+## 4. G04.4-L02 — local property proof versus global negative evidence
+For each modern state independently derive scoped candidate identities: one leader iff phase=1 (minimum live process), all present messages by owner vector, no two leaders in this invariant model. This uses carrier invariants, not a general evaluator for quantified graph formulas. All 3243 local evaluations and exact 1590 property support loops reconcile; candidate histogram agrees with previous native-artifact result. hasMsg: 2620 structural candidates, 1050 true states, 31 false states, 890 multi-candidate states, 1570 candidate excess beyond one per true state. Native selected representatives previously observed 1050, not new enumeration. A witness establishes existence without establishing count or complete enumeration; absence of a representative alone is not a negative certificate. All false local results here are established by explicit compact-model evaluation, not missing rows. Candidate lists in this prototype are reconstructed semantic identities, not native proof IDs.
+
+For the restricted state existential and its negation, verified reachable positive witness gives TRUE for exists / FALSE for none even with open frontier. Without positive witness, TRUE for none / FALSE for exists requires full verified closure AND complete local evaluation; otherwise UNKNOWN. Exact five decision controls: depth-4 leader existence unknown, depth-5 existence true, closed no-two-leaders with one missing local evaluation unknown, full no-two-leaders true, full no-leader false. This is not arbitrary CTL/LTL, fairness, negation-as-failure or general property proof enumeration. A deadlock requires verified empty successor set of expanded state, not zero stored outdegree; derived totalization must use verified domain. Native representative/structural match/event/valuation denominators remain separate.
+
+## 5. Executed verification and remaining limitations
+[Prototype](g044-reference-closure-and-property.js) and [receipt](g044-reference-closure-and-property-receipt.json). 14 negative controls rejected at exact expected condition, 5 decision controls passed. Count-preserving swapped bindings rejected by exact successor comparison. Missing property evaluation results in UNKNOWN rather than rejection of entire valid partial result. The checker uses its own compact oracle for full/partial snapshots, not independently verified arbitrary-rule oracle; previous native source and artifact evidence is inherited. No fresh native JVM or original artifact replay; standalone Node byte hashing wrapper not separately executed; connector-reported blob IDs not independent byte rehash. No external policy enforcement, generic parser security, general infinite-state closure or native complete candidate enumeration. Research-local L01/L02 only, no official MDP OI changes, no stage1 or production changes.
+
+Disposition PASS_SCOPED_REFERENCE_CLOSURE_AND_PROPERTY_CONTRACT. Next G04.5 temporal semantics, fairness and counterexample certification.
