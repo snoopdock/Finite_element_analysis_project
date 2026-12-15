@@ -1,0 +1,4593 @@
+{
+  "schema": "G04.6-prospective-selection-receipt-v1",
+  "checkpoint": "0601c7892cb63ff3024f20ef50a1950d65c26bd0",
+  "pins": {
+    "g035-consolidated-capability-boundary.json": "f42a63c39a23ef10712a4652cf2395bce9770c7e",
+    "g041-research-inventory-receipt.json": "b6f0f4d83bd32f9778bae5c2ed20f508e356066b",
+    "g042-identity-correspondence-receipt.json": "119db4c5003a4785d5ffd11a741ca7e17a62a3f9",
+    "g043-reconstructed-rewrite-witness-receipt.json": "5a5586fdc677016da3264d115adea64913a843fc",
+    "g044-reference-closure-and-property-receipt.json": "f9916b4b82304d423c3d6229b98dabae8e8d45ae",
+    "g045-temporal-reference-and-witness-receipt.json": "f1cdd5396102917b32da38c1b86be9cce81da206",
+    "g024e-capability-boundary.json": "d8467411939e297d3ebbc0a7f68e5829686af09d",
+    "g034e-capability-boundary.json": "ddacaf65383460d7367e6b289cb6f3335e4bb26a",
+    "g034a-temporal-contract.json": "277b6d43dc660fb46e1abfe83c5d3b787f5fc392",
+    "g034b-reference-certificates.json": "ba155ce4f592ae75b1a167a000091401002002be",
+    "g024b-temporal-certificates.json": "a33635615f95fd853f50b7ea0e41409914c9783f",
+    "historical-strict-dangling-reference-relation.json": "502296b81330c12f25c8f73930865018dbff3468",
+    "modern-reachable-states.tsv": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+    "modern-reachable-actions.tsv": "91f74937e9d296bde24142bdc0868f638d967ad7",
+    "modern-reachable-properties.tsv": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+    "modern-reachable-completion.tsv": "7d362ef862ce3152d97277021307be348a9f6919",
+    "GROOVE-G03.3.5-consolidated-closure-dossier.md": "cf52e5ba128ad407fa7e1416bf9085c7baf21e7e",
+    "GROOVE-G02.3e-hosted-closure-result.md": "b22b79805b384444c1bb54708219c2b7a3bcc59e"
+  },
+  "status": "PASS_SCOPED_PROSPECTIVE_SELECTION_AND_REFERENCE_VERIFICATION",
+  "execution": "V8 function execution against connector-reported blob IDs; standalone Node wrapper not separately executed",
+  "summary": {
+    "temporal_plans": 240,
+    "native_only_accepted": 28,
+    "native_only_rejected": 52,
+    "reference_only_accepted": 80,
+    "prefer_native": 28,
+    "prefer_reference_fallback": 52,
+    "structural_plans": 84,
+    "structural_accepted": 20,
+    "structural_rejected": 64,
+    "independent_ctl_sets": 48,
+    "negative_controls": 25
+  },
+  "contract": {
+    "schema": "G04.6-prospective-selection-v1",
+    "anchor": {
+      "checkpoint": "0601c7892cb63ff3024f20ef50a1950d65c26bd0",
+      "manifest": "f42a63c39a23ef10712a4652cf2395bce9770c7e",
+      "temporal_h": "d8467411939e297d3ebbc0a7f68e5829686af09d",
+      "temporal_m": "ddacaf65383460d7367e6b289cb6f3335e4bb26a"
+    },
+    "scopes": {
+      "historical": {
+        "grammar_sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71",
+        "binary_sha256": "c8f879793d0936543963bb849ffc82109cfc6c796c115a42f79db4c50a50bd93",
+        "reference_relation_blob": "502296b81330c12f25c8f73930865018dbff3468",
+        "start_graph": "start-4",
+        "algebra": "DEFAULT",
+        "check_dangling": true,
+        "check_isomorphism": true,
+        "collapse": true,
+        "java_version": "1.8.0_514",
+        "gts_mode": "QUALIFIED_CLOSED_GTS"
+      },
+      "modern": {
+        "closure_commit": "4f994a441605d6f5e4c4cba0d62452a4374c024a",
+        "profile_reconciliation_blob": "acc6b097832eeaf5f7146560bc9e1c25e825400d",
+        "source_commit": "77cf7e7b46933bba7a14f1ddb00babd8e86df414",
+        "binary_sha256": "faf6e67488dacb7b553c7b2ea49a4d3f02d5cba3617d78de90bd66a9c940b152",
+        "grammar_sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71",
+        "native_artifact_id": 16791064559,
+        "native_artifact_sha256": "a284f7f3ee30ddcfebe9d2ae4fb5a7971ad2bc4124261712fc8cd41849d0eeaf",
+        "initial": "1234|0|0000",
+        "states": 1081,
+        "inputs": {
+          "modern-reachable-states.tsv": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+          "modern-reachable-actions.tsv": "91f74937e9d296bde24142bdc0868f638d967ad7",
+          "modern-reachable-support.tsv": "c68692a4c9edaa78fb8644dd4d9c984a67f51817",
+          "modern-reachable-properties.tsv": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+          "modern-reachable-completion.tsv": "7d362ef862ce3152d97277021307be348a9f6919",
+          "g024a-temporal-contract.json": "7f8df272b92968d193741980376c969277aab207"
+        }
+      },
+      "authorizes_new_execution": false
+    },
+    "inventory": [
+      {
+        "capability": "runtime",
+        "historical": "SCOPED_HISTORICAL_JAVA8_CLI_NATIVE",
+        "modern": "SCOPED_MODERN_JAVA21_CLI_NATIVE",
+        "obligation": "Separate distribution/runtime/source pins; no source-to-binary rebuild, dependency or security certification."
+      },
+      {
+        "capability": "grammar_admission",
+        "historical": "SCOPED_ORIGINAL_GRAMMAR_3_6",
+        "modern": "SCOPED_ORIGINAL_GRAMMAR_3_6_EFFECTIVE_SPO_SIMPLE",
+        "obligation": "Record raw archive and effective configuration; in-memory repair distinct from persisted migration."
+      },
+      {
+        "capability": "rewrite_semantics",
+        "historical": "SCOPED_STRICT_DANGLING_FIXED_POPULATION",
+        "modern": "SCOPED_STRICT_DANGLING_DYNAMIC_POPULATION",
+        "obligation": "No interchangeable engines. Explicit value/structural dangling and alias policy; confirm effective semantics on admission."
+      },
+      {
+        "capability": "compatibility_fixtures",
+        "historical": "NOT_GENERAL_QUALIFICATION",
+        "modern": "33_SCOPED_NATIVE_CASES",
+        "obligation": "SPO/DPO, edge bundles, repair and IDs tested only as fixtures; concurrent loading, migration roundtrip and named/legacy fallback open."
+      },
+      {
+        "capability": "reachable_relation",
+        "historical": "SCOPED_240_STATES_806_ARCS",
+        "modern": "SCOPED_1081_STATES_3816_OCCURRENCES",
+        "obligation": "Exact message-labelled embedding but 360 exits; preserve occurrence and support separately; closure required."
+      },
+      {
+        "capability": "match_and_morphism",
+        "historical": "SCOPED_STRUCTURAL_COMPOSITE_WITNESS",
+        "modern": "SCOPED_DIRECT_SURVIVOR_MAP_AND_TARGET_DIAGRAM",
+        "obligation": "Separate rule-local IDs, graph-local nodes/edges, direct targets and retained targets. Modern quotient is independently reconstructed, not extracted internal isomorphism; no generic full RHS or morphism theorem."
+      },
+      {
+        "capability": "creator_comatch",
+        "historical": "NOT_GENERAL_QUALIFICATION",
+        "modern": "SCOPED_RECONSTRUCTED_NATIVE_CREATOR_WITNESS",
+        "obligation": "Fresh creator API failure preserved; selected reconstruction only when actual new object unique and map equality verified."
+      },
+      {
+        "capability": "algebraic_guard",
+        "historical": "SCOPED_NATIVE_TYPED_GUARDS",
+        "modern": "SCOPED_NATIVE_OFF_GRAPH_BOOLEAN_IMAGES",
+        "obligation": "Graph membership and match image scope differ. No insertion or fabricated image."
+      },
+      {
+        "capability": "property_proofs",
+        "historical": "SCOPED_OBSERVATION_WITH_GENERAL_ENUMERATION_OPEN",
+        "modern": "SCOPED_REPRESENTATIVE_CENSUS_SOURCE_EXPLAINED",
+        "obligation": "Keep structural candidate, relevant proof, event and truth-loop support separate; no arbitrary property enumeration claim."
+      },
+      {
+        "capability": "temporal_ctl",
+        "historical": "SIX_N_PROFILE_CELLS",
+        "modern": "TWELVE_A_RAW_AND_T_PROFILE_CELLS",
+        "obligation": "Exact formula/profile/route and complete satisfaction sets only; explicit raw/completed successor semantics."
+      },
+      {
+        "capability": "temporal_ltl",
+        "historical": "FIVE_T_PROFILE_CELLS_AND_ONE_DIAGNOSTIC",
+        "modern": "FIVE_T_PROFILE_CELLS_AND_TWO_DIAGNOSTICS",
+        "obligation": "Closed GTS direct strategy only; independently verify full product or accepted native counterexample lift."
+      },
+      {
+        "capability": "raw_boolean",
+        "historical": "SIX_OF_TWELVE_STANDARD_CORRECT",
+        "modern": "TEN_OF_TWELVE_STANDARD_CORRECT",
+        "obligation": "Historical implication/follows/equivalence excluded; modern raw equivalence excluded. Safe controls 12/12 on both; not general normalization admission."
+      },
+      {
+        "capability": "fairness",
+        "historical": "REFERENCE_ONLY_INDIVIDUAL_ACTIONS",
+        "modern": "REFERENCE_ONLY_ACTION_CLASSES",
+        "obligation": "Do not transfer fairness obligations or verdicts, and never silently assume fairness."
+      },
+      {
+        "capability": "cli",
+        "historical": "CTL_DIAGNOSTIC_ONLY_LTL_UNQUALIFIED",
+        "modern": "CTL_DIAGNOSTIC_ONLY_LTL_REJECTED",
+        "obligation": "Modern custom bounded exit 0 gives incomplete-model verdict; ordinary Generator temporal goal rejected. No broad CLI or on-the-fly/GUI admission."
+      },
+      {
+        "capability": "product_api",
+        "historical": "SOURCE_ONLY_EQUALITY_RISK_NATIVE_APPEND",
+        "modern": "VERIFIED_EQUALITY_HASH_NULL_AND_APPEND_RESTRICTIONS",
+        "obligation": "Use explicit endpoint and occurrence identities, completion tags and independent guard/acceptance evidence; guard text not generally lossless."
+      },
+      {
+        "capability": "production_adapter",
+        "historical": "NOT_AUTHORIZED",
+        "modern": "NOT_AUTHORIZED",
+        "obligation": "Evidence inventory only; MDP-HOLD-001 unchanged. New adapter implementation and production policy require separately authorized work."
+      }
+    ],
+    "rows": [
+      {
+        "version": "historical",
+        "id": "CTL-01",
+        "logic": "CTL",
+        "formula": "AG !twoLeaders",
+        "profile": "N",
+        "native_route": "CTL_MARKER_N",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 240,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "CTL-02",
+        "logic": "CTL",
+        "formula": "AG EF hasLeader",
+        "profile": "N",
+        "native_route": "CTL_MARKER_N",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 240,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "CTL-03",
+        "logic": "CTL",
+        "formula": "AF hasLeader",
+        "profile": "N",
+        "native_route": "CTL_MARKER_N",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": 120,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "CTL-04",
+        "logic": "CTL",
+        "formula": "EG !hasLeader",
+        "profile": "N",
+        "native_route": "CTL_MARKER_N",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 120,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "CTL-05",
+        "logic": "CTL",
+        "formula": "AG (!hasLeader | AG hasLeader)",
+        "profile": "N",
+        "native_route": "CTL_MARKER_N",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 240,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "CTL-06",
+        "logic": "CTL",
+        "formula": "AG (!hasLeader | hasMsg | AX hasMsg)",
+        "profile": "N",
+        "native_route": "CTL_MARKER_N",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": 119,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "CTL-07",
+        "logic": "CTL",
+        "formula": "EF transformerDeadlock",
+        "profile": "N",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 240,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "CTL-08",
+        "logic": "CTL",
+        "formula": "AG !nativeDeadlock",
+        "profile": "N",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 240,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "LTL-01",
+        "logic": "LTL",
+        "formula": "G !twoLeaders",
+        "profile": "N",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "logic": "LTL",
+        "formula": "F hasLeader",
+        "profile": "N",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "logic": "LTL",
+        "formula": "GF hasLeader",
+        "profile": "N",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "LTL-04",
+        "logic": "LTL",
+        "formula": "G (!hasLeader | G hasLeader)",
+        "profile": "N",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "LTL-05",
+        "logic": "LTL",
+        "formula": "G (!hasLeader | hasMsg | X hasMsg)",
+        "profile": "N",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "LTL-06",
+        "logic": "LTL",
+        "formula": "G !transformerDeadlock",
+        "profile": "N",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "logic": "LTL",
+        "formula": "F hasLeader",
+        "profile": "WF1_N",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "logic": "LTL",
+        "formula": "GF hasLeader",
+        "profile": "WF1_N",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "CTL-01",
+        "logic": "CTL",
+        "formula": "AG !twoLeaders",
+        "profile": "T",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 240,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "CTL-02",
+        "logic": "CTL",
+        "formula": "AG EF hasLeader",
+        "profile": "T",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 240,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "CTL-03",
+        "logic": "CTL",
+        "formula": "AF hasLeader",
+        "profile": "T",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": 120,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "CTL-04",
+        "logic": "CTL",
+        "formula": "EG !hasLeader",
+        "profile": "T",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 120,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "CTL-05",
+        "logic": "CTL",
+        "formula": "AG (!hasLeader | AG hasLeader)",
+        "profile": "T",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 240,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "CTL-06",
+        "logic": "CTL",
+        "formula": "AG (!hasLeader | hasMsg | AX hasMsg)",
+        "profile": "T",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 240,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "CTL-07",
+        "logic": "CTL",
+        "formula": "EF transformerDeadlock",
+        "profile": "T",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 240,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "CTL-08",
+        "logic": "CTL",
+        "formula": "AG !nativeDeadlock",
+        "profile": "T",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 240,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "LTL-01",
+        "logic": "LTL",
+        "formula": "G !twoLeaders",
+        "profile": "T",
+        "native_route": "LTL_STRATEGY_T",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "logic": "LTL",
+        "formula": "F hasLeader",
+        "profile": "T",
+        "native_route": "LTL_STRATEGY_T",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "logic": "LTL",
+        "formula": "GF hasLeader",
+        "profile": "T",
+        "native_route": "LTL_STRATEGY_T",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "LTL-04",
+        "logic": "LTL",
+        "formula": "G (!hasLeader | G hasLeader)",
+        "profile": "T",
+        "native_route": "LTL_STRATEGY_T",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "LTL-05",
+        "logic": "LTL",
+        "formula": "G (!hasLeader | hasMsg | X hasMsg)",
+        "profile": "T",
+        "native_route": "LTL_STRATEGY_T",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "LTL-06",
+        "logic": "LTL",
+        "formula": "G !transformerDeadlock",
+        "profile": "T",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "logic": "LTL",
+        "formula": "F hasLeader",
+        "profile": "WF1_T",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "logic": "LTL",
+        "formula": "GF hasLeader",
+        "profile": "WF1_T",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "logic": "CTL",
+        "formula": "AG !twoLeaders",
+        "profile": "A_RAW",
+        "native_route": "CTL_MARKER_ACTUAL_GTS",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 1081,
+        "reference_set": "S01"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "logic": "CTL",
+        "formula": "AG !twoLeaders",
+        "profile": "N_RAW",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 1081,
+        "reference_set": "S01"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "logic": "CTL",
+        "formula": "AG !twoLeaders",
+        "profile": "T",
+        "native_route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 1081,
+        "reference_set": "S01"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "logic": "CTL",
+        "formula": "AG !twoLeaders",
+        "profile": "N_TOTAL",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 1081,
+        "reference_set": "S01"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "logic": "CTL",
+        "formula": "AG EF hasLeader",
+        "profile": "A_RAW",
+        "native_route": "CTL_MARKER_ACTUAL_GTS",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": 988,
+        "reference_set": "S02"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "logic": "CTL",
+        "formula": "AG EF hasLeader",
+        "profile": "N_RAW",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": 988,
+        "reference_set": "S02"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "logic": "CTL",
+        "formula": "AG EF hasLeader",
+        "profile": "T",
+        "native_route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": 988,
+        "reference_set": "S02"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "logic": "CTL",
+        "formula": "AG EF hasLeader",
+        "profile": "N_TOTAL",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": 988,
+        "reference_set": "S02"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "logic": "CTL",
+        "formula": "AF hasLeader",
+        "profile": "A_RAW",
+        "native_route": "CTL_MARKER_ACTUAL_GTS",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": 544,
+        "reference_set": "S03"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "logic": "CTL",
+        "formula": "AF hasLeader",
+        "profile": "N_RAW",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": 540,
+        "reference_set": "S04"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "logic": "CTL",
+        "formula": "AF hasLeader",
+        "profile": "T",
+        "native_route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": 544,
+        "reference_set": "S03"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "logic": "CTL",
+        "formula": "AF hasLeader",
+        "profile": "N_TOTAL",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": 540,
+        "reference_set": "S04"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "logic": "CTL",
+        "formula": "EG !hasLeader",
+        "profile": "A_RAW",
+        "native_route": "CTL_MARKER_ACTUAL_GTS",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 537,
+        "reference_set": "S05"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "logic": "CTL",
+        "formula": "EG !hasLeader",
+        "profile": "N_RAW",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 541,
+        "reference_set": "S06"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "logic": "CTL",
+        "formula": "EG !hasLeader",
+        "profile": "T",
+        "native_route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 537,
+        "reference_set": "S05"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "logic": "CTL",
+        "formula": "EG !hasLeader",
+        "profile": "N_TOTAL",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 541,
+        "reference_set": "S06"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "logic": "CTL",
+        "formula": "AG (!hasLeader | AG hasLeader)",
+        "profile": "A_RAW",
+        "native_route": "CTL_MARKER_ACTUAL_GTS",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 1081,
+        "reference_set": "S01"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "logic": "CTL",
+        "formula": "AG (!hasLeader | AG hasLeader)",
+        "profile": "N_RAW",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 1081,
+        "reference_set": "S01"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "logic": "CTL",
+        "formula": "AG (!hasLeader | AG hasLeader)",
+        "profile": "T",
+        "native_route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 1081,
+        "reference_set": "S01"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "logic": "CTL",
+        "formula": "AG (!hasLeader | AG hasLeader)",
+        "profile": "N_TOTAL",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 1081,
+        "reference_set": "S01"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "logic": "CTL",
+        "formula": "AG (!hasLeader | hasMsg | AX hasMsg)",
+        "profile": "A_RAW",
+        "native_route": "CTL_MARKER_ACTUAL_GTS",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": 788,
+        "reference_set": "S07"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "logic": "CTL",
+        "formula": "AG (!hasLeader | hasMsg | AX hasMsg)",
+        "profile": "N_RAW",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": 704,
+        "reference_set": "S08"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "logic": "CTL",
+        "formula": "AG (!hasLeader | hasMsg | AX hasMsg)",
+        "profile": "T",
+        "native_route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": 788,
+        "reference_set": "S07"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "logic": "CTL",
+        "formula": "AG (!hasLeader | hasMsg | AX hasMsg)",
+        "profile": "N_TOTAL",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": 704,
+        "reference_set": "S08"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "logic": "CTL",
+        "formula": "EF transformerDeadlock",
+        "profile": "A_RAW",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 1081,
+        "reference_set": "S01"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "logic": "CTL",
+        "formula": "EF transformerDeadlock",
+        "profile": "N_RAW",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 1081,
+        "reference_set": "S01"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "logic": "CTL",
+        "formula": "EF transformerDeadlock",
+        "profile": "T",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 1081,
+        "reference_set": "S01"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "logic": "CTL",
+        "formula": "EF transformerDeadlock",
+        "profile": "N_TOTAL",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": 1081,
+        "reference_set": "S01"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "logic": "CTL",
+        "formula": "AG !nativeDeadlock",
+        "profile": "A_RAW",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": 988,
+        "reference_set": "S02"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "logic": "CTL",
+        "formula": "AG !nativeDeadlock",
+        "profile": "N_RAW",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": 988,
+        "reference_set": "S02"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "logic": "CTL",
+        "formula": "AG !nativeDeadlock",
+        "profile": "T",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": 988,
+        "reference_set": "S02"
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "logic": "CTL",
+        "formula": "AG !nativeDeadlock",
+        "profile": "N_TOTAL",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": 988,
+        "reference_set": "S02"
+      },
+      {
+        "version": "modern",
+        "id": "LTL-01",
+        "logic": "LTL",
+        "formula": "G !twoLeaders",
+        "profile": "T",
+        "native_route": "LTL_STRATEGY_CLOSED_GTS",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "modern",
+        "id": "LTL-01",
+        "logic": "LTL",
+        "formula": "G !twoLeaders",
+        "profile": "N_TOTAL",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "logic": "LTL",
+        "formula": "F hasLeader",
+        "profile": "T",
+        "native_route": "LTL_STRATEGY_CLOSED_GTS",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "logic": "LTL",
+        "formula": "F hasLeader",
+        "profile": "N_TOTAL",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "logic": "LTL",
+        "formula": "F hasLeader",
+        "profile": "WF1_CLASS_T",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "logic": "LTL",
+        "formula": "F hasLeader",
+        "profile": "WF1_CLASS_N_TOTAL",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "logic": "LTL",
+        "formula": "GF hasLeader",
+        "profile": "T",
+        "native_route": "LTL_STRATEGY_CLOSED_GTS",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "logic": "LTL",
+        "formula": "GF hasLeader",
+        "profile": "N_TOTAL",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "logic": "LTL",
+        "formula": "GF hasLeader",
+        "profile": "WF1_CLASS_T",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "logic": "LTL",
+        "formula": "GF hasLeader",
+        "profile": "WF1_CLASS_N_TOTAL",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "modern",
+        "id": "LTL-04",
+        "logic": "LTL",
+        "formula": "G (!hasLeader | G hasLeader)",
+        "profile": "T",
+        "native_route": "LTL_STRATEGY_CLOSED_GTS",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "modern",
+        "id": "LTL-04",
+        "logic": "LTL",
+        "formula": "G (!hasLeader | G hasLeader)",
+        "profile": "N_TOTAL",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": true,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "modern",
+        "id": "LTL-05",
+        "logic": "LTL",
+        "formula": "G (!hasLeader | hasMsg | X hasMsg)",
+        "profile": "T",
+        "native_route": "LTL_STRATEGY_CLOSED_GTS",
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "modern",
+        "id": "LTL-05",
+        "logic": "LTL",
+        "formula": "G (!hasLeader | hasMsg | X hasMsg)",
+        "profile": "N_TOTAL",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "modern",
+        "id": "LTL-06",
+        "logic": "LTL",
+        "formula": "G !transformerDeadlock",
+        "profile": "T",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": null,
+        "reference_set": null
+      },
+      {
+        "version": "modern",
+        "id": "LTL-06",
+        "logic": "LTL",
+        "formula": "G !transformerDeadlock",
+        "profile": "N_TOTAL",
+        "native_route": null,
+        "reference_route": "FINITE_REFERENCE",
+        "verdict": false,
+        "count": null,
+        "reference_set": null
+      }
+    ],
+    "operations": [
+      {
+        "id": "frozen_reachable_relation",
+        "historical": "HISTORICAL_CLOSURE_EVIDENCE",
+        "modern": "MODERN_CLOSURE_EVIDENCE",
+        "reference": "FINITE_REFERENCE",
+        "obligations": [
+          "exact carrier",
+          "exact occurrence census",
+          "reachability",
+          "successor completeness",
+          "termination and frontier"
+        ]
+      },
+      {
+        "id": "frozen_property_truth",
+        "historical": "HISTORICAL_OBSERVATION_EVIDENCE",
+        "modern": "MODERN_REPRESENTATIVE_EVIDENCE",
+        "reference": "FINITE_REFERENCE",
+        "obligations": [
+          "declared atom",
+          "state identity",
+          "local truth certificate",
+          "not complete proof enumeration"
+        ]
+      },
+      {
+        "id": "scoped_survivor_witness",
+        "historical": null,
+        "modern": "MODERN_SCOPED_WITNESS_EVIDENCE",
+        "reference": null,
+        "obligations": [
+          "direct and retained target",
+          "exact surviving domain",
+          "node/edge correspondence",
+          "reconstructed isomorphism not native internal object"
+        ]
+      },
+      {
+        "id": "scoped_selected_creator",
+        "historical": null,
+        "modern": "MODERN_RECONSTRUCTED_CREATOR_EVIDENCE",
+        "reference": null,
+        "obligations": [
+          "actual unique new object",
+          "selected comatch only",
+          "fresh creator API defect retained"
+        ]
+      },
+      {
+        "id": "scoped_typed_guard",
+        "historical": "HISTORICAL_TYPED_GUARD_EVIDENCE",
+        "modern": "MODERN_OFF_GRAPH_GUARD_EVIDENCE",
+        "reference": null,
+        "obligations": [
+          "typed image",
+          "algebra",
+          "stored membership distinguished"
+        ]
+      },
+      {
+        "id": "general_property_enumeration",
+        "historical": null,
+        "modern": null,
+        "reference": null,
+        "obligations": [
+          "unqualified; obtain operation-specific evidence"
+        ]
+      },
+      {
+        "id": "general_parallel_edge_morphism",
+        "historical": null,
+        "modern": null,
+        "reference": null,
+        "obligations": [
+          "unqualified; obtain operation-specific evidence"
+        ]
+      },
+      {
+        "id": "full_rhs_comatch",
+        "historical": null,
+        "modern": null,
+        "reference": null,
+        "obligations": [
+          "unqualified; obtain operation-specific evidence"
+        ]
+      },
+      {
+        "id": "arbitrary_grammar_rewrite",
+        "historical": null,
+        "modern": null,
+        "reference": null,
+        "obligations": [
+          "unqualified; obtain operation-specific evidence"
+        ]
+      },
+      {
+        "id": "migration_roundtrip",
+        "historical": null,
+        "modern": null,
+        "reference": null,
+        "obligations": [
+          "unqualified; obtain operation-specific evidence"
+        ]
+      },
+      {
+        "id": "raw_boolean_general",
+        "historical": null,
+        "modern": null,
+        "reference": null,
+        "obligations": [
+          "unqualified; obtain operation-specific evidence"
+        ]
+      },
+      {
+        "id": "native_fairness",
+        "historical": null,
+        "modern": null,
+        "reference": null,
+        "obligations": [
+          "unqualified; obtain operation-specific evidence"
+        ]
+      },
+      {
+        "id": "generic_cli_temporal",
+        "historical": null,
+        "modern": null,
+        "reference": null,
+        "obligations": [
+          "unqualified; obtain operation-specific evidence"
+        ]
+      },
+      {
+        "id": "generic_product_identity",
+        "historical": null,
+        "modern": null,
+        "reference": null,
+        "obligations": [
+          "unqualified; obtain operation-specific evidence"
+        ]
+      }
+    ],
+    "production": false,
+    "authorizes_new_execution": false,
+    "mdp_hold": "UNCHANGED"
+  },
+  "tests": {
+    "plans": [
+      {
+        "version": "historical",
+        "id": "CTL-01",
+        "profile": "N",
+        "policy": "NATIVE_ONLY",
+        "route": "CTL_MARKER_N",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-01",
+        "profile": "N",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-01",
+        "profile": "N",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "CTL_MARKER_N",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-02",
+        "profile": "N",
+        "policy": "NATIVE_ONLY",
+        "route": "CTL_MARKER_N",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-02",
+        "profile": "N",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-02",
+        "profile": "N",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "CTL_MARKER_N",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-03",
+        "profile": "N",
+        "policy": "NATIVE_ONLY",
+        "route": "CTL_MARKER_N",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-03",
+        "profile": "N",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-03",
+        "profile": "N",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "CTL_MARKER_N",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-04",
+        "profile": "N",
+        "policy": "NATIVE_ONLY",
+        "route": "CTL_MARKER_N",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-04",
+        "profile": "N",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-04",
+        "profile": "N",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "CTL_MARKER_N",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-05",
+        "profile": "N",
+        "policy": "NATIVE_ONLY",
+        "route": "CTL_MARKER_N",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-05",
+        "profile": "N",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-05",
+        "profile": "N",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "CTL_MARKER_N",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-06",
+        "profile": "N",
+        "policy": "NATIVE_ONLY",
+        "route": "CTL_MARKER_N",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-06",
+        "profile": "N",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-06",
+        "profile": "N",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "CTL_MARKER_N",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-07",
+        "profile": "N",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-07",
+        "profile": "N",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-07",
+        "profile": "N",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "historical",
+        "id": "CTL-08",
+        "profile": "N",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-08",
+        "profile": "N",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-08",
+        "profile": "N",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "historical",
+        "id": "LTL-01",
+        "profile": "N",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-01",
+        "profile": "N",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-01",
+        "profile": "N",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "profile": "N",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "profile": "N",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "profile": "N",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "profile": "N",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "profile": "N",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "profile": "N",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "historical",
+        "id": "LTL-04",
+        "profile": "N",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-04",
+        "profile": "N",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-04",
+        "profile": "N",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "historical",
+        "id": "LTL-05",
+        "profile": "N",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-05",
+        "profile": "N",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-05",
+        "profile": "N",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "historical",
+        "id": "LTL-06",
+        "profile": "N",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-06",
+        "profile": "N",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-06",
+        "profile": "N",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "profile": "WF1_N",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "profile": "WF1_N",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "profile": "WF1_N",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "profile": "WF1_N",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "profile": "WF1_N",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "profile": "WF1_N",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "historical",
+        "id": "CTL-01",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-01",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-01",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "historical",
+        "id": "CTL-02",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-02",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-02",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "historical",
+        "id": "CTL-03",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-03",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-03",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "historical",
+        "id": "CTL-04",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-04",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-04",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "historical",
+        "id": "CTL-05",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-05",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-05",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "historical",
+        "id": "CTL-06",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-06",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-06",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "historical",
+        "id": "CTL-07",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-07",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-07",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "historical",
+        "id": "CTL-08",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-08",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-08",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "historical",
+        "id": "LTL-01",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": "LTL_STRATEGY_T",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-01",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-01",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "LTL_STRATEGY_T",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": "LTL_STRATEGY_T",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "LTL_STRATEGY_T",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": "LTL_STRATEGY_T",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "LTL_STRATEGY_T",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-04",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": "LTL_STRATEGY_T",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-04",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-04",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "LTL_STRATEGY_T",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-05",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": "LTL_STRATEGY_T",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-05",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-05",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "LTL_STRATEGY_T",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-06",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-06",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-06",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "profile": "WF1_T",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "profile": "WF1_T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "profile": "WF1_T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "profile": "WF1_T",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "profile": "WF1_T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "profile": "WF1_T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "profile": "A_RAW",
+        "policy": "NATIVE_ONLY",
+        "route": "CTL_MARKER_ACTUAL_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "profile": "A_RAW",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "profile": "A_RAW",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "CTL_MARKER_ACTUAL_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "profile": "N_RAW",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "profile": "N_RAW",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "profile": "N_RAW",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "profile": "N_TOTAL",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "profile": "N_TOTAL",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "profile": "N_TOTAL",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "profile": "A_RAW",
+        "policy": "NATIVE_ONLY",
+        "route": "CTL_MARKER_ACTUAL_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "profile": "A_RAW",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "profile": "A_RAW",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "CTL_MARKER_ACTUAL_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "profile": "N_RAW",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "profile": "N_RAW",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "profile": "N_RAW",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "profile": "N_TOTAL",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "profile": "N_TOTAL",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "profile": "N_TOTAL",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "profile": "A_RAW",
+        "policy": "NATIVE_ONLY",
+        "route": "CTL_MARKER_ACTUAL_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "profile": "A_RAW",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "profile": "A_RAW",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "CTL_MARKER_ACTUAL_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "profile": "N_RAW",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "profile": "N_RAW",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "profile": "N_RAW",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "profile": "N_TOTAL",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "profile": "N_TOTAL",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "profile": "N_TOTAL",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "profile": "A_RAW",
+        "policy": "NATIVE_ONLY",
+        "route": "CTL_MARKER_ACTUAL_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "profile": "A_RAW",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "profile": "A_RAW",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "CTL_MARKER_ACTUAL_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "profile": "N_RAW",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "profile": "N_RAW",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "profile": "N_RAW",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "profile": "N_TOTAL",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "profile": "N_TOTAL",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "profile": "N_TOTAL",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "profile": "A_RAW",
+        "policy": "NATIVE_ONLY",
+        "route": "CTL_MARKER_ACTUAL_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "profile": "A_RAW",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "profile": "A_RAW",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "CTL_MARKER_ACTUAL_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "profile": "N_RAW",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "profile": "N_RAW",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "profile": "N_RAW",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "profile": "N_TOTAL",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "profile": "N_TOTAL",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "profile": "N_TOTAL",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "profile": "A_RAW",
+        "policy": "NATIVE_ONLY",
+        "route": "CTL_MARKER_ACTUAL_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "profile": "A_RAW",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "profile": "A_RAW",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "CTL_MARKER_ACTUAL_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "profile": "N_RAW",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "profile": "N_RAW",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "profile": "N_RAW",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "profile": "N_TOTAL",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "profile": "N_TOTAL",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "profile": "N_TOTAL",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "profile": "A_RAW",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "profile": "A_RAW",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "profile": "A_RAW",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "profile": "N_RAW",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "profile": "N_RAW",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "profile": "N_RAW",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "profile": "N_TOTAL",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "profile": "N_TOTAL",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "profile": "N_TOTAL",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "profile": "A_RAW",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "profile": "A_RAW",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "profile": "A_RAW",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "profile": "N_RAW",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "profile": "N_RAW",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "profile": "N_RAW",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "profile": "N_TOTAL",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "profile": "N_TOTAL",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "profile": "N_TOTAL",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "LTL-01",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": "LTL_STRATEGY_CLOSED_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-01",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-01",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "LTL_STRATEGY_CLOSED_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-01",
+        "profile": "N_TOTAL",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-01",
+        "profile": "N_TOTAL",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-01",
+        "profile": "N_TOTAL",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": "LTL_STRATEGY_CLOSED_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "LTL_STRATEGY_CLOSED_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "N_TOTAL",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "N_TOTAL",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "N_TOTAL",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "WF1_CLASS_T",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "WF1_CLASS_T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "WF1_CLASS_T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "WF1_CLASS_N_TOTAL",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "WF1_CLASS_N_TOTAL",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "WF1_CLASS_N_TOTAL",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": "LTL_STRATEGY_CLOSED_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "LTL_STRATEGY_CLOSED_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "N_TOTAL",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "N_TOTAL",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "N_TOTAL",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "WF1_CLASS_T",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "WF1_CLASS_T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "WF1_CLASS_T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "WF1_CLASS_N_TOTAL",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "WF1_CLASS_N_TOTAL",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "WF1_CLASS_N_TOTAL",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "LTL-04",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": "LTL_STRATEGY_CLOSED_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-04",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-04",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "LTL_STRATEGY_CLOSED_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-04",
+        "profile": "N_TOTAL",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-04",
+        "profile": "N_TOTAL",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-04",
+        "profile": "N_TOTAL",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "LTL-05",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": "LTL_STRATEGY_CLOSED_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-05",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-05",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "LTL_STRATEGY_CLOSED_GTS",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-05",
+        "profile": "N_TOTAL",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-05",
+        "profile": "N_TOTAL",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-05",
+        "profile": "N_TOTAL",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "LTL-06",
+        "profile": "T",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-06",
+        "profile": "T",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-06",
+        "profile": "T",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      },
+      {
+        "version": "modern",
+        "id": "LTL-06",
+        "profile": "N_TOTAL",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-06",
+        "profile": "N_TOTAL",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-06",
+        "profile": "N_TOTAL",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY",
+        "fallback": true
+      }
+    ],
+    "structuralPlans": [
+      {
+        "operation": "frozen_reachable_relation",
+        "version": "historical",
+        "policy": "NATIVE_ONLY",
+        "route": "HISTORICAL_CLOSURE_EVIDENCE",
+        "disposition": "RESEARCH_PLAN_ONLY"
+      },
+      {
+        "operation": "frozen_reachable_relation",
+        "version": "historical",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY"
+      },
+      {
+        "operation": "frozen_reachable_relation",
+        "version": "historical",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "HISTORICAL_CLOSURE_EVIDENCE",
+        "disposition": "RESEARCH_PLAN_ONLY"
+      },
+      {
+        "operation": "frozen_reachable_relation",
+        "version": "modern",
+        "policy": "NATIVE_ONLY",
+        "route": "MODERN_CLOSURE_EVIDENCE",
+        "disposition": "RESEARCH_PLAN_ONLY"
+      },
+      {
+        "operation": "frozen_reachable_relation",
+        "version": "modern",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY"
+      },
+      {
+        "operation": "frozen_reachable_relation",
+        "version": "modern",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "MODERN_CLOSURE_EVIDENCE",
+        "disposition": "RESEARCH_PLAN_ONLY"
+      },
+      {
+        "operation": "frozen_property_truth",
+        "version": "historical",
+        "policy": "NATIVE_ONLY",
+        "route": "HISTORICAL_OBSERVATION_EVIDENCE",
+        "disposition": "RESEARCH_PLAN_ONLY"
+      },
+      {
+        "operation": "frozen_property_truth",
+        "version": "historical",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY"
+      },
+      {
+        "operation": "frozen_property_truth",
+        "version": "historical",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "HISTORICAL_OBSERVATION_EVIDENCE",
+        "disposition": "RESEARCH_PLAN_ONLY"
+      },
+      {
+        "operation": "frozen_property_truth",
+        "version": "modern",
+        "policy": "NATIVE_ONLY",
+        "route": "MODERN_REPRESENTATIVE_EVIDENCE",
+        "disposition": "RESEARCH_PLAN_ONLY"
+      },
+      {
+        "operation": "frozen_property_truth",
+        "version": "modern",
+        "policy": "REFERENCE_ONLY",
+        "route": "FINITE_REFERENCE",
+        "disposition": "RESEARCH_PLAN_ONLY"
+      },
+      {
+        "operation": "frozen_property_truth",
+        "version": "modern",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "MODERN_REPRESENTATIVE_EVIDENCE",
+        "disposition": "RESEARCH_PLAN_ONLY"
+      },
+      {
+        "operation": "scoped_survivor_witness",
+        "version": "historical",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "scoped_survivor_witness",
+        "version": "historical",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "scoped_survivor_witness",
+        "version": "historical",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "scoped_survivor_witness",
+        "version": "modern",
+        "policy": "NATIVE_ONLY",
+        "route": "MODERN_SCOPED_WITNESS_EVIDENCE",
+        "disposition": "RESEARCH_PLAN_ONLY"
+      },
+      {
+        "operation": "scoped_survivor_witness",
+        "version": "modern",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "scoped_survivor_witness",
+        "version": "modern",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "MODERN_SCOPED_WITNESS_EVIDENCE",
+        "disposition": "RESEARCH_PLAN_ONLY"
+      },
+      {
+        "operation": "scoped_selected_creator",
+        "version": "historical",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "scoped_selected_creator",
+        "version": "historical",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "scoped_selected_creator",
+        "version": "historical",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "scoped_selected_creator",
+        "version": "modern",
+        "policy": "NATIVE_ONLY",
+        "route": "MODERN_RECONSTRUCTED_CREATOR_EVIDENCE",
+        "disposition": "RESEARCH_PLAN_ONLY"
+      },
+      {
+        "operation": "scoped_selected_creator",
+        "version": "modern",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "scoped_selected_creator",
+        "version": "modern",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "MODERN_RECONSTRUCTED_CREATOR_EVIDENCE",
+        "disposition": "RESEARCH_PLAN_ONLY"
+      },
+      {
+        "operation": "scoped_typed_guard",
+        "version": "historical",
+        "policy": "NATIVE_ONLY",
+        "route": "HISTORICAL_TYPED_GUARD_EVIDENCE",
+        "disposition": "RESEARCH_PLAN_ONLY"
+      },
+      {
+        "operation": "scoped_typed_guard",
+        "version": "historical",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "scoped_typed_guard",
+        "version": "historical",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "HISTORICAL_TYPED_GUARD_EVIDENCE",
+        "disposition": "RESEARCH_PLAN_ONLY"
+      },
+      {
+        "operation": "scoped_typed_guard",
+        "version": "modern",
+        "policy": "NATIVE_ONLY",
+        "route": "MODERN_OFF_GRAPH_GUARD_EVIDENCE",
+        "disposition": "RESEARCH_PLAN_ONLY"
+      },
+      {
+        "operation": "scoped_typed_guard",
+        "version": "modern",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "scoped_typed_guard",
+        "version": "modern",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": "MODERN_OFF_GRAPH_GUARD_EVIDENCE",
+        "disposition": "RESEARCH_PLAN_ONLY"
+      },
+      {
+        "operation": "general_property_enumeration",
+        "version": "historical",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "general_property_enumeration",
+        "version": "historical",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "general_property_enumeration",
+        "version": "historical",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "general_property_enumeration",
+        "version": "modern",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "general_property_enumeration",
+        "version": "modern",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "general_property_enumeration",
+        "version": "modern",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "general_parallel_edge_morphism",
+        "version": "historical",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "general_parallel_edge_morphism",
+        "version": "historical",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "general_parallel_edge_morphism",
+        "version": "historical",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "general_parallel_edge_morphism",
+        "version": "modern",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "general_parallel_edge_morphism",
+        "version": "modern",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "general_parallel_edge_morphism",
+        "version": "modern",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "full_rhs_comatch",
+        "version": "historical",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "full_rhs_comatch",
+        "version": "historical",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "full_rhs_comatch",
+        "version": "historical",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "full_rhs_comatch",
+        "version": "modern",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "full_rhs_comatch",
+        "version": "modern",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "full_rhs_comatch",
+        "version": "modern",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "arbitrary_grammar_rewrite",
+        "version": "historical",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "arbitrary_grammar_rewrite",
+        "version": "historical",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "arbitrary_grammar_rewrite",
+        "version": "historical",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "arbitrary_grammar_rewrite",
+        "version": "modern",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "arbitrary_grammar_rewrite",
+        "version": "modern",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "arbitrary_grammar_rewrite",
+        "version": "modern",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "migration_roundtrip",
+        "version": "historical",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "migration_roundtrip",
+        "version": "historical",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "migration_roundtrip",
+        "version": "historical",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "migration_roundtrip",
+        "version": "modern",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "migration_roundtrip",
+        "version": "modern",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "migration_roundtrip",
+        "version": "modern",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "raw_boolean_general",
+        "version": "historical",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "raw_boolean_general",
+        "version": "historical",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "raw_boolean_general",
+        "version": "historical",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "raw_boolean_general",
+        "version": "modern",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "raw_boolean_general",
+        "version": "modern",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "raw_boolean_general",
+        "version": "modern",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "native_fairness",
+        "version": "historical",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "native_fairness",
+        "version": "historical",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "native_fairness",
+        "version": "historical",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "native_fairness",
+        "version": "modern",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "native_fairness",
+        "version": "modern",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "native_fairness",
+        "version": "modern",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "generic_cli_temporal",
+        "version": "historical",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "generic_cli_temporal",
+        "version": "historical",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "generic_cli_temporal",
+        "version": "historical",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "generic_cli_temporal",
+        "version": "modern",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "generic_cli_temporal",
+        "version": "modern",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "generic_cli_temporal",
+        "version": "modern",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "generic_product_identity",
+        "version": "historical",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "generic_product_identity",
+        "version": "historical",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "generic_product_identity",
+        "version": "historical",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "generic_product_identity",
+        "version": "modern",
+        "policy": "NATIVE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "generic_product_identity",
+        "version": "modern",
+        "policy": "REFERENCE_ONLY",
+        "route": null,
+        "disposition": "REJECTED"
+      },
+      {
+        "operation": "generic_product_identity",
+        "version": "modern",
+        "policy": "PREFER_NATIVE_ALLOW_REFERENCE",
+        "route": null,
+        "disposition": "REJECTED"
+      }
+    ],
+    "checks": [
+      {
+        "version": "historical",
+        "id": "CTL-01",
+        "profile": "N",
+        "count": 240
+      },
+      {
+        "version": "historical",
+        "id": "CTL-02",
+        "profile": "N",
+        "count": 240
+      },
+      {
+        "version": "historical",
+        "id": "CTL-03",
+        "profile": "N",
+        "count": 120
+      },
+      {
+        "version": "historical",
+        "id": "CTL-04",
+        "profile": "N",
+        "count": 120
+      },
+      {
+        "version": "historical",
+        "id": "CTL-05",
+        "profile": "N",
+        "count": 240
+      },
+      {
+        "version": "historical",
+        "id": "CTL-06",
+        "profile": "N",
+        "count": 119
+      },
+      {
+        "version": "historical",
+        "id": "CTL-07",
+        "profile": "N",
+        "count": 240
+      },
+      {
+        "version": "historical",
+        "id": "CTL-08",
+        "profile": "N",
+        "count": 240
+      },
+      {
+        "version": "historical",
+        "id": "CTL-01",
+        "profile": "T",
+        "count": 240
+      },
+      {
+        "version": "historical",
+        "id": "CTL-02",
+        "profile": "T",
+        "count": 240
+      },
+      {
+        "version": "historical",
+        "id": "CTL-03",
+        "profile": "T",
+        "count": 120
+      },
+      {
+        "version": "historical",
+        "id": "CTL-04",
+        "profile": "T",
+        "count": 120
+      },
+      {
+        "version": "historical",
+        "id": "CTL-05",
+        "profile": "T",
+        "count": 240
+      },
+      {
+        "version": "historical",
+        "id": "CTL-06",
+        "profile": "T",
+        "count": 240
+      },
+      {
+        "version": "historical",
+        "id": "CTL-07",
+        "profile": "T",
+        "count": 240
+      },
+      {
+        "version": "historical",
+        "id": "CTL-08",
+        "profile": "T",
+        "count": 240
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "profile": "A_RAW",
+        "count": 1081
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "profile": "N_RAW",
+        "count": 1081
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "profile": "T",
+        "count": 1081
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "profile": "N_TOTAL",
+        "count": 1081
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "profile": "A_RAW",
+        "count": 988
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "profile": "N_RAW",
+        "count": 988
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "profile": "T",
+        "count": 988
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "profile": "N_TOTAL",
+        "count": 988
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "profile": "A_RAW",
+        "count": 544
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "profile": "N_RAW",
+        "count": 540
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "profile": "T",
+        "count": 544
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "profile": "N_TOTAL",
+        "count": 540
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "profile": "A_RAW",
+        "count": 537
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "profile": "N_RAW",
+        "count": 541
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "profile": "T",
+        "count": 537
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "profile": "N_TOTAL",
+        "count": 541
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "profile": "A_RAW",
+        "count": 1081
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "profile": "N_RAW",
+        "count": 1081
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "profile": "T",
+        "count": 1081
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "profile": "N_TOTAL",
+        "count": 1081
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "profile": "A_RAW",
+        "count": 788
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "profile": "N_RAW",
+        "count": 704
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "profile": "T",
+        "count": 788
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "profile": "N_TOTAL",
+        "count": 704
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "profile": "A_RAW",
+        "count": 1081
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "profile": "N_RAW",
+        "count": 1081
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "profile": "T",
+        "count": 1081
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "profile": "N_TOTAL",
+        "count": 1081
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "profile": "A_RAW",
+        "count": 988
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "profile": "N_RAW",
+        "count": 988
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "profile": "T",
+        "count": 988
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "profile": "N_TOTAL",
+        "count": 988
+      }
+    ],
+    "negative": [
+      {
+        "name": "execution promotion",
+        "expected": "PURPOSE_OUTSIDE_GATE",
+        "actual": "PURPOSE_OUTSIDE_GATE",
+        "rejected": true
+      },
+      {
+        "name": "production promotion",
+        "expected": "PURPOSE_OUTSIDE_GATE",
+        "actual": "PURPOSE_OUTSIDE_GATE",
+        "rejected": true
+      },
+      {
+        "name": "wrong model scope",
+        "expected": "SCOPE_MISMATCH",
+        "actual": "SCOPE_MISMATCH",
+        "rejected": true
+      },
+      {
+        "name": "binary substitution",
+        "expected": "SCOPE_MISMATCH",
+        "actual": "SCOPE_MISMATCH",
+        "rejected": true
+      },
+      {
+        "name": "changed grammar",
+        "expected": "SCOPE_MISMATCH",
+        "actual": "SCOPE_MISMATCH",
+        "rejected": true
+      },
+      {
+        "name": "wrong formula text",
+        "expected": "EXACT_CELL_NOT_QUALIFIED",
+        "actual": "EXACT_CELL_NOT_QUALIFIED",
+        "rejected": true
+      },
+      {
+        "name": "wrong profile",
+        "expected": "EXACT_CELL_NOT_QUALIFIED",
+        "actual": "EXACT_CELL_NOT_QUALIFIED",
+        "rejected": true
+      },
+      {
+        "name": "different logic",
+        "expected": "EXACT_CELL_NOT_QUALIFIED",
+        "actual": "EXACT_CELL_NOT_QUALIFIED",
+        "rejected": true
+      },
+      {
+        "name": "unknown policy",
+        "expected": "ROUTE_POLICY",
+        "actual": "ROUTE_POLICY",
+        "rejected": true
+      },
+      {
+        "name": "extra authority flag",
+        "expected": "REQUEST_SHAPE",
+        "actual": "REQUEST_SHAPE",
+        "rejected": true
+      },
+      {
+        "name": "wrong checkpoint",
+        "expected": "ANCHOR_MISMATCH",
+        "actual": "ANCHOR_MISMATCH",
+        "rejected": true
+      },
+      {
+        "name": "wrong verdict",
+        "expected": "SEMANTIC_DISAGREEMENT",
+        "actual": "SEMANTIC_DISAGREEMENT",
+        "rejected": true
+      },
+      {
+        "name": "same cardinality wrong set",
+        "expected": "SEMANTIC_DISAGREEMENT",
+        "actual": "SEMANTIC_DISAGREEMENT",
+        "rejected": true
+      },
+      {
+        "name": "duplicate state",
+        "expected": "SET_IDENTITY",
+        "actual": "SET_IDENTITY",
+        "rejected": true
+      },
+      {
+        "name": "wrong route",
+        "expected": "RESULT_SCOPE_OR_ROUTE",
+        "actual": "RESULT_SCOPE_OR_ROUTE",
+        "rejected": true
+      },
+      {
+        "name": "wrong request scope",
+        "expected": "RESULT_SCOPE_OR_ROUTE",
+        "actual": "RESULT_SCOPE_OR_ROUTE",
+        "rejected": true
+      },
+      {
+        "name": "incomplete output",
+        "expected": "INCOMPLETE_EXECUTION",
+        "actual": "INCOMPLETE_EXECUTION",
+        "rejected": true
+      },
+      {
+        "name": "asserted native certification",
+        "expected": "RESULT_SHAPE",
+        "actual": "RESULT_SHAPE",
+        "rejected": true
+      },
+      {
+        "name": "native fairness requested",
+        "expected": "NO_QUALIFIED_ROUTE",
+        "actual": "NO_QUALIFIED_ROUTE",
+        "rejected": true
+      },
+      {
+        "name": "unqualified general proof enumeration",
+        "expected": "NO_QUALIFIED_ROUTE",
+        "actual": "NO_QUALIFIED_ROUTE",
+        "rejected": true
+      },
+      {
+        "name": "historical direct survivor promotion",
+        "expected": "NO_QUALIFIED_ROUTE",
+        "actual": "NO_QUALIFIED_ROUTE",
+        "rejected": true
+      },
+      {
+        "name": "disagreement cannot be hidden",
+        "expected": "PRESERVE_DISAGREEMENT_OR_INVALID_EVIDENCE",
+        "actual": "PRESERVE_DISAGREEMENT_OR_INVALID_EVIDENCE",
+        "rejected": true
+      },
+      {
+        "name": "invalid evidence cannot be hidden",
+        "expected": "PRESERVE_DISAGREEMENT_OR_INVALID_EVIDENCE",
+        "actual": "PRESERVE_DISAGREEMENT_OR_INVALID_EVIDENCE",
+        "rejected": true
+      },
+      {
+        "name": "native-only cannot fallback",
+        "expected": "FALLBACK_NOT_AUTHORIZED_BY_REQUEST",
+        "actual": "FALLBACK_NOT_AUTHORIZED_BY_REQUEST",
+        "rejected": true
+      },
+      {
+        "name": "contract authority escalation",
+        "expected": "CONTRACT_BOUNDARY",
+        "actual": "CONTRACT_BOUNDARY",
+        "rejected": true
+      }
+    ],
+    "positive_discriminators": {
+      "fallback": {
+        "disposition": "SEPARATE_REFERENCE_PLAN_ONLY",
+        "prior_disposition": "NATIVE_UNVERIFIED",
+        "prior_reason": "RESOURCE_LIMIT",
+        "next": {
+          "disposition": "RESEARCH_PLAN_ONLY",
+          "route": "FINITE_REFERENCE",
+          "route_kind": "REFERENCE",
+          "fallback": false,
+          "obligations": [
+            "exact formula/profile",
+            "closed relation",
+            "complete satisfaction set",
+            "independent verification"
+          ],
+          "request": {
+            "purpose": "PROSPECTIVE_RESEARCH_PLAN",
+            "anchor": {
+              "checkpoint": "0601c7892cb63ff3024f20ef50a1950d65c26bd0",
+              "manifest": "f42a63c39a23ef10712a4652cf2395bce9770c7e",
+              "temporal_h": "d8467411939e297d3ebbc0a7f68e5829686af09d",
+              "temporal_m": "ddacaf65383460d7367e6b289cb6f3335e4bb26a"
+            },
+            "version": "modern",
+            "scope": {
+              "closure_commit": "4f994a441605d6f5e4c4cba0d62452a4374c024a",
+              "profile_reconciliation_blob": "acc6b097832eeaf5f7146560bc9e1c25e825400d",
+              "source_commit": "77cf7e7b46933bba7a14f1ddb00babd8e86df414",
+              "binary_sha256": "faf6e67488dacb7b553c7b2ea49a4d3f02d5cba3617d78de90bd66a9c940b152",
+              "grammar_sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71",
+              "native_artifact_id": 16791064559,
+              "native_artifact_sha256": "a284f7f3ee30ddcfebe9d2ae4fb5a7971ad2bc4124261712fc8cd41849d0eeaf",
+              "initial": "1234|0|0000",
+              "states": 1081,
+              "inputs": {
+                "modern-reachable-states.tsv": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+                "modern-reachable-actions.tsv": "91f74937e9d296bde24142bdc0868f638d967ad7",
+                "modern-reachable-support.tsv": "c68692a4c9edaa78fb8644dd4d9c984a67f51817",
+                "modern-reachable-properties.tsv": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+                "modern-reachable-completion.tsv": "7d362ef862ce3152d97277021307be348a9f6919",
+                "g024a-temporal-contract.json": "7f8df272b92968d193741980376c969277aab207"
+              }
+            },
+            "operation": "temporal",
+            "formula_id": "CTL-03",
+            "formula": "AF hasLeader",
+            "logic": "CTL",
+            "profile": "T",
+            "route_policy": "REFERENCE_ONLY"
+          },
+          "cell": {
+            "version": "modern",
+            "id": "CTL-03",
+            "logic": "CTL",
+            "formula": "AF hasLeader",
+            "profile": "T",
+            "native_route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+            "reference_route": "FINITE_REFERENCE",
+            "verdict": false,
+            "count": 544,
+            "reference_set": "S03"
+          },
+          "production": false,
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED"
+        },
+        "production": false,
+        "authorizes_new_execution": false,
+        "mdp_hold": "UNCHANGED"
+      },
+      "native_set_agreement": {
+        "disposition": "EXACT_REFERENCE_AGREEMENT",
+        "verified_native": false,
+        "certificate": "INDEPENDENT_REFERENCE_WORKLIST_SET",
+        "native_execution_evidence": "NOT_VERIFIED",
+        "production": false,
+        "authorizes_new_execution": false,
+        "mdp_hold": "UNCHANGED"
+      },
+      "cross_model": [
+        {
+          "version": "historical",
+          "id": "CTL-02",
+          "logic": "CTL",
+          "formula": "AG EF hasLeader",
+          "profile": "N",
+          "native_route": "CTL_MARKER_N",
+          "reference_route": "FINITE_REFERENCE",
+          "verdict": true,
+          "count": 240,
+          "reference_set": null
+        },
+        {
+          "version": "modern",
+          "id": "CTL-02",
+          "logic": "CTL",
+          "formula": "AG EF hasLeader",
+          "profile": "T",
+          "native_route": "CTL_MARKER_EXPLICIT_TOTALIZED_FACADE",
+          "reference_route": "FINITE_REFERENCE",
+          "verdict": false,
+          "count": 988,
+          "reference_set": "S02"
+        }
+      ]
+    }
+  },
+  "production": false,
+  "authorizes_new_execution": false,
+  "mdp_hold": "UNCHANGED"
+}
