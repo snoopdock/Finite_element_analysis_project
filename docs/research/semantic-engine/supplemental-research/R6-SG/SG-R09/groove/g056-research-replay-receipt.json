@@ -1,0 +1,161 @@
+{
+  "schema": "G05.6-research-replay-v1",
+  "checkpoint": "af65a75c28c2b16dbe55fe39fab3034fb3736e7d",
+  "stage1_read_only_checkpoint": "1d901d468da03c3b1a74b9729bc2dc4df8cb3ca6",
+  "pins": {
+    "g052-request-evidence-fixtures.js": "7d06935476cc795e3599d42c4618fb63aa9c73bf",
+    "g051-integration-specification.json": "abfd75b768b05b520b01ba5085a8eb42e1fe1ee0",
+    "g047-consolidated-contract-receipt.json": "a0522ebf60c244b20c516c4498a62516c505b8cd",
+    "g035-consolidated-capability-boundary.json": "f42a63c39a23ef10712a4652cf2395bce9770c7e",
+    "modern-reachable-states.tsv": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+    "modern-reachable-actions.tsv": "91f74937e9d296bde24142bdc0868f638d967ad7",
+    "modern-reachable-properties.tsv": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+    "modern-reachable-completion.tsv": "7d362ef862ce3152d97277021307be348a9f6919",
+    "historical-strict-dangling-reference-relation.json": "502296b81330c12f25c8f73930865018dbff3468",
+    "g044-reference-closure-and-property.js": "966a06735308015abfbc2f6d3ed5961e4be9bb18",
+    "g043-reconstructed-rewrite-witness.js": "da084aff3a5718b823dcb2c991997ef25c7171c0",
+    "g053-reference-producer.js": "9da032369c43c6bb8e050f5572c3a9d5e03303d7",
+    "g053-independent-closure-checker.js": "bd06e6794346bbde0c5e47b468afb65cb25e27aa",
+    "g054-scoped-ctl-certificate.js": "4bd84e1ef4e75ffbb4313d472dde93d55211bf06",
+    "g054-ctl-vertical-slice-receipt.json": "940d7538f26a106b8ab821fc4a96c6807c11dd7a",
+    "g055-process-probe.js": "119043b64cf9ebb748da418b25c59cf3a73087a2",
+    "g055-process-probe-receipt.json": "adeab0e55a1d28e6bbe2b78d8e2f8e72e1769c3a",
+    "g055-attempt-ledger.js": "cb0c47614d1dd4e7a74fd880ba2bfefbf55a99aa"
+  },
+  "sourceRecords": {
+    "g052-request-evidence-fixtures.js": {
+      "blob": "7d06935476cc795e3599d42c4618fb63aa9c73bf",
+      "sha256": "5166e374afe7dbf18ee3e4233b0e630840b3f195a0e9ee854561c6591d8a7824",
+      "bytes": 21849
+    },
+    "g051-integration-specification.json": {
+      "blob": "abfd75b768b05b520b01ba5085a8eb42e1fe1ee0",
+      "sha256": "c8111370b87db4fe2b243fab2c73952b4b2bf2a1a548452fc31e6d2839dd094c",
+      "bytes": 10669
+    },
+    "g047-consolidated-contract-receipt.json": {
+      "blob": "a0522ebf60c244b20c516c4498a62516c505b8cd",
+      "sha256": "e117b7763dd4bae93f3279809e3d24b6863f7d20433d84e75af9e2d6e2d81b59",
+      "bytes": 11862
+    },
+    "g035-consolidated-capability-boundary.json": {
+      "blob": "f42a63c39a23ef10712a4652cf2395bce9770c7e",
+      "sha256": "781465d770ffd6209727dc7f41b4d3c6a19cd4ca8b98f5a68fcf42b61d7bb3ba",
+      "bytes": 10734
+    },
+    "modern-reachable-states.tsv": {
+      "blob": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+      "sha256": "5aab2d6073515e5c519174f0861543eb5d28ab4c345017e9575251688dad6701",
+      "bytes": 59151
+    },
+    "modern-reachable-actions.tsv": {
+      "blob": "91f74937e9d296bde24142bdc0868f638d967ad7",
+      "sha256": "05199c7074864de5b86254e4ddfe46f02a462d63992f574373ae3ca00e2d34a6",
+      "bytes": 136573
+    },
+    "modern-reachable-properties.tsv": {
+      "blob": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+      "sha256": "358f91714dcab769ccbecd4c6ca655d1801bff5454c487d172b2d756b5826579",
+      "bytes": 47242
+    },
+    "modern-reachable-completion.tsv": {
+      "blob": "7d362ef862ce3152d97277021307be348a9f6919",
+      "sha256": "97fac48949c4118f835f35ad233f707a8a9106cb92a768c466a14412e500f225",
+      "bytes": 1288
+    },
+    "historical-strict-dangling-reference-relation.json": {
+      "blob": "502296b81330c12f25c8f73930865018dbff3468",
+      "sha256": "3950217ef0f0c81acf31f01a513b56dceab8cfada84c886135819a03c61541e1",
+      "bytes": 93482
+    },
+    "g044-reference-closure-and-property.js": {
+      "blob": "966a06735308015abfbc2f6d3ed5961e4be9bb18",
+      "sha256": "28768025f5431db2448c48013a3230298ff459f7131b80efca6eee8944b38543",
+      "bytes": 14571
+    },
+    "g043-reconstructed-rewrite-witness.js": {
+      "blob": "da084aff3a5718b823dcb2c991997ef25c7171c0",
+      "sha256": "ed0a0c37388d4e78e4d6d0846858f4ff7a90ddb886164211528d6bee4516cc6b",
+      "bytes": 13256
+    },
+    "g053-reference-producer.js": {
+      "blob": "9da032369c43c6bb8e050f5572c3a9d5e03303d7",
+      "sha256": "9b45efc78ad7a03d59f3bc5cf9a31f13b687b680f0b234b77323946ccb29ad2e",
+      "bytes": 2282
+    },
+    "g053-independent-closure-checker.js": {
+      "blob": "bd06e6794346bbde0c5e47b468afb65cb25e27aa",
+      "sha256": "bc8155924ddfe1162bf2944e614866da5da10666caa3e74356f47eac6914e4c3",
+      "bytes": 6256
+    },
+    "g054-scoped-ctl-certificate.js": {
+      "blob": "4bd84e1ef4e75ffbb4313d472dde93d55211bf06",
+      "sha256": "38a3975a17a74159a9370b630a0307cfa0cadfaa65bec30d16577da691b39d68",
+      "bytes": 12222
+    },
+    "g054-ctl-vertical-slice-receipt.json": {
+      "blob": "940d7538f26a106b8ab821fc4a96c6807c11dd7a",
+      "sha256": "f88b49dec7eb59647b1428816f02046abb5ce5f56ba2755c96f86831132944bf",
+      "bytes": 158314
+    },
+    "g055-process-probe.js": {
+      "blob": "119043b64cf9ebb748da418b25c59cf3a73087a2",
+      "sha256": "bdae1d79fbc952abaf24203f426d187f03358cd8156c4a6dd451916e7cd433ac",
+      "bytes": 3017
+    },
+    "g055-process-probe-receipt.json": {
+      "blob": "adeab0e55a1d28e6bbe2b78d8e2f8e72e1769c3a",
+      "sha256": "b3924dd0f4774111e01087566995ae6ced634f1e8f65d11f804e8a371b85abb7",
+      "bytes": 2416
+    },
+    "g055-attempt-ledger.js": {
+      "blob": "cb0c47614d1dd4e7a74fd880ba2bfefbf55a99aa",
+      "sha256": "8189b2881939ccc590e05fb7a1318c3cc3e623a5b28ac4bdb20fa3df845ccfa2",
+      "bytes": 10057
+    }
+  },
+  "status": "PASS_SCOPED_REPLAY_WITH_DEMONSTRATED_RESIDUALS",
+  "execution": "V8 exact serialized replay module with pinned G05.5 ledger and G05.2–G05.4 functions; standalone Node runner not executed",
+  "result": {
+    "replay": {
+      "outcomes": 23,
+      "negative": 7,
+      "verified": 3,
+      "digest": "90e933ea5563914ddfb7ed7fc6bf633f5f92aac316a5974986d7a30588fc05e7"
+    },
+    "findings": [
+      {
+        "id": "G05.6-L01",
+        "kind": "DEMONSTRATED_FIXTURE_BOUNDARY_LIMIT",
+        "observation": "Relabelled previous mathematically valid certificate accepted for new attempt when transport COMPLETE is trusted. No new temporal producer call for relabelled payload.",
+        "old_attempt": "fixture-old",
+        "new_attempt": "fixture-relabelled",
+        "certificate": "VALID_WITHIN_SCOPE",
+        "truth": "FALSE",
+        "verified_native": false,
+        "meaning": "Exact mathematical result remains correct; fresh execution provenance is not established by caller-controlled attempt labels."
+      },
+      {
+        "id": "G05.6-L02",
+        "kind": "DEMONSTRATED_RESEARCH_LEDGER_DEFECT",
+        "observation": "Unpaired UTF-16 surrogate in supplied wire throws during byte counting before terminal state is recorded.",
+        "error": "invalid surrogate",
+        "state_after_error": "RUNNING",
+        "subsequent_same_attempt_certificate": "VALID_WITHIN_SCOPE",
+        "meaning": "Failure-to-terminal transition not total for malformed string input; use bounded byte transport and catch/classify pre-verification failures. No production path or native bypass demonstrated."
+      }
+    ],
+    "authority": {
+      "production": false,
+      "authorizes_new_execution": false,
+      "mdp_hold": "UNCHANGED",
+      "stage1_writes": false,
+      "oi10_authority": "HOLD"
+    }
+  },
+  "production": false,
+  "authorizes_new_execution": false,
+  "mdp_hold": "UNCHANGED",
+  "stage1_writes": false,
+  "oi10_authority": "HOLD"
+}
