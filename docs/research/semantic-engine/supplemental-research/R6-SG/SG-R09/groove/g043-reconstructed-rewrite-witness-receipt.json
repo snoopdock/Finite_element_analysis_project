@@ -1,0 +1,702 @@
+{
+  "schema": "G04.3-reconstructed-rewrite-witness-v1",
+  "checkpoint": "0ee02988039158837cb7b57b2e3ce7eea7507ed8",
+  "pins": {
+    "g042-identity-correspondence-receipt.json": "119db4c5003a4785d5ffd11a741ca7e17a62a3f9",
+    "modern-reachable-actions.tsv": "91f74937e9d296bde24142bdc0868f638d967ad7",
+    "modern-reachable-states.tsv": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+    "GROOVE-G03.3.1-modern-carrier-and-rule-derivation.md": "97ada62bacc776423c44863731975172bbde018f",
+    "GROOVE-G03.3.4b-witness-semantics-and-property-quotient.md": "981a666d314fcea7c48ee14510ce0fb7a96137a0",
+    "GROOVE-G03.3.4b-witness-semantics-result.json": "5375f2fa3120a28b7b859277cfc54c6a0686900b",
+    "GROOVE-G03.2a-hosted-differential-admission-result.md": "ad01f1169b5af7a1153196a58e841a8d2fb52a68",
+    "GROOVE-G03.2b-hosted-compatibility-result.md": "cd939b170ab5fc79a8d479d7caeecde8f6a7c38a",
+    "verify_modern_witnesses.py": "291ea7cdb1cee316cbbd7938cad1222ee75fcd63",
+    "GROOVE-G02.3e-hosted-closure-result.md": "b22b79805b384444c1bb54708219c2b7a3bcc59e"
+  },
+  "status": "PASS_SCOPED_RECONSTRUCTED_REWRITE_WITNESS_CONTRACT",
+  "execution": "V8 function execution against pinned GitHub-reported blobs; no native JVM or original artifact replay; standalone Node wrapper not separately executed",
+  "result": {
+    "states": 1081,
+    "occurrences": 3816,
+    "candidateCounts": {
+      "create-msg": 3060,
+      "del-proc": 2010,
+      "forward": 1858,
+      "leader": 1858,
+      "discard": 1858
+    },
+    "blocked": {
+      "create-msg:same-number NAC": 1952,
+      "del-proc:structural dangling": 1160,
+      "forward:less-than guard": 650,
+      "leader:equality guard": 1709,
+      "discard:greater-than guard": 1357
+    },
+    "effects": {
+      "create-msg": {
+        "occurrences": 1108,
+        "process_aliases": 0,
+        "self": 0,
+        "recreated_edges": 0,
+        "orphan_values_removed": 0,
+        "created_objects": 1108,
+        "removed_objects": 0,
+        "suppressed_bypass": 0
+      },
+      "del-proc": {
+        "occurrences": 850,
+        "process_aliases": 94,
+        "self": 0,
+        "recreated_edges": 0,
+        "orphan_values_removed": 321,
+        "created_objects": 0,
+        "removed_objects": 850,
+        "suppressed_bypass": 4
+      },
+      "discard": {
+        "occurrences": 501,
+        "process_aliases": 0,
+        "self": 0,
+        "recreated_edges": 0,
+        "orphan_values_removed": 96,
+        "created_objects": 0,
+        "removed_objects": 501,
+        "suppressed_bypass": 0
+      },
+      "forward": {
+        "occurrences": 1208,
+        "process_aliases": 34,
+        "self": 34,
+        "recreated_edges": 34,
+        "orphan_values_removed": 0,
+        "created_objects": 0,
+        "removed_objects": 0,
+        "suppressed_bypass": 0
+      },
+      "leader": {
+        "occurrences": 149,
+        "process_aliases": 15,
+        "self": 0,
+        "recreated_edges": 0,
+        "orphan_values_removed": 0,
+        "created_objects": 0,
+        "removed_objects": 149,
+        "suppressed_bypass": 0
+      }
+    },
+    "nodes": {
+      "removed": 1917,
+      "created": 1108,
+      "surviving": 37001
+    },
+    "edges": {
+      "removed": 6202,
+      "created": 4419,
+      "surviving": 49841,
+      "recreated": 34
+    },
+    "examples": {
+      "creator": {
+        "source": "1234|0|0000",
+        "rule": "create-msg",
+        "binding": "1",
+        "matched_edges": [
+          "[\"P1\",\"nr\",\"V1\"]"
+        ],
+        "anchor_nodes": [
+          "P1",
+          "V1"
+        ],
+        "conditions": [
+          {
+            "kind": "NAC",
+            "predicate": "same-number Msg absent",
+            "value": true
+          }
+        ],
+        "removed_nodes": [],
+        "erased_edges": [],
+        "created_nodes": [
+          "M1"
+        ],
+        "created_edges": [
+          "[\"M1\",\"nr\",\"V1\"]",
+          "[\"P1\",\"has\",\"M1\"]"
+        ],
+        "survivor_nodes": [
+          "C",
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "V1",
+          "V2",
+          "V3",
+          "V4"
+        ],
+        "survivor_edges": [
+          "[\"C\",\"count\",\"V4\"]",
+          "[\"P1\",\"follower\",\"P1\"]",
+          "[\"P1\",\"next\",\"P2\"]",
+          "[\"P1\",\"nr\",\"V1\"]",
+          "[\"P2\",\"follower\",\"P2\"]",
+          "[\"P2\",\"next\",\"P3\"]",
+          "[\"P2\",\"nr\",\"V2\"]",
+          "[\"P3\",\"follower\",\"P3\"]",
+          "[\"P3\",\"next\",\"P4\"]",
+          "[\"P3\",\"nr\",\"V3\"]",
+          "[\"P4\",\"follower\",\"P4\"]",
+          "[\"P4\",\"next\",\"P1\"]",
+          "[\"P4\",\"nr\",\"V4\"]"
+        ],
+        "selected_anchor_images": [
+          "P1",
+          "V1"
+        ],
+        "creator_comatch": {
+          "2": "M1"
+        },
+        "target_graph": {
+          "nodes": [
+            "C",
+            "M1",
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "V1",
+            "V2",
+            "V3",
+            "V4"
+          ],
+          "edges": [
+            "[\"C\",\"count\",\"V4\"]",
+            "[\"M1\",\"nr\",\"V1\"]",
+            "[\"P1\",\"follower\",\"P1\"]",
+            "[\"P1\",\"has\",\"M1\"]",
+            "[\"P1\",\"next\",\"P2\"]",
+            "[\"P1\",\"nr\",\"V1\"]",
+            "[\"P2\",\"follower\",\"P2\"]",
+            "[\"P2\",\"next\",\"P3\"]",
+            "[\"P2\",\"nr\",\"V2\"]",
+            "[\"P3\",\"follower\",\"P3\"]",
+            "[\"P3\",\"next\",\"P4\"]",
+            "[\"P3\",\"nr\",\"V3\"]",
+            "[\"P4\",\"follower\",\"P4\"]",
+            "[\"P4\",\"next\",\"P1\"]",
+            "[\"P4\",\"nr\",\"V4\"]"
+          ]
+        },
+        "edge_recreated": [],
+        "target": "1234|0|1000"
+      },
+      "orphan_value": {
+        "source": "1234|0|0000",
+        "rule": "del-proc",
+        "binding": "1,2,3",
+        "matched_edges": [
+          "[\"P1\",\"next\",\"P2\"]",
+          "[\"P2\",\"next\",\"P3\"]",
+          "[\"P2\",\"follower\",\"P2\"]"
+        ],
+        "anchor_nodes": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "conditions": [
+          {
+            "kind": "dangling",
+            "predicate": "all incident nonvalue edges matched",
+            "value": true
+          }
+        ],
+        "removed_nodes": [
+          "P2",
+          "V2"
+        ],
+        "erased_edges": [
+          "[\"P1\",\"next\",\"P2\"]",
+          "[\"P2\",\"follower\",\"P2\"]",
+          "[\"P2\",\"next\",\"P3\"]",
+          "[\"P2\",\"nr\",\"V2\"]"
+        ],
+        "created_nodes": [],
+        "created_edges": [
+          "[\"P1\",\"next\",\"P3\"]"
+        ],
+        "survivor_nodes": [
+          "C",
+          "P1",
+          "P3",
+          "P4",
+          "V1",
+          "V3",
+          "V4"
+        ],
+        "survivor_edges": [
+          "[\"C\",\"count\",\"V4\"]",
+          "[\"P1\",\"follower\",\"P1\"]",
+          "[\"P1\",\"nr\",\"V1\"]",
+          "[\"P3\",\"follower\",\"P3\"]",
+          "[\"P3\",\"next\",\"P4\"]",
+          "[\"P3\",\"nr\",\"V3\"]",
+          "[\"P4\",\"follower\",\"P4\"]",
+          "[\"P4\",\"next\",\"P1\"]",
+          "[\"P4\",\"nr\",\"V4\"]"
+        ],
+        "selected_anchor_images": [
+          "P1",
+          "P3"
+        ],
+        "creator_comatch": {},
+        "target_graph": {
+          "nodes": [
+            "C",
+            "P1",
+            "P3",
+            "P4",
+            "V1",
+            "V3",
+            "V4"
+          ],
+          "edges": [
+            "[\"C\",\"count\",\"V4\"]",
+            "[\"P1\",\"follower\",\"P1\"]",
+            "[\"P1\",\"next\",\"P3\"]",
+            "[\"P1\",\"nr\",\"V1\"]",
+            "[\"P3\",\"follower\",\"P3\"]",
+            "[\"P3\",\"next\",\"P4\"]",
+            "[\"P3\",\"nr\",\"V3\"]",
+            "[\"P4\",\"follower\",\"P4\"]",
+            "[\"P4\",\"next\",\"P1\"]",
+            "[\"P4\",\"nr\",\"V4\"]"
+          ]
+        },
+        "edge_recreated": [],
+        "target": "134|0|0000"
+      },
+      "two_process_delete": {
+        "source": "12|0|0000",
+        "rule": "del-proc",
+        "binding": "1,2,1",
+        "matched_edges": [
+          "[\"P1\",\"next\",\"P2\"]",
+          "[\"P2\",\"next\",\"P1\"]",
+          "[\"P2\",\"follower\",\"P2\"]"
+        ],
+        "anchor_nodes": [
+          "P1",
+          "P2",
+          "P1"
+        ],
+        "conditions": [
+          {
+            "kind": "dangling",
+            "predicate": "all incident nonvalue edges matched",
+            "value": true
+          }
+        ],
+        "removed_nodes": [
+          "P2",
+          "V2"
+        ],
+        "erased_edges": [
+          "[\"P1\",\"next\",\"P2\"]",
+          "[\"P2\",\"follower\",\"P2\"]",
+          "[\"P2\",\"next\",\"P1\"]",
+          "[\"P2\",\"nr\",\"V2\"]"
+        ],
+        "created_nodes": [],
+        "created_edges": [
+          "[\"P1\",\"next\",\"P1\"]"
+        ],
+        "survivor_nodes": [
+          "C",
+          "P1",
+          "V1",
+          "V4"
+        ],
+        "survivor_edges": [
+          "[\"C\",\"count\",\"V4\"]",
+          "[\"P1\",\"follower\",\"P1\"]",
+          "[\"P1\",\"nr\",\"V1\"]"
+        ],
+        "selected_anchor_images": [
+          "P1",
+          "P1"
+        ],
+        "creator_comatch": {},
+        "target_graph": {
+          "nodes": [
+            "C",
+            "P1",
+            "V1",
+            "V4"
+          ],
+          "edges": [
+            "[\"C\",\"count\",\"V4\"]",
+            "[\"P1\",\"follower\",\"P1\"]",
+            "[\"P1\",\"next\",\"P1\"]",
+            "[\"P1\",\"nr\",\"V1\"]"
+          ]
+        },
+        "edge_recreated": [],
+        "target": "1|0|0000"
+      },
+      "singleton_delete": {
+        "source": "1|0|0000",
+        "rule": "del-proc",
+        "binding": "1,1,1",
+        "matched_edges": [
+          "[\"P1\",\"next\",\"P1\"]",
+          "[\"P1\",\"next\",\"P1\"]",
+          "[\"P1\",\"follower\",\"P1\"]"
+        ],
+        "anchor_nodes": [
+          "P1",
+          "P1",
+          "P1"
+        ],
+        "conditions": [
+          {
+            "kind": "dangling",
+            "predicate": "all incident nonvalue edges matched",
+            "value": true
+          }
+        ],
+        "removed_nodes": [
+          "P1",
+          "V1"
+        ],
+        "erased_edges": [
+          "[\"P1\",\"follower\",\"P1\"]",
+          "[\"P1\",\"next\",\"P1\"]",
+          "[\"P1\",\"nr\",\"V1\"]"
+        ],
+        "created_nodes": [],
+        "created_edges": [],
+        "survivor_nodes": [
+          "C",
+          "V4"
+        ],
+        "survivor_edges": [
+          "[\"C\",\"count\",\"V4\"]"
+        ],
+        "selected_anchor_images": [],
+        "creator_comatch": {},
+        "target_graph": {
+          "nodes": [
+            "C",
+            "V4"
+          ],
+          "edges": [
+            "[\"C\",\"count\",\"V4\"]"
+          ]
+        },
+        "edge_recreated": [],
+        "target": "-|0|0000"
+      },
+      "singleton_election": {
+        "source": "1|0|1000",
+        "rule": "leader",
+        "binding": "1,1,1",
+        "matched_edges": [
+          "[\"P1\",\"has\",\"M1\"]",
+          "[\"P1\",\"next\",\"P1\"]",
+          "[\"M1\",\"nr\",\"V1\"]",
+          "[\"P1\",\"nr\",\"V1\"]",
+          "[\"P1\",\"follower\",\"P1\"]",
+          "[\"P1\",\"next\",\"P1\"]",
+          "[\"P1\",\"follower\",\"P1\"]"
+        ],
+        "anchor_nodes": [
+          "P1",
+          "M1",
+          "P1"
+        ],
+        "conditions": [
+          {
+            "kind": "algebra",
+            "sort": "bool",
+            "operands": [
+              1,
+              1
+            ],
+            "operator": "=",
+            "value": true,
+            "stored": false
+          }
+        ],
+        "removed_nodes": [
+          "M1"
+        ],
+        "erased_edges": [
+          "[\"M1\",\"nr\",\"V1\"]",
+          "[\"P1\",\"follower\",\"P1\"]",
+          "[\"P1\",\"has\",\"M1\"]",
+          "[\"P1\",\"next\",\"P1\"]"
+        ],
+        "created_nodes": [],
+        "created_edges": [
+          "[\"P1\",\"leader\",\"P1\"]"
+        ],
+        "survivor_nodes": [
+          "C",
+          "P1",
+          "V1",
+          "V4"
+        ],
+        "survivor_edges": [
+          "[\"C\",\"count\",\"V4\"]",
+          "[\"P1\",\"nr\",\"V1\"]"
+        ],
+        "selected_anchor_images": [
+          "P1",
+          "P1"
+        ],
+        "creator_comatch": {},
+        "target_graph": {
+          "nodes": [
+            "C",
+            "P1",
+            "V1",
+            "V4"
+          ],
+          "edges": [
+            "[\"C\",\"count\",\"V4\"]",
+            "[\"P1\",\"leader\",\"P1\"]",
+            "[\"P1\",\"nr\",\"V1\"]"
+          ]
+        },
+        "edge_recreated": [],
+        "target": "1|1|0000"
+      },
+      "modifying_self": {
+        "source": "2|0|2000",
+        "rule": "forward",
+        "binding": "2,1,2",
+        "matched_edges": [
+          "[\"P2\",\"has\",\"M1\"]",
+          "[\"P2\",\"next\",\"P2\"]",
+          "[\"M1\",\"nr\",\"V1\"]",
+          "[\"P2\",\"nr\",\"V2\"]",
+          "[\"P2\",\"follower\",\"P2\"]",
+          "[\"P2\",\"has\",\"M1\"]"
+        ],
+        "anchor_nodes": [
+          "P2",
+          "M1",
+          "P2"
+        ],
+        "conditions": [
+          {
+            "kind": "algebra",
+            "sort": "bool",
+            "operands": [
+              1,
+              2
+            ],
+            "operator": "<",
+            "value": true,
+            "stored": false
+          }
+        ],
+        "removed_nodes": [],
+        "erased_edges": [
+          "[\"P2\",\"has\",\"M1\"]"
+        ],
+        "created_nodes": [],
+        "created_edges": [
+          "[\"P2\",\"has\",\"M1\"]"
+        ],
+        "survivor_nodes": [
+          "C",
+          "M1",
+          "P2",
+          "V1",
+          "V2",
+          "V4"
+        ],
+        "survivor_edges": [
+          "[\"C\",\"count\",\"V4\"]",
+          "[\"M1\",\"nr\",\"V1\"]",
+          "[\"P2\",\"follower\",\"P2\"]",
+          "[\"P2\",\"next\",\"P2\"]",
+          "[\"P2\",\"nr\",\"V2\"]"
+        ],
+        "selected_anchor_images": [
+          "P2",
+          "M1",
+          "P2"
+        ],
+        "creator_comatch": {},
+        "target_graph": {
+          "nodes": [
+            "C",
+            "M1",
+            "P2",
+            "V1",
+            "V2",
+            "V4"
+          ],
+          "edges": [
+            "[\"C\",\"count\",\"V4\"]",
+            "[\"M1\",\"nr\",\"V1\"]",
+            "[\"P2\",\"follower\",\"P2\"]",
+            "[\"P2\",\"has\",\"M1\"]",
+            "[\"P2\",\"next\",\"P2\"]",
+            "[\"P2\",\"nr\",\"V2\"]"
+          ]
+        },
+        "edge_recreated": [
+          "[\"P2\",\"has\",\"M1\"]"
+        ],
+        "target": "2|0|2000"
+      }
+    },
+    "prior_native_counts": {
+      "anchor_maps": 5406,
+      "collapse_commuting_diagrams": 3816,
+      "comatch_entries": 8938,
+      "comatches": 3816,
+      "full_pattern_maps": 10812,
+      "match_edge_entries": 27480,
+      "morphism_edge_entries": 121645,
+      "morphism_node_entries": 89784,
+      "morphisms": 9222,
+      "property_representative_agreement": 1590,
+      "property_representatives": 1590
+    },
+    "authority": {
+      "production": false,
+      "authorizes_new_execution": false,
+      "mdp_hold": "UNCHANGED"
+    }
+  },
+  "tests": [
+    {
+      "name": "missing matched edge",
+      "expected": "witness matched_edges",
+      "actual": "witness matched_edges",
+      "rejected": true
+    },
+    {
+      "name": "missing guard",
+      "expected": "witness conditions",
+      "actual": "witness conditions",
+      "rejected": true
+    },
+    {
+      "name": "false guard",
+      "expected": "witness conditions",
+      "actual": "witness conditions",
+      "rejected": true
+    },
+    {
+      "name": "off-graph Boolean promoted to stored",
+      "expected": "witness conditions",
+      "actual": "witness conditions",
+      "rejected": true
+    },
+    {
+      "name": "recreated edge treated as survivor",
+      "expected": "witness survivor_edges",
+      "actual": "witness survivor_edges",
+      "rejected": true
+    },
+    {
+      "name": "missing recreated edge",
+      "expected": "witness edge_recreated",
+      "actual": "witness edge_recreated",
+      "rejected": true
+    },
+    {
+      "name": "invented creator",
+      "expected": "witness creator_comatch",
+      "actual": "witness creator_comatch",
+      "rejected": true
+    },
+    {
+      "name": "missing creator",
+      "expected": "witness creator_comatch",
+      "actual": "witness creator_comatch",
+      "rejected": true
+    },
+    {
+      "name": "wrong singleton target",
+      "expected": "target effect correspondence",
+      "actual": "target effect correspondence",
+      "rejected": true
+    },
+    {
+      "name": "invented bypass edge",
+      "expected": "witness created_edges",
+      "actual": "witness created_edges",
+      "rejected": true
+    },
+    {
+      "name": "removed node treated as survivor",
+      "expected": "witness survivor_nodes",
+      "actual": "witness survivor_nodes",
+      "rejected": true
+    },
+    {
+      "name": "anchor substitution",
+      "expected": "witness anchor_nodes",
+      "actual": "witness anchor_nodes",
+      "rejected": true
+    },
+    {
+      "name": "wrong target graph",
+      "expected": "witness target_graph",
+      "actual": "witness target_graph",
+      "rejected": true
+    },
+    {
+      "name": "NAC blocks repeated creation",
+      "expected": "inadmissible match",
+      "actual": "inadmissible match",
+      "rejected": true
+    },
+    {
+      "name": "held message blocks deletion",
+      "expected": "inadmissible match",
+      "actual": "inadmissible match",
+      "rejected": true
+    },
+    {
+      "name": "false forwarding guard",
+      "expected": "inadmissible match",
+      "actual": "inadmissible match",
+      "rejected": true
+    },
+    {
+      "name": "wrong process binding",
+      "expected": "inadmissible match",
+      "actual": "inadmissible match",
+      "rejected": true
+    },
+    {
+      "name": "missing action",
+      "expected": "carrier census",
+      "actual": "carrier census",
+      "rejected": true
+    },
+    {
+      "name": "wrong target",
+      "expected": "target effect correspondence",
+      "actual": "target effect correspondence",
+      "rejected": true
+    },
+    {
+      "name": "wrong binding",
+      "expected": "occurrence identity",
+      "actual": "occurrence identity",
+      "rejected": true
+    }
+  ],
+  "production": false,
+  "authorizes_new_execution": false,
+  "mdp_hold": "UNCHANGED"
+}
