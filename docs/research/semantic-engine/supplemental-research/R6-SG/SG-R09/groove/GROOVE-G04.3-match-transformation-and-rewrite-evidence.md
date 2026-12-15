@@ -1,0 +1,35 @@
+# G04.3 — Match, transformation, morphism and rewrite evidence
+
+2026-12-15 | Prospective main supplemental research only | MDP-HOLD-001 unchanged.
+
+## 1. Baseline and evidence levels
+G04.2 0ee02988039158837cb7b57b2e3ce7eea7507ed8, ten pinned inputs reread and matched connector-reported blob IDs. G03.3.1 source-derived rule semantics, G03.2a/b differential and compatibility evidence, G03.3.4b native witness receipt and verifier reopened. No fresh native run or native artifact replay. The new executable reconstructs typed simple graph content from the exact frozen semantic carrier, generates structural candidates with explicit conditions, and reconstructs effect partitions. It is not a generic SPO/DPO interpreter or independently compiled grammar. Inherited native counts (10812 full pattern maps, 5406 anchors, 9222 survivor morphisms, 3816 selected comatches and 3816 reconstructed commuting target diagrams) remain separate from reconstructed mathematical witnesses.
+
+## 2. Prospective contract
+Bind each occurrence to exact grammar, effective rewrite semantics, source graph, rule and local element signatures, full match node/edge images, typed algebraic images, application conditions and alias policy. Match maps preserve incidence/types/labels/roles; admission additionally checks injectivity policy, NACs, dangling/identification conditions, algebra and control. For DPO the rule diagram L <- K -> R and gluing/application conditions must be established, not inferred from a SPO effect. SG-R09 König et al. (2018), sections 2–3, distinguishes morphisms, gluing and rewrite constructions. Native G03.2b demonstrates overlapping reader/eraser matches admitted under tested SPO-multi but rejected by DPO, and distinct faithful/sloppy regex behavior. G03.2a shows same input grammar and checkDangling flag do not imply identical historical and modern deletion semantics. No broad categorical theorem follows from these fixtures.
+
+Evidence layers: candidate match; admitted proof; event anchor (restriction, not generally full match); explicit and implicit removals; creations, including re-creation with equal content; survivor map; selected creator comatch (not full RHS); direct target; retained representative with justified bijective node/edge map; commutation on survivor domain; independently checked occurrence. Stored nodes and algebraic images must have distinct namespaces and witnessed typing. Fresh creators require actual target object identity, not just value equality. Historical composite morphism decomposition, general parallel-edge serialization, arbitrary nested quantification, full RHS comatches and creator API defect remain open.
+
+## 3. Executed finite reconstruction
+For each of 1081 frozen modern states reconstruct Counter, Proc, Msg, shared int value nodes, typed flags, next/has/nr/count edges. Enumerate candidate bindings for reachable active rules via explicit graph incidence and guards, compare exact admitted (source,rule,binding) set to 3816 frozen rows. All target contents, source survivor/removal and target survivor/creation partitions checked. This uses the prior source-derived semantics, not an independent native matcher. Candidate denominators are this model's structural candidates before stated conditions, not native raw matcher counts. Anchors are reconstructed node-role sequences (not full native node/edge anchors). Guard records are reconstructed predicates, not native algebraic object images. Semantic keys and simple content triples identify elements only within these reconstructed graphs; do not treat them as native occurrence IDs. No generic merging or new value creation occurs here.
+
+| Rule | Admitted | Process alias | Self occurrence | Recreated edge | Orphan int removed |
+|---|---:|---:|---:|---:|---:|
+| create-msg | 1108 | 0 | 0 | 0 | 0 |
+| del-proc | 850 | 94 | 0 | 0 | 321 |
+| discard | 501 | 0 | 0 | 0 | 96 |
+| forward | 1208 | 34 | 34 | 34 | 0 |
+| leader | 149 | 15 | 0 | 0 | 0 |
+
+Candidate census: {"create-msg":3060,"del-proc":2010,"forward":1858,"leader":1858,"discard":1858}. Rejected: {"create-msg:same-number NAC":1952,"del-proc:structural dangling":1160,"forward:less-than guard":650,"leader:equality guard":1709,"discard:greater-than guard":1357}. All 143 admitted aliased process bindings retained. Four singleton deletions suppress bypass with erased endpoint. No discard2 incidence in this carrier. Aggregate reconstructed node partitions {"removed":1917,"created":1108,"surviving":37001} and edge partitions {"removed":6202,"created":4419,"surviving":49841,"recreated":34} count element entries across occurrences, not unique native graph elements.
+
+## 4. Research-local finding G04.3-L01 — content equality is insufficient for survival
+All 34 modifying self-forward occurrences erase and recreate the has edge with identical content. Source and target content equality therefore does not imply identity survivor mapping. The old has edge must be absent from the survivor domain; new has edge belongs to creation, even though its semantic content triple matches. A difference of content sets alone loses the operation. Record deletion/creation provenance and validate survivor maps against rule semantics. For simple-graph effects distinguish coalescence with a surviving edge from re-creation after explicit erasure. This derives from previous native scoped findings and new exact reconstructed census, not new native evidence.
+
+## 5. Research-local finding G04.3-L02 — admissibility and witness construction have distinct denominators
+Creation NAC and strict structural dangling reject candidate bindings; numeric guard rejection is separately recorded. Source/target equality cannot certify guards, anchors or actual creator identity. Off-graph Boolean truth must not be added as a structural node. Shared value nodes may survive or be garbage-collected as a consequence of object deletion; deleting an object alone does not determine value identity fate. Retain all these fields explicitly. General backend semantics and native evidence restrictions remain in force.
+
+## 6. Verification and limits
+[Prototype](g043-reconstructed-rewrite-witness.js), [receipt](g043-reconstructed-rewrite-witness-receipt.json). Executed exact finite candidate/effect checks and 20 targeted negative controls in V8. Example witness verification compares exact fields against the same reconstruction procedure, not an independent certificate checker; native evidence was checked by earlier separate verifier, not rerun here. Ten source pins checked through connector readback, not independent byte rehash. Node CLI byte-hashing wrapper provided, not separately executed. Candidate reconstruction and simple semantic graph keys rely on frozen profile/invariant assumptions; no arbitrary graph, parallel edge, native map/comatch, control, full RHS or production authorization claims. No new workflow or stage1/production/official OI changes.
+
+Disposition PASS_SCOPED_RECONSTRUCTED_REWRITE_WITNESS_CONTRACT. Next G04.4: closure, property evaluation and completeness.
