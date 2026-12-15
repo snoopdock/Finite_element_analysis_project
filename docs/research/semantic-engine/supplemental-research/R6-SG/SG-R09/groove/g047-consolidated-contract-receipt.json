@@ -1,0 +1,336 @@
+{
+  "schema": "G04.7-consolidated-research-contract-v1",
+  "checkpoint": "140448d587065df4e00fcc44df2747aa30b3bf96",
+  "pins": {
+    "g035-consolidated-capability-boundary.json": "f42a63c39a23ef10712a4652cf2395bce9770c7e",
+    "g041-research-inventory-receipt.json": "b6f0f4d83bd32f9778bae5c2ed20f508e356066b",
+    "g042-identity-correspondence-receipt.json": "119db4c5003a4785d5ffd11a741ca7e17a62a3f9",
+    "g043-reconstructed-rewrite-witness-receipt.json": "5a5586fdc677016da3264d115adea64913a843fc",
+    "g044-reference-closure-and-property-receipt.json": "f9916b4b82304d423c3d6229b98dabae8e8d45ae",
+    "g045-temporal-reference-and-witness-receipt.json": "f1cdd5396102917b32da38c1b86be9cce81da206",
+    "g046-prospective-selection-receipt.json": "a450faa3f0f08e50eb1d6e8e64d416a3b23d308e",
+    "g024e-capability-boundary.json": "d8467411939e297d3ebbc0a7f68e5829686af09d",
+    "g034e-capability-boundary.json": "ddacaf65383460d7367e6b289cb6f3335e4bb26a",
+    "historical-strict-dangling-reference-relation.json": "502296b81330c12f25c8f73930865018dbff3468",
+    "modern-reachable-states.tsv": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+    "modern-reachable-actions.tsv": "91f74937e9d296bde24142bdc0868f638d967ad7",
+    "modern-reachable-support.tsv": "c68692a4c9edaa78fb8644dd4d9c984a67f51817",
+    "modern-reachable-properties.tsv": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+    "modern-reachable-completion.tsv": "7d362ef862ce3152d97277021307be348a9f6919"
+  },
+  "status": "PASS_SCOPED_CONSOLIDATED_RESEARCH_CONTRACT_WITH_INTEGRATION_BLOCKERS",
+  "execution": "V8 functions executed against connector-reported blob IDs; standalone Node CLI not executed; no native replay",
+  "initial_failure": "First inspection used JSON.stringify on row objects; temporal records with identical fields in different insertion order failed. Reopened manifests and selector receipt, established no field-value differences, replaced row comparison with canonical object-key ordering. No writes in failed attempt.",
+  "result": {
+    "pin_links": 96,
+    "unique_pin_names": 34,
+    "directly_read_inputs": 15,
+    "unread_transitive_pins": [
+      "GROOVE-G02.3e-hosted-closure-result.md",
+      "GROOVE-G02.4e-temporal-correspondence-and-qualification-dossier.md",
+      "GROOVE-G03.1-modern-source-and-runtime-reconciliation.md",
+      "GROOVE-G03.2a-hosted-differential-admission-result.md",
+      "GROOVE-G03.2b-hosted-compatibility-result.md",
+      "GROOVE-G03.3.1-modern-carrier-and-rule-derivation.md",
+      "GROOVE-G03.3.3-hosted-closure-result.md",
+      "GROOVE-G03.3.4b-witness-semantics-and-property-quotient.md",
+      "GROOVE-G03.3.4b-witness-semantics-result.json",
+      "GROOVE-G03.3.5-consolidated-closure-dossier.md",
+      "GROOVE-G03.4e-consolidated-modern-temporal-dossier.md",
+      "g024b-temporal-certificates.json",
+      "g024b-temporal-witnesses.json",
+      "g034a-temporal-contract.json",
+      "g034b-reference-certificates.json",
+      "g035-cross-profile-correspondence.js",
+      "g035-cross-profile-correspondence.json",
+      "modern-reachable-summary.json",
+      "verify_modern_witnesses.py"
+    ],
+    "stage_statuses": [
+      "PASS_SCOPED_HISTORICAL_MODERN_QUALIFICATION_WITH_EXCLUSIONS",
+      "PASS_SCOPED_RESEARCH_INVENTORY_CONTRACT",
+      "PASS_SCOPED_IDENTITY_AND_PROJECTION_CONTRACT",
+      "PASS_SCOPED_RECONSTRUCTED_REWRITE_WITNESS_CONTRACT",
+      "PASS_SCOPED_REFERENCE_CLOSURE_AND_PROPERTY_CONTRACT",
+      "PASS_SCOPED_TEMPORAL_REFERENCE_AND_WITNESS_CONTRACT",
+      "PASS_SCOPED_PROSPECTIVE_SELECTION_AND_REFERENCE_VERIFICATION"
+    ],
+    "prior_negative_controls": [
+      29,
+      10,
+      20,
+      14,
+      14,
+      25
+    ],
+    "state_counts": {
+      "historical": 240,
+      "modern": 1081
+    },
+    "occurrence_counts": {
+      "historical": 806,
+      "modern": 3816
+    },
+    "support": 3804,
+    "properties": 1590,
+    "deadlocks": 33,
+    "projection_instability_counts": {
+      "labelled_raw": 224,
+      "labelled_total": 224,
+      "unlabelled_raw": 224,
+      "unlabelled_total": 223
+    },
+    "property_histogram": {
+      "hasLeader": {
+        "0": 541,
+        "1": 540
+      },
+      "hasMsg": {
+        "0": 31,
+        "1": 160,
+        "2": 360,
+        "3": 380,
+        "4": 150
+      },
+      "twoLeaders": {
+        "0": 1081
+      }
+    },
+    "temporal": {
+      "cells": 80,
+      "native": 28,
+      "reference_only": 52,
+      "negative_lasso_records": 19
+    },
+    "selection": {
+      "cases": 324,
+      "accepted": 208,
+      "rejected": 116
+    },
+    "raw_partial_witnesses": 2,
+    "authority": {
+      "production": false,
+      "authorizes_new_execution": false,
+      "mdp_hold": "UNCHANGED"
+    }
+  },
+  "tests": [
+    {
+      "name": "stage pass without authority boundary",
+      "expected": "stage authority or status",
+      "actual": "stage authority or status",
+      "rejected": true
+    },
+    {
+      "name": "nested authority escalation",
+      "expected": "nested authority",
+      "actual": "nested authority",
+      "rejected": true
+    },
+    {
+      "name": "cross-stage binary identity substitution",
+      "expected": "model scope",
+      "actual": "model scope",
+      "rejected": true
+    },
+    {
+      "name": "wrong predecessor pin",
+      "expected": "cross-contract pin conflict",
+      "actual": "cross-contract pin conflict",
+      "rejected": true
+    },
+    {
+      "name": "missing predecessor pin",
+      "expected": "predecessor pin missing",
+      "actual": "predecessor pin missing",
+      "rejected": true
+    },
+    {
+      "name": "missing capability",
+      "expected": "capability inventory",
+      "actual": "capability inventory",
+      "rejected": true
+    },
+    {
+      "name": "erase prior rejection",
+      "expected": "inherited control disposition",
+      "actual": "inherited control disposition",
+      "rejected": true
+    },
+    {
+      "name": "state carrier count preserved but identity duplicated",
+      "expected": "state identity",
+      "actual": "state identity",
+      "rejected": true
+    },
+    {
+      "name": "support row substitution at equal cardinality",
+      "expected": "raw support reconciliation",
+      "actual": "raw support reconciliation",
+      "rejected": true
+    },
+    {
+      "name": "promote occurrence support to occurrence count",
+      "expected": "identity census",
+      "actual": "identity census",
+      "rejected": true
+    },
+    {
+      "name": "erase projected extra support",
+      "expected": "projection support census",
+      "actual": "projection support census",
+      "rejected": true
+    },
+    {
+      "name": "projection instability understated",
+      "expected": "projection stability census",
+      "actual": "projection stability census",
+      "rejected": true
+    },
+    {
+      "name": "self rewrite incorrectly treated as pure observation",
+      "expected": "rewrite identity obligations",
+      "actual": "rewrite identity obligations",
+      "rejected": true
+    },
+    {
+      "name": "native representatives substituted for structural candidates",
+      "expected": "property denominator",
+      "actual": "property denominator",
+      "rejected": true
+    },
+    {
+      "name": "full state discovery promoted to complete expansion",
+      "expected": "expansion census",
+      "actual": "expansion census",
+      "rejected": true
+    },
+    {
+      "name": "unknown promoted to negative satisfaction",
+      "expected": "negative evidence promotion",
+      "actual": "negative evidence promotion",
+      "rejected": true
+    },
+    {
+      "name": "coordinated temporal verdict mutation in G04.5 and G04.6",
+      "expected": "temporal selection scope",
+      "actual": "temporal selection scope",
+      "rejected": true
+    },
+    {
+      "name": "wrong formula scope with unchanged verdict",
+      "expected": "temporal selection scope",
+      "actual": "temporal selection scope",
+      "rejected": true
+    },
+    {
+      "name": "native fairness promoted in selection",
+      "expected": "temporal selection scope",
+      "actual": "temporal selection scope",
+      "rejected": true
+    },
+    {
+      "name": "missing temporal lasso",
+      "expected": "temporal witness coverage",
+      "actual": "temporal witness coverage",
+      "rejected": true
+    },
+    {
+      "name": "premature fair completion",
+      "expected": "partial witness cycle",
+      "actual": "partial witness cycle",
+      "rejected": true
+    },
+    {
+      "name": "wrong partial witness binding",
+      "expected": "partial witness cycle",
+      "actual": "partial witness cycle",
+      "rejected": true
+    },
+    {
+      "name": "native-only silently routed to reference",
+      "expected": "temporal policy matrix",
+      "actual": "temporal policy matrix",
+      "rejected": true
+    },
+    {
+      "name": "unqualified structural operation promoted",
+      "expected": "structural qualification boundary",
+      "actual": "structural qualification boundary",
+      "rejected": true
+    },
+    {
+      "name": "same-size structural plan substitution",
+      "expected": "structural policy matrix",
+      "actual": "structural policy matrix",
+      "rejected": true
+    },
+    {
+      "name": "reference agreement promoted to native verified",
+      "expected": "fallback or provenance promotion",
+      "actual": "fallback or provenance promotion",
+      "rejected": true
+    },
+    {
+      "name": "native failure history erased",
+      "expected": "fallback or provenance promotion",
+      "actual": "fallback or provenance promotion",
+      "rejected": true
+    }
+  ],
+  "readiness": [
+    {
+      "id": "R01",
+      "responsibility": "Immutable input/receipt manifest and trusted schema",
+      "state": "PARTIAL_RESEARCH",
+      "blocking": "Independent byte-hash replay of complete dependency closure, strict schema/parser and trust-root design"
+    },
+    {
+      "id": "R02",
+      "responsibility": "Graph Engine representation and semantic mapping",
+      "state": "PARTIAL_RESEARCH",
+      "blocking": "Typed versioned production graph schema, identity/multiplicity round-trip and repository encoding correspondence"
+    },
+    {
+      "id": "R03",
+      "responsibility": "Operation-specific rewrite/witness interface",
+      "state": "PARTIAL_RESEARCH",
+      "blocking": "Native extraction and independent certificate checks; generic morphisms, full RHS, parallel edges, creator defect"
+    },
+    {
+      "id": "R04",
+      "responsibility": "Exploration/property result semantics",
+      "state": "PARTIAL_RESEARCH",
+      "blocking": "Actual per-run closure/partial-state handling, cancellation, general proof enumeration"
+    },
+    {
+      "id": "R05",
+      "responsibility": "Temporal evidence and acceptance",
+      "state": "PARTIAL_RESEARCH",
+      "blocking": "Native product acceptance checker, structured guards, arbitrary translators, fairness not qualified"
+    },
+    {
+      "id": "R06",
+      "responsibility": "Backend selection and runtime isolation",
+      "state": "PARTIAL_RESEARCH",
+      "blocking": "Runtime admission, operation payload, resource enforcement, authenticated execution evidence, cross-backend schema compatibility"
+    },
+    {
+      "id": "R07",
+      "responsibility": "Independent verification and policy gate",
+      "state": "PARTIAL_RESEARCH",
+      "blocking": "Separate verifier implementation/trust boundary, artifact freshness, end-to-end stale-result and invalid-certificate tests"
+    },
+    {
+      "id": "R08",
+      "responsibility": "Production integration authorization",
+      "state": "BLOCKED",
+      "blocking": "Separate authorization and stage1 integration plan; MDP-HOLD-001 unchanged"
+    }
+  ],
+  "production_readiness": "NOT_READY",
+  "research_programme": "COMPLETE_WITH_EXCLUSIONS",
+  "production": false,
+  "authorizes_new_execution": false,
+  "mdp_hold": "UNCHANGED"
+}
