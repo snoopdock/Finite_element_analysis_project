@@ -1,0 +1,273 @@
+{
+  "schema": "G05.6-consolidated-adoption-review-v1",
+  "status": "REVIEW_COMPLETE_SCOPED_RESEARCH_QUALIFIED_ADOPTION_BLOCKED",
+  "g05_research": "COMPLETE_WITH_EXCLUSIONS",
+  "production_readiness": "NOT_READY",
+  "adoption": "WITHHELD",
+  "research_baseline": "b7359b9db8a2a5461ccf0d75ebb1c9bb854c1e15",
+  "review_input_checkpoint": "bbb399ee9948ba9cc0b8d70c454c23ad3ca43096",
+  "stage1_initial": "88bbb34508afb201f8fde833d2161620d8e5da65",
+  "stage1_review": "1d901d468da03c3b1a74b9729bc2dc4df8cb3ca6",
+  "pins": {
+    "g051-integration-specification.json": "abfd75b768b05b520b01ba5085a8eb42e1fe1ee0",
+    "g052-request-evidence-fixtures-receipt.json": "633f3ffb862e0cc86f4b45c4b4b495dcb5b97ec5",
+    "g053-closure-vertical-slice-receipt.json": "6273528325bccacf78d21bf3d7cf6d73bd061d38",
+    "g054-ctl-vertical-slice-receipt.json": "940d7538f26a106b8ab821fc4a96c6807c11dd7a",
+    "g055-attempt-ledger-receipt.json": "93d602e0a36584e6a40195242d7716c0de1fd05a",
+    "g055-process-probe-receipt.json": "adeab0e55a1d28e6bbe2b78d8e2f8e72e1769c3a",
+    "g056-local-compatibility-receipt.json": "2c10de74a49e41b3797c84247b42bb365f8e5bf1",
+    "g056-import-probe.py": "65748779f786f45818195ae3c831638b0ab98a6f",
+    "g056-research-replay-receipt.json": "5365c7b7861e53dbe01b2d7b8871d0fa2b55bf5e",
+    "g056-research-replay.js": "fbbf2549f492c3b659c3b2ead26f92c174d2cb34",
+    "g052-request-evidence-fixtures.js": "7d06935476cc795e3599d42c4618fb63aa9c73bf"
+  },
+  "authority": {
+    "production": false,
+    "authorizes_new_execution": false,
+    "mdp_hold": "UNCHANGED",
+    "stage1_writes": false,
+    "oi10_authority": "HOLD"
+  },
+  "stage1_source_reconciliation": {
+    "initial": {
+      "graph_engine/model/semantic_graph.py": "b174b838bec42b8a34f721afc0b52ee8824dd975",
+      "graph_engine/model/snapshot_integrity.py": "c2ce596f2b3c5cfe38a82df91fbab98576946506",
+      "graph_engine/__init__.py": "9462e14249eed0335c20a576b7c509b716e1357a",
+      "graph_engine/contracts/__init__.py": "cfd8281b845894b17383d4507a151603903408f5",
+      "graph_engine/queries/__init__.py": "8cf154edd8c782e3ee206121c912e77f29454864",
+      "graph_engine/queries/results.py": "1f8999a867e9cafa2e61477866f356462d99a1b3",
+      "graph_engine/algorithms/__init__.py": "f25088e07463a7be41dea93fe39ce56ec49933a5",
+      "audit_engine/semantic_audit/core/semantic_graph.py": "6063ec2487423089c7e08af7b37ef72d6370f3ad",
+      "audit_engine/semantic_audit/graph/analysis/identity.py": "d98d7c832a49bd1f1fe0f172186d448c796244be",
+      "audit_engine/semantic_audit/graph/analysis/results.py": "ddbfebe12ef4519afb25f17559ef6432862ccddc",
+      "audit_engine/semantic_audit/graph/analysis/engine.py": "8f45666ca9423bc621026a464022da0d3e4ce636",
+      "audit_engine/semantic_audit/graph/service.py": "835eb3eaebe64135cc2bd3d9938598241e4e8b33",
+      "specs/contracts/semantic_verification_contract.yaml": "756f5b58c662e78254e3475e7ec37c183984132c",
+      "specs/contracts/solver_certificate_validation_contract.yaml": "bd8aaa94671368426585b65ba6fce93a30dd3134",
+      "docs/decisions/ADR-036-semantic-verification-boundary.md": "8156c62b7e20c43623c876ca4e611255eb1d7232",
+      "pyproject.toml": "544652a120410c415c21924aa74bf6bd1e895661",
+      "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "691c4a4d372b3e04bd26258c806a5a098d026f8c",
+      "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1a-Test-Factory-16-Construction-Fingerprints-Snapshot-Native-Integrity-49484979566.md": "addebd2cf99ce3bfa61e3833b495e8ac9e0761e9"
+    },
+    "current": {
+      "graph_engine/model/semantic_graph.py": "b174b838bec42b8a34f721afc0b52ee8824dd975",
+      "graph_engine/model/snapshot_integrity.py": "c2ce596f2b3c5cfe38a82df91fbab98576946506",
+      "graph_engine/__init__.py": "9462e14249eed0335c20a576b7c509b716e1357a",
+      "graph_engine/contracts/__init__.py": "cfd8281b845894b17383d4507a151603903408f5",
+      "graph_engine/queries/__init__.py": "8cf154edd8c782e3ee206121c912e77f29454864",
+      "graph_engine/queries/results.py": "1f8999a867e9cafa2e61477866f356462d99a1b3",
+      "graph_engine/algorithms/__init__.py": "f25088e07463a7be41dea93fe39ce56ec49933a5",
+      "audit_engine/semantic_audit/core/semantic_graph.py": "6063ec2487423089c7e08af7b37ef72d6370f3ad",
+      "audit_engine/semantic_audit/graph/analysis/identity.py": "d98d7c832a49bd1f1fe0f172186d448c796244be",
+      "audit_engine/semantic_audit/graph/analysis/results.py": "ddbfebe12ef4519afb25f17559ef6432862ccddc",
+      "audit_engine/semantic_audit/graph/analysis/engine.py": "8f45666ca9423bc621026a464022da0d3e4ce636",
+      "audit_engine/semantic_audit/graph/service.py": "835eb3eaebe64135cc2bd3d9938598241e4e8b33",
+      "specs/contracts/semantic_verification_contract.yaml": "756f5b58c662e78254e3475e7ec37c183984132c",
+      "specs/contracts/solver_certificate_validation_contract.yaml": "bd8aaa94671368426585b65ba6fce93a30dd3134",
+      "docs/decisions/ADR-036-semantic-verification-boundary.md": "8156c62b7e20c43623c876ca4e611255eb1d7232",
+      "pyproject.toml": "544652a120410c415c21924aa74bf6bd1e895661",
+      "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "96203c278fcf6a09fa82900a47c3e736a518a2e8",
+      "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1a-Test-Factory-16-Construction-Fingerprints-Snapshot-Native-Integrity-49484979566.md": "addebd2cf99ce3bfa61e3833b495e8ac9e0761e9"
+    },
+    "implementation_interface_packaging_unchanged": 16,
+    "historical_report_unchanged": 1,
+    "roadmap_changed": 1,
+    "stage_delta": [
+      [
+        "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md",
+        "modified"
+      ],
+      [
+        "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1a-Test-Factory-17-Unified-Traversal-Mutation-Consumer-Conformance-49490358900.md",
+        "added"
+      ],
+      [
+        "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md",
+        "modified"
+      ],
+      [
+        "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py",
+        "modified"
+      ]
+    ],
+    "additional_pins": {
+      "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1a-Test-Factory-17-Unified-Traversal-Mutation-Consumer-Conformance-49490358900.md": "c7fbfaf358118f3e1061ee4d67b3280345a1fcce",
+      "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "191120147d6e1b06a8c0de98a01b0b5a4ba41ceb"
+    },
+    "note": "Source and branch delta inspected; not a new protected validation run."
+  },
+  "main_delta_before_final_records": [
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/GROOVE-G05.1-repository-integration-specification.md",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/GROOVE-G05.2-versioned-request-and-evidence-fixtures.md",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/GROOVE-G05.3-finite-reference-closure-vertical-slice.md",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/GROOVE-G05.4-scoped-ctl-vertical-slice.md",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/GROOVE-G05.5-execution-isolation-and-failure-semantics.md",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g051-integration-specification.json",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g052-request-evidence-fixtures-receipt.json",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g052-request-evidence-fixtures.js",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g053-closure-vertical-slice-receipt.json",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g053-closure-vertical-slice.js",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g053-independent-closure-checker.js",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g053-reference-producer.js",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g054-ctl-vertical-slice-receipt.json",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g054-ctl-vertical-slice.js",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g054-scoped-ctl-certificate.js",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g055-attempt-ledger-receipt.json",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g055-attempt-ledger-runner.js",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g055-attempt-ledger.js",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g055-process-probe-receipt.json",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g055-process-probe.js",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g056-import-probe.py",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g056-local-compatibility-receipt.json",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g056-research-replay-receipt.json",
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g056-research-replay.js"
+  ],
+  "acceptance": [
+    {
+      "id": "A01",
+      "requirement": "Exact input bytes, schema and operation payload bound to request; changed byte, scope, profile or formula rejected",
+      "status": "PASS_SCOPED",
+      "evidence": "G05.2 exact pinned byte/model/request identity and mutation tests",
+      "remaining": "Full repository encoding and external trust root not established."
+    },
+    {
+      "id": "A02",
+      "requirement": "Reject duplicate JSON object keys, unknown fields, wrong scalar types, dangling endpoints, unsupported schema and resource limits",
+      "status": "PASS_SCOPED",
+      "evidence": "G05.2 restricted wire parser and shape/resource controls",
+      "remaining": "Not a general scientific serialization or security parser."
+    },
+    {
+      "id": "A03",
+      "requirement": "Preserve full occurrence rows and role namespaces; reject equal-content occurrence collapse and duplicate IDs",
+      "status": "PASS_SCOPED",
+      "evidence": "G05.2 exact frozen occurrence records and role identity",
+      "remaining": "Identical full rows need separate occurrence discriminator."
+    },
+    {
+      "id": "A04",
+      "requirement": "Detached finite snapshot and producer input isolation; mutation after capture cannot change request or certificate; ordered witness not atomicity proof",
+      "status": "PARTIAL",
+      "evidence": "G05.2 recursive detachment; G05.3 serialized producer-output isolation",
+      "remaining": "No atomic live SemanticGraph capture or concurrent ownership proof."
+    },
+    {
+      "id": "A05",
+      "requirement": "Independent successor oracle and exact reachable carrier/occurrence verification; historical 240/806, modern 1081/3816",
+      "status": "PASS_SCOPED",
+      "evidence": "G05.3 240/806 and 1081/3816 exact carrier and binding comparison",
+      "remaining": "Shared scoped grammar assumptions; no generic/native rewrite certificate."
+    },
+    {
+      "id": "A06",
+      "requirement": "Depth 15 full carrier but 3813 occurrences and 2 open states; UNKNOWN for absence, no premature completion",
+      "status": "PASS_SCOPED",
+      "evidence": "G05.3 actual bounded boundary 15, 1081 discovered/1079 expanded/3813 occurrences, UNKNOWN",
+      "remaining": "Not arbitrary partial temporal acceptance."
+    },
+    {
+      "id": "A07",
+      "requirement": "Exact CTL-03 T satisfaction set and initial verdict; changed same-size set rejected; verify independently of producer",
+      "status": "PASS_SCOPED",
+      "evidence": "G05.4 CTL-03/T exact set 544 and 537 excluded, initial FALSE; rank/complement/worklist",
+      "remaining": "One exact formula and profile; no native or general CTL qualification."
+    },
+    {
+      "id": "A08",
+      "requirement": "Reference result cannot assert native provenance; missing or changed run identity and certificate invalidation distinct",
+      "status": "PARTIAL",
+      "evidence": "G05.4/G05.5 native claim rejection and exact attempt/dependency consistency",
+      "remaining": "G05.6-L01 relabelled valid certificate accepted; provenance not fresh or authenticated."
+    },
+    {
+      "id": "A09",
+      "requirement": "Separate timeout, cancellation, unsupported, partial, invalid, disagreement; no automatic retry or budget increase",
+      "status": "PARTIAL",
+      "evidence": "G05.5 23 lifecycle cases, 7 controls and real synthetic subprocess probe; G05.6 replay",
+      "remaining": "G05.6-L02 malformed surrogate leaves RUNNING; no end-to-end scheduler/process-tree isolation."
+    },
+    {
+      "id": "A10",
+      "requirement": "Replayed response for changed request/snapshot rejected; deterministic repeat same input; no policy or publication side effects",
+      "status": "PASS_SCOPED",
+      "evidence": "G05.5 distinct attempts, changed request/snapshot rejected, equal mathematical payload; G05.6 exact replay",
+      "remaining": "No persistent replay protection; no production side effects tested because no production call path."
+    },
+    {
+      "id": "A11",
+      "requirement": "Dependency-direction and import tests; existing public class identity, package metadata and protected source/test inventory unchanged",
+      "status": "PARTIAL",
+      "evidence": "G05.6 16/16 implementation/interface/package pins unchanged; exact 10-file local import probe",
+      "remaining": "Whole installed package, transitive consumer/dependency census, protected suite not run; separate stage1 cumulative gate changed."
+    },
+    {
+      "id": "A12",
+      "requirement": "Readiness review with actual run evidence and separately authorized branch/adoption decision; no automatic promotion",
+      "status": "REVIEW_COMPLETE_ADOPTION_WITHHELD",
+      "evidence": "G05.6 readiness review and explicit blocked adoption disposition",
+      "remaining": "Separate owner authorization and protected hold resolution required before production changes."
+    }
+  ],
+  "prior_controls": {
+    "G052": 36,
+    "G053": 17,
+    "G054": 21,
+    "G055": 7,
+    "total": 81,
+    "meaning": "prior records reconciled, not all rerun"
+  },
+  "new_execution": {
+    "ledger_exact_replay_digest": "90e933ea5563914ddfb7ed7fc6bf633f5f92aac316a5974986d7a30588fc05e7",
+    "ledger_outcomes": 23,
+    "ledger_rejections": 7,
+    "local_import_checks": 10,
+    "local_import_source_files": 10,
+    "local_child_replay": 7,
+    "new_residual_discriminators": 2
+  },
+  "findings": [
+    {
+      "id": "G05.6-L01",
+      "kind": "DEMONSTRATED_FIXTURE_BOUNDARY_LIMIT",
+      "observation": "Relabelled previous mathematically valid certificate accepted for new attempt when transport COMPLETE is trusted. No new temporal producer call for relabelled payload.",
+      "old_attempt": "fixture-old",
+      "new_attempt": "fixture-relabelled",
+      "certificate": "VALID_WITHIN_SCOPE",
+      "truth": "FALSE",
+      "verified_native": false,
+      "meaning": "Exact mathematical result remains correct; fresh execution provenance is not established by caller-controlled attempt labels."
+    },
+    {
+      "id": "G05.6-L02",
+      "kind": "DEMONSTRATED_RESEARCH_LEDGER_DEFECT",
+      "observation": "Unpaired UTF-16 surrogate in supplied wire throws during byte counting before terminal state is recorded.",
+      "error": "invalid surrogate",
+      "state_after_error": "RUNNING",
+      "subsequent_same_attempt_certificate": "VALID_WITHIN_SCOPE",
+      "meaning": "Failure-to-terminal transition not total for malformed string input; use bounded byte transport and catch/classify pre-verification failures. No production path or native bypass demonstrated."
+    }
+  ],
+  "blockers": [
+    "Production repository encoding/adapter payload and canonical graph correspondence",
+    "Atomic capture and live ownership",
+    "Complete provenance and authenticated attempt/transport binding",
+    "Total failure classification for malformed bytes and strings",
+    "Integrated full reference child execution, verifier deadline, streaming/resource and process-tree isolation",
+    "Whole-checkout import/installed-package and protected validation compatibility",
+    "General native rewrite/temporal/fairness/morphism qualification retained from G03–G04",
+    "Separate owner adoption authorization and OI-10 hold; MDP-HOLD-001 remains suspended"
+  ],
+  "recommended_next": {
+    "research": "Optional separately scoped non-production hardening: correct ledger defect, introduce supervisor-owned attempt provenance and bounded byte transport, run integrated full CTL pipeline in child and separate verifier; retain G05 historical receipts.",
+    "mdp": "Owner may explicitly resume M1d-B16 / SG-P08 under MDP-HOLD-001; optional GROOVE work need not precede resumption.",
+    "automatic_adoption": false
+  },
+  "limitations": [
+    "Local source subset reconstructed from connector text; actual Git blob identities checked before import; direct clone DNS unavailable.",
+    "Whole package installation, complete caller/import census and full protected tests not executed.",
+    "Local compatibility receipt transcribed from observed output, exact probe source hash matched.",
+    "Committed G05.5 ledger replay in V8; standalone JS runner not executed as Node process; only synthetic child probe actually replayed under Node.",
+    "No new native JVM campaign, complete transitive dependency byte replay or production runtime proof.",
+    "Readiness categories and proposed next programme are engineering judgement, not owner approval."
+  ]
+}
