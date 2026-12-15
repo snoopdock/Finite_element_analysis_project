@@ -1,0 +1,106 @@
+{
+  "schema": "G05.6-local-compatibility-probe-v1",
+  "stage1_checkpoint": "1d901d468da03c3b1a74b9729bc2dc4df8cb3ca6",
+  "python": "3.13.5",
+  "source_sha256": "9b348f84f57138a3e7befd6d85987d357eecdcce41e380b5d22b108ad1973dff",
+  "source_git_blob": "65748779f786f45818195ae3c831638b0ab98a6f",
+  "source_records": {
+    "graph_engine/model/semantic_graph.py": {
+      "git_blob": "b174b838bec42b8a34f721afc0b52ee8824dd975",
+      "sha256": "fb191425cdb91742d0153b36335f7dca6fb4e384cbd0b3fd3c1640c59d1da6e2"
+    },
+    "graph_engine/model/__init__.py": {
+      "git_blob": "9f038d871d3590d30b7256b08a5c5950ac70395f",
+      "sha256": "3fa9c12063493851cd02de75abd64bbf6613382a6a45a54f61e32ed6e3683b69"
+    },
+    "graph_engine/__init__.py": {
+      "git_blob": "9462e14249eed0335c20a576b7c509b716e1357a",
+      "sha256": "1227a28118588d0dbb2b507c88934ac43da720e95b4566503e44e26c3822884d"
+    },
+    "graph_engine/contracts/__init__.py": {
+      "git_blob": "cfd8281b845894b17383d4507a151603903408f5",
+      "sha256": "7c8308fac211769a82d3c4617447a48e7bfe6cf4c84bcf9caa65a054847c7c09"
+    },
+    "graph_engine/queries/__init__.py": {
+      "git_blob": "8cf154edd8c782e3ee206121c912e77f29454864",
+      "sha256": "04238e1972168a2df5cbad1e22d45e7c62f7cb61b29a2894199da7951345b0d5"
+    },
+    "graph_engine/queries/results.py": {
+      "git_blob": "1f8999a867e9cafa2e61477866f356462d99a1b3",
+      "sha256": "eeaeb94bc44563baa77b2d43d58283c6ed148d25ec9ae2bad1e30f3a24271f07"
+    },
+    "graph_engine/algorithms/__init__.py": {
+      "git_blob": "f25088e07463a7be41dea93fe39ce56ec49933a5",
+      "sha256": "964ff5d60cc95dd9897feed13283fd8d73359f82ecebb3d77ca8099191420f87"
+    },
+    "audit_engine/__init__.py": {
+      "git_blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    "audit_engine/semantic_audit/__init__.py": {
+      "git_blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    "audit_engine/semantic_audit/core/semantic_graph.py": {
+      "git_blob": "6063ec2487423089c7e08af7b37ef72d6370f3ad",
+      "sha256": "5c9b7260eda05df25aebb35d3802170801a339e7a3046de42418f53661979618"
+    }
+  },
+  "checks": [
+    "10 source byte pins",
+    "neutral static imports",
+    "neutral imports do not load audit",
+    "3 exact legacy class identities",
+    "module paths bound to subset",
+    "parallel edges and self-loop retained",
+    "duplicate node rejected",
+    "dangling endpoint rejected",
+    "query export identity and projection",
+    "no eager native backend imports"
+  ],
+  "scope": "isolated source subset, not installed package",
+  "process_replay": {
+    "node": "v22.16.0",
+    "platform": "linux",
+    "source_sha256": "bdae1d79fbc952abaf24203f426d187f03358cd8156c4a6dd451916e7cd433ac",
+    "outcomes": [
+      "COMPLETE",
+      "TIMEOUT",
+      "CANCELLED",
+      "RESOURCE_LIMIT",
+      "ERROR",
+      "INVALID_OUTPUT",
+      "COMPLETE"
+    ],
+    "received_bytes": [
+      34,
+      6,
+      6,
+      8192,
+      21,
+      9,
+      34
+    ],
+    "all_reaped": true,
+    "signals": [
+      null,
+      "SIGKILL",
+      "SIGKILL",
+      "SIGKILL",
+      null,
+      null,
+      null
+    ]
+  },
+  "limitations": [
+    "Direct clone failed DNS; reconstructed selected source text and verified exact Git blob before import; initial model transcription differed and was corrected before execution.",
+    "core/__init__.py lookup returned 404; namespace import tested in isolated subset, not whole checkout",
+    "local receipt manually transcribed; probe source independently hash-matched",
+    "synthetic process probe replay only; no full CTL subprocess or installed wheel"
+  ],
+  "production": false,
+  "authorizes_new_execution": false,
+  "mdp_hold": "UNCHANGED",
+  "stage1_writes": false,
+  "oi10_authority": "HOLD"
+}
