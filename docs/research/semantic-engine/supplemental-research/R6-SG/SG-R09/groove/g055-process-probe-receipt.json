@@ -1,0 +1,102 @@
+{
+  "schema": "G05.5-local-process-probe-v1",
+  "execution": "Actual local Node.js v22.16.0 Linux child processes, not V8 simulation",
+  "node": "v22.16.0",
+  "platform": "linux",
+  "limits": {
+    "timeout_ms": 2000,
+    "output_bytes": 4096
+  },
+  "source_sha256": "bdae1d79fbc952abaf24203f426d187f03358cd8156c4a6dd451916e7cd433ac",
+  "source_git_blob": "119043b64cf9ebb748da418b25c59cf3a73087a2",
+  "rows": [
+    {
+      "mode": "ok",
+      "status": "COMPLETE",
+      "code": 0,
+      "signal": null,
+      "ready": false,
+      "bytes": 34,
+      "body": {
+        "value": "fixture",
+        "child_only": 1
+      },
+      "reaped": true
+    },
+    {
+      "mode": "timeout",
+      "status": "TIMEOUT",
+      "code": null,
+      "signal": "SIGKILL",
+      "ready": true,
+      "bytes": 6,
+      "body": null,
+      "reaped": true
+    },
+    {
+      "mode": "cancel",
+      "status": "CANCELLED",
+      "code": null,
+      "signal": "SIGKILL",
+      "ready": true,
+      "bytes": 6,
+      "body": null,
+      "reaped": true
+    },
+    {
+      "mode": "overflow",
+      "status": "RESOURCE_LIMIT",
+      "code": null,
+      "signal": "SIGKILL",
+      "ready": false,
+      "bytes": 8192,
+      "body": null,
+      "reaped": true
+    },
+    {
+      "mode": "crash",
+      "status": "ERROR",
+      "code": 7,
+      "signal": null,
+      "ready": false,
+      "bytes": 21,
+      "body": null,
+      "reaped": true
+    },
+    {
+      "mode": "truncated",
+      "status": "INVALID_OUTPUT",
+      "code": 0,
+      "signal": null,
+      "ready": false,
+      "bytes": 9,
+      "body": null,
+      "reaped": true
+    },
+    {
+      "mode": "ok",
+      "status": "COMPLETE",
+      "code": 0,
+      "signal": null,
+      "ready": false,
+      "bytes": 34,
+      "body": {
+        "value": "fixture",
+        "child_only": 1
+      },
+      "reaped": true
+    }
+  ],
+  "limitations": [
+    "synthetic single child; no CTL/GROOVE subprocess",
+    "output threshold detected after chunk arrival; not a hard pipe/memory cap",
+    "no process-tree cleanup, adversarial sandbox, race qualification or CPU/memory enforcement",
+    "ordinary JSON.parse in synthetic probe, not production admission",
+    "manual transcription of local receipt; source byte hash matched independently"
+  ],
+  "production": false,
+  "authorizes_new_execution": false,
+  "mdp_hold": "UNCHANGED",
+  "stage1_writes": false,
+  "oi10_authority": "HOLD"
+}
