@@ -1,0 +1,281 @@
+{
+  "schema": "G05.1-integration-specification-draft-v1",
+  "status": "SPECIFICATION_RECORDED_NOT_IMPLEMENTED",
+  "main_checkpoint": "b7359b9db8a2a5461ccf0d75ebb1c9bb854c1e15",
+  "stage1_read_only_checkpoint": "88bbb34508afb201f8fde833d2161620d8e5da65",
+  "stage1_source_pins": {
+    "graph_engine/model/semantic_graph.py": "b174b838bec42b8a34f721afc0b52ee8824dd975",
+    "graph_engine/model/snapshot_integrity.py": "c2ce596f2b3c5cfe38a82df91fbab98576946506",
+    "graph_engine/__init__.py": "9462e14249eed0335c20a576b7c509b716e1357a",
+    "graph_engine/contracts/__init__.py": "cfd8281b845894b17383d4507a151603903408f5",
+    "graph_engine/queries/__init__.py": "8cf154edd8c782e3ee206121c912e77f29454864",
+    "graph_engine/queries/results.py": "1f8999a867e9cafa2e61477866f356462d99a1b3",
+    "graph_engine/algorithms/__init__.py": "f25088e07463a7be41dea93fe39ce56ec49933a5",
+    "audit_engine/semantic_audit/core/semantic_graph.py": "6063ec2487423089c7e08af7b37ef72d6370f3ad",
+    "audit_engine/semantic_audit/graph/analysis/identity.py": "d98d7c832a49bd1f1fe0f172186d448c796244be",
+    "audit_engine/semantic_audit/graph/analysis/results.py": "ddbfebe12ef4519afb25f17559ef6432862ccddc",
+    "audit_engine/semantic_audit/graph/analysis/engine.py": "8f45666ca9423bc621026a464022da0d3e4ce636",
+    "audit_engine/semantic_audit/graph/service.py": "835eb3eaebe64135cc2bd3d9938598241e4e8b33",
+    "specs/contracts/semantic_verification_contract.yaml": "756f5b58c662e78254e3475e7ec37c183984132c",
+    "specs/contracts/solver_certificate_validation_contract.yaml": "bd8aaa94671368426585b65ba6fce93a30dd3134",
+    "docs/decisions/ADR-036-semantic-verification-boundary.md": "8156c62b7e20c43623c876ca4e611255eb1d7232",
+    "pyproject.toml": "544652a120410c415c21924aa74bf6bd1e895661",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "691c4a4d372b3e04bd26258c806a5a098d026f8c",
+    "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1a-Test-Factory-16-Construction-Fingerprints-Snapshot-Native-Integrity-49484979566.md": "addebd2cf99ce3bfa61e3833b495e8ac9e0761e9"
+  },
+  "main_source_pins": {
+    "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/GROOVE-G04.7-consolidated-contract-and-integration-readiness.md": "5ca1057bf894b6b5b621a120ceb9d079780324da",
+    "docs/research/semantic-engine/S12-LR1-architectural-reconciliation.md": "24446058fa05f0f4af8fd6bbeffbeb9fba6eb0cb",
+    "docs/research/mathematical-development/MDP-M1d-B15-suspension-and-resumption.md": "b09bcf843ff2384d74a099a8419bbc69cb1ca764"
+  },
+  "authority": {
+    "production": false,
+    "authorizes_new_execution": false,
+    "mdp_hold": "UNCHANGED",
+    "stage1_writes": false,
+    "oi10_authority": "HOLD"
+  },
+  "scope": {
+    "first_model": "frozen_original_grammar",
+    "versions": [
+      "historical",
+      "modern"
+    ],
+    "operations": [
+      "verify_finite_reachable_relation",
+      "evaluate_frozen_ctl_cell"
+    ],
+    "first_temporal_cell": {
+      "version": "modern",
+      "id": "CTL-03",
+      "formula": "AF hasLeader",
+      "ast": [
+        "AF",
+        "hasLeader"
+      ],
+      "profile": "T",
+      "route": "FINITE_REFERENCE",
+      "expected_initial": false,
+      "expected_set_count": 544
+    },
+    "excludes": [
+      "arbitrary_rewrite",
+      "native_runtime_dispatch",
+      "native_ltl",
+      "native_fairness",
+      "general_graph_isomorphism",
+      "scientific_claim_verification",
+      "audit_policy_or_publication",
+      "new_production_namespace"
+    ]
+  },
+  "request_draft": {
+    "schema_version": "finite_relation_request/v1-proposed",
+    "model_ref": {
+      "research_checkpoint": "b7359b9db8a2a5461ccf0d75ebb1c9bb854c1e15",
+      "version": "modern",
+      "grammar_sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71",
+      "effective_scope_manifest": {
+        "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g035-consolidated-capability-boundary.json",
+        "git_blob_sha1": "f42a63c39a23ef10712a4652cf2395bce9770c7e"
+      },
+      "input_refs": [
+        {
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/modern-reachable-states.tsv",
+          "git_blob_sha1": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90"
+        },
+        {
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/modern-reachable-actions.tsv",
+          "git_blob_sha1": "91f74937e9d296bde24142bdc0868f638d967ad7"
+        },
+        {
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/modern-reachable-properties.tsv",
+          "git_blob_sha1": "930ff557f5e2dbb4035be7659214ddf70f14e634"
+        },
+        {
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/modern-reachable-completion.tsv",
+          "git_blob_sha1": "7d362ef862ce3152d97277021307be348a9f6919"
+        }
+      ]
+    },
+    "operation": {
+      "kind": "evaluate_frozen_ctl_cell",
+      "formula_id": "CTL-03",
+      "formula": "AF hasLeader",
+      "ast": [
+        "AF",
+        "hasLeader"
+      ],
+      "relation_profile": "T",
+      "initial_state": "1234|0|0000",
+      "fairness": "NONE"
+    },
+    "route_policy": "REFERENCE_ONLY",
+    "required_certificate": "EXACT_SATISFACTION_SET_AND_VERIFIED_CLOSURE",
+    "request_digest": null,
+    "resource_policy": "REQUIRES_SEPARATE_BOUNDED_EXECUTION_SPECIFICATION",
+    "dispatchable": false
+  },
+  "identity_lanes": [
+    "source_artifact",
+    "semantic_graph_content",
+    "detached_ordered_snapshot",
+    "state_semantic_key",
+    "graph_local_element",
+    "transition_occurrence",
+    "relation_support",
+    "request_digest",
+    "execution_attempt",
+    "certificate_digest"
+  ],
+  "status_axes": {
+    "request_admission": [
+      "ELIGIBLE",
+      "REJECTED"
+    ],
+    "execution": [
+      "NOT_RUN",
+      "COMPLETE",
+      "PARTIAL",
+      "TIMEOUT",
+      "CANCELLED",
+      "UNSUPPORTED",
+      "ERROR"
+    ],
+    "mathematical_truth": [
+      "TRUE",
+      "FALSE",
+      "UNKNOWN",
+      "NOT_APPLICABLE"
+    ],
+    "certificate": [
+      "NOT_CHECKED",
+      "VALID_WITHIN_SCOPE",
+      "INVALID",
+      "INSUFFICIENT",
+      "STALE",
+      "DISAGREEMENT"
+    ],
+    "native_provenance": [
+      "NOT_APPLICABLE",
+      "UNVERIFIED",
+      "VERIFIED_WITHIN_SCOPE"
+    ],
+    "audit_policy": "EXTERNAL_NO_EFFECT"
+  },
+  "acceptance": [
+    {
+      "id": "A01",
+      "requirement": "Exact input bytes, schema and operation payload bound to request; changed byte, scope, profile or formula rejected",
+      "gate": "G05.2",
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "A02",
+      "requirement": "Reject duplicate JSON object keys, unknown fields, wrong scalar types, dangling endpoints, unsupported schema and resource limits",
+      "gate": "G05.2",
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "A03",
+      "requirement": "Preserve full occurrence rows and role namespaces; reject equal-content occurrence collapse and duplicate IDs",
+      "gate": "G05.2",
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "A04",
+      "requirement": "Detached finite snapshot and producer input isolation; mutation after capture cannot change request or certificate; ordered witness not atomicity proof",
+      "gate": "G05.2",
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "A05",
+      "requirement": "Independent successor oracle and exact reachable carrier/occurrence verification; historical 240/806, modern 1081/3816",
+      "gate": "G05.3",
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "A06",
+      "requirement": "Depth 15 full carrier but 3813 occurrences and 2 open states; UNKNOWN for absence, no premature completion",
+      "gate": "G05.3",
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "A07",
+      "requirement": "Exact CTL-03 T satisfaction set and initial verdict; changed same-size set rejected; verify independently of producer",
+      "gate": "G05.4",
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "A08",
+      "requirement": "Reference result cannot assert native provenance; missing or changed run identity and certificate invalidation distinct",
+      "gate": "G05.4",
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "A09",
+      "requirement": "Separate timeout, cancellation, unsupported, partial, invalid, disagreement; no automatic retry or budget increase",
+      "gate": "G05.5",
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "A10",
+      "requirement": "Replayed response for changed request/snapshot rejected; deterministic repeat same input; no policy or publication side effects",
+      "gate": "G05.5",
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "A11",
+      "requirement": "Dependency-direction and import tests; existing public class identity, package metadata and protected source/test inventory unchanged",
+      "gate": "G05.6",
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "A12",
+      "requirement": "Readiness review with actual run evidence and separately authorized branch/adoption decision; no automatic promotion",
+      "gate": "G05.6",
+      "status": "PLANNED_NOT_EXECUTED"
+    }
+  ],
+  "gates": [
+    [
+      "G05.1",
+      "Source-grounded specification",
+      "COMPLETE_SPECIFICATION"
+    ],
+    [
+      "G05.2",
+      "Detached versioned request and evidence schema fixtures",
+      "PENDING"
+    ],
+    [
+      "G05.3",
+      "Frozen finite relation/closure vertical slice",
+      "PENDING"
+    ],
+    [
+      "G05.4",
+      "Scoped CTL vertical slice and separate checker",
+      "PENDING"
+    ],
+    [
+      "G05.5",
+      "Runtime failure, stale evidence and isolation controls",
+      "PENDING"
+    ],
+    [
+      "G05.6",
+      "Integration qualification and adoption review",
+      "PENDING"
+    ]
+  ],
+  "limitations": [
+    "Source inspection only; no code execution or new mathematical experiment",
+    "Some large development reports and orchestration source read selectively; no exhaustive callers/import/package census",
+    "Failed guessed path graph_engine/model/identity.py corrected to audit_engine/semantic_audit/graph/analysis/identity.py",
+    "Existing ordered witness assumes stable synchronous ordinary content; not an atomic capture proof",
+    "New wire/schema names, gate sequence and status labels are proposals; not normative existing contracts",
+    "GitHub-reported blobs, not independent byte rehash; draft request digest intentionally absent",
+    "No official OI ledger change or MDP resumption"
+  ]
+}
