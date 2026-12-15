@@ -1,0 +1,1027 @@
+{
+  "schema": "G05.5-execution-isolation-research-v1",
+  "checkpoint": "a6ceeeff6297746c7247b2fa8e60a2ecd0ef6b6c",
+  "probeCheckpoint": "67b879427ada25aee80ab53b8c79c5c9f5b2181f",
+  "stage1_read_only_checkpoint": "1d901d468da03c3b1a74b9729bc2dc4df8cb3ca6",
+  "pins": {
+    "g052-request-evidence-fixtures.js": "7d06935476cc795e3599d42c4618fb63aa9c73bf",
+    "g051-integration-specification.json": "abfd75b768b05b520b01ba5085a8eb42e1fe1ee0",
+    "g047-consolidated-contract-receipt.json": "a0522ebf60c244b20c516c4498a62516c505b8cd",
+    "g035-consolidated-capability-boundary.json": "f42a63c39a23ef10712a4652cf2395bce9770c7e",
+    "modern-reachable-states.tsv": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+    "modern-reachable-actions.tsv": "91f74937e9d296bde24142bdc0868f638d967ad7",
+    "modern-reachable-properties.tsv": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+    "modern-reachable-completion.tsv": "7d362ef862ce3152d97277021307be348a9f6919",
+    "historical-strict-dangling-reference-relation.json": "502296b81330c12f25c8f73930865018dbff3468",
+    "g044-reference-closure-and-property.js": "966a06735308015abfbc2f6d3ed5961e4be9bb18",
+    "g043-reconstructed-rewrite-witness.js": "da084aff3a5718b823dcb2c991997ef25c7171c0",
+    "g053-reference-producer.js": "9da032369c43c6bb8e050f5572c3a9d5e03303d7",
+    "g053-independent-closure-checker.js": "bd06e6794346bbde0c5e47b468afb65cb25e27aa",
+    "g054-scoped-ctl-certificate.js": "4bd84e1ef4e75ffbb4313d472dde93d55211bf06",
+    "g054-ctl-vertical-slice-receipt.json": "940d7538f26a106b8ab821fc4a96c6807c11dd7a",
+    "g055-process-probe.js": "119043b64cf9ebb748da418b25c59cf3a73087a2",
+    "g055-process-probe-receipt.json": "adeab0e55a1d28e6bbe2b78d8e2f8e72e1769c3a"
+  },
+  "sourceRecords": {
+    "g052-request-evidence-fixtures.js": {
+      "blob": "7d06935476cc795e3599d42c4618fb63aa9c73bf",
+      "sha256": "5166e374afe7dbf18ee3e4233b0e630840b3f195a0e9ee854561c6591d8a7824",
+      "bytes": 21849
+    },
+    "g051-integration-specification.json": {
+      "blob": "abfd75b768b05b520b01ba5085a8eb42e1fe1ee0",
+      "sha256": "c8111370b87db4fe2b243fab2c73952b4b2bf2a1a548452fc31e6d2839dd094c",
+      "bytes": 10669
+    },
+    "g047-consolidated-contract-receipt.json": {
+      "blob": "a0522ebf60c244b20c516c4498a62516c505b8cd",
+      "sha256": "e117b7763dd4bae93f3279809e3d24b6863f7d20433d84e75af9e2d6e2d81b59",
+      "bytes": 11862
+    },
+    "g035-consolidated-capability-boundary.json": {
+      "blob": "f42a63c39a23ef10712a4652cf2395bce9770c7e",
+      "sha256": "781465d770ffd6209727dc7f41b4d3c6a19cd4ca8b98f5a68fcf42b61d7bb3ba",
+      "bytes": 10734
+    },
+    "modern-reachable-states.tsv": {
+      "blob": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+      "sha256": "5aab2d6073515e5c519174f0861543eb5d28ab4c345017e9575251688dad6701",
+      "bytes": 59151
+    },
+    "modern-reachable-actions.tsv": {
+      "blob": "91f74937e9d296bde24142bdc0868f638d967ad7",
+      "sha256": "05199c7074864de5b86254e4ddfe46f02a462d63992f574373ae3ca00e2d34a6",
+      "bytes": 136573
+    },
+    "modern-reachable-properties.tsv": {
+      "blob": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+      "sha256": "358f91714dcab769ccbecd4c6ca655d1801bff5454c487d172b2d756b5826579",
+      "bytes": 47242
+    },
+    "modern-reachable-completion.tsv": {
+      "blob": "7d362ef862ce3152d97277021307be348a9f6919",
+      "sha256": "97fac48949c4118f835f35ad233f707a8a9106cb92a768c466a14412e500f225",
+      "bytes": 1288
+    },
+    "historical-strict-dangling-reference-relation.json": {
+      "blob": "502296b81330c12f25c8f73930865018dbff3468",
+      "sha256": "3950217ef0f0c81acf31f01a513b56dceab8cfada84c886135819a03c61541e1",
+      "bytes": 93482
+    },
+    "g044-reference-closure-and-property.js": {
+      "blob": "966a06735308015abfbc2f6d3ed5961e4be9bb18",
+      "sha256": "28768025f5431db2448c48013a3230298ff459f7131b80efca6eee8944b38543",
+      "bytes": 14571
+    },
+    "g043-reconstructed-rewrite-witness.js": {
+      "blob": "da084aff3a5718b823dcb2c991997ef25c7171c0",
+      "sha256": "ed0a0c37388d4e78e4d6d0846858f4ff7a90ddb886164211528d6bee4516cc6b",
+      "bytes": 13256
+    },
+    "g053-reference-producer.js": {
+      "blob": "9da032369c43c6bb8e050f5572c3a9d5e03303d7",
+      "sha256": "9b45efc78ad7a03d59f3bc5cf9a31f13b687b680f0b234b77323946ccb29ad2e",
+      "bytes": 2282
+    },
+    "g053-independent-closure-checker.js": {
+      "blob": "bd06e6794346bbde0c5e47b468afb65cb25e27aa",
+      "sha256": "bc8155924ddfe1162bf2944e614866da5da10666caa3e74356f47eac6914e4c3",
+      "bytes": 6256
+    },
+    "g054-scoped-ctl-certificate.js": {
+      "blob": "4bd84e1ef4e75ffbb4313d472dde93d55211bf06",
+      "sha256": "38a3975a17a74159a9370b630a0307cfa0cadfaa65bec30d16577da691b39d68",
+      "bytes": 12222
+    },
+    "g054-ctl-vertical-slice-receipt.json": {
+      "blob": "940d7538f26a106b8ab821fc4a96c6807c11dd7a",
+      "sha256": "f88b49dec7eb59647b1428816f02046abb5ce5f56ba2755c96f86831132944bf",
+      "bytes": 158314
+    },
+    "g055-process-probe.js": {
+      "blob": "119043b64cf9ebb748da418b25c59cf3a73087a2",
+      "sha256": "bdae1d79fbc952abaf24203f426d187f03358cd8156c4a6dd451916e7cd433ac",
+      "bytes": 3017
+    },
+    "g055-process-probe-receipt.json": {
+      "blob": "adeab0e55a1d28e6bbe2b78d8e2f8e72e1769c3a",
+      "sha256": "b3924dd0f4774111e01087566995ae6ced634f1e8f65d11f804e8a371b85abb7",
+      "bytes": 2416
+    }
+  },
+  "status": "PASS_SCOPED_FAILURE_AND_ATTEMPT_ISOLATION_WITH_RUNTIME_BLOCKERS",
+  "execution": "V8 exact serialized attempt-ledger module and pinned G05.2–G05.4 functions; separate actual Linux Node synthetic child probe; no full CTL subprocess",
+  "policy": {
+    "wire_bytes": 2000000,
+    "automatic_retries": 0
+  },
+  "result": {
+    "outcomes": [
+      {
+        "attempt_id": "fixture-first",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "VALID_WITHIN_SCOPE",
+        "detail": "independent reference verification",
+        "execution": "COMPLETE",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": "fb3a46a63335ba1b7d8d2395baecdc1308287bdad45856bb19e66236ffd12126",
+        "truth": "FALSE",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-second",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "VALID_WITHIN_SCOPE",
+        "detail": "independent reference verification",
+        "execution": "COMPLETE",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": "e3803cebe69e487954b1a25e5576184409ed0a37d3b84124c7bf4c90754503cc",
+        "truth": "FALSE",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-stale-attempt",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "STALE",
+        "detail": "attempt or dependency mismatch",
+        "execution": "COMPLETE",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": "fb3a46a63335ba1b7d8d2395baecdc1308287bdad45856bb19e66236ffd12126",
+        "truth": "UNKNOWN",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-stale-request-digest",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "STALE",
+        "detail": "attempt or dependency mismatch",
+        "execution": "COMPLETE",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": "0ea95959c8a0ae14c643197dc476960e0d44d087896b8263142c54bd61147e7d",
+        "truth": "UNKNOWN",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-stale-snapshot-digest",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "STALE",
+        "detail": "attempt or dependency mismatch",
+        "execution": "COMPLETE",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": "4fcf066e3b85cd84d181f9f50cb415014b676528ecd86b1dbec39443d2246216",
+        "truth": "UNKNOWN",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-stale-closure-digest",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "STALE",
+        "detail": "attempt or dependency mismatch",
+        "execution": "COMPLETE",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": "f95f261eb7f442651f39c5d0349a8b7aafc3aaf2cf2e60d4cac7a05f27cc36f8",
+        "truth": "UNKNOWN",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-stale-closure-attempt",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "STALE",
+        "detail": "attempt or dependency mismatch",
+        "execution": "COMPLETE",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": "dcf4f46048954f592101c9bc45acc502ed65891903d86968536420336a11ba32",
+        "truth": "UNKNOWN",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-stale-profile",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "STALE",
+        "detail": "attempt or dependency mismatch",
+        "execution": "COMPLETE",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": "1b5e57b358afea9aae886febe39ab00a466a248de0d7f8c2beea78688a75bda7",
+        "truth": "UNKNOWN",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-invalid-set",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "INVALID",
+        "detail": "rank set correspondence",
+        "execution": "COMPLETE",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": "84f2f8648ac5e66f4b80eb7be262db70a056cf865510280e55770452ba9fe3d3",
+        "truth": "UNKNOWN",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-disagreement",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "DISAGREEMENT",
+        "detail": "initial verdict",
+        "execution": "COMPLETE",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": "f22cc2a97016f8a1d87faf0e9b62f7c64f83e3d8b2bea794106a7c838d8060e0",
+        "truth": "UNKNOWN",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-native",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "INVALID",
+        "detail": "result authority",
+        "execution": "COMPLETE",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": "f484cd9c0e710075d45d0b62902cde163731d22d66f426b38fc7d21dc8e5f5c2",
+        "truth": "UNKNOWN",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-malformed",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "INVALID",
+        "detail": "duplicate key",
+        "execution": "COMPLETE",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": "d38245cfdb5d2239d67fe2a719312768b668a6928d8d97d04fbce83215e50b44",
+        "truth": "UNKNOWN",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-empty",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "INVALID",
+        "detail": "missing output",
+        "execution": "COMPLETE",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": null,
+        "truth": "UNKNOWN",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-timeout",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "NOT_CHECKED",
+        "detail": null,
+        "execution": "TIMEOUT",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": "b76915a87eb69828062f202dd4e284f0e1abc190eb19ccbfffe7d0ed64d87b22",
+        "truth": "UNKNOWN",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-cancelled",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "NOT_CHECKED",
+        "detail": null,
+        "execution": "CANCELLED",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": "deac14372556bdad20b21a6a3ef23c4ef56506472c22d98243fef076b1acc0b2",
+        "truth": "UNKNOWN",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-resource-limit",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "NOT_CHECKED",
+        "detail": null,
+        "execution": "RESOURCE_LIMIT",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": "1e6598cd83c81e852297f6049aff12dba5074361af2fde3cec009fa50036a906",
+        "truth": "UNKNOWN",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-error",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "NOT_CHECKED",
+        "detail": null,
+        "execution": "ERROR",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": "27c4bacf75b232f8b807eb9239e22c0ab13401baa06768662df42c61a1b41f97",
+        "truth": "UNKNOWN",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-invalid-output",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "INVALID",
+        "detail": null,
+        "execution": "INVALID_OUTPUT",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": "5d09a904b07abdb9002a45c171ffb53b6d2934bb65cd58e1327bce8e3e933ff9",
+        "truth": "UNKNOWN",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-partial",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "INSUFFICIENT",
+        "detail": null,
+        "execution": "PARTIAL",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": "579b988acc62dd6d56807a4d07dcfc12f103b459345fb4b9942652402ce03f2b",
+        "truth": "UNKNOWN",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-unsupported",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "UNSUPPORTED",
+        "detail": null,
+        "execution": "UNSUPPORTED",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": "391d25b9374ec006a010a10d48f0ff9237e4368c921aaffc6b474f65d1d4f1d4",
+        "truth": "UNKNOWN",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-wire-limit",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "NOT_CHECKED",
+        "detail": "wire character precheck",
+        "execution": "RESOURCE_LIMIT",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": null,
+        "truth": "UNKNOWN",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-native-route",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "UNSUPPORTED",
+        "detail": null,
+        "execution": "NOT_RUN",
+        "route": "NATIVE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": null,
+        "truth": "UNKNOWN",
+        "verified_native": false
+      },
+      {
+        "attempt_id": "fixture-after-failures",
+        "authority": {
+          "authorizes_new_execution": false,
+          "mdp_hold": "UNCHANGED",
+          "oi10_authority": "HOLD",
+          "production": false,
+          "stage1_writes": false
+        },
+        "automatic_retries": 0,
+        "budget": {
+          "automatic_retries": 0,
+          "wire_bytes": 2000000
+        },
+        "certificate": "VALID_WITHIN_SCOPE",
+        "detail": "independent reference verification",
+        "execution": "COMPLETE",
+        "route": "REFERENCE_ONLY",
+        "state": "TERMINAL",
+        "submission_digest": "5c86e7effd2167dfb2b87dbf99d87ba26de41c1fee64b9ab8f5aaf8316361a0d",
+        "truth": "FALSE",
+        "verified_native": false
+      }
+    ],
+    "negative": [
+      {
+        "name": "attempt reuse",
+        "expected": "unique attempt",
+        "actual": "unique attempt",
+        "rejected": true
+      },
+      {
+        "name": "budget escalation",
+        "expected": "immutable budget",
+        "actual": "immutable budget",
+        "rejected": true
+      },
+      {
+        "name": "late success after timeout",
+        "expected": "terminal attempt",
+        "actual": "terminal attempt",
+        "rejected": true
+      },
+      {
+        "name": "late success after cancellation",
+        "expected": "terminal attempt",
+        "actual": "terminal attempt",
+        "rejected": true
+      },
+      {
+        "name": "duplicate completion",
+        "expected": "terminal attempt",
+        "actual": "terminal attempt",
+        "rejected": true
+      },
+      {
+        "name": "unknown attempt",
+        "expected": "unknown attempt",
+        "actual": "unknown attempt",
+        "rejected": true
+      },
+      {
+        "name": "partial closure cannot enter exact CTL",
+        "expected": "insufficient closure",
+        "actual": "insufficient closure",
+        "rejected": true
+      }
+    ],
+    "events": [
+      [
+        "fixture-first",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-first",
+        "FINISH",
+        "COMPLETE",
+        "VALID_WITHIN_SCOPE"
+      ],
+      [
+        "fixture-second",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-second",
+        "FINISH",
+        "COMPLETE",
+        "VALID_WITHIN_SCOPE"
+      ],
+      [
+        "fixture-stale-attempt",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-stale-attempt",
+        "FINISH",
+        "COMPLETE",
+        "STALE"
+      ],
+      [
+        "fixture-stale-request-digest",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-stale-request-digest",
+        "FINISH",
+        "COMPLETE",
+        "STALE"
+      ],
+      [
+        "fixture-stale-snapshot-digest",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-stale-snapshot-digest",
+        "FINISH",
+        "COMPLETE",
+        "STALE"
+      ],
+      [
+        "fixture-stale-closure-digest",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-stale-closure-digest",
+        "FINISH",
+        "COMPLETE",
+        "STALE"
+      ],
+      [
+        "fixture-stale-closure-attempt",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-stale-closure-attempt",
+        "FINISH",
+        "COMPLETE",
+        "STALE"
+      ],
+      [
+        "fixture-stale-profile",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-stale-profile",
+        "FINISH",
+        "COMPLETE",
+        "STALE"
+      ],
+      [
+        "fixture-invalid-set",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-invalid-set",
+        "FINISH",
+        "COMPLETE",
+        "INVALID"
+      ],
+      [
+        "fixture-disagreement",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-disagreement",
+        "FINISH",
+        "COMPLETE",
+        "DISAGREEMENT"
+      ],
+      [
+        "fixture-native",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-native",
+        "FINISH",
+        "COMPLETE",
+        "INVALID"
+      ],
+      [
+        "fixture-malformed",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-malformed",
+        "FINISH",
+        "COMPLETE",
+        "INVALID"
+      ],
+      [
+        "fixture-empty",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-empty",
+        "FINISH",
+        "COMPLETE",
+        "INVALID"
+      ],
+      [
+        "fixture-timeout",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-timeout",
+        "FINISH",
+        "TIMEOUT",
+        "NOT_CHECKED"
+      ],
+      [
+        "fixture-cancelled",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-cancelled",
+        "FINISH",
+        "CANCELLED",
+        "NOT_CHECKED"
+      ],
+      [
+        "fixture-resource-limit",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-resource-limit",
+        "FINISH",
+        "RESOURCE_LIMIT",
+        "NOT_CHECKED"
+      ],
+      [
+        "fixture-error",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-error",
+        "FINISH",
+        "ERROR",
+        "NOT_CHECKED"
+      ],
+      [
+        "fixture-invalid-output",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-invalid-output",
+        "FINISH",
+        "INVALID_OUTPUT",
+        "INVALID"
+      ],
+      [
+        "fixture-partial",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-partial",
+        "FINISH",
+        "PARTIAL",
+        "INSUFFICIENT"
+      ],
+      [
+        "fixture-unsupported",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-unsupported",
+        "FINISH",
+        "UNSUPPORTED",
+        "UNSUPPORTED"
+      ],
+      [
+        "fixture-wire-limit",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-wire-limit",
+        "FINISH",
+        "RESOURCE_LIMIT",
+        "NOT_CHECKED"
+      ],
+      [
+        "fixture-native-route",
+        "START",
+        "TERMINAL"
+      ],
+      [
+        "fixture-after-failures",
+        "START",
+        "RUNNING"
+      ],
+      [
+        "fixture-after-failures",
+        "FINISH",
+        "COMPLETE",
+        "VALID_WITHIN_SCOPE"
+      ]
+    ],
+    "partial_closure": {
+      "status": "VERIFIED_PARTIAL_REFERENCE",
+      "states": 1081,
+      "expanded": 1079,
+      "occurrences": 3813,
+      "frontier": [
+        "234|1|4444",
+        "1234|1|4444"
+      ],
+      "deadlocks": [
+        "-|0|0000",
+        "1|1|1000",
+        "2|1|0200",
+        "3|1|0030",
+        "4|1|0004",
+        "2|1|2200",
+        "12|1|2200",
+        "3|1|3030",
+        "13|1|3030",
+        "4|1|4004",
+        "14|1|4004",
+        "3|1|0330",
+        "23|1|0330",
+        "4|1|0404",
+        "24|1|0404",
+        "4|1|0044",
+        "34|1|0044",
+        "3|1|3330",
+        "13|1|3330",
+        "4|1|4404",
+        "14|1|4404",
+        "4|1|4044",
+        "14|1|4044",
+        "4|1|0444",
+        "24|1|0444",
+        "23|1|3330",
+        "24|1|4404",
+        "34|1|4044",
+        "34|1|0444",
+        "4|1|4444",
+        "14|1|4444",
+        "24|1|4444",
+        "34|1|4444"
+      ],
+      "verified_valuation_count": 1081,
+      "leader_exists": "TRUE",
+      "two_leaders_absent": "UNKNOWN",
+      "oracle_bindings": 3813,
+      "native_provenance": "NOT_APPLICABLE",
+      "authority": {
+        "production": false,
+        "authorizes_new_execution": false,
+        "mdp_hold": "UNCHANGED",
+        "stage1_writes": false,
+        "oi10_authority": "HOLD"
+      }
+    },
+    "determinism": {
+      "same_mathematical_payload": true,
+      "distinct_attempt_digest": true,
+      "after_failures_same": true
+    },
+    "process_probe": {
+      "rows": 7,
+      "source_sha256": "bdae1d79fbc952abaf24203f426d187f03358cd8156c4a6dd451916e7cd433ac",
+      "scope": "synthetic subprocess only"
+    },
+    "authority": {
+      "production": false,
+      "authorizes_new_execution": false,
+      "mdp_hold": "UNCHANGED",
+      "stage1_writes": false,
+      "oi10_authority": "HOLD"
+    }
+  },
+  "acceptance": {
+    "A09": "PASS_SCOPED_SYNTHETIC_LIFECYCLE_AND_LOCAL_CHILD_PROBE",
+    "A10": "PASS_SCOPED_FIXTURE_ATTEMPTS_NO_PRODUCTION_EFFECT"
+  },
+  "production": false,
+  "authorizes_new_execution": false,
+  "mdp_hold": "UNCHANGED",
+  "stage1_writes": false,
+  "oi10_authority": "HOLD"
+}
