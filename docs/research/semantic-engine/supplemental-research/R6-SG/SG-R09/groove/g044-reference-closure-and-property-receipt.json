@@ -1,0 +1,563 @@
+{
+  "schema": "G04.4-reference-closure-and-property-contract-v1",
+  "checkpoint": "5882912fa42fedfa6e23855b61ad2c2c75901665",
+  "pins": {
+    "g043-reconstructed-rewrite-witness-receipt.json": "5a5586fdc677016da3264d115adea64913a843fc",
+    "modern-reachable-states.tsv": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+    "modern-reachable-actions.tsv": "91f74937e9d296bde24142bdc0868f638d967ad7",
+    "modern-reachable-properties.tsv": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+    "modern-reachable-completion.tsv": "7d362ef862ce3152d97277021307be348a9f6919",
+    "historical-strict-dangling-reference-relation.json": "502296b81330c12f25c8f73930865018dbff3468",
+    "GROOVE-G03.3.5-consolidated-closure-dossier.md": "cf52e5ba128ad407fa7e1416bf9085c7baf21e7e",
+    "GROOVE-G02.3e-hosted-closure-result.md": "b22b79805b384444c1bb54708219c2b7a3bcc59e",
+    "GROOVE-G03.3.4b-witness-semantics-result.json": "5375f2fa3120a28b7b859277cfc54c6a0686900b",
+    "GROOVE-G03.3.3-hosted-closure-result.md": "0be0e3262bce2af975abda312ada1549d27095fb"
+  },
+  "status": "PASS_SCOPED_REFERENCE_CLOSURE_AND_PROPERTY_CONTRACT",
+  "execution": "V8 function execution against connector-reported blob IDs; standalone Node wrapper not separately executed",
+  "result": {
+    "modern": {
+      "states": 1081,
+      "occurrences": 3816,
+      "deadlocks": 33,
+      "parents": 1080,
+      "max_rank": 15
+    },
+    "historical": {
+      "states": 240,
+      "occurrences": 806,
+      "deadlocks": 1,
+      "max_rank": 15
+    },
+    "sweep": [
+      {
+        "depth": 0,
+        "discovered": 1,
+        "expanded": 0,
+        "occurrences": 0,
+        "open": 1,
+        "false_deadlocks": 1,
+        "verified_deadlocks": 0,
+        "leader_states": 0,
+        "leader_exists": {
+          "value": "UNKNOWN",
+          "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+        },
+        "two_leaders_absent": {
+          "value": "UNKNOWN",
+          "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+        }
+      },
+      {
+        "depth": 1,
+        "discovered": 9,
+        "expanded": 1,
+        "occurrences": 8,
+        "open": 8,
+        "false_deadlocks": 8,
+        "verified_deadlocks": 0,
+        "leader_states": 0,
+        "leader_exists": {
+          "value": "UNKNOWN",
+          "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+        },
+        "two_leaders_absent": {
+          "value": "UNKNOWN",
+          "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+        }
+      },
+      {
+        "depth": 2,
+        "discovered": 36,
+        "expanded": 9,
+        "occurrences": 60,
+        "open": 27,
+        "false_deadlocks": 27,
+        "verified_deadlocks": 0,
+        "leader_states": 0,
+        "leader_exists": {
+          "value": "UNKNOWN",
+          "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+        },
+        "two_leaders_absent": {
+          "value": "UNKNOWN",
+          "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+        }
+      },
+      {
+        "depth": 3,
+        "discovered": 90,
+        "expanded": 36,
+        "occurrences": 201,
+        "open": 54,
+        "false_deadlocks": 54,
+        "verified_deadlocks": 0,
+        "leader_states": 0,
+        "leader_exists": {
+          "value": "UNKNOWN",
+          "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+        },
+        "two_leaders_absent": {
+          "value": "UNKNOWN",
+          "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+        }
+      },
+      {
+        "depth": 4,
+        "discovered": 170,
+        "expanded": 90,
+        "occurrences": 442,
+        "open": 80,
+        "false_deadlocks": 79,
+        "verified_deadlocks": 0,
+        "leader_states": 0,
+        "leader_exists": {
+          "value": "UNKNOWN",
+          "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+        },
+        "two_leaders_absent": {
+          "value": "UNKNOWN",
+          "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+        }
+      },
+      {
+        "depth": 5,
+        "discovered": 281,
+        "expanded": 170,
+        "occurrences": 790,
+        "open": 111,
+        "false_deadlocks": 111,
+        "verified_deadlocks": 1,
+        "leader_states": 15,
+        "leader_exists": {
+          "value": "TRUE",
+          "witness": "1|1|0000",
+          "basis": "VERIFIED_REACHABLE_POSITIVE_WITNESS"
+        },
+        "two_leaders_absent": {
+          "value": "UNKNOWN",
+          "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+        }
+      },
+      {
+        "depth": 6,
+        "discovered": 409,
+        "expanded": 281,
+        "occurrences": 1254,
+        "open": 128,
+        "false_deadlocks": 124,
+        "verified_deadlocks": 1,
+        "leader_states": 47,
+        "leader_exists": {
+          "value": "TRUE",
+          "witness": "1|1|0000",
+          "basis": "VERIFIED_REACHABLE_POSITIVE_WITNESS"
+        },
+        "two_leaders_absent": {
+          "value": "UNKNOWN",
+          "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+        }
+      },
+      {
+        "depth": 7,
+        "discovered": 547,
+        "expanded": 409,
+        "occurrences": 1760,
+        "open": 138,
+        "false_deadlocks": 138,
+        "verified_deadlocks": 5,
+        "leader_states": 105,
+        "leader_exists": {
+          "value": "TRUE",
+          "witness": "1|1|0000",
+          "basis": "VERIFIED_REACHABLE_POSITIVE_WITNESS"
+        },
+        "two_leaders_absent": {
+          "value": "UNKNOWN",
+          "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+        }
+      },
+      {
+        "depth": 8,
+        "discovered": 684,
+        "expanded": 547,
+        "occurrences": 2281,
+        "open": 137,
+        "false_deadlocks": 125,
+        "verified_deadlocks": 5,
+        "leader_states": 187,
+        "leader_exists": {
+          "value": "TRUE",
+          "witness": "1|1|0000",
+          "basis": "VERIFIED_REACHABLE_POSITIVE_WITNESS"
+        },
+        "two_leaders_absent": {
+          "value": "UNKNOWN",
+          "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+        }
+      },
+      {
+        "depth": 9,
+        "discovered": 807,
+        "expanded": 684,
+        "occurrences": 2751,
+        "open": 123,
+        "false_deadlocks": 123,
+        "verified_deadlocks": 17,
+        "leader_states": 280,
+        "leader_exists": {
+          "value": "TRUE",
+          "witness": "1|1|0000",
+          "basis": "VERIFIED_REACHABLE_POSITIVE_WITNESS"
+        },
+        "two_leaders_absent": {
+          "value": "UNKNOWN",
+          "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+        }
+      },
+      {
+        "depth": 10,
+        "discovered": 913,
+        "expanded": 807,
+        "occurrences": 3145,
+        "open": 106,
+        "false_deadlocks": 98,
+        "verified_deadlocks": 17,
+        "leader_states": 374,
+        "leader_exists": {
+          "value": "TRUE",
+          "witness": "1|1|0000",
+          "basis": "VERIFIED_REACHABLE_POSITIVE_WITNESS"
+        },
+        "two_leaders_absent": {
+          "value": "UNKNOWN",
+          "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+        }
+      },
+      {
+        "depth": 11,
+        "discovered": 989,
+        "expanded": 913,
+        "occurrences": 3433,
+        "open": 76,
+        "false_deadlocks": 72,
+        "verified_deadlocks": 25,
+        "leader_states": 448,
+        "leader_exists": {
+          "value": "TRUE",
+          "witness": "1|1|0000",
+          "basis": "VERIFIED_REACHABLE_POSITIVE_WITNESS"
+        },
+        "two_leaders_absent": {
+          "value": "UNKNOWN",
+          "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+        }
+      },
+      {
+        "depth": 12,
+        "discovered": 1041,
+        "expanded": 989,
+        "occurrences": 3628,
+        "open": 52,
+        "false_deadlocks": 50,
+        "verified_deadlocks": 29,
+        "leader_states": 500,
+        "leader_exists": {
+          "value": "TRUE",
+          "witness": "1|1|0000",
+          "basis": "VERIFIED_REACHABLE_POSITIVE_WITNESS"
+        },
+        "two_leaders_absent": {
+          "value": "UNKNOWN",
+          "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+        }
+      },
+      {
+        "depth": 13,
+        "discovered": 1069,
+        "expanded": 1041,
+        "occurrences": 3745,
+        "open": 28,
+        "false_deadlocks": 27,
+        "verified_deadlocks": 31,
+        "leader_states": 528,
+        "leader_exists": {
+          "value": "TRUE",
+          "witness": "1|1|0000",
+          "basis": "VERIFIED_REACHABLE_POSITIVE_WITNESS"
+        },
+        "two_leaders_absent": {
+          "value": "UNKNOWN",
+          "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+        }
+      },
+      {
+        "depth": 14,
+        "discovered": 1079,
+        "expanded": 1069,
+        "occurrences": 3798,
+        "open": 10,
+        "false_deadlocks": 9,
+        "verified_deadlocks": 32,
+        "leader_states": 538,
+        "leader_exists": {
+          "value": "TRUE",
+          "witness": "1|1|0000",
+          "basis": "VERIFIED_REACHABLE_POSITIVE_WITNESS"
+        },
+        "two_leaders_absent": {
+          "value": "UNKNOWN",
+          "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+        }
+      },
+      {
+        "depth": 15,
+        "discovered": 1081,
+        "expanded": 1079,
+        "occurrences": 3813,
+        "open": 2,
+        "false_deadlocks": 2,
+        "verified_deadlocks": 33,
+        "leader_states": 540,
+        "leader_exists": {
+          "value": "TRUE",
+          "witness": "1|1|0000",
+          "basis": "VERIFIED_REACHABLE_POSITIVE_WITNESS"
+        },
+        "two_leaders_absent": {
+          "value": "UNKNOWN",
+          "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+        }
+      },
+      {
+        "depth": 16,
+        "discovered": 1081,
+        "expanded": 1081,
+        "occurrences": 3816,
+        "open": 0,
+        "false_deadlocks": 0,
+        "verified_deadlocks": 33,
+        "leader_states": 540,
+        "leader_exists": {
+          "value": "TRUE",
+          "witness": "1|1|0000",
+          "basis": "VERIFIED_REACHABLE_POSITIVE_WITNESS"
+        },
+        "two_leaders_absent": {
+          "value": "TRUE",
+          "basis": "CLOSED_REACHABLE_SCOPE_AND_COMPLETE_LOCAL_EVALUATION"
+        }
+      }
+    ],
+    "last_frontier": [
+      "234|1|4444",
+      "1234|1|4444"
+    ],
+    "missing_occurrences": [
+      [
+        "234|1|4444",
+        "del-proc",
+        "2,3,4",
+        "24|1|4444"
+      ],
+      [
+        "1234|1|4444",
+        "del-proc",
+        "1,2,3",
+        "134|1|4444"
+      ],
+      [
+        "1234|1|4444",
+        "del-proc",
+        "2,3,4",
+        "124|1|4444"
+      ]
+    ],
+    "property_census": {
+      "hasLeader": {
+        "local_evaluations": 1081,
+        "true_states": 540,
+        "false_states": 541,
+        "candidates": 540,
+        "multiple_candidate_states": 0
+      },
+      "hasMsg": {
+        "local_evaluations": 1081,
+        "true_states": 1050,
+        "false_states": 31,
+        "candidates": 2620,
+        "multiple_candidate_states": 890
+      },
+      "twoLeaders": {
+        "local_evaluations": 1081,
+        "true_states": 0,
+        "false_states": 1081,
+        "candidates": 0,
+        "multiple_candidate_states": 0
+      }
+    },
+    "property_histogram": {
+      "hasLeader|0": 541,
+      "hasMsg|0": 31,
+      "twoLeaders|0": 1081,
+      "hasMsg|1": 160,
+      "hasMsg|2": 360,
+      "hasMsg|3": 380,
+      "hasMsg|4": 150,
+      "hasLeader|1": 540
+    },
+    "property_query_examples": {
+      "no_leader_found_at_depth4": {
+        "value": "UNKNOWN",
+        "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+      },
+      "leader_found_at_depth5": {
+        "value": "TRUE",
+        "witness": "1|1|0000",
+        "basis": "VERIFIED_REACHABLE_POSITIVE_WITNESS"
+      },
+      "no_two_leaders_with_one_evaluation_missing": {
+        "value": "UNKNOWN",
+        "basis": "INCOMPLETE_EXPLORATION_OR_PROPERTY_EVALUATION"
+      },
+      "no_two_leaders_closed": {
+        "value": "TRUE",
+        "basis": "CLOSED_REACHABLE_SCOPE_AND_COMPLETE_LOCAL_EVALUATION"
+      },
+      "no_leader_closed": {
+        "value": "FALSE",
+        "witness": "1|1|0000",
+        "basis": "VERIFIED_REACHABLE_POSITIVE_WITNESS"
+      }
+    },
+    "model_scope": "Finite compact mathematical oracle using inherited rule assumptions, not native execution",
+    "authority": {
+      "production": false,
+      "authorizes_new_execution": false,
+      "mdp_hold": "UNCHANGED"
+    }
+  },
+  "tests": {
+    "rejected": [
+      {
+        "name": "all states but frontier open",
+        "expected": "unresolved frontier",
+        "actual": "unresolved frontier",
+        "rejected": true
+      },
+      {
+        "name": "all states falsely marked expanded",
+        "expected": "expanded successor completeness",
+        "actual": "expanded successor completeness",
+        "rejected": true
+      },
+      {
+        "name": "missing occurrence in expanded state",
+        "expected": "expanded successor completeness",
+        "actual": "expanded successor completeness",
+        "rejected": true
+      },
+      {
+        "name": "same-count swapped bindings",
+        "expected": "expanded successor completeness",
+        "actual": "expanded successor completeness",
+        "rejected": true
+      },
+      {
+        "name": "duplicate occurrence",
+        "expected": "duplicate occurrence",
+        "actual": "duplicate occurrence",
+        "rejected": true
+      },
+      {
+        "name": "unknown target",
+        "expected": "snapshot endpoint or expansion scope",
+        "actual": "snapshot endpoint or expansion scope",
+        "rejected": true
+      },
+      {
+        "name": "unreachable extra unexpanded state",
+        "expected": "snapshot reachability",
+        "actual": "snapshot reachability",
+        "rejected": true
+      },
+      {
+        "name": "false local negative",
+        "expected": "local property evidence",
+        "actual": "local property evidence",
+        "rejected": true
+      },
+      {
+        "name": "one representative promoted to complete enumeration",
+        "expected": "local property evidence",
+        "actual": "local property evidence",
+        "rejected": true
+      },
+      {
+        "name": "duplicate local property evaluation",
+        "expected": "property evaluation inventory",
+        "actual": "property evaluation inventory",
+        "rejected": true
+      },
+      {
+        "name": "corrupt parent rank",
+        "expected": "shortest rank certificate",
+        "actual": "shortest rank certificate",
+        "rejected": true
+      },
+      {
+        "name": "missing property support",
+        "expected": "modern property support",
+        "actual": "modern property support",
+        "rejected": true
+      },
+      {
+        "name": "artificial completion promoted to other role",
+        "expected": "completion domain",
+        "actual": "completion domain",
+        "rejected": true
+      },
+      {
+        "name": "MDP hold escalation",
+        "expected": "authority boundary",
+        "actual": "authority boundary",
+        "rejected": true
+      }
+    ],
+    "decisions": [
+      {
+        "name": "no_leader_found_at_depth4",
+        "expected": "UNKNOWN",
+        "actual": "UNKNOWN",
+        "passed": true
+      },
+      {
+        "name": "leader_found_at_depth5",
+        "expected": "TRUE",
+        "actual": "TRUE",
+        "passed": true
+      },
+      {
+        "name": "no_two_leaders_with_one_evaluation_missing",
+        "expected": "UNKNOWN",
+        "actual": "UNKNOWN",
+        "passed": true
+      },
+      {
+        "name": "no_two_leaders_closed",
+        "expected": "TRUE",
+        "actual": "TRUE",
+        "passed": true
+      },
+      {
+        "name": "no_leader_closed",
+        "expected": "FALSE",
+        "actual": "FALSE",
+        "passed": true
+      }
+    ]
+  },
+  "production": false,
+  "authorizes_new_execution": false,
+  "mdp_hold": "UNCHANGED"
+}
