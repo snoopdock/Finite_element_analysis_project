@@ -1,0 +1,604 @@
+{
+  "schema": "G05.2-research-fixture-receipt-v1",
+  "checkpoint": "22e9b7e588aeb8b26998a58275885b754855cd10",
+  "stage1_read_only_checkpoint": "88bbb34508afb201f8fde833d2161620d8e5da65",
+  "status": "PASS_SCOPED_DETACHED_REQUEST_EVIDENCE_FIXTURES",
+  "execution": "V8 functions executed against decoded connector base64 bytes; Git SHA1 recomputed; SHA256 computed; standalone Node wrapper not separately executed",
+  "pins": {
+    "g051-integration-specification.json": "abfd75b768b05b520b01ba5085a8eb42e1fe1ee0",
+    "g047-consolidated-contract-receipt.json": "a0522ebf60c244b20c516c4498a62516c505b8cd",
+    "g035-consolidated-capability-boundary.json": "f42a63c39a23ef10712a4652cf2395bce9770c7e",
+    "modern-reachable-states.tsv": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+    "modern-reachable-actions.tsv": "91f74937e9d296bde24142bdc0868f638d967ad7",
+    "modern-reachable-properties.tsv": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+    "modern-reachable-completion.tsv": "7d362ef862ce3152d97277021307be348a9f6919",
+    "historical-strict-dangling-reference-relation.json": "502296b81330c12f25c8f73930865018dbff3468"
+  },
+  "limits": {
+    "wire_bytes": 2000000,
+    "depth": 24,
+    "items": 150000,
+    "string_chars": 4096,
+    "states": 2000,
+    "occurrences": 6000
+  },
+  "result": {
+    "source_records": {
+      "g051-integration-specification.json": {
+        "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g051-integration-specification.json",
+        "git_blob_sha1": "abfd75b768b05b520b01ba5085a8eb42e1fe1ee0",
+        "sha256": "c8111370b87db4fe2b243fab2c73952b4b2bf2a1a548452fc31e6d2839dd094c",
+        "byte_length": 10669
+      },
+      "g047-consolidated-contract-receipt.json": {
+        "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g047-consolidated-contract-receipt.json",
+        "git_blob_sha1": "a0522ebf60c244b20c516c4498a62516c505b8cd",
+        "sha256": "e117b7763dd4bae93f3279809e3d24b6863f7d20433d84e75af9e2d6e2d81b59",
+        "byte_length": 11862
+      },
+      "g035-consolidated-capability-boundary.json": {
+        "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g035-consolidated-capability-boundary.json",
+        "git_blob_sha1": "f42a63c39a23ef10712a4652cf2395bce9770c7e",
+        "sha256": "781465d770ffd6209727dc7f41b4d3c6a19cd4ca8b98f5a68fcf42b61d7bb3ba",
+        "byte_length": 10734
+      },
+      "modern-reachable-states.tsv": {
+        "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/modern-reachable-states.tsv",
+        "git_blob_sha1": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+        "sha256": "5aab2d6073515e5c519174f0861543eb5d28ab4c345017e9575251688dad6701",
+        "byte_length": 59151
+      },
+      "modern-reachable-actions.tsv": {
+        "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/modern-reachable-actions.tsv",
+        "git_blob_sha1": "91f74937e9d296bde24142bdc0868f638d967ad7",
+        "sha256": "05199c7074864de5b86254e4ddfe46f02a462d63992f574373ae3ca00e2d34a6",
+        "byte_length": 136573
+      },
+      "modern-reachable-properties.tsv": {
+        "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/modern-reachable-properties.tsv",
+        "git_blob_sha1": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+        "sha256": "358f91714dcab769ccbecd4c6ca655d1801bff5454c487d172b2d756b5826579",
+        "byte_length": 47242
+      },
+      "modern-reachable-completion.tsv": {
+        "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/modern-reachable-completion.tsv",
+        "git_blob_sha1": "7d362ef862ce3152d97277021307be348a9f6919",
+        "sha256": "97fac48949c4118f835f35ad233f707a8a9106cb92a768c466a14412e500f225",
+        "byte_length": 1288
+      },
+      "historical-strict-dangling-reference-relation.json": {
+        "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/historical-strict-dangling-reference-relation.json",
+        "git_blob_sha1": "502296b81330c12f25c8f73930865018dbff3468",
+        "sha256": "3950217ef0f0c81acf31f01a513b56dceab8cfada84c886135819a03c61541e1",
+        "byte_length": 93482
+      }
+    },
+    "fixtures": [
+      {
+        "version": "historical",
+        "operation": "verify_finite_reachable_relation",
+        "request_digest": "eba5183d2d608be26f2b862e2ddf04715815212537851e281cf9d9c0d62c4129",
+        "snapshot_digest": "03d64b9c6debcadc02f6a8ea6da37a182297590a7be159c695934370c5f99252",
+        "states": 240,
+        "roles": {
+          "TRANSFORM": 806,
+          "PROPERTY": 358,
+          "COMPLETION": 1
+        },
+        "transform_support": 806,
+        "roundtrip": true
+      },
+      {
+        "version": "modern",
+        "operation": "verify_finite_reachable_relation",
+        "request_digest": "edccd515261cd1fa3e05b3e3d51880eeaffeed1f81b07f9da345446de04cd39b",
+        "snapshot_digest": "886d5560453aa84f3d7c1b57ca1f2c25612917f35cdcc369cc9c0abc886fabe7",
+        "states": 1081,
+        "roles": {
+          "TRANSFORM": 3816,
+          "PROPERTY": 1590,
+          "COMPLETION": 33
+        },
+        "transform_support": 3804,
+        "roundtrip": true
+      },
+      {
+        "version": "modern",
+        "operation": "evaluate_frozen_ctl_cell",
+        "request_digest": "e24faf225d74d04b78c4ce3eddf92015bdeab059641a16632f23bfca316d431d",
+        "snapshot_digest": "886d5560453aa84f3d7c1b57ca1f2c25612917f35cdcc369cc9c0abc886fabe7",
+        "states": 1081,
+        "roles": {
+          "TRANSFORM": 3816,
+          "PROPERTY": 1590,
+          "COMPLETION": 33
+        },
+        "transform_support": 3804,
+        "roundtrip": true
+      }
+    ],
+    "requests": [
+      {
+        "request": {
+          "authority": {
+            "authorizes_new_execution": false,
+            "mdp_hold": "UNCHANGED",
+            "oi10_authority": "HOLD",
+            "production": false,
+            "stage1_writes": false
+          },
+          "dispatchable": false,
+          "limits": {
+            "depth": 24,
+            "items": 150000,
+            "occurrences": 6000,
+            "states": 2000,
+            "string_chars": 4096,
+            "wire_bytes": 2000000
+          },
+          "model": {
+            "effective_scope": {
+              "algebra": "DEFAULT",
+              "binary_sha256": "c8f879793d0936543963bb849ffc82109cfc6c796c115a42f79db4c50a50bd93",
+              "check_dangling": true,
+              "check_isomorphism": true,
+              "collapse": true,
+              "grammar_sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71",
+              "gts_mode": "QUALIFIED_CLOSED_GTS",
+              "java_version": "1.8.0_514",
+              "reference_relation_blob": "502296b81330c12f25c8f73930865018dbff3468",
+              "start_graph": "start-4"
+            },
+            "effective_scope_manifest": {
+              "byte_length": 10734,
+              "git_blob_sha1": "f42a63c39a23ef10712a4652cf2395bce9770c7e",
+              "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g035-consolidated-capability-boundary.json",
+              "sha256": "781465d770ffd6209727dc7f41b4d3c6a19cd4ca8b98f5a68fcf42b61d7bb3ba"
+            },
+            "inputs": [
+              {
+                "byte_length": 93482,
+                "git_blob_sha1": "502296b81330c12f25c8f73930865018dbff3468",
+                "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/historical-strict-dangling-reference-relation.json",
+                "sha256": "3950217ef0f0c81acf31f01a513b56dceab8cfada84c886135819a03c61541e1"
+              }
+            ],
+            "research_checkpoint": "b7359b9db8a2a5461ccf0d75ebb1c9bb854c1e15",
+            "version": "historical"
+          },
+          "operation": {
+            "fairness": "NONE",
+            "initial_state": "0,0,0,0,0",
+            "kind": "verify_finite_reachable_relation",
+            "relation_profile": "A_RAW",
+            "required_certificate": "REACHABILITY_AND_EXACT_SUCCESSOR_COVERAGE"
+          },
+          "route_policy": "REFERENCE_ONLY",
+          "schema": "finite_relation_request/v1-research"
+        },
+        "request_digest": "eba5183d2d608be26f2b862e2ddf04715815212537851e281cf9d9c0d62c4129"
+      },
+      {
+        "request": {
+          "authority": {
+            "authorizes_new_execution": false,
+            "mdp_hold": "UNCHANGED",
+            "oi10_authority": "HOLD",
+            "production": false,
+            "stage1_writes": false
+          },
+          "dispatchable": false,
+          "limits": {
+            "depth": 24,
+            "items": 150000,
+            "occurrences": 6000,
+            "states": 2000,
+            "string_chars": 4096,
+            "wire_bytes": 2000000
+          },
+          "model": {
+            "effective_scope": {
+              "binary_sha256": "faf6e67488dacb7b553c7b2ea49a4d3f02d5cba3617d78de90bd66a9c940b152",
+              "closure_commit": "4f994a441605d6f5e4c4cba0d62452a4374c024a",
+              "grammar_sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71",
+              "initial": "1234|0|0000",
+              "inputs": {
+                "g024a-temporal-contract.json": "7f8df272b92968d193741980376c969277aab207",
+                "modern-reachable-actions.tsv": "91f74937e9d296bde24142bdc0868f638d967ad7",
+                "modern-reachable-completion.tsv": "7d362ef862ce3152d97277021307be348a9f6919",
+                "modern-reachable-properties.tsv": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+                "modern-reachable-states.tsv": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+                "modern-reachable-support.tsv": "c68692a4c9edaa78fb8644dd4d9c984a67f51817"
+              },
+              "native_artifact_id": 16791064559,
+              "native_artifact_sha256": "a284f7f3ee30ddcfebe9d2ae4fb5a7971ad2bc4124261712fc8cd41849d0eeaf",
+              "profile_reconciliation_blob": "acc6b097832eeaf5f7146560bc9e1c25e825400d",
+              "source_commit": "77cf7e7b46933bba7a14f1ddb00babd8e86df414",
+              "states": 1081
+            },
+            "effective_scope_manifest": {
+              "byte_length": 10734,
+              "git_blob_sha1": "f42a63c39a23ef10712a4652cf2395bce9770c7e",
+              "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g035-consolidated-capability-boundary.json",
+              "sha256": "781465d770ffd6209727dc7f41b4d3c6a19cd4ca8b98f5a68fcf42b61d7bb3ba"
+            },
+            "inputs": [
+              {
+                "byte_length": 59151,
+                "git_blob_sha1": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+                "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/modern-reachable-states.tsv",
+                "sha256": "5aab2d6073515e5c519174f0861543eb5d28ab4c345017e9575251688dad6701"
+              },
+              {
+                "byte_length": 136573,
+                "git_blob_sha1": "91f74937e9d296bde24142bdc0868f638d967ad7",
+                "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/modern-reachable-actions.tsv",
+                "sha256": "05199c7074864de5b86254e4ddfe46f02a462d63992f574373ae3ca00e2d34a6"
+              },
+              {
+                "byte_length": 47242,
+                "git_blob_sha1": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+                "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/modern-reachable-properties.tsv",
+                "sha256": "358f91714dcab769ccbecd4c6ca655d1801bff5454c487d172b2d756b5826579"
+              },
+              {
+                "byte_length": 1288,
+                "git_blob_sha1": "7d362ef862ce3152d97277021307be348a9f6919",
+                "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/modern-reachable-completion.tsv",
+                "sha256": "97fac48949c4118f835f35ad233f707a8a9106cb92a768c466a14412e500f225"
+              }
+            ],
+            "research_checkpoint": "b7359b9db8a2a5461ccf0d75ebb1c9bb854c1e15",
+            "version": "modern"
+          },
+          "operation": {
+            "fairness": "NONE",
+            "initial_state": "1234|0|0000",
+            "kind": "verify_finite_reachable_relation",
+            "relation_profile": "A_RAW",
+            "required_certificate": "REACHABILITY_AND_EXACT_SUCCESSOR_COVERAGE"
+          },
+          "route_policy": "REFERENCE_ONLY",
+          "schema": "finite_relation_request/v1-research"
+        },
+        "request_digest": "edccd515261cd1fa3e05b3e3d51880eeaffeed1f81b07f9da345446de04cd39b"
+      },
+      {
+        "request": {
+          "authority": {
+            "authorizes_new_execution": false,
+            "mdp_hold": "UNCHANGED",
+            "oi10_authority": "HOLD",
+            "production": false,
+            "stage1_writes": false
+          },
+          "dispatchable": false,
+          "limits": {
+            "depth": 24,
+            "items": 150000,
+            "occurrences": 6000,
+            "states": 2000,
+            "string_chars": 4096,
+            "wire_bytes": 2000000
+          },
+          "model": {
+            "effective_scope": {
+              "binary_sha256": "faf6e67488dacb7b553c7b2ea49a4d3f02d5cba3617d78de90bd66a9c940b152",
+              "closure_commit": "4f994a441605d6f5e4c4cba0d62452a4374c024a",
+              "grammar_sha256": "a2a1f146c3d689001d96f02acd9fa468658520a2a6ca57e754bd331b3ec5ce71",
+              "initial": "1234|0|0000",
+              "inputs": {
+                "g024a-temporal-contract.json": "7f8df272b92968d193741980376c969277aab207",
+                "modern-reachable-actions.tsv": "91f74937e9d296bde24142bdc0868f638d967ad7",
+                "modern-reachable-completion.tsv": "7d362ef862ce3152d97277021307be348a9f6919",
+                "modern-reachable-properties.tsv": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+                "modern-reachable-states.tsv": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+                "modern-reachable-support.tsv": "c68692a4c9edaa78fb8644dd4d9c984a67f51817"
+              },
+              "native_artifact_id": 16791064559,
+              "native_artifact_sha256": "a284f7f3ee30ddcfebe9d2ae4fb5a7971ad2bc4124261712fc8cd41849d0eeaf",
+              "profile_reconciliation_blob": "acc6b097832eeaf5f7146560bc9e1c25e825400d",
+              "source_commit": "77cf7e7b46933bba7a14f1ddb00babd8e86df414",
+              "states": 1081
+            },
+            "effective_scope_manifest": {
+              "byte_length": 10734,
+              "git_blob_sha1": "f42a63c39a23ef10712a4652cf2395bce9770c7e",
+              "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g035-consolidated-capability-boundary.json",
+              "sha256": "781465d770ffd6209727dc7f41b4d3c6a19cd4ca8b98f5a68fcf42b61d7bb3ba"
+            },
+            "inputs": [
+              {
+                "byte_length": 59151,
+                "git_blob_sha1": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+                "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/modern-reachable-states.tsv",
+                "sha256": "5aab2d6073515e5c519174f0861543eb5d28ab4c345017e9575251688dad6701"
+              },
+              {
+                "byte_length": 136573,
+                "git_blob_sha1": "91f74937e9d296bde24142bdc0868f638d967ad7",
+                "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/modern-reachable-actions.tsv",
+                "sha256": "05199c7074864de5b86254e4ddfe46f02a462d63992f574373ae3ca00e2d34a6"
+              },
+              {
+                "byte_length": 47242,
+                "git_blob_sha1": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+                "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/modern-reachable-properties.tsv",
+                "sha256": "358f91714dcab769ccbecd4c6ca655d1801bff5454c487d172b2d756b5826579"
+              },
+              {
+                "byte_length": 1288,
+                "git_blob_sha1": "7d362ef862ce3152d97277021307be348a9f6919",
+                "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/modern-reachable-completion.tsv",
+                "sha256": "97fac48949c4118f835f35ad233f707a8a9106cb92a768c466a14412e500f225"
+              }
+            ],
+            "research_checkpoint": "b7359b9db8a2a5461ccf0d75ebb1c9bb854c1e15",
+            "version": "modern"
+          },
+          "operation": {
+            "ast": [
+              "AF",
+              "hasLeader"
+            ],
+            "fairness": "NONE",
+            "formula": "AF hasLeader",
+            "formula_id": "CTL-03",
+            "initial_state": "1234|0|0000",
+            "kind": "evaluate_frozen_ctl_cell",
+            "relation_profile": "T",
+            "required_certificate": "EXACT_SATISFACTION_SET_AND_VERIFIED_CLOSURE"
+          },
+          "route_policy": "REFERENCE_ONLY",
+          "schema": "finite_relation_request/v1-research"
+        },
+        "request_digest": "e24faf225d74d04b78c4ce3eddf92015bdeab059641a16632f23bfca316d431d"
+      }
+    ],
+    "negative": [
+      {
+        "name": "source byte change",
+        "expected": "source byte pin",
+        "actual": "source byte pin",
+        "rejected": true
+      },
+      {
+        "name": "duplicate key",
+        "expected": "duplicate key",
+        "actual": "duplicate key",
+        "rejected": true
+      },
+      {
+        "name": "escaped duplicate",
+        "expected": "duplicate key",
+        "actual": "duplicate key",
+        "rejected": true
+      },
+      {
+        "name": "nested duplicate",
+        "expected": "duplicate key",
+        "actual": "duplicate key",
+        "rejected": true
+      },
+      {
+        "name": "prototype key",
+        "expected": "forbidden key",
+        "actual": "forbidden key",
+        "rejected": true
+      },
+      {
+        "name": "constructor key",
+        "expected": "forbidden key",
+        "actual": "forbidden key",
+        "rejected": true
+      },
+      {
+        "name": "float",
+        "expected": "integer domain",
+        "actual": "integer domain",
+        "rejected": true
+      },
+      {
+        "name": "exponent",
+        "expected": "integer domain",
+        "actual": "integer domain",
+        "rejected": true
+      },
+      {
+        "name": "negative zero",
+        "expected": "integer domain",
+        "actual": "integer domain",
+        "rejected": true
+      },
+      {
+        "name": "unsafe integer",
+        "expected": "integer domain",
+        "actual": "integer domain",
+        "rejected": true
+      },
+      {
+        "name": "nonASCII wire string",
+        "expected": "string domain",
+        "actual": "string domain",
+        "rejected": true
+      },
+      {
+        "name": "trailing bytes",
+        "expected": "JSON trailing data",
+        "actual": "JSON trailing data",
+        "rejected": true
+      },
+      {
+        "name": "deep nesting",
+        "expected": "wire structure limit",
+        "actual": "wire structure limit",
+        "rejected": true
+      },
+      {
+        "name": "oversize wire",
+        "expected": "wire size",
+        "actual": "wire size",
+        "rejected": true
+      },
+      {
+        "name": "unknown request field",
+        "expected": "field shape",
+        "actual": "field shape",
+        "rejected": true
+      },
+      {
+        "name": "unsupported schema",
+        "expected": "schema version",
+        "actual": "schema version",
+        "rejected": true
+      },
+      {
+        "name": "dispatch escalation",
+        "expected": "request authority",
+        "actual": "request authority",
+        "rejected": true
+      },
+      {
+        "name": "native route",
+        "expected": "request authority",
+        "actual": "request authority",
+        "rejected": true
+      },
+      {
+        "name": "changed resource policy",
+        "expected": "resource policy",
+        "actual": "resource policy",
+        "rejected": true
+      },
+      {
+        "name": "model byte digest substituted",
+        "expected": "model binding",
+        "actual": "model binding",
+        "rejected": true
+      },
+      {
+        "name": "model scope substituted",
+        "expected": "model binding",
+        "actual": "model binding",
+        "rejected": true
+      },
+      {
+        "name": "formula changed",
+        "expected": "operation binding",
+        "actual": "operation binding",
+        "rejected": true
+      },
+      {
+        "name": "AST changed",
+        "expected": "operation binding",
+        "actual": "operation binding",
+        "rejected": true
+      },
+      {
+        "name": "relation changed",
+        "expected": "operation binding",
+        "actual": "operation binding",
+        "rejected": true
+      },
+      {
+        "name": "request digest replay",
+        "expected": "evidence request binding",
+        "actual": "evidence request binding",
+        "rejected": true
+      },
+      {
+        "name": "native provenance promotion",
+        "expected": "evidence authority",
+        "actual": "evidence authority",
+        "rejected": true
+      },
+      {
+        "name": "claimed completed execution",
+        "expected": "evidence authority",
+        "actual": "evidence authority",
+        "rejected": true
+      },
+      {
+        "name": "duplicate state",
+        "expected": "state identity",
+        "actual": "state identity",
+        "rejected": true
+      },
+      {
+        "name": "truth boolean as integer",
+        "expected": "truth type",
+        "actual": "truth type",
+        "rejected": true
+      },
+      {
+        "name": "dangling target",
+        "expected": "occurrence endpoint",
+        "actual": "occurrence endpoint",
+        "rejected": true
+      },
+      {
+        "name": "duplicate occurrence ID",
+        "expected": "occurrence identity",
+        "actual": "occurrence identity",
+        "rejected": true
+      },
+      {
+        "name": "role substitution",
+        "expected": "derived role",
+        "actual": "derived role",
+        "rejected": true
+      },
+      {
+        "name": "same support occurrence collapse",
+        "expected": "snapshot source correspondence",
+        "actual": "snapshot source correspondence",
+        "rejected": true
+      },
+      {
+        "name": "changed valid occurrence with recomputed digest",
+        "expected": "snapshot source correspondence",
+        "actual": "snapshot source correspondence",
+        "rejected": true
+      },
+      {
+        "name": "snapshot bytes changed without digest",
+        "expected": "snapshot digest",
+        "actual": "snapshot digest",
+        "rejected": true
+      },
+      {
+        "name": "state budget exceeded",
+        "expected": "snapshot resource limit",
+        "actual": "snapshot resource limit",
+        "rejected": true
+      }
+    ],
+    "positive": [
+      "object-key order invariance",
+      "detached request nested freeze",
+      "detached evidence nested freeze",
+      "two bindings at equal support preserve distinct IDs",
+      "role-separated identity synthetic hash discriminator",
+      "domain separation"
+    ],
+    "hash_vectors": 3,
+    "authority": {
+      "production": false,
+      "authorizes_new_execution": false,
+      "mdp_hold": "UNCHANGED",
+      "stage1_writes": false,
+      "oi10_authority": "HOLD"
+    }
+  },
+  "acceptance": {
+    "A01": "PASS_SCOPED_FIXTURE",
+    "A02": "PASS_SCOPED_FIXTURE",
+    "A03": "PASS_SCOPED_FIXTURE",
+    "A04": "PASS_SCOPED_FIXTURE_DETACHMENT_ONLY"
+  },
+  "production": false,
+  "authorizes_new_execution": false,
+  "mdp_hold": "UNCHANGED",
+  "stage1_writes": false,
+  "oi10_authority": "HOLD"
+}
