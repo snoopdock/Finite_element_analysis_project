@@ -1,0 +1,1948 @@
+{
+  "schema": "G04.5-temporal-reference-and-witness-contract-v1",
+  "checkpoint": "117a993cb2de6d21e624d3155a6164145310c1b3",
+  "pins": {
+    "g044-reference-closure-and-property-receipt.json": "f9916b4b82304d423c3d6229b98dabae8e8d45ae",
+    "g024e-capability-boundary.json": "d8467411939e297d3ebbc0a7f68e5829686af09d",
+    "g034e-capability-boundary.json": "ddacaf65383460d7367e6b289cb6f3335e4bb26a",
+    "g034a-temporal-contract.json": "277b6d43dc660fb46e1abfe83c5d3b787f5fc392",
+    "g034b-reference-certificates.json": "ba155ce4f592ae75b1a167a000091401002002be",
+    "g024b-temporal-certificates.json": "a33635615f95fd853f50b7ea0e41409914c9783f",
+    "g024b-temporal-witnesses.json": "399ccdad3ea773829b3a7585b1447846cdc091e6",
+    "modern-reachable-states.tsv": "f4d9b4a7326cc3d37a65a855233656d8bd11fa90",
+    "modern-reachable-actions.tsv": "91f74937e9d296bde24142bdc0868f638d967ad7",
+    "modern-reachable-properties.tsv": "930ff557f5e2dbb4035be7659214ddf70f14e634",
+    "modern-reachable-completion.tsv": "7d362ef862ce3152d97277021307be348a9f6919",
+    "historical-strict-dangling-reference-relation.json": "502296b81330c12f25c8f73930865018dbff3468"
+  },
+  "status": "PASS_SCOPED_TEMPORAL_REFERENCE_AND_WITNESS_CONTRACT",
+  "execution": "V8 function execution against connector-reported blob IDs; standalone Node wrapper not separately executed",
+  "result": {
+    "results": [
+      {
+        "version": "historical",
+        "id": "CTL-01",
+        "profile": "N",
+        "truth": true,
+        "count": 240,
+        "native_inherited": true
+      },
+      {
+        "version": "historical",
+        "id": "CTL-02",
+        "profile": "N",
+        "truth": true,
+        "count": 240,
+        "native_inherited": true
+      },
+      {
+        "version": "historical",
+        "id": "CTL-03",
+        "profile": "N",
+        "truth": false,
+        "count": 120,
+        "native_inherited": true
+      },
+      {
+        "version": "historical",
+        "id": "CTL-04",
+        "profile": "N",
+        "truth": true,
+        "count": 120,
+        "native_inherited": true
+      },
+      {
+        "version": "historical",
+        "id": "CTL-05",
+        "profile": "N",
+        "truth": true,
+        "count": 240,
+        "native_inherited": true
+      },
+      {
+        "version": "historical",
+        "id": "CTL-06",
+        "profile": "N",
+        "truth": false,
+        "count": 119,
+        "native_inherited": true
+      },
+      {
+        "version": "historical",
+        "id": "CTL-07",
+        "profile": "N",
+        "truth": true,
+        "count": 240,
+        "native_inherited": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-08",
+        "profile": "N",
+        "truth": true,
+        "count": 240,
+        "native_inherited": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-01",
+        "profile": "N",
+        "truth": true,
+        "count": null,
+        "native_inherited": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "profile": "N",
+        "truth": false,
+        "count": null,
+        "native_inherited": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "profile": "N",
+        "truth": false,
+        "count": null,
+        "native_inherited": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-04",
+        "profile": "N",
+        "truth": true,
+        "count": null,
+        "native_inherited": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-05",
+        "profile": "N",
+        "truth": false,
+        "count": null,
+        "native_inherited": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-06",
+        "profile": "N",
+        "truth": false,
+        "count": null,
+        "native_inherited": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "profile": "WF1_N",
+        "truth": true,
+        "count": null,
+        "native_inherited": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "profile": "WF1_N",
+        "truth": true,
+        "count": null,
+        "native_inherited": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-01",
+        "profile": "T",
+        "truth": true,
+        "count": 240,
+        "native_inherited": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-02",
+        "profile": "T",
+        "truth": true,
+        "count": 240,
+        "native_inherited": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-03",
+        "profile": "T",
+        "truth": false,
+        "count": 120,
+        "native_inherited": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-04",
+        "profile": "T",
+        "truth": true,
+        "count": 120,
+        "native_inherited": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-05",
+        "profile": "T",
+        "truth": true,
+        "count": 240,
+        "native_inherited": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-06",
+        "profile": "T",
+        "truth": true,
+        "count": 240,
+        "native_inherited": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-07",
+        "profile": "T",
+        "truth": true,
+        "count": 240,
+        "native_inherited": false
+      },
+      {
+        "version": "historical",
+        "id": "CTL-08",
+        "profile": "T",
+        "truth": true,
+        "count": 240,
+        "native_inherited": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-01",
+        "profile": "T",
+        "truth": true,
+        "count": null,
+        "native_inherited": true
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "profile": "T",
+        "truth": false,
+        "count": null,
+        "native_inherited": true
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "profile": "T",
+        "truth": false,
+        "count": null,
+        "native_inherited": true
+      },
+      {
+        "version": "historical",
+        "id": "LTL-04",
+        "profile": "T",
+        "truth": true,
+        "count": null,
+        "native_inherited": true
+      },
+      {
+        "version": "historical",
+        "id": "LTL-05",
+        "profile": "T",
+        "truth": true,
+        "count": null,
+        "native_inherited": true
+      },
+      {
+        "version": "historical",
+        "id": "LTL-06",
+        "profile": "T",
+        "truth": false,
+        "count": null,
+        "native_inherited": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "profile": "WF1_T",
+        "truth": true,
+        "count": null,
+        "native_inherited": false
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "profile": "WF1_T",
+        "truth": true,
+        "count": null,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "profile": "A_RAW",
+        "truth": true,
+        "count": 1081,
+        "native_inherited": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "profile": "N_RAW",
+        "truth": true,
+        "count": 1081,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "profile": "T",
+        "truth": true,
+        "count": 1081,
+        "native_inherited": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-01",
+        "profile": "N_TOTAL",
+        "truth": true,
+        "count": 1081,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "profile": "A_RAW",
+        "truth": false,
+        "count": 988,
+        "native_inherited": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "profile": "N_RAW",
+        "truth": false,
+        "count": 988,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "profile": "T",
+        "truth": false,
+        "count": 988,
+        "native_inherited": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-02",
+        "profile": "N_TOTAL",
+        "truth": false,
+        "count": 988,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "profile": "A_RAW",
+        "truth": false,
+        "count": 544,
+        "native_inherited": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "profile": "N_RAW",
+        "truth": false,
+        "count": 540,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "profile": "T",
+        "truth": false,
+        "count": 544,
+        "native_inherited": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-03",
+        "profile": "N_TOTAL",
+        "truth": false,
+        "count": 540,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "profile": "A_RAW",
+        "truth": true,
+        "count": 537,
+        "native_inherited": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "profile": "N_RAW",
+        "truth": true,
+        "count": 541,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "profile": "T",
+        "truth": true,
+        "count": 537,
+        "native_inherited": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-04",
+        "profile": "N_TOTAL",
+        "truth": true,
+        "count": 541,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "profile": "A_RAW",
+        "truth": true,
+        "count": 1081,
+        "native_inherited": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "profile": "N_RAW",
+        "truth": true,
+        "count": 1081,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "profile": "T",
+        "truth": true,
+        "count": 1081,
+        "native_inherited": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-05",
+        "profile": "N_TOTAL",
+        "truth": true,
+        "count": 1081,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "profile": "A_RAW",
+        "truth": false,
+        "count": 788,
+        "native_inherited": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "profile": "N_RAW",
+        "truth": false,
+        "count": 704,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "profile": "T",
+        "truth": false,
+        "count": 788,
+        "native_inherited": true
+      },
+      {
+        "version": "modern",
+        "id": "CTL-06",
+        "profile": "N_TOTAL",
+        "truth": false,
+        "count": 704,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "profile": "A_RAW",
+        "truth": true,
+        "count": 1081,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "profile": "N_RAW",
+        "truth": true,
+        "count": 1081,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "profile": "T",
+        "truth": true,
+        "count": 1081,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-07",
+        "profile": "N_TOTAL",
+        "truth": true,
+        "count": 1081,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "profile": "A_RAW",
+        "truth": false,
+        "count": 988,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "profile": "N_RAW",
+        "truth": false,
+        "count": 988,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "profile": "T",
+        "truth": false,
+        "count": 988,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "CTL-08",
+        "profile": "N_TOTAL",
+        "truth": false,
+        "count": 988,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-01",
+        "profile": "T",
+        "truth": true,
+        "count": null,
+        "native_inherited": true
+      },
+      {
+        "version": "modern",
+        "id": "LTL-01",
+        "profile": "N_TOTAL",
+        "truth": true,
+        "count": null,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "T",
+        "truth": false,
+        "count": null,
+        "native_inherited": true
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "N_TOTAL",
+        "truth": false,
+        "count": null,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "WF1_CLASS_T",
+        "truth": false,
+        "count": null,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "WF1_CLASS_N_TOTAL",
+        "truth": false,
+        "count": null,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "T",
+        "truth": false,
+        "count": null,
+        "native_inherited": true
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "N_TOTAL",
+        "truth": false,
+        "count": null,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "WF1_CLASS_T",
+        "truth": false,
+        "count": null,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "WF1_CLASS_N_TOTAL",
+        "truth": false,
+        "count": null,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-04",
+        "profile": "T",
+        "truth": true,
+        "count": null,
+        "native_inherited": true
+      },
+      {
+        "version": "modern",
+        "id": "LTL-04",
+        "profile": "N_TOTAL",
+        "truth": true,
+        "count": null,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-05",
+        "profile": "T",
+        "truth": false,
+        "count": null,
+        "native_inherited": true
+      },
+      {
+        "version": "modern",
+        "id": "LTL-05",
+        "profile": "N_TOTAL",
+        "truth": false,
+        "count": null,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-06",
+        "profile": "T",
+        "truth": false,
+        "count": null,
+        "native_inherited": false
+      },
+      {
+        "version": "modern",
+        "id": "LTL-06",
+        "profile": "N_TOTAL",
+        "truth": false,
+        "count": null,
+        "native_inherited": false
+      }
+    ],
+    "diagnostics": [
+      {
+        "id": "DX-01",
+        "profile": "A_RAW",
+        "count": 1081,
+        "initial": true
+      },
+      {
+        "id": "DX-01",
+        "profile": "N_RAW",
+        "count": 1081,
+        "initial": true
+      },
+      {
+        "id": "DX-01",
+        "profile": "T",
+        "count": 1081,
+        "initial": true
+      },
+      {
+        "id": "DX-01",
+        "profile": "N_TOTAL",
+        "count": 1081,
+        "initial": true
+      },
+      {
+        "id": "DX-02",
+        "profile": "A_RAW",
+        "count": 33,
+        "initial": false
+      },
+      {
+        "id": "DX-02",
+        "profile": "N_RAW",
+        "count": 1,
+        "initial": false
+      },
+      {
+        "id": "DX-02",
+        "profile": "T",
+        "count": 0,
+        "initial": false
+      },
+      {
+        "id": "DX-02",
+        "profile": "N_TOTAL",
+        "count": 0,
+        "initial": false
+      },
+      {
+        "id": "DX-03",
+        "profile": "A_RAW",
+        "count": 1048,
+        "initial": true
+      },
+      {
+        "id": "DX-03",
+        "profile": "N_RAW",
+        "count": 1080,
+        "initial": true
+      },
+      {
+        "id": "DX-03",
+        "profile": "T",
+        "count": 1081,
+        "initial": true
+      },
+      {
+        "id": "DX-03",
+        "profile": "N_TOTAL",
+        "count": 1081,
+        "initial": true
+      },
+      {
+        "id": "DX-04",
+        "profile": "A_RAW",
+        "count": 0,
+        "initial": false
+      },
+      {
+        "id": "DX-04",
+        "profile": "N_RAW",
+        "count": 0,
+        "initial": false
+      },
+      {
+        "id": "DX-04",
+        "profile": "T",
+        "count": 0,
+        "initial": false
+      },
+      {
+        "id": "DX-04",
+        "profile": "N_TOTAL",
+        "count": 0,
+        "initial": false
+      },
+      {
+        "id": "DX-05",
+        "profile": "A_RAW",
+        "count": 0,
+        "initial": false
+      },
+      {
+        "id": "DX-05",
+        "profile": "N_RAW",
+        "count": 0,
+        "initial": false
+      },
+      {
+        "id": "DX-05",
+        "profile": "T",
+        "count": 0,
+        "initial": false
+      },
+      {
+        "id": "DX-05",
+        "profile": "N_TOTAL",
+        "count": 0,
+        "initial": false
+      },
+      {
+        "id": "DX-06",
+        "profile": "A_RAW",
+        "count": 1081,
+        "initial": true
+      },
+      {
+        "id": "DX-06",
+        "profile": "N_RAW",
+        "count": 1081,
+        "initial": true
+      },
+      {
+        "id": "DX-06",
+        "profile": "T",
+        "count": 1081,
+        "initial": true
+      },
+      {
+        "id": "DX-06",
+        "profile": "N_TOTAL",
+        "count": 1081,
+        "initial": true
+      }
+    ],
+    "witnesses": [
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "profile": "N",
+        "truth": false,
+        "justice": [
+          {
+            "id": "create1",
+            "disabled": false,
+            "taken": false
+          },
+          {
+            "id": "forward1_at1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at2",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at3",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "elect1_at4",
+            "disabled": true,
+            "taken": false
+          }
+        ],
+        "prefix": 0,
+        "cycle": 4
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "profile": "N",
+        "truth": false,
+        "justice": [
+          {
+            "id": "create1",
+            "disabled": false,
+            "taken": false
+          },
+          {
+            "id": "forward1_at1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at2",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at3",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "elect1_at4",
+            "disabled": true,
+            "taken": false
+          }
+        ],
+        "prefix": 0,
+        "cycle": 4
+      },
+      {
+        "version": "historical",
+        "id": "LTL-05",
+        "profile": "N",
+        "truth": false,
+        "justice": [
+          {
+            "id": "create1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at2",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at3",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "elect1_at4",
+            "disabled": true,
+            "taken": false
+          }
+        ],
+        "prefix": 6,
+        "cycle": 1
+      },
+      {
+        "version": "historical",
+        "id": "LTL-06",
+        "profile": "N",
+        "truth": false,
+        "justice": [
+          {
+            "id": "create1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at2",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at3",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "elect1_at4",
+            "disabled": true,
+            "taken": false
+          }
+        ],
+        "prefix": 15,
+        "cycle": 1
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "profile": "T",
+        "truth": false,
+        "justice": [
+          {
+            "id": "create1",
+            "disabled": false,
+            "taken": false
+          },
+          {
+            "id": "forward1_at1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at2",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at3",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "elect1_at4",
+            "disabled": true,
+            "taken": false
+          }
+        ],
+        "prefix": 0,
+        "cycle": 4
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "profile": "T",
+        "truth": false,
+        "justice": [
+          {
+            "id": "create1",
+            "disabled": false,
+            "taken": false
+          },
+          {
+            "id": "forward1_at1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at2",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at3",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "elect1_at4",
+            "disabled": true,
+            "taken": false
+          }
+        ],
+        "prefix": 0,
+        "cycle": 4
+      },
+      {
+        "version": "historical",
+        "id": "LTL-06",
+        "profile": "T",
+        "truth": false,
+        "justice": [
+          {
+            "id": "create1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at2",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at3",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "elect1_at4",
+            "disabled": true,
+            "taken": false
+          }
+        ],
+        "prefix": 15,
+        "cycle": 1
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "T",
+        "truth": false,
+        "justice": [
+          {
+            "id": "create1",
+            "disabled": false,
+            "taken": false
+          },
+          {
+            "id": "forward1_at1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at2",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at3",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "elect1_at4",
+            "disabled": true,
+            "taken": false
+          }
+        ],
+        "prefix": 0,
+        "cycle": 4
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "N_TOTAL",
+        "truth": false,
+        "justice": [
+          {
+            "id": "create1",
+            "disabled": false,
+            "taken": false
+          },
+          {
+            "id": "forward1_at1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at2",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at3",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "elect1_at4",
+            "disabled": true,
+            "taken": false
+          }
+        ],
+        "prefix": 0,
+        "cycle": 4
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "WF1_CLASS_T",
+        "truth": false,
+        "justice": [
+          {
+            "id": "create1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at2",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at3",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "elect1_at4",
+            "disabled": true,
+            "taken": false
+          }
+        ],
+        "prefix": 4,
+        "cycle": 1
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "WF1_CLASS_N_TOTAL",
+        "truth": false,
+        "justice": [
+          {
+            "id": "create1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at2",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at3",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "elect1_at4",
+            "disabled": true,
+            "taken": false
+          }
+        ],
+        "prefix": 4,
+        "cycle": 1
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "T",
+        "truth": false,
+        "justice": [
+          {
+            "id": "create1",
+            "disabled": false,
+            "taken": false
+          },
+          {
+            "id": "forward1_at1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at2",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at3",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "elect1_at4",
+            "disabled": true,
+            "taken": false
+          }
+        ],
+        "prefix": 0,
+        "cycle": 4
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "N_TOTAL",
+        "truth": false,
+        "justice": [
+          {
+            "id": "create1",
+            "disabled": false,
+            "taken": false
+          },
+          {
+            "id": "forward1_at1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at2",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at3",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "elect1_at4",
+            "disabled": true,
+            "taken": false
+          }
+        ],
+        "prefix": 0,
+        "cycle": 4
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "WF1_CLASS_T",
+        "truth": false,
+        "justice": [
+          {
+            "id": "create1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at2",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at3",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "elect1_at4",
+            "disabled": true,
+            "taken": false
+          }
+        ],
+        "prefix": 4,
+        "cycle": 1
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "WF1_CLASS_N_TOTAL",
+        "truth": false,
+        "justice": [
+          {
+            "id": "create1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at2",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at3",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "elect1_at4",
+            "disabled": true,
+            "taken": false
+          }
+        ],
+        "prefix": 4,
+        "cycle": 1
+      },
+      {
+        "version": "modern",
+        "id": "LTL-05",
+        "profile": "T",
+        "truth": false,
+        "justice": [
+          {
+            "id": "create1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at2",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at3",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "elect1_at4",
+            "disabled": true,
+            "taken": false
+          }
+        ],
+        "prefix": 10,
+        "cycle": 1
+      },
+      {
+        "version": "modern",
+        "id": "LTL-05",
+        "profile": "N_TOTAL",
+        "truth": false,
+        "justice": [
+          {
+            "id": "create1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at2",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at3",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "elect1_at4",
+            "disabled": true,
+            "taken": false
+          }
+        ],
+        "prefix": 6,
+        "cycle": 1
+      },
+      {
+        "version": "modern",
+        "id": "LTL-06",
+        "profile": "T",
+        "truth": false,
+        "justice": [
+          {
+            "id": "create1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at2",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at3",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "elect1_at4",
+            "disabled": true,
+            "taken": false
+          }
+        ],
+        "prefix": 4,
+        "cycle": 1
+      },
+      {
+        "version": "modern",
+        "id": "LTL-06",
+        "profile": "N_TOTAL",
+        "truth": false,
+        "justice": [
+          {
+            "id": "create1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at2",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at3",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "elect1_at4",
+            "disabled": true,
+            "taken": false
+          }
+        ],
+        "prefix": 4,
+        "cycle": 1
+      }
+    ],
+    "fair": [
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "profile": "WF1_N",
+        "cyclic_components": 5,
+        "fair_components": 0,
+        "fair_states": 0
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "profile": "WF1_N",
+        "cyclic_components": 5,
+        "fair_components": 0,
+        "fair_states": 0
+      },
+      {
+        "version": "historical",
+        "id": "LTL-02",
+        "profile": "WF1_T",
+        "cyclic_components": 5,
+        "fair_components": 0,
+        "fair_states": 0
+      },
+      {
+        "version": "historical",
+        "id": "LTL-03",
+        "profile": "WF1_T",
+        "cyclic_components": 5,
+        "fair_components": 0,
+        "fair_states": 0
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "WF1_CLASS_T",
+        "cyclic_components": 111,
+        "fair_components": 65,
+        "fair_states": 239
+      },
+      {
+        "version": "modern",
+        "id": "LTL-02",
+        "profile": "WF1_CLASS_N_TOTAL",
+        "cyclic_components": 115,
+        "fair_components": 69,
+        "fair_states": 243
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "WF1_CLASS_T",
+        "cyclic_components": 111,
+        "fair_components": 65,
+        "fair_states": 239
+      },
+      {
+        "version": "modern",
+        "id": "LTL-03",
+        "profile": "WF1_CLASS_N_TOTAL",
+        "cyclic_components": 115,
+        "fair_components": 69,
+        "fair_states": 243
+      }
+    ],
+    "partial": {
+      "ordinary": {
+        "min_expansion_boundary": 4,
+        "witness": {
+          "prefix": [],
+          "cycle": [
+            [
+              "1234|0|0000",
+              "create-msg",
+              "2",
+              "1234|0|0200",
+              "A"
+            ],
+            [
+              "1234|0|0200",
+              "forward",
+              "2,2,3",
+              "1234|0|0300",
+              "A"
+            ],
+            [
+              "1234|0|0300",
+              "forward",
+              "3,2,4",
+              "1234|0|0400",
+              "A"
+            ],
+            [
+              "1234|0|0400",
+              "discard",
+              "4,2,1",
+              "1234|0|0000",
+              "A"
+            ]
+          ],
+          "justice": null
+        }
+      },
+      "fair": {
+        "min_expansion_boundary": 5,
+        "witness": {
+          "prefix": [
+            [
+              "1234|0|0000",
+              "del-proc",
+              "1,2,3",
+              "134|0|0000",
+              "A"
+            ],
+            [
+              "134|0|0000",
+              "del-proc",
+              "1,3,4",
+              "14|0|0000",
+              "A"
+            ],
+            [
+              "14|0|0000",
+              "del-proc",
+              "1,4,1",
+              "1|0|0000",
+              "A"
+            ],
+            [
+              "1|0|0000",
+              "del-proc",
+              "1,1,1",
+              "-|0|0000",
+              "A"
+            ]
+          ],
+          "cycle": [
+            [
+              "-|0|0000",
+              "deadlock-completion",
+              null,
+              "-|0|0000",
+              "C_A"
+            ]
+          ],
+          "justice": [
+            {
+              "id": "create1",
+              "disabled": true,
+              "taken": false
+            },
+            {
+              "id": "forward1_at1",
+              "disabled": true,
+              "taken": false
+            },
+            {
+              "id": "forward1_at2",
+              "disabled": true,
+              "taken": false
+            },
+            {
+              "id": "forward1_at3",
+              "disabled": true,
+              "taken": false
+            },
+            {
+              "id": "elect1_at4",
+              "disabled": true,
+              "taken": false
+            }
+          ]
+        }
+      },
+      "fairness_omission": {
+        "actual": [
+          {
+            "id": "create1",
+            "disabled": false,
+            "taken": false
+          },
+          {
+            "id": "forward1_at1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at2",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at3",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "elect1_at4",
+            "disabled": true,
+            "taken": false
+          }
+        ],
+        "cycle_only_naive": [
+          {
+            "id": "create1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at1",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at2",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "forward1_at3",
+            "disabled": true,
+            "taken": false
+          },
+          {
+            "id": "elect1_at4",
+            "disabled": true,
+            "taken": false
+          }
+        ]
+      }
+    },
+    "profileDeltas": [
+      {
+        "id": "CTL-01",
+        "raw_to_T": [],
+        "N_raw_to_total": [],
+        "T_to_N_total": []
+      },
+      {
+        "id": "CTL-02",
+        "raw_to_T": [],
+        "N_raw_to_total": [],
+        "T_to_N_total": []
+      },
+      {
+        "id": "CTL-03",
+        "raw_to_T": [],
+        "N_raw_to_total": [],
+        "T_to_N_total": [
+          "1|0|1000",
+          "2|0|0200",
+          "3|0|0030",
+          "4|0|0004"
+        ]
+      },
+      {
+        "id": "CTL-04",
+        "raw_to_T": [],
+        "N_raw_to_total": [],
+        "T_to_N_total": [
+          "1|0|1000",
+          "2|0|0200",
+          "3|0|0030",
+          "4|0|0004"
+        ]
+      },
+      {
+        "id": "CTL-05",
+        "raw_to_T": [],
+        "N_raw_to_total": [],
+        "T_to_N_total": []
+      },
+      {
+        "id": "CTL-06",
+        "raw_to_T": [],
+        "N_raw_to_total": [],
+        "T_to_N_total": [
+          "12|0|0000",
+          "12|0|0200",
+          "12|0|1000",
+          "12|0|1200",
+          "12|0|2000",
+          "12|0|2200",
+          "12|1|0000",
+          "13|0|0000",
+          "13|0|0030",
+          "13|0|0300",
+          "13|0|0330",
+          "13|0|1000",
+          "13|0|1030",
+          "13|0|1300",
+          "13|0|1330",
+          "13|0|3000",
+          "13|0|3030",
+          "13|0|3300",
+          "13|0|3330",
+          "13|1|0000",
+          "14|0|0000",
+          "14|0|0004",
+          "14|0|0040",
+          "14|0|0044",
+          "14|0|0400",
+          "14|0|0404",
+          "14|0|0440",
+          "14|0|0444",
+          "14|0|1000",
+          "14|0|1004",
+          "14|0|1040",
+          "14|0|1044",
+          "14|0|1400",
+          "14|0|1404",
+          "14|0|1440",
+          "14|0|1444",
+          "14|0|4000",
+          "14|0|4004",
+          "14|0|4040",
+          "14|0|4044",
+          "14|0|4400",
+          "14|0|4404",
+          "14|0|4440",
+          "14|0|4444",
+          "14|1|0000",
+          "1|0|0000",
+          "1|0|1000",
+          "1|1|0000",
+          "23|0|0000",
+          "23|0|0030",
+          "23|0|0200",
+          "23|0|0230",
+          "23|0|0300",
+          "23|0|0330",
+          "23|1|0000",
+          "24|0|0000",
+          "24|0|0004",
+          "24|0|0040",
+          "24|0|0044",
+          "24|0|0200",
+          "24|0|0204",
+          "24|0|0240",
+          "24|0|0244",
+          "24|0|0400",
+          "24|0|0404",
+          "24|0|0440",
+          "24|0|0444",
+          "24|1|0000",
+          "2|0|0000",
+          "2|0|0200",
+          "2|1|0000",
+          "34|0|0000",
+          "34|0|0004",
+          "34|0|0030",
+          "34|0|0034",
+          "34|0|0040",
+          "34|0|0044",
+          "34|1|0000",
+          "3|0|0000",
+          "3|0|0030",
+          "3|1|0000",
+          "4|0|0000",
+          "4|0|0004",
+          "4|1|0000"
+        ]
+      },
+      {
+        "id": "CTL-07",
+        "raw_to_T": [],
+        "N_raw_to_total": [],
+        "T_to_N_total": []
+      },
+      {
+        "id": "CTL-08",
+        "raw_to_T": [],
+        "N_raw_to_total": [],
+        "T_to_N_total": []
+      }
+    ],
+    "authority": {
+      "production": false,
+      "authorizes_new_execution": false,
+      "mdp_hold": "UNCHANGED"
+    }
+  },
+  "tests": [
+    {
+      "name": "empty cycle",
+      "expected": "nonempty lasso",
+      "actual": "nonempty lasso",
+      "rejected": true
+    },
+    {
+      "name": "wrong binding",
+      "expected": "edge occurrence/role",
+      "actual": "edge occurrence/role",
+      "rejected": true
+    },
+    {
+      "name": "wrong role",
+      "expected": "edge occurrence/role",
+      "actual": "edge occurrence/role",
+      "rejected": true
+    },
+    {
+      "name": "disconnected path",
+      "expected": "lasso connectivity",
+      "actual": "lasso connectivity",
+      "rejected": true
+    },
+    {
+      "name": "unclosed cycle",
+      "expected": "cycle closure",
+      "actual": "cycle closure",
+      "rejected": true
+    },
+    {
+      "name": "ordinary cycle promoted to fair",
+      "expected": "fairness not established",
+      "actual": "fairness not established",
+      "rejected": true
+    },
+    {
+      "name": "foreign completion profile",
+      "expected": "edge occurrence/role",
+      "actual": "edge occurrence/role",
+      "rejected": true
+    },
+    {
+      "name": "completion at unexpanded frontier",
+      "expected": "completion requires expansion",
+      "actual": "completion requires expansion",
+      "rejected": true
+    },
+    {
+      "name": "not all witness edges recorded",
+      "expected": "edge occurrence/role",
+      "actual": "edge occurrence/role",
+      "rejected": true
+    },
+    {
+      "name": "unsupported formula atom",
+      "expected": "atom vocabulary",
+      "actual": "atom vocabulary",
+      "rejected": true
+    },
+    {
+      "name": "no certified disabled evidence on observation cycle",
+      "expected": "fairness not established",
+      "actual": "fairness not established",
+      "rejected": true
+    },
+    {
+      "name": "native fairness escalation",
+      "expected": "native fairness promotion",
+      "actual": "native fairness promotion",
+      "rejected": true
+    },
+    {
+      "name": "CTL set substitution",
+      "expected": "exact CTL satisfaction set",
+      "actual": "exact CTL satisfaction set",
+      "rejected": true
+    },
+    {
+      "name": "MDP hold escalation",
+      "expected": "authority boundary",
+      "actual": "authority boundary",
+      "rejected": true
+    }
+  ],
+  "production": false,
+  "authorizes_new_execution": false,
+  "mdp_hold": "UNCHANGED"
+}
