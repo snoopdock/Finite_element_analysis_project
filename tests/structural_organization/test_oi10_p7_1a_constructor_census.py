@@ -168,3 +168,344 @@ def test_pinned_repository_construction_census(record_testsuite_property):
     assert any(s["callee"] == "SemanticGraph" for s in builder["sites"])
     assert any(s["callee"] == "SemanticEdge" for s in builder["sites"])
     assert all(r["call_count"] == len(r["sites"]) + r["unclassified_calls"] for r in rows.values())
+
+
+# P7.1b: the primary labels below partition a bounded syntactic population.
+# They are candidate mechanisms, never resolved mutations or effect guarantees.
+MUTATION_GRAMMAR = {
+    "reflective_or_protocol": (
+        "setattr", "delattr", "__setattr__", "__delattr__", "__setitem__",
+        "__delitem__", "setitem", "delitem", "__iadd__", "__isub__", "__imul__",
+        "__itruediv__", "__ifloordiv__", "__imod__", "__ipow__", "__iand__",
+        "__ior__", "__ixor__", "__ilshift__", "__irshift__", "__imatmul__",
+        "iadd", "isub", "imul", "itruediv", "ifloordiv", "imod", "ipow",
+        "iand", "ior", "ixor", "ilshift", "irshift", "imatmul"),
+    "graph_method": (
+        "add_node", "add_nodes_from", "add_edge", "add_edges_from", "add_weighted_edges_from",
+        "remove_node", "remove_nodes_from", "remove_edge", "remove_edges_from",
+        "clear_edges", "set_node_attributes", "set_edge_attributes", "add_vertex",
+        "add_vertices", "delete_vertices", "delete_edges", "add_property",
+        "new_vertex_property", "new_edge_property", "set_vertex_filter",
+        "set_edge_filter", "AddNode", "AddEdge", "DelNode", "DelEdge",
+        "AddDat", "SetDat", "AddIntAttrDatN", "AddIntAttrDatE",
+        "AddStrAttrDatN", "AddStrAttrDatE", "AddFltAttrDatN", "AddFltAttrDatE",
+        "setdiag", "eliminate_zeros", "sum_duplicates", "sort_indices"),
+    "collection_method": (
+        "append", "extend", "insert", "remove", "pop", "popitem", "clear",
+        "update", "setdefault", "add", "discard", "difference_update",
+        "intersection_update", "symmetric_difference_update", "sort", "reverse",
+        "appendleft", "extendleft", "popleft", "rotate", "heapify", "heappush",
+        "heappop", "heappushpop", "heapreplace", "shuffle", "put", "put_nowait",
+        "resize", "fill", "sort_values", "drop", "dropna", "fillna", "rename",
+        "set_index", "reset_index"),
+    "state_or_resource_method": (
+        "write", "writelines", "write_bytes", "write_text", "truncate", "flush",
+        "close", "unlink", "rmdir", "mkdir", "makedirs", "rmtree", "rename",
+        "replace", "move", "touch", "chmod", "chown", "link", "symlink",
+        "commit", "rollback", "execute", "executemany", "executescript",
+        "publish", "save", "store", "persist", "record", "register", "unregister",
+        "install", "reset", "restore", "invalidate", "reconcile", "apply",
+        "set", "delete", "remove", "consume", "reserve", "release", "acquire",
+        "start", "stop", "terminate", "kill", "cancel", "send", "sendall",
+        "patch", "patch_object", "undo"),
+    "dynamic_lookup_or_execution": (
+        "getattr", "__getattribute__", "__getattr__", "eval", "exec",
+        "__import__", "import_module", "run_path", "run_module", "compile",
+        "run", "Popen", "call", "check_call", "check_output")
+}
+# Where a spelling appears in two families its FIRST family is primary.
+# Store/delete syntax is orthogonal to the callee grammar.
+MUTATION_MAX_ROWS = 160000
+MUTATION_MAX_EVIDENCE_BYTES = 16 * 1024 * 1024
+MUTATION_FIELDS = ("line", "column", "end_line", "end_column", "kind",
+                   "owner", "context", "target_shape", "callee", "ordinal")
+
+
+def mutation_shape(node):
+    """Bounded lexical shape; no literal values, no dynamic evaluation."""
+    if isinstance(node, ast.Name):
+        return node.id
+    if isinstance(node, ast.Attribute):
+        return ".".join((mutation_shape(node.value), node.attr))
+    if isinstance(node, ast.Subscript):
+        return mutation_shape(node.value) + "[]"
+    if isinstance(node, ast.Call):
+        return mutation_shape(node.func) + "()"
+    return type(node).__name__
+
+
+def mutation_sites(text, path):
+    """Measure direct targets plus spelling/alias/computed call candidates.
+
+    Every Call is either in exactly one primary call class or unclassified.
+    Store/Del target nodes are separate occurrences (not statement counts).
+    Lexical aliases are conservative, scope-insensitive and not resolved.
+    """
+    tree = ast.parse(text, filename=path)
+    nodes = list(ast.walk(tree))
+    parents = {child: node for node in nodes for child in ast.iter_child_nodes(node)}
+    tails = {}
+    for family, names in MUTATION_GRAMMAR.items():
+        for name in names:
+            tails.setdefault(name, family)
+    aliases = set()
+    transfers = []
+    for node in nodes:
+        if isinstance(node, ast.ImportFrom):
+            aliases.update(a.asname for a in node.names if a.asname and a.name in tails)
+        elif isinstance(node, (ast.Assign, ast.AnnAssign)) and node.value is not None:
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            source = spelling(node.value)
+            if source:
+                transfers.extend((spelling(t), source) for t in targets
+                                 if isinstance(t, (ast.Name, ast.Attribute)))
+    while True:
+        extra = {target for target, source in transfers if target and
+                 (source in aliases or source.rsplit(".", 1)[-1] in tails)}
+        if extra <= aliases:
+            break
+        aliases |= extra
+
+    def context(node):
+        scopes = []
+        statement = ""
+        parent = parents.get(node)
+        while parent is not None:
+            if isinstance(parent, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                scopes.append(parent.name)
+            elif isinstance(parent, ast.Lambda):
+                scopes.append("<lambda>")
+            if not statement and isinstance(parent, (ast.stmt, ast.comprehension)):
+                statement = type(parent).__name__
+            parent = parents.get(parent)
+        return ".".join(reversed(scopes))[:200] or "<module>", statement or "<expression>"
+
+    records = []
+    counts = {}
+    calls = unclassified = ordinary_name_stores = 0
+
+    def emit(node, kind, target, callee=""):
+        owner, statement = context(node)
+        records.append((node.lineno, node.col_offset, node.end_lineno, node.end_col_offset,
+                        kind, owner, statement, target[:200], callee[:200]))
+        counts[kind] = counts.get(kind, 0) + 1
+
+    for node in nodes:
+        if isinstance(node, ast.Call):
+            calls += 1
+            callee = spelling(node.func)
+            tail = callee.rsplit(".", 1)[-1]
+            kind = tails.get(tail)
+            if kind is not None:
+                pass
+            elif callee in aliases:
+                kind = "possible_mutator_alias"
+            elif not callee or (isinstance(node.func, ast.Attribute) and
+                                not spelling(node.func.value)):
+                kind = "computed_callee_or_receiver"
+            else:
+                unclassified += 1
+                continue
+            emit(node, kind, mutation_shape(node.func), callee)
+        elif isinstance(node, (ast.Attribute, ast.Subscript, ast.Name)) and isinstance(node.ctx, (ast.Store, ast.Del)):
+            parent = parents.get(node)
+            shape = "attribute" if isinstance(node, ast.Attribute) else (
+                "subscript" if isinstance(node, ast.Subscript) else "name")
+            if isinstance(node.ctx, ast.Del):
+                kind = shape + "_delete"
+            elif isinstance(parent, ast.AugAssign):
+                kind = shape + "_augassign"
+            elif shape == "name":
+                ordinary_name_stores += 1
+                continue
+            elif isinstance(parent, ast.AnnAssign) and parent.value is None:
+                kind = shape + "_annotation_only"
+            else:
+                kind = shape + "_store"
+            emit(node, kind, mutation_shape(node))
+    # Equal lexical records retain multiplicity via ordinal, not set semantics.
+    ordered = []
+    previous = None
+    ordinal = 0
+    for rec in sorted(records):
+        ordinal = ordinal + 1 if rec == previous else 0
+        ordered.append([*rec, ordinal])
+        previous = rec
+    assert len(ordered) == sum(counts.values())
+    assert calls == unclassified + sum(counts.get(k, 0) for k in (
+        *MUTATION_GRAMMAR, "possible_mutator_alias", "computed_callee_or_receiver"))
+    return {"call_count": calls, "unclassified_calls": unclassified,
+            "ordinary_name_stores": ordinary_name_stores,
+            "counts": counts, "sites": ordered}
+
+
+def mutation_inventory(root):
+    """Nonexecuting full tracked Python inventory, pinned to current HEAD."""
+    commit = git(root, "rev-parse", "HEAD").decode().strip()
+    tree = git(root, "rev-parse", commit + "^{tree}").decode().strip()
+    rows = []
+    for entry in git(root, "ls-tree", "-r", "-l", "-z", "--full-tree", commit).split(b"\0"):
+        if not entry:
+            continue
+        header, path = entry.split(b"\t", 1)
+        path = path.decode("utf-8", "surrogateescape")
+        if not path.endswith((".py", ".pyi")):
+            continue
+        mode, kind, oid, size = header.decode("ascii").split()
+        assert kind == "blob" and mode in {"100644", "100755"}
+        length = int(size)
+        assert 0 <= length <= MAX_BLOB
+        prefix = path.split("/")[0]
+        scope = ("tests" if prefix == "tests" else
+                 "tools_and_research" if prefix in {"tools", "scripts", "docs", "examples", "research"}
+                 else "other_tracked_python")
+        rows.append({"path": path, "mode": mode, "blob": oid, "size": length, "scope": scope})
+    assert len(rows) <= MAX_FILES and len({r["path"] for r in rows}) == len(rows)
+    requested = {r["blob"]: r["size"] for r in rows}
+    assert sum(requested.values()) <= MAX_TOTAL
+    stream = io.BytesIO(git(root, "cat-file", "--batch",
+                            data=b"".join(oid.encode("ascii") + b"\n" for oid in requested)))
+    objects = {}
+    for oid, length in requested.items():
+        assert stream.readline().decode("ascii").split() == [oid, "blob", str(length)]
+        raw = stream.read(length)
+        assert len(raw) == length and stream.read(1) == b"\n"
+        assert hashlib.sha1(b"blob " + str(length).encode("ascii") + b"\0" + raw).hexdigest() == oid
+        objects[oid] = raw
+    assert not stream.read(1)
+    totals = {}
+    scope_totals = {}
+    count_so_far = 0
+    for row in rows:
+        raw = objects[row["blob"]]
+        encoding, _ = tokenize.detect_encoding(io.BytesIO(raw).readline)
+        # Parse failure is a failing gate; never silently omit a source.
+        result = mutation_sites(raw.decode(encoding), row["path"])
+        row.update(result)
+        count_so_far += len(row["sites"])
+        assert count_so_far <= MUTATION_MAX_ROWS
+        row["ast_status"] = "parsed"
+        row["site_sha256"] = hashlib.sha256(json.dumps(
+            row["sites"], ensure_ascii=True, separators=(",", ":")).encode("ascii")).hexdigest()
+        by_scope = scope_totals.setdefault(row["scope"], {})
+        for kind, count in row["counts"].items():
+            totals[kind] = totals.get(kind, 0) + count
+            by_scope[kind] = by_scope.get(kind, 0) + count
+    rows.sort(key=lambda r: r["path"])
+    count = sum(totals.values())
+    assert count == count_so_far == sum(len(r["sites"]) for r in rows)
+    # A compact commitment to the unabridged per-path ordered record arrays.
+    ledger = [[r["path"], r["blob"], r["site_sha256"]] for r in rows]
+    return {"schema": "ae46/p7.1b/mutation-candidates/v1", "commit": commit, "tree": tree,
+            "python_files": len(rows), "unique_blob_bytes": sum(requested.values()),
+            "grammar": MUTATION_GRAMMAR, "call_family_precedence": list(MUTATION_GRAMMAR),
+            "fields": MUTATION_FIELDS, "total_sites": count,
+            "call_count": sum(r["call_count"] for r in rows),
+            "unclassified_calls": sum(r["unclassified_calls"] for r in rows),
+            "ordinary_name_stores": sum(r["ordinary_name_stores"] for r in rows),
+            "counts": totals, "scope_counts": scope_totals,
+            "ledger_sha256": hashlib.sha256(json.dumps(ledger, ensure_ascii=True,
+                 separators=(",", ":")).encode("ascii")).hexdigest(),
+            "limitations": ["syntactic candidates, not receiver identity, effects or reach",
+                "ordinary Name Store counted separately; imports and definitions are not Name Store",
+                "computed/indexed/descriptor and native effects may be absent from grammar",
+                "alias propagation is scope-insensitive; no interprocedural resolution or generated source",
+                "all other calls remain unclassified; target lexical shapes truncated, exact blob and span retained"],
+            "rows": rows}
+
+
+def test_p7_1b_explicit_target_and_call_controls():
+    source = """obj.field = value
+obj.items[0] += 1
+x += 2
+del obj.field, obj.items[0], x
+a, obj.attr = pair
+for obj.key in items:
+    pass
+with ctx() as obj.resource:
+    pass
+obj.annotated: T
+g.add_edge(a, b)
+g.edges.append(e)
+getattr(g, 'add_edge')(a, b)
+unrelated()
+"""
+    r = mutation_sites(source, "control.py")
+    assert r["counts"] == {"attribute_store": 4, "subscript_augassign": 1,
+        "name_augassign": 1, "attribute_delete": 1, "subscript_delete": 1,
+        "name_delete": 1, "attribute_annotation_only": 1, "graph_method": 1,
+        "collection_method": 1, "computed_callee_or_receiver": 1,
+        "dynamic_lookup_or_execution": 1}
+    assert r["call_count"] == 6 and r["unclassified_calls"] == 2
+    assert r["ordinary_name_stores"] == 1
+    assert any(s[0] == 6 and s[6] == "For" for s in r["sites"])
+    assert any(s[0] == 8 and s[6] == "With" for s in r["sites"])
+    assert len([s for s in r["sites"] if s[0] == 13]) == 2
+
+
+def test_p7_1b_alias_multiplicity_and_scope_control():
+    source = """from operator import setitem as put_value
+op = g.add_edge
+alias = op
+def inner():
+    alias(a, b)
+    put_value(data, k, v)
+    g.nodes[0].append(x)
+    handlers[k](x)
+    g.remove(x)
+    local = 1
+    return alias(a, b)
+alias = unrelated
+alias(a, b)
+"""
+    r = mutation_sites(source, "alias.py")
+    assert r["counts"] == {"possible_mutator_alias": 4, "collection_method": 2,
+                           "computed_callee_or_receiver": 1}
+    assert r["call_count"] == 7 and r["unclassified_calls"] == 0
+    assert sum(s[4] == "possible_mutator_alias" and s[5] == "inner" for s in r["sites"]) == 3
+    # Deliberately retain scope-insensitive alias after reassignment; not a resolved call.
+    assert any(s[0] == 13 and s[4] == "possible_mutator_alias" for s in r["sites"])
+    assert mutation_sites(source, "alias.py") == r
+    try:
+        mutation_sites("def broken(:", "invalid.py")
+    except SyntaxError:
+        pass
+    else:
+        raise AssertionError("parse failure must not be silently omitted")
+
+
+def test_p7_1b_pinned_mutation_census(record_testsuite_property):
+    report = mutation_inventory(ROOT)
+    assert report["python_files"] == 1465
+    assert report["commit"] == git(ROOT, "rev-parse", "HEAD").decode().strip()
+    assert report["tree"] == git(ROOT, "rev-parse", "HEAD^{tree}").decode().strip()
+    rows = {r["path"]: r for r in report["rows"]}
+    assert len(rows) == report["python_files"]
+    model = rows["graph_engine/model/semantic_graph.py"]
+    assert model["blob"] == "b174b838bec42b8a34f721afc0b52ee8824dd975"
+    assert model["counts"].get("collection_method", 0) > 0
+    assert all(len(r["sites"]) == sum(r["counts"].values()) for r in rows.values())
+    assert report["total_sites"] > 0
+    encoded = json.dumps(report, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    assert len(encoded.encode("ascii")) <= MUTATION_MAX_EVIDENCE_BYTES
+    record_testsuite_property("oi10_p7_1b_mutation_candidates", encoded)
+
+
+def test_p7_1b_git_tree_not_workspace_control(tmp_path):
+    git(tmp_path, "init", "-q", "--template=")
+    git(tmp_path, "config", "user.name", "Synthetic census control")
+    git(tmp_path, "config", "user.email", "synthetic@example.invalid")
+    source = "obj.x = 1\ng.add_edge(a, b)\n"
+    (tmp_path / "a.py").write_text(source, encoding="utf-8")
+    (tmp_path / "b.py").write_text(source, encoding="utf-8")
+    (tmp_path / "not_python.txt").write_text("obj.y = 2", encoding="utf-8")
+    git(tmp_path, "add", ".")
+    git(tmp_path, "-c", "commit.gpgsign=false", "commit", "-qm", "census fixture")
+    (tmp_path / "a.py").write_text("obj.x = 2\nobj.y = 3\n", encoding="utf-8")
+    report = mutation_inventory(tmp_path)
+    assert report["python_files"] == 2 and report["total_sites"] == 4
+    assert report["unique_blob_bytes"] == len(source.encode("utf-8"))
+    assert report["counts"] == {"attribute_store": 2, "graph_method": 2}
+    assert [r["path"] for r in report["rows"]] == ["a.py", "b.py"]
+    assert report["rows"][0]["blob"] == report["rows"][1]["blob"]
+    assert report == mutation_inventory(tmp_path)
