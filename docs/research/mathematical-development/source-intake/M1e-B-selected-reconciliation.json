@@ -1,0 +1,997 @@
+{
+  "schema": "MDP-M1e-B-selected-reconciliation-v1",
+  "baseline": "2e905ae400d7a50ed49b34569043e8c219288ce4",
+  "scope": "Candidate component level relations are proposed, conditional and do not change mathematical disposition. REQUIRES_PROPOSED is a local prerequisite, not a proof graph. No merged IDs.",
+  "records": [
+    {
+      "id": "MDP-G-B01-02",
+      "cluster": "SUPPORT",
+      "relation": "SPECIALIZES_UNDER",
+      "target": "MF-A-0009",
+      "reason": "Fixed V and eligible binary support determine SCC partition, not occurrence counts. Duplicate edge counterexample separates target observations; SCC convention remains reflexive.",
+      "next": "Prove SCC via mutual reachability; include isolates and empty domain.",
+      "source_ledger": "M1b-B01-graph-items.json",
+      "source_locators": [
+        {
+          "source": "SCC",
+          "lines": "115,235"
+        }
+      ],
+      "statement": "For fixed V and eligibility, c(u,v) is the number of admitted occurrences and A={(u,v):c(u,v)>0}. Same A implies same SCC partition; different multiplicities can leave A unchanged while changing occurrence-sensitive counts or identity inputs.",
+      "limits": "Only partition under fixed eligible support. Two identical parallel edges vs one demonstrate loss of occurrence count; report/identity equality needs independent contract. No claim digest necessarily changes (collision possible).",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B01-11",
+      "cluster": "CARRIER",
+      "relation": "REQUIRES_PROPOSED",
+      "target": "MDP-G-B02-01",
+      "reason": "Traversal adds ordered eligible incidences, selector, direction and loop policy to carrier; carrier alone does not determine trace.",
+      "next": "Specify stable snapshot and exact effective selector; MF-A-0044 positive length differs from distance zero.",
+      "source_ledger": "M1b-B01-graph-items.json",
+      "source_locators": [
+        {
+          "source": "BFS",
+          "lines": "135–141"
+        }
+      ],
+      "statement": "Admitted finite directed attributed multigraph M=(V,E,src,tgt,rel,payload) with unique occurrence tokens, actual ordered eligible incidence lists C(u), root s, admitted effective relation set R, direction OUT/IN/BOTH. BOTH includes two directions of nonloop token and one incidence for loop; binary support H forgets multiplicity/order. None means all, empty means none. δ(s,s)=0.",
+      "limits": "Fixed stable snapshot/selector and complete eligible lists. Raw API coercion/stateful selectors outside profile; order and occurrence identity not inferred from digest. Distinguish E* distances from MF-A-0044 E+.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B01-17",
+      "cluster": "TRACE",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0060",
+      "reason": "Order-independent content preimage can hide different tie-selected occurrences/events; only if tie policy actually observes order.",
+      "next": "Declare tie key, occurrence IDs and trace projection; distinct row values that sort equal under tie key, not necessarily equal serialization.",
+      "source_ledger": "M1b-B01-graph-items.json",
+      "source_locators": [
+        {
+          "source": "BFS",
+          "lines": "26–32,137–139,165–167"
+        }
+      ],
+      "statement": "In fixed eligible graph, equal-key parallel occurrences can retain provider order under stable sorting; permuting those occurrences preserves support and an order-independent canonical serialization but may change selected parent occurrence and event/evidence order.",
+      "limits": "Source reports this boundary, mathematical witness to be formulated with distinct payloads and exact stable tie order. No blanket permutation invariance for full output; actual legacy serializer/occurrence mapping must be checked. Digest collision-free equality not assumed.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B02-01",
+      "cluster": "CARRIER",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0015",
+      "reason": "Definition of typed binary multigraph vs theorem for encoding finite ordered role records. Not equivalent; record nodes/slots can extend carrier.",
+      "next": "Choose disjoint sorts, total endpoints, role/type/payload and well-formedness; preserve old tuples.",
+      "source_ledger": "M1b-B02-graph-items.json",
+      "source_locators": [
+        {
+          "source": "SCHEMA",
+          "lines": "34–50"
+        },
+        {
+          "source": "CORE",
+          "lines": "42–80,86–166"
+        }
+      ],
+      "statement": "Original schema G=(V,E,R,A,M) and list-backed node/edge records. Proposed formalization question: specify distinct vertex and edge occurrence carriers, endpoint maps s,t:E→V, relation/type maps, attribute and metadata domains, and well-formedness of finite records; include loops/isolates and parallel occurrences explicitly where admitted.",
+      "limits": "Source tuple leaves endpoint maps and domains implicit; do not identify lists, sets, occurrences and denoted objects. B01-11 already defines a restricted traversal profile; general carrier still to reconcile.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B02-02",
+      "cluster": "IDENTITY",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0051",
+      "reason": "Local unique keys/index recovery versus external denotation map; stable key does not imply injective denotation.",
+      "next": "Specify namespaces and separately validated denotation/version correspondence.",
+      "source_ledger": "M1b-B02-graph-items.json",
+      "source_locators": [
+        {
+          "source": "CORE",
+          "lines": "86–110"
+        },
+        {
+          "source": "SCHEMA",
+          "lines": "77–85"
+        },
+        {
+          "source": "GE1",
+          "lines": "14–25,35–45"
+        }
+      ],
+      "statement": "Graph-local unique node IDs and reversible native indices are distinct from entity identity across audits or domains. GE1 proposes canonical UUID/map-key equality, namespaced scientific/audit IDs and opaque source identifiers; source equality and scientific denotation require separate correspondence.",
+      "limits": "Original 'same entity' stable-ID aspiration does not prove a unique-name axiom or cross-version identity. Namespace and hash-based bindings require collision handling; exact domain and authority not selected.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B02-03",
+      "cluster": "IDENTITY",
+      "relation": "CONFLICT_NARROWED",
+      "target": "MF-A-0016",
+      "reason": "Early tuple/payload edge identity conflicts with separate occurrence only if interpreted as unique occurrence key. Model content map c:E→Rows possibly noninjective; content equality is distinct kernel.",
+      "next": "Source CORE 140–166 vs CODEC L1/L3; duplicates permitted by selected occurrence profile, not adjudicated as current runtime requirement.",
+      "source_ledger": "M1b-B02-graph-items.json",
+      "source_locators": [
+        {
+          "source": "CORE",
+          "lines": "136–166"
+        },
+        {
+          "source": "SCHEMA",
+          "lines": "130–148"
+        },
+        {
+          "source": "CODEC",
+          "lines": "52–58"
+        }
+      ],
+      "statement": "Early draft identifies edge by source,target,relation plus optional payload; later codec explicitly separates content and occurrence identity. Candidate resolution: a content map from occurrences to typed rows may be noninjective, so identical content can represent distinct occurrence tokens.",
+      "limits": "Retain original phrasing and later distinction, do not edit old draft. Need exact multiplicity, ordering and history semantics; no inference that payload hash is unique or that no duplicates exist.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B02-06",
+      "cluster": "FACTOR",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0009",
+      "reason": "Observation-factorization common core; reversible native node index alone insufficient; exact recovery of nodes requires injectivity of total representation including side data, not necessarily index alone.",
+      "next": "Narrow necessity language to joint representation, prove actual native operation commutes separately.",
+      "source_ledger": "M1b-B02-graph-items.json",
+      "source_locators": [
+        {
+          "source": "CORE",
+          "lines": "296–421"
+        },
+        {
+          "source": "SCHEMA",
+          "lines": "313–355"
+        }
+      ],
+      "statement": "For declared representation map p:X→Y, a reversible mapping of node IDs is necessary for exact node recovery on its image but insufficient for recovering relation types, occurrences, attributes, metadata or semantic meaning. Require exact side data or declared losses and operation-specific observation factorization.",
+      "limits": "Different supported profiles may preserve different results. Source draft lists fields and loss reporting; does not prove full injectivity or arbitrary native operation correctness. Compare B01-02/17 and SGFS portfolio later.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B02-07",
+      "cluster": "CARRIER",
+      "relation": "DEFERRED_RELATED",
+      "target": "MF-A-0016",
+      "reason": "Binary support matrix/triple set may forget parallel occurrences or context; exact loss depends on declared encoding and side data.",
+      "next": "Retain original DEFERRED_WITH_REASON; reopen numerical/RDF grammar only when selected.",
+      "source_ledger": "M1b-B02-graph-items.json",
+      "source_locators": [
+        {
+          "source": "CORE",
+          "lines": "357–386,401–421"
+        },
+        {
+          "source": "SCHEMA",
+          "lines": "130–148"
+        }
+      ],
+      "statement": "Source proposes matrix/sparse representation and reversible node-index mapping; RDF resource/predicate/object mapping is optional. Investigate when a declared matrix/triple projection retains binary support but loses parallel occurrence payload, multiplicity, context or isolated entities.",
+      "limits": "Source does not define a concrete aggregation policy; no universal assertion all matrix/RDF encodings lose information. Exact side mapping and typed interpretation can preserve more; retain deferred RDF/OWL and numerical alternatives.",
+      "work": "DEFERRED_WITH_REASON",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B02-15",
+      "cluster": "IDENTITY",
+      "relation": "SPECIALIZES_UNDER",
+      "target": "MF-A-0060",
+      "reason": "Sorted full-record sequence preimage equivalence under input order permutation is observation kernel; multiplicity retained if rows repeated; digest equality weaker than preimage identity.",
+      "next": "Stable encodable domain, exact legacy JSON and immutable snapshot; actual encoder not rerun.",
+      "source_ledger": "M1b-B02-graph-items.json",
+      "source_locators": [
+        {
+          "source": "CODEC",
+          "lines": "52–58"
+        }
+      ],
+      "statement": "Legacy graph fingerprint sorts complete serialized records; input collection permutation need not change preimage, while repeated records remain in the sorted list. Distinguish exact preimage equality, content digest equality, isomorphism, semantic context and occurrence identity.",
+      "limits": "Restrict to admitted stable encodable records and exact legacy JSON behavior (including allow_nan, nonnormalized Unicode and shallow alias caveats). Sorting is not atomic snapshot capture. Actual producer/reader compatibility later; no hash-injectivity claim.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B02-17",
+      "cluster": "IDENTITY",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0062",
+      "reason": "Restricted canonical preimage injectivity is distinct codec conjecture, not general round-trip or cryptographic hash injectivity.",
+      "next": "Specify typed grammar/frame, parser refusal, duplicate keys, Unicode and bounds; no migration.",
+      "source_ledger": "M1b-B02-graph-items.json",
+      "source_locators": [
+        {
+          "source": "CODEC",
+          "lines": "60–68"
+        }
+      ],
+      "statement": "Experimental profile: null, Boolean, Unicode scalar strings subject to chosen restricted I-JSON constraints, safe-range exact integers, ordered arrays, unique string-key objects; reject floats, unsupported types, cyclic inputs, invalid keys and unsupported strings. Canonical encoding with UTF-16 key order, UTF-8 bytes, explicit frame/version/domain separation. Candidate injectivity: equal admitted values iff equal canonical preimages under specified typed equality and grammar.",
+      "limits": "No full RFC 8785 conformance; specify noncharacters, escaping, duplicate-key check before collapse, bounds, exact frame, independent vectors; Boolean distinct from integer. Injectivity of serialization not digest injectivity. No production migration or solver selection.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B02-18",
+      "cluster": "IDENTITY",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0062",
+      "reason": "Namespace/version/consumer correspondence not automatic even if key widths equal; separate producer-verifier bindings and external closure.",
+      "next": "Exact historical reader, source version and external caller qualification remain.",
+      "source_ledger": "M1b-B02-graph-items.json",
+      "source_locators": [
+        {
+          "source": "CODEC",
+          "lines": "11,41–68,78–80,94"
+        }
+      ],
+      "statement": "Separate content, occurrence, semantic context, effective request, execution and publication identities. Same namespace/width does not imply same preimage fields; legacy reader and versioned experimental reader require explicit binding/migration. Source counts direct literal uses, not all dynamic callers.",
+      "limits": "Exact producer/reader pair, version, unsupported refusal, field/qualified-name/alias/monkeypatch behavior, store bytes and external consumers require separate evidence. Historical census not mathematical proof of closure. No in-place rehash migration.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B04-12",
+      "cluster": "IDENTITY",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0060",
+      "reason": "Many raw requests can have one effective plan; execution binds snapshot, context, calls and attempt; publication adds evidence/coverage. Equality lanes not globally ordered.",
+      "next": "Define deterministic normalization and all producer fields before quotient; raw request loss explicit.",
+      "source_ledger": "M1b-B04-graph-items.json",
+      "source_locators": [
+        {
+          "source": "INT",
+          "lines": "11–24,28–37,50–58"
+        },
+        {
+          "source": "OP",
+          "lines": "11–14"
+        }
+      ],
+      "statement": "Define typed maps from admitted submitted request and versioned consumer profile to effective plan; execution binds snapshot/context, actual calls, executor/version and occurrence; publication binds execution/outcome/coverage. Many submissions may share plan. Same plan on changed graph is a different occurrence.",
+      "limits": "Source prospective identities not adopted; canonical preimage equality separate from digest equality and raw byte provenance. Do not recover wire spellings lost before normalization. Strict portable domain not retroactive public restriction.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B04-14",
+      "cluster": "TRACE",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0021",
+      "reason": "Event→occurrence noninjective and occurrence→content noninjective are different fiber counts. Snapshot-local index not durable.",
+      "next": "Define BOTH/loop, expansion and event ordering; relation to 0168 is a lead only.",
+      "source_ledger": "M1b-B04-graph-items.json",
+      "source_locators": [
+        {
+          "source": "WIT",
+          "lines": "43–49,61–72"
+        }
+      ],
+      "statement": "Source witness keys an occurrence by snapshot and index, event by per-walk ordinal. Same occurrence may be examined in multiple expansions; equal rows at different indices remain distinct. Own formal model has occurrence map e:E_v→row and event map a:J→E_v with noninjective a allowed; event includes orientation, depth, disposition.",
+      "limits": "Snapshot-local index not durable cross-snapshot identity; event membership and ordering require exact inventory. Do not deduplicate events by content ID. No mathematical claim of all native iteration conventions.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B04-15",
+      "cluster": "FACTOR",
+      "relation": "SPECIALIZES_UNDER",
+      "target": "MF-A-0009",
+      "reason": "For finite witness domain, specialize factorization target to identity and obtain left inverse iff projection injective. Contraposition gives nonrecoverability.",
+      "next": "Actual legacy collision must use exact defined projection and two unequal admissible witnesses; recomputation not historical reconstruction.",
+      "source_ledger": "M1b-B04-graph-items.json",
+      "source_locators": [
+        {
+          "source": "WIT",
+          "lines": "30–36,61–72"
+        }
+      ],
+      "statement": "For declared full witness domain W and legacy projection P, if distinct witnesses w1≠w2 have P(w1)=P(w2), no function D satisfies D∘P=id_W. Source observes omission of exact duplicate occurrence and examination events, orientation representative loss and parameter collapse.",
+      "limits": "General set-theoretic candidate already related to factorization; actual counterexample profiles and exact equality need qualification. Do not conflate content-level selection, byte binding and exact history. Fresh computation is new execution.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B05-14",
+      "cluster": "SUPPORT",
+      "relation": "SPECIALIZES_UNDER",
+      "target": "MF-A-0060",
+      "reason": "Fixed eligibility and unchanged support preserve full distance/reachability; count/event change separate. Bounded execution may change due to duplicate budget.",
+      "next": "Prove support-distance identity, no general +1 event formula.",
+      "source_ledger": "M1b-B05-graph-items.json",
+      "source_locators": [
+        {
+          "source": "R4",
+          "lines": "13"
+        },
+        {
+          "source": "R4",
+          "lines": "9"
+        }
+      ],
+      "statement": "Adding exact duplicate eligible edge occurrence without altering support preserves unbounded/full-depth distance and reachability observations. Source fixture measured +1 examined occurrence; general event delta depends on orientation, expansion, loop convention and caps.",
+      "limits": "Do not extrapolate +1 to BOTH or truncated walks: both endpoints may expand, or neither. Duplicate can consume bound and change partial discoveries. Preserve occurrence counts as separate observation.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B05-15",
+      "cluster": "SUPPORT",
+      "relation": "SPECIALIZES_UNDER",
+      "target": "MF-A-0060",
+      "reason": "Fixed full traversal distance invariant under occurrence order permutation; trace and ordered input not necessarily invariant.",
+      "next": "No truncation/stateful filters; distinguish canonical row serialization and exact occurrence order.",
+      "source_ledger": "M1b-B05-graph-items.json",
+      "source_locators": [
+        {
+          "source": "R4",
+          "lines": "13"
+        },
+        {
+          "source": "R4",
+          "lines": "9"
+        }
+      ],
+      "statement": "Reordering occurrence list with unchanged eligible support and full admitted traversal preserves exact distance/radius observation; ordered snapshot changes when distinct rows actually permuted. Chosen parent, exact ordered events and digest preimages may change.",
+      "limits": "No invariance under arbitrary truncation or stateful filters; no claim digest necessarily changes or permutation of identical rows observable. Source reversal case only.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B06-06",
+      "cluster": "IDENTITY",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0060",
+      "reason": "E→M→S and A→W only when profile and projections fixed; equality of execution input does not imply actual output without adequate deterministic execution.",
+      "next": "Record context/attempt, byte vs digest, fixed witness projector; no global total hierarchy.",
+      "source_ledger": "M1b-B06-graph-items.json",
+      "source_locators": [
+        {
+          "source": "ID",
+          "lines": "9–24,34,41"
+        }
+      ],
+      "statement": "Source S named typed node set + edge triple multiset; M full record multisets; I effective intent; E exact ordered declared input plus query/context/backend/producer; A exact artifact; W selected observation. E equality implies M then S for fixed well-formed profile; A equality implies W for deterministic projection. Reverses not general. Each equality induces equivalence on admitted represented domain.",
+      "limits": "E equality implies output equality only with adequate input and determinism; context and attempt separate. Source six permutations give S/M/ordered/legacy/full/distance classes 1/1/6/1/2/1 in fixture only. No universal identity policy selected.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-L-B01-09",
+      "cluster": "GROUPING",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0008",
+      "reason": "Typed relation composition entails membership in composed relation, not arbitrary named predicate; rule licensing separate from graph path.",
+      "next": "Require exact type/shared witness and admitted inclusion S∘R⊆T.",
+      "source_ledger": "M1c-B01-logic-items.json",
+      "source_locators": [
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "716"
+        },
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "721"
+        },
+        {
+          "source": "GLB-II",
+          "lines": "735"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "761"
+        }
+      ],
+      "statement": "A path of relations R:A→B and S:B→C supports membership in S∘R when shared witness is valid. Deriving a named target T requires S∘R⊆T under admitted semantics; path existence alone cannot establish that rule.",
+      "limits": "Set-relational illustrative profile, not a claim all graph edges are composable or transitive. Preserve identity, direction, type and witness scope.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-L-B01-10",
+      "cluster": "FACTOR",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0094",
+      "reason": "Over/under inclusion differs from exact factorization. Sound overapproximation excludes bad states, underapproximation can provide model-level witness.",
+      "next": "Proof of source realization and bad predicate separate; no blanket polarity transfer.",
+      "source_ledger": "M1c-B01-logic-items.json",
+      "source_locators": [
+        {
+          "source": "GLB-COMMON-1",
+          "lines": "721"
+        },
+        {
+          "source": "GLB-III",
+          "lines": "738"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "746"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "769"
+        }
+      ],
+      "statement": "For fixed concrete target set R and concretized abstract result C, exact means C=R, overapproximation R⊆C, underapproximation C⊆R; neither inclusion follows from an unqualified label. With R⊆C, C∩B=∅ suffices for safety; with C⊆R a member of C∩B supplies a model-level bad state.",
+      "limits": "Set-based reconstruction for common universe and fixed bad-state predicate. Source correspondence and witness/trace realization remain obligations; no blanket polarity across all queries.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-L-B01-13",
+      "cluster": "CARRIER",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0160",
+      "reason": "Finite control graph plus unbounded integer transition differs from unbounded multigraph occurrence growth; both refute vertex-bound implication.",
+      "next": "Retain separate counterexample domains; no conflation of carrier and concrete state.",
+      "source_ledger": "M1c-B01-logic-items.json",
+      "source_locators": [
+        {
+          "source": "GLB-III",
+          "lines": "738"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "746"
+        },
+        {
+          "source": "GLB-COMMON-2",
+          "lines": "765"
+        }
+      ],
+      "statement": "A one-vertex control graph with self-loop labeled x:=x+1 and unbounded integer x initially 0 can represent infinitely many distinct reachable concrete states (v,n), n≥0.",
+      "limits": "Illustrative transition system distinct from edge-multiplicity growth MF-A-0160; finite carrier, bounded grammar, finite concrete state and terminating execution are not interchangeable.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-L-B03-06",
+      "cluster": "GROUPING",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0021",
+      "reason": "For every trigger there may be response yet no injective cover; two triggers one response. Bag counts/projection do not enforce assignment constraints.",
+      "next": "Declare matching relation and Hall/explicit injective obligation if required; not proof of actual monitored system.",
+      "source_ledger": "M1c-B03-logic-items.json",
+      "source_locators": [
+        {
+          "source": "GLB-VI",
+          "lines": "897"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "906–907"
+        },
+        {
+          "source": "GLB-VI",
+          "lines": "934"
+        }
+      ],
+      "statement": "For trigger occurrences T and response occurrences R, define allowed relation E⊆T×R using identity, scope and order. ∀t∈T∃r∈R E(t,r) does not imply existence of an injective matching covering T; two triggers may share one response.",
+      "limits": "If one-to-one response required, declare separate matching obligation; strict precedence, simultaneous response, retries and multiplicities are distinct.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-L-B04-03",
+      "cluster": "FACTOR",
+      "relation": "SPECIALIZES_UNDER",
+      "target": "MF-A-0060",
+      "reason": "Evaluation samples form observation family; enlarging samples refines kernel, not necessarily global contextual equivalence.",
+      "next": "Require fixed semantics and recoverable hypothesis pruning; actual context comparison separate.",
+      "source_ledger": "M1c-B04-logic-items.json",
+      "source_locators": [
+        {
+          "source": "GLB-VIII",
+          "lines": "1013"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1028"
+        },
+        {
+          "source": "GLB-VIII",
+          "lines": "1053"
+        }
+      ],
+      "statement": "Define h∼E g iff evaluations agree for every x∈E under fixed semantics. E⊆E' implies ∼E'⊆∼E. Equal sample behavior need not imply global contextual equivalence; pruning one representative may be unsound after adding examples unless alternatives are recoverable.",
+      "limits": "Require type, evaluation order, error and arithmetic profile; preserve enumeration restart/reopening. Permanent pruning needs a different proof.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B02-01",
+      "cluster": "QUOTIENT",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0004",
+      "reason": "Overlap of schema sets nontransitive; equivalence is prerequisite for quotient, not derived from overlap.",
+      "next": "Counterexample x:{s1}, y:{s1,s2}, z:{s2}; uncovered reflexivity also fails.",
+      "source_ledger": "M1d-B02-semantic-items.json",
+      "source_locators": [
+        {
+          "source": "M1A-M-0096",
+          "lines": "749–750"
+        },
+        {
+          "source": "M1A-M-0046",
+          "lines": "16–19"
+        }
+      ],
+      "statement": "For schema-membership relation M⊆X×S define x~y iff ∃s M(x,s)∧M(y,s). On x:{s1}, y:{s1,s2}, z:{s2}, x~y and y~z but not x~z. Do not construct quotient classes from mere overlapping schema membership.",
+      "limits": "On covered objects the relation is reflexive/symmetric, not transitive; uncovered objects need not be reflexive. Exact form under bijective renaming is a different equivalence. Historical witness, no new test.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B02-05",
+      "cluster": "GROUPING",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0083",
+      "reason": "Parity relation pair projections coincide, unlike Gram witness counts in 0083; both show nonconstant target on fibers, neither identical proof profile.",
+      "next": "Keep tuple membership and weighted incidence counts separate; check exact pair projections.",
+      "source_ledger": "M1d-B02-semantic-items.json",
+      "source_locators": [
+        {
+          "source": "M1A-M-0096",
+          "lines": "951–952"
+        },
+        {
+          "source": "M1A-M-0046",
+          "lines": "24–28,38–55"
+        }
+      ],
+      "statement": "Even and odd parity relations on {0,1}³ are disjoint four-tuple sets, each pairwise projection equals {0,1}²; join of all pair projections contains eight tuples. No deterministic exact ternary membership recovery from those pairwise projections.",
+      "limits": "Historical PE-17 fixture, not rerun. Distinguish this tuple-level witness from MF-A-0083 weighted document-incidence counts and MF-A-0017 pairing; common factorization core, not automatically identical obligations.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B08-12",
+      "cluster": "TRACE",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0021",
+      "reason": "ONE/PROJECT/ALL distinguish existence, projected support and full witness enumeration; no-match at cutoff not absence.",
+      "next": "Separate complete-enumeration certificate and witness checking; MF-A-0116/0117 related profiles, not proof authorization.",
+      "source_ledger": "M1d-B08-semantic-items.json",
+      "source_locators": [
+        {
+          "source": "M1A-M-0080",
+          "lines": "19–27,45–49"
+        }
+      ],
+      "statement": "For finite witness set W and projection π, complete full enumeration yields π(W); complete projected enumeration does not determine W or |W| when fibers may vary. A checked witness in partial S⊆W proves nonemptiness even if S≠W; empty S at cutoff proves nothing about W. ONE, PROJECT and ALL modes require distinct completeness contracts. A projected answer without witness does not supply an occurrence-level receipt.",
+      "limits": "Prior MF-A-0025 and 0116 reused; no automatic negative claim from stop, malformed input, or empty budget. PROJECT historical reference omitted per-answer full receipts. Actual parser, independent checker and resource enforcement pending.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B09-07",
+      "cluster": "QUOTIENT",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "target": "MF-A-0115",
+      "reason": "Retraction component matches 0115 under finite irredundant raw BG and map onto core; extra lattice no-join counterexample not same claim. Source semantic hom-equivalence not historical occurrence identity.",
+      "next": "Retain whole ID and component boundary; scope requires same label/slot and subBG notions; verify map and inverse.",
+      "source_ledger": "M1d-B09-semantic-items.json",
+      "source_locators": [
+        {
+          "source": "M1A-M-0132",
+          "lines": "35–43,79–83"
+        },
+        {
+          "source": "M1A-M-0133",
+          "lines": "81"
+        }
+      ],
+      "statement": "If core K⊆G and homomorphism p:G→K exist, restriction a=p|K is an automorphism (under finite irredundant BG hypotheses); r=a^(-1)∘p fixes K, hence inclusion i satisfies r∘i=id_K and (i∘r)^2=i∘r. This provides a semantic retraction, not recovery of deleted occurrences or exact history. Infinite meet-semilattice with top need not have joins: two incomparable a,b above bottom with strictly descending chain c_n above both and no other upper bounds.",
+      "limits": "Historical inverse-folding and lattice proof issues preserved; 0119 supplies raw finite BG construction only. No source-author errata adjudication or actual simplification.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B09-08",
+      "cluster": "GROUPING",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0121",
+      "reason": "Owner/root-preserving map is structural premise of NTG consequence theorem, not entire theorem; child assertion does not transfer to parent.",
+      "next": "FOL translation trigger remains deferred; no lifting of source theorem beyond exact context/owner.",
+      "source_ledger": "M1d-B09-semantic-items.json",
+      "source_locators": [
+        {
+          "source": "M1A-M-0134",
+          "lines": "26–36,104"
+        }
+      ],
+      "statement": "In a nested positive graph a box map and local entity maps must preserve root and owner arcs: descr(J,c,K) maps to descr(f(J),g_J(c),f(K)). Shared entity x across boxes does not imply P(x,root) from P(x,child). Root-preserving and internal-root matching have distinct admissible domains; a match of child content alone supplies neither owner nor root correspondence.",
+      "limits": "Reuse 0121. No full NTG compiler or modal/Beta semantics; historical owner-index issue retained, no primary verification. Context fact flattening is scoped counterexample.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B16-01",
+      "cluster": "FACTOR",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "target": "MF-A-0009",
+      "reason": "Total map and total observation on nonempty finite admitted domain: exact same fiber factorization core. Actual commuting target implementation and unknown vs undefined extra obligations.",
+      "next": "Reuse proof target without merging IDs; broader domain/partial semantics separately scoped.",
+      "source_ledger": "M1d-B16-semantic-items.json",
+      "source_locators": [
+        {
+          "source": "M1A-M-0085",
+          "lines": "68–77"
+        },
+        {
+          "source": "M1A-M-0199",
+          "lines": "51–54"
+        },
+        {
+          "source": "M1A-M-0200",
+          "lines": "15–17"
+        }
+      ],
+      "statement": "For total T on an admitted domain, observation O factors uniquely on its image iff O is constant on fibers. Actual target operation must commute separately; undefinedness differs from operational unknown.",
+      "limits": "Nonempty finite scope of 0009; broader scope and composed partial contracts require review.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B18-02",
+      "cluster": "GROUPING",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0015",
+      "reason": "Exact incidence part reuses 0015 on its admitted table profile; inference adequacy is separate 0008/0019. Binary indexing not grouped decoding.",
+      "next": "Preserve arity, slots, context, metadata; no unrestricted RDF or nested graphs.",
+      "source_ledger": "M1d-B18-semantic-items.json",
+      "source_locators": [
+        {
+          "source": "M1A-M-0036",
+          "lines": "21–28"
+        },
+        {
+          "source": "M1A-M-0047",
+          "lines": "9–23,27–45"
+        },
+        {
+          "source": "M1A-M-0048",
+          "lines": "29–31"
+        }
+      ],
+      "statement": "Exact typed role-labelled incidence retains n-ary grouping, ordered roles, distinct occurrences and qualifier associations on its admitted image. A binary IMPLIES edge can index a grouped rule but cannot in general reconstruct jointly sufficient premises. Reuse prior weighted Gram loss discriminator separately.",
+      "limits": "Not arbitrary graph/RDF/property-graph equivalence or raw-source fidelity. Query set/bag, matching, field and position semantics must be declared. S02 research pilot not final architecture.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B19-06",
+      "cluster": "IDENTITY",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0060",
+      "reason": "Identity-lane policy plus operation family combines observational kernel, congruence, path lift and source correspondence; not one equivalence theorem.",
+      "next": "Separate 0009/0055/0056/0057/0062 proof obligations and authority.",
+      "source_ledger": "M1d-B19-semantic-items.json",
+      "source_locators": [
+        {
+          "source": "M1A-M-0060",
+          "lines": "9–39"
+        },
+        {
+          "source": "M1A-M-0060",
+          "lines": "43–51"
+        }
+      ],
+      "statement": "Keep carrier key, entity, occurrence, claim, evidence and version identity distinct; define an operation family with context, definedness and output correspondence. Require congruence or explicit path lifting for operations on quotients; preserve occurrence and ownership.",
+      "limits": "Similarity, equality of magnitude or extents, same spelling and strong identity are not interchangeable. No unrestricted substitution or source-authority transfer; actual import/serialization pending.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B23-06",
+      "cluster": "TRACE",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0145",
+      "reason": "Rooted binary shared chain: h+1 nodes, 2^h leaf occurrences; total unfolding 2^(h+1)-1. Binding/role-path adequacy remains separate.",
+      "next": "Finite acyclic ordered profile; binding and shadowing not proved by unfolding alone.",
+      "source_ledger": "M1d-B23-semantic-items.json",
+      "source_locators": [
+        {
+          "source": "M1A-M-0110",
+          "lines": "23,31,43–47",
+          "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+        }
+      ],
+      "statement": "Preserve ordered role paths for occurrence operations and declared binding relation; node ID or spelling alone insufficient.",
+      "limits": "Finite acyclic shared doubling chain has 2^h leaf occurrences with h+1 nodes; explicit unfolding can be exponential. Cyclic semantics separate. Shadowing changes binding; no resolver replay.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B23-09",
+      "cluster": "QUOTIENT",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "target": "MF-A-0055",
+      "reason": "Partial-operation component matches 0055 with exact definedness and output congruence; total 0004 and Boolean saturation 0056 separately, walk lifting 0057 distinct.",
+      "next": "Do not infer path lifting from existential adjacency; no blanket equivalence between total, partial, relational operators.",
+      "source_ledger": "M1d-B23-semantic-items.json",
+      "source_locators": [
+        {
+          "source": "M1A-M-0111",
+          "lines": "29–37",
+          "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+        }
+      ],
+      "statement": "Total operations require output congruence; exact partial quotient additionally requires saturated definedness; relation requires coordinate saturation, walk lifting separately.",
+      "limits": "Existential quotient adjacency can generate nonliftable path; compatible operation count is profile-specific. 98,415 total operation/partition cases reported, not replayed.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B24-17",
+      "cluster": "GROUPING",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0019",
+      "reason": "Finite positive grouped rule closure component overlaps 0019 under fixed seeds/inventory; grounded proof receipts and unseeded cycle condition are additional 0002/0041/0042 obligations.",
+      "next": "No sign/default semantics; graph support alone cannot establish rule firing.",
+      "source_ledger": "M1d-B24-semantic-items.json",
+      "source_locators": [
+        {
+          "source": "M1A-M-0118",
+          "lines": "31–33,45",
+          "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+        }
+      ],
+      "statement": "Preserve grouped body and head roles, admitted seeds, proof receipts and finite positive Horn closure. No unseeded cycle creates support without other derivations.",
+      "limits": "Binary edge projection overapproximates conjunction, 72 strict differences among 512 historical profiles; no graph-library validation or evidence replay.",
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    }
+  ],
+  "additional_component_relations": [
+    {
+      "from": "MF-A-0004",
+      "to": "MF-A-0055",
+      "relation": "SPECIALIZES_UNDER",
+      "scope": "total domain is special case of partial saturated-domain quotient"
+    },
+    {
+      "from": "MF-A-0056",
+      "to": "MF-A-0057",
+      "relation": "SUFFICIENT_NOT_NECESSARY",
+      "scope": "coordinate saturation entails outgoing lifting, not conversely"
+    },
+    {
+      "from": "MF-A-0019",
+      "to": "MF-A-0008",
+      "relation": "SPECIALIZES_UNDER",
+      "scope": "finite positive ground rules under fixed seeds/inventory"
+    },
+    {
+      "from": "MF-A-0016",
+      "to": "MF-A-0015",
+      "relation": "RELATED_TO",
+      "scope": "reversible binary direct edges vs role-labelled incidence; mutually translatable on declared binary fragment, not entire instances"
+    },
+    {
+      "from": "MDP-S-B23-09",
+      "to": "MF-A-0004",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "scope": "total k-ary quotient output congruence under identical definitions"
+    },
+    {
+      "from": "MDP-S-B23-09",
+      "to": "MF-A-0056",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "scope": "exact Boolean membership reflection/preservation under coordinate saturation, not lifting"
+    }
+  ],
+  "guardrails": [
+    "no new candidate IDs",
+    "no mathematical disposition change",
+    "no FOL reconstruction/GROOVE resumption",
+    "no stage1 changes",
+    "no full proof/dependency closure"
+  ],
+  "validation": {
+    "environment": "V8 structural assertions and tiny illustrative discriminators; not independent proofs or replay of historical experiments",
+    "assertions": [
+      {
+        "name": "660 unique provisional IDs exactly match original item records",
+        "pass": true
+      },
+      {
+        "name": "169 atomic IDs exactly match frozen register index",
+        "pass": true
+      },
+      {
+        "name": "452 grouped historical IDs exactly match frozen coverage",
+        "pass": true
+      },
+      {
+        "name": "38 predecessor ledger paths, blobs, counts match M1e-A",
+        "pass": true
+      },
+      {
+        "name": "43 fetched inputs match main tree blob identifiers",
+        "pass": true
+      },
+      {
+        "name": "all statuses pending and source work statuses preserved",
+        "pass": true
+      },
+      {
+        "name": "577 queued and 83 deferred",
+        "pass": true
+      },
+      {
+        "name": "all selected IDs exactly covered by selected reconciliation",
+        "pass": true
+      },
+      {
+        "name": "all primary tags and selected references resolve",
+        "pass": true
+      },
+      {
+        "name": "selected deferred record retains deferred status",
+        "pass": true
+      },
+      {
+        "name": "historical exact route rows contain original ID and inherited route",
+        "pass": true
+      },
+      {
+        "name": "canonical headings exact title equality",
+        "pass": true
+      },
+      {
+        "name": "all six reopened sources match frozen blobs",
+        "pass": true
+      },
+      {
+        "name": "duplicate occurrence same support distinct multiplicity",
+        "pass": true
+      },
+      {
+        "name": "even/odd parity full pairwise projections equal, ternary membership disjoint",
+        "pass": true
+      },
+      {
+        "name": "schema overlap nontransitive",
+        "pass": true
+      },
+      {
+        "name": "quotient walk exists without concrete a-d walk",
+        "pass": true
+      },
+      {
+        "name": "grouped rule vs flattened individual firing diverges for seed p",
+        "pass": true
+      },
+      {
+        "name": "total trigger existence does not imply injective response matching",
+        "pass": true
+      },
+      {
+        "name": "equal sort key keeps different stable first occurrence",
+        "pass": true
+      }
+    ]
+  },
+  "source_reopen": [
+    {
+      "id": "M1A-E-0109",
+      "path": "docs/architecture/semantic_graph_contract.md",
+      "blob": "22ef04b79803bdb908b11828ae6858b6525be4f9",
+      "frozen_ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "scope": "Selected carrier/identity/witness/profile passages; original status unchanged."
+    },
+    {
+      "id": "M1A-E-0110",
+      "path": "docs/architecture/semantic_graph_schema_v1.md",
+      "blob": "94d05b1471375f581b74a82d371de28d81ffcc7f",
+      "frozen_ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "scope": "Selected carrier/identity/witness/profile passages; original status unchanged."
+    },
+    {
+      "id": "M1A-E-0295",
+      "path": "docs/audit-engine/AE-32C-M7.5.47-Declarative-Graph-Rule-Query-Contract.md",
+      "blob": "75ab66231addabcb6126db2a70991f85942c15da",
+      "frozen_ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "scope": "Selected carrier/identity/witness/profile passages; original status unchanged."
+    },
+    {
+      "id": "M1A-E-0426",
+      "path": "docs/audit-engine/AE-46-S1.20-F2e.1-Identity-and-Computational-Boundary-Reconciliation.md",
+      "blob": "b7ad920356a40b008929836aec91eb0b227da154",
+      "frozen_ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "scope": "Selected carrier/identity/witness/profile passages; original status unchanged."
+    },
+    {
+      "id": "M1A-E-0427",
+      "path": "docs/audit-engine/AE-46-S1.20-F2e.2-Identity-Contract-and-Consumer-Ledger.md",
+      "blob": "be4c159fb527048935788377bcaddf3b067ac4cb",
+      "frozen_ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "scope": "Selected carrier/identity/witness/profile passages; original status unchanged."
+    },
+    {
+      "id": "M1A-E-0430",
+      "path": "docs/audit-engine/AE-46-S1.20-F2f.1-Context-Witness-and-Evidence-Boundary.md",
+      "blob": "4ba19a7c7d9b96b2dbc81f21eaf5bd86537db5fb",
+      "frozen_ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "scope": "Selected carrier/identity/witness/profile passages; original status unchanged."
+    }
+  ],
+  "residual": {
+    "representation_total": 73,
+    "representation_reopened_from_prior_residual": 3,
+    "remaining_representation_metadata_only": 70,
+    "trigger": "Reopen exact residual row on material dependency/conflict/applicability before qualification; do not infer irrelevance or count as read. Other 335 residuals unchanged.",
+    "existing_oi": [
+      "OI-09",
+      "OI-11",
+      "OI-12",
+      "OI-13",
+      "OI-14"
+    ],
+    "new_issues": [
+      {
+        "id": "M1EB-OPEN-01",
+        "issue": "Node-index injectivity wording needs joint representation qualifier",
+        "state": "PENDING_M2_SCOPE",
+        "related": "MDP-G-B02-06"
+      },
+      {
+        "id": "M1EB-OPEN-02",
+        "issue": "Legacy content key versus occurrence key, tie order, atomic snapshot and reader binding",
+        "state": "PENDING_EXISTING_OI",
+        "related": "MDP-G-B02-03, OI-09/12/13/14"
+      },
+      {
+        "id": "M1EB-OPEN-03",
+        "issue": "Component equivalence does not discharge bundled lattice/actual implementation obligations",
+        "state": "PENDING_M2_SCOPE",
+        "related": "MDP-S-B09-07, MDP-S-B16-01, MDP-S-B23-09"
+      }
+    ]
+  }
+}
