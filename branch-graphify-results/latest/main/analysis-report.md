@@ -1,12 +1,12 @@
 # Branch Graphify snapshot
 
 - Branch: `main`
-- Source commit: `6e7604c4a9bd1fd124c75aaf3a489620274e473d`
+- Source commit: `87f26de8895834cdd0504f81d7f85f233b177531`
 - Graphify version: `0.9.112`
-- Generated (UTC): 2026-12-16T15:42:04.566915+00:00
+- Generated (UTC): 2026-12-16T15:48:31.257367+00:00
 - Nodes: 9057
 - Edges: 15903
-- Graph JSON SHA-256: `800455b67f79c9b42217afb0c6ea8e389653fa8375824305758f4712a61c1a66`
+- Graph JSON SHA-256: `ca38d0b297e72813d38726b75708f7434481becd0b5b0057504ba3cd94a025de`
 
 ## Artifacts
 
