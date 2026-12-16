@@ -162,3 +162,8 @@ No production code changes, new branch, official OI disposition, S12 freeze, QF/
 ## 2026-12-16 — Owner Option A: MDP resumed; B16 complete
 
 [Resumption and supplemental routing](MDP-HOLD-001-resumption-and-supplemental-routing.md) ([machine overlay](MDP-HOLD-001-supplemental-routing.json)); [deferred FOL obligation](MDP-SUP-FOL-reconstruction-obligation.md). [B16 SG08 report](source-intake/M1d-B16-semantic-extraction.md), [ledger](source-intake/M1d-B16-semantic-items.json). G129/L129/S229 = 487 provisional groups (420 queued/67 deferred); 117 source IDs examined at any level, 55 unread semantic texts/51 linked evidence deferred. 169/452 canonical/historical unchanged. Next B17 SG-P09 then S-RES and M1e. Supplemental routing outside frozen census; FOL OQ11 triggered only before dependent selected family relies on translation; GROOVE stays suspended. Research only; no engineering or qualification changes.
+
+
+## 2026-12-16 — M1d-B17 SKG16 original research intake
+
+[Report](source-intake/M1d-B17-semantic-extraction.md) · [machine ledger](source-intake/M1d-B17-semantic-items.json). Three frozen original reports selected sections; 21 paper-local keys and seven deferred D routes reconciled; existing MF-A-0081–0091 retained, no new canonical ID. 16 local provisional groups (15 queued,1 deferred); G129/L129/S245=503 (435 queued/68 deferred), 120 source IDs with reading (57 full intake,63 partial), 52 unread semantic texts/51 linked evidence deferred. SG-P01–09 zero unread queued texts; next B18 S-RES-01 bounded packet residual subset. No proof qualification, original implementation replay, core S06/S11 closure, S12/QF/S00 or production changes. FOL trigger and GROOVE hold unchanged.
