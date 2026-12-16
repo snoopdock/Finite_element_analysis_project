@@ -1,0 +1,2372 @@
+{
+  "schema": "MDP-M1e-B5-reconciliation/v1",
+  "baseline": "a0a673059337f1b6a1b05d032cbde7dddd9c3fa9",
+  "baseline_tree": "5f3ff1538e5367f4dbcfcc7c9f3990f21b4a1bd3",
+  "stage1_read_only": "486d5e85d90a53940a089cbdedeaac1c1c66d1c1",
+  "predecessors": [
+    "1bd8af917d8da65a33868240b67af1b0a87c5c68",
+    "f2f8cf07d47db2a2ce4d46ac9a524bb7ae12605c",
+    "c688563c2796334482512d868a755ccca027cbef",
+    "74aa3229a88cab449e3fd965c2c1790d98d32bc4"
+  ],
+  "counts": {
+    "provisional": 660,
+    "atomic": 169,
+    "historical": 452,
+    "queued": 577,
+    "deferred": 83,
+    "new_packet": 39,
+    "packet_queued": 31,
+    "packet_deferred": 8,
+    "cumulative_selected": 181,
+    "remaining_provisional": 479
+  },
+  "inputs": [
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1b-B02-graph-items.json",
+      "blob": "a83928acfebc4d9599b05bc9384e07e05930fc5a"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1b-B03-graph-items.json",
+      "blob": "188e823e7e65af6f136e26fe204a06666687c589"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1b-B04-graph-items.json",
+      "blob": "abf75d6e2ab27ea0a812cb537ce04a4329dba75e"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1b-B06-graph-items.json",
+      "blob": "b83b9cff6855510dc397afb4f8c24228cd9d961d"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1c-B03-logic-items.json",
+      "blob": "5398e6d96766c5473ee9e1a80ef358523f6e12d1"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1c-B04-logic-items.json",
+      "blob": "98fca4a662351097eae683fa04238f98c8862ac9"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1c-B05-logic-items.json",
+      "blob": "8993894d071dbf94069e1fccdd0b9aad0c53d760"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B04-semantic-items.json",
+      "blob": "b2a66e4fc676ce35a8c872d64f0d345fe3da5878"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B05-semantic-items.json",
+      "blob": "e9d343d80428426db0dc60c18a0a3811ac2ebc72"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B06-semantic-items.json",
+      "blob": "d136a7c74728ab690825acd9d80e58a65e4f8485"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B15-semantic-items.json",
+      "blob": "2a29ea74752ec328a0c7ecb8d4cb2a4a8ad60d70"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B17-semantic-items.json",
+      "blob": "bd32f5d40ee7448c7bdb18adf505acfe435b6849"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B19-semantic-items.json",
+      "blob": "8465cbb444b8f3aba7a6a4f1c4c998627cc12f14"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B20-semantic-items.json",
+      "blob": "eed06d95dd970ccac5390695534276659f0ee703"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B22-semantic-items.json",
+      "blob": "2a01a05f54c46802c46f3a2d1ad85f60c48836f1"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B25-semantic-items.json",
+      "blob": "1f060aa6f2ad6c62a272835b89d4930f1ba497db"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B26-semantic-items.json",
+      "blob": "477dbacf25567a3cd6aff08008beab8d5941f107"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-A-residual-routing.json",
+      "blob": "32f1b4281bbf4f379c372bdfd9d26fe20d40af9d"
+    },
+    {
+      "path": "docs/research/semantic-engine/primary-examination/MF-formal-candidates.md",
+      "blob": "41ca05c7a142d17480a1e364ac36058201551842"
+    }
+  ],
+  "project_source": {
+    "uploaded_name": "004_quantifying_remediation_decisions.md",
+    "source_file_id": "file_00000000cf6c8246990c5fc814b4967f",
+    "sha256": "78fff1987a05fa03c3e77ef28327401d922bda0e8f3930e29f04b4de769ac2c8",
+    "reading": "Note 004 design and iterations 8–15 selected paragraphs; external attributions not independently verified; not counted as frozen source row"
+  },
+  "records": [
+    {
+      "id": "MDP-G-B02-08",
+      "cluster": "AUTHORITY",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0038",
+      "reason": "Graph equality does not imply meaning, external truth or permission.",
+      "next": "Pin semantics, source and authorized decision scope.",
+      "ledger": "M1b-B02-graph-items.json",
+      "blob": "a83928acfebc4d9599b05bc9384e07e05930fc5a",
+      "original": {
+        "id": "MDP-G-B02-08",
+        "version": 1,
+        "locators": [
+          {
+            "source": "WIKI",
+            "lines": "7–40,52–53,82–83"
+          },
+          {
+            "source": "CORE",
+            "lines": "38,447–465,596–614"
+          },
+          {
+            "source": "SCHEMA",
+            "lines": "11,215–219,336–355"
+          }
+        ],
+        "type": "Formalization / epistemic boundary",
+        "title": "Graph content, interpretation context and authority are distinct",
+        "statement": "Earlier drafts call canonical graph a source of truth for representation; wiki distinguishes graph-content fingerprint from semantic interpretation context and topology from ontology/policy. Candidate observation depends on declared graph and interpretation contract; graph equality alone does not determine truth, meaning or authority.",
+        "limits": "Do not conflate internal canonical representation with external truth. Same graph bytes can be interpreted under distinct relation meanings; validate actual source/context and obligation before findings. Not a general philosophical theorem.",
+        "relatedMF": [
+          "MF-A-0009",
+          "MF-A-0014",
+          "MF-A-0038",
+          "MF-A-0054",
+          "MF-A-0060",
+          "MF-A-0062"
+        ],
+        "route": "RELATED_SCOPE_CONFLICT",
+        "relatedB01": [],
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "During M1e reconciliation and selected M2 qualification."
+      },
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0014",
+        "MF-A-0038",
+        "MF-A-0054",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B02-09",
+      "cluster": "MEASUREMENT",
+      "relation": "DEFERRED_RELATED",
+      "target": "MF-A-0054",
+      "reason": "Structural indicators do not establish semantic quality or normative significance.",
+      "next": "Define target event/criterion, boundary and validation.",
+      "ledger": "M1b-B02-graph-items.json",
+      "blob": "a83928acfebc4d9599b05bc9384e07e05930fc5a",
+      "original": {
+        "id": "MDP-G-B02-09",
+        "version": 1,
+        "locators": [
+          {
+            "source": "WIKI",
+            "lines": "42–50,69–80"
+          }
+        ],
+        "type": "Counterexample / research question",
+        "title": "Topological measurements are not normative or semantic judgments",
+        "statement": "Retain source's negative distinctions: centrality not scientific importance, high degree not correctness, shortest structural path not necessarily executable program path, clustering not semantic validity. Proposed qualification requires specifying metric, semantic target and model/correspondence; baseline shifts are review leads rather than violations.",
+        "limits": "No mathematical metric/threshold or behavioral model given in source. No proof that healthy graphs are scale-free/small-world. Preserve centrality, clustering, motifs, hubs and longitudinal topology research deferred, not discarded.",
+        "relatedMF": [
+          "MF-A-0009",
+          "MF-A-0022",
+          "MF-A-0038",
+          "MF-A-0054",
+          "MF-A-0060"
+        ],
+        "route": "DEFERRED_WITH_REASON",
+        "relatedB01": [
+          "MDP-G-B01-12"
+        ],
+        "math_status": "PENDING",
+        "work": "DEFERRED_WITH_REASON",
+        "reactivate": "When source screening, required mathematical dependency, or explicitly selected application demands this profile; retain exact source and reason."
+      },
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0022",
+        "MF-A-0038",
+        "MF-A-0054",
+        "MF-A-0060"
+      ],
+      "work": "DEFERRED_WITH_REASON",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B03-07",
+      "cluster": "COVERAGE",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0025",
+      "reason": "Budgeted aggregation need not equal full union despite stable order.",
+      "next": "Account per-source allocations and truncation.",
+      "ledger": "M1b-B03-graph-items.json",
+      "blob": "188e823e7e65af6f136e26fe204a06666687c589",
+      "original": {
+        "id": "MDP-G-B03-07",
+        "version": 1,
+        "locators": [
+          {
+            "source": "IMPACT",
+            "lines": "15–30,70–74"
+          },
+          {
+            "source": "ADR",
+            "lines": "15–16,44–45"
+          }
+        ],
+        "type": "Algorithmic / correspondence hypothesis",
+        "title": "Source-order normalization and budget-dependent aggregation",
+        "statement": "Exact unbounded set union is permutation invariant. Source sorts IDs before dividing global traversal budgets. Candidate determinism of bounded aggregate requires canonical source set/order, fixed deterministic allocation, fixed snapshot/constraints/query identity and deterministic per-source operations/merge.",
+        "limits": "Sorting alone does not prove complete allocation, equivalence to one shared traversal, or order-independent query IDs if those IDs encode input order. Source 1–25, 2000 visited,10000 steps,depth1–5 are historical contract bounds, not mathematical universals or new MDP resource limits.",
+        "relatedMF": [
+          "MF-A-0025",
+          "MF-A-0060",
+          "MF-A-0062"
+        ],
+        "route": "POTENTIALLY_DISTINCT_BOUNDED_AGGREGATION",
+        "relatedPrior": [
+          "MDP-G-B01-14",
+          "MDP-G-B01-16",
+          "MDP-G-B01-17"
+        ],
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "During M1e reconciliation and selected M2 qualification."
+      },
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0060",
+        "MF-A-0062"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B03-23",
+      "cluster": "MEASUREMENT",
+      "relation": "DEFERRED_RELATED",
+      "target": "MF-A-0070",
+      "reason": "Calibration and ranking require validated labels, not graph topology.",
+      "next": "Define risk event and population before model selection.",
+      "ledger": "M1b-B03-graph-items.json",
+      "blob": "188e823e7e65af6f136e26fe204a06666687c589",
+      "original": {
+        "id": "MDP-G-B03-23",
+        "version": 1,
+        "locators": [
+          {
+            "source": "ADR",
+            "lines": "29–39"
+          },
+          {
+            "source": "IMPACT",
+            "lines": "48–68"
+          },
+          {
+            "source": "FOUND",
+            "lines": "34–48,87–105"
+          }
+        ],
+        "type": "Formalization / deferred research",
+        "title": "Structural indicators, learned candidate generation and risk calibration",
+        "statement": "Retain source alternatives: weighted risk requires calibrated outcome labels and validated structure→severity mapping; GNN/embedding assistance requires stable vocabulary, historical snapshots, verified labels and provenance. Structural cycle, overlap and incomplete indicators not scalar risk; missing TESTS edge not missing coverage.",
+        "limits": "No calibration model, scoring function, probability law or machine-learning evaluation chosen. Deferred for later mathematical/applicability selection, not discarded; no LLM authority or engineering activation.",
+        "relatedMF": [
+          "MF-A-0009",
+          "MF-A-0014",
+          "MF-A-0028",
+          "MF-A-0038",
+          "MF-A-0060",
+          "MF-A-0070"
+        ],
+        "route": "DEFERRED_WITH_REASON",
+        "relatedPrior": [
+          "MDP-G-B02-09",
+          "MDP-G-B02-19"
+        ],
+        "math_status": "PENDING",
+        "work": "DEFERRED_WITH_REASON",
+        "reactivate": "When selected mathematical dependency, source examination or justified future application requires it; preserve original locator, evidence and reason."
+      },
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0014",
+        "MF-A-0028",
+        "MF-A-0038",
+        "MF-A-0060",
+        "MF-A-0070"
+      ],
+      "work": "DEFERRED_WITH_REASON",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B04-08",
+      "cluster": "MEASUREMENT",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0025",
+      "reason": "Counter populations and actual resource costs differ.",
+      "next": "Specify observation units, caps and unmetered work.",
+      "ledger": "M1b-B04-graph-items.json",
+      "blob": "abf75d6e2ab27ea0a812cb537ce04a4329dba75e",
+      "original": {
+        "id": "MDP-G-B04-08",
+        "version": 1,
+        "locators": [
+          {
+            "source": "E881",
+            "lines": "44–51,59–69"
+          },
+          {
+            "source": "OP",
+            "lines": "15–18"
+          },
+          {
+            "source": "ADM",
+            "lines": "9,25–29"
+          }
+        ],
+        "type": "Definition / cost-model question",
+        "title": "Counters measure different work populations",
+        "statement": "Separate attempts, admitted operations, adjacency retrievals, occurrences read, examined traversal events, visited nodes, projection audits, parity calls and publication. A visited/step bound in abstract traversal does not bound preprocessing, comparison, I/O or resource consumption of whole execution.",
+        "limits": "Source exact unit definitions must be pinned for a chosen counter profile; no universal conservation identity across scopes. Preserve finite-step and integrity lower-bound routes.",
+        "relatedMF": [
+          "MF-A-0025",
+          "MF-A-0092",
+          "MF-A-0135"
+        ],
+        "route": "SPECIALIZATION_REVIEW",
+        "relatedPrior": [
+          "MDP-G-B01-16",
+          "MDP-G-B01-19",
+          "MDP-G-B01-20"
+        ],
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "During M1e reconciliation and selected M2 qualification."
+      },
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0092",
+        "MF-A-0135"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B06-14",
+      "cluster": "AUTHORITY",
+      "relation": "DEFERRED_RELATED",
+      "target": "MF-A-0014",
+      "reason": "Learned graph candidate is not an admitted fact or action.",
+      "next": "Model-specific evaluation and checked evidence; no activation.",
+      "ledger": "M1b-B06-graph-items.json",
+      "blob": "b83b9cff6855510dc397afb4f8c24228cd9d961d",
+      "original": {
+        "id": "MDP-G-B06-14",
+        "version": 1,
+        "locators": [
+          {
+            "source": "NEURAL",
+            "lines": "5–25,27–53,57–76"
+          }
+        ],
+        "type": "Formalization / deferred research",
+        "title": "Neural-symbolic candidate generation and authority",
+        "statement": "Repository review of Lamb et al. arXiv:2003.00330v7 preserves relational inductive bias, message passing, attention, ranking, missing-edge hypotheses and hybrid neural-symbolic profiles. Proposed candidate-vs-verified relation boundary: learned output yields hypothesis, not automatically an admitted canonical fact.",
+        "limits": "Review of paper, not direct paper reading or proof of model soundness. No GNN training, calibration, embedding, neural proof or automatic promotion adopted. Future model-specific invariance, uncertainty, labels and evaluation before use.",
+        "relatedMF": [
+          "MF-A-0014",
+          "MF-A-0060"
+        ],
+        "route": "DEFERRED_WITH_REASON",
+        "relatedPrior": [
+          "MDP-G-B03-23",
+          "MDP-G-B02-09"
+        ],
+        "math_status": "PENDING",
+        "work": "DEFERRED_WITH_REASON",
+        "reactivate": "When selected dependency or justified application requires this exact profile."
+      },
+      "relatedMF": [
+        "MF-A-0014",
+        "MF-A-0060"
+      ],
+      "work": "DEFERRED_WITH_REASON",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-L-B03-17",
+      "cluster": "AUTHORITY",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0038",
+      "reason": "Observed labels, normative targets and unproved negative cases distinct.",
+      "next": "Fix target, label provenance and treatment of unknown/conflict.",
+      "ledger": "M1c-B03-logic-items.json",
+      "blob": "5398e6d96766c5473ee9e1a80ef358523f6e12d1",
+      "original": {
+        "id": "MDP-L-B03-17",
+        "version": 1,
+        "type": "Logic / definition",
+        "title": "Learning targets and label authority",
+        "locators": [
+          {
+            "source": "GLB-VII",
+            "lines": "954"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "962–963"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "989"
+          }
+        ],
+        "statement": "For target kind τ, background B and labeled examples E+,E−, a definite-program candidate H is consistent with the learning task if B∪H entails each positive and does not entail each negative. This non-entailment is not explicit logical negation.",
+        "limits": "Observed and authorized normative labels are distinct targets. Unknown, conflict, infeasibility and unsupported inputs do not become negatives. Historical Popper assumes independent background and no noisy labels.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0001",
+          "MF-A-0028",
+          "MF-A-0038",
+          "MF-A-0054"
+        ],
+        "relatedPrior": [
+          "MDP-L-B02-06"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+      },
+      "relatedMF": [
+        "MF-A-0001",
+        "MF-A-0028",
+        "MF-A-0038",
+        "MF-A-0054"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-L-B03-18",
+      "cluster": "COVERAGE",
+      "relation": "SPECIALIZES_UNDER",
+      "target": "MF-A-0097",
+      "reason": "Optimum is relative to finite generated hypothesis grammar and cost.",
+      "next": "Prove generation coverage; no external intent inference.",
+      "ledger": "M1c-B03-logic-items.json",
+      "blob": "5398e6d96766c5473ee9e1a80ef358523f6e12d1",
+      "original": {
+        "id": "MDP-L-B03-18",
+        "version": 1,
+        "type": "Enumeration / optimization",
+        "title": "Finite hypothesis bias and objective relativity",
+        "locators": [
+          {
+            "source": "GLB-VII",
+            "lines": "954"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "964"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "990"
+          }
+        ],
+        "statement": "For finite grammar-generated hypothesis set H and objective c, optimum over consistent candidates minimizes c on that set only. Minimal total literals does not establish semantic uniqueness, intent or safety. Finiteness needs finite symbol/parameter domains and syntactic bounds.",
+        "limits": "Predicate invention, recursion and unbounded synthesis separate profiles. Grammar exhaustion is not proof of no intended specification.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0039",
+          "MF-A-0097",
+          "MF-A-0098",
+          "MF-A-0160"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-04"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+      },
+      "relatedMF": [
+        "MF-A-0039",
+        "MF-A-0097",
+        "MF-A-0098",
+        "MF-A-0160"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-L-B03-24",
+      "cluster": "MEASUREMENT",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0088",
+      "reason": "Denominator and unknown/excluded counts affect empirical rates.",
+      "next": "Explicit eligible set, missingness and nonempty denominator.",
+      "ledger": "M1c-B03-logic-items.json",
+      "blob": "5398e6d96766c5473ee9e1a80ef358523f6e12d1",
+      "original": {
+        "id": "MDP-L-B03-24",
+        "version": 1,
+        "type": "Statistics / scope",
+        "title": "Support denominators and syntactic interestingness",
+        "locators": [
+          {
+            "source": "GLB-VII",
+            "lines": "955"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "967"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "993"
+          }
+        ],
+        "statement": "For supported simple template and eligible opportunities O, report satisfied count s, violations v, unknown u, and exclusions separately; if O≠∅, empirical s/|O| is not calibrated correctness or authority. No eligible opportunities yields no empirical rate.",
+        "limits": "Historical Texada zero-support convention confidence=1 not adopted. Arbitrary-formula interestingness approximate and may differ for equivalent syntax. No aggregation across incompatible scopes.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0088",
+          "MF-A-0090",
+          "MF-A-0091",
+          "MF-A-0099"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-05",
+          "MDP-L-B01-23"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+      },
+      "relatedMF": [
+        "MF-A-0088",
+        "MF-A-0090",
+        "MF-A-0091",
+        "MF-A-0099"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-L-B03-27",
+      "cluster": "FEASIBILITY",
+      "relation": "DEFERRED_RELATED",
+      "target": "MF-A-0089",
+      "reason": "High aggregate metric can hide protected failures; split leakage and sample issues.",
+      "next": "Hard constraints first; independent lineage-aware evaluation.",
+      "ledger": "M1c-B03-logic-items.json",
+      "blob": "5398e6d96766c5473ee9e1a80ef358523f6e12d1",
+      "original": {
+        "id": "MDP-L-B03-27",
+        "version": 1,
+        "type": "Evaluation / deferred profile",
+        "title": "Evaluation leakage and noncompensatory objectives",
+        "locators": [
+          {
+            "source": "GLB-VII",
+            "lines": "956"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "970"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "996"
+          }
+        ],
+        "statement": "Empirical F1=2TP/(2TP+FP+FN) when denominator positive; high aggregate F1 can coexist with failure on rare critical class. Protected hard requirements cannot be replaced by a scalar score unless explicitly justified.",
+        "limits": "Historical DICE scores retained in source; no new estimates. Split by lineage/family/seed/version; label leakage and observer purity independent. Defer estimands and statistical design.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0088",
+          "MF-A-0089",
+          "MF-A-0099",
+          "MF-A-0104"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-23"
+        ],
+        "route": "DEFERRED_RESEARCH_PROFILE",
+        "math_status": "PENDING",
+        "work": "DEFERRED_WITH_TRIGGER",
+        "reactivate": "Reopen sources and qualify profile at M1e or selected M2–M4."
+      },
+      "relatedMF": [
+        "MF-A-0088",
+        "MF-A-0089",
+        "MF-A-0099",
+        "MF-A-0104"
+      ],
+      "work": "DEFERRED_WITH_TRIGGER",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-L-B04-14",
+      "cluster": "FEASIBILITY",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0007",
+      "reason": "Global optimum requires feasibility and no better admissible candidate; finite penalty theorem conditional.",
+      "next": "Maintain hard gate, ties and completeness; no engineering permission.",
+      "ledger": "M1c-B04-logic-items.json",
+      "blob": "98fca4a662351097eae683fa04238f98c8862ac9",
+      "original": {
+        "id": "MDP-L-B04-14",
+        "version": 1,
+        "type": "Optimization / certificate",
+        "title": "Feasibility before optimality",
+        "locators": [
+          {
+            "source": "GLB-VIII",
+            "lines": "1015"
+          },
+          {
+            "source": "GLB-VIII",
+            "lines": "1029"
+          },
+          {
+            "source": "GLB-VIII",
+            "lines": "1055"
+          }
+        ],
+        "statement": "For feasible set F={h∈H:∀x∈D Φ(h,x)} and declared cost c, h* is optimal iff h*∈F and no g∈F has c(g)<c(h*). Feasible best-so-far is not an optimality certificate.",
+        "limits": "Preserve ties/Pareto alternatives and hard noncompensatory requirements. No scalar score overrides safety, authority or coverage; no library performance competition.",
+        "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0007",
+          "MF-A-0079",
+          "MF-A-0098",
+          "MF-A-0108"
+        ],
+        "relatedPrior": [
+          "MDP-L-B03-18",
+          "MDP-L-B03-27"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+      },
+      "relatedMF": [
+        "MF-A-0007",
+        "MF-A-0079",
+        "MF-A-0098",
+        "MF-A-0108"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-L-B05-22",
+      "cluster": "COMPOSITION",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0092",
+      "reason": "Topological order meets prerequisites, not semantic or policy gates.",
+      "next": "Check each package's operation, state and authorization.",
+      "ledger": "M1c-B05-logic-items.json",
+      "blob": "8993894d071dbf94069e1fccdd0b9aad0c53d760",
+      "original": {
+        "id": "MDP-L-B05-22",
+        "version": 1,
+        "type": "Graph / structural candidate",
+        "title": "Delivery prerequisite graph and bounded topological ordering",
+        "locators": [
+          {
+            "source": "GLB-XI",
+            "lines": "1270–1285"
+          },
+          {
+            "source": "GLB-XI",
+            "lines": "1302–1308"
+          },
+          {
+            "source": "GLB-XI",
+            "lines": "1396"
+          }
+        ],
+        "statement": "For declared finite prerequisite DAG, any topological order places prerequisites before dependent packages. Historical C0–C5 minimum, C6/C7 after C5, C8 after both C6/C7, C9/C10/C11 optional after C5; additional profile/authority gates not encoded by bare edges.",
+        "limits": "GLB delivery C0–C11 is not MDP computational C-series or GLB.0–11. Acyclicity is structural, not proof of feasibility or acceptance; no automatic implementation.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+        "relatedMF": [
+          "MF-A-0044",
+          "MF-A-0079",
+          "MF-A-0092"
+        ],
+        "relatedPrior": [
+          "MDP-L-B02-08"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+      },
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0079",
+        "MF-A-0092"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B04-14",
+      "cluster": "MEASUREMENT",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "target": "MDP-S-B17-08",
+      "reason": "Same uniform-subset hypergeometric variance for common profile; standardized correction is additional.",
+      "next": "Check domains, null, and undefined n=N score.",
+      "ledger": "M1d-B04-semantic-items.json",
+      "blob": "b2a66e4fc676ce35a8c872d64f0d345fe3da5878",
+      "original": {
+        "id": "MDP-S-B04-14",
+        "version": 1,
+        "title": "Finite population score correction and sampling boundary",
+        "type": "Scoped reuse / extension",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0057",
+            "lines": "25,29"
+          }
+        ],
+        "statement": "For uniform n-subset without replacement from N>1 fixed occurrences with 0<K<N event matches, variance np(1−p)(N−n)/(N−1). For 0<n<N, standardizing by actual null SD multiplies raw SKG z by sqrt((N−1)/(N−n)); n=N gives deterministic count and undefined variance-standardized score.",
+        "limits": "Algebraic reconstruction of MF-A-0089 and0085, not adoption of a corrected historical implementation or p-value. Query-selected or dependent documents need different sampling semantics; preserve raw score, denominator and null profile.",
+        "relatedMF": [
+          "MF-A-0085",
+          "MF-A-0086",
+          "MF-A-0089"
+        ],
+        "route": "REUSE_CORE_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete atomic and historical bodies at M1e; formalize remaining distinct obligation at M2."
+      },
+      "relatedMF": [
+        "MF-A-0085",
+        "MF-A-0086",
+        "MF-A-0089"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B05-15",
+      "cluster": "UNCERTAINTY",
+      "relation": "DEFERRED_RELATED",
+      "target": "MF-A-0110",
+      "reason": "High-probability threshold acceptance fails conjunction; probability is not validity.",
+      "next": "Justify joint distribution and acceptance policy.",
+      "ledger": "M1d-B05-semantic-items.json",
+      "blob": "e9d343d80428426db0dc60c18a0a3811ac2ebc72",
+      "original": {
+        "id": "MDP-S-B05-15",
+        "version": 1,
+        "title": "Probability threshold acceptance and conjunction failure",
+        "type": "Proposition / deferred numerical profile",
+        "parents": [
+          "MF-10-06",
+          "MF-10-07"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "524–528"
+          },
+          {
+            "source": "M1A-M-0064",
+            "lines": "52"
+          }
+        ],
+        "statement": "Uniform n-ticket single-winner model: each losing event has probability 1−1/n, all losing events intersect to empty. With strict threshold t<1 all accepted iff n>1/(1−t). For arbitrary finite events joint probability ≥max(0,1−Σ_i(1−Pr(E_i))).",
+        "limits": "Historical threshold minima not rerun. B1 selected qualitative evidence, not numerical belief. Calibration, dependence, action authority and relation to belief policy deferred. No product of confidences without independence.",
+        "relatedMF": [
+          "MF-A-0005",
+          "MF-A-0006",
+          "MF-A-0109",
+          "MF-A-0110"
+        ],
+        "route": "DEFERRED_RESEARCH_PROFILE",
+        "math_status": "PENDING",
+        "work": "DEFERRED_WITH_TRIGGER",
+        "reactivate": "Reopen exact historical and primary sources if selected profile requires; preserve distinct semantics and qualification gates."
+      },
+      "relatedMF": [
+        "MF-A-0005",
+        "MF-A-0006",
+        "MF-A-0109",
+        "MF-A-0110"
+      ],
+      "work": "DEFERRED_WITH_TRIGGER",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B05-16",
+      "cluster": "UNCERTAINTY",
+      "relation": "DEFERRED_RELATED",
+      "target": "MF-A-0055",
+      "reason": "Same coarse current state can yield distinct conditioning outputs.",
+      "next": "Declare projection fibers, partial update and event algebra.",
+      "ledger": "M1d-B05-semantic-items.json",
+      "blob": "e9d343d80428426db0dc60c18a0a3811ac2ebc72",
+      "original": {
+        "id": "MDP-S-B05-16",
+        "version": 1,
+        "title": "Qualitative state may not retain enough for quantitative updating",
+        "type": "Counterexample / deferred update profile",
+        "parents": [
+          "MF-10-15"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "551–552"
+          },
+          {
+            "source": "M1A-M-0064",
+            "lines": "52"
+          },
+          {
+            "source": "M1A-M-0062",
+            "lines": "27"
+          }
+        ],
+        "statement": "Historical distributions (.8,.15,.05) and (.8,.05,.15) have same minimal core {a} at threshold .7 under stipulated core rule; conditioning on {b,c} gives (.75,.25) versus (.25,.75), different cores. A projected current state cannot determine both updates unless update outputs agree on projection fibers (and definedness is saturated for exact partial updates).",
+        "limits": "Core definition and actual quantitative semantics require reopening PE-10; not a selected probability model. Reuse factorization/partial congruence; no assertion qualitative policy inadequate for all consumers.",
+        "relatedMF": [
+          "MF-A-0009",
+          "MF-A-0055",
+          "MF-A-0061",
+          "MF-A-0080"
+        ],
+        "route": "DEFERRED_RESEARCH_PROFILE",
+        "math_status": "PENDING",
+        "work": "DEFERRED_WITH_TRIGGER",
+        "reactivate": "Reopen exact historical and primary sources if selected profile requires; preserve distinct semantics and qualification gates."
+      },
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0055",
+        "MF-A-0061",
+        "MF-A-0080"
+      ],
+      "work": "DEFERRED_WITH_TRIGGER",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B06-04",
+      "cluster": "MEASUREMENT",
+      "relation": "DEFERRED_RELATED",
+      "target": "MF-A-0103",
+      "reason": "Proper score for Bernoulli event differs from token proxy or classification accuracy.",
+      "next": "Fix target law, calibration and representative evaluation.",
+      "ledger": "M1d-B06-semantic-items.json",
+      "blob": "d136a7c74728ab690825acd9d80e58a65e4f8485",
+      "original": {
+        "id": "MDP-S-B06-04",
+        "version": 1,
+        "title": "Brier score properness under fixed outcome law",
+        "type": "Proposition / deferred calibration",
+        "parents": [
+          "MF-31-03",
+          "MF-31-04"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "1604–1608"
+          },
+          {
+            "source": "M1A-M-0066",
+            "lines": "36"
+          }
+        ],
+        "statement": "For Bernoulli Y with P(Y=1)=p and report q∈[0,1], E[(q−Y)^2]=p(1−p)+(q−p)^2, unique minimizer q=p. On three positives and one negative, constant .75 and .99 yield same threshold accuracy .75 but Brier losses 3/16 and2451/10000.",
+        "limits": "Historical 121 rational pairs not rerun. Expected-score incentives, stable event mapping and representative evaluation must be established before elicitation or calibration claims; no internal credence inference.",
+        "relatedMF": [
+          "MF-A-0103",
+          "MF-A-0005"
+        ],
+        "route": "DEFERRED_RESEARCH_PROFILE",
+        "math_status": "PENDING",
+        "work": "DEFERRED_WITH_TRIGGER",
+        "reactivate": "Reopen exact primary sources and select explicit consumer/profile before qualification."
+      },
+      "relatedMF": [
+        "MF-A-0103",
+        "MF-A-0005"
+      ],
+      "work": "DEFERRED_WITH_TRIGGER",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B06-06",
+      "cluster": "DEPENDENCE",
+      "relation": "SPECIALIZES_UNDER",
+      "target": "MF-A-0005",
+      "reason": "Three-event feasibility reduces to explicit atomic-mass interval.",
+      "next": "Add logical constraints for forbidden patterns.",
+      "ledger": "M1d-B06-semantic-items.json",
+      "blob": "d136a7c74728ab690825acd9d80e58a65e4f8485",
+      "original": {
+        "id": "MDP-S-B06-06",
+        "version": 1,
+        "title": "Exact joint feasibility of three Boolean events",
+        "type": "Proposition / finite probability",
+        "parents": [
+          "MF-31-08",
+          "MF-31-09"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "1619–1623"
+          },
+          {
+            "source": "M1A-M-0068",
+            "lines": "49–51"
+          }
+        ],
+        "statement": "For marginals a,b,c, pair intersections u=P(AB),v=P(AC),w=P(BC), triple t=P(ABC), all eight atom masses nonnegative iff max(0,u+v−a,u+w−b,v+w−c)≤t≤min(u,v,w,1−a−b−c+u+v+w). Necessity by inclusion-exclusion; sufficiency by assigning the eight resulting masses summing to one.",
+        "limits": "Assume all eight truth patterns admissible; extra logical restrictions impose extra zero-mass requirements. Historical denominator-4 enumeration15625 profiles,417 local,329 joint,88 local-only, not rerun. Reuse existing convex-hull core, retain explicit interval.",
+        "relatedMF": [
+          "MF-A-0005",
+          "MF-A-0006",
+          "MF-A-0109"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete atomic and historical bodies at M1e; retain distinct mathematical scope for M2."
+      },
+      "relatedMF": [
+        "MF-A-0005",
+        "MF-A-0006",
+        "MF-A-0109"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B06-09",
+      "cluster": "DEPENDENCE",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0109",
+      "reason": "Equal marginals do not identify majority reliability.",
+      "next": "Justify dependence rather than multiply evidence.",
+      "ledger": "M1d-B06-semantic-items.json",
+      "blob": "d136a7c74728ab690825acd9d80e58a65e4f8485",
+      "original": {
+        "id": "MDP-S-B06-09",
+        "version": 1,
+        "title": "Repeated agreement and dependence-sensitive majority",
+        "type": "Counterexample / probability",
+        "parents": [
+          "MF-31-15"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "1640–1641"
+          },
+          {
+            "source": "M1A-M-0066",
+            "lines": "36"
+          },
+          {
+            "source": "M1A-M-0068",
+            "lines": "49"
+          }
+        ],
+        "statement": "Three binary correctness indicators each with marginal .8: perfectly correlated copies give majority correctness .8, independent draws give 3(.8)^2(.2)+(.8)^3=.896. Equal marginals do not determine majority reliability.",
+        "limits": "Historical example not rerun. Independence must be justified at the observation/choice level; neither proof multiplicity nor repeated model output constitutes independent evidence. No population reliability estimate.",
+        "relatedMF": [
+          "MF-A-0006",
+          "MF-A-0086",
+          "MF-A-0109"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete atomic and historical bodies at M1e; retain distinct mathematical scope for M2."
+      },
+      "relatedMF": [
+        "MF-A-0006",
+        "MF-A-0086",
+        "MF-A-0109"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B06-14",
+      "cluster": "DEPENDENCE",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0088",
+      "reason": "Agreement and odds/covariance signs differ; association not causal.",
+      "next": "Specify cells, zero/smoothing convention and population.",
+      "ledger": "M1d-B06-semantic-items.json",
+      "blob": "d136a7c74728ab690825acd9d80e58a65e4f8485",
+      "original": {
+        "id": "MDP-S-B06-14",
+        "version": 1,
+        "title": "Log-odds association and agreement are different statistics",
+        "type": "Proposition / counterexample",
+        "parents": [
+          "MF-32-09",
+          "MF-32-10"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "1677–1681"
+          },
+          {
+            "source": "M1A-M-0068",
+            "lines": "39–51"
+          }
+        ],
+        "statement": "For positive binary cell masses p_ab, sign log(p00 p11/(p01 p10)) equals sign covariance. In count table (800,99,100,1), agreement 801/1000 exceeds half but odds ratio 800/9900<1. For exact two-bit Gibbs model with binary features x,y, intercept-relative b_x=log(p10/p00), b_y=log(p01/p00), interaction w=log(p11p00/(p10p01)).",
+        "limits": "Historical 4096 tables not rerun. Zero cells require distinct handling; smoothing changes model. No causal or logical relation from association; no assertion historical source implemented this exact parametrization.",
+        "relatedMF": [
+          "MF-A-0085",
+          "MF-A-0088",
+          "MF-A-0109"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete atomic and historical bodies at M1e; retain distinct mathematical scope for M2."
+      },
+      "relatedMF": [
+        "MF-A-0085",
+        "MF-A-0088",
+        "MF-A-0109"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B06-15",
+      "cluster": "DEPENDENCE",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0006",
+      "reason": "Full-support parity models share pair marginals but differ in triple events.",
+      "next": "Retain joint constraints; no mutual-independence inference.",
+      "ledger": "M1d-B06-semantic-items.json",
+      "blob": "d136a7c74728ab690825acd9d80e58a65e4f8485",
+      "original": {
+        "id": "MDP-S-B06-15",
+        "version": 1,
+        "title": "Pairwise marginals do not identify higher-order distributions",
+        "type": "Counterexample / probability",
+        "parents": [
+          "MF-32-11"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "1683–1684"
+          },
+          {
+            "source": "M1A-M-0068",
+            "lines": "49"
+          }
+        ],
+        "statement": "On three bits assign mass3/16 to each even parity atom and1/16 to each odd atom; reverse these masses in second distribution. Both normalize, have identical marginals1/2 and pair joint-positive masses1/4, but P(111) differs1/16 versus3/16. Thus exact pairwise independence need not imply mutual independence.",
+        "limits": "Historical witness, not rerun. Related B02 parity relations and MF-A-0006/0083 but here both distributions have full support. No generic latent-variable identification or probability architecture.",
+        "relatedMF": [
+          "MF-A-0006",
+          "MF-A-0083",
+          "MF-A-0109"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete atomic and historical bodies at M1e; retain distinct mathematical scope for M2."
+      },
+      "relatedMF": [
+        "MF-A-0006",
+        "MF-A-0083",
+        "MF-A-0109"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B06-17",
+      "cluster": "COVERAGE",
+      "relation": "SPECIALIZES_UNDER",
+      "target": "MF-A-0025",
+      "reason": "Complete pure check invariant under proposal ordering; limited prefix can change.",
+      "next": "Keep rank, budget and checker separate.",
+      "ledger": "M1d-B06-semantic-items.json",
+      "blob": "d136a7c74728ab690825acd9d80e58a65e4f8485",
+      "original": {
+        "id": "MDP-S-B06-17",
+        "version": 1,
+        "title": "Ranking order versus exhaustive checker result",
+        "type": "Proposition / scope extension",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0068",
+            "lines": "33–37,83–86"
+          }
+        ],
+        "statement": "For finite fixed candidate occurrences C, deterministic pure predicate check(c,E) under fixed E, exhaustive accepted set {c∈C:check(c,E)} is invariant under permutation. A budgeted prefix, first accepted item, or state-changing checker need not have this invariance. A rejected proposal and independently derivable target can coexist.",
+        "limits": "Retain exact proposal identity and independent query outcome. Historical Q12/P12 reversed order and Q07 fabricated receipt; not rerun. No general scheduler cost or checker completeness proof.",
+        "relatedMF": [
+          "MF-A-0025",
+          "MF-A-0038",
+          "MF-A-0087",
+          "MF-A-0102"
+        ],
+        "route": "REUSE_CORE_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete atomic and historical bodies at M1e; retain distinct mathematical scope for M2."
+      },
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0038",
+        "MF-A-0087",
+        "MF-A-0102"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B15-08",
+      "cluster": "COMPOSITION",
+      "relation": "SPECIALIZES_UNDER",
+      "target": "MF-A-0167",
+      "reason": "Joint attribute-sum safety stronger than individual initial checks.",
+      "next": "Validate composition under bound and guards.",
+      "ledger": "M1d-B15-semantic-items.json",
+      "blob": "2a29ea74752ec328a0c7ecb8d4cb2a4a8ad60d70",
+      "original": {
+        "id": "MDP-S-B15-08",
+        "version": 1,
+        "title": "Exact attribute-sum threshold and joint safety",
+        "type": "Scoped proposition / discriminator",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0147",
+            "lines": "25–31"
+          }
+        ],
+        "statement": "Let S=sum of A-occurrence integer attributes. For an admitted inc at x, S'=S+1; for double, S'=S+x. Under invariant S≤p, exact postcondition respectively S+1≤p and S+x≤p. For independent doubles at distinct edges with unchanged guards, joint sum S+sum x_i; initial S=2, two x=1, p=3 gives individual3 but joint4. Commuting value updates do not ensure invariant preservation.",
+        "limits": "Scoped extension from p=3; no general scientific law, actual repair scoring or arbitrary guard composition. Universal preservation over all admitted P states sufficient by induction, not mere initial checks.",
+        "relatedMF": [
+          "MF-A-0166",
+          "MF-A-0167",
+          "MF-A-0034"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile canonical and earlier local bodies at M1e; retain only distinct obligation."
+      },
+      "relatedMF": [
+        "MF-A-0166",
+        "MF-A-0167",
+        "MF-A-0034"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B17-05",
+      "cluster": "MEASUREMENT",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "target": "MF-A-0084",
+      "reason": "Four-cell bound exact for nested scope only; separate scope different.",
+      "next": "Pin foreground/background and overlap.",
+      "ledger": "M1d-B17-semantic-items.json",
+      "blob": "bd32f5d40ee7448c7bdb18adf505acfe435b6849",
+      "original": {
+        "id": "MDP-S-B17-05",
+        "version": 1,
+        "title": "Nested/separate scoring domain feasibility",
+        "source_local_keys": "06",
+        "type": "Scoped proposition / boundary",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0210",
+            "lines": "94–94,319–321"
+          },
+          {
+            "source": "M1A-M-0211",
+            "lines": "26–36,200–200"
+          }
+        ],
+        "statement": "For F⊆B, feasible y given N,n,K iff max(0,n+K−N)≤y≤min(n,K), from four nonnegative cells; separate F,B have independent necessary bounds y≤n,K≤N. F={1,2}, B={3,4}, P={1,2,3} gives y=2>K=1 legitimately.",
+        "limits": "Independent bounds not sufficient for arbitrary fixed overlapping domains; preserve Q,F,B as separate scope and exact identity; historical behavior unknown.",
+        "relatedMF": [
+          "MF-A-0084",
+          "MF-A-0024"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against B04/B16 and current canonical bodies; no new canonical ID or automatic dependency"
+      },
+      "relatedMF": [
+        "MF-A-0084",
+        "MF-A-0024"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B17-06",
+      "cluster": "MEASUREMENT",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "target": "MF-A-0085",
+      "reason": "Same directional partial standardized formula; transforms and thresholds additional.",
+      "next": "Specify denominator, undefined and transform.",
+      "ledger": "M1d-B17-semantic-items.json",
+      "blob": "bd32f5d40ee7448c7bdb18adf505acfe435b6849",
+      "original": {
+        "id": "MDP-S-B17-06",
+        "version": 1,
+        "title": "Directional partial standardized score and normalization",
+        "source_local_keys": "07 14",
+        "type": "Counterexample / scoped proposition",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0210",
+            "lines": "88–100,323–325"
+          },
+          {
+            "source": "M1A-M-0211",
+            "lines": "65–75,203–203"
+          }
+        ],
+        "statement": "z=(y−np)/sqrt(np(1−p)), p=K/N, defined for n,N>0 and 0<K<N. Overlap symmetric but z asymmetric; y=0 can give negative score with no edge. Strictly increasing transforms preserve ordering before rounding, not common threshold (tanh(2/2) vs tanh(2/10) straddle .5).",
+        "limits": "Undefined, filtered, truncated, error, nonedge and negative score distinct. No positive/negative epistemic sign, exact historical sigmoid or calibrated statistical inference.",
+        "relatedMF": [
+          "MF-A-0085",
+          "MF-A-0087",
+          "MF-A-0023"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against B04/B16 and current canonical bodies; no new canonical ID or automatic dependency"
+      },
+      "relatedMF": [
+        "MF-A-0085",
+        "MF-A-0087",
+        "MF-A-0023"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B17-07",
+      "cluster": "MEASUREMENT",
+      "relation": "SPECIALIZES_UNDER",
+      "target": "MF-A-0088",
+      "reason": "Extended antecedent restricts full denominator; source discrepancy retained.",
+      "next": "Reconcile figure without claiming implementation defect.",
+      "ledger": "M1d-B17-semantic-items.json",
+      "blob": "bd32f5d40ee7448c7bdb18adf505acfe435b6849",
+      "original": {
+        "id": "MDP-S-B17-07",
+        "version": 1,
+        "title": "Full antecedent denominator and figure discrepancy",
+        "source_local_keys": "08",
+        "type": "Definition / source observation",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0210",
+            "lines": "102–106,327–329"
+          },
+          {
+            "source": "M1A-M-0211",
+            "lines": "77–83,202–202"
+          }
+        ],
+        "statement": "Common B, support=|A∩C|/|B|, confidence=|A∩C|/|A| for A nonempty; extension W restricts both numerator and denominator. For A={1,2}, C={1,3}, W={1}, B={1,2,3,4}, extended confidence=1 vs prefix denominator 1/2. Fig5 reported 0.097 vs 0.000207 scaled support cannot be explained by rounding under same B.",
+        "limits": "Printed branch and figure inconsistency preserved; not a verified Java defect or adopted source repair; no entailment or causal effect from conditional frequency.",
+        "relatedMF": [
+          "MF-A-0088",
+          "MF-A-0038"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against B04/B16 and current canonical bodies; no new canonical ID or automatic dependency"
+      },
+      "relatedMF": [
+        "MF-A-0088",
+        "MF-A-0038"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B17-08",
+      "cluster": "MEASUREMENT",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "target": "MF-A-0089",
+      "reason": "Uniform finite-population moments same profile; selected foreground not random.",
+      "next": "Confirm sampling design and correction.",
+      "ledger": "M1d-B17-semantic-items.json",
+      "blob": "bd32f5d40ee7448c7bdb18adf505acfe435b6849",
+      "original": {
+        "id": "MDP-S-B17-08",
+        "version": 1,
+        "title": "Finite population null versus selected foreground",
+        "source_local_keys": "09",
+        "type": "Scoped proposition / evidence",
+        "parents": [
+          "MDP-S-B04-14"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0210",
+            "lines": "100–100,331–333"
+          },
+          {
+            "source": "M1A-M-0211",
+            "lines": "87–91,204–204"
+          }
+        ],
+        "statement": "Uniform n-subset of N>1 distinct occurrences with K matches: Y hypergeometric, E=np, Var=np(1−p)(N−n)/(N−1). Exact 814 historical parameter cases. Separately sampled independent foreground/background has additional baseline-estimation variance.",
+        "limits": "Query-selected F is not automatically random; clusters, overlap, multiple comparisons and post-selection unresolved. Related B04-14; no p-value adoption.",
+        "relatedMF": [
+          "MF-A-0089",
+          "MF-A-0085"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against B04/B16 and current canonical bodies; no new canonical ID or automatic dependency"
+      },
+      "relatedMF": [
+        "MF-A-0089",
+        "MF-A-0085"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B17-09",
+      "cluster": "MEASUREMENT",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "target": "MF-A-0086",
+      "reason": "Uniform occurrence duplication changes z but not empirical rates.",
+      "next": "Origin, counting units and dependence explicit.",
+      "ledger": "M1d-B17-semantic-items.json",
+      "blob": "bd32f5d40ee7448c7bdb18adf505acfe435b6849",
+      "original": {
+        "id": "MDP-S-B17-09",
+        "version": 1,
+        "title": "Uniform duplication and counting units",
+        "source_local_keys": "10",
+        "type": "Scoped proposition",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0210",
+            "lines": "100–100,335–337"
+          },
+          {
+            "source": "M1A-M-0212",
+            "lines": "110–114,190–190"
+          }
+        ],
+        "statement": "m-fold distinct-ID copies of every occurrence scale N,n,K,y by m; p and empirical conditional frequency unchanged, z'=sqrt(m)z; duplication can change ranks/scores without changing semantic target.",
+        "limits": "Occurrence counts not independent evidence; no blanket removal of legitimate repeated observations; provenance policy required.",
+        "relatedMF": [
+          "MF-A-0086",
+          "MF-A-0021",
+          "MF-A-0061"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against B04/B16 and current canonical bodies; no new canonical ID or automatic dependency"
+      },
+      "relatedMF": [
+        "MF-A-0086",
+        "MF-A-0021",
+        "MF-A-0061"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B17-10",
+      "cluster": "MEASUREMENT",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "target": "MF-A-0091",
+      "reason": "Aligned disjoint raw counts merge; nonlinear scores recomputed.",
+      "next": "Prove disjointness, alignment, completeness.",
+      "ledger": "M1d-B17-semantic-items.json",
+      "blob": "bd32f5d40ee7448c7bdb18adf505acfe435b6849",
+      "original": {
+        "id": "MDP-S-B17-10",
+        "version": 1,
+        "title": "Aligned disjoint shards and nonlinear score reduction",
+        "source_local_keys": "16",
+        "type": "Proposition / counterexample",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0211",
+            "lines": "105–107,206–206"
+          }
+        ],
+        "statement": "Disjoint aligned shards add raw counts componentwise; evaluate pooled score after merge. Historical example local z≈1.89737,−0.8, arithmetic mean≈0.54868 vs pooled≈0.39841.",
+        "limits": "No historical Solr defect claim; shared IDs, overlap, inconsistent analyzer, incomplete shards and snapshot receipts require qualification.",
+        "relatedMF": [
+          "MF-A-0091",
+          "MF-A-0062"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against B04/B16 and current canonical bodies; no new canonical ID or automatic dependency"
+      },
+      "relatedMF": [
+        "MF-A-0091",
+        "MF-A-0062"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B19-10",
+      "cluster": "FEASIBILITY",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0078",
+      "reason": "Protected commitments restrict contraction candidates; maximal does not mean maximum.",
+      "next": "Check complete kernels and authorized preferences.",
+      "ledger": "M1d-B19-semantic-items.json",
+      "blob": "8465cbb444b8f3aba7a6a4f1c4c998627cc12f14",
+      "original": {
+        "id": "MDP-S-B19-10",
+        "version": 1,
+        "title": "Base contraction, remainders and protected feasibility",
+        "type": "Formalization problem",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0063",
+            "lines": "15–19"
+          },
+          {
+            "source": "M1A-M-0063",
+            "lines": "31–41"
+          },
+          {
+            "source": "M1A-M-0063",
+            "lines": "52–53"
+          }
+        ],
+        "statement": "Distinguish explicit base expansion from closure, target avoidance from deleting a single receipt, maximal remainder from maximum cardinality. Under complete finite monotone kernels compare all hits and complement remainders; assess protected feasibility before selection.",
+        "limits": "Intersection can discard more than necessary. Classical AGM/Levi requires its own logic, negation, postulates and source collation; signed literal pilot not full revision. Historical four conflicts only.",
+        "relatedMF": [
+          "MF-A-0061",
+          "MF-A-0071",
+          "MF-A-0072",
+          "MF-A-0073",
+          "MF-A-0074",
+          "MF-A-0075",
+          "MF-A-0076",
+          "MF-A-0077",
+          "MF-A-0078",
+          "MF-A-0080"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against prior intake/canonical records; select M2 formalization only if distinct or needed"
+      },
+      "relatedMF": [
+        "MF-A-0061",
+        "MF-A-0071",
+        "MF-A-0072",
+        "MF-A-0073",
+        "MF-A-0074",
+        "MF-A-0075",
+        "MF-A-0076",
+        "MF-A-0077",
+        "MF-A-0078",
+        "MF-A-0080"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B20-05",
+      "cluster": "UNCERTAINTY",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0109",
+      "reason": "Semantic events, joint proof support, token ratios and validity differ.",
+      "next": "Require event interpretation, joint feasibility, calibration.",
+      "ledger": "M1d-B20-semantic-items.json",
+      "blob": "eed06d95dd970ccac5390695534276659f0ee703",
+      "original": {
+        "id": "MDP-S-B20-05",
+        "version": 1,
+        "title": "Probability aggregation, semantic events and joint consistency",
+        "type": "Formalization problem",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0069",
+            "lines": "11–29"
+          },
+          {
+            "source": "M1A-M-0089",
+            "lines": "62–66"
+          },
+          {
+            "source": "M1A-M-0089",
+            "lines": "98–108"
+          }
+        ],
+        "statement": "Require declared probability space, event interpretation, joint dependencies and decoding policy. Distinguish token-normalized ratios from semantic event probabilities, joint proof-event union from sum, and probability-one from all-admissible-world validity. Test marginal high-confidence joint inconsistency.",
+        "limits": "No calibrated model confidence or numerical belief policy. Finite full-support equivalence only on correct admissible model domain. Same .5 convention does not identify ignorance.",
+        "relatedMF": [
+          "MF-A-0023",
+          "MF-A-0038",
+          "MF-A-0070",
+          "MF-A-0103",
+          "MF-A-0109",
+          "MF-A-0110"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against prior intake/canonical records; select M2 formalization only if distinct or needed"
+      },
+      "relatedMF": [
+        "MF-A-0023",
+        "MF-A-0038",
+        "MF-A-0070",
+        "MF-A-0103",
+        "MF-A-0109",
+        "MF-A-0110"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B22-08",
+      "cluster": "FEASIBILITY",
+      "relation": "SPECIALIZES_UNDER",
+      "target": "MF-A-0076",
+      "reason": "Complete kernel hitting-set duality restricted by protected commitments.",
+      "next": "Do not conflate target removal and literal deletion.",
+      "ledger": "M1d-B22-semantic-items.json",
+      "blob": "2a01a05f54c46802c46f3a2d1ad85f60c48836f1",
+      "original": {
+        "id": "MDP-S-B22-08",
+        "version": 1,
+        "title": "Kernel incision and protected feasibility",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-08-23"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0104",
+            "lines": "101–104",
+            "scope": "selected passages/headings and excerpts; not complete reading of range"
+          }
+        ],
+        "statement": "Complete target-support hypergraph gives hitting-set duality to target removal; protect commitments in feasibility layer.",
+        "limits": "Minimal kernels must be complete, deletion not synonymous with semantic contraction; unknown support prevents certification.",
+        "relatedMF": [
+          "MF-A-0063",
+          "MF-A-0072",
+          "MF-A-0075",
+          "MF-A-0076",
+          "MF-A-0078"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "relatedMF": [
+        "MF-A-0063",
+        "MF-A-0072",
+        "MF-A-0075",
+        "MF-A-0076",
+        "MF-A-0078"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B22-13",
+      "cluster": "AUTHORITY",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0070",
+      "reason": "Belief/credence, preference and permission separate.",
+      "next": "Specify event algebra, utility, tie and authorization.",
+      "ledger": "M1d-B22-semantic-items.json",
+      "blob": "2a01a05f54c46802c46f3a2d1ad85f60c48836f1",
+      "original": {
+        "id": "MDP-S-B22-13",
+        "version": 1,
+        "title": "Credence representation, accuracy and decision separation",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-10-01",
+          "MF-10-02",
+          "MF-10-03",
+          "MF-10-04",
+          "MF-10-05",
+          "MF-10-09",
+          "MF-10-17",
+          "MF-10-18",
+          "MF-10-19",
+          "MF-10-20",
+          "MF-10-21",
+          "MF-10-22"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0106",
+            "lines": "5–24,31,51–84",
+            "scope": "selected passages/headings and excerpts; not complete reading of range"
+          }
+        ],
+        "statement": "Distinguish categorical belief, credence, probability feasibility, accuracy scoring and authority; state event algebra, scoring rule and tie convention.",
+        "limits": "PE10-Q1 language cardinality not independent valuations; Q3 equal expected utility at ties; finite convex feasibility not universal accuracy principle.",
+        "relatedMF": [
+          "MF-A-0038",
+          "MF-A-0060",
+          "MF-A-0070"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "relatedMF": [
+        "MF-A-0038",
+        "MF-A-0060",
+        "MF-A-0070"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B22-16",
+      "cluster": "UNCERTAINTY",
+      "relation": "DEFERRED_RELATED",
+      "target": "MF-A-0055",
+      "reason": "Marginal envelopes cannot recover all joint updates/mass functions.",
+      "next": "Qualify credal/DS profile and ordered conditioning.",
+      "ledger": "M1d-B22-semantic-items.json",
+      "blob": "2a01a05f54c46802c46f3a2d1ad85f60c48836f1",
+      "original": {
+        "id": "MDP-S-B22-16",
+        "version": 1,
+        "title": "Probability, credal and DS profile boundaries",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-11-10",
+          "MF-11-11",
+          "MF-11-12",
+          "MF-11-13",
+          "MF-11-14",
+          "MF-11-15",
+          "MF-11-16",
+          "MF-11-17",
+          "MF-11-18",
+          "MF-11-19"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0107",
+            "lines": "37–64",
+            "scope": "selected passages/headings and excerpts; not complete reading of range"
+          }
+        ],
+        "statement": "Retain full event algebra, conditioning domain, credal set and mass, not just marginal/envelope; define ignorance distinctly.",
+        "limits": "Q3 superadditivity not sufficient for DS (negative Möbius mass); Jeffrey updates need ordered evidence; no blanket combination policy.",
+        "relatedMF": [
+          "MF-A-0055",
+          "MF-A-0060",
+          "MF-A-0061",
+          "MF-A-0087"
+        ],
+        "route": "DEFERRED_CONDITIONAL_PROFILE",
+        "math_status": "PENDING",
+        "work": "DEFERRED_WITH_TRIGGER",
+        "reactivate": "Select only if a dependent family needs this profile; complete source and proof scope first"
+      },
+      "relatedMF": [
+        "MF-A-0055",
+        "MF-A-0060",
+        "MF-A-0061",
+        "MF-A-0087"
+      ],
+      "work": "DEFERRED_WITH_TRIGGER",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B25-15",
+      "cluster": "UNCERTAINTY",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0095",
+      "reason": "Joint credal constraints needed for gamble bounds; sign correction important.",
+      "next": "Preserve source Eq18/14 issue, finite LP and nonempty set.",
+      "ledger": "M1d-B25-semantic-items.json",
+      "blob": "1f060aa6f2ad6c62a272835b89d4930f1ba497db",
+      "original": {
+        "id": "MDP-S-B25-15",
+        "version": 1,
+        "title": "Credal bounds, corrected natural extension and information loss",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-27-06",
+          "MF-27-07",
+          "MF-27-11",
+          "MF-27-12",
+          "MF-27-13"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0123",
+            "lines": "23,35–37",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "Nonempty compact convex probability set, lower/upper expectations; positive homogeneity for λ≥0, conjugate bounds for λ<0. Correct Eq18 sign and preserve full joint constraints: event intervals alone do not determine gamble bounds.",
+        "limits": "Eq18 printed sign can yield +∞ for zero gamble; infeasible evidence not vacuous. Eq14 missing nonnegative restriction; vacuous endpoints ∅/Ω exact; finite LP qualification, no numerical engine adopted.",
+        "relatedMF": [
+          "MF-A-0005",
+          "MF-A-0006",
+          "MF-A-0009",
+          "MF-A-0055",
+          "MF-A-0060",
+          "MF-A-0095",
+          "MF-A-0109"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "relatedMF": [
+        "MF-A-0005",
+        "MF-A-0006",
+        "MF-A-0009",
+        "MF-A-0055",
+        "MF-A-0060",
+        "MF-A-0095",
+        "MF-A-0109"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B26-12",
+      "cluster": "MEASUREMENT",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "target": "MDP-S-B06-04",
+      "reason": "Same Bernoulli loss identity only; calibration/proxy transfer not implied.",
+      "next": "Preserve deferred probability policy and independent evaluation.",
+      "ledger": "M1d-B26-semantic-items.json",
+      "blob": "477dbacf25567a3cd6aff08008beab8d5941f107",
+      "original": {
+        "id": "MDP-S-B26-12",
+        "version": 1,
+        "title": "Proper score, proxy confounds and test scope",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-31-03",
+          "MF-31-04",
+          "MF-31-06"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0127",
+            "lines": "12–17",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "Brier expected loss decomposes p(1−p)+(q−p)^2; distinguish threshold accuracy, proper score/calibration, and proxy generalization. Group independent evaluation by claim/source/semantic transformation.",
+        "limits": "Proper optimization not actual elicitation; train t=s cannot identify truth feature against shortcut; observed negation accuracy source-reported not replicated. No benchmark or default confidence metric.",
+        "relatedMF": [
+          "MF-A-0005",
+          "MF-A-0009",
+          "MF-A-0014",
+          "MF-A-0038",
+          "MF-A-0087",
+          "MF-A-0104"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "relatedMF": [
+        "MF-A-0005",
+        "MF-A-0009",
+        "MF-A-0014",
+        "MF-A-0038",
+        "MF-A-0087",
+        "MF-A-0104"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B26-13",
+      "cluster": "DEPENDENCE",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "target": "MDP-S-B06-06",
+      "reason": "Same three-event interval in full Boolean cube; semantic scope separate.",
+      "next": "Check admissible worlds and logical restrictions.",
+      "ledger": "M1d-B26-semantic-items.json",
+      "blob": "477dbacf25567a3cd6aff08008beab8d5941f107",
+      "original": {
+        "id": "MDP-S-B26-13",
+        "version": 1,
+        "title": "Coherence, richness and joint feasibility",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-31-07",
+          "MF-31-08",
+          "MF-31-09",
+          "MF-31-10"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0127",
+            "lines": "20–25",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "Scoped semantic equivalence, Boolean compounds, probability axioms and global feasible joint distribution. Exact three-event triple intersection interval nonnegative atomic masses.",
+        "limits": "Pairwise feasibility not joint feasibility; coherent alternative world can be false in actual world; probability one with zero masses not all-model truth; no evidence authority from repair score.",
+        "relatedMF": [
+          "MF-A-0005",
+          "MF-A-0006",
+          "MF-A-0009",
+          "MF-A-0038",
+          "MF-A-0083",
+          "MF-A-0109",
+          "MF-A-0110"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "relatedMF": [
+        "MF-A-0005",
+        "MF-A-0006",
+        "MF-A-0009",
+        "MF-A-0038",
+        "MF-A-0083",
+        "MF-A-0109",
+        "MF-A-0110"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B26-19",
+      "cluster": "DEPENDENCE",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "target": "MDP-S-B06-14",
+      "reason": "Same positive-cell odds determinant; higher-dimensional identifiability separate.",
+      "next": "Declare smoothing and higher-order joint model.",
+      "ledger": "M1d-B26-semantic-items.json",
+      "blob": "477dbacf25567a3cd6aff08008beab8d5941f107",
+      "original": {
+        "id": "MDP-S-B26-19",
+        "version": 1,
+        "title": "Pairwise log odds, smoothing and latent joint dependence",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-32-09",
+          "MF-32-10",
+          "MF-32-11",
+          "MF-32-12"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0128",
+            "lines": "25–27",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "Positive-cell odds sign determinant p00p11−p01p10, not agreement frequency. Marginal bias not generally exact log-linear baseline intercept; declared smoothing and higher-order joint model.",
+        "limits": "Two-subject modified illustration not formal experiment; raw weights absent. Distinct full-support parity distributions agree on all marginals/pairs; no joint recovery or causal conclusion.",
+        "relatedMF": [
+          "MF-A-0005",
+          "MF-A-0006",
+          "MF-A-0017",
+          "MF-A-0081",
+          "MF-A-0083",
+          "MF-A-0085",
+          "MF-A-0088",
+          "MF-A-0109"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "relatedMF": [
+        "MF-A-0005",
+        "MF-A-0006",
+        "MF-A-0017",
+        "MF-A-0081",
+        "MF-A-0083",
+        "MF-A-0085",
+        "MF-A-0088",
+        "MF-A-0109"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-X-M1EA-04",
+      "cluster": "ROBUST_SELECTION",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0095",
+      "reason": "Rectangular worst endpoints exact only if jointly attainable; correlation may permit dominance.",
+      "next": "Bind joint uncertainty domain and feasibility.",
+      "ledger": "M1e-A-residual-routing.json",
+      "blob": "32f1b4281bbf4f379c372bdfd9d26fe20d40af9d",
+      "original": {
+        "id": "MDP-X-M1EA-04",
+        "version": 1,
+        "title": "Interval guaranteed Pareto dominance and its joint-domain restriction",
+        "source": "M1A-E-0248",
+        "lines": "90–121",
+        "type": "Definition / proposition candidate",
+        "statement": "Normalize declared criteria to maximize direction. For feasible alternatives a,b and independent rectangular nonempty interval domains, robust strict Pareto dominance for all pairs of admissible vectors is equivalent to l_ai≥u_bi for every i and strict inequality for at least one i. A non-dominated set can contain multiple candidates.",
+        "limits": "Exact equivalence needs closed bounded full Cartesian realization of endpoints; correlated joint admissibility can permit robust dominance despite failed endpoint test. Unknown or invalid hard constraint is not covered; finite declared candidate domain only. Ordinal utility scale and correlation require justification; no probability/risk interpretation.",
+        "relatedPrior": [
+          "MDP-L-B04-14",
+          "MDP-L-B05-24",
+          "MDP-S-B22-13"
+        ],
+        "relatedMF": [
+          "MF-A-0005",
+          "MF-A-0095",
+          "MF-A-0070"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION_NOT_DEDUPLICATED",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete related bodies during M1e; select only if needed for family; operation-specific formalization and independent proof M2–M4."
+      },
+      "relatedMF": [
+        "MF-A-0005",
+        "MF-A-0095",
+        "MF-A-0070"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-X-M1EA-05",
+      "cluster": "ROBUST_SELECTION",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0087",
+      "reason": "Strict score separation robust for fixed nonnegative weights on full product; weight sensitivity conditional.",
+      "next": "Check joint difference minima, scales, uncertainty and ties.",
+      "ledger": "M1e-A-residual-routing.json",
+      "blob": "32f1b4281bbf4f379c372bdfd9d26fe20d40af9d",
+      "original": {
+        "id": "MDP-X-M1EA-05",
+        "version": 1,
+        "title": "Interval weighted-sum robust unique selection versus sensitivity",
+        "source": "M1A-E-0248",
+        "lines": "123–150",
+        "type": "Proposition / formalization candidate",
+        "statement": "For nonnegative fixed weights with positive total and finite feasible candidate set under closed independent interval domains, each score range is [Σw_i l_i,Σw_i u_i]. A candidate has strictly larger score than every competitor for all jointly admissible score vectors if its lower score exceeds every competitor upper score under full independent product. Tested alternative weight scenarios establish only those scenarios.",
+        "limits": "Pairwise independent product and fixed scale/weights are premises; dependent criteria/candidates can yield less conservative exact bounds. Strict tie/refusal, unknown hard feasibility, incomplete generator coverage and authority distinct. Not global optimality over undeclared repairs or probability.",
+        "relatedPrior": [
+          "MDP-L-B04-14",
+          "MDP-L-B05-24",
+          "MDP-S-B22-13"
+        ],
+        "relatedMF": [
+          "MF-A-0007",
+          "MF-A-0095",
+          "MF-A-0087"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION_NOT_DEDUPLICATED",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete related bodies during M1e; select only if needed for family; operation-specific formalization and independent proof M2–M4."
+      },
+      "relatedMF": [
+        "MF-A-0007",
+        "MF-A-0095",
+        "MF-A-0087"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    }
+  ],
+  "source_reopens": [
+    {
+      "id": "M1A-E-0246",
+      "path": "docs/audit-engine/AE-32C-M7.5.31-Source-to-Finding-Remediation-Identity-Continuity-Audit.md",
+      "blob": "4fcd2bee87aacf5e9d9be2094e7140096036e06c",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "METADATA_SCREENED_DEFERRED_WITH_TRIGGER",
+      "packet_state": "READ_TARGETED_B5_INTAKE",
+      "lines": "9–18, 42–50, 90–155, 200–222",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0248",
+      "path": "docs/audit-engine/AE-32C-M7.5.33-Quantified-Remediation-Candidate-Decision.md",
+      "blob": "04064bd06c2cfab68791f9c722591258d9942ce3",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "READ_PARTIAL",
+      "packet_state": "READ_TARGETED_B5_INTAKE",
+      "lines": "full document intake",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0249",
+      "path": "docs/audit-engine/AE-32C-M7.5.34-Deterministic-Remediation-Controller-Intake.md",
+      "blob": "568c4f0de1e6280539b51b342c4be5f057836e5b",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "METADATA_SCREENED_DEFERRED_WITH_TRIGGER",
+      "packet_state": "READ_TARGETED_B5_INTAKE",
+      "lines": "§§1–6 selected implementation/authority/validation paragraphs",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0297",
+      "path": "docs/audit-engine/AE-32C-M7.5.48-Graph-Derived-Finding-and-Remediation-Decision-Contract.md",
+      "blob": "1c289354f4d0f3f67dfec5d604d27cbe1847ca81",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "METADATA_SCREENED_DEFERRED_WITH_TRIGGER",
+      "packet_state": "READ_TARGETED_B5_INTAKE",
+      "lines": "§§1–9 selected decision and transaction paragraphs",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0449",
+      "path": "docs/audit-engine/AE-46-S1.20-OI-09-R1-Replay-Intent-Remediation-Contract.md",
+      "blob": "accc171b9613b465134b95e43f3d8216740c9b1f",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "METADATA_SCREENED_DEFERRED_WITH_TRIGGER",
+      "packet_state": "READ_TARGETED_B5_INTAKE",
+      "lines": "33–82",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0483",
+      "path": "docs/audit-engine/AE-46-S1.21-OI-10-R3c.3-Remediation-Decision.md",
+      "blob": "603bb4bbd16b0e137aa2bdc8d0e634f75e6a8c38",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "METADATA_SCREENED_DEFERRED_WITH_TRIGGER",
+      "packet_state": "READ_TARGETED_B5_INTAKE",
+      "lines": "§§1–4 selected decision and qualification paragraphs",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0634",
+      "path": "docs/decisions/ADR-052-cost-aware-verification-orchestration-boundary.md",
+      "blob": "3a8c243d4c1875da8d099df4a38bfa8ba0992829",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "METADATA_SCREENED_DEFERRED_WITH_TRIGGER",
+      "packet_state": "READ_TARGETED_B5_INTAKE",
+      "lines": "full short ADR intake",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0635",
+      "path": "docs/decisions/ADR-053-verifier-resource-profiles-separate-from-semantic-capability.md",
+      "blob": "b2496d7060b13617c87a628f06c434ce29393220",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "METADATA_SCREENED_DEFERRED_WITH_TRIGGER",
+      "packet_state": "READ_TARGETED_B5_INTAKE",
+      "lines": "full short ADR intake",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0636",
+      "path": "docs/decisions/ADR-054-orchestration-plan-authority-and-evidence-as-data.md",
+      "blob": "ac07a388ccaf09657a0233fd499de882d05acc28",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "DEFERRED_CONTEXT",
+      "packet_state": "READ_TARGETED_B5_INTAKE",
+      "lines": "full short ADR intake",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0637",
+      "path": "docs/decisions/ADR-055-adaptive-verification-replanning-boundary.md",
+      "blob": "f776f41de9850d1573713056ff70b459c79e7dcc",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "METADATA_SCREENED_DEFERRED_WITH_TRIGGER",
+      "packet_state": "READ_TARGETED_B5_INTAKE",
+      "lines": "full short ADR intake",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0638",
+      "path": "docs/decisions/ADR-056-cumulative-budget-ledger-across-adaptive-rounds.md",
+      "blob": "e992ec20f4fea4285726b4277346c9046494b666",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "DEFERRED_CONTEXT",
+      "packet_state": "READ_TARGETED_B5_INTAKE",
+      "lines": "full short ADR intake",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0641",
+      "path": "docs/decisions/ADR-059-verifier-authority-preservation-during-reverification.md",
+      "blob": "23a46885344ad159fbb699f608ed7aee81e78528",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "METADATA_SCREENED_DEFERRED_WITH_TRIGGER",
+      "packet_state": "READ_TARGETED_B5_INTAKE",
+      "lines": "full short ADR intake",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0725",
+      "path": "docs/wiki/Cost_Aware_Verification_Orchestration.md",
+      "blob": "8b392142dcf632c485e9d61176698dbf7c7b9fec",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "METADATA_SCREENED_DEFERRED_WITH_TRIGGER",
+      "packet_state": "READ_TARGETED_B5_INTAKE",
+      "lines": "full document intake",
+      "historical_route_unchanged": true
+    }
+  ],
+  "source_overlay": {
+    "previous_distinct": 205,
+    "new_targeted": 12,
+    "cumulative_distinct": 217,
+    "metadata_only_before": 314,
+    "metadata_only_after": 304,
+    "previous_context_deferred_reopened": 2,
+    "no_reading_overlay": 795,
+    "original_rows": 1012
+  },
+  "open_issues": [
+    {
+      "id": "M1EB5-OPEN-01",
+      "topic": "Joint uncertainty and strict robust dominance",
+      "finding": "Separate interval endpoints may overapproximate jointly admissible vectors; robust Pareto or weighted-score test can refuse a truly robust common-scenario winner. Not a current defect claim.",
+      "trigger": "Before using correlated measurements or weight uncertainty, qualify exact joint-domain representation and difference bounds, tie and empty-domain rules.",
+      "source": [
+        "M1A-E-0248",
+        "MDP-X-M1EA-04",
+        "MDP-X-M1EA-05"
+      ]
+    },
+    {
+      "id": "M1EB5-OPEN-02",
+      "topic": "Candidate coverage and generator evidence",
+      "finding": "Manifest completeness declaration, digest and replay do not independently prove generation completeness; bounded set can omit only safe repair.",
+      "trigger": "Before claiming exhaustive domain/optimality independently qualify typed generation, bounds, omissions, encoding and policy.",
+      "source": [
+        "M1A-E-0248",
+        "M1A-E-0249",
+        "MDP-L-B03-18"
+      ]
+    },
+    {
+      "id": "M1EB5-OPEN-03",
+      "topic": "Measurement, probability and correlated criteria",
+      "finding": "Topology, counts, confidence, heuristic rank, probability and utility are different; duplicated or overlapping data can distort scores and pairwise agreement fails joint identification.",
+      "trigger": "Before calibrated use pin target, population, units, labels, dependence and held-out lineage; do not activate EU/DS/learning.",
+      "source": [
+        "M1A-E-0297",
+        "MDP-S-B06-06",
+        "MDP-S-B17-09",
+        "MDP-S-B26-12"
+      ]
+    },
+    {
+      "id": "M1EB5-OPEN-04",
+      "topic": "Composition verification and transactional authority",
+      "finding": "Bound composition receipt is not independent re-execution; individually safe edits can break joint invariant. Historical M7.5.34 stops before repair materialization and human approval.",
+      "trigger": "Before repair execution prove materialization, independent plan recheck, current source, policy authority, transactional rollback and post-audit.",
+      "source": [
+        "M1A-E-0246",
+        "M1A-E-0249",
+        "MDP-S-B15-08"
+      ]
+    },
+    {
+      "id": "M1EB5-OPEN-05",
+      "topic": "Orchestration budget versus semantic authority",
+      "finding": "Cost, scheduling and preference do not establish truth; continuation budget cannot reset and cheaper verifier substitution needs explicit equivalence.",
+      "trigger": "Before adaptive deployment validate version-bound profiles, cumulative budget and verifier identity/authorization under failure.",
+      "source": [
+        "M1A-E-0634",
+        "M1A-E-0635",
+        "M1A-E-0636",
+        "M1A-E-0637",
+        "M1A-E-0638",
+        "M1A-E-0641"
+      ]
+    }
+  ],
+  "verification": {
+    "structural_assertions": [
+      "660 unique provisional groups all PENDING",
+      "169 unique canonical groups all PENDING",
+      "452 grouped historical routes retained",
+      "142 prior IDs unique and disjoint",
+      "39 exact new IDs",
+      "19 frozen ledger/register blobs match current main tree",
+      "Selected statements, limits and original status preserved",
+      "59 related canonical bodies resolve",
+      "All relation anchor IDs resolve",
+      "31 queued, eight deferred",
+      "Global 577 queued 83 deferred",
+      "All 13 frozen source blobs verified",
+      "Twelve new reading overlays, ten residual metadata and two context",
+      "1012 unique original source rows retained"
+    ],
+    "fixture_results": {
+      "groups": [
+        {
+          "name": "Rectangular interval Pareto and fixed weighted sum vs full discrete realization",
+          "cases": 1296,
+          "assertions": 14256,
+          "passed": 14256
+        },
+        {
+          "name": "Shared-scenario correlation and weight-polytope sensitivity",
+          "cases": 83,
+          "assertions": 167,
+          "passed": 167
+        },
+        {
+          "name": "Hard feasibility, finite penalty bound and incomplete candidate search",
+          "cases": 196,
+          "assertions": 385,
+          "passed": 385
+        },
+        {
+          "name": "Three-event joint-domain interval vs independent atomic mass enumeration, denominator four",
+          "cases": 15626,
+          "assertions": 15957,
+          "passed": 15957
+        },
+        {
+          "name": "Finite-population count moments, exhaustive uniform subsets",
+          "cases": 276,
+          "assertions": 552,
+          "passed": 552
+        },
+        {
+          "name": "Proper-score loss decomposition and positive affine criterion normalization",
+          "cases": 261,
+          "assertions": 643,
+          "passed": 643
+        },
+        {
+          "name": "Dependence, marginal nonidentification, score aggregation and ordinal scale",
+          "cases": 6,
+          "assertions": 18,
+          "passed": 18
+        },
+        {
+          "name": "Remediation composition, scenario decision and authority boundaries",
+          "cases": 34,
+          "assertions": 132,
+          "passed": 132
+        }
+      ],
+      "total_cases": 17778,
+      "total_assertions": 32110
+    },
+    "limits": "Detached V8 finite investigation; no repository engine, prior artifact or historical workflow replay, external solver, library competition, native backend or CI. Not an independent general proof or production qualification."
+  },
+  "guardrails": [
+    "No frozen candidate/source rewrites, canonical promotion or semantic merge.",
+    "No engineering, solver activation or new literature in this internal reconciliation.",
+    "GROOVE hold and FOL OQ11/HP09-07 deferred trigger remain.",
+    "QF/S00 and engineering gates unchanged.",
+    "Research leads, no new current OI defect assertion or closure."
+  ]
+}
