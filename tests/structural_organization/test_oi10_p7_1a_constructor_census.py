@@ -4,11 +4,14 @@ A syntactic inventory is not a resolved call graph or a proof of ownership.
 The source is the tracked Git object tree, not the working directory.
 """
 import ast
+import base64
+import binascii
 import hashlib
 import io
 import json
 from pathlib import Path
 import tokenize
+import zlib
 
 from tools.scan_f1_compatibility import git, imports_from, candidate_closure
 
@@ -488,7 +491,11 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     assert report["total_sites"] > 0
     encoded = json.dumps(report, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(encoded.encode("ascii")) <= MUTATION_MAX_EVIDENCE_BYTES
-    record_testsuite_property("oi10_p7_1b_mutation_candidates", encoded)
+    raw = encoded.encode("ascii")
+    envelope = encode_mutation_transport(raw)
+    assert decode_mutation_transport(envelope) == raw
+    record_testsuite_property("oi10_p7_1b_mutation_candidates_transport",
+        json.dumps(envelope, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
 
 
 def test_p7_1b_git_tree_not_workspace_control(tmp_path):
@@ -509,3 +516,92 @@ def test_p7_1b_git_tree_not_workspace_control(tmp_path):
     assert [r["path"] for r in report["rows"]] == ["a.py", "b.py"]
     assert report["rows"][0]["blob"] == report["rows"][1]["blob"]
     assert report == mutation_inventory(tmp_path)
+
+# The inner v1 census is unchanged; transport is a separate, bounded envelope.
+MUTATION_TRANSPORT_SCHEMA = "ae46/p7.1b/mutation-transport/v1"
+MUTATION_MAX_BASE64_BYTES = 1024 * 1024
+
+
+def encode_mutation_transport(raw):
+    if type(raw) is not bytes or not 0 < len(raw) <= MUTATION_MAX_EVIDENCE_BYTES:
+        raise ValueError("invalid census byte length")
+    payload = base64.b64encode(zlib.compress(raw, 9)).decode("ascii")
+    if len(payload) > MUTATION_MAX_BASE64_BYTES:
+        raise ValueError("mutation transport exceeds encoded capacity")
+    return {"schema": MUTATION_TRANSPORT_SCHEMA, "encoding": "zlib+base64",
+            "raw_bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+            "payload": payload}
+
+
+def decode_mutation_transport(envelope):
+    """Return exact bytes, or fail closed; never inflate without a bound."""
+    if type(envelope) is not dict or set(envelope) != {
+            "schema", "encoding", "raw_bytes", "sha256", "payload"}:
+        raise ValueError("invalid transport fields")
+    if envelope["schema"] != MUTATION_TRANSPORT_SCHEMA or envelope["encoding"] != "zlib+base64":
+        raise ValueError("unsupported transport")
+    length, digest, payload = envelope["raw_bytes"], envelope["sha256"], envelope["payload"]
+    if type(length) is not int or not 0 < length <= MUTATION_MAX_EVIDENCE_BYTES:
+        raise ValueError("invalid declared census byte length")
+    if type(digest) is not str or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+        raise ValueError("invalid census digest")
+    if type(payload) is not str or not 0 < len(payload) <= MUTATION_MAX_BASE64_BYTES:
+        raise ValueError("invalid encoded census byte length")
+    try:
+        compressed = base64.b64decode(payload, validate=True)
+        if base64.b64encode(compressed).decode("ascii") != payload:
+            raise ValueError("noncanonical base64")
+        inflater = zlib.decompressobj()
+        raw = inflater.decompress(compressed, length + 1)
+    except (ValueError, binascii.Error, zlib.error) as exc:
+        raise ValueError("invalid compressed census") from exc
+    if len(raw) != length or not inflater.eof or inflater.unconsumed_tail or inflater.unused_data:
+        raise ValueError("incomplete, trailing or oversized compressed census")
+    if hashlib.sha256(raw).hexdigest() != digest:
+        raise ValueError("census digest mismatch")
+    return raw
+
+
+def test_p7_1b_transport_exact_roundtrip():
+    raw = b'{"a":[1,2],"b":"\\u00e9"}'
+    envelope = encode_mutation_transport(raw)
+    assert envelope == encode_mutation_transport(raw)
+    assert decode_mutation_transport(envelope) == raw
+    assert envelope["raw_bytes"] == len(raw)
+    assert envelope["sha256"] == hashlib.sha256(raw).hexdigest()
+
+
+def test_p7_1b_transport_rejects_malformed_and_oversized():
+    raw = b"x" * 4096
+    envelope = encode_mutation_transport(raw)
+    compressed = base64.b64decode(envelope["payload"])
+    bad = (
+        {**envelope, "raw_bytes": 1},  # expansion exceeds declared bound
+        {**envelope, "raw_bytes": MUTATION_MAX_EVIDENCE_BYTES + 1},
+        {**envelope, "raw_bytes": True},
+        {**envelope, "sha256": "0" * 64},
+        {**envelope, "payload": "!" * 4},
+        {**envelope, "payload": "A" * (MUTATION_MAX_BASE64_BYTES + 1)},
+        {**envelope, "payload": base64.b64encode(compressed[:-1]).decode("ascii")},
+        {**envelope, "payload": base64.b64encode(compressed + b"x").decode("ascii")},
+        {**envelope, "payload": base64.b64encode(compressed + compressed).decode("ascii")},
+        {**envelope, "payload": base64.b64encode(b"not zlib").decode("ascii")},
+        {**envelope, "schema": "unknown"},
+        {**envelope, "encoding": "unknown"},
+        {**envelope, "extra": 1},
+    )
+    for invalid in bad:
+        try:
+            decode_mutation_transport(invalid)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("invalid census envelope accepted")
+    for invalid in (b"", b"x" * (MUTATION_MAX_EVIDENCE_BYTES + 1),
+                    hashlib.shake_256(b"transport capacity control").digest(MUTATION_MAX_BASE64_BYTES)):
+        try:
+            encode_mutation_transport(invalid)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("invalid census size accepted")
