@@ -172,3 +172,8 @@ No production code changes, new branch, official OI disposition, S12 freeze, QF/
 ## 2026-12-16 — M1d-B18 R5 packet and roadmap residuals (part 1)
 
 [Report](source-intake/M1d-B18-semantic-extraction.md) · [machine ledger](source-intake/M1d-B18-semantic-items.json). First seven frozen S-RES-01 texts fully screened for packet intake, historical 15 R5 reading-unit dispositions, 13 local SE-Q routes and ten existing grouped OI rows reconciled, no proof or OI status promotion. 15 local groups (14 queued/1 deferred); G129/L129/S260=518 (449 queued/69 deferred), 127 source IDs with reading (64 full intake/63 partial), 45 unread texts/51 evidence deferred. 169/452 unchanged. Next B19 S-RES-01 from S05 onward (11 remain); exact source/implementation/authority gates, FOL trigger and GROOVE hold retained. No production changes.
+
+
+## 2026-12-16 — M1d-B19 R5 packet residuals (part 2)
+
+[Report](source-intake/M1d-B19-semantic-extraction.md) · [machine ledger](source-intake/M1d-B19-semantic-items.json). Five frozen packets S05/S06/S07/S08-B/S08 fully screened for intake; historical B1/B2/B3 dispositions and shared lineage reconciled, 51 related canonical routes, 12 provisional groups (11 queued/1 deferred). G129/L129/S272=530 (460 queued/70 deferred); 132 source IDs with reading (69 full/63 partial), 40 unread texts/51 evidence deferred. 169/452 unchanged. Next B20 final six S-RES-01 packets. Exponential support-enumeration risk and operation-specific proof/authority gates retained; FOL trigger/GROOVE hold unchanged. No production changes.
