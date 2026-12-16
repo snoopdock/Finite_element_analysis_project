@@ -1,0 +1,18 @@
+// Detached MDP-M1e-B2 finite discriminators; not production code or source replay.
+function run(){
+ const results=[];function group(name,fn){let n=0;let check=(cond)=>{n++;if(!cond)throw Error(name+" case "+n)};fn(check);results.push({name,assertions:n,passed:n})}
+ const masks=(n)=>Array.from({length:1<<n},(_,i)=>i),subset=(a,b)=>(a&b)===a;
+ group("Three-element observation-sample implication coverage",check=>{for(let A of masks(3))for(let B of masks(3))for(let S of masks(3)){let counter=A&~B&7;let full=counter===0,sample=(counter&S)===0;check((full===sample)===(counter===0||(counter&S)!==0))}});
+ group("Exact complement polarity (three-element universe)",check=>{for(let A of masks(3))for(let P of masks(3))for(let U of masks(3))if(subset(A,P)&&subset(P,U)){check(subset(U&~P,U&~A));check(((U&~P)===(U&~A))===(A===P))}});
+ group("May/must inclusion for trace families with two event bits",check=>{let traces=[0,1,2,3],may=m=>traces.filter((_,k)=>m&(1<<k)).reduce((a,b)=>a|b,0),must=m=>traces.filter((_,k)=>m&(1<<k)).reduce((a,b)=>a&b,3);for(let T=1;T<16;T++)for(let U=1;U<16;U++)if(subset(T,U)){check(subset(may(T),may(U)));check(subset(must(U),must(T)))}});
+ group("Dependent vs uniform witness relation counts",check=>{for(let n=1;n<=3;n++)for(let m=1;m<=3;m++){let dependent=0,uniform=0;for(let R of masks(n*m)){let rows=Array.from({length:n},(_,k)=>(R>>(k*m))&((1<<m)-1));let dep=rows.every(r=>r!==0),uni=rows.reduce((a,b)=>a&b,(1<<m)-1)!==0;if(dep)dependent++;if(uni)uniform++;let choices=rows.reduce((a,b)=>a*b.toString(2).replace(/0/g,"").length,1);check(!uni||dep);check(dep===(choices>0))}check(dependent===((2**m)-1)**n);check(uniform===2**(n*m)-(2**n-1)**m)}});
+ group("Spurious quotient paths and invariant expressibility",check=>{let arcs=[[0,1],[2,3]],q=[0,1,1,2];let abstract=arcs.map(([u,v])=>[q[u],q[v]]);check(abstract.some(([u,v])=>u===0&&v===1)&&abstract.some(([u,v])=>u===1&&v===2));check(!arcs.some(([u])=>u===1));let obs=[0,1,1,2,3],steps=[[0,1],[1,4]],bad=2,good=H=>Boolean(H&1)&&!(H&(1<<bad))&&steps.every(([u,v])=>!(H&(1<<u))||Boolean(H&(1<<v)));let candidates=masks(4).map(Q=>obs.reduce((H,o,s)=>H|((Q&(1<<o))?1<<s:0),0));check(candidates.filter(good).length===0);check(good(1|2|16))});
+ group("Empty witness is not absent",check=>{const ws=[{}];check(ws.length===1);check(Object.keys(ws[0]).length===0);check([].length===0)});
+ group("Page counts are not indexed coverage",check=>{let expected=["a","b","c","d"],pages=[[0,"a"],[1,"b"],[1,"b"],[3,"d"]];check(pages.length===expected.length);check(new Set(pages.map(x=>x[0])).size!==expected.length);check(!pages.some(x=>x[0]===2))});
+ group("Endpoint negative vs positive path constraint",check=>{const states=[new Set(),new Set(["A"]),new Set(["A","B"])];let pos=s=>!s.has("A")||s.has("B"),neg=s=>!(s.has("A")&&s.has("C"));check(pos(states[0])&&pos(states[2])&&!pos(states[1]));check(neg(states[2])&&states.every(neg))});
+ group("Valuation cylinder weight collision",check=>{let leaves=[{p:false},{p:false}],models=[{p:false},{p:true}];check(leaves.length===models.length);check(models.filter(m=>leaves.some(l=>l.p===m.p)).length===1)});
+ group("Completion-dependent witness",check=>{let paths=[["a","b"],["b","c"]];let w=[false,true].map(b=>{let p={a:true,b,c:false};return paths.filter(([x,y])=>p[x]&&!p[y]).map(x=>x.join(","))});check(w.every(x=>x.length===1));check(!w[0].some(x=>w[1].includes(x)))});
+ return {groups:results,total_assertions:results.reduce((a,b)=>a+b.assertions,0)};
+}
+if(typeof module!=="undefined") module.exports={run};
+if(typeof require!=="undefined"&&require.main===module) console.log(JSON.stringify(run(),null,2));
