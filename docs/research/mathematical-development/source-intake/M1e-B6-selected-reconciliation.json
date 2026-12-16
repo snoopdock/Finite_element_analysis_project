@@ -1,0 +1,2422 @@
+{
+  "schema": "MDP-M1e-B6-reconciliation/v1",
+  "baseline": "536da44db4ad7889176a058b1dddd2748fcd3bb7",
+  "baseline_tree": "009386e02691d72a36e02dac74fc7c4763e7f5f0",
+  "stage1_read_only": "486d5e85d90a53940a089cbdedeaac1c1c66d1c1",
+  "predecessors": [
+    "1bd8af917d8da65a33868240b67af1b0a87c5c68",
+    "f2f8cf07d47db2a2ce4d46ac9a524bb7ae12605c",
+    "c688563c2796334482512d868a755ccca027cbef",
+    "74aa3229a88cab449e3fd965c2c1790d98d32bc4",
+    "6be8ef36c4f42b7c6f1e9df36adf237ae60c1835"
+  ],
+  "counts": {
+    "provisional": 660,
+    "atomic": 169,
+    "historical": 452,
+    "queued": 577,
+    "deferred": 83,
+    "new_packet": 43,
+    "packet_queued": 40,
+    "packet_deferred": 3,
+    "cumulative_selected": 224,
+    "remaining_provisional": 436
+  },
+  "inputs": [
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1b-B01-graph-items.json",
+      "blob": "4450fe4bafa3a50a10f72023389c2c887549f646"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1b-B03-graph-items.json",
+      "blob": "188e823e7e65af6f136e26fe204a06666687c589"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1b-B04-graph-items.json",
+      "blob": "abf75d6e2ab27ea0a812cb537ce04a4329dba75e"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1b-B05-graph-items.json",
+      "blob": "bff9ebcc369dfd3594e5aec30ea093f9cd1479a8"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1b-B06-graph-items.json",
+      "blob": "b83b9cff6855510dc397afb4f8c24228cd9d961d"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1c-B01-logic-items.json",
+      "blob": "7a662e073a3ea41cff6107286e04b1a11d29ae32"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1c-B02-logic-items.json",
+      "blob": "e895c593c30a086d3ec4e06ace7842fe28373560"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1c-B03-logic-items.json",
+      "blob": "5398e6d96766c5473ee9e1a80ef358523f6e12d1"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1c-B05-logic-items.json",
+      "blob": "8993894d071dbf94069e1fccdd0b9aad0c53d760"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B06-semantic-items.json",
+      "blob": "d136a7c74728ab690825acd9d80e58a65e4f8485"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B07-semantic-items.json",
+      "blob": "d3bf4734f0fd3ae61eb227401c4a86614b403b95"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B09-semantic-items.json",
+      "blob": "cd61796b2d8a438ac4a1a53b2bec8b505a5efa7a"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B10-semantic-items.json",
+      "blob": "086a3c046a6c99189e79888ccfb25d448128b7f3"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B12-semantic-items.json",
+      "blob": "5ff607579830175bfb40d03f86718da96bce8666"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B13-semantic-items.json",
+      "blob": "540d9e7c5a336daeceaccc8a53a6eb15521dede5"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B14-semantic-items.json",
+      "blob": "ea08f60ad75abbdfa94d6b1ed0f5909edc6061ca"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B15-semantic-items.json",
+      "blob": "2a29ea74752ec328a0c7ecb8d4cb2a4a8ad60d70"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B16-semantic-items.json",
+      "blob": "456742cc9874f11b1dade706925e5e88e1f47d7f"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B20-semantic-items.json",
+      "blob": "eed06d95dd970ccac5390695534276659f0ee703"
+    },
+    {
+      "path": "docs/research/semantic-engine/primary-examination/MF-formal-candidates.md",
+      "blob": "41ca05c7a142d17480a1e364ac36058201551842"
+    }
+  ],
+  "project_source": {
+    "uploaded_name": "006_self_examination_termination.md",
+    "source_file_id": "file_0000000051b8824681f7ae0a7273d0f2",
+    "sha256": "13a5e6859b25b69df51c1d57d57ecbeced65c32c04f3b35515516703cd48eb72",
+    "reading": "Note 006 lines 25–44, 219–233, 256–285 targeted; not counted as frozen source row"
+  },
+  "records": [
+    {
+      "id": "MDP-G-B01-01",
+      "cluster": "SCC",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0044",
+      "reason": "Mutual reflexive reach gives equivalence; MF-A-0044 positive-length relation differs at diagonal.",
+      "next": "Pin reflexive convention, raw partition cover.",
+      "ledger": "M1b-B01-graph-items.json",
+      "blob": "4450fe4bafa3a50a10f72023389c2c887549f646",
+      "original": {
+        "id": "MDP-G-B01-01",
+        "source": "SCC",
+        "lines": "115–117",
+        "type": "Proposition candidate",
+        "title": "Reflexive mutual reachability and unique SCC partition",
+        "statement": "For finite admitted vertex set V and directed binary support A⊆V×V, define R=A* (zero-length allowed), u~v iff R(u,v)∧R(v,u). Then ~ is an equivalence and its classes uniquely characterize the full SCC partition, including isolates and empty V.",
+        "limits": "Use explicit reflexive convention; positive-length self-reachability differs. Exact partition includes unique membership, no empty/foreign blocks. Source uses path concatenation argument; proof review pending.",
+        "relatedMF": [
+          "MF-A-0044",
+          "MF-A-0060"
+        ],
+        "route": "DISTINCT_SCOPE_REVIEW",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2"
+      },
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0060"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B01-03",
+      "cluster": "SCC",
+      "relation": "SPECIALIZES_UNDER",
+      "target": "MF-A-0044",
+      "reason": "Cyclic iff nonempty self-reach; true SCC >1 or eligible singleton loop.",
+      "next": "Separate enumeration and semantic judgment.",
+      "ledger": "M1b-B01-graph-items.json",
+      "blob": "4450fe4bafa3a50a10f72023389c2c887549f646",
+      "original": {
+        "id": "MDP-G-B01-03",
+        "source": "SCC",
+        "lines": "115",
+        "type": "Proposition candidate",
+        "title": "Cyclic SCC criterion",
+        "statement": "On the full SCC partition of the admitted finite directed support, a block with more than one vertex contains a nonempty directed cycle; a singleton is cyclic iff its vertex has an eligible self-loop.",
+        "limits": "Not enumeration of elementary cycles or claim every edge is a defect. Zero-length mutual reach does not establish a cycle.",
+        "relatedMF": [
+          "MF-A-0044"
+        ],
+        "route": "DISTINCT_SCOPE_REVIEW",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2"
+      },
+      "relatedMF": [
+        "MF-A-0044"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B01-04",
+      "cluster": "SCC",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0042",
+      "reason": "Exact partition needs internal rooted witnesses and all-cross-edge DAG certificate.",
+      "next": "Check raw cover, occurrence rank, source inventory.",
+      "ledger": "M1b-B01-graph-items.json",
+      "blob": "4450fe4bafa3a50a10f72023389c2c887549f646",
+      "original": {
+        "id": "MDP-G-B01-04",
+        "source": "SCC",
+        "lines": "119–121,192–204",
+        "type": "Proposition / certificate candidate",
+        "title": "Exact SCC partition by rooted connectivity and acyclic condensation",
+        "statement": "For a proposed exact partition of V, require for each block root-directed outward and inward spanning witnesses (actual admitted endpoints/occurrences and decreasing parent ranks) and a strict increasing quotient rank on every cross-block edge. Existence of these certificates iff the partition is the true SCC partition.",
+        "limits": "Check raw cover before normalizing, all cross-block edges, witness orientation and ranks, exact fixed input. Strong connectivity alone allows split SCCs; quotient acyclicity alone permits overmerge. Source provides necessity/sufficiency sketch, finite 531/2595 experiment, not qualified proof.",
+        "relatedMF": [
+          "MF-A-0044",
+          "MF-A-0042",
+          "MF-A-0094",
+          "MF-A-0135"
+        ],
+        "route": "POTENTIALLY_DISTINCT_CERTIFICATE",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2"
+      },
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0042",
+        "MF-A-0094",
+        "MF-A-0135"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B01-06",
+      "cluster": "SCC",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0092",
+      "reason": "Stable DFS invariants and reverse search prove algorithm under exact adjacency.",
+      "next": "Qualify actual frames and legacy order, not generic backend order.",
+      "ledger": "M1b-B01-graph-items.json",
+      "blob": "4450fe4bafa3a50a10f72023389c2c887549f646",
+      "original": {
+        "id": "MDP-G-B01-06",
+        "source": "SCC",
+        "lines": "182–188",
+        "type": "Algorithmic refinement conjecture / obligations",
+        "title": "Two-pass DFS/Kosaraju stable-loop invariants",
+        "statement": "At stable first-pass loop heads discovered vertices partition into completed and distinct active frames, active stack follows directed edges, cursor prefix already discovered; unique finishing order covers V. For distinct true SCCs C→D, max finish rank(C)>max finish rank(D). Reverse search in decreasing finish order on unassigned vertices returns exactly one SCC and emits a topological block order in this particular algorithm.",
+        "limits": "Do not assert transient microstates or all native outputs follow this order. Need general proof of invariants, finishing rank and refinement to concrete iterative code; source evidence finite, abstract Why3 proof not deployed Python proof.",
+        "relatedMF": [
+          "MF-A-0092",
+          "MF-A-0094",
+          "MF-A-0060"
+        ],
+        "route": "POTENTIALLY_DISTINCT_ALGORITHM",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2"
+      },
+      "relatedMF": [
+        "MF-A-0092",
+        "MF-A-0094",
+        "MF-A-0060"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B01-07",
+      "cluster": "SCC",
+      "relation": "RELATED_TO",
+      "target": "MDP-G-B01-01",
+      "reason": "Single new support arc closes precisely reachable-from-Y and co-reachable-to-X block interval.",
+      "next": "Separate occurrence support, fixed V and sequential batch.",
+      "ledger": "M1b-B01-graph-items.json",
+      "blob": "4450fe4bafa3a50a10f72023389c2c887549f646",
+      "original": {
+        "id": "MDP-G-B01-07",
+        "source": "SCC",
+        "lines": "224–226",
+        "type": "Proposition candidate",
+        "title": "Exact SCC merge after one support insertion",
+        "statement": "Fix V and eligible binary support; old condensation DAG D. Insert new support arc a→b with old blocks X,Y. If X=Y or Y cannot reach X in D, partition unchanged. Otherwise merge exactly Reach_D(Y)∩CoReach_D(X), both including zero-length reach; all other blocks unchanged.",
+        "limits": "Single support insertion, not arbitrary occurrence addition or batch/scope/label change; quotient edges/rank may change. Source proof sketch and finite toggle experiment; general proof still pending.",
+        "relatedMF": [
+          "MF-A-0044",
+          "MF-A-0057",
+          "MF-A-0094"
+        ],
+        "route": "POTENTIALLY_DISTINCT_UPDATE",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2"
+      },
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0057",
+        "MF-A-0094"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B01-08",
+      "cluster": "SCC",
+      "relation": "RELATED_TO",
+      "target": "MDP-G-B01-07",
+      "reason": "Deletion cannot merge; only old internal SCC can split.",
+      "next": "Exact induced surviving support; last occurrence and fixed scope.",
+      "ledger": "M1b-B01-graph-items.json",
+      "blob": "4450fe4bafa3a50a10f72023389c2c887549f646",
+      "original": {
+        "id": "MDP-G-B01-08",
+        "source": "SCC",
+        "lines": "224–226",
+        "type": "Proposition candidate",
+        "title": "Exact SCC restriction after one support deletion",
+        "statement": "Fix V and eligible binary support. Removing an inter-block support arc cannot change SCC membership. Removing an internal support arc can split only that old block; compute SCCs on the induced surviving support of that block, preserving all other blocks.",
+        "limits": "Deletion means last admitted occurrence of support pair; no mixed/scope/vertex changes. Batch updates require current sequential state or exact recomputation. Source finite comparison shares closure primitive for deletion.",
+        "relatedMF": [
+          "MF-A-0044",
+          "MF-A-0066"
+        ],
+        "route": "POTENTIALLY_DISTINCT_UPDATE",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2"
+      },
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0066"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B01-09",
+      "cluster": "SCC",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0160",
+      "reason": "Chain closure changes all blocks after one edge; local fixed radius insufficient.",
+      "next": "No universal dynamic runtime lower bound.",
+      "ledger": "M1b-B01-graph-items.json",
+      "blob": "4450fe4bafa3a50a10f72023389c2c887549f646",
+      "original": {
+        "id": "MDP-G-B01-09",
+        "source": "SCC",
+        "lines": "226",
+        "type": "Counterexample candidate",
+        "title": "One graph edit can have global component impact",
+        "statement": "A directed chain of arbitrary length on n≥2 vertices has singleton SCCs; adding final→initial closes a directed cycle and merges all n blocks; deleting that support arc splits them again.",
+        "limits": "Refutes a fixed local affected-radius or small-output-change assumption under these inputs; not a universal dynamic-algorithm lower bound. Keep deferred incremental complexity literature.",
+        "relatedMF": [
+          "MF-A-0066",
+          "MF-A-0160"
+        ],
+        "route": "DISTINCT_COUNTEREXAMPLE_REVIEW",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2"
+      },
+      "relatedMF": [
+        "MF-A-0066",
+        "MF-A-0160"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B01-12",
+      "cluster": "TRAVERSAL",
+      "relation": "SPECIALIZES_UNDER",
+      "target": "MF-A-0042",
+      "reason": "FIFO labels and exhausted radius correspond to exact bounded graph closure.",
+      "next": "Mark-on-discovery, no skipped/resumed expansions, static complete adjacency.",
+      "ledger": "M1b-B01-graph-items.json",
+      "blob": "4450fe4bafa3a50a10f72023389c2c887549f646",
+      "original": {
+        "id": "MDP-G-B01-12",
+        "source": "BFS",
+        "lines": "143–147",
+        "type": "Proposition / algorithm correctness candidate",
+        "title": "Shortest first discoveries and exact exhausted radius",
+        "statement": "In static finite admitted unit-hop traversal using FIFO, mark before enqueue, complete ordered eligible adjacency, no skipped work followed by resumption, root label 0 and parent label increments by one: every discovered label is shortest-hop distance, including successful stopped prefix; on clean exhaustion with depth D, reached set is {v:δ(s,v)≤D}.",
+        "limits": "D=∞ gives full reflexive reach set. Interruption caps stop entire walk; no claim under mutations, missing adjacency, alternative scheduling or skipped expansion. Root may be excluded from published hits but belongs to internal S. Proof sketch in source.",
+        "relatedMF": [
+          "MF-A-0044",
+          "MF-A-0042",
+          "MF-A-0094"
+        ],
+        "route": "POTENTIALLY_DISTINCT_BFS",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2"
+      },
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0042",
+        "MF-A-0094"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B01-16",
+      "cluster": "COMPLEXITY",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0160",
+      "reason": "Finite visits/occurrences and quadratic path copying do not bound full operational resource.",
+      "next": "Measure retrieval, serialization, callback and lifecycle separately.",
+      "ledger": "M1b-B01-graph-items.json",
+      "blob": "4450fe4bafa3a50a10f72023389c2c887549f646",
+      "original": {
+        "id": "MDP-G-B01-16",
+        "source": "BFS",
+        "lines": "149",
+        "type": "Algorithmic bound candidate",
+        "title": "Finite traversal transition counts and path-copy cost",
+        "statement": "For fixed finite admitted graph and complete finite adjacency lists, mark-on-discovery bounds dequeues by |V| and candidate iterations by Σexpanded |C(u)|, ≤|E| for OUT/IN and ≤2|E| for BOTH (subtract eligible loop count when all endpoints expand). Copying all parent paths can be Θ(n²) total path length on chain.",
+        "limits": "Counts abstract steps/records under explicit unit-cost assumptions, not all CPU/RSS/wall time; arbitrary callback, retrieval, hashing, selector, sorting, serialization and exceptions require separate contract. Source bound sketch.",
+        "relatedMF": [
+          "MF-A-0025",
+          "MF-A-0160"
+        ],
+        "route": "DISTINCT_COST_MODEL_REVIEW",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2"
+      },
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0160"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B03-06",
+      "cluster": "TRAVERSAL",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0044",
+      "reason": "Complete multi-source union differs from attribution incidence count.",
+      "next": "Fixed per-source eligibility, overlap and incomplete budgets.",
+      "ledger": "M1b-B03-graph-items.json",
+      "blob": "188e823e7e65af6f136e26fe204a06666687c589",
+      "original": {
+        "id": "MDP-G-B03-06",
+        "version": 1,
+        "locators": [
+          {
+            "source": "IMPACT",
+            "lines": "13–30"
+          },
+          {
+            "source": "ADR",
+            "lines": "13–16,43–45"
+          }
+        ],
+        "type": "Proposition candidate",
+        "title": "Multi-source reachable union and attribution",
+        "statement": "For finite admitted source set S and fixed single-source impact relation I_s, complete aggregate U=∪_{s∈S}I_s and attribution A(v)={s∈S:v∈I_s}. Own count identity Σ_{v∈U}|A(v)|=Σ_{s∈S}|I_s|; overlap candidates have |A(v)|≥2. Each source's path, depth and evidence remain associated with its source.",
+        "limits": "Assume fixed source-specific ownership-resolution and eligibility; not simply all graph walks. Distinguish aggregate union from per-source incidence and unique evidence counts. No arbitrary budget allocation completeness or source-order theorem from union alone.",
+        "relatedMF": [
+          "MF-A-0025",
+          "MF-A-0044",
+          "MF-A-0060"
+        ],
+        "route": "POTENTIALLY_DISTINCT_AGGREGATION",
+        "relatedPrior": [
+          "MDP-G-B01-11",
+          "MDP-G-B01-12",
+          "MDP-G-B02-10"
+        ],
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "During M1e reconciliation and selected M2 qualification."
+      },
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0044",
+        "MF-A-0060"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B03-09",
+      "cluster": "SCC",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0094",
+      "reason": "Induced subgraph cycle is positive global witness, negative not global.",
+      "next": "Retain omitted route/frontier, no topology-to-risk transfer.",
+      "ledger": "M1b-B03-graph-items.json",
+      "blob": "188e823e7e65af6f136e26fe204a06666687c589",
+      "original": {
+        "id": "MDP-G-B03-09",
+        "version": 1,
+        "locators": [
+          {
+            "source": "IMPACT",
+            "lines": "32–46,96–99"
+          },
+          {
+            "source": "ADR",
+            "lines": "17–20,33–35"
+          }
+        ],
+        "type": "Definition / proposition candidate",
+        "title": "Induced impacted subgraph versus global cycle inventory",
+        "statement": "For impacted vertex set U⊆V and fixed eligible relation support A, the examined subgraph is (U,A∩(U×U)). A verified directed cycle within it is also a cycle in original admitted graph. Global SCCs/cycles can be missed by omitting vertices or relation types; induced SCC partition need not equal restrictions of global SCC blocks.",
+        "limits": "Own mathematical formulation of source scope; paths through omitted vertices can join U vertices globally but not locally. Scan caps and incomplete U separately. No cycle→harm or runtime reachability inference, no claim of global absence.",
+        "relatedMF": [
+          "MF-A-0025",
+          "MF-A-0044",
+          "MF-A-0094"
+        ],
+        "route": "SPECIALIZATION_REVIEW",
+        "relatedPrior": [
+          "MDP-G-B01-01",
+          "MDP-G-B01-03",
+          "MDP-G-B01-04"
+        ],
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "During M1e reconciliation and selected M2 qualification."
+      },
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0044",
+        "MF-A-0094"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B03-10",
+      "cluster": "COMPLEXITY",
+      "relation": "DEFERRED_RELATED",
+      "target": "MF-A-0160",
+      "reason": "Simple-cycle count exponential in explicit family, existence SCC much cheaper.",
+      "next": "Keep deferred enumeration algorithm/profile, rotation and occurrence semantics.",
+      "ledger": "M1b-B03-graph-items.json",
+      "blob": "188e823e7e65af6f136e26fe204a06666687c589",
+      "original": {
+        "id": "MDP-G-B03-10",
+        "version": 1,
+        "locators": [
+          {
+            "source": "ADR",
+            "lines": "33–39"
+          },
+          {
+            "source": "IMPACT",
+            "lines": "34–46,97"
+          }
+        ],
+        "type": "Combinatorial conjecture / deferred complexity topic",
+        "title": "Cycle existence versus elementary cycle enumeration",
+        "statement": "Retain source claim that elementary/simple-cycle count can grow exponentially; SCC cycle existence avoids enumerating all cycles. Future mathematical task define directed simple cycle equivalence (rotation, orientation, multiplicity), construct family/lower bound and distinguish output-sensitive enumeration from SCC computation.",
+        "limits": "No fresh construction or proof supplied by source; no blanket exponential lower bound for deciding existence, no algorithm or benchmark chosen. Preserve alternative all-cycle enumeration for future applications.",
+        "relatedMF": [
+          "MF-A-0044",
+          "MF-A-0160"
+        ],
+        "route": "DEFERRED_WITH_REASON",
+        "relatedPrior": [
+          "MDP-G-B01-03",
+          "MDP-G-B01-05",
+          "MDP-G-B01-16"
+        ],
+        "math_status": "PENDING",
+        "work": "DEFERRED_WITH_REASON",
+        "reactivate": "When selected mathematical dependency, source examination or justified future application requires it; preserve original locator, evidence and reason."
+      },
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0160"
+      ],
+      "work": "DEFERRED_WITH_REASON",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B03-12",
+      "cluster": "COMPOSITION",
+      "relation": "SPECIALIZES_UNDER",
+      "target": "MF-A-0094",
+      "reason": "For DAG add arc iff opposite reach absent (self-loop excluded).",
+      "next": "Check exact prior DAG and atomic/serialized admission.",
+      "ledger": "M1b-B03-graph-items.json",
+      "blob": "188e823e7e65af6f136e26fe204a06666687c589",
+      "original": {
+        "id": "MDP-G-B03-12",
+        "version": 1,
+        "locators": [
+          {
+            "source": "PROV",
+            "lines": "26,53–57"
+          }
+        ],
+        "type": "Proposition candidate",
+        "title": "Single-edge acyclicity admission criterion",
+        "statement": "Assume finite directed acyclic recorded dependency graph D. For proposed edge u→v with u≠v, D∪{(u,v)} is acyclic iff no directed path v→u exists in D. Self-dependency independently refused. Source checks reverse reachability before appending.",
+        "limits": "Own precise statement of source criterion; fixed prior graph and exact admitted edges. Does not repair already cyclic graph or guarantee serializability. Transaction concurrency requires separate operational proof.",
+        "relatedMF": [
+          "MF-A-0044",
+          "MF-A-0094"
+        ],
+        "route": "POTENTIALLY_DISTINCT_DAG_ADMISSION",
+        "relatedPrior": [
+          "MDP-G-B01-03",
+          "MDP-G-B01-07"
+        ],
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "During M1e reconciliation and selected M2 qualification."
+      },
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0094"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B03-13",
+      "cluster": "COMPOSITION",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0135",
+      "reason": "Independent acyclic admissions at same predecessor can conflict jointly.",
+      "next": "Verify actual transaction isolation separately.",
+      "ledger": "M1b-B03-graph-items.json",
+      "blob": "188e823e7e65af6f136e26fe204a06666687c589",
+      "original": {
+        "id": "MDP-G-B03-13",
+        "version": 1,
+        "locators": [
+          {
+            "source": "PROV",
+            "lines": "53–57"
+          },
+          {
+            "source": "GE3",
+            "lines": "13–18,26–28"
+          }
+        ],
+        "type": "Counterexample / concurrency formalization",
+        "title": "Individually admissible insertions need not be jointly admissible",
+        "statement": "Source requires cycle check and append in one write transaction. Own motivating candidate counterexample: empty graph on distinct u,v; u→v and v→u each individually pass against same empty baseline, but their union is cyclic. Need serial or otherwise equivalent admission boundary for invariant preservation.",
+        "limits": "Not proof SQLite implementation provides isolation or crash safety. Retain exact transaction/storage/concurrency semantics for later qualification. Relation to structural independent but semantically unsafe batch must be checked later, not assume identical scope.",
+        "relatedMF": [
+          "MF-A-0062",
+          "MF-A-0135",
+          "MF-A-0094"
+        ],
+        "route": "POTENTIALLY_DISTINCT_COUNTEREXAMPLE",
+        "relatedPrior": [
+          "MDP-G-B02-13"
+        ],
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "During M1e reconciliation and selected M2 qualification."
+      },
+      "relatedMF": [
+        "MF-A-0062",
+        "MF-A-0135",
+        "MF-A-0094"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B03-14",
+      "cluster": "TRAVERSAL",
+      "relation": "SPECIALIZES_UNDER",
+      "target": "MF-A-0009",
+      "reason": "Complete footprint factorization sufficient for observation reuse.",
+      "next": "Include negative witnesses/frontier, changes and binding.",
+      "ledger": "M1b-B03-graph-items.json",
+      "blob": "188e823e7e65af6f136e26fe204a06666687c589",
+      "original": {
+        "id": "MDP-G-B03-14",
+        "version": 1,
+        "locators": [
+          {
+            "source": "LOCAL",
+            "lines": "25–39"
+          }
+        ],
+        "type": "Formalization / conditional proposition",
+        "title": "Operation-relative footprint and safe local reuse",
+        "statement": "Source permits local exclusion only under declared analysis footprint, relation filters, known sources/discovered nodes, depth and frontier. Candidate criterion for an observation f on fixed profile: if f factors through complete sufficient footprint p, then p(B)=p(A) implies f(B)=f(A).",
+        "limits": "Footprint must cover negative/frontier dependencies and insertion effects, not only observed witness edges. Path existence/shortest path more conservative; unknown/global analyses recheck. Actual parser, semantic-context and authority binding separate.",
+        "relatedMF": [
+          "MF-A-0009",
+          "MF-A-0060",
+          "MF-A-0066",
+          "MF-A-0062"
+        ],
+        "route": "REUSE_SCOPE_EXTENSION",
+        "relatedPrior": [
+          "MDP-G-B01-10",
+          "MDP-G-B01-22",
+          "MDP-G-B02-06"
+        ],
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "During M1e reconciliation and selected M2 qualification."
+      },
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0060",
+        "MF-A-0066",
+        "MF-A-0062"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B04-06",
+      "cluster": "NATIVE_BOUNDARY",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0025",
+      "reason": "Finite parity not universal correctness; shared implementation not independent oracle.",
+      "next": "Exact backend scope, no new run or library competition.",
+      "ledger": "M1b-B04-graph-items.json",
+      "blob": "abf75d6e2ab27ea0a812cb537ce04a4329dba75e",
+      "original": {
+        "id": "MDP-G-B04-06",
+        "version": 1,
+        "locators": [
+          {
+            "source": "E85",
+            "lines": "9–17,32–42,100–125"
+          },
+          {
+            "source": "CONF",
+            "lines": "9–19,25–35"
+          }
+        ],
+        "type": "Formalization / negative evidence boundary",
+        "title": "Finite conformance versus universally quantified correctness",
+        "statement": "Source fixture contains five nodes, eight occurrences, parallel edges, loop, cycle and isolate; seven traversal cases repeated twice. Agreement on tested (G,q) pairs cannot establish universal agreement on unrestricted inputs without a general proof or checked exhaustive finite domain. Deterministic repeat is distinct from independent oracle.",
+        "limits": "Own formal distinction, historical 14/14 per supported local backend not new run. Mock API, real projection and actual runtime compatibility separate. Preserve optional skips and source-specific SNAP hold; no current status claim.",
+        "relatedMF": [
+          "MF-A-0025",
+          "MF-A-0042",
+          "MF-A-0060",
+          "MF-A-0092"
+        ],
+        "route": "RELATED_CORRESPONDENCE",
+        "relatedPrior": [
+          "MDP-G-B01-15",
+          "MDP-G-B02-22",
+          "MDP-G-B03-18"
+        ],
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "During M1e reconciliation and selected M2 qualification."
+      },
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0042",
+        "MF-A-0060",
+        "MF-A-0092"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B04-07",
+      "cluster": "NATIVE_BOUNDARY",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0092",
+      "reason": "Native adjacency primitive distinct from native whole algorithm.",
+      "next": "Observe actual primitive/occurrence and deterministic control.",
+      "ledger": "M1b-B04-graph-items.json",
+      "blob": "abf75d6e2ab27ea0a812cb537ce04a4329dba75e",
+      "original": {
+        "id": "MDP-G-B04-07",
+        "version": 1,
+        "locators": [
+          {
+            "source": "E881",
+            "lines": "31–51"
+          },
+          {
+            "source": "NAT",
+            "lines": "14–22"
+          }
+        ],
+        "type": "Definition / refinement obligation",
+        "title": "Hybrid native adjacency versus native whole algorithm",
+        "statement": "Source uses NetworkX succ/pred to retrieve occurrence adjacency while AE-32 implements BFS ordering, limits and evidence. Define separate primitive adjacency correspondence and traversal-control correctness; observing native adjacency is not observing native bfs_edges invocation.",
+        "limits": "Exact occurrence mapping, native lookup and actual executed algorithm must be separately observed; local lookup may coexist with full projection audit/reference work. No new proof or performance claim.",
+        "relatedMF": [
+          "MF-A-0060",
+          "MF-A-0092",
+          "MF-A-0014"
+        ],
+        "route": "RELATED_CORRESPONDENCE",
+        "relatedPrior": [
+          "MDP-G-B01-05",
+          "MDP-G-B01-15",
+          "MDP-G-B01-16"
+        ],
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "During M1e reconciliation and selected M2 qualification."
+      },
+      "relatedMF": [
+        "MF-A-0060",
+        "MF-A-0092",
+        "MF-A-0014"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B04-16",
+      "cluster": "TRAVERSAL",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0141",
+      "reason": "Positive path can survive cutoff; no-match requires complete scoped negative evidence.",
+      "next": "Distinguish exhaustion, cap, target, root convention.",
+      "ledger": "M1b-B04-graph-items.json",
+      "blob": "abf75d6e2ab27ea0a812cb537ce04a4329dba75e",
+      "original": {
+        "id": "MDP-G-B04-16",
+        "version": 1,
+        "locators": [
+          {
+            "source": "WIT",
+            "lines": "49–57"
+          },
+          {
+            "source": "INT",
+            "lines": "37"
+          },
+          {
+            "source": "OP",
+            "lines": "15–16"
+          }
+        ],
+        "type": "Definition / outcome contract",
+        "title": "Termination reason and target decision are orthogonal",
+        "statement": "Separate exhausted within declared depth/filter, step limit, visited limit and refusal from FOUND/NOT_FOUND/UNKNOWN. Own scope criterion: valid positive path may establish existence despite truncation; no-match only for exact admitted scope with checked complete search/negative certificate.",
+        "limits": "Root=target semantics profile-specific; no implicit reflexivity. Exhaustion within finite depth not global absence. Witness validity not alone shortestness. Reuse earlier A/B/C and completeness candidates.",
+        "relatedMF": [
+          "MF-A-0025",
+          "MF-A-0028",
+          "MF-A-0042",
+          "MF-A-0044",
+          "MF-A-0141"
+        ],
+        "route": "REUSE_SCOPE_EXTENSION",
+        "relatedPrior": [
+          "MDP-G-B01-13",
+          "MDP-G-B01-14",
+          "MDP-G-B03-19"
+        ],
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "During M1e reconciliation and selected M2 qualification."
+      },
+      "relatedMF": [
+        "MF-A-0025",
+        "MF-A-0028",
+        "MF-A-0042",
+        "MF-A-0044",
+        "MF-A-0141"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B05-10",
+      "cluster": "PATH",
+      "relation": "SPECIALIZES_UNDER",
+      "target": "MF-A-0044",
+      "reason": "Cycle erasure yields simple shortest path for distinct endpoints in unit support.",
+      "next": "Treat positive self-reach and occurrence identity separately.",
+      "ledger": "M1b-B05-graph-items.json",
+      "blob": "bff9ebcc369dfd3594e5aec30ea093f9cd1479a8",
+      "original": {
+        "id": "MDP-G-B05-10",
+        "version": 1,
+        "locators": [
+          {
+            "source": "R4",
+            "lines": "9"
+          },
+          {
+            "source": "R2",
+            "lines": "45"
+          }
+        ],
+        "type": "Proposition / algorithm candidate",
+        "title": "Cycle deletion and exhaustive simple-path oracle",
+        "statement": "For finite admitted unit-edge directed support with source s and distinct target t, every finite s→t walk can be shortened by deleting closed subwalks to a simple path of length ≤|V|−1. Thus enumerate simple sequences through min(D,|V|−1) for exact radius and shortest distance on full eligible support; include root distance zero separately.",
+        "limits": "Positive-length self-reach is different. No visit/step truncation, complete adjacency, fixed direction/filter, path witness occurrence checking separate. Source ≤6 vertices deliberately factorial oracle not general efficiency claim.",
+        "relatedMF": [
+          "MF-A-0044",
+          "MF-A-0042",
+          "MF-A-0094"
+        ],
+        "route": "SPECIALIZATION_REVIEW",
+        "relatedPrior": [
+          "MDP-G-B01-12",
+          "MDP-G-B01-13"
+        ],
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "During M1e and selected M2."
+      },
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0042",
+        "MF-A-0094"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B05-18",
+      "cluster": "TRAVERSAL",
+      "relation": "RELATED_TO",
+      "target": "MDP-L-B05-06",
+      "reason": "Same unbounded distance monotonicity on fixed graph eligibility, partial prefix excluded.",
+      "next": "Bind exact radius and scopes; no trace monotonicity.",
+      "ledger": "M1b-B05-graph-items.json",
+      "blob": "bff9ebcc369dfd3594e5aec30ea093f9cd1479a8",
+      "original": {
+        "id": "MDP-G-B05-18",
+        "version": 1,
+        "locators": [
+          {
+            "source": "R4",
+            "lines": "13"
+          }
+        ],
+        "type": "Proposition candidate",
+        "title": "Expanding eligibility yields monotone full reach and nonincreasing distance",
+        "statement": "For fixed finite V, source and unit-edge direction, A⊆A' implies Reach_A(s)⊆Reach_A'(s), δ_A'(s,v)≤δ_A(s,v) with ∞ for unreachable. At fixed D, radius set inclusion follows. Strict increase only if new reachable vertex within scope.",
+        "limits": "Source R→ALL strict fixture, general monotonicity not strict. Under fixed resource limits traversal ordering may change and partial result inclusion fail; no guarantee identical traces or evidence.",
+        "relatedMF": [
+          "MF-A-0044",
+          "MF-A-0025",
+          "MF-A-0060"
+        ],
+        "route": "POTENTIALLY_DISTINCT_MONOTONICITY",
+        "relatedPrior": [
+          "MDP-G-B01-12",
+          "MDP-G-B03-08"
+        ],
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "During M1e and selected M2."
+      },
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0025",
+        "MF-A-0060"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-G-B06-10",
+      "cluster": "COMPLEXITY",
+      "relation": "DEFERRED_RELATED",
+      "target": "MF-A-0160",
+      "reason": "Unrestricted mutable inspection bound conditional on model; persistent/mediated alternatives differ.",
+      "next": "No blanket runtime bound, qualify storage/access model.",
+      "ledger": "M1b-B06-graph-items.json",
+      "blob": "b83b9cff6855510dc397afb4f8c24228cd9d961d",
+      "original": {
+        "id": "MDP-G-B06-10",
+        "version": 1,
+        "locators": [
+          {
+            "source": "GUARD",
+            "lines": "108–118"
+          }
+        ],
+        "type": "Formalization / deferred complexity",
+        "title": "Probe lower bound, persistence and mediated index alternatives",
+        "statement": "Source explicitly states Ω(S) exact unrestricted mutable inspection and Ω(kS) repeated independent checks when mutation can occur between them, under declared unit-cost model. Preserve ordered witness O(S) storage, fallback and sort cost; immutable/persistent and mediated incremental index are separate models.",
+        "limits": "No new proof or timing inference, repeated lower bound conditional on independent opportunities and no trusted reusable evidence. Merkle root not replacement for legacy SHA-256. Retain B01-19/20/23 links.",
+        "relatedMF": [
+          "MF-A-0060",
+          "MF-A-0062",
+          "MF-A-0160"
+        ],
+        "route": "DEFERRED_WITH_REASON",
+        "relatedPrior": [
+          "MDP-G-B01-19",
+          "MDP-G-B01-20",
+          "MDP-G-B01-23"
+        ],
+        "math_status": "PENDING",
+        "work": "DEFERRED_WITH_REASON",
+        "reactivate": "When selected dependency or justified application requires this exact profile."
+      },
+      "relatedMF": [
+        "MF-A-0060",
+        "MF-A-0062",
+        "MF-A-0160"
+      ],
+      "work": "DEFERRED_WITH_REASON",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-L-B01-17",
+      "cluster": "PATH",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0022",
+      "reason": "Edgewise feasible projections may combine incompatible shared state.",
+      "next": "Check all valuation/path constraints jointly.",
+      "ledger": "M1c-B01-logic-items.json",
+      "blob": "7a662e073a3ea41cff6107286e04b1a11d29ae32",
+      "original": {
+        "id": "MDP-L-B01-17",
+        "version": 1,
+        "type": "Counterexample / correlation",
+        "title": "Edgewise possibility is not whole-path feasibility",
+        "locators": [
+          {
+            "source": "GLB-III",
+            "lines": "739–740"
+          },
+          {
+            "source": "GLB-COMMON-2",
+            "lines": "747"
+          },
+          {
+            "source": "GLB-COMMON-2",
+            "lines": "749"
+          },
+          {
+            "source": "GLB-COMMON-2",
+            "lines": "763"
+          },
+          {
+            "source": "GLB-COMMON-2",
+            "lines": "771"
+          }
+        ],
+        "statement": "Illustration: on unchanged Boolean b, edge s→u requires b and u→t requires ¬b. Both edges are individually feasible for some initial choice, but the joined path has no feasible valuation. A summary quotient may also join incompatible concrete representatives.",
+        "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+        "limits": "Requires preserved b across steps. Distinguish correlation loss from invalid source, genuine bypass and general nonliftable quotient path.",
+        "relatedMF": [
+          "MF-A-0017",
+          "MF-A-0022",
+          "MF-A-0057",
+          "MF-A-0095"
+        ],
+        "relatedPrior": [
+          "MDP-G-B03-08"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+      },
+      "relatedMF": [
+        "MF-A-0017",
+        "MF-A-0022",
+        "MF-A-0057",
+        "MF-A-0095"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-L-B02-16",
+      "cluster": "PATH",
+      "relation": "SPECIALIZES_UNDER",
+      "target": "MDP-G-B05-10",
+      "reason": "Through-B simple paths require compatible segment pair disjoint except B.",
+      "next": "Occurrence vs vertex-sequence count, no source-tool defect claim.",
+      "ledger": "M1c-B02-logic-items.json",
+      "blob": "e895c593c30a086d3ec4e06ace7842fe28373560",
+      "original": {
+        "id": "MDP-L-B02-16",
+        "version": 1,
+        "type": "Historical counterexample / counting",
+        "title": "Simple-path concatenation compatibility",
+        "locators": [
+          {
+            "source": "GLB-V",
+            "lines": "841"
+          },
+          {
+            "source": "GLB-V",
+            "lines": "845"
+          },
+          {
+            "source": "GLB-V",
+            "lines": "851"
+          },
+          {
+            "source": "GLB-V",
+            "lines": "876–877"
+          },
+          {
+            "source": "GLB-V",
+            "lines": "885"
+          }
+        ],
+        "statement": "For distinct A,B,C, vertex-simple A→C paths through B decompose into pairs p:A→B,q:B→C with V(p)∩V(q)={B}. Count = Σ_{p,q} 1[V(p)∩V(q)={B}]; unrestricted product valid only if every pair compatible. Historical DFS on edges A→X,X→B,B→X,X→C found segment product 1 and actual through-B count 0.",
+        "formulation": "Historical source-reported executed synthetic counterexample plus scoped mathematical reconstruction; not rerun.",
+        "limits": "Executed synthetic enumeration reported on 2026-12-06, not rerun here. Does not establish failure of Gamera implementation or its actual dialect/generator constraints. Parallel edges require occurrence-aware path definition.",
+        "relatedMF": [
+          "MF-A-0017",
+          "MF-A-0022",
+          "MF-A-0082",
+          "MF-A-0095"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-17"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize and qualify selected mathematics at M2–M4."
+      },
+      "relatedMF": [
+        "MF-A-0017",
+        "MF-A-0022",
+        "MF-A-0082",
+        "MF-A-0095"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-L-B02-17",
+      "cluster": "PATH",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0044",
+      "reason": "Walks/trails/simple paths differ; finite graph can have infinitely many walks.",
+      "next": "Define length and endpoints, occurrence semantics.",
+      "ledger": "M1c-B02-logic-items.json",
+      "blob": "e895c593c30a086d3ec4e06ace7842fe28373560",
+      "original": {
+        "id": "MDP-L-B02-17",
+        "version": 1,
+        "type": "Definition / bound",
+        "title": "Walk, trail and simple-path counting",
+        "locators": [
+          {
+            "source": "GLB-V",
+            "lines": "845"
+          },
+          {
+            "source": "GLB-V",
+            "lines": "851"
+          },
+          {
+            "source": "GLB-V",
+            "lines": "877"
+          },
+          {
+            "source": "GLB-V",
+            "lines": "885"
+          }
+        ],
+        "statement": "For fixed endpoints and consistent occurrence identity, vertex-simple paths with distinct endpoints are edge-simple trails, which are walks. Reusable cycles on a source-to-target route can produce infinitely many walks without a length bound; finite graph alone does not bound walk count.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified or author-theorem attribution.",
+        "limits": "Endpoint conventions matter for closed paths, empty walks and multigraphs; no transfer of one path-count relation across path kinds.",
+        "relatedMF": [
+          "MF-A-0021",
+          "MF-A-0044",
+          "MF-A-0051",
+          "MF-A-0160"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-13"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize and qualify selected mathematics at M2–M4."
+      },
+      "relatedMF": [
+        "MF-A-0021",
+        "MF-A-0044",
+        "MF-A-0051",
+        "MF-A-0160"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-L-B02-21",
+      "cluster": "PATH",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0057",
+      "reason": "Subgraph distance monotonicity only under preserved weights/path semantics.",
+      "next": "Negative and optimality need closure/retained optimum.",
+      "ledger": "M1c-B02-logic-items.json",
+      "blob": "e895c593c30a086d3ec4e06ace7842fe28373560",
+      "original": {
+        "id": "MDP-L-B02-21",
+        "version": 1,
+        "type": "Graph / optimization",
+        "title": "Subgraph reachability and shortest-path bounds",
+        "locators": [
+          {
+            "source": "GLB-V",
+            "lines": "843"
+          },
+          {
+            "source": "GLB-V",
+            "lines": "854"
+          },
+          {
+            "source": "GLB-V",
+            "lines": "880"
+          },
+          {
+            "source": "GLB-V",
+            "lines": "885"
+          }
+        ],
+        "statement": "For subgraph H⊆G and retained endpoints, every H-path is a G-path. With unchanged weights and well-defined attained minima (∞ if unreachable), dG≤dH. Equality for finite dG if H retains an optimum of G; exact boundary reconstruction is a separate alternative.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified or author-theorem attribution.",
+        "limits": "Arbitrary induced slice can remove a bridge; negative source conclusions need closure. Not a theorem attributed to GSlicer; full text unavailable in historical review.",
+        "relatedMF": [
+          "MF-A-0009",
+          "MF-A-0022",
+          "MF-A-0060",
+          "MF-A-0092"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-08"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize and qualify selected mathematics at M2–M4."
+      },
+      "relatedMF": [
+        "MF-A-0009",
+        "MF-A-0022",
+        "MF-A-0060",
+        "MF-A-0092"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-L-B03-10",
+      "cluster": "TEMPORAL",
+      "relation": "SPECIALIZES_UNDER",
+      "target": "MF-A-0141",
+      "reason": "Finite safety iff no reached bad state, BFS shortest counterexample.",
+      "next": "Complete model/transition grounding and concrete replay.",
+      "ledger": "M1c-B03-logic-items.json",
+      "blob": "5398e6d96766c5473ee9e1a80ef358523f6e12d1",
+      "original": {
+        "id": "MDP-L-B03-10",
+        "version": 1,
+        "type": "Graph / verification",
+        "title": "Finite-state reachability and shortest bad prefix",
+        "locators": [
+          {
+            "source": "GLB-VI",
+            "lines": "900"
+          },
+          {
+            "source": "GLB-VI",
+            "lines": "910"
+          },
+          {
+            "source": "GLB-VI",
+            "lines": "936–937"
+          }
+        ],
+        "statement": "For finite transition graph with initial set I and bad set B, safety within the model holds iff Reach(I)∩B=∅. BFS in a unit-transition explicit graph finds minimum transition-count bad prefix. An incomplete search is not a complete certificate.",
+        "limits": "Reachability model correspondence, feasible replay, exhaustive successor inventory and resources separate. Historical BFS experiment preserved in next item.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0044",
+          "MF-A-0092",
+          "MF-A-0094",
+          "MF-A-0141"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-11",
+          "MDP-L-B01-18"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+      },
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0092",
+        "MF-A-0094",
+        "MF-A-0141"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-L-B03-12",
+      "cluster": "TEMPORAL",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0044",
+      "reason": "Reachable accepting positive cycle in finite faithful single Büchi product yields lasso.",
+      "next": "No generalized fairness/automata or totalization transfer.",
+      "ledger": "M1c-B03-logic-items.json",
+      "blob": "5398e6d96766c5473ee9e1a80ef358523f6e12d1",
+      "original": {
+        "id": "MDP-L-B03-12",
+        "version": 1,
+        "type": "Automata / graph",
+        "title": "Büchi product and accepting cycles",
+        "locators": [
+          {
+            "source": "GLB-VI",
+            "lines": "910"
+          },
+          {
+            "source": "GLB-VI",
+            "lines": "936"
+          },
+          {
+            "source": "GLB-VI",
+            "lines": "943"
+          }
+        ],
+        "statement": "For finite transition model and Büchi automaton recognizing violating traces, a counterexample exists in the faithful product iff a reachable accepting state lies on a nonempty directed cycle (ordinary single Büchi acceptance, infinite path semantics). Witness consists of reachable prefix and repeatable loop.",
+        "limits": "Singleton SCC without self-loop insufficient. Generalized acceptance, fairness, terminal stuttering and abstract path correspondence separately qualify. No new automata construction.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0044",
+          "MF-A-0092",
+          "MF-A-0141"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-18",
+          "MDP-L-B02-08"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+      },
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0092",
+        "MF-A-0141"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-L-B03-14",
+      "cluster": "TERMINATION",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0150",
+      "reason": "Well-founded descent suffices; finite state allows loops.",
+      "next": "Every transition, neutral phases, fairness and operational resource.",
+      "ledger": "M1c-B03-logic-items.json",
+      "blob": "5398e6d96766c5473ee9e1a80ef358523f6e12d1",
+      "original": {
+        "id": "MDP-L-B03-14",
+        "version": 1,
+        "type": "Order / progress",
+        "title": "Termination, fairness and ranking",
+        "locators": [
+          {
+            "source": "GLB-VI",
+            "lines": "912"
+          },
+          {
+            "source": "GLB-VI",
+            "lines": "938"
+          },
+          {
+            "source": "GLB-VI",
+            "lines": "943"
+          }
+        ],
+        "statement": "A strict descent in a well-founded order at every nonterminal step precludes infinite execution. Finite states alone do not ensure this: a reachable nonterminal self-loop permits an infinite run. Fairness can exclude specified schedules only when explicitly assumed.",
+        "limits": "Neutral transitions, blocking, retry, cleanup and wall-clock bounds separately prove. Safety of always-refuse does not imply admissible service.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0043",
+          "MF-A-0108",
+          "MF-A-0150",
+          "MF-A-0151"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-12",
+          "MDP-L-B01-21"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+      },
+      "relatedMF": [
+        "MF-A-0043",
+        "MF-A-0108",
+        "MF-A-0150",
+        "MF-A-0151"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-L-B05-06",
+      "cluster": "TRAVERSAL",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "target": "MDP-G-B05-18",
+      "reason": "Same distance monotonicity under support extension; reach alone weaker.",
+      "next": "No observed trace or budget-prefix inclusion.",
+      "ledger": "M1c-B05-logic-items.json",
+      "blob": "8993894d071dbf94069e1fccdd0b9aad0c53d760",
+      "original": {
+        "id": "MDP-L-B05-06",
+        "version": 1,
+        "type": "Graph / relation strength",
+        "title": "Distance monotonicity versus reachability monotonicity",
+        "locators": [
+          {
+            "source": "GLB-X",
+            "lines": "1136"
+          },
+          {
+            "source": "GLB-X",
+            "lines": "1143"
+          },
+          {
+            "source": "GLB-X",
+            "lines": "1170"
+          }
+        ],
+        "statement": "For directed unweighted graphs G⊆G' on same vertices, extended distance dG'≤dG follows if old paths remain valid. It implies finite-before⇒finite-after, but the latter does not constrain finite distances. Thus reachability monotonicity is strictly weaker on generic distance outputs.",
+        "limits": "Infinity is mathematical unreachable, not error/timeout. Validity for reference is distinct from discrimination of faulty outputs; no actual backend claim.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+        "relatedMF": [
+          "MF-A-0044",
+          "MF-A-0060",
+          "MF-A-0092"
+        ],
+        "relatedPrior": [
+          "MDP-L-B02-15",
+          "MDP-L-B02-21",
+          "MDP-L-B04-13"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+      },
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0060",
+        "MF-A-0092"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B06-03",
+      "cluster": "PATH",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0057",
+      "reason": "Removing repeated states preserves feasible continuations only for sufficient Markov state.",
+      "next": "Retain history and costs; negative weight restriction.",
+      "ledger": "M1d-B06-semantic-items.json",
+      "blob": "d136a7c74728ab690825acd9d80e58a65e4f8485",
+      "original": {
+        "id": "MDP-S-B06-03",
+        "version": 1,
+        "title": "Feasible-path pruning requires sufficient state",
+        "type": "Proposition / scope extension",
+        "parents": [
+          "MF-09-20",
+          "MF-09-21"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "487–491"
+          },
+          {
+            "source": "M1A-M-0066",
+            "lines": "30–32"
+          },
+          {
+            "source": "M1A-M-0070",
+            "lines": "30,51"
+          }
+        ],
+        "statement": "In a finite directed state graph, repeated-state cycles can be removed from walks to preserve endpoints; nonnegative additive edge cost makes removal no worse. For exact planning this requires all history relevant to future feasibility, goal and costs represented in state. Child contexts with distinct hypotheses must remain distinct unless a sufficient-state correspondence is certified.",
+        "limits": "Historical 16-state puzzle,10 safe states,two length-7 solutions not rerun. No guarantee for all histories, simple-path enumeration, negative costs or actual program traces. Compare prior G/L walk and quotient obligations at M1e.",
+        "relatedMF": [
+          "MF-A-0057",
+          "MF-A-0092",
+          "MF-A-0094"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete atomic and historical bodies at M1e; retain distinct mathematical scope for M2."
+      },
+      "relatedMF": [
+        "MF-A-0057",
+        "MF-A-0092",
+        "MF-A-0094"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B07-02",
+      "cluster": "PATH",
+      "relation": "SPECIALIZES_UNDER",
+      "target": "MF-A-0044",
+      "reason": "Infinitely many occurrence walks iff route has positive cycle, finite endpoint relation.",
+      "next": "Positive self-reach and length bounds; no infinite enumeration.",
+      "ledger": "M1d-B07-semantic-items.json",
+      "blob": "d3bf4734f0fd3ae61eb227401c4a86614b403b95",
+      "original": {
+        "id": "MDP-S-B07-02",
+        "version": 1,
+        "title": "Existence, endpoint enumeration and unbounded walk multiplicity",
+        "type": "Proposition / scoped reconstruction",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0091",
+            "lines": "83–92"
+          },
+          {
+            "source": "M1A-M-0087",
+            "lines": "54,76"
+          },
+          {
+            "source": "M1A-M-0092",
+            "lines": "MF-A-0044"
+          }
+        ],
+        "statement": "Finite directed multigraph, fixed s,t and walks distinguished by ordered edge-occurrence sequences. The set of nonempty s→t walks is infinite iff some directed nonempty cycle lies on an s→t route (zero-length prefix/suffix permitted): repeated cycle traversal gives unbounded length; infinitely many walks imply unbounded lengths on finite alphabet, so one repeats a vertex. Endpoint pairs remain bounded by |V|². For any existing nonempty walk, shortest witness length ≤|V|−1 for s≠t and ≤|V| for s=t.",
+        "limits": "New scoped reconstruction from recorded cycle warning and existing shortest-walk statement. No arbitrary simple-path enumeration, weighted cost, infinite-state search or backend resource bound. Do not expand every walk to answer existence.",
+        "relatedMF": [
+          "MF-A-0044",
+          "MF-A-0025",
+          "MF-A-0057"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full record bodies and actual mathematical dependencies at M1e; formalize distinct obligation only."
+      },
+      "relatedMF": [
+        "MF-A-0044",
+        "MF-A-0025",
+        "MF-A-0057"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B07-03",
+      "cluster": "NATIVE_BOUNDARY",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0015",
+      "reason": "Role-aware reified binary macrosteps biject direct occurrences.",
+      "next": "Raw slot traversal not logical edge/metric; check decoder.",
+      "ledger": "M1d-B07-semantic-items.json",
+      "blob": "d3bf4734f0fd3ae61eb227401c4a86614b403b95",
+      "original": {
+        "id": "MDP-S-B07-03",
+        "version": 1,
+        "title": "Role-aware binary incidence path correspondence and structural size",
+        "type": "Proposition / scoped extension",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0087",
+            "lines": "9,13,53–55"
+          },
+          {
+            "source": "M1A-M-0092",
+            "lines": "MF-A-0015,MF-A-0016"
+          }
+        ],
+        "statement": "On exact binary images with n term vertices,m record occurrences, A has n terms and m direct edge occurrences; B has n+m vertices and 2m numbered slots. Define a directed macrostep term u→term v by traversing inverse slot 0 to a particular record r and slot 1 to v. Then each A edge-occurrence walk of k edges corresponds bijectively to a B macrostep walk of k (2k slot traversals), under that exact grammar and role-aware direction. Preserve parallel occurrences and isolates.",
+        "limits": "Raw directed slot graph is not the macrostep relation; generic graph reachability or raw distance is not automatically equivalent. Counts are structural entry counts, not bytes, runtime or actual storage. Exact decoder/adapter still unqualified.",
+        "relatedMF": [
+          "MF-A-0015",
+          "MF-A-0016",
+          "MF-A-0021",
+          "MF-A-0044"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full record bodies and actual mathematical dependencies at M1e; formalize distinct obligation only."
+      },
+      "relatedMF": [
+        "MF-A-0015",
+        "MF-A-0016",
+        "MF-A-0021",
+        "MF-A-0044"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B09-13",
+      "cluster": "COMPOSITION",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0124",
+      "reason": "Admissible endpoints and additive changes do not guarantee intermediate constraints.",
+      "next": "Check every state with exact quantified/core semantics.",
+      "ledger": "M1d-B09-semantic-items.json",
+      "blob": "cd61796b2d8a438ac4a1a53b2bec8b505a5efa7a",
+      "original": {
+        "id": "MDP-S-B09-13",
+        "version": 1,
+        "title": "Admissible evolution path versus endpoint conformance",
+        "type": "Counterexample / temporal scope",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0134",
+            "lines": "58–70"
+          }
+        ],
+        "statement": "Fixed positive obligation ∀x(A(x)⇒∃y(r(x,y)∧B(y))) under complete occurrence interpretation on distinct fixed named entities: F0={B(b)}, F1=F0∪{A(a)}, F2=F1∪{r(a,b)}. F0 and F2 satisfy; F1 violates. Even monotone additions do not ensure path-wide positive constraint satisfaction. FEC requires every visited state, including endpoints, satisfy its declared core constraint profile; this example with fixed names also discriminates that profile.",
+        "limits": "No actual repository edit/rollback, FRC general decision or rule restoration equivalence. Prior temporal evidence and 0124 retained. Historical fixture not replayed.",
+        "relatedMF": [
+          "MF-A-0124",
+          "MF-A-0092",
+          "MF-A-0094",
+          "MF-A-0052"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile full local/atomic statements at M1e; retain distinct obligations only."
+      },
+      "relatedMF": [
+        "MF-A-0124",
+        "MF-A-0092",
+        "MF-A-0094",
+        "MF-A-0052"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B10-14",
+      "cluster": "TERMINATION",
+      "relation": "DEFERRED_RELATED",
+      "target": "MF-A-0150",
+      "reason": "Nonincreasing measure permits same-size oscillation.",
+      "next": "Exclude/bound neutral phases; preserve source-specific proof defer.",
+      "ledger": "M1d-B10-semantic-items.json",
+      "blob": "086a3c046a6c99189e79888ccfb25d448128b7f3",
+      "original": {
+        "id": "MDP-S-B10-14",
+        "version": 1,
+        "title": "Equivalence simplification and termination measures",
+        "type": "Open research profile",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0156",
+            "lines": "80–82"
+          },
+          {
+            "source": "M1A-M-0157",
+            "lines": "102,114,124"
+          }
+        ],
+        "statement": "A nonincreasing natural-valued size measure does not prove termination: two distinct same-size equivalent states can rewrite back and forth. A strict well-founded descent, or separately bounded neutral phases with certified progress, suffices for termination. Preserve exact original-variable equivalence and proof receipts rather than infer authority from smaller syntax.",
+        "limits": "Deferred source-specific EPR/TWSR and neutral-step policy; not claim Francès de Mas/Bowles concrete algorithm fails. No bound on all normalization strategies, no new solver adoption.",
+        "relatedMF": [
+          "MF-A-0128",
+          "MF-A-0129",
+          "MF-A-0062"
+        ],
+        "route": "DEFERRED_RESEARCH_PROFILE",
+        "math_status": "PENDING",
+        "work": "DEFERRED_WITH_TRIGGER",
+        "reactivate": "Select native proof or simplification obligation and reopen exact source, dependencies and correspondence before qualification."
+      },
+      "relatedMF": [
+        "MF-A-0128",
+        "MF-A-0129",
+        "MF-A-0062"
+      ],
+      "work": "DEFERRED_WITH_TRIGGER",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B12-13",
+      "cluster": "COMPLEXITY",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0141",
+      "reason": "2^k explicit reachable states even when productive paths length k.",
+      "next": "Symbolic invariant separate, no generic certificate lower bound.",
+      "ledger": "M1d-B12-semantic-items.json",
+      "blob": "5ff607579830175bfb40d03f86718da96bce8666",
+      "original": {
+        "id": "MDP-S-B12-13",
+        "version": 1,
+        "title": "Independent actions, exponential state sets and short paths",
+        "type": "Scoped proposition / discriminator",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0174",
+            "lines": "52–54"
+          }
+        ],
+        "statement": "k independently enabled empty-body ground actions adding distinct atoms not initially present, no inference or constraints: every subset of k atoms is reachable, exactly 2^k states; a shortest path to a subset of size s needs s productive actions. Every explicit exact census, and every explicit cover containing all states, has at least 2^k entries in this example. A symbolic cover can describe the invariant without enumerating all states.",
+        "limits": "Historical k=6 cover64. Scoped count, no lower bound for arbitrary symbolic proof languages. Productive path cap not total execution bound; no backend competition.",
+        "relatedMF": [
+          "MF-A-0141",
+          "MF-A-0140",
+          "MF-A-0025"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile canonical and prior local bodies at M1e; retain only distinct obligation."
+      },
+      "relatedMF": [
+        "MF-A-0141",
+        "MF-A-0140",
+        "MF-A-0025"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B13-01",
+      "cluster": "COMPLEXITY",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0145",
+      "reason": "Ordered DAG access-word multiplicity can grow exponentially with sharing.",
+      "next": "Slots counted separately; arbitrary-precision costs, no path materialization guarantee.",
+      "ledger": "M1d-B13-semantic-items.json",
+      "blob": "540d9e7c5a336daeceaccc8a53a6eb15521dede5",
+      "original": {
+        "id": "MDP-S-B13-01",
+        "version": 1,
+        "title": "Access-path multiplicity by topological recurrence",
+        "type": "Scoped proposition / discriminator",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0181",
+            "lines": "27–29,45–47"
+          }
+        ],
+        "statement": "For a finite rooted reachable ordered DAG, set m(root)=1 and propagate m(w)+=m(v) for every ordered slot v→w in root-to-leaf topological order. Then m(w) counts root access words, by partition on the last slot. Sum_v m(v)=N(root), where N(v)=1+sum_slots N(child). Parallel slots are counted separately. A binary shared chain with n vertices realizes 2^n−1 occurrences. If max arity d≥2, every path length≤n−1 and N(root)≤(d^n−1)/(d−1), attained by the fully shared d-ary chain.",
+        "limits": "Scoped counting reconstruction. Arbitrary precision counts, not constant-time arithmetic or materialized paths. d=1 bound n; nullary-only root size1. No cyclic/multi-root extension.",
+        "relatedMF": [
+          "MF-A-0145",
+          "MF-A-0116"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile canonical and prior local bodies at M1e; retain only distinct obligation."
+      },
+      "relatedMF": [
+        "MF-A-0145",
+        "MF-A-0116"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B13-07",
+      "cluster": "TERMINATION",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "target": "MF-A-0150",
+      "reason": "Same proper administrative collapse/copy count bounds at fixed unfolding; alternating both unbounded.",
+      "next": "Separate proper rewrite and quotient, no neutral-step omission.",
+      "ledger": "M1d-B13-semantic-items.json",
+      "blob": "540d9e7c5a336daeceaccc8a53a6eb15521dede5",
+      "original": {
+        "id": "MDP-S-B13-07",
+        "version": 1,
+        "title": "Administrative collapse bound and copying cycles",
+        "type": "Scoped proposition / discriminator",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0182",
+            "lines": "40–48"
+          }
+        ],
+        "statement": "At a fixed unfolded term of N positions, every sharing representation has between 1 and N vertices. A proper collapse-only segment from n vertices has ≤n−1 moves; a copy-only segment ≤N−n moves. Both directions together admit arbitrarily long alternating paths for any term with a proper sharing pair, even with empty TRS. Quotient Q requires one proper step, including steps with equal unfolded endpoints; do not drop such steps when reasoning about termination.",
+        "limits": "Scoped finite bounds, no overall cost/step bound when proper rewriting changes N. Both directions needed for general directed simulation, not automatic termination.",
+        "relatedMF": [
+          "MF-A-0149",
+          "MF-A-0150",
+          "MF-A-0146"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile canonical and prior local bodies at M1e; retain only distinct obligation."
+      },
+      "relatedMF": [
+        "MF-A-0149",
+        "MF-A-0150",
+        "MF-A-0146"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B13-10",
+      "cluster": "COMPOSITION",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "target": "MF-A-0152",
+      "reason": "Same shared/unshared proper-normal fork; collapse joins that fork.",
+      "next": "Not global PC confluence without normalization and profile.",
+      "ledger": "M1d-B13-semantic-items.json",
+      "blob": "540d9e7c5a336daeceaccc8a53a6eb15521dede5",
+      "original": {
+        "id": "MDP-S-B13-10",
+        "version": 1,
+        "title": "Strict graph confluence versus unfolding confluence",
+        "type": "Scoped proposition / discriminator",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0182",
+            "lines": "60–70"
+          }
+        ],
+        "statement": "For f(x)→g(x,x) and f(a)→g(a,a), from f(a) native fresh RHS gives shared versus unshared a children; both proper-normal, unequal graphs, same unfolding. Adding collapse joins that fork. Strict P confluence not implied by term confluence; PC normal form requires full collapse and term normal form. Unique convertible normal forms imply confluence only with normalization. Do not conflate P,PC,PK,PB,Q.",
+        "limits": "Reuse 0152; this fork alone does not prove global PC confluence. No general critical-pair or DPO confluence decision.",
+        "relatedMF": [
+          "MF-A-0152",
+          "MF-A-0149",
+          "MF-A-0146"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile canonical and prior local bodies at M1e; retain only distinct obligation."
+      },
+      "relatedMF": [
+        "MF-A-0152",
+        "MF-A-0149",
+        "MF-A-0146"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B14-06",
+      "cluster": "COMPOSITION",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "target": "MF-A-0161",
+      "reason": "Same finite independent monic family under unguarded profile; event-local IDs fix endpoints.",
+      "next": "No guard, global invariant, history-order or transaction permission inference.",
+      "ledger": "M1d-B14-semantic-items.json",
+      "blob": "ea08f60ad75abbdfa94d6b1ed0f5909edc6061ca",
+      "original": {
+        "id": "MDP-S-B14-06",
+        "version": 1,
+        "title": "Coinitial independence and finite family composition",
+        "type": "Scoped proposition / discriminator",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0191",
+            "lines": "9–19"
+          }
+        ],
+        "statement": "For finite pairwise-independent initially admitted events under unguarded monic profile, D_i∩M_j=∅ for each i≠j, separately per sort. All deletion sets are disjoint since D_j⊆M_j. Each residual original match survives after any earlier subset; new edges attach only to fresh nodes or original interface nodes not deleted by any other event. Thus every permutation yields common context G\\union D_i plus disjoint per-event fragments. Cardinality final_s=initial_s+sum_i(delta_i,s). With reserved fresh IDs outputs equal literally; otherwise fixed-context iso.",
+        "limits": "Reuse 0161; historical pair tests only, finite-family argument analytic. No attribute/guard/resource gates, transactional or permission claim. Count identity not sufficient certificate.",
+        "relatedMF": [
+          "MF-A-0161",
+          "MF-A-0158",
+          "MF-A-0168"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile canonical and prior local bodies at M1e; retain only distinct obligation."
+      },
+      "relatedMF": [
+        "MF-A-0161",
+        "MF-A-0158",
+        "MF-A-0168"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B15-10",
+      "cluster": "TERMINATION",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0160",
+      "reason": "Finite complete raw reachable graph terminates universally iff no cycle; temporal stutter differs.",
+      "next": "Check finite full domain and unrestricted scheduling.",
+      "ledger": "M1d-B15-semantic-items.json",
+      "blob": "2a29ea74752ec328a0c7ecb8d4cb2a4a8ad60d70",
+      "original": {
+        "id": "MDP-S-B15-10",
+        "version": 1,
+        "title": "Raw termination, temporal totalization and finite ranks",
+        "type": "Scoped proposition / discriminator",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0148",
+            "lines": "17–21"
+          }
+        ],
+        "statement": "For a finite complete reachable raw transition graph under unrestricted scheduling, universal termination iff no reachable directed cycle. Acyclic longest-path height decreases strictly per step. Deadlock self-loop inserted solely for infinite-path temporal evaluation is not raw transition. A terminal state outside Q falsifies AF Q under totalization despite raw termination. Least/greatest fixed-point algorithm termination on finite states is separate from system termination.",
+        "limits": "Fairness/history-dependent policy needs explicit augmented semantics. No negative result from bounded exploration; no new native model replay.",
+        "relatedMF": [
+          "MF-A-0160",
+          "MF-A-0094",
+          "MF-A-0150"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile canonical and earlier local bodies at M1e; retain only distinct obligation."
+      },
+      "relatedMF": [
+        "MF-A-0160",
+        "MF-A-0094",
+        "MF-A-0150"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B15-11",
+      "cluster": "TEMPORAL",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0141",
+      "reason": "Potential goal reach on every state does not establish eventuality under zero-loop schedule.",
+      "next": "Explicit totalization, fairness and raw termination.",
+      "ledger": "M1d-B15-semantic-items.json",
+      "blob": "2a29ea74752ec328a0c7ecb8d4cb2a4a8ad60d70",
+      "original": {
+        "id": "MDP-S-B15-11",
+        "version": 1,
+        "title": "Potential reachability versus universal eventuality and recurrence",
+        "type": "Scoped proposition / discriminator",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0148",
+            "lines": "17–21"
+          }
+        ],
+        "statement": "In double-only two-edge reference starting (0,1), raw states (0,1),(0,2),(0,4) have genuine zero-coordinate self-loops and forward positive-coordinate arcs. Q iff y=4. AG EF Q true; AF Q and universal GF Q false because zero self-loop at initial avoids Q forever. At (0,4) Q persists along infinite self-loop but execution does not terminate. On {0..4}² both positive coordinates imply strict rank (4−x)+(4−y) for enabled raw steps; either zero gives reachable self-loop. Thus 16 of25 starts terminating,9 nonterminating in this declared double-only reference.",
+        "limits": "No fairness assumption or full four-rule system. Source leader-election properties remain reported only; finite-state reference not native grammar.",
+        "relatedMF": [
+          "MF-A-0160",
+          "MF-A-0094",
+          "MF-A-0141",
+          "MF-A-0150"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile canonical and earlier local bodies at M1e; retain only distinct obligation."
+      },
+      "relatedMF": [
+        "MF-A-0160",
+        "MF-A-0094",
+        "MF-A-0141",
+        "MF-A-0150"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B16-06",
+      "cluster": "TRAVERSAL",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "target": "MF-A-0042",
+      "reason": "Same exact finite closure via derivability+closedness; negative cover distinct.",
+      "next": "Grounding and initial admission; no source-wide completeness.",
+      "ledger": "M1d-B16-semantic-items.json",
+      "blob": "456742cc9874f11b1dade706925e5e88e1f47d7f",
+      "original": {
+        "id": "MDP-S-B16-06",
+        "version": 1,
+        "title": "Exact closure and reachable cover",
+        "type": "Proposition / evidence",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0199",
+            "lines": "45–47"
+          },
+          {
+            "source": "M1A-M-0200",
+            "lines": "25–27"
+          },
+          {
+            "source": "M1A-M-0201",
+            "lines": "18,35–37"
+          }
+        ],
+        "statement": "Derivable and closed under full inventory gives exact least closure; admitted initial set plus successor-closed goal-free cover excludes finite goal path.",
+        "limits": "Historical F07 finite ungated positive profile; actual guarded coverage and valid initial state required.",
+        "relatedMF": [
+          "MF-A-0042",
+          "MF-A-0094",
+          "MF-A-0140",
+          "MF-A-0141",
+          "MF-A-0025"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e compare exact canonical/local bodies; distinct obligation only, no automatic proof dependency"
+      },
+      "relatedMF": [
+        "MF-A-0042",
+        "MF-A-0094",
+        "MF-A-0140",
+        "MF-A-0141",
+        "MF-A-0025"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    },
+    {
+      "id": "MDP-S-B20-01",
+      "cluster": "PATH",
+      "relation": "RELATED_TO",
+      "target": "MF-A-0102",
+      "reason": "Exact admitted path membership not proof of distinct typed target relation.",
+      "next": "Independent source/claim grounding and terminal obligations.",
+      "ledger": "M1d-B20-semantic-items.json",
+      "blob": "eed06d95dd970ccac5390695534276659f0ee703",
+      "original": {
+        "id": "MDP-S-B20-01",
+        "version": 1,
+        "title": "Exact path-language admission versus target-relation support",
+        "type": "Formalization problem",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0067",
+            "lines": "9–29"
+          },
+          {
+            "source": "M1A-M-0067",
+            "lines": "46–56"
+          }
+        ],
+        "statement": "Qualify finite path serialization, terminal acceptance and independently checked source/claim/relation correspondence. Exact path membership alone does not establish a different typed relation or hidden premise.",
+        "limits": "No guarantee for arbitrary graph, tokenizer, termination or entailment; retained checked positive distinct from exhaustive coverage. S09 24 prompts/48 mocks, no live model.",
+        "relatedMF": [
+          "MF-A-0014",
+          "MF-A-0025",
+          "MF-A-0028",
+          "MF-A-0032",
+          "MF-A-0038",
+          "MF-A-0101",
+          "MF-A-0102"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against prior intake/canonical records; select M2 formalization only if distinct or needed"
+      },
+      "relatedMF": [
+        "MF-A-0014",
+        "MF-A-0025",
+        "MF-A-0028",
+        "MF-A-0032",
+        "MF-A-0038",
+        "MF-A-0101",
+        "MF-A-0102"
+      ],
+      "work": "QUEUED_FOR_M1E_M2",
+      "status": "PENDING",
+      "qualification": "NOT_ADMITTED"
+    }
+  ],
+  "source_reopens": [
+    {
+      "id": "M1A-M-0174",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG05/R6-SG_SG05_Pass3.md",
+      "blob": "2e13427542e236f77671ffa2da7279b124f82cbf",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "prior_state": "READ_PARTIAL",
+      "packet_state": "READ_TARGETED_B6_INTAKE",
+      "lines": "26–55",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-M-0183",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/R6-SG_SG06_Pass3.md",
+      "blob": "eb3d3582352a70ac11a5d7b6eebe21167610f344",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "prior_state": "READ_PARTIAL",
+      "packet_state": "READ_TARGETED_B6_INTAKE",
+      "lines": "23–40",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-M-0201",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG08/R6-SG_SG08_Pass3.md",
+      "blob": "923cfb24d17e9a0790b81b90197fce8ee291727a",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "prior_state": "READ_PARTIAL",
+      "packet_state": "READ_TARGETED_B6_INTAKE",
+      "lines": "9–38 selected paragraphs",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0174",
+      "path": "docs/audit-engine/AE-32C-E8.5-Native-Graph-Backend-Conformance.md",
+      "blob": "77502fae501b29c8a6d478088721f4a0ab793e13",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "READ_FOR_INTAKE",
+      "packet_state": "READ_TARGETED_B6_INTAKE",
+      "lines": "19–56, 100–126",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0393",
+      "path": "docs/audit-engine/AE-46-S1.16-Query-Traversal-Adapter-and-Worker-Contract-Preflight.md",
+      "blob": "7fccdbd60257d7ade502738e04822b29143444dd",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "METADATA_SCREENED_DEFERRED_WITH_TRIGGER",
+      "packet_state": "READ_TARGETED_B6_INTAKE",
+      "lines": "57–72, 92–127",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0402",
+      "path": "docs/audit-engine/AE-46-S1.20-F1b-Neutral-Traversal-Contract-Extraction.md",
+      "blob": "41fa1e1ad75a02c5f293c202fcb4754b4ccbf380",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "METADATA_SCREENED_DEFERRED_WITH_TRIGGER",
+      "packet_state": "READ_TARGETED_B6_INTAKE",
+      "lines": "1–17",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0447",
+      "path": "docs/audit-engine/AE-46-S1.20-F2j.1-SCC-Computational-Boundary.md",
+      "blob": "5ee98f331dcbc2176f44ff94563ef117515867fd",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "READ_PARTIAL",
+      "packet_state": "READ_TARGETED_B6_INTAKE",
+      "lines": "113–127, 180–215, 219–237 selected paragraphs",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0448",
+      "path": "docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md",
+      "blob": "66974134fd42ac107b5522844c7230500217c9b0",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "READ_PARTIAL",
+      "packet_state": "READ_TARGETED_B6_INTAKE",
+      "lines": "135–169",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0462",
+      "path": "docs/audit-engine/AE-46-S1.20-OI-09-R4.2a-Native-Resource-Lifecycle.md",
+      "blob": "e0052af21891897342ed4b9ec9b547a3d7d910b4",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "METADATA_SCREENED_DEFERRED_WITH_TRIGGER",
+      "packet_state": "READ_TARGETED_B6_INTAKE",
+      "lines": "1–31 selected sections",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0477",
+      "path": "docs/audit-engine/AE-46-S1.21-OI-10-R1-Path-Frontier-Characterization.md",
+      "blob": "0d59b6673671ee01078e4082dad9b3ae95b50f23",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "READ_FOR_INTAKE",
+      "packet_state": "READ_TARGETED_B6_INTAKE",
+      "lines": "5–34",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0480",
+      "path": "docs/audit-engine/AE-46-S1.21-OI-10-R3b-Frontier-Transition-Predicate.md",
+      "blob": "6df7be006ddd03efc1f7e60377e463fae39cb7b3",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "READ_FOR_INTAKE",
+      "packet_state": "READ_TARGETED_B6_INTAKE",
+      "lines": "5–23",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0624",
+      "path": "docs/decisions/ADR-045-unified-native-graph-adapter-traversal.md",
+      "blob": "398f8d8d7650647fb282e429800d433ab8c1a9fe",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "READ_FOR_INTAKE",
+      "packet_state": "READ_TARGETED_B6_INTAKE",
+      "lines": "full ADR",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0661",
+      "path": "docs/decisions/ADR-079-bounded-multi-source-impact-and-dependency-cycles.md",
+      "blob": "2cb99d50b87e5c3a814a55a55676c68366cf0880",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "READ_FOR_INTAKE",
+      "packet_state": "READ_TARGETED_B6_INTAKE",
+      "lines": "full ADR",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-M-0182",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/R6-SG_SG06_Pass2.md",
+      "blob": "8e0eeea1876c4e52a61f83dcc61e980dc12a66c4",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "prior_state": "READ_PARTIAL",
+      "packet_state": "READ_TARGETED_B6_INTAKE",
+      "lines": "44–70",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-M-0192",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/R6-SG_SG07_Pass3.md",
+      "blob": "d52783ff5f6072b847dcc41e008d854e5bd44c40",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "prior_state": "READ_PARTIAL",
+      "packet_state": "READ_TARGETED_B6_INTAKE",
+      "lines": "9–34",
+      "historical_route_unchanged": true
+    }
+  ],
+  "source_overlay": {
+    "previous_distinct": 217,
+    "new_targeted": 3,
+    "cumulative_distinct": 220,
+    "metadata_only_before": 304,
+    "metadata_only_after": 301,
+    "no_reading_overlay": 792,
+    "original_rows": 1012
+  },
+  "open_issues": [
+    {
+      "id": "M1EB6-OPEN-01",
+      "topic": "Dynamic SCC support and exact output",
+      "finding": "One support insertion can merge all SCCs; deletion can split one old block; parallel occurrence threshold and changed eligibility differ. Partition equality not whole report/trace equality.",
+      "trigger": "Before incremental SCC implementation prove support delta, current scopes, exact raw certificate and report/receipt reconstruction.",
+      "source": [
+        "M1A-E-0447",
+        "MDP-G-B01-07",
+        "MDP-G-B01-08"
+      ]
+    },
+    {
+      "id": "M1EB6-OPEN-02",
+      "topic": "Traversal footprint, ordered evidence and negative search",
+      "finding": "Partial selected path witness may omit affected frontier; graph-equivalent distance/occurrence bag does not fix ordered selected witness or actual native execution.",
+      "trigger": "Before task omission or native result reuse qualify frontier/trace/observer and snapshot/version identity.",
+      "source": [
+        "M1A-E-0448",
+        "M1A-E-0477",
+        "M1A-E-0480"
+      ]
+    },
+    {
+      "id": "M1EB6-OPEN-03",
+      "topic": "Structural rewrite independence versus stronger composition",
+      "finding": "Monic unguarded family residuals compose under explicit match/deletion disjointness and reserved IDs; invariants, NACs, attrs, history/strong joinability differ.",
+      "trigger": "Before native rewrite or remediation admission separately verify guard and invariant preservation, history, exact operations and transaction.",
+      "source": [
+        "M1A-M-0192",
+        "M1A-M-0201",
+        "MDP-S-B14-06"
+      ]
+    },
+    {
+      "id": "M1EB6-OPEN-04",
+      "topic": "Finite-state, ranking, temporal and administrative termination",
+      "finding": "Vertex bounds do not bound edge multiplicity/history; graph acyclicity within state does not establish relation termination; raw vs totalized and fairness matter.",
+      "trigger": "Before self-examination or native model activation pin full state/transition profile, neutral-phase rank, budget stops and independent quality/authority gates.",
+      "source": [
+        "M1A-M-0182",
+        "M1A-M-0183",
+        "MDP-S-B15-10",
+        "MDP-L-B03-14"
+      ]
+    },
+    {
+      "id": "M1EB6-OPEN-05",
+      "topic": "Actual native observation and lifecycle",
+      "finding": "Shared traversal control and native primitive adjacency can agree without independent algorithms; historical lifecycle controls/fault doubles not universal cleanup or sandboxing.",
+      "trigger": "Before native/backend qualification use actual installed environment, projection and event evidence, cleanup and cancellation; no performance contest.",
+      "source": [
+        "M1A-E-0393",
+        "M1A-E-0462",
+        "M1A-E-0624",
+        "M1A-E-0174"
+      ]
+    },
+    {
+      "id": "M1EB6-OPEN-06",
+      "topic": "Output-sensitive complexity and symbolic invariants",
+      "finding": "Exponential simple-cycle families, explicit reachable-set and unfolded occurrence counts do not imply decision or symbolic certificate hardness; lower bound depends on model.",
+      "trigger": "Before complexity admission select exact output equivalence, cost model, data structure/access and sufficient state; retain deferred lower-bound literature.",
+      "source": [
+        "MDP-G-B03-10",
+        "MDP-G-B06-10",
+        "MDP-S-B12-13",
+        "MDP-S-B13-01",
+        "M1A-M-0174"
+      ]
+    }
+  ],
+  "verification": {
+    "structural_assertions": [
+      "660 unique provisional groups all PENDING",
+      "169 unique canonical groups all PENDING",
+      "452 grouped historical routes retained",
+      "181 prior IDs unique and disjoint",
+      "43 exact new IDs",
+      "20 frozen ledger/register blobs match current main tree",
+      "Selected statements, limits and original status preserved",
+      "44 related canonical bodies resolve",
+      "All relation anchor IDs resolve",
+      "40 queued, three deferred",
+      "Global 577 queued 83 deferred",
+      "All 15 frozen source blobs verified",
+      "Three new reading overlays all residual metadata",
+      "1012 unique original source rows retained"
+    ],
+    "fixture_results": {
+      "groups": [
+        {
+          "name": "SCC: iterative DFS stable-state invariants and exact partition/quotient vs reflexive closure",
+          "cases": 531,
+          "assertions": 11432,
+          "passed": 11432
+        },
+        {
+          "name": "Single support insertion merge and deletion restriction vs clean SCC rebuild",
+          "cases": 4674,
+          "assertions": 7011,
+          "passed": 7011
+        },
+        {
+          "name": "BFS bounded prefix distances, full radius and eligibility monotonicity vs simple-path oracle",
+          "cases": 16359,
+          "assertions": 77187,
+          "passed": 77187
+        },
+        {
+          "name": "Simple path through-intermediate compatibility, occurrence and cycle witnesses",
+          "cases": 8354,
+          "assertions": 12468,
+          "passed": 12468
+        },
+        {
+          "name": "Finite raw transition termination and single Büchi acceptance vs bounded walk oracle",
+          "cases": 1570,
+          "assertions": 13990,
+          "passed": 13990
+        },
+        {
+          "name": "Unguarded monic occurrence rewrites: independent residuals and finite family composition",
+          "cases": 501,
+          "assertions": 12306,
+          "passed": 12306
+        },
+        {
+          "name": "Exponential state/occurrence counts, rank and neutral-cycle distinctions",
+          "cases": 48,
+          "assertions": 49,
+          "passed": 49
+        }
+      ],
+      "total_cases": 32037,
+      "total_assertions": 134443
+    },
+    "limits": "Detached V8 finite investigation; no repository engine, prior artifact or historical workflow replay, external solver, library competition, native backend or CI. Not an independent general proof or production qualification."
+  },
+  "guardrails": [
+    "No frozen candidate/source rewrites, canonical promotion or semantic merge.",
+    "No engineering, solver/backend activation or new literature in this internal reconciliation.",
+    "GROOVE hold and FOL OQ11/HP09-07 deferred trigger remain.",
+    "QF/S00 and engineering gates unchanged.",
+    "Research leads, no new current OI defect assertion or closure."
+  ]
+}
