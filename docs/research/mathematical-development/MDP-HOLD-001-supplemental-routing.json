@@ -1,0 +1,265 @@
+{
+  "schema": "MDP-supplemental-routing-v1",
+  "date": "2026-12-16",
+  "owner_decision": "OPTION_A_RESUME_MDP_DEFER_FOL",
+  "parent": "b8a1ac34dbe172b612c9724185e9e884824316a7",
+  "frozen_main": "2c308643cd677ac554170c102f4c5d2613e09b21",
+  "frozen_stage1": "9bd319c3a9942327378735d5f1177d678539ba70",
+  "observed_stage1": "20068cb6c5fa80f5168f9d02a0afe5c6ebe2b6a8",
+  "denominator_delta": 0,
+  "canonical_delta": 0,
+  "routes": [
+    {
+      "group": "R07 visual",
+      "route": "B12 / M1e",
+      "related": "MF-A-0137–0141",
+      "obligations": "Selected visual recovery resolves readability, not full proof collation; p457 contradiction (SRC consistency coNP vs DP deduction); range restriction plus negative constraints required. Preserve exact Table 1 classification and historical B12 shorthand correction.",
+      "source_records": [
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-R07-visual-recovery-supplement.md",
+          "blob": "a8c626b96adef568ad7371c44561e5765016ed6d",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        }
+      ],
+      "status": "PENDING_RECONCILIATION",
+      "relation": "RELATED_TO_PROVISIONAL_NOT_REQUIRES"
+    },
+    {
+      "group": "R08 final edition",
+      "route": "B13 / M1e",
+      "related": "MF-A-0145–0156",
+      "obligations": "Final edition acquisition resolved; 1998 report not identical by assumption; exact collation, groundability/RPO and lifting proof still open; nine versus six templates deviation retained.",
+      "source_records": [
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-R08-final-edition-supplement.md",
+          "blob": "2246981568f1b2dbca97dd1e9875f857ef7e88ac",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        }
+      ],
+      "status": "PENDING_RECONCILIATION",
+      "relation": "RELATED_TO_PROVISIONAL_NOT_REQUIRES"
+    },
+    {
+      "group": "R08 narrowing",
+      "route": "B13 / M1e; M2–4",
+      "related": "MF-A-0145–0156; 0157–0168 related",
+      "obligations": "S01–09 and dissertation dependency D1–7; S02-C01 exact structural factorization counterexample challenge; weaker collapse/bisimilarity not established general theorem. Dissertation deferred access, nonblocking; source alternatives acquired. Keep track/GC, MGU, lifting, sharing, termination, strong join/modularity separate.",
+      "source_records": [
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-R08-S01-narrowing-strategy-supplement.md",
+          "blob": "e7bcd99acc6640442a0930a7a2d44fed54d09a2f",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        },
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-R08-S02-term-graph-narrowing-foundations.md",
+          "blob": "35795de7aa66674d893a1700e1697ef962440d60",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        },
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-R08-S03-graph-unification-matching.md",
+          "blob": "b470fce5930a7a8cc55c95875fd50c6e96bb3a46",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        },
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-R08-S04-bisimilarity-and-narrowing-history.md",
+          "blob": "e4711cf21d5cac1fa8a639a9592a9c0858dce6be",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        },
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-R08-S05-S09-dependency-reconciliation.md",
+          "blob": "5e47d363cdf4bcb665963923754114d73bc48d45",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        },
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-R08-dissertation-dependency-routing.md",
+          "blob": "abd6aa4c81e305dd3612af36bd54c92d1d54895d",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        }
+      ],
+      "status": "PENDING_RECONCILIATION",
+      "relation": "RELATED_TO_PROVISIONAL_NOT_REQUIRES"
+    },
+    {
+      "group": "SUP10–17",
+      "route": "M1e G/L/S cross-stream",
+      "related": "MF-A-0060,0094,0135,0157–0169 related",
+      "obligations": "Nested conditions, units, verification, NAC embedding, proof, modal abstraction, incremental matching; require actual carrier, rule/guard inventory, lifting and complete negative dependencies; no universal solver, native integration or complete incremental coverage.",
+      "source_records": [
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-SUP-2026-12-14-graph-conditions-and-verification.md",
+          "blob": "3a60e126606f77efbe96519356eef441bea40f3b",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        }
+      ],
+      "status": "PENDING_RECONCILIATION",
+      "relation": "RELATED_TO_PROVISIONAL_NOT_REQUIRES"
+    },
+    {
+      "group": "CP1 / B substitution",
+      "route": "M1e → M2–4",
+      "related": "MF-A-0130,0131,0135,0060 related",
+      "obligations": "2005 object/match scope distinction; HP09 revised within same-mode pointwise semantics; explicit binding context and vacuity, no cross-mode substitution.",
+      "source_records": [
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-SUP12-B-substitution.md",
+          "blob": "a4e5a7362bfe58b2a2825abffb54ee67f5cf1116",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        }
+      ],
+      "status": "PENDING_RECONCILIATION",
+      "relation": "RELATED_TO_PROVISIONAL_NOT_REQUIRES"
+    },
+    {
+      "group": "CP2 / A,B,E",
+      "route": "M1e → M2–4",
+      "related": "MF-A-0020,0130,0135,0158,0166,0168 related",
+      "obligations": "KSTZ normalized 2020 vs absolute 2022; Lemma5 structural witness insufficient; Prop4 minimal host may omit blocker. Full suffix, actual host coverage and track. 21 proposals retained via dossier A–H, not new OIs.",
+      "source_records": [
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-SUP12-KSTZ-reconciliation.md",
+          "blob": "a4635e49a8151bd7791d0aef70029bcd4ac2dda9",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        },
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-SUP12-Proposition-4-and-constraint-categories.md",
+          "blob": "c3a771356681f07d1b45324fef0d058087496fd4",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        }
+      ],
+      "status": "PENDING_RECONCILIATION",
+      "relation": "RELATED_TO_PROVISIONAL_NOT_REQUIRES"
+    },
+    {
+      "group": "CP3 / A,E,G,H",
+      "route": "M1e → M2–4; A3",
+      "related": "MF-A-0025,0135,0139,0141,0167 related",
+      "obligations": "T01–04, L01–04: partial profile scope, invalid literal bounds, algorithm worklist/negative-terminal, Eq3 domain, conservative conflict flag, strict rank and macro-vs-step safety. Exponential extension/overlap growth; no repair guarantee or adopted architecture.",
+      "source_records": [
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-Empowering-model-repair-Lauer-2024.md",
+          "blob": "e826454ad3c2352eca90cf073f3856d08dfe07f1",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        },
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-SUP12-Lauer-2023-master-thesis.md",
+          "blob": "06f0f04ffd7c7fd48ed3d8b94afd8731c323d8d3",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        },
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-SUP12-Lauer-empowering-model-repair.md",
+          "blob": "48b551ff80b50aa9240a97db69042e81fb2918e1",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        }
+      ],
+      "status": "PENDING_RECONCILIATION",
+      "relation": "RELATED_TO_PROVISIONAL_NOT_REQUIRES"
+    },
+    {
+      "group": "CP4 / C,F,H",
+      "route": "M1e → M2–4; A3",
+      "related": "MF-A-0060,0062,0135,0158,0168 related",
+      "obligations": "F01–05: repeated disjunct, source/result sign and scope, overlap multiplicity/automorphisms, forbidden-pattern simplification only, greedy incompleteness. Preserve occurrence ledger and actual delta proof.",
+      "source_records": [
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-SUP12-Fritsche-2026-weakest-application-conditions.md",
+          "blob": "b59b20441394ad5719eea25cd2464e6a9ff9d180",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        }
+      ],
+      "status": "PENDING_RECONCILIATION",
+      "relation": "RELATED_TO_PROVISIONAL_NOT_REQUIRES"
+    },
+    {
+      "group": "CP/SE/PSP/dossier",
+      "route": "M1e → M2–5",
+      "related": "MF-A-0025,0060,0062,0094,0130,0135,0136,0168 related",
+      "obligations": "CP1 pointwise; CP2 full suffix and actual coverage; CP3 deficit strict rank and prior layer; CP4 occurrence ledger. Separate full Boolean semantic decision from partial diagnostic profile; shared substrate no duplicate full evaluation; distinct resource/coverage axes and explicit constraint/policy categories. Retain SE01–10, PSP01–10 and all A–H proof workload.",
+      "source_records": [
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-SUP12-contextual-preservation-framework.md",
+          "blob": "c174cc99006a64f6d37341b609d3e7951791a81c",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        },
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-SUP12-mathematical-foundation-dossier.md",
+          "blob": "0743a0fa2d90644c6689d5baa9dcdcca755629d2",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        },
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-SUP12-semantic-evaluation-and-profile-contracts.md",
+          "blob": "23061b89701f559f73bf4e221a45467e9450afaf",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        }
+      ],
+      "status": "PENDING_RECONCILIATION",
+      "relation": "RELATED_TO_PROVISIONAL_NOT_REQUIRES"
+    },
+    {
+      "group": "HP09 and OQ",
+      "route": "M1e → M2–5",
+      "related": "MF-A-0130,0131,0135,0157,0158,0166,0168,0169 related",
+      "obligations": "HP09-01–08; OQ01 simplification, 02 N/B, 03 A/M, 04 Shift/A, 05 Left, 06 closure, 07 Appl/Def, 08 Gua/Pres, 09 Wlp/Wp, 10 Sp, 11 Cond/Form, 12 PSP, 13 occurrence ledger. Per-operation profile and gates G1–G5; OQ11 separately deferred dependency trigger.",
+      "source_records": [
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-SUP12-HP09-operation-qualification-fixtures.js",
+          "blob": "6409d02703e7569dd2bc31f59f683f69596c4ac9",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        },
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-SUP12-HP09-operation-qualification.md",
+          "blob": "b281db784c10d3a41681b668a18ef5f5ad0c78cb",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        },
+        {
+          "path": "docs/research/mathematical-development/source-intake/SG-SUP12-Habel-Pennemann-2009-correctness.md",
+          "blob": "89ea0c3b7ffc3299a45e9a0c986598b91a7360ce",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        }
+      ],
+      "status": "PENDING_RECONCILIATION",
+      "relation": "RELATED_TO_PROVISIONAL_NOT_REQUIRES"
+    },
+    {
+      "group": "GROOVE hold and partial coverage",
+      "route": "B15 / M1e evidence route only",
+      "related": "MF-A-0094,0135,0158,0160,0168 related",
+      "obligations": "G05.6 partial A04/A08/A09/A11, L01/L02 unresolved; no platform-specific continuation. Historical native S08 blocker not silently cleared; no production adoption. Reactivate only explicit owner decision and operation need.",
+      "source_records": [
+        {
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/GROOVE-G05.6-integration-qualification-and-adoption-review.md",
+          "blob": "989efe05f5daefc8c104a6bb2fb92d26758e2dc8",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        },
+        {
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/GROOVE-HOLD-001-decision-rationale-and-literature-pause.md",
+          "blob": "0845e902c306a1baba622df2b902976e29006a12",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        },
+        {
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/GROOVE-HOLD-001-suspension-and-literature-continuation.md",
+          "blob": "6a005f9671999fb142289c0ad9eb95240058e1cc",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        },
+        {
+          "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/groove/g056-adoption-review.json",
+          "blob": "59d47812641b90f0fb068a054f19480667bca7f8",
+          "ref": "b8a1ac34dbe172b612c9724185e9e884824316a7"
+        }
+      ],
+      "status": "PENDING_RECONCILIATION",
+      "relation": "RELATED_TO_PROVISIONAL_NOT_REQUIRES"
+    }
+  ],
+  "fol": {
+    "source_local": [
+      "HP09-07",
+      "OQ11"
+    ],
+    "status": "PENDING",
+    "work": "DEFERRED",
+    "trigger": "Before selected family relies on Cond/Form, FOL solver/nested condition translation or finite-model/expressiveness argument; otherwise defer. M1e route, M2 formalize, M3 dependencies, M4 proof and independent conformance, M5 disposition.",
+    "record": "docs/research/mathematical-development/MDP-SUP-FOL-reconstruction-obligation.md"
+  },
+  "groove": "SUSPENDED",
+  "next": "M1d-B17/SG-P09"
+}

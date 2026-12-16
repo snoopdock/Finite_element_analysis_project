@@ -157,3 +157,8 @@ No production code changes, new branch, official OI disposition, S12 freeze, QF/
 ## 2026-12-14 — MDP-HOLD-001: suspended after B15 at owner request
 
 **Resume at M1d-B16 / SG-P08 (not started).** [Suspension and resumption record](MDP-M1d-B15-suspension-and-resumption.md) · [machine checkpoint](MDP-M1d-B15-suspension-and-resumption.json). Pin B15 commit 8ab1cbfb8b7e4c76fa9d9c014c981346d9588027, frozen source refs, 474 provisional groups and exact 60 unread semantic texts. Separate source recovery/GROOVE investigation proposed, not started by this record. Keep historical dispositions and original manifests intact; resume by owner instruction without requiring every optional acquisition. No qualification, production or stage1 change.
+
+
+## 2026-12-16 — Owner Option A: MDP resumed; B16 complete
+
+[Resumption and supplemental routing](MDP-HOLD-001-resumption-and-supplemental-routing.md) ([machine overlay](MDP-HOLD-001-supplemental-routing.json)); [deferred FOL obligation](MDP-SUP-FOL-reconstruction-obligation.md). [B16 SG08 report](source-intake/M1d-B16-semantic-extraction.md), [ledger](source-intake/M1d-B16-semantic-items.json). G129/L129/S229 = 487 provisional groups (420 queued/67 deferred); 117 source IDs examined at any level, 55 unread semantic texts/51 linked evidence deferred. 169/452 canonical/historical unchanged. Next B17 SG-P09 then S-RES and M1e. Supplemental routing outside frozen census; FOL OQ11 triggered only before dependent selected family relies on translation; GROOVE stays suspended. Research only; no engineering or qualification changes.
