@@ -1,0 +1,2320 @@
+{
+  "schema": "MDP-M1e-B8-reconciliation/v1",
+  "baseline": "3797c5e4198c6cba8f532f62126b69ba697088c7",
+  "baseline_tree": "69c41921e3e5896edb479faadf8e5825d7bc3cad",
+  "stage1_read_only": "7d47169dfea54ed714ce92344d834b60806c7045",
+  "predecessors": [
+    "1bd8af917d8da65a33868240b67af1b0a87c5c68",
+    "f2f8cf07d47db2a2ce4d46ac9a524bb7ae12605c",
+    "c688563c2796334482512d868a755ccca027cbef",
+    "74aa3229a88cab449e3fd965c2c1790d98d32bc4",
+    "6be8ef36c4f42b7c6f1e9df36adf237ae60c1835",
+    "3b4321f5a9dacfe44ff570b03245a5bab36a6af1",
+    "b030ffcea40189830a0b88f90cef118d8109c683"
+  ],
+  "counts": {
+    "new": 40,
+    "cumulative": 307,
+    "remaining": 353,
+    "streams": {
+      "G": 3,
+      "L": 8,
+      "S": 29
+    },
+    "queued": 36,
+    "deferred": 4,
+    "relations": {
+      "SPECIALIZES_UNDER": 15,
+      "EQUIVALENT_UNDER_COMPONENT": 4,
+      "RELATED_TO": 17,
+      "DEFERRED_RELATED": 4
+    },
+    "clusters": {
+      "evidence": 9,
+      "observation": 9,
+      "discovery": 6,
+      "inference": 8,
+      "recovery": 8
+    },
+    "global": {
+      "provisional": 660,
+      "canonical": 169,
+      "historical": 452,
+      "queued": 577,
+      "deferred": 83
+    }
+  },
+  "inputs": [
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1b-B05-graph-items.json",
+      "blob": "bff9ebcc369dfd3594e5aec30ea093f9cd1479a8"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1b-B06-graph-items.json",
+      "blob": "b83b9cff6855510dc397afb4f8c24228cd9d961d"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1c-B01-logic-items.json",
+      "blob": "7a662e073a3ea41cff6107286e04b1a11d29ae32"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1c-B03-logic-items.json",
+      "blob": "5398e6d96766c5473ee9e1a80ef358523f6e12d1"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1c-B04-logic-items.json",
+      "blob": "98fca4a662351097eae683fa04238f98c8862ac9"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1c-B05-logic-items.json",
+      "blob": "8993894d071dbf94069e1fccdd0b9aad0c53d760"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B02-semantic-items.json",
+      "blob": "cbb269bd7e597d61a705347df8f07e21cb600cee"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B03-semantic-items.json",
+      "blob": "96ec6b2dd4917afbe600f6c40ea43246c9cb9d45"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B04-semantic-items.json",
+      "blob": "b2a66e4fc676ce35a8c872d64f0d345fe3da5878"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B06-semantic-items.json",
+      "blob": "d136a7c74728ab690825acd9d80e58a65e4f8485"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B07-semantic-items.json",
+      "blob": "d3bf4734f0fd3ae61eb227401c4a86614b403b95"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B17-semantic-items.json",
+      "blob": "bd32f5d40ee7448c7bdb18adf505acfe435b6849"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B18-semantic-items.json",
+      "blob": "dc34be1b95ade6d1bcd05d08d8447723b037899f"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B19-semantic-items.json",
+      "blob": "8465cbb444b8f3aba7a6a4f1c4c998627cc12f14"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B20-semantic-items.json",
+      "blob": "eed06d95dd970ccac5390695534276659f0ee703"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B21-semantic-items.json",
+      "blob": "b22882c71d63e064c940852fd01447bf4ff34889"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B24-semantic-items.json",
+      "blob": "816efe2bd26765b8eadea5064d984a67c9934b37"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B26-semantic-items.json",
+      "blob": "477dbacf25567a3cd6aff08008beab8d5941f107"
+    },
+    {
+      "path": "docs/research/semantic-engine/primary-examination/MF-formal-candidates.md",
+      "blob": "41ca05c7a142d17480a1e364ac36058201551842"
+    }
+  ],
+  "records": [
+    {
+      "id": "MDP-G-B05-08",
+      "title": "Recoverable evidence bundle and external expected binding",
+      "stream": "G",
+      "ledger": "M1b-B05-graph-items.json",
+      "blob": "bff9ebcc369dfd3594e5aec30ea093f9cd1479a8",
+      "original": {
+        "id": "MDP-G-B05-08",
+        "version": 1,
+        "locators": [
+          {
+            "source": "R3",
+            "lines": "7–13"
+          },
+          {
+            "source": "R2",
+            "lines": "14,45"
+          },
+          {
+            "source": "ADJ",
+            "lines": "84"
+          }
+        ],
+        "type": "Definition / certificate structure",
+        "title": "Recoverable evidence bundle and external expected binding",
+        "statement": "Source fixed ordered six byte roles request,snapshot,plan,witness,final result,receipt; manifest role,size,digest plus contract. Define separately integrity predicate I, cross-record correspondence predicate C and external expected binding B. Candidate acceptance requires all three in declared domain.",
+        "limits": "Digest only relative to reference; rehashed contradiction or substituted internally consistent alternative not equivalent to expected instance. Original byte thresholds and eight-record retention are experimental, not production guarantees. No durable transaction.",
+        "relatedMF": [
+          "MF-A-0014",
+          "MF-A-0062",
+          "MF-A-0135"
+        ],
+        "route": "RELATED_CORRESPONDENCE",
+        "relatedPrior": [
+          "MDP-G-B02-14",
+          "MDP-G-B04-12",
+          "MDP-G-B04-17"
+        ],
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "During M1e and selected M2."
+      },
+      "cluster": "evidence",
+      "canonical_anchor": "MF-A-0135",
+      "relation": "RELATED_TO",
+      "reason": "Manifest integrity, internal correspondence and expected binding are separate",
+      "next_obligation": "Independently pin expected bundle identity and replay",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B06-07",
+      "title": "Reuse key must refine observation kernel",
+      "stream": "G",
+      "ledger": "M1b-B06-graph-items.json",
+      "blob": "b83b9cff6855510dc397afb4f8c24228cd9d961d",
+      "original": {
+        "id": "MDP-G-B06-07",
+        "version": 1,
+        "locators": [
+          {
+            "source": "ID",
+            "lines": "20–30"
+          },
+          {
+            "source": "TRANS",
+            "lines": "11,15"
+          }
+        ],
+        "type": "Proposition / correspondence",
+        "title": "Reuse key must refine observation kernel",
+        "statement": "For deterministic total F on admitted D and fixed W, input equivalence ~ licenses equal W(F(x)) exactly when ~ is contained in ker(W∘F). For partial F specify definedness/refusal in codomain. Proof of this factorization condition does not authorize historical artifact reuse.",
+        "limits": "Related to MF-A-0009 finite resolved scope and MF-A-0060; actual F adequacy, versions, context, lifecycle and provenance separate. No equality of graph alias alone. Retain original source formulation.",
+        "relatedMF": [
+          "MF-A-0009",
+          "MF-A-0055",
+          "MF-A-0060"
+        ],
+        "route": "LIKELY_REUSE_REVIEW",
+        "relatedPrior": [
+          "MDP-G-B03-14",
+          "MDP-G-B04-05"
+        ],
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "At M1e reconciliation and selected M2."
+      },
+      "cluster": "observation",
+      "canonical_anchor": "MF-A-0009",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "reason": "Reuse observation factors exactly through kernel-refining keys",
+      "next_obligation": "Check version, lifecycle and actual evaluation dependencies",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-G-B06-09",
+      "title": "Boundary checks do not observe all transient or native-only mutations",
+      "stream": "G",
+      "ledger": "M1b-B06-graph-items.json",
+      "blob": "b83b9cff6855510dc397afb4f8c24228cd9d961d",
+      "original": {
+        "id": "MDP-G-B06-09",
+        "version": 1,
+        "locators": [
+          {
+            "source": "GUARD",
+            "lines": "41–44,74–102,106"
+          }
+        ],
+        "type": "Counterexample / safety model",
+        "title": "Boundary checks do not observe all transient or native-only mutations",
+        "statement": "Own example: mutate a value and restore between two discrete exact equality checks; both checks pass yet intermediate state differs. Source excludes concurrent mutation and private tampering, flags native Python equality int/bool and signed zero as static concern not reproduced defect. Distinct source, projection and parity obligations at reached boundaries.",
+        "limits": "Do not claim source proved native-only vulnerability. Preserve all legacy reached checks and asymmetry; common implementation does not justify coalescing frequency. Need separate ownership/atomicity argument.",
+        "relatedMF": [
+          "MF-A-0009",
+          "MF-A-0060",
+          "MF-A-0094",
+          "MF-A-0135"
+        ],
+        "route": "SPECIALIZATION_REVIEW",
+        "relatedPrior": [
+          "MDP-G-B01-19",
+          "MDP-G-B04-20",
+          "MDP-G-B05-04"
+        ],
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "At M1e reconciliation and selected M2."
+      },
+      "cluster": "observation",
+      "canonical_anchor": "MF-A-0060",
+      "relation": "RELATED_TO",
+      "reason": "Boundary samples can miss transient changes",
+      "next_obligation": "Establish observer coverage and atomicity before defect assertion",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B01-04",
+      "title": "Finite hypothesis grammar and excluded properties",
+      "stream": "L",
+      "ledger": "M1c-B01-logic-items.json",
+      "blob": "7a662e073a3ea41cff6107286e04b1a11d29ae32",
+      "original": {
+        "id": "MDP-L-B01-04",
+        "version": 1,
+        "type": "Enumeration / bound",
+        "title": "Finite hypothesis grammar and excluded properties",
+        "locators": [
+          {
+            "source": "GLB-COMMON-1",
+            "lines": "717"
+          },
+          {
+            "source": "GLB-COMMON-1",
+            "lines": "723"
+          },
+          {
+            "source": "GLB-II",
+            "lines": "735"
+          },
+          {
+            "source": "GLB-COMMON-2",
+            "lines": "759"
+          },
+          {
+            "source": "GLB-COMMON-2",
+            "lines": "765"
+          }
+        ],
+        "statement": "For m finite primitive tokens and strings of length at most k, the syntactic candidate count is at most Σ_{i=0}^k m^i before well-formedness filtering. A finite grammar alone may generate infinitely many strings without length/depth and parameter bounds. Exhaustion of a grammar is not exhaustion of all properties.",
+        "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+        "limits": "Illustrative finite-token profile; semantic parameter domains, candidate enumeration completeness, equivalence and resource cost need separate definition. Rare obligations not excluded by frequency.",
+        "relatedMF": [
+          "MF-A-0039",
+          "MF-A-0097",
+          "MF-A-0160"
+        ],
+        "relatedPrior": [
+          "MDP-G-B06-13"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e reconciliation and selected M2; compare candidate bodies and qualify independently."
+      },
+      "cluster": "discovery",
+      "canonical_anchor": "MF-A-0097",
+      "relation": "RELATED_TO",
+      "reason": "Finite grammar bounds are not coverage of all properties",
+      "next_obligation": "Specify bounded tokens, depth and parameters",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B01-23",
+      "title": "Discovery quality, rarity and evaluation independence",
+      "stream": "L",
+      "ledger": "M1c-B01-logic-items.json",
+      "blob": "7a662e073a3ea41cff6107286e04b1a11d29ae32",
+      "original": {
+        "id": "MDP-L-B01-23",
+        "version": 1,
+        "type": "Evaluation / open problem",
+        "title": "Discovery quality, rarity and evaluation independence",
+        "locators": [
+          {
+            "source": "GLB-COMMON-1",
+            "lines": "725"
+          },
+          {
+            "source": "GLB-II",
+            "lines": "735"
+          },
+          {
+            "source": "GLB-COMMON-2",
+            "lines": "762"
+          },
+          {
+            "source": "GLB-COMMON-2",
+            "lines": "766"
+          },
+          {
+            "source": "GLB-COMMON-2",
+            "lines": "775"
+          }
+        ],
+        "statement": "A discovery evaluation requires declared population, applicability, independent labels, per-class confusion counts and cost/coverage. Frequency of observations cannot alone determine criticality or obligation authority; protected evaluation must be separated from adaptation.",
+        "formulation": "Source-derived obligation or explicitly labelled scoped reconstruction; not author theorem attribution.",
+        "limits": "Deferred mathematical profile: define estimands, sampling assumptions, zero denominators, uncertainty and protected holdout before comparison. No numerical efficacy, calibration or sample-size claim.",
+        "relatedMF": [
+          "MF-A-0088",
+          "MF-A-0089",
+          "MF-A-0099",
+          "MF-A-0104"
+        ],
+        "relatedPrior": [
+          "MDP-G-B03-23",
+          "MDP-G-B06-14"
+        ],
+        "route": "DEFERRED_RESEARCH_PROFILE",
+        "math_status": "PENDING",
+        "work": "DEFERRED_WITH_REASON",
+        "reactivate": "When later GLB review resolves scope, or M1e/M2 requires this family; preserve full original source."
+      },
+      "cluster": "discovery",
+      "canonical_anchor": "MF-A-0099",
+      "relation": "DEFERRED_RELATED",
+      "reason": "Conditional observed coverage is not discovery efficacy",
+      "next_obligation": "Define population, holdout and uncertainty on trigger",
+      "disposition": "PENDING",
+      "work": "DEFERRED_WITH_REASON"
+    },
+    {
+      "id": "MDP-L-B03-08",
+      "title": "Event observation and causal adequacy",
+      "stream": "L",
+      "ledger": "M1c-B03-logic-items.json",
+      "blob": "5398e6d96766c5473ee9e1a80ef358523f6e12d1",
+      "original": {
+        "id": "MDP-L-B03-08",
+        "version": 1,
+        "type": "Correspondence / partial order",
+        "title": "Event observation and causal adequacy",
+        "locators": [
+          {
+            "source": "GLB-VI",
+            "lines": "904"
+          },
+          {
+            "source": "GLB-VI",
+            "lines": "907–908"
+          },
+          {
+            "source": "GLB-VI",
+            "lines": "935"
+          }
+        ],
+        "statement": "For observation map O from executions to event records, exact temporal verdict recovery for property W requires W constant on fibers of O within scope. Causal precedence is not inferred merely from wall-clock timestamps or equal payloads.",
+        "limits": "Separate static dependency, model transition, causal event and proof graphs. Observer transparency and relevant completeness need independent evidence.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0009",
+          "MF-A-0014",
+          "MF-A-0060",
+          "MF-A-0092"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-02"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+      },
+      "cluster": "observation",
+      "canonical_anchor": "MF-A-0009",
+      "relation": "SPECIALIZES_UNDER",
+      "reason": "Temporal verdict recovery requires fiber constancy",
+      "next_obligation": "Check trace observation completeness and causal profile",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B03-22",
+      "title": "Observed versus normative hypothesis conflict",
+      "stream": "L",
+      "ledger": "M1c-B03-logic-items.json",
+      "blob": "5398e6d96766c5473ee9e1a80ef358523f6e12d1",
+      "original": {
+        "id": "MDP-L-B03-22",
+        "version": 1,
+        "type": "Historical enumeration / counterexample",
+        "title": "Observed versus normative hypothesis conflict",
+        "locators": [
+          {
+            "source": "GLB-VII",
+            "lines": "958"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "963"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "966"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "989–990"
+          }
+        ],
+        "statement": "Historical Boolean conjunction grammar over C,F,A has 8 subsets. Training 111→T,011→F,101→F retains C∧F and C∧F∧A. Probe 110 unknown retains both; observed T selects first, normative F selects second; mixing conflicting labels in one deterministic target leaves zero.",
+        "limits": "Executed synthetic enumeration reported 2026-12-06, not rerun. No actual repository publication rule, nor global optimality or intent inferred. Distinguishing input feasibility and independent authority remain required.",
+        "formulation": "Historical executed synthetic experiment reported by source; not rerun.",
+        "relatedMF": [
+          "MF-A-0038",
+          "MF-A-0097",
+          "MF-A-0098",
+          "MF-A-0104"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-03",
+          "MDP-L-B02-05"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+      },
+      "cluster": "discovery",
+      "canonical_anchor": "MF-A-0097",
+      "relation": "RELATED_TO",
+      "reason": "Observed and normative targets may select different surviving grammar members",
+      "next_obligation": "Independently bind labels and target authority",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B03-26",
+      "title": "Learned state merging and continuation equivalence",
+      "stream": "L",
+      "ledger": "M1c-B03-logic-items.json",
+      "blob": "5398e6d96766c5473ee9e1a80ef358523f6e12d1",
+      "original": {
+        "id": "MDP-L-B03-26",
+        "version": 1,
+        "type": "Automata / representation",
+        "title": "Learned state merging and continuation equivalence",
+        "locators": [
+          {
+            "source": "GLB-VII",
+            "lines": "956"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "969"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "995"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "999"
+          }
+        ],
+        "statement": "For histories u,v, merging them for future behavior W is exact only when W(uw)=W(vw) for every common admissible continuation w and admissibility agrees. Finite observed trace agreement does not establish this.",
+        "limits": "Finite-state learning and regular-language assumptions deferred; distinguish observed/generalized edges, preserve exceptions and history-dependent guards. No conformance claim from DICE.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0009",
+          "MF-A-0055",
+          "MF-A-0060",
+          "MF-A-0092",
+          "MF-A-0111"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-17",
+          "MDP-L-B02-23"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+      },
+      "cluster": "observation",
+      "canonical_anchor": "MF-A-0060",
+      "relation": "SPECIALIZES_UNDER",
+      "reason": "Continuation-family observations require same admissibility and outputs",
+      "next_obligation": "Qualify finite-state scope and unobserved suffixes",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B04-09",
+      "title": "Least closure with forced observation fibers",
+      "stream": "L",
+      "ledger": "M1c-B04-logic-items.json",
+      "blob": "98fca4a662351097eae683fa04238f98c8862ac9",
+      "original": {
+        "id": "MDP-L-B04-09",
+        "version": 1,
+        "type": "Graph / candidate extension",
+        "title": "Least closure with forced observation fibers",
+        "locators": [
+          {
+            "source": "GLB-VIII",
+            "lines": "1024"
+          },
+          {
+            "source": "GLB-VIII",
+            "lines": "1026"
+          },
+          {
+            "source": "GLB-VIII",
+            "lines": "1052"
+          }
+        ],
+        "statement": "For unrestricted observation-subset predicates and unary implications, augment E by both directions between states in each observation fiber. Then reachable closure of required positives under augmented E is least saturated inductive set; feasibility iff it avoids forbidden negatives.",
+        "limits": "Scoped reconstruction extending the source's fiber collision example, not author theorem attribution. Finite state, fixed observation, unrestricted subset grammar and exact edges required; efficient quotient construction and proof deferred to M2–M4.",
+        "formulation": "Scoped intake reconstruction extending source; not independent proof or author attribution.",
+        "relatedMF": [
+          "MF-A-0009",
+          "MF-A-0044",
+          "MF-A-0055",
+          "MF-A-0057",
+          "MF-A-0094"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-20",
+          "MDP-L-B03-10"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+      },
+      "cluster": "observation",
+      "canonical_anchor": "MF-A-0094",
+      "relation": "SPECIALIZES_UNDER",
+      "reason": "Fiber saturation adds equivalence edges to inductive closure",
+      "next_obligation": "Verify least closure and forbidden negatives under exact edges",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B05-20",
+      "title": "Finite candidate discovery versus fixed test execution",
+      "stream": "L",
+      "ledger": "M1c-B05-logic-items.json",
+      "blob": "8993894d071dbf94069e1fccdd0b9aad0c53d760",
+      "original": {
+        "id": "MDP-L-B05-20",
+        "version": 1,
+        "type": "Logic / version space",
+        "title": "Finite candidate discovery versus fixed test execution",
+        "locators": [
+          {
+            "source": "GLB-XI",
+            "lines": "1240"
+          },
+          {
+            "source": "GLB-XI",
+            "lines": "1251"
+          },
+          {
+            "source": "GLB-XI",
+            "lines": "1263"
+          }
+        ],
+        "statement": "For declared four initial relation candidates (distance ≤,=,≥ and reachability monotonicity), observations of unchanged distance may leave all consistent; distance-decrease examples eliminate equality and nondecrease for correct reference. Nonincrease and reachability remain; independent specification distinguishes intended observation.",
+        "limits": "Finite survival not universal proof or normative admission. Discovery must generate candidates and separating witnesses, not merely execute known rules.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+        "relatedMF": [
+          "MF-A-0038",
+          "MF-A-0097",
+          "MF-A-0098"
+        ],
+        "relatedPrior": [
+          "MDP-L-B03-21",
+          "MDP-L-B04-13"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+      },
+      "cluster": "discovery",
+      "canonical_anchor": "MF-A-0097",
+      "relation": "RELATED_TO",
+      "reason": "Candidate survival under discriminating samples is not universal proof",
+      "next_obligation": "Generate candidates and seek independent specification",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B05-25",
+      "title": "Responsibility separation and protected evidence flow",
+      "stream": "L",
+      "ledger": "M1c-B05-logic-items.json",
+      "blob": "8993894d071dbf94069e1fccdd0b9aad0c53d760",
+      "original": {
+        "id": "MDP-L-B05-25",
+        "version": 1,
+        "type": "Structural / correspondence",
+        "title": "Responsibility separation and protected evidence flow",
+        "locators": [
+          {
+            "source": "GLB-XI",
+            "lines": "1201"
+          },
+          {
+            "source": "GLB-XI",
+            "lines": "1219–1234"
+          },
+          {
+            "source": "GLB-XI",
+            "lines": "1400"
+          }
+        ],
+        "statement": "Directed authorized flow graph→analysis→observation→obligation→verifier→receipt→rule→finding preserves distinct evidence and decision objects. A structural path bypass can violate a declared dependency policy even if example outputs match.",
+        "limits": "Historical proposed architecture and reuse mapping not current census; feedback orchestration not reverse imports; six families not six new schemas. No new implementation or Supervisor acceptance.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction, not independently qualified.",
+        "relatedMF": [
+          "MF-A-0013",
+          "MF-A-0014",
+          "MF-A-0038",
+          "MF-A-0052",
+          "MF-A-0135"
+        ],
+        "relatedPrior": [
+          "MDP-L-B05-15",
+          "MDP-L-B04-26"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete candidate bodies at M1e and formalize selected mathematics in M2–M4."
+      },
+      "cluster": "evidence",
+      "canonical_anchor": "MF-A-0014",
+      "relation": "RELATED_TO",
+      "reason": "Authorized evidence flow is stronger than valid path presence",
+      "next_obligation": "Check producer and consumer boundary without current census",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B02-11",
+      "title": "Induction premise truth versus unrestricted consequence",
+      "stream": "S",
+      "ledger": "M1d-B02-semantic-items.json",
+      "blob": "cbb269bd7e597d61a705347df8f07e21cb600cee",
+      "original": {
+        "id": "MDP-S-B02-11",
+        "version": 1,
+        "title": "Induction premise truth versus unrestricted consequence",
+        "type": "Countermodel / profile",
+        "parents": [
+          "MF-04-03"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0049",
+            "lines": "30–35,85"
+          },
+          {
+            "source": "M1A-M-0096",
+            "lines": "152–156"
+          }
+        ],
+        "statement": "In language {0,S,=}, P(x)=x=0∨∃y x=S(y). P(0) and ∀x(P(x)⇒P(S(x))) hold in D={0,1}, S constant0, but ∀x P(x) fails. Induction inference requires the admitted induction principle or a restricted model family.",
+        "limits": "Historical F18, not rerun; model is not a PA model. MF-A-0034 supplies core distinction; retain specific countermodel as witness route, not new general theorem.",
+        "relatedMF": [
+          "MF-A-0001",
+          "MF-A-0034",
+          "MF-A-0036"
+        ],
+        "route": "REUSE_CORE_WITNESS_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete existing candidate bodies at M1e; formalize distinct scoped obligation if retained."
+      },
+      "cluster": "inference",
+      "canonical_anchor": "MF-A-0034",
+      "relation": "RELATED_TO",
+      "reason": "True induction premises in a noninductive model do not license conclusion",
+      "next_obligation": "Specify admitted induction theory rather than infer universal validity",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B03-12",
+      "title": "One-sided source evidence and threshold transfer",
+      "stream": "S",
+      "ledger": "M1d-B03-semantic-items.json",
+      "blob": "96ec6b2dd4917afbe600f6c40ea43246c9cb9d45",
+      "original": {
+        "id": "MDP-S-B03-12",
+        "version": 1,
+        "title": "One-sided source evidence and threshold transfer",
+        "type": "Scoped reuse / profile extension",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0052",
+            "lines": "49–51,69–73"
+          }
+        ],
+        "statement": "For fixed identity-preserving sound represented set A⊆P and monotone increasing predicate C on sets, C(A)⇒C(P); ¬C(P)⇒¬C(A). For antitone C, C(P)⇒C(A). For min-count success and max-count failure finite witnesses may transfer without complete coverage. Opposite directions generally need more information.",
+        "limits": "General monotone/antitone scoped reconstruction from MF-A-0052; not independent proof or authority. A⊆P depends on actual evidence and identity; unknown completeness is not negative result. Preserve conservative historical pilot gate.",
+        "relatedMF": [
+          "MF-A-0028",
+          "MF-A-0046",
+          "MF-A-0052"
+        ],
+        "route": "REUSE_CORE_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete atomic and historical bodies at M1e; retain only distinct scope at M2."
+      },
+      "cluster": "evidence",
+      "canonical_anchor": "MF-A-0052",
+      "relation": "SPECIALIZES_UNDER",
+      "reason": "Sound subset observations yield only monotone one-sided transfer",
+      "next_obligation": "Qualify identity and actual represented inclusion",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B04-03",
+      "title": "Recovery interval isomorphism and parameterization",
+      "stream": "S",
+      "ledger": "M1d-B04-semantic-items.json",
+      "blob": "b2a66e4fc676ce35a8c872d64f0d345fe3da5878",
+      "original": {
+        "id": "MDP-S-B04-03",
+        "version": 1,
+        "title": "Recovery interval isomorphism and parameterization",
+        "type": "Proposition",
+        "parents": [
+          "MF-20-02"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "1062–1063"
+          },
+          {
+            "source": "M1A-M-0056",
+            "lines": "26–30"
+          }
+        ],
+        "statement": "For P⊆C⊆Ω and H=(Ω\\C)∪P, recovery interval [P,H] is order-isomorphic to [C,Ω] via S↦C∪S and T↦T∩H; both composites identity on the intervals. Every solution has S=T∩H for C⊆T.",
+        "limits": "Truth-set order, not syntax or provenance; historical 81 pairs checked, not rerun. Reuse MF-A-0096; retain algebraic parameterization as scoped extension.",
+        "relatedMF": [
+          "MF-A-0001",
+          "MF-A-0096"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete atomic and historical bodies at M1e; formalize remaining distinct obligation at M2."
+      },
+      "cluster": "recovery",
+      "canonical_anchor": "MF-A-0096",
+      "relation": "SPECIALIZES_UNDER",
+      "reason": "Interval isomorphism parameterizes exact supplements",
+      "next_obligation": "Prove both inverse compositions under full Boolean expressivity",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B04-04",
+      "title": "Counting independent Boolean recovery solutions",
+      "stream": "S",
+      "ledger": "M1d-B04-semantic-items.json",
+      "blob": "b2a66e4fc676ce35a8c872d64f0d345fe3da5878",
+      "original": {
+        "id": "MDP-S-B04-04",
+        "version": 1,
+        "title": "Counting independent Boolean recovery solutions",
+        "type": "Proposition / combinatorics",
+        "parents": [
+          "MF-20-03"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "1065–1066"
+          },
+          {
+            "source": "M1A-M-0056",
+            "lines": "28–30"
+          }
+        ],
+        "statement": "In unrestricted finite Boolean universe independent recovery means neither S⊆C nor C⊆S. With P⊆C, S=P∪X for X⊆Ω\\C. Independence iff P⊊C and X nonempty; feasible iff P⊊C⊊Ω, with 2^|Ω\\C|−1 solutions when feasible.",
+        "limits": "Historical 50/81 feasible,110 solutions; not rerun. Logical not statistical independence; restricted grammars may remove solutions. MF-A-0097 related but no new proof status.",
+        "relatedMF": [
+          "MF-A-0096",
+          "MF-A-0097"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete atomic and historical bodies at M1e; formalize remaining distinct obligation at M2."
+      },
+      "cluster": "recovery",
+      "canonical_anchor": "MF-A-0097",
+      "relation": "SPECIALIZES_UNDER",
+      "reason": "Independent recovery count follows unrestricted interval",
+      "next_obligation": "Separate logical independence and restricted grammar",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B04-05",
+      "title": "Informational connectedness and Boolean complement recovery",
+      "stream": "S",
+      "ledger": "M1d-B04-semantic-items.json",
+      "blob": "b2a66e4fc676ce35a8c872d64f0d345fe3da5878",
+      "original": {
+        "id": "MDP-S-B04-05",
+        "version": 1,
+        "title": "Informational connectedness and Boolean complement recovery",
+        "type": "Proposition / counterexample",
+        "parents": [
+          "MF-20-04",
+          "MF-20-05"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "1068–1072"
+          },
+          {
+            "source": "M1A-M-0056",
+            "lines": "26–30"
+          }
+        ],
+        "statement": "Under full Boolean closure, two truth sets A,B share a nonvalid common consequence iff A∪B≠Ω. For exact recovery C∩S=P and unconnectedness C∪S=Ω, necessarily S=(Ω\\C)∪P. Example p and p⇒q have no informative common consequence but jointly entail q, neither alone.",
+        "limits": "Connectedness here is failure-set overlap, not graph connectivity, statistical dependence or causal relationship. Historical 81 complement checks not rerun; preserve degenerate tautology/contradiction cases.",
+        "relatedMF": [
+          "MF-A-0001",
+          "MF-A-0096",
+          "MF-A-0097"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete atomic and historical bodies at M1e; formalize remaining distinct obligation at M2."
+      },
+      "cluster": "recovery",
+      "canonical_anchor": "MF-A-0096",
+      "relation": "SPECIALIZES_UNDER",
+      "reason": "Union covering universe gives unique weakest unconnected supplement",
+      "next_obligation": "Check degenerate cases and distinguish graph connectivity",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B04-06",
+      "title": "Exact recovery under partition-restricted expressivity",
+      "stream": "S",
+      "ledger": "M1d-B04-semantic-items.json",
+      "blob": "b2a66e4fc676ce35a8c872d64f0d345fe3da5878",
+      "original": {
+        "id": "MDP-S-B04-06",
+        "version": 1,
+        "title": "Exact recovery under partition-restricted expressivity",
+        "type": "Proposition / finite feasibility",
+        "parents": [
+          "MF-20-07"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "1077–1078"
+          },
+          {
+            "source": "M1A-M-0056",
+            "lines": "28–30"
+          }
+        ],
+        "statement": "With all unions of blocks of partition Π expressible, exact recovery requires no block meeting both P and C\\P. If feasible, minimal solution L is union of blocks meeting P, maximal U union of blocks avoiding C\\P; all saturated sets between L,U solve. Free blocks disjoint C give 2^(number of such blocks) solutions. Unconnected recovery iff H=(Ω\\C)∪P saturated.",
+        "limits": "Historical 1215 profiles,817 feasible,398 infeasible,1504 solutions,551 unconnected feasible, not rerun. Arbitrary grammar not necessarily partition-closed; scope and observation completeness separate.",
+        "relatedMF": [
+          "MF-A-0037",
+          "MF-A-0096",
+          "MF-A-0097"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete atomic and historical bodies at M1e; formalize remaining distinct obligation at M2."
+      },
+      "cluster": "recovery",
+      "canonical_anchor": "MF-A-0097",
+      "relation": "SPECIALIZES_UNDER",
+      "reason": "Partition-saturated grammar restricts exact recovery",
+      "next_obligation": "Check block collision, free block counts and expressibility",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B04-11",
+      "title": "Guaranteed discriminating observations as hitting sets",
+      "stream": "S",
+      "ledger": "M1d-B04-semantic-items.json",
+      "blob": "b2a66e4fc676ce35a8c872d64f0d345fe3da5878",
+      "original": {
+        "id": "MDP-S-B04-11",
+        "version": 1,
+        "title": "Guaranteed discriminating observations as hitting sets",
+        "type": "Proposition / finite optimization",
+        "parents": [
+          "MF-21-08",
+          "MF-21-09"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "1132–1136"
+          },
+          {
+            "source": "M1A-M-0056",
+            "lines": "32–34"
+          }
+        ],
+        "statement": "For finite admissible worlds B and deterministic total tests o_j, a selected family J resolves target truth p in every observed fiber iff each opposite-truth pair u,v is separated by some j∈J. Thus J hits D_uv={j:o_j(u)≠o_j(v)}; feasible iff no required D_uv empty. Minimize cardinality or declared additive cost only among feasible families.",
+        "limits": "Historical 3600 partition profiles and2048 event/test subset profiles not rerun. No noisy, adaptive or expected-utility model. Relate MF-A-0009 factorization, prior B02-09 countermodel coverage (different universe of obligations).",
+        "relatedMF": [
+          "MF-A-0009",
+          "MF-A-0036",
+          "MF-A-0098"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete atomic and historical bodies at M1e; formalize remaining distinct obligation at M2."
+      },
+      "cluster": "observation",
+      "canonical_anchor": "MF-A-0009",
+      "relation": "SPECIALIZES_UNDER",
+      "reason": "Opposite-target pairs characterize exact recovery from joint tests",
+      "next_obligation": "Check hitting-set feasibility and declared test costs",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B04-12",
+      "title": "Missing-assumption selection with consistency guard",
+      "stream": "S",
+      "ledger": "M1d-B04-semantic-items.json",
+      "blob": "b2a66e4fc676ce35a8c872d64f0d345fe3da5878",
+      "original": {
+        "id": "MDP-S-B04-12",
+        "version": 1,
+        "title": "Missing-assumption selection with consistency guard",
+        "type": "Proposition / finite optimization",
+        "parents": [
+          "MF-22-05"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "1160–1161"
+          },
+          {
+            "source": "M1A-M-0056",
+            "lines": "32–34"
+          }
+        ],
+        "statement": "For candidate supplements R_j⊆K, premise A and conclusion B, a family J suffices iff it hits E_w={j:w∉R_j} for every w∈A\\B. Nonvacuity iff some g∈A∩B belongs to all selected R_j. Search by each good g, restricting allowed candidates to those containing g.",
+        "limits": "Historical 4096 profiles,3217 valid,641 nonvacuous,175 repairable premise/query pairs not rerun. Distinguish assumption truth, observation selection, recovery and authority. No choice of actual omitted premise.",
+        "relatedMF": [
+          "MF-A-0037",
+          "MF-A-0038",
+          "MF-A-0097"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete atomic and historical bodies at M1e; formalize remaining distinct obligation at M2."
+      },
+      "cluster": "recovery",
+      "canonical_anchor": "MF-A-0037",
+      "relation": "SPECIALIZES_UNDER",
+      "reason": "Sufficient supplement excludes bad worlds while retaining good witness",
+      "next_obligation": "Enumerate candidate subsets with nonvacuity guard",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B04-15",
+      "title": "Arithmetic independence, infinite atomization and causal discovery",
+      "stream": "S",
+      "ledger": "M1d-B04-semantic-items.json",
+      "blob": "b2a66e4fc676ce35a8c872d64f0d345fe3da5878",
+      "original": {
+        "id": "MDP-S-B04-15",
+        "version": 1,
+        "title": "Arithmetic independence, infinite atomization and causal discovery",
+        "type": "Open research profile",
+        "parents": [
+          "MF-20-08",
+          "MF-20-09",
+          "MF-20-13",
+          "MF-17-11",
+          "MF-17-12"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "960–964,1080–1084,1095–1096"
+          },
+          {
+            "source": "M1A-M-0057",
+            "lines": "35,37,99–103"
+          }
+        ],
+        "statement": "Retain distinct source leads for full second-order successor axioms, redundancy and independence, infinite non-atomization, observational versus interventional equivalence and possible versus guaranteed action outcomes. No finite Boolean or statistical SKG result supplies these metatheorems.",
+        "limits": "Deferred profile-specific primary reading and exact proof; no full SOL compactness, general causal engine, real FEM or statistical generalization. Reopen PE-20/17 and original SKG reports as required, not inferred from headings.",
+        "relatedMF": [
+          "MF-A-0097",
+          "MF-A-0098",
+          "MF-A-0104",
+          "MF-A-0110"
+        ],
+        "route": "DEFERRED_RESEARCH_PROFILE",
+        "math_status": "PENDING",
+        "work": "DEFERRED_WITH_TRIGGER",
+        "reactivate": "Reopen primary reports and exact profile when selected and authorized."
+      },
+      "cluster": "inference",
+      "canonical_anchor": "MF-A-0097",
+      "relation": "DEFERRED_RELATED",
+      "reason": "Infinite arithmetic and causal profiles exceed Boolean recovery",
+      "next_obligation": "Reopen required primary sources and exact theory on trigger",
+      "disposition": "PENDING",
+      "work": "DEFERRED_WITH_TRIGGER"
+    },
+    {
+      "id": "MDP-S-B06-05",
+      "title": "Proxy agreement does not identify out-of-domain correctness",
+      "stream": "S",
+      "ledger": "M1d-B06-semantic-items.json",
+      "blob": "d136a7c74728ab690825acd9d80e58a65e4f8485",
+      "original": {
+        "id": "MDP-S-B06-05",
+        "version": 1,
+        "title": "Proxy agreement does not identify out-of-domain correctness",
+        "type": "Counterexample / identifiability",
+        "parents": [
+          "MF-31-06"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "1613–1614"
+          },
+          {
+            "source": "M1A-M-0066",
+            "lines": "18–24,40"
+          }
+        ],
+        "statement": "For binary truth t and proxy s, training restricted to t=s makes decoders t and s observationally identical there. On t≠s the proxy is always wrong and truth decoder correct. Training agreement cannot determine which function is used outside that support.",
+        "limits": "Historical finite truth-table checks not rerun. Controlled crossed evaluation requires independently established labels and domain; no real model diagnosis or generalization estimate.",
+        "relatedMF": [
+          "MF-A-0009",
+          "MF-A-0104"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete atomic and historical bodies at M1e; retain distinct mathematical scope for M2."
+      },
+      "cluster": "observation",
+      "canonical_anchor": "MF-A-0104",
+      "relation": "RELATED_TO",
+      "reason": "Agreement on restricted support cannot identify proxy correctness elsewhere",
+      "next_obligation": "Establish crossed domain and independent labels",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B07-05",
+      "title": "Composition of observation-specific representation transports",
+      "stream": "S",
+      "ledger": "M1d-B07-semantic-items.json",
+      "blob": "d3bf4734f0fd3ae61eb227401c4a86614b403b95",
+      "original": {
+        "id": "MDP-S-B07-05",
+        "version": 1,
+        "title": "Composition of observation-specific representation transports",
+        "type": "Proposition / scoped correspondence",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0087",
+            "lines": "25,67"
+          },
+          {
+            "source": "M1A-M-0040",
+            "lines": "67–71"
+          },
+          {
+            "source": "M1A-M-0092",
+            "lines": "MF-A-0053,MF-A-0062"
+          }
+        ],
+        "statement": "For declared admitted sets X,Y,Z, maps f:X→Y,g:Y→Z and totalized observations O_X,O_Y,O_Z in a common result domain, O_X=O_Y∘f and O_Y=O_Z∘g imply O_X=O_Z∘g∘f. With partial operations require definedness and domain alignment; an encoding inverse alone does not ensure either observation equation. Exact occurrence multiplicity needs separately declared matching/deduplication semantics.",
+        "limits": "Scoped algebraic composition, not an arbitrary semantic transport or equality of operational errors/UNKNOWN with mathematical undefinedness. Witness identity, source binding, costs and actual decoder evidence separate. No migration approved.",
+        "relatedMF": [
+          "MF-A-0009",
+          "MF-A-0053",
+          "MF-A-0062"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full record bodies and actual mathematical dependencies at M1e; formalize distinct obligation only."
+      },
+      "cluster": "observation",
+      "canonical_anchor": "MF-A-0053",
+      "relation": "SPECIALIZES_UNDER",
+      "reason": "Commuting scoped observations compose under aligned maps",
+      "next_obligation": "Check domain, partiality and occurrence correspondence",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B17-12",
+      "title": "Bounded discovery, selection and relation-specific coverage",
+      "stream": "S",
+      "ledger": "M1d-B17-semantic-items.json",
+      "blob": "bd32f5d40ee7448c7bdb18adf505acfe435b6849",
+      "original": {
+        "id": "MDP-S-B17-12",
+        "version": 1,
+        "title": "Bounded discovery, selection and relation-specific coverage",
+        "source_local_keys": "11 17 21",
+        "type": "Counterexample / formalization",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0210",
+            "lines": "339–341"
+          },
+          {
+            "source": "M1A-M-0211",
+            "lines": "207–207"
+          },
+          {
+            "source": "M1A-M-0212",
+            "lines": "64–81,177–190,255–257"
+          }
+        ],
+        "statement": "Top-1 common branch may miss rare valid descendant; even full materialized edges miss verified targets without lexical overlap. Sound positive verification can stand despite incomplete candidate generation; absence needs sound and complete relation-specific search under exact scope. Distinguish Q, scoring, selection, proof coverage.",
+        "limits": "No coverage claim for open universe or domain-wide negatives. 069 support-label analogue not identical; fixed fixture only, no empirical accuracy claim.",
+        "relatedMF": [
+          "MF-A-0025",
+          "MF-A-0028",
+          "MF-A-0069"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against B04/B16 and current canonical bodies; no new canonical ID or automatic dependency"
+      },
+      "cluster": "discovery",
+      "canonical_anchor": "MF-A-0028",
+      "relation": "RELATED_TO",
+      "reason": "Top-k and materialized graph coverage fail to exhaust target relation",
+      "next_obligation": "Preserve cutoff and verify specific positives independently",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B17-13",
+      "title": "Association-to-hypothesis and admission contract",
+      "stream": "S",
+      "ledger": "M1d-B17-semantic-items.json",
+      "blob": "bd32f5d40ee7448c7bdb18adf505acfe435b6849",
+      "original": {
+        "id": "MDP-S-B17-13",
+        "version": 1,
+        "title": "Association-to-hypothesis and admission contract",
+        "source_local_keys": "12",
+        "type": "Formalization problem",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0210",
+            "lines": "108–110,343–345"
+          },
+          {
+            "source": "M1A-M-0212",
+            "lines": "54–81,222–244,256–256"
+          }
+        ],
+        "statement": "Index witness, raw score, hypothesis, independent domain evidence, truth/negation, currentness and permission are distinct. Exact version/profile and authority gates independent. Do not have the same association signal certify its own claim; multiple proposal channels may preserve distinct origin.",
+        "limits": "No policy/schema/production adoption; no general proof of actual authority, trust or source completeness; S06/S11 transfer conditional.",
+        "relatedMF": [
+          "MF-A-0014",
+          "MF-A-0038",
+          "MF-A-0023",
+          "MF-A-0024",
+          "MF-A-0070"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against B04/B16 and current canonical bodies; no new canonical ID or automatic dependency"
+      },
+      "cluster": "evidence",
+      "canonical_anchor": "MF-A-0038",
+      "relation": "RELATED_TO",
+      "reason": "Proposal score is distinct from authorization and evidence",
+      "next_obligation": "Check independent target witness and current scope",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B18-12",
+      "title": "Recovery, abduction, induction and discovery boundaries",
+      "stream": "S",
+      "ledger": "M1d-B18-semantic-items.json",
+      "blob": "dc34be1b95ade6d1bcd05d08d8447723b037899f",
+      "original": {
+        "id": "MDP-S-B18-12",
+        "version": 1,
+        "title": "Recovery, abduction, induction and discovery boundaries",
+        "type": "Scoped formalization",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0039",
+            "lines": "15–15"
+          },
+          {
+            "source": "M1A-M-0036",
+            "lines": "66–73,204–205"
+          }
+        ],
+        "statement": "Recovery for P⊨C seeks S with P⊨S and C∧S⊨P; P=p∧q,C=p,S=q but P itself and C→P also satisfy basic recovery (classical). Add nontriviality/independence if required. Abduction seeks admissible H with Γ∪H⊨O, consistency and relevance; distinct from recovery and newly materialized deduction.",
+        "limits": "No causal identification or independence from graph separation. S06 and SKG evidence distinguished. SE-Q3/11; B04 related.",
+        "relatedMF": [
+          "MF-A-0001",
+          "MF-A-0037",
+          "MF-A-0096",
+          "MF-A-0097",
+          "MF-A-0098"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against prior intake/canonical records; select M2 formalization only if distinct or needed"
+      },
+      "cluster": "recovery",
+      "canonical_anchor": "MF-A-0096",
+      "relation": "RELATED_TO",
+      "reason": "Recovery known P differs from abduction and deduction",
+      "next_obligation": "Require grammar, background and nontriviality",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B18-14",
+      "title": "Neural proposal, graph evidence and scientific correspondence",
+      "stream": "S",
+      "ledger": "M1d-B18-semantic-items.json",
+      "blob": "dc34be1b95ade6d1bcd05d08d8447723b037899f",
+      "original": {
+        "id": "MDP-S-B18-14",
+        "version": 1,
+        "title": "Neural proposal, graph evidence and scientific correspondence",
+        "type": "Formalization problem",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0039",
+            "lines": "21–21"
+          },
+          {
+            "source": "M1A-M-0036",
+            "lines": "111–136,208–217"
+          },
+          {
+            "source": "M1A-M-0048",
+            "lines": "33–39,67–72"
+          }
+        ],
+        "statement": "Separate proposal, measured output behavior, relation-specific evidence, verified inference, and external factual authorization. A graph-grounded path can support wrong relation; quotation/use does not prove causal representation use. Ku=f does not imply K invertible; conditional solution and premise evidence distinct.",
+        "limits": "No neural internal-state measure from API, no live model result from mock, no actual scientific solver or runtime certification. SE-Q4/5/13; later S09/S10/S11 residuals.",
+        "relatedMF": [
+          "MF-A-0014",
+          "MF-A-0038",
+          "MF-A-0054",
+          "MF-A-0102",
+          "MF-A-0104",
+          "MF-A-0105",
+          "MF-A-0106",
+          "MF-A-0107"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against prior intake/canonical records; select M2 formalization only if distinct or needed"
+      },
+      "cluster": "evidence",
+      "canonical_anchor": "MF-A-0102",
+      "relation": "RELATED_TO",
+      "reason": "Path grounding and neural output do not establish target relation",
+      "next_obligation": "Verify exact claim and scientific premises separately",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B19-03",
+      "title": "Recovery, expressibility and source-identification separation",
+      "stream": "S",
+      "ledger": "M1d-B19-semantic-items.json",
+      "blob": "8465cbb444b8f3aba7a6a4f1c4c998627cc12f14",
+      "original": {
+        "id": "MDP-S-B19-03",
+        "version": 1,
+        "title": "Recovery, expressibility and source-identification separation",
+        "type": "Formalization problem",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0058",
+            "lines": "19–33"
+          },
+          {
+            "source": "M1A-M-0058",
+            "lines": "40–46"
+          }
+        ],
+        "statement": "On a declared finite universe distinguish P entails C, P entails S, and C AND S entails P from explanation or missing-source identity. Qualify allowed grammar and independence/nontriviality separately; test whether multiple S are feasible.",
+        "limits": "Boolean truth-set recovery is not original syntactic reconstruction or provenance; grammar failure not unrestricted impossibility. FOL remains deferred until the dependent family trigger.",
+        "relatedMF": [
+          "MF-A-0009",
+          "MF-A-0096",
+          "MF-A-0097"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against prior intake/canonical records; select M2 formalization only if distinct or needed"
+      },
+      "cluster": "recovery",
+      "canonical_anchor": "MF-A-0096",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "reason": "Truth-set intersection equals exact recovery component only",
+      "next_obligation": "Do not infer original wording or provenance",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B19-04",
+      "title": "Abductive alternatives and discriminating evidence",
+      "stream": "S",
+      "ledger": "M1d-B19-semantic-items.json",
+      "blob": "8465cbb444b8f3aba7a6a4f1c4c998627cc12f14",
+      "original": {
+        "id": "MDP-S-B19-04",
+        "version": 1,
+        "title": "Abductive alternatives and discriminating evidence",
+        "type": "Formalization problem",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0058",
+            "lines": "11–33"
+          },
+          {
+            "source": "M1A-M-0058",
+            "lines": "40–46"
+          }
+        ],
+        "statement": "Keep alternative sufficient hypotheses under explicit background, nonvacuity, origin and refutation/discrimination receipt. Do not select unique cause merely because a hypothesis explains observation.",
+        "limits": "Discovery can propose instances, rules or vocabulary but cannot admit them. No causal inference or automatic new ontology.",
+        "relatedMF": [
+          "MF-A-0038",
+          "MF-A-0070",
+          "MF-A-0098"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against prior intake/canonical records; select M2 formalization only if distinct or needed"
+      },
+      "cluster": "inference",
+      "canonical_anchor": "MF-A-0098",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "reason": "Competing sufficient hypotheses do not identify unique cause",
+      "next_obligation": "Keep alternatives and distinguish test outcomes",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B19-05",
+      "title": "Exact denominator and open-world discovery evaluation",
+      "stream": "S",
+      "ledger": "M1d-B19-semantic-items.json",
+      "blob": "8465cbb444b8f3aba7a6a4f1c4c998627cc12f14",
+      "original": {
+        "id": "MDP-S-B19-05",
+        "version": 1,
+        "title": "Exact denominator and open-world discovery evaluation",
+        "type": "Formalization problem",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0058",
+            "lines": "7–23"
+          },
+          {
+            "source": "M1A-M-0058",
+            "lines": "40–46"
+          },
+          {
+            "source": "M1A-M-0065",
+            "lines": "49–51"
+          }
+        ],
+        "statement": "Distinguish exact distinct projected heads, full grounding count, known positive/negative labels and unlabeled unknown; qualify ranking/filtering and sampling separately. Preserve cutoff, undefined and unranked states; evaluate scope and duplication.",
+        "limits": "Historical S06 bounded five templates and two graphs, 17/22 applications; SKG cases supplemental only. Observed fraction is a conditional bound only under exact denominator and sound labels, not sampled calibration, independence or entailment.",
+        "relatedMF": [
+          "MF-A-0024",
+          "MF-A-0025",
+          "MF-A-0028",
+          "MF-A-0084",
+          "MF-A-0086",
+          "MF-A-0087",
+          "MF-A-0088",
+          "MF-A-0090",
+          "MF-A-0091",
+          "MF-A-0099",
+          "MF-A-0100"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against prior intake/canonical records; select M2 formalization only if distinct or needed"
+      },
+      "cluster": "discovery",
+      "canonical_anchor": "MF-A-0099",
+      "relation": "SPECIALIZES_UNDER",
+      "reason": "Exact projected heads and sound labels define conditional bound",
+      "next_obligation": "Retain unknown, duplicate witnesses and empty denominator",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B20-03",
+      "title": "Novelty, independence and bounded inference evidence",
+      "stream": "S",
+      "ledger": "M1d-B20-semantic-items.json",
+      "blob": "eed06d95dd970ccac5390695534276659f0ee703",
+      "original": {
+        "id": "MDP-S-B20-03",
+        "version": 1,
+        "title": "Novelty, independence and bounded inference evidence",
+        "type": "Formalization problem",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0067",
+            "lines": "11–29"
+          },
+          {
+            "source": "M1A-M-0089",
+            "lines": "34–40"
+          },
+          {
+            "source": "M1A-M-0089",
+            "lines": "50–54"
+          },
+          {
+            "source": "M1A-M-0089",
+            "lines": "80–84"
+          }
+        ],
+        "statement": "Distinguish new materialization, epistemic novelty relative to prior state, logical novelty relative to declared premises and established independence. Positive independence requires opposing admissible witnesses; failed search is not proof of non-entailment.",
+        "limits": "Source U13 abstract, no measurement of surprise. Keep candidate-only discovery separate from established relation. No FOL reconstruction absent dependent-family trigger.",
+        "relatedMF": [
+          "MF-A-0025",
+          "MF-A-0031",
+          "MF-A-0033",
+          "MF-A-0036",
+          "MF-A-0037",
+          "MF-A-0096",
+          "MF-A-0098"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against prior intake/canonical records; select M2 formalization only if distinct or needed"
+      },
+      "cluster": "inference",
+      "canonical_anchor": "MF-A-0025",
+      "relation": "RELATED_TO",
+      "reason": "New materialization differs from established independence",
+      "next_obligation": "Require opposing admissible witnesses and proof status",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B20-12",
+      "title": "Source edition, evidence grade and primary qualification routing",
+      "stream": "S",
+      "ledger": "M1d-B20-semantic-items.json",
+      "blob": "eed06d95dd970ccac5390695534276659f0ee703",
+      "original": {
+        "id": "MDP-S-B20-12",
+        "version": 1,
+        "title": "Source edition, evidence grade and primary qualification routing",
+        "type": "Source/route observation / deferred applicability",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0088",
+            "lines": "3–44"
+          },
+          {
+            "source": "M1A-M-0088",
+            "lines": "46–82"
+          },
+          {
+            "source": "M1A-M-0089",
+            "lines": "5–32"
+          },
+          {
+            "source": "M1A-M-0089",
+            "lines": "149–153"
+          }
+        ],
+        "statement": "Reconcile all 32 U-series entries, 15 historic units, 12 R4 manifest fingerprints and access grades. Bind source claims to exact edition/locators; do not treat same-lineage variants as independent evidence, hashes as truth or bibliographic metadata as proof. Keep conflicting historical issue records and missing source access explicit.",
+        "limits": "No new source acquisition, source-byte rehash, proof reading or OCR; only historical report inspection. Reopen exact necessary primary source when selected obligation cannot be qualified otherwise.",
+        "relatedMF": [
+          "MF-A-0014",
+          "MF-A-0025",
+          "MF-A-0062",
+          "MF-A-0069"
+        ],
+        "route": "DEFERRED_APPLICABILITY",
+        "math_status": "PENDING",
+        "work": "DEFERRED",
+        "reactivate": "At selected proof/source qualification only; recover exact original if needed, not a new corpus-wide acquisition."
+      },
+      "cluster": "evidence",
+      "canonical_anchor": "MF-A-0062",
+      "relation": "DEFERRED_RELATED",
+      "reason": "Edition identity and evidence grade require source-specific correspondence",
+      "next_obligation": "Preserve conflicting provenance and reopen on exact trigger",
+      "disposition": "PENDING",
+      "work": "DEFERRED"
+    },
+    {
+      "id": "MDP-S-B20-13",
+      "title": "Conditional migration, live model and probabilistic applicability gates",
+      "stream": "S",
+      "ledger": "M1d-B20-semantic-items.json",
+      "blob": "eed06d95dd970ccac5390695534276659f0ee703",
+      "original": {
+        "id": "MDP-S-B20-13",
+        "version": 1,
+        "title": "Conditional migration, live model and probabilistic applicability gates",
+        "type": "Source/route observation / deferred applicability",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0067",
+            "lines": "51–56"
+          },
+          {
+            "source": "M1A-M-0069",
+            "lines": "45–46"
+          },
+          {
+            "source": "M1A-M-0071",
+            "lines": "49–50"
+          },
+          {
+            "source": "M1A-M-0073",
+            "lines": "17–23"
+          },
+          {
+            "source": "M1A-M-0073",
+            "lines": "51–56"
+          }
+        ],
+        "statement": "Preserve distinct later owner Approach B selection with migration hold, proposed qualification tranche, live LLM/actual solver/consumer correspondence, and optional probabilistic implementation. Reconcile fresh actual branch/consumer/caller/serialization/operation/receipt inventory only under explicit separate engineering gate.",
+        "limits": "No S00/QF1, S12 adoption, integration or production move. Historic S12 25/110 proposal not adopted; subsequent conditional alternatives remain proposals. No universal model, live test or probability engine mandate.",
+        "relatedMF": [
+          "MF-A-0014",
+          "MF-A-0038",
+          "MF-A-0053",
+          "MF-A-0062",
+          "MF-A-0069",
+          "MF-A-0070",
+          "MF-A-0101",
+          "MF-A-0104",
+          "MF-A-0109",
+          "MF-A-0110"
+        ],
+        "route": "DEFERRED_APPLICABILITY",
+        "math_status": "PENDING",
+        "work": "DEFERRED",
+        "reactivate": "Upon owner-authorized selected engineering, live evaluation or probabilistic family with specific gates; no automatic migration."
+      },
+      "cluster": "evidence",
+      "canonical_anchor": "MF-A-0104",
+      "relation": "DEFERRED_RELATED",
+      "reason": "Live causality and migration need separate qualification",
+      "next_obligation": "Preserve engineering holds and optional probability profile",
+      "disposition": "PENDING",
+      "work": "DEFERRED"
+    },
+    {
+      "id": "MDP-S-B21-07",
+      "title": "Finite schema specification, coverage and induction theory dependence",
+      "stream": "S",
+      "ledger": "M1d-B21-semantic-items.json",
+      "blob": "b22882c71d63e064c940852fd01447bf4ff34889",
+      "original": {
+        "id": "MDP-S-B21-07",
+        "version": 1,
+        "title": "Finite schema specification, coverage and induction theory dependence",
+        "type": "Formalization problem",
+        "parents": [
+          "MF-03-06",
+          "MF-03-07",
+          "MF-04-03"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0099",
+            "lines": "19–23,33–39"
+          },
+          {
+            "source": "M1A-M-0100",
+            "lines": "27–34,48–52"
+          }
+        ],
+        "statement": "Separate specified family from generated instances and licensed schema. P(x)=x=0∨∃y x=s(y): base and step valid but ∀xP(x) fails in two-object model with s constant 0; PA-relative conclusion not refuted by non-PA model.",
+        "limits": "No blanket rejection of induction. Full second-order vs Henkin and first-order schema distinct. Infinite family coverage not inferred from finite testing.",
+        "relatedMF": [
+          "MF-A-0025",
+          "MF-A-0034",
+          "MF-A-0036",
+          "MF-A-0039",
+          "MF-A-0045",
+          "MF-A-0047"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against prior intake/canonical records; select M2 formalization only if distinct or needed"
+      },
+      "cluster": "inference",
+      "canonical_anchor": "MF-A-0034",
+      "relation": "RELATED_TO",
+      "reason": "Finite generated instances do not qualify induction theory",
+      "next_obligation": "Retain first-order and second-order distinction and OQ11 hold",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B21-11",
+      "title": "Grounded evidence, certainty and criterion contract",
+      "stream": "S",
+      "ledger": "M1d-B21-semantic-items.json",
+      "blob": "b22882c71d63e064c940852fd01447bf4ff34889",
+      "original": {
+        "id": "MDP-S-B21-11",
+        "version": 1,
+        "title": "Grounded evidence, certainty and criterion contract",
+        "type": "Formalization problem",
+        "parents": [
+          "MF-05-10",
+          "MF-06-02",
+          "MF-06-03",
+          "MF-06-09"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0101",
+            "lines": "67–76"
+          },
+          {
+            "source": "M1A-M-0102",
+            "lines": "13–29,53–57"
+          }
+        ],
+        "statement": "Separate fact, observation, evidence, confidence, necessity, proof and acceptance. PASS must imply property; FAIL implies negation only if separately sound; unknown neither. Self-support cycle without seed adds no evidence under finite positive grounded closure.",
+        "limits": "No inference of agent cognition or all cycles as defects. Distinguish partial profiling from full evaluation and incomplete search from proven failure.",
+        "relatedMF": [
+          "MF-A-0002",
+          "MF-A-0014",
+          "MF-A-0023",
+          "MF-A-0024",
+          "MF-A-0025",
+          "MF-A-0028",
+          "MF-A-0038",
+          "MF-A-0041",
+          "MF-A-0042",
+          "MF-A-0063",
+          "MF-A-0069"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against prior intake/canonical records; select M2 formalization only if distinct or needed"
+      },
+      "cluster": "evidence",
+      "canonical_anchor": "MF-A-0038",
+      "relation": "RELATED_TO",
+      "reason": "PASS/FAIL require independently sound polarity and premise evidence",
+      "next_obligation": "Separate authority and groundedness",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B21-12",
+      "title": "Epistemic novelty and model-set preservation",
+      "stream": "S",
+      "ledger": "M1d-B21-semantic-items.json",
+      "blob": "b22882c71d63e064c940852fd01447bf4ff34889",
+      "original": {
+        "id": "MDP-S-B21-12",
+        "version": 1,
+        "title": "Epistemic novelty and model-set preservation",
+        "type": "Formalization problem",
+        "parents": [
+          "MF-01-02",
+          "MF-06-01",
+          "MF-06-04",
+          "MF-06-05",
+          "MF-06-08",
+          "MF-06-10"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0097",
+            "lines": "17–23"
+          },
+          {
+            "source": "M1A-M-0102",
+            "lines": "31–42,48–57"
+          }
+        ],
+        "statement": "For fixed Γ,K and sound E⊆Cn_K(Γ), adding checked p already entailed but absent E strictly grows E without changing Mod_K(Γ) or closure. Distinguish new proof for existing claim, new occurrence, empirical evidence and admitted premise.",
+        "limits": "No global novelty or surprise inferred from absence. Prior 16 valuations/three rounds only; no all-formula closure enumeration.",
+        "relatedMF": [
+          "MF-A-0001",
+          "MF-A-0002",
+          "MF-A-0012",
+          "MF-A-0024",
+          "MF-A-0025",
+          "MF-A-0040",
+          "MF-A-0041",
+          "MF-A-0042",
+          "MF-A-0045"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against prior intake/canonical records; select M2 formalization only if distinct or needed"
+      },
+      "cluster": "inference",
+      "canonical_anchor": "MF-A-0001",
+      "relation": "SPECIALIZES_UNDER",
+      "reason": "Adding already entailed claim as checked record leaves model set unchanged",
+      "next_obligation": "Distinguish premise changes from materialization",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B24-01",
+      "title": "Naming coverage and finite enumerative completeness",
+      "stream": "S",
+      "ledger": "M1d-B24-semantic-items.json",
+      "blob": "816efe2bd26765b8eadea5064d984a67c9934b37",
+      "original": {
+        "id": "MDP-S-B24-01",
+        "version": 1,
+        "title": "Naming coverage and finite enumerative completeness",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-19-01",
+          "MF-19-02",
+          "MF-19-03",
+          "MF-19-04"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0115",
+            "lines": "11–27",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "In classical first-order identity calculus with n total names, D_n=∀x∨_i x=c_i; COM iff T derives D_n and INC iff T derives ¬D_n. Track covered, uncovered, mixed and inconsistent theories separately.",
+        "limits": "Finite names do not guarantee finite domain, nor unique names. Ordinary consistency compatible with n-inconsistency. Syntactic proof calculus assumptions; FOL reconstruction OQ11 conditional. Prior 65,536 families/393,216 formula-family profiles not replayed.",
+        "relatedMF": [
+          "MF-A-0001",
+          "MF-A-0011",
+          "MF-A-0012",
+          "MF-A-0025",
+          "MF-A-0028",
+          "MF-A-0049",
+          "MF-A-0051"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "cluster": "inference",
+      "canonical_anchor": "MF-A-0049",
+      "relation": "RELATED_TO",
+      "reason": "Named object coverage differs from domain coverage",
+      "next_obligation": "Retain FOL gate and mixed/inconsistent family distinction",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B24-05",
+      "title": "Exact recovery interval and relative complement",
+      "stream": "S",
+      "ledger": "M1d-B24-semantic-items.json",
+      "blob": "816efe2bd26765b8eadea5064d984a67c9934b37",
+      "original": {
+        "id": "MDP-S-B24-05",
+        "version": 1,
+        "title": "Exact recovery interval and relative complement",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-20-01",
+          "MF-20-02",
+          "MF-20-03",
+          "MF-20-05"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0116",
+            "lines": "11–19,25,65",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "Given P entails C in common W, p⊆c, exact supplement s iff p⊆s⊆(W\\c)∪p. Unique unconnected weakest supplement h=C→P, order-isomorphism to consequence interval; full finite power-set counts.",
+        "limits": "Original P must be known, not inferred from C alone. Independence means mutual nonimplication, not statistical independence; stronger joint conditions in examples; no unique syntactic supplement or known cause. 81 pairs/256 solutions historical.",
+        "relatedMF": [
+          "MF-A-0001",
+          "MF-A-0009",
+          "MF-A-0037",
+          "MF-A-0096",
+          "MF-A-0097",
+          "MF-A-0098"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "cluster": "recovery",
+      "canonical_anchor": "MF-A-0096",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "reason": "Same exact interval and weakest conditional component",
+      "next_obligation": "Retain independence and no original-source identity",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B24-10",
+      "title": "Hypothesis status, roles and consistent evidence refinement",
+      "stream": "S",
+      "ledger": "M1d-B24-semantic-items.json",
+      "blob": "816efe2bd26765b8eadea5064d984a67c9934b37",
+      "original": {
+        "id": "MDP-S-B24-10",
+        "version": 1,
+        "title": "Hypothesis status, roles and consistent evidence refinement",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-21-01",
+          "MF-21-02",
+          "MF-21-03",
+          "MF-21-04"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0117",
+            "lines": "11–19",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "Person/time-indexed open proposition differs from temporary assumption, explicit awareness and unsupported claim. For factive nonempty alternatives B containing actual world, open iff both truth and falsity possible; refinement preserves settled truth status.",
+        "limits": "Empty family conflict, not knowledge. Expansion/revision may reopen. Factivity/negation assumptions; no identification with actual human knowledge or four-valued ledger. Historical 240 profiles and 1,040 refinements.",
+        "relatedMF": [
+          "MF-A-0012",
+          "MF-A-0023",
+          "MF-A-0024",
+          "MF-A-0045",
+          "MF-A-0060",
+          "MF-A-0068"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "cluster": "inference",
+      "canonical_anchor": "MF-A-0012",
+      "relation": "SPECIALIZES_UNDER",
+      "reason": "Nonempty fixed alternatives preserve definite truth on refinement",
+      "next_obligation": "Distinguish assumptions, revision and factivity",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B24-13",
+      "title": "Discriminating observations and test selection",
+      "stream": "S",
+      "ledger": "M1d-B24-semantic-items.json",
+      "blob": "816efe2bd26765b8eadea5064d984a67c9934b37",
+      "original": {
+        "id": "MDP-S-B24-13",
+        "version": 1,
+        "title": "Discriminating observations and test selection",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-21-08",
+          "MF-21-09"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0117",
+            "lines": "37–41",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "Total deterministic observation settles open hypothesis for every possible outcome iff fibers homogeneous; finite library suffices iff every opposite-truth world pair separated by a selected test. Guaranteed selection is hitting-set feasibility/optimization.",
+        "limits": "Not noisy, unavailable or adaptive tests; test selection doesn't prove observation result; exhaustive cross-pair enumeration/library search can grow combinatorially, no performance claim.",
+        "relatedMF": [
+          "MF-A-0009",
+          "MF-A-0060",
+          "MF-A-0076",
+          "MF-A-0079",
+          "MF-A-0098",
+          "MF-A-0117"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "cluster": "observation",
+      "canonical_anchor": "MF-A-0009",
+      "relation": "SPECIALIZES_UNDER",
+      "reason": "Guaranteed discrimination iff fibers homogeneous",
+      "next_obligation": "Qualify hitting sets, noise and availability separately",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B26-11",
+      "title": "Computational DAG, observable claims and semantic answer probability",
+      "stream": "S",
+      "ledger": "M1d-B26-semantic-items.json",
+      "blob": "477dbacf25567a3cd6aff08008beab8d5941f107",
+      "original": {
+        "id": "MDP-S-B26-11",
+        "version": 1,
+        "title": "Computational DAG, observable claims and semantic answer probability",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-31-01",
+          "MF-31-02",
+          "MF-31-05"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0127",
+            "lines": "9–14",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "Separate weights, context, activation, probe, output token, semantic answer event, external fact and check receipt. Finite unrolled computation DAG not semantic or agent-control DAG.",
+        "limits": "Token normalization requires declared exhaustive semantic event map or residual mass; no hidden-state claims for closed APIs; output not independent belief proof.",
+        "relatedMF": [
+          "MF-A-0009",
+          "MF-A-0014",
+          "MF-A-0015",
+          "MF-A-0024",
+          "MF-A-0038",
+          "MF-A-0103"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "cluster": "evidence",
+      "canonical_anchor": "MF-A-0103",
+      "relation": "RELATED_TO",
+      "reason": "Semantic answer events differ from token normalization and internal belief",
+      "next_obligation": "Specify exhaustive outcome map and external check",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    }
+  ],
+  "source_reopens": [
+    {
+      "id": "M1A-M-0056",
+      "path": "docs/research/semantic-engine/S06-LR1-information-recovery-abduction-discovery.md",
+      "blob": "8da86d20f4ee4cd1bf884f7bd0978517eb035a1e",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "prior_state": "READ_PARTIAL",
+      "packet_state": "READ_TARGETED_B8_INTAKE",
+      "lines": "24–64",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-M-0057",
+      "path": "docs/research/semantic-engine/S06-S11-SKG16-supplement-reconciliation.md",
+      "blob": "7aeec8e4cdb3584019b3fbf9b7741209d82aac4e",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "prior_state": "READ_FOR_INTAKE",
+      "packet_state": "READ_TARGETED_B8_INTAKE",
+      "lines": "31–50",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-M-0066",
+      "path": "docs/research/semantic-engine/S09-LR1-llm-grounding-and-constrained-inference.md",
+      "blob": "8e37e0dca356c3e9e401f2907150cd30c05b801f",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "prior_state": "READ_PARTIAL",
+      "packet_state": "READ_TARGETED_B8_INTAKE",
+      "lines": "26–45",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-M-0068",
+      "path": "docs/research/semantic-engine/S10-LR1-neurosymbolic-integration.md",
+      "blob": "b5b0a7f1d9e59253a5633b8e5a8065291826c242",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "prior_state": "READ_PARTIAL",
+      "packet_state": "READ_TARGETED_B8_INTAKE",
+      "lines": "25–52",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-M-0114",
+      "path": "docs/research/semantic-engine/primary-examination/PE-18-U09-counterarguments-and-counterexamples.md",
+      "blob": "9ff035dd574e67bea2320d26feb14e71ba86e170",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "prior_state": "READ_PARTIAL",
+      "packet_state": "READ_TARGETED_B8_INTAKE",
+      "lines": "23–38",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-M-0115",
+      "path": "docs/research/semantic-engine/primary-examination/PE-19-U10-complete-enumerative-inductions.md",
+      "blob": "f0a05d7707506b8a76edad1cbe18eb38287c0816",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "prior_state": "READ_PARTIAL",
+      "packet_state": "READ_TARGETED_B8_INTAKE",
+      "lines": "21–34",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-M-0116",
+      "path": "docs/research/semantic-engine/primary-examination/PE-20-U11-information-recovery-problems.md",
+      "blob": "52ac270b6e432d54bfde4d5744b034c08df69543",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "prior_state": "READ_PARTIAL",
+      "packet_state": "READ_TARGETED_B8_INTAKE",
+      "lines": "9–32",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-M-0117",
+      "path": "docs/research/semantic-engine/primary-examination/PE-21-U12-meanings-of-hypothesis.md",
+      "blob": "4248c8be3760d60e2867daaf27fbc75015ecb859",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "prior_state": "READ_PARTIAL",
+      "packet_state": "READ_TARGETED_B8_INTAKE",
+      "lines": "29–42",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-M-0127",
+      "path": "docs/research/semantic-engine/primary-examination/PE-31-U31-standards-for-belief-representations-in-llms.md",
+      "blob": "475d639686a02659f1a8da79edff13ad1e433f0a",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "prior_state": "READ_PARTIAL",
+      "packet_state": "READ_TARGETED_B8_INTAKE",
+      "lines": "8–18",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-M-0011",
+      "path": "docs/audit-engine/AE-32B-graph-grounded-evidence-tools.md",
+      "blob": "65b4209e0b24c99c5acb666a84adc0ac21f753ff",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "prior_state": "METADATA_SCREENED_DEFERRED_WITH_TRIGGER",
+      "packet_state": "READ_TARGETED_B8_INTAKE",
+      "lines": "64–84",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0177",
+      "path": "docs/audit-engine/AE-32C-E8.7-Live-LLM-Graph-Utilization-Evaluation.md",
+      "blob": "2b05e621ac469f4740c9b4d054ee3ee91dc153da",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "METADATA_SCREENED_DEFERRED_WITH_TRIGGER",
+      "packet_state": "READ_TARGETED_B8_INTAKE",
+      "lines": "9–35",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0224",
+      "path": "docs/audit-engine/AE-32C-M7.5.13-Extractor-Execution-Evidence-and-Result-Reconciliation.md",
+      "blob": "e5d5364de70975b7f7b86ee3b4c5f570db472b9c",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "METADATA_SCREENED_DEFERRED_WITH_TRIGGER",
+      "packet_state": "READ_TARGETED_B8_INTAKE",
+      "lines": "25–43",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0226",
+      "path": "docs/audit-engine/AE-32C-M7.5.15-Typed-Evidence-Observations-and-Rule-Obligation-Binding.md",
+      "blob": "9e9413f552021600881a6daf77922be3d8c3a79b",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "METADATA_SCREENED_DEFERRED_WITH_TRIGGER",
+      "packet_state": "READ_TARGETED_B8_INTAKE",
+      "lines": "14–31",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0537",
+      "path": "docs/audit-engine/M7.5.42d-fem-scientific-evidence-source-inventory-and-verification-boundary.md",
+      "blob": "ff4e4960dbf586ba73d5afb41cd31ee6a2b819c0",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "METADATA_SCREENED_DEFERRED_WITH_TRIGGER",
+      "packet_state": "READ_TARGETED_B8_INTAKE",
+      "lines": "9–18",
+      "historical_route_unchanged": true
+    },
+    {
+      "id": "M1A-E-0612",
+      "path": "docs/decisions/ADR-037-evidence-state-and-verification-decision.md",
+      "blob": "99c31b1e57f0ef7910d6790a86c372c42eca217e",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "prior_state": "METADATA_SCREENED_DEFERRED_WITH_TRIGGER",
+      "packet_state": "READ_TARGETED_B8_INTAKE",
+      "lines": "10–34",
+      "historical_route_unchanged": true
+    }
+  ],
+  "source_overlay": {
+    "previous_distinct": 225,
+    "new_targeted": 6,
+    "cumulative_distinct": 231,
+    "metadata_only_before": 296,
+    "metadata_only_after": 290,
+    "no_reading_overlay": 781,
+    "original_rows": 1012
+  },
+  "open_issues": [
+    {
+      "id": "B8-LEAD-01",
+      "issue": "Bounded lexical or graph discovery cannot certify absence without relation-specific completeness; observational success may identify only a proxy.",
+      "route": "Reproduce current candidate, denominator, cutoff, independent-verification behavior under S00/QF before official OI change."
+    },
+    {
+      "id": "B8-LEAD-02",
+      "issue": "Exact recovery and causal identification are distinct; restricted expressivity and competing hypotheses may require explicit unresolved alternatives.",
+      "route": "Retain grammar, witness, background, scope and source history; no automatic remediation or unique cause."
+    },
+    {
+      "id": "B8-LEAD-03",
+      "issue": "Historical AE-32B/AE-32C reports distinguish observed extraction/linkage from semantic evidence; AE-11 necessary numerical checks are not a solver.",
+      "route": "Historical source finding only; inspect current implementation and independently verify targeted producer/consumer on selected gate."
+    },
+    {
+      "id": "B8-LEAD-04",
+      "issue": "Discovery evaluation estimands, arithmetic/infinite atomization, exact edition access and live/migration/probability applicability remain deferred.",
+      "route": "Retain all four original triggers; no new literature acquisition or engineering admission."
+    }
+  ],
+  "verification": {
+    "structural_assertions": [
+      "660 unique provisional groups all PENDING",
+      "169 unique canonical groups all PENDING",
+      "452 grouped historical routes retained",
+      "267 prior IDs unique",
+      "40 new disjoint IDs",
+      "19 ledger/register blobs match untruncated main tree",
+      "Original statements, limits, statuses and routing preserved",
+      "All 68 referenced canonical bodies resolve as PENDING",
+      "All selected relations and next obligations resolve",
+      "36 queued and 4 deferred with original triggers",
+      "Global 577 queued and 83 deferred",
+      "15 exact frozen source blobs verified",
+      "All 6 new reading overlays are residual metadata",
+      "1012 unique original source rows retained"
+    ],
+    "fixture_results": {
+      "groups": [
+        {
+          "name": "Exact recovery, independent supplements and interval isomorphism",
+          "cases": 9331,
+          "assertions": 14518,
+          "passed": 14518
+        },
+        {
+          "name": "Partition-restricted recovery versus exhaustive expressible sets",
+          "cases": 1371,
+          "assertions": 4194,
+          "passed": 4194
+        },
+        {
+          "name": "Observation fibers and hitting sets for guaranteed discrimination",
+          "cases": 34944,
+          "assertions": 69888,
+          "passed": 69888
+        },
+        {
+          "name": "Supplement selection with nonvacuity; competing explanation witnesses",
+          "cases": 17120,
+          "assertions": 34674,
+          "passed": 34674
+        },
+        {
+          "name": "Fiber-saturated inductive closure versus brute force",
+          "cases": 32768,
+          "assertions": 294912,
+          "passed": 294912
+        },
+        {
+          "name": "Discovery coverage, distinct head denominator and independent evaluation",
+          "cases": 2443,
+          "assertions": 4633,
+          "passed": 4633
+        },
+        {
+          "name": "Adversarial semantic and evidential identification",
+          "cases": 2,
+          "assertions": 9,
+          "passed": 9
+        }
+      ],
+      "total_cases": 97979,
+      "total_assertions": 422828
+    },
+    "limits": "Detached V8 finite investigation; no repository engine, prior artifact or historical workflow replay, external solver, library competition, native backend or CI. Not a general proof, statistical sample or external-world identification."
+  },
+  "guardrails": [
+    "No frozen candidate/source rewrites, canonical promotion or semantic merge.",
+    "No engineering, solver/backend activation or new literature in this internal reconciliation.",
+    "GROOVE hold and FOL OQ11/HP09-07 deferred trigger remain.",
+    "QF/S00 and engineering gates unchanged.",
+    "Research leads, no new current OI defect assertion or closure."
+  ]
+}
