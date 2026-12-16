@@ -187,3 +187,8 @@ No production code changes, new branch, official OI disposition, S12 freeze, QF/
 ## 2026-12-16 — M1d-B21 primary-examination residuals (part 1)
 
 [Report](source-intake/M1d-B21-semantic-extraction.md) · [machine ledger](source-intake/M1d-B21-semantic-items.json). First five S-RES-02 PE reports (01/03/04/05/06) fully screened for intake; 47 historical MF grouped routes preserved, 42 related atomic routes, 14 provisional groups (13 queued/1 deferred). G129/L129/S299=557 (484 queued/73 deferred); 143 source IDs with reading (80 full/63 partial), 29 unread texts/51 linked evidence deferred. 169/452 unchanged. PE05-D1 manuscript correction and source caveat, theory-relative consequence, substitution/binder, epistemic novelty and independence qualifications retained. Next B22 remaining S-RES-02 PE-07–12 subset. FOL trigger/GROOVE hold unchanged; no production changes.
+
+
+## 2026-12-16 — M1d-B22 primary-examination residuals (part 2)
+
+[Report](source-intake/M1d-B22-semantic-extraction.md) · [machine ledger](source-intake/M1d-B22-semantic-items.json). Six PE-07–12 reports targeted partial reads, 138 historical MF route-index rows preserved, 31 candidate related canonical routes, 19 provisional groups (17 queued/2 deferred). G129/L129/S318=576 (501 queued/75 deferred); 149 source IDs with reading (80 full/69 partial), 23 unread texts/51 evidence deferred. S-RES-02 zero unread queued texts, not full reading or qualification. PE07-D1/PE09-D1 and PE10–12 qualifications retained; 169/452 unchanged. Next B23 S-RES-03 PE-13/14/15/17/18. FOL trigger/GROOVE hold unchanged; no production changes.
