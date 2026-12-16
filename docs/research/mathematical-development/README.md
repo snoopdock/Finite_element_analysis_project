@@ -167,3 +167,8 @@ No production code changes, new branch, official OI disposition, S12 freeze, QF/
 ## 2026-12-16 — M1d-B17 SKG16 original research intake
 
 [Report](source-intake/M1d-B17-semantic-extraction.md) · [machine ledger](source-intake/M1d-B17-semantic-items.json). Three frozen original reports selected sections; 21 paper-local keys and seven deferred D routes reconciled; existing MF-A-0081–0091 retained, no new canonical ID. 16 local provisional groups (15 queued,1 deferred); G129/L129/S245=503 (435 queued/68 deferred), 120 source IDs with reading (57 full intake,63 partial), 52 unread semantic texts/51 linked evidence deferred. SG-P01–09 zero unread queued texts; next B18 S-RES-01 bounded packet residual subset. No proof qualification, original implementation replay, core S06/S11 closure, S12/QF/S00 or production changes. FOL trigger and GROOVE hold unchanged.
+
+
+## 2026-12-16 — M1d-B18 R5 packet and roadmap residuals (part 1)
+
+[Report](source-intake/M1d-B18-semantic-extraction.md) · [machine ledger](source-intake/M1d-B18-semantic-items.json). First seven frozen S-RES-01 texts fully screened for packet intake, historical 15 R5 reading-unit dispositions, 13 local SE-Q routes and ten existing grouped OI rows reconciled, no proof or OI status promotion. 15 local groups (14 queued/1 deferred); G129/L129/S260=518 (449 queued/69 deferred), 127 source IDs with reading (64 full intake/63 partial), 45 unread texts/51 evidence deferred. 169/452 unchanged. Next B19 S-RES-01 from S05 onward (11 remain); exact source/implementation/authority gates, FOL trigger and GROOVE hold retained. No production changes.
