@@ -795,6 +795,14 @@ F2J5_CLOSURE_ORIGINALS = {
 # OI-10 R4b and prior decision/acceptance documentation deltas.
 # P6f acceptance and P7.1a investigation-only documentation.
 # Preserve the failed census tree and its regression-scope consumer exactly.
+OI10_P7_1C_FIXTURE_PREDECESSOR_TREE = "67043f1ab25b690f32f1eabfd89d247be130d977"
+OI10_P7_1C_FIXTURE_ORIGINALS = {
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "d73c9a10d47461c1a895c2dc6ff325dcbd6f53ae",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "1b34d9e9047d3615a36c28247235723146009d76",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "97d6bfa55381bbd30fc2393f31644b69a8e2a82b",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "9ea6a98e95645d4ebecd0c2402c1a91f3c0b9459",
+}
+OI10_P7_1C_FIXTURE_ADDITIONS = {"docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1c.5-Residual-Fixture-Ownership-50135204482.md"}
 OI10_P7_1C_RESIDUAL_PREDECESSOR_TREE = "f4e0deaf85da428e1be8595c24d720bade998dd9"
 OI10_P7_1C_RESIDUAL_ORIGINALS = {
     "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "1f45bbd329cc119903363cbf5cc8f7e79d991c83",
@@ -2476,7 +2484,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2925
+EXPECTED_ENTRY_COUNT = 2926
 
 
 def blob_id(data):
@@ -2603,7 +2611,9 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
-    accepted_p7_1c_behavior = restore_rows(rows, OI10_P7_1C_RESIDUAL_ORIGINALS, OI10_P7_1C_RESIDUAL_ADDITIONS)
+    accepted_p7_1c_residual = restore_rows(rows, OI10_P7_1C_FIXTURE_ORIGINALS, OI10_P7_1C_FIXTURE_ADDITIONS)
+    assert git_tree(accepted_p7_1c_residual) == OI10_P7_1C_FIXTURE_PREDECESSOR_TREE
+    accepted_p7_1c_behavior = restore_rows(accepted_p7_1c_residual, OI10_P7_1C_RESIDUAL_ORIGINALS, OI10_P7_1C_RESIDUAL_ADDITIONS)
     assert git_tree(accepted_p7_1c_behavior) == OI10_P7_1C_RESIDUAL_PREDECESSOR_TREE
     accepted_oi16_c1 = restore_rows(accepted_p7_1c_behavior, OI10_P7_1C_BEHAVIOR_ORIGINALS, OI10_P7_1C_BEHAVIOR_ADDITIONS)
     assert git_tree(accepted_oi16_c1) == OI10_P7_1C_BEHAVIOR_PREDECESSOR_TREE
@@ -2938,6 +2948,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_p7_1c_fixture_reconstructed_residual_tree", OI10_P7_1C_FIXTURE_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1c_residual_reconstructed_behavior_tree", OI10_P7_1C_RESIDUAL_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1c_behavior_reconstructed_oi16_c1_tree", OI10_P7_1C_BEHAVIOR_PREDECESSOR_TREE)
     record_testsuite_property("oi16_c1_reconstructed_p7_1c_route_tree", OI16_C1_PREDECESSOR_TREE)

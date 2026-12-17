@@ -2276,3 +2276,402 @@ def test_p7_1c_4_label_registry_immutable_identity():
     p7_1c_expect_rejection(LabelRegistryError, lambda: b.resolve("probe"))
     p7_1c_expect_rejection(LabelRegistryError, lambda: LabelRegistry([rec, rec]))
     p7_1c_expect_rejection(FrozenInstanceError, lambda: setattr(rec, "target_id", "other"))
+
+
+# P7.1c.5: exact historical residual routes and evidence disposition.
+P7_1C_5_SCOPE = [
+    ["docs/audit-engine/regression-campaign/profile_p6f1_workload.py","6f0ffa1f1df5345171611bec1e6c6385e7bc661c",1,"isolated_observer_synthetic_frame","test_p7_1c_5_observer_rows",[["Observer",68,"self","rows",[["retain_candidate","__init__",77],["retain_candidate","row",157],["expose_candidate","row",160]]]],"164aeebdc1ce2aaffe46c75beb9beb2d3e1a60382e5fa0bd18c13f9cfd4314ca"],
+    ["providers/openai_compatible.py","bc03ba138d17cf20db0335a1cb7496b38b8c2d58",2,"production_provider_local_state","test_p7_1c_5_provider_budget_state",[["OpenAICompatibleProvider",241,"self","logical_calls",[["retain_candidate","__init__",283],["expose_candidate","total_calls",400]]],["OpenAICompatibleProvider",241,"self","max_tokens_per_call",[["retain_candidate","__init__",268],["expose_candidate","_effective_max_tokens",414]]]],"ba570a0e807759045f77f59e6e8676e637755e48604fb888a8e8c36843fbd712"],
+    ["scripts/audit_gap_detector_contract.py","9f78a34976a482a9e6a32ae7bc665abdc713b17a",1,"isolated_fixture_class","test_p7_1c_5_gap_script_response",[["StubResponse",16,"self","payload",[["retain_candidate","__init__",18],["expose_candidate","json",24]]]],"713afd6a4a5dac8c1c4296b06d65a81c14d8b77e52eb353f2ff4cf9f9881b39f"],
+    ["scripts/audit_stage3_5d_evidence_relevance.py","d96d2e4b67317262969102dc091630ddf0900f63",2,"isolated_fixture_class","test_p7_1c_5_evidence_relevance_script",[["StubProvider",9,"self","exhausted",[["retain_candidate","__init__",12],["expose_candidate","budget_exhausted",16]]],["StubParser",23,"self","parsed",[["retain_candidate","__init__",25],["expose_candidate","parse",28]]]],"b9b1d8ec1b3d3a8013edaf63e4117d90bd8c05ba6724aa7102d0e6046b043a96"],
+    ["scripts/audit_stage4_5c_validity_extractor.py","609815c4566218dd3d12f3efd024770b04dcd27b",2,"isolated_fixture_class","test_p7_1c_5_validity_extractor_script",[["StubProvider",7,"self","exhausted",[["retain_candidate","__init__",10],["expose_candidate","budget_exhausted",14]]],["StubProvider",7,"self","response",[["retain_candidate","__init__",9],["expose_candidate","generate",18]]]],"e8cfd09cd65308244e4a2f272b5bfada2adb4564eae7588f54707587f8a03df5"],
+    ["scripts/audit_stage5_final.py","76a24243b6bf750a7665717f162f2456706a36a0",1,"isolated_fixture_class","test_p7_1c_5_stage5_final_script",[["StubProvider",31,"self","exhausted",[["retain_candidate","__init__",34],["expose_candidate","budget_exhausted",44]]]],"4006cfabee19504c2fcca90d7c296f7f6a06423090190eff2fdda5ed6a720773"],
+    ["scripts/audit_stage5_targeted.py","912f569fa59f89efcff6323796d4672cd214415c",1,"isolated_fixture_class","test_p7_1c_5_stage5_targeted_script",[["StubProvider",23,"self","exhausted",[["retain_candidate","__init__",27],["expose_candidate","budget_exhausted",30]]]],"da44f9003addb9a4788051013ea4816adf03d46c943bdfa6e9a3a82fbc7b679e"],
+    ["scripts/audit_stage7_relationship_analyzer.py","171f12fc8c6f02e58cd16cf048015b039b92fe6d",1,"isolated_fixture_class","test_p7_1c_5_stage7_analyzer_script",[["StubProvider",25,"self","exhausted",[["retain_candidate","__init__",28],["expose_candidate","budget_exhausted",32]]]],"4571de2f1a4cce2de3b8e4bf213fd0fc71c0edd9d0402b234b370484faf1ca62"],
+    ["scripts/audit_stage7_relationship_service.py","9f72bc420f0bed1ed946b586b0eb869ec237790d",1,"isolated_fixture_class","test_p7_1c_5_stage7_service_script",[["StubProvider",23,"self","exhausted",[["retain_candidate","__init__",26],["expose_candidate","budget_exhausted",30]]]],"7cc1a957165331c7b16f4cf400214be2ec8ba853c9f68951ff609afa5ffb6fc8"],
+    ["tests/semantic_audit/test_ae31_report_only_diagnosis.py","d8e6da11b63dab0396de418e248dcd80fc284abc",1,"isolated_fixture_class","test_p7_1c_5_ae31_response_fixture",[["FakeResponse",348,"self","_data",[["retain_candidate","__init__",351],["expose_candidate","json",355]]]],"bcdd72c5370e04418a627b8436eab7634ee842d500a80ae951ec90b78b49ac8c"],
+    ["tests/semantic_audit/test_ae32c_endpoint_negotiation.py","08d9e123131875abf1056931eff702a0a9adcaef",1,"isolated_fixture_class","test_p7_1c_5_endpoint_response_fixture",[["FakeHTTPResponse",29,"self","data",[["retain_candidate","__init__",31],["expose_candidate","json",36]]]],"5c0b9caedf8c4fef2bc77ceddab3301eedc4022d4f05936d51aac2ae57fb2007"],
+    ["tests/semantic_audit/test_ae32c_patch4_incident_evaluation.py","9cdc1366edc0d77a768919e9ef3a8e8121067a99",1,"isolated_fixture_class","test_p7_1c_5_preflight_response_queue",[["PreflightFakeProvider",805,"self","responses",[["retain_candidate","__init__",810],["expose_candidate","chat",820],["expose_candidate","chat_with_response_tool",852]]]],"6a3d760b39525939ebaa14719dc67b271e2193d9fa8d92dcca395ce7775c523f"],
+    ["tests/semantic_graph/test_ae32c_github_publication.py","b90f97fcfebfeea16d8db38ac454c4d23cdb4064",1,"isolated_fixture_class","test_p7_1c_5_github_publication_fake_commits",[["FakeGitHub",17,"self","commits",[["retain_candidate","__init__",20],["expose_candidate","request",45],["retain_candidate","request",53]]]],"3ca4830eb2af8ef18abc6432d34172550f5561b08f505543a9b7378503024f35"],
+    ["tests/semantic_graph/test_e83_multi_backend_traversal.py","bfe6404e6e17e3bc009486db7435cc3321ba1030",3,"isolated_fixture_class","test_p7_1c_5_snap_graph_fixture",[["_SnapNode",200,"self","_id",[["retain_candidate","__init__",202],["expose_candidate","GetId",205]]],["_FakeTNEANet",222,"self","edge_values",[["retain_candidate","AddStrAttrDatE",253],["retain_candidate","AddIntAttrDatE",256],["expose_candidate","GetStrAttrDatE",271],["expose_candidate","GetIntAttrDatE",274]]],["_FakeTNEANet",222,"self","node_values",[["retain_candidate","AddStrAttrDatN",250],["expose_candidate","GetStrAttrDatN",268]]]],"357a86998e44540dc03d6540ee8526fac54b9a9fae7d5d7f8c8881f91af2695a"],
+    ["tests/semantic_graph/test_m7513_extractor_execution.py","6085237aa9b24002d253ddd825f61988e4ac3dd4",1,"isolated_fixture_class","test_p7_1c_5_committed_reader_fixture",[["_CommittedBytesReader",53,"self","blobs",[["retain_candidate","__init__",55],["expose_candidate","read_entry",62]]]],"5486a1e42fdf7805e9ad898f846f18f6301dc10951d14f76e3ba6de22fff9062"],
+    ["tests/semantic_graph/test_m7514_execution_obligation_reconciliation.py","daf61d0d105d87e9107b13671f6b454708a447be",1,"isolated_fixture_class","test_p7_1c_5_reconciliation_reader_fixture",[["Reader",96,"self","raw",[["retain_candidate","__init__",98],["expose_candidate","read_entry",106]]]],"fce03171388d3ee43e812f7070cb71fa66f2b7a54ef39af937d28f410ed99406"],
+    ["tests/semantic_graph/test_m7515_typed_evidence.py","f9d8809f3f49275a33c1d7dcdd47d0ccb863a9ab",1,"isolated_fixture_class","test_p7_1c_5_typed_evidence_reader_fixture",[["Reader",148,"self","files",[["retain_candidate","__init__",150],["expose_candidate","read_entry",157]]]],"0dda647eca1f1ffa6b3bffb2e1973299a2aa6cdf0de5a419347fb609baf80a94"],
+    ["tests/semantic_graph/test_m7525_cross_store_consistency.py","9b2aa1eb6cba91e478041193812f4835c4c4ede6",1,"deferred_integration","cross-store invalidation fixture requires dedicated integration profile",[["CrossStoreConsistencyFailureInjectionTests",14,"self","fixture",[["retain_candidate","setUp",16],["expose_candidate","_invalidate",22]]]],"50081ba1d25ad108aa80ba0f32acb568889abe99cb61c5c7362d1302c88825db"],
+    ["tests/semantic_graph/test_m7_5_38_a4_github_provenance.py","2d7e80eebb96961913224b9d35241507d0cab717",2,"isolated_fixture_class","test_p7_1c_5_provenance_http_fixtures",[["FakeResponse",190,"self","_payload",[["retain_candidate","__init__",195],["expose_candidate","json",199]]],["FakeSession",202,"self","responses",[["retain_candidate","__init__",204],["expose_candidate","get",214]]]],"5d5fff6d9284795b36b9198299f9c9fbf934c0a739745b8cdc5ef8a6a5f2d79a"],
+    ["tests/semantic_graph/test_m7_5_38_a4_github_store.py","b2556570084f8ae927e9a5e37363cdfd7af2068d",1,"isolated_fixture_class","test_p7_1c_5_github_store_response_fixture",[["Response",16,"self","payload",[["retain_candidate","__init__",20],["expose_candidate","json",23]]]],"3ea6556cf0cef5587b2eb02111b5fb4cca79002f25bc6e7b1e5c743ee78a4dd6"],
+    ["tests/semantic_graph/test_m7_5_38_a4_role_verification.py","04b9c8252ea8e973b5b32e1a03aacdc86eff8f27",1,"isolated_fixture_class","test_p7_1c_5_role_store_fixture",[["MemoryGitStore",486,"self","commit",[["retain_candidate","__init__",488],["retain_candidate","append",501],["expose_candidate","append",503]]]],"836d8e256187b7e6bd48b716cb1c9d7a65fcfc5830d5ee54ecca9f67adee354c"],
+    ["tests/semantic_graph/test_m7_5_38_git_ledger.py","5b1afd69d3a31ad13b0888576d44458d8dccf4c0",2,"isolated_fixture_class","test_p7_1c_5_git_ledger_fixture",[["MemoryGitStore",30,"self","commit",[["retain_candidate","__init__",35],["retain_candidate","append",52],["expose_candidate","append",54]]],["Response",287,"self","_payload",[["retain_candidate","__init__",289],["expose_candidate","json",293]]]],"cf22a7e038fdd08e6318e93e07c2a87bbb4bf32ecf200fa9f8a174a565e8c790"],
+    ["tests/semantic_graph/test_snap_worker_adapter.py","de89c43c6280376100599c86a0aab591782f6a21",1,"isolated_fixture_class","test_p7_1c_5_snap_process_fixture",[["_FakeProcess",144,"self","returncode",[["retain_candidate","__init__",157],["expose_candidate","poll",171],["retain_candidate","wait",174],["retain_candidate","terminate",180],["retain_candidate","kill",186]]]],"fb02b39700a61c4d3da95ff443714526bb3aa7dd95e2dd0a62d05d2ea8e49bfe"],
+    ["tests/semantic_high_assurance/test_policy_registry.py","d90d136362cf3f3ccc40602b445e71e042cd69b5",1,"isolated_fixture_class","test_p7_1c_5_denied_adapter_fixture",[["NeverRunAdapter",22,"self","_descriptor",[["retain_candidate","__init__",23],["expose_candidate","descriptor",25]]]],"6f0fe94b89bf8831667de0ae211aac1dcc969e4e154905c8909e65abadb40a12"],
+    ["tests/structural_organization/_f2k5d_neutral_prototype.py","2af1abc869ce4c58c5738f209f49dc847f706a46",1,"isolated_fixture_class","test_p7_1c_5_neutral_prototype_fixture",[["State",62,"self","pending",[["retain_candidate","__init__",80],["retain_candidate","begin",105],["expose_candidate","begin",106],["retain_candidate","commit",111]]]],"5392ee7a8b69c3e39ef6503c5a64e9a808dfb2f2c3f00a5803ae271369eae82e"],
+    ["tests/structural_organization/test_f2g3_detached_binding.py","c2f956554efc666dd196a417b6541dc787eb9943",1,"prior_integration_evidence","test_fresh_binding_frozen_registry_reuse_and_owned_publication",[["DetachedRunner",74,"self","_records",[["retain_candidate","__init__",78],["expose_candidate","record",82],["retain_candidate","_execute",182]]]],"313b6900c77a398c79ec3bedfacf7af823ad81528f0521061f2f752b45bc4532"],
+    ["tests/structural_organization/test_f2g3_r3_evidence_bundle.py","fa05d5897f6e473b2f9e4dc81f69aa7a2f30039b",1,"prior_integration_evidence","test_reader_refusal_prevents_publication_and_prior_record_survives",[["R3Runner",101,"self","_records",[["expose_candidate","evidence",104],["retain_candidate","_execute",212]]]],"d0c890f95000480b0c2b7287dc0389de8705e3f664bed10aaa00906855382139"],
+    ["tests/structural_organization/test_f2k6b2d2a_unified_producer.py","e4add8beddd1a6b3765839cc4d746edcc1ada3a4",1,"isolated_fixture_class","test_p7_1c_5_legacy_builder_fixture",[["LegacyBuilder",71,"self","_rows",[["retain_candidate","__init__",74],["expose_candidate","finish",83]]]],"7f95d9da9d5d852628da196566e6dc413274ec27cb4da5a801d6b155b26aa792"],
+    ["tests/test_cloudflare_native_tool_calls.py","d434db5f9e3764f37b225431510a0e2762f7da41",2,"isolated_fixture_class","test_p7_1c_5_cloudflare_native_fixtures",[["FakeResponse",18,"self","_payload",[["retain_candidate","__init__",20],["expose_candidate","json",26]]],["RawChunkResponse",1557,"self","chunks",[["retain_candidate","__init__",1560],["expose_candidate","iter_content",1565]]]],"a0e0cea2d56af801042f2a457178f5819259459bfa41d8f608bd7cdc269a9262"],
+    ["tests/test_cloudflare_provider_response_safety.py","d15c3aa36c7b5c28aa0fdeed762498d80ee42644",1,"isolated_fixture_class","test_p7_1c_5_cloudflare_safety_fixture",[["FakeResponse",6,"self","_payload",[["retain_candidate","__init__",8],["expose_candidate","json",13]]]],"f93bfa63997ea376d950c750cfa9f6eb017a8417736538bde5dc708e832c58d7"],
+    ["tests/test_provider_openai_compatible.py","318c05a9321935f6ff14c74cc11a33dcf5053e0e",1,"isolated_fixture_class","test_p7_1c_5_openai_response_fixture",[["FakeResponse",8,"self","_payload",[["retain_candidate","__init__",11],["expose_candidate","json",15]]]],"458be4c5a2af6e4a3fb6429d750d03b8adc1a4963be79727dd97781dab6bbd3e"],
+    ["tests/test_provider_response_limits.py","5ae2bff069b021cc22b6b403d51b4973f747b215",2,"isolated_fixture_class","test_p7_1c_5_response_limit_fixtures",[["FakeResponse",10,"self","payload",[["retain_candidate","__init__",12],["expose_candidate","json",18]]],["StreamResponse",39,"self","body",[["retain_candidate","__init__",42],["expose_candidate","iter_content",46]]]],"da4ee8ef5bcea50ef81e8ee1384df6485e407b2bd4128d86724e9748aa5bd9c1"],
+    ["tests/test_semantic_scholar_reliability.py","0677f37f9933d13dc9f0d5af388576a394af3284",1,"isolated_fixture_class","test_p7_1c_5_scholar_response_fixture",[["FakeResponse",7,"self","_data",[["retain_candidate","__init__",10],["expose_candidate","json",15]]]],"a211a9bcabe60a823f8a73adcda9e4f168e6babe43f1b81b45e0ab47026daec9"],
+    ["tools/ae32d_c3_executor.py","07caa90d2cf25bff7c3cd3a09d0e2509855ee25e",1,"tool_session_with_controlled_dependencies","test_p7_1c_5_c3_session_single_binding",[["C3ExecutionSession",191,"self","_investigator",[["retain_candidate","build_investigator",219],["expose_candidate","build_investigator",245]]]],"24626945d2c4f04f01be8f6a960fa18c0ca5c9842e224450f0bbbb9a1d0927cc"],
+]
+
+
+# P7.1c.5 fixture semantics. Execute only selected, pinned class definitions,
+# not the enclosing diagnostic script or test module. This is intentionally
+# isolated fixture behavior, never a native backend/production qualification.
+def p7_1c_5_fixture(index, names, **bindings):
+    import sys
+    from types import ModuleType
+    row = P7_1C_5_SCOPE[index]
+    path, blob = row[:2]
+    raw = git(ROOT, "cat-file", "blob", blob)
+    assert hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() == blob
+    tree = ast.parse(raw, filename=path)
+    selected = []
+    for name in names:
+        candidates = [n for n in ast.walk(tree) if isinstance(n, ast.ClassDef) and n.name == name]
+        lines = {slot[1] for slot in row[5] if slot[0] == name}
+        if lines:
+            candidates = [n for n in candidates if n.lineno in lines]
+        assert len(candidates) == 1, (path, name)
+        selected.append(candidates[0])
+    mod = ModuleType("_p7_1c_5_fixture_" + str(index))
+    mod.__dict__.update(bindings)
+    # Dataclasses may resolve annotations against their defining module.
+    assert mod.__name__ not in sys.modules
+    sys.modules[mod.__name__] = mod
+    try:
+        exec(compile(ast.Module(body=selected, type_ignores=[]), path, "exec", dont_inherit=True), mod.__dict__)
+    finally:
+        del sys.modules[mod.__name__]
+    return tuple(mod.__dict__[name] for name in names)
+
+
+def test_p7_1c_5_observer_rows(tmp_path):
+    from types import SimpleNamespace
+    (Observer,) = p7_1c_5_fixture(0, ["Observer"], GRAPH="audit_engine/semantic_audit/graph/",
+                                 TARGETS={}, WITNESS_CHILDREN=set(), perf_counter=lambda: 0.0)
+    a, b = Observer(tmp_path, tmp_path / "a.json", {}), Observer(tmp_path, tmp_path / "b.json", {})
+    frame = SimpleNamespace(f_back=None, f_code=SimpleNamespace(co_name="probe", co_filename="probe.py"), f_locals={})
+    row = a.row(frame, "probe.py", "probe")
+    row["calls"] = 2
+    assert a.row(frame, "probe.py", "probe") is row
+    assert b.row(frame, "probe.py", "probe")["calls"] == 0
+
+
+def test_p7_1c_5_provider_budget_state(monkeypatch):
+    from providers.openai_compatible import OpenAICompatibleProvider
+    monkeypatch.delenv("FEA_BENCHMARK_MODE", raising=False)
+    a = OpenAICompatibleProvider("openrouter", "fixture-key", "fixture-model", max_tokens_per_call=400, max_logical_calls=1)
+    b = OpenAICompatibleProvider("openrouter", "fixture-key", "fixture-model", max_tokens_per_call=800)
+    assert a.total_calls == b.total_calls == 0 and a._effective_max_tokens(None) == 400
+    assert b._effective_max_tokens(None) == 800 and a._effective_max_tokens(500) == 500
+    a.logical_calls += 1
+    assert a.total_calls == 1 and a.budget_exhausted()
+    assert b.total_calls == 0 and not b.budget_exhausted()
+
+
+def test_p7_1c_5_gap_script_response():
+    (C,) = p7_1c_5_fixture(2, ["StubResponse"])
+    p = {}
+    a, b = C(p), C({})
+    assert a.json() is p and b.json() is not p
+    p["seen"] = True
+    assert a.json()["seen"] and not b.json()
+
+
+def test_p7_1c_5_evidence_relevance_script():
+    P, C = p7_1c_5_fixture(3, ["StubProvider", "StubParser"])
+    a, b = P(exhausted=True), P()
+    assert a.budget_exhausted() and not b.budget_exhausted()
+    payload = {}
+    parser = C(payload)
+    assert parser.parse("probe") is payload and C({}).parse("probe") is not payload
+
+
+def test_p7_1c_5_validity_extractor_script():
+    (C,) = p7_1c_5_fixture(4, ["StubProvider"])
+    x, y = object(), object()
+    a, b = C(x, True), C(y)
+    assert a.budget_exhausted() and not b.budget_exhausted()
+    assert a.generate("probe") is x and b.generate("probe") is y
+    assert a.calls == b.calls == 1
+
+
+def p7_1c_5_exhaustion_fixture(index, name, args=()):
+    (C,) = p7_1c_5_fixture(index, [name], json=json)
+    a, b = C(*args), C(*args)
+    assert not a.budget_exhausted() and not b.budget_exhausted()
+    a.exhausted = True
+    assert a.budget_exhausted() and not b.budget_exhausted()
+
+
+def test_p7_1c_5_stage5_final_script():
+    p7_1c_5_exhaustion_fixture(5, "StubProvider")
+
+
+def test_p7_1c_5_stage5_targeted_script():
+    p7_1c_5_exhaustion_fixture(6, "StubProvider")
+
+
+def test_p7_1c_5_stage7_analyzer_script():
+    p7_1c_5_exhaustion_fixture(7, "StubProvider", ("{}",))
+
+
+def test_p7_1c_5_stage7_service_script():
+    p7_1c_5_exhaustion_fixture(8, "StubProvider", ("{}",))
+
+
+def p7_1c_5_response_fixture(index, name, args=(), kwargs=None):
+    (C,) = p7_1c_5_fixture(index, [name], json=json, REPO="fixture/repository")
+    payload = {"value": []}
+    a = C(*args, **({**(kwargs or {}), **({"payload": payload} if name != "FakeHTTPResponse" else {"data": payload})}))
+    assert a.json() is payload
+    a.json()["value"].append("probe")
+    assert payload["value"] == ["probe"]
+
+
+def test_p7_1c_5_ae31_response_fixture():
+    (C,) = p7_1c_5_fixture(9, ["FakeResponse"], json=json)
+    payload = {}
+    a, b = C(200, payload), C(200, {})
+    assert a.json() is payload and b.json() is not payload
+
+
+def test_p7_1c_5_endpoint_response_fixture():
+    p7_1c_5_response_fixture(10, "FakeHTTPResponse")
+
+
+def test_p7_1c_5_preflight_response_queue():
+    (C,) = p7_1c_5_fixture(11, ["PreflightFakeProvider"])
+    first, second = object(), object()
+    source = [first, second]
+    a, b = C(source), C(source)
+    source.clear()
+    assert a.chat([]) is first
+    assert a.chat_with_response_tool([], tool_definition={}) is second
+    assert b.chat([]) is first and not a.responses
+
+
+def test_p7_1c_5_github_publication_fake_commits():
+    (C,) = p7_1c_5_fixture(12, ["FakeGitHub"], REPO="fixture/repository", SOURCE="source")
+    a, b = C(), C()
+    root = "/repos/fixture/repository/git/commits"
+    created = a.request("POST", root, {"tree": "tree", "parents": ["source"]})["sha"]
+    assert a.request("GET", root + "/" + created) is a.commits[created]
+    assert created not in b.commits
+
+
+def test_p7_1c_5_snap_graph_fixture():
+    Node, C = p7_1c_5_fixture(13, ["_SnapNode", "_FakeTNEANet"])
+    a, b = C(), C()
+    assert Node(3).GetId() == 3
+    a.AddStrAttrDatN(3, "value", "name")
+    a.AddStrAttrDatE(4, "edge", "name")
+    a.AddIntAttrDatE(4, 9, "number")
+    assert a.GetStrAttrDatN(3, "name") == "value"
+    assert a.GetStrAttrDatE(4, "name") == "edge" and a.GetIntAttrDatE(4, "number") == 9
+    p7_1c_expect_rejection(KeyError, lambda: b.GetStrAttrDatN(3, "name"))
+    p7_1c_expect_rejection(KeyError, lambda: b.GetStrAttrDatE(4, "name"))
+
+
+def p7_1c_5_reader(index, name, retains):
+    (C,) = p7_1c_5_fixture(index, [name])
+    manifest = {"source_snapshot_id": "probe", "source_inventory": {"entries": [], "sha256": "digest"}}
+    payload = {"p": b"original"}
+    a = C(manifest, payload)
+    payload["p"] = b"changed"
+    assert a.read_entry("p") == (b"changed" if retains else b"original")
+    p7_1c_expect_rejection(KeyError, lambda: a.read_entry("missing"))
+
+
+def test_p7_1c_5_committed_reader_fixture():
+    p7_1c_5_reader(14, "_CommittedBytesReader", False)
+
+
+def test_p7_1c_5_reconciliation_reader_fixture():
+    p7_1c_5_reader(15, "Reader", True)
+
+
+def test_p7_1c_5_typed_evidence_reader_fixture():
+    p7_1c_5_reader(16, "Reader", False)
+
+
+def test_p7_1c_5_provenance_http_fixtures():
+    R, S = p7_1c_5_fixture(18, ["FakeResponse", "FakeSession"], REPO="fixture/repository")
+    payload = {}
+    response = R(payload=payload)
+    assert response.json() is payload
+    responses = [response]
+    a, b = S(responses), S(responses)
+    responses.clear()
+    assert a.get("fixture") is response and b.get("fixture") is response
+    p7_1c_expect_rejection(AssertionError, lambda: a.get("fixture"))
+
+
+def test_p7_1c_5_github_store_response_fixture():
+    p7_1c_5_response_fixture(19, "Response")
+
+
+def p7_1c_5_memory_store(index, response=False):
+    import threading
+    from audit_engine.decision_ledger.ledger import LedgerConflict, LedgerSnapshot
+    names = ["MemoryGitStore"] + (["Response"] if response else [])
+    classes = p7_1c_5_fixture(index, names, hashlib=hashlib, threading=threading,
+                             LedgerSnapshot=LedgerSnapshot, LedgerConflict=LedgerConflict,
+                             _sha=lambda value: hashlib.sha256(value).hexdigest())
+    a, b = classes[0](), classes[0]()
+    original = a.commit
+    result = a.append(expected_commit_sha=original, event_path="probe.json", event_bytes=b"probe")
+    assert result == a.commit and result != original and b.commit == original
+    p7_1c_expect_rejection(LedgerConflict, lambda: a.append(expected_commit_sha=original, event_path="other.json", event_bytes=b"x"))
+    assert a.commit == result
+    if response:
+        payload = {}
+        assert classes[1](payload).json() is payload
+
+
+def test_p7_1c_5_role_store_fixture():
+    p7_1c_5_memory_store(20)
+
+
+def test_p7_1c_5_git_ledger_fixture():
+    p7_1c_5_memory_store(21, True)
+
+
+def test_p7_1c_5_snap_process_fixture():
+    import threading
+    _, _, C = p7_1c_5_fixture(22, ["_FakeStdin", "_FakeStdout", "_FakeProcess"], threading=threading, json=json)
+    a, b = C(["fake"]), C(["fake"])
+    assert a.poll() is None and b.poll() is None
+    a.terminate()
+    assert a.poll() == -15 and b.poll() is None
+    b.kill()
+    assert b.poll() == -9 and a.poll() == -15
+    a.wait()
+    assert a.poll() == 0
+
+
+def test_p7_1c_5_denied_adapter_fixture():
+    (C,) = p7_1c_5_fixture(23, ["NeverRunAdapter"])
+    descriptor = object()
+    a, b = C(descriptor), C(object())
+    assert a.descriptor is descriptor and b.descriptor is not descriptor
+    p7_1c_expect_rejection(AssertionError, lambda: a.execute(None, None))
+
+
+def test_p7_1c_5_neutral_prototype_fixture():
+    from collections import deque
+    from dataclasses import dataclass
+    _, _, _, C = p7_1c_5_fixture(24, ["Pending", "Examination", "Hit", "State"], deque=deque, dataclass=dataclass)
+    a, b = C("a", 2, 5, 5), C("a", 2, 5, 5)
+    assert a.next_expansion() == ("a", 0)
+    pending = a.begin("token", "b")
+    assert a.pending is pending and b.pending is None
+    a.commit("value")
+    assert a.pending is None and a.steps[0].incidence is pending and not b.steps
+
+
+def test_p7_1c_5_legacy_builder_fixture():
+    (C,) = p7_1c_5_fixture(27, ["LegacyBuilder"])
+    a, b = C(), C()
+    value = object()
+    a.append_indexed(value, "token")
+    assert a.finish()[0] is value and not b.finish()
+    a.finish().clear()
+    assert not a.finish()
+
+
+def test_p7_1c_5_cloudflare_native_fixtures():
+    R, S = p7_1c_5_fixture(28, ["FakeResponse", "RawChunkResponse"])
+    payload = {}
+    assert R(payload).json() is payload
+    chunks = [b"a", b"b"]
+    a = S(chunks)
+    chunks.append(b"c")
+    assert list(a.iter_content()) == chunks
+
+
+def test_p7_1c_5_cloudflare_safety_fixture():
+    p7_1c_5_response_fixture(29, "FakeResponse")
+
+
+def test_p7_1c_5_openai_response_fixture():
+    p7_1c_5_response_fixture(30, "FakeResponse")
+
+
+def test_p7_1c_5_response_limit_fixtures():
+    R, S = p7_1c_5_fixture(31, ["FakeResponse", "StreamResponse"])
+    payload = {}
+    assert R(payload).json() is payload
+    body = bytearray(b"abc")
+    stream = S(body)
+    body[0] = ord("z")
+    assert b"".join(stream.iter_content(2)) == b"zbc"
+
+
+def test_p7_1c_5_scholar_response_fixture():
+    (C,) = p7_1c_5_fixture(32, ["FakeResponse"])
+    payload = {}
+    assert C(200, payload).json() is payload
+
+
+def test_p7_1c_5_c3_session_single_binding(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from tools import ae32d_c3_executor as module
+    calls = []
+    monkeypatch.setattr(module, "_validate_provider_profile", lambda provider, contract: calls.append(provider))
+    monkeypatch.setattr(module, "_runner_revision", lambda: "fixture-revision")
+    witness = object()
+    monkeypatch.setattr(module, "RepositoryInvestigator", lambda *args, **kwargs: witness)
+    contract = {"provider_name": "fixture", "model_name": "fixture", "source_commit_sha": "source",
+                "investigation_requirements": {"required_source_paths": [], "required_context_paths": [],
+                "required_context_target": "probe", "required_graph_target": "probe",
+                "required_graph_relation_types": ["CALLS"], "required_graph_direction": "outgoing"}}
+    session = module.C3ExecutionSession(contract, tmp_path, tmp_path, SimpleNamespace(), object(), None, SimpleNamespace())
+    provider = object()
+    assert session.build_investigator(provider) is witness and session._investigator is witness
+    assert calls == [provider]
+    p7_1c_expect_rejection(RuntimeError, lambda: session.build_investigator(provider))
+    assert calls == [provider]
+
+
+def test_p7_1c_5_residual_source_witnesses(record_testsuite_property):
+    # All previously deferred source bytes, exact directed routes and lexical
+    # class/method/span identities, including the three integration cases.
+    for path, blob, count, mode, probe, witnesses, route_digest in P7_1C_5_SCOPE:
+        assert git(ROOT, "rev-parse", "HEAD:" + path).decode("ascii").strip() == blob
+        raw = git(ROOT, "cat-file", "blob", blob)
+        assert hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() == blob
+        source = raw.decode("utf-8")
+        routes = []
+        accepted = alias_ledger_row(path, blob, source, routes)
+        route = ownership_route_ledger_row(path, blob, routes, accepted)
+        assert route[5] == count and route[7] == route_digest
+        tree = ast.parse(source, filename=path)
+        owners = {tuple(alias_span(n)): n for n in ast.walk(tree)
+                  if isinstance(n, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef))}
+        alias = alias_sites(source, path)
+        def key(r):
+            return (tuple(r[5][0]), r[5][1], r[5][2]) if r[5] else None
+        retain = {key(r) for r in routes if r[2] == "retain_candidate" and key(r)}
+        expose = {key(r) for r in routes if r[2] == "expose_candidate" and key(r)}
+        observed = []
+        for slot in sorted(retain & expose):
+            cls = owners[slot[0]]
+            methods = [[r[2], owners[tuple(alias[r[0]][1])].name, alias[r[0]][0][1]]
+                       for r in routes if key(r) == slot]
+            observed.append([cls.name, cls.lineno, slot[1], slot[2], methods])
+        assert observed == witnesses
+    assert len(P7_1C_5_SCOPE) == 34 and sum(r[2] for r in P7_1C_5_SCOPE) == 43
+    assert sum(r[2] for r in P7_1C_5_SCOPE if r[3] == "deferred_integration") == 1
+    assert sum(r[2] for r in P7_1C_5_SCOPE if r[3] == "prior_integration_evidence") == 2
+    assert sum(r[2] for r in P7_1C_5_SCOPE if r[3] not in {"deferred_integration", "prior_integration_evidence"}) == 40
+    record_testsuite_property("oi10_p7_1c_5_residual_scope", json.dumps({
+        "schema": "ae46/p7.1c.5/residual-scope/v1", "rows": P7_1C_5_SCOPE,
+        "fields": ["path", "blob", "slots", "mode", "probe_or_prior_case", "source_witnesses", "route_digest"],
+        "new_behavior_files": 31, "new_targeted_slots": 40,
+        "prior_integration_files": 2, "prior_integration_slots": 2,
+        "deferred_files": 1, "deferred_slots": 1, "runtime_qualified_by_scope_record": 0,
+    }, ensure_ascii=True, separators=(",", ":"), sort_keys=True))
