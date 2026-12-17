@@ -6,6 +6,7 @@ The source is the tracked Git object tree, not the working directory.
 import ast
 import base64
 import binascii
+from collections import Counter
 import hashlib
 import io
 import json
@@ -496,6 +497,13 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     assert decode_mutation_transport(envelope) == raw
     record_testsuite_property("oi10_p7_1b_mutation_candidates_transport",
         json.dumps(envelope, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    triage = mutation_route_triage(report)
+    assert triage["source_reviewed"] == 13
+    assert triage["routed"] == report["total_sites"]
+    assert triage["runtime_qualified"] == 0
+    summary = json.dumps(triage, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    assert len(summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
+    record_testsuite_property("oi10_p7_1b_mutation_route_triage", summary)
 
 
 def test_p7_1b_git_tree_not_workspace_control(tmp_path):
@@ -605,3 +613,187 @@ def test_p7_1b_transport_rejects_malformed_and_oversized():
             pass
         else:
             raise AssertionError("invalid census size accepted")
+
+
+# P7.1b next gate: exhaustive lexical routing, deliberately not effect resolution.
+TRIAGE_SCHEMA = "ae46/p7.1b/route-triage/v1"
+TRIAGE_MAX_SUMMARY_BYTES = 48 * 1024
+TRIAGE_SOURCE_REVIEW = {
+    ("graph_engine/model/semantic_graph.py", "b174b838bec42b8a34f721afc0b52ee8824dd975"): {
+        122: ("collection_method", "self.nodes.append", "graph_record_retention"),
+        168: ("collection_method", "missing_nodes.append", "local_diagnostic"),
+        173: ("collection_method", "missing_nodes.append", "local_diagnostic"),
+        178: ("computed_callee_or_receiver", "join", "nonmutating_string_join"),
+        188: ("collection_method", "self.edges.append", "graph_record_retention"),
+    },
+    ("audit_engine/semantic_audit/graph/builder.py", "deea00b87f0e32bc851ff7122375936d40863f5d"): {
+        17: ("attribute_store", "", "builder_instance_initialization"),
+        28: ("graph_method", "self.graph.add_node", "graph_mutation_invocation"),
+        49: ("graph_method", "self.graph.add_node", "graph_mutation_invocation"),
+        84: ("graph_method", "self.graph.add_edge", "graph_mutation_invocation"),
+        138: ("graph_method", "self.graph.add_node", "graph_mutation_invocation"),
+        151: ("graph_method", "self.graph.add_edge", "graph_mutation_invocation"),
+    },
+    ("audit_engine/semantic_audit/graph/analysis/memory.py", "ae0977ccddbb861de731976eb3fe9f1589b68707"): {
+        41: ("attribute_store", "", "registry_initialization"),
+        50: ("subscript_store", "", "retained_result_insertion"),
+    },
+}
+
+
+def triage_digest(value):
+    return hashlib.sha256(json.dumps(value, ensure_ascii=True,
+                          separators=(",", ":")).encode("ascii")).hexdigest()
+
+
+def triage_component(path, scope):
+    if scope == "tests":
+        return "test_infrastructure"
+    if scope == "tools_and_research":
+        return "tools_and_research"
+    if path.startswith("graph_engine/"):
+        return "neutral_graph_engine"
+    if path.startswith("audit_engine/semantic_audit/graph/backend/"):
+        return "graph_backend_boundary"
+    if path.startswith("audit_engine/semantic_audit/graph/analysis/"):
+        return "graph_analysis"
+    if path.startswith("audit_engine/semantic_audit/graph/"):
+        return "audit_graph_integration"
+    if path.startswith("audit_engine/"):
+        return "other_audit_engine"
+    return "other_tracked_python"
+
+
+def triage_receiver(site):
+    # A lexical receiver hint is not heap ownership or alias resolution.
+    kind, shape = site[4], site[7]
+    if kind == "possible_mutator_alias":
+        return "alias_unresolved"
+    if kind == "computed_callee_or_receiver":
+        return "computed_unresolved"
+    if kind == "dynamic_lookup_or_execution":
+        return "dynamic_unresolved"
+    if shape == "self" or shape.startswith(("self.", "self[]")):
+        return "self_spelling"
+    if shape == "cls" or shape.startswith(("cls.", "cls[]")):
+        return "cls_spelling"
+    if "." in shape or "[]" in shape:
+        return "other_qualified_spelling"
+    return "unqualified_or_other_spelling"
+
+
+def mutation_route_triage(report):
+    """Route every measured occurrence, preserving unresolved effects explicitly."""
+    rows = report["rows"]
+    assert len(rows) == report["python_files"]
+    paths = [r["path"] for r in rows]
+    assert paths == sorted(paths) and len(paths) == len(set(paths))
+    ledger = []
+    route_rows = []
+    routes = Counter()
+    roles = Counter()
+    kinds = Counter()
+    scopes = {}
+    reviewed_keys = set()
+    for row in rows:
+        sites = row["sites"]
+        assert row["ast_status"] == "parsed"
+        assert all(len(site) == 10 for site in sites)
+        assert len({tuple(site) for site in sites}) == len(sites)
+        assert triage_digest(sites) == row["site_sha256"]
+        row_counts = Counter(site[4] for site in sites)
+        assert row_counts == row["counts"]
+        kinds.update(row_counts)
+        scopes.setdefault(row["scope"], Counter()).update(row_counts)
+        assert row["call_count"] == row["unclassified_calls"] + sum(
+            row_counts[k] for k in (*MUTATION_GRAMMAR, "possible_mutator_alias",
+                                    "computed_callee_or_receiver"))
+        ledger.append([row["path"], row["blob"], row["site_sha256"]])
+        component = triage_component(row["path"], row["scope"])
+        known = TRIAGE_SOURCE_REVIEW.get((row["path"], row["blob"]), {})
+        labels = []
+        for site in sites:
+            kind = site[4]
+            receiver = triage_receiver(site)
+            role = "effect_unresolved"
+            if site[0] in known:
+                expected_kind, expected_callee, observed_role = known[site[0]]
+                if (kind, site[8]) == (expected_kind, expected_callee):
+                    key = (row["path"], row["blob"], site[0])
+                    assert key not in reviewed_keys
+                    reviewed_keys.add(key)
+                    role = observed_role
+            labels.append([component, kind, receiver, role])
+            routes["|".join((component, kind, receiver))] += 1
+            roles[role] += 1
+        route_rows.append([row["path"], row["blob"], row["site_sha256"],
+                           triage_digest(labels)])
+    assert triage_digest(ledger) == report["ledger_sha256"]
+    assert kinds == report["counts"]
+    assert scopes == report["scope_counts"]
+    total = sum(routes.values())
+    assert total == sum(roles.values()) == report["total_sites"]
+    assert sum(r["call_count"] for r in rows) == report["call_count"]
+    assert sum(r["unclassified_calls"] for r in rows) == report["unclassified_calls"]
+    assert sum(r["ordinary_name_stores"] for r in rows) == report["ordinary_name_stores"]
+    unresolved = roles["effect_unresolved"]
+    reviewed = len(reviewed_keys)
+    assert reviewed + unresolved == total
+    return {"schema": TRIAGE_SCHEMA, "commit": report["commit"], "tree": report["tree"],
+            "census_ledger_sha256": report["ledger_sha256"],
+            "route_label_ledger_sha256": triage_digest(route_rows),
+            "routed": total, "source_reviewed": reviewed,
+            "effect_unresolved": unresolved, "runtime_qualified": 0,
+            "unclassified_calls_outside_population": report["unclassified_calls"],
+            "ordinary_name_stores_outside_population": report["ordinary_name_stores"],
+            "route_counts": dict(sorted(routes.items())),
+            "role_counts": dict(sorted(roles.items())),
+            "limitations": ["lexical routing only; no receiver or ownership resolution",
+                "source-reviewed roles bound to exact path/blob/line/kind/callee",
+                "all other effects remain unresolved; no runtime qualification"]}
+
+
+def triage_fixture_report():
+    result = mutation_sites("self.graph.add_edge(a, b)\nitems.append(x)\nx += 1\nunknown()\n", "tests/control.py")
+    row = {**result, "path": "tests/control.py", "blob": "0" * 40,
+           "scope": "tests", "ast_status": "parsed",
+           "site_sha256": triage_digest(result["sites"])}
+    return {"rows": [row], "python_files": 1, "commit": "1" * 40, "tree": "2" * 40,
+            "ledger_sha256": triage_digest([[row["path"], row["blob"], row["site_sha256"]]]),
+            "counts": result["counts"], "scope_counts": {"tests": result["counts"]},
+            "total_sites": len(result["sites"]), "call_count": result["call_count"],
+            "unclassified_calls": result["unclassified_calls"],
+            "ordinary_name_stores": result["ordinary_name_stores"]}
+
+
+def test_p7_1b_triage_conservation_and_repeatability():
+    report = triage_fixture_report()
+    triage = mutation_route_triage(report)
+    assert triage == mutation_route_triage(report)
+    assert triage["routed"] == triage["effect_unresolved"] == 3
+    assert triage["source_reviewed"] == triage["runtime_qualified"] == 0
+    assert triage["unclassified_calls_outside_population"] == 1
+    assert triage["route_counts"] == {
+        "test_infrastructure|graph_method|self_spelling": 1,
+        "test_infrastructure|collection_method|other_qualified_spelling": 1,
+        "test_infrastructure|name_augassign|unqualified_or_other_spelling": 1,
+    }
+
+
+def test_p7_1b_triage_rejects_population_tampering():
+    valid = triage_fixture_report()
+    row = valid["rows"][0]
+    for invalid in (
+        {**valid, "total_sites": 4},
+        {**valid, "ledger_sha256": "0" * 64},
+        {**valid, "rows": [{**row, "site_sha256": "0" * 64}]},
+        {**valid, "rows": [{**row, "sites": row["sites"][:-1]}]},
+        {**valid, "rows": [{**row, "counts": {"graph_method": 3}}]},
+        {**valid, "unclassified_calls": 0},
+    ):
+        try:
+            mutation_route_triage(invalid)
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError("tampered mutation population accepted")
