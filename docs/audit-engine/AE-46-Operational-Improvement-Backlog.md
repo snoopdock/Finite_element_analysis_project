@@ -1938,3 +1938,8 @@ F2k.6D.3b measured refinement — both optional-native predecessor environments 
 ### 2026-12-17 — OI-16 C1 accepted; OI-10 P7.1c.3 candidate
 
 Run [50110528346](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/50110528346) passed 3,455 targeted and 60 engine tests; report 1.2 evidence independently reconstructed, route ledger unchanged. Resume ownership investigation with 21 pinned paired engine files (24 lexical slots), 16 deterministic behavior probe files (17 candidate slots), five deferred files and two unprobed slots in the construction-tools file. No production modification or ownership closure. Require G3.0.115 with separated investigation evidence; expected 3,471 targeted and 60 engine tests, no failures/errors/skips; full validation pending. See [P7.1c.3 report](AE-46-S1.21-OI-10-R4c.3-P7.1c.3-Paired-Ownership-Behavior-50110528346.md).
+
+
+### 2026-12-17 — P7.1c.3 accepted; P7.1c.4 residual candidate
+
+Run [50115750064](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/50115750064) passed 3,471 targeted and 60 independent engine tests, all 16 P7.1c.3 probes, no failures/errors/skips. P7.1c.4 pins all 58 repository-wide paired files/71 slots; nine new behavior probes in nine files target the remaining seven engine slots plus four adjacent production slots. This is 28 cumulative targeted slots across 24 files, not unrestricted qualification; SNAP cache uses simulated RPC, and non-engine 43 slots remain source-only. Preserve exact prior tree, no production changes; G3.0.115 with separated evidence expected 3,480 targeted + 60 independent tests. See [P7.1c.4 report](AE-46-S1.21-OI-10-R4c.3-P7.1c.4-Residual-Ownership-Behavior-50115750064.md).

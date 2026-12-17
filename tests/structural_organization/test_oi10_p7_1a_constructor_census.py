@@ -534,6 +534,13 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
         "rows": P7_1C_3_SCOPE, "source_files": 21, "candidate_probe_files": 16,
         "slots_targeted": 17, "runtime_qualified_by_scope_record": 0,
     }, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    record_testsuite_property("oi10_p7_1c_4_candidate_scope", json.dumps({
+        "schema": "ae46/p7.1c.4/candidate-scope/v1",
+        "fields": ["path", "blob", "paired_slots", "prior_targeted_slots", "new_targeted_slots", "probe", "scope_or_deferral"],
+        "rows": P7_1C_4_SCOPE, "source_files": 58, "paired_slots": 71,
+        "new_probe_files": 9, "new_targeted_slots": 11,
+        "cumulative_targeted_slots": 28, "runtime_qualified_by_scope_record": 0,
+    }, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
 
 
 def test_p7_1b_git_tree_not_workspace_control(tmp_path):
@@ -1733,6 +1740,12 @@ def ownership_population_summary(route_ledger, accepted, components):
     assert len(paired) == 21 and sum(r[2] for r in paired) == 24
     assert sum(bool(r[4]) for r in P7_1C_3_SCOPE) == 16
     assert sum(r[4] for r in P7_1C_3_SCOPE) == 17
+    assert [r[:2] + [r[5]] for r in route_ledger if r[5]] == [r[:3] for r in P7_1C_4_SCOPE]
+    assert len(P7_1C_4_SCOPE) == 58 and sum(r[2] for r in P7_1C_4_SCOPE) == 71
+    assert sum(r[3] for r in P7_1C_4_SCOPE) == 17 and sum(r[4] for r in P7_1C_4_SCOPE) == 11
+    assert sum(bool(r[4]) for r in P7_1C_4_SCOPE) == 9
+    assert all(r[3] + r[4] <= r[2] for r in P7_1C_4_SCOPE)
+    assert all(r[3] + r[4] == r[2] for r in P7_1C_4_SCOPE if r[0].startswith(("audit_engine/", "graph_engine/")))
     totals = Counter()
     for group in components.values():
         totals.update(group)
@@ -2010,3 +2023,256 @@ def test_p7_1c_3_verification_bridge_descriptor_identity():
     assert a.descriptor.verifier_id == "probe"
     adapter.descriptor.version = "2"
     assert a.descriptor.version == b.descriptor.version == "1"
+
+
+# Complete repository-wide paired-slot partition (accepted P7.1c.2 identities).
+P7_1C_4_SCOPE = [
+    ["analysis/gap_detector.py","a37fd79bf6f7cbdb0bab633d6aecb51cdfbf8867",1,0,1,"test_p7_1c_4_gap_detector_cache_alias","real cache path; simulated lookup"],
+    ["analysis/iteration_history.py","63f25f37c694fcd71999dbe50050504a1b5cb19a",1,0,1,"test_p7_1c_4_iteration_history_copy_and_live_view","real history ownership"],
+    ["audit_engine/semantic_audit/ae14/lexical.py","90a85b3ac1266722c760668570bd0ccfb68d6c01",1,1,0,"","prior probe, no extension"],
+    ["audit_engine/semantic_audit/ae32b/evidence_tools.py","c3f86da9cfb9a258e9a4866200c4db2bf61f55b1",3,1,2,"test_p7_1c_4_evidence_file_module_membership","real bounded repository snapshot"],
+    ["audit_engine/semantic_audit/ae32c/git_object_source.py","031a36dbc808d16c6cc5af472c79f86b0aa59b25",1,0,1,"test_p7_1c_4_git_object_verified_cache","real local Git object verification"],
+    ["audit_engine/semantic_audit/ae32c/investigator.py","02d89fd9f98e0488817c797adce2385f519b5c2f",1,0,1,"test_p7_1c_4_investigator_limits_identity","real investigator constructor; inert provider and evidence doubles"],
+    ["audit_engine/semantic_audit/evolution/impact.py","65c71bd1246735fd72367e5a9e19b52ef5d73d87",1,1,0,"","prior probe, no extension"],
+    ["audit_engine/semantic_audit/evolution/memory.py","08ed2eb5944fa2263e7432ddfe2ff55cd49eadcf",1,1,0,"","prior probe, no extension"],
+    ["audit_engine/semantic_audit/graph/backend/adapter_traversal.py","b004a3671501be2e4a8a39841a22eea3588e5fc9",1,0,1,"test_p7_1c_4_native_backend_identity_and_parity","real in-process SciPy traversal"],
+    ["audit_engine/semantic_audit/graph/backend/capability_registry.py","0e6bf5f15bee71ed14eddd54dd41838e7466681f",1,1,0,"","prior probe, no extension"],
+    ["audit_engine/semantic_audit/graph/backend/networkx_adapter.py","3b770bc3fb54820cd4190114e0fc8eab39003f93",1,1,0,"","prior probe, no extension"],
+    ["audit_engine/semantic_audit/graph/backend/scipy_adapter.py","023b66efe032f5878919c4789404e5d83a19edeb",1,0,1,"test_p7_1c_4_scipy_projection_ownership","real sparse projection"],
+    ["audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py","df66bcf305dbcac1430c3deccedf8cefe97ea303",1,0,1,"test_p7_1c_4_snap_audit_cache_transport_boundary","real cache method; simulated RPC; no worker qualification"],
+    ["audit_engine/semantic_audit/graph/builder.py","deea00b87f0e32bc851ff7122375936d40863f5d",1,1,0,"","prior probe, no extension"],
+    ["audit_engine/semantic_audit/graph/service.py","835eb3eaebe64135cc2bd3d9938598241e4e8b33",1,1,0,"","prior probe, no extension"],
+    ["audit_engine/semantic_audit/high_assurance/executable_witness.py","645d5f0aceeaddd23c874aedf6927e96cd401160",1,1,0,"","prior probe, no extension"],
+    ["audit_engine/semantic_audit/high_assurance/proof_artifact.py","61f0e689ec4e82226aa7c7cbac100b35fc7e20e9",1,1,0,"","prior probe, no extension"],
+    ["audit_engine/semantic_audit/high_assurance/registry.py","5ddd5ee8fea6984407e7c561b414671423b78324",1,1,0,"","prior probe, no extension"],
+    ["audit_engine/semantic_audit/high_assurance/unsat_proof.py","8b5601e6392d1dbb176e6022ec850e752599ce1b",1,1,0,"","prior probe, no extension"],
+    ["audit_engine/semantic_audit/high_assurance/verification_bridge.py","3c4cc6b3b84312db5324ebdcf3da7dfed68d1a7b",1,1,0,"","prior probe, no extension"],
+    ["audit_engine/semantic_audit/orchestration/profiles.py","cb3b2881db3f57152dbdcddf5c3c90f5623fc422",1,1,0,"","prior probe, no extension"],
+    ["audit_engine/semantic_audit/verification/registry.py","dbf1080b6e70b27f3d3ea91b9c7456978c14433e",1,1,0,"","prior probe, no extension"],
+    ["docs/audit-engine/regression-campaign/profile_p6f1_workload.py","6f0ffa1f1df5345171611bec1e6c6385e7bc661c",1,0,0,"","documented workload; source-only deferred"],
+    ["graph_engine/algorithms/bounded_traversal.py","8c20fdca919402b10226e01467889d90967ca8d1",2,2,0,"","prior probe, no extension"],
+    ["processing/label_registry.py","bd11f1804a4a81f5e7c88fc46bb0876a4747a365",2,0,2,"test_p7_1c_4_label_registry_immutable_identity","real immutable registry"],
+    ["providers/openai_compatible.py","bc03ba138d17cf20db0335a1cb7496b38b8c2d58",2,0,0,"","non-engine production; source-only deferred"],
+    ["scripts/audit_gap_detector_contract.py","9f78a34976a482a9e6a32ae7bc665abdc713b17a",1,0,0,"","diagnostic script; source-only deferred"],
+    ["scripts/audit_stage3_5d_evidence_relevance.py","d96d2e4b67317262969102dc091630ddf0900f63",2,0,0,"","diagnostic script; source-only deferred"],
+    ["scripts/audit_stage4_5c_validity_extractor.py","609815c4566218dd3d12f3efd024770b04dcd27b",2,0,0,"","diagnostic script; source-only deferred"],
+    ["scripts/audit_stage5_final.py","76a24243b6bf750a7665717f162f2456706a36a0",1,0,0,"","diagnostic script; source-only deferred"],
+    ["scripts/audit_stage5_targeted.py","912f569fa59f89efcff6323796d4672cd214415c",1,0,0,"","diagnostic script; source-only deferred"],
+    ["scripts/audit_stage7_relationship_analyzer.py","171f12fc8c6f02e58cd16cf048015b039b92fe6d",1,0,0,"","diagnostic script; source-only deferred"],
+    ["scripts/audit_stage7_relationship_service.py","9f72bc420f0bed1ed946b586b0eb869ec237790d",1,0,0,"","diagnostic script; source-only deferred"],
+    ["tests/semantic_audit/test_ae31_report_only_diagnosis.py","d8e6da11b63dab0396de418e248dcd80fc284abc",1,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/semantic_audit/test_ae32c_endpoint_negotiation.py","08d9e123131875abf1056931eff702a0a9adcaef",1,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/semantic_audit/test_ae32c_patch4_incident_evaluation.py","9cdc1366edc0d77a768919e9ef3a8e8121067a99",1,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/semantic_graph/test_ae32c_github_publication.py","b90f97fcfebfeea16d8db38ac454c4d23cdb4064",1,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/semantic_graph/test_e83_multi_backend_traversal.py","bfe6404e6e17e3bc009486db7435cc3321ba1030",3,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/semantic_graph/test_m7513_extractor_execution.py","6085237aa9b24002d253ddd825f61988e4ac3dd4",1,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/semantic_graph/test_m7514_execution_obligation_reconciliation.py","daf61d0d105d87e9107b13671f6b454708a447be",1,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/semantic_graph/test_m7515_typed_evidence.py","f9d8809f3f49275a33c1d7dcdd47d0ccb863a9ab",1,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/semantic_graph/test_m7525_cross_store_consistency.py","9b2aa1eb6cba91e478041193812f4835c4c4ede6",1,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/semantic_graph/test_m7_5_38_a4_github_provenance.py","2d7e80eebb96961913224b9d35241507d0cab717",2,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/semantic_graph/test_m7_5_38_a4_github_store.py","b2556570084f8ae927e9a5e37363cdfd7af2068d",1,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/semantic_graph/test_m7_5_38_a4_role_verification.py","04b9c8252ea8e973b5b32e1a03aacdc86eff8f27",1,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/semantic_graph/test_m7_5_38_git_ledger.py","5b1afd69d3a31ad13b0888576d44458d8dccf4c0",2,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/semantic_graph/test_snap_worker_adapter.py","de89c43c6280376100599c86a0aab591782f6a21",1,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/semantic_high_assurance/test_policy_registry.py","d90d136362cf3f3ccc40602b445e71e042cd69b5",1,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/structural_organization/_f2k5d_neutral_prototype.py","2af1abc869ce4c58c5738f209f49dc847f706a46",1,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/structural_organization/test_f2g3_detached_binding.py","c2f956554efc666dd196a417b6541dc787eb9943",1,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/structural_organization/test_f2g3_r3_evidence_bundle.py","fa05d5897f6e473b2f9e4dc81f69aa7a2f30039b",1,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/structural_organization/test_f2k6b2d2a_unified_producer.py","e4add8beddd1a6b3765839cc4d746edcc1ada3a4",1,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/test_cloudflare_native_tool_calls.py","d434db5f9e3764f37b225431510a0e2762f7da41",2,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/test_cloudflare_provider_response_safety.py","d15c3aa36c7b5c28aa0fdeed762498d80ee42644",1,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/test_provider_openai_compatible.py","318c05a9321935f6ff14c74cc11a33dcf5053e0e",1,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/test_provider_response_limits.py","5ae2bff069b021cc22b6b403d51b4973f747b215",2,0,0,"","test fixture / harness; source-only deferred"],
+    ["tests/test_semantic_scholar_reliability.py","0677f37f9933d13dc9f0d5af388576a394af3284",1,0,0,"","test fixture / harness; source-only deferred"],
+    ["tools/ae32d_c3_executor.py","07caa90d2cf25bff7c3cd3a09d0e2509855ee25e",1,0,0,"","tooling; source-only deferred"],
+]
+
+
+# P7.1c.4: residual engine slots and selected neighboring production boundaries.
+def test_p7_1c_4_evidence_file_module_membership(tmp_path):
+    from audit_engine.semantic_audit.ae32b.evidence_tools import RepositoryEvidenceTools, EvidenceToolError
+    first = tmp_path / "first"
+    second = tmp_path / "second"
+    first.mkdir()
+    second.mkdir()
+    (first / "alpha.py").write_text("def f():\n    return 1\n", encoding="utf-8")
+    (second / "beta.py").write_text("def g():\n    return 2\n", encoding="utf-8")
+    a = RepositoryEvidenceTools(first, graph_backend="reference", defer_graph_service=True)
+    b = RepositoryEvidenceTools(second, graph_backend="reference", defer_graph_service=True)
+    try:
+        assert a.file_nodes["alpha.py"] == a._resolve_node("alpha.py") == "file:alpha.py"
+        assert a.module_nodes["alpha"] == a._resolve_node("alpha") == "module:alpha"
+        assert a.graph.get_node("file:alpha.py") is not None
+        assert a.graph.get_node("module:alpha") is not None
+        assert "alpha.py" not in b.file_nodes and "alpha" not in b.module_nodes
+        p7_1c_expect_rejection(EvidenceToolError, lambda: b._resolve_node("alpha.py"))
+        p7_1c_expect_rejection(EvidenceToolError, lambda: b._resolve_node("alpha"))
+    finally:
+        a.close()
+        b.close()
+
+
+def test_p7_1c_4_git_object_verified_cache(tmp_path):
+    from audit_engine.semantic_audit.ae32c.git_object_source import GitObjectSourceProvider, GitObjectSourceError
+    def digest(value):
+        return hashlib.sha256((json.dumps(value, ensure_ascii=False, sort_keys=True,
+                                          separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")).hexdigest()
+    git(tmp_path, "init", "-q", "--template=")
+    git(tmp_path, "config", "user.name", "Ownership fixture")
+    git(tmp_path, "config", "user.email", "ownership@example.invalid")
+    path = tmp_path / "probe.py"
+    payload = b"answer = 1\n"
+    path.write_bytes(payload)
+    git(tmp_path, "add", "probe.py")
+    git(tmp_path, "-c", "commit.gpgsign=false", "commit", "-qm", "ownership fixture")
+    def ident(*args):
+        return git(tmp_path, *args).decode("ascii").strip()
+    commit = ident("rev-parse", "HEAD")
+    source = {"commit_oid": commit, "root_tree_oid": ident("rev-parse", "HEAD^{tree}"),
+              "commit_oid_algorithm": ident("rev-parse", "--show-object-format")}
+    entries = [{"path": "probe.py", "mode": "100644", "object_type": "blob",
+                "git_object_oid": ident("rev-parse", "HEAD:probe.py"),
+                "content_sha256": hashlib.sha256(payload).hexdigest()}]
+    manifest = {"manifest_schema": "ae32c/source-snapshot-manifest/v1",
+                "source": source, "source_snapshot_id": digest(source),
+                "source_inventory": {"entries": entries, "entry_count": 1, "sha256": digest(entries)},
+                "status": "VERIFIED", "verification": {"status": "VERIFIED"}}
+    manifest["manifest_sha256"] = digest(manifest)
+    a, b = GitObjectSourceProvider(tmp_path, manifest), GitObjectSourceProvider(tmp_path, manifest)
+    path.write_bytes(b"answer = 2\n")
+    assert a.coverage_report()["verified_blob_count"] == 0
+    data = a.read_entry("probe.py")
+    assert data == payload and a.read_entry("probe.py") is data
+    assert a.coverage_report()["verified_blob_count"] == 1
+    assert b.coverage_report()["verified_blob_count"] == 0
+    assert b.read_entry("probe.py") == payload
+    p7_1c_expect_rejection(GitObjectSourceError, lambda: a.read_entry("missing.py"))
+    assert a.coverage_report()["verified_blob_count"] == 1
+
+
+def test_p7_1c_4_investigator_limits_identity(tmp_path):
+    from dataclasses import FrozenInstanceError
+    from types import SimpleNamespace
+    from audit_engine.semantic_audit.ae32c.investigator import RepositoryInvestigator, InvestigationLimits
+    limits = InvestigationLimits(max_rounds=4, max_tokens_per_call=400, finalization_max_tokens_per_call=800)
+    def create(**kwargs):
+        return RepositoryInvestigator(tmp_path, SimpleNamespace(), evidence_tools=SimpleNamespace(),
+                                      clock=lambda: 0.0, id_factory=lambda: "ownership-probe", **kwargs)
+    a, b = create(limits=limits), create()
+    assert a.limits is limits and b.limits is not limits
+    assert a._response_token_limit(1) == 400
+    assert a._response_token_limit(4) == 800
+    p7_1c_expect_rejection(FrozenInstanceError, lambda: setattr(limits, "max_rounds", 9))
+    assert a.limits.max_rounds == 4
+
+
+def p7_1c_4_small_graph():
+    from audit_engine.semantic_audit.core.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge
+    graph = SemanticGraph()
+    for node in ("a", "b"):
+        graph.add_node(SemanticNode(node_id=node, entity_type="SoftwareModule"))
+    for relation in ("IMPORTS", "USES"):
+        graph.add_edge(SemanticEdge(source_id="a", target_id="b", relation_type=relation))
+    return graph
+
+
+def test_p7_1c_4_native_backend_identity_and_parity():
+    from audit_engine.semantic_audit.graph.backend.adapter_traversal import NativeAdapterGraphTraversalEngine
+    graph = p7_1c_4_small_graph()
+    engine = NativeAdapterGraphTraversalEngine(graph, "scipy", verify_parity=True)
+    try:
+        assert engine.backend_name == "scipy"
+        assert engine.graph is not graph
+        result = engine.walk("a", direction="outgoing", max_depth=1)
+        assert {(step.source_id, step.target_id, step.relation_type) for step in result.steps} == {
+            ("a", "b", "IMPORTS"), ("a", "b", "USES")}
+        assert engine.backend_name == "scipy"
+    finally:
+        engine.close()
+
+
+def test_p7_1c_4_scipy_projection_ownership():
+    from audit_engine.semantic_audit.graph.backend.scipy_adapter import SciPyAdapter
+    graph = p7_1c_4_small_graph()
+    a, b = SciPyAdapter(graph), SciPyAdapter(graph)
+    assert a.export() is a.backend_graph() is a.matrix
+    assert b.matrix is not a.matrix
+    assert a.neighbors("a") == ["b"]
+    assert int(a.matrix.sum()) == int(b.matrix.sum()) == 2
+    assert len(list(a.iter_native_edges())) == 2
+    a.matrix.data[0] = 3
+    assert int(b.matrix.sum()) == 2 and len(graph.edges) == 2
+    p7_1c_expect_rejection(ValueError, lambda: list(a.iter_native_edges()))
+
+
+def test_p7_1c_4_snap_audit_cache_transport_boundary():
+    from types import SimpleNamespace
+    from audit_engine.semantic_audit.graph.backend.snap_worker_adapter import SNAPWorkerAdapter, SNAPWorkerProtocolError
+    # Deliberately test the real cache/read API with a controlled RPC seam.
+    # This is not a Docker, transport-framing, or SNAP-native execution test.
+    adapter = SNAPWorkerAdapter.__new__(SNAPWorkerAdapter)
+    adapter._projection = SimpleNamespace(nodes=[None], edges=[])
+    adapter._audit_cache = None
+    adapter._edge_ids = {}
+    calls = []
+    def request(operation):
+        calls.append(operation)
+        return {"nodes": [{"id": "p", "metadata": {"items": [len(calls)]}}], "edges": []}
+    adapter._request = request
+    original = adapter._ensure_audit()
+    assert adapter._ensure_audit() is original and calls == ["audit"]
+    node = next(adapter.iter_native_nodes())
+    node["metadata"]["items"].append(99)
+    assert original["nodes"][0]["metadata"]["items"] == [1]
+    adapter.refresh_native_audit()
+    assert calls == ["audit", "audit"] and adapter._ensure_audit() is not original
+    assert next(adapter.iter_native_nodes())["metadata"]["items"] == [2]
+    adapter._request = lambda operation: {"nodes": [], "edges": []}
+    p7_1c_expect_rejection(SNAPWorkerProtocolError, adapter.refresh_native_audit)
+    assert adapter._audit_cache is None
+
+
+def test_p7_1c_4_gap_detector_cache_alias(monkeypatch):
+    from analysis.gap_detector import GapDetector
+    a, b = GapDetector({"gap_detection": {"wikipedia_pages": []}}), GapDetector({})
+    calls = []
+    def related(topic):
+        calls.append(topic)
+        return ["probe-topic"]
+    monkeypatch.setattr(a, "_fetch_related_topics", related)
+    monkeypatch.setattr("analysis.gap_detector.time.time", lambda: 101)
+    def reject(*args, **kwargs):
+        raise AssertionError("network must not be used on a cache hit")
+    monkeypatch.setattr("analysis.gap_detector.requests.get", reject)
+    first = a.fetch_wikipedia_taxonomy()
+    assert first and first is a.wiki_cache
+    assert a.fetch_wikipedia_taxonomy() is first and len(calls) == 1
+    assert b.wiki_cache == []
+
+
+def test_p7_1c_4_iteration_history_copy_and_live_view():
+    from analysis.iteration_history import IterationHistory
+    a, b = IterationHistory(), IterationHistory()
+    counts = {"probe": 2}
+    a.set_anomaly_counts(counts)
+    counts["probe"] = 9
+    assert a.get_anomaly_counts() == {"probe": 2}
+    a.get_anomaly_counts()["probe"] = 7
+    assert a.get_anomaly_counts() == {"probe": 2}
+    a.to_dict()["anomaly_counts"]["probe"] = 3
+    assert a.get_anomaly_counts() == {"probe": 3}
+    assert b.get_anomaly_counts() == {}
+
+
+def test_p7_1c_4_label_registry_immutable_identity():
+    from processing.label_registry import LabelRegistry, LabelRecord, LabelRegistryError
+    from dataclasses import FrozenInstanceError
+    rec = LabelRecord("probe", "equation", "eq:probe")
+    entries = [rec]
+    a, b = LabelRegistry(entries), LabelRegistry([])
+    entries.clear()
+    assert a.records == (rec,) and a.resolve("probe") is rec
+    assert a.target_ids == frozenset({"probe"}) and a.labels == frozenset({"eq:probe"})
+    p7_1c_expect_rejection(LabelRegistryError, lambda: b.resolve("probe"))
+    p7_1c_expect_rejection(LabelRegistryError, lambda: LabelRegistry([rec, rec]))
+    p7_1c_expect_rejection(FrozenInstanceError, lambda: setattr(rec, "target_id", "other"))
