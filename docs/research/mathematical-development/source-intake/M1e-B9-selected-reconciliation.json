@@ -1,0 +1,1499 @@
+{
+  "schema": "MDP-M1e-B9-reconciliation/v1",
+  "baseline": "57d9a856186f1b82d83f24207f3e1d5967925d02",
+  "baseline_tree": "856c486886f71fca56e176138e4dd7cc3ef48fa4",
+  "stage1_read_only": "e031c57f409aed4b214a9e7086587a4445aa16b6",
+  "counts": {
+    "new": 27,
+    "cumulative": 334,
+    "remaining": 326,
+    "streams": {
+      "L": 4,
+      "S": 23
+    },
+    "work": {
+      "QUEUED_FOR_M1E_M2": 23,
+      "DEFERRED_WITH_TRIGGER": 3,
+      "DEFERRED": 1
+    },
+    "relations": {
+      "RELATED_TO": 19,
+      "DEFERRED_RELATED": 4,
+      "EQUIVALENT_UNDER_COMPONENT": 2,
+      "SPECIALIZES_UNDER": 2
+    },
+    "clusters": {
+      "argumentation": 3,
+      "epistemic": 4,
+      "maintenance": 10,
+      "revision": 5,
+      "modal": 5
+    },
+    "global": {
+      "provisional": 660,
+      "canonical": 169,
+      "historical": 452,
+      "queued": 577,
+      "deferred": 83
+    }
+  },
+  "inputs": [
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1c-B04-logic-items.json",
+      "blob": "98fca4a662351097eae683fa04238f98c8862ac9"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B05-semantic-items.json",
+      "blob": "e9d343d80428426db0dc60c18a0a3811ac2ebc72"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B18-semantic-items.json",
+      "blob": "dc34be1b95ade6d1bcd05d08d8447723b037899f"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B19-semantic-items.json",
+      "blob": "8465cbb444b8f3aba7a6a4f1c4c998627cc12f14"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B20-semantic-items.json",
+      "blob": "eed06d95dd970ccac5390695534276659f0ee703"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B22-semantic-items.json",
+      "blob": "2a01a05f54c46802c46f3a2d1ad85f60c48836f1"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B25-semantic-items.json",
+      "blob": "1f060aa6f2ad6c62a272835b89d4930f1ba497db"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B26-semantic-items.json",
+      "blob": "477dbacf25567a3cd6aff08008beab8d5941f107"
+    }
+  ],
+  "canonical_register": {
+    "blob": "41ca05c7a142d17480a1e364ac36058201551842"
+  },
+  "records": [
+    {
+      "id": "MDP-L-B04-17",
+      "title": "Defense operator and extension definitions",
+      "stream": "L",
+      "ledger": "M1c-B04-logic-items.json",
+      "blob": "98fca4a662351097eae683fa04238f98c8862ac9",
+      "original": {
+        "id": "MDP-L-B04-17",
+        "version": 1,
+        "type": "Argumentation / definition",
+        "title": "Defense operator and extension definitions",
+        "locators": [
+          {
+            "source": "GLB-IX",
+            "lines": "1071"
+          },
+          {
+            "source": "GLB-IX",
+            "lines": "1077"
+          },
+          {
+            "source": "GLB-IX",
+            "lines": "1087"
+          }
+        ],
+        "statement": "For finite argument graph (A,R), D(S)={a:∀b(bRa⇒∃c∈S cRb)}. Conflict-free: no internal attack. Admissible: conflict-free and S⊆D(S). Complete: admissible and S=D(S). Preferred: inclusion-maximal admissible. Stable: conflict-free and attacks every outsider.",
+        "limits": "Historical Dung semantics; graph-relative argument acceptance not premise truth or authority. Attacks must be independently scoped; incomplete objections limit conclusions.",
+        "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0002",
+          "MF-A-0043",
+          "MF-A-0079"
+        ],
+        "relatedPrior": [
+          "MDP-L-B02-07"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+      },
+      "cluster": "argumentation",
+      "canonical_anchor": "MF-A-0043",
+      "relation": "RELATED_TO",
+      "reason": "Defense operator is not Horn rule scheduling; conflict freedom and admissibility are separate predicates.",
+      "next_obligation": "Formalize all extension predicates; check nonempty family before skeptical claims.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B04-18",
+      "title": "Grounded defense iteration and least complete extension",
+      "stream": "L",
+      "ledger": "M1c-B04-logic-items.json",
+      "blob": "98fca4a662351097eae683fa04238f98c8862ac9",
+      "original": {
+        "id": "MDP-L-B04-18",
+        "version": 1,
+        "type": "Fixed point / argumentation",
+        "title": "Grounded defense iteration and least complete extension",
+        "locators": [
+          {
+            "source": "GLB-IX",
+            "lines": "1071"
+          },
+          {
+            "source": "GLB-IX",
+            "lines": "1077"
+          },
+          {
+            "source": "GLB-IX",
+            "lines": "1087"
+          },
+          {
+            "source": "GLB-IX",
+            "lines": "1114"
+          }
+        ],
+        "statement": "D is monotone under subset order: any defender in S remains in supersets. On finite A, iteration from ∅ ascends and stabilizes. Historical Dung result identifies grounded extension as least complete extension, hence intersection of complete extensions.",
+        "limits": "Monotone iteration fixed graph only; identification with complete extensions needs admissibility proof, not monotonicity alone. No independent theorem qualification.",
+        "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0002",
+          "MF-A-0042",
+          "MF-A-0043"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-12",
+          "MDP-L-B02-07"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+      },
+      "cluster": "argumentation",
+      "canonical_anchor": "MF-A-0002",
+      "relation": "RELATED_TO",
+      "reason": "Finite monotone iteration is shared component; grounded admissibility and least complete extension are additional.",
+      "next_obligation": "Prove defense preserves admissibility and establish least complete result in declared AF.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B04-21",
+      "title": "Nonmonotone revision across attack graphs",
+      "stream": "L",
+      "ledger": "M1c-B04-logic-items.json",
+      "blob": "98fca4a662351097eae683fa04238f98c8862ac9",
+      "original": {
+        "id": "MDP-L-B04-21",
+        "version": 1,
+        "type": "Graph / evolution",
+        "title": "Nonmonotone revision across attack graphs",
+        "locators": [
+          {
+            "source": "GLB-IX",
+            "lines": "1077"
+          },
+          {
+            "source": "GLB-IX",
+            "lines": "1088"
+          },
+          {
+            "source": "GLB-IX",
+            "lines": "1115"
+          }
+        ],
+        "statement": "Grounded acceptance is not monotone under graph extension: isolated A gives {A}; add B→A gives {B}; add C→B gives {A,C}. Fixed-graph monotonicity of D does not imply monotonicity across versions.",
+        "limits": "Historical example; preserve original and current dispositions separately, revalidate after evidence/attack changes. No generic incremental algorithm claim.",
+        "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0061",
+          "MF-A-0070",
+          "MF-A-0080"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-22",
+          "MDP-L-B02-23"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+      },
+      "cluster": "argumentation",
+      "canonical_anchor": "MF-A-0061",
+      "relation": "RELATED_TO",
+      "reason": "Graph edits can retract grounded acceptance independently of receipt-origin removal.",
+      "next_obligation": "Pin attack graph version; compare full recomputation across revisions; do not infer incremental update soundness.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B04-27",
+      "title": "Epistemic status product and conflict diagnosis",
+      "stream": "L",
+      "ledger": "M1c-B04-logic-items.json",
+      "blob": "98fca4a662351097eae683fa04238f98c8862ac9",
+      "original": {
+        "id": "MDP-L-B04-27",
+        "version": 1,
+        "type": "Logic / open research",
+        "title": "Epistemic status product and conflict diagnosis",
+        "locators": [
+          {
+            "source": "GLB-IX",
+            "lines": "1083"
+          },
+          {
+            "source": "GLB-IX",
+            "lines": "1087"
+          },
+          {
+            "source": "GLB-IX",
+            "lines": "1090–1091"
+          },
+          {
+            "source": "GLB-IX",
+            "lines": "1113"
+          },
+          {
+            "source": "GLB-IX",
+            "lines": "1117"
+          }
+        ],
+        "statement": "Represent verification status, support coverage, argumentation label, authority, freshness and execution status as distinct typed coordinates. Checked contrary claims under common semantics trigger diagnosis; missing support is not negation.",
+        "limits": "Paraconsistent/modal/epistemic calculi deferred; no general truth algebra selected, no explosion from conflicting evidence and no arbitrary priority. Scope mismatch may not be contradiction.",
+        "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0010",
+          "MF-A-0023",
+          "MF-A-0038",
+          "MF-A-0054",
+          "MF-A-0068"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-15",
+          "MDP-L-B03-17"
+        ],
+        "route": "DEFERRED_RESEARCH_PROFILE",
+        "math_status": "PENDING",
+        "work": "DEFERRED_WITH_TRIGGER",
+        "reactivate": "Reopen primary sources and qualify profile at M1e or selected M2–M4."
+      },
+      "cluster": "epistemic",
+      "canonical_anchor": "MF-A-0023",
+      "relation": "DEFERRED_RELATED",
+      "reason": "Independent two-sign evidence projection is one coordinate, not product of verification/authority/coverage.",
+      "next_obligation": "Preserve exact original trigger; specify product domains before conflict diagnosis.",
+      "disposition": "PENDING",
+      "work": "DEFERRED_WITH_TRIGGER"
+    },
+    {
+      "id": "MDP-S-B05-05",
+      "title": "Explicit out-assumptions and exactly-one boundary",
+      "stream": "S",
+      "ledger": "M1d-B05-semantic-items.json",
+      "blob": "e9d343d80428426db0dc60c18a0a3811ac2ebc72",
+      "original": {
+        "id": "MDP-S-B05-05",
+        "version": 1,
+        "title": "Explicit out-assumptions and exactly-one boundary",
+        "type": "Proposition / counterexample",
+        "parents": [
+          "MF-09-13",
+          "MF-30-09"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "466–467,1564–1565"
+          },
+          {
+            "source": "M1A-M-0061",
+            "lines": "32–35"
+          }
+        ],
+        "statement": "For m alternative tokens, pairwise nogoods forbid co-selection (at most one), but the empty environment remains good unless separately excluded. Exactly-one requires an explicit completion/existence condition. An absence guard bad←a AND not-accepted(b) may fire on {a} but cease on {a,b}; not monotone support.",
+        "limits": "Do not equate absent assumption, explicit negative token or default. Historical LTMS completion semantics not adopted; general nonmonotonic calculus deferred.",
+        "relatedMF": [
+          "MF-A-0028",
+          "MF-A-0063",
+          "MF-A-0068"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete atomic and historical bodies at M1e; formalize remaining distinct obligation at M2."
+      },
+      "cluster": "maintenance",
+      "canonical_anchor": "MF-A-0064",
+      "relation": "RELATED_TO",
+      "reason": "Nogoods impose exclusion, not existence; absence guard breaks monotone raw-support profile.",
+      "next_obligation": "Explicit completion/admission condition and exact context semantics.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B05-06",
+      "title": "Nonmonotone foundedness and local repair limits",
+      "stream": "S",
+      "ledger": "M1d-B05-semantic-items.json",
+      "blob": "e9d343d80428426db0dc60c18a0a3811ac2ebc72",
+      "original": {
+        "id": "MDP-S-B05-06",
+        "version": 1,
+        "title": "Nonmonotone foundedness and local repair limits",
+        "type": "Open research profile",
+        "parents": [
+          "MF-28-04",
+          "MF-29-06"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "1445–1446,1497–1498"
+          },
+          {
+            "source": "M1A-M-0061",
+            "lines": "18–19"
+          }
+        ],
+        "statement": "Under the historical restricted stable-reduct semantics, a←not a has no stable founded labeling; a←not b,b←not a has two and synchronous updates can oscillate. Local frozen-cone infeasibility need not imply global infeasibility: F←not H,H←not F, old {F}, add G←F,not G; global {H} remains stable.",
+        "limits": "Historical 988 programs and 81 additions not rerun. Stable reduct is not automatically Doyle SL/CP semantics. No general signed/default scheduling or repair theorem; defer exact profile.",
+        "relatedMF": [
+          "MF-A-0041",
+          "MF-A-0066",
+          "MF-A-0070"
+        ],
+        "route": "DEFERRED_RESEARCH_PROFILE",
+        "math_status": "PENDING",
+        "work": "DEFERRED_WITH_TRIGGER",
+        "reactivate": "Reopen exact historical and primary sources if selected profile requires; preserve distinct semantics and qualification gates."
+      },
+      "cluster": "maintenance",
+      "canonical_anchor": "MF-A-0041",
+      "relation": "DEFERRED_RELATED",
+      "reason": "Positive rank-foundedness within reduct does not justify stable-model choice, local repair or CP semantics.",
+      "next_obligation": "Activate only for selected signed/default profile; establish candidate coverage and update strategy.",
+      "disposition": "PENDING",
+      "work": "DEFERRED_WITH_TRIGGER"
+    },
+    {
+      "id": "MDP-S-B05-08",
+      "title": "Partial signed-rule activation over completions",
+      "stream": "S",
+      "ledger": "M1d-B05-semantic-items.json",
+      "blob": "e9d343d80428426db0dc60c18a0a3811ac2ebc72",
+      "original": {
+        "id": "MDP-S-B05-08",
+        "version": 1,
+        "title": "Partial signed-rule activation over completions",
+        "type": "Proposition / three-way boundary",
+        "parents": [
+          "MF-29-04"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "1491–1492"
+          }
+        ],
+        "statement": "For disjoint required and forbidden literal sets and partial acceptance assignment with independent total completions, a rule is definitely enabled iff every completion satisfies its signed body; definitely disabled iff none does; otherwise unresolved. If required/forbidden slots can vary, a partial label cannot always establish a verdict.",
+        "limits": "Historical 729 profiles (125 valid,386 invalid,218 deferred) not rerun. Consistency constraints may restrict completions; transient NIL not an object truth value. No adoption of default negation.",
+        "relatedMF": [
+          "MF-A-0046",
+          "MF-A-0068",
+          "MF-A-0069"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete atomic and historical bodies at M1e; formalize remaining distinct obligation at M2."
+      },
+      "cluster": "maintenance",
+      "canonical_anchor": "MF-A-0046",
+      "relation": "RELATED_TO",
+      "reason": "Independent completion interval is common; signed body uses required and forbidden slots rather than cardinality.",
+      "next_obligation": "State nonempty admissible completion set; compare universal/existential enablement.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B05-14",
+      "title": "Classical choice contraction, operator recovery and base dependence",
+      "stream": "S",
+      "ledger": "M1d-B05-semantic-items.json",
+      "blob": "e9d343d80428426db0dc60c18a0a3811ac2ebc72",
+      "original": {
+        "id": "MDP-S-B05-14",
+        "version": 1,
+        "title": "Classical choice contraction, operator recovery and base dependence",
+        "type": "Open research profile",
+        "parents": [
+          "MF-08-08",
+          "MF-08-09",
+          "MF-08-10",
+          "MF-08-13",
+          "MF-08-14"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "369–376,384–388"
+          },
+          {
+            "source": "M1A-M-0062",
+            "lines": "24–28"
+          }
+        ],
+        "statement": "Preserve historical leads: choice of one maximal remainder can create complete revised theory in the full Boolean conflict case; equivalent explicit bases {p,q} and {p∧q} can contract p differently. Associated revision/operator identity c_A(x)=A∩r_A(¬x), same-input idempotence and permutability depend on source conventions.",
+        "limits": "Reopen exact 1982/1985 axioms and proofs; 11672 finite operator cases historical only. No extension to arbitrary selection, arbitrary bases, iterated revision or inverse historical restoration.",
+        "relatedMF": [
+          "MF-A-0061",
+          "MF-A-0077",
+          "MF-A-0080"
+        ],
+        "route": "DEFERRED_RESEARCH_PROFILE",
+        "math_status": "PENDING",
+        "work": "DEFERRED_WITH_TRIGGER",
+        "reactivate": "Reopen exact historical and primary sources if selected profile requires; preserve distinct semantics and qualification gates."
+      },
+      "cluster": "revision",
+      "canonical_anchor": "MF-A-0080",
+      "relation": "DEFERRED_RELATED",
+      "reason": "Equal logical closure may hide base choice and historical identity; classical postulates are additional.",
+      "next_obligation": "Preserve source edition/operator conventions and reopen theorem proofs if selected.",
+      "disposition": "PENDING",
+      "work": "DEFERRED_WITH_TRIGGER"
+    },
+    {
+      "id": "MDP-S-B18-13",
+      "title": "Evidence, belief and reason-maintenance separation",
+      "stream": "S",
+      "ledger": "M1d-B18-semantic-items.json",
+      "blob": "dc34be1b95ade6d1bcd05d08d8447723b037899f",
+      "original": {
+        "id": "MDP-S-B18-13",
+        "version": 1,
+        "title": "Evidence, belief and reason-maintenance separation",
+        "type": "Formalization / scope discriminator",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0039",
+            "lines": "17–19"
+          },
+          {
+            "source": "M1A-M-0036",
+            "lines": "84–109,169–170,184–189"
+          }
+        ],
+        "statement": "Separate signed eligible support, holder attitude, admitted base, derivability, checked outcomes, currentness, coverage and authority. Suspension is disposition not missing data. IN/OUT reasons not truth; revision of explicit base distinct from consequence contraction and support restoration.",
+        "limits": "No logical omniscience, arbitrary CWA or score-to-belief promotion; no automatic policy, full AGM or reason-maintenance transfer. SE-Q2/8/12; route deeper in remaining S08/B packets.",
+        "relatedMF": [
+          "MF-A-0023",
+          "MF-A-0024",
+          "MF-A-0025",
+          "MF-A-0028",
+          "MF-A-0061",
+          "MF-A-0069",
+          "MF-A-0070"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against prior intake/canonical records; select M2 formalization only if distinct or needed"
+      },
+      "cluster": "epistemic",
+      "canonical_anchor": "MF-A-0070",
+      "relation": "RELATED_TO",
+      "reason": "Maintenance/choice separation supplies component; belief, evidence, derivability and currentness require distinct sorts.",
+      "next_obligation": "Define explicit output coordinates and refuse authority inference.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B19-12",
+      "title": "Resource-sensitive support enumeration and advanced belief calculus",
+      "stream": "S",
+      "ledger": "M1d-B19-semantic-items.json",
+      "blob": "8465cbb444b8f3aba7a6a4f1c4c998627cc12f14",
+      "original": {
+        "id": "MDP-S-B19-12",
+        "version": 1,
+        "title": "Resource-sensitive support enumeration and advanced belief calculus",
+        "type": "Formalization problem / deferred applicability",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0063",
+            "lines": "15–19"
+          },
+          {
+            "source": "M1A-M-0063",
+            "lines": "29–35"
+          },
+          {
+            "source": "M1A-M-0063",
+            "lines": "39–41"
+          },
+          {
+            "source": "M1A-M-0065",
+            "lines": "33–39"
+          }
+        ],
+        "statement": "Record resource budgets and sound partial-result semantics; quantify environment enumeration and raw antichain growth before choosing a larger profile. Distinguish belief/credence, defaults, iterated revision, and unknown from numerical likelihood.",
+        "limits": "Four assumption tokens give 16 subsets; with n tokens there are 2^n subsets and a middle-layer antichain of binom(n,floor(n/2)) incomparable sets. No promise of polynomial label storage or complete enumeration under cutoff. Defer advanced calculus and scalable enumeration until selected family requires it.",
+        "relatedMF": [
+          "MF-A-0025",
+          "MF-A-0063",
+          "MF-A-0069",
+          "MF-A-0070",
+          "MF-A-0077"
+        ],
+        "route": "DEFERRED_APPLICABILITY",
+        "math_status": "PENDING",
+        "work": "DEFERRED",
+        "reactivate": "Only when selected family exceeds finite pilot or requires quantitative/default/iterated belief semantics; justify complexity and partial coverage first."
+      },
+      "cluster": "maintenance",
+      "canonical_anchor": "MF-A-0063",
+      "relation": "DEFERRED_RELATED",
+      "reason": "Finite support antichains can be exponentially large despite fixed-point termination.",
+      "next_obligation": "Trigger only for expanded profile; establish partial-result soundness and output bounds.",
+      "disposition": "PENDING",
+      "work": "DEFERRED"
+    },
+    {
+      "id": "MDP-S-B20-11",
+      "title": "Scoped explicit belief, raw maintenance and base revision",
+      "stream": "S",
+      "ledger": "M1d-B20-semantic-items.json",
+      "blob": "eed06d95dd970ccac5390695534276659f0ee703",
+      "original": {
+        "id": "MDP-S-B20-11",
+        "version": 1,
+        "title": "Scoped explicit belief, raw maintenance and base revision",
+        "type": "Formalization problem",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0089",
+            "lines": "42–54"
+          },
+          {
+            "source": "M1A-M-0089",
+            "lines": "74–78"
+          },
+          {
+            "source": "M1A-M-0089",
+            "lines": "110–124"
+          },
+          {
+            "source": "M1A-M-0089",
+            "lines": "128–149"
+          }
+        ],
+        "statement": "Retain explicit base versus closure and checked receipts; distinguish raw/consistent environments, unsupported cycles, empty support family versus unconditional support, target contraction versus deletion, full meet vs authorized choice and version-specific nogoods.",
+        "limits": "R4 finite examples historical, not proof replay. No unqualified AGM/ATMS transfer, no new fixture campaigns, no quantitative/default reasoning mandated. Preserve B19 resource boundary.",
+        "relatedMF": [
+          "MF-A-0023",
+          "MF-A-0024",
+          "MF-A-0025",
+          "MF-A-0061",
+          "MF-A-0063",
+          "MF-A-0064",
+          "MF-A-0069",
+          "MF-A-0070",
+          "MF-A-0072",
+          "MF-A-0074",
+          "MF-A-0077",
+          "MF-A-0079",
+          "MF-A-0080"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against prior intake/canonical records; select M2 formalization only if distinct or needed"
+      },
+      "cluster": "revision",
+      "canonical_anchor": "MF-A-0070",
+      "relation": "RELATED_TO",
+      "reason": "Combines separate maintenance and choice with raw/filtered distinction, receipts and theory/base split.",
+      "next_obligation": "Preserve separate operators and historical contexts; no macro equivalence.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B22-01",
+      "title": "Explicit belief, modal semantics and frame profile",
+      "stream": "S",
+      "ledger": "M1d-B22-semantic-items.json",
+      "blob": "2a01a05f54c46802c46f3a2d1ad85f60c48836f1",
+      "original": {
+        "id": "MDP-S-B22-01",
+        "version": 1,
+        "title": "Explicit belief, modal semantics and frame profile",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-07-01",
+          "MF-07-02",
+          "MF-07-03",
+          "MF-07-04",
+          "MF-07-07"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0103",
+            "lines": "5–28,35–43",
+            "scope": "selected passages/headings and excerpts; not complete reading of range"
+          }
+        ],
+        "statement": "Separate explicit checked belief, modal semantic closure, knowledge and acceptance; specify accessibility, seriality, reflexivity, transitivity, Euclidean property and multi-agent reachability.",
+        "limits": "Dead-end vacuity is not actual knowledge; necessitation only for theorems; no universal omniscience or performance guarantee.",
+        "relatedMF": [
+          "MF-A-0001",
+          "MF-A-0025",
+          "MF-A-0034",
+          "MF-A-0038"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "cluster": "modal",
+      "canonical_anchor": "MF-A-0038",
+      "relation": "RELATED_TO",
+      "reason": "Modal truth at accessible worlds differs from factual admission, and actual-world truth requires frame condition.",
+      "next_obligation": "Declare frame, valuations, agent scope, accessibility and entailment profile.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B22-03",
+      "title": "Limited inference, awareness and signed support",
+      "stream": "S",
+      "ledger": "M1d-B22-semantic-items.json",
+      "blob": "2a01a05f54c46802c46f3a2d1ad85f60c48836f1",
+      "original": {
+        "id": "MDP-S-B22-03",
+        "version": 1,
+        "title": "Limited inference, awareness and signed support",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-07-08",
+          "MF-07-09",
+          "MF-07-10",
+          "MF-07-11",
+          "MF-07-12",
+          "MF-07-13",
+          "MF-07-14",
+          "MF-07-16",
+          "MF-07-17"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0103",
+            "lines": "35–85",
+            "scope": "selected passages/headings and excerpts; not complete reading of range"
+          }
+        ],
+        "statement": "Distinguish a specified weaker semantics from resource-bounded classical search; independent positive/negative support, cell-specific witnesses and membership awareness.",
+        "limits": "PE07-D1 complexity claim rejected; signed material implication need not support MP; nonexplosion is profile-specific; cell witnesses cannot be merged without compatibility proof.",
+        "relatedMF": [
+          "MF-A-0025",
+          "MF-A-0038",
+          "MF-A-0063",
+          "MF-A-0068"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "cluster": "modal",
+      "canonical_anchor": "MF-A-0025",
+      "relation": "RELATED_TO",
+      "reason": "Sound bounded search omission differs from limited semantic closure and independent evidence bits.",
+      "next_obligation": "Require explicit semantic profile and distinct finite search cutoff status.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B22-05",
+      "title": "Base, theory and revision operator contracts",
+      "stream": "S",
+      "ledger": "M1d-B22-semantic-items.json",
+      "blob": "2a01a05f54c46802c46f3a2d1ad85f60c48836f1",
+      "original": {
+        "id": "MDP-S-B22-05",
+        "version": 1,
+        "title": "Base, theory and revision operator contracts",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-08-01",
+          "MF-08-02",
+          "MF-08-03",
+          "MF-08-04",
+          "MF-08-05",
+          "MF-08-11",
+          "MF-08-12",
+          "MF-08-13",
+          "MF-08-14"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0104",
+            "lines": "5–18,37–59",
+            "scope": "selected passages/headings and excerpts; not complete reading of range"
+          }
+        ],
+        "statement": "Separate base and closed theory, maximal remainder, selection and intersection, contraction versus revision, expansion and classical Levi/Harper identities.",
+        "limits": "1982 source is not all of later AGM; theorem-target convention and recovery require scope; closure does not commute with contraction.",
+        "relatedMF": [
+          "MF-A-0071",
+          "MF-A-0072",
+          "MF-A-0073",
+          "MF-A-0074",
+          "MF-A-0077",
+          "MF-A-0080"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "cluster": "revision",
+      "canonical_anchor": "MF-A-0077",
+      "relation": "RELATED_TO",
+      "reason": "Classical Levi/Harper identities depend on theory and negation semantics; finite token contraction is not interchangeable.",
+      "next_obligation": "Specify postulates, empty remainder convention and actual operator domains.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B22-07",
+      "title": "Orderly choice and authorized revision",
+      "stream": "S",
+      "ledger": "M1d-B22-semantic-items.json",
+      "blob": "2a01a05f54c46802c46f3a2d1ad85f60c48836f1",
+      "original": {
+        "id": "MDP-S-B22-07",
+        "version": 1,
+        "title": "Orderly choice and authorized revision",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-08-15",
+          "MF-08-16",
+          "MF-08-17",
+          "MF-08-18",
+          "MF-08-19",
+          "MF-08-20",
+          "MF-08-24"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0104",
+            "lines": "60–86,105–123",
+            "scope": "selected passages/headings and excerpts; not complete reading of range"
+          }
+        ],
+        "statement": "Distinguish maximal vs greatest preferences, finite selection rationalization, and unique authorized choice versus suspension.",
+        "limits": "Orderliness equivalence/proof completions are historical reconstructions; finite acyclicity test only for presented constraints; uniqueness only on proper range.",
+        "relatedMF": [
+          "MF-A-0070",
+          "MF-A-0073",
+          "MF-A-0079",
+          "MF-A-0080"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "cluster": "revision",
+      "canonical_anchor": "MF-A-0079",
+      "relation": "RELATED_TO",
+      "reason": "Authorized unique-choice/suspension covers policy component, not orderliness representation theorem.",
+      "next_obligation": "Establish actual preorder/selection axioms and ties separately.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B22-15",
+      "title": "Defeasible consequence, minimal states and modal belief",
+      "stream": "S",
+      "ledger": "M1d-B22-semantic-items.json",
+      "blob": "2a01a05f54c46802c46f3a2d1ad85f60c48836f1",
+      "original": {
+        "id": "MDP-S-B22-15",
+        "version": 1,
+        "title": "Defeasible consequence, minimal states and modal belief",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-11-01",
+          "MF-11-02",
+          "MF-11-03",
+          "MF-11-04",
+          "MF-11-05",
+          "MF-11-06",
+          "MF-11-07",
+          "MF-11-08",
+          "MF-11-09"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0107",
+            "lines": "5–36",
+            "scope": "selected passages/headings and excerpts; not complete reading of range"
+          }
+        ],
+        "statement": "Event algebra, KLM preferential semantics and revision/modal profiles distinct; qualify ranked assumptions, smoothness and empty evidence.",
+        "limits": "Q1 correct left equivalence; Q2 infinite smoothness not automatic; finite minimal states do not yield RM generally.",
+        "relatedMF": [
+          "MF-A-0001",
+          "MF-A-0034",
+          "MF-A-0055",
+          "MF-A-0060",
+          "MF-A-0061",
+          "MF-A-0077"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "cluster": "modal",
+      "canonical_anchor": "MF-A-0060",
+      "relation": "RELATED_TO",
+      "reason": "Preferential minimal-state observation requires model relation, smoothness and ranked distinctions.",
+      "next_obligation": "Prove selected nonmonotone consequence properties, not all KLM from finite examples.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B22-17",
+      "title": "Rank, threshold and epistemic update qualification",
+      "stream": "S",
+      "ledger": "M1d-B22-semantic-items.json",
+      "blob": "2a01a05f54c46802c46f3a2d1ad85f60c48836f1",
+      "original": {
+        "id": "MDP-S-B22-17",
+        "version": 1,
+        "title": "Rank, threshold and epistemic update qualification",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-11-20",
+          "MF-11-21",
+          "MF-11-22",
+          "MF-11-23",
+          "MF-11-24",
+          "MF-11-25",
+          "MF-11-26",
+          "MF-11-27",
+          "MF-11-28"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0107",
+            "lines": "65–107",
+            "scope": "selected passages/headings and excerpts; not complete reading of range"
+          }
+        ],
+        "statement": "Correct rank inequalities, distinguish infinite cogency, conditional/full belief and score maximization; preserve grades where updates depend on them.",
+        "limits": "Q5b conditional rank inequality reversed in source; Q6 atomless probability-one family may lack nonempty core; utility positive is not optimal; no universal quantitative profile.",
+        "relatedMF": [
+          "MF-A-0055",
+          "MF-A-0060",
+          "MF-A-0061",
+          "MF-A-0087",
+          "MF-A-0104"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "cluster": "modal",
+      "canonical_anchor": "MF-A-0087",
+      "relation": "RELATED_TO",
+      "reason": "Threshold/rank invariance is limited to declared transforms; grades and evidence orientation may matter to updates.",
+      "next_obligation": "Check rank inequality, threshold event model and update semantics; no calibration assumption.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B22-19",
+      "title": "Conditionalization and revision equivalence across editions",
+      "stream": "S",
+      "ledger": "M1d-B22-semantic-items.json",
+      "blob": "2a01a05f54c46802c46f3a2d1ad85f60c48836f1",
+      "original": {
+        "id": "MDP-S-B22-19",
+        "version": 1,
+        "title": "Conditionalization and revision equivalence across editions",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-12-11",
+          "MF-12-12",
+          "MF-12-13",
+          "MF-12-14",
+          "MF-12-15",
+          "MF-12-16",
+          "MF-12-17",
+          "MF-12-18"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0108",
+            "lines": "44–85",
+            "scope": "selected passages/headings and excerpts; not complete reading of range"
+          }
+        ],
+        "statement": "Keep min/product conditionals, finite rank reset and evidence orientation explicit; demonstrate current belief equivalence fails future update equivalence.",
+        "limits": "Q5 infinity reset not ordinary success; Q6 historical extensionality and entrenchment formula errors; Q7 smoothness/labels; Q8 edition conflation; fixed additive shifts vs target-oriented updates differ.",
+        "relatedMF": [
+          "MF-A-0055",
+          "MF-A-0060",
+          "MF-A-0061",
+          "MF-A-0062",
+          "MF-A-0077",
+          "MF-A-0080"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "cluster": "modal",
+      "canonical_anchor": "MF-A-0061",
+      "relation": "RELATED_TO",
+      "reason": "Equal current belief projection does not identify future updates; rank resets and conditionalization are distinct.",
+      "next_obligation": "Pin update operator and input orientation; preserve historical edition caveats.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B25-01",
+      "title": "Polarity, attitude and signed evidence",
+      "stream": "S",
+      "ledger": "M1d-B25-semantic-items.json",
+      "blob": "1f060aa6f2ad6c62a272835b89d4930f1ba497db",
+      "original": {
+        "id": "MDP-S-B25-01",
+        "version": 1,
+        "title": "Polarity, attitude and signed evidence",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-23-01",
+          "MF-23-02"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0119",
+            "lines": "11–13",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "Distinguish belief/disbelief, absence of attitude, assertion/denial and two independently admitted support bits under exact scope.",
+        "limits": "Four evidence statuses are not four classical truth values; conflict across holders/context not necessarily within one scope; no negative support from absence.",
+        "relatedMF": [
+          "MF-A-0014",
+          "MF-A-0023",
+          "MF-A-0024",
+          "MF-A-0068"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "cluster": "epistemic",
+      "canonical_anchor": "MF-A-0023",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "reason": "For same eligible scope, two support bits are exactly canonical existence indicators; holder attitude is extra.",
+      "next_obligation": "Require typed evidence, not truth/attitude equivalence.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B25-04",
+      "title": "Dual calculus transport and signed grounded inference",
+      "stream": "S",
+      "ledger": "M1d-B25-semantic-items.json",
+      "blob": "1f060aa6f2ad6c62a272835b89d4930f1ba497db",
+      "original": {
+        "id": "MDP-S-B25-04",
+        "version": 1,
+        "title": "Dual calculus transport and signed grounded inference",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-23-09",
+          "MF-23-10",
+          "MF-23-11",
+          "MF-23-12"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0119",
+            "lines": "41–49,57–65",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "Sound/complete ordinary calculus can transport via explicit contradictory negations with signed correspondence; grouped signed rule receipts and polarity-specific countermodels.",
+        "limits": "Source abstract does not supply Sanz rules/proof or existential-import profile. Contraries not contradictory opposites, empty subject matters. Conditional transport not historical reconstruction; FOL OQ11 trigger unchanged.",
+        "relatedMF": [
+          "MF-A-0008",
+          "MF-A-0019",
+          "MF-A-0032",
+          "MF-A-0034",
+          "MF-A-0040",
+          "MF-A-0041",
+          "MF-A-0135"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "cluster": "maintenance",
+      "canonical_anchor": "MF-A-0041",
+      "relation": "RELATED_TO",
+      "reason": "Grounded signed inference requires exact polarity mapping; positive proof ranks supply only scoped component.",
+      "next_obligation": "Pin contradictory rather than contrary negation and qualify calculus translation; FOL trigger unchanged.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B25-08",
+      "title": "Provenance, dated judgment and controlled revision",
+      "stream": "S",
+      "ledger": "M1d-B25-semantic-items.json",
+      "blob": "1f060aa6f2ad6c62a272835b89d4930f1ba497db",
+      "original": {
+        "id": "MDP-S-B25-08",
+        "version": 1,
+        "title": "Provenance, dated judgment and controlled revision",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-24-09",
+          "MF-24-10",
+          "MF-24-13",
+          "MF-24-14"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0120",
+            "lines": "47,57–65",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "Track distinct evidence origin, acquisition method, assertion event, holder/time and active policy; revisions produce new scoped judgment records.",
+        "limits": "Testimony neither automatically invalid nor independently corroborated; count duplication not independence. Historical achievement not current evidence authority.",
+        "relatedMF": [
+          "MF-A-0014",
+          "MF-A-0021",
+          "MF-A-0024",
+          "MF-A-0061",
+          "MF-A-0062",
+          "MF-A-0070",
+          "MF-A-0080",
+          "MF-A-0109"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "cluster": "epistemic",
+      "canonical_anchor": "MF-A-0024",
+      "relation": "SPECIALIZES_UNDER",
+      "reason": "Versioned judgment evidence is scope-local when eligibility and key fixed; acquisition, authority and independence extra.",
+      "next_obligation": "Keep historical assertions separate from current authorization.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B25-09",
+      "title": "Nonvacuous minimal support and retraction",
+      "stream": "S",
+      "ledger": "M1d-B25-semantic-items.json",
+      "blob": "1f060aa6f2ad6c62a272835b89d4930f1ba497db",
+      "original": {
+        "id": "MDP-S-B25-09",
+        "version": 1,
+        "title": "Nonvacuous minimal support and retraction",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-24-11",
+          "MF-24-12"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0120",
+            "lines": "51–53",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "For finite inventory, S sufficient iff nonempty compatible family entails target; for consistent active S sufficiency iff some minimal sufficient subset contained; withdrawal preserves if one such support survives.",
+        "limits": "Monotonic under expansion only while consistent; complete kernels required for exact absence/retraction; exponential family size possible. Historical 524,288 subset profiles, no replay.",
+        "relatedMF": [
+          "MF-A-0003",
+          "MF-A-0030",
+          "MF-A-0038",
+          "MF-A-0063",
+          "MF-A-0064",
+          "MF-A-0069",
+          "MF-A-0075",
+          "MF-A-0076"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "cluster": "revision",
+      "canonical_anchor": "MF-A-0075",
+      "relation": "SPECIALIZES_UNDER",
+      "reason": "For finite monotone support within consistent active sets, minimal surviving supports characterize membership.",
+      "next_obligation": "Require complete support family, nonempty compatible models and fixed inventory.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B25-18",
+      "title": "Justification labels and grounded signed candidates",
+      "stream": "S",
+      "ledger": "M1d-B25-semantic-items.json",
+      "blob": "1f060aa6f2ad6c62a272835b89d4930f1ba497db",
+      "original": {
+        "id": "MDP-S-B25-18",
+        "version": 1,
+        "title": "Justification labels and grounded signed candidates",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-28-01",
+          "MF-28-02",
+          "MF-28-03",
+          "MF-28-04"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0124",
+            "lines": "11–15",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "IN/OUT distinct from truth/falsity, independent supports, signed grouped body. For restricted SL-only candidate B, remove rules blocked by B, erase negative tests, require B equal least positive closure of reduct.",
+        "limits": "Modern reconstruction not Doyle algorithm. Supported self-cycle insufficient; a←not a no candidate; mutual default two candidates and synchronous oscillation. Distinguish no model, multiple, conflict, cutoff.",
+        "relatedMF": [
+          "MF-A-0008",
+          "MF-A-0023",
+          "MF-A-0040",
+          "MF-A-0041",
+          "MF-A-0042",
+          "MF-A-0063",
+          "MF-A-0068",
+          "MF-A-0070"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "cluster": "maintenance",
+      "canonical_anchor": "MF-A-0041",
+      "relation": "RELATED_TO",
+      "reason": "Reduct positive foundedness aligns with ranked proof sequence only after candidate-specific block checks.",
+      "next_obligation": "Check exact reduct and alternative supports; no claim of Doyle algorithm identity.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B25-20",
+      "title": "Default alternatives, designated contradictions and front-line frontier",
+      "stream": "S",
+      "ledger": "M1d-B25-semantic-items.json",
+      "blob": "1f060aa6f2ad6c62a272835b89d4930f1ba497db",
+      "original": {
+        "id": "MDP-S-B25-20",
+        "version": 1,
+        "title": "Default alternatives, designated contradictions and front-line frontier",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-28-07",
+          "MF-28-08"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0124",
+            "lines": "27–31",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "Fixed/extensible default activation conditional on blockers and alternatives; assumptions maximal in selected well-founded proof order form antichain. External contradiction designation and choice authority.",
+        "limits": "Alternate support can retain default; no exactly-one guarantee or global consistency; proof-relative frontier not minimal conflict, no minimum-cost claim.",
+        "relatedMF": [
+          "MF-A-0064",
+          "MF-A-0068",
+          "MF-A-0070",
+          "MF-A-0076",
+          "MF-A-0078",
+          "MF-A-0079"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "cluster": "maintenance",
+      "canonical_anchor": "MF-A-0070",
+      "relation": "RELATED_TO",
+      "reason": "Choice/default frontier is proof-relative, not minimal conflict nor optimal repair.",
+      "next_obligation": "Pin proof and contradiction designation; require separate candidate/authority policy.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B26-04",
+      "title": "Contextual nogoods, explanatory abstraction and rule authority",
+      "stream": "S",
+      "ledger": "M1d-B26-semantic-items.json",
+      "blob": "477dbacf25567a3cd6aff08008beab8d5941f107",
+      "original": {
+        "id": "MDP-S-B26-04",
+        "version": 1,
+        "title": "Contextual nogoods, explanatory abstraction and rule authority",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-29-10",
+          "MF-29-11",
+          "MF-29-12",
+          "MF-29-13"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0125",
+            "lines": "31–39",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "Context-bound nogood reuse, bounded transition control, structured explanation and explicitly challengeable rule authority; embedded agent model requires admitted rules and scope.",
+        "limits": "Frontier not optimal repair; amplifier one sample not general gain; p25 AC/AD and p28 N5/N2 references historically qualified/corrected. Modeled agent belief not observed, nonbelief not open-world absence.",
+        "relatedMF": [
+          "MF-A-0014",
+          "MF-A-0024",
+          "MF-A-0032",
+          "MF-A-0055",
+          "MF-A-0064",
+          "MF-A-0069",
+          "MF-A-0070",
+          "MF-A-0076",
+          "MF-A-0079",
+          "MF-A-0080"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "cluster": "maintenance",
+      "canonical_anchor": "MF-A-0069",
+      "relation": "RELATED_TO",
+      "reason": "Context-bounded receipts and exact version necessary; explanation and agent belief require separate semantics.",
+      "next_obligation": "Scope nogood, rule authority, candidate completeness; preserve historical corrections.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B26-06",
+      "title": "Assumption identity and consistency-conditioned membership",
+      "stream": "S",
+      "ledger": "M1d-B26-semantic-items.json",
+      "blob": "477dbacf25567a3cd6aff08008beab8d5941f107",
+      "original": {
+        "id": "MDP-S-B26-06",
+        "version": 1,
+        "title": "Assumption identity and consistency-conditioned membership",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-30-01",
+          "MF-30-02",
+          "MF-30-03",
+          "MF-30-04"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0126",
+            "lines": "9–12",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "Distinguish assumption tokens from datum, solver proof and context; for finite positive Horn, good environments downset and unique minimal support/nogood antichains; exact membership only in consistent contexts.",
+        "limits": "Empty nogood no good contexts; empty support label not negative fact, source solver interface not semantic verifier. Scope/identity and designated bottom explicit.",
+        "relatedMF": [
+          "MF-A-0003",
+          "MF-A-0014",
+          "MF-A-0023",
+          "MF-A-0024",
+          "MF-A-0038",
+          "MF-A-0063",
+          "MF-A-0064",
+          "MF-A-0068"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "cluster": "maintenance",
+      "canonical_anchor": "MF-A-0064",
+      "relation": "EQUIVALENT_UNDER_COMPONENT",
+      "reason": "Finite positive model, explicit bottom and minimal good-support/nogood antichains coincide in the membership component.",
+      "next_obligation": "Verify complete raw closure and context identity; no semantic solver assurance.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B26-08",
+      "title": "Overlapping contexts, choice and destructive retraction",
+      "stream": "S",
+      "ledger": "M1d-B26-semantic-items.json",
+      "blob": "477dbacf25567a3cd6aff08008beab8d5941f107",
+      "original": {
+        "id": "MDP-S-B26-08",
+        "version": 1,
+        "title": "Overlapping contexts, choice and destructive retraction",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-30-09",
+          "MF-30-10"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0126",
+            "lines": "23–25",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "Pairwise nogoods enforce at most one, not existence; context overlap allowed. Actual removal/restoration needs full rules and raw recovery provenance or exact rebuild.",
+        "limits": "Guarding a rule by assumption and epoch nogood not physical deletion; active pruned cache cannot restore hidden supports/nogoods; choice semantics external.",
+        "relatedMF": [
+          "MF-A-0061",
+          "MF-A-0064",
+          "MF-A-0065",
+          "MF-A-0066",
+          "MF-A-0067",
+          "MF-A-0070",
+          "MF-A-0078",
+          "MF-A-0079",
+          "MF-A-0080"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "cluster": "maintenance",
+      "canonical_anchor": "MF-A-0067",
+      "relation": "RELATED_TO",
+      "reason": "Pruned cache loss directly matches destructive restoration counterexample; exactly-one and overlap are additional.",
+      "next_obligation": "Require raw recovery or complete rebuild; separate guard deactivation, deletion and choice.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    }
+  ],
+  "source_reopens": [
+    {
+      "id": "M1A-E-0374",
+      "path": "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "lines": "1065–1124",
+      "blob": "b1500732e3f81b0293f42b03a0c934bad6d4d539",
+      "expected": "b1500732e3f81b0293f42b03a0c934bad6d4d539",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0061",
+      "path": "docs/research/semantic-engine/S08-B-B2-LR1-truth-maintenance.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "lines": "14–59",
+      "blob": "df111568fb2baf7e14757566bc32c75abe1b5178",
+      "expected": "df111568fb2baf7e14757566bc32c75abe1b5178",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0062",
+      "path": "docs/research/semantic-engine/S08-B-B3-LR1-belief-revision.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "lines": "5–45",
+      "blob": "461ab58d6a151453501262d546c860fe4dbd1ab3",
+      "expected": "461ab58d6a151453501262d546c860fe4dbd1ab3",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0103",
+      "path": "docs/research/semantic-engine/primary-examination/PE-07-U22-reasoning-about-knowledge-and-belief.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "lines": "15–48",
+      "blob": "22284266d4ffd0f4446a9683c49b771cf1141c85",
+      "expected": "22284266d4ffd0f4446a9683c49b771cf1141c85",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0124",
+      "path": "docs/research/semantic-engine/primary-examination/PE-28-U27-a-glimpse-of-truth-maintenance.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "lines": "9–44",
+      "blob": "61d55534a1d90502a9a0f5e994044905b2570425",
+      "expected": "61d55534a1d90502a9a0f5e994044905b2570425",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0126",
+      "path": "docs/research/semantic-engine/primary-examination/PE-30-U29-an-assumption-based-tms.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "lines": "9–35",
+      "blob": "31f35e3f3dcd0dc17ca726b5514f15574965e9cb",
+      "expected": "31f35e3f3dcd0dc17ca726b5514f15574965e9cb",
+      "verified": true
+    }
+  ],
+  "source_overlay": {
+    "new": 0,
+    "distinct": 231,
+    "residual_metadata_only": 290,
+    "note": "Reopens of previously intake-read sources; no denominator or coverage promotion."
+  },
+  "verification": {
+    "structural": {
+      "unique_provisional": true,
+      "all_pending": true,
+      "canonical_atomic": true,
+      "historical": true,
+      "previous_307": true,
+      "disjoint": true,
+      "blobs": true,
+      "originals": true,
+      "anchor_resolution": true,
+      "frozen_sources": true,
+      "work_totals": true
+    },
+    "finite_checks": {
+      "argumentation": 19968,
+      "modal": 2048,
+      "kernels": 340,
+      "signed": 3952,
+      "partial": 1458
+    },
+    "method": "Detached V8, finite bounds; same analyst, not independent review or production replay."
+  },
+  "guardrails": [
+    "No canonical merge or promotion",
+    "No new source acquisitions",
+    "GROOVE hold and FOL OQ11/HP09-07 unchanged",
+    "No engineering activation or official OI disposition",
+    "All original work and triggers retained"
+  ]
+}
