@@ -504,6 +504,9 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     summary = json.dumps(triage, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_mutation_route_triage", summary)
+    effects = verify_graph_effect_ledger(ROOT, report)
+    record_testsuite_property("oi10_p7_1b_graph_effect_routes",
+        json.dumps(effects, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
 
 
 def test_p7_1b_git_tree_not_workspace_control(tmp_path):
@@ -797,3 +800,183 @@ def test_p7_1b_triage_rejects_population_tampering():
             pass
         else:
             raise AssertionError("tampered mutation population accepted")
+
+# Frozen graph-specific cohort. Source-visible routes are not runtime effects.
+EFFECT_BASE = "dbf10f7ccc0c6ba366f1bfaea259665ff5309025"
+EFFECT_BASE_LEDGER = "9cdcaf416e9ed322294acbcdbcc2aed4d05b9ce16f6c3a241980164d522c72b1"
+EFFECT_LEDGER_PATH = "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1b-Graph-Effect-Routes-50027340657.json"
+EFFECT_PREFIXES = ("graph_engine/", "audit_engine/semantic_audit/graph/")
+EFFECT_NATIVE = {
+    "graph_tool_adapter.py": ("native.", "node_props[][]", "edge_props[][]"),
+    "igraph_adapter.py": ("native.",),
+    "snap_adapter.py": ("native.",),
+    "networkx_adapter.py": ("self.graph.",),
+    "scipy_adapter.py": ("self.matrix.", "self.matrix_csc."),
+}
+EFFECT_METRICS = ("self._metrics", "self._adjacency_metrics", "self._transport_metrics",
+                  "self._last_query_native_metrics")
+EFFECT_RESOURCE = {"write", "writelines", "write_bytes", "write_text", "flush", "mkdir",
+                   "unlink", "rmdir", "rename", "close", "terminate", "kill", "send",
+                   "sendall", "commit", "rollback", "execute", "executemany", "executescript"}
+
+
+def effect_route_rows(source, row):
+    """Classify source-visible effect routes; unresolved is a valid disposition.
+
+    No interprocedural, descriptor, native runtime, escape or authority proof.
+    A fresh initializer is a lexical observation, not guaranteed exclusivity.
+    """
+    tree = ast.parse(source, filename=row["path"])
+    nodes = list(ast.walk(tree))
+    parents = {child: parent for parent in nodes for child in ast.iter_child_nodes(parent)}
+    def owner(node):
+        parent = parents.get(node)
+        while parent is not None:
+            if isinstance(parent, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)):
+                return parent
+            parent = parents.get(parent)
+        return tree
+    def coords(node):
+        return (node.lineno, node.col_offset, node.end_lineno, node.end_col_offset)
+    by_span = {}
+    bound = set()
+    for node in nodes:
+        if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
+            bound.add(node.id)
+        elif isinstance(node, ast.arg):
+            bound.add(node.arg)
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            bound.add(node.name)
+        elif isinstance(node, (ast.Import, ast.ImportFrom)):
+            bound.update(a.asname or a.name.split(".")[0] for a in node.names)
+        if isinstance(node, (ast.Call, ast.Name, ast.Attribute, ast.Subscript)):
+            by_span.setdefault(coords(node), []).append(node)
+    local_writes = {}
+    for node in nodes:
+        if isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
+            local_writes.setdefault((owner(node), node.id), []).append(node)
+    # A unique prior direct initializer in the same function, not a dataflow proof.
+    def initializer(node, name):
+        scope = owner(node)
+        if not isinstance(scope, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            return None
+        if any(isinstance(n, (ast.Global, ast.Nonlocal)) and name in n.names
+               for n in ast.walk(scope)):
+            return None
+        if any(isinstance(n, ast.arg) and n.arg == name for n in ast.walk(scope)):
+            return None
+        stores = local_writes.get((scope, name), ())
+        if len(stores) != 1 or stores[0].lineno >= node.lineno:
+            return None
+        statement = parents.get(stores[0])
+        if not isinstance(statement, (ast.Assign, ast.AnnAssign)):
+            return None
+        value = statement.value
+        if isinstance(value, (ast.List, ast.Dict, ast.Set, ast.ListComp, ast.DictComp, ast.SetComp)):
+            return statement.lineno
+        if isinstance(value, ast.Call) and isinstance(value.func, ast.Name) and (
+                value.func.id in {"list", "dict", "set"} and value.func.id not in bound):
+            return statement.lineno
+        return None
+    reviewed = TRIAGE_SOURCE_REVIEW.get((row["path"], row["blob"]), {})
+    native = EFFECT_NATIVE.get(row["path"].rsplit("/", 1)[-1], ())
+    labels = []
+    for site in row["sites"]:
+        kind, shape, callee = site[4], site[7], site[8]
+        candidates = [n for n in by_span[tuple(site[:4])] if (
+            isinstance(n, ast.Call) if kind in (*MUTATION_GRAMMAR, "possible_mutator_alias",
+                "computed_callee_or_receiver") else isinstance(n, (ast.Name, ast.Attribute, ast.Subscript))
+                and isinstance(n.ctx, (ast.Store, ast.Del)))]
+        assert len(candidates) == 1, (row["path"], site, len(candidates))
+        node = candidates[0]
+        role, basis = "effect_unresolved", 0
+        prior = reviewed.get(site[0])
+        if prior is not None and (kind, callee) == prior[:2]:
+            role, basis = prior[2], site[0]
+        elif any(shape == p or shape.startswith((p + "[", p + ".")) for p in EFFECT_METRICS):
+            role, basis = "instance_metric_state_route", site[0]
+        elif native and ("backend/" in row["path"]) and (
+                kind == "graph_method" or kind.startswith("subscript_") or kind == "collection_method") and (
+                any(shape.startswith(p) for p in native)):
+            role, basis = "native_projection_operation_route", site[0]
+        elif isinstance(node, (ast.Attribute, ast.Subscript, ast.Name)):
+            if kind.endswith("annotation_only"):
+                role, basis = "annotation_only", site[0]
+            elif isinstance(node, ast.Name):
+                role, basis = "name_binding_operation", site[0]
+            elif isinstance(node, ast.Attribute):
+                role, basis = ("instance_attribute_binding" if shape.startswith("self.")
+                               else "other_attribute_binding"), site[0]
+            elif shape.startswith("self."):
+                role, basis = "instance_indexed_state_route", site[0]
+            else:
+                root_name = shape.split("[", 1)[0].split(".", 1)[0]
+                line = initializer(node, root_name)
+                if line is not None:
+                    role, basis = "locally_initialized_container_route", line
+                else:
+                    role, basis = "indexed_target_ownership_unresolved", site[0]
+        elif isinstance(node, ast.Call):
+            if isinstance(node.func, ast.Name) and node.func.id == "set" and "set" not in bound:
+                role, basis = "builtin_container_construction_route", site[0]
+            elif kind == "graph_method":
+                role, basis = "graph_method_invocation_receiver_unresolved", site[0]
+            elif kind == "collection_method":
+                root_name = shape.split(".", 1)[0].split("[", 1)[0]
+                line = initializer(node, root_name)
+                if line is not None:
+                    role, basis = "locally_initialized_container_route", line
+                elif shape.startswith("self."):
+                    role, basis = "instance_collection_invocation", site[0]
+            elif kind == "state_or_resource_method" and callee.rsplit(".", 1)[-1] in EFFECT_RESOURCE:
+                role, basis = "resource_or_execution_invocation_unresolved", site[0]
+            elif kind == "dynamic_lookup_or_execution":
+                role, basis = "reflection_or_dynamic_execution_unresolved", site[0]
+            elif kind == "reflective_or_protocol":
+                role, basis = "protocol_invocation_unresolved", site[0]
+            elif kind == "computed_callee_or_receiver" and isinstance(node.func, ast.Attribute):
+                receiver = node.func.value
+                if isinstance(receiver, ast.Constant) and type(receiver.value) is str and node.func.attr == "join":
+                    role, basis = "literal_string_join_route", site[0]
+                elif shape.startswith(("str().", "hashlib.sha256().", "sha256().",
+                                       "json.dumps().", "Path().resolve")):
+                    role, basis = "value_or_path_computation_invocation", site[0]
+        labels.append([role, basis])
+    return labels
+
+
+def verify_graph_effect_ledger(root, report):
+    raw = git(root, "show", "HEAD:" + EFFECT_LEDGER_PATH)
+    assert len(raw) <= 256 * 1024
+    dossier = json.JSONDecoder().decode(raw.decode("ascii"))
+    assert dossier["schema"] == "ae46/p7.1b/graph-effect-routes/v1"
+    assert dossier["baseline_commit"] == EFFECT_BASE and dossier["baseline_ledger"] == EFFECT_BASE_LEDGER
+    selected = [r for r in report["rows"] if r["sites"] and r["path"].startswith(EFFECT_PREFIXES)]
+    assert len(selected) == len(dossier["rows"]) == 59
+    counts = Counter()
+    for row, frozen in zip(selected, dossier["rows"]):
+        assert [row["path"], row["blob"], row["site_sha256"]] == frozen[:3]
+        source = git(root, "cat-file", "blob", row["blob"])
+        assert hashlib.sha1(b"blob " + str(len(source)).encode("ascii") + b"\0" + source).hexdigest() == row["blob"]
+        encoding, _ = tokenize.detect_encoding(io.BytesIO(source).readline)
+        labels = effect_route_rows(source.decode(encoding), row)
+        assert labels == frozen[3] and len(labels) == len(row["sites"])
+        counts.update(label[0] for label in labels)
+    assert triage_digest(dossier["rows"]) == dossier["effect_ledger_sha256"]
+    assert sum(counts.values()) == dossier["sites"] == 1138 and counts == dossier["counts"]
+    return {"schema": dossier["schema"], "baseline_commit": EFFECT_BASE,
+            "baseline_ledger": EFFECT_BASE_LEDGER, "effect_ledger_sha256": dossier["effect_ledger_sha256"],
+            "artifact_sha256": hashlib.sha256(raw).hexdigest(), "files": len(selected),
+            "sites": sum(counts.values()), "counts": dict(counts), "runtime_qualified": 0}
+
+
+def test_p7_1b_effect_route_controls():
+    source = "def f(self, external):\n    local = []\n    local.append(1)\n    external.append(2)\n    self.field = 3\n    external[0] = 4\n    set()\n"
+    row = {**mutation_sites(source, "control.py"), "path": "control.py", "blob": "0" * 40}
+    labels = effect_route_rows(source, row)
+    assert labels == [["locally_initialized_container_route", 2], ["effect_unresolved", 0],
+                      ["instance_attribute_binding", 5], ["indexed_target_ownership_unresolved", 6],
+                      ["builtin_container_construction_route", 7]]
+    shadowed = "def f(set):\n    set()\n"
+    shadowed_row = {**mutation_sites(shadowed, "control.py"), "path": "control.py", "blob": "0" * 40}
+    assert effect_route_rows(shadowed, shadowed_row) == [["effect_unresolved", 0]]
