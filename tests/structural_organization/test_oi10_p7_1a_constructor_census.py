@@ -519,6 +519,11 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
+    alias_summary, alias_transport = verify_p7_1c_alias_population(ROOT, report)
+    encoded_alias_summary = json.dumps(alias_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    assert len(encoded_alias_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
+    record_testsuite_property("oi10_p7_1c_alias_ownership_summary", encoded_alias_summary)
+    record_testsuite_property("oi10_p7_1c_alias_ownership_ledger_transport", alias_transport)
 
 
 def test_p7_1b_git_tree_not_workspace_control(tmp_path):
@@ -1338,3 +1343,199 @@ def test_p7_1b_closure_coordinate_controls():
         pass
     else:
         raise AssertionError("duplicated path accepted")
+
+
+# P7.1c: new syntactic denominator over the same frozen source bytes as P7.1b.
+# Every selected AST node is one occurrence; its edges are separate hypotheses.
+# The grammar deliberately includes ALL Call nodes, not just recognized spellings.
+ALIAS_EDGE_LABELS = (
+    "name_transfer_candidate", "retain_candidate", "unknown_transfer",
+    "expose_candidate", "access_candidate", "argument_unknown",
+    "receiver_unknown", "copy_outer_candidate", "copy_recursive_candidate",
+    "serialize_candidate", "reconstruct_candidate", "native_projection_candidate",
+    "call_result_unknown",
+)
+ALIAS_CALL_HINTS = {
+    "copy": "copy_outer_candidate", "deepcopy": "copy_recursive_candidate",
+    "to_dict": "serialize_candidate", "to_json": "serialize_candidate",
+    "dumps": "serialize_candidate", "serialize": "serialize_candidate",
+    "from_dict": "reconstruct_candidate", "from_json": "reconstruct_candidate",
+    "loads": "reconstruct_candidate", "deserialize": "reconstruct_candidate",
+    "snapshot": "copy_outer_candidate", "clone": "copy_outer_candidate",
+    "make_projection": "native_projection_candidate",
+    "to_networkx": "native_projection_candidate", "to_igraph": "native_projection_candidate",
+}
+ALIAS_MAX_LEDGER_TRANSPORT = 512 * 1024
+ALIAS_MAX_OCCURRENCES = 1000000
+ALIAS_MAX_EDGES = 3000000
+
+
+def alias_span(node):
+    if node is None:
+        return None
+    return [type(node).__name__, node.lineno, node.col_offset,
+            node.end_lineno, node.end_col_offset]
+
+
+def alias_sites(source, path):
+    """Directed lexical relation: endpoints are AST spans, not heap objects.
+
+    A call's return endpoint and a function's external reader are symbolic.
+    Exact byte identity is supplied by the containing file ledger.
+    """
+    tree = ast.parse(source, filename=path)
+    records = []
+    calls = 0
+    stack = [(tree, None)]
+    while stack:
+        node, owner = stack.pop()
+        edges = []
+        site = None
+        if isinstance(node, (ast.Assign, ast.AnnAssign, ast.NamedExpr, ast.AugAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            if node.value is not None:
+                site = "assignment"
+                for target in targets:
+                    # AugAssign and destructuring may compute rather than transfer.
+                    label = ("unknown_transfer" if isinstance(node, ast.AugAssign) else
+                             "name_transfer_candidate" if isinstance(target, ast.Name) else
+                             "retain_candidate" if isinstance(target, (ast.Attribute, ast.Subscript))
+                             else "unknown_transfer")
+                    edges.append([label, alias_span(node.value), alias_span(target)])
+        elif isinstance(node, (ast.Return, ast.Yield, ast.YieldFrom)) and node.value is not None:
+            site = "exposure"
+            edges.append(["expose_candidate", alias_span(node.value), ["external_reader", owner]])
+        elif isinstance(node, (ast.Attribute, ast.Subscript)):
+            site = "access"
+            # Store/Delete accesses do not prove a read or a write effect.
+            edges.append(["access_candidate", alias_span(node.value), alias_span(node)])
+        elif isinstance(node, ast.Call):
+            calls += 1
+            site = "call"
+            call = alias_span(node)
+            if isinstance(node.func, ast.Attribute):
+                edges.append(["receiver_unknown", alias_span(node.func.value), call])
+            for argument in node.args:
+                edges.append(["argument_unknown", alias_span(argument), call])
+            for keyword in node.keywords:
+                edges.append(["argument_unknown", alias_span(keyword.value), call])
+            tail = spelling(node.func).rsplit(".", 1)[-1]
+            # Spelling is a hypothesis, including on shadowed/custom methods.
+            edges.append([ALIAS_CALL_HINTS.get(tail, "call_result_unknown"), call, ["call_result", call]])
+        elif isinstance(node, (ast.For, ast.AsyncFor, ast.comprehension)):
+            site = "iteration"
+            # comprehensions have no own span; use their iterable's span.
+            edges.append(["unknown_transfer", alias_span(node.iter), alias_span(node.target)])
+        elif isinstance(node, ast.withitem) and node.optional_vars is not None:
+            site = "context_binding"
+            edges.append(["unknown_transfer", alias_span(node.context_expr), alias_span(node.optional_vars)])
+        if site is not None:
+            origin = (node.iter if isinstance(node, ast.comprehension) else
+                      node.context_expr if isinstance(node, ast.withitem) else node)
+            records.append([alias_span(origin), owner, site, edges])
+        child_owner = owner
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)):
+            child_owner = alias_span(node)
+        stack.extend((child, child_owner) for child in reversed(list(ast.iter_child_nodes(node))))
+    assert calls == sum(record[2] == "call" for record in records)
+    assert all(record[3] for record in records)
+    return records
+
+
+def alias_ledger_row(path, blob, source):
+    records = alias_sites(source, path)
+    counts = Counter(edge[0] for record in records for edge in record[3])
+    assert set(counts) <= set(ALIAS_EDGE_LABELS)
+    return [path, blob, len(records), sum(counts.values()),
+            sum(record[2] == "call" for record in records),
+            [counts[label] for label in ALIAS_EDGE_LABELS], triage_digest(records)]
+
+
+def verify_p7_1c_alias_population(root, mutation):
+    # Reuse the already verified historical bytes; no git history depth assumption.
+    raw = git(root, "show", "HEAD:" + REMAINING_EFFECT_STEM + "tests-b.json")
+    assert len(raw) <= 512 * 1024
+    transports = json.JSONDecoder().decode(raw.decode("ascii"))["frozen_source_transport"]
+    expected = dict(FROZEN_EFFECT_OVERRIDES.values())
+    assert set(transports) == set(expected)
+    historical = {oid: decode_mutation_transport(transports[oid]) for oid in expected}
+    frozen = frozen_effect_rows(mutation["rows"], FROZEN_EFFECT_OVERRIDES, historical.__getitem__)
+    assert len(frozen) == len({row["path"] for row in frozen}) == 1465
+    assert triage_digest([[row["path"], row["blob"], row["site_sha256"]] for row in frozen]) == EFFECT_BASE_LEDGER
+    objects = remaining_effect_objects(root, {"all": frozen}, historical)
+    ledger, components = [], {}
+    sample_counts = {
+        "graph_engine/model/semantic_graph.py": [101, 148, 33],
+        "audit_engine/semantic_audit/graph/builder.py": [61, 101, 19],
+        "audit_engine/semantic_audit/graph/analysis/memory.py": [51, 70, 13],
+        "audit_engine/semantic_audit/graph/analysis/intent_capture.py": [518, 844, 215],
+        "graph_engine/queries/results.py": [19, 26, 7],
+    }
+    assert set(sample_counts) <= {row["path"] for row in frozen}
+    for row in frozen:
+        source = objects[row["blob"]]
+        encoding, _ = tokenize.detect_encoding(io.BytesIO(source).readline)
+        measured = alias_ledger_row(row["path"], row["blob"], source.decode(encoding))
+        if row["path"] in sample_counts:
+            assert measured[2:5] == sample_counts[row["path"]]
+        assert measured[4] == row["call_count"]
+        assert measured[3] == sum(measured[5])
+        ledger.append(measured)
+        component = triage_component(row["path"], row["scope"])
+        group = components.setdefault(component, Counter())
+        group["files"] += 1
+        group["nonzero_files"] += bool(measured[2])
+        group["occurrences"] += measured[2]
+        group["edges"] += measured[3]
+        group["calls"] += measured[4]
+        group.update(dict(zip(ALIAS_EDGE_LABELS, measured[5])))
+    assert len(ledger) == len({row[0] for row in ledger}) == 1465
+    counts = Counter()
+    for group in components.values():
+        counts.update(group)
+    assert counts["files"] == 1465
+    assert counts["occurrences"] == sum(row[2] for row in ledger) <= ALIAS_MAX_OCCURRENCES
+    assert counts["edges"] == sum(row[3] for row in ledger) <= ALIAS_MAX_EDGES
+    assert counts["edges"] == sum(counts[label] for label in ALIAS_EDGE_LABELS)
+    assert counts["calls"] == sum(row["call_count"] for row in frozen)
+    summary = {"schema": "ae46/p7.1c/alias-ownership-census/v1",
+               "baseline_commit": EFFECT_BASE, "baseline_mutation_ledger": EFFECT_BASE_LEDGER,
+               "fields": ["path", "blob", "occurrences", "edges", "calls", "label_counts", "site_sha256"],
+               "labels": ALIAS_EDGE_LABELS, "ledger_sha256": triage_digest(ledger),
+               "totals": dict(counts), "components": {k: dict(v) for k, v in components.items()},
+               "runtime_qualified": 0}
+    envelope = encode_mutation_transport(json.dumps(ledger, ensure_ascii=True,
+                                                   separators=(",", ":")).encode("ascii"))
+    encoded = json.dumps(envelope, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    assert len(encoded.encode("ascii")) <= ALIAS_MAX_LEDGER_TRANSPORT
+    assert json.JSONDecoder().decode(decode_mutation_transport(envelope).decode("ascii")) == ledger
+    return summary, encoded
+
+
+def test_p7_1c_alias_direction_and_ambiguity_controls():
+    source = """def f(self, caller, copy):
+    self.value = caller
+    reader = self.value
+    a = copy(reader)
+    b = deepcopy(reader)
+    self.value[0] += 1
+    other = reader.snapshot()
+    return self.value
+"""
+    rows = alias_sites(source, "control.py")
+    assert rows == alias_sites(source, "control.py")
+    edges = [edge for row in rows for edge in row[3]]
+    counts = Counter(edge[0] for edge in edges)
+    assert counts["retain_candidate"] == 1
+    assert counts["copy_outer_candidate"] == 2  # shadowed copy remains only a hint
+    assert counts["copy_recursive_candidate"] == 1
+    assert counts["unknown_transfer"] == counts["expose_candidate"] == 1
+    assert counts["receiver_unknown"] == 1 and counts["argument_unknown"] == 2
+    retain = next(edge for edge in edges if edge[0] == "retain_candidate")
+    assert retain[1][:3] == ["Name", 2, 17] and retain[2][:3] == ["Attribute", 2, 4]
+    measured = alias_ledger_row("control.py", "0" * 40, source)
+    swapped = alias_ledger_row("control.py", "0" * 40, source.replace("self.value = caller", "caller = self.value"))
+    assert measured[-1] != swapped[-1]
+    assert alias_ledger_row("empty.py", "0" * 40, "# no nodes")[2:5] == [0, 0, 0]
+    special = alias_sites("with acquire() as resource:\n    values = [x for x in resource]\n", "special.py")
+    assert {row[2] for row in special} >= {"context_binding", "iteration", "assignment", "call"}
