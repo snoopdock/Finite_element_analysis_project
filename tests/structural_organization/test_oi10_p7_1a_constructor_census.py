@@ -507,6 +507,10 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     effects = verify_graph_effect_ledger(ROOT, report)
     record_testsuite_property("oi10_p7_1b_graph_effect_routes",
         json.dumps(effects, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    audit_effects = verify_audit_effect_ledger(ROOT, report)
+    audit_summary = json.dumps(audit_effects, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    assert len(audit_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
+    record_testsuite_property("oi10_p7_1b_audit_effect_routes", audit_summary)
 
 
 def test_p7_1b_git_tree_not_workspace_control(tmp_path):
@@ -980,3 +984,90 @@ def test_p7_1b_effect_route_controls():
     shadowed = "def f(set):\n    set()\n"
     shadowed_row = {**mutation_sites(shadowed, "control.py"), "path": "control.py", "blob": "0" * 40}
     assert effect_route_rows(shadowed, shadowed_row) == [["effect_unresolved", 0]]
+
+
+AUDIT_EFFECT_BASE = "a410b4146c9fa784fef3dbdd192b265babb8d254"
+AUDIT_EFFECT_BASE_LEDGER = "6b94101766c95e09b2b10f8fe7bdd6aadf805584f14c238dd95650e84de6f233"
+AUDIT_EFFECT_LEDGER_PATH = "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1b-Audit-Effect-Routes-50030716263.json"
+
+
+def audit_effect_partition(rows):
+    return [r for r in rows if r["sites"] and r["path"].startswith("audit_engine/")
+            and not r["path"].startswith(EFFECT_PREFIXES)]
+
+
+def audit_effect_responsibility(path):
+    # Directory routing, not a claim that milestone folders are ideal boundaries.
+    return "/".join(path.split("/")[:3 if path.startswith("audit_engine/semantic_audit/") else 2])
+
+
+def replay_audit_effect_routes(selected, dossier, read_blob):
+    assert len(selected) == len(dossier["rows"])
+    assert len({r["path"] for r in selected}) == len(selected)
+    counts, responsibilities = Counter(), {}
+    for row, frozen in zip(selected, dossier["rows"]):
+        assert len(frozen) == 4
+        assert triage_digest(row["sites"]) == row["site_sha256"]
+        assert [row["path"], row["blob"], row["site_sha256"]] == frozen[:3]
+        source = read_blob(row["blob"])
+        assert hashlib.sha1(b"blob " + str(len(source)).encode("ascii") + b"\0" + source).hexdigest() == row["blob"]
+        encoding, _ = tokenize.detect_encoding(io.BytesIO(source).readline)
+        labels = effect_route_rows(source.decode(encoding), row)
+        assert labels == frozen[3] and len(labels) == len(row["sites"])
+        roles = [label[0] for label in labels]
+        counts.update(roles)
+        responsibilities.setdefault(audit_effect_responsibility(row["path"]), Counter()).update(roles)
+    assert triage_digest(dossier["rows"]) == dossier["effect_ledger_sha256"]
+    assert sum(counts.values()) == dossier["sites"] and dict(counts) == dossier["counts"]
+    assert {k: dict(v) for k, v in responsibilities.items()} == dossier["responsibility_counts"]
+    return counts, responsibilities
+
+
+def verify_audit_effect_ledger(root, report):
+    raw = git(root, "show", "HEAD:" + AUDIT_EFFECT_LEDGER_PATH)
+    assert len(raw) <= 512 * 1024
+    dossier = json.JSONDecoder().decode(raw.decode("ascii"))
+    assert dossier["schema"] == "ae46/p7.1b/audit-effect-routes/v1"
+    assert dossier["baseline_commit"] == EFFECT_BASE and dossier["baseline_ledger"] == EFFECT_BASE_LEDGER
+    assert dossier["predecessor_commit"] == AUDIT_EFFECT_BASE
+    assert dossier["predecessor_ledger"] == AUDIT_EFFECT_BASE_LEDGER
+    selected = audit_effect_partition(report["rows"])
+    assert len(selected) == 235 and dossier["sites"] == 5974
+    counts, responsibilities = replay_audit_effect_routes(
+        selected, dossier, lambda blob: git(root, "cat-file", "blob", blob))
+    assert len(responsibilities) == 49
+    return {"schema": dossier["schema"], "baseline_commit": EFFECT_BASE,
+            "baseline_ledger": EFFECT_BASE_LEDGER, "predecessor_commit": AUDIT_EFFECT_BASE,
+            "predecessor_ledger": AUDIT_EFFECT_BASE_LEDGER,
+            "effect_ledger_sha256": dossier["effect_ledger_sha256"],
+            "artifact_sha256": hashlib.sha256(raw).hexdigest(), "files": len(selected),
+            "sites": sum(counts.values()), "counts": dict(counts),
+            "responsibility_totals": {k: sum(v.values()) for k, v in responsibilities.items()},
+            "runtime_qualified": 0}
+
+
+def test_p7_1b_audit_effect_partition_and_tamper_controls():
+    source = b"def f(self, outside):\n    self.value = 1\n    outside[0] = 2\n"
+    blob = hashlib.sha1(b"blob " + str(len(source)).encode("ascii") + b"\0" + source).hexdigest()
+    path = "audit_engine/semantic_audit/verification/control.py"
+    row = {**mutation_sites(source.decode("ascii"), path), "path": path, "blob": blob}
+    row["site_sha256"] = triage_digest(row["sites"])
+    assert audit_effect_partition([row, {**row, "path": "graph_engine/control.py"},
+        {**row, "path": "audit_engine/semantic_audit/graph/control.py"},
+        {**row, "path": "tests/control.py"}, {**row, "path": "audit_engine/empty.py", "sites": []}]) == [row]
+    labels = [["instance_attribute_binding", 2], ["indexed_target_ownership_unresolved", 3]]
+    rows = [[path, blob, row["site_sha256"], labels]]
+    counts = {"instance_attribute_binding": 1, "indexed_target_ownership_unresolved": 1}
+    dossier = {"rows": rows, "effect_ledger_sha256": triage_digest(rows), "sites": 2,
+               "counts": counts, "responsibility_counts": {"audit_engine/semantic_audit/verification": counts}}
+    replay_audit_effect_routes([row], dossier, lambda _: source)
+    bad_rows = [[path, blob, row["site_sha256"], [["instance_attribute_binding", 2],
+                                                ["instance_attribute_binding", 3]]]]
+    for bad in ({**dossier, "rows": bad_rows, "effect_ledger_sha256": triage_digest(bad_rows)},
+                {**dossier, "rows": []}, {**dossier, "sites": 3},
+                {**dossier, "responsibility_counts": {}}):
+        try:
+            replay_audit_effect_routes([row], bad, lambda _: source)
+        except AssertionError:
+            continue
+        raise AssertionError("altered audit-effect ledger accepted")

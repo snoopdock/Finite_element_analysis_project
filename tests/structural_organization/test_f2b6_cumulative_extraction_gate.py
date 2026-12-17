@@ -795,6 +795,14 @@ F2J5_CLOSURE_ORIGINALS = {
 # OI-10 R4b and prior decision/acceptance documentation deltas.
 # P6f acceptance and P7.1a investigation-only documentation.
 # Preserve the failed census tree and its regression-scope consumer exactly.
+OI10_P7_1B_AUDIT_EFFECT_PREDECESSOR_TREE = "ee384d621c1fdec32af09f6072d922b2e3e179e2"
+OI10_P7_1B_AUDIT_EFFECT_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "6db4de8293d4f696802008073e8e0bb3d6b42217",
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "df8bc04bcacb2cca6453cf86b8fd8401bf8e89bd",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "fc7f389bc82b857361e9694efc25da3674ca79a7",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "20ddbc19cd84ba40c2e82f666718ac501ba140a3",
+}
+OI10_P7_1B_AUDIT_EFFECT_ADDITIONS = {"docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1b-Audit-Effect-Routes-50030716263.md", "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1b-Audit-Effect-Routes-50030716263.json"}
 OI10_P7_1B_EFFECT_PREDECESSOR_TREE = "9e0592fd1f7f235303e1f4c8ed8fdeb17ad905d0"
 OI10_P7_1B_EFFECT_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "cc9c9face73689145bb6bec9a8d98a13bf4b029e",
@@ -2413,7 +2421,7 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2911
+EXPECTED_ENTRY_COUNT = 2913
 
 
 def blob_id(data):
@@ -2540,7 +2548,9 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
-    accepted_p7_1b_triage = restore_rows(rows, OI10_P7_1B_EFFECT_ORIGINALS, OI10_P7_1B_EFFECT_ADDITIONS)
+    accepted_graph_effect = restore_rows(rows, OI10_P7_1B_AUDIT_EFFECT_ORIGINALS, OI10_P7_1B_AUDIT_EFFECT_ADDITIONS)
+    assert git_tree(accepted_graph_effect) == OI10_P7_1B_AUDIT_EFFECT_PREDECESSOR_TREE
+    accepted_p7_1b_triage = restore_rows(accepted_graph_effect, OI10_P7_1B_EFFECT_ORIGINALS, OI10_P7_1B_EFFECT_ADDITIONS)
     assert git_tree(accepted_p7_1b_triage) == OI10_P7_1B_EFFECT_PREDECESSOR_TREE
     published_p7_1b_transport = restore_rows(accepted_p7_1b_triage, OI10_P7_1B_TRIAGE_ORIGINALS, OI10_P7_1B_TRIAGE_ADDITIONS)
     assert git_tree(published_p7_1b_transport) == OI10_P7_1B_TRIAGE_PREDECESSOR_TREE
@@ -2859,6 +2869,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_p7_1b_audit_effect_reconstructed_graph_effect_tree", OI10_P7_1B_AUDIT_EFFECT_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1b_effect_reconstructed_accepted_triage_tree", OI10_P7_1B_EFFECT_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1b_triage_reconstructed_published_transport_tree", OI10_P7_1B_TRIAGE_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1b_transport_reconstructed_failed_measurement_tree", OI10_P7_1B_TRANSPORT_FAILED_TREE)
