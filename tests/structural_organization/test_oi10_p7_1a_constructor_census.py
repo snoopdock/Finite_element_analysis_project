@@ -519,11 +519,15 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport = verify_p7_1c_alias_population(ROOT, report)
     encoded_alias_summary = json.dumps(alias_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(encoded_alias_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1c_alias_ownership_summary", encoded_alias_summary)
     record_testsuite_property("oi10_p7_1c_alias_ownership_ledger_transport", alias_transport)
+    encoded_route_summary = json.dumps(route_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    assert len(encoded_route_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
+    record_testsuite_property("oi10_p7_1c_2_ownership_route_summary", encoded_route_summary)
+    record_testsuite_property("oi10_p7_1c_2_ownership_route_transport", route_transport)
 
 
 def test_p7_1b_git_tree_not_workspace_control(tmp_path):
@@ -1377,7 +1381,7 @@ def alias_span(node):
             node.end_lineno, node.end_col_offset]
 
 
-def alias_sites(source, path):
+def alias_sites(source, path, ownership=None):
     """Directed lexical relation: endpoints are AST spans, not heap objects.
 
     A call's return endpoint and a function's external reader are symbolic.
@@ -1385,6 +1389,7 @@ def alias_sites(source, path):
     """
     tree = ast.parse(source, filename=path)
     records = []
+    contexts = {}
     calls = 0
     stack = [(tree, None)]
     while stack:
@@ -1433,17 +1438,25 @@ def alias_sites(source, path):
             origin = (node.iter if isinstance(node, ast.comprehension) else
                       node.context_expr if isinstance(node, ast.withitem) else node)
             records.append([alias_span(origin), owner, site, edges])
+            if ownership is not None and site in {"assignment", "exposure"}:
+                ordinal = len(records) - 1
+                context = contexts.get(tuple(owner)) if owner else None
+                found = ownership_route_records(node, context, ordinal, edges)
+                assert [(r[1], r[2]) for r in found] == [(i, e[0]) for i, e in enumerate(edges) if e[0] in OWNERSHIP_DIRECTIONS]
+                ownership.extend(found)
         child_owner = owner
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)):
             child_owner = alias_span(node)
+            if ownership is not None and isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
+                contexts[tuple(child_owner)] = ownership_function_context(node, owner)
         stack.extend((child, child_owner) for child in reversed(list(ast.iter_child_nodes(node))))
     assert calls == sum(record[2] == "call" for record in records)
     assert all(record[3] for record in records)
     return records
 
 
-def alias_ledger_row(path, blob, source):
-    records = alias_sites(source, path)
+def alias_ledger_row(path, blob, source, ownership=None):
+    records = alias_sites(source, path, ownership)
     counts = Counter(edge[0] for record in records for edge in record[3])
     assert set(counts) <= set(ALIAS_EDGE_LABELS)
     return [path, blob, len(records), sum(counts.values()),
@@ -1464,6 +1477,7 @@ def verify_p7_1c_alias_population(root, mutation):
     assert triage_digest([[row["path"], row["blob"], row["site_sha256"]] for row in frozen]) == EFFECT_BASE_LEDGER
     objects = remaining_effect_objects(root, {"all": frozen}, historical)
     ledger, components = [], {}
+    route_ledger, route_components = [], {}
     sample_counts = {
         "graph_engine/model/semantic_graph.py": [101, 148, 33],
         "audit_engine/semantic_audit/graph/builder.py": [61, 101, 19],
@@ -1475,13 +1489,21 @@ def verify_p7_1c_alias_population(root, mutation):
     for row in frozen:
         source = objects[row["blob"]]
         encoding, _ = tokenize.detect_encoding(io.BytesIO(source).readline)
-        measured = alias_ledger_row(row["path"], row["blob"], source.decode(encoding))
+        routes = []
+        measured = alias_ledger_row(row["path"], row["blob"], source.decode(encoding), routes)
+        route_row = ownership_route_ledger_row(row["path"], row["blob"], routes, measured)
+        route_ledger.append(route_row)
         if row["path"] in sample_counts:
             assert measured[2:5] == sample_counts[row["path"]]
         assert measured[4] == row["call_count"]
         assert measured[3] == sum(measured[5])
         ledger.append(measured)
         component = triage_component(row["path"], row["scope"])
+        route_group = route_components.setdefault(component, Counter())
+        route_group.update({"files": 1, "nonzero_files": int(bool(route_row[2])),
+                            "routes": route_row[2], "retained_slots": route_row[3],
+                            "exposed_slots": route_row[4], "paired_slots": route_row[5]})
+        route_group.update(route_row[6])
         group = components.setdefault(component, Counter())
         group["files"] += 1
         group["nonzero_files"] += bool(measured[2])
@@ -1509,7 +1531,10 @@ def verify_p7_1c_alias_population(root, mutation):
     encoded = json.dumps(envelope, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(encoded.encode("ascii")) <= ALIAS_MAX_LEDGER_TRANSPORT
     assert json.JSONDecoder().decode(decode_mutation_transport(envelope).decode("ascii")) == ledger
-    return summary, encoded
+    assert summary["ledger_sha256"] == OWNERSHIP_ACCEPTED_LEDGER
+    assert (counts["occurrences"], counts["edges"], counts["calls"]) == (318153, 533504, 115634)
+    route_summary, route_encoded = ownership_population_summary(route_ledger, ledger, route_components)
+    return summary, encoded, route_summary, route_encoded
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -1539,3 +1564,184 @@ def test_p7_1c_alias_direction_and_ambiguity_controls():
     assert alias_ledger_row("empty.py", "0" * 40, "# no nodes")[2:5] == [0, 0, 0]
     special = alias_sites("with acquire() as resource:\n    values = [x for x in resource]\n", "special.py")
     assert {row[2] for row in special} >= {"context_binding", "iteration", "assignment", "call"}
+
+# P7.1c.2: classify all accepted retention/exposure edges, without changing
+# the predecessor grammar or pretending lexical roots are heap identities.
+OWNERSHIP_ACCEPTED_LEDGER = "ea71bad616832860a3caeb96f5bb89057b0dda6f59921565155efc2b4a076413"
+OWNERSHIP_TRANSPORT_LIMIT = 320 * 1024
+OWNERSHIP_ROUTE_STATES = ("paired_slot_candidate", "retention_only", "exposure_only", "no_slot")
+OWNERSHIP_DIRECTIONS = ("retain_candidate", "expose_candidate")
+
+
+def ownership_function_context(node, owner):
+    # Immediate syntactic ClassDef parent and conventional receiver spelling
+    # only; decorators, rebinding, dispatch and actual argument identity unknown.
+    positional = node.args.posonlyargs + node.args.args
+    params = {arg.arg for arg in positional + node.args.kwonlyargs}
+    for arg in (node.args.vararg, node.args.kwarg):
+        if arg is not None:
+            params.add(arg.arg)
+    receiver = (positional[0].arg if owner and owner[0] == "ClassDef" and
+                positional and positional[0].arg in {"self", "cls"} else None)
+    return (owner if receiver else None, receiver, params)
+
+
+def ownership_slot(expr, context):
+    """First lexical receiver attribute, not object identity or exact index."""
+    if context is None or context[1] is None:
+        return None
+    depth, chain = 0, []
+    while isinstance(expr, (ast.Attribute, ast.Subscript)):
+        depth += 1
+        chain.append(expr.attr if isinstance(expr, ast.Attribute) else None)
+        expr = expr.value
+    if not (chain and isinstance(expr, ast.Name) and expr.id == context[1] and chain[-1] is not None):
+        return None
+    return [context[0], context[1], chain[-1], depth]
+
+
+def ownership_value_shape(expr, context):
+    if isinstance(expr, ast.Name):
+        return "parameter_name" if context and expr.id in context[2] else "name_unresolved"
+    if isinstance(expr, ast.Constant):
+        return "literal_value"
+    if isinstance(expr, (ast.Dict, ast.List, ast.Set, ast.Tuple, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)):
+        return "container_expression"
+    if isinstance(expr, ast.Call):
+        return "call_result"
+    if isinstance(expr, (ast.Attribute, ast.Subscript)):
+        return "access_expression"
+    return "computed_expression"
+
+
+def ownership_route_records(node, context, occurrence, edges):
+    """Bind each selected route to an exact predecessor edge index."""
+    result = []
+    if isinstance(node, (ast.Assign, ast.AnnAssign, ast.NamedExpr, ast.AugAssign)):
+        targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+        for i, (target, edge) in enumerate(zip(targets, edges)):
+            if edge[0] != "retain_candidate":
+                continue
+            slot = ownership_slot(target, context)
+            destination = ("receiver_root" if slot and slot[3] == 1 else
+                           "receiver_nested" if slot else "external_or_unresolved_target")
+            result.append([occurrence, i, edge[0], destination,
+                           ownership_value_shape(node.value, context), slot])
+    elif isinstance(node, (ast.Return, ast.Yield, ast.YieldFrom)):
+        assert len(edges) == 1 and edges[0][0] == "expose_candidate"
+        value = node.value
+        slot = ownership_slot(value, context)
+        if slot:
+            route = "receiver_root" if slot[3] == 1 else "receiver_nested"
+        elif isinstance(value, ast.Call) and isinstance(value.func, ast.Attribute):
+            slot = ownership_slot(value.func.value, context)
+            route = "receiver_call_result_hint" if slot else "unresolved_exposure"
+        else:
+            route = "unresolved_exposure"
+        result.append([occurrence, 0, edges[0][0], route,
+                       ownership_value_shape(value, context), slot])
+    return result
+
+
+def ownership_route_ledger_row(path, blob, records, accepted):
+    # Root matching is same file/class-span/receiver spelling/root label only.
+    # No Cartesian expansion; conserve occurrence-edge identities explicitly.
+    def key(record):
+        slot = record[5]
+        return (tuple(slot[0]), slot[1], slot[2]) if slot else None
+    retained = {key(r) for r in records if r[2] == "retain_candidate" and key(r) is not None}
+    exposed = {key(r) for r in records if r[2] == "expose_candidate" and key(r) is not None}
+    counts = Counter()
+    committed = []
+    identities = set()
+    for r in records:
+        identity = tuple(r[:2])
+        assert identity not in identities
+        identities.add(identity)
+        slot = key(r)
+        state = ("no_slot" if slot is None else "paired_slot_candidate" if slot in retained and slot in exposed
+                 else "retention_only" if slot in retained else "exposure_only")
+        counts["direction:" + r[2]] += 1
+        counts["route:" + r[2] + ":" + r[3]] += 1
+        counts["value:" + r[2] + ":" + r[4]] += 1
+        counts["state:" + state] += 1
+        committed.append([*r, state])
+    assert counts["direction:retain_candidate"] == accepted[5][1]
+    assert counts["direction:expose_candidate"] == accepted[5][3]
+    assert len(records) == sum(counts["state:" + s] for s in OWNERSHIP_ROUTE_STATES)
+    assert len(records) == sum(counts["direction:" + d] for d in OWNERSHIP_DIRECTIONS)
+    return [path, blob, len(records), len(retained), len(exposed), len(retained & exposed),
+            dict(sorted(counts.items())), triage_digest(committed)]
+
+
+def test_p7_1c_2_ownership_route_scope_and_direction_controls():
+    source = """class A:
+    def write(self, incoming):
+        self.payload = incoming
+        self.payload[0] = incoming
+        foreign.payload = incoming
+    def read(self):
+        return self.payload.copy()
+    def read_direct(self):
+        return self.payload
+class B:
+    def read(self):
+        return self.payload
+def outside(self):
+    return self.payload
+"""
+    routes = []
+    accepted = alias_ledger_row("control.py", "0" * 40, source, routes)
+    row = ownership_route_ledger_row("control.py", "0" * 40, routes, accepted)
+    assert row[2:6] == [7, 1, 2, 1]
+    counts = row[6]
+    assert counts["state:paired_slot_candidate"] == 4
+    assert counts["state:exposure_only"] == 1
+    assert counts["state:no_slot"] == 2
+    assert counts["route:retain_candidate:receiver_nested"] == 1
+    assert counts["route:expose_candidate:receiver_call_result_hint"] == 1
+    assert counts["value:retain_candidate:parameter_name"] == 3
+    assert alias_ledger_row("control.py", "0" * 40, source) == accepted
+    # Duplicate/omitted edges must be rejected even if the remaining rows are valid.
+    for bad in (routes + [routes[0]], routes[:-1]):
+        try:
+            ownership_route_ledger_row("control.py", "0" * 40, bad, accepted)
+        except AssertionError:
+            continue
+        raise AssertionError("altered route population accepted")
+    # Same name in another class is not a match; the direct test above has B.
+    assert ownership_slot(ast.parse("self.payload", mode="eval").body, None) is None
+
+
+def ownership_population_summary(route_ledger, accepted, components):
+    assert len(route_ledger) == len(accepted) == 1465
+    engine = [r for r in route_ledger if r[0].startswith(("graph_engine/", "audit_engine/"))]
+    graph = [r for r in engine if r[0].startswith(("graph_engine/", "audit_engine/semantic_audit/graph/"))]
+    assert len(engine) == 392 and len(graph) == 80
+    assert triage_digest(engine) == "0556eecc400653151bc62202e266360b76bde21a37b4c5f0da9db5ca00a90853"
+    assert triage_digest(graph) == "a570411764660ca4a27787ab0f36c65768e88203dab8bb0678b12eb041f5e57c"
+    assert [r[:2] for r in route_ledger] == [r[:2] for r in accepted]
+    totals = Counter()
+    for group in components.values():
+        totals.update(group)
+    assert totals["files"] == 1465 and totals["nonzero_files"] == 1234
+    assert totals["routes"] == sum(r[2] for r in route_ledger) == 13420
+    assert totals["direction:retain_candidate"] == 5580
+    assert totals["direction:expose_candidate"] == 7840
+    assert totals["routes"] == sum(totals["state:" + k] for k in OWNERSHIP_ROUTE_STATES)
+    assert sum(totals[k] for k in totals if k.startswith("route:")) == totals["routes"]
+    assert sum(totals[k] for k in totals if k.startswith("value:")) == totals["routes"]
+    assert totals["paired_slots"] <= min(totals["retained_slots"], totals["exposed_slots"])
+    summary = {"schema": "ae46/p7.1c.2/ownership-route-cohort/v1",
+               "accepted_alias_ledger": OWNERSHIP_ACCEPTED_LEDGER,
+               "baseline_commit": EFFECT_BASE, "ledger_sha256": triage_digest(route_ledger),
+               "fields": ["path", "blob", "routes", "retained_slots", "exposed_slots", "paired_slots", "counts", "route_sha256"],
+               "totals": dict(totals), "components": {k: dict(v) for k, v in components.items()},
+               "runtime_qualified": 0}
+    raw = json.dumps(route_ledger, ensure_ascii=True, separators=(",", ":")).encode("ascii")
+    envelope = encode_mutation_transport(raw)
+    encoded = json.dumps(envelope, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    assert len(encoded.encode("ascii")) <= OWNERSHIP_TRANSPORT_LIMIT
+    assert json.JSONDecoder().decode(decode_mutation_transport(envelope).decode("ascii")) == route_ledger
+    assert envelope["sha256"] == summary["ledger_sha256"]
+    return summary, encoded
