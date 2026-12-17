@@ -528,6 +528,12 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     assert len(encoded_route_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1c_2_ownership_route_summary", encoded_route_summary)
     record_testsuite_property("oi10_p7_1c_2_ownership_route_transport", route_transport)
+    record_testsuite_property("oi10_p7_1c_3_candidate_scope", json.dumps({
+        "schema": "ae46/p7.1c.3/candidate-scope/v1",
+        "fields": ["path", "blob", "paired_slots", "probe_or_deferral", "slots_targeted"],
+        "rows": P7_1C_3_SCOPE, "source_files": 21, "candidate_probe_files": 16,
+        "slots_targeted": 17, "runtime_qualified_by_scope_record": 0,
+    }, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
 
 
 def test_p7_1b_git_tree_not_workspace_control(tmp_path):
@@ -1721,6 +1727,12 @@ def ownership_population_summary(route_ledger, accepted, components):
     assert triage_digest(engine) == "0556eecc400653151bc62202e266360b76bde21a37b4c5f0da9db5ca00a90853"
     assert triage_digest(graph) == "a570411764660ca4a27787ab0f36c65768e88203dab8bb0678b12eb041f5e57c"
     assert [r[:2] for r in route_ledger] == [r[:2] for r in accepted]
+    assert triage_digest(route_ledger) == "5ff4e0f875996b225f8af6f660c4f902c22e24a0e807b3ef03915a7b675cc21d"
+    paired = [r[:2] + [r[5]] for r in engine if r[5]]
+    assert paired == [r[:3] for r in P7_1C_3_SCOPE]
+    assert len(paired) == 21 and sum(r[2] for r in paired) == 24
+    assert sum(bool(r[4]) for r in P7_1C_3_SCOPE) == 16
+    assert sum(r[4] for r in P7_1C_3_SCOPE) == 17
     totals = Counter()
     for group in components.values():
         totals.update(group)
@@ -1745,3 +1757,256 @@ def ownership_population_summary(route_ledger, accepted, components):
     assert json.JSONDecoder().decode(decode_mutation_transport(envelope).decode("ascii")) == route_ledger
     assert envelope["sha256"] == summary["ledger_sha256"]
     return summary, encoded
+
+
+# Pinned route ledger cohort; per-row counts are lexical slots, not runtime proof.
+P7_1C_3_SCOPE = [
+    ["audit_engine/semantic_audit/ae14/lexical.py","90a85b3ac1266722c760668570bd0ccfb68d6c01",1,"test_p7_1c_3_lexical_owner_isolation",1],
+    ["audit_engine/semantic_audit/ae32b/evidence_tools.py","c3f86da9cfb9a258e9a4866200c4db2bf61f55b1",3,"test_p7_1c_3_construction_index_identity",1],
+    ["audit_engine/semantic_audit/ae32c/git_object_source.py","031a36dbc808d16c6cc5af472c79f86b0aa59b25",1,"verified Git object/provider lifecycle",0],
+    ["audit_engine/semantic_audit/ae32c/investigator.py","02d89fd9f98e0488817c797adce2385f519b5c2f",1,"investigation and bounded provider lifecycle",0],
+    ["audit_engine/semantic_audit/evolution/impact.py","65c71bd1246735fd72367e5a9e19b52ef5d73d87",1,"test_p7_1c_3_dependency_profile_identity",1],
+    ["audit_engine/semantic_audit/evolution/memory.py","08ed2eb5944fa2263e7432ddfe2ff55cd49eadcf",1,"test_p7_1c_3_memory_record_identity",1],
+    ["audit_engine/semantic_audit/graph/backend/adapter_traversal.py","b004a3671501be2e4a8a39841a22eea3588e5fc9",1,"native adapter parity and resource lifetime",0],
+    ["audit_engine/semantic_audit/graph/backend/capability_registry.py","0e6bf5f15bee71ed14eddd54dd41838e7466681f",1,"test_p7_1c_3_backend_registry_copy_and_live_view",1],
+    ["audit_engine/semantic_audit/graph/backend/networkx_adapter.py","3b770bc3fb54820cd4190114e0fc8eab39003f93",1,"test_p7_1c_3_networkx_projection_alias",1],
+    ["audit_engine/semantic_audit/graph/backend/scipy_adapter.py","023b66efe032f5878919c4789404e5d83a19edeb",1,"optional SciPy dependency and sparse projection",0],
+    ["audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py","df66bcf305dbcac1430c3deccedf8cefe97ea303",1,"external SNAP worker/cache lifecycle",0],
+    ["audit_engine/semantic_audit/graph/builder.py","deea00b87f0e32bc851ff7122375936d40863f5d",1,"test_p7_1c_3_builder_graph_alias",1],
+    ["audit_engine/semantic_audit/graph/service.py","835eb3eaebe64135cc2bd3d9938598241e4e8b33",1,"test_p7_1c_3_service_engine_isolation",1],
+    ["audit_engine/semantic_audit/high_assurance/executable_witness.py","645d5f0aceeaddd23c874aedf6927e96cd401160",1,"test_p7_1c_3_executable_registry_identity",1],
+    ["audit_engine/semantic_audit/high_assurance/proof_artifact.py","61f0e689ec4e82226aa7c7cbac100b35fc7e20e9",1,"test_p7_1c_3_proof_store_registry_identity",1],
+    ["audit_engine/semantic_audit/high_assurance/registry.py","5ddd5ee8fea6984407e7c561b414671423b78324",1,"test_p7_1c_3_high_assurance_registry_identity",1],
+    ["audit_engine/semantic_audit/high_assurance/unsat_proof.py","8b5601e6392d1dbb176e6022ec850e752599ce1b",1,"test_p7_1c_3_unsat_checker_registry_identity",1],
+    ["audit_engine/semantic_audit/high_assurance/verification_bridge.py","3c4cc6b3b84312db5324ebdcf3da7dfed68d1a7b",1,"test_p7_1c_3_verification_bridge_descriptor_identity",1],
+    ["audit_engine/semantic_audit/orchestration/profiles.py","cb3b2881db3f57152dbdcddf5c3c90f5623fc422",1,"test_p7_1c_3_profile_catalog_identity",1],
+    ["audit_engine/semantic_audit/verification/registry.py","dbf1080b6e70b27f3d3ea91b9c7456978c14433e",1,"test_p7_1c_3_verifier_registry_identity",1],
+    ["graph_engine/algorithms/bounded_traversal.py","8c20fdca919402b10226e01467889d90967ca8d1",2,"test_p7_1c_3_bounded_traversal_pending_identity",2],
+]
+
+# P7.1c.3: bounded behavioral probes for the paired engine ownership cohort.
+# These characterize the current contracts, including intentional live aliases;
+# no assertion interprets registry ownership as solver or adapter correctness.
+def p7_1c_expect_rejection(error, action):
+    import pytest
+    with pytest.raises(error):
+        action()
+
+
+def test_p7_1c_3_lexical_owner_isolation():
+    from audit_engine.semantic_audit.ae14.lexical import LexicalProgram
+    a = ast.parse("import os\ndef f(os):\n    return os\n")
+    b = ast.parse("import os\ndef f(os):\n    return os\n")
+    first, second = LexicalProgram(a, "probe"), LexicalProgram(b, "probe")
+    name = a.body[1].body[0].value
+    owner, bindings = first.resolve("os", name)
+    assert owner is first.owners[name] and owner is not first.root
+    assert [binding.kind for binding in bindings] == ["parameter"]
+    assert owner is not second.owners[b.body[1].body[0].value]
+    p7_1c_expect_rejection(KeyError, lambda: second.resolve("os", name))
+
+
+def test_p7_1c_3_construction_index_identity():
+    from audit_engine.semantic_audit.ae32b.evidence_tools import _ConstructionGraph
+    from audit_engine.semantic_audit.core.semantic_graph import SemanticNode
+    a, b = _ConstructionGraph(), _ConstructionGraph()
+    node = SemanticNode(node_id="p7", entity_type="SoftwareModule")
+    a.add_node(node)
+    assert a.get_node("p7") is node and b.get_node("p7") is None
+    finished = a.finish()
+    assert finished.get_node("p7") is node
+    a.nodes.clear()
+    p7_1c_expect_rejection(ValueError, a.finish)
+
+
+def test_p7_1c_3_dependency_profile_identity():
+    from audit_engine.semantic_audit.evolution.impact import AuditArtifactDependencyIndex, ArtifactDependencyProfile
+    a, b = AuditArtifactDependencyIndex(), AuditArtifactDependencyIndex()
+    p = ArtifactDependencyProfile("probe", "z", "graph", "context", upstream_artifact_ids=("a",))
+    q = ArtifactDependencyProfile("probe", "a", "graph", "context")
+    a.add_profile(p)
+    assert a.get("z") is p and b.get("z") is None
+    assert a.unresolved_upstream_ids() == ("a",)
+    a.add_profile(q)
+    assert a.profiles() == (q, p) and not a.unresolved_upstream_ids()
+    conflict = ArtifactDependencyProfile("probe", "z", "other", "context")
+    p7_1c_expect_rejection(ValueError, lambda: a.add_profile(conflict))
+    assert a.get("z") is p
+
+
+def test_p7_1c_3_memory_record_identity():
+    from audit_engine.semantic_audit.evolution.memory import AuditLongTermMemory, MemoryRecord
+    a, b = AuditLongTermMemory(), AuditLongTermMemory()
+    payload = {"items": [1]}
+    record = MemoryRecord.create(artifact_type="probe", artifact_id="a", snapshot_id="s", payload=payload)
+    payload["items"].append(2)
+    assert record.to_dict()["payload"] == {"items": [1]}
+    assert a.append_record(record) is record
+    assert a.append_record(record) is record and len(a) == 1
+    assert a.get_record(record.record_id) is record and b.get_record(record.record_id) is None
+    assert a.records_for_artifact("probe", "a") == a.records_for_snapshot("s") == (record,)
+    copy = record.to_dict()
+    copy["payload"]["items"].append(3)
+    assert record.to_dict()["payload"] == {"items": [1]}
+
+
+def test_p7_1c_3_backend_registry_copy_and_live_view():
+    from audit_engine.semantic_audit.graph.backend.capability_registry import BackendCapabilityRegistry
+    a, b = BackendCapabilityRegistry(), BackendCapabilityRegistry()
+    adapter = object()
+    caps = {"enabled": True}
+    a.register("probe", adapter, caps)
+    caps["enabled"] = False
+    assert a.get("probe")["adapter"] is adapter
+    assert a.describe() == {"probe": {"enabled": True}}
+    a.describe()["probe"]["enabled"] = False
+    assert a.describe()["probe"]["enabled"] is True
+    # get exposes the live dictionary; describe returns a detached outer view.
+    a.get("probe")["capabilities"]["enabled"] = False
+    assert a.describe()["probe"]["enabled"] is False
+    assert b.list_backends() == []
+    p7_1c_expect_rejection(KeyError, lambda: b.get("probe"))
+
+
+def test_p7_1c_3_networkx_projection_alias():
+    from audit_engine.semantic_audit.graph.backend.networkx_adapter import NetworkXAdapter
+    from audit_engine.semantic_audit.core.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge
+    graph = SemanticGraph()
+    for key in ("a", "b"):
+        graph.add_node(SemanticNode(node_id=key, entity_type="SoftwareModule"))
+    graph.add_edge(SemanticEdge(source_id="a", target_id="b", relation_type="IMPORTS"))
+    a, b = NetworkXAdapter(graph), NetworkXAdapter(graph)
+    assert a.export() is a.backend_graph() and a.export() is not b.export()
+    assert a.neighbors("a") == ["b"]
+    a.export().add_node("external")
+    assert "external" in a.nodes() and "external" not in b.nodes()
+    assert graph.get_node("external") is None
+
+
+def test_p7_1c_3_builder_graph_alias():
+    from types import SimpleNamespace
+    from audit_engine.semantic_audit.graph.builder import SemanticGraphBuilder
+    a, b = SemanticGraphBuilder(), SemanticGraphBuilder()
+    result = a.build(SimpleNamespace(imports=[], symbols=[]))
+    assert result is a.graph and result is not b.graph
+    a.add_file_node("a.py")
+    a.add_file_node("a.py")
+    assert len(result.nodes) == 1 and result.get_node("a.py") is not None
+    assert b.graph.get_node("a.py") is None
+
+
+def test_p7_1c_3_service_engine_isolation():
+    from audit_engine.semantic_audit.graph.service import SemanticGraphAnalysisService
+    from audit_engine.semantic_audit.core.semantic_graph import SemanticGraph
+    a, b = SemanticGraphAnalysisService(SemanticGraph()), SemanticGraphAnalysisService(SemanticGraph())
+    assert a.engine is not b.engine and a.memory is not b.memory
+    c = SemanticGraphAnalysisService(SemanticGraph(), memory=a.memory)
+    assert c.memory is a.memory and c.engine is not a.engine
+
+
+def test_p7_1c_3_executable_registry_identity():
+    from audit_engine.semantic_audit.high_assurance.executable_witness import (
+        ExecutableHarnessRegistry, ExecutableHarnessDescriptor, RegisteredExecutableHarness,
+    )
+    a, b = ExecutableHarnessRegistry(), ExecutableHarnessRegistry()
+    h = RegisteredExecutableHarness(ExecutableHarnessDescriptor("probe", "1"), lambda payload: payload)
+    a.register(h)
+    assert a.require("probe") is h and a.harnesses() == (h,)
+    p7_1c_expect_rejection(ValueError, lambda: a.register(h))
+    p7_1c_expect_rejection(KeyError, lambda: b.require("probe"))
+    assert a.require("probe") is h
+
+
+def test_p7_1c_3_proof_store_registry_identity(tmp_path):
+    from audit_engine.semantic_audit.high_assurance.proof_artifact import (
+        LocalContentAddressedProofStore, ProofArtifactStoreRegistry,
+    )
+    a, b = ProofArtifactStoreRegistry(), ProofArtifactStoreRegistry()
+    store = LocalContentAddressedProofStore(tmp_path, store_id="probe")
+    a.register(store)
+    assert a.get("probe") is store and a.ids() == ("probe",)
+    assert b.get("probe") is None
+    p7_1c_expect_rejection(ValueError, lambda: a.register(store))
+    assert a.get("probe") is store
+
+
+def test_p7_1c_3_high_assurance_registry_identity():
+    from types import SimpleNamespace
+    from audit_engine.semantic_audit.high_assurance.registry import HighAssuranceAdapterRegistry
+    a, b = HighAssuranceAdapterRegistry(), HighAssuranceAdapterRegistry()
+    adapter = SimpleNamespace(descriptor=SimpleNamespace(adapter_id="probe"))
+    a.register(adapter)
+    assert a.require("probe") is adapter and a.adapters() == (adapter,) and len(a) == 1
+    p7_1c_expect_rejection(ValueError, lambda: a.register(adapter))
+    p7_1c_expect_rejection(KeyError, lambda: b.require("probe"))
+    assert a.get("probe") is adapter
+
+
+def test_p7_1c_3_unsat_checker_registry_identity():
+    from types import SimpleNamespace
+    from audit_engine.semantic_audit.high_assurance.unsat_proof import UnsatProofCheckerRegistry, UnsatProofCheckerDescriptor
+    a, b = UnsatProofCheckerRegistry(), UnsatProofCheckerRegistry()
+    checker = SimpleNamespace(descriptor=UnsatProofCheckerDescriptor("probe", "1", "probe-format"))
+    a.register(checker)
+    assert a.get("probe-format") is checker and a.formats() == ("probe-format",)
+    p7_1c_expect_rejection(ValueError, lambda: a.register(checker))
+    assert b.get("probe-format") is None and a.get("probe-format") is checker
+
+
+def test_p7_1c_3_profile_catalog_identity():
+    from types import SimpleNamespace
+    from audit_engine.semantic_audit.orchestration.profiles import VerifierProfileCatalog
+    a, b = VerifierProfileCatalog(), VerifierProfileCatalog()
+    x, y = SimpleNamespace(verifier_id="z"), SimpleNamespace(verifier_id="a")
+    a.register(x)
+    a.register(y)
+    assert a.get("z") is x and a.profiles() == (y, x) and len(a) == 2
+    p7_1c_expect_rejection(ValueError, lambda: a.register(x))
+    assert b.get("z") is None and a.get("z") is x
+
+
+def test_p7_1c_3_verifier_registry_identity():
+    from types import SimpleNamespace
+    from audit_engine.semantic_audit.verification.registry import VerifierRegistry
+    a, b = VerifierRegistry(), VerifierRegistry()
+    verifier = SimpleNamespace(descriptor=SimpleNamespace(verifier_id="probe", supported_obligation_types=("probe",)))
+    a.register(verifier)
+    obligation = SimpleNamespace(requested_verifier_ids=(), obligation_type="probe")
+    assert a.get("probe") is verifier and a.compatible(obligation) == (verifier,)
+    assert b.get("probe") is None and b.compatible(obligation) == ()
+    p7_1c_expect_rejection(ValueError, lambda: a.register(verifier))
+    assert a.get("probe") is verifier and len(a) == 1
+
+
+def test_p7_1c_3_bounded_traversal_pending_identity():
+    from graph_engine.algorithms.bounded_traversal import State, LegacyBuilder
+    a, b = State("a", 2, 5, 5), State("a", 2, 5, 5)
+    assert a.next_expansion() == ("a", 0)
+    pending = a.begin("token", "b")
+    assert a.pending is pending and b.pending is None
+    a.commit("value")
+    assert a.pending is None and len(a.steps) == 1 and len(b.steps) == 0
+    assert a.steps[0].incidence is pending and a.hits[0].node == "b"
+    builder, other = LegacyBuilder(), LegacyBuilder()
+    value = object()
+    builder.append_indexed(value, "token")
+    assert builder.finish()[0] is value and other.finish() == []
+
+
+def test_p7_1c_3_verification_bridge_descriptor_identity():
+    from types import SimpleNamespace
+    from audit_engine.semantic_audit.high_assurance.registry import HighAssuranceAdapterRegistry
+    from audit_engine.semantic_audit.high_assurance.verification_bridge import ControlledHighAssuranceVerifier
+    registry = HighAssuranceAdapterRegistry()
+    adapter = SimpleNamespace(descriptor=SimpleNamespace(
+        adapter_id="probe", version="1", supported_obligation_types=("probe",),
+    ))
+    registry.register(adapter)
+    executor = SimpleNamespace(registry=registry)
+    a, b = ControlledHighAssuranceVerifier(executor, "probe"), ControlledHighAssuranceVerifier(executor, "probe")
+    assert a.adapter is b.adapter is adapter
+    assert a.descriptor is a.descriptor and a.descriptor == b.descriptor
+    assert a.descriptor is not b.descriptor
+    assert a.descriptor.verifier_id == "probe"
+    adapter.descriptor.version = "2"
+    assert a.descriptor.version == b.descriptor.version == "1"
