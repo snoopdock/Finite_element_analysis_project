@@ -515,6 +515,10 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     remaining_summary = json.dumps(remaining_effects, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(remaining_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_remaining_effect_routes", remaining_summary)
+    closure = verify_p7_1b_closure(ROOT, report)
+    closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
+    record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
 
 
 def test_p7_1b_git_tree_not_workspace_control(tmp_path):
@@ -1207,3 +1211,130 @@ def test_p7_1b_frozen_effect_restore_and_partition_controls():
         except AssertionError:
             continue
         raise AssertionError("incorrect frozen object accepted")
+
+
+CLOSURE_BASE = "b2a13824f934212bc5d7aadfaa867e523ec4cc40"
+CLOSURE_LEDGER_PATH = "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1b-Consolidated-Technical-Closure-50048390641.json"
+
+
+def frozen_construction_rows(rows, historical):
+    restored = []
+    for row in rows:
+        path = row["path"]
+        if path in FROZEN_EFFECT_OVERRIDES:
+            oid, length = FROZEN_EFFECT_OVERRIDES[path]
+            raw = historical[oid]
+            assert len(raw) == length
+            assert hashlib.sha1(b"blob " + str(length).encode("ascii") + b"\0" + raw).hexdigest() == oid
+            encoding, _ = tokenize.detect_encoding(io.BytesIO(raw).readline)
+            data = candidate_sites(raw.decode(encoding), path)
+            assert data["ast_status"] == "parsed"
+            row = {**row, "blob": oid, "sites": data["sites"]}
+        restored.append(row)
+    return restored
+
+
+def closure_crosswalk(construction, mutation, route_rows):
+    """Coordinate relation on equal blobs, not resolved call or ownership identity."""
+    constructs = {r["path"]: r for r in construction}
+    mutations = {r["path"]: r for r in mutation}
+    routes = {r[0]: r for r in route_rows}
+    assert len(constructs) == len(construction) == len(mutations) == len(mutation)
+    assert set(constructs) == set(mutations)
+    assert len(routes) == len(route_rows)
+    assert set(routes) == {r["path"] for r in mutation if r["sites"]}
+    counts, scopes, cross, tags = Counter(), {}, {}, Counter()
+    relation, construction_ledger = [], []
+    for path in sorted(constructs):
+        c, m = constructs[path], mutations[path]
+        assert c["blob"] == m["blob"] and c["scope"] == m["scope"]
+        assert c["ast_status"] == m["ast_status"] == "parsed"
+        construction_ledger.append([path, c["blob"], [[s["line"], s["column"], s["callee"], s["tags"]]
+                                                     for s in c["sites"]]])
+        labels = routes[path][3] if path in routes else []
+        if path in routes:
+            assert routes[path][:3] == [path, m["blob"], m["site_sha256"]]
+        assert len(labels) == len(m["sites"])
+        by_coord, construction_coords = {}, Counter((s["line"], s["column"]) for s in c["sites"])
+        for i, site in enumerate(m["sites"]):
+            role = labels[i][0]
+            counts[role] += 1
+            scopes.setdefault(m["scope"], Counter())[role] += 1
+            by_coord.setdefault(tuple(site[:2]), []).append(i)
+        for i, site in enumerate(c["sites"]):
+            coord = (site["line"], site["column"])
+            matched = by_coord.get(coord, [])
+            status = ("no_mutation_coordinate" if not matched else
+                      "unique_coordinate_pair" if len(matched) == construction_coords[coord] == 1
+                      else "ambiguous_coordinate")
+            for tag in site["tags"]:
+                tags[tag] += 1
+                cross.setdefault(tag, Counter())[status] += 1
+            relation.append([path, c["blob"], i, [site["line"], site["column"], site["callee"], site["tags"]],
+                             status, [[j, labels[j][0]] for j in matched]])
+    return {"construction_sha256": triage_digest(construction_ledger),
+            "coordinate_relation_sha256": triage_digest(relation),
+            "construction_sites": len(relation), "construction_tags": dict(tags),
+            "coordinate_status_by_tag": {k: dict(v) for k, v in cross.items()},
+            "coordinate_status": dict(Counter(r[4] for r in relation)),
+            "mutation_sites": sum(counts.values()), "roles": dict(counts),
+            "scope_roles": {k: dict(v) for k, v in scopes.items()},
+            "candidate_paths": len(routes), "python_paths": len(mutations),
+            "runtime_qualified": 0}
+
+
+def verify_p7_1b_closure(root, mutation):
+    # Reconstruct the frozen pair of source inventories in a shallow checkout.
+    test_raw = git(root, "show", "HEAD:" + REMAINING_EFFECT_STEM + "tests-b.json")
+    assert len(test_raw) <= 512 * 1024
+    transports = json.JSONDecoder().decode(test_raw.decode("ascii"))["frozen_source_transport"]
+    expected = dict(FROZEN_EFFECT_OVERRIDES.values())
+    assert set(transports) == set(expected)
+    historical = {}
+    for oid, length in expected.items():
+        assert transports[oid]["raw_bytes"] == length
+        historical[oid] = decode_mutation_transport(transports[oid])
+    frozen = frozen_effect_rows(mutation["rows"], FROZEN_EFFECT_OVERRIDES, historical.__getitem__)
+    assert triage_digest([[r["path"], r["blob"], r["site_sha256"]] for r in frozen]) == EFFECT_BASE_LEDGER
+    construction = frozen_construction_rows(inventory(root)["rows"], historical)
+    route_rows = []
+    for ledger_path in (EFFECT_LEDGER_PATH, AUDIT_EFFECT_LEDGER_PATH,
+                        *(REMAINING_EFFECT_STEM + p + ".json" for p in ("other", "tools", "tests-a", "tests-b"))):
+        raw = git(root, "show", "HEAD:" + ledger_path)
+        assert len(raw) <= 512 * 1024
+        dossier = json.JSONDecoder().decode(raw.decode("ascii"))
+        assert dossier["baseline_commit"] == EFFECT_BASE and dossier["baseline_ledger"] == EFFECT_BASE_LEDGER
+        assert triage_digest(dossier["rows"]) == dossier["effect_ledger_sha256"]
+        route_rows.extend(dossier["rows"])
+    crosswalk = closure_crosswalk(construction, frozen, route_rows)
+    raw = git(root, "show", "HEAD:" + CLOSURE_LEDGER_PATH)
+    assert len(raw) <= TRIAGE_MAX_SUMMARY_BYTES
+    expected = json.JSONDecoder().decode(raw.decode("ascii"))
+    assert expected["schema"] == "ae46/p7.1b/consolidated-closure/v1"
+    assert expected["accepted_commit"] == CLOSURE_BASE and expected["baseline_commit"] == EFFECT_BASE
+    assert expected["baseline_ledger"] == EFFECT_BASE_LEDGER
+    assert crosswalk == expected["crosswalk"]
+    assert crosswalk["construction_sites"] == 4294 and crosswalk["mutation_sites"] == 25003
+    return {"artifact_sha256": hashlib.sha256(raw).hexdigest(), **crosswalk}
+
+
+def test_p7_1b_closure_coordinate_controls():
+    # A nested call can share a start coordinate. A pair is not resolved identity.
+    source = "x = getattr(obj, 'build')()\nobj.field = 1\nSemanticGraph()\n"
+    path = "tests/control.py"
+    c = {**candidate_sites(source, path), "path": path, "scope": "tests", "blob": "a" * 40}
+    m = {**mutation_sites(source, path), "path": path, "scope": "tests", "blob": "a" * 40,
+         "ast_status": "parsed"}
+    m["site_sha256"] = triage_digest(m["sites"])
+    labels = effect_route_rows(source, m)
+    ledger = [[path, m["blob"], m["site_sha256"], labels]]
+    result = closure_crosswalk([c], [m], ledger)
+    assert result["construction_sites"] == 3 and result["mutation_sites"] == len(m["sites"])
+    assert result["coordinate_status"]["ambiguous_coordinate"] == 2
+    assert result["coordinate_status"]["no_mutation_coordinate"] == 1
+    try:
+        closure_crosswalk([c], [m], ledger + ledger)
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError("duplicated path accepted")
