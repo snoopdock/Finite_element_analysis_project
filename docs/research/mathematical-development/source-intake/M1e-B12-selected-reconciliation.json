@@ -1,0 +1,1270 @@
+{
+  "schema": "MDP-M1e-B12-selected-reconciliation-v1",
+  "baseline": "412f0fba3c1103443eb6511e8bc0e4b4ebd423f3",
+  "baseline_tree": "08c17ffc90168395d27560ffa5c3e36ad379ac9e",
+  "stage1_read_only": "dbf10f7ccc0c6ba366f1bfaea259665ff5309025",
+  "counts": {
+    "new": 19,
+    "cumulative": 413,
+    "remaining": 247,
+    "streams": {
+      "L": 12,
+      "S": 7
+    },
+    "queued": 16,
+    "deferred": 3,
+    "relations": {
+      "SPECIALIZES": 5,
+      "RELATED_TO": 11,
+      "DEFERRED": 3
+    },
+    "global": {
+      "provisional": 660,
+      "atomic": 169,
+      "historical": 452,
+      "queued": 577,
+      "deferred": 83,
+      "source_rows": 1012
+    }
+  },
+  "inputs": [
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1c-B03-logic-items.json",
+      "blob": "5398e6d96766c5473ee9e1a80ef358523f6e12d1"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1c-B04-logic-items.json",
+      "blob": "98fca4a662351097eae683fa04238f98c8862ac9"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B18-semantic-items.json",
+      "blob": "dc34be1b95ade6d1bcd05d08d8447723b037899f"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B20-semantic-items.json",
+      "blob": "eed06d95dd970ccac5390695534276659f0ee703"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B23-semantic-items.json",
+      "blob": "60bbf4a4ec916ba3c10d8a562e10d867d2d2bf45"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B24-semantic-items.json",
+      "blob": "816efe2bd26765b8eadea5064d984a67c9934b37"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B26-semantic-items.json",
+      "blob": "477dbacf25567a3cd6aff08008beab8d5941f107"
+    }
+  ],
+  "predecessors": [
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B-selected-reconciliation.json",
+      "blob": "1bd8af917d8da65a33868240b67af1b0a87c5c68"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B10-selected-reconciliation.json",
+      "blob": "e5b79f96266db5191d89aa170da3d65453bde72e"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B11-selected-reconciliation.json",
+      "blob": "18a62cf849810a2d56d5101d704d37f61cb67a85"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B2-selected-reconciliation.json",
+      "blob": "f2f8cf07d47db2a2ce4d46ac9a524bb7ae12605c"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B3-selected-reconciliation.json",
+      "blob": "c688563c2796334482512d868a755ccca027cbef"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B4-selected-reconciliation.json",
+      "blob": "74aa3229a88cab449e3fd965c2c1790d98d32bc4"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B5-selected-reconciliation.json",
+      "blob": "6be8ef36c4f42b7c6f1e9df36adf237ae60c1835"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B6-selected-reconciliation.json",
+      "blob": "3131453e6b57f6ec54ac1a1b34f3bb1b1acd40a4"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B7-selected-reconciliation.json",
+      "blob": "451064f3d7d31fa77b2ecff56fb62475880e6fc3"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B8-selected-reconciliation.json",
+      "blob": "73e0e62d249c9cce605c7e87a8bb400b65811ba1"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B9-selected-reconciliation.json",
+      "blob": "28d68dff23bb6c7129c8ed0af86e280d230ac94b"
+    }
+  ],
+  "canonical_register": {
+    "blob": "41ca05c7a142d17480a1e364ac36058201551842"
+  },
+  "records": [
+    {
+      "id": "MDP-L-B03-19",
+      "title": "Entailment-ordered pruning",
+      "stream": "L",
+      "ledger": "M1c-B03-logic-items.json",
+      "blob": "5398e6d96766c5473ee9e1a80ef358523f6e12d1",
+      "original": {
+        "id": "MDP-L-B03-19",
+        "version": 1,
+        "type": "Order / logic",
+        "title": "Entailment-ordered pruning",
+        "locators": [
+          {
+            "source": "GLB-VII",
+            "lines": "954"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "965"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "991"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "999"
+          }
+        ],
+        "statement": "For fixed B and positive semantics define H1≼H2 if consequences of B∪H1 are included in consequences of B∪H2 on target examples. If H2 misses reliable positive e then every H1≼H2 misses e; if H1 entails reliable negative e then every H2 above H1 entails e.",
+        "limits": "Require exact consequence order and unchanged background/examples; UNKNOWN not failure. No blanket transfer to negation/aggregates or arbitrary syntax inclusion.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0001",
+          "MF-A-0034",
+          "MF-A-0045",
+          "MF-A-0061"
+        ],
+        "relatedPrior": [
+          "MDP-L-B02-06"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+      },
+      "canonical_anchor": "MF-A-0045",
+      "relation": "SPECIALIZES",
+      "reason": "Pruning order is consequence inclusion under fixed target examples, not syntactic inclusion.",
+      "next_obligation": "Prove direction under exact semantics; invalidate on label/background change.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B03-20",
+      "title": "Nonseparable components and recursive pruning",
+      "stream": "L",
+      "ledger": "M1c-B03-logic-items.json",
+      "blob": "5398e6d96766c5473ee9e1a80ef358523f6e12d1",
+      "original": {
+        "id": "MDP-L-B03-20",
+        "version": 1,
+        "type": "Counterexample / deferred profile",
+        "title": "Nonseparable components and recursive pruning",
+        "locators": [
+          {
+            "source": "GLB-VII",
+            "lines": "954"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "965"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "991"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "999"
+          }
+        ],
+        "statement": "Example with background edge(a,b), edge(b,c): recursive clause reach(x,z)←edge(x,y),reach(y,z) derives no reach facts alone, but together with base reach(x,y)←edge(x,y) derives reach(a,c). Isolated failure need not justify elimination.",
+        "limits": "Illustrative reconstruction; Popper separability/optimality theorem conditions require primary-source qualification. Defer full safe pruning characterization.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0002",
+          "MF-A-0040",
+          "MF-A-0041",
+          "MF-A-0063"
+        ],
+        "relatedPrior": [
+          "MDP-L-B02-07"
+        ],
+        "route": "DEFERRED_RESEARCH_PROFILE",
+        "math_status": "PENDING",
+        "work": "DEFERRED_WITH_TRIGGER",
+        "reactivate": "Reopen sources and qualify profile at M1e or selected M2–M4."
+      },
+      "canonical_anchor": "MF-A-0040",
+      "relation": "DEFERRED",
+      "reason": "Recursive failure alone does not establish separability.",
+      "next_obligation": "Qualify primary Popper separability and objective hypotheses before component pruning.",
+      "disposition": "PENDING",
+      "work": "DEFERRED_WITH_TRIGGER"
+    },
+    {
+      "id": "MDP-L-B03-21",
+      "title": "Version space and distinguishing input",
+      "stream": "L",
+      "ledger": "M1c-B03-logic-items.json",
+      "blob": "5398e6d96766c5473ee9e1a80ef358523f6e12d1",
+      "original": {
+        "id": "MDP-L-B03-21",
+        "version": 1,
+        "type": "Set / identifiability",
+        "title": "Version space and distinguishing input",
+        "locators": [
+          {
+            "source": "GLB-VII",
+            "lines": "958"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "966"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "990–992"
+          }
+        ],
+        "statement": "For H finite, V(E)={h∈H: h agrees with all reliable labels in E}. Adding a consistent reliable label filters V; disagreement set for h,g is {x:h(x)≠g(x)}. Distinction requires feasible x and reliable target-specific label.",
+        "limits": "Unknown probe does not filter. Candidate frequencies are not calibrated probabilities; equivalence on feasible scope may prevent distinction.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0097",
+          "MF-A-0098",
+          "MF-A-0104",
+          "MF-A-0111"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-03"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+      },
+      "canonical_anchor": "MF-A-0097",
+      "relation": "RELATED_TO",
+      "reason": "Version-space identifiability needs a feasible distinguishing input and reliable label, separate from recovery feasibility.",
+      "next_obligation": "Define admissible probe and oracle; retain unknown.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B03-25",
+      "title": "Directed counterexamples and adjudication",
+      "stream": "L",
+      "ledger": "M1c-B03-logic-items.json",
+      "blob": "5398e6d96766c5473ee9e1a80ef358523f6e12d1",
+      "original": {
+        "id": "MDP-L-B03-25",
+        "version": 1,
+        "type": "Witness / logic",
+        "title": "Directed counterexamples and adjudication",
+        "locators": [
+          {
+            "source": "GLB-VII",
+            "lines": "956"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "968"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "994"
+          }
+        ],
+        "statement": "A checked feasible example contradicting universal descriptive h refutes h in scope. If the same checked behavior violates an independently authorized applicable obligation, preserve the obligation and investigate the behavior instead. Invalid oracle and spurious abstraction require different repairs.",
+        "limits": "No automatic constraint deletion, policy change or source repair. Directed generation only under isolation; historical DICE efficacy not transferred.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0036",
+          "MF-A-0038",
+          "MF-A-0052",
+          "MF-A-0092"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-19"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+      },
+      "canonical_anchor": "MF-A-0036",
+      "relation": "RELATED_TO",
+      "reason": "A counterexample may refute description or expose implementation violation; it cannot change authority.",
+      "next_obligation": "Adjudicate source, witness, oracle and normative applicability independently.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B03-28",
+      "title": "Version-bound pruning and termination",
+      "stream": "L",
+      "ledger": "M1c-B03-logic-items.json",
+      "blob": "5398e6d96766c5473ee9e1a80ef358523f6e12d1",
+      "original": {
+        "id": "MDP-L-B03-28",
+        "version": 1,
+        "type": "Evidence / resource",
+        "title": "Version-bound pruning and termination",
+        "locators": [
+          {
+            "source": "GLB-VII",
+            "lines": "955"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "965"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "971"
+          },
+          {
+            "source": "GLB-VII",
+            "lines": "997"
+          }
+        ],
+        "statement": "For cache key equivalence ∼, reuse of prune decision Q requires x∼y⇒Q(x)=Q(y), including background, grammar, labels, scope and evaluator. Finite H bounds distinct enumerated candidates only if each enumeration/evaluation terminates and search progress is enforced.",
+        "limits": "Time limits, cancellation, unsupported and incomplete search are not no-solution. Preserve stale pruning and memoization invalidation; no autonomous work.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0025",
+          "MF-A-0043",
+          "MF-A-0060",
+          "MF-A-0061",
+          "MF-A-0160"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-21",
+          "MDP-L-B01-22"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected candidates at M2–M4."
+      },
+      "canonical_anchor": "MF-A-0043",
+      "relation": "RELATED_TO",
+      "reason": "Finite candidate rejection bound differs from rule scheduling and wall-clock completion.",
+      "next_obligation": "Bind cache to inputs and evaluator; test interruption and stale receipts.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B04-01",
+      "title": "Grammar-relative synthesis and fixed obligations",
+      "stream": "L",
+      "ledger": "M1c-B04-logic-items.json",
+      "blob": "98fca4a662351097eae683fa04238f98c8862ac9",
+      "original": {
+        "id": "MDP-L-B04-01",
+        "version": 1,
+        "type": "Logic / definition",
+        "title": "Grammar-relative synthesis and fixed obligations",
+        "locators": [
+          {
+            "source": "GLB-VIII",
+            "lines": "1013"
+          },
+          {
+            "source": "GLB-VIII",
+            "lines": "1021–1022"
+          },
+          {
+            "source": "GLB-VIII",
+            "lines": "1048"
+          }
+        ],
+        "statement": "For admitted domain D, theory T, grammar language H and fixed specification Φ, synthesis seeks h∈H with ∀x∈D Φ(h,x). Changing D, T, H or Φ changes the problem; an empty D makes universal satisfaction vacuous.",
+        "limits": "Separate discovery, CEGIS, ICE, CEGAR and remediation; grammar membership and source realization do not follow from solver satisfaction. Historical SyGuS profile only.",
+        "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0037",
+          "MF-A-0038",
+          "MF-A-0039",
+          "MF-A-0097"
+        ],
+        "relatedPrior": [
+          "MDP-L-B03-17",
+          "MDP-L-B03-18"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+      },
+      "canonical_anchor": "MF-A-0097",
+      "relation": "RELATED_TO",
+      "reason": "Grammar-relative synthesis differs from recovery; fixed quantified specification is independent.",
+      "next_obligation": "Freeze theory, grammar, domain, specification and source correspondence.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B04-02",
+      "title": "CEGIS version-space descent",
+      "stream": "L",
+      "ledger": "M1c-B04-logic-items.json",
+      "blob": "98fca4a662351097eae683fa04238f98c8862ac9",
+      "original": {
+        "id": "MDP-L-B04-02",
+        "version": 1,
+        "type": "Order / termination",
+        "title": "CEGIS version-space descent",
+        "locators": [
+          {
+            "source": "GLB-VIII",
+            "lines": "1013"
+          },
+          {
+            "source": "GLB-VIII",
+            "lines": "1023"
+          },
+          {
+            "source": "GLB-VIII",
+            "lines": "1049"
+          }
+        ],
+        "statement": "For fixed finite H and accumulated validated counterexamples E, let V(E)={h∈H:∀x∈E Φ(h,x)}. A genuine counterexample to current h∈V(E) yields V(E∪{x})⊊V(E). At most |H| distinct candidates can be rejected before exhaustion.",
+        "limits": "Requires sound evaluation, preserved constraints, complete candidate enumeration for no-solution, and terminating solver calls for algorithmic termination; finite candidate count is not a time bound.",
+        "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0025",
+          "MF-A-0043",
+          "MF-A-0097",
+          "MF-A-0160"
+        ],
+        "relatedPrior": [
+          "MDP-L-B03-21",
+          "MDP-L-B03-28"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+      },
+      "canonical_anchor": "MF-A-0117",
+      "relation": "SPECIALIZES",
+      "reason": "Finite extensional filtering instantiated by valid counterexamples to current candidate.",
+      "next_obligation": "Require complete enumeration and terminating verifier for exhaustion claim.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B04-04",
+      "title": "Initiation, consecution and safety sufficiency",
+      "stream": "L",
+      "ledger": "M1c-B04-logic-items.json",
+      "blob": "98fca4a662351097eae683fa04238f98c8862ac9",
+      "original": {
+        "id": "MDP-L-B04-04",
+        "version": 1,
+        "type": "Logic / inductive invariant",
+        "title": "Initiation, consecution and safety sufficiency",
+        "locators": [
+          {
+            "source": "GLB-VIII",
+            "lines": "1014"
+          },
+          {
+            "source": "GLB-VIII",
+            "lines": "1024"
+          },
+          {
+            "source": "GLB-VIII",
+            "lines": "1050"
+          }
+        ],
+        "statement": "For initial I, transition R, bad B and candidate H⊆S, require I⊆H, R[H]⊆H, H∩B=∅. These imply Reach(I)⊆H and safety in the declared transition model.",
+        "limits": "Model correspondence remains separate; safety can hold even if a particular candidate is not inductive. No new proof qualification.",
+        "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0092",
+          "MF-A-0094",
+          "MF-A-0141"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-11",
+          "MDP-L-B03-10"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+      },
+      "canonical_anchor": "MF-A-0094",
+      "relation": "SPECIALIZES",
+      "reason": "Initiation, closure and bad-state exclusion instantiate inductive overapproximation.",
+      "next_obligation": "Check transition relation and actual-model correspondence.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B04-05",
+      "title": "ICE feedback is a relational constraint",
+      "stream": "L",
+      "ledger": "M1c-B04-logic-items.json",
+      "blob": "98fca4a662351097eae683fa04238f98c8862ac9",
+      "original": {
+        "id": "MDP-L-B04-05",
+        "version": 1,
+        "type": "Logic / counterexample",
+        "title": "ICE feedback is a relational constraint",
+        "locators": [
+          {
+            "source": "GLB-VIII",
+            "lines": "1014"
+          },
+          {
+            "source": "GLB-VIII",
+            "lines": "1024"
+          },
+          {
+            "source": "GLB-VIII",
+            "lines": "1050"
+          },
+          {
+            "source": "GLB-VIII",
+            "lines": "1058"
+          }
+        ],
+        "statement": "Initiation failure at s requires H(s); safety-sufficiency failure at s requires ¬H(s); failed consecution at (s,t) requires H(s)⇒H(t). The last permits excluding s or including t; neither endpoint is arbitrarily forced by the implication alone.",
+        "limits": "Proof-state labels are not actual reachability labels; teacher honesty and transition correspondence are required. Multi-premise/multi-location extensions not reduced to binary edges without qualification.",
+        "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0036",
+          "MF-A-0038",
+          "MF-A-0094",
+          "MF-A-0141"
+        ],
+        "relatedPrior": [
+          "MDP-L-B03-17",
+          "MDP-L-B03-25"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+      },
+      "canonical_anchor": "MF-A-0094",
+      "relation": "RELATED_TO",
+      "reason": "ICE implication describes relational failure, not endpoint reachability labels.",
+      "next_obligation": "Validate honest teacher and location-specific implication.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B04-06",
+      "title": "Least solution of finite ICE implication constraints",
+      "stream": "L",
+      "ledger": "M1c-B04-logic-items.json",
+      "blob": "98fca4a662351097eae683fa04238f98c8862ac9",
+      "original": {
+        "id": "MDP-L-B04-06",
+        "version": 1,
+        "type": "Graph / closure",
+        "title": "Least solution of finite ICE implication constraints",
+        "locators": [
+          {
+            "source": "GLB-VIII",
+            "lines": "1024"
+          },
+          {
+            "source": "GLB-VIII",
+            "lines": "1050"
+          }
+        ],
+        "statement": "For finite S, required positives P, forbidden negatives N and implication edges E, let C=Reach_E(P) including P. A satisfying set H must contain C and avoid N. Such H exists iff C∩N=∅; C is then least by inclusion.",
+        "limits": "Unrestricted subsets, positive unary implications only. Restricted grammar may fail to express C or any satisfying H; multi-premise Horn closure is a different profile.",
+        "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0002",
+          "MF-A-0040",
+          "MF-A-0041",
+          "MF-A-0044",
+          "MF-A-0094"
+        ],
+        "relatedPrior": [
+          "MDP-L-B02-07",
+          "MDP-L-B03-10"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+      },
+      "canonical_anchor": "MF-A-0002",
+      "relation": "SPECIALIZES",
+      "reason": "Unary implication least closure is finite positive Horn closure with negative constraints.",
+      "next_obligation": "Prove via reachability and independent enumeration; grammar restriction separate.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B04-07",
+      "title": "Five-state invariant enumeration",
+      "stream": "L",
+      "ledger": "M1c-B04-logic-items.json",
+      "blob": "98fca4a662351097eae683fa04238f98c8862ac9",
+      "original": {
+        "id": "MDP-L-B04-07",
+        "version": 1,
+        "type": "Historical experiment / counting",
+        "title": "Five-state invariant enumeration",
+        "locators": [
+          {
+            "source": "GLB-VIII",
+            "lines": "1017"
+          },
+          {
+            "source": "GLB-VIII",
+            "lines": "1024"
+          },
+          {
+            "source": "GLB-VIII",
+            "lines": "1050"
+          },
+          {
+            "source": "GLB-VIII",
+            "lines": "1058"
+          }
+        ],
+        "statement": "Source reports S={start,ready,optional,successor,bad}, I={start}, B={bad}, edges start→ready, ready→ready, optional→successor, successor→successor, bad→bad. Of 32 subsets, 8 meet initiation/safety, 6 also satisfy optional→successor, and 3 also satisfy start→ready. Exactly three fully inductive safe sets: {start,ready}, {start,ready,successor}, {start,ready,optional,successor}.",
+        "limits": "Historical executed synthetic enumeration 2026-12-06, not rerun. Optional region unreachable; count is not actual repository or solver performance.",
+        "formulation": "Source-reported historical executed experiment; not rerun.",
+        "relatedMF": [
+          "MF-A-0094",
+          "MF-A-0141"
+        ],
+        "relatedPrior": [
+          "MDP-L-B03-10"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+      },
+      "canonical_anchor": "MF-A-0094",
+      "relation": "RELATED_TO",
+      "reason": "Five-state fixture separates concrete safety from expressibility and multiple invariants.",
+      "next_obligation": "Retain synthetic scope; no backend inference.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B04-12",
+      "title": "Coupled refinement without weakening specification",
+      "stream": "L",
+      "ledger": "M1c-B04-logic-items.json",
+      "blob": "98fca4a662351097eae683fa04238f98c8862ac9",
+      "original": {
+        "id": "MDP-L-B04-12",
+        "version": 1,
+        "type": "Abstraction / correspondence",
+        "title": "Coupled refinement without weakening specification",
+        "locators": [
+          {
+            "source": "GLB-VIII",
+            "lines": "1022"
+          },
+          {
+            "source": "GLB-VIII",
+            "lines": "1026"
+          },
+          {
+            "source": "GLB-VIII",
+            "lines": "1052"
+          }
+        ],
+        "statement": "For reachable behavior R and overapproximations C,C', a sound sharpening obeys R⊆C'⊆C in a common concrete universe. A refined observation partition may enlarge the expressible predicate family via finer fibers, while the fixed authoritative specification remains unchanged.",
+        "limits": "State inclusion alone not path-level CEGAR proof. Separate abstraction changes, grammar enlargement, source repair and true counterexample. Nested budgets and termination separately required.",
+        "formulation": "Source-derived obligation or scoped reconstruction; not independently qualified.",
+        "relatedMF": [
+          "MF-A-0009",
+          "MF-A-0012",
+          "MF-A-0094",
+          "MF-A-0095"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-20",
+          "MDP-L-B03-13"
+        ],
+        "route": "RELATED_SCOPE_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize selected mathematics at M2–M4."
+      },
+      "canonical_anchor": "MF-A-0095",
+      "relation": "RELATED_TO",
+      "reason": "Refinement may remove spurious behaviors and add expressible predicates, but does not weaken specification.",
+      "next_obligation": "Require concrete simulation/trace correspondence for CEGAR.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B18-15",
+      "title": "Research disposition, source/caller correspondence and engineering gate",
+      "stream": "S",
+      "ledger": "M1d-B18-semantic-items.json",
+      "blob": "dc34be1b95ade6d1bcd05d08d8447723b037899f",
+      "original": {
+        "id": "MDP-S-B18-15",
+        "version": 1,
+        "title": "Research disposition, source/caller correspondence and engineering gate",
+        "type": "Source/route observation / deferred applicability",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0036",
+            "lines": "4–10,138–161,163–221"
+          },
+          {
+            "source": "M1A-M-0038",
+            "lines": "3–54"
+          },
+          {
+            "source": "M1A-M-0039",
+            "lines": "23–35"
+          }
+        ],
+        "statement": "R5 15/15 bounded reading units, 12 top-level packets and annex phases disposed at final S12 historical entry; proposal headings and interim handoffs are not current research dispositions. Review closure does not qualify candidate or authorize S00. Conceptual phase order and actual proof dependencies distinct.",
+        "limits": "No actual source/caller census or source defect asserted; S12 25/conditional 24 proposal not frozen; no new OI status, implementation, alternate production ledger or new stage. SE-Q6; select qualified consumer later.",
+        "relatedMF": [
+          "MF-A-0014",
+          "MF-A-0062",
+          "MF-A-0038",
+          "MF-A-0070"
+        ],
+        "route": "DEFERRED_APPLICABILITY",
+        "math_status": "PENDING",
+        "work": "DEFERRED",
+        "reactivate": "Only selected qualified consumer, fresh source/caller census and explicit engineering gate"
+      },
+      "canonical_anchor": "MF-A-0014",
+      "relation": "DEFERRED",
+      "reason": "Historical research disposition is not actual source/caller correspondence or admission.",
+      "next_obligation": "Fresh selected qualified consumer, source/caller census and explicit engineering gate.",
+      "disposition": "PENDING",
+      "work": "DEFERRED"
+    },
+    {
+      "id": "MDP-S-B20-08",
+      "title": "End-to-end claim and admission contract",
+      "stream": "S",
+      "ledger": "M1d-B20-semantic-items.json",
+      "blob": "eed06d95dd970ccac5390695534276659f0ee703",
+      "original": {
+        "id": "MDP-S-B20-08",
+        "version": 1,
+        "title": "End-to-end claim and admission contract",
+        "type": "Formalization problem",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0067",
+            "lines": "19–29"
+          },
+          {
+            "source": "M1A-M-0071",
+            "lines": "29–29"
+          },
+          {
+            "source": "M1A-M-0073",
+            "lines": "9–39"
+          },
+          {
+            "source": "M1A-M-0073",
+            "lines": "44–52"
+          },
+          {
+            "source": "M1A-M-0089",
+            "lines": "126–149"
+          }
+        ],
+        "statement": "Require distinct neutral carrier operations, semantic interpretation, proof/check, belief maintenance and domain decision; bind current scope, premise/source receipt, coverage and authority. Lower-layer correct graph operation is neither consumer semantic correctness nor acceptance.",
+        "limits": "Conceptual CQ-12 only. One common interface must preserve operation meaning without duplicating authority, proof or canonical carrier. No architecture freeze or implementation admission.",
+        "relatedMF": [
+          "MF-A-0014",
+          "MF-A-0023",
+          "MF-A-0024",
+          "MF-A-0025",
+          "MF-A-0028",
+          "MF-A-0032",
+          "MF-A-0038",
+          "MF-A-0062",
+          "MF-A-0069",
+          "MF-A-0070",
+          "MF-A-0079"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against prior intake/canonical records; select M2 formalization only if distinct or needed"
+      },
+      "canonical_anchor": "MF-A-0038",
+      "relation": "RELATED_TO",
+      "reason": "End-to-end claim requires semantics, proof and admission; neutral operation correctness insufficient.",
+      "next_obligation": "Bind evidence, carrier, interpretation and authority separately.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B23-13",
+      "title": "Partial extension bounds versus full semantic evaluation",
+      "stream": "S",
+      "ledger": "M1d-B23-semantic-items.json",
+      "blob": "60bbf4a4ec916ba3c10d8a562e10d867d2d2bf45",
+      "original": {
+        "id": "MDP-S-B23-13",
+        "version": 1,
+        "title": "Partial extension bounds versus full semantic evaluation",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-17-05"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0113",
+            "lines": "25,53",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "For independently admissible completion intervals, certain inclusion iff U_P⊆L_Q; possible inclusion iff L_P⊆U_Q. Preserve certain-false, unknown and conflict status separately.",
+        "limits": "Jointly coupled completions invalidate independent endpoint criterion; same predicate P=Q is counterexample. These are bounds on full semantic evaluations, not a second universal evaluator; 729 prior profiles not replayed.",
+        "relatedMF": [
+          "MF-A-0012",
+          "MF-A-0023",
+          "MF-A-0028",
+          "MF-A-0029",
+          "MF-A-0046",
+          "MF-A-0095"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "canonical_anchor": "MF-A-0095",
+      "relation": "RELATED_TO",
+      "reason": "Independent completion interval criterion fails for coupled predicates.",
+      "next_obligation": "Retain dependency relation or solve joint completions.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B24-11",
+      "title": "Assumption scope, discharge and exhaustive branch promotion",
+      "stream": "S",
+      "ledger": "M1d-B24-semantic-items.json",
+      "blob": "816efe2bd26765b8eadea5064d984a67c9934b37",
+      "original": {
+        "id": "MDP-S-B24-11",
+        "version": 1,
+        "title": "Assumption scope, discharge and exhaustive branch promotion",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-21-05",
+          "MF-21-06"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0117",
+            "lines": "23–27",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "Classical Γ,A entails C iff Γ entails A→C; actual premise scope and exhaustive branch coverage required for global promotion. Reductio requires consistent admitted base.",
+        "limits": "Temporary assumption does not establish A or C; impossible branch vacuity; no global admission from local proof. No transfer to arbitrary modal/nonclassical rule system.",
+        "relatedMF": [
+          "MF-A-0031",
+          "MF-A-0032",
+          "MF-A-0033",
+          "MF-A-0034",
+          "MF-A-0038",
+          "MF-A-0129",
+          "MF-A-0135"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "canonical_anchor": "MF-A-0032",
+      "relation": "RELATED_TO",
+      "reason": "Local assumption discharge and exhaustive coverage do not grant factual admission.",
+      "next_obligation": "Check classical regime, nonvacuity, scope and proof receipts.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B24-15",
+      "title": "Bounded premise strengthening without vacuity",
+      "stream": "S",
+      "ledger": "M1d-B24-semantic-items.json",
+      "blob": "816efe2bd26765b8eadea5064d984a67c9934b37",
+      "original": {
+        "id": "MDP-S-B24-15",
+        "version": 1,
+        "title": "Bounded premise strengthening without vacuity",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-22-04",
+          "MF-22-05"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0118",
+            "lines": "21–23,45",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "For B=ModΓ, C=Mod conclusion, eliminate all bad worlds B\\C by selected authorized candidate premises while preserving at least one good world in B∩C. Hitting-set search conditional on good-world eligibility.",
+        "limits": "Strengthening doesn't repair original reasoning retroactively or establish assumptions true/intended. Distinct from PE20 recovery and PE21 observation selection; no choice authority.",
+        "relatedMF": [
+          "MF-A-0030",
+          "MF-A-0037",
+          "MF-A-0038",
+          "MF-A-0075",
+          "MF-A-0076",
+          "MF-A-0079",
+          "MF-A-0097"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "canonical_anchor": "MF-A-0037",
+      "relation": "SPECIALIZES",
+      "reason": "Nonvacuous premise strengthening via authorized finite candidate selection.",
+      "next_obligation": "Distinguish model-set validity from premise truth and authority.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B26-17",
+      "title": "Bounded relaxation and exact finite asynchronous ascent",
+      "stream": "S",
+      "ledger": "M1d-B26-semantic-items.json",
+      "blob": "477dbacf25567a3cd6aff08008beab8d5941f107",
+      "original": {
+        "id": "MDP-S-B26-17",
+        "version": 1,
+        "title": "Bounded relaxation and exact finite asynchronous ascent",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-32-03",
+          "MF-32-04",
+          "MF-32-05"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0128",
+            "lines": "14–16",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "Continuous update bounded with η|h|≤1 or clipping; normalized objective ascent distinct from finite termination. Fixed finite binary symmetric potential, strict single-coordinate changes, ties held, ≤2^n−1 changes; fair complete sweeps yield coordinate-local optimum.",
+        "limits": "Continuous example never reaches 1 in finite steps; local maximum not global; simultaneous/asymmetric/changing input may cycle, no outer-loop termination. Historical 81,000 coordinate profiles not replayed.",
+        "relatedMF": [
+          "MF-A-0025",
+          "MF-A-0092",
+          "MF-A-0094",
+          "MF-A-0108"
+        ],
+        "route": "DEFERRED_CONDITIONAL_PROFILE",
+        "math_status": "PENDING",
+        "work": "DEFERRED_WITH_TRIGGER",
+        "reactivate": "Reopen when selected dependent mathematical family requires this advanced experiment/optimization profile; qualify exact source and proof scope"
+      },
+      "canonical_anchor": "MF-A-0108",
+      "relation": "DEFERRED",
+      "reason": "Finite strict ascent has conditional change bound, not general relaxation termination.",
+      "next_obligation": "Qualify fixed potential, schedule, tie rules and separate outer-loop termination.",
+      "disposition": "PENDING",
+      "work": "DEFERRED_WITH_TRIGGER"
+    },
+    {
+      "id": "MDP-S-B26-21",
+      "title": "External artifacts, simulated trajectories and verified action policy",
+      "stream": "S",
+      "ledger": "M1d-B26-semantic-items.json",
+      "blob": "477dbacf25567a3cd6aff08008beab8d5941f107",
+      "original": {
+        "id": "MDP-S-B26-21",
+        "version": 1,
+        "title": "External artifacts, simulated trajectories and verified action policy",
+        "type": "Formalization problem / scoped intake group",
+        "parents": [
+          "MF-32-16",
+          "MF-32-17"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0128",
+            "lines": "35–38",
+            "scope": "targeted selected paragraphs/excerpts; not full reading of range"
+          }
+        ],
+        "statement": "Track intermediate artifacts, actual observations and hypothetical child state transitions separately; single favorable trajectory not universal/adversarial guarantee.",
+        "limits": "External record not proof alone; historical tic-tac-toe 5,478 reachable boards exact minimax, not source weights replay. No cognitive or LLM architecture equivalence or execution authority.",
+        "relatedMF": [
+          "MF-A-0014",
+          "MF-A-0032",
+          "MF-A-0038",
+          "MF-A-0092",
+          "MF-A-0093",
+          "MF-A-0094",
+          "MF-A-0098",
+          "MF-A-0117",
+          "MF-A-0129",
+          "MF-A-0135"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate; M2 only if distinct or needed"
+      },
+      "canonical_anchor": "MF-A-0093",
+      "relation": "RELATED_TO",
+      "reason": "A favorable simulated trajectory is not a universal trace or actual observation.",
+      "next_obligation": "Bind external observation and trace-family coverage; independent action policy.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    }
+  ],
+  "source_reopens": [
+    {
+      "id": "M1A-E-0374",
+      "section": "GLB-VII",
+      "path": "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "blob": "b1500732e3f81b0293f42b03a0c934bad6d4d539",
+      "expected": "b1500732e3f81b0293f42b03a0c934bad6d4d539",
+      "lines": "954; 965; 991; 999; 958; 966; 990–992; 956; 968; 994; 955; 971; 997",
+      "verified": true
+    },
+    {
+      "id": "M1A-E-0374",
+      "section": "GLB-VIII",
+      "path": "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "blob": "b1500732e3f81b0293f42b03a0c934bad6d4d539",
+      "expected": "b1500732e3f81b0293f42b03a0c934bad6d4d539",
+      "lines": "1013; 1021–1022; 1048; 1023; 1049; 1014; 1024; 1050; 1058; 1017; 1022; 1026; 1052",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0036",
+      "path": "docs/research/semantic-engine/Literature-review-proposal-R5.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "e3ce0c1fae25112c002340a1c7bc712c6f3c4afb",
+      "expected": "e3ce0c1fae25112c002340a1c7bc712c6f3c4afb",
+      "lines": "4–10,138–161,163–221",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0038",
+      "path": "docs/research/semantic-engine/OI-crosswalk.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "8b08bad671819011d97660b84bab46e86d20f14b",
+      "expected": "8b08bad671819011d97660b84bab46e86d20f14b",
+      "lines": "3–54",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0039",
+      "path": "docs/research/semantic-engine/Pre-review-R3.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "c5186b2457d3b555a2b86c58b875dc58002472a5",
+      "expected": "c5186b2457d3b555a2b86c58b875dc58002472a5",
+      "lines": "23–35",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0067",
+      "path": "docs/research/semantic-engine/S09.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "0413283648cf86ef7f258de3f15919584bc339ee",
+      "expected": "0413283648cf86ef7f258de3f15919584bc339ee",
+      "lines": "19–29",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0071",
+      "path": "docs/research/semantic-engine/S11.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "71fa861360f4c2452974d6a2b8e1e67b00e1c6d0",
+      "expected": "71fa861360f4c2452974d6a2b8e1e67b00e1c6d0",
+      "lines": "29–29",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0073",
+      "path": "docs/research/semantic-engine/S12.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "fa8f916af262fcd5f56569df7cc788302b3e4bf4",
+      "expected": "fa8f916af262fcd5f56569df7cc788302b3e4bf4",
+      "lines": "9–39; 44–52",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0089",
+      "path": "docs/research/semantic-engine/Source-review-R4.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "779c55592e7c3c86a28d3944746a6303dedac421",
+      "expected": "779c55592e7c3c86a28d3944746a6303dedac421",
+      "lines": "126–149",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0113",
+      "path": "docs/research/semantic-engine/primary-examination/PE-17-U08-conditions-and-consequences.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "a88ee666722c884a81bfa45eaf68504ba8ae811a",
+      "expected": "a88ee666722c884a81bfa45eaf68504ba8ae811a",
+      "lines": "25,53",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0117",
+      "path": "docs/research/semantic-engine/primary-examination/PE-21-U12-meanings-of-hypothesis.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "4248c8be3760d60e2867daaf27fbc75015ecb859",
+      "expected": "4248c8be3760d60e2867daaf27fbc75015ecb859",
+      "lines": "23–27",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0118",
+      "path": "docs/research/semantic-engine/primary-examination/PE-22-U14-meanings-of-non-sequitur.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "941e2433452e4e6e8a28fb14fe05f2a498e5aef4",
+      "expected": "941e2433452e4e6e8a28fb14fe05f2a498e5aef4",
+      "lines": "21–23,45",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0128",
+      "path": "docs/research/semantic-engine/primary-examination/PE-32-U32-schemata-and-sequential-thought-processes-in-pdp-models.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "8f93f96a972f8a89efd22e772a952646784989fe",
+      "expected": "8f93f96a972f8a89efd22e772a952646784989fe",
+      "lines": "14–16; 35–38",
+      "verified": true
+    }
+  ],
+  "source_overlay": {
+    "new": 0,
+    "distinct": 231,
+    "residual_metadata_only": 290,
+    "note": "Prior intake-read sources; no denominator or coverage promotion."
+  },
+  "verification": {
+    "structural": {
+      "provisional_unique": true,
+      "all_pending": true,
+      "atomic_unique": true,
+      "historical_unique": true,
+      "previous_disjoint": true,
+      "new_disjoint": true,
+      "original_intake_blobs": true,
+      "original_preserved": true,
+      "canonical_anchors": true,
+      "canonical_blob": true,
+      "source_blobs": true,
+      "global_deferred": true,
+      "predecessors": true
+    },
+    "finite": {
+      "stats": {
+        "iceFeasibility": 32768,
+        "iceLeastMember": 9600,
+        "iceLeast": 9600,
+        "iceClosure": 32768,
+        "historicalFixture": 1,
+        "grammarExpressibility": 1,
+        "safetyVsExpressibility": 1,
+        "relationalFeedback": 1,
+        "cegisOutcome": 2048,
+        "cegisBound": 2048,
+        "cegisStrict": 3206,
+        "cegisPreservation": 3206,
+        "cegisDistinct": 3206,
+        "positivePruning": 81,
+        "negativePruning": 81,
+        "certainInclusion": 729,
+        "possibleInclusion": 729,
+        "coupledCounterexample": 1,
+        "nonvacuity": 512,
+        "discharge": 512,
+        "soundRefinement": 64,
+        "versionSpace": 1,
+        "unknownUnchanged": 1,
+        "observedVsNormative": 1,
+        "mixedTargetConflict": 1,
+        "recursivePruning": 1,
+        "stalePruning": 1,
+        "ascentBound": 2048,
+        "ascentLocal": 2048,
+        "localNotGlobal": 1,
+        "continuousNotFinite": 1
+      },
+      "total": 105267,
+      "iceProfiles": 32768,
+      "iceFeasible": 9600,
+      "runs": 2048,
+      "maxReject": 3,
+      "unsat": 1024,
+      "ascentRuns": 2048,
+      "maxChanges": 1,
+      "fixture": {
+        "all": 32,
+        "initial": 8,
+        "optional": 6,
+        "full": 3,
+        "projected": 16,
+        "projectedSolutions": 0
+      }
+    }
+  },
+  "guardrails": [
+    "No canonical merge or promotion",
+    "No new source acquisitions",
+    "GROOVE hold and FOL OQ11/HP09-07 unchanged",
+    "No engineering activation or official OI disposition",
+    "All original work and triggers retained"
+  ],
+  "publication_parent": "c0662132e432adeec35e36a26fdb88dbb6f2b205",
+  "publication_parent_tree": "eb4be9ce324cf99e02756013519377cee3e8b973",
+  "intervening_changes": [
+    "branch-graphify-results/latest/main/GRAPH_REPORT.md",
+    "branch-graphify-results/latest/main/analysis-report.md",
+    "branch-graphify-results/latest/main/graph.html",
+    "branch-graphify-results/latest/main/graph.json",
+    "branch-graphify-results/latest/main/graphify-run.log",
+    "branch-graphify-results/latest/main/run-metadata.json",
+    "branch-graphify-results/latest/stage1-section-uuids/GRAPH_REPORT.md",
+    "branch-graphify-results/latest/stage1-section-uuids/analysis-report.md",
+    "branch-graphify-results/latest/stage1-section-uuids/graph.html",
+    "branch-graphify-results/latest/stage1-section-uuids/graph.json",
+    "branch-graphify-results/latest/stage1-section-uuids/graphify-run.log",
+    "branch-graphify-results/latest/stage1-section-uuids/run-metadata.json"
+  ]
+}
