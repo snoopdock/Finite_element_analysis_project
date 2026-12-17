@@ -511,6 +511,10 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     audit_summary = json.dumps(audit_effects, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(audit_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_audit_effect_routes", audit_summary)
+    remaining_effects = verify_remaining_effect_ledgers(ROOT, report)
+    remaining_summary = json.dumps(remaining_effects, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    assert len(remaining_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
+    record_testsuite_property("oi10_p7_1b_remaining_effect_routes", remaining_summary)
 
 
 def test_p7_1b_git_tree_not_workspace_control(tmp_path):
@@ -1071,3 +1075,135 @@ def test_p7_1b_audit_effect_partition_and_tamper_controls():
         except AssertionError:
             continue
         raise AssertionError("altered audit-effect ledger accepted")
+
+
+REMAINING_EFFECT_BASE = "14993fd21bfcde5c68e01d5310998ff1d956f64a"
+REMAINING_EFFECT_BASE_LEDGER = "856113feb49130d9a31ece81f35575797328067aafbd866f6862ba97651d0deb"
+REMAINING_EFFECT_STEM = "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1b-Remaining-Effect-Routes-50041205696-"
+FROZEN_EFFECT_OVERRIDES = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": ("cc9c9face73689145bb6bec9a8d98a13bf4b029e", 343894),
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": ("c68e76622ce41b7221c17cc750c6b4142c36b1e5", 38879),
+}
+
+
+def frozen_effect_rows(rows, overrides, read_blob):
+    assert set(overrides) <= {r["path"] for r in rows}
+    result = []
+    for row in rows:
+        path = row["path"]
+        if path in overrides:
+            oid, length = overrides[path]
+            raw = read_blob(oid)
+            assert len(raw) == length
+            assert hashlib.sha1(b"blob " + str(length).encode("ascii") + b"\0" + raw).hexdigest() == oid
+            encoding, _ = tokenize.detect_encoding(io.BytesIO(raw).readline)
+            data = mutation_sites(raw.decode(encoding), path)
+            row = {**row, **data, "blob": oid, "size": length,
+                   "site_sha256": triage_digest(data["sites"])}
+        result.append(row)
+    return result
+
+
+def remaining_effect_partitions(rows):
+    selected = [r for r in rows if r["sites"] and
+                not r["path"].startswith(("graph_engine/", "audit_engine/"))]
+    tests = [r for r in selected if r["scope"] == "tests"]
+    groups = {"other": [r for r in selected if r["scope"] == "other_tracked_python"],
+              "tools": [r for r in selected if r["scope"] == "tools_and_research"],
+              "tests-a": tests[:245], "tests-b": tests[245:]}
+    all_paths = [r["path"] for group in groups.values() for r in group]
+    assert len(all_paths) == len(set(all_paths)) == len(selected)
+    assert set(all_paths) == {r["path"] for r in selected}
+    return groups
+
+
+def remaining_effect_objects(root, groups, historical):
+    requested = {r["blob"]: r["size"] for group in groups.values() for r in group
+                 if r["blob"] not in historical}
+    assert len(requested) <= MAX_FILES and sum(requested.values()) <= MAX_TOTAL
+    assert all(0 <= length <= MAX_BLOB for length in requested.values())
+    stream = io.BytesIO(git(root, "cat-file", "--batch",
+                            data=b"".join(oid.encode("ascii") + b"\n" for oid in requested)))
+    objects = dict(historical)
+    for oid, length in requested.items():
+        assert stream.readline().decode("ascii").split() == [oid, "blob", str(length)]
+        raw = stream.read(length)
+        assert len(raw) == length and stream.read(1) == b"\n"
+        assert hashlib.sha1(b"blob " + str(length).encode("ascii") + b"\0" + raw).hexdigest() == oid
+        objects[oid] = raw
+    assert not stream.read(1)
+    return objects
+
+
+def verify_remaining_effect_ledgers(root, report):
+    # Old exact sources for the two moving investigation files, not current
+    # infrastructure coordinates. All other current rows must reproduce baseline.
+    # A shallow checkout need not contain historical blobs. Carry two exact
+    # compressed source byte strings in the bounded test shard; verify both
+    # transport and original Git identities before use.
+    test_raw = git(root, "show", "HEAD:" + REMAINING_EFFECT_STEM + "tests-b.json")
+    assert len(test_raw) <= 512 * 1024
+    test_dossier = json.JSONDecoder().decode(test_raw.decode("ascii"))
+    transports = test_dossier["frozen_source_transport"]
+    expected = dict(FROZEN_EFFECT_OVERRIDES.values())
+    assert set(transports) == set(expected)
+    historical = {}
+    for oid, length in expected.items():
+        assert transports[oid]["raw_bytes"] == length
+        historical[oid] = decode_mutation_transport(transports[oid])
+    frozen = frozen_effect_rows(report["rows"], FROZEN_EFFECT_OVERRIDES, historical.__getitem__)
+    assert len(frozen) == len({r["path"] for r in frozen}) == 1465
+    assert sum(len(r["sites"]) for r in frozen) == 25003
+    assert triage_digest([[r["path"], r["blob"], r["site_sha256"]] for r in frozen]) == EFFECT_BASE_LEDGER
+    groups = remaining_effect_partitions(frozen)
+    assert {k: (len(v), sum(len(r["sites"]) for r in v)) for k, v in groups.items()} == {
+        "other": (163, 2943), "tools": (235, 3372), "tests-a": (245, 5632), "tests-b": (244, 5944)}
+    objects = remaining_effect_objects(root, groups, historical)
+    summaries, counts = {}, Counter()
+    for group, selected in groups.items():
+        raw = test_raw if group == "tests-b" else git(root, "show", "HEAD:" + REMAINING_EFFECT_STEM + group + ".json")
+        assert len(raw) <= 512 * 1024
+        dossier = json.JSONDecoder().decode(raw.decode("ascii"))
+        assert dossier["schema"] == "ae46/p7.1b/remaining-effect-routes/v1" and dossier["partition"] == group
+        assert dossier["baseline_commit"] == EFFECT_BASE and dossier["baseline_ledger"] == EFFECT_BASE_LEDGER
+        assert dossier["predecessor_commit"] == REMAINING_EFFECT_BASE
+        assert dossier["predecessor_ledger"] == REMAINING_EFFECT_BASE_LEDGER
+        roles, responsibilities = replay_audit_effect_routes(selected, dossier, objects.__getitem__)
+        counts.update(roles)
+        summaries[group] = {"files": len(selected), "sites": sum(roles.values()), "counts": dict(roles),
+                            "responsibility_groups": len(responsibilities),
+                            "ledger_sha256": dossier["effect_ledger_sha256"],
+                            "artifact_sha256": hashlib.sha256(raw).hexdigest()}
+    graph = [r for r in frozen if r["sites"] and r["path"].startswith(EFFECT_PREFIXES)]
+    audit = audit_effect_partition(frozen)
+    paths = [r["path"] for r in graph + audit] + [r["path"] for group in groups.values() for r in group]
+    assert len(paths) == len(set(paths)) == 1181
+    assert set(paths) == {r["path"] for r in frozen if r["sites"]}
+    assert sum(counts.values()) == 17891
+    assert sum(len(r["sites"]) for r in graph) == 1138 and sum(len(r["sites"]) for r in audit) == 5974
+    return {"schema": "ae46/p7.1b/remaining-effect-summary/v1", "baseline_commit": EFFECT_BASE,
+            "baseline_ledger": EFFECT_BASE_LEDGER, "predecessor_commit": REMAINING_EFFECT_BASE,
+            "predecessor_ledger": REMAINING_EFFECT_BASE_LEDGER, "partitions": summaries,
+            "remaining_cohort_sites": sum(counts.values()), "counts": dict(counts),
+            "frozen_population_sites": 25003, "covered_frozen_paths": len(paths), "runtime_qualified": 0}
+
+
+def test_p7_1b_frozen_effect_restore_and_partition_controls():
+    old, new = b"obj.value = 1\n", b"obj.value = 1\nobj.other = 2\n"
+    path = "tests/control.py"
+    oid = hashlib.sha1(b"blob " + str(len(old)).encode("ascii") + b"\0" + old).hexdigest()
+    new_oid = hashlib.sha1(b"blob " + str(len(new)).encode("ascii") + b"\0" + new).hexdigest()
+    row = {**mutation_sites(new.decode("ascii"), path), "path": path, "scope": "tests",
+           "blob": new_oid, "size": len(new)}
+    row["site_sha256"] = triage_digest(row["sites"])
+    restored = frozen_effect_rows([row], {path: (oid, len(old))}, lambda _: old)
+    assert restored[0]["blob"] == oid and len(restored[0]["sites"]) == 1
+    assert len(row["sites"]) == 2 and row["blob"] == new_oid
+    groups = remaining_effect_partitions(restored)
+    assert groups["tests-a"] == restored and not groups["tests-b"]
+    for bad in ({path: (oid, len(new))}, {path: (new_oid, len(old))}, {"missing.py": (oid, len(old))}):
+        try:
+            frozen_effect_rows([row], bad, lambda _: old)
+        except AssertionError:
+            continue
+        raise AssertionError("incorrect frozen object accepted")
