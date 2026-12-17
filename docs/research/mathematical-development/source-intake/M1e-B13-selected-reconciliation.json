@@ -1,0 +1,1263 @@
+{
+  "schema": "MDP-M1e-B13-selected-reconciliation-v1",
+  "baseline": "15ba7ba3374f12c868add8961c4ad19b91d1e5f4",
+  "baseline_tree": "3912436a9f264469bdb82067a9d4ba54cfd1a605",
+  "stage1_read_only": "a410b4146c9fa784fef3dbdd192b265babb8d254",
+  "counts": {
+    "new": 21,
+    "cumulative": 434,
+    "remaining": 226,
+    "streams": {
+      "G": 1,
+      "L": 2,
+      "S": 18
+    },
+    "queued": 20,
+    "deferred": 1,
+    "relations": {
+      "SPECIALIZES": 11,
+      "RELATED_TO": 9,
+      "DEFERRED": 1
+    },
+    "global": {
+      "provisional": 660,
+      "atomic": 169,
+      "historical": 452,
+      "queued": 577,
+      "deferred": 83,
+      "source_rows": 1012
+    }
+  },
+  "inputs": [
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1b-B03-graph-items.json",
+      "blob": "188e823e7e65af6f136e26fe204a06666687c589"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1c-B02-logic-items.json",
+      "blob": "e895c593c30a086d3ec4e06ace7842fe28373560"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B02-semantic-items.json",
+      "blob": "cbb269bd7e597d61a705347df8f07e21cb600cee"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B03-semantic-items.json",
+      "blob": "96ec6b2dd4917afbe600f6c40ea43246c9cb9d45"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B08-semantic-items.json",
+      "blob": "37a4668629f1585318b59682e676a26ad6f0ff9a"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B09-semantic-items.json",
+      "blob": "cd61796b2d8a438ac4a1a53b2bec8b505a5efa7a"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B10-semantic-items.json",
+      "blob": "086a3c046a6c99189e79888ccfb25d448128b7f3"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B11-semantic-items.json",
+      "blob": "ba78c611371f0f91e3080ec6996642f059d0f500"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B13-semantic-items.json",
+      "blob": "540d9e7c5a336daeceaccc8a53a6eb15521dede5"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B14-semantic-items.json",
+      "blob": "ea08f60ad75abbdfa94d6b1ed0f5909edc6061ca"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B15-semantic-items.json",
+      "blob": "2a29ea74752ec328a0c7ecb8d4cb2a4a8ad60d70"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1d-B17-semantic-items.json",
+      "blob": "bd32f5d40ee7448c7bdb18adf505acfe435b6849"
+    }
+  ],
+  "predecessors": [
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B-selected-reconciliation.json",
+      "blob": "1bd8af917d8da65a33868240b67af1b0a87c5c68"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B10-selected-reconciliation.json",
+      "blob": "e5b79f96266db5191d89aa170da3d65453bde72e"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B11-selected-reconciliation.json",
+      "blob": "18a62cf849810a2d56d5101d704d37f61cb67a85"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B12-selected-reconciliation.json",
+      "blob": "fba5ab3749621f96ebc234bc5c8ace880238197a"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B2-selected-reconciliation.json",
+      "blob": "f2f8cf07d47db2a2ce4d46ac9a524bb7ae12605c"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B3-selected-reconciliation.json",
+      "blob": "c688563c2796334482512d868a755ccca027cbef"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B4-selected-reconciliation.json",
+      "blob": "74aa3229a88cab449e3fd965c2c1790d98d32bc4"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B5-selected-reconciliation.json",
+      "blob": "6be8ef36c4f42b7c6f1e9df36adf237ae60c1835"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B6-selected-reconciliation.json",
+      "blob": "3131453e6b57f6ec54ac1a1b34f3bb1b1acd40a4"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B7-selected-reconciliation.json",
+      "blob": "451064f3d7d31fa77b2ecff56fb62475880e6fc3"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B8-selected-reconciliation.json",
+      "blob": "73e0e62d249c9cce605c7e87a8bb400b65811ba1"
+    },
+    {
+      "path": "docs/research/mathematical-development/source-intake/M1e-B9-selected-reconciliation.json",
+      "blob": "28d68dff23bb6c7129c8ed0af86e280d230ac94b"
+    }
+  ],
+  "canonical_register": {
+    "blob": "41ca05c7a142d17480a1e364ac36058201551842"
+  },
+  "records": [
+    {
+      "id": "MDP-G-B03-03",
+      "title": "Parallel-edge multiset difference versus occurrence modification",
+      "stream": "G",
+      "ledger": "M1b-B03-graph-items.json",
+      "blob": "188e823e7e65af6f136e26fe204a06666687c589",
+      "original": {
+        "id": "MDP-G-B03-03",
+        "version": 1,
+        "locators": [
+          {
+            "source": "DELTA",
+            "lines": "12–14"
+          },
+          {
+            "source": "SCHEMA",
+            "lines": "14–19,49–57"
+          }
+        ],
+        "type": "Definition / proposition candidate",
+        "title": "Parallel-edge multiset difference versus occurrence modification",
+        "statement": "Original profile treats edge modifications as removal plus addition because G2 lacks independent edge occurrence identity. Own candidate: for exact typed edge-row multiplicities m_B(r),m_A(r), removal d⁻(r)=max(m_B(r)−m_A(r),0), addition d⁺(r)=max(m_A(r)−m_B(r),0). Then m_A=m_B−d⁻+d⁺ with disjoint positive supports.",
+        "limits": "Assume exact row equality and finite multiset, not hash equality. This is canonical minimal count difference, not unique historical matching of occurrences or actual edit trace. Later persistent occurrence-ID profile requires separate definition; source mentions parallel multiplicity but does not state this formula.",
+        "relatedMF": [
+          "MF-A-0060",
+          "MF-A-0062",
+          "MF-A-0158",
+          "MF-A-0168"
+        ],
+        "route": "POTENTIALLY_DISTINCT_DELTA",
+        "relatedPrior": [
+          "MDP-G-B01-02",
+          "MDP-G-B01-10",
+          "MDP-G-B02-03",
+          "MDP-G-B02-15"
+        ],
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "During M1e reconciliation and selected M2 qualification."
+      },
+      "canonical_anchor": "MF-A-0060",
+      "relation": "RELATED_TO",
+      "reason": "Canonical count difference is not occurrence history.",
+      "next_obligation": "Bind row equality and occurrence-ID contract separately.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B02-01",
+      "title": "Match profile and cardinality",
+      "stream": "L",
+      "ledger": "M1c-B02-logic-items.json",
+      "blob": "e895c593c30a086d3ec4e06ace7842fe28373560",
+      "original": {
+        "id": "MDP-L-B02-01",
+        "version": 1,
+        "type": "Definition / enumeration",
+        "title": "Match profile and cardinality",
+        "locators": [
+          {
+            "source": "GLB-IV",
+            "lines": "786"
+          },
+          {
+            "source": "GLB-IV",
+            "lines": "793"
+          },
+          {
+            "source": "GLB-IV",
+            "lines": "819"
+          },
+          {
+            "source": "GLB-IV",
+            "lines": "827"
+          }
+        ],
+        "statement": "For pattern Q, injective matches form a subset of homomorphic matches under the same remaining constraints; adding inducedness restricts a common match universe. Vertex maps, edge-occurrence maps and projected endpoint counts are distinct observables.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified or author-theorem attribution.",
+        "limits": "One-vertex loop vs two distinct pattern vertices; parallel occurrences may share endpoints. No blanket equivalence between GFD, RDF and native multigraph matching.",
+        "relatedMF": [
+          "MF-A-0020",
+          "MF-A-0021",
+          "MF-A-0051",
+          "MF-A-0116"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-09"
+        ],
+        "route": "REUSE_CANDIDATE",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize and qualify selected mathematics at M2–M4."
+      },
+      "canonical_anchor": "MF-A-0020",
+      "relation": "SPECIALIZES",
+      "reason": "Match restrictions shrink a common full-map universe; projected endpoints not full witnesses.",
+      "next_obligation": "Test vertex, edge-occurrence and induced profiles separately.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-L-B02-09",
+      "title": "Definite and possible cardinality under partial information",
+      "stream": "L",
+      "ledger": "M1c-B02-logic-items.json",
+      "blob": "e895c593c30a086d3ec4e06ace7842fe28373560",
+      "original": {
+        "id": "MDP-L-B02-09",
+        "version": 1,
+        "type": "Logic / bound",
+        "title": "Definite and possible cardinality under partial information",
+        "locators": [
+          {
+            "source": "GLB-IV",
+            "lines": "787"
+          },
+          {
+            "source": "GLB-IV",
+            "lines": "801"
+          },
+          {
+            "source": "GLB-IV",
+            "lines": "822"
+          }
+        ],
+        "statement": "Given a fixed finite carrier and sets D⊆P of definitely and possibly satisfying objects, any admissible actual extension A with D⊆A⊆P obeys |D|≤|A|≤|P|. A lower threshold k is definitely true when |D|≥k and definitely false when |P|<k.",
+        "formulation": "Source-derived obligation or scoped intake reconstruction; not independently qualified or author-theorem attribution.",
+        "limits": "Bounds may not be attainable under correlations. Three-valued shape truth is distinct from incomplete source extraction or timeout.",
+        "relatedMF": [
+          "MF-A-0012",
+          "MF-A-0046",
+          "MF-A-0051",
+          "MF-A-0093"
+        ],
+        "relatedPrior": [
+          "MDP-L-B01-14",
+          "MDP-L-B01-16"
+        ],
+        "route": "REUSE_CANDIDATE",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare full candidate bodies at M1e; formalize and qualify selected mathematics at M2–M4."
+      },
+      "canonical_anchor": "MF-A-0046",
+      "relation": "SPECIALIZES",
+      "reason": "Definite/possible extension size bounds give sound thresholds.",
+      "next_obligation": "Retain correlations and exact source completeness boundary.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B02-04",
+      "title": "Histogram quotient and combinatorial fibers",
+      "stream": "S",
+      "ledger": "M1d-B02-semantic-items.json",
+      "blob": "cbb269bd7e597d61a705347df8f07e21cb600cee",
+      "original": {
+        "id": "MDP-S-B02-04",
+        "version": 1,
+        "title": "Histogram quotient and combinatorial fibers",
+        "type": "Proposition / combinatorics",
+        "parents": [
+          "MF-14-02",
+          "MF-14-03"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "810–814"
+          },
+          {
+            "source": "M1A-M-0046",
+            "lines": "39–55"
+          }
+        ],
+        "statement": "For finite word s over fixed alphabet, histogram H(st)=H(s)+H(t). For count vector h with sum n, fiber cardinality n!/∏_a h(a)!. ab and ba have same histogram but different order. Histogram is sufficient for additive counts, not sequential or occurrence queries.",
+        "limits": "Historical PE-14 reports 127 words, 28 classes, 15 ambiguous classes and 961 concatenation checks; not rerun. Tagged source identity and independent evidence remain separate.",
+        "relatedMF": [
+          "MF-A-0009",
+          "MF-A-0015",
+          "MF-A-0021"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete existing candidate bodies at M1e; formalize distinct scoped obligation if retained."
+      },
+      "canonical_anchor": "MF-A-0009",
+      "relation": "RELATED_TO",
+      "reason": "Histogram suffices for counts but loses order; exact fiber size.",
+      "next_obligation": "Bind alphabet, sequence length and query observation.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B03-08",
+      "title": "Counting congruence-compatible total and partial operations",
+      "stream": "S",
+      "ledger": "M1d-B03-semantic-items.json",
+      "blob": "96ec6b2dd4917afbe600f6c40ea43246c9cb9d45",
+      "original": {
+        "id": "MDP-S-B03-08",
+        "version": 1,
+        "title": "Counting congruence-compatible total and partial operations",
+        "type": "Proposition / combinatorics",
+        "parents": [
+          "MF-15-06"
+        ],
+        "locators": [
+          {
+            "source": "M1A-M-0096",
+            "lines": "862–863"
+          },
+          {
+            "source": "M1A-M-0059",
+            "lines": "40"
+          }
+        ],
+        "statement": "For finite nonempty D partitioned into blocks sizes s1,…,sr and arity k≥1, each input block tuple i has N_i=∏_l s_(i_l) input tuples. Number of total compatible maps D^k→D is ∏_i (Σ_j s_j^N_i); for exact partial maps with saturated domain replace each factor by 1+Σ_j s_j^N_i. The added choice is the whole input block undefined.",
+        "limits": "Scoped counting reconstruction of historical formula; choices independent per input block; no extra algebraic identities or output restrictions. Historical n=3 binary 98415 partition/table pairs,43191 compatible; partial unary320,164 compatible, not rerun. MF-A-0004/0055 establish compatibility criterion, not count.",
+        "relatedMF": [
+          "MF-A-0004",
+          "MF-A-0055"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Compare complete atomic and historical bodies at M1e; retain only distinct scope at M2."
+      },
+      "canonical_anchor": "MF-A-0004",
+      "relation": "SPECIALIZES",
+      "reason": "Count compatible operations by independent input-block choices; partial adds saturated undefined choice.",
+      "next_obligation": "Separate total/partial, arity, domain and extra constraints.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B08-10",
+      "title": "Occurrence-map counts with injectivity restrictions",
+      "stream": "S",
+      "ledger": "M1d-B08-semantic-items.json",
+      "blob": "37a4668629f1585318b59682e676a26ad6f0ff9a",
+      "original": {
+        "id": "MDP-S-B08-10",
+        "version": 1,
+        "title": "Occurrence-map counts with injectivity restrictions",
+        "type": "Proposition / counting extension",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0079",
+            "lines": "67–69"
+          },
+          {
+            "source": "M1A-M-0080",
+            "lines": "17–21"
+          }
+        ],
+        "statement": "For fixed legal concept map f and compatible target relation fibers W_r(f), unconstrained full-map count is product |W_r|. With injective relation map, exact count is number of systems of distinct representatives: sum over tuples ∏_r indicator(s_r∈W_r) times indicator(all s_r distinct), equivalently permanent of square 0/1 compatibility matrix when sizes equal. Two query duplicates and two identical target choices give 4 unconstrained, 2 injective, 1 concept projection. If fewer targets than queries then injective count zero.",
+        "limits": "New scoped counting reconstruction; no algorithmic performance claim, general Hall theorem qualification or independent evidence from duplicates. Concept injectivity separately restricts f; extra constraints may couple choices.",
+        "relatedMF": [
+          "MF-A-0020",
+          "MF-A-0021",
+          "MF-A-0116"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile full prior local and atomic bodies at M1e; retain only distinct obligation for M2."
+      },
+      "canonical_anchor": "MF-A-0116",
+      "relation": "SPECIALIZES",
+      "reason": "Product becomes distinct-representative count under edge injectivity.",
+      "next_obligation": "Qualify independent choices and compatibility matrix.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B08-13",
+      "title": "Irredundant core versus occurrence-aware canonicalization",
+      "stream": "S",
+      "ledger": "M1d-B08-semantic-items.json",
+      "blob": "37a4668629f1585318b59682e676a26ad6f0ff9a",
+      "original": {
+        "id": "MDP-S-B08-13",
+        "version": 1,
+        "title": "Irredundant core versus occurrence-aware canonicalization",
+        "type": "Open research profile",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0079",
+            "lines": "71–73"
+          },
+          {
+            "source": "M1A-M-0080",
+            "lines": "47–49"
+          },
+          {
+            "source": "M1A-M-0074",
+            "lines": "47"
+          }
+        ],
+        "statement": "Finite BG mutual hom gives a preorder quotient and unique irredundant representative up to isomorphism under source assumptions (0115); distinct original occurrence graphs can have isomorphic cores. A canonical form for a decidable equivalence (0111) identifies equivalence classes, not all source identities. Core calculation, provenance-preserving views and actual representation canonicalization require distinct objectives.",
+        "limits": "Defer general core algorithms, source proof/complexity and practical canonical serialization until required; no new source theorem, destructive simplification, or efficiency claim.",
+        "relatedMF": [
+          "MF-A-0111",
+          "MF-A-0115",
+          "MF-A-0060",
+          "MF-A-0062"
+        ],
+        "route": "DEFERRED_RESEARCH_PROFILE",
+        "math_status": "PENDING",
+        "work": "DEFERRED_WITH_TRIGGER",
+        "reactivate": "Select concrete core/canonicalization need and independently review full theorem and provenance obligations."
+      },
+      "canonical_anchor": "MF-A-0115",
+      "relation": "DEFERRED",
+      "reason": "Core identity is equivalence-class identity not source occurrence identity.",
+      "next_obligation": "Qualify primary core algorithm, complexity and consumer scope.",
+      "disposition": "PENDING",
+      "work": "DEFERRED_WITH_TRIGGER"
+    },
+    {
+      "id": "MDP-S-B09-04",
+      "title": "Compact exact counts versus output enumeration",
+      "stream": "S",
+      "ledger": "M1d-B09-semantic-items.json",
+      "blob": "cd61796b2d8a438ac4a1a53b2bec8b505a5efa7a",
+      "original": {
+        "id": "MDP-S-B09-04",
+        "version": 1,
+        "title": "Compact exact counts versus output enumeration",
+        "type": "Proposition / combinatorics",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0133",
+            "lines": "33,90"
+          }
+        ],
+        "statement": "For chain query with k edges and k+1 concepts, target two generic compatible nodes with exactly two occurrences of every ordered binary tuple (loops included), any concept assignment admissible. Concept count 2^(k+1); independent relation choices give full map count 2^(2k+1). At k=64 counts 2^65 and 2^129. Explicit complete enumeration requires at least one output per counted object; binary count bit lengths k+2 and 2k+2.",
+        "limits": "Historical scaling family not rerun; exact counting does not imply efficient arbitrary projection, enumeration or bounded bit complexity in other encodings. No performance competition.",
+        "relatedMF": [
+          "MF-A-0116",
+          "MF-A-0118",
+          "MF-A-0021"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile full local/atomic statements at M1e; retain distinct obligations only."
+      },
+      "canonical_anchor": "MF-A-0118",
+      "relation": "RELATED_TO",
+      "reason": "Compact weighted count may encode exponential output cardinality.",
+      "next_obligation": "Account for output objects, bit length and actual enumeration scope.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B10-02",
+      "title": "Ordered forest enumeration and Catalan count",
+      "stream": "S",
+      "ledger": "M1d-B10-semantic-items.json",
+      "blob": "086a3c046a6c99189e79888ccfb25d448128b7f3",
+      "original": {
+        "id": "MDP-S-B10-02",
+        "version": 1,
+        "title": "Ordered forest enumeration and Catalan count",
+        "type": "Proposition / counting reconstruction",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0141",
+            "lines": "53"
+          }
+        ],
+        "statement": "With n cut nodes and ordered siblings, number of forests C_n=binom(2n,n)/(n+1), by adding an implicit root to obtain an ordered rooted tree with n+1 vertices, equivalently balanced parenthesis words of n pairs. C_0..C_8=1,1,2,5,14,42,132,429,1430; total2056. Order-distinct shapes may be semantically equal.",
+        "limits": "Historical enumeration not rerun; no count for unordered forests, atom occurrences or graph identity. Catalan derivation is scoped reconstruction, not source claim.",
+        "relatedMF": [
+          "MF-A-0126",
+          "MF-A-0111"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile local and canonical statements at M1e; retain distinct mathematical obligation only."
+      },
+      "canonical_anchor": "MF-A-0126",
+      "relation": "RELATED_TO",
+      "reason": "Ordered cut forest enumeration is shape count not Alpha truth classes.",
+      "next_obligation": "Retain ordered unlabeled cut-only domain.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B10-03",
+      "title": "Reversible normalization of cuts-only forests",
+      "stream": "S",
+      "ledger": "M1d-B10-semantic-items.json",
+      "blob": "086a3c046a6c99189e79888ccfb25d448128b7f3",
+      "original": {
+        "id": "MDP-S-B10-03",
+        "version": 1,
+        "title": "Reversible normalization of cuts-only forests",
+        "type": "Proposition / exact local construction",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0141",
+            "lines": "25,37"
+          }
+        ],
+        "statement": "Under local rules with calling (deiteration of duplicate empty cuts) and crossing (uninterrupted double-cut removal), normalize child areas bottom-up to blank or one empty cut; every outer cut then either is a leaf or has exactly one leaf child. Remove double cuts, collapse duplicate leaf siblings to one using retained source. Each step strictly decreases cut count and preserves value. End blank for true, one empty cut for false. Inverse recorded trace gives a proof of true forests from blank.",
+        "limits": "Scoped native macro proof sketch; exact occurrence witness, frame and actual source profile still to be qualified. Direct preterminal pruning may erase nonleaf siblings, so do not label it as one crossing or calling step.",
+        "relatedMF": [
+          "MF-A-0126",
+          "MF-A-0127",
+          "MF-A-0135"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile local and canonical statements at M1e; retain distinct mathematical obligation only."
+      },
+      "canonical_anchor": "MF-A-0127",
+      "relation": "RELATED_TO",
+      "reason": "Bottom-up semantic normalization does not automatically certify concrete transformation receipt.",
+      "next_obligation": "Check each local calling/crossing step and inverse trace with occurrence frame.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B11-02",
+      "title": "Equality-component assignment counting",
+      "stream": "S",
+      "ledger": "M1d-B11-semantic-items.json",
+      "blob": "ba78c611371f0f91e3080ec6996642f059d0f500",
+      "original": {
+        "id": "MDP-S-B11-02",
+        "version": 1,
+        "title": "Equality-component assignment counting",
+        "type": "Scoped proposition / discriminator",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0164",
+            "lines": "25–37"
+          }
+        ],
+        "statement": "For finite domain size n and fixed parent valuation, with c unanchored equality components and no other predicates/child conditions, local satisfying assignments number n^c if all anchor guards hold and zero otherwise. Remaining predicates and children restrict the count; representative elimination gives a bijection of satisfying assignments conditional on the boundary.",
+        "limits": "Scoped counting reconstruction; not occurrence or projected-answer bijection, no multiplication if residual constraints couple components.",
+        "relatedMF": [
+          "MF-A-0131",
+          "MF-A-0116"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile existing bodies at M1e; formalize distinct scope only."
+      },
+      "canonical_anchor": "MF-A-0131",
+      "relation": "SPECIALIZES",
+      "reason": "Unanchored equality components freely assign under exact profile.",
+      "next_obligation": "Check anchors and residual constraints.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B11-13",
+      "title": "Finite monadic model enumeration",
+      "stream": "S",
+      "ledger": "M1d-B11-semantic-items.json",
+      "blob": "ba78c611371f0f91e3080ec6996642f059d0f500",
+      "original": {
+        "id": "MDP-S-B11-13",
+        "version": 1,
+        "title": "Finite monadic model enumeration",
+        "type": "Scoped proposition / discriminator",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0165",
+            "lines": "57–75"
+          }
+        ],
+        "statement": "Fixed labeled n-element domain with three unary predicates has 2^(3n) models. Sizes1–4 total4680; 8 figure evaluations each=37440, 7 forward comparisons=32760, 4 reverse=18720. Correlated checks, not independent observations.",
+        "limits": "Arithmetic reconstruction; no script replay, exhaustive binary models or unrestricted validity decision.",
+        "relatedMF": [
+          "MF-A-0130",
+          "MF-A-0129"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile existing bodies at M1e; formalize distinct scope only."
+      },
+      "canonical_anchor": "MF-A-0129",
+      "relation": "SPECIALIZES",
+      "reason": "Finite monadic interpretation cardinality counts labeled models under fixed signature.",
+      "next_obligation": "Separate aggregate comparison counts from independent evidence.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B13-02",
+      "title": "Compact exact rooted ordered graph isomorphism",
+      "stream": "S",
+      "ledger": "M1d-B13-semantic-items.json",
+      "blob": "540d9e7c5a336daeceaccc8a53a6eb15521dede5",
+      "original": {
+        "id": "MDP-S-B13-02",
+        "version": 1,
+        "title": "Compact exact rooted ordered graph isomorphism",
+        "type": "Scoped proposition / discriminator",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0183",
+            "lines": "31–35"
+          }
+        ],
+        "statement": "Instead of expanding access words, start paired root traversal; maintain partial maps f and inverse g. Require equal labels and arities, enqueue corresponding ordered child slots, reject if either previously mapped node disagrees. Process each newly bound pair once. If traversal completes, reachable carriers ensure a total bijection preserving root, labels and slots; conversely an isomorphism passes. Linear number of pair/slot visits in carrier size with constant-cost map operations, not an exponential unfolding view.",
+        "limits": "New compact structural discriminator, not implementation or receipt proof for an arbitrary rewrite. Exact source occurrence IDs and context not preserved by isomorphism. Runtime depends on map and label costs.",
+        "relatedMF": [
+          "MF-A-0145",
+          "MF-A-0135",
+          "MF-A-0062"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile canonical and prior local bodies at M1e; retain only distinct obligation."
+      },
+      "canonical_anchor": "MF-A-0145",
+      "relation": "SPECIALIZES",
+      "reason": "Paired rooted traversal tests structural isomorphism without unfolding paths.",
+      "next_obligation": "Require reachable ordered graph, inverse bijection, no ID or lineage claim.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B13-03",
+      "title": "Exact sharing lattice and independent leaf partitions",
+      "stream": "S",
+      "ledger": "M1d-B13-semantic-items.json",
+      "blob": "540d9e7c5a336daeceaccc8a53a6eb15521dede5",
+      "original": {
+        "id": "MDP-S-B13-03",
+        "version": 1,
+        "title": "Exact sharing lattice and independent leaf partitions",
+        "type": "Scoped proposition / discriminator",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0182",
+            "lines": "34–38"
+          }
+        ],
+        "statement": "For t=g(f(a),f(a)), admissible sharing partitions are discrete, merge only a leaves, or merge both f roots and therefore their a children: three. For t=h(a,...,a) with k argument slots and unique root distinct from leaves, all partitions of k leaf occurrences admissible, giving Bell number B_k. This latter family is scoped extension; in contrast arbitrary partitions of all term positions can violate downward congruence.",
+        "limits": "Fixed finite first-order term, ordered slots, no algebraic equivalence or source provenance. Bell example needs arity k in declared signature. No general lattice census claim.",
+        "relatedMF": [
+          "MF-A-0146",
+          "MF-A-0145"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile canonical and prior local bodies at M1e; retain only distinct obligation."
+      },
+      "canonical_anchor": "MF-A-0146",
+      "relation": "SPECIALIZES",
+      "reason": "Bell count on leaves, three variants on nested duplicate term, conditional on child congruence.",
+      "next_obligation": "Check label/subterm partition restrictions.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B13-06",
+      "title": "Shared redex scope and occurrence isolation",
+      "stream": "S",
+      "ledger": "M1d-B13-semantic-items.json",
+      "blob": "540d9e7c5a336daeceaccc8a53a6eb15521dede5",
+      "original": {
+        "id": "MDP-S-B13-06",
+        "version": 1,
+        "title": "Shared redex scope and occurrence isolation",
+        "type": "Scoped proposition / discriminator",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0181",
+            "lines": "41–43"
+          }
+        ],
+        "statement": "Acyclicity makes every root-access fiber prefix-free; one proper rewrite at shared node acts at all of its access words. In g(a,a) represented by one a node, a→b gives g(b,b), not g(a,b). Isolate one incoming slot by explicit copying before rewrite to obtain the latter; if the parent itself is shared, isolate the full selected access path as needed. A valid output unfolding alone does not certify exact shared redirection.",
+        "limits": "Reuse 0148/0149; exact copying profile and source occurrence receipt separate. No transfer to arbitrary injective DPO matches or edge edits.",
+        "relatedMF": [
+          "MF-A-0148",
+          "MF-A-0149",
+          "MF-A-0135"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile canonical and prior local bodies at M1e; retain only distinct obligation."
+      },
+      "canonical_anchor": "MF-A-0148",
+      "relation": "RELATED_TO",
+      "reason": "Shared node rewrite acts at all access words; single occurrence requires isolation.",
+      "next_obligation": "Verify concrete copy and full incoming-redirection receipt.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B13-08",
+      "title": "Term-level versus graph-level rank witnesses",
+      "stream": "S",
+      "ledger": "M1d-B13-semantic-items.json",
+      "blob": "540d9e7c5a336daeceaccc8a53a6eb15521dede5",
+      "original": {
+        "id": "MDP-S-B13-08",
+        "version": 1,
+        "title": "Term-level versus graph-level rank witnesses",
+        "type": "Scoped proposition / discriminator",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0182",
+            "lines": "50–52,68"
+          }
+        ],
+        "statement": "Retain separate ranks for source Ex6.1 and Ex7.3. Ex6.1 tau=m+n+p, where m counts F nodes with unequal first two child pointers, n counts a nodes, p vertices. Ex7.3 W weights a=2,b/variables=1,f=4,g shared=3,g distinct=7. For each admitted proper/collapse step strict natural decrease implies path length at most initial rank. This proof applies only to the specified independent systems, not their union, or both-direction administrative mode.",
+        "limits": "Reuse 0151. Ex6.1 had 1368 rank tests; Ex7.3 global rank analytic, separate four-state start closure. Preserve nine-template cumulative exception; no new execution.",
+        "relatedMF": [
+          "MF-A-0151",
+          "MF-A-0150",
+          "MF-A-0108"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile canonical and prior local bodies at M1e; retain only distinct obligation."
+      },
+      "canonical_anchor": "MF-A-0151",
+      "relation": "RELATED_TO",
+      "reason": "Separate rank proofs apply to specific proper/collapse systems, not union or copy.",
+      "next_obligation": "Preserve historical rank and exact rule modes; no fresh replay.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B13-14",
+      "title": "Forced maximal sharing and strategy completeness",
+      "stream": "S",
+      "ledger": "M1d-B13-semantic-items.json",
+      "blob": "540d9e7c5a336daeceaccc8a53a6eb15521dede5",
+      "original": {
+        "id": "MDP-S-B13-14",
+        "version": 1,
+        "title": "Forced maximal sharing and strategy completeness",
+        "type": "Scoped proposition / discriminator",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0183",
+            "lines": "23–29"
+          }
+        ],
+        "statement": "In source g(x,y)→g(a,a), a→b, g(a,b)→b, unrestricted PC can keep two fresh a vertices and rewrite second only, then reduce g(a,b). Forced maximal collapse before every proper step identifies the a vertices, so rewriting a changes both, and g(a,b) is inaccessible under that policy. Normalization is existence of a normalizing path, not every strategy's completeness. Retain distinction minimal enabling collapse vs minimum cost; maximal completeness requires stronger source hypotheses.",
+        "limits": "Reuse 0156. Analytic source example, not newly executed. General lifting, basic tracking and exact source companion proof remain deferred.",
+        "relatedMF": [
+          "MF-A-0156",
+          "MF-A-0152",
+          "MF-A-0155"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile canonical and prior local bodies at M1e; retain only distinct obligation."
+      },
+      "canonical_anchor": "MF-A-0156",
+      "relation": "RELATED_TO",
+      "reason": "Forced maximal sharing may destroy a normalizing path.",
+      "next_obligation": "Qualify strategy completeness under exact source hypotheses.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B14-01",
+      "title": "Sorted pushout cardinality and universal-property discrimination",
+      "stream": "S",
+      "ledger": "M1d-B14-semantic-items.json",
+      "blob": "ea08f60ad75abbdfa94d6b1ed0f5909edc6061ca",
+      "original": {
+        "id": "MDP-S-B14-01",
+        "version": 1,
+        "title": "Sorted pushout cardinality and universal-property discrimination",
+        "type": "Scoped proposition / discriminator",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0190",
+            "lines": "11–13"
+          }
+        ],
+        "statement": "For finite spans K→A,K→B with both legs injective, the sorted pushout has |V_A|+|V_B|−|V_K| vertices and |E_A|+|E_B|−|E_K| edges: every interface pair identifies exactly one distinct element of each side, with no additional identifications. For nonmonic spans count generated equivalence classes instead. A candidate commuting cocone is a pushout iff induced map from the canonical sorted quotient is an isomorphism. Matching counts alone do not prove bijectivity: with K empty, A,B each one isolated vertex, a two-vertex target can map both inputs to one vertex and leave the other unused.",
+        "limits": "Scoped counting and counterexample; no attributed pushout or general nonmonic complement. Preserve separate vertex/edge sorts, incidence and labels. No new execution.",
+        "relatedMF": [
+          "MF-A-0157",
+          "MF-A-0004",
+          "MF-A-0020"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile canonical and prior local bodies at M1e; retain only distinct obligation."
+      },
+      "canonical_anchor": "MF-A-0157",
+      "relation": "SPECIALIZES",
+      "reason": "Monic sorted pushout count from disjoint gluing; cardinality alone not universal property.",
+      "next_obligation": "Verify canonical quotient and induced isomorphism, incidence/labels.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B14-05",
+      "title": "Finite multigraph count under explicit bounds",
+      "stream": "S",
+      "ledger": "M1d-B14-semantic-items.json",
+      "blob": "ea08f60ad75abbdfa94d6b1ed0f5909edc6061ca",
+      "original": {
+        "id": "MDP-S-B14-05",
+        "version": 1,
+        "title": "Finite multigraph count under explicit bounds",
+        "type": "Scoped proposition / discriminator",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0190",
+            "lines": "31–33"
+          }
+        ],
+        "statement": "With n fixed labeled vertices, loops allowed, q finite edge labels and indistinguishable parallel-edge multiplicities up to edge-ID renaming, there are t=q n² possible edge types. For t≥1 and exactly e edges, count of multiplicity vectors is binom(e+t−1,t−1); at most E edges gives binom(E+t,t). Quotienting vertex permutations can only reduce this count. Without edge cap, repeated extend on a fixed nonloop A edge yields indefinitely increasing B multiplicity even on two vertices.",
+        "limits": "New scoped counting reconstruction; no temporal/fairness or GROOVE model verdict. Extra finite attributes can multiply type inventory if fixed finite independent domains; history and persistent IDs not counted. Empty n has only empty edge multiset. No termination inference merely from finite quotient.",
+        "relatedMF": [
+          "MF-A-0160",
+          "MF-A-0111",
+          "MF-A-0094"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile canonical and prior local bodies at M1e; retain only distinct obligation."
+      },
+      "canonical_anchor": "MF-A-0160",
+      "relation": "SPECIALIZES",
+      "reason": "Stars-and-bars enumeration requires finite edge type inventory and cap.",
+      "next_obligation": "Separate vertex quotient, histories, raw IDs and transition closure.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B15-03",
+      "title": "Noninjective sum/product fiber consistency",
+      "stream": "S",
+      "ledger": "M1d-B15-semantic-items.json",
+      "blob": "2a29ea74752ec328a0c7ecb8d4cb2a4a8ad60d70",
+      "original": {
+        "id": "MDP-S-B15-03",
+        "version": 1,
+        "title": "Noninjective sum/product fiber consistency",
+        "type": "Scoped proposition / discriminator",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0146",
+            "lines": "21–23"
+          }
+        ],
+        "statement": "For the identity-span Fig5 with two L edges mapped to the same A occurrence of integer value t, RHS demands 2t and t² agree iff t(t−2)=0, hence t∈{0,2} over integers. At t=1 refuse despite true guard; at t=2 noninjective match consistent. Distinct co-match fibers impose no mutual equality. Over rings with zero divisors the factorization alone does not restrict solutions to those two integers.",
+        "limits": "Integer source profile only; no universal ban on noninjective matches or general nonmonic complement enumeration. Last ring caveat is scoped reconstruction.",
+        "relatedMF": [
+          "MF-A-0159",
+          "MF-A-0020",
+          "MF-A-0157"
+        ],
+        "route": "HISTORICAL_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "Reconcile canonical and earlier local bodies at M1e; retain only distinct obligation."
+      },
+      "canonical_anchor": "MF-A-0159",
+      "relation": "SPECIALIZES",
+      "reason": "Integer RHS co-match consistency solves t²=2t; zero-divisor domain differs.",
+      "next_obligation": "Bind arithmetic theory and exact fiber evaluator.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    },
+    {
+      "id": "MDP-S-B17-02",
+      "title": "Snapshot-local Boolean extent congruence",
+      "stream": "S",
+      "ledger": "M1d-B17-semantic-items.json",
+      "blob": "bd32f5d40ee7448c7bdb18adf505acfe435b6849",
+      "original": {
+        "id": "MDP-S-B17-02",
+        "version": 1,
+        "title": "Snapshot-local Boolean extent congruence",
+        "source_local_keys": "03",
+        "type": "Scoped proposition",
+        "parents": [],
+        "locators": [
+          {
+            "source": "M1A-M-0210",
+            "lines": "70–80,307–309"
+          },
+          {
+            "source": "M1A-M-0211",
+            "lines": "52–52"
+          }
+        ],
+        "statement": "AND/OR/NOT on fixed B are intersection/union/complement; equal extents substitutable in this Boolean grammar by structural induction. Ordered phrase a b vs b a and equal current extents that diverge on update distinguish other observations.",
+        "limits": "Retrieval complement is not factual negation; no substitution across versions, positions, bindings, ranking or source identity without separate proof.",
+        "relatedMF": [
+          "MF-A-0004",
+          "MF-A-0009",
+          "MF-A-0055",
+          "MF-A-0060",
+          "MF-A-0061",
+          "MF-A-0062"
+        ],
+        "route": "REUSE_OR_SCOPED_EXTENSION",
+        "math_status": "PENDING",
+        "work": "QUEUED_FOR_M1E_M2",
+        "reactivate": "M1e deduplicate against B04/B16 and current canonical bodies; no new canonical ID or automatic dependency"
+      },
+      "canonical_anchor": "MF-A-0004",
+      "relation": "RELATED_TO",
+      "reason": "Fixed extent Boolean grammar congruence does not preserve ordered paths or revision behavior.",
+      "next_obligation": "Check scope/time and operation profile separately.",
+      "disposition": "PENDING",
+      "work": "QUEUED_FOR_M1E_M2"
+    }
+  ],
+  "source_reopens": [
+    {
+      "id": "M1A-E-0761",
+      "section": "DELTA",
+      "path": "docs/wiki/Semantic_Graph_Snapshot_and_Delta_Architecture.md",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "blob": "2e99ea978621e14501e23ab473cb98deff12821b",
+      "expected": "2e99ea978621e14501e23ab473cb98deff12821b",
+      "lines": "12–14",
+      "verified": true
+    },
+    {
+      "id": "M1A-E-0389",
+      "section": "SCHEMA",
+      "path": "docs/audit-engine/AE-46-S1.12-GraphDelta-Schema-Conformance-Correction.md",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "blob": "a0b76437282947c253c54b8ccbc8d1b0bd1dd927",
+      "expected": "a0b76437282947c253c54b8ccbc8d1b0bd1dd927",
+      "lines": "14–19,49–57",
+      "verified": true
+    },
+    {
+      "id": "M1A-E-0374",
+      "section": "GLB-IV",
+      "path": "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md",
+      "ref": "9bd319c3a9942327378735d5f1177d678539ba70",
+      "blob": "b1500732e3f81b0293f42b03a0c934bad6d4d539",
+      "expected": "b1500732e3f81b0293f42b03a0c934bad6d4d539",
+      "lines": "786; 793; 819; 827; 787; 801; 822",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0096",
+      "section": "M1A-M-0096",
+      "path": "docs/research/semantic-engine/primary-examination/Mathematical-foundation-register.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "21b2485c04f6ff37199b2e72884f0c51bd48963f",
+      "expected": "21b2485c04f6ff37199b2e72884f0c51bd48963f",
+      "lines": "810–814; 862–863",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0046",
+      "section": "M1A-M-0046",
+      "path": "docs/research/semantic-engine/S02-LR1-graph-representations-of-meaning.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "3ba33387524fc1a23ed4644e32122dc4642484e2",
+      "expected": "3ba33387524fc1a23ed4644e32122dc4642484e2",
+      "lines": "39–55",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0059",
+      "section": "M1A-M-0059",
+      "path": "docs/research/semantic-engine/S07-LR1-identity-equivalence-and-context.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "7a5daff880fbcf7c6e50bb7497dab3e341dba0ad",
+      "expected": "7a5daff880fbcf7c6e50bb7497dab3e341dba0ad",
+      "lines": "40",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0079",
+      "section": "M1A-M-0079",
+      "path": "docs/research/semantic-engine/SG02-LR2-mathematical-foundations.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "dba11b2ef16d4d0a40b55d8510bc349d689477ea",
+      "expected": "dba11b2ef16d4d0a40b55d8510bc349d689477ea",
+      "lines": "67–69; 71–73",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0080",
+      "section": "M1A-M-0080",
+      "path": "docs/research/semantic-engine/SG02-LR3-computational-correspondence.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "b462ed1d4ca79fc9477871a840b466a34aab4b8b",
+      "expected": "b462ed1d4ca79fc9477871a840b466a34aab4b8b",
+      "lines": "17–21; 47–49",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0074",
+      "section": "M1A-M-0074",
+      "path": "docs/research/semantic-engine/SG01-LR1-representation-foundations.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "45622295b4c96043a3e21bb04f46c431b3416485",
+      "expected": "45622295b4c96043a3e21bb04f46c431b3416485",
+      "lines": "47",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0133",
+      "section": "M1A-M-0133",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R03/R6-SG_SG-R03_Pass2.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "90e6f0ee65c7fd169523e7d0018405e8ad3afd21",
+      "expected": "90e6f0ee65c7fd169523e7d0018405e8ad3afd21",
+      "lines": "33,90",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0141",
+      "section": "M1A-M-0141",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R05/R6-SG_SG-R05_Pass1.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "f3a16755986fa97205eb7f3834597c9612d0e779",
+      "expected": "f3a16755986fa97205eb7f3834597c9612d0e779",
+      "lines": "53; 25,37",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0164",
+      "section": "M1A-M-0164",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/R6-SG_SG04_Pass2.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "cee6c05205b3725d2cd0904a439eaa5a4c06c4b3",
+      "expected": "cee6c05205b3725d2cd0904a439eaa5a4c06c4b3",
+      "lines": "25–37",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0165",
+      "section": "M1A-M-0165",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG04/R6-SG_SG04_Pass3.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "844f858627bc0fd0c67d712d29e468b4ccb937e6",
+      "expected": "844f858627bc0fd0c67d712d29e468b4ccb937e6",
+      "lines": "57–75",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0183",
+      "section": "M1A-M-0183",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/R6-SG_SG06_Pass3.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "eb3d3582352a70ac11a5d7b6eebe21167610f344",
+      "expected": "eb3d3582352a70ac11a5d7b6eebe21167610f344",
+      "lines": "31–35; 23–29",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0182",
+      "section": "M1A-M-0182",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/R6-SG_SG06_Pass2.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "8e0eeea1876c4e52a61f83dcc61e980dc12a66c4",
+      "expected": "8e0eeea1876c4e52a61f83dcc61e980dc12a66c4",
+      "lines": "34–38; 50–52,68",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0181",
+      "section": "M1A-M-0181",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG06/R6-SG_SG06_Pass1.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "9f174079d5b5977cd6dd56bafdf75542fa986588",
+      "expected": "9f174079d5b5977cd6dd56bafdf75542fa986588",
+      "lines": "41–43",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0190",
+      "section": "M1A-M-0190",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG07/R6-SG_SG07_Pass1.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "d86b5af6797486487e9a57645aedcbc1a77aedd0",
+      "expected": "d86b5af6797486487e9a57645aedcbc1a77aedd0",
+      "lines": "11–13; 31–33",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0146",
+      "section": "M1A-M-0146",
+      "path": "docs/research/semantic-engine/supplemental-research/R6-SG/SG-R09/SG-R09_Pass1.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "2766d605d26ad4def39d8c1f61c07016c3ad3923",
+      "expected": "2766d605d26ad4def39d8c1f61c07016c3ad3923",
+      "lines": "21–23",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0210",
+      "section": "M1A-M-0210",
+      "path": "docs/research/semantic-engine/supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass1.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "caef0bc97b354379ec7e96147d1a9c939830c9ad",
+      "expected": "caef0bc97b354379ec7e96147d1a9c939830c9ad",
+      "lines": "70–80,307–309",
+      "verified": true
+    },
+    {
+      "id": "M1A-M-0211",
+      "section": "M1A-M-0211",
+      "path": "docs/research/semantic-engine/supplemental-research/SKG16/SKG_2016_LS2-LS4-LS5-LS8-LS9_pass2.md",
+      "ref": "2c308643cd677ac554170c102f4c5d2613e09b21",
+      "blob": "dd4f3e380992d5c5bdeee5fd073bf00dc8843085",
+      "expected": "dd4f3e380992d5c5bdeee5fd073bf00dc8843085",
+      "lines": "52–52",
+      "verified": true
+    }
+  ],
+  "source_overlay": {
+    "new": 0,
+    "distinct": 231,
+    "residual_metadata_only": 290,
+    "note": "Prior intake-read sources; no denominator or coverage promotion."
+  },
+  "verification": {
+    "structural": {
+      "provisional_unique": true,
+      "all_pending": true,
+      "atomic_unique": true,
+      "historical_unique": true,
+      "previous_disjoint": true,
+      "new_disjoint": true,
+      "original_intake_blobs": true,
+      "original_preserved": true,
+      "canonical_anchors": true,
+      "canonical_blob": true,
+      "source_blobs": true,
+      "global_deferred": true,
+      "predecessors": true
+    },
+    "finite": {
+      "stats": {
+        "histogramFiber": 28,
+        "histogramConcat": 961,
+        "histOrderLoss": 1,
+        "totalCompatible": 5,
+        "partialCompatible": 5,
+        "unconstrainedFibers": 512,
+        "injectivePermanent": 512,
+        "chainCounts": 6,
+        "chainBitLength": 1,
+        "catalan": 9,
+        "forestRoundtrip": 2056,
+        "forestValue": 2056,
+        "forestSize": 2056,
+        "doubleCutShape": 5238,
+        "monadicCount": 4,
+        "multisetDelta": 4096,
+        "thresholdBounds": 320,
+        "equalityCount": 495,
+        "compactIso": 96,
+        "bell": 7,
+        "sharingThree": 1,
+        "starsBars": 36,
+        "boundedMultigraph": 36,
+        "monicPushoutCount": 152,
+        "pushoutCountsInsufficient": 1,
+        "integerFiber": 17,
+        "ringZeroDivisor": 1,
+        "extentCongruence": 64,
+        "sameSizeNoniso": 1,
+        "renamedIso": 1,
+        "matchRestriction": 1,
+        "occurrenceProjection": 1,
+        "sameUnfoldedNotIso": 1,
+        "sharedRedex": 1
+      },
+      "total": 18778,
+      "words": 127,
+      "histogramClasses": 28,
+      "totalProfiles": 98415,
+      "totalCompatible": 43191,
+      "partialProfiles": 320,
+      "partialCompatible": 164,
+      "sdrProfiles": 512,
+      "forestCount": 2056,
+      "forestTrue": 601,
+      "equalityProfiles": 495,
+      "isoComparisons": 96
+    }
+  },
+  "guardrails": [
+    "No canonical merge or promotion",
+    "No new source acquisitions",
+    "GROOVE hold and FOL OQ11/HP09-07 unchanged",
+    "No engineering activation or official OI disposition",
+    "All original work and triggers retained"
+  ]
+}
