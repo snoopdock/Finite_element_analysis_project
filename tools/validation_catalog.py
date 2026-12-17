@@ -17,6 +17,10 @@ import stat
 import sys
 from zipfile import ZipFile, BadZipFile, ZIP_STORED
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import validation_evidence_layout as layout
+
+
 ENTRY_SCHEMA = 'validation-evidence-catalog-entry/v1'
 INDEX_SCHEMA = 'validation-evidence-catalog-index/v1'
 RECEIPT_SCHEMA = 'validation-evidence-cas-receipt/v1'
@@ -136,6 +140,21 @@ def verify_zip(blob: bytes, *, expected_report_sha: str, expected_report: bytes)
         raise CatalogError('Bundle contains different validation report')
     if members.get('validation_report.sha256') != f'{expected_report_sha}  validation_report.json\n'.encode('ascii'):
         raise CatalogError('Bundle contains invalid detached report digest')
+    report = json_obj(expected_report, 'validation report')
+    if report.get('schema_version') == '1.2':
+        shards = layout.verify_layout(report, members.__getitem__)
+        declared = {'validation_report.json', 'validation_report.sha256'} | shards
+        unit = report.get('engine_unit_tests')
+        records = [unit['log']] if unit else []
+        for entry in report.get('results', {}).values():
+            records.extend(entry[k] for k in ('log', 'junit') if entry.get(k) is not None)
+        for rec in records:
+            name = rec['path']
+            if name in declared or rec != layout.record_for(name, members[name]):
+                raise CatalogError('Bundle report member binding mismatch')
+            declared.add(name)
+        if set(members) != declared:
+            raise CatalogError('Undeclared or missing split evidence member')
 
 
 def evidence_binding(evidence: Path) -> dict:

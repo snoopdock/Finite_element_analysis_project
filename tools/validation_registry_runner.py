@@ -20,6 +20,10 @@ import xml.etree.ElementTree as ET
 import yaml
 from jsonschema import Draft202012Validator
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import validation_evidence_layout as layout
+
+
 PROFILE_RE = re.compile(r"G(?:\d+)(?:\.\d+)+\Z")
 SHA256_RE = re.compile(r"[0-9a-f]{64}\Z")
 
@@ -159,7 +163,7 @@ def file_record(path: Path, evidence: Path) -> dict:
             "sha256": sha256_file(path), "size_bytes": path.stat().st_size}
 
 
-def run_command(label: str, command: list[str], cwd: Path, evidence: Path) -> dict:
+def run_command(label: str, command: list[str], cwd: Path, evidence: Path, *, separate_evidence=False) -> dict:
     log_path = evidence / f"{label}.log"
     result = {"status": "error", "exit_code": None, "argv": command[1:], "junit": None}
     with log_path.open("w", encoding="utf-8") as log:
@@ -179,6 +183,8 @@ def run_command(label: str, command: list[str], cwd: Path, evidence: Path) -> di
     result["log"] = file_record(log_path, evidence)
     xml = evidence / f"{label}.xml"
     if xml.is_file():
+        if separate_evidence:
+            result["investigation_evidence"] = layout.separate_file(xml, label)
         result["junit"] = file_record(xml, evidence)
         result["counts"] = junit_counts(xml)
         counts = result["counts"]
@@ -213,7 +219,7 @@ def run(args: argparse.Namespace) -> int:
         raise ValueError("Evidence must be written outside the target and engine checkouts")
     evidence.mkdir(parents=True, exist_ok=True)
     report = {
-        "schema_version": "1.1",
+        "schema_version": "1.2" if getattr(args, "separate_investigation_evidence", False) else "1.1",
         "started_at": utc_now(),
         "finished_at": None,
         "status": "error",
@@ -255,13 +261,15 @@ def run(args: argparse.Namespace) -> int:
         print(f"Selected profile: {data['id']} ({file.name})", flush=True)
         target_cmd = [sys.executable, "-m", "pytest", *data["target_tests"],
                       "-q", "-ra", "--junitxml", str(evidence / "targeted.xml")]
-        report["results"]["targeted"] = run_command("targeted", target_cmd, root, evidence)
+        report["results"]["targeted"] = run_command("targeted", target_cmd, root, evidence,
+            separate_evidence=getattr(args, "separate_investigation_evidence", False))
         regression_enabled = (args.regression_mode == "force" or
                               (args.regression_mode == "profile" and data["regression"]["enabled"]))
         if regression_enabled:
             regression_cmd = [sys.executable, "-m", "pytest", data["regression"]["path"],
                               "-q", "-ra", "--junitxml", str(evidence / "regression.xml")]
-            report["results"]["regression"] = run_command("regression", regression_cmd, root, evidence)
+            report["results"]["regression"] = run_command("regression", regression_cmd, root, evidence,
+                separate_evidence=getattr(args, "separate_investigation_evidence", False))
         else:
             report["results"]["regression"] = {"status": "not_run", "reason": "not requested"}
         report["status"] = "passed" if all(r["status"] in ("passed", "not_run")
@@ -284,6 +292,7 @@ def main() -> int:
     p.add_argument("--regression-mode", choices=("profile", "skip", "force"), default="profile")
     p.add_argument("--require-provenance", action="store_true")
     p.add_argument("--engine-unit-log", default=None)
+    p.add_argument("--separate-investigation-evidence", action="store_true")
     return run(p.parse_args())
 
 

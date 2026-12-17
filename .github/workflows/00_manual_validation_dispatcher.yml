@@ -13,6 +13,11 @@ on:
         type: string
         required: true
         default: latest
+      separate_investigation_evidence:
+        description: Separate investigation properties from JUnit outcomes (schema 1.2)
+        type: boolean
+        required: true
+        default: false
       regression_mode:
         description: Regression mode (profile = follow profile declaration)
         required: true
@@ -73,9 +78,12 @@ jobs:
           TARGET_BRANCH: ${{ inputs.branch }}
           TARGET_PROFILE: ${{ inputs.profile }}
           REGRESSION_MODE: ${{ inputs.regression_mode }}
+          SEPARATE_EVIDENCE: ${{ inputs.separate_investigation_evidence }}
         run: |
           set -euo pipefail
-          python validation-engine/tools/validation_registry_runner.py \
+          args=()
+          if [ "$SEPARATE_EVIDENCE" = "true" ]; then args+=(--separate-investigation-evidence); fi
+          python validation-engine/tools/validation_registry_runner.py "${args[@]}" \
             --repository source \
             --profile "$TARGET_PROFILE" \
             --branch "$TARGET_BRANCH" \
@@ -111,9 +119,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          PYTHONPATH=source python source/tools/publish_validation_evidence_bundle.py \
-            --evidence-dir validation-artifacts \
-            --store-dir validation-bundles
+          if [ "${{ inputs.separate_investigation_evidence }}" = "true" ]; then
+            python validation-engine/tools/publish_split_validation_evidence.py \
+              --evidence-dir validation-artifacts --store-dir validation-bundles
+          else
+            PYTHONPATH=source python source/tools/publish_validation_evidence_bundle.py \
+              --evidence-dir validation-artifacts --store-dir validation-bundles
+          fi
 
       - name: Build provenance catalog from verified content-addressed evidence
         if: ${{ always() && steps.publish_bundle.outcome == 'success' }}

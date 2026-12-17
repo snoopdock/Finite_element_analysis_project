@@ -18,6 +18,10 @@ import xml.etree.ElementTree as ET
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import validation_evidence_layout as layout
+
+
 _DIGEST_RE = re.compile(r"[0-9a-f]{64}\Z")
 _SHA_RE = re.compile(r"[0-9a-f]{40,64}\Z")
 _PROFILE_RE = re.compile(r"G\d+(?:\.\d+)+\Z")
@@ -204,7 +208,7 @@ def verify(evidence: Path, *, require_pass: bool = False,
     _require(m is not None and sha256_file(report_file) == m.group(1),
              "Report digest mismatch or invalid detached digest")
     report = json.loads(report_file.read_text(encoding="utf-8"))
-    _require(isinstance(report, dict) and report.get("schema_version") in ("1.0", "1.1"),
+    _require(isinstance(report, dict) and report.get("schema_version") in ("1.0", "1.1", "1.2"),
              "Unsupported evidence schema version")
     _require(report.get("status") in ("passed", "failed", "error"), "Invalid summary status")
     results = report.get("results")
@@ -245,6 +249,20 @@ def verify(evidence: Path, *, require_pass: bool = False,
         repository is not None and report.get("profile_id") is not None) else None
     for name, entry in results.items():
         _check_stage(name, entry, root, profile)
+    def read_layout_member(name):
+        path = _regular_file(root, name)
+        _require(path.stat().st_size <= layout.MAX_FILE, "Oversized layout member")
+        return path.read_bytes()
+    shards = layout.verify_layout(report, read_layout_member)
+    if report["schema_version"] == "1.2":
+        declared = {"validation_report.json", "validation_report.sha256"} | shards
+        if unit is not None:
+            declared.add(unit["log"]["path"])
+        for entry in results.values():
+            for key in ("log", "junit"):
+                if entry.get(key) is not None:
+                    declared.add(entry[key]["path"])
+        _require({p.name for p in root.iterdir()} == declared, "Undeclared or missing evidence members")
     if report["status"] == "passed":
         _require(set(results) == set(_ALLOWED_STAGES), "Passed report lacks complete test stages")
         _require(results["targeted"]["status"] == "passed" and
