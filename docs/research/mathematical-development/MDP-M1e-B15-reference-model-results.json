@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "carrier_graphs": 117,
+  "counts": {
+    "roundtrips": 117,
+    "reconstructions": 13689,
+    "compositions": 729,
+    "admission_cases": 64,
+    "counterexamples": 10
+  },
+  "limitations": [
+    "synthetic reference model, not repository adapter",
+    "9-graph triple subfamily, not full triple universe",
+    "admission is a deliberately simplified policy predicate",
+    "no live native worker exercised"
+  ],
+  "provenance": "locally reported synthetic execution; not independently verified CI"
+}
