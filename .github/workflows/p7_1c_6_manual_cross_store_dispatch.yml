@@ -1,0 +1,44 @@
+name: OI-10 P7.1c.6 Manual Cross-Store Validation Dispatcher
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_ref:
+        description: "Existing branch or SHA to validate (default stage1/section-uuids)"
+        required: true
+        default: "stage1/section-uuids"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  cross-store-paired-ownership:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out selected target
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.target_ref }}
+          persist-credentials: false
+      - name: Record exact target commit
+        run: |
+          echo "Validated ref: ${{ inputs.target_ref }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Validated commit: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile qualification and integration tests
+        run: |
+          python -m compileall -q audit_engine/semantic_audit/epistemic
+          python -m py_compile tests/semantic_graph/test_m7525_cross_store_consistency.py tests/semantic_graph/test_p7_1c_6_cross_store_ownership.py
+      - name: Paired ownership and real cross-store failure injection
+        run: python -m unittest discover -s tests/semantic_graph -p 'test_p7_1c_6_cross_store_ownership.py' -v
+      - name: Original M7.5.25 independent integration suite
+        run: python -m unittest discover -s tests/semantic_graph -p 'test_m7525_cross_store_consistency.py' -v
+      - name: Qualification scope summary
+        if: always()
+        run: |
+          echo "Bounded cross-store integration; not an atomic multi-store transaction." >> "$GITHUB_STEP_SUMMARY"
+          echo "Green tests do not establish full production/native ownership." >> "$GITHUB_STEP_SUMMARY"
