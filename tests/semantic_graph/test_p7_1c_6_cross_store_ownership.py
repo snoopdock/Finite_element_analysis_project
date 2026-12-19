@@ -28,10 +28,10 @@ class P71C6CrossStorePairedOwnershipTests(
     def test_successful_consume_keeps_invalidation_history_empty(self):
         result = self.fixture.consume()
         self.assertTrue(result["semantic_replay_performed"])
-        self.assertEqual(
+        self.assertFalse(
             self.fixture.reconciliation_store.invalidation_history(
                 self.fixture.record_id
-            ), []
+            )
         )
         self.assertEqual(len(self.fixture.check_store.history()), 1)
 
