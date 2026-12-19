@@ -1,0 +1,40 @@
+name: OI-10 P7.1c.6 Cross-Store Paired Ownership Qualification
+
+on:
+  push:
+    branches:
+      - stage1/section-uuids
+    paths:
+      - "tests/semantic_graph/test_p7_1c_6_cross_store_ownership.py"
+      - ".github/workflows/p7_1c_6_cross_store_ownership.yml"
+      - "docs/audit-engine/*P7.1c.6*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cross-store-paired-ownership:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile qualification and integration tests
+        run: |
+          python -m compileall -q audit_engine/semantic_audit/epistemic
+          python -m py_compile tests/semantic_graph/test_m7525_cross_store_consistency.py tests/semantic_graph/test_p7_1c_6_cross_store_ownership.py
+      - name: Paired ownership and real cross-store failure injection
+        run: python -m unittest discover -s tests/semantic_graph -p 'test_p7_1c_6_cross_store_ownership.py' -v
+      - name: Original M7.5.25 independent integration suite
+        run: python -m unittest discover -s tests/semantic_graph -p 'test_m7525_cross_store_consistency.py' -v
+      - name: Qualification summary
+        if: always()
+        run: |
+          echo '## P7.1c.6 cross-store paired ownership' >> "$GITHUB_STEP_SUMMARY"
+          echo 'This is a bounded integration qualification, not an atomic multi-store transaction.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'A green result does not establish production/native completeness or authorization.' >> "$GITHUB_STEP_SUMMARY"
