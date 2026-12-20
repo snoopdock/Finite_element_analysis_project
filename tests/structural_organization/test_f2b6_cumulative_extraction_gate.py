@@ -2544,7 +2544,15 @@ OI10_P7_1D_4_ORIGINALS = {
     "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "d5a2673a6bd962d7aa10a773e079d69c549489b4",
 }
 OI10_P7_1D_4_ADDITIONS = {"docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1d.4-File-Candidate-Graph-50658845187.md"}
-EXPECTED_ENTRY_COUNT = 2934
+OI10_P7_1D_5_PREDECESSOR_TREE = "76235824bc31f47b6a7f1d9358dc8929beb8bdb8"
+OI10_P7_1D_5_ORIGINALS = {
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "690b0900e82c55649ddcfc2168cf41c713b4239b",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "33283808156da8cf4d8886da6ed29bde3e16851b",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "7b69417acb20af325c918a06d25bd7a5062bc3a7",
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "cf75bcb26b2788d82c8d3201713f00097614bdbf",
+}
+OI10_P7_1D_5_ADDITIONS = {"docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1d.5-Candidate-Reachability-50662625352.md"}
+EXPECTED_ENTRY_COUNT = 2935
 
 
 def blob_id(data):
@@ -2671,7 +2679,9 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
-    accepted_p7_1d_3 = restore_rows(rows, OI10_P7_1D_4_ORIGINALS, OI10_P7_1D_4_ADDITIONS)
+    accepted_p7_1d_4 = restore_rows(rows, OI10_P7_1D_5_ORIGINALS, OI10_P7_1D_5_ADDITIONS)
+    assert git_tree(accepted_p7_1d_4) == OI10_P7_1D_5_PREDECESSOR_TREE
+    accepted_p7_1d_3 = restore_rows(accepted_p7_1d_4, OI10_P7_1D_4_ORIGINALS, OI10_P7_1D_4_ADDITIONS)
     assert git_tree(accepted_p7_1d_3) == OI10_P7_1D_4_PREDECESSOR_TREE
     accepted_p7_1d_2a = restore_rows(accepted_p7_1d_3, OI10_P7_1D_3_ORIGINALS, OI10_P7_1D_3_ADDITIONS)
     assert git_tree(accepted_p7_1d_2a) == OI10_P7_1D_3_PREDECESSOR_TREE
@@ -3025,6 +3035,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_p7_1d_5_reconstructed_p7_1d_4_tree", OI10_P7_1D_5_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1d_4_reconstructed_p7_1d_3_tree", OI10_P7_1D_4_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1d_3_reconstructed_p7_1d_2a_tree", OI10_P7_1D_3_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1d_2a_reconstructed_failed_tree", OI10_P7_1D_2A_FAILED_TREE)

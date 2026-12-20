@@ -519,7 +519,10 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_5_reach_summary", json.dumps(reach_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    record_testsuite_property("oi10_p7_1d_5_reach_transport", reach_transport)
+    record_testsuite_property("oi10_p7_1d_5_full_graph_service", json.dumps(service_evidence, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     record_testsuite_property("oi10_p7_1d_4_file_graph_summary", json.dumps(graph_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     record_testsuite_property("oi10_p7_1d_4_file_graph_transport", graph_transport)
     record_testsuite_property("oi10_p7_1d_3_import_consumer_summary", json.dumps(import_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
@@ -1562,7 +1565,10 @@ def verify_p7_1c_alias_population(root, mutation):
     import_summary, import_transport = p7_1d_3_import_evidence(boundary_rows)
     dispositions = json.loads(decode_mutation_transport(json.loads(import_transport)))
     graph_summary, graph_transport = p7_1d_4_graph_evidence([r[:2] for r in boundary_rows], dispositions)
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport
+    graph_payload = json.loads(decode_mutation_transport(json.loads(graph_transport)))
+    reach_summary, reach_transport = p7_1d_5_reach_evidence(graph_payload)
+    service_evidence = p7_1d_5_service_evidence(graph_payload["rows"])
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -3824,3 +3830,209 @@ def test_p7_1d_4_igraph_empty_filter():
 
 def test_p7_1d_4_igraph_invalid_source():
     p7_1d_4_no_match_service("igraph", "invalid_source")
+
+
+# P7.1d.5: exact finite reachability on the accepted lexical candidate graph.
+def p7_1d_5_arcs(rows):
+    return [(i, j) for i, row in enumerate(rows) for j, _ in row[2]]
+
+
+def p7_1d_5_reference_reach(n, arcs):
+    outgoing, incoming = [set() for _ in range(n)], [set() for _ in range(n)]
+    for i, j in arcs:
+        outgoing[i].add(j)
+        incoming[j].add(i)
+
+    def visit(adj, start):
+        seen, todo = {start}, [start]
+        while todo:
+            for j in adj[todo.pop()] - seen:
+                seen.add(j)
+                todo.append(j)
+        return sorted(seen - {start})
+
+    return [[i, visit(outgoing, i), visit(incoming, i)] for i in range(n)]
+
+
+def p7_1d_5_native_reach(backend, n, arcs):
+    if backend == "networkx":
+        import networkx as nx
+        graph = nx.DiGraph()
+        graph.add_nodes_from(range(n))
+        graph.add_edges_from(arcs)
+        return [[i, sorted(nx.descendants(graph, i)), sorted(nx.ancestors(graph, i))]
+                for i in range(n)]
+    if backend == "scipy":
+        import numpy as np
+        from scipy.sparse import csr_matrix
+        from scipy.sparse.csgraph import shortest_path
+        graph = csr_matrix(([1] * len(arcs), ([i for i, _ in arcs], [j for _, j in arcs])),
+                           shape=(n, n))
+        reachable = np.isfinite(shortest_path(graph, method="D", directed=True, unweighted=True))
+        np.fill_diagonal(reachable, False)
+        return [[i, np.flatnonzero(reachable[i, :]).tolist(), np.flatnonzero(reachable[:, i]).tolist()]
+                for i in range(n)]
+    if backend == "igraph":
+        import igraph
+        graph = igraph.Graph(n=n, edges=arcs, directed=True)
+        return [[i, sorted(set(graph.subcomponent(i, mode="out")) - {i}),
+                 sorted(set(graph.subcomponent(i, mode="in")) - {i})]
+                for i in range(n)]
+    raise AssertionError(backend)
+
+
+def p7_1d_5_reach_evidence(graph_payload, backends=("networkx", "scipy", "igraph")):
+    assert triage_digest(graph_payload) == "95a9d50910d757845f4786a5ad7b28f7c21ac0cbfac31ec05edb13491361c45b"
+    rows = graph_payload["rows"]
+    n = len(rows)
+    assert n == 1465
+    arcs = p7_1d_5_arcs(rows)
+    assert len(arcs) == 2753
+    reach = p7_1d_5_reference_reach(n, arcs)
+    for backend in backends:
+        assert p7_1d_5_native_reach(backend, n, arcs) == reach
+    pairs_out = {(i, j) for i, out, _ in reach for j in out}
+    pairs_in = {(j, i) for i, _, inc in reach for j in inc}
+    assert pairs_out == pairs_in
+    assert {(i, j) for i, j in arcs if i != j} <= pairs_out
+    assert len(pairs_out) == 29785
+    assert all(i not in out and i not in inc for i, out, inc in reach)
+    # Mutually reachable distinct endpoints must recover exactly the frozen SCC partition.
+    mutual = [[i] + sorted(set(out) & set(inc)) for i, out, inc in reach]
+    assert p7_1d_4_partition_canonical({tuple(sorted(group)) for group in mutual}) == graph_payload["strong"]
+    assert sum(bool(out) for _, out, _ in reach) == 700
+    assert sum(bool(inc) for _, _, inc in reach) == 346
+    assert max(len(out) for _, out, _ in reach) == 115
+    assert max(len(inc) for _, _, inc in reach) == 567
+    assert triage_digest(reach) == "7297ba1bf7665f7b3dbaa0fd20507d8ab92a30cab2cccfc1312f7eab4ebbb777"
+    raw = json.dumps(reach, ensure_ascii=True, separators=(",", ":")).encode("ascii")
+    envelope = encode_mutation_transport(raw)
+    assert decode_mutation_transport(envelope) == raw
+    summary = {"schema": "ae46/p7.1d.5/file-candidate-reachability/v1",
+               "graph_ledger_sha256": triage_digest(graph_payload),
+               "vertices": n, "direct_arcs": len(arcs),
+               "reachable_distinct_ordered_pairs": len(pairs_out),
+               "non_direct_reachable_pairs": len(pairs_out - set(arcs)),
+               "nonempty_forward_vertices": 700, "nonempty_reverse_vertices": 346,
+               "max_forward": 115, "max_reverse": 567,
+               "reachability_ledger_sha256": triage_digest(reach),
+               "native_exact_reachability_parity": list(backends),
+               "runtime_import_resolution_proven": False}
+    return summary, json.dumps(envelope, sort_keys=True, separators=(",", ":"))
+
+
+def p7_1d_5_reach_control(backend):
+    arcs = [(0, 0), (0, 1), (1, 0), (1, 2), (3, 4)]
+    expected = [[0, [1, 2], [1]], [1, [0, 2], [0]], [2, [], [0, 1]],
+                [3, [4], []], [4, [], [3]], [5, [], []]]
+    assert p7_1d_5_reference_reach(6, arcs) == expected
+    assert p7_1d_5_native_reach(backend, 6, arcs) == expected
+    assert p7_1d_5_native_reach(backend, 2, []) == [[0, [], []], [1, [], []]]
+
+
+def test_p7_1d_5_reach_networkx():
+    p7_1d_5_reach_control("networkx")
+
+
+def test_p7_1d_5_reach_scipy():
+    p7_1d_5_reach_control("scipy")
+
+
+def test_p7_1d_5_reach_igraph():
+    p7_1d_5_reach_control("igraph")
+
+
+def p7_1d_5_service_graph(rows):
+    from audit_engine.semantic_audit.core.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge
+    graph = SemanticGraph()
+    for path, blob, _, _ in rows:
+        graph.add_node(SemanticNode(node_id=path, entity_type="SoftwareModule",
+                                    attributes={"frozen_blob": blob},
+                                    metadata={"scope": "lexical_import_candidate"}))
+    for i, row in enumerate(rows):
+        for j, count in row[2]:
+            graph.add_edge(SemanticEdge(source_id=rows[i][0], target_id=rows[j][0],
+                                        relation_type="IMPORTS", attributes={"candidate_occurrences": count},
+                                        metadata={"scope": "lexical_import_candidate"}))
+    assert len(graph.nodes) == len(rows)
+    assert len(graph.edges) == sum(len(row[2]) for row in rows)
+    return graph
+
+
+def p7_1d_5_service_evidence(rows):
+    from audit_engine.semantic_audit.graph import SemanticGraphAnalysisService
+    from audit_engine.semantic_audit.graph.analysis import AnalysisStatus
+    from audit_engine.semantic_audit.graph.queries import GraphQuery, QueryType
+    from audit_engine.semantic_audit.graph.analysis.identity import graph_fingerprint
+    graph = p7_1d_5_service_graph(rows)
+    before = graph_fingerprint(graph)
+    index = {row[0]: i for i, row in enumerate(rows)}
+    # Two stable, explicitly chosen file roles, not a random sample.
+    forward = "tests/structural_organization/oi10_r3e5_installed_probe.py"
+    reverse = "graph_engine/model/semantic_graph.py"
+    seed_f, seed_r = index[forward], index[reverse]
+    arcs = p7_1d_5_arcs(rows)
+    expected_forward = {rows[j][0] for i, j in arcs if i == seed_f}
+    expected_reverse = {rows[i][0] for i, j in arcs if j == seed_r}
+    assert len(expected_forward) == 16 and len(expected_reverse) == 20
+    cases = [("forward", forward, "outgoing", expected_forward),
+             ("reverse", reverse, "incoming", expected_reverse)]
+    reference = SemanticGraphAnalysisService(graph)
+    expected = []
+    try:
+        for case, source, direction, neighbors in cases:
+            query = GraphQuery("p71d5-" + case, QueryType.STRUCTURAL, [source],
+                               {"direction": direction, "relation_types": ["IMPORTS"]})
+            result = reference.analyze(query)
+            assert result.status is AnalysisStatus.COMPLETED
+            assert set(result.discovered_entities) == neighbors
+            assert len(result.evidence) == len(neighbors)
+            assert len(result.observations) == len(neighbors)
+            payload = result.to_dict()
+            payload.pop("metadata")
+            expected.append((query, payload))
+        assert len(reference.memory) == len(cases)
+    finally:
+        reference.engine.close()
+    records = []
+    for backend in ("networkx", "scipy", "igraph"):
+        native = SemanticGraphAnalysisService(graph, traversal_backend=backend, verify_backend_parity=True)
+        try:
+            for (query, expected_payload), (case, source, direction, neighbors) in zip(expected, cases):
+                result = native.analyze(query)
+                payload = result.to_dict()
+                metadata = payload.pop("metadata")
+                assert payload == expected_payload
+                assert metadata["computation_backend"] == backend
+                measured = metadata["backend_analysis_execution"]
+                assert measured["walks_attempted"] == measured["walks_succeeded"] == measured["parity_verified_walks"] == 1
+                assert measured["walks_failed"] == measured["parity_failures"] == 0
+                assert measured["native_adjacency_lookups"] >= 1
+                assert measured["native_edge_occurrences_read"] >= len(neighbors)
+                assert native.memory.get(result.analysis_id) == result
+                records.append({"backend": backend, "case": case, "source": source,
+                                "direction": direction, "neighbors": len(neighbors),
+                                "result_sha256": hashlib.sha256(json.dumps(payload, sort_keys=True,
+                                    ensure_ascii=True, separators=(",", ":")).encode("ascii")).hexdigest(),
+                                "counters": measured})
+            assert len(native.memory) == len(cases)
+            assert graph_fingerprint(graph) == before
+        finally:
+            native.engine.close()
+    assert len(records) == 6
+    return {"schema": "ae46/p7.1d.5/full-candidate-graph-service/v1",
+            "vertices": len(rows), "arcs": len(arcs), "queries": records,
+            "source_fingerprint": before, "runtime_import_resolution_proven": False}
+
+
+def test_p7_1d_5_service_graph_preserves_multiplicity_and_isolation():
+    rows = [["a.py", "a" * 40, [[1, 3]], []],
+            ["b.py", "b" * 40, [], []], ["isolated.py", "c" * 40, [], []]]
+    graph = p7_1d_5_service_graph(rows)
+    assert [n.node_id for n in graph.nodes] == ["a.py", "b.py", "isolated.py"]
+    assert graph.nodes[2].attributes == {"frozen_blob": "c" * 40}
+    assert len(graph.edges) == 1
+    edge = graph.edges[0]
+    assert (edge.source_id, edge.target_id, edge.relation_type) == ("a.py", "b.py", "IMPORTS")
+    assert edge.attributes == {"candidate_occurrences": 3}
+    assert edge.metadata == {"scope": "lexical_import_candidate"}
