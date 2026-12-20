@@ -519,7 +519,9 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_1_boundary_summary", json.dumps(boundary_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    record_testsuite_property("oi10_p7_1d_1_boundary_transport", boundary_transport)
     encoded_alias_summary = json.dumps(alias_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(encoded_alias_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1c_alias_ownership_summary", encoded_alias_summary)
@@ -1491,6 +1493,7 @@ def verify_p7_1c_alias_population(root, mutation):
     objects = remaining_effect_objects(root, {"all": frozen}, historical)
     ledger, components = [], {}
     route_ledger, route_components = [], {}
+    boundary_rows = []
     sample_counts = {
         "graph_engine/model/semantic_graph.py": [101, 148, 33],
         "audit_engine/semantic_audit/graph/builder.py": [61, 101, 19],
@@ -1503,6 +1506,7 @@ def verify_p7_1c_alias_population(root, mutation):
         source = objects[row["blob"]]
         encoding, _ = tokenize.detect_encoding(io.BytesIO(source).readline)
         routes = []
+        boundary_rows.append(p7_1d_boundary_row(row["path"], row["blob"], source.decode(encoding), row["call_count"]))
         measured = alias_ledger_row(row["path"], row["blob"], source.decode(encoding), routes)
         route_row = ownership_route_ledger_row(row["path"], row["blob"], routes, measured)
         route_ledger.append(route_row)
@@ -1547,7 +1551,8 @@ def verify_p7_1c_alias_population(root, mutation):
     assert summary["ledger_sha256"] == OWNERSHIP_ACCEPTED_LEDGER
     assert (counts["occurrences"], counts["edges"], counts["calls"]) == (318153, 533504, 115634)
     route_summary, route_encoded = ownership_population_summary(route_ledger, ledger, route_components)
-    return summary, encoded, route_summary, route_encoded
+    boundary_summary, boundary_transport = p7_1d_boundary_evidence(boundary_rows, frozen)
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -2768,3 +2773,200 @@ def test_p7_1c_8_scope_reconciliation(record_testsuite_property):
         ], "represented_files": 58, "represented_slots": 71,
         "globally_runtime_qualified_by_scope_record": 0,
     }, ensure_ascii=True, separators=(",", ":"), sort_keys=True))
+
+
+# P7.1d.1: frozen adapter/consumer boundary source census. Import and call
+# spellings are candidates, never resolved bindings or executed operations.
+P7_1D_NATIVE_ROOTS = {"networkx", "scipy", "igraph", "graph_tool", "snap"}
+P7_1D_SPECIAL_OPERATIONS = {
+    "iter_native_nodes", "iter_native_edges", "iter_native_edge_occurrences",
+    "iter_adjacent_edge_occurrences", "native_adjacency_report",
+    "native_execution_counter_snapshot", "backend_graph", "identity_mapping",
+    "loss_report", "create_default_registry",
+}
+P7_1D_GENERIC_OPERATIONS = {
+    "export", "nodes", "edges", "neighbors", "capabilities", "walk", "close",
+    "get", "register", "describe", "list_backends", "runtime_report", "result_metadata",
+}
+P7_1D_DYNAMIC_IMPORT = {"__import__", "import_module", "find_spec"}
+
+
+def p7_1d_family(target):
+    if not target:
+        return "unresolved"
+    if target.split(".")[0] in P7_1D_NATIVE_ROOTS:
+        return "native_" + target.split(".")[0]
+    for prefix, family in (
+        ("audit_engine.semantic_audit.graph.backend", "audit_graph_backend"),
+        ("audit_engine.semantic_audit.graph", "audit_graph"),
+        ("graph_engine", "neutral_graph"),
+        ("audit_engine", "other_audit"),
+    ):
+        if target == prefix or target.startswith(prefix + "."):
+            return family
+    return "other"
+
+
+def p7_1d_dotted(node):
+    if isinstance(node, ast.Name):
+        return node.id
+    if isinstance(node, ast.Attribute):
+        base = p7_1d_dotted(node.value)
+        return base + "." + node.attr if base else None
+    return None
+
+
+def p7_1d_from_base(path, node):
+    if not node.level:
+        return node.module or "", "absolute_spelling"
+    package = path.split("/")[:-1]
+    if node.level > len(package):
+        return None, "relative_unresolved"
+    base = package[:len(package) - node.level + 1]
+    if node.module:
+        base.extend(node.module.split("."))
+    return ".".join(base), "relative_path_hypothesis"
+
+
+def p7_1d_boundary_row(path, blob, source, expected_calls):
+    tree = ast.parse(source, filename=path)
+    selected, imports, calls = [], [], 0
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            base, mode = (p7_1d_from_base(path, node) if isinstance(node, ast.ImportFrom)
+                          else ("", "absolute_spelling"))
+            for ordinal, item in enumerate(node.names):
+                target = (None if base is None else ".".join(x for x in (base, item.name) if x))
+                family = p7_1d_family(target)
+                record = ["import", alias_span(node), ordinal, target, item.asname,
+                          mode, family, [getattr(node, "level", 0), getattr(node, "module", None), item.name]]
+                imports.append(record)
+                if family != "other":
+                    selected.append(record)
+        elif isinstance(node, ast.Call):
+            calls += 1
+            callee = p7_1d_dotted(node.func)
+            terminal = (callee.rsplit(".", 1)[-1] if callee else
+                        node.func.attr if isinstance(node.func, ast.Attribute) else None)
+            mode = None
+            family = "unresolved"
+            target = None
+            if terminal in P7_1D_DYNAMIC_IMPORT:
+                mode = "dynamic_import_or_probe_spelling"
+                if node.args and isinstance(node.args[0], ast.Constant):
+                    value = node.args[0].value
+                    if isinstance(value, str) and all(t.isidentifier() for t in value.split(".")):
+                        target = value
+                        family = p7_1d_family(target)
+            elif terminal in P7_1D_SPECIAL_OPERATIONS:
+                mode = "special_operation_spelling"
+            elif terminal in P7_1D_GENERIC_OPERATIONS and callee and any(
+                fragment in callee.rsplit(".", 1)[0].lower()
+                for fragment in ("adapter", "backend", "native")):
+                mode = "generic_operation_receiver_hint"
+            elif callee and p7_1d_family(callee).startswith("native_"):
+                mode = "native_module_spelling"
+                family = p7_1d_family(callee)
+            elif terminal == "getattr" and len(node.args) >= 2 and isinstance(node.args[1], ast.Constant):
+                attr = node.args[1].value
+                if isinstance(attr, str) and attr in P7_1D_SPECIAL_OPERATIONS:
+                    mode = "reflective_operation_spelling"
+                    target = attr
+            if mode:
+                selected.append(["call", alias_span(node), 0, target, callee or terminal,
+                                 mode, family, None])
+    assert calls == expected_calls
+    sort_key = lambda record: (record[1][1:], record[0], record[2])
+    imports.sort(key=sort_key)
+    selected.sort(key=sort_key)
+    assert len({(tuple(r[1]), r[0], r[2]) for r in selected}) == len(selected)
+    selected_imports = sum(r[0] == "import" for r in selected)
+    selected_calls = len(selected) - selected_imports
+    assert selected_imports <= len(imports) and selected_calls <= calls
+    return [path, blob, len(imports), calls, selected_imports, selected_calls,
+            triage_digest(imports), selected]
+
+
+def p7_1d_boundary_evidence(rows, frozen):
+    assert [r[:2] for r in rows] == [[r["path"], r["blob"]] for r in frozen]
+    assert len(rows) == len({r[0] for r in rows}) == 1465
+    totals, families, components = Counter(), Counter(), {}
+    for row, source_row in zip(rows, frozen):
+        path, blob, imports, calls, import_n, call_n, digest, records = row
+        assert calls == source_row["call_count"]
+        assert import_n == sum(r[0] == "import" for r in records)
+        assert call_n == sum(r[0] == "call" for r in records)
+        counts = {"files": 1, "candidate_files": int(bool(records)),
+                  "imports": imports, "calls": calls, "candidate_imports": import_n,
+                  "candidate_calls": call_n, "other_imports": imports - import_n,
+                  "other_calls": calls - call_n}
+        assert min(counts.values()) >= 0
+        totals.update(counts)
+        components.setdefault(triage_component(path, source_row["scope"]), Counter()).update(counts)
+        families.update(r[0] + ":" + r[5] + ":" + r[6] for r in records)
+    assert totals["calls"] == 115634
+    assert totals["imports"] == totals["candidate_imports"] + totals["other_imports"]
+    assert totals["calls"] == totals["candidate_calls"] + totals["other_calls"]
+    assert sum(families.values()) == totals["candidate_imports"] + totals["candidate_calls"]
+    assert sum(v["files"] for v in components.values()) == 1465
+    assert sum(v["files"] for k, v in components.items() if k in {
+        "neutral_graph_engine", "graph_backend_boundary", "graph_analysis",
+        "audit_graph_integration", "other_audit_engine"}) == 392
+    raw = json.dumps(rows, ensure_ascii=True, separators=(",", ":")).encode("ascii")
+    envelope = encode_mutation_transport(raw)
+    assert decode_mutation_transport(envelope) == raw
+    summary = {"schema": "ae46/p7.1d.1/boundary-census/v1", "baseline_commit": EFFECT_BASE,
+               "baseline_mutation_ledger": EFFECT_BASE_LEDGER,
+               "fields": ["path", "blob", "import_items", "calls", "candidate_imports",
+                          "candidate_calls", "all_import_digest", "selected_records"],
+               "record_fields": ["kind", "span", "ordinal", "target_hint", "alias_or_callee",
+                                 "mode", "target_family_hint", "import_syntax"],
+               "ledger_sha256": triage_digest(rows), "totals": dict(totals),
+               "components": {k: dict(v) for k, v in components.items()},
+               "route_cells": dict(families), "runtime_qualified": 0}
+    return summary, json.dumps(envelope, sort_keys=True, separators=(",", ":"))
+
+
+def test_p7_1d_1_import_boundary_controls():
+    source = """import networkx as nx, os
+from graph_engine import queries
+from ..backend import networkx_adapter
+from .... import lost
+from unrelated import adapter
+"""
+    row = p7_1d_boundary_row("audit_engine/semantic_audit/graph/analysis/example.py",
+                             "0" * 40, source, 0)
+    assert row[2:6] == [6, 0, 4, 0]
+    assert [r[6] for r in row[7]] == [
+        "native_networkx", "neutral_graph", "audit_graph_backend", "other_audit"]
+    assert row[7][2][5] == "relative_path_hypothesis"
+    assert p7_1d_boundary_row("x.py", "0" * 40, "from . import lost", 0)[7][0][6] == "unresolved"
+    assert row == p7_1d_boundary_row("audit_engine/semantic_audit/graph/analysis/example.py",
+                                     "0" * 40, source, 0)
+    assert row[6] != p7_1d_boundary_row("audit_engine/semantic_audit/graph/analysis/example.py",
+                                        "0" * 40, source.replace("os", "sys"), 0)[6]
+
+
+def test_p7_1d_1_operation_boundary_controls():
+    source = """adapter.iter_native_nodes()
+backend.neighbors(x)
+ordinary.neighbors(x)
+getattr(adapter, 'iter_native_nodes')
+importlib.import_module('igraph')
+import_module(name)
+networkx.shortest_path(g, a, b)
+ordinary()
+"""
+    row = p7_1d_boundary_row("control.py", "0" * 40, source, 8)
+    assert row[2:6] == [0, 8, 0, 6]
+    assert [r[5] for r in row[7]] == [
+        "special_operation_spelling", "generic_operation_receiver_hint",
+        "reflective_operation_spelling", "dynamic_import_or_probe_spelling",
+        "dynamic_import_or_probe_spelling", "native_module_spelling"]
+    assert row[7][3][6] == "native_igraph" and row[7][4][6] == "unresolved"
+    try:
+        p7_1d_boundary_row("control.py", "0" * 40, source, 7)
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError("altered call denominator accepted")
