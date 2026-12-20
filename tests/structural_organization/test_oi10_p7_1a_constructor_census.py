@@ -519,7 +519,9 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_3_import_consumer_summary", json.dumps(import_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    record_testsuite_property("oi10_p7_1d_3_import_consumer_transport", import_transport)
     record_testsuite_property("oi10_p7_1d_2_operation_dispositions", json.dumps(operation_dispositions, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     record_testsuite_property("oi10_p7_1d_1_boundary_summary", json.dumps(boundary_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     record_testsuite_property("oi10_p7_1d_1_boundary_transport", boundary_transport)
@@ -1555,7 +1557,8 @@ def verify_p7_1c_alias_population(root, mutation):
     boundary_summary, boundary_transport = p7_1d_boundary_evidence(boundary_rows, frozen)
     operation_dispositions = p7_1d_2_call_dispositions(
         boundary_rows, lambda path, blob: objects[blob])
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions
+    import_summary, import_transport = p7_1d_3_import_evidence(boundary_rows)
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -3329,3 +3332,220 @@ def test_p7_1d_2a_adjacency_iterable_consumer_source_witnesses(record_testsuite_
         "calls": 11, "files": 6, "source_ledger_sha256": P7_1D_2_LEDGER,
         "scope_sha256": triage_digest(observed), "production_iterable_contract_residual": True,
     }, ensure_ascii=True, separators=(",", ":"), sort_keys=True))
+
+
+# P7.1d.3: lexical module path candidates, NOT Python import resolution.
+# The same frozen source denominator is used for imports and operations.
+def p7_1d_3_module_index(paths):
+    index = {}
+    for path in paths:
+        if path.endswith(".pyi"):
+            stem = path[:-4]
+        elif path.endswith(".py"):
+            stem = path[:-3]
+        else:
+            raise AssertionError(path)
+        parts = stem.split("/")
+        if parts[-1] == "__init__":
+            parts.pop()
+        if parts and all(x.isidentifier() for x in parts):
+            index.setdefault(".".join(parts), []).append(path)
+    return {name: sorted(values) for name, values in index.items()}
+
+
+def p7_1d_3_import_role(record, index):
+    assert record[0] == "import"
+    target, family = record[3], record[6]
+    assert record[7] is not None
+    level, module, member = record[7]
+    is_from = bool(level or module is not None)
+    if family.startswith("native_"):
+        return ["external_native_dependency_hint", [], []]
+    if not target:
+        return ["unresolved_relative_or_target", [], []]
+    exact = index.get(target, [])
+    base = target.rsplit(".", 1)[0] if is_from and "." in target else None
+    base_paths = index.get(base, []) if base else []
+    if not is_from:
+        return ["direct_module_path_candidate" if len(exact) == 1 else
+                "direct_multiple_path_candidates" if exact else
+                "direct_without_exact_module_path", exact, []]
+    if member == "*":
+        return ["star_from_module_path_candidate" if base_paths else
+                "star_from_unresolved_module", [], base_paths]
+    if exact:
+        return ["from_item_module_path_candidate" if len(exact) == 1 else
+                "from_item_multiple_path_candidates", exact, base_paths]
+    return ["from_member_of_module_path_candidate" if base_paths else
+            "from_without_exact_module_path", [], base_paths]
+
+
+def p7_1d_3_import_evidence(rows):
+    assert triage_digest(rows) == P7_1D_2_LEDGER
+    paths = [row[0] for row in rows]
+    index = p7_1d_3_module_index(paths)
+    counts, cells = Counter(), Counter()
+    dispositions = []
+    for path, blob, imports, calls, import_n, call_n, digest, records in rows:
+        local = []
+        for record in records:
+            if record[0] != "import":
+                continue
+            role = p7_1d_3_import_role(record, index)
+            counts[role[0]] += 1
+            cells[record[6] + ":" + role[0]] += 1
+            local.append([record, role])
+        assert len(local) == import_n
+        if local:
+            dispositions.append([path, blob, local])
+    assert sum(counts.values()) == sum(cells.values()) == 5971
+    assert len({r[0] for r in dispositions}) == len(dispositions) == 704
+    assert len(index) == 1455
+    assert dict(counts) == {"from_member_of_module_path_candidate": 5679,
+                            "from_item_module_path_candidate": 263,
+                            "direct_module_path_candidate": 16,
+                            "external_native_dependency_hint": 13}
+    assert triage_digest(dispositions) == "a91ac8c617136f594e391f544f39270e472eb0482d610e5e94822d7161ffba47"
+    assert sum(len(row[2]) for row in dispositions) == 5971
+    raw = json.dumps(dispositions, ensure_ascii=True, separators=(",", ":")).encode("ascii")
+    envelope = encode_mutation_transport(raw)
+    assert decode_mutation_transport(envelope) == raw
+    summary = {"schema": "ae46/p7.1d.3/import-consumer-census/v1",
+               "boundary_ledger_sha256": P7_1D_2_LEDGER, "source_files": 1465,
+               "files_with_selected_imports": len(dispositions), "imports": 5971,
+               "module_spellings": len(index), "role_counts": dict(counts),
+               "family_role_counts": dict(cells), "ledger_sha256": triage_digest(dispositions),
+               "runtime_qualified_by_scope_record": 0}
+    return summary, json.dumps(envelope, sort_keys=True, separators=(",", ":"))
+
+
+def test_p7_1d_3_import_path_controls():
+    index = p7_1d_3_module_index(["graph_engine/__init__.py", "graph_engine/model.py",
+                                  "graph_engine/model.pyi", "graph_engine/queries/__init__.py",
+                                  "graph_engine/data-file.py"])
+    assert "graph_engine.data-file" not in index
+    source = """import graph_engine
+from graph_engine import model, Missing
+from graph_engine.queries import *
+import networkx
+from . import queries
+"""
+    row = p7_1d_boundary_row("graph_engine/example.py", "0" * 40, source, 0)
+    roles = [p7_1d_3_import_role(r, index) for r in row[7]]
+    assert [r[0] for r in roles] == [
+        "direct_module_path_candidate", "from_item_multiple_path_candidates",
+        "from_member_of_module_path_candidate", "star_from_module_path_candidate",
+        "external_native_dependency_hint", "from_item_module_path_candidate"]
+    assert roles[1][1] == ["graph_engine/model.py", "graph_engine/model.pyi"]
+    assert roles[2][2] == ["graph_engine/__init__.py"]
+    assert roles[4][1:] == [[], []]
+
+
+def p7_1d_3_service_probe(backend, kind):
+    from audit_engine.semantic_audit.graph import SemanticGraphAnalysisService
+    from audit_engine.semantic_audit.graph.analysis import AnalysisStatus
+    from audit_engine.semantic_audit.graph.queries import GraphQuery, QueryType
+    from audit_engine.semantic_audit.graph.analysis.identity import graph_fingerprint
+    graph = p7_1d_2_graph()
+    before = graph_fingerprint(graph)
+    query_type = QueryType(kind)
+    if kind == "impact":
+        source, expected, constraints = "b", "a", {"relation_types": ["IMPORTS"], "max_depth": 2}
+    elif kind == "path":
+        source, expected, constraints = "a", "b", {"target_entity": "b", "relation_types": ["IMPORTS"]}
+    else:
+        source, expected, constraints = "a", "b", {"relation_types": ["IMPORTS"]}
+    request = GraphQuery("p71d3-" + kind, query_type, [source], constraints)
+    reference = SemanticGraphAnalysisService(graph)
+    native = SemanticGraphAnalysisService(graph, traversal_backend=backend, verify_backend_parity=True)
+    try:
+        first = reference.analyze(request)
+        actual = native.analyze(request)
+        assert first.status is actual.status is AnalysisStatus.COMPLETED
+        assert first.discovered_entities == actual.discovered_entities == (expected,)
+        assert first.evidence and actual.evidence == first.evidence
+        assert first.observations == actual.observations
+        expected_payload, actual_payload = first.to_dict(), actual.to_dict()
+        expected_meta, actual_meta = expected_payload.pop("metadata"), actual_payload.pop("metadata")
+        assert expected_payload == actual_payload
+        assert expected_meta["computation_backend"] == "python_reference_traversal"
+        assert "backend_analysis_execution" not in expected_meta
+        assert actual_meta["computation_backend"] == backend
+        measured = actual_meta["backend_analysis_execution"]
+        assert measured["walks_attempted"] == measured["walks_succeeded"] >= 1
+        assert measured["parity_verified_walks"] == measured["walks_succeeded"]
+        assert measured["parity_failures"] == measured["walks_failed"] == 0
+        assert measured["native_adjacency_lookups"] >= 1
+        assert measured["native_edge_occurrences_read"] >= 1
+        assert len(native.memory) == len(reference.memory) == 1
+        assert native.memory.get(actual.analysis_id) == actual
+        assert graph_fingerprint(graph) == before
+    finally:
+        native.engine.close()
+        reference.engine.close()
+
+
+def test_p7_1d_3_service_networkx_structural():
+    p7_1d_3_service_probe("networkx", "structural")
+
+def test_p7_1d_3_service_networkx_dependency():
+    p7_1d_3_service_probe("networkx", "dependency")
+
+def test_p7_1d_3_service_networkx_path():
+    p7_1d_3_service_probe("networkx", "path")
+
+def test_p7_1d_3_service_networkx_impact():
+    p7_1d_3_service_probe("networkx", "impact")
+
+def test_p7_1d_3_service_scipy_structural():
+    p7_1d_3_service_probe("scipy", "structural")
+
+def test_p7_1d_3_service_scipy_dependency():
+    p7_1d_3_service_probe("scipy", "dependency")
+
+def test_p7_1d_3_service_scipy_path():
+    p7_1d_3_service_probe("scipy", "path")
+
+def test_p7_1d_3_service_scipy_impact():
+    p7_1d_3_service_probe("scipy", "impact")
+
+def test_p7_1d_3_service_igraph_structural():
+    p7_1d_3_service_probe("igraph", "structural")
+
+def test_p7_1d_3_service_igraph_dependency():
+    p7_1d_3_service_probe("igraph", "dependency")
+
+def test_p7_1d_3_service_igraph_path():
+    p7_1d_3_service_probe("igraph", "path")
+
+def test_p7_1d_3_service_igraph_impact():
+    p7_1d_3_service_probe("igraph", "impact")
+
+
+def p7_1d_3_mutation_publication_guard(backend):
+    from audit_engine.semantic_audit.graph import SemanticGraphAnalysisService
+    from audit_engine.semantic_audit.graph.queries import GraphQuery, QueryType
+    graph = p7_1d_2_graph()
+    service = SemanticGraphAnalysisService(graph, traversal_backend=backend, verify_backend_parity=True)
+    try:
+        first = service.analyze(GraphQuery("p71d3-before", QueryType.DEPENDENCY, ["a"]))
+        from copy import deepcopy
+        import pytest
+        original = deepcopy(first.to_dict())
+        graph.edges[0].metadata["changed"] = True
+        with pytest.raises(RuntimeError, match="canonical_graph_changed:before_analysis"):
+            service.analyze(GraphQuery("p71d3-after", QueryType.DEPENDENCY, ["a"]))
+        assert len(service.memory) == 1 and service.memory.get(first.analysis_id).to_dict() == original
+    finally:
+        service.engine.close()
+
+
+def test_p7_1d_3_publication_guard_networkx():
+    p7_1d_3_mutation_publication_guard("networkx")
+
+def test_p7_1d_3_publication_guard_scipy():
+    p7_1d_3_mutation_publication_guard("scipy")
+
+def test_p7_1d_3_publication_guard_igraph():
+    p7_1d_3_mutation_publication_guard("igraph")
+
