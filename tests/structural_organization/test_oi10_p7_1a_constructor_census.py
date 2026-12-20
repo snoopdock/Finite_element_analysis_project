@@ -2675,3 +2675,96 @@ def test_p7_1c_5_residual_source_witnesses(record_testsuite_property):
         "prior_integration_files": 2, "prior_integration_slots": 2,
         "deferred_files": 1, "deferred_slots": 1, "runtime_qualified_by_scope_record": 0,
     }, ensure_ascii=True, separators=(",", ":"), sort_keys=True))
+
+
+# P7.1c.8: run the actual persisted cross-store fixture in the cumulative
+# profile, with one execution per distinct behavior and normal unittest
+# setup/cleanup. Do not collect an imported TestCase class a second time.
+def p7_1c_8_cross_store_case(monkeypatch, method):
+    import unittest
+    monkeypatch.syspath_prepend(str(ROOT / "tests" / "semantic_graph"))
+    from test_m7525_cross_store_consistency import CrossStoreConsistencyFailureInjectionTests
+
+    class OwnershipCase(CrossStoreConsistencyFailureInjectionTests):
+        def test_invalidation_is_owned_by_reconciliation_store_not_check_store(self):
+            self.assertFalse(self.fixture.reconciliation_store.invalidation_history(self.fixture.record_id))
+            self.assertEqual(len(self.fixture.check_store.history()), 0)
+            self._invalidate()
+            self.assertEqual(len(self.fixture.reconciliation_store.invalidation_history(self.fixture.record_id)), 1)
+            self.assertEqual(len(self.fixture.check_store.history()), 0)
+
+        def test_successful_consume_keeps_invalidation_history_empty(self):
+            result = self.fixture.consume()
+            self.assertTrue(result["semantic_replay_performed"])
+            self.assertFalse(self.fixture.reconciliation_store.invalidation_history(self.fixture.record_id))
+            self.assertEqual(len(self.fixture.check_store.history()), 1)
+
+    base = CrossStoreConsistencyFailureInjectionTests
+    case = base(method) if method in base.__dict__ else OwnershipCase(method)
+    result = unittest.TestResult()
+    case.run(result)
+    assert result.testsRun == 1
+    assert result.wasSuccessful() and not result.skipped and not result.expectedFailures, (
+        result.errors, result.failures, result.skipped, result.expectedFailures, result.unexpectedSuccesses)
+
+
+def test_p7_1c_8_cross_store_before_replay(monkeypatch):
+    p7_1c_8_cross_store_case(monkeypatch, "test_invalidation_after_consumer_preflight_is_caught_before_replay")
+
+
+def test_p7_1c_8_cross_store_during_replay(monkeypatch):
+    p7_1c_8_cross_store_case(monkeypatch, "test_invalidation_during_semantic_replay_is_caught_by_postflight")
+
+
+def test_p7_1c_8_cross_store_clean_currentness(monkeypatch):
+    p7_1c_8_cross_store_case(monkeypatch, "test_successful_consumer_returns_pre_replay_and_post_replay_currentness")
+
+
+def test_p7_1c_8_cross_store_invalidation_ownership(monkeypatch):
+    p7_1c_8_cross_store_case(monkeypatch, "test_invalidation_is_owned_by_reconciliation_store_not_check_store")
+
+
+def test_p7_1c_8_cross_store_clean_ownership(monkeypatch):
+    p7_1c_8_cross_store_case(monkeypatch, "test_successful_consume_keeps_invalidation_history_empty")
+
+
+def test_p7_1c_8_scope_reconciliation(record_testsuite_property):
+    # Reconcile the original per-file slot counts. The earlier c.5 table is
+    # historical and its deferred label remains unchanged.
+    residual = {r[0]: r for r in P7_1C_5_SCOPE}
+    assert len(residual) == len(P7_1C_5_SCOPE) == 34
+    rows = []
+    for path, blob, slots, c3, c4, probe, note in P7_1C_4_SCOPE:
+        missing = slots - c3 - c4
+        if missing:
+            r = residual.pop(path)
+            assert r[1] == blob and r[2] == missing
+            if r[3] == "deferred_integration":
+                assert path == "tests/semantic_graph/test_m7525_cross_store_consistency.py"
+                assert missing == 1
+                mode = "cross_store_integration_candidate"
+            else:
+                mode = r[3]
+        else:
+            mode = "earlier_c3_c4_behavior"
+        rows.append([path, blob, slots, c3, c4, missing, mode])
+    assert not residual
+    assert len(rows) == len({r[0] for r in rows}) == 58
+    assert sum(r[2] for r in rows) == 71
+    assert sum(r[3] + r[4] for r in rows) == 28
+    assert sum(r[5] for r in rows) == 43
+    assert sum(r[5] for r in rows if r[6] == "cross_store_integration_candidate") == 1
+    assert sum(r[5] for r in rows if r[6] == "prior_integration_evidence") == 2
+    record_testsuite_property("oi10_p7_1c_8_paired_reconciliation", json.dumps({
+        "schema": "ae46/p7.1c.8/paired-reconciliation/v1", "rows": rows,
+        "fields": ["path", "blob", "slots", "c3_slots", "c4_slots", "residual_slots", "residual_mode"],
+        "accepted_c5_run": 50140074044, "accepted_cross_store_run": 50458127862,
+        "candidate_cross_store_tests": [
+            "test_p7_1c_8_cross_store_before_replay",
+            "test_p7_1c_8_cross_store_during_replay",
+            "test_p7_1c_8_cross_store_clean_currentness",
+            "test_p7_1c_8_cross_store_invalidation_ownership",
+            "test_p7_1c_8_cross_store_clean_ownership",
+        ], "represented_files": 58, "represented_slots": 71,
+        "globally_runtime_qualified_by_scope_record": 0,
+    }, ensure_ascii=True, separators=(",", ":"), sort_keys=True))

@@ -2484,7 +2484,27 @@ F2K1_ORIGINALS = {
     "tests/structural_organization/test_f2i1_shared_walk_admission.py": "8aad4cdc413bc4913d0ae62769ab11e453c498d0",
 }
 F2K1_ADDITIONS = {"docs/audit-engine/AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md", "validation/profiles/G3.0.41.yaml", "tests/structural_organization/test_f2k1_traversal_boundary.py"}
-EXPECTED_ENTRY_COUNT = 2926
+# P7.1c.8 restores both the intervening Instant head and accepted c.5 tree.
+OI10_P7_1C_8_INTERVENING_TREE = "67bebdcb601de20548829a69dda6174b9178646b"
+OI10_P7_1C_8_ACCEPTED_TREE = "500f56e88b1b09084df230626ad8f9b9b3f2e5d3"
+OI10_P7_1C_8_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "666cb67c249e6538f21c2d196ffd4ca32cc86212",
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "da0120258a88e3bb7fdf4cd4b4b8ed37c79676f8",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "4d3f8a57d2d4ac5a771bae6b5b9863f5a777e985",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "c64435a4b1fe7aceddf00bd601cc271ed32d6731",
+}
+OI10_P7_1C_8_REMOVED = {
+    ".github/workflows/p7_1c_6_cross_store_ownership.yml": "952edb9a928b432849b9e8590201014762fd24a4",
+    "tests/semantic_graph/test_p7_1c_6_cross_store_ownership.py": "de793cf6508ce7326ab9e215227863e81cab8af8",
+}
+OI10_P7_1C_8_ADDITIONS = {"docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1c.8-Paired-Ownership-Cumulative-Reconciliation.md"}
+OI10_P7_1C_8_INTERVENING_ADDITIONS = {
+    ".github/workflows/p7_1c_6_cross_store_ownership.yml",
+    "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1c.6-Cross-Store-Paired-Ownership.md",
+    "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1c.7-Consolidated-Paired-Ownership-Closure.md",
+    "tests/semantic_graph/test_p7_1c_6_cross_store_ownership.py",
+}
+EXPECTED_ENTRY_COUNT = 2929
 
 
 def blob_id(data):
@@ -2611,7 +2631,14 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
-    accepted_p7_1c_residual = restore_rows(rows, OI10_P7_1C_FIXTURE_ORIGINALS, OI10_P7_1C_FIXTURE_ADDITIONS)
+    intervening = restore_rows(rows, OI10_P7_1C_8_ORIGINALS, OI10_P7_1C_8_ADDITIONS)
+    assert not (set(OI10_P7_1C_8_REMOVED) & {r[0] for r in intervening})
+    intervening = sorted(intervening + [[path, "100644", oid]
+                                       for path, oid in OI10_P7_1C_8_REMOVED.items()])
+    assert git_tree(intervening) == OI10_P7_1C_8_INTERVENING_TREE
+    accepted_p7_1c_5 = restore_rows(intervening, {}, OI10_P7_1C_8_INTERVENING_ADDITIONS)
+    assert git_tree(accepted_p7_1c_5) == OI10_P7_1C_8_ACCEPTED_TREE
+    accepted_p7_1c_residual = restore_rows(accepted_p7_1c_5, OI10_P7_1C_FIXTURE_ORIGINALS, OI10_P7_1C_FIXTURE_ADDITIONS)
     assert git_tree(accepted_p7_1c_residual) == OI10_P7_1C_FIXTURE_PREDECESSOR_TREE
     accepted_p7_1c_behavior = restore_rows(accepted_p7_1c_residual, OI10_P7_1C_RESIDUAL_ORIGINALS, OI10_P7_1C_RESIDUAL_ADDITIONS)
     assert git_tree(accepted_p7_1c_behavior) == OI10_P7_1C_RESIDUAL_PREDECESSOR_TREE
@@ -2948,6 +2975,8 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_p7_1c_8_reconstructed_intervening_tree", OI10_P7_1C_8_INTERVENING_TREE)
+    record_testsuite_property("oi10_p7_1c_8_reconstructed_accepted_tree", OI10_P7_1C_8_ACCEPTED_TREE)
     record_testsuite_property("oi10_p7_1c_fixture_reconstructed_residual_tree", OI10_P7_1C_FIXTURE_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1c_residual_reconstructed_behavior_tree", OI10_P7_1C_RESIDUAL_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1c_behavior_reconstructed_oi16_c1_tree", OI10_P7_1C_BEHAVIOR_PREDECESSOR_TREE)
