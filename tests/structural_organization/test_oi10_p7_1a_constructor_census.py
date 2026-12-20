@@ -3062,6 +3062,9 @@ def p7_1d_2_call_dispositions(rows, read_blob):
     assert snapshot_counts == {k: v[1] for k, v in P7_1D_2_SNAPSHOT_HINTS.items()}
     assert counts["snapshot_receiver_lexical_witness_not_native_snap"] == 18
     assert counts["native_module_spelling_unresolved_binding"] == 4
+    adjacency = [[path, blob, r[1], r[4]] for path, blob, local in dispositions
+                 for r, role, witness in local if (r[4] or "").endswith("iter_adjacent_edge_occurrences")]
+    assert adjacency == [row[:4] for row in P7_1D_2A_ADJACENCY_SCOPE]
     assert triage_digest(dispositions) == "4e3933c69533d9d4b331ed289536139faf1c98af8ab14048540786d86b4e3066"
     return {"schema": "ae46/p7.1d.2/operation-dispositions/v1",
             "source_ledger_sha256": P7_1D_2_LEDGER, "files": 90, "calls": 307,
@@ -3110,14 +3113,19 @@ def p7_1d_2_pipeline(backend):
     assert set(adapter.nodes()) == {"a", "b", "isolated"}
     assert set(adapter.neighbors("a")) == {"a", "b"}
     assert adapter.neighbors("isolated") == []
-    observed = adapter.iter_adjacent_edge_occurrences("a", "outgoing")
+    # The interface promises Iterable, not a reusable sequence. Materialize once.
+    observed = tuple(adapter.iter_adjacent_edge_occurrences("a", "outgoing"))
     assert {e.occurrence_id for e in observed} == {0, 1, 2}
     assert {(e.source_id, e.target_id, e.relation_type) for e in observed} == {
         ("a", "b", "IMPORTS"), ("a", "b", "USES"), ("a", "a", "USES")}
     loop = next(e for e in observed if e.occurrence_id == 2)
     assert loop.attributes == {"ordinal": 2} and loop.metadata == {"origin": "p7.1d.2"}
     assert {e.occurrence_id for e in adapter.iter_adjacent_edge_occurrences("a", "incoming")} == {2}
-    assert not adapter.iter_adjacent_edge_occurrences("isolated", "both")
+    assert tuple(adapter.iter_adjacent_edge_occurrences("isolated", "both")) == ()
+    both = tuple(adapter.iter_adjacent_edge_occurrences("a", "both"))
+    assert len(both) == 3 and {e.occurrence_id for e in both} == {0, 1, 2}
+    assert tuple(adapter.iter_adjacent_edge_occurrences("a", "outgoing")) == observed
+    p7_1c_expect_rejection(KeyError, lambda: tuple(adapter.iter_adjacent_edge_occurrences("missing", "both")))
     native = adapter.export()
     if backend == "networkx":
         import networkx
@@ -3256,3 +3264,68 @@ def test_p7_1d_2_optional_factory_route_seam(monkeypatch):
     assert factory.create("snap", context) == (prefix + "snap_worker_adapter", witness)
     p7_1c_expect_rejection(ValueError, lambda: factory.create("unknown", context))
     assert calls == [prefix + x for x in ("graph_tool_adapter", "snap_adapter", "snap_worker_adapter")]
+
+
+# P7.1d.2a: frozen direct adjacency call witnesses; dynamic aliases and
+# calls outside the frozen lexical selection remain out of scope.
+P7_1D_2A_ADJACENCY_SCOPE = [
+    ["audit_engine/semantic_audit/graph/backend/adapter_traversal.py","b004a3671501be2e4a8a39841a22eea3588e5fc9",["Call",345,22,345,85],"self.adapter.iter_adjacent_edge_occurrences","direct_assignment_len_dependency"],
+    ["audit_engine/semantic_audit/graph/backend/networkx_traversal.py","0756c30e62bc05a600f4fc5d467885975e457dc2",["Call",304,23,304,86],"self.adapter.iter_adjacent_edge_occurrences","list_materialization"],
+    ["tests/semantic_graph/test_m1_adapter_protocol_networkx.py","bd223f4cac156c771d34b47771295fad8a9aafb9",["Call",50,18,50,72],"adapter.iter_adjacent_edge_occurrences","list_materialization"],
+    ["tests/semantic_graph/test_m1_adapter_protocol_networkx.py","bd223f4cac156c771d34b47771295fad8a9aafb9",["Call",57,16,57,91],"adapter.iter_adjacent_edge_occurrences","list_materialization"],
+    ["tests/semantic_graph/test_m1_adapter_protocol_networkx.py","bd223f4cac156c771d34b47771295fad8a9aafb9",["Call",59,13,59,91],"adapter.iter_adjacent_edge_occurrences","list_materialization"],
+    ["tests/semantic_graph/test_m1_adapter_protocol_networkx.py","bd223f4cac156c771d34b47771295fad8a9aafb9",["Call",107,13,107,93],"iter_adjacent_edge_occurrences","list_materialization"],
+    ["tests/semantic_graph/test_m1_adapter_protocol_networkx.py","bd223f4cac156c771d34b47771295fad8a9aafb9",["Call",171,13,171,81],"adapter.iter_adjacent_edge_occurrences","list_materialization"],
+    ["tests/semantic_graph/test_m74_snapshot_mutation_integrity.py","36a04d96c1b72fde0ec80de69988335ed0d3153b",["Call",322,30,324,9],"adapter.iter_adjacent_edge_occurrences","tuple_materialization"],
+    ["tests/semantic_graph/test_m74_snapshot_mutation_integrity.py","36a04d96c1b72fde0ec80de69988335ed0d3153b",["Call",337,31,339,9],"adapter.iter_adjacent_edge_occurrences","tuple_materialization"],
+    ["tests/semantic_graph/test_snap_worker_adapter.py","de89c43c6280376100599c86a0aab591782f6a21",["Call",273,15,273,70],"adapter.iter_adjacent_edge_occurrences","direct_assignment_len_index_dependency"],
+    ["tests/structural_organization/test_f2k5b_occurrence_observation.py","5b2bc5c4f373a48b759af2ea403957bed03ade32",["Call",625,18,625,89],"engine.adapter.iter_adjacent_edge_occurrences","tuple_materialization"],
+]
+
+
+def test_p7_1d_2a_adjacency_iterable_consumer_source_witnesses(record_testsuite_property):
+    observed = []
+    objects = {}
+    for path, blob, span, callee, role in P7_1D_2A_ADJACENCY_SCOPE:
+        if path not in objects:
+            assert git(ROOT, "rev-parse", "HEAD:" + path).decode("ascii").strip() == blob
+            raw = git(ROOT, "cat-file", "blob", blob)
+            assert hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() == blob
+            encoding, _ = tokenize.detect_encoding(io.BytesIO(raw).readline)
+            objects[path] = ast.parse(raw.decode(encoding), filename=path)
+        tree = objects[path]
+        parents = {child: node for node in ast.walk(tree) for child in ast.iter_child_nodes(node)}
+        calls = [node for node in ast.walk(tree) if isinstance(node, ast.Call) and alias_span(node) == span]
+        assert len(calls) == 1
+        call = calls[0]
+        spelling = p7_1d_dotted(call.func) or call.func.attr
+        assert spelling == callee
+        parent = parents[call]
+        if role.endswith("_materialization"):
+            assert isinstance(parent, ast.Call)
+            assert p7_1d_dotted(parent.func) == role.split("_")[0] and call in parent.args
+        else:
+            assert isinstance(parent, ast.Assign) and len(parent.targets) == 1
+            assert isinstance(parent.targets[0], ast.Name)
+            name = parent.targets[0].id
+            owner = parent
+            while not isinstance(owner, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                owner = parents[owner]
+            nodes = list(ast.walk(owner))
+            assert any(isinstance(n, ast.Call) and p7_1d_dotted(n.func) == "len"
+                       and len(n.args) == 1 and isinstance(n.args[0], ast.Name)
+                       and n.args[0].id == name and n.lineno > call.lineno for n in nodes)
+            if role == "direct_assignment_len_index_dependency":
+                assert any(isinstance(n, ast.Subscript) and isinstance(n.value, ast.Name)
+                           and n.value.id == name and n.lineno > call.lineno for n in nodes)
+        observed.append([path, blob, span, callee, role])
+    assert len(observed) == 11 and len(objects) == 6
+    assert triage_digest(observed) == "5f36678d7a8b939b1b6dce9888a9c0fba82adc6e32af9a279944731ca2d0184f"
+    assert Counter(row[4] for row in observed) == {
+        "list_materialization": 6, "tuple_materialization": 3,
+        "direct_assignment_len_dependency": 1, "direct_assignment_len_index_dependency": 1}
+    record_testsuite_property("oi10_p7_1d_2a_adjacency_iterable_scope", json.dumps({
+        "schema": "ae46/p7.1d.2a/adjacency-iterable-scope/v1", "rows": observed,
+        "calls": 11, "files": 6, "source_ledger_sha256": P7_1D_2_LEDGER,
+        "scope_sha256": triage_digest(observed), "production_iterable_contract_residual": True,
+    }, ensure_ascii=True, separators=(",", ":"), sort_keys=True))
