@@ -519,7 +519,9 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_4_file_graph_summary", json.dumps(graph_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    record_testsuite_property("oi10_p7_1d_4_file_graph_transport", graph_transport)
     record_testsuite_property("oi10_p7_1d_3_import_consumer_summary", json.dumps(import_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     record_testsuite_property("oi10_p7_1d_3_import_consumer_transport", import_transport)
     record_testsuite_property("oi10_p7_1d_2_operation_dispositions", json.dumps(operation_dispositions, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
@@ -1558,7 +1560,9 @@ def verify_p7_1c_alias_population(root, mutation):
     operation_dispositions = p7_1d_2_call_dispositions(
         boundary_rows, lambda path, blob: objects[blob])
     import_summary, import_transport = p7_1d_3_import_evidence(boundary_rows)
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport
+    dispositions = json.loads(decode_mutation_transport(json.loads(import_transport)))
+    graph_summary, graph_transport = p7_1d_4_graph_evidence([r[:2] for r in boundary_rows], dispositions)
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -3549,3 +3553,274 @@ def test_p7_1d_3_publication_guard_scipy():
 def test_p7_1d_3_publication_guard_igraph():
     p7_1d_3_mutation_publication_guard("igraph")
 
+
+
+# P7.1d.4: a finite candidate file graph, not resolved Python dependency execution.
+def p7_1d_4_file_graph(paths, dispositions):
+    by_path = {row[0]: (row[1], row[2]) for row in dispositions}
+    assert len(by_path) == len(dispositions)
+    assert set(by_path) <= {path for path, _ in paths}
+    path_index = {path: i for i, (path, _) in enumerate(paths)}
+    assert len(path_index) == len(paths)
+    graph_rows = []
+    for path, blob in paths:
+        stored_blob, records = by_path.get(path, (blob, []))
+        assert stored_blob == blob
+        links = Counter()
+        other = Counter()
+        for record, (role, exact, base) in records:
+            assert record[0] == "import"
+            if role in {"direct_module_path_candidate", "from_item_module_path_candidate"}:
+                candidates = exact
+            elif role == "from_member_of_module_path_candidate" or role == "star_from_module_path_candidate":
+                candidates = base
+            else:
+                candidates = []
+            if len(candidates) == 1:
+                links[path_index[candidates[0]]] += 1
+            else:
+                other[role] += 1
+        assert sum(links.values()) + sum(other.values()) == len(records)
+        graph_rows.append([path, blob, [[j, links[j]] for j in sorted(links)],
+                           sorted(other.items())])
+    return graph_rows
+
+
+def p7_1d_4_partition_canonical(groups):
+    return sorted(sorted(int(i) for i in group) for group in groups)
+
+
+def p7_1d_4_reference_partitions(n, arcs):
+    outgoing = [set() for _ in range(n)]
+    incoming = [set() for _ in range(n)]
+    for i, j in arcs:
+        outgoing[i].add(j)
+        incoming[j].add(i)
+
+    def visit(seed, modes):
+        visited = {seed}
+        todo = [seed]
+        while todo:
+            current = todo.pop()
+            for adjacency in modes:
+                for other in adjacency[current] - visited:
+                    visited.add(other)
+                    todo.append(other)
+        return visited
+
+    def partition(strong):
+        remaining = set(range(n))
+        groups = []
+        while remaining:
+            seed = min(remaining)
+            group = (visit(seed, (outgoing,)) & visit(seed, (incoming,))
+                     if strong else visit(seed, (outgoing, incoming)))
+            assert group <= remaining
+            remaining -= group
+            groups.append(group)
+        return p7_1d_4_partition_canonical(groups)
+
+    return partition(True), partition(False)
+
+
+def p7_1d_4_native_partitions(backend, n, arcs):
+    if backend == "networkx":
+        import networkx as nx
+        graph = nx.DiGraph()
+        graph.add_nodes_from(range(n))
+        graph.add_edges_from(arcs)
+        assert graph.number_of_nodes() == n and graph.number_of_edges() == len(arcs)
+        groups = nx.strongly_connected_components(graph), nx.weakly_connected_components(graph)
+    elif backend == "scipy":
+        from scipy.sparse import csr_matrix
+        from scipy.sparse.csgraph import connected_components
+        graph = csr_matrix(([1] * len(arcs), ([i for i, _ in arcs], [j for _, j in arcs])),
+                           shape=(n, n))
+        assert graph.shape == (n, n) and graph.nnz == len(arcs)
+        groups = []
+        for connection in ("strong", "weak"):
+            count, labels = connected_components(graph, directed=True, connection=connection)
+            by_label = [[] for _ in range(count)]
+            for i, label in enumerate(labels):
+                by_label[int(label)].append(i)
+            groups.append(by_label)
+    elif backend == "igraph":
+        import igraph
+        graph = igraph.Graph(n=n, edges=arcs, directed=True)
+        assert graph.vcount() == n and graph.ecount() == len(arcs)
+        groups = [graph.connected_components(mode=mode) for mode in ("strong", "weak")]
+    else:
+        raise AssertionError(backend)
+    return tuple(p7_1d_4_partition_canonical(group) for group in groups)
+
+
+def p7_1d_4_graph_evidence(paths, dispositions, backends=("networkx", "scipy", "igraph")):
+    assert triage_digest(dispositions) == "a91ac8c617136f594e391f544f39270e472eb0482d610e5e94822d7161ffba47"
+    ledger = p7_1d_4_file_graph(paths, dispositions)
+    n = len(ledger)
+    assert n == 1465
+    arcs = [(i, j) for i, row in enumerate(ledger) for j, count in row[2]]
+    assert len(arcs) == len(set(arcs))
+    internal = sum(count for row in ledger for _, count in row[2])
+    excluded = Counter()
+    for row in ledger:
+        excluded.update(dict(row[3]))
+    assert internal + sum(excluded.values()) == 5971
+    assert dict(excluded) == {"external_native_dependency_hint": 13}
+    assert internal == 5958
+    strong, weak = p7_1d_4_reference_partitions(n, arcs)
+    for backend in backends:
+        assert p7_1d_4_native_partitions(backend, n, arcs) == (strong, weak)
+    for partition in (strong, weak):
+        assert sorted(i for group in partition for i in group) == list(range(n))
+    nodes_with_outgoing = {i for i, _ in arcs}
+    nodes_with_incoming = {j for _, j in arcs}
+    loops = {i for i, j in arcs if i == j}
+    cyclic = [group for group in strong if len(group) > 1 or group[0] in loops]
+    payload = {"rows": ledger, "strong": strong, "weak": weak}
+    raw = json.dumps(payload, ensure_ascii=True, separators=(",", ":")).encode("ascii")
+    envelope = encode_mutation_transport(raw)
+    assert decode_mutation_transport(envelope) == raw
+    summary = {"schema": "ae46/p7.1d.4/file-candidate-graph/v1",
+               "import_ledger_sha256": triage_digest(dispositions), "vertices": n,
+               "distinct_directed_arcs": len(arcs), "internal_import_occurrences": internal,
+               "excluded_import_occurrences": dict(excluded),
+               "outgoing_vertices": len(nodes_with_outgoing),
+               "incoming_vertices": len(nodes_with_incoming),
+               "isolated_vertices": n - len(nodes_with_outgoing | nodes_with_incoming),
+               "self_loops": len(loops), "strong_components": len(strong),
+               "weak_components": len(weak), "cyclic_strong_components": len(cyclic),
+               "cyclic_vertices": sum(map(len, cyclic)),
+               "largest_strong": max(map(len, strong)), "largest_weak": max(map(len, weak)),
+               "graph_ledger_sha256": hashlib.sha256(raw).hexdigest(),
+               "partition_sha256": triage_digest([strong, weak]),
+               "native_partition_parity": list(backends),
+               "runtime_import_resolution_proven": False}
+    assert summary["distinct_directed_arcs"] == 2753
+    assert (summary["strong_components"], summary["weak_components"], summary["isolated_vertices"]) == (1460, 715, 709)
+    assert (summary["cyclic_strong_components"], summary["cyclic_vertices"]) == (3, 8)
+    assert summary["graph_ledger_sha256"] == "95a9d50910d757845f4786a5ad7b28f7c21ac0cbfac31ec05edb13491361c45b"
+    assert summary["partition_sha256"] == "327e158e49a803f1ef818ee3f337dcd0a03afe3cf33cfd3366fece29fe202af0"
+    return summary, json.dumps(envelope, sort_keys=True, separators=(",", ":"))
+
+
+def test_p7_1d_4_file_graph_occurrence_and_ambiguity_control():
+    paths = [[x, str(i) * 40] for i, x in enumerate(("a.py", "b.py", "c.py", "d.py"))]
+    record = ["import", ["Import", 1, 0, 1, 8], 0, "b", None, "absolute_spelling", "other_audit", [0, None, "b"]]
+    dispositions = [["a.py", paths[0][1], [
+        [record, ["direct_module_path_candidate", ["b.py"], []]],
+        [record, ["from_member_of_module_path_candidate", [], ["b.py"]]],
+        [record, ["direct_multiple_path_candidates", ["b.py", "c.py"], []]],
+        [record, ["external_native_dependency_hint", [], []]],
+    ]]]
+    rows = p7_1d_4_file_graph(paths, dispositions)
+    assert rows[0][2:] == [[[1, 2]], [("direct_multiple_path_candidates", 1), ("external_native_dependency_hint", 1)]]
+    assert all(row[2:] == [[], []] for row in rows[1:])
+    assert p7_1d_4_reference_partitions(4, [(0, 1)]) == ([[0], [1], [2], [3]], [[0, 1], [2], [3]])
+
+
+def p7_1d_4_partition_control(backend):
+    arcs = [(0, 0), (0, 1), (1, 0), (1, 2), (3, 4), (4, 3), (4, 4)]
+    expected = ([[0, 1], [2], [3, 4], [5]], [[0, 1, 2], [3, 4], [5]])
+    assert p7_1d_4_reference_partitions(6, arcs) == expected
+    assert p7_1d_4_native_partitions(backend, 6, arcs) == expected
+    assert p7_1d_4_native_partitions(backend, 3, []) == ([[0], [1], [2]], [[0], [1], [2]])
+
+
+def test_p7_1d_4_partition_networkx():
+    p7_1d_4_partition_control("networkx")
+
+
+def test_p7_1d_4_partition_scipy():
+    p7_1d_4_partition_control("scipy")
+
+
+def test_p7_1d_4_partition_igraph():
+    p7_1d_4_partition_control("igraph")
+
+
+def p7_1d_4_no_match_service(backend, case):
+    from audit_engine.semantic_audit.graph import SemanticGraphAnalysisService
+    from audit_engine.semantic_audit.graph.analysis import AnalysisStatus
+    from audit_engine.semantic_audit.graph.queries import GraphQuery, QueryType
+    from audit_engine.semantic_audit.graph.queries.validation import GraphQueryValidationError
+    from audit_engine.semantic_audit.graph.analysis.identity import graph_fingerprint
+    import pytest
+    graph = p7_1d_2_graph()
+    before = graph_fingerprint(graph)
+    native = SemanticGraphAnalysisService(graph, traversal_backend=backend, verify_backend_parity=True)
+    reference = SemanticGraphAnalysisService(graph)
+    try:
+        if case == "invalid_source":
+            request = GraphQuery("p71d4-invalid", QueryType.STRUCTURAL, ["absent"])
+            counters = native.engine.traversal_engine.native_execution_counter_snapshot()
+            assert counters is not None
+            with pytest.raises(GraphQueryValidationError, match="absent from the graph"):
+                native.analyze(request)
+            assert native.engine.traversal_engine.native_execution_counter_snapshot() == counters
+            assert len(native.memory) == 0
+        else:
+            if case == "isolated":
+                request = GraphQuery("p71d4-isolated", QueryType.STRUCTURAL, ["isolated"])
+            elif case == "empty_filter":
+                request = GraphQuery("p71d4-empty", QueryType.DEPENDENCY, ["a"], {"relation_types": []})
+            else:
+                raise AssertionError(case)
+            expected = reference.analyze(request)
+            actual = native.analyze(request)
+            assert expected.status is actual.status is AnalysisStatus.NO_MATCH
+            assert expected.discovered_entities == actual.discovered_entities == ()
+            assert expected.evidence == actual.evidence == ()
+            assert expected.observations == actual.observations == ()
+            a, b = expected.to_dict(), actual.to_dict()
+            a.pop("metadata")
+            m = b.pop("metadata")
+            assert a == b
+            assert m["computation_backend"] == backend
+            counters = m["backend_analysis_execution"]
+            assert counters["walks_attempted"] == counters["walks_succeeded"] == counters["parity_verified_walks"] == 1
+            assert counters["walks_failed"] == counters["parity_failures"] == 0
+            assert counters["native_adjacency_lookups"] >= 1
+            if case == "isolated":
+                assert counters["native_edge_occurrences_read"] == 0
+            assert len(native.memory) == 1 and native.memory.get(actual.analysis_id) == actual
+        assert graph_fingerprint(graph) == before
+    finally:
+        native.engine.close()
+        reference.engine.close()
+
+
+def test_p7_1d_4_networkx_isolated():
+    p7_1d_4_no_match_service("networkx", "isolated")
+
+
+def test_p7_1d_4_networkx_empty_filter():
+    p7_1d_4_no_match_service("networkx", "empty_filter")
+
+
+def test_p7_1d_4_networkx_invalid_source():
+    p7_1d_4_no_match_service("networkx", "invalid_source")
+
+
+def test_p7_1d_4_scipy_isolated():
+    p7_1d_4_no_match_service("scipy", "isolated")
+
+
+def test_p7_1d_4_scipy_empty_filter():
+    p7_1d_4_no_match_service("scipy", "empty_filter")
+
+
+def test_p7_1d_4_scipy_invalid_source():
+    p7_1d_4_no_match_service("scipy", "invalid_source")
+
+
+def test_p7_1d_4_igraph_isolated():
+    p7_1d_4_no_match_service("igraph", "isolated")
+
+
+def test_p7_1d_4_igraph_empty_filter():
+    p7_1d_4_no_match_service("igraph", "empty_filter")
+
+
+def test_p7_1d_4_igraph_invalid_source():
+    p7_1d_4_no_match_service("igraph", "invalid_source")
