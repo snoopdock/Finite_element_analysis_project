@@ -519,7 +519,13 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_7_expanded_reach_summary", json.dumps(expanded_reach_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    record_testsuite_property("oi10_p7_1d_7_expanded_reach_transport", expanded_reach_transport)
+    record_testsuite_property("oi10_p7_1d_7_context_summary", json.dumps(context_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    for ordinal, shard in enumerate(context_shards):
+        record_testsuite_property(f"oi10_p7_1d_7_context_transport_{ordinal:02d}", shard)
+    record_testsuite_property("oi10_p7_1d_7_cycle_witness_transport", cycle_transport)
     record_testsuite_property("oi10_p7_1d_6_complete_summary", json.dumps(complete_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     for ordinal, shard in enumerate(complete_shards):
         record_testsuite_property(f"oi10_p7_1d_6_complete_transport_{ordinal:02d}", shard)
@@ -1506,7 +1512,7 @@ def verify_p7_1c_alias_population(root, mutation):
     objects = remaining_effect_objects(root, {"all": frozen}, historical)
     ledger, components = [], {}
     route_ledger, route_components = [], {}
-    boundary_rows, all_import_rows = [], []
+    boundary_rows, all_import_rows, import_context_rows = [], [], []
     sample_counts = {
         "graph_engine/model/semantic_graph.py": [101, 148, 33],
         "audit_engine/semantic_audit/graph/builder.py": [61, 101, 19],
@@ -1519,7 +1525,7 @@ def verify_p7_1c_alias_population(root, mutation):
         source = objects[row["blob"]]
         encoding, _ = tokenize.detect_encoding(io.BytesIO(source).readline)
         routes = []
-        boundary_rows.append(p7_1d_boundary_row(row["path"], row["blob"], source.decode(encoding), row["call_count"], all_import_rows=all_import_rows))
+        boundary_rows.append(p7_1d_boundary_row(row["path"], row["blob"], source.decode(encoding), row["call_count"], all_import_rows=all_import_rows, import_context_rows=import_context_rows))
         measured = alias_ledger_row(row["path"], row["blob"], source.decode(encoding), routes)
         route_row = ownership_route_ledger_row(row["path"], row["blob"], routes, measured)
         route_ledger.append(route_row)
@@ -1575,7 +1581,12 @@ def verify_p7_1c_alias_population(root, mutation):
     service_evidence = p7_1d_5_service_evidence(graph_payload["rows"])
     complete_summary, complete_shards, expanded_summary, expanded_transport = p7_1d_6_complete_evidence(
         boundary_rows, all_import_rows, dispositions, graph_payload)
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport
+    full = [row for shard in complete_shards for row in json.loads(decode_mutation_transport(json.loads(shard)))]
+    expanded = json.loads(decode_mutation_transport(json.loads(expanded_transport)))
+    expanded_reach_summary, expanded_reach_transport = p7_1d_7_expanded_reach(
+        expanded, json.loads(decode_mutation_transport(json.loads(reach_transport))))
+    context_summary, context_shards, cycle_transport = p7_1d_7_context_evidence(full, import_context_rows, expanded)
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -2851,8 +2862,10 @@ def p7_1d_from_base(path, node):
     return ".".join(base), "relative_path_hypothesis"
 
 
-def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=None):
+def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=None, import_context_rows=None):
     tree = ast.parse(source, filename=path)
+    parents = p7_1d_7_parent_index(tree) if import_context_rows is not None else None
+    contexts = {}
     selected, imports, calls = [], [], 0
     for node in ast.walk(tree):
         if isinstance(node, (ast.Import, ast.ImportFrom)):
@@ -2864,6 +2877,8 @@ def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=No
                 record = ["import", alias_span(node), ordinal, target, item.asname,
                           mode, family, [getattr(node, "level", 0), getattr(node, "module", None), item.name]]
                 imports.append(record)
+                if parents is not None:
+                    contexts[(tuple(record[1]), ordinal)] = p7_1d_7_import_context(node, parents)
                 if family != "other":
                     selected.append(record)
         elif isinstance(node, ast.Call):
@@ -2908,6 +2923,8 @@ def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=No
     assert selected_imports <= len(imports) and selected_calls <= calls
     if all_import_rows is not None:
         all_import_rows.append([path, blob, imports])
+    if import_context_rows is not None:
+        import_context_rows.append([path, blob, [[r[1], r[2], contexts[(tuple(r[1]), r[2])]] for r in imports]])
     return [path, blob, len(imports), calls, selected_imports, selected_calls,
             triage_digest(imports), selected]
 
@@ -4208,3 +4225,179 @@ def test_p7_1d_6_complete_import_shards_preserve_empty_rows_and_order():
     chunks = [json.loads(decode_mutation_transport(json.loads(e))) for e in envelopes]
     assert [len(chunk) for chunk in chunks] == [500, 500, 1]
     assert [row for chunk in chunks for row in chunk] == full
+
+
+# P7.1d.7: import ancestry is syntactic evidence, never runtime activation.
+P7_1D_7_SCOPES = {"FunctionDef", "AsyncFunctionDef", "ClassDef"}
+P7_1D_7_CONTROL = {"If", "Try", "TryStar", "ExceptHandler", "For", "AsyncFor",
+                    "While", "With", "AsyncWith", "Match", "match_case"}
+
+
+def p7_1d_7_parent_index(tree):
+    parents = {}
+    for parent in ast.walk(tree):
+        for field, value in ast.iter_fields(parent):
+            if isinstance(value, ast.AST):
+                parents[value] = (parent, field)
+            elif isinstance(value, list):
+                for child in value:
+                    if isinstance(child, ast.AST):
+                        parents[child] = (parent, field)
+    return parents
+
+
+def p7_1d_7_import_context(node, parents):
+    chain = []
+    while node in parents:
+        parent, field = parents[node]
+        kind = type(parent).__name__
+        if kind in P7_1D_7_SCOPES | P7_1D_7_CONTROL:
+            chain.append([kind, field, getattr(parent, "lineno", 0)])
+        node = parent
+    return list(reversed(chain))
+
+
+def p7_1d_7_context_role(chain):
+    scopes = [x[0] for x in chain if x[0] in P7_1D_7_SCOPES]
+    scope = ("function_local" if scopes[-1] in {"FunctionDef", "AsyncFunctionDef"} else "class_body") if scopes else "module_body"
+    controlled = any(x[0] in P7_1D_7_CONTROL for x in chain)
+    return scope + (":nested_control" if controlled else ":no_listed_control")
+
+
+def p7_1d_7_context_evidence(full, contexts, expanded):
+    assert triage_digest(full) == "74801a943bcb256960bdd60acea1f675a0fe94ec1c2a5b385d99160ad932395a"
+    assert triage_digest(expanded) == "822dd34476386a8b767034029c4c0ebed1e01f779b65eb1b596f7308c9308ce9"
+    assert [r[:2] for r in full] == [r[:2] for r in contexts] == [r[:2] for r in expanded["rows"]]
+    counts, matched_counts = Counter(), Counter()
+    path_index = {r[0]: i for i, r in enumerate(full)}
+    cyclic = [group for group in expanded["strong"] if len(group) > 1]
+    expected_arcs = {(i, j): count for i, row in enumerate(expanded["rows"]) for j, count in row[2]}
+    cycle_index = {i: k for k, group in enumerate(cyclic) for i in group}
+    cycle_witnesses, ledger, per_arc = [], [], Counter()
+    for i, (row, context_row) in enumerate(zip(full, contexts)):
+        path, blob, records = row
+        entries = context_row[2]
+        assert len(entries) == len(records)
+        assert [x[:2] for x in entries] == [[r[0][1], r[0][2]] for r in records]
+        local = []
+        for (record, role), (span, ordinal, chain) in zip(records, entries):
+            context_role = p7_1d_7_context_role(chain)
+            counts[context_role] += 1
+            local.append([span, ordinal, chain])
+            category, exact, base = role
+            candidates = exact if category in {"direct_module_path_candidate", "from_item_module_path_candidate"} else (
+                base if category in {"from_member_of_module_path_candidate", "star_from_module_path_candidate"} else [])
+            if len(candidates) != 1:
+                continue
+            j = path_index[candidates[0]]
+            matched_counts[context_role] += 1
+            per_arc[(i, j)] += 1
+            if i in cycle_index and cycle_index.get(j) == cycle_index[i]:
+                cycle_witnesses.append([i, j, record, role, chain])
+        ledger.append([path, blob, local])
+    assert dict(per_arc) == expected_arcs
+    assert sum(counts.values()) == 14219 and sum(matched_counts.values()) == 7493
+    assert len(ledger) == 1465 and len(cyclic) == 4 and len(cycle_index) == 13
+    witness_counts = Counter((r[0], r[1]) for r in cycle_witnesses)
+    assert dict(witness_counts) == {pair: value for pair, value in expected_arcs.items()
+                                  if pair[0] in cycle_index and cycle_index.get(pair[1]) == cycle_index[pair[0]]}
+    assert len(witness_counts) == 16 and len(cycle_witnesses) == 32
+    assert triage_digest(cycle_witnesses) == "148c5ee9529a91ca7f3f4661782adab9109dd7b7bb612dc95deafdce93830dd8"
+    assert Counter(p7_1d_7_context_role(r[-1]) for r in cycle_witnesses) == {
+        "module_body:no_listed_control": 19, "function_local:no_listed_control": 9,
+        "function_local:nested_control": 4}
+    context_shards = p7_1d_6_shard_import_rows(ledger)
+    assert len(context_shards) == 3
+    witness_raw = json.dumps(cycle_witnesses, ensure_ascii=True, separators=(",", ":")).encode("ascii")
+    witness_envelope = encode_mutation_transport(witness_raw)
+    assert decode_mutation_transport(witness_envelope) == witness_raw
+    summary = {"schema": "ae46/p7.1d.7/import-context/v1", "files": 1465,
+               "imports": 14219, "matched_internal_occurrences": 7493,
+               "import_ledger_sha256": triage_digest(full), "graph_sha256": triage_digest(expanded),
+               "context_counts": dict(counts), "matched_context_counts": dict(matched_counts),
+               "context_ledger_sha256": triage_digest(ledger),
+               "shard_sha256": [json.loads(e)["sha256"] for e in context_shards],
+               "cycle_components": len(cyclic), "cycle_vertices": len(cycle_index),
+               "cycle_distinct_arcs": len(witness_counts), "cycle_occurrences": len(cycle_witnesses),
+               "cycle_witness_sha256": triage_digest(cycle_witnesses),
+               "runtime_activation_proven": False}
+    return summary, context_shards, json.dumps(witness_envelope, sort_keys=True, separators=(",", ":"))
+
+
+def p7_1d_7_expanded_reach(expanded, prior, backends=("networkx", "scipy", "igraph")):
+    assert triage_digest(expanded) == "822dd34476386a8b767034029c4c0ebed1e01f779b65eb1b596f7308c9308ce9"
+    assert triage_digest(prior) == "7297ba1bf7665f7b3dbaa0fd20507d8ab92a30cab2cccfc1312f7eab4ebbb777"
+    n = len(expanded["rows"])
+    arcs = p7_1d_5_arcs(expanded["rows"])
+    assert n == 1465 and len(arcs) == 3519
+    reach = p7_1d_5_reference_reach(n, arcs)
+    for backend in backends:
+        assert p7_1d_5_native_reach(backend, n, arcs) == reach
+    assert len(prior) == len(reach)
+    for old, new in zip(prior, reach):
+        assert old[0] == new[0]
+        assert set(old[1]) <= set(new[1]) and set(old[2]) <= set(new[2])
+    pairs = {(i, j) for i, out, _ in reach for j in out}
+    assert pairs == {(j, i) for i, _, inc in reach for j in inc}
+    assert len(pairs) == 35360 and set(arcs) <= pairs
+    assert p7_1d_4_partition_canonical({tuple(sorted([i] + sorted(set(out) & set(inc))))
+                                        for i, out, inc in reach}) == expanded["strong"]
+    assert sum(bool(out) for _, out, _ in reach) == 1044
+    assert sum(bool(inc) for _, _, inc in reach) == 587
+    assert max(len(out) for _, out, _ in reach) == 115
+    assert max(len(inc) for _, _, inc in reach) == 591
+    assert triage_digest(reach) == "cecf592b4a107a71a42bea569352766d12aa2725cab5a28c347b023c8be95019"
+    raw = json.dumps(reach, ensure_ascii=True, separators=(",", ":")).encode("ascii")
+    envelope = encode_mutation_transport(raw)
+    assert decode_mutation_transport(envelope) == raw
+    summary = {"schema": "ae46/p7.1d.7/expanded-reachability/v1",
+               "graph_sha256": triage_digest(expanded), "prior_reach_sha256": triage_digest(prior),
+               "vertices": n, "arcs": len(arcs), "reachable_pairs": len(pairs),
+               "additional_reachable_pairs": len(pairs) - sum(len(r[1]) for r in prior),
+               "non_direct_reachable_pairs": len(pairs - set(arcs)),
+               "nonempty_forward": 1044, "nonempty_reverse": 587,
+               "max_forward": 115, "max_reverse": 591, "reach_sha256": triage_digest(reach),
+               "native_exact_reachability_parity": list(backends),
+               "runtime_import_resolution_proven": False}
+    return summary, json.dumps(envelope, sort_keys=True, separators=(",", ":"))
+
+
+def test_p7_1d_7_context_capture_and_scope_order():
+    source = """import os, sys
+if flag:
+    import a
+else:
+    import b
+def f():
+    try:
+        from pkg import c
+    except ImportError:
+        import d
+    class C:
+        import e
+        def m(self):
+            import z
+"""
+    captures, contexts = [], []
+    boundary = p7_1d_boundary_row("a.py", "a" * 40, source, 0,
+                                  all_import_rows=captures, import_context_rows=contexts)
+    assert boundary[2] == 8
+    assert [x[:2] for x in contexts[0][2]] == [[x[1], x[2]] for x in captures[0][2]]
+    chains = [r[2] for r in contexts[0][2]]
+    assert chains[:2] == [[], []]
+    assert chains[2] == [["If", "body", 2]] and chains[3] == [["If", "orelse", 2]]
+    assert chains[4] == [["FunctionDef", "body", 6], ["Try", "body", 7]]
+    assert chains[5][-2:] == [["Try", "handlers", 7], ["ExceptHandler", "body", 9]]
+    assert p7_1d_7_context_role(chains[6]) == "class_body:no_listed_control"
+    assert p7_1d_7_context_role(chains[7]) == "function_local:no_listed_control"
+
+
+def test_p7_1d_7_context_capture_preserves_all_existing_boundary_evidence():
+    source = "if flag:\n    from graph_engine import model\nimport os\n"
+    old = p7_1d_boundary_row("a.py", "b" * 40, source, 0)
+    contexts = []
+    new = p7_1d_boundary_row("a.py", "b" * 40, source, 0, import_context_rows=contexts)
+    assert old == new
+    assert len(contexts[0][2]) == 2
+    assert p7_1d_7_context_role(contexts[0][2][0][2]) == "module_body:nested_control"
+    assert p7_1d_7_context_role(contexts[0][2][1][2]) == "module_body:no_listed_control"
