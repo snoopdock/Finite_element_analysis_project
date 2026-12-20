@@ -519,7 +519,12 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_6_complete_summary", json.dumps(complete_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    for ordinal, shard in enumerate(complete_shards):
+        record_testsuite_property(f"oi10_p7_1d_6_complete_transport_{ordinal:02d}", shard)
+    record_testsuite_property("oi10_p7_1d_6_expanded_graph_summary", json.dumps(expanded_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    record_testsuite_property("oi10_p7_1d_6_expanded_graph_transport", expanded_transport)
     record_testsuite_property("oi10_p7_1d_5_reach_summary", json.dumps(reach_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     record_testsuite_property("oi10_p7_1d_5_reach_transport", reach_transport)
     record_testsuite_property("oi10_p7_1d_5_full_graph_service", json.dumps(service_evidence, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
@@ -1501,7 +1506,7 @@ def verify_p7_1c_alias_population(root, mutation):
     objects = remaining_effect_objects(root, {"all": frozen}, historical)
     ledger, components = [], {}
     route_ledger, route_components = [], {}
-    boundary_rows = []
+    boundary_rows, all_import_rows = [], []
     sample_counts = {
         "graph_engine/model/semantic_graph.py": [101, 148, 33],
         "audit_engine/semantic_audit/graph/builder.py": [61, 101, 19],
@@ -1514,7 +1519,7 @@ def verify_p7_1c_alias_population(root, mutation):
         source = objects[row["blob"]]
         encoding, _ = tokenize.detect_encoding(io.BytesIO(source).readline)
         routes = []
-        boundary_rows.append(p7_1d_boundary_row(row["path"], row["blob"], source.decode(encoding), row["call_count"]))
+        boundary_rows.append(p7_1d_boundary_row(row["path"], row["blob"], source.decode(encoding), row["call_count"], all_import_rows=all_import_rows))
         measured = alias_ledger_row(row["path"], row["blob"], source.decode(encoding), routes)
         route_row = ownership_route_ledger_row(row["path"], row["blob"], routes, measured)
         route_ledger.append(route_row)
@@ -1568,7 +1573,9 @@ def verify_p7_1c_alias_population(root, mutation):
     graph_payload = json.loads(decode_mutation_transport(json.loads(graph_transport)))
     reach_summary, reach_transport = p7_1d_5_reach_evidence(graph_payload)
     service_evidence = p7_1d_5_service_evidence(graph_payload["rows"])
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence
+    complete_summary, complete_shards, expanded_summary, expanded_transport = p7_1d_6_complete_evidence(
+        boundary_rows, all_import_rows, dispositions, graph_payload)
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -2844,7 +2851,7 @@ def p7_1d_from_base(path, node):
     return ".".join(base), "relative_path_hypothesis"
 
 
-def p7_1d_boundary_row(path, blob, source, expected_calls):
+def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=None):
     tree = ast.parse(source, filename=path)
     selected, imports, calls = [], [], 0
     for node in ast.walk(tree):
@@ -2899,6 +2906,8 @@ def p7_1d_boundary_row(path, blob, source, expected_calls):
     selected_imports = sum(r[0] == "import" for r in selected)
     selected_calls = len(selected) - selected_imports
     assert selected_imports <= len(imports) and selected_calls <= calls
+    if all_import_rows is not None:
+        all_import_rows.append([path, blob, imports])
     return [path, blob, len(imports), calls, selected_imports, selected_calls,
             triage_digest(imports), selected]
 
@@ -4036,3 +4045,166 @@ def test_p7_1d_5_service_graph_preserves_multiplicity_and_isolation():
     assert (edge.source_id, edge.target_id, edge.relation_type) == ("a.py", "b.py", "IMPORTS")
     assert edge.attributes == {"candidate_occurrences": 3}
     assert edge.metadata == {"scope": "lexical_import_candidate"}
+
+
+# P7.1d.6: extend the frozen census to every syntactic import alias occurrence.
+# All earlier selected records and graph properties remain separate and exact.
+def p7_1d_6_complete_import_rows(boundary_rows, all_import_rows):
+    assert [r[:2] for r in boundary_rows] == [r[:2] for r in all_import_rows]
+    assert len({r[0] for r in all_import_rows}) == len(all_import_rows)
+    index = p7_1d_3_module_index([r[0] for r in boundary_rows])
+    full, selected = [], []
+    for boundary, (path, blob, records) in zip(boundary_rows, all_import_rows):
+        assert len(records) == boundary[2]
+        assert triage_digest(records) == boundary[6]
+        assert all(r[0] == "import" for r in records)
+        assert len({(tuple(r[1]), r[2]) for r in records}) == len(records)
+        earlier = [r for r in boundary[7] if r[0] == "import"]
+        assert [r for r in records if r[6] != "other"] == earlier
+        annotated = [[r, p7_1d_3_import_role(r, index)] for r in records]
+        full.append([path, blob, annotated])
+        selected_records = [r for r in annotated if r[0][6] != "other"]
+        if selected_records:
+            selected.append([path, blob, selected_records])
+    return full, selected
+
+
+def p7_1d_6_shard_import_rows(full):
+    # Fixed file-count shards; do not omit a large row or enlarge the transport cap.
+    chunks = [full[i:i + 500] for i in range(0, len(full), 500)]
+    envelopes, restored = [], []
+    for chunk in chunks:
+        raw = json.dumps(chunk, ensure_ascii=True, separators=(",", ":")).encode("ascii")
+        envelope = encode_mutation_transport(raw)
+        decoded = decode_mutation_transport(envelope)
+        assert decoded == raw
+        restored.extend(json.loads(decoded))
+        envelopes.append(json.dumps(envelope, sort_keys=True, separators=(",", ":")))
+    assert restored == full
+    return envelopes
+
+
+def p7_1d_6_graph_extension(paths, full, selected):
+    original = p7_1d_4_file_graph(paths, selected)
+    expanded = p7_1d_4_file_graph(paths, full)
+    assert [r[:2] for r in original] == [r[:2] for r in expanded]
+    for old, new in zip(original, expanded):
+        counts = dict(new[2])
+        assert all(counts.get(j, 0) >= count for j, count in old[2])
+        excluded = dict(new[3])
+        assert all(excluded.get(role, 0) >= count for role, count in old[3])
+    return original, expanded
+
+
+def p7_1d_6_complete_evidence(boundary_rows, all_import_rows, previous_selected, previous_graph):
+    assert triage_digest(boundary_rows) == P7_1D_2_LEDGER
+    assert len(boundary_rows) == 1465
+    full, selected = p7_1d_6_complete_import_rows(boundary_rows, all_import_rows)
+    assert selected == previous_selected
+    assert triage_digest(selected) == "a91ac8c617136f594e391f544f39270e472eb0482d610e5e94822d7161ffba47"
+    assert sum(len(row[2]) for row in full) == 14219
+    assert sum(bool(row[2]) for row in full) == 1362
+    assert sum(r[0][6] == "other" for row in full for r in row[2]) == 8248
+    assert sum(any(r[0][6] == "other" for r in row[2]) for row in full) == 1290
+    assert len(selected) == 704
+    roles, other_roles = Counter(), Counter()
+    for row in full:
+        for record, role in row[2]:
+            roles[role[0]] += 1
+            if record[6] == "other":
+                other_roles[role[0]] += 1
+    assert sum(roles.values()) == 14219 and sum(other_roles.values()) == 8248
+    envelopes = p7_1d_6_shard_import_rows(full)
+    assert len(envelopes) == 3
+    manifest = [{"ordinal": i, "files": len(full[i * 500:(i + 1) * 500]),
+                 "raw_sha256": json.loads(e)["sha256"], "raw_bytes": json.loads(e)["raw_bytes"]}
+                for i, e in enumerate(envelopes)]
+    original, expanded = p7_1d_6_graph_extension([r[:2] for r in boundary_rows], full, selected)
+    # JSON-normalize excluded occurrence tuples exactly as in the accepted graph.
+    assert json.loads(json.dumps(original)) == previous_graph["rows"]
+    n = len(expanded)
+    old_arcs = set(p7_1d_5_arcs(original))
+    arcs = p7_1d_5_arcs(expanded)
+    assert len(arcs) == len(set(arcs)) and old_arcs <= set(arcs)
+    internal = sum(count for row in expanded for _, count in row[2])
+    excluded = Counter()
+    for row in expanded:
+        excluded.update(dict(row[3]))
+    assert internal + sum(excluded.values()) == 14219
+    assert internal >= 5958
+    assert excluded["external_native_dependency_hint"] == 13
+    strong, weak = p7_1d_4_reference_partitions(n, arcs)
+    for backend in ("networkx", "scipy", "igraph"):
+        assert p7_1d_4_native_partitions(backend, n, arcs) == (strong, weak)
+    for partition in (strong, weak):
+        assert sorted(i for group in partition for i in group) == list(range(n))
+    # Adding arcs cannot split an old connected component.
+    for old_partition, new_partition in ((previous_graph["strong"], strong), (previous_graph["weak"], weak)):
+        membership = {i: k for k, group in enumerate(new_partition) for i in group}
+        assert all(len({membership[i] for i in group}) == 1 for group in old_partition)
+    touched = {i for arc in arcs for i in arc}
+    loops = {i for i, j in arcs if i == j}
+    cyclic = [group for group in strong if len(group) > 1 or group[0] in loops]
+    graph = {"rows": expanded, "strong": strong, "weak": weak}
+    raw = json.dumps(graph, ensure_ascii=True, separators=(",", ":")).encode("ascii")
+    graph_envelope = encode_mutation_transport(raw)
+    assert decode_mutation_transport(graph_envelope) == raw
+    summary = {"schema": "ae46/p7.1d.6/full-import-census/v1",
+               "boundary_ledger_sha256": P7_1D_2_LEDGER,
+               "selected_import_ledger_sha256": triage_digest(selected),
+               "complete_import_ledger_sha256": triage_digest(full),
+               "files": n, "files_with_imports": 1362, "files_without_imports": 103,
+               "previous_selected_imports": 5971, "additional_other_imports": 8248,
+               "files_with_other_imports": 1290, "total_imports": 14219,
+               "roles": dict(roles), "additional_other_roles": dict(other_roles),
+               "shards": manifest, "runtime_import_resolution_proven": False}
+    graph_summary = {"schema": "ae46/p7.1d.6/expanded-file-candidate-graph/v1",
+                     "previous_graph_sha256": triage_digest(previous_graph),
+                     "complete_import_ledger_sha256": triage_digest(full),
+                     "vertices": n, "internal_occurrences": internal,
+                     "excluded_occurrences": dict(excluded), "arcs": len(arcs),
+                     "additional_distinct_arcs": len(set(arcs) - old_arcs),
+                     "isolated_vertices": n - len(touched), "self_loops": len(loops),
+                     "strong_components": len(strong), "weak_components": len(weak),
+                     "cyclic_components": len(cyclic), "cyclic_vertices": sum(map(len, cyclic)),
+                     "graph_sha256": hashlib.sha256(raw).hexdigest(),
+                     "partition_sha256": triage_digest([strong, weak]),
+                     "native_partition_parity": ["networkx", "scipy", "igraph"],
+                     "runtime_import_resolution_proven": False}
+    return summary, envelopes, graph_summary, json.dumps(graph_envelope, sort_keys=True, separators=(",", ":"))
+
+
+def test_p7_1d_6_complete_import_capture_and_selected_preservation():
+    captures = []
+    code = "import os, graph_engine\nfrom pkg import helper as h\nfrom graph_engine import model\n"
+    boundary = p7_1d_boundary_row("a.py", "a" * 40, code, 0, all_import_rows=captures)
+    assert boundary[2:6] == [4, 0, 2, 0]
+    full, selected = p7_1d_6_complete_import_rows([boundary], captures)
+    assert len(full[0][2]) == 4 and len(selected[0][2]) == 2
+    assert [r[0][3] for r in full[0][2]] == ["os", "graph_engine", "pkg.helper", "graph_engine.model"]
+    assert full[0][2][2][0][4] == "h"
+    assert all(r[1][0].endswith("without_exact_module_path") for r in full[0][2])
+    # Original frozen digest is sensitive even to a previously unselected record.
+    bad = [[captures[0][0], captures[0][1], [list(r) for r in captures[0][2]]]]
+    bad[0][2][0][3] = "different"
+    p7_1c_expect_rejection(AssertionError, lambda: p7_1d_6_complete_import_rows([boundary], bad))
+
+
+def test_p7_1d_6_complete_import_projection_extends_selected_graph():
+    captures, boundary = [], []
+    for path, code in [("a.py", "import b\nfrom graph_engine import model\n"),
+                       ("b.py", "import a\n"), ("graph_engine/model.py", ""), ("isolated.py", "")]:
+        boundary.append(p7_1d_boundary_row(path, "a" * 40, code, 0, all_import_rows=captures))
+    full, selected = p7_1d_6_complete_import_rows(boundary, captures)
+    old, new = p7_1d_6_graph_extension([r[:2] for r in boundary], full, selected)
+    assert p7_1d_5_arcs(old) == [(0, 2)]
+    assert p7_1d_5_arcs(new) == [(0, 1), (0, 2), (1, 0)]
+    assert p7_1d_4_reference_partitions(4, p7_1d_5_arcs(new)) == ([[0, 1], [2], [3]], [[0, 1, 2], [3]])
+
+
+def test_p7_1d_6_complete_import_shards_preserve_empty_rows_and_order():
+    full = [[str(i) + ".py", "a" * 40, []] for i in range(1001)]
+    envelopes = p7_1d_6_shard_import_rows(full)
+    chunks = [json.loads(decode_mutation_transport(json.loads(e))) for e in envelopes]
+    assert [len(chunk) for chunk in chunks] == [500, 500, 1]
+    assert [row for chunk in chunks for row in chunk] == full
