@@ -519,7 +519,8 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_2_operation_dispositions", json.dumps(operation_dispositions, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     record_testsuite_property("oi10_p7_1d_1_boundary_summary", json.dumps(boundary_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     record_testsuite_property("oi10_p7_1d_1_boundary_transport", boundary_transport)
     encoded_alias_summary = json.dumps(alias_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
@@ -1552,7 +1553,9 @@ def verify_p7_1c_alias_population(root, mutation):
     assert (counts["occurrences"], counts["edges"], counts["calls"]) == (318153, 533504, 115634)
     route_summary, route_encoded = ownership_population_summary(route_ledger, ledger, route_components)
     boundary_summary, boundary_transport = p7_1d_boundary_evidence(boundary_rows, frozen)
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport
+    operation_dispositions = p7_1d_2_call_dispositions(
+        boundary_rows, lambda path, blob: objects[blob])
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -2970,3 +2973,286 @@ ordinary()
         pass
     else:
         raise AssertionError("altered call denominator accepted")
+
+
+# P7.1d.2: preserve the entire accepted boundary ledger; partition every
+# selected operation, not just operations suited to installed native libraries.
+P7_1D_2_LEDGER = "e8d332a5ce4bdd8821e87bf39ce34a312a4991bce88bf0ff830576c093c5f318"
+P7_1D_2_SNAPSHOT_HINTS = {
+    "audit_engine/semantic_audit/ae30/evaluator.py": ("_snapshot", 5),
+    "tests/semantic_audit/test_ae29_iterative_audit.py": ("base_snapshot", 12),
+    "tests/semantic_graph/test_ge01_domain_integration.py": ("view.snapshot", 1),
+}
+
+
+def p7_1d_2_local_snapshot_witness(source, path, record, expected):
+    tree = ast.parse(source, filename=path)
+    owners = [n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+              and n.lineno <= record[1][1] <= n.end_lineno]
+    owner = min(owners, key=lambda n: n.end_lineno - n.lineno)
+    calls = [n for n in ast.walk(owner) if isinstance(n, ast.Call) and alias_span(n) == record[1]]
+    assert len(calls) == 1 and p7_1d_dotted(calls[0].func) == record[4]
+    # Require a preceding direct function-body assignment to a snapshot
+    # producer, not a global spelling or a subsequent assignment.
+    assignments = [n for n in owner.body if isinstance(n, ast.Assign)
+                   and n.lineno < record[1][1]
+                   and any((isinstance(t, ast.Name) and t.id == "snap") or
+                           (isinstance(t, ast.Tuple) and t.elts and isinstance(t.elts[0], ast.Name)
+                            and t.elts[0].id == "snap") for t in n.targets)]
+    assert assignments
+    latest = assignments[-1]
+    assert isinstance(latest.value, ast.Call)
+    producer = p7_1d_dotted(latest.value.func)
+    if producer == "_accepted_iteration":
+        assert path == "audit_engine/semantic_audit/ae30/evaluator.py"
+        assert isinstance(latest.targets[0], ast.Tuple)
+        assert len(latest.value.args) == 1 and isinstance(latest.value.args[0], ast.Call)
+        assert p7_1d_dotted(latest.value.args[0].func) == expected
+        helper = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == producer)
+        ret = helper.body[-1]
+        assert isinstance(ret, ast.Return) and isinstance(ret.value, ast.Tuple)
+        assert isinstance(ret.value.elts[0], ast.Name) and ret.value.elts[0].id == helper.args.args[0].arg
+        return [owner.name, latest.lineno, producer + "(" + expected + ")"]
+    assert producer == expected
+    return [owner.name, latest.lineno, expected]
+
+
+def p7_1d_2_call_dispositions(rows, read_blob):
+    assert triage_digest(rows) == P7_1D_2_LEDGER
+    dispositions, counts, snapshot_counts = [], Counter(), Counter()
+    for path, blob, imports, calls, import_n, call_n, digest, records in rows:
+        local = []
+        source = None
+        for record in records:
+            if record[0] != "call":
+                continue
+            mode, family = record[5:7]
+            witness = None
+            if mode == "native_module_spelling" and path in P7_1D_2_SNAPSHOT_HINTS:
+                assert record[4] in {"snap.apply", "snap.to_payload", "snap.items"}
+                if source is None:
+                    raw = read_blob(path, blob)
+                    assert hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() == blob
+                    encoding, _ = tokenize.detect_encoding(io.BytesIO(raw).readline)
+                    source = raw.decode(encoding)
+                witness = p7_1d_2_local_snapshot_witness(
+                    source, path, record, P7_1D_2_SNAPSHOT_HINTS[path][0])
+                role = "snapshot_receiver_lexical_witness_not_native_snap"
+                snapshot_counts[path] += 1
+            elif mode == "native_module_spelling":
+                role = "native_module_spelling_unresolved_binding"
+            elif mode == "dynamic_import_or_probe_spelling":
+                role = ("native_dependency_import_or_probe_hint" if family.startswith("native_")
+                        else "other_or_unresolved_import_or_probe_hint")
+            elif mode == "generic_operation_receiver_hint":
+                role = "generic_receiver_operation_unresolved"
+            elif mode == "special_operation_spelling":
+                role = "special_operation_unresolved"
+            elif mode == "reflective_operation_spelling":
+                role = "reflective_operation_unresolved"
+            else:
+                raise AssertionError(mode)
+            local.append([record, role, witness])
+            counts[role] += 1
+        assert len(local) == call_n
+        if local:
+            dispositions.append([path, blob, local])
+    assert len(dispositions) == 90
+    assert sum(counts.values()) == 307
+    assert snapshot_counts == {k: v[1] for k, v in P7_1D_2_SNAPSHOT_HINTS.items()}
+    assert counts["snapshot_receiver_lexical_witness_not_native_snap"] == 18
+    assert counts["native_module_spelling_unresolved_binding"] == 4
+    assert triage_digest(dispositions) == "4e3933c69533d9d4b331ed289536139faf1c98af8ab14048540786d86b4e3066"
+    return {"schema": "ae46/p7.1d.2/operation-dispositions/v1",
+            "source_ledger_sha256": P7_1D_2_LEDGER, "files": 90, "calls": 307,
+            "counts": dict(counts), "rows": dispositions,
+            "digest": triage_digest(dispositions), "runtime_qualified_by_disposition": 0}
+
+
+def test_p7_1d_2_snapshot_witness_controls():
+    source = "def f():\n    snap = base_snapshot()\n    return snap.apply(x)\n"
+    row = p7_1d_boundary_row("control.py", "0" * 40, source, 2)
+    assert p7_1d_2_local_snapshot_witness(source, "control.py", row[7][0], "base_snapshot") == [
+        "f", 2, "base_snapshot"]
+    p7_1c_expect_rejection(AssertionError, lambda: p7_1d_2_local_snapshot_witness(
+        source.replace("base_snapshot()", "other_factory()"), "control.py", row[7][0], "base_snapshot"))
+
+
+def p7_1d_2_graph():
+    from audit_engine.semantic_audit.core.semantic_graph import SemanticNode, SemanticEdge
+    graph = p7_1c_4_small_graph()
+    graph.add_node(SemanticNode(node_id="isolated", entity_type="SoftwareModule"))
+    graph.add_edge(SemanticEdge(source_id="a", target_id="a", relation_type="USES",
+                                attributes={"ordinal": 2}, metadata={"origin": "p7.1d.2"}))
+    return graph
+
+
+def p7_1d_2_pipeline(backend):
+    from audit_engine.semantic_audit.graph.backend.backend_factory import BackendFactory
+    from audit_engine.semantic_audit.graph.backend.backend_pipeline import BackendPipeline
+    from audit_engine.semantic_audit.graph.backend.backend_selector import BackendSelectionPolicy
+    from audit_engine.semantic_audit.graph.backend.capability_registry import create_default_registry
+    from audit_engine.semantic_audit.graph.backend.execution_context import BackendExecutionContext
+    from audit_engine.semantic_audit.graph.analysis.identity import graph_fingerprint
+    graph = p7_1d_2_graph()
+    before = graph_fingerprint(graph)
+    registry = create_default_registry()
+    assert registry.get(backend)["capabilities"]["available"]
+    pipeline = BackendPipeline(BackendSelectionPolicy(registry), BackendFactory())
+    result = pipeline.execute({"directed": True}, BackendExecutionContext(graph, task_type="boundary_probe"),
+                              preferred_backend=backend)
+    adapter = result.output
+    assert result.backend == backend and result.metadata == {"task_type": "boundary_probe"}
+    assert result.summary()["lossless"] is (backend != "scipy")
+    assert result.provenance_records[0].to_dict()["backend"] == backend
+    assert result.transformation_records[0].to_dict()["operation"] == "backend_projection"
+    assert result.transformation_records[0].to_dict()["output_type"] == type(adapter).__name__
+    assert set(adapter.nodes()) == {"a", "b", "isolated"}
+    assert set(adapter.neighbors("a")) == {"a", "b"}
+    assert adapter.neighbors("isolated") == []
+    observed = adapter.iter_adjacent_edge_occurrences("a", "outgoing")
+    assert {e.occurrence_id for e in observed} == {0, 1, 2}
+    assert {(e.source_id, e.target_id, e.relation_type) for e in observed} == {
+        ("a", "b", "IMPORTS"), ("a", "b", "USES"), ("a", "a", "USES")}
+    loop = next(e for e in observed if e.occurrence_id == 2)
+    assert loop.attributes == {"ordinal": 2} and loop.metadata == {"origin": "p7.1d.2"}
+    assert {e.occurrence_id for e in adapter.iter_adjacent_edge_occurrences("a", "incoming")} == {2}
+    assert not adapter.iter_adjacent_edge_occurrences("isolated", "both")
+    native = adapter.export()
+    if backend == "networkx":
+        import networkx
+        assert isinstance(native, networkx.MultiDiGraph) and native.number_of_edges() == 3
+    elif backend == "scipy":
+        from scipy.sparse import csr_matrix
+        assert isinstance(native, csr_matrix) and native.shape == (3, 3) and int(native.sum()) == 3
+    else:
+        import igraph
+        assert isinstance(native, igraph.Graph) and native.vcount() == 3 and native.ecount() == 3
+    assert graph_fingerprint(graph) == before
+
+
+def test_p7_1d_2_pipeline_networkx():
+    p7_1d_2_pipeline("networkx")
+
+
+def test_p7_1d_2_pipeline_scipy():
+    p7_1d_2_pipeline("scipy")
+
+
+def test_p7_1d_2_pipeline_igraph():
+    p7_1d_2_pipeline("igraph")
+
+
+def p7_1d_2_consumer(backend):
+    from audit_engine.semantic_audit.graph.backend.networkx_traversal import NetworkXGraphTraversalEngine
+    from audit_engine.semantic_audit.graph.backend.adapter_traversal import NativeAdapterGraphTraversalEngine
+    graph = p7_1c_4_small_graph()
+    engine = (NetworkXGraphTraversalEngine(graph, verify_parity=True) if backend == "networkx"
+              else NativeAdapterGraphTraversalEngine(graph, backend, verify_parity=True))
+    try:
+        before = engine.native_execution_counter_snapshot()
+        result = engine.walk("a", direction="outgoing", max_depth=1)
+        after = engine.native_execution_counter_snapshot()
+        assert {(s.source_id, s.target_id, s.relation_type) for s in result.steps} == {
+            ("a", "b", "IMPORTS"), ("a", "b", "USES")}
+        assert after["native_adjacency_lookups"] > before["native_adjacency_lookups"]
+        assert after["native_edge_occurrences_read"] >= before["native_edge_occurrences_read"] + 2
+        meta = engine.result_metadata()
+        assert meta["computation_backend"] == backend
+        assert meta["backend_parity_status"] == "verified_against_reference_per_query"
+    finally:
+        if backend != "networkx":
+            engine.close()
+
+
+def test_p7_1d_2_consumer_networkx():
+    p7_1d_2_consumer("networkx")
+
+
+def test_p7_1d_2_consumer_scipy():
+    p7_1d_2_consumer("scipy")
+
+
+def test_p7_1d_2_consumer_igraph():
+    p7_1d_2_consumer("igraph")
+
+
+def test_p7_1d_2_projection_validator():
+    from audit_engine.semantic_audit.graph.backend.backend_benchmark import verify_projection
+    from audit_engine.semantic_audit.graph.backend.networkx_adapter import NetworkXAdapter
+    from audit_engine.semantic_audit.graph.backend.scipy_adapter import SciPyAdapter
+    graph = p7_1d_2_graph()
+    nx, sp = NetworkXAdapter(graph), SciPyAdapter(graph)
+    report = verify_projection(graph, nx, sp)
+    assert report["status"] == "verified" and report["multiedge_occurrences"] == 3
+    assert report["unique_pairs"] == 2 and report["self_loops"] == 1
+    sp.matrix.data[0] += 1
+    from audit_engine.semantic_audit.graph.backend.backend_benchmark import BenchmarkError
+    p7_1c_expect_rejection(BenchmarkError, lambda: verify_projection(graph, nx, sp))
+
+
+def test_p7_1d_2_unavailable_selection_and_optional_import(monkeypatch):
+    from audit_engine.semantic_audit.graph.backend import optional_backend_support as support
+    from audit_engine.semantic_audit.graph.backend.backend_selector import BackendSelectionPolicy
+    from audit_engine.semantic_audit.graph.backend.capability_registry import BackendCapabilityRegistry
+    from types import SimpleNamespace
+    import importlib
+    registry = BackendCapabilityRegistry()
+    registry.register("graph-tool", "GraphToolAdapter", {"available": False, "directed": True})
+    registry.register("snap", "SNAPAdapter", {"available": False, "directed": True})
+    selector = BackendSelectionPolicy(registry)
+    assert not selector.find_backends({"directed": True})
+    p7_1c_expect_rejection(ValueError, lambda: selector.select({"directed": True}, preferred_backend="snap"))
+    monkeypatch.setattr(support, "find_spec", lambda name: None)
+    assert not support.backend_available("snap")
+    original = importlib.import_module
+    def incompatible(name, *args, **kwargs):
+        return SimpleNamespace() if name == "snap" else original(name, *args, **kwargs)
+    monkeypatch.setattr(importlib, "import_module", incompatible)
+    p7_1c_expect_rejection(support.BackendUnavailableError, lambda: support.require_backend("snap"))
+
+
+def test_p7_1d_2_pipeline_failure_closes_owned_adapter():
+    from audit_engine.semantic_audit.graph.backend.backend_pipeline import BackendPipeline
+    from audit_engine.semantic_audit.graph.backend.execution_context import BackendExecutionContext
+    from types import SimpleNamespace
+    events = []
+    def fail():
+        events.append("loss_report")
+        raise ValueError("injected loss failure")
+    adapter = SimpleNamespace(loss_report=fail, close=lambda: events.append("close"))
+    pipeline = BackendPipeline(SimpleNamespace(select=lambda *a, **k: "controlled"),
+                               SimpleNamespace(create=lambda *a: adapter))
+    p7_1c_expect_rejection(ValueError, lambda: pipeline.execute({}, BackendExecutionContext(object())))
+    assert events == ["loss_report", "close"]
+
+
+def test_p7_1d_2_optional_factory_route_seam(monkeypatch):
+    # Actual factory selection code; no optional native library or worker is
+    # started. The module import and adapter constructor are controlled seams.
+    import importlib
+    from types import SimpleNamespace
+    from audit_engine.semantic_audit.graph.backend.backend_factory import BackendFactory
+    from audit_engine.semantic_audit.graph.backend.execution_context import BackendExecutionContext
+    prefix = "audit_engine.semantic_audit.graph.backend."
+    calls = []
+    witness = object()
+    original_import = importlib.import_module
+    def load(name, *args, **kwargs):
+        modules = {"graph_tool_adapter": "GraphToolAdapter",
+                   "snap_adapter": "SNAPAdapter",
+                   "snap_worker_adapter": "SNAPWorkerAdapter"}
+        suffix = name.removeprefix(prefix)
+        if name.startswith(prefix) and suffix in modules:
+            calls.append(name)
+            return SimpleNamespace(**{modules[suffix]: lambda graph: (name, graph)})
+        return original_import(name, *args, **kwargs)
+    monkeypatch.setattr(importlib, "import_module", load)
+    monkeypatch.delenv("AE32C_SNAP_WORKER_IMAGE", raising=False)
+    factory, context = BackendFactory(), BackendExecutionContext(witness)
+    assert factory.create("graph-tool", context) == (prefix + "graph_tool_adapter", witness)
+    assert factory.create("snap", context) == (prefix + "snap_adapter", witness)
+    monkeypatch.setenv("AE32C_SNAP_WORKER_IMAGE", "controlled-not-launched")
+    assert factory.create("snap", context) == (prefix + "snap_worker_adapter", witness)
+    p7_1c_expect_rejection(ValueError, lambda: factory.create("unknown", context))
+    assert calls == [prefix + x for x in ("graph_tool_adapter", "snap_adapter", "snap_worker_adapter")]
