@@ -519,7 +519,10 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_12_path_summary", json.dumps(path_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    for i, shard in enumerate(path_shards):
+        record_testsuite_property("oi10_p7_1d_12_path_transport_%02d" % i, shard)
     record_testsuite_property("oi10_p7_1d_11_caller_summary", json.dumps(caller_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     record_testsuite_property("oi10_p7_1d_11_owner_transport", owner_transport)
     for i, shard in enumerate(caller_shards):
@@ -1601,8 +1604,10 @@ def verify_p7_1c_alias_population(root, mutation):
     tier_summary, tier_transports = p7_1d_8_context_graph_evidence(full, import_context_rows, expanded, expanded_reach_rows)
     sensitivity_summary, sensitivity_transport = p7_1d_9_evidence(full, import_context_rows, expanded, expanded_reach_rows, json.loads(decode_mutation_transport(json.loads(tier_transports[1]))))
     joint_summary, joint_transport = p7_1d_10_evidence(expanded, json.loads(decode_mutation_transport(json.loads(sensitivity_transport))), expanded_reach_rows)
-    caller_summary, owner_transport, caller_shards = p7_1d_11_source_evidence(full, source_rows, json.loads(decode_mutation_transport(json.loads(sensitivity_transport))))
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards
+    sensitivity_payload = json.loads(decode_mutation_transport(json.loads(sensitivity_transport)))
+    caller_summary, owner_transport, caller_shards = p7_1d_11_source_evidence(full, source_rows, sensitivity_payload)
+    path_summary, path_shards = p7_1d_12_source_routes(full, import_context_rows, json.loads(decode_mutation_transport(json.loads(owner_transport))), [r for shard in caller_shards for r in json.loads(decode_mutation_transport(json.loads(shard)))], source_rows, sensitivity_payload)
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -5112,3 +5117,208 @@ def test_p7_1d_11_renamed_import_candidate_controls():
         ["target.py","b",[]],["other.py","c",[]]]
     result=p7_1d_11_alias_candidates(full,{(1,"f"):[0,1]},{r[0]:i for i,r in enumerate(full)})
     assert result==[{"renamed":[[span,0,[0,1]]]}, {}, {}]
+
+
+# P7.1d.12: path-supported lexical caller routes. No runtime binding conclusion.
+def p7_1d_12_import_scope(chain, call_context):
+    from_functions = [c for c in chain if c[0] in {"FunctionDef","AsyncFunctionDef"}]
+    if from_functions:
+        nearest = from_functions[-1]
+        # A class body nested inside this function does not bind in that function.
+        if any(c[0]=="ClassDef" for c in chain[chain.index(nearest)+1:]):
+            return None
+        owner = call_context[1]
+        return "same_callable_body_hint" if owner and owner[:2]==[nearest[0],nearest[2]] else None
+    if any(c[0]=="ClassDef" for c in chain):
+        return None
+    return "module_scope_hint"
+
+
+def p7_1d_12_import_routes(full, contexts, owner_payload):
+    assert [r[:2] for r in full]==[r[:2] for r in contexts]
+    file_index = {r[0]:i for i,r in enumerate(full)}
+    direct = {}
+    for k,(i,kind,line,d) in enumerate(owner_payload["owners"]):
+        if not d[2]:
+            direct.setdefault((i,d[1]),[]).append(k)
+    output = []
+    for row,ctx in zip(full,contexts):
+        index = {}
+        assert len(row[2])==len(ctx[2])
+        for (rec,role),(span,ordinal,chain) in zip(row[2],ctx[2]):
+            assert [rec[1],rec[2]]==[span,ordinal]
+            cat,exact,base=role
+            item=rec[-1][2]
+            if cat=="from_member_of_module_path_candidate" and len(base)==1:
+                for k in direct.get((file_index[base[0]],item),[]):
+                    index.setdefault(rec[4] or item,[]).append([k,"from_member_path",span,ordinal,chain])
+            elif cat in {"direct_module_path_candidate","from_item_module_path_candidate"} and len(exact)==1:
+                if cat=="direct_module_path_candidate":
+                    prefix=rec[4] or item
+                else:
+                    prefix=rec[4] or item
+                # Only one attribute beyond the explicitly imported module spelling:
+                # no inference through re-exports, packages or returned objects.
+                target=file_index[exact[0]]
+                for (i,name),ks in direct.items():
+                    if i==target:
+                        for k in ks:
+                            index.setdefault(prefix+"."+name,[]).append([k,"module_member_path",span,ordinal,chain])
+        output.append(index)
+    return output
+
+
+def p7_1d_12_routes(full, contexts, owner_payload, caller_rows):
+    assert [r[:2] for r in full]==[r[:2] for r in caller_rows]
+    assert triage_digest(owner_payload)=="a5fbffdb1302771942c83f79955604a1749f5adadfc6f7032e087a1af1fa8372"
+    assert triage_digest(caller_rows)=="a525067c35f8eee5f181271f38e9b287033908b6192396662b4b65444fe7db65"
+    owners=owner_payload["owners"]
+    name_ids={name:ids for name,ids,_ in owner_payload["names"]}
+    by_file={}
+    for k,(i,kind,line,d) in enumerate(owners):
+        by_file.setdefault(i,[]).append((k,kind,line,d))
+    imports=p7_1d_12_import_routes(full,contexts,owner_payload)
+    result=[]
+    for i, old in enumerate(caller_rows):
+        rows=[]
+        for c,direct,alias in old[-1]:
+            span,dotted,terminal,context=c
+            routes=[]
+            if dotted and "." not in dotted:
+                for k,kind,line,d in by_file.get(i,[]):
+                    if d[1]!=dotted:
+                        continue
+                    if not d[2]:
+                        routes.append([k,"same_file_module_definition",d[0]])
+                    elif (d[2][-1][0] in {"FunctionDef","AsyncFunctionDef"} and context[1]
+                          and context[1][:2]==d[2][-1][:2] and d[2][-1][3]=="body"):
+                        routes.append([k,"same_enclosing_callable_definition",d[0]])
+                    if (not d[2] or d[2][-1][0] in {"FunctionDef","AsyncFunctionDef"}) and context[1] and context[1]==[kind,line,d[1]]:
+                        routes.append([k,"same_callable_recursion_spelling",d[0]])
+            for k,kind,ispan,ordinal,chain in imports[i].get(dotted,[]):
+                scope=p7_1d_12_import_scope(chain,context)
+                if scope:
+                    routes.append([k,kind,ispan,ordinal,scope,ispan[1]<=span[1],chain])
+            target_ids=sorted({r[0] for r in routes})
+            rows.append([span,dotted,terminal,name_ids.get(terminal,[]),target_ids,routes])
+        result.append([*old[:2],rows])
+    assert sum(len(r[2]) for r in result)==5601
+    return result
+
+
+def p7_1d_12_receiver_routes(owner_payload, caller_rows, source_rows):
+    assert [r[:2] for r in caller_rows]==[r[:2] for r in source_rows]
+    methods={}
+    for k,(i,kind,line,d) in enumerate(owner_payload["owners"]):
+        if d[2] and d[2][-1][0]=="ClassDef" and d[2][-1][3]=="body":
+            methods.setdefault((i,tuple(d[2][-1][:3]),d[1]),[]).append(k)
+    result=[]
+    for i,(old,src) in enumerate(zip(caller_rows,source_rows)):
+        defs={(d[0][0],d[0][1]):d for d in src[2]}
+        rows=[]
+        for c,_,_ in old[-1]:
+            span,dotted,terminal,ctx=c
+            if not (dotted and dotted.count(".")==1 and dotted.split(".")[0] in {"self","cls"} and ctx[1]):
+                continue
+            d=defs.get(tuple(ctx[1][:2]))
+            if d and d[2] and d[2][-1][0]=="ClassDef" and d[2][-1][3]=="body":
+                ids=methods.get((i,tuple(d[2][-1][:3]),terminal),[])
+                if ids:
+                    rows.append([span,dotted,d[0],d[2][-1],ids])
+        result.append([*old[:2],rows])
+    return result
+
+
+def p7_1d_12_source_routes(full,contexts,owner_payload,caller_rows,source_rows,sensitivity):
+    core=p7_1d_12_routes(full,contexts,owner_payload,caller_rows)
+    receiver=p7_1d_12_receiver_routes(owner_payload,caller_rows,source_rows)
+    summary=p7_1d_12_summary(core,receiver)
+    assert summary["core_sha256"]=="231f21719dac648a25d483e2fa0268d61e0b27f859cb89b44c026809223db23b"
+    assert summary["receiver_sha256"]=="3974910e8ea22d264420a72d0e275596ce8db5d4a49ff955d3da7541647085b9"
+    assert triage_digest(sensitivity)=="ca979495b0a0046e640a4052f684c1a10bcd53240be638c8c4c92e0ebe30dea8"
+    support=Counter()
+    for r,rr in zip(core,receiver):
+        extra={tuple(c[0]):c[-1] for c in rr[2]}
+        for c in r[2]:
+            support.update(set(c[4])|set(extra.get(tuple(c[0]),[])))
+    cycle_arcs={(r[0],r[1]) for r in sensitivity["edge_removals"] if r[3]}
+    cycle_owners=sorted({r[4] for r in owner_payload["occurrences"] if (r[0],r[1]) in cycle_arcs})
+    assert len(support)==61 and len(cycle_owners)==7 and sum(k in support for k in cycle_owners)==4
+    summary["owner_support_counts"]=[support[k] for k in range(len(owner_payload["owners"]))]
+    summary["supported_owner_count"]=len(support)
+    summary["cycle_owner_support"]=[[k,support[k]] for k in cycle_owners]
+    summary["supported_files"]=sum(bool(any(c[4] for c in r[2]) or rr[2]) for r,rr in zip(core,receiver))
+    assert summary["supported_files"]==80
+    assert [r[:2] for r in core]==[r[:2] for r in receiver]
+    payload=[[r[0],r[1],r[2],s[2]] for r,s in zip(core,receiver)]
+    shards=p7_1d_6_shard_import_rows(payload)
+    assert len(shards)==3
+    summary["shard_sha256"]=[json.loads(e)["sha256"] for e in shards]
+    return summary,shards
+
+
+def p7_1d_12_summary(core,receiver):
+    counts=Counter()
+    route_counts=Counter()
+    for row,rr in zip(core,receiver):
+        extras={tuple(r[0]):r[-1] for r in rr[2]}
+        assert len(extras)==len(rr[2])
+        for span,dotted,terminal,name_ids,ids,routes in row[2]:
+            receiver_ids=extras.get(tuple(span),[])
+            targets=set(ids)|set(receiver_ids)
+            counts["candidate_calls"]+=1
+            counts["path_supported_calls"]+=bool(ids)
+            counts["receiver_supported_calls"]+=bool(receiver_ids)
+            counts["supported_calls"]+=bool(targets)
+            counts["single_supported_identity"]+=len(targets)==1
+            counts["multiple_supported_identities"]+=len(targets)>1
+            counts["no_supported_identity"]+=not targets
+            counts["name_only_multiple_ids"]+=not targets and len(name_ids)>1
+            route_counts.update(r[1] for r in routes)
+            if receiver_ids:
+                route_counts["same_class_receiver_spelling"]+=len(receiver_ids)
+    assert counts["candidate_calls"]==5601
+    assert counts["supported_calls"]+counts["no_supported_identity"]==5601
+    summary={"schema":"ae46/p7.1d.12/path-supported-caller-routes/v1",
+             "vertices":len(core),"counts":dict(counts),"routes":dict(route_counts),
+             "core_sha256":triage_digest(core),"receiver_sha256":triage_digest(receiver),
+             "binding_resolved":False,"runtime_activation_proven":False}
+    return summary
+
+
+def test_p7_1d_12_import_scope_controls():
+    span=["Call",10,0,10,5]
+    context=["function_body",["FunctionDef",8,"f"],[],False,False]
+    assert p7_1d_12_import_scope([],context)=="module_scope_hint"
+    assert p7_1d_12_import_scope([["FunctionDef","body",8]],context)=="same_callable_body_hint"
+    assert p7_1d_12_import_scope([["FunctionDef","body",7]],context) is None
+    assert p7_1d_12_import_scope([["ClassDef","body",3]],context) is None
+    assert p7_1d_12_import_scope([["FunctionDef","body",8],["ClassDef","body",9]],context) is None
+
+
+def test_p7_1d_12_module_path_and_alias_controls():
+    d=[["FunctionDef",2,0,3,7],"f",[]]
+    owners={"owners":[[1,"FunctionDef",2,d]]}
+    def imp(kind,item,alias,role):
+        span=[kind,1,0,1,22]
+        return [["import",span,0,"pkg.mod",alias,"absolute_spelling","other",[0,None,item]],role]
+    a=imp("Import","pkg.mod",None,["direct_module_path_candidate",["pkg/mod.py"],[]])
+    b=imp("ImportFrom","f","alias",["from_member_of_module_path_candidate",[],["pkg/mod.py"]])
+    full=[["caller.py","a",[a,b]],["pkg/mod.py","b",[]]]
+    ctx=[["caller.py","a",[[r[0][1],r[0][2],[]] for r in [a,b]]],["pkg/mod.py","b",[]]]
+    routes=p7_1d_12_import_routes(full,ctx,owners)[0]
+    assert set(routes)=={"pkg.mod.f","alias"}
+    assert routes["pkg.mod.f"][0][:2]==[0,"module_member_path"]
+    assert routes["alias"][0][:2]==[0,"from_member_path"]
+
+
+def test_p7_1d_12_receiver_class_identity_controls():
+    lineage=[["ClassDef",1,"A","body"]]
+    owner=[0,"FunctionDef",2,[["FunctionDef",2,4,3,12],"target",lineage]]
+    c=["Call",6,8,6,21]
+    ctx=["function_body",["FunctionDef",5,"caller"],[],False,False]
+    old=[["a.py","a",[[[c,"self.target","target",ctx],1,0]]]]
+    def caller(classname):
+        return [["a.py","a",[[["FunctionDef",5,4,6,21],"caller",[["ClassDef",1,classname,"body"]]]],[]]]
+    assert p7_1d_12_receiver_routes({"owners":[owner]},old,caller("A"))[0][2][0][-1]==[0]
+    assert not p7_1d_12_receiver_routes({"owners":[owner]},old,caller("B"))[0][2]
