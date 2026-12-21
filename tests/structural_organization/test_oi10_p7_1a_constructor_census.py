@@ -519,7 +519,11 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_11_caller_summary", json.dumps(caller_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    record_testsuite_property("oi10_p7_1d_11_owner_transport", owner_transport)
+    for i, shard in enumerate(caller_shards):
+        record_testsuite_property("oi10_p7_1d_11_caller_transport_%02d" % i, shard)
     record_testsuite_property("oi10_p7_1d_10_joint_summary", json.dumps(joint_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     record_testsuite_property("oi10_p7_1d_10_joint_transport", joint_transport)
     record_testsuite_property("oi10_p7_1d_9_sensitivity_summary", json.dumps(sensitivity_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
@@ -1519,7 +1523,7 @@ def verify_p7_1c_alias_population(root, mutation):
     objects = remaining_effect_objects(root, {"all": frozen}, historical)
     ledger, components = [], {}
     route_ledger, route_components = [], {}
-    boundary_rows, all_import_rows, import_context_rows = [], [], []
+    boundary_rows, all_import_rows, import_context_rows, source_rows = [], [], [], []
     sample_counts = {
         "graph_engine/model/semantic_graph.py": [101, 148, 33],
         "audit_engine/semantic_audit/graph/builder.py": [61, 101, 19],
@@ -1532,7 +1536,7 @@ def verify_p7_1c_alias_population(root, mutation):
         source = objects[row["blob"]]
         encoding, _ = tokenize.detect_encoding(io.BytesIO(source).readline)
         routes = []
-        boundary_rows.append(p7_1d_boundary_row(row["path"], row["blob"], source.decode(encoding), row["call_count"], all_import_rows=all_import_rows, import_context_rows=import_context_rows))
+        boundary_rows.append(p7_1d_boundary_row(row["path"], row["blob"], source.decode(encoding), row["call_count"], all_import_rows=all_import_rows, import_context_rows=import_context_rows, source_rows=source_rows))
         measured = alias_ledger_row(row["path"], row["blob"], source.decode(encoding), routes)
         route_row = ownership_route_ledger_row(row["path"], row["blob"], routes, measured)
         route_ledger.append(route_row)
@@ -1597,7 +1601,8 @@ def verify_p7_1c_alias_population(root, mutation):
     tier_summary, tier_transports = p7_1d_8_context_graph_evidence(full, import_context_rows, expanded, expanded_reach_rows)
     sensitivity_summary, sensitivity_transport = p7_1d_9_evidence(full, import_context_rows, expanded, expanded_reach_rows, json.loads(decode_mutation_transport(json.loads(tier_transports[1]))))
     joint_summary, joint_transport = p7_1d_10_evidence(expanded, json.loads(decode_mutation_transport(json.loads(sensitivity_transport))), expanded_reach_rows)
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport
+    caller_summary, owner_transport, caller_shards = p7_1d_11_source_evidence(full, source_rows, json.loads(decode_mutation_transport(json.loads(sensitivity_transport))))
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -2873,9 +2878,10 @@ def p7_1d_from_base(path, node):
     return ".".join(base), "relative_path_hypothesis"
 
 
-def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=None, import_context_rows=None):
+def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=None, import_context_rows=None, source_rows=None):
     tree = ast.parse(source, filename=path)
-    parents = p7_1d_7_parent_index(tree) if import_context_rows is not None else None
+    parents = p7_1d_7_parent_index(tree) if import_context_rows is not None or source_rows is not None else None
+    activation_defs, activation_calls = [], []
     contexts = {}
     selected, imports, calls = [], [], 0
     for node in ast.walk(tree):
@@ -2892,8 +2898,12 @@ def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=No
                     contexts[(tuple(record[1]), ordinal)] = p7_1d_7_import_context(node, parents)
                 if family != "other":
                     selected.append(record)
+        elif isinstance(node, (ast.FunctionDef,ast.AsyncFunctionDef)) and source_rows is not None:
+            activation_defs.append(p7_1d_11_definition(node, parents))
         elif isinstance(node, ast.Call):
             calls += 1
+            if source_rows is not None:
+                activation_calls.append(p7_1d_11_call_row(node, parents))
             callee = p7_1d_dotted(node.func)
             terminal = (callee.rsplit(".", 1)[-1] if callee else
                         node.func.attr if isinstance(node.func, ast.Attribute) else None)
@@ -2936,6 +2946,11 @@ def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=No
         all_import_rows.append([path, blob, imports])
     if import_context_rows is not None:
         import_context_rows.append([path, blob, [[r[1], r[2], contexts[(tuple(r[1]), r[2])]] for r in imports]])
+    if source_rows is not None:
+        assert len(activation_calls)==calls
+        activation_defs.sort(key=lambda d:d[0][1:])
+        activation_calls.sort(key=lambda c:c[0][1:])
+        source_rows.append([path,blob,activation_defs,activation_calls])
     return [path, blob, len(imports), calls, selected_imports, selected_calls,
             triage_digest(imports), selected]
 
@@ -4902,3 +4917,198 @@ def test_p7_1d_10_all_pairs_match_brute_force_with_three_alternatives():
         expected.append([e,f,len(loss),sorted(map(list,extra))])
     assert joint["pairs"] == expected
     assert [0,4] not in joint["newly_sensitive"]
+
+
+# P7.1d.11: syntactic call/definition census, not Python name binding or execution.
+def p7_1d_11_call_context(node, parents):
+    owner = None
+    class_body = False
+    headers = []
+    generator = False
+    controlled = False
+    while node in parents:
+        parent, field = parents[node]
+        kind = type(parent).__name__
+        if isinstance(parent, (ast.FunctionDef,ast.AsyncFunctionDef,ast.Lambda)):
+            if field == "body":
+                if owner is None:
+                    owner = [kind,parent.lineno,getattr(parent,"name",None)]
+            else:
+                headers.append([kind,parent.lineno,field])
+        elif isinstance(parent,ast.ClassDef):
+            if field == "body":
+                class_body = True
+            else:
+                headers.append([kind,parent.lineno,field])
+        if isinstance(parent,ast.GeneratorExp):
+            generator = True
+        if kind in P7_1D_7_CONTROL:
+            controlled = True
+        node = parent
+    region = ("lambda_body" if owner and owner[0]=="Lambda" else "function_body" if owner else
+              "class_body_no_callable_body" if class_body else "module_or_definition_expression")
+    return [region,owner,headers,generator,controlled]
+
+
+def p7_1d_11_definition(node, parents):
+    lineage = []
+    cursor = node
+    while cursor in parents:
+        parent, field = parents[cursor]
+        if isinstance(parent,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef)):
+            lineage.append([type(parent).__name__,parent.lineno,parent.name,field])
+        cursor = parent
+    return [alias_span(node),node.name,list(reversed(lineage))]
+
+
+def p7_1d_11_call_row(node, parents):
+    dotted = p7_1d_dotted(node.func)
+    terminal = (dotted.rsplit(".",1)[-1] if dotted else
+                node.func.attr if isinstance(node.func,ast.Attribute) else None)
+    return [alias_span(node),dotted,terminal,p7_1d_11_call_context(node,parents)]
+
+
+def p7_1d_11_alias_candidates(full,direct_definitions,file_index):
+    aliases = []
+    for row in full:
+        local = {}
+        for record,role in row[2]:
+            category,exact,base = role
+            if (category=="from_member_of_module_path_candidate" and len(base)==1 and
+                    record[4] and record[4]!=record[-1][2]):
+                matches = direct_definitions.get((file_index[base[0]],record[-1][2]),[])
+                if matches:
+                    local.setdefault(record[4],[]).append([record[1],record[2],matches])
+        aliases.append(local)
+    return aliases
+
+
+def p7_1d_11_source_evidence(full, source_rows, sensitivity):
+    assert [r[:2] for r in full] == [r[:2] for r in source_rows]
+    assert triage_digest(sensitivity) == "ca979495b0a0046e640a4052f684c1a10bcd53240be638c8c4c92e0ebe30dea8"
+    owners, occurrence_owners = {}, []
+    definitions_by_name = Counter()
+    definitions = []
+    for path,blob,defs,calls in source_rows:
+        index = {(d[0][0],d[0][1]):d for d in defs}
+        assert len(index) == len(defs)
+        definitions.append(index)
+        definitions_by_name.update(d[1] for d in defs)
+    for i,j,record,role,chain in sensitivity["function_occurrences"]:
+        scopes = [c for c in chain if c[0] in {"FunctionDef","AsyncFunctionDef"}]
+        assert scopes and all(c[1]=="body" for c in scopes)
+        scope = scopes[-1]
+        key = (i,scope[0],scope[2])
+        d = definitions[i][key[1:]]
+        assert d[0][1] <= record[1][1] <= d[0][3]
+        owners[key] = d
+        occurrence_owners.append([i,j,record[1],record[2],list(key)])
+    ids = {key:k for k,key in enumerate(sorted(owners))}
+    owner_rows = [[*key,owners[key]] for key in sorted(owners)]
+    occurrence_rows = [[*r[:4],ids[tuple(r[4])]] for r in occurrence_owners]
+    names = {d[1] for d in owners.values()}
+    assert len(owners)==278 and len(names)==269
+    assert triage_digest([owner_rows,occurrence_rows]) == "cb254662bf8b382bf2a23f58d6dd5f56d0e107008306f8a3b6374cd61f8e9b18"
+    name_index = {name:[k for k,r in enumerate(owner_rows) if r[3][1]==name] for name in sorted(names)}
+    # Aliased from-imports are file-scoped spelling candidates only, not binding proof.
+    file_index = {r[0]:i for i,r in enumerate(full)}
+    direct_definitions = {}
+    for key,k in ids.items():
+        d = owners[key]
+        if not d[2]:
+            direct_definitions.setdefault((key[0],d[1]),[]).append(k)
+    aliases = p7_1d_11_alias_candidates(full,direct_definitions,file_index)
+    counts, matched, ledger = Counter(), Counter(), []
+    for i,(path,blob,defs,calls) in enumerate(source_rows):
+        assert len({tuple(c[0]) for c in calls})==len(calls)
+        regions = Counter(c[3][0] for c in calls)
+        counts.update(regions)
+        candidates = []
+        for c in calls:
+            direct = c[2] in names
+            alias = c[1] in aliases[i]  # bare name only; dotted access not assumed equivalent
+            if direct or alias:
+                candidates.append([c,int(direct),int(alias)])
+                matched[c[3][0]] += 1
+        ledger.append([path,blob,len(defs),triage_digest(defs),len(calls),
+                       dict(sorted(regions.items())),triage_digest(calls),aliases[i],candidates])
+    assert len(occurrence_rows)==473 and len(ledger)==1465
+    assert sum(counts.values())==115634
+    assert sum(matched.values())==sum(len(r[-1]) for r in ledger)
+    owner_payload = {"owners":owner_rows,"occurrences":occurrence_rows,
+                     "names":[[name,name_index[name],definitions_by_name[name]]
+                              for name in sorted(names)]}
+    raw = json.dumps(owner_payload,ensure_ascii=True,separators=(",",":")).encode("ascii")
+    env = encode_mutation_transport(raw)
+    assert decode_mutation_transport(env)==raw
+    shards = []
+    recovered = []
+    # Fixed 100-file chunks keep even the largest file group bounded.
+    for i in range(0,len(ledger),100):
+        raw = json.dumps(ledger[i:i+100],ensure_ascii=True,separators=(",",":")).encode("ascii")
+        e = encode_mutation_transport(raw)
+        assert decode_mutation_transport(e)==raw
+        recovered.extend(json.loads(raw))
+        shards.append(json.dumps(e,sort_keys=True,separators=(",",":")))
+    assert recovered==ledger and len(shards)==15
+    summary = {"schema":"ae46/p7.1d.11/lexical-caller-boundary/v1",
+               "vertices":len(ledger),"all_calls":sum(counts.values()),
+               "all_definitions":sum(r[2] for r in ledger),"call_regions":dict(counts),
+               "import_owner_definitions":len(owners),"owner_names":len(names),
+               "function_occurrences":len(occurrence_rows),"candidate_calls":sum(matched.values()),
+               "candidate_regions":dict(matched),"candidate_files":sum(bool(r[-1]) for r in ledger),
+               "alias_candidate_files":sum(bool(r[-2]) for r in ledger),
+               "owner_sha256":triage_digest(owner_payload),"ledger_sha256":triage_digest(ledger),
+               "shard_sha256":[json.loads(e)["sha256"] for e in shards],
+               "runtime_activation_proven":False,"binding_resolved":False}
+    return summary,json.dumps(env,sort_keys=True,separators=(",",":")),shards
+
+
+def test_p7_1d_11_header_body_and_nested_class_controls():
+    source = """@decorate()
+def f(x=default()):
+    class C(base()):
+        x=inside_class()
+        def method(self):
+            return inside_method()
+    return lambda x=lam_default(): lam_body()
+outside()
+"""
+    tree=ast.parse(source)
+    parents=p7_1d_7_parent_index(tree)
+    rows={r[2]:r[3] for r in (p7_1d_11_call_row(n,parents) for n in ast.walk(tree) if isinstance(n,ast.Call))}
+    assert rows["decorate"][0]==rows["default"][0]==rows["outside"][0]=="module_or_definition_expression"
+    assert rows["decorate"][2][0][2]=="decorator_list"
+    assert rows["default"][2][0][2]=="args"
+    assert rows["base"][1]==rows["inside_class"][1]==["FunctionDef",2,"f"]
+    assert rows["inside_method"][1]==["FunctionDef",5,"method"]
+    assert rows["lam_default"][1]==["FunctionDef",2,"f"]
+    assert rows["lam_body"][0]=="lambda_body"
+
+
+def test_p7_1d_11_definition_identity_and_deferred_expression_controls():
+    tree=ast.parse("""class A:
+    def f(self):
+        return (consume(x) for x in produce())
+class B:
+    async def f(self):
+        return consume(1)
+""")
+    parents=p7_1d_7_parent_index(tree)
+    defs=[p7_1d_11_definition(n,parents) for n in ast.walk(tree) if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))]
+    assert defs[0][1]==defs[1][1]=="f" and defs[0][2]!=defs[1][2]
+    calls=[p7_1d_11_call_row(n,parents) for n in ast.walk(tree) if isinstance(n,ast.Call)]
+    assert sum(c[3][3] for c in calls)==2  # generator region, not a claim of deferred execution
+    assert {c[3][1][0] for c in calls}=={"FunctionDef","AsyncFunctionDef"}
+
+def test_p7_1d_11_renamed_import_candidate_controls():
+    span=["ImportFrom",1,0,1,25]
+    def record(alias,role):
+        return [["import",span,0,"target.f",alias,"absolute_spelling","other",[0,"target","f"]],role]
+    full=[["caller.py","a",[
+        record("renamed",["from_member_of_module_path_candidate",[],["target.py"]]),
+        record("f",["from_member_of_module_path_candidate",[],["target.py"]]),
+        record("ambiguous",["from_member_of_module_path_candidate",[],["target.py","other.py"]])]],
+        ["target.py","b",[]],["other.py","c",[]]]
+    result=p7_1d_11_alias_candidates(full,{(1,"f"):[0,1]},{r[0]:i for i,r in enumerate(full)})
+    assert result==[{"renamed":[[span,0,[0,1]]]}, {}, {}]
