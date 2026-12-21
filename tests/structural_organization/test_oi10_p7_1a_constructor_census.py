@@ -519,7 +519,10 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_18_inheritance_summary", json.dumps(inheritance_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    for i, shard in enumerate(inheritance_shards):
+        record_testsuite_property("oi10_p7_1d_18_inheritance_transport_%02d" % i, shard)
     record_testsuite_property("oi10_p7_1d_17_instance_summary", json.dumps(instance_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     for i, shard in enumerate(instance_shards):
         record_testsuite_property("oi10_p7_1d_17_instance_transport_%02d" % i, shard)
@@ -1541,7 +1544,7 @@ def verify_p7_1c_alias_population(root, mutation):
     objects = remaining_effect_objects(root, {"all": frozen}, historical)
     ledger, components = [], {}
     route_ledger, route_components = [], {}
-    boundary_rows, all_import_rows, import_context_rows, source_rows, binding_rows, receiver_rows, factory_rows, argument_scans, instance_scans, constructor_scans = [], [], [], [], [], [], [], [], [], []
+    boundary_rows, all_import_rows, import_context_rows, source_rows, binding_rows, receiver_rows, factory_rows, argument_scans, instance_scans, constructor_scans, inheritance_scans = [], [], [], [], [], [], [], [], [], [], []
     sample_counts = {
         "graph_engine/model/semantic_graph.py": [101, 148, 33],
         "audit_engine/semantic_audit/graph/builder.py": [61, 101, 19],
@@ -1554,7 +1557,7 @@ def verify_p7_1c_alias_population(root, mutation):
         source = objects[row["blob"]]
         encoding, _ = tokenize.detect_encoding(io.BytesIO(source).readline)
         routes = []
-        boundary_rows.append(p7_1d_boundary_row(row["path"], row["blob"], source.decode(encoding), row["call_count"], all_import_rows=all_import_rows, import_context_rows=import_context_rows, source_rows=source_rows, binding_rows=binding_rows, receiver_rows=receiver_rows, factory_rows=factory_rows, argument_scans=argument_scans, instance_scans=instance_scans, constructor_scans=constructor_scans))
+        boundary_rows.append(p7_1d_boundary_row(row["path"], row["blob"], source.decode(encoding), row["call_count"], all_import_rows=all_import_rows, import_context_rows=import_context_rows, source_rows=source_rows, binding_rows=binding_rows, receiver_rows=receiver_rows, factory_rows=factory_rows, argument_scans=argument_scans, instance_scans=instance_scans, constructor_scans=constructor_scans, inheritance_scans=inheritance_scans))
         measured = alias_ledger_row(row["path"], row["blob"], source.decode(encoding), routes)
         route_row = ownership_route_ledger_row(row["path"], row["blob"], routes, measured)
         route_ledger.append(route_row)
@@ -1631,7 +1634,8 @@ def verify_p7_1c_alias_population(root, mutation):
     binding_ledger = [r for shard in binding_shards for r in json.loads(decode_mutation_transport(json.loads(shard)))]
     parameter_summary, parameter_shards = p7_1d_16_evidence(full, import_context_rows, owner_payload, binding_ledger, receiver_ledger, argument_scans)
     instance_summary, instance_shards = p7_1d_17_evidence(full, import_context_rows, binding_ledger, receiver_ledger, instance_scans, constructor_scans)
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards
+    inheritance_summary, inheritance_shards = p7_1d_18_evidence(full, import_context_rows, instance_scans, receiver_ledger, inheritance_scans)
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -2907,7 +2911,7 @@ def p7_1d_from_base(path, node):
     return ".".join(base), "relative_path_hypothesis"
 
 
-def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=None, import_context_rows=None, source_rows=None, binding_rows=None, receiver_rows=None, factory_rows=None, argument_scans=None, instance_scans=None, constructor_scans=None):
+def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=None, import_context_rows=None, source_rows=None, binding_rows=None, receiver_rows=None, factory_rows=None, argument_scans=None, instance_scans=None, constructor_scans=None, inheritance_scans=None):
     tree = ast.parse(source, filename=path)
     parents = p7_1d_7_parent_index(tree) if import_context_rows is not None or source_rows is not None else None
     activation_defs, activation_calls = [], []
@@ -3000,6 +3004,8 @@ def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=No
     if constructor_scans is not None:
         assert source_rows is not None
         constructor_scans.append(p7_1d_16_scan(path,blob,tree,parents,set(P7_1D_17_CONSTRUCTOR_SCAN_MAP.get(path,[]))))
+    if inheritance_scans is not None:
+        inheritance_scans.append(p7_1d_18_scan(path,blob,tree,parents,instance_scans[-1],receiver_rows[-1],path in P7_1D_18_SCAN_PATHS))
     return [path, blob, len(imports), calls, selected_imports, selected_calls,
             triage_digest(imports), selected]
 
@@ -7147,4 +7153,332 @@ def p7_1d_17_evidence(full,contexts,binding,receiver,instance_scans,constructor_
         shards.append(json.dumps(e,sort_keys=True,separators=(",",":")))
     assert recovered==payload and len(shards)==15
     summary["shard_sha256"]=[json.loads(e)["sha256"] for e in shards]
+    return summary,shards
+
+
+# P7.1d.18: explicit lexical base-class and bounded super candidates.
+def p7_1d_18_scan(path,blob,tree,parents,instance,receiver,include_catalog):
+    selected={tuple(c[0]):c for c in receiver[3] if c[3] and c[3][2]=="super"}
+    root=bool(instance[2] or selected)
+    if not include_catalog:
+        assert not root
+        return [path,blob,[],[],[],[]]
+    nodes=list(ast.walk(tree))
+    classes=sorted([n for n in nodes if isinstance(n,ast.ClassDef)],key=lambda n:alias_span(n)[1:])
+    ids={cls:i for i,cls in enumerate(classes)}
+    spans={tuple(alias_span(cls)):i for i,cls in enumerate(classes)}
+    catalog=[]
+    for cls in classes:
+        methods=[[alias_span(m),m.name,type(m).__name__,[p7_1d_dotted(d) for d in m.decorator_list]]
+                 for m in cls.body if isinstance(m,(ast.FunctionDef,ast.AsyncFunctionDef))]
+        catalog.append([alias_span(cls),cls.name,p7_1d_13_scope(cls,parents),
+                        [[alias_span(b),p7_1d_14_shape(b),p7_1d_11_call_context(b,parents)] for b in cls.bases],
+                        [p7_1d_dotted(d) for d in cls.decorator_list],
+                        [[k.arg,p7_1d_14_shape(k.value)] for k in cls.keywords],methods])
+    target_ids={spans[tuple(c[0])] for c in instance[2]}
+    supers=[]
+    seen=set()
+    if root:
+        for node in nodes:
+            if not isinstance(node,ast.Call) or not isinstance(node.func,ast.Attribute):
+                continue
+            obj=node.func.value
+            if not isinstance(obj,ast.Call) or p7_1d_dotted(obj.func)!="super":
+                continue
+            span=alias_span(node);key=tuple(span)
+            if key in selected:
+                seen.add(key)
+            cls,method=p7_1d_17_owner(node,parents)
+            ci=ids.get(cls)
+            if ci is not None:
+                target_ids.add(ci)
+            mode=p7_1d_17_method(method)[6] if method is not None else "outside_direct_class_method"
+            supers.append([span,node.func.attr,alias_span(obj),key in selected,
+                           ci,alias_span(method) if method is not None else None,
+                           mode,len(obj.args),len(obj.keywords)])
+    assert seen==set(selected)
+    supers.sort(key=lambda c:c[0][1:])
+    self_sites=[]
+    for row in instance[3]:
+        s,ci,mi,mode,*_=row
+        if ci is not None and s[2]=="self":
+            self_sites.append([s[0],s[1],spans[tuple(instance[2][ci][0])],mode])
+    return [path,blob,catalog,sorted(target_ids),supers,self_sites]
+
+
+def p7_1d_18_base_paths(full,contexts,scans):
+    assert [r[:2] for r in full]==[r[:2] for r in contexts]==[r[:2] for r in scans]
+    files={r[0]:i for i,r in enumerate(full)}
+    output=[]
+    for i,(row,ctx,scan) in enumerate(zip(full,contexts,scans)):
+        assert len(row[2])==len(ctx[2])
+        local=[]
+        for ci in scan[3]:
+            cls=scan[2][ci]
+            bases=[]
+            for span,shape,context in cls[3]:
+                spelling=shape[1]
+                routes=[]
+                if spelling and "." not in spelling:
+                    routes.append([i,spelling,"same_file_class_spelling",None,None,None])
+                if spelling:
+                    for (rec,role),(ispan,ordinal,chain) in zip(row[2],ctx[2]):
+                        assert [rec[1],rec[2]]==[ispan,ordinal]
+                        cat,exact,base=role
+                        item=rec[-1][2]
+                        target=None;name=None
+                        if cat=="from_member_of_module_path_candidate" and len(base)==1 and spelling==(rec[4] or item):
+                            target=files[base[0]];name=item
+                        elif cat in {"direct_module_path_candidate","from_item_module_path_candidate"} and len(exact)==1:
+                            prefix=(rec[4] or item)+"."
+                            if spelling.startswith(prefix) and "." not in spelling[len(prefix):]:
+                                target=files[exact[0]];name=spelling[len(prefix):]
+                        if target is not None:
+                            hint=p7_1d_12_import_scope(chain,context)
+                            if hint and ispan[3:]<=span[1:3]:
+                                routes.append([target,name,cat,ispan,ordinal,hint])
+                bases.append([span,shape,routes])
+            local.append([ci,bases])
+        output.append([*row[:2],local])
+    return output
+
+
+def p7_1d_18_project(scans,base_paths):
+    output=[]
+    for i,(scan,paths) in enumerate(zip(scans,base_paths)):
+        assert scan[:2]==paths[:2]
+        classes=scan[2]
+        base_rows=[]; lookup={}
+        for ci,bases in paths[2]:
+            cls=classes[ci]; resolved=[]; overrides=[]
+            for ordinal,(span,shape,routes) in enumerate(bases):
+                candidates=[]
+                for ri,(fi,name,kind,*_) in enumerate(routes):
+                    for bi,b in enumerate(scans[fi][2]):
+                        if b[1]!=name:
+                            continue
+                        if kind=="same_file_class_spelling":
+                            if bi==ci or b[0][3:]>span[1:3] or b[2] not in ([],cls[2]):
+                                continue
+                        elif b[2]:
+                            continue
+                        candidates.append([fi,bi,ri])
+                identities=sorted({tuple(c[:2]) for c in candidates})
+                unique=list(identities[0]) if len(identities)==1 else None
+                resolved.append([ordinal,candidates,unique])
+                if unique is not None:
+                    fi,bi=unique
+                    for mi,m in enumerate(cls[6]):
+                        for bmi,bm in enumerate(scans[fi][2][bi][6]):
+                            if m[1]==bm[1]:
+                                overrides.append([ordinal,fi,bi,mi,bmi])
+            lookup[ci]=resolved
+            base_rows.append([ci,resolved,overrides])
+        def method_candidates(ci,name):
+            if ci is None:
+                return []
+            result=[]
+            for ordinal,_,unique in lookup[ci]:
+                if unique is not None:
+                    fi,bi=unique
+                    result.extend([ordinal,fi,bi,mi] for mi,m in enumerate(scans[fi][2][bi][6]) if m[1]==name)
+            return result
+        self_rows=[]
+        for span,name,ci,mode in scan[5]:
+            local=[mi for mi,m in enumerate(classes[ci][6]) if m[1]==name]
+            self_rows.append([span,ci,local,method_candidates(ci,name)])
+        super_rows=[]
+        for span,name,_,selected,ci,owner,mode,args,kwargs in scan[4]:
+            candidates=method_candidates(ci,name)
+            eligible=(ci is not None and len(lookup[ci])==1 and len(candidates)==1
+                      and mode=="plain_instance_spelling" and args==kwargs==0)
+            super_rows.append([span,selected,ci,candidates,"single_explicit_base_method_candidate" if eligible else "unresolved_or_nonrestricted_form"])
+        output.append([*scan[:2],base_rows,self_rows,super_rows])
+    return output
+
+
+def p7_1d_18_counts(scans,paths,projected):
+    return {"files":len(scans),"root_files":sum(bool(r[3]) for r in scans),
+            "catalog_files":sum(bool(r[2]) for r in scans),
+            "catalog_classes":sum(len(r[2]) for r in scans),"target_classes":sum(len(r[3]) for r in scans),
+            "explicit_base_expressions":sum(len(b) for r in paths for _,b in r[2]),
+            "unique_base_candidates":sum(x[2] is not None for r in projected for _,b,_ in r[2] for x in b),
+            "override_spelling_links":sum(len(o) for r in projected for _,_,o in r[2]),
+            "self_sites":sum(len(r[3]) for r in projected),
+            "self_sites_with_base_candidates":sum(bool(s[3]) for r in projected for s in r[3]),
+            "super_sites":sum(len(r[4]) for r in projected),
+            "prior_selected_super_sites":sum(s[1] for r in projected for s in r[4]),
+            "single_base_super_candidates":sum(s[4]=="single_explicit_base_method_candidate" for r in projected for s in r[4])}
+
+def p7_1d_18_fixture(source):
+    tree=ast.parse(source)
+    parents=p7_1d_7_parent_index(tree)
+    calls=[n for n in ast.walk(tree) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)
+           and isinstance(n.func.value,ast.Call) and p7_1d_dotted(n.func.value.func)=="super"]
+    receiver=["a.py","a",[],[[alias_span(n),None,None,["Call",None,"super"]] for n in calls]]
+    return p7_1d_18_scan("a.py","a",tree,parents,["a.py","a",[],[]],receiver,True)
+
+
+def test_p7_1d_18_single_base_and_override():
+    scan=p7_1d_18_fixture("class A:\n def f(self): pass\nclass B(A):\n def f(self): return super().f()\n")
+    paths=p7_1d_18_base_paths([["a.py","a",[]]],[["a.py","a",[]]],[scan])
+    projected=p7_1d_18_project([scan],paths)
+    assert projected[0][2][0][1][0][2]==[0,0]
+    assert projected[0][2][0][2]==[[0,0,0,0,0]]
+    assert projected[0][4][0][4]=="single_explicit_base_method_candidate"
+
+
+def test_p7_1d_18_duplicate_and_multiple_bases():
+    scan=p7_1d_18_fixture("class A:\n def f(self): pass\nclass A:\n def f(self): pass\nclass B:\n def f(self): pass\nclass C(A,B):\n def f(self): return super().f()\n")
+    paths=p7_1d_18_base_paths([["a.py","a",[]]],[["a.py","a",[]]],[scan])
+    projected=p7_1d_18_project([scan],paths)
+    assert projected[0][2][0][1][0][2] is None
+    assert len(projected[0][2][0][1][0][1])==2
+    assert projected[0][4][0][4]=="unresolved_or_nonrestricted_form"
+
+
+def test_p7_1d_18_explicit_super_and_import_candidate():
+    scan=p7_1d_18_fixture("from b import A\nclass C(A):\n def f(self): return super(C,self).f()\n")
+    t=ast.parse("class A:\n def f(self): pass\n")
+    other=p7_1d_18_scan("b.py","b",t,p7_1d_7_parent_index(t),["b.py","b",[],[]],["b.py","b",[],[]],True)
+    ispan=["ImportFrom",1,0,1,15]
+    rec=["import",ispan,0,"b.A",None,"absolute_spelling","other",[0,"b","A"]]
+    full=[["a.py","a",[[rec,["from_member_of_module_path_candidate",[],["b.py"]]]]],["b.py","b",[]]]
+    ctx=[["a.py","a",[[ispan,0,[]]]],["b.py","b",[]]]
+    paths=p7_1d_18_base_paths(full,ctx,[scan,other])
+    projected=p7_1d_18_project([scan,other],paths)
+    assert projected[0][2][0][1][0][2]==[1,0]
+    assert projected[0][4][0][3]==[[0,1,0,0]]
+    assert projected[0][4][0][4]=="unresolved_or_nonrestricted_form"
+
+P7_1D_18_SCAN_PATHS = set([
+  "audit_engine/semantic_audit/ae01/source.py",
+  "audit_engine/semantic_audit/ae02/lifecycle.py",
+  "audit_engine/semantic_audit/ae12/analyze.py",
+  "audit_engine/semantic_audit/ae15/flow.py",
+  "audit_engine/semantic_audit/ae29/controller.py",
+  "audit_engine/semantic_audit/ae32b/evidence_tools.py",
+  "audit_engine/semantic_audit/ae32c/investigator.py",
+  "audit_engine/semantic_audit/core/semantic_graph.py",
+  "audit_engine/semantic_audit/epistemic/assurance_store.py",
+  "audit_engine/semantic_audit/epistemic/coverage_dossier.py",
+  "audit_engine/semantic_audit/epistemic/execution_obligation_reconciliation.py",
+  "audit_engine/semantic_audit/epistemic/qualification_consumer_gate.py",
+  "audit_engine/semantic_audit/epistemic/qualification_reconciliation_store.py",
+  "audit_engine/semantic_audit/epistemic/store.py",
+  "audit_engine/semantic_audit/epistemic/typed_evidence.py",
+  "audit_engine/semantic_audit/evolution/execution.py",
+  "audit_engine/semantic_audit/evolution/intent_execution.py",
+  "audit_engine/semantic_audit/graph/analysis/dependency.py",
+  "audit_engine/semantic_audit/graph/analysis/impact.py",
+  "audit_engine/semantic_audit/graph/analysis/intent_capture.py",
+  "audit_engine/semantic_audit/graph/analysis/path.py",
+  "audit_engine/semantic_audit/graph/analysis/structural.py",
+  "audit_engine/semantic_audit/graph/analysis/traversal.py",
+  "audit_engine/semantic_audit/graph/backend/adapter_interface.py",
+  "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+  "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+  "audit_engine/semantic_audit/graph/backend/scipy_adapter.py",
+  "audit_engine/semantic_audit/graph/persistent_domain_state.py",
+  "audit_engine/semantic_audit/graph/service.py",
+  "audit_engine/semantic_audit/high_assurance/external_solver.py",
+  "audit_engine/semantic_audit/high_assurance/validation_evidence_store.py",
+  "audit_engine/semantic_audit/high_assurance/verification_bridge.py",
+  "audit_engine/semantic_audit/rules/execution.py",
+  "audit_engine/semantic_audit/verification/__init__.py",
+  "docs/audit-engine/regression-campaign/profile_p6f1_workload.py",
+  "docs/audit-engine/regression-campaign/profile_p6f1b_workload.py",
+  "docs/audit-engine/regression-campaign/profile_p6f3c_workload.py",
+  "graph_engine/algorithms/bounded_traversal.py",
+  "graph_engine/model/semantic_graph.py",
+  "processing/document_quality_report.py",
+  "providers/cloudflare.py",
+  "providers/openai_compatible.py",
+  "scripts/audit_stage5_targeted.py",
+  "tests/semantic_audit/test_ae131_protected_contracts.py",
+  "tests/semantic_audit/test_ae32c_endpoint_negotiation.py",
+  "tests/semantic_audit/test_ae32c_final_shape_feedback.py",
+  "tests/semantic_audit/test_ae32c_investigator.py",
+  "tests/semantic_audit/test_ae32c_native_response_tool_integration.py",
+  "tests/semantic_audit/test_ae32c_operational_failure_modes.py",
+  "tests/semantic_audit/test_ae32c_patch4_incident_evaluation.py",
+  "tests/semantic_audit/test_ae32c_phase_e1_reliability.py",
+  "tests/semantic_audit/test_ae32c_phase_e2_coverage.py",
+  "tests/semantic_audit/test_ae32c_provider_response_bridge.py",
+  "tests/semantic_audit/test_ae32c_validation_gate.py",
+  "tests/semantic_graph/test_ae32b_verified_projection_integration.py",
+  "tests/semantic_graph/test_ae32c_ae32b_projection_orchestrator.py",
+  "tests/semantic_graph/test_ae32c_decision_frame.py",
+  "tests/semantic_graph/test_ae32c_graph_rule_candidate_assessment.py",
+  "tests/semantic_graph/test_ae32c_graph_rule_engine.py",
+  "tests/semantic_graph/test_ae32c_graph_rule_finding_candidates.py",
+  "tests/semantic_graph/test_ae32c_graph_snapshot_v2.py",
+  "tests/semantic_graph/test_ae32c_source_scope_inventory.py",
+  "tests/semantic_graph/test_ae32c_trusted_publisher.py",
+  "tests/semantic_graph/test_e83_multi_backend_traversal.py",
+  "tests/semantic_graph/test_gb01_optional_native_backends.py",
+  "tests/semantic_graph/test_m7510_coverage_dossier.py",
+  "tests/semantic_graph/test_m7511_dossier_verification.py",
+  "tests/semantic_graph/test_m7514_execution_obligation_reconciliation.py",
+  "tests/semantic_graph/test_m7516_semantic_qualification.py",
+  "tests/semantic_graph/test_m7518_qualification_reconciliation_store.py",
+  "tests/semantic_graph/test_m7519_qualification_reconciliation_currentness.py",
+  "tests/semantic_graph/test_m7520_qualification_consumer_gate.py",
+  "tests/semantic_graph/test_m7521_qualification_reconciliation_consumer.py",
+  "tests/semantic_graph/test_m7525_cross_store_consistency.py",
+  "tests/semantic_graph/test_m7542_projection_verifier.py",
+  "tests/semantic_graph/test_m758_epistemic_coverage.py",
+  "tests/semantic_graph/test_m75_epistemic_provenance.py",
+  "tests/semantic_graph/test_m75_epistemic_store.py",
+  "tests/semantic_graph/test_m7_5_38_a4_authoritative_ledger.py",
+  "tests/semantic_graph/test_m7_5_38_a4_github_provenance.py",
+  "tests/semantic_graph/test_m7_5_38_a4_github_store.py",
+  "tests/semantic_graph/test_m7_5_38_git_ledger.py",
+  "tests/semantic_graph/test_snap_worker_adapter.py",
+  "tests/semantic_high_assurance/test_validation_evidence_store.py",
+  "tests/structural_organization/_f2k5d_neutral_prototype.py",
+  "tests/structural_organization/oi10_r3e5_installed_probe.py",
+  "tests/structural_organization/test_f2g3_detached_binding.py",
+  "tests/structural_organization/test_f2g3_r2_verification_boundary.py",
+  "tests/structural_organization/test_f2h3_operation_bridge.py",
+  "tests/structural_organization/test_f2i2_selector_preparation_contract.py",
+  "tests/structural_organization/test_f2k6b2_correction_candidates.py",
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py",
+  "tests/structural_organization/test_f2k6d2_native_integrity.py",
+  "tests/structural_organization/test_oi10_r3e4_envelope_lifecycle.py",
+  "tests/structural_organization/test_oi10_r4c3p6f4c_native_integrity.py",
+  "tests/test_ae32c_provider_compatibility_smoke.py",
+  "tests/test_authoring_math_integrity.py",
+  "tests/test_cloudflare_native_tool_calls.py",
+  "writing/dynamic_writer.py",
+  "writing/policy_dynamic_writer.py"
+])
+
+def p7_1d_18_evidence(full,contexts,instance,receiver,scans):
+    assert [r[:2] for r in full]==[r[:2] for r in instance]==[r[:2] for r in receiver]==[r[:2] for r in scans]
+    assert triage_digest(instance)=="374e727f9ccbf752183b678056baa4c47c9407754717875807ecf653a2e957e7"
+    assert triage_digest(receiver)=="1e6ca1fe8c149a318f9fec1481adf108a8ba49adb935eef80bcadac36e866162"
+    paths=p7_1d_18_base_paths(full,contexts,scans)
+    roots={r[0] for r,rec in zip(instance,receiver) if r[2] or any(c[3] and c[3][2]=="super" for c in rec[3])}
+    targets={full[route[0]][0] for r in paths for _,bases in r[2] for _,_,routes in bases for route in routes}
+    assert roots | targets == P7_1D_18_SCAN_PATHS and len(roots)==96 and len(P7_1D_18_SCAN_PATHS)==100
+    projected=p7_1d_18_project(scans,paths)
+    counts=p7_1d_18_counts(scans,paths,projected)
+    assert counts=={"files":1465,"root_files":96,"catalog_files":98,"catalog_classes":248,"target_classes":131,"explicit_base_expressions":61,"unique_base_candidates":19,"override_spelling_links":48,"self_sites":70,"self_sites_with_base_candidates":0,"super_sites":51,"prior_selected_super_sites":10,"single_base_super_candidates":28}
+    hashes=[triage_digest(value) for value in (scans,paths,projected)]
+    assert hashes==["c5ec9ec69ecdfc4876f6fad71d9c9cb5cecd4ca2a89318f0321454e905bb4fcc","81fc412d756f19bf6df287f5930a8ee9f78690e562c8528d971a58782fd876a2","c07860725c0203884aedb81d794dfd2ab2bccaf223671ac621db869ffdd32fbf"]
+    payload=[[*s[:2],*s[2:],p[2],*q[2:]] for s,p,q in zip(scans,paths,projected)]
+    shards,recovered=[],[]
+    for i in range(0,len(payload),100):
+        raw=json.dumps(payload[i:i+100],ensure_ascii=True,separators=(",",":")).encode("ascii")
+        e=encode_mutation_transport(raw)
+        assert decode_mutation_transport(e)==raw
+        recovered.extend(json.loads(raw))
+        shards.append(json.dumps(e,sort_keys=True,separators=(",",":")))
+    assert recovered==payload and len(shards)==15
+    summary={"schema":"ae46/p7.1d.18/inheritance-super-provenance/v1",
+             "counts":counts,"independently_replayed_union_files":100,
+             "scan_sha256":hashes[0],"base_path_sha256":hashes[1],"projection_sha256":hashes[2],
+             "shard_sha256":[json.loads(e)["sha256"] for e in shards],
+             "runtime_binding_proven":False,"mro_resolved":False}
     return summary,shards
