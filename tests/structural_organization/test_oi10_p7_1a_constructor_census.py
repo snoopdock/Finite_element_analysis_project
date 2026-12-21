@@ -519,7 +519,10 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_24_ancestry_summary", json.dumps(ancestry_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    for i, shard in enumerate(ancestry_shards):
+        record_testsuite_property("oi10_p7_1d_24_ancestry_transport_%02d" % i, shard)
     record_testsuite_property("oi10_p7_1d_23_origin_summary", json.dumps(origin_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     for i, shard in enumerate(origin_shards):
         record_testsuite_property("oi10_p7_1d_23_origin_transport_%02d" % i, shard)
@@ -1655,7 +1658,8 @@ def verify_p7_1c_alias_population(root, mutation):
     receiver_candidate_summary, receiver_candidate_shards = p7_1d_21_evidence(class_catalogs, all_class_shards, extended_receiver_sites)
     field_summary, field_shards = p7_1d_22_evidence(class_catalogs, instance_scans, receiver_candidate_shards, field_event_scans)
     origin_summary, origin_shards = p7_1d_23_evidence(full, import_context_rows, class_catalogs, extended_receiver_sites, field_event_scans, parameter_annotation_scans, field_shards)
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards
+    ancestry_summary, ancestry_shards = p7_1d_24_evidence(full, import_context_rows, class_catalogs, extended_receiver_sites, field_event_scans, all_class_shards, origin_shards, objects)
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -8365,5 +8369,258 @@ def p7_1d_23_evidence(full,contexts,catalogs,extended,events,parameters,field_sh
              "origin_route_sha256":hashes[1],"site_projection_sha256":hashes[2],
              "independently_source_replayed_parameter_files":36,
              "runtime_type_proven":False,"runtime_dispatch_proven":False,
+             "shard_sha256":[json.loads(e)["sha256"] for e in shards]}
+    return summary,shards
+
+
+
+def p7_1d_24_project(catalogs, bases, orders, extended, events, origins, prior):
+    """Join frozen lexical ledgers without re-parsing or inferring live types."""
+    assert all([r[:2] for r in ledger]==[r[:2] for r in catalogs]
+               for ledger in (bases,orders,extended,events,origins,prior))
+    classes={(fi,ci):c for fi,r in enumerate(catalogs) for ci,c in enumerate(r[2])}
+    edges={(fi,ci):[tuple(b[2]) if b[2] is not None else None for b in bs]
+           for fi,r in enumerate(bases) for ci,bs,_ in r[2]}
+    ordermap={(fi,ci):(status,order) for fi,r in enumerate(orders) for ci,status,order in r[2]}
+    assert set(classes)==set(edges)==set(ordermap)
+    eventmap={}
+    for fi,r in enumerate(events):
+        assert len(r[2])==len(origins[fi][2])
+        for ei,e in enumerate(r[2]):
+            assert origins[fi][2][ei][0]==ei
+            eventmap.setdefault((fi,e[0]),[]).append((ei,e))
+    cache={}
+    def reach(key):
+        if key not in cache:
+            seen={key};queue=deque([(key,0)]);found=[];unknown=0
+            while queue:
+                current,depth=queue.popleft()
+                for b in edges[current]:
+                    if b is None: unknown+=1
+                    elif b not in seen:
+                        seen.add(b);queue.append((b,depth+1));found.append([*b,depth+1])
+            cache[key]=(sorted(found,key=lambda v:(v[2],v[:2])),unknown)
+        return cache[key]
+    def method_lookup(key,name):
+        own=[[key[0],key[1],mi] for mi,m in enumerate(classes[key][6]) if m[1]==name]
+        ancestors,unknown=reach(key)
+        inherited=[[afi,aci,mi,d] for afi,aci,d in ancestors
+                   for mi,m in enumerate(classes[afi,aci][6]) if m[1]==name]
+        status,order=ordermap[key];first=[]
+        if status=="lexical_order_candidate":
+            for afi,aci in order:
+                if [afi,aci]==[-1,-1]:break
+                first=[[afi,aci,mi] for mi,m in enumerate(classes[afi,aci][6]) if m[1]==name]
+                if first:break
+        return [own,inherited,unknown,status,first]
+    output=[]
+    for fi,r in enumerate(extended):
+        assert len(r[2])==len(prior[fi][2])
+        rows=[]
+        for site,old in zip(r[2],prior[fi][2]):
+            span,dotted,name,ci,method,mode=site
+            assert old[:2]==[span,ci]
+            ancestor_classes,owner_unknown=reach((fi,ci))
+            exact=[];prefix=[];inherited_origins=[]
+            for afi,aci,depth in ancestor_classes:
+                for ei,e in eventmap.get((afi,aci),[]):
+                    if dotted==e[1]:
+                        exact.append([afi,aci,ei,depth])
+                        for role,spell,routes in origins[afi][2][ei][1]:
+                            ids=sorted({tuple(route[:2]) for route in routes})
+                            for tfi,tci in ids:
+                                inherited_origins.append([afi,aci,ei,role,tfi,tci,len(ids)==1,
+                                                          method_lookup((tfi,tci),name)])
+                    elif dotted.startswith(e[1]+"."):
+                        prefix.append([afi,aci,ei,depth])
+            local=[]
+            for ei,role,tfi,tci,unique,own in old[2]:
+                lookup=method_lookup((tfi,tci),name)
+                assert [m[2] for m in lookup[0]]==own
+                local.append([ei,role,tfi,tci,unique,lookup])
+            # Direct cls spelling is a separate class-receiver lane.
+            cls_lookup=method_lookup((fi,ci),name) if dotted=="cls" else None
+            rows.append([span,ci,owner_unknown,exact,prefix,local,inherited_origins,cls_lookup])
+        output.append([*r[:2],rows])
+    return output
+
+
+def p7_1d_24_counts(projected):
+    c=Counter(files=len(projected),site_files=sum(bool(r[2]) for r in projected))
+    for r in projected:
+        for _,_,unknown,exact,prefix,local,ancestor,cls in r[2]:
+            c["sites"]+=1
+            if unknown:c["owner_unresolved_base_sites"]+=1
+            if exact:c["ancestor_exact_field_sites"]+=1
+            if prefix:c["ancestor_prefix_field_sites"]+=1
+            if exact or prefix:c["ancestor_field_sites"]+=1
+            c["ancestor_exact_links"]+=len(exact);c["ancestor_prefix_links"]+=len(prefix)
+            if ancestor:c["ancestor_origin_sites"]+=1
+            if ancestor and not local:c["ancestor_origin_only_sites"]+=1
+            if local:c["local_origin_sites"]+=1
+            if local or ancestor:c["any_origin_sites"]+=1
+            if any(x[-1][1] for x in local+ancestor):c["origin_known_ancestor_method_sites"]+=1
+            if any(not x[-1][0] and x[-1][1] for x in local+ancestor):c["origin_ancestor_method_without_direct_sites"]+=1
+            if any(x[-1][2] for x in local+ancestor):c["origin_unresolved_base_sites"]+=1
+            if any(x[-1][3]=="lexical_order_candidate" and len(x[-1][4])==1
+                   and x[-2] for x in local+ancestor):c["origin_unique_class_and_c3_first_spelling_sites"]+=1
+            if any(x[-1][3]=="lexical_order_candidate" and len(x[-1][4])==1
+                   and x[-2] and not x[-1][0] for x in local+ancestor):c["origin_unique_inherited_c3_first_spelling_sites"]+=1
+            if cls is not None:c["direct_cls_sites"]+=1
+    return dict(c)
+
+
+def test_p7_1d_24_inherited_method_and_field_witness():
+    # Minimal lexical ledgers: A declares work, B(A) does not, C owns field
+    # and D(C) calls that field. Both ancestry lanes must remain distinct.
+    cats=[["a","a",[[None,"A",[],[],[],[],[[None,"work"]]],
+                     [None,"B",[],[],[],[],[]],
+                     [None,"C",[],[],[],[],[]],
+                     [None,"D",[],[],[],[],[]]]]]
+    bases=[["a","a",[[0,[],[]],[1,[[0,[],[0,0]]],[]],
+                      [2,[],[]],[3,[[0,[],[0,2]]],[]]]]]
+    orders=[["a","a",[[0,"lexical_order_candidate",[[0,0],[-1,-1]]],
+                       [1,"lexical_order_candidate",[[0,1],[0,0],[-1,-1]]],
+                       [2,"lexical_order_candidate",[[0,2],[-1,-1]]],
+                       [3,"lexical_order_candidate",[[0,3],[0,2],[-1,-1]]]]]]
+    ext=[["a","a",[[["Call",1],"self.field","work",3,[],"plain_instance_spelling"],
+                      [["Call",2],"self.field.child","work",3,[],"plain_instance_spelling"]]]]
+    events=[["a","a",[[2,"self.field"]]]]
+    origins=[["a","a",[[0,[["rhs_call","B",[[0,1]]]]]]]]
+    prior=[["a","a",[[["Call",1],3,[]],[["Call",2],3,[]]]]]
+    got=p7_1d_24_project(cats,bases,orders,ext,events,origins,prior)[0][2]
+    assert got[0][3:5]==[[[0,2,0,1]],[]]
+    assert got[0][6]==[[0,2,0,"rhs_call",0,1,True,[[],[[0,0,0,1]],0,"lexical_order_candidate",[[0,0,0]]]]]
+    assert got[1][3:7]==[[],[[0,2,0,1]],[],[]]
+
+
+def test_p7_1d_24_unresolved_and_duplicate_spellings():
+    cats=[["a","a",[[None,"A",[],[],[],[],[[None,"work"],[None,"work"]]],
+                     [None,"B",[],[],[],[],[]]]]]
+    bases=[["a","a",[[0,[],[]],[1,[[0,[],[0,0]],[1,[],None]],[]]]]]
+    orders=[["a","a",[[0,"lexical_order_candidate",[[0,0],[-1,-1]]],
+                       [1,"unresolved_direct_base",[]]]]]
+    ext=[["a","a",[[["Call",1],"self.field","work",1,[],"plain_instance_spelling"]]]]
+    ev=[["a","a",[[1,"self.field"]]]]
+    origins=[["a","a",[[0,[]]]]]
+    prior=[["a","a",[[["Call",1],1,[[0,"rhs_call",0,1,True,[]]]]]]]
+    got=p7_1d_24_project(cats,bases,orders,ext,ev,origins,prior)[0][2][0]
+    assert got[2]==1
+    assert got[5][0][-1]==[[],[[0,0,0,1],[0,0,1,1]],1,"unresolved_direct_base",[]]
+
+
+def test_p7_1d_24_ambiguous_origins_preserved():
+    cats=[["a","a",[[None,"A",[],[],[],[],[[None,"work"]]],
+                     [None,"B",[],[],[],[],[[None,"work"]]]]]]
+    bases=[["a","a",[[0,[],[]],[1,[],[]]]]]
+    orders=[["a","a",[[i,"lexical_order_candidate",[[0,i],[-1,-1]]] for i in range(2)]]]
+    ext=[["a","a",[[["Call",1],"self.field","work",0,[],"plain_instance_spelling"]]]]
+    ev=[["a","a",[[0,"self.field"]]]]
+    origins=[["a","a",[[0,[]]]]]
+    prior=[["a","a",[[["Call",1],0,[[0,"rhs_call",0,0,False,[0]],[0,"rhs_call",0,1,False,[0]]]]]]]
+    result=p7_1d_24_project(cats,bases,orders,ext,ev,origins,prior)
+    assert len(result[0][2][0][5])==2
+    assert p7_1d_24_counts(result).get("origin_unique_class_and_c3_first_spelling_sites",0)==0
+
+
+def p7_1d_24_target_interests(bases,extended):
+    edges={(fi,ci):[tuple(b[2]) for b in bs if b[2] is not None]
+           for fi,r in enumerate(bases) for ci,bs,_ in r[2]}
+    targets={}
+    for fi,r in enumerate(extended):
+        for _,dotted,_,ci,_,_ in r[2]:
+            if dotted=="cls":continue
+            seen={(fi,ci)};queue=deque(edges[fi,ci])
+            while queue:
+                key=queue.popleft()
+                if key in seen:continue
+                seen.add(key);queue.extend(edges[key])
+                targets.setdefault(key,set()).add(dotted)
+    return [[fi,ci,sorted(values)] for (fi,ci),values in sorted(targets.items())]
+
+
+def p7_1d_24_scan_targets(catalogs,interests,objects):
+    # The interest rows are derived from qualified descendant sites, not
+    # actual callsites within the ancestor. The field scanner uses only
+    # the receiver spelling and owner class index from these rows.
+    targets={}
+    for fi,ci,dotted in interests:
+        targets.setdefault(fi,[]).extend([[None,d,None,ci,None,None] for d in dotted])
+    events=[];parameters=[]
+    for fi,(path,blob,cat) in enumerate(catalogs):
+        if fi not in targets:
+            events.append([path,blob,[]]);parameters.append([path,blob,[]]);continue
+        source=objects[blob]
+        assert hashlib.sha1(b"blob "+str(len(source)).encode("ascii")+b"\0"+source).hexdigest()==blob
+        encoding,_=tokenize.detect_encoding(io.BytesIO(source).readline)
+        tree=ast.parse(source.decode(encoding),filename=path)
+        parents=p7_1d_7_parent_index(tree)
+        catalog=[path,blob,cat]
+        ev=p7_1d_22_field_scan(path,blob,tree,parents,catalog,[path,blob,targets[fi]])
+        events.append(ev)
+        parameters.append(p7_1d_23_parameter_scan(path,blob,tree,catalog,ev))
+    return events,parameters
+
+
+def test_p7_1d_24_interest_scan_descendant_only_field():
+    source=b"class A:\n def init(self): self.field=Worker()\nclass B(A):\n def run(self): self.field.work()\n"
+    blob=hashlib.sha1(b"blob "+str(len(source)).encode("ascii")+b"\0"+source).hexdigest()
+    tree=ast.parse(source);parents=p7_1d_7_parent_index(tree)
+    cat=p7_1d_18_scan("a.py",blob,tree,parents,["a.py",blob,[],[]],["a.py",blob,[],[]],True)[:3]
+    ext=p7_1d_21_extended_sites("a.py",blob,tree,parents,cat)
+    bases=[["a.py",blob,[[0,[],[]],[1,[[0,[],[0,0]]],[]]]]]
+    interests=p7_1d_24_target_interests(bases,[ext])
+    assert interests==[[0,0,["self.field"]]]
+    assert p7_1d_22_field_scan("a.py",blob,tree,parents,cat,ext)[2]==[]
+    ev,params=p7_1d_24_scan_targets([cat],interests,{blob:source})
+    assert len(ev[0][2])==1 and ev[0][2][0][1]=="self.field"
+    assert not params[0][2]
+
+
+def p7_1d_24_evidence(full,contexts,catalogs,extended,events,all_class_shards,origin_shards,objects):
+    ac=[r for s in all_class_shards for r in json.loads(decode_mutation_transport(json.loads(s)))]
+    previous=[r for s in origin_shards for r in json.loads(decode_mutation_transport(json.loads(s)))]
+    assert len(ac)==len(previous)==len(catalogs)==1465
+    assert [r[:2] for r in ac]==[r[:2] for r in previous]==[r[:2] for r in catalogs]
+    bases=[[*r[:2],r[3]] for r in ac]
+    orders=[[*r[:2],r[4]] for r in ac]
+    origins=[[*r[:2],r[3]] for r in previous]
+    prior=[[*r[:2],r[4]] for r in previous]
+    interests=p7_1d_24_target_interests(bases,extended)
+    new_events,params=p7_1d_24_scan_targets(catalogs,interests,objects)
+    new_origins=p7_1d_23_origin_routes(full,contexts,catalogs,new_events,params)
+    projected=p7_1d_24_project(catalogs,bases,orders,extended,new_events,new_origins,prior)
+    counts=p7_1d_24_counts(projected)
+    counts.update(ancestor_interest_classes=len(interests),ancestor_interest_files=len({q[0] for q in interests}),
+                  ancestor_interest_spellings=sum(len(v) for _,_,v in interests),
+                  ancestor_field_events=sum(len(r[2]) for r in new_events),
+                  ancestor_parameter_events=sum(len(r[2]) for r in params))
+    counts["ancestor_previously_known_events"]=sum(e in events[i][2] for i,r in enumerate(new_events) for e in r[2])
+    counts["ancestor_new_events"]=counts["ancestor_field_events"]-counts["ancestor_previously_known_events"]
+    assert counts=={'files': 1465, 'site_files': 188, 'sites': 1339, 'ancestor_exact_links': 7, 'ancestor_prefix_links': 1, 'local_origin_sites': 226, 'any_origin_sites': 226, 'origin_unique_class_and_c3_first_spelling_sites': 211, 'owner_unresolved_base_sites': 532, 'origin_unresolved_base_sites': 14, 'ancestor_prefix_field_sites': 1, 'ancestor_field_sites': 8, 'ancestor_exact_field_sites': 7, 'direct_cls_sites': 6, 'ancestor_interest_classes': 11, 'ancestor_interest_files': 9, 'ancestor_interest_spellings': 32, 'ancestor_field_events': 5, 'ancestor_parameter_events': 3, 'ancestor_previously_known_events': 5, 'ancestor_new_events': 0}
+    hashes=[triage_digest(v) for v in (catalogs,bases,orders,extended,events,origins,prior,interests,new_events,params,new_origins,projected)]
+    assert hashes==['19f52c329c5e74f0985d745bc9df40822809ad9cc958a30bceb1e4181f10121e', '06febe463e03a6d1ab35af9ee39397e7beb9e6004222a668d4674479d4480d90', '6a4f99aa588c7a4c913114a56fa74aa263152b8c8ed00287444f72b328a5b3c0', '3e1225eaafd777ebe0602013bd9bca24e9f744ab7883e962416e00007fca6af0', 'fea9bf6063bb24b2fed51e20e6c5c95092dfaf1e63d35fdb82045975f3b3759b', '8e7a2720d558243482f0e09d57913c18c261c22bf7f45f3cb1f6f630b5266fda', '2c7be5f2e69d02f8ac0ad3a63ab0ee594e17939afd278f41bde783ffeb71ac51', '1229c9833b3d28ca2c1d4c7c9ba44a88dfec7ee522bc53fc1c32dfca550e7602', 'd2d1866abc93cebc20440fb0b5639868234947b4d64a41ff20586c8d1dba73ec', '9b7755f1610fb193458824b9646c159e37c00c16e08b5b62e4fde60a8be9ec4c', '34b17d71e5266f897553e753f5d9eff32fb9e8bca6b9ea40289057824dfb088f', '7583a630a79914fd07fec336028d6099629b09e53f0498b7a3a60f1cfa1cd97a']
+
+    target_rows={}
+    for fi,ci,dotted in interests:target_rows.setdefault(fi,[]).append([ci,dotted])
+    payload=[[*r[:2],target_rows.get(i,[]),e[2],p[2],o[2],r[2]]
+             for i,(r,e,p,o) in enumerate(zip(projected,new_events,params,new_origins))]
+    shards,recovered=[],[]
+    for i in range(0,len(payload),100):
+        raw=json.dumps(payload[i:i+100],ensure_ascii=True,separators=(",",":")).encode("ascii")
+        e=encode_mutation_transport(raw)
+        assert decode_mutation_transport(e)==raw
+        recovered.extend(json.loads(raw))
+        shards.append(json.dumps(e,sort_keys=True,separators=(",",":")))
+    assert recovered==payload and len(shards)==15
+    summary={"schema":"ae46/p7.1d.24/attribute-ancestor-qualification/v1",
+             "qualification_counts":counts,"input_and_output_hashes":hashes,
+             "hash_order":["class_catalog","base_projection","class_order","extended_sites","prior_field_events",
+                           "prior_origin_routes","prior_origin_projection","ancestor_interests","ancestor_field_events",
+                           "ancestor_parameter_scan","ancestor_origin_routes","ancestor_site_projection"],
+             "independently_source_replayed_ancestor_files":9,"ancestor_origin_sites":counts.get("ancestor_origin_sites",0),
+             "origin_known_ancestor_method_sites":counts.get("origin_known_ancestor_method_sites",0),
+             "origin_unique_inherited_c3_first_spelling_sites":counts.get("origin_unique_inherited_c3_first_spelling_sites",0),
+             "runtime_type_proven":False,"runtime_dispatch_proven":False,"reaching_definition_proven":False,
              "shard_sha256":[json.loads(e)["sha256"] for e in shards]}
     return summary,shards
