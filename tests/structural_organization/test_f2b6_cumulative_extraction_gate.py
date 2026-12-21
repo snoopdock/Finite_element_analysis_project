@@ -2648,7 +2648,15 @@ OI10_P7_1D_16_ORIGINALS = {
     "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "aec2cc6094a463f0749570304d5464a5d1e7700c",
 }
 OI10_P7_1D_16_ADDITIONS = {"docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1d.16-Argument-Parameter-Receiver-Provenance-50861550249.md"}
-EXPECTED_ENTRY_COUNT = 2947
+OI10_P7_1D_17_PREDECESSOR_TREE = "82a17b76a753973192a92b96d86b8cab0a3f6763"
+OI10_P7_1D_17_ORIGINALS = {
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "ec4f19d3966bd06e5eec02fecdbec5aff1f56730",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "254f7a25a5c560b051935c49fe53c71f855f5509",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "905f51e563dfa7328870caa94918d47c1e1aa4dc",
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "7ed40961c602e2c2c748c768cac3ce71cb5a9ffc",
+}
+OI10_P7_1D_17_ADDITIONS = {"docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1d.17-Instance-Field-Constructor-Provenance-50865241696.md"}
+EXPECTED_ENTRY_COUNT = 2948
 
 
 def blob_id(data):
@@ -2775,7 +2783,9 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
-    accepted_p7_1d_15 = restore_rows(rows, OI10_P7_1D_16_ORIGINALS, OI10_P7_1D_16_ADDITIONS)
+    accepted_p7_1d_16 = restore_rows(rows, OI10_P7_1D_17_ORIGINALS, OI10_P7_1D_17_ADDITIONS)
+    assert git_tree(accepted_p7_1d_16) == OI10_P7_1D_17_PREDECESSOR_TREE
+    accepted_p7_1d_15 = restore_rows(accepted_p7_1d_16, OI10_P7_1D_16_ORIGINALS, OI10_P7_1D_16_ADDITIONS)
     assert git_tree(accepted_p7_1d_15) == OI10_P7_1D_16_PREDECESSOR_TREE
     accepted_p7_1d_14a = restore_rows(accepted_p7_1d_15, OI10_P7_1D_15_ORIGINALS, OI10_P7_1D_15_ADDITIONS)
     assert git_tree(accepted_p7_1d_14a) == OI10_P7_1D_15_PREDECESSOR_TREE
@@ -3155,6 +3165,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_p7_1d_17_reconstructed_p7_1d_16_tree", OI10_P7_1D_17_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1d_16_reconstructed_p7_1d_15_tree", OI10_P7_1D_16_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1d_15_reconstructed_p7_1d_14a_tree", OI10_P7_1D_15_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1d_14a_reconstructed_failed_p7_1d_14_tree", OI10_P7_1D_14A_FAILED_TREE)

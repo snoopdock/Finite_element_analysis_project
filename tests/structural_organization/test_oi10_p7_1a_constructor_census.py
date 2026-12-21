@@ -519,7 +519,10 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_17_instance_summary", json.dumps(instance_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    for i, shard in enumerate(instance_shards):
+        record_testsuite_property("oi10_p7_1d_17_instance_transport_%02d" % i, shard)
     record_testsuite_property("oi10_p7_1d_16_parameter_summary", json.dumps(parameter_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     for i, shard in enumerate(parameter_shards):
         record_testsuite_property("oi10_p7_1d_16_parameter_transport_%02d" % i, shard)
@@ -1538,7 +1541,7 @@ def verify_p7_1c_alias_population(root, mutation):
     objects = remaining_effect_objects(root, {"all": frozen}, historical)
     ledger, components = [], {}
     route_ledger, route_components = [], {}
-    boundary_rows, all_import_rows, import_context_rows, source_rows, binding_rows, receiver_rows, factory_rows, argument_scans = [], [], [], [], [], [], [], []
+    boundary_rows, all_import_rows, import_context_rows, source_rows, binding_rows, receiver_rows, factory_rows, argument_scans, instance_scans, constructor_scans = [], [], [], [], [], [], [], [], [], []
     sample_counts = {
         "graph_engine/model/semantic_graph.py": [101, 148, 33],
         "audit_engine/semantic_audit/graph/builder.py": [61, 101, 19],
@@ -1551,7 +1554,7 @@ def verify_p7_1c_alias_population(root, mutation):
         source = objects[row["blob"]]
         encoding, _ = tokenize.detect_encoding(io.BytesIO(source).readline)
         routes = []
-        boundary_rows.append(p7_1d_boundary_row(row["path"], row["blob"], source.decode(encoding), row["call_count"], all_import_rows=all_import_rows, import_context_rows=import_context_rows, source_rows=source_rows, binding_rows=binding_rows, receiver_rows=receiver_rows, factory_rows=factory_rows, argument_scans=argument_scans))
+        boundary_rows.append(p7_1d_boundary_row(row["path"], row["blob"], source.decode(encoding), row["call_count"], all_import_rows=all_import_rows, import_context_rows=import_context_rows, source_rows=source_rows, binding_rows=binding_rows, receiver_rows=receiver_rows, factory_rows=factory_rows, argument_scans=argument_scans, instance_scans=instance_scans, constructor_scans=constructor_scans))
         measured = alias_ledger_row(row["path"], row["blob"], source.decode(encoding), routes)
         route_row = ownership_route_ledger_row(row["path"], row["blob"], routes, measured)
         route_ledger.append(route_row)
@@ -1627,7 +1630,8 @@ def verify_p7_1c_alias_population(root, mutation):
     factory_summary, factory_shards = p7_1d_15_evidence(full, import_context_rows, owner_payload, receiver_ledger, factory_rows)
     binding_ledger = [r for shard in binding_shards for r in json.loads(decode_mutation_transport(json.loads(shard)))]
     parameter_summary, parameter_shards = p7_1d_16_evidence(full, import_context_rows, owner_payload, binding_ledger, receiver_ledger, argument_scans)
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards
+    instance_summary, instance_shards = p7_1d_17_evidence(full, import_context_rows, binding_ledger, receiver_ledger, instance_scans, constructor_scans)
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -2903,7 +2907,7 @@ def p7_1d_from_base(path, node):
     return ".".join(base), "relative_path_hypothesis"
 
 
-def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=None, import_context_rows=None, source_rows=None, binding_rows=None, receiver_rows=None, factory_rows=None, argument_scans=None):
+def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=None, import_context_rows=None, source_rows=None, binding_rows=None, receiver_rows=None, factory_rows=None, argument_scans=None, instance_scans=None, constructor_scans=None):
     tree = ast.parse(source, filename=path)
     parents = p7_1d_7_parent_index(tree) if import_context_rows is not None or source_rows is not None else None
     activation_defs, activation_calls = [], []
@@ -2989,6 +2993,13 @@ def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=No
     if argument_scans is not None:
         assert source_rows is not None
         argument_scans.append(p7_1d_16_scan(path,blob,tree,parents,set(P7_1D_16_SCAN_MAP.get(path,[]))))
+    if instance_scans is not None:
+        assert binding_rows is not None and receiver_rows is not None
+        sites=p7_1d_17_sites([binding_rows[-1]],[receiver_rows[-1]])[0][2]
+        instance_scans.append(p7_1d_17_scan(path,blob,tree,parents,sites))
+    if constructor_scans is not None:
+        assert source_rows is not None
+        constructor_scans.append(p7_1d_16_scan(path,blob,tree,parents,set(P7_1D_17_CONSTRUCTOR_SCAN_MAP.get(path,[]))))
     return [path, blob, len(imports), calls, selected_imports, selected_calls,
             triage_digest(imports), selected]
 
@@ -6575,6 +6586,558 @@ def p7_1d_16_evidence(full, contexts, owner_payload, binding, receiver, scans):
              "ledger_sha256":triage_digest(ledger),"target_catalog":[[t,s] for t,s in zip(targets,signatures)],
              "binding_resolved":False,"runtime_activation_proven":False}
     payload=[[*p[:2],p[2],s[2],s[4],r[2]] for p,s,r in zip(parameter_rows,scans,ledger)]
+    shards,recovered=[],[]
+    for i in range(0,len(payload),100):
+        raw=json.dumps(payload[i:i+100],ensure_ascii=True,separators=(",",":")).encode("ascii")
+        e=encode_mutation_transport(raw)
+        assert decode_mutation_transport(e)==raw
+        recovered.extend(json.loads(raw))
+        shards.append(json.dumps(e,sort_keys=True,separators=(",",":")))
+    assert recovered==payload and len(shards)==15
+    summary["shard_sha256"]=[json.loads(e)["sha256"] for e in shards]
+    return summary,shards
+
+
+# P7.1d.17: exact lexical class/instance field provenance.
+def p7_1d_17_sites(binding,receiver):
+    assert [r[:2] for r in binding]==[r[:2] for r in receiver]
+    result=[]
+    for br,rr in zip(binding,receiver):
+        by_name={}
+        for j,e in enumerate(br[2]):
+            if e[1]=="receiver_parameter":
+                by_name.setdefault(e[0],[]).append(j)
+        local=[]
+        for c in rr[3]:
+            span,method,_,shape,scope,context=c[:6]
+            if not shape or not shape[1]:
+                continue
+            root=shape[1].split(".")[0]
+            ids=[j for j in by_name.get(root,[]) if br[2][j][4]==scope]
+            if ids:
+                local.append([span,method,shape[1],shape[0],scope,context[1],ids])
+        result.append([*rr[:2],local])
+    return result
+
+
+def p7_1d_17_owner(node,parents):
+    # Nearest lexical function must be a direct class-body method.
+    while node in parents:
+        parent,field=parents[node]
+        if isinstance(parent,(ast.FunctionDef,ast.AsyncFunctionDef,ast.Lambda,ast.ClassDef)):
+            cls,clsfield=parents.get(parent,(None,None))
+            if (isinstance(parent,(ast.FunctionDef,ast.AsyncFunctionDef)) and field=="body"
+                and isinstance(cls,ast.ClassDef) and clsfield=="body"):
+                return cls,parent
+            return None,None
+        node=parent
+    return None,None
+
+
+def p7_1d_17_method(node):
+    signature=p7_1d_16_signature(node)
+    params=node.args.posonlyargs+node.args.args
+    first=params[0].arg if params else None
+    decorators=[p7_1d_dotted(d) for d in node.decorator_list]
+    mode=("plain_instance_spelling" if not decorators and first=="self" else
+          "classmethod_spelling" if decorators==["classmethod"] and first=="cls" else
+          "decorated_or_other_receiver")
+    return [*signature,first,decorators,mode]
+
+
+def p7_1d_17_scan(path,blob,tree,parents,sites):
+    wanted={tuple(s[0]):s for s in sites}
+    if not wanted:
+        return [path,blob,[],[]]
+    nodes=list(ast.walk(tree))
+    calls={}
+    classes={}
+    for node in nodes:
+        if not isinstance(node,ast.Call) or tuple(alias_span(node)) not in wanted:
+            continue
+        key=tuple(alias_span(node))
+        cls,owner=p7_1d_17_owner(node,parents)
+        calls[key]=(cls,owner)
+        if cls is not None:
+            classes.setdefault(cls,{"sites":[],"fields":set()})
+            s=wanted[key]
+            classes[cls]["sites"].append(s)
+            parts=s[2].split(".")
+            for end in range(2,len(parts)+1):
+                classes[cls]["fields"].add(".".join(parts[:end]))
+    assert set(calls)==set(wanted)
+    ordered=sorted(classes,key=lambda n:alias_span(n)[1:])
+    class_ids={cls:i for i,cls in enumerate(ordered)}
+    method_nodes={cls:[n for n in cls.body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))]
+                  for cls in ordered}
+    method_ids={cls:{m:j for j,m in enumerate(method_nodes[cls])} for cls in ordered}
+    catalogs=[[alias_span(cls),cls.name,[p7_1d_14_shape(x) for x in cls.bases],
+               [p7_1d_17_method(m) for m in method_nodes[cls]],[]] for cls in ordered]
+    for node in nodes:
+        if isinstance(node,ast.Assign):
+            targets,value,kind,annotation=node.targets,node.value,"assign",None
+        elif isinstance(node,ast.AnnAssign):
+            targets,value,kind,annotation=[node.target],node.value,"annotated_assign",node.annotation
+        elif isinstance(node,ast.AugAssign):
+            targets,value,kind,annotation=[node.target],node.value,"augmented_assign",None
+        elif isinstance(node,ast.Delete):
+            targets,value,kind,annotation=node.targets,None,"delete",None
+        elif isinstance(node,ast.NamedExpr):
+            targets,value,kind,annotation=[node.target],node.value,"named_expression",None
+        else:
+            continue
+        for target in targets:
+            spelling=p7_1d_dotted(target)
+            if not spelling or not spelling.startswith("self."):
+                continue
+            cls,owner=p7_1d_17_owner(node,parents)
+            if cls not in classes or spelling not in classes[cls]["fields"]:
+                continue
+            ci,mi=class_ids[cls],method_ids[cls][owner]
+            signature=catalogs[ci][3][mi]
+            params={p[0] for p in signature[3] if p[1] in {"posonly","positional","kwonly"}}
+            shape=p7_1d_14_shape(value)
+            parameter=(shape[1] if shape and shape[0]=="Name" and shape[1] in params
+                       and shape[1]!=signature[4] else None)
+            catalogs[ci][4].append([spelling,alias_span(target),alias_span(node),mi,kind,shape,
+                                    p7_1d_14_shape(annotation),p7_1d_11_call_context(node,parents),parameter])
+    for cat in catalogs:
+        cat[4].sort(key=lambda e:(e[2][1:],e[1][1:],e[0],e[4]))
+    rows=[]
+    for s in sites:
+        cls,owner=calls[tuple(s[0])]
+        if cls is None:
+            rows.append([s,None,None,"outside_direct_class_method",[],[],[],[]])
+            continue
+        ci,mi=class_ids[cls],method_ids[cls][owner]
+        cat=catalogs[ci];sig=cat[3][mi]
+        mode=sig[6]
+        direct,exact,prefix,injections=[],[],[],[]
+        if mode=="plain_instance_spelling" and s[2]=="self":
+            direct=[j for j,m in enumerate(cat[3]) if m[1]==s[1]]
+        if mode=="plain_instance_spelling" and s[2].startswith("self."):
+            for j,e in enumerate(cat[4]):
+                if cat[3][e[3]][6]!="plain_instance_spelling":
+                    continue
+                if s[2]==e[0]:
+                    exact.append(j)
+                    if (cat[3][e[3]][1]=="__init__" and e[4] in {"assign","annotated_assign"}
+                        and e[8] is not None):
+                        injections.append(j)
+                elif s[2].startswith(e[0]+"."):
+                    prefix.append(j)
+        rows.append([s,ci,mi,mode,direct,exact,prefix,injections])
+    return [path,blob,catalogs,rows]
+
+
+def p7_1d_17_counts(scans):
+    counts=Counter(files=len(scans),receiver_source_files=sum(bool(r[3]) for r in scans),
+                   classes=sum(len(r[2]) for r in scans),field_events=sum(len(c[4]) for r in scans for c in r[2]))
+    for r in scans:
+        for s,ci,mi,mode,direct,exact,prefix,injections in r[3]:
+            counts["receiver_parameter_calls"]+=1
+            counts["direct_class_method_calls"]+=ci is not None
+            counts["plain_instance_calls"]+=mode=="plain_instance_spelling"
+            counts["direct_self_receivers"]+=s[2]=="self"
+            counts["attribute_receivers"]+=s[2].startswith("self.")
+            counts["same_class_method_candidate_calls"]+=bool(direct)
+            counts["exact_field_event_calls"]+=bool(exact)
+            counts["prefix_field_event_calls"]+=bool(prefix)
+            counts["constructor_parameter_field_calls"]+=bool(injections)
+            counts["constructor_parameter_field_links"]+=len(injections)
+            counts["same_class_method_links"]+=len(direct)
+            counts["exact_field_event_links"]+=len(exact)
+    return dict(counts)
+
+
+def test_p7_1d_17_class_and_injection_identity():
+    source="""class A:
+    def __init__(self,x):
+        self.dep=x
+    def run(self):
+        self.dep.go()
+        self.helper()
+    def helper(self): pass
+class B:
+    def __init__(self,x): self.dep=x
+"""
+    tree=ast.parse(source);parents=p7_1d_7_parent_index(tree)
+    sites=[]
+    for n in ast.walk(tree):
+        if isinstance(n,ast.Call):
+            sites.append([alias_span(n),n.func.attr,p7_1d_dotted(n.func.value),type(n.func.value).__name__,
+                          p7_1d_13_scope(n,parents),p7_1d_11_call_context(n,parents)[1],[0]])
+    scans=p7_1d_17_scan("x.py","b",tree,parents,sites)
+    assert len(scans[2])==1 and len(scans[2][0][4])==1
+    assert scans[3][0][-1]==[0]
+    assert scans[3][1][4]==[2]
+
+
+def test_p7_1d_17_prefix_mutation_and_decorator_controls():
+    source="""class A:
+    def __init__(self,x):
+        self.dep=x
+    def change(self,y):
+        self.dep=y
+        del self.dep
+    def run(self):
+        self.dep.child.go()
+    @staticmethod
+    def invalid(self): self.dep.go()
+"""
+    tree=ast.parse(source);parents=p7_1d_7_parent_index(tree)
+    sites=[]
+    for n in ast.walk(tree):
+        if isinstance(n,ast.Call):
+            sites.append([alias_span(n),n.func.attr,p7_1d_dotted(n.func.value),type(n.func.value).__name__,
+                          p7_1d_13_scope(n,parents),p7_1d_11_call_context(n,parents)[1],[0]])
+    scans=p7_1d_17_scan("x.py","b",tree,parents,sites)
+    assert len(scans[2][0][4])==3
+    assert scans[3][0][5]==[] and scans[3][0][6]==[0,1,2] and scans[3][0][7]==[]
+    assert scans[3][1][3]=="decorated_or_other_receiver" and not any(scans[3][1][4:])
+
+
+def test_p7_1d_17_nested_callable_not_misassigned():
+    tree=ast.parse("class A:\n    def outer(self):\n        def inner(self): self.dep.go()\n")
+    parents=p7_1d_7_parent_index(tree)
+    n=next(n for n in ast.walk(tree) if isinstance(n,ast.Call))
+    site=[alias_span(n),"go","self.dep","Attribute",p7_1d_13_scope(n,parents),
+          p7_1d_11_call_context(n,parents)[1],[0]]
+    scan=p7_1d_17_scan("x.py","b",tree,parents,[site])
+    assert not scan[2] and scan[3][0][3]=="outside_direct_class_method"
+
+
+def p7_1d_17_constructor_targets(scans):
+    targets={}
+    for i,row in enumerate(scans):
+        for s,ci,mi,mode,direct,exact,prefix,injections in row[3]:
+            if not injections:
+                continue
+            cls=row[2][ci]
+            if cls[0][2]!=0:  # no nested class constructor inference
+                continue
+            for j in injections:
+                e=cls[4][j]
+                targets.setdefault((i,ci,e[3]),[]).append([s[0],s[1],s[2],j,e[8]])
+    return [[i,ci,mi,links] for (i,ci,mi),links in sorted(targets.items())]
+
+
+def p7_1d_17_constructor_indices(full,contexts,scans,targets):
+    assert [r[:2] for r in full]==[r[:2] for r in contexts]==[r[:2] for r in scans]
+    files={r[0]:i for i,r in enumerate(full)}
+    names={}
+    for k,(i,ci,mi,links) in enumerate(targets):
+        names.setdefault(i,{}).setdefault(scans[i][2][ci][1],[]).append(k)
+    output=[]
+    for i,(row,ctx) in enumerate(zip(full,contexts)):
+        idx={}
+        for name,ids in names.get(i,{}).items():
+            idx.setdefault(name,[]).extend([k,"same_file_class",None,None,[]] for k in ids)
+        assert len(row[2])==len(ctx[2])
+        for (rec,role),(span,ordinal,chain) in zip(row[2],ctx[2]):
+            assert [rec[1],rec[2]]==[span,ordinal]
+            cat,exact,base=role
+            item=rec[-1][2]
+            if cat=="from_member_of_module_path_candidate" and len(base)==1:
+                for k in names.get(files[base[0]],{}).get(item,[]):
+                    idx.setdefault(rec[4] or item,[]).append([k,"from_class_path",span,ordinal,chain])
+            elif cat in {"direct_module_path_candidate","from_item_module_path_candidate"} and len(exact)==1:
+                for name,ids in names.get(files[exact[0]],{}).items():
+                    idx.setdefault((rec[4] or item)+"."+name,[]).extend(
+                        [k,"module_class_path",span,ordinal,chain] for k in ids)
+        output.append(idx)
+    return output
+
+
+def p7_1d_17_constructor_project(full,contexts,scans,targets,call_scans):
+    indices=p7_1d_17_constructor_indices(full,contexts,scans,targets)
+    signatures=[]
+    for i,ci,mi,links in targets:
+        cls=scans[i][2][ci];m=cls[3][mi]
+        assert m[1]=="__init__" and m[6]=="plain_instance_spelling"
+        assert m[3][0][0]=="self" and m[3][0][1] in {"posonly","positional"}
+        # Explicit instance construction signature shape, not resolved dispatch.
+        signatures.append([m[0],m[1],m[2],m[3][1:]])
+    ledger=[]
+    for i,(row,idx) in enumerate(zip(call_scans,indices)):
+        rows=[]
+        by_name={}
+        for j,e in enumerate(row[4]):
+            by_name.setdefault(e[0],[]).append(j)
+        for call in row[3]:
+            span,spelling,context,args,kwargs,scope=call
+            routes=[]
+            for k,kind,ispan,ordinal,chain in idx.get(spelling,[]):
+                hint=("same_file_class_spelling" if ispan is None else
+                      p7_1d_12_import_scope(chain,context))
+                if not hint:
+                    continue
+                si,ci,mi,links=targets[k]
+                cls=scans[si][2][ci]
+                status,bound=p7_1d_16_bind(signatures[k],call)
+                matches=[]
+                for site,method,field,event,parameter in links:
+                    if parameter not in bound:
+                        continue
+                    a_kind,a_index=bound[parameter]
+                    argspan,shape=args[a_index] if a_kind=="positional" else kwargs[a_index][1:]
+                    origins=[]
+                    if shape[0] in {"Name","Attribute"} and shape[1]:
+                        origins=[j for j in by_name.get(shape[1],[]) if row[4][j][3]==scope
+                                 and row[4][j][2][3:]<=span[1:3]]
+                    matches.append([site,method,field,event,parameter,a_kind,a_index,argspan,shape,origins])
+                routes.append([k,kind,ispan,ordinal,hint,status,
+                               cls[0][1]<span[1] if ispan is None else ispan[3:]<=span[1:3],matches])
+            rows.append([call,routes])
+        ledger.append([*row[:2],rows])
+    return signatures,ledger,indices
+
+
+def p7_1d_17_constructor_counts(targets,ledger,indices):
+    counts=Counter(constructor_targets=len(targets),
+                   constructor_source_files=sum(bool(x) for x in indices))
+    shapes=Counter();status=Counter()
+    for row in ledger:
+        for call,routes in row[2]:
+            counts["candidate_constructor_calls"]+=1
+            counts["constructor_path_calls"]+=bool(routes)
+            counts["explicit_constructor_signature_calls"]+=any(r[5]=="explicit_signature_shape" for r in routes)
+            counts["injected_argument_calls"]+=any(r[7] for r in routes)
+            for route in routes:
+                status[route[5]]+=1
+                counts["injected_argument_links"]+=len(route[7])
+                counts["injected_links_with_caller_origin"]+=sum(bool(m[9]) for m in route[7])
+                shapes.update(m[8][0] for m in route[7])
+    return dict(counts),dict(shapes),dict(status)
+
+
+def test_p7_1d_17_constructor_argument_and_ambiguity():
+    source="class A:\n    def __init__(self,x,*,y=1): self.dep=x\n    def run(self): self.dep.go()\n"
+    tree=ast.parse(source);parents=p7_1d_7_parent_index(tree)
+    n=next(n for n in ast.walk(tree) if isinstance(n,ast.Call))
+    site=[alias_span(n),"go","self.dep","Attribute",p7_1d_13_scope(n,parents),
+          p7_1d_11_call_context(n,parents)[1],[0]]
+    scans=[p7_1d_17_scan("a.py","a",tree,parents,[site]),["b.py","b",[],[]]]
+    targets=p7_1d_17_constructor_targets(scans)
+    span=["ImportFrom",1,0,1,20]
+    rec=["import",span,0,"a.A","Make","absolute_spelling","other",[0,"a","A"]]
+    role=["from_member_of_module_path_candidate",[],["a.py"]]
+    full=[["a.py","a",[]],["b.py","b",[[rec,role]]]]
+    ctx=[["a.py","a",[]],["b.py","b",[[span,0,[]]]]]
+    b=ast.parse("from a import A as Make\ndep=C()\nMake(dep)\nMake(*args)\n")
+    cs=[p7_1d_16_scan("a.py","a",tree,parents,{"A"}),
+        p7_1d_16_scan("b.py","b",b,p7_1d_7_parent_index(b),{"Make"})]
+    sig,ledger,idx=p7_1d_17_constructor_project(full,ctx,scans,targets,cs)
+    route=ledger[1][2][0][1][0]
+    assert route[5]=="explicit_signature_shape" and route[7][0][4]=="x" and route[7][0][9]
+    assert ledger[1][2][1][1][0][5]=="unpacked_arguments_unresolved"
+    role[2].append("b.py")
+    assert p7_1d_17_constructor_indices(full,ctx,scans,targets)[1]=={}
+
+
+# Exact constructor source cohort independently replayed and reconstructed in CI.
+P7_1D_17_CONSTRUCTOR_SCAN_MAP = {
+  "audit_engine/semantic_audit/ae01/source.py": [
+    "_Facts"
+  ],
+  "audit_engine/semantic_audit/evolution/__init__.py": [
+    "IncrementalReverificationExecutor"
+  ],
+  "audit_engine/semantic_audit/evolution/canonical_admission.py": [
+    "v2._CheckedWalk"
+  ],
+  "audit_engine/semantic_audit/evolution/envelope_admission.py": [
+    "v2._CheckedWalk"
+  ],
+  "audit_engine/semantic_audit/evolution/envelope_archive.py": [
+    "v2._CheckedWalk"
+  ],
+  "audit_engine/semantic_audit/evolution/envelope_catalog.py": [
+    "v2._CheckedWalk"
+  ],
+  "audit_engine/semantic_audit/evolution/envelope_lifecycle.py": [
+    "v2._CheckedWalk"
+  ],
+  "audit_engine/semantic_audit/evolution/envelope_link.py": [
+    "v2._CheckedWalk"
+  ],
+  "audit_engine/semantic_audit/evolution/envelope_planning.py": [
+    "v2._CheckedWalk"
+  ],
+  "audit_engine/semantic_audit/evolution/envelope_preparation.py": [
+    "v2._CheckedWalk"
+  ],
+  "audit_engine/semantic_audit/evolution/envelope_replay.py": [
+    "v2._CheckedWalk"
+  ],
+  "audit_engine/semantic_audit/evolution/execution.py": [
+    "IncrementalReverificationExecutor"
+  ],
+  "audit_engine/semantic_audit/evolution/intent_archive.py": [
+    "v2._CheckedWalk"
+  ],
+  "audit_engine/semantic_audit/evolution/intent_execution.py": [
+    "IncrementalReverificationExecutor",
+    "v2._CheckedWalk"
+  ],
+  "audit_engine/semantic_audit/evolution/intent_replay.py": [
+    "v2._CheckedWalk"
+  ],
+  "audit_engine/semantic_audit/evolution/legacy_intent.py": [
+    "v2._CheckedWalk"
+  ],
+  "audit_engine/semantic_audit/evolution/ordered_admission.py": [
+    "v2._CheckedWalk"
+  ],
+  "audit_engine/semantic_audit/graph/analysis/canonical_capture.py": [
+    "v2._CheckedWalk"
+  ],
+  "audit_engine/semantic_audit/graph/analysis/intent_capture.py": [
+    "_CheckedWalk"
+  ],
+  "audit_engine/semantic_audit/graph/analysis/ordered_capture.py": [
+    "v2._CheckedWalk"
+  ],
+  "audit_engine/semantic_audit/high_assurance/__init__.py": [
+    "ControlledExternalCnfSolverAdapter",
+    "ControlledHighAssuranceVerifier"
+  ],
+  "audit_engine/semantic_audit/high_assurance/builtins.py": [
+    "ControlledHighAssuranceVerifier"
+  ],
+  "audit_engine/semantic_audit/high_assurance/external_solver.py": [
+    "ControlledExternalCnfSolverAdapter"
+  ],
+  "audit_engine/semantic_audit/high_assurance/verification_bridge.py": [
+    "ControlledHighAssuranceVerifier"
+  ],
+  "audit_engine/semantic_audit/integration/envelope_route_assessment.py": [
+    "v2._CheckedWalk"
+  ],
+  "audit_engine/semantic_audit/rules/__init__.py": [
+    "DomainRuleExecutor"
+  ],
+  "audit_engine/semantic_audit/rules/execution.py": [
+    "DomainRuleExecutor"
+  ],
+  "tests/structural_organization/oi10_r3c5_installed_probe.py": [
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/oi10_r3d5_installed_probe.py": [
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/oi10_r3e5_installed_probe.py": [
+    "direct.IncrementalReverificationExecutor",
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/test_f2i2_selector_preparation_contract.py": [
+    "StatefulLabel"
+  ],
+  "tests/structural_organization/test_oi09_r2b2_executor_boundary.py": [
+    "executor_module.IncrementalReverificationExecutor"
+  ],
+  "tests/structural_organization/test_oi09_r3_1_intent_capture.py": [
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/test_oi09_r3_2a_capture_replay.py": [
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/test_oi09_r3_2b_legacy_recovery.py": [
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/test_oi09_r3_2c1_executor_integration.py": [
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/test_oi09_r3_2c2_execution_archive.py": [
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/test_oi09_r3_3_activation_gate.py": [
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/test_oi09_r4_2a_lifecycle.py": [
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/test_oi09_r4_2b_native_capture.py": [
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/test_oi09_r4_3a_full_recomputation.py": [
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/test_oi10_r3c4a_ordered_capture.py": [
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/test_oi10_r3c4b_canonical_capture.py": [
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/test_oi10_r3c5_system_qualification.py": [
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/test_oi10_r3d1_envelope_catalog.py": [
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/test_oi10_r3d2_envelope_replay.py": [
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/test_oi10_r3d3_envelope_archive.py": [
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/test_oi10_r3d4_envelope_planning.py": [
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/test_oi10_r3e1_consumer_boundary.py": [
+    "direct.IncrementalReverificationExecutor",
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/test_oi10_r3e2_envelope_admission.py": [
+    "direct.IncrementalReverificationExecutor",
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/test_oi10_r3e3_envelope_preparation.py": [
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/test_oi10_r3e4_envelope_lifecycle.py": [
+    "v2._CheckedWalk"
+  ],
+  "tests/structural_organization/test_oi10_r4b_envelope_route_assessment.py": [
+    "v2._CheckedWalk"
+  ],
+  "tools/qualify_oi09_r4_1_installed.py": [
+    "v2._CheckedWalk"
+  ]
+}
+
+def p7_1d_17_evidence(full,contexts,binding,receiver,instance_scans,constructor_scans):
+    assert [r[:2] for r in full]==[r[:2] for r in binding]==[r[:2] for r in receiver]==[r[:2] for r in instance_scans]==[r[:2] for r in constructor_scans]
+    assert triage_digest(binding)=="b94f522905870f4858349b496902d0c1964e25b4cbd9b9fdb6b023879fae19ad"
+    assert triage_digest(receiver)=="1e6ca1fe8c149a318f9fec1481adf108a8ba49adb935eef80bcadac36e866162"
+    sites=p7_1d_17_sites(binding,receiver)
+    assert [r[2] for r in sites]==[[c[0] for c in r[3]] for r in instance_scans]
+    assert triage_digest(sites)=="4594025371dda1ec1bd92d098982ebe2a1b408d8dd04108a31b5f8b94f901221"
+    assert triage_digest(instance_scans)=="374e727f9ccbf752183b678056baa4c47c9407754717875807ecf653a2e957e7"
+    counts=p7_1d_17_counts(instance_scans)
+    assert counts=={"files":1465,"receiver_source_files":88,"classes":104,"field_events":126,"receiver_parameter_calls":411,"direct_class_method_calls":411,"plain_instance_calls":411,"direct_self_receivers":70,"attribute_receivers":341,"same_class_method_candidate_calls":69,"exact_field_event_calls":306,"prefix_field_event_calls":17,"constructor_parameter_field_calls":8,"constructor_parameter_field_links":8,"same_class_method_links":69,"exact_field_event_links":351}
+    targets=p7_1d_17_constructor_targets(instance_scans)
+    signatures,ledger,indices=p7_1d_17_constructor_project(full,contexts,instance_scans,targets,constructor_scans)
+    assert {row[0]:sorted(idx) for row,idx in zip(full,indices) if idx}==P7_1D_17_CONSTRUCTOR_SCAN_MAP
+    ctorcounts,shapes,status=p7_1d_17_constructor_counts(targets,ledger,indices)
+    assert ctorcounts=={"constructor_targets":7,"constructor_source_files":54,"candidate_constructor_calls":4,"constructor_path_calls":4,"explicit_constructor_signature_calls":4,"injected_argument_calls":4,"injected_argument_links":4,"injected_links_with_caller_origin":3}
+    assert shapes=={"Name":3,"Attribute":1}
+    assert status=={"explicit_signature_shape":4}
+    assert triage_digest(targets)=="999cf3a5f67a6ced33efd1a33da9350c3d9deb4343cedda0caa5f51184a8c0c2"
+    assert triage_digest(constructor_scans)=="f95fc2c9079e23f3e34e0477098b839372a1605cb5a8189e156d86fefd978170"
+    assert triage_digest(signatures)=="ca81a7c8ac0cf8bb0a673f750057b4838c1f10e5873c35422728796a22334ba2"
+    assert triage_digest(ledger)=="6d590929db89c22ef3c1c11cd4106bb7415f15d8853cdb21e039fa4118f7d1e1"
+    assert sum(bool(r[3]) or bool(idx) for r,idx in zip(instance_scans,indices))==134
+    summary={"schema":"ae46/p7.1d.17/instance-field-constructor-provenance/v1",
+             "counts":counts,"constructor_counts":ctorcounts,"constructor_argument_shapes":shapes,
+             "constructor_signature_status":status,"independently_replayed_union_files":134,
+             "site_sha256":triage_digest(sites),"instance_scan_sha256":triage_digest(instance_scans),
+             "constructor_target_sha256":triage_digest(targets),"constructor_scan_sha256":triage_digest(constructor_scans),
+             "constructor_signature_sha256":triage_digest(signatures),"constructor_ledger_sha256":triage_digest(ledger),
+             "constructor_target_catalog":[[t,s] for t,s in zip(targets,signatures)],
+             "binding_resolved":False,"runtime_activation_proven":False}
+    payload=[[*r[:2],r[2],r[3],cs[2],cs[4],l[2]]
+             for r,cs,l in zip(instance_scans,constructor_scans,ledger)]
     shards,recovered=[],[]
     for i in range(0,len(payload),100):
         raw=json.dumps(payload[i:i+100],ensure_ascii=True,separators=(",",":")).encode("ascii")
