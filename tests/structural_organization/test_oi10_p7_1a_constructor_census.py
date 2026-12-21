@@ -519,7 +519,9 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_9_sensitivity_summary", json.dumps(sensitivity_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    record_testsuite_property("oi10_p7_1d_9_sensitivity_transport", sensitivity_transport)
     record_testsuite_property("oi10_p7_1d_8_context_graph_summary", json.dumps(tier_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     record_testsuite_property("oi10_p7_1d_8_module_direct_transport", tier_transports[0])
     record_testsuite_property("oi10_p7_1d_8_no_function_transport", tier_transports[1])
@@ -1589,8 +1591,10 @@ def verify_p7_1c_alias_population(root, mutation):
     expanded_reach_summary, expanded_reach_transport = p7_1d_7_expanded_reach(
         expanded, json.loads(decode_mutation_transport(json.loads(reach_transport))))
     context_summary, context_shards, cycle_transport = p7_1d_7_context_evidence(full, import_context_rows, expanded)
-    tier_summary, tier_transports = p7_1d_8_context_graph_evidence(full, import_context_rows, expanded, json.loads(decode_mutation_transport(json.loads(expanded_reach_transport))))
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports
+    expanded_reach_rows = json.loads(decode_mutation_transport(json.loads(expanded_reach_transport)))
+    tier_summary, tier_transports = p7_1d_8_context_graph_evidence(full, import_context_rows, expanded, expanded_reach_rows)
+    sensitivity_summary, sensitivity_transport = p7_1d_9_evidence(full, import_context_rows, expanded, expanded_reach_rows, json.loads(decode_mutation_transport(json.loads(tier_transports[1]))))
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -4534,3 +4538,154 @@ def test_p7_1d_8_context_tier_cycle_and_reachability_control():
     assert new["cyclic_components"]==1 and new["cyclic_vertices"]==3 and new["reachable_pairs"]==6
     p7_1d_8_require_nested_reach(a["reach"],b["reach"])
     p7_1c_expect_rejection(AssertionError,lambda:p7_1d_8_require_nested_reach(b["reach"],a["reach"]))
+
+
+# P7.1d.9: exact lexical-edge counterfactuals, not runtime activation.
+def p7_1d_9_search(adj, start, skip):
+    seen = {start}
+    todo = [start]
+    while todo:
+        i = todo.pop()
+        for j in adj[i]:
+            if (i, j) != skip and j not in seen:
+                seen.add(j)
+                todo.append(j)
+    seen.remove(start)
+    return seen
+
+
+def p7_1d_9_edge_sensitivity(n, base, full_arcs, base_reach, full_reach):
+    assert set(base) <= set(full_arcs)
+    p7_1d_8_require_nested_reach(base_reach, full_reach)
+    forward = [set(row[1]) for row in full_reach]
+    backward = [set(row[2]) for row in full_reach]
+    assert [r[0] for r in full_reach] == list(range(n))
+    assert [(i, sorted(forward[i]), sorted(backward[i])) for i in range(n)] == [
+        (r[0], r[1], r[2]) for r in full_reach]
+    adj = [set() for _ in range(n)]
+    rev = [set() for _ in range(n)]
+    for i, j in full_arcs:
+        adj[i].add(j)
+        rev[j].add(i)
+    delta = [[i, sorted(forward[i] - set(base_reach[i][1])),
+                 sorted(backward[i] - set(base_reach[i][2]))] for i in range(n)]
+    added = {(i, j) for i, out, _ in delta for j in out}
+    assert added == {(j, i) for i, _, inc in delta for j in inc}
+    critical_union = set()
+    rows = []
+    for u, v in sorted(set(full_arcs) - set(base)):
+        # Only vertices reaching u can lose a path crossing u->v.
+        lost = {(i, j) for i in backward[u] | {u}
+                for j in forward[i] - p7_1d_9_search(adj, i, (u, v))}
+        reverse_lost = {(i, j) for j in forward[v] | {v}
+                        for i in backward[j] - p7_1d_9_search(rev, j, (v, u))}
+        assert lost == reverse_lost and lost <= added
+        critical_union.update(lost)
+        # Removal cannot merge SCCs; only the SCC containing a cyclic arc can split.
+        cyclic = u == v or u in forward[v]
+        affected = sorted({u} | (forward[u] & backward[u])) if cyclic else []
+        fragments = p7_1d_4_partition_canonical({
+            tuple(i for i in affected if i == x or
+                  (i, x) not in lost and (x, i) not in lost)
+            for x in affected})
+        assert sum(map(len, fragments)) == len(affected)
+        rows.append([u, v, sorted([list(pair) for pair in lost]), affected, fragments])
+    return {"reach_delta": delta, "edge_removals": rows,
+            "singly_sensitive_pairs": sorted([list(pair) for pair in critical_union])}
+
+
+
+def p7_1d_9_native_removal_parity(n, total, full_reach, removals):
+    # Sparse shortest-path queries on all affected source candidates, not a dense
+    # all-pairs rerun for every deletion. The other sources cannot reach the edge.
+    import numpy as np
+    from scipy.sparse import csr_matrix
+    from scipy.sparse.csgraph import shortest_path
+    for u,v,expected,_,_ in removals:
+        arcs = sorted(set(total) - {(u,v)})
+        graph = csr_matrix(([1]*len(arcs), ([i for i,_ in arcs], [j for _,j in arcs])),
+                           shape=(n,n))
+        sources = sorted(set(full_reach[u][2]) | {u})
+        distances = shortest_path(graph, method="D", directed=True, unweighted=True, indices=sources)
+        lost = []
+        for i, d in zip(sources, distances):
+            after = set(np.flatnonzero(np.isfinite(d)).tolist()) - {i}
+            before = set(full_reach[i][1])
+            assert after <= before
+            lost.extend([i,j] for j in sorted(before-after))
+        assert lost == expected
+
+def p7_1d_9_function_witnesses(full, contexts):
+    assert [r[:2] for r in full] == [r[:2] for r in contexts]
+    index = {r[0]: i for i, r in enumerate(full)}
+    rows = []
+    for i, (row, ctx) in enumerate(zip(full, contexts)):
+        assert len(row[2]) == len(ctx[2])
+        for (record, role), (span, ordinal, chain) in zip(row[2], ctx[2]):
+            assert [record[1], record[2]] == [span, ordinal]
+            category, exact, base = role
+            targets = exact if category in {"direct_module_path_candidate", "from_item_module_path_candidate"} else (
+                base if category in {"from_member_of_module_path_candidate", "star_from_module_path_candidate"} else [])
+            if len(targets) == 1 and any(c[0] in {"FunctionDef", "AsyncFunctionDef"} for c in chain):
+                rows.append([i, index[targets[0]], record, role, chain])
+    return rows
+
+
+def p7_1d_9_evidence(full, contexts, expanded, expanded_reach, no_function_payload):
+    assert triage_digest(no_function_payload) == "b43e3599a0256a138122235f462a4e5ffa5fd21bba36c60e414821739a8cb32c"
+    assert triage_digest(expanded_reach) == "cecf592b4a107a71a42bea569352766d12aa2725cab5a28c347b023c8be95019"
+    _, base, total = p7_1d_8_tier_counters(full, contexts)
+    assert dict(base) == {(i,j): count for i,j,count in no_function_payload["arcs"]}
+    assert dict(total) == {(i,j): count for i,row in enumerate(expanded["rows"]) for j,count in row[2]}
+    witnesses = p7_1d_9_function_witnesses(full, contexts)
+    assert Counter((r[0], r[1]) for r in witnesses) == total - base
+    sensitivity = p7_1d_9_edge_sensitivity(len(full), base, total,
+                                           no_function_payload["reach"], expanded_reach)
+    removals = sensitivity["edge_removals"]
+    p7_1d_9_native_removal_parity(len(full), total, expanded_reach, removals)
+    delta = sensitivity["reach_delta"]
+    assert len(removals) == 214 and len(witnesses) == 473
+    assert sum(len(row[1]) for row in delta) == 10594
+    payload = {"function_occurrences": witnesses, **sensitivity}
+    summary = {"schema": "ae46/p7.1d.9/function-edge-sensitivity/v1",
+               "vertices": len(full), "function_occurrences": len(witnesses),
+               "function_occurrence_arcs": len(total - base),
+               "mixed_context_arcs": len(set(total - base) & set(base)),
+               "function_only_arcs": len(removals),
+               "function_only_source_files": len({r[0] for r in removals}),
+               "function_only_target_files": len({r[1] for r in removals}),
+               "additional_pairs": sum(len(r[1]) for r in delta),
+               "forward_changed_files": sum(bool(r[1]) for r in delta),
+               "reverse_changed_files": sum(bool(r[2]) for r in delta),
+               "edges_with_single_removal_loss": sum(bool(r[2]) for r in removals),
+               "edges_without_single_removal_loss": sum(not r[2] for r in removals),
+               "cycle_member_edges": sum(bool(r[3]) for r in removals),
+               "scc_splitting_edges": sum(len(r[4]) > 1 for r in removals),
+               "singly_sensitive_pairs": len(sensitivity["singly_sensitive_pairs"]),
+               "max_single_removal_loss": max(map(lambda r:len(r[2]),removals)),
+               "native_exact_removal_parity": "scipy",
+               "payload_sha256": triage_digest(payload), "runtime_activation_proven": False}
+    assert summary["payload_sha256"] == "ca979495b0a0046e640a4052f684c1a10bcd53240be638c8c4c92e0ebe30dea8"
+    raw = json.dumps(payload,ensure_ascii=True,separators=(",",":")).encode("ascii")
+    envelope = encode_mutation_transport(raw)
+    assert decode_mutation_transport(envelope) == raw
+    return summary, json.dumps(envelope,sort_keys=True,separators=(",",":"))
+
+
+def test_p7_1d_9_redundant_and_essential_function_edges():
+    # 0->2 is redundant; 2->3 creates unique reachability for three sources.
+    base = [(0,1),(1,2)]
+    total = base + [(0,2),(2,3)]
+    p = p7_1d_9_edge_sensitivity(4,base,total,p7_1d_5_reference_reach(4,base),
+                                  p7_1d_5_reference_reach(4,total))
+    assert p["edge_removals"] == [[0,2,[],[],[]],[2,3,[[0,3],[1,3],[2,3]],[],[]]]
+    assert p["singly_sensitive_pairs"] == [[0,3],[1,3],[2,3]]
+
+
+def test_p7_1d_9_cycle_removal_fragments_and_dual_path():
+    base = [(0,1),(1,2)]
+    total = base + [(2,0),(0,2)]
+    p = p7_1d_9_edge_sensitivity(4,base,total,p7_1d_5_reference_reach(4,base),
+                                  p7_1d_5_reference_reach(4,total))
+    assert p["edge_removals"] == [[0,2,[],[0,1,2],[[0,1,2]]],
+                                 [2,0,[[1,0],[2,0],[2,1]],[0,1,2],[[0],[1],[2]]]]
