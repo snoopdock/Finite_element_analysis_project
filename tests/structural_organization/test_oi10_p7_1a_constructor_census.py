@@ -519,7 +519,10 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_15_factory_summary", json.dumps(factory_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    for i, shard in enumerate(factory_shards):
+        record_testsuite_property("oi10_p7_1d_15_factory_transport_%02d" % i, shard)
     record_testsuite_property("oi10_p7_1d_14_receiver_summary", json.dumps(receiver_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     for i, shard in enumerate(receiver_shards):
         record_testsuite_property("oi10_p7_1d_14_receiver_transport_%02d" % i, shard)
@@ -1532,7 +1535,7 @@ def verify_p7_1c_alias_population(root, mutation):
     objects = remaining_effect_objects(root, {"all": frozen}, historical)
     ledger, components = [], {}
     route_ledger, route_components = [], {}
-    boundary_rows, all_import_rows, import_context_rows, source_rows, binding_rows, receiver_rows = [], [], [], [], [], []
+    boundary_rows, all_import_rows, import_context_rows, source_rows, binding_rows, receiver_rows, factory_rows = [], [], [], [], [], [], []
     sample_counts = {
         "graph_engine/model/semantic_graph.py": [101, 148, 33],
         "audit_engine/semantic_audit/graph/builder.py": [61, 101, 19],
@@ -1545,7 +1548,7 @@ def verify_p7_1c_alias_population(root, mutation):
         source = objects[row["blob"]]
         encoding, _ = tokenize.detect_encoding(io.BytesIO(source).readline)
         routes = []
-        boundary_rows.append(p7_1d_boundary_row(row["path"], row["blob"], source.decode(encoding), row["call_count"], all_import_rows=all_import_rows, import_context_rows=import_context_rows, source_rows=source_rows, binding_rows=binding_rows, receiver_rows=receiver_rows))
+        boundary_rows.append(p7_1d_boundary_row(row["path"], row["blob"], source.decode(encoding), row["call_count"], all_import_rows=all_import_rows, import_context_rows=import_context_rows, source_rows=source_rows, binding_rows=binding_rows, receiver_rows=receiver_rows, factory_rows=factory_rows))
         measured = alias_ledger_row(row["path"], row["blob"], source.decode(encoding), routes)
         route_row = ownership_route_ledger_row(row["path"], row["blob"], routes, measured)
         route_ledger.append(route_row)
@@ -1617,7 +1620,9 @@ def verify_p7_1c_alias_population(root, mutation):
     path_rows = [r for shard in path_shards for r in json.loads(decode_mutation_transport(json.loads(shard)))]
     binding_summary, binding_shards = p7_1d_13_evidence(path_rows, binding_rows, owner_payload)
     receiver_summary, receiver_shards = p7_1d_14_evidence(full, import_context_rows, owner_payload, path_rows, receiver_rows)
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards
+    receiver_ledger = [r for shard in receiver_shards for r in json.loads(decode_mutation_transport(json.loads(shard)))]
+    factory_summary, factory_shards = p7_1d_15_evidence(full, import_context_rows, owner_payload, receiver_ledger, factory_rows)
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -2893,7 +2898,7 @@ def p7_1d_from_base(path, node):
     return ".".join(base), "relative_path_hypothesis"
 
 
-def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=None, import_context_rows=None, source_rows=None, binding_rows=None, receiver_rows=None):
+def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=None, import_context_rows=None, source_rows=None, binding_rows=None, receiver_rows=None, factory_rows=None):
     tree = ast.parse(source, filename=path)
     parents = p7_1d_7_parent_index(tree) if import_context_rows is not None or source_rows is not None else None
     activation_defs, activation_calls = [], []
@@ -2972,6 +2977,10 @@ def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=No
     if receiver_rows is not None:
         assert binding_rows is not None
         receiver_rows.append(p7_1d_14_scan(path, blob, tree, parents, binding_rows[-1]))
+    if factory_rows is not None:
+        assert receiver_rows is not None
+        factory_rows.append([path,blob,p7_1d_15_collect(tree,parents),
+                             p7_1d_15_alias_sources(tree,parents,receiver_rows[-1][2])])
     return [path, blob, len(imports), calls, selected_imports, selected_calls,
             triage_digest(imports), selected]
 
@@ -5838,3 +5847,275 @@ def test_p7_1d_14_broad_replay_is_not_strict_route_eligibility():
     paths[3][2] = [[["Call", 2, 0, 2, 8], "x.go", "go", [], [], []]]
     indices = p7_1d_14_class_routes(full, contexts, owner)
     assert p7_1d_14_populations(full, owner, paths, indices) == ([2, 3], [3])
+
+
+# P7.1d.15: one-hop factory-return provenance, not runtime dispatch.
+def p7_1d_15_owner(node, parents):
+    while node in parents:
+        parent, field = parents[node]
+        if isinstance(parent, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)):
+            if (isinstance(parent, ast.FunctionDef) and field == "body" and
+                isinstance(parents.get(parent, (None, None))[0], ast.Module)):
+                return parent
+            return None
+        node = parent
+    return None
+
+
+def p7_1d_15_collect(tree, parents):
+    """Collect returns and yields without walking nested functions as their owner."""
+    defs = {n: [alias_span(n), n.name, bool(n.decorator_list), False, []]
+            for n in tree.body if isinstance(n, ast.FunctionDef)}
+    if defs:
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.Return, ast.Yield, ast.YieldFrom)):
+                owner = p7_1d_15_owner(node, parents)
+                if owner in defs:
+                    if isinstance(node, ast.Return):
+                        defs[owner][4].append([alias_span(node), p7_1d_14_shape(node.value),
+                                               p7_1d_11_call_context(node, parents)])
+                    else:
+                        defs[owner][3] = True
+    for row in defs.values():
+        row[4].sort(key=lambda r:r[0][1:])
+    return list(defs.values())
+
+
+def p7_1d_15_alias_sources(tree, parents, receiver_events):
+    # The RHS of any exact receiver assignment can introduce a spelling
+    # not itself used as a receiver. Collect direct-call assignments to it.
+    names={e[4][1] for e in receiver_events if e[4] and e[4][1]
+           and e[4][0] in {"Name","Attribute"}}
+    output=[]
+    if names:
+        for node in ast.walk(tree):
+            if isinstance(node,ast.Assign):
+                targets,value=node.targets,node.value
+            elif isinstance(node,(ast.AnnAssign,ast.NamedExpr)):
+                targets,value=[node.target],node.value
+            else:
+                continue
+            if not isinstance(value,ast.Call):
+                continue
+            shape=p7_1d_14_shape(value)
+            if not shape[2]:
+                continue
+            for target in targets:
+                spelling=p7_1d_dotted(target)
+                if spelling in names:
+                    output.append([spelling,alias_span(target),alias_span(node),
+                                   p7_1d_13_scope(node,parents),shape,p7_1d_11_call_context(node,parents)])
+    output.sort(key=lambda e:(e[2][1:],e[1][1:],e[0]))
+    return output
+
+
+def p7_1d_15_catalog(full, class_indices, factory_rows):
+    assert [r[:2] for r in full] == [r[:2] for r in factory_rows]
+    catalog = []
+    for i, (row, idx) in enumerate(zip(factory_rows, class_indices)):
+        result = []
+        if idx:
+            for definition in row[2]:
+                dspan, name, decorated, generator, returns = definition
+                if decorated or generator:
+                    continue
+                witnesses = []
+                for j, (span, shape, context) in enumerate(returns):
+                    if not shape or not shape[2]:
+                        continue
+                    for target, cls, methods, kind, ispan, ordinal, chain in idx.get(shape[2], []):
+                        scope = ("same_file_class_spelling" if ispan is None else
+                                 p7_1d_12_import_scope(chain, context))
+                        if scope:
+                            witnesses.append([j, shape[2], target, cls, methods, kind, ispan,
+                                              ordinal, scope, cls[1] < span[1] if ispan is None
+                                              else ispan[3:] <= span[1:3]])
+                if witnesses:
+                    result.append([definition, witnesses])
+        catalog.append([*row[:2], result])
+    return catalog
+
+
+def p7_1d_15_factory_indices(full, contexts, catalog):
+    assert [r[:2] for r in full] == [r[:2] for r in contexts] == [r[:2] for r in catalog]
+    files = {r[0]: i for i, r in enumerate(full)}
+    factories = {}
+    for i, row in enumerate(catalog):
+        for j, (definition, _) in enumerate(row[2]):
+            factories.setdefault(i, {}).setdefault(definition[1], []).append(j)
+    indices = []
+    for i, (row, ctx) in enumerate(zip(full, contexts)):
+        idx = {}
+        for name, ids in factories.get(i, {}).items():
+            idx.setdefault(name, []).extend([i, j, "same_file_factory", None, None, []] for j in ids)
+        assert len(row[2]) == len(ctx[2])
+        for (rec, role), (span, ordinal, chain) in zip(row[2], ctx[2]):
+            assert [rec[1], rec[2]] == [span, ordinal]
+            category, exact, base = role
+            item = rec[-1][2]
+            if category == "from_member_of_module_path_candidate" and len(base) == 1:
+                target = files[base[0]]
+                for j in factories.get(target, {}).get(item, []):
+                    idx.setdefault(rec[4] or item, []).append([target,j,"from_factory_path",span,ordinal,chain])
+            elif category in {"direct_module_path_candidate","from_item_module_path_candidate"} and len(exact) == 1:
+                target = files[exact[0]]
+                for name, ids in factories.get(target, {}).items():
+                    idx.setdefault((rec[4] or item)+"."+name, []).extend(
+                        [target,j,"module_factory_path",span,ordinal,chain] for j in ids)
+        indices.append(idx)
+    return indices
+
+
+def p7_1d_15_project(receiver, catalog, idx, class_idx=None, alias_sources=()):
+    class_idx = class_idx or {}
+    events = receiver[2]
+    by_name = {}
+    for i,e in enumerate(alias_sources):
+        by_name.setdefault(e[0],[]).append(i)
+    output = []
+    for c in receiver[3]:
+        span, method, recv_span, shape, scope, context, same, other, previous, prior = c
+        candidates = []
+        if shape and shape[2]:
+            candidates.append([None,shape[2],context,recv_span])
+        for j in same:
+            e = events[j]
+            if e[4] and e[4][2]:
+                candidates.append([j,e[4][2],e[5],e[2]])
+        routes = []
+        for j, spelling, origin_context, origin_span in candidates:
+            for target, k, kind, ispan, ordinal, chain in idx.get(spelling, []):
+                hint = ("same_file_factory_spelling" if ispan is None else
+                        p7_1d_12_import_scope(chain, origin_context))
+                if not hint:
+                    continue
+                definition, witnesses = catalog[target][2][k]
+                for w, witness in enumerate(witnesses):
+                    if method in witness[4]:
+                        routes.append([j,spelling,target,k,w,witness[4][method],kind,ispan,ordinal,hint,
+                                       definition[0][1]<origin_span[1] if ispan is None else
+                                       ispan[3:]<=origin_span[1:3]])
+        # A separate bounded local alias route: exact RHS spelling and earlier
+        # same-region assignment, including RHS spellings not used as receivers.
+        # Neither assignment is asserted to reach the call.
+        alias_origins, alias_routes = [], []
+        for j in same:
+            e = events[j]
+            if not e[4] or not e[4][1] or e[4][0] not in {"Name","Attribute"}:
+                continue
+            for k in by_name.get(e[4][1],[]):
+                source = alias_sources[k]
+                if (source[3]!=e[3] or source[2][3:]>e[2][1:3]
+                    or not source[4] or not source[4][2]):
+                    continue
+                spelling=source[4][2]
+                alias_origins.append([j,k,spelling])
+                for target,cls,methods,kind,ispan,ordinal,chain in class_idx.get(spelling,[]):
+                    if method not in methods:
+                        continue
+                    hint=("same_file_class_spelling" if ispan is None else
+                          p7_1d_12_import_scope(chain,source[5]))
+                    if hint:
+                        alias_routes.append([j,k,spelling,target,cls,methods[method],kind,ispan,ordinal,hint,
+                                             cls[1]<source[2][1] if ispan is None else
+                                             ispan[3:]<=source[2][1:3]])
+        # Even unresolved candidate origins are retained as source-record pointers.
+        output.append([span, [[j, spelling] for j,spelling,_,_ in candidates], routes,
+                       bool(prior or previous),alias_origins,alias_routes])
+    return [*receiver[:2],output]
+
+
+def p7_1d_15_model(full, contexts, owner_payload, receiver, factory_rows):
+    class_indices = p7_1d_14_class_routes(full, contexts, owner_payload)
+    catalog = p7_1d_15_catalog(full,class_indices,factory_rows)
+    indices = p7_1d_15_factory_indices(full,contexts,catalog)
+    ledger = [p7_1d_15_project(r,catalog,idx,ci,fr[3] if ci else ())
+              for r,idx,ci,fr in zip(receiver,indices,class_indices,factory_rows)]
+    return catalog,ledger,class_indices
+
+
+def p7_1d_15_evidence(full, contexts, owner_payload, receiver, factory_rows):
+    assert [r[:2] for r in full] == [r[:2] for r in receiver] == [r[:2] for r in factory_rows]
+    assert triage_digest(receiver) == "1e6ca1fe8c149a318f9fec1481adf108a8ba49adb935eef80bcadac36e866162"
+    catalog,ledger,class_indices = p7_1d_15_model(full,contexts,owner_payload,receiver,factory_rows)
+    source_subset = [r for r,idx in zip(factory_rows,class_indices) if idx]
+    assert len(source_subset)==105
+    counts = Counter(files=len(ledger), factory_source_files=len(source_subset),
+                     qualified_factory_definitions=sum(len(r[2]) for r in catalog),
+                     qualified_factory_files=sum(bool(r[2]) for r in catalog))
+    counts["return_witnesses"]=sum(len(w) for r in catalog for _,w in r[2])
+    for r in ledger:
+        for _,candidates,routes,prior,alias_origins,alias_routes in r[2]:
+            counts["candidate_calls"]+=1
+            counts["calls_with_call_origins"]+=bool(candidates)
+            counts["factory_route_calls"]+=bool(routes)
+            counts["additional_factory_route_calls"]+=bool(routes and not prior)
+            counts["direct_factory_route_calls"]+=any(x[0] is None for x in routes)
+            counts["assigned_factory_route_calls"]+=any(x[0] is not None for x in routes)
+            counts["calls_with_alias_call_origins"]+=bool(alias_origins)
+            counts["alias_construction_route_calls"]+=bool(alias_routes)
+            counts["additional_alias_construction_route_calls"]+=bool(alias_routes and not prior and not routes)
+    assert counts["files"]==1465 and counts["candidate_calls"]==5601
+    assert counts["additional_factory_route_calls"]<=counts["factory_route_calls"]
+    counts["alias_source_events"]=sum(len(r[3]) for r in source_subset)
+    assert counts=={"files":1465,"factory_source_files":105,"qualified_factory_definitions":2,"qualified_factory_files":2,"return_witnesses":2,"alias_source_events":3,"candidate_calls":5601,"calls_with_call_origins":684,"factory_route_calls":0,"additional_factory_route_calls":0,"direct_factory_route_calls":0,"assigned_factory_route_calls":0,"calls_with_alias_call_origins":0,"alias_construction_route_calls":0,"additional_alias_construction_route_calls":0}
+    assert triage_digest(source_subset)=="f8675b8bebecba59506b1fc81f888a1bee9ab1146e3282b6179048e1245e0981"
+    assert triage_digest(catalog)=="4634986e4ee5e51adfe8a800f09e05d61a71acb6664aecefd422608125d4b017"
+    assert triage_digest(ledger)=="415e649561980a34f2c8e9e4b8b31d9a0a079fa0e0a86e6be7bc124b038cd504"
+    summary={"schema":"ae46/p7.1d.15/one-hop-factory-return/v1","counts":dict(counts),
+             "source_subset_sha256":triage_digest(source_subset),
+             "catalog_sha256":triage_digest(catalog),"ledger_sha256":triage_digest(ledger),
+             "binding_resolved":False,"runtime_activation_proven":False}
+    payload=[[*r[:2],c[2],fr[3] if ci else [],r[2]]
+             for c,r,fr,ci in zip(catalog,ledger,factory_rows,class_indices)]
+    shards,recovered=[],[]
+    for i in range(0,len(payload),100):
+        raw=json.dumps(payload[i:i+100],ensure_ascii=True,separators=(",",":")).encode("ascii")
+        e=encode_mutation_transport(raw)
+        assert decode_mutation_transport(e)==raw
+        recovered.extend(json.loads(raw))
+        shards.append(json.dumps(e,sort_keys=True,separators=(",",":")))
+    assert recovered==payload and len(shards)==15
+    summary["shard_sha256"]=[json.loads(e)["sha256"] for e in shards]
+    return summary,shards
+
+
+def test_p7_1d_15_factory_scope_generator_decorator_controls():
+    tree=ast.parse("class C:\n    def go(self): pass\ndef factory():\n    def inner(): return C()\n    return C()\ndef generator():\n    yield 1\n    return C()\n@wrap\ndef decorated(): return C()\nasync def asynchronous(): return C()\n")
+    rows=p7_1d_15_collect(tree,p7_1d_7_parent_index(tree))
+    assert [r[1] for r in rows]==["factory","generator","decorated"]
+    assert len(rows[0][4])==1 and rows[0][4][0][0][1]==5
+    idx={"C":[[0,["ClassDef",1,"C"],{"go":[0]},"same_file_class",None,None,[]]]}
+    cat=p7_1d_15_catalog([["x.py","b",[]]],[idx],[["x.py","b",rows]])
+    assert len(cat[0][2])==1 and cat[0][2][0][0][1]=="factory"
+
+
+def test_p7_1d_15_factory_import_and_direct_assignment_controls():
+    tree=ast.parse("class C:\n    def go(self): pass\ndef factory():\n    return C()\n")
+    rows=p7_1d_15_collect(tree,p7_1d_7_parent_index(tree))
+    idx={"C":[[0,["ClassDef",1,"C"],{"go":[0]},"same_file_class",None,None,[]]]}
+    span=["ImportFrom",1,0,1,25]
+    rec=["import",span,0,"a.factory","make","absolute_spelling","other",[0,"a","factory"]]
+    role=["from_member_of_module_path_candidate",[],["a.py"]]
+    full=[["a.py","a",[]],["b.py","b",[[rec,role]]]]
+    ctx=[["a.py","a",[]],["b.py","b",[[span,0,[]]]]]
+    cat=p7_1d_15_catalog(full,[idx,{}],[["a.py","a",rows],["b.py","b",[]]])
+    routes=p7_1d_15_factory_indices(full,ctx,cat)
+    scan,old=p7_1d_14_control("make().go()\na=make()\na.go()\n")
+    receiver=p7_1d_14_project(old,scan,{})
+    result=p7_1d_15_project(receiver,cat,routes[1])[2]
+    assert len(result)==2 and all(r[2] for r in result)
+    assert result[0][2][0][0] is None and result[1][2][0][0]==0
+    role[2].append("b.py")
+    assert p7_1d_15_factory_indices(full,ctx,cat)[1]=={}
+
+
+def test_p7_1d_15_alias_region_and_order_control():
+    idx={"C":[[0,["ClassDef",1,"C"],{"go":[0]},"same_file_class",None,None,[]]]}
+    tree=ast.parse("b=C()\na=b\na.go()\ndef other():\n    a=b\n    a.go()\n")
+    scan,old=p7_1d_14_control("b=C()\na=b\na.go()\ndef other():\n    a=b\n    a.go()\n")
+    receiver=p7_1d_14_project(old,scan,{})
+    sources=p7_1d_15_alias_sources(tree,p7_1d_7_parent_index(tree),receiver[2])
+    result=p7_1d_15_project(receiver,[],{},idx,sources)[2]
+    assert result[0][5] and not result[1][5]
+    assert result[0][4]==[[0,0,"C"]]
