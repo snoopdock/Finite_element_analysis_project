@@ -519,7 +519,10 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_13_binding_summary", json.dumps(binding_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    for i, shard in enumerate(binding_shards):
+        record_testsuite_property("oi10_p7_1d_13_binding_transport_%02d" % i, shard)
     record_testsuite_property("oi10_p7_1d_12_path_summary", json.dumps(path_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     for i, shard in enumerate(path_shards):
         record_testsuite_property("oi10_p7_1d_12_path_transport_%02d" % i, shard)
@@ -1526,7 +1529,7 @@ def verify_p7_1c_alias_population(root, mutation):
     objects = remaining_effect_objects(root, {"all": frozen}, historical)
     ledger, components = [], {}
     route_ledger, route_components = [], {}
-    boundary_rows, all_import_rows, import_context_rows, source_rows = [], [], [], []
+    boundary_rows, all_import_rows, import_context_rows, source_rows, binding_rows = [], [], [], [], []
     sample_counts = {
         "graph_engine/model/semantic_graph.py": [101, 148, 33],
         "audit_engine/semantic_audit/graph/builder.py": [61, 101, 19],
@@ -1539,7 +1542,7 @@ def verify_p7_1c_alias_population(root, mutation):
         source = objects[row["blob"]]
         encoding, _ = tokenize.detect_encoding(io.BytesIO(source).readline)
         routes = []
-        boundary_rows.append(p7_1d_boundary_row(row["path"], row["blob"], source.decode(encoding), row["call_count"], all_import_rows=all_import_rows, import_context_rows=import_context_rows, source_rows=source_rows))
+        boundary_rows.append(p7_1d_boundary_row(row["path"], row["blob"], source.decode(encoding), row["call_count"], all_import_rows=all_import_rows, import_context_rows=import_context_rows, source_rows=source_rows, binding_rows=binding_rows))
         measured = alias_ledger_row(row["path"], row["blob"], source.decode(encoding), routes)
         route_row = ownership_route_ledger_row(row["path"], row["blob"], routes, measured)
         route_ledger.append(route_row)
@@ -1606,8 +1609,10 @@ def verify_p7_1c_alias_population(root, mutation):
     joint_summary, joint_transport = p7_1d_10_evidence(expanded, json.loads(decode_mutation_transport(json.loads(sensitivity_transport))), expanded_reach_rows)
     sensitivity_payload = json.loads(decode_mutation_transport(json.loads(sensitivity_transport)))
     caller_summary, owner_transport, caller_shards = p7_1d_11_source_evidence(full, source_rows, sensitivity_payload)
-    path_summary, path_shards = p7_1d_12_source_routes(full, import_context_rows, json.loads(decode_mutation_transport(json.loads(owner_transport))), [r for shard in caller_shards for r in json.loads(decode_mutation_transport(json.loads(shard)))], source_rows, sensitivity_payload)
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards
+    owner_payload = json.loads(decode_mutation_transport(json.loads(owner_transport)))
+    path_summary, path_shards = p7_1d_12_source_routes(full, import_context_rows, owner_payload, [r for shard in caller_shards for r in json.loads(decode_mutation_transport(json.loads(shard)))], source_rows, sensitivity_payload)
+    binding_summary, binding_shards = p7_1d_13_evidence([r for shard in path_shards for r in json.loads(decode_mutation_transport(json.loads(shard)))], binding_rows, owner_payload)
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -2883,7 +2888,7 @@ def p7_1d_from_base(path, node):
     return ".".join(base), "relative_path_hypothesis"
 
 
-def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=None, import_context_rows=None, source_rows=None):
+def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=None, import_context_rows=None, source_rows=None, binding_rows=None):
     tree = ast.parse(source, filename=path)
     parents = p7_1d_7_parent_index(tree) if import_context_rows is not None or source_rows is not None else None
     activation_defs, activation_calls = [], []
@@ -2956,6 +2961,9 @@ def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=No
         activation_defs.sort(key=lambda d:d[0][1:])
         activation_calls.sort(key=lambda c:c[0][1:])
         source_rows.append([path,blob,activation_defs,activation_calls])
+    if binding_rows is not None:
+        assert source_rows is not None
+        binding_rows.append(p7_1d_13_binding_scan(path,blob,tree,parents,activation_calls))
     return [path, blob, len(imports), calls, selected_imports, selected_calls,
             triage_digest(imports), selected]
 
@@ -5322,3 +5330,236 @@ def test_p7_1d_12_receiver_class_identity_controls():
         return [["a.py","a",[[["FunctionDef",5,4,6,21],"caller",[["ClassDef",1,classname,"body"]]]],[]]]
     assert p7_1d_12_receiver_routes({"owners":[owner]},old,caller("A"))[0][2][0][-1]==[0]
     assert not p7_1d_12_receiver_routes({"owners":[owner]},old,caller("B"))[0][2]
+
+
+# P7.1d.13: conservative binding-event screen. Syntactic regions are not a resolver.
+P7_1D_13_NAMES = ["__getattr__","_backend_execution_allowed","_build_graph_service","_case_forged_acceptance_transition","_check_optional_live","_create_traversal_engine","_domain_data","_edge_evidence_id","_fixture","_graph_fingerprint","_intake_inputs","_mock_dossier_layers","_mutation_assessment","_source_executed","_static","_uri","_verified_base_graph","_verified_provider","_verified_view","_verify_contract","_verify_snapshot","analysis_receipt_factory","append","append_trust_configured_approval_issue_git","archive","bind_ae28_interpretation","build_assessment","build_fake_archive","build_report","build_verified_dataset","builtin_unsat_proof_checker_registry","capture","checked_repo","child","classify_call","compare_snapshots","consume_trust_configured_approval_once_git","create_verified","cycle","evaluate","evaluate_trusted_historical_regressions","execute","export_to_directory","extract","from_verified_assurance_cycle","impact","install_verified_graph_snapshot_v2","load_generation","local_zip","main","ownership_probes","paired","phase_child","phase_write","prepare_c3_execution","records_snapshot","render_document","render_document_model","resolve_view","run","run_experiment","setUp","test_actual_production_source","test_ae02_verified_impact_links_sealed_source_generations","test_ae02_verified_impact_rejects_outside_changed_scope","test_ae29_protected_paths_are_intrinsically_excluded","test_attested_graph_rejects_modified_edges","test_backend_registry_marks_all_adapters_as_semantic_query_capable","test_base_snapshot_receipt_rebinding_is_rejected","test_both_consumers_bind_and_call_neutral_leaf","test_builtin_adapter_registry_does_not_implicitly_activate_solver","test_candidate_action_count_cannot_exceed_composition_depth","test_check_observed_execution_before_publication","test_citation_blocks_resolve_against_explicit_reference_keys","test_citations_can_resolve_sources_beyond_legacy_25_reference_boundary","test_cli_canonical_file_replay","test_cli_diff_and_verify_round_trip","test_cli_module_source_parses","test_cli_reject_duplicate_json_keys","test_cli_reject_symlinks","test_cli_rejects_noncanonical_claim","test_cli_rejects_symlink_and_noncanonical_file","test_cli_snapshot_and_verify_round_trip","test_cloudflare_honors_benchmark_token_cap","test_comparison_artifact_writer_rejects_output_inside_checkout","test_comparison_artifacts_are_published_as_a_unique_hashed_bundle","test_confirmed_signed_assessment_requires_persisted_coverage_stores","test_conservative_path_transition_controls","test_corrupt_pinned_blob_fails_closed","test_cycle_scan_budget_is_explicitly_incomplete","test_discovery_off_does_not_make_metadata_request","test_document_model_interface_discovery","test_dossier_manifest_mismatch_rejected","test_drive_qualified_target_paths_are_rejected","test_end_to_end_type_checking_shadow_not_incorrectly_tagged","test_exact_existing_observation_node_is_reused_idempotently","test_excluded_source_file_node_fabrication_is_rejected","test_existing_canonical_graph_reused","test_existing_output_rejected","test_expected_verification_answer_is_not_sent_to_external_solver","test_explicit_backend_selection_never_silently_falls_back","test_external_object_alternates_are_rejected_by_capture_and_provider","test_f1a_trusted_old_object_pickle_to_new_class","test_f1b_enum_value_and_string_semantics","test_f1b_known_answer_direction_and_occurrences","test_f1b_trusted_historical_enum_pickles","test_failure_during_pointer_promotion_is_fail_closed","test_failure_injected_final_pointer_commit_marks_attempt_failed","test_formal_router_remains_inactive","test_g35_graph_does_not_accept_forged_authority","test_gap_identity_cannot_be_rewritten_in_a_later_revision","test_gitlink_is_not_read_as_regular_source_blob","test_gitlink_is_reported_as_pointer_and_never_as_verified_submodule_content","test_graph_attribute_receipt_profile_captures_checked_nodes","test_graph_impact_is_registered_as_graph_derived_tool","test_graph_pilot_preflight_uses_trusted_selected_backend","test_graph_tool_repository_conformance_routes_context_tools_through_native_adjacency","test_igraph_repository_conformance_routes_context_tools_through_native_adjacency","test_implicit_namespace_import_yields_inconclusive_not_external_clean","test_independent_tip_checkpoint_detects_deleted_final_event","test_independent_verifier_rejects_edited_report_even_if_rehashed","test_injected_publication_failure_invalidates_latest_success","test_installed_native_lifecycle","test_interrupted_pointer_commit_is_marked_failed","test_interrupted_publication_remains_noncurrent","test_invalid_pair_rejected_even_if_both_ids_are_in_same_analysis","test_invalid_small_rup_proof_can_fall_back_to_independent_exhaustion","test_invalidation_after_consumer_preflight_is_caught_before_replay","test_invalidation_during_semantic_replay_is_caught_by_postflight","test_investigator_accepts_labelled_text_action_then_returns_to_canonical_protocol","test_large_valid_rup_proof_is_validated_without_bounded_enumeration","test_latex_ir_interface_discovery","test_latex_ir_semantic_objects_discovery","test_legacy_and_alias","test_legacy_core_reference_validator_is_not_mutated","test_live_baseline_completion_allowance_is_bounded_but_above_previous_truncation_cap","test_live_evaluation_help_exposes_trusted_graph_backend_selection","test_live_preflight_shape_single_system_fallback_success_after_native_400","test_m74_impact_cycle_scan_budget_is_explicitly_incomplete","test_m74_impact_duplicate_and_oversized_change_sets_fail_closed","test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks","test_manifest_tree_mismatch_is_rejected","test_manipulated_expected_contract_cannot_appear_perfect","test_missing_dossier_rejected","test_missing_pinned_blob_fails_closed","test_missing_promisor_blob_does_not_trigger_lazy_fetch","test_mutation_evidence_is_replayed_before_human_review_is_trusted","test_mutation_impact_provenance_reverified_against_sealed_generations","test_n01b_incomplete_impact_reports_measured_work_not_complete_coverage","test_native_calls_with_wrong_function_or_ambiguous_content_fail_closed","test_native_g4_integration_if_installed","test_native_g4_real_integration_if_available","test_native_provider_tool_call_accepts_strict_json_string_arguments","test_native_provider_tool_call_normalizes_final_action_without_tool_permission","test_native_provider_tool_call_normalizes_to_canonical_tool_action","test_native_provider_tool_call_rejects_duplicate_keys_in_string_arguments","test_native_provider_tool_call_rejects_invalid_envelopes","test_native_snap_adapter_if_available","test_networkx_guard_cost_is_observed_not_waived","test_networkx_mutation_guards_remain_reachable","test_new_lexical_version_changes_source_audit_identity","test_no_direct_code_execution_used_by_evaluator","test_no_output_inside_source_and_incomplete_input_has_failure_marker","test_no_section_mapping_blocks_review_plan","test_no_subprocess_source_execution_in_static_assessor","test_normalized_citation_keys_are_stable_across_evidence_ordering","test_object_disappearance_between_type_check_and_read_fails_closed","test_observation_publication_fails_closed_when_source_changes","test_openrouter_404_classifier_requires_explicit_parameter_routing_rejection","test_openrouter_preflight_uses_negotiated_probe_without_repository_tool_dispatch","test_openrouter_strict_schema_request_and_optional_healing","test_openrouter_tool_call_is_inert_and_untrusted","test_optional_ae09_source_correlation_is_not_proof_of_root_cause","test_optional_backend_unavailable_has_actionable_error","test_parallel_edges_are_preserved_as_distinct_observations","test_path_aliases_and_windows_device_names_are_rejected","test_pipeline_interface_discovery","test_policy_denial_does_not_promote_evidence_state","test_policy_graph_integrity_from_original","test_portable_message_coalescer_does_not_move_untrusted_later_messages","test_provider_smoke_makes_one_call_and_never_prints_raw_response","test_provider_smoke_requires_explicit_consent","test_public_ae29_package_exports_deterministic_bridge","test_public_package_exports_controller_intake_contract","test_publication_manifest_records_state_identity_contract_and_hashes","test_q04_historical_generation_preserves_v1_analysis_receipt_bindings","test_q05_policy_change_is_not_semantic_context_change","test_qwen_native_tool_call_preserves_duplicate_key_arguments_for_local_rejection","test_qwen_native_tool_call_preserves_non_object_arguments_for_local_rejection","test_qwen_truncated_native_arguments_are_returned_as_inert_data_for_normalizer","test_qwen_xhigh_reasoning_effort_and_reasoning_fingerprint_are_safe_preflight_metadata","test_read_only_source_bounds_archive_downloads","test_read_only_source_lists_successful_runs_for_fixed_workflow_and_branch","test_read_only_source_paginates_artifacts_and_checks_complete_count","test_read_only_source_rejects_incomplete_or_truncated_pagination","test_read_only_source_rejects_malformed_workflow_run_listing","test_read_only_source_strips_injected_session_credentials","test_read_only_source_uses_fixed_repository_and_rejects_caller_urls","test_read_only_token_is_scoped_to_github_api_not_raw_or_redirect_hosts","test_real_g3_dependency_graph_end_to_end","test_real_g4_native_dataset_import_for_current_branch","test_real_ge02_persisted_store_source_readonly","test_real_investigator_accepts_second_incident_contract","test_receipt_and_finding_deep_immutability_without_id_drift","test_recomputed_forged_parent_identity_is_rejected","test_reference_archive_checksum_rebinding_does_not_create_ground_truth","test_reference_both_direction_returns_self_loop_occurrence_once","test_registry_separates_discovery_from_conformance_and_approval","test_rehashed_but_replaced_observation_rejected","test_rehashed_revised_report_cannot_forge_source","test_reject_cross_domain","test_reject_nonfinite_json_literal","test_reject_oversized_input","test_reject_source_output","test_release_checker_detects_broken_test_target","test_release_checker_detects_missing_profile_and_compiled_files","test_replay_rejects_source_change_or_rehashed_forgery","test_report_digest_is_recomputed_from_canonical_body","test_report_mutation_and_rehash_not_enough","test_repository_conformance_runner_reports_snapshot_and_source_manifest","test_repository_conformance_runner_requires_native_context_tool_routing","test_resealed_but_fabricated_metrics_are_detected","test_resealed_forged_hypothesis_rejected","test_resolved_gap_requires_matching_persisted_resolution_evidence","test_response_too_large_diagnostic_is_allowlisted","test_review_swapped_during_independent_verification_is_rejected","test_rewitnessed_event_retains_before_and_after_proofs","test_runner_error_is_not_scored_as_kill","test_runtime_architecture_reports_selected_optional_backend_as_active","test_same_generation_with_two_independently_verified_ae06_publications","test_scipy_repository_conformance_routes_context_tools_through_native_adjacency","test_sealed_replay_fails_if_graph_semantics_forged_with_matching_hashes","test_sealed_report_replay_and_tamper","test_shadow_generation_does_not_change_active_legacy_assembly","test_signed_assessment_cannot_rebind_candidate_set_identity","test_snap_fake_module_is_not_accepted_as_isolated_worker_conformance","test_source_and_context_instance_binding","test_source_change_between_manifest_scan_and_index_fails_closed","test_source_changes_after_scan_are_not_clean","test_source_generation_tampering_rejected","test_source_only_control_withholds_all_graph_derived_tools_and_summary_metadata","test_source_publication_tamper_detected","test_stale_base_snapshot_is_rejected","test_symlink_blob_is_not_followed_or_read_as_source","test_symlinked_artifact_rejected","test_tampered_g35_edge_rejected_with_recomputed_digest","test_timeout_is_not_scored_as_kill","test_top_level_builder_must_match_identity_builder","test_total_byte_budget_marks_scan_incomplete","test_typed_bundle_cannot_claim_semantic_acceptance","test_unexecuted_function_import_prevents_false_clean_report","test_unfiltered_structural_analysis_treats_new_relation_type_as_relevant","test_unknown_issue_keeps_unverified_fallback","test_unresolved_gap_prevents_coverage_closure","test_unresolved_multi_action_composition_requires_review","test_unsafe_source_id_uses_deterministic_hashed_citation_key","test_unsupported_relation_cannot_imply_dependency","test_untrusted_verifier_override_is_rejected","test_verified_finding_becomes_stale_when_its_edge_evidence_is_removed","test_weighted_sum_requires_explicit_weights","valid_inputs","validate_obligation_binding","verified_impact","verify","verify_approved_evidence_package_state","verify_directory","verify_ed25519_repair_approval","verify_record","walk"]
+P7_1D_13_ALIAS_FILE = "audit_engine/semantic_audit/ae17/investigate.py"
+
+
+def p7_1d_13_scope(node,parents):
+    chain=[]
+    while node in parents:
+        parent,field=parents[node]
+        if ((isinstance(parent,(ast.FunctionDef,ast.AsyncFunctionDef,ast.Lambda,ast.ClassDef)) and field=="body")
+            or isinstance(parent,(ast.ListComp,ast.SetComp,ast.DictComp,ast.GeneratorExp))):
+            chain.append([type(parent).__name__,parent.lineno,parent.col_offset])
+        node=parent
+    return list(reversed(chain))
+
+
+def p7_1d_13_events(node,parents,roots,dotted):
+    entries=[]
+    scope=None
+    if isinstance(node,ast.Name) and isinstance(node.ctx,(ast.Store,ast.Del)):
+        parent=parents.get(node,(None,None))[0]
+        kind=("delete" if isinstance(node.ctx,ast.Del) else
+              "named_expression_store" if isinstance(parent,ast.NamedExpr) else "store")
+        entries=[(node.id,kind,None)]
+    elif isinstance(node,ast.Attribute) and isinstance(node.ctx,(ast.Store,ast.Del)):
+        spelling=p7_1d_dotted(node)
+        if spelling in dotted:
+            entries=[(spelling,"attribute_delete" if isinstance(node.ctx,ast.Del) else "attribute_store",None)]
+    elif isinstance(node,ast.arg):
+        args=parents.get(node,(None,None))[0]
+        owner=parents.get(args,(None,None))[0]
+        if isinstance(owner,(ast.FunctionDef,ast.AsyncFunctionDef,ast.Lambda)):
+            positional=args.posonlyargs+args.args
+            kind="receiver_parameter" if positional and positional[0] is node and node.arg in {"self","cls"} else "parameter"
+            entries=[(node.arg,kind,None)]
+            scope=p7_1d_13_scope(owner,parents)+[[type(owner).__name__,owner.lineno,owner.col_offset]]
+    elif isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef)):
+        entries=[(node.name,"definition",None)]
+    elif isinstance(node,(ast.Import,ast.ImportFrom)):
+        entries=[(item.asname or (item.name.split(".")[0] if isinstance(node,ast.Import) else item.name),
+                  "star_import" if item.name=="*" else "import",i) for i,item in enumerate(node.names)]
+    elif isinstance(node,(ast.Global,ast.Nonlocal)):
+        entries=[(name,"global_declaration" if isinstance(node,ast.Global) else "nonlocal_declaration",i)
+                 for i,name in enumerate(node.names)]
+    elif isinstance(node,ast.ExceptHandler) and node.name:
+        entries=[(node.name,"exception_binding",None)]
+    elif isinstance(node,(ast.MatchAs,ast.MatchStar)) and node.name:
+        entries=[(node.name,"pattern_binding",None)]
+    elif isinstance(node,ast.MatchMapping) and node.rest:
+        entries=[(node.rest,"pattern_binding",None)]
+    entries=[r for r in entries if r[0] in roots or r[0] in dotted or r[1]=="star_import"]
+    if not entries:
+        return []
+    if scope is None:
+        scope=p7_1d_13_scope(node,parents)
+    return [[name,kind,alias_span(node),ordinal,scope] for name,kind,ordinal in entries]
+
+
+def p7_1d_13_binding_scan(path,blob,tree,parents,activation_calls):
+    names=set(P7_1D_13_NAMES)
+    calls=[c for c in activation_calls if c[2] in names or
+           (path==P7_1D_13_ALIAS_FILE and c[1]=="ae16_build")]
+    selected={tuple(c[0]):c for c in calls}
+    assert len(selected)==len(calls)
+    roots={c[1].split(".")[0] for c in calls if c[1]}
+    dotted={".".join(c[1].split(".")[:j]) for c in calls if c[1] for j in range(2,len(c[1].split("."))+1)}
+    scopes={}
+    events=[]
+    if selected:
+        for node in ast.walk(tree):
+            if isinstance(node,ast.Call) and tuple(alias_span(node)) in selected:
+                scopes[tuple(alias_span(node))]=p7_1d_13_scope(node,parents)
+            if roots:
+                events.extend(p7_1d_13_events(node,parents,roots,dotted))
+    assert set(scopes)==set(selected)
+    events.sort(key=lambda r:(r[2][1:],r[0],r[1],-1 if r[3] is None else r[3]))
+    return [path,blob,events,[[c[0],c[1],scopes[tuple(c[0])]] for c in calls]]
+
+
+def p7_1d_13_screen_row(path_row,binding_row):
+    assert path_row[:2]==binding_row[:2]
+    events=binding_row[2]
+    scopes={tuple(r[0]):(r[1],r[2]) for r in binding_row[3]}
+    receiver={tuple(r[0]):r[-1] for r in path_row[3]}
+    assert set(scopes)=={tuple(c[0]) for c in path_row[2]}
+    by_name={}
+    for i,event in enumerate(events):
+        by_name.setdefault(event[0],[]).append(i)
+    output=[]
+    for span,dotted,terminal,name_ids,ids,routes in path_row[2]:
+        spelling,scope=scopes[tuple(span)]
+        assert spelling==dotted
+        root=dotted.split(".")[0] if dotted else None
+        relevant=set(by_name.get("*",[])) if root else set()
+        if root:
+            parts=dotted.split(".")
+            for k in range(1,len(parts)+1):
+                relevant.update(by_name.get(".".join(parts[:k]),[]))
+        same,enclosing,other,origins,competition=[],[],[],[],[]
+        for i in sorted(relevant):
+            name,kind,espan,ordinal,escope=events[i]
+            if escope==scope:
+                same.append(i)
+            elif scope[:len(escope)]==escope:
+                enclosing.append(i)
+            else:
+                other.append(i)
+            # Exact earlier path witness, not a proof of the binding's value.
+            origin=any(espan==r[2] and ((kind=="import" and r[1] in {"from_member_path","module_member_path"} and ordinal==r[3])
+                       or (kind=="definition" and r[1] in {"same_file_module_definition","same_enclosing_callable_definition","same_callable_recursion_spelling"}))
+                       for r in routes)
+            if receiver.get(tuple(span)) and kind=="receiver_parameter" and name==root and escope==scope:
+                origin=True
+            if origin:
+                origins.append(i)
+            elif escope==scope or scope[:len(escope)]==escope or kind=="named_expression_store":
+                competition.append(i)
+        supported=bool(ids or receiver.get(tuple(span)))
+        output.append([span,dotted,root,scope,same,enclosing,other,origins,competition,supported])
+    return [*path_row[:2],events,output]
+
+
+def p7_1d_13_summary(rows):
+    counts=Counter()
+    for path,blob,events,calls in rows:
+        counts["files"]+=1
+        counts["binding_event_records"]+=len(events)
+        for span,dotted,root,scope,same,enclosing,other,origins,competition,supported in calls:
+            counts["candidate_calls"]+=1
+            counts["root_spelling_available"]+=bool(root)
+            counts["complex_callee_unexamined"]+=not root
+            counts["calls_with_same_region_events"]+=bool(same)
+            counts["calls_with_enclosing_region_events"]+=bool(enclosing)
+            counts["calls_with_other_region_events"]+=bool(other)
+            counts["calls_with_nonorigin_events"]+=bool(competition)
+            if supported:
+                counts["supported_calls"]+=1
+                counts["supported_with_origin_event"]+=bool(origins)
+                counts["supported_without_origin_event"]+=not origins
+                counts["supported_with_competing_events"]+=bool(competition)
+                counts["supported_no_listed_competing_event"]+=not competition
+    return dict(counts)
+
+
+def p7_1d_13_evidence(path_rows,binding_rows,owner_payload):
+    assert [r[:2] for r in path_rows]==[r[:2] for r in binding_rows]
+    assert sorted(P7_1D_13_NAMES)==sorted(r[0] for r in owner_payload["names"])
+    ledger=[p7_1d_13_screen_row(p,b) for p,b in zip(path_rows,binding_rows)]
+    counts=p7_1d_13_summary(ledger)
+    assert counts["files"]==1465 and counts["candidate_calls"]==5601 and counts["supported_calls"]==289
+    supported=[[r[0],r[1],r[2],[c for c in r[3] if c[-1]]] for r in ledger if any(c[-1] for c in r[3])]
+    assert len(supported)==80
+    assert counts["supported_with_origin_event"]==289 and counts["supported_with_competing_events"]==0
+    assert triage_digest(supported)=="0fb1b51d699ae4f0cf26dfb26113bed6e024244ba51e81ab071b93c4bdff9edf"
+    summary={"schema":"ae46/p7.1d.13/lexical-binding-event-screen/v1",
+             "counts":counts,"supported_sha256":triage_digest(supported),
+             "ledger_sha256":triage_digest(ledger),"binding_resolved":False,"runtime_activation_proven":False}
+    shards=[]
+    recovered=[]
+    for i in range(0,len(ledger),100):
+        raw=json.dumps(ledger[i:i+100],ensure_ascii=True,separators=(",",":")).encode("ascii")
+        e=encode_mutation_transport(raw)
+        assert decode_mutation_transport(e)==raw
+        recovered.extend(json.loads(raw))
+        shards.append(json.dumps(e,sort_keys=True,separators=(",",":")))
+    assert recovered==ledger and len(shards)==15
+    summary["shard_sha256"]=[json.loads(e)["sha256"] for e in shards]
+    return summary,shards
+
+
+def test_p7_1d_13_shadow_events_and_unrelated_regions():
+    tree=ast.parse("""from pkg import f
+def a(f):
+    f()
+    f=other
+def b():
+    f()
+""")
+    parents=p7_1d_7_parent_index(tree)
+    events=[e for n in ast.walk(tree) for e in p7_1d_13_events(n,parents,{"f"},set())]
+    assert {e[1] for e in events}=={"import","parameter","store"}
+    calls=[n for n in ast.walk(tree) if isinstance(n,ast.Call)]
+    bind=["x.py","b",events,[[alias_span(n),"f",p7_1d_13_scope(n,parents)] for n in calls]]
+    imp=next(e for e in events if e[1]=="import")
+    rows=[[alias_span(n),"f","f",[0],[0],[[0,"from_member_path",imp[2],0,"module_scope_hint",True,[]]]] for n in calls]
+    result=p7_1d_13_screen_row(["x.py","b",rows,[]],bind)[3]
+    assert len(result[0][8])==2 and len(result[1][8])==0
+    assert len(result[0][7])==len(result[1][7])==1
+
+
+def test_p7_1d_13_binding_forms_and_receiver_controls():
+    tree=ast.parse("""class A:
+    def f(self):
+        self.target=other
+        self.target()
+def g(x):
+    global z
+    del z
+    try:
+        pass
+    except Exception as z:
+        pass
+    match x:
+        case {"a": z, **rest}:
+            pass
+""")
+    parents=p7_1d_7_parent_index(tree)
+    events=[e for n in ast.walk(tree) for e in p7_1d_13_events(n,parents,{"self","z","rest"},{"self.target"})]
+    assert {e[1] for e in events}=={"receiver_parameter","attribute_store","global_declaration","delete","exception_binding","pattern_binding"}
+    n=next(n for n in ast.walk(tree) if isinstance(n,ast.Call))
+    span=alias_span(n)
+    out=p7_1d_13_screen_row(["x.py","b",[[span,"self.target","target",[0],[],[]]],[[span,"self.target",None,None,[0]]]],
+                            ["x.py","b",events,[[span,"self.target",p7_1d_13_scope(n,parents)]]])[3][0]
+    assert [events[i][1] for i in out[7]]==["receiver_parameter"]
+    assert [events[i][1] for i in out[8]]==["attribute_store"]
+    prefix=p7_1d_13_screen_row(["x.py","b",[[span,"self.target.method","method",[],[],[]]],[]],
+                               ["x.py","b",events,[[span,"self.target.method",p7_1d_13_scope(n,parents)]]])[3][0]
+    assert "attribute_store" in [events[i][1] for i in prefix[8]]
+
+
+def test_p7_1d_13_star_comprehension_and_header_controls():
+    tree=ast.parse("""from pkg import *
+def f(x=call()):
+    return [call() for call in things]
+""")
+    parents=p7_1d_7_parent_index(tree)
+    events=[e for n in ast.walk(tree) for e in p7_1d_13_events(n,parents,{"call"},set())]
+    assert any(e[1]=="star_import" and not e[4] for e in events)
+    assert any(e[1]=="store" and e[4][-1][0]=="ListComp" for e in events)
+    scopes=[p7_1d_13_scope(n,parents) for n in ast.walk(tree) if isinstance(n,ast.Call)]
+    assert [] in scopes and any(s and s[-1][0]=="ListComp" for s in scopes)
