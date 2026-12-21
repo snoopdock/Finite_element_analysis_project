@@ -519,7 +519,10 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_19_closure_summary", json.dumps(closure_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    for i, shard in enumerate(closure_shards):
+        record_testsuite_property("oi10_p7_1d_19_closure_transport_%02d" % i, shard)
     record_testsuite_property("oi10_p7_1d_18_inheritance_summary", json.dumps(inheritance_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     for i, shard in enumerate(inheritance_shards):
         record_testsuite_property("oi10_p7_1d_18_inheritance_transport_%02d" % i, shard)
@@ -1544,7 +1547,7 @@ def verify_p7_1c_alias_population(root, mutation):
     objects = remaining_effect_objects(root, {"all": frozen}, historical)
     ledger, components = [], {}
     route_ledger, route_components = [], {}
-    boundary_rows, all_import_rows, import_context_rows, source_rows, binding_rows, receiver_rows, factory_rows, argument_scans, instance_scans, constructor_scans, inheritance_scans = [], [], [], [], [], [], [], [], [], [], []
+    boundary_rows, all_import_rows, import_context_rows, source_rows, binding_rows, receiver_rows, factory_rows, argument_scans, instance_scans, constructor_scans, inheritance_scans, class_catalogs = [], [], [], [], [], [], [], [], [], [], [], []
     sample_counts = {
         "graph_engine/model/semantic_graph.py": [101, 148, 33],
         "audit_engine/semantic_audit/graph/builder.py": [61, 101, 19],
@@ -1557,7 +1560,7 @@ def verify_p7_1c_alias_population(root, mutation):
         source = objects[row["blob"]]
         encoding, _ = tokenize.detect_encoding(io.BytesIO(source).readline)
         routes = []
-        boundary_rows.append(p7_1d_boundary_row(row["path"], row["blob"], source.decode(encoding), row["call_count"], all_import_rows=all_import_rows, import_context_rows=import_context_rows, source_rows=source_rows, binding_rows=binding_rows, receiver_rows=receiver_rows, factory_rows=factory_rows, argument_scans=argument_scans, instance_scans=instance_scans, constructor_scans=constructor_scans, inheritance_scans=inheritance_scans))
+        boundary_rows.append(p7_1d_boundary_row(row["path"], row["blob"], source.decode(encoding), row["call_count"], all_import_rows=all_import_rows, import_context_rows=import_context_rows, source_rows=source_rows, binding_rows=binding_rows, receiver_rows=receiver_rows, factory_rows=factory_rows, argument_scans=argument_scans, instance_scans=instance_scans, constructor_scans=constructor_scans, inheritance_scans=inheritance_scans, class_catalogs=class_catalogs))
         measured = alias_ledger_row(row["path"], row["blob"], source.decode(encoding), routes)
         route_row = ownership_route_ledger_row(row["path"], row["blob"], routes, measured)
         route_ledger.append(route_row)
@@ -1635,7 +1638,8 @@ def verify_p7_1c_alias_population(root, mutation):
     parameter_summary, parameter_shards = p7_1d_16_evidence(full, import_context_rows, owner_payload, binding_ledger, receiver_ledger, argument_scans)
     instance_summary, instance_shards = p7_1d_17_evidence(full, import_context_rows, binding_ledger, receiver_ledger, instance_scans, constructor_scans)
     inheritance_summary, inheritance_shards = p7_1d_18_evidence(full, import_context_rows, instance_scans, receiver_ledger, inheritance_scans)
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards
+    closure_summary, closure_shards = p7_1d_19_evidence(full, import_context_rows, inheritance_scans, class_catalogs)
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -2911,7 +2915,7 @@ def p7_1d_from_base(path, node):
     return ".".join(base), "relative_path_hypothesis"
 
 
-def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=None, import_context_rows=None, source_rows=None, binding_rows=None, receiver_rows=None, factory_rows=None, argument_scans=None, instance_scans=None, constructor_scans=None, inheritance_scans=None):
+def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=None, import_context_rows=None, source_rows=None, binding_rows=None, receiver_rows=None, factory_rows=None, argument_scans=None, instance_scans=None, constructor_scans=None, inheritance_scans=None, class_catalogs=None):
     tree = ast.parse(source, filename=path)
     parents = p7_1d_7_parent_index(tree) if import_context_rows is not None or source_rows is not None else None
     activation_defs, activation_calls = [], []
@@ -3006,6 +3010,8 @@ def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=No
         constructor_scans.append(p7_1d_16_scan(path,blob,tree,parents,set(P7_1D_17_CONSTRUCTOR_SCAN_MAP.get(path,[]))))
     if inheritance_scans is not None:
         inheritance_scans.append(p7_1d_18_scan(path,blob,tree,parents,instance_scans[-1],receiver_rows[-1],path in P7_1D_18_SCAN_PATHS))
+    if class_catalogs is not None:
+        class_catalogs.append(p7_1d_19_catalog(path,blob,tree,parents,inheritance_scans[-1]))
     return [path, blob, len(imports), calls, selected_imports, selected_calls,
             triage_digest(imports), selected]
 
@@ -7481,4 +7487,178 @@ def p7_1d_18_evidence(full,contexts,instance,receiver,scans):
              "scan_sha256":hashes[0],"base_path_sha256":hashes[1],"projection_sha256":hashes[2],
              "shard_sha256":[json.loads(e)["sha256"] for e in shards],
              "runtime_binding_proven":False,"mro_resolved":False}
+    return summary,shards
+
+
+
+def p7_1d_19_c3_merge(sequences):
+    pending=[list(s) for s in sequences if s]
+    result=[]
+    while pending:
+        head=next((s[0] for s in pending if all(s[0] not in t[1:] for t in pending)),None)
+        if head is None:
+            return None
+        result.append(head)
+        pending=[s[1:] if s[0]==head else s for s in pending]
+        pending=[s for s in pending if s]
+    return result
+
+
+def p7_1d_19_closure(scans,paths,projected):
+    # Work on lexical identities, never on imported executable classes.
+    classes={(i,ci):c for i,r in enumerate(scans) for ci,c in enumerate(r[2])}
+    direct={}
+    for i,r in enumerate(projected):
+        for ci,bs,_ in r[2]:
+            assert (i,ci) in classes
+            direct[i,ci]=[tuple(b[2]) if b[2] is not None else None for b in bs]
+    assert set(direct)==set(classes)
+    cache={};active=set();root=(-1,-1)
+    def visit(key):
+        if key in cache:
+            return cache[key]
+        if key in active:
+            return ("cycle",[])
+        c=classes[key]; bases=direct[key]
+        if c[2] or c[4] or c[5]:
+            value=("scope_decorator_or_keyword_boundary",[])
+        elif any(b is None for b in bases):
+            value=("unresolved_direct_base",[])
+        elif len(set(bases))!=len(bases):
+            value=("duplicate_direct_base",[])
+        elif not bases:
+            value=("lexical_order_candidate",[key,root])
+        else:
+            active.add(key)
+            parents=[visit(b) for b in bases]
+            active.remove(key)
+            if any(s!="lexical_order_candidate" for s,_ in parents):
+                value=("ancestor_boundary",[])
+            else:
+                merged=p7_1d_19_c3_merge([seq for _,seq in parents]+[bases])
+                value=("inconsistent_c3_order",[]) if merged is None else ("lexical_order_candidate",[key,*merged])
+        cache[key]=value
+        return value
+    def first_method(order,name):
+        for key in order:
+            if key==root:
+                # The implicit root is not an inspected class.
+                return ["implicit_root_uninspected",[]]
+            matches=[m for m,x in enumerate(classes[key][6]) if x[1]==name]
+            if matches:
+                refs=[[key[0],key[1],m] for m in matches]
+                return ["unique_method_spelling_candidate" if len(matches)==1 else "duplicate_method_spelling",refs]
+        return ["no_method_spelling_in_catalog",[]]
+    output=[]
+    for i,r in enumerate(scans):
+        clsrows=[];selfrows=[];supers=[]
+        for ci,c in enumerate(r[2]):
+            status,order=visit((i,ci))
+            clsrows.append([ci,status,[list(k) for k in order]])
+        for span,name,ci,mode in r[5]:
+            status,order=visit((i,ci))
+            result=first_method(order,name) if status=="lexical_order_candidate" and mode=="plain_instance_spelling" else ["order_or_receiver_boundary",[]]
+            selfrows.append([span,ci,*result])
+        for span,name,_,selected,ci,owner,mode,args,kwargs in r[4]:
+            result=["order_or_receiver_boundary",[]]
+            if ci is not None and not args and not kwargs and mode=="plain_instance_spelling":
+                status,order=visit((i,ci))
+                if status=="lexical_order_candidate":
+                    result=first_method(order[1:],name)
+            supers.append([span,ci,selected,*result])
+        output.append([*r[:2],clsrows,selfrows,supers])
+    return output
+
+
+def p7_1d_19_counts(scans,paths,projected,closure):
+    counts=Counter(files=len(scans),catalog_classes=sum(len(r[2]) for r in scans),
+                   base_expressions=sum(len(b) for r in paths for _,b in r[2]),
+                   unique_base_candidates=sum(x[2] is not None for r in projected for _,bs,_ in r[2] for x in bs))
+    for r in closure:
+        for _,status,order in r[2]:
+            counts["class_"+status]+=1
+            if len(order)>2: counts["class_order_with_explicit_ancestor"]+=1
+        for _,_,status,_ in r[3]:counts["self_"+status]+=1
+        for _,_,_,status,_ in r[4]:counts["super_"+status]+=1
+    return dict(counts)
+
+
+def p7_1d_19_catalog(path,blob,tree,parents,prior):
+    # Reuse the already parsed source and the pinned catalog where available.
+    if path in P7_1D_18_SCAN_PATHS:
+        catalog=prior[2]
+    else:
+        catalog=p7_1d_18_scan(path,blob,tree,parents,[path,blob,[],[]],[path,blob,[],[]],True)[2]
+    # Separate traversal validates identity and direct method membership of the
+    # discovery catalog, including classes nested in functions and controls.
+    class Census(ast.NodeVisitor):
+        def __init__(self):self.rows=[]
+        def visit_ClassDef(self,node):
+            self.rows.append([alias_span(node),node.name,
+                [[alias_span(m),m.name] for m in node.body if isinstance(m,(ast.FunctionDef,ast.AsyncFunctionDef))]])
+            self.generic_visit(node)
+    v=Census();v.visit(tree)
+    expected=sorted(v.rows,key=lambda c:c[0][1:])
+    assert expected==[[c[0],c[1],[[m[0],m[1]] for m in c[6]]] for c in catalog]
+    return [path,blob,catalog]
+
+def test_p7_1d_19_c3_diamond_and_inconsistent():
+    a,b,c,d,o=(0,0),(0,1),(0,2),(0,3),(-1,-1)
+    assert p7_1d_19_c3_merge([[b,a,o],[c,a,o],[b,c]])==[b,c,a,o]
+    assert p7_1d_19_c3_merge([[b,c,a,o],[c,b,a,o],[b,c]]) is None
+    assert p7_1d_19_c3_merge([[d,b,c,a,o],[d]])==[d,b,c,a,o]
+
+
+def test_p7_1d_19_scope_and_unresolved_boundaries():
+    tree=ast.parse("class A(Missing): pass\nclass B(A): pass\n@decorate\nclass C: pass\nclass D: pass\n")
+    scan=p7_1d_18_scan("a.py","a",tree,p7_1d_7_parent_index(tree),["a.py","a",[],[]],["a.py","a",[],[]],True)
+    scan[3]=list(range(len(scan[2])))
+    s=[scan];paths=p7_1d_18_base_paths([["a.py","a",[]]],[["a.py","a",[]]],s)
+    result=p7_1d_19_closure(s,paths,p7_1d_18_project(s,paths))
+    assert [r[1] for r in result[0][2]]==["unresolved_direct_base","ancestor_boundary","scope_decorator_or_keyword_boundary","lexical_order_candidate"]
+
+
+def test_p7_1d_19_catalog_nested_and_direct_method_membership():
+    tree=ast.parse("class A:\n def f(self):\n  class B:\n   async def g(self): pass\n if flag:\n  def h(self): pass\n")
+    row=p7_1d_19_catalog("fixture.py","x",tree,p7_1d_7_parent_index(tree),["fixture.py","x",[]])
+    assert [c[1] for c in row[2]]==["A","B"]
+    assert [[m[1] for m in c[6]] for c in row[2]]==[["f"],["g"]]
+
+def p7_1d_19_evidence(full,contexts,scans,catalogs):
+    assert [r[:2] for r in full]==[r[:2] for r in scans]==[r[:2] for r in catalogs]
+    assert triage_digest(scans)=="c5ec9ec69ecdfc4876f6fad71d9c9cb5cecd4ca2a89318f0321454e905bb4fcc"
+    assert all(c[2]==s[2] for c,s in zip(catalogs,scans) if s[0] in P7_1D_18_SCAN_PATHS)
+    assert len(catalogs)==1465
+    expanded=[[*r[:3],list(range(len(r[2]))),r[4],r[5]] for r in scans]
+    paths=p7_1d_18_base_paths(full,contexts,expanded)
+    projected=p7_1d_18_project(expanded,paths)
+    closure=p7_1d_19_closure(expanded,paths,projected)
+    counts=p7_1d_19_counts(expanded,paths,projected,closure)
+    assert counts=={"files":1465,"catalog_classes":248,"base_expressions":109,"unique_base_candidates":32,"class_unresolved_direct_base":68,"class_scope_decorator_or_keyword_boundary":74,"class_lexical_order_candidate":99,"self_unique_method_spelling_candidate":10,"super_order_or_receiver_boundary":30,"class_ancestor_boundary":7,"class_order_with_explicit_ancestor":11,"super_unique_method_spelling_candidate":21,"self_order_or_receiver_boundary":60}
+    hashes=[triage_digest(value) for value in (paths,projected,closure)]
+    assert hashes==["01d9836b1e9035c65041c322ba3a946470287dd3da648577d7b397be7f8e9c99","322dd5a000c0626d8a9a55f331e5dd5fbd0d911d22dae9a525af8758f1609fbf","2a6a74af81fdcdf92947b7f31d9eb70eae33486b769ef7d5d1bbf855211a7bf8"]
+    # All-file catalog is discovery evidence bound to frozen Git identities.
+    # Do not claim independent external source replay for newly examined files.
+    discovery={"files":len(catalogs),"files_with_classes":sum(bool(r[2]) for r in catalogs),
+               "classes":sum(len(r[2]) for r in catalogs),
+               "base_expressions":sum(len(c[3]) for r in catalogs for c in r[2]),
+               "direct_class_methods":sum(len(c[6]) for r in catalogs for c in r[2]),
+               "scope_counts":dict(Counter("nested" if c[2] else "top_level_lexical" for r in catalogs for c in r[2]))}
+    assert discovery["classes"]>=counts["catalog_classes"]
+    assert discovery["files_with_classes"]>=98
+    payload=[[*c, p[2], q[2], *z[2:]] for c,p,q,z in zip(catalogs,paths,projected,closure)]
+    shards,recovered=[],[]
+    for i in range(0,len(payload),100):
+        raw=json.dumps(payload[i:i+100],ensure_ascii=True,separators=(",",":")).encode("ascii")
+        e=encode_mutation_transport(raw)
+        assert decode_mutation_transport(e)==raw
+        recovered.extend(json.loads(raw))
+        shards.append(json.dumps(e,sort_keys=True,separators=(",",":")))
+    assert recovered==payload and len(shards)==15
+    summary={"schema":"ae46/p7.1d.19/lexical-c3-and-class-discovery/v1",
+             "bounded_counts":counts,"discovery_counts":discovery,
+             "bounded_paths_sha256":hashes[0],"bounded_projection_sha256":hashes[1],
+             "bounded_closure_sha256":hashes[2],"catalog_sha256":triage_digest(catalogs),
+             "discovery_counts_pre_pinned":False,"runtime_dispatch_proven":False,
+             "shard_sha256":[json.loads(e)["sha256"] for e in shards]}
     return summary,shards
