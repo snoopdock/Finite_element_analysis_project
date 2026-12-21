@@ -519,7 +519,10 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_14_receiver_summary", json.dumps(receiver_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    for i, shard in enumerate(receiver_shards):
+        record_testsuite_property("oi10_p7_1d_14_receiver_transport_%02d" % i, shard)
     record_testsuite_property("oi10_p7_1d_13_binding_summary", json.dumps(binding_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     for i, shard in enumerate(binding_shards):
         record_testsuite_property("oi10_p7_1d_13_binding_transport_%02d" % i, shard)
@@ -1529,7 +1532,7 @@ def verify_p7_1c_alias_population(root, mutation):
     objects = remaining_effect_objects(root, {"all": frozen}, historical)
     ledger, components = [], {}
     route_ledger, route_components = [], {}
-    boundary_rows, all_import_rows, import_context_rows, source_rows, binding_rows = [], [], [], [], []
+    boundary_rows, all_import_rows, import_context_rows, source_rows, binding_rows, receiver_rows = [], [], [], [], [], []
     sample_counts = {
         "graph_engine/model/semantic_graph.py": [101, 148, 33],
         "audit_engine/semantic_audit/graph/builder.py": [61, 101, 19],
@@ -1542,7 +1545,7 @@ def verify_p7_1c_alias_population(root, mutation):
         source = objects[row["blob"]]
         encoding, _ = tokenize.detect_encoding(io.BytesIO(source).readline)
         routes = []
-        boundary_rows.append(p7_1d_boundary_row(row["path"], row["blob"], source.decode(encoding), row["call_count"], all_import_rows=all_import_rows, import_context_rows=import_context_rows, source_rows=source_rows, binding_rows=binding_rows))
+        boundary_rows.append(p7_1d_boundary_row(row["path"], row["blob"], source.decode(encoding), row["call_count"], all_import_rows=all_import_rows, import_context_rows=import_context_rows, source_rows=source_rows, binding_rows=binding_rows, receiver_rows=receiver_rows))
         measured = alias_ledger_row(row["path"], row["blob"], source.decode(encoding), routes)
         route_row = ownership_route_ledger_row(row["path"], row["blob"], routes, measured)
         route_ledger.append(route_row)
@@ -1611,8 +1614,10 @@ def verify_p7_1c_alias_population(root, mutation):
     caller_summary, owner_transport, caller_shards = p7_1d_11_source_evidence(full, source_rows, sensitivity_payload)
     owner_payload = json.loads(decode_mutation_transport(json.loads(owner_transport)))
     path_summary, path_shards = p7_1d_12_source_routes(full, import_context_rows, owner_payload, [r for shard in caller_shards for r in json.loads(decode_mutation_transport(json.loads(shard)))], source_rows, sensitivity_payload)
-    binding_summary, binding_shards = p7_1d_13_evidence([r for shard in path_shards for r in json.loads(decode_mutation_transport(json.loads(shard)))], binding_rows, owner_payload)
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards
+    path_rows = [r for shard in path_shards for r in json.loads(decode_mutation_transport(json.loads(shard)))]
+    binding_summary, binding_shards = p7_1d_13_evidence(path_rows, binding_rows, owner_payload)
+    receiver_summary, receiver_shards = p7_1d_14_evidence(full, import_context_rows, owner_payload, path_rows, receiver_rows)
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -2888,7 +2893,7 @@ def p7_1d_from_base(path, node):
     return ".".join(base), "relative_path_hypothesis"
 
 
-def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=None, import_context_rows=None, source_rows=None, binding_rows=None):
+def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=None, import_context_rows=None, source_rows=None, binding_rows=None, receiver_rows=None):
     tree = ast.parse(source, filename=path)
     parents = p7_1d_7_parent_index(tree) if import_context_rows is not None or source_rows is not None else None
     activation_defs, activation_calls = [], []
@@ -2964,6 +2969,9 @@ def p7_1d_boundary_row(path, blob, source, expected_calls, *, all_import_rows=No
     if binding_rows is not None:
         assert source_rows is not None
         binding_rows.append(p7_1d_13_binding_scan(path,blob,tree,parents,activation_calls))
+    if receiver_rows is not None:
+        assert binding_rows is not None
+        receiver_rows.append(p7_1d_14_scan(path, blob, tree, parents, binding_rows[-1]))
     return [path, blob, len(imports), calls, selected_imports, selected_calls,
             triage_digest(imports), selected]
 
@@ -5563,3 +5571,219 @@ def f(x=call()):
     assert any(e[1]=="store" and e[4][-1][0]=="ListComp" for e in events)
     scopes=[p7_1d_13_scope(n,parents) for n in ast.walk(tree) if isinstance(n,ast.Call)]
     assert [] in scopes and any(s and s[-1][0]=="ListComp" for s in scopes)
+
+
+# P7.1d.14: explicit construction and receiver assignment provenance.
+# These are source witnesses, not reaching definitions or inferred runtime types.
+def p7_1d_14_shape(node):
+    if node is None:
+        return None
+    return [type(node).__name__, p7_1d_dotted(node),
+            p7_1d_dotted(node.func) if isinstance(node, ast.Call) else None]
+
+
+def p7_1d_14_scan(path, blob, tree, parents, binding):
+    selected = {tuple(c[0]): c for c in binding[3]}
+    calls, events, spellings = {}, [], set()
+    if selected:
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Call) or tuple(alias_span(node)) not in selected:
+                continue
+            key = tuple(alias_span(node))
+            receiver = node.func.value if isinstance(node.func, ast.Attribute) else None
+            shape = p7_1d_14_shape(receiver)
+            calls[key] = [list(key), node.func.attr if receiver is not None else None,
+                          alias_span(receiver) if receiver is not None else None, shape,
+                          selected[key][2], p7_1d_11_call_context(node, parents)]
+            if shape and shape[1]:
+                spellings.add(shape[1])
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Assign):
+                targets, value, annotation = node.targets, node.value, None
+            elif isinstance(node, ast.AnnAssign):
+                targets, value, annotation = [node.target], node.value, node.annotation
+            elif isinstance(node, ast.NamedExpr):
+                targets, value, annotation = [node.target], node.value, None
+            else:
+                continue
+            for target in targets:
+                spelling = p7_1d_dotted(target)
+                if spelling in spellings:
+                    events.append([spelling, alias_span(target), alias_span(node),
+                                   p7_1d_13_scope(node, parents), p7_1d_14_shape(value),
+                                   p7_1d_11_call_context(node, parents), p7_1d_14_shape(annotation)])
+    assert set(calls) == set(selected)
+    events.sort(key=lambda e: (e[2][1:], e[1][1:], e[0]))
+    return [path, blob, events, [calls[tuple(c[0])] for c in binding[3]]]
+
+
+def p7_1d_14_class_routes(full, contexts, owner_payload):
+    assert [r[:2] for r in full] == [r[:2] for r in contexts]
+    files = {r[0]: i for i, r in enumerate(full)}
+    classes = {}
+    for k, (i, _, _, d) in enumerate(owner_payload["owners"]):
+        if len(d[2]) == 1 and d[2][0][0] == "ClassDef" and d[2][0][3] == "body":
+            cls = tuple(d[2][0][:3])
+            classes.setdefault(i, {}).setdefault(cls, {}).setdefault(d[1], []).append(k)
+    output = []
+    for i, (row, ctx) in enumerate(zip(full, contexts)):
+        index = {}
+        for cls, methods in classes.get(i, {}).items():
+            index.setdefault(cls[2], []).append([i, list(cls), methods, "same_file_class", None, None, []])
+        assert len(row[2]) == len(ctx[2])
+        for (rec, role), (span, ordinal, chain) in zip(row[2], ctx[2]):
+            assert [rec[1], rec[2]] == [span, ordinal]
+            category, exact, base = role
+            item = rec[-1][2]
+            if category == "from_member_of_module_path_candidate" and len(base) == 1:
+                target = files[base[0]]
+                for cls, methods in classes.get(target, {}).items():
+                    if cls[2] == item:
+                        index.setdefault(rec[4] or item, []).append(
+                            [target, list(cls), methods, "from_class_path", span, ordinal, chain])
+            elif category in {"direct_module_path_candidate", "from_item_module_path_candidate"} and len(exact) == 1:
+                target = files[exact[0]]
+                for cls, methods in classes.get(target, {}).items():
+                    index.setdefault((rec[4] or item) + "." + cls[2], []).append(
+                        [target, list(cls), methods, "module_class_path", span, ordinal, chain])
+        output.append(index)
+    return output
+
+
+def p7_1d_14_project(path_row, scan, class_routes):
+    assert path_row[:2] == scan[:2]
+    events = scan[2]
+    by_name = {}
+    for j, event in enumerate(events):
+        by_name.setdefault(event[0], []).append(j)
+    old_receiver = {tuple(c[0]) for c in path_row[3]}
+    rows = []
+    assert len(path_row[2]) == len(scan[3])
+    for old, call in zip(path_row[2], scan[3]):
+        span, method, recv_span, shape, scope, context = call
+        assert span == old[0]
+        if method is not None:
+            assert method == old[2]
+        same, other, routes = [], [], []
+        # Only exact spelling, exact lexical body, and textual precedence.
+        # All other matching events are retained, not used as reaching definitions.
+        if shape and shape[1]:
+            for j in by_name.get(shape[1], []):
+                e = events[j]
+                (same if e[3] == scope and e[2][3:] <= span[1:3] else other).append(j)
+        candidates = []
+        if shape and shape[2]:
+            candidates.append([None, shape[2], context, recv_span])
+        for j in same:
+            e = events[j]
+            if e[4] and e[4][2]:
+                candidates.append([j, e[4][2], e[5], e[2]])
+        for j, spelling, origin_context, origin_span in candidates:
+            for target, cls, methods, kind, ispan, ordinal, chain in class_routes.get(spelling, []):
+                if method not in methods:
+                    continue
+                hint = ("same_file_class_spelling" if ispan is None else
+                        p7_1d_12_import_scope(chain, origin_context))
+                if hint:
+                    routes.append([j, spelling, target, cls, methods[method], kind, ispan,
+                                   ordinal, hint, (cls[1] < origin_span[1] if ispan is None else
+                                                   ispan[3:] <= origin_span[1:3])])
+        rows.append([*call, same, other, routes, bool(old[4] or tuple(span) in old_receiver)])
+    return [*scan[:2], events, rows]
+
+
+def p7_1d_14_evidence(full, contexts, owner_payload, path_rows, receiver_rows):
+    assert [r[:2] for r in full] == [r[:2] for r in path_rows] == [r[:2] for r in receiver_rows]
+    assert triage_digest(owner_payload) == "a5fbffdb1302771942c83f79955604a1749f5adadfc6f7032e087a1af1fa8372"
+    assert triage_digest([r[:3] for r in path_rows]) == "231f21719dac648a25d483e2fa0268d61e0b27f859cb89b44c026809223db23b"
+    indices = p7_1d_14_class_routes(full, contexts, owner_payload)
+    ledger = [p7_1d_14_project(p, s, idx) for p, s, idx in zip(path_rows, receiver_rows, indices)]
+    # Independent replay of the entire class-route-eligible population (90 files).
+    eligible = [r for p, r, idx in zip(path_rows, ledger, indices)
+                if idx and any(c[2] in {method for vals in idx.values() for v in vals for method in v[2]}
+                               and (c[1] is None or "." in c[1]) for c in p[2])]
+    assert len(eligible) == 90 and sum(len(r[3]) for r in eligible) == 913
+    assert triage_digest(eligible) == "6355d09a3d1d927673cd29adadfe5fc4e19060b32572d7d2c9a0be25d7702a2a"
+    route_rows = [[r[0], r[1], c] for r in ledger for c in r[3] if c[8]]
+    assert triage_digest(route_rows) == "bbb0a751a3f814cc867eeb10657b0715ef8880916495d29184075cd8ca21528b"
+    counts = Counter(files=len(ledger), assignment_events=sum(len(r[2]) for r in ledger))
+    shapes, owner_routes = Counter(), Counter()
+    for r in ledger:
+        for c in r[3]:
+            counts["candidate_calls"] += 1
+            shape, same, other, routes, prior = c[3], c[6], c[7], c[8], c[9]
+            shapes[shape[0] if shape else "non_attribute_callee"] += 1
+            counts["attribute_calls"] += bool(shape)
+            counts["prior_supported"] += prior
+            counts["earlier_same_region_assignment_calls"] += bool(same)
+            counts["other_assignment_event_calls"] += bool(other)
+            counts["construction_route_calls"] += bool(routes)
+            counts["additional_construction_route_calls"] += bool(routes and not prior)
+            counts["direct_construction_route_calls"] += any(route[0] is None for route in routes)
+            counts["assignment_construction_route_calls"] += any(route[0] is not None for route in routes)
+            owner_routes.update({k for route in routes for k in route[4]})
+    assert counts["files"] == 1465 and counts["candidate_calls"] == 5601
+    assert counts["attribute_calls"] == 4396 and counts["prior_supported"] == 289
+    assert sum(shapes.values()) == counts["candidate_calls"]
+    assert counts["construction_route_calls"] == counts["additional_construction_route_calls"] == 12
+    assert counts["direct_construction_route_calls"] == 10 and counts["assignment_construction_route_calls"] == 2
+    summary = {"schema": "ae46/p7.1d.14/receiver-construction-provenance/v1",
+               "counts": dict(counts), "shape_counts": dict(shapes),
+               "owner_route_counts": sorted(owner_routes.items()),
+               "ledger_sha256": triage_digest(ledger), "eligible_sha256": triage_digest(eligible),
+               "route_sha256": triage_digest(route_rows), "eligible_files": len(eligible),
+               "binding_resolved": False, "runtime_activation_proven": False}
+    shards, recovered = [], []
+    for i in range(0, len(ledger), 100):
+        raw = json.dumps(ledger[i:i+100], ensure_ascii=True, separators=(",", ":")).encode("ascii")
+        e = encode_mutation_transport(raw)
+        assert decode_mutation_transport(e) == raw
+        recovered.extend(json.loads(raw))
+        shards.append(json.dumps(e, sort_keys=True, separators=(",", ":")))
+    assert recovered == ledger and len(shards) == 15
+    summary["shard_sha256"] = [json.loads(e)["sha256"] for e in shards]
+    return summary, shards
+
+
+def p7_1d_14_control(source):
+    tree = ast.parse(source)
+    parents = p7_1d_7_parent_index(tree)
+    calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and
+             isinstance(n.func, ast.Attribute) and n.func.attr == "go"]
+    calls.sort(key=lambda n: alias_span(n)[1:])
+    binding = ["x.py", "b", [], [[alias_span(n), p7_1d_dotted(n.func),
+                                   p7_1d_13_scope(n, parents)] for n in calls]]
+    scan = p7_1d_14_scan("x.py", "b", tree, parents, binding)
+    old = ["x.py", "b", [[c[0], c[1], "go", [0], [], []] for c in binding[3]], []]
+    return scan, old
+
+
+def test_p7_1d_14_direct_assignment_and_textual_order():
+    scan, old = p7_1d_14_control("a = C()\na.go()\nC().go()\na = D()\na.go()\n[].go()\n")
+    idx = {"C": [[0, ["ClassDef", 1, "C"], {"go": [0]}, "same_file_class", None, None, []]]}
+    rows = p7_1d_14_project(old, scan, idx)[3]
+    assert [bool(r[8]) for r in rows] == [True, True, True, False]
+    assert rows[0][6] == [0] and rows[0][7] == [1]
+    assert rows[1][8][0][0] is None and rows[2][6] == [0, 1]
+    assert rows[3][3][0] == "List"
+
+
+def test_p7_1d_14_scope_and_annotation_controls():
+    scan, old = p7_1d_14_control("def f():\n    a: C\n    a.go()\ndef g():\n    a = C()\n    a.go()\n")
+    idx = {"C": [[0, ["ClassDef", 1, "C"], {"go": [0]}, "same_file_class", None, None, []]]}
+    rows = p7_1d_14_project(old, scan, idx)[3]
+    assert rows[0][6] == [0] and rows[0][7] == [1] and not rows[0][8]
+    assert rows[1][6] == [1] and rows[1][7] == [0] and rows[1][8]
+    assert scan[2][0][6] == ["Name", "C", None]
+
+
+def test_p7_1d_14_import_path_uniqueness_control():
+    owner = {"owners": [[0, "FunctionDef", 2, [["FunctionDef", 2, 4, 2, 12], "go", [["ClassDef", 1, "C", "body"]]]]]}
+    span = ["ImportFrom", 1, 0, 1, 20]
+    rec = ["import", span, 0, "a.C", "Alias", "absolute_spelling", "other", [0, "a", "C"]]
+    full = [["a.py", "a", []], ["b.py", "b", [[rec, ["from_member_of_module_path_candidate", [], ["a.py"]]]]]]
+    contexts = [["a.py", "a", []], ["b.py", "b", [[span, 0, []]]]]
+    idx = p7_1d_14_class_routes(full, contexts, owner)
+    assert idx[1]["Alias"][0][2] == {"go": [0]}
+    full[1][2][0][1][2].append("b.py")
+    assert p7_1d_14_class_routes(full, contexts, owner)[1] == {}
