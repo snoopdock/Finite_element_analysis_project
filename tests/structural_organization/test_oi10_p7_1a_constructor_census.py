@@ -519,7 +519,10 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_8_context_graph_summary", json.dumps(tier_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    record_testsuite_property("oi10_p7_1d_8_module_direct_transport", tier_transports[0])
+    record_testsuite_property("oi10_p7_1d_8_no_function_transport", tier_transports[1])
     record_testsuite_property("oi10_p7_1d_7_expanded_reach_summary", json.dumps(expanded_reach_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     record_testsuite_property("oi10_p7_1d_7_expanded_reach_transport", expanded_reach_transport)
     record_testsuite_property("oi10_p7_1d_7_context_summary", json.dumps(context_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
@@ -1586,7 +1589,8 @@ def verify_p7_1c_alias_population(root, mutation):
     expanded_reach_summary, expanded_reach_transport = p7_1d_7_expanded_reach(
         expanded, json.loads(decode_mutation_transport(json.loads(reach_transport))))
     context_summary, context_shards, cycle_transport = p7_1d_7_context_evidence(full, import_context_rows, expanded)
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport
+    tier_summary, tier_transports = p7_1d_8_context_graph_evidence(full, import_context_rows, expanded, json.loads(decode_mutation_transport(json.loads(expanded_reach_transport))))
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -4401,3 +4405,132 @@ def test_p7_1d_7_context_capture_preserves_all_existing_boundary_evidence():
     assert len(contexts[0][2]) == 2
     assert p7_1d_7_context_role(contexts[0][2][0][2]) == "module_body:nested_control"
     assert p7_1d_7_context_role(contexts[0][2][1][2]) == "module_body:no_listed_control"
+
+
+
+# P7.1d.8: nested lexical projections, not runtime/import-time execution graphs.
+def p7_1d_8_tier_counters(full, contexts):
+    assert [r[:2] for r in full] == [r[:2] for r in contexts]
+    index = {r[0]: i for i, r in enumerate(full)}
+    assert len(index) == len(full)
+    direct, no_function, all_arcs = Counter(), Counter(), Counter()
+    for i, (row, context) in enumerate(zip(full, contexts)):
+        assert len(row[2]) == len(context[2])
+        for (record, role), (span, ordinal, chain) in zip(row[2], context[2]):
+            assert [record[1], record[2]] == [span, ordinal]
+            category, exact, base = role
+            targets = exact if category in {"direct_module_path_candidate", "from_item_module_path_candidate"} else (
+                base if category in {"from_member_of_module_path_candidate", "star_from_module_path_candidate"} else [])
+            if len(targets) != 1:
+                continue
+            arc = (i, index[targets[0]])
+            all_arcs[arc] += 1
+            if not any(item[0] in {"FunctionDef", "AsyncFunctionDef"} for item in chain):
+                no_function[arc] += 1
+                if not chain:
+                    direct[arc] += 1
+    assert all(value <= no_function[arc] for arc, value in direct.items())
+    assert all(value <= all_arcs[arc] for arc, value in no_function.items())
+    return direct, no_function, all_arcs
+
+
+def p7_1d_8_tier_payload(n, counter, backends):
+    arcs = sorted(counter)
+    assert all(0 <= i < n and 0 <= j < n and counter[i, j] > 0 for i, j in arcs)
+    strong, weak = p7_1d_4_reference_partitions(n, arcs)
+    reach = p7_1d_5_reference_reach(n, arcs)
+    for backend in backends:
+        assert p7_1d_4_native_partitions(backend, n, arcs) == (strong, weak)
+        assert p7_1d_5_native_reach(backend, n, arcs) == reach
+    pairs = {(i, j) for i, out, _ in reach for j in out}
+    assert pairs == {(j, i) for i, _, inc in reach for j in inc}
+    assert {(i, j) for i,j in arcs if i != j} <= pairs
+    assert p7_1d_4_partition_canonical({tuple(sorted([i] + sorted(set(out) & set(inc))))
+                                        for i, out, inc in reach}) == strong
+    loops = {i for i, j in arcs if i == j}
+    cyclic = [group for group in strong if len(group) > 1 or group[0] in loops]
+    payload = {"arcs": [[i,j,counter[i,j]] for i,j in arcs], "strong": strong,
+               "weak": weak, "reach": reach}
+    summary = {"vertices": n, "occurrences": sum(counter.values()), "arcs": len(arcs),
+               "isolated_vertices": n - len({i for arc in arcs for i in arc}),
+               "strong_components": len(strong), "weak_components": len(weak),
+               "cyclic_components": len(cyclic), "cyclic_vertices": sum(map(len, cyclic)),
+               "reachable_pairs": len(pairs), "sha256": triage_digest(payload)}
+    return summary, payload
+
+
+def p7_1d_8_require_nested_reach(old, new):
+    assert len(old) == len(new)
+    for a,b in zip(old,new):
+        assert a[0] == b[0]
+        assert set(a[1]) <= set(b[1]) and set(a[2]) <= set(b[2])
+
+
+def p7_1d_8_context_graph_evidence(full, contexts, expanded, expanded_reach,
+                                    backends=("networkx", "scipy", "igraph")):
+    assert triage_digest(full) == "74801a943bcb256960bdd60acea1f675a0fe94ec1c2a5b385d99160ad932395a"
+    assert triage_digest(contexts) == "474b27bd572a066f16f17078fbb45ee8f87c6b2ba430b8cb34b6bae0013ec4b4"
+    assert triage_digest(expanded) == "822dd34476386a8b767034029c4c0ebed1e01f779b65eb1b596f7308c9308ce9"
+    assert triage_digest(expanded_reach) == "cecf592b4a107a71a42bea569352766d12aa2725cab5a28c347b023c8be95019"
+    n = len(full)
+    assert n == 1465
+    direct, no_function, all_arcs = p7_1d_8_tier_counters(full, contexts)
+    assert dict(all_arcs) == {(i,j): count for i,row in enumerate(expanded["rows"]) for j,count in row[2]}
+    assert sum(all_arcs.values()) == 7493
+    d_summary, d_payload = p7_1d_8_tier_payload(n,direct,backends)
+    f_summary, f_payload = p7_1d_8_tier_payload(n,no_function,backends)
+    assert d_summary["sha256"] == "152dfefa53b91cd9f424d7e25c89c67bb500e70f91002805538179feb8abefd0"
+    assert f_summary["sha256"] == "b43e3599a0256a138122235f462a4e5ffa5fd21bba36c60e414821739a8cb32c"
+    p7_1d_8_require_nested_reach(d_payload["reach"], f_payload["reach"])
+    p7_1d_8_require_nested_reach(f_payload["reach"], expanded_reach)
+    for old, new in ((d_payload,f_payload), (f_payload,expanded)):
+        for mode in ("strong","weak"):
+            membership = {i:k for k,group in enumerate(new[mode]) for i in group}
+            assert all(len({membership[i] for i in group}) == 1 for group in old[mode])
+    assert [d_summary[k] for k in ("occurrences","arcs","strong_components","weak_components","cyclic_components",
+                                   "reachable_pairs","isolated_vertices")] == [7014,3299,1465,306,0,24747,262]
+    assert [f_summary[k] for k in ("occurrences","arcs","strong_components","weak_components","cyclic_components",
+                                   "reachable_pairs","isolated_vertices")] == [7020,3305,1465,305,0,24766,262]
+    # The full cyclic SCCs are preserved only in the all-context graph.
+    assert sum(len(c)>1 for c in expanded["strong"]) == 4
+    assert sum(len(c) for c in expanded["strong"] if len(c)>1) == 13
+    envelopes=[]
+    for payload in (d_payload,f_payload):
+        raw=json.dumps(payload,ensure_ascii=True,separators=(",",":")).encode("ascii")
+        e=encode_mutation_transport(raw)
+        assert decode_mutation_transport(e)==raw
+        envelopes.append(json.dumps(e,sort_keys=True,separators=(",",":")))
+    summary={"schema":"ae46/p7.1d.8/context-projected-candidate-graphs/v1",
+             "import_sha256":triage_digest(full),"context_sha256":triage_digest(contexts),
+             "expanded_graph_sha256":triage_digest(expanded),
+             "module_direct":d_summary,"no_function_ancestor":f_summary,
+             "all_contexts":{"vertices":n,"occurrences":7493,"arcs":3519,
+                             "strong_components":1456,"weak_components":287,"cyclic_components":4,
+                             "cyclic_vertices":13,"reachable_pairs":35360,"isolated_vertices":246},
+             "additional_function_enclosed_occurrences":sum(all_arcs.values())-sum(no_function.values()),
+             "function_only_distinct_arcs":len(set(all_arcs)-set(no_function)),
+             "native_exact_partition_and_reach_parity":list(backends),
+             "runtime_activation_proven":False}
+    return summary, envelopes
+
+
+def test_p7_1d_8_context_tiers_keep_mixed_arcs_and_nested_classes():
+    def row(ordinal, chain):
+        r=["import",["Import",1,0,1,8],ordinal,"b",None,"absolute_spelling","other",[0,None,"b"]]
+        return [r,["direct_module_path_candidate",["b.py"],[]]], [r[1],ordinal,chain]
+    pairs = [row(0,[]),row(1,[["If","body",1]]),
+             row(2,[["FunctionDef","body",1],["ClassDef","body",2]]),
+             row(3,[["ClassDef","body",1]])]
+    full=[["a.py","a"*40,[p[0] for p in pairs]],["b.py","b"*40,[]]]
+    contexts=[["a.py","a"*40,[p[1] for p in pairs]],["b.py","b"*40,[]]]
+    direct,no_function,all_arcs=p7_1d_8_tier_counters(full,contexts)
+    assert direct=={(0,1):1} and no_function=={(0,1):3} and all_arcs=={(0,1):4}
+
+
+def test_p7_1d_8_context_tier_cycle_and_reachability_control():
+    old, a = p7_1d_8_tier_payload(4, Counter({(0,1):2,(1,2):1}), ())
+    new, b = p7_1d_8_tier_payload(4, Counter({(0,1):2,(1,2):1,(2,0):1}), ())
+    assert old["cyclic_components"]==0 and old["reachable_pairs"]==3
+    assert new["cyclic_components"]==1 and new["cyclic_vertices"]==3 and new["reachable_pairs"]==6
+    p7_1d_8_require_nested_reach(a["reach"],b["reach"])
+    p7_1c_expect_rejection(AssertionError,lambda:p7_1d_8_require_nested_reach(b["reach"],a["reach"]))
