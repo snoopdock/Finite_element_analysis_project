@@ -519,7 +519,9 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_10_joint_summary", json.dumps(joint_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    record_testsuite_property("oi10_p7_1d_10_joint_transport", joint_transport)
     record_testsuite_property("oi10_p7_1d_9_sensitivity_summary", json.dumps(sensitivity_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     record_testsuite_property("oi10_p7_1d_9_sensitivity_transport", sensitivity_transport)
     record_testsuite_property("oi10_p7_1d_8_context_graph_summary", json.dumps(tier_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
@@ -1594,7 +1596,8 @@ def verify_p7_1c_alias_population(root, mutation):
     expanded_reach_rows = json.loads(decode_mutation_transport(json.loads(expanded_reach_transport)))
     tier_summary, tier_transports = p7_1d_8_context_graph_evidence(full, import_context_rows, expanded, expanded_reach_rows)
     sensitivity_summary, sensitivity_transport = p7_1d_9_evidence(full, import_context_rows, expanded, expanded_reach_rows, json.loads(decode_mutation_transport(json.loads(tier_transports[1]))))
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport
+    joint_summary, joint_transport = p7_1d_10_evidence(expanded, json.loads(decode_mutation_transport(json.loads(sensitivity_transport))), expanded_reach_rows)
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -4689,3 +4692,213 @@ def test_p7_1d_9_cycle_removal_fragments_and_dual_path():
                                   p7_1d_5_reference_reach(4,total))
     assert p["edge_removals"] == [[0,2,[],[0,1,2],[[0,1,2]]],
                                  [2,0,[[1,0],[2,0],[2,1]],[0,1,2],[[0],[1],[2]]]]
+
+
+# P7.1d.10: exhaustive minimal two-arc cuts, plus the cycle-only subset lattice.
+def p7_1d_10_tree(adj, source, skip):
+    parents = {source: None}
+    todo = [source]
+    for i in todo:
+        for j in adj[i]:
+            if (i,j) not in skip and j not in parents:
+                parents[j] = i
+                todo.append(j)
+    return parents
+
+
+def p7_1d_10_path_ids(parents, target, edge_ids):
+    result = []
+    while parents[target] is not None:
+        prev = parents[target]
+        if (prev,target) in edge_ids:
+            result.append(edge_ids[prev,target])
+        target = prev
+    return result
+
+
+def p7_1d_10_minimal_double_cuts(adj, edges, queries, single):
+    # For every two-edge minimal cut one edge is on the first witnessed path;
+    # after its removal the other must occur on an alternative witnessed path.
+    edge_ids = {edge:i for i,edge in enumerate(edges)}
+    cuts = {}
+    evaluated = 0
+    for source, targets in sorted(queries.items()):
+        tree = p7_1d_10_tree(adj, source, set())
+        first = {}
+        for target in targets:
+            for e in p7_1d_10_path_ids(tree,target,edge_ids):
+                if (source,target) not in single[e]:
+                    first.setdefault(e,[]).append(target)
+        candidates = {}
+        for e, ts in sorted(first.items()):
+            alt = p7_1d_10_tree(adj,source,{edges[e]})
+            for target in ts:
+                assert target in alt
+                for f in p7_1d_10_path_ids(alt,target,edge_ids):
+                    assert f != e
+                    if (source,target) not in single[f]:
+                        candidates.setdefault(tuple(sorted((e,f))),set()).add(target)
+        for (e,f), ts in sorted(candidates.items()):
+            after = p7_1d_10_tree(adj,source,{edges[e],edges[f]})
+            evaluated += 1
+            for target in sorted(ts - after.keys()):
+                cuts.setdefault((e,f),set()).add((source,target))
+    return cuts,evaluated
+
+
+def p7_1d_10_joint_payload(n, arcs, prior):
+    rows = prior["edge_removals"]
+    edges = [(r[0],r[1]) for r in rows]
+    single = [set(map(tuple,r[2])) for r in rows]
+    assert len(set(edges)) == len(edges) and set(edges) <= set(arcs)
+    adj, rev = [[] for _ in range(n)], [[] for _ in range(n)]
+    for i,j in sorted(arcs):
+        adj[i].append(j)
+        rev[j].append(i)
+    delta = prior["reach_delta"]
+    forward = {i:out for i,out,_ in delta if out}
+    backward = {i:inc for i,_,inc in delta if inc}
+    cuts, work = p7_1d_10_minimal_double_cuts(adj,edges,forward,single)
+    reverse_cuts, reverse_work = p7_1d_10_minimal_double_cuts(
+        rev,[(j,i) for i,j in edges],backward,[{(j,i) for i,j in s} for s in single])
+    assert cuts == {k:{(j,i) for i,j in v} for k,v in reverse_cuts.items()}
+    added = {(i,j) for i,out in forward.items() for j in out}
+    union = set().union(*single)
+    pairs = []
+    for e in range(len(edges)):
+        for f in range(e+1,len(edges)):
+            extra = cuts.get((e,f),set())
+            assert extra <= added and not extra & (single[e] | single[f])
+            pairs.append([e,f,len(single[e] | single[f]) + len(extra),
+                          sorted(map(list,extra))])
+    newly_sensitive = set().union(*cuts.values()) - union if cuts else set()
+    return {"pairs":pairs,"newly_sensitive":sorted(map(list,newly_sensitive)),
+            "forward_work":work,"reverse_work":reverse_work}
+
+
+def p7_1d_10_cycle_lattice(arcs, prior, backends):
+    from itertools import combinations
+    rows = prior["edge_removals"]
+    ids = [i for i,r in enumerate(rows) if r[3]]
+    vertices = sorted({v for i in ids for v in rows[i][3]})
+    index = {v:i for i,v in enumerate(vertices)}
+    internal = {(index[i],index[j]) for i,j in arcs if i in index and j in index}
+    translated = {i:(index[rows[i][0]], index[rows[i][1]]) for i in ids}
+    results, minimal = [], []
+    for k in range(len(ids)+1):
+        for subset in combinations(ids,k):
+            remaining = sorted(internal - {translated[i] for i in subset})
+            strong, weak = p7_1d_4_reference_partitions(len(vertices),remaining)
+            for backend in backends:
+                assert p7_1d_4_native_partitions(backend,len(vertices),remaining) == (strong,weak)
+            loops = {i for i,j in remaining if i == j}
+            cyclic = [[vertices[i] for i in c] for c in strong if len(c)>1 or c[0] in loops]
+            results.append([list(subset),cyclic])
+            if not cyclic and not any(set(x) <= set(subset) for x in minimal):
+                minimal.append(list(subset))
+    return {"cycle_edge_ids":ids,"vertices":vertices,"subsets":results,"minimal_acyclic":minimal}
+
+
+
+def p7_1d_10_native_joint_controls(n, arcs, prior, full_reach, joint, cycle):
+    from itertools import combinations
+    import numpy as np
+    from scipy.sparse import csr_matrix
+    from scipy.sparse.csgraph import shortest_path
+    rows = prior["edge_removals"]
+    pairs = joint["pairs"]
+    by_id = {(r[0],r[1]):r for r in pairs}
+    selected = {(r[0],r[1]) for r in pairs if r[3]}
+    selected.update(combinations(cycle["cycle_edge_ids"],2))
+    selected.add(tuple(max(pairs,key=lambda r:r[2])[:2]))
+    selected.add(tuple(next(r for r in pairs if not r[2])[:2]))
+    selected.add(tuple(next(r for r in pairs if r[2] and not r[3])[:2]))
+    for e,f in sorted(selected):
+        u,v = rows[e][:2]
+        x,y = rows[f][:2]
+        remaining = sorted(set(arcs)-{(u,v),(x,y)})
+        graph = csr_matrix(([1]*len(remaining),([i for i,_ in remaining],[j for _,j in remaining])),
+                           shape=(n,n))
+        sources = sorted({u,x} | set(full_reach[u][2]) | set(full_reach[x][2]))
+        distances = shortest_path(graph,method="D",directed=True,unweighted=True,indices=sources)
+        observed = set()
+        for i,d in zip(sources,distances):
+            after = set(np.flatnonzero(np.isfinite(d)).tolist()) - {i}
+            before = set(full_reach[i][1])
+            assert after <= before
+            observed.update((i,j) for j in before-after)
+        expected = set(map(tuple,rows[e][2])) | set(map(tuple,rows[f][2])) | set(map(tuple,by_id[e,f][3]))
+        assert observed == expected and len(observed) == by_id[e,f][2]
+    return len(selected)
+
+def p7_1d_10_evidence(expanded, prior, full_reach, backends=("networkx","scipy","igraph")):
+    assert triage_digest(prior) == "ca979495b0a0046e640a4052f684c1a10bcd53240be638c8c4c92e0ebe30dea8"
+    assert triage_digest(expanded) == "822dd34476386a8b767034029c4c0ebed1e01f779b65eb1b596f7308c9308ce9"
+    assert triage_digest(full_reach) == "cecf592b4a107a71a42bea569352766d12aa2725cab5a28c347b023c8be95019"
+    n = len(expanded["rows"])
+    arcs = [(i,j) for i,row in enumerate(expanded["rows"]) for j,_ in row[2]]
+    joint = p7_1d_10_joint_payload(n,arcs,prior)
+    cycle = p7_1d_10_cycle_lattice(arcs,prior,backends)
+    native_count = p7_1d_10_native_joint_controls(n,arcs,prior,full_reach,joint,cycle)
+    payload = {"joint":joint,"cycle":cycle}
+    pairs = joint["pairs"]
+    assert n == 1465 and len(pairs) == 22791 and len(cycle["subsets"]) == 128
+    summary = {"schema":"ae46/p7.1d.10/joint-function-edge-sensitivity/v1",
+               "vertices":n,"edge_pairs":len(pairs),
+               "pairs_with_joint_loss":sum(r[2]>0 for r in pairs),
+               "pairs_with_emergent_loss":sum(bool(r[3]) for r in pairs),
+               "max_joint_loss":max(r[2] for r in pairs),
+               "max_emergent_loss":max(len(r[3]) for r in pairs),
+               "newly_sensitive_pairs":len(joint["newly_sensitive"]),
+               "forward_work":joint["forward_work"],"reverse_work":joint["reverse_work"],
+               "cycle_subsets":len(cycle["subsets"]),
+               "acyclic_subsets":sum(not r[1] for r in cycle["subsets"]),
+               "minimal_acyclic_subsets":len(cycle["minimal_acyclic"]),
+               "minimum_acyclic_size":min(map(len,cycle["minimal_acyclic"])),
+               "native_exact_cycle_partition_parity":list(backends),
+               "native_scipy_joint_controls":native_count,
+               "payload_sha256":triage_digest(payload),"runtime_activation_proven":False}
+    assert summary["payload_sha256"] == "446b835143d4e764451bdc6637e07c206d866e6d4804d4b33e9b1af5222a4572"
+    raw = json.dumps(payload,ensure_ascii=True,separators=(",",":")).encode("ascii")
+    envelope = encode_mutation_transport(raw)
+    assert decode_mutation_transport(envelope) == raw
+    return summary,json.dumps(envelope,sort_keys=True,separators=(",",":"))
+
+
+def test_p7_1d_10_parallel_paths_joint_loss():
+    arcs = [(0,1),(1,3),(0,2),(2,3)]
+    base = [(1,3),(2,3)]
+    delta = p7_1d_9_edge_sensitivity(4,base,arcs,p7_1d_5_reference_reach(4,base),
+                                      p7_1d_5_reference_reach(4,arcs))
+    p = p7_1d_10_joint_payload(4,arcs,delta)
+    assert p["pairs"] == [[0,1,3,[[0,3]]]]
+    assert p["newly_sensitive"] == [[0,3]]
+
+
+def test_p7_1d_10_cycle_lattice_requires_joint_breaks():
+    arcs = [(0,1),(1,0),(1,2),(2,1)]
+    base = [(0,1),(1,2)]
+    prior = p7_1d_9_edge_sensitivity(3,base,arcs,p7_1d_5_reference_reach(3,base),
+                                      p7_1d_5_reference_reach(3,arcs))
+    p = p7_1d_10_cycle_lattice(arcs,prior,())
+    assert len(p["subsets"]) == 4 and p["minimal_acyclic"] == [[0,1]]
+
+
+def test_p7_1d_10_all_pairs_match_brute_force_with_three_alternatives():
+    from itertools import combinations
+    base = [(1,4),(2,4),(3,4)]
+    arcs = base + [(0,1),(0,2),(0,3),(4,5)]
+    prior = p7_1d_9_edge_sensitivity(6,base,arcs,p7_1d_5_reference_reach(6,base),
+                                      p7_1d_5_reference_reach(6,arcs))
+    joint = p7_1d_10_joint_payload(6,arcs,prior)
+    rows = prior["edge_removals"]
+    before = {(i,j) for i,out,_ in p7_1d_5_reference_reach(6,arcs) for j in out}
+    expected = []
+    for e,f in combinations(range(len(rows)),2):
+        remaining = set(arcs)-{tuple(rows[e][:2]),tuple(rows[f][:2])}
+        after = {(i,j) for i,out,_ in p7_1d_5_reference_reach(6,remaining) for j in out}
+        loss = before-after
+        extra = loss-(set(map(tuple,rows[e][2])) | set(map(tuple,rows[f][2])))
+        expected.append([e,f,len(loss),sorted(map(list,extra))])
+    assert joint["pairs"] == expected
+    assert [0,4] not in joint["newly_sensitive"]
