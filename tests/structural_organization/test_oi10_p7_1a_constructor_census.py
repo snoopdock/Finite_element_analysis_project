@@ -5586,7 +5586,8 @@ def p7_1d_14_scan(path, blob, tree, parents, binding):
     selected = {tuple(c[0]): c for c in binding[3]}
     calls, events, spellings = {}, [], set()
     if selected:
-        for node in ast.walk(tree):
+        nodes = list(ast.walk(tree))
+        for node in nodes:
             if not isinstance(node, ast.Call) or tuple(alias_span(node)) not in selected:
                 continue
             key = tuple(alias_span(node))
@@ -5597,7 +5598,7 @@ def p7_1d_14_scan(path, blob, tree, parents, binding):
                           selected[key][2], p7_1d_11_call_context(node, parents)]
             if shape and shape[1]:
                 spellings.add(shape[1])
-        for node in ast.walk(tree):
+        for node in nodes:
             if isinstance(node, ast.Assign):
                 targets, value, annotation = node.targets, node.value, None
             elif isinstance(node, ast.AnnAssign):
@@ -5692,18 +5693,47 @@ def p7_1d_14_project(path_row, scan, class_routes):
     return [*scan[:2], events, rows]
 
 
+def p7_1d_14_populations(full, owner_payload, path_rows, indices):
+    """Distinguish conservative replay coverage from strict route eligibility."""
+    assert [r[:2] for r in full] == [r[:2] for r in path_rows]
+    assert len(indices) == len(full)
+    class_methods = [(i, d[1]) for i, _, _, d in owner_payload["owners"]
+                     if len(d[2]) == 1 and d[2][0][0] == "ClassDef" and d[2][0][3] == "body"]
+    class_paths = {full[i][0] for i, _ in class_methods}
+    method_names = {name for _, name in class_methods}
+    broad, strict = [], []
+    for i, (row, calls, index) in enumerate(zip(full, path_rows, indices)):
+        terminals = {c[2] for c in calls[2] if c[1] is None or "." in c[1]}
+        # A possible path to any selected class-containing file and any selected
+        # method spelling is deliberately broader than a class-specific route.
+        if (terminals & method_names and
+            (row[0] in class_paths or any(class_paths.intersection(role[1] + role[2])
+                                          for _, role in row[2]))):
+            broad.append(i)
+        local_methods = {name for routes in index.values() for route in routes for name in route[2]}
+        if terminals & local_methods:
+            strict.append(i)
+    assert set(strict) <= set(broad)
+    return broad, strict
+
+
 def p7_1d_14_evidence(full, contexts, owner_payload, path_rows, receiver_rows):
     assert [r[:2] for r in full] == [r[:2] for r in path_rows] == [r[:2] for r in receiver_rows]
     assert triage_digest(owner_payload) == "a5fbffdb1302771942c83f79955604a1749f5adadfc6f7032e087a1af1fa8372"
     assert triage_digest([r[:3] for r in path_rows]) == "231f21719dac648a25d483e2fa0268d61e0b27f859cb89b44c026809223db23b"
     indices = p7_1d_14_class_routes(full, contexts, owner_payload)
     ledger = [p7_1d_14_project(p, s, idx) for p, s, idx in zip(path_rows, receiver_rows, indices)]
-    # Independent replay of the entire class-route-eligible population (90 files).
-    eligible = [r for p, r, idx in zip(path_rows, ledger, indices)
-                if idx and any(c[2] in {method for vals in idx.values() for v in vals for method in v[2]}
-                               and (c[1] is None or "." in c[1]) for c in p[2])]
-    assert len(eligible) == 90 and sum(len(r[3]) for r in eligible) == 913
-    assert triage_digest(eligible) == "6355d09a3d1d927673cd29adadfe5fc4e19060b32572d7d2c9a0be25d7702a2a"
+    # Retain the original independently replayed broad census and separately
+    # pin the class-specific subset. No relaxation of either evidence digest.
+    broad_ids, strict_ids = p7_1d_14_populations(full, owner_payload, path_rows, indices)
+    broad = [ledger[i] for i in broad_ids]
+    strict = [ledger[i] for i in strict_ids]
+    assert len(broad) == 90 and sum(len(r[3]) for r in broad) == 913
+    assert triage_digest(broad) == "6355d09a3d1d927673cd29adadfe5fc4e19060b32572d7d2c9a0be25d7702a2a"
+    assert len(strict) == 23 and sum(len(r[3]) for r in strict) == 397
+    assert triage_digest(strict) == "fde2fa5524f41945b724b864575ea393b63b343615021e1e0653b6573383d5a2"
+    strict_set = set(strict_ids)
+    assert all(not any(c[8] for c in r[3]) or i in strict_set for i, r in enumerate(ledger))
     route_rows = [[r[0], r[1], c] for r in ledger for c in r[3] if c[8]]
     assert triage_digest(route_rows) == "bbb0a751a3f814cc867eeb10657b0715ef8880916495d29184075cd8ca21528b"
     counts = Counter(files=len(ledger), assignment_events=sum(len(r[2]) for r in ledger))
@@ -5727,11 +5757,13 @@ def p7_1d_14_evidence(full, contexts, owner_payload, path_rows, receiver_rows):
     assert sum(shapes.values()) == counts["candidate_calls"]
     assert counts["construction_route_calls"] == counts["additional_construction_route_calls"] == 12
     assert counts["direct_construction_route_calls"] == 10 and counts["assignment_construction_route_calls"] == 2
-    summary = {"schema": "ae46/p7.1d.14/receiver-construction-provenance/v1",
+    summary = {"schema": "ae46/p7.1d.14/receiver-construction-provenance/v2",
                "counts": dict(counts), "shape_counts": dict(shapes),
                "owner_route_counts": sorted(owner_routes.items()),
-               "ledger_sha256": triage_digest(ledger), "eligible_sha256": triage_digest(eligible),
-               "route_sha256": triage_digest(route_rows), "eligible_files": len(eligible),
+               "ledger_sha256": triage_digest(ledger), "broad_replay_sha256": triage_digest(broad),
+               "broad_replay_files": len(broad), "broad_replay_calls": sum(len(r[3]) for r in broad),
+               "strict_eligible_sha256": triage_digest(strict), "strict_eligible_files": len(strict),
+               "strict_eligible_calls": sum(len(r[3]) for r in strict), "route_sha256": triage_digest(route_rows),
                "binding_resolved": False, "runtime_activation_proven": False}
     shards, recovered = [], []
     for i in range(0, len(ledger), 100):
@@ -5787,3 +5819,22 @@ def test_p7_1d_14_import_path_uniqueness_control():
     assert idx[1]["Alias"][0][2] == {"go": [0]}
     full[1][2][0][1][2].append("b.py")
     assert p7_1d_14_class_routes(full, contexts, owner)[1] == {}
+
+
+
+def test_p7_1d_14_broad_replay_is_not_strict_route_eligibility():
+    owner = {"owners": [
+        [0, "FunctionDef", 2, [["FunctionDef", 2, 4, 2, 12], "go", [["ClassDef", 1, "C", "body"]]]],
+        [1, "FunctionDef", 2, [["FunctionDef", 2, 4, 2, 12], "stop", [["ClassDef", 1, "D", "body"]]]],
+    ]}
+    span = ["ImportFrom", 1, 0, 1, 20]
+    rec = ["import", span, 0, "a.C", "Alias", "absolute_spelling", "other", [0, "a", "C"]]
+    role = ["from_member_of_module_path_candidate", [], ["a.py"]]
+    full = [["a.py", "a", []], ["d.py", "d", []],
+            ["b.py", "b", [[rec, role]]], ["c.py", "c", [[rec, role]]]]
+    contexts = [[r[0], r[1], [[span, 0, []]] if r[2] else []] for r in full]
+    paths = [[r[0], r[1], [], []] for r in full]
+    paths[2][2] = [[["Call", 2, 0, 2, 8], "x.stop", "stop", [], [], []]]
+    paths[3][2] = [[["Call", 2, 0, 2, 8], "x.go", "go", [], [], []]]
+    indices = p7_1d_14_class_routes(full, contexts, owner)
+    assert p7_1d_14_populations(full, owner, paths, indices) == ([2, 3], [3])
