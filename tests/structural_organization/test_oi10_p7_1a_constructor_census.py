@@ -519,7 +519,8 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards, external_summary, external_shards, original_summary, original_shards, reconcile_summary, reconcile_shards, provenance_summary, provenance_shards = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards, external_summary, external_shards, original_summary, original_shards, reconcile_summary, reconcile_shards, provenance_summary, provenance_shards, ownership_summary = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_34_raw_owner_summary", json.dumps(ownership_summary, sort_keys=True, separators=(",",":"), ensure_ascii=True))
     record_testsuite_property("oi10_p7_1d_33_provenance_summary", json.dumps(provenance_summary, sort_keys=True, separators=(",",":"), ensure_ascii=True))
     for i, shard in enumerate(provenance_shards):
         record_testsuite_property("oi10_p7_1d_33_provenance_transport_%02d" % i, shard)
@@ -1695,7 +1696,8 @@ def verify_p7_1c_alias_population(root, mutation):
     original_summary, original_shards = p7_1d_31_evidence(root, class_catalogs, residual_shards, objects)
     reconcile_summary, reconcile_shards = p7_1d_32_evidence(class_catalogs, all_class_shards, nested_shards, residual_shards, external_shards, original_shards, external_summary, original_summary)
     provenance_summary, provenance_shards = p7_1d_33_evidence(class_catalogs,reconcile_shards,original_summary)
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards, external_summary, external_shards, original_summary, original_shards, reconcile_summary, reconcile_shards, provenance_summary, provenance_shards
+    ownership_summary = p7_1d_34_evidence(provenance_summary,provenance_shards,original_summary)
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards, external_summary, external_shards, original_summary, original_shards, reconcile_summary, reconcile_shards, provenance_summary, provenance_shards, ownership_summary
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -10135,6 +10137,37 @@ def p33_generated_initializers(registry):
     try:yield
     finally:dataclasses._create_fn=original
 
+def p34_raw_code_owners(receiver,code):
+    # Raw MRO dictionaries only: never invoke the member or its descriptor.
+    # Coverage is limited to exact Python functions and standard wrappers.
+    mro=type.__getattribute__(receiver,"__mro__")
+    matches=[]
+    for i,cls in enumerate(mro):
+        for name,raw in type.__getattribute__(cls,"__dict__").items():
+            if type(raw) is types.FunctionType:
+                functions=[("function",raw)]
+            elif type(raw) is property:
+                functions=[("property_getter",raw.fget),("property_setter",raw.fset),("property_deleter",raw.fdel)]
+            elif type(raw) in (staticmethod,classmethod):
+                functions=[("staticmethod" if type(raw) is staticmethod else "classmethod",raw.__func__)]
+            else:
+                continue
+            for kind,fn in functions:
+                if type(fn) is types.FunctionType and fn.__code__ is code:
+                    matches.append((i,cls,name,kind))
+    return matches
+
+def p34_owner_receipt(receiver,code,triple):
+    matches=p34_raw_code_owners(receiver,code)
+    assert len(matches)==1, ("ambiguous or missing raw code ownership",len(matches))
+    index,cls,name,kind=matches[0]
+    assert (cls.__module__,cls.__qualname__,name)==tuple(triple)
+    assert kind in ("function","property_getter")
+    mro=type.__getattribute__(receiver,"__mro__")
+    same_name=tuple(i for i,owner in enumerate(mro) if name in type.__getattribute__(owner,"__dict__"))
+    assert index in same_name
+    return (index,kind,same_name)
+
 class Observer:
     def __init__(self,root,cases,resolve_base):
         self.root=pathlib.Path(root).resolve()
@@ -10145,6 +10178,7 @@ class Observer:
         self.generated={}
         self.provenance=set()
         self.negative=set()
+        self.owner_receipts=set()
     def member_receipt(self,cls,method,code):
         raw=vars(cls)[method]
         fn=raw.fget if isinstance(raw,property) else raw
@@ -10201,6 +10235,7 @@ class Observer:
                 self.events[entry[1]]["methods"].add(triple)
                 cls,= [v for v in entry[0].__mro__ if (v.__module__,v.__qualname__)==triple[:2]]
                 self.provenance.add((*entry[1],*triple,*self.member_receipt(cls,triple[2],code)))
+                self.owner_receipts.add((*entry[1],*triple,*p34_owner_receipt(entry[0],code,triple)))
         # Update code filter immediately after class creation; use event-local
         # member code identities rather than names for profile attribution.
         self.codes=set()
@@ -10281,7 +10316,7 @@ with redirect_stdout(sys.stderr),p33_generated_initializers(observer.generated):
     plugin=Plugin()
     status=pytest.main(["-q","-p","no:cacheprovider","-o","addopts=",*data["nodes"]],plugins=[plugin])
     assert status==0 and sorted(plugin.passed)==sorted(data["nodes"]), (status,plugin.passed)
-print(json.dumps({"rows":observer.rows(),"member_receipts":observer.receipts(),"negative_receipts":observer.negatives(),"passed":sorted(plugin.passed),"implementation":sys.implementation.name,"version":list(sys.version_info[:3])},sort_keys=True,separators=(",",":")))
+print(json.dumps({"rows":observer.rows(),"member_receipts":observer.receipts(),"negative_receipts":observer.negatives(),"owner_receipts":[list(x) for x in sorted(observer.owner_receipts)],"passed":sorted(plugin.passed),"implementation":sys.implementation.name,"version":list(sys.version_info[:3])},sort_keys=True,separators=(",",":")))
 """
 
 
@@ -10341,7 +10376,7 @@ plugin=Plugin()
 with redirect_stdout(sys.stderr):
     status=pytest.main(["-q","-p","no:cacheprovider","-o","addopts=",*data["nodes"]],plugins=[plugin])
     assert status==0 and plugin.passed==data["nodes"],(status,plugin.passed)
-print(json.dumps({"rows":observer.rows(),"member_receipts":observer.receipts(),"negative_receipts":observer.negatives(),"passed":plugin.passed,"implementation":sys.implementation.name,
+print(json.dumps({"rows":observer.rows(),"member_receipts":observer.receipts(),"negative_receipts":observer.negatives(),"owner_receipts":[list(x) for x in sorted(observer.owner_receipts)],"passed":plugin.passed,"implementation":sys.implementation.name,
                   "version":list(sys.version_info[:3])},sort_keys=True,separators=(",",":")))
 """
 
@@ -10441,6 +10476,7 @@ def p7_1d_31_probe(root,cases,nodes):
         "implementation":first["implementation"],"version":first["version"],
         "member_receipts":first["member_receipts"]+second["member_receipts"],
         "negative_receipts":first["negative_receipts"]+second["negative_receipts"],
+        "owner_receipts":first["owner_receipts"]+second["owner_receipts"],
         "contexts":{"current":{"nodes":current_nodes,"observed_case_keys":[r[:2] for r in first["rows"]]},
                     "historical":{**receipt,"nodes":history_nodes,"observed_case_keys":[r[:2] for r in second["rows"]]}}}
 
@@ -10898,3 +10934,77 @@ def test_p7_1d_33_generated_label_requires_real_dataclass(tmp_path):
     try:ob.member_receipt(Fake,"__init__",fn.__code__)
     except AssertionError:pass
     else:raise AssertionError("unqualified generated method accepted")
+
+
+# P7.1d.34: distinguish exact raw-code ownership from lookup/dispatch.
+P7_1D_33_OUTPUT_HASH = "0ea3a24b3bda3fd66a0c5e479b5aae8c47e116aee211dde2a76643afee62c7af"
+
+def p7_1d_34_join(payload,rows,receipts):
+    assert triage_digest(payload)==P7_1D_33_OUTPUT_HASH
+    runtime={tuple(r[:2]):r for r in rows}
+    assert len(runtime)==len(rows)==18
+    observed={tuple(r[:5]):r[5:] for r in receipts}
+    assert len(observed)==len(receipts)==16
+    expected={}
+    for fi,file in enumerate(payload):
+        for c in file[2]:
+            for link in c[5]:
+                expected[(fi,c[0],*link[:3])]=link[3]
+    assert set(expected)==set(observed)
+    assert set(expected)=={(*r[:2],*m) for r in rows for m in r[4]}
+    records=[]
+    for key,origin in sorted(expected.items()):
+        index,kind,same_name=observed[key]
+        mro=runtime[key[:2]][3]
+        assert type(index) is int and 0<=index<len(mro)
+        assert mro[index]==list(key[2:4])
+        assert kind==("property_getter" if origin=="property_getter" else "function")
+        assert same_name==sorted(set(same_name)) and index in same_name
+        assert all(type(i) is int and 0<=i<len(mro) for i in same_name)
+        records.append([*key,index,kind,same_name,
+                        "first_raw_name_owner" if index==same_name[0] else "later_raw_name_owner"])
+    return records
+
+
+def p7_1d_34_evidence(summary,shards,original_summary):
+    assert summary["output_hash"]==P7_1D_33_OUTPUT_HASH
+    payload=[r for s in shards for r in json.loads(decode_mutation_transport(json.loads(s)))]
+    obs=original_summary["runtime_observation"]
+    rows=p7_1d_34_join(payload,obs["rows"],obs.pop("owner_receipts"))
+    return {"schema":"ae46/p7.1d.34/raw-code-owner/v1","predecessor_hash":P7_1D_33_OUTPUT_HASH,
+            "observations":rows,"counts":dict(Counter(r[-1] for r in rows)),
+            "output_hash":triage_digest(rows),"historical_edges_promoted":0,"static_call_sites_promoted":0,
+            "scope":"unique supported raw MRO code owner at observed call; same-name owner order is not lookup or dispatch proof; arbitrary descriptors and native code excluded"}
+
+
+def test_p7_1d_34_alias_code_collision(tmp_path):
+    ns={};exec(P7_1D_31_OBSERVER,ns)
+    class A:
+        def f(self):pass
+        g=f
+    try:ns["p34_owner_receipt"](A,A.f.__code__,(A.__module__,A.__qualname__,"f"))
+    except AssertionError:pass
+    else:raise AssertionError("alias silently qualified")
+
+
+def test_p7_1d_34_shadowed_raw_owner(tmp_path):
+    ns={};exec(P7_1D_31_OBSERVER,ns)
+    class A:
+        def f(self):pass
+    class B(A):
+        def f(self):return super().f()
+    assert ns["p34_owner_receipt"](B,A.f.__code__,(A.__module__,A.__qualname__,"f"))==(1,"function",(0,1))
+    assert ns["p34_owner_receipt"](B,B.f.__code__,(B.__module__,B.__qualname__,"f"))==(0,"function",(0,1))
+
+
+def test_p7_1d_34_property_nonexecution_and_wrapper_collision(tmp_path):
+    ns={};exec(P7_1D_31_OBSERVER,ns)
+    class A:
+        @property
+        def f(self):raise RuntimeError("descriptor executed")
+    fn=vars(A)["f"].fget
+    assert ns["p34_owner_receipt"](A,fn.__code__,(A.__module__,A.__qualname__,"f"))==(0,"property_getter",(0,))
+    A.other=staticmethod(fn)
+    try:ns["p34_owner_receipt"](A,fn.__code__,(A.__module__,A.__qualname__,"f"))
+    except AssertionError:pass
+    else:raise AssertionError("wrapper collision accepted")
