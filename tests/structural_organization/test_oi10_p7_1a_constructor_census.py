@@ -519,7 +519,10 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_29_residual_summary", json.dumps(residual_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    for i, shard in enumerate(residual_shards):
+        record_testsuite_property("oi10_p7_1d_29_residual_transport_%02d" % i, shard)
     record_testsuite_property("oi10_p7_1d_28_nested_summary", json.dumps(nested_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     for i, shard in enumerate(nested_shards):
         record_testsuite_property("oi10_p7_1d_28_nested_transport_%02d" % i, shard)
@@ -1675,7 +1678,8 @@ def verify_p7_1c_alias_population(root, mutation):
     reexport_summary, reexport_shards = p7_1d_26_evidence(class_catalogs, extended_receiver_sites, all_class_shards, origin_shards, base_shards, objects)
     assignment_summary, assignment_shards = p7_1d_27_evidence(class_catalogs, extended_receiver_sites, all_class_shards, origin_shards, reexport_shards, objects)
     nested_summary, nested_shards = p7_1d_28_evidence(class_catalogs, all_class_shards, reexport_shards, assignment_shards, objects)
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards
+    residual_summary, residual_shards = p7_1d_29_evidence(class_catalogs, all_class_shards, nested_shards, objects)
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -9675,5 +9679,181 @@ def p7_1d_28_evidence(catalogs,all_class_shards,reexport_shards,assignment_shard
     return {"schema":"ae46/p7.1d.28/nested-lexical-scope-and-dispatch/v1",
             "qualification_counts":counts,"source_file_indices":files,"input_and_output_hashes":hashes,
             "hash_order":["catalog","all_class","reexport","assignment","scope_review"],
+            "historical_edges_promoted":0,"runtime_binding_proven":False,"runtime_dispatch_proven":False,
+            "shard_sha256":[json.loads(e)["sha256"] for e in shards]},shards
+
+
+
+def p7_1d_29_residual_review(catalogs, ac, nested, objects):
+    """Reconcile residual causes without erasing historical boundaries."""
+    cache={}
+    def parsed(fi):
+        if fi not in cache:
+            path,blob,_=catalogs[fi];raw=objects[blob]
+            assert hashlib.sha1(b"blob "+str(len(raw)).encode("ascii")+b"\0"+raw).hexdigest()==blob
+            enc,_=tokenize.detect_encoding(io.BytesIO(raw).readline)
+            tree=ast.parse(raw.decode(enc),filename=path)
+            nodes=list(ast.walk(tree));parents={c:n for n in nodes for c in ast.iter_child_nodes(n)}
+            cache[fi]=(tree,nodes,parents,{tuple(alias_span(n)):n for n in nodes if isinstance(n,ast.ClassDef)})
+        return cache[fi]
+    def region(n,parents):
+        chain=[]
+        while n in parents:
+            p=parents[n]
+            if isinstance(p,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef,ast.Lambda,ast.Module)):
+                return (alias_span(p) if not isinstance(p,ast.Module) else None),list(reversed(chain))
+            field=next(k for k,v in ast.iter_fields(p) if v is n or isinstance(v,list) and n in v)
+            if isinstance(p,(ast.If,ast.For,ast.AsyncFor,ast.While,ast.With,ast.AsyncWith,ast.Try,ast.ExceptHandler,ast.Match,ast.match_case)):
+                if not hasattr(p,"lineno"):return None,list(reversed(chain))
+                chain.append([alias_span(p),field])
+            n=p
+        return None,list(reversed(chain))
+    def external(fi,node):
+        tree,nodes,parents,_=parsed(fi)
+        spelling=p7_1d_dotted(node)
+        root=spelling.split(".")[0] if spelling else ""
+        ev,dyn=p7_1d_26_binding_inventory(tree,root)
+        # Explicit finite builtin spelling set; no runtime lookup.
+        if spelling in {"int","dict","list","str","RuntimeError"} and not ev:
+            return ["builtin_spelling_candidate",spelling,ev,dyn,[]]
+        imports=[]
+        enclosing=node
+        while enclosing in parents and not isinstance(enclosing,(ast.FunctionDef,ast.AsyncFunctionDef,ast.Module)):
+            enclosing=parents[enclosing]
+        local=[e for e in ev if not isinstance(enclosing,ast.Module) and enclosing.lineno<=e[0][1]<=enclosing.end_lineno]
+        visible=local if local else [e for e in ev if e[2]]
+        body=enclosing.body if local else tree.body
+        for n in body:
+            if isinstance(n,ast.Import):
+                for a in n.names:
+                    bound=a.asname or a.name.split(".")[0]
+                    prefix=bound if a.asname else a.name
+                    if bound==root and spelling and spelling.startswith(prefix+"."):
+                        imports.append([alias_span(n),a.name,a.asname])
+            elif isinstance(n,ast.ImportFrom) and n.level==0:
+                for a in n.names:
+                    if (a.asname or a.name)==root and spelling==root:
+                        imports.append([alias_span(n),n.module+"."+a.name,a.asname])
+        # Only known external module-prefix or imported ABC spellings; keep
+        # all root binders, including multiple imports of one package.
+        eligible=[v for v in imports if v[0][3]<node.lineno and v[1] in {"ctypes","urllib.request","abc.ABC"}]
+        if len(eligible)==1 and visible and all(e[1]=="import_binding" and any(alias_span(n)==e[0] for n in body if isinstance(n,(ast.Import,ast.ImportFrom))) for e in visible):
+            return ["external_import_spelling_candidate",spelling,ev,dyn,eligible,visible]
+        return ["external_or_unresolved_boundary",spelling,ev,dyn,imports]
+    def ancestor(fi,ci,active=()):
+        if (fi,ci) in active or len(active)>=16:return ["ancestor_cycle_or_cap",fi,ci]
+        tree,_,_,cn=parsed(fi);c=catalogs[fi][2][ci];n=cn[tuple(c[0])]
+        if n.decorator_list or n.keywords:
+            ds=[]
+            for d in n.decorator_list:
+                root=p7_1d_dotted(d.func if isinstance(d,ast.Call) else d)
+                ev,dyn=p7_1d_26_binding_inventory(tree,root.split(".")[0] if root else "")
+                ds.append([alias_span(d),ast.dump(d,include_attributes=False),ev,dyn])
+            return ["decorated_or_keyword_ancestor_boundary",fi,ci,ds,[ast.dump(k,include_attributes=False) for k in n.keywords]]
+        bases=ac[fi][3][ci][1]
+        if any(b[2] is None for b in bases):
+            return ["ancestor_unresolved_base",fi,ci,[[b[0],external(fi,n.bases[b[0]])] for b in bases if b[2] is None]]
+        return ["ancestor_catalog_projection",fi,ci,[ancestor(*b[2],active+((fi,ci),)) for b in bases]]
+    out=[];counts=Counter(files=len(catalogs))
+    for fi,r in enumerate(nested):
+        rr=[]
+        for old in r[2]:
+            ci=old[0];orders=old[-2]
+            counts["nested_classes"]+=1
+            if any(z[0]=="lexical_order_candidate" for z in orders):
+                rr.append([ci,"preserved_prior_lexical_candidate",orders]);counts["preserved_prior_lexical_candidate"]+=1;continue
+            counts["residual_classes"]+=1
+            tree,nodes,parents,cn=parsed(fi);n=cn[tuple(old[1])]
+            scope,guards=region(n,parents)
+            ev,dyn=p7_1d_26_binding_inventory(tree,n.name)
+            local=old[5];unique=len(local)==1 and local[0][0]==old[1] and local[0][1]=="definition_binding"
+            calls=[]
+            callnodes={tuple(alias_span(z)):z for z in nodes if isinstance(z,ast.Call)}
+            for span,_ in old[8]:
+                call=callnodes[tuple(span)];cs,cg=region(call,parents)
+                # Same or descendant control-arm sequence and source order, not dominance.
+                label="same_or_descendant_region_post_definition_spelling" if unique and cs==scope and cg[:len(guards)]==guards and call.lineno>n.end_lineno else "region_or_order_boundary"
+                calls.append([span,cs,cg,label]);counts[label]+=1
+            evidence=[]
+            for b in old[7]:
+                for target in b[-1]:
+                    if target is None:evidence.append([b[0],external(fi,n.bases[b[0]])])
+                    else:evidence.append([b[0],ancestor(*target)])
+            if guards and unique and not n.bases and not n.decorator_list and not n.keywords:
+                label="guarded_implicit_root_order_candidate"
+                candidate=[[fi,ci],[-1,-1]]
+            elif guards:
+                label="guarded_ancestor_or_binding_boundary";candidate=[]
+            elif evidence and all(v[1][0] in {"builtin_spelling_candidate","external_import_spelling_candidate"} for v in evidence):
+                label="external_base_spelling_qualified_order_boundary";candidate=[]
+            else:
+                label="ancestor_order_boundary";candidate=[]
+            counts[label]+=1
+            for _,e in evidence:
+                counts[e[0]]+=1
+                if e[0]=="ancestor_unresolved_base":
+                    for _,z in e[3]:counts["ancestor_"+z[0]]+=1
+            rr.append([ci,label,orders,scope,guards,local,dyn,evidence,calls,candidate])
+        out.append([*r[:2],rr])
+    return out,sorted(cache),dict(counts)
+
+
+def p7_1d_29_fixture(source,edges=()):
+    raw=source.encode("utf-8");blob=hashlib.sha1(b"blob "+str(len(raw)).encode("ascii")+b"\0"+raw).hexdigest()
+    tree=ast.parse(source);path="fixture.py"
+    c=p7_1d_19_catalog(path,blob,tree,p7_1d_7_parent_index(tree),[path,blob,[]])
+    projection=[[i,[[o,[],next((list(t) for j,b,t in edges if (j,b)==(i,o)),None)] for o in range(len(row[3]))],[]] for i,row in enumerate(c[2])]
+    ac=[[path,blob,[],projection]];objects={blob:raw}
+    nested,_,_=p7_1d_28_scope_review([c],ac,[[path,blob,[]]],[[path,blob,[]]],objects)
+    review,_,_=p7_1d_29_residual_review([c],ac,nested,objects)
+    return review[0][2]
+
+
+def test_p7_1d_29_guard_arm_and_descendant_region_not_dominance():
+    row=p7_1d_29_fixture("def f(flag):\n if flag:\n  class A: pass\n  if flag: A()\n else: A()\n A()\n")[0]
+    assert row[1]=="guarded_implicit_root_order_candidate" and row[-1]==[[0,0],[-1,-1]]
+    assert [c[-1] for c in sorted(row[-2],key=lambda c:c[0][1:])]==["same_or_descendant_region_post_definition_spelling","region_or_order_boundary","region_or_order_boundary"]
+
+
+def test_p7_1d_29_builtin_spelling_and_shadow_boundary():
+    row=p7_1d_29_fixture("def f():\n class A(int): pass\n")[0]
+    assert row[7][0][1][0]=="builtin_spelling_candidate" and row[-1]==[]
+    row=p7_1d_29_fixture("def f(int):\n class A(int): pass\n")[0]
+    assert row[7][0][1][0]=="external_or_unresolved_boundary" and row[-1]==[]
+
+
+def test_p7_1d_29_external_import_scope_and_competing_binding():
+    row=p7_1d_29_fixture("def other():\n import ctypes\ndef f():\n import ctypes\n class A(ctypes.Structure): pass\n")[0]
+    assert row[7][0][1][0]=="external_import_spelling_candidate"
+    row=p7_1d_29_fixture("def f():\n import ctypes\n ctypes=object\n class A(ctypes.Structure): pass\n")[0]
+    assert row[7][0][1][0]=="external_or_unresolved_boundary"
+
+
+def test_p7_1d_29_decorated_ancestor_not_promoted():
+    row=p7_1d_29_fixture("from dataclasses import dataclass\n@dataclass\nclass A: pass\ndef f():\n class B(A): pass\n",[(1,0,(0,0))])[0]
+    assert row[7][0][1][0]=="decorated_or_keyword_ancestor_boundary"
+    assert row[-1]==[] and row[2]==[["ancestor_boundary",[]]]
+
+
+def p7_1d_29_evidence(catalogs,all_class_shards,nested_shards,objects):
+    ac=[r for s in all_class_shards for r in json.loads(decode_mutation_transport(json.loads(s)))]
+    nested=[r for s in nested_shards for r in json.loads(decode_mutation_transport(json.loads(s)))]
+    assert len(catalogs)==len(ac)==len(nested)==1465
+    assert [r[:2] for r in catalogs]==[r[:2] for r in ac]==[r[:2] for r in nested]
+    review,files,counts=p7_1d_29_residual_review(catalogs,ac,nested,objects)
+    hashes=[triage_digest(v) for v in (catalogs,ac,nested,review)]
+    assert files==[202, 220, 347, 510, 541, 1014, 1196, 1197, 1218, 1227, 1238, 1263, 1287, 1290, 1374]
+    assert counts=={'files': 1465, 'nested_classes': 94, 'residual_classes': 20, 'same_or_descendant_region_post_definition_spelling': 18, 'ancestor_order_boundary': 3, 'decorated_or_keyword_ancestor_boundary': 7, 'external_base_spelling_qualified_order_boundary': 8, 'external_import_spelling_candidate': 2, 'preserved_prior_lexical_candidate': 74, 'builtin_spelling_candidate': 6, 'ancestor_unresolved_base': 1, 'ancestor_external_import_spelling_candidate': 1, 'guarded_implicit_root_order_candidate': 4, 'guarded_ancestor_or_binding_boundary': 5}
+    assert hashes==['19f52c329c5e74f0985d745bc9df40822809ad9cc958a30bceb1e4181f10121e', '9380ac31f29e72db73691f1cd948edfd3c36be0e2b90cf17623de6f1fc5114fd', 'da651e736566230e45beaa9340fba005ef63a101519f67c19c401305bf140ecd', 'aeb6cb1405e57e1e92eb6ecc1e148c9f1da3d7238acd36394763314a4d65bd92']
+    shards=[];recovered=[]
+    for i in range(0,len(review),100):
+        raw=json.dumps(review[i:i+100],ensure_ascii=True,separators=(",",":")).encode("ascii")
+        e=encode_mutation_transport(raw)
+        assert decode_mutation_transport(e)==raw
+        recovered.extend(json.loads(raw));shards.append(json.dumps(e,sort_keys=True,separators=(",",":")))
+    assert recovered==review and len(shards)==15
+    return {"schema":"ae46/p7.1d.29/residual-nested-boundary-reconciliation/v1",
+            "qualification_counts":counts,"source_file_indices":files,"input_and_output_hashes":hashes,
+            "hash_order":["catalog","all_class","nested_review","residual_review"],
             "historical_edges_promoted":0,"runtime_binding_proven":False,"runtime_dispatch_proven":False,
             "shard_sha256":[json.loads(e)["sha256"] for e in shards]},shards
