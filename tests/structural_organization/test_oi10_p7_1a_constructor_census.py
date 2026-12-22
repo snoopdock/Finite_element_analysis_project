@@ -11288,3 +11288,150 @@ def test_p7_1d_36_transport_commitment_control():
     try:p36_verify_slice({key:changed},expected)
     except AssertionError:pass
     else:raise AssertionError("resealed changed transport accepted")
+
+
+# P7.1e.1: actual service-produced result ownership; characterize observed
+# legacy behavior, not a normative contract or authorization to mutate records.
+P7_1E_1_SOURCE_PINS = {
+    "audit_engine.semantic_audit.graph.service": "835eb3eaebe64135cc2bd3d9938598241e4e8b33",
+    "audit_engine.semantic_audit.graph.analysis.engine": "8f45666ca9423bc621026a464022da0d3e4ce636",
+    "audit_engine.semantic_audit.graph.analysis.memory": "ae0977ccddbb861de731976eb3fe9f1589b68707",
+    "audit_engine.semantic_audit.graph.analysis.results": "ddbfebe12ef4519afb25f17559ef6432862ccddc",
+    "audit_engine.semantic_audit.graph.analysis.dependency": "516f0dc2eaaea40b46573d2df74554a40811df87",
+    "audit_engine.semantic_audit.graph.analysis.evidence": "0f3ad4ed9a9ea29af99c6e71bfa1a36f5bba0ee2",
+    "audit_engine.semantic_audit.graph.analysis.helpers": "303bf586465d173cbce01104303d396c64bcb57a",
+}
+
+
+def p7_1e_1_actual_result():
+    import importlib
+    from audit_engine.semantic_audit.graph.service import SemanticGraphAnalysisService
+    from audit_engine.semantic_audit.graph.queries import GraphQuery, QueryType
+    from audit_engine.semantic_audit.graph.analysis.models import AnalysisStatus
+    from audit_engine.semantic_audit.graph.analysis.identity import graph_fingerprint
+
+    for module_name, expected in P7_1E_1_SOURCE_PINS.items():
+        module = importlib.import_module(module_name)
+        raw = Path(module.__file__).read_bytes()
+        assert hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() == expected
+    graph = p7_1c_4_small_graph()
+    graph.edges[0].attributes["nested"] = {"items": [1]}
+    query = GraphQuery("p7.1e.1", QueryType.DEPENDENCY, ["a"])
+    service = SemanticGraphAnalysisService(graph)
+    result = service.analyze(query)
+    assert service.engine.memory is service.memory and len(service.memory) == 1
+    assert result.status is AnalysisStatus.COMPLETED
+    assert result.source_entities == ("a",) and result.discovered_entities == ("b",)
+    assert len(result.evidence) == 1
+    assert (result.evidence[0].subject_id, result.evidence[0].predicate,
+            result.evidence[0].object_id) == ("a", "IMPORTS", "b")
+    assert result.graph_fingerprint == graph_fingerprint(graph)
+    assert result.parameters["relation_types"] == ["IMPORTS", "DEPENDS_ON"]
+    assert result.evidence[0].provenance["edge_attributes"] == {"nested": {"items": [1]}}
+    return graph, query, service, result
+
+
+def p7_1e_1_read(memory, result):
+    return memory.get(result.analysis_id,
+                      current_graph_fingerprint=result.graph_fingerprint,
+                      current_semantic_context_fingerprint=result.semantic_context.fingerprint)
+
+
+def test_p7_1e_1_actual_parameter_export_and_freshness(record_testsuite_property):
+    from copy import deepcopy
+    from audit_engine.semantic_audit.graph.analysis.helpers import make_analysis_id
+    from audit_engine.semantic_audit.graph.analysis.identity import graph_fingerprint
+    from audit_engine.semantic_audit.graph.service import SemanticGraphAnalysisService
+    graph, query, service, result = p7_1e_1_actual_result()
+    independent = SemanticGraphAnalysisService(graph).analyze(query)
+    baseline = deepcopy(independent.to_dict())
+    assert result.to_dict() == baseline
+    assert result is not independent
+    first = p7_1e_1_read(service.memory, result)
+    second = p7_1e_1_read(service.memory, result)
+    assert first is second is result
+    export = first.to_dict()
+    assert export["parameters"] is not result.parameters
+    assert export["parameters"]["relation_types"] is result.parameters["relation_types"]
+    export["parameters"]["max_depth"] = 99
+    assert second.parameters["max_depth"] == baseline["parameters"]["max_depth"]
+    export["parameters"]["relation_types"].append("P7_E1_PROBE")
+    assert second.parameters["relation_types"] == ["IMPORTS", "DEPENDS_ON", "P7_E1_PROBE"]
+    result.parameters["relation_types"].append("P7_E1_DIRECT")
+    assert export["parameters"]["relation_types"][-1] == "P7_E1_DIRECT"
+    assert independent.to_dict() == baseline
+    assert graph_fingerprint(graph) == result.graph_fingerprint
+    assert p7_1e_1_read(service.memory, result) is result
+    assert service.memory.stale_analysis_ids(result.graph_fingerprint,
+        semantic_context_fingerprint=result.semantic_context.fingerprint) == ()
+    recomputed = make_analysis_id(analysis_type=result.analysis_type, query_id=result.query_id,
+        graph_fingerprint=result.graph_fingerprint, parameters=result.parameters,
+        semantic_context=result.semantic_context)
+    assert recomputed != result.analysis_id
+    assert service.memory.get(result.analysis_id, current_graph_fingerprint="different") is None
+    assert service.memory.get(result.analysis_id,
+        current_semantic_context_fingerprint="different") is None
+    assert service.memory.get(result.analysis_id, current_graph_fingerprint="different",
+        current_semantic_context_fingerprint="different", allow_stale=True) is result
+    record_testsuite_property("oi10_p7_1e_1_parameter_ownership", json.dumps({
+        "source_pins": P7_1E_1_SOURCE_PINS, "actual_service": True,
+        "outer_detached": True, "nested_shared": True, "two_readers_same": True,
+        "direct_and_export_mutation_visible": True, "independent_result_unchanged": True,
+        "graph_and_context_freshness_pass": True, "recomputed_identity_differs": True,
+        "explicit_stale_controls": True}, sort_keys=True))
+
+
+def test_p7_1e_1_actual_evidence_export_vs_direct_mutation(record_testsuite_property):
+    from copy import deepcopy
+    from audit_engine.semantic_audit.graph.analysis.identity import graph_fingerprint
+    graph, _, service, result = p7_1e_1_actual_result()
+    baseline = deepcopy(result.to_dict())
+    reader = p7_1e_1_read(service.memory, result)
+    exported = reader.to_dict()["evidence"][0]["provenance"]["edge_attributes"]["nested"]["items"]
+    live = result.evidence[0].provenance["edge_attributes"]["nested"]["items"]
+    assert exported is not live
+    exported.append(2)
+    assert result.to_dict() == baseline
+    live.append(3)
+    assert p7_1e_1_read(service.memory, result).evidence[0].provenance[
+        "edge_attributes"]["nested"]["items"] == [1, 3]
+    assert graph.edges[0].attributes["nested"]["items"] == [1]
+    assert graph_fingerprint(graph) == result.graph_fingerprint
+    assert result.evidence[0].evidence_id == baseline["evidence"][0]["evidence_id"]
+    assert result.analysis_id == baseline["analysis_id"]
+    record_testsuite_property("oi10_p7_1e_1_evidence_ownership", json.dumps({
+        "actual_service": True, "export_detached": True, "direct_result_shared": True,
+        "caller_graph_unchanged": True, "fresh_read_exposes_changed_provenance": True,
+        "stored_ids_unchanged": True}, sort_keys=True))
+
+
+def test_p7_1e_1_actual_equivalent_rerecord_and_conflict(record_testsuite_property):
+    from copy import deepcopy
+    from audit_engine.semantic_audit.graph.service import SemanticGraphAnalysisService
+    import pytest
+    graph, query, service, first = p7_1e_1_actual_result()
+    second = SemanticGraphAnalysisService(graph).analyze(query)
+    memory = service.memory
+    baseline = deepcopy(first.to_dict())
+    assert second is not first and second.to_dict() == baseline
+    memory.record(second)
+    assert len(memory) == 1 and p7_1e_1_read(memory, first) is second
+    first.parameters["relation_types"].append("OLD_REFERENCE")
+    assert second.to_dict() == baseline
+    with pytest.raises(ValueError, match="Analysis identity collision with different content"):
+        memory.record(first)
+    assert len(memory) == 1 and p7_1e_1_read(memory, second) is second
+    assert second.to_dict() == baseline
+    second.parameters["relation_types"].append("RETAINED_REFERENCE")
+    pristine = SemanticGraphAnalysisService(graph).analyze(query)
+    assert pristine.to_dict() == baseline
+    with pytest.raises(ValueError, match="Analysis identity collision with different content"):
+        memory.record(pristine)
+    assert len(memory) == 1 and p7_1e_1_read(memory, second) is second
+    assert second.parameters["relation_types"][-1] == "RETAINED_REFERENCE"
+    record_testsuite_property("oi10_p7_1e_1_rerecord_ownership", json.dumps({
+        "actual_service": True, "equal_rerecord_replaces_reference": True,
+        "old_reference_detached_after_replacement": True,
+        "conflicting_old_reference_rejected": True,
+        "pristine_rerecord_after_retained_mutation_rejected": True,
+        "conflict_preserves_selected_reference": True}, sort_keys=True))
