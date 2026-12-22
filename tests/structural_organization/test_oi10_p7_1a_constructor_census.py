@@ -12405,3 +12405,194 @@ def test_p7_1e_5_actual_git_non_descendant_recovery_contrast(tmp_path,record_tes
         "ambiguity_recovery_returns_non_authorizing_receipt":True,
         "ordinary_idempotent_replay_refuses_same_ref":True,
         "fixture_ref_rewrite_only":True,"authority_claims":False},sort_keys=True))
+
+
+# P7.1e.6: actual SciPy/igraph native projection and ownership controls.
+# No optional dependency substitution, no simulated library or new authority.
+P7_1E_6_PINS = {
+    "audit_engine.semantic_audit.graph.backend.scipy_adapter": "023b66efe032f5878919c4789404e5d83a19edeb",
+    "audit_engine.semantic_audit.graph.backend.igraph_adapter": "e0632fa6ecab44d39faba111d78723dd315cc571",
+    "audit_engine.semantic_audit.graph.backend.adapter_traversal": "b004a3671501be2e4a8a39841a22eea3588e5fc9",
+    "audit_engine.semantic_audit.graph.backend.optional_backend_support": "b20807023eaf0b1d71c1c21a1c5dfdf8f59ac16d",
+}
+
+
+def p7_1e_6_pin_sources():
+    import importlib
+    p7_1e_3_pin_sources()
+    for name, expected in P7_1E_6_PINS.items():
+        raw = Path(importlib.import_module(name).__file__).read_bytes()
+        assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest() == expected
+
+
+def p7_1e_6_edge_record(record):
+    return {"source": record.source_id, "target": record.target_id,
+            "relation": record.relation_type, "attributes": record.attributes,
+            "metadata": record.metadata}
+
+
+def test_p7_1e_6_actual_native_exact_occurrence_oracle(record_testsuite_property):
+    from audit_engine.semantic_audit.graph.backend.adapter_traversal import NativeAdapterGraphTraversalEngine
+    from audit_engine.semantic_audit.graph.analysis.models import TraversalDirection
+    from scipy.sparse import csr_matrix
+    import igraph
+    p7_1e_6_pin_sources()
+    cells = []
+    versions = {}
+    for backend in ("scipy", "igraph"):
+        for reverse in (False, True):
+            graph, rows = p7_1e_3_fixture(reverse)
+            engine = NativeAdapterGraphTraversalEngine(graph, backend, verify_parity=True)
+            try:
+                assert isinstance(engine.native_graph, csr_matrix if backend == "scipy" else igraph.Graph)
+                assert engine.native_graph is engine.adapter.export()
+                versions[backend] = engine.result_metadata()["backend_library_version"]
+                edges = list(engine.adapter.iter_native_edges())
+                assert Counter(r["occurrence"] for r in edges) == Counter(range(6))
+                for row in edges:
+                    assert p7_1e_3_wire({k:v for k,v in row.items() if k != "occurrence"}) == p7_1e_3_wire(rows[row["occurrence"]])
+                for direction, limit in (("both",None),("outgoing",None),("incoming",None),("both",2)):
+                    expected, incident, stopped = p7_1e_3_expected(rows,direction,limit)
+                    # Independent input position oracle for all native incident
+                    # records, including unselected relation and parallel duplicates.
+                    wanted = [i for i,row in enumerate(rows)
+                              if (direction in ("outgoing","both") and row["source"] == "a")
+                              or (direction in ("incoming","both") and row["target"] == "a")]
+                    actual = engine.adapter.iter_adjacent_edge_occurrences("a",TraversalDirection(direction))
+                    assert [r.occurrence_id for r in actual] == wanted
+                    for r in actual:
+                        assert p7_1e_3_wire(p7_1e_6_edge_record(r)) == p7_1e_3_wire(rows[r.occurrence_id])
+                    # Mutating the returned nested record must not mutate
+                    # the original adapter record or later query result.
+                    target = next(r for r in actual if "nested" in r.attributes)
+                    target.attributes["nested"].append("detached-return-fixture")
+                    again = engine.adapter.iter_adjacent_edge_occurrences("a",TraversalDirection(direction))
+                    assert [r.occurrence_id for r in again] == wanted
+                    for r in again:
+                        assert p7_1e_3_wire(p7_1e_6_edge_record(r)) == p7_1e_3_wire(rows[r.occurrence_id])
+                    before = engine.native_execution_counter_snapshot()
+                    result = engine.walk("a",direction=direction,relation_types=["IMPORTS"],
+                                         max_depth=1,max_steps=limit)
+                    p7_1e_3_assert_walk(result,expected,stopped)
+                    after = engine.native_execution_counter_snapshot()
+                    assert after["native_adjacency_lookups"]-before["native_adjacency_lookups"] == 1
+                    assert after["native_edge_occurrences_read"]-before["native_edge_occurrences_read"] == incident
+                    assert after["parity_verified_queries"]-before["parity_verified_queries"] == 1
+                    cells.append([backend,reverse,direction,limit,incident,len(expected),stopped])
+            finally:
+                engine.close()
+    assert len(cells) == 16 and all(versions.values())
+    record_testsuite_property("oi10_p7_1e_6_native_occurrence_oracle",json.dumps({
+        "pins":P7_1E_6_PINS,"actual_library_versions":versions,"cells":cells,
+        "exact_occurrence_and_typed_payloads":True,"detached_local_records":True,
+        "authority_claims":False},sort_keys=True))
+
+
+def test_p7_1e_6_actual_native_payload_ownership_and_typed_drift(record_testsuite_property):
+    from audit_engine.semantic_audit.graph.backend.adapter_traversal import (
+        NativeAdapterGraphTraversalEngine, NativeAdapterProjectionError)
+    from audit_engine.semantic_audit.graph.analysis.ordered_capture import ordered_graph_bytes
+    import pytest
+    p7_1e_6_pin_sources()
+    cells = []
+    for backend in ("scipy","igraph"):
+        graph,rows = p7_1e_3_fixture(shared=False)
+        engine = NativeAdapterGraphTraversalEngine(graph,backend,verify_parity=True)
+        args = dict(direction="both",relation_types=["IMPORTS"],max_depth=1)
+        try:
+            expected,_,stopped = p7_1e_3_expected(rows,"both")
+            baseline = engine.walk("a",**args)
+            p7_1e_3_assert_walk(baseline,expected,stopped)
+            source,owned = ordered_graph_bytes(graph),ordered_graph_bytes(engine.graph)
+            projection = engine.adapter._projection.edges[0]["attributes"]
+            if backend == "scipy":
+                live = engine.adapter.metadata["edges"][0]["attributes"]
+                assert live is not projection and live["nested"] is not projection["nested"]
+            else:
+                live = engine.native_graph.es[0]["attributes"]
+                assert live is projection and live["nested"] is projection["nested"]
+            assert live["nested"] is not engine.graph.edges[0].attributes["nested"]
+            assert live["nested"] is not graph.edges[0].attributes["nested"]
+            live["nested"][0] = 1
+            assert type(projection["nested"][0]) is (int if backend=="igraph" else bool)
+            native = next(r for r in engine.adapter.iter_native_edges() if r["occurrence"]==0)
+            assert (native["attributes"] is live) == (backend=="igraph")
+            assert native["attributes"] == rows[0]["attributes"]
+            assert p7_1e_3_wire(native["attributes"]) != p7_1e_3_wire(rows[0]["attributes"])
+            assert ordered_graph_bytes(graph)==source and ordered_graph_bytes(engine.graph)==owned
+            before = engine.native_execution_counter_snapshot()
+            observed = engine.walk("a",**args)
+            p7_1e_3_assert_walk(observed,expected,stopped)
+            assert observed == baseline
+            mid = engine.native_execution_counter_snapshot()
+            assert mid["queries_succeeded"]==before["queries_succeeded"]+1
+            assert mid["parity_verified_queries"]==before["parity_verified_queries"]+1
+            live["nested"][0] = 2
+            with pytest.raises(NativeAdapterProjectionError,match="^native_edge_projection_semantic_mismatch$"):
+                engine.walk("a",**args)
+            failed = engine.native_execution_counter_snapshot()
+            assert failed["queries_failed"]==mid["queries_failed"]+1
+            assert failed["native_adjacency_lookups"]==mid["native_adjacency_lookups"]
+            assert failed["queries_succeeded"]==mid["queries_succeeded"]
+            live["nested"][0] = True
+            assert engine.walk("a",**args)==baseline
+            assert ordered_graph_bytes(graph)==source and ordered_graph_bytes(engine.graph)==owned
+            cells.append({"backend":backend,"native_and_projection_share_payload":backend=="igraph",
+                          "native_full_read_shares_payload":backend=="igraph",
+                          "native_type_drift_detected_by_independent_bytes":True,
+                          "original_query_and_parity_accepted_equal_drift":True,
+                          "unequal_mutation_refused_before_local_lookup":True,"restored":True})
+        finally:
+            engine.close()
+    record_testsuite_property("oi10_p7_1e_6_native_payload_ownership",json.dumps({
+        "cells":cells,"canonical_source_and_owned_unchanged":True,
+        "authority_claims":False},sort_keys=True))
+
+
+def test_p7_1e_6_actual_scipy_csr_csc_and_multiplicity(record_testsuite_property):
+    from audit_engine.semantic_audit.graph.backend.adapter_traversal import NativeAdapterGraphTraversalEngine
+    from audit_engine.semantic_audit.graph.analysis.ordered_capture import ordered_graph_bytes
+    import numpy as np
+    import pytest
+    p7_1e_6_pin_sources()
+    graph,rows = p7_1e_3_fixture()
+    engine = NativeAdapterGraphTraversalEngine(graph,"scipy",verify_parity=True)
+    args = dict(direction="both",relation_types=["IMPORTS"],max_depth=1)
+    try:
+        baseline = engine.walk("a",**args)
+        expected,_,stopped = p7_1e_3_expected(rows,"both")
+        p7_1e_3_assert_walk(baseline,expected,stopped)
+        csr = engine.native_graph
+        csc = engine.adapter.matrix_csc
+        assert csr is engine.adapter.matrix and csr is engine.adapter.backend_graph()
+        assert not np.shares_memory(csr.data,csc.data)
+        a,b = (engine.adapter.node_to_index[n] for n in ("a","b"))
+        cp = [p for p in range(csr.indptr[a],csr.indptr[a+1]) if csr.indices[p]==b]
+        ip = [p for p in range(csc.indptr[b],csc.indptr[b+1]) if csc.indices[p]==a]
+        assert len(cp)==len(ip)==1
+        cp,ip=cp[0],ip[0]
+        count=sum(row["source"]=="a" and row["target"]=="b" for row in rows)
+        assert count==4 and int(csr.data[cp])==int(csc.data[ip])==count
+        source,owned=ordered_graph_bytes(graph),ordered_graph_bytes(engine.graph)
+        before=engine.native_execution_counter_snapshot()
+        csr.data[cp]=count+1
+        with pytest.raises(ValueError,match="^scipy_csr_csc_index_mismatch$"):
+            engine.walk("a",**args)
+        csc.data[ip]=count+1
+        assert (csr.tocsc()!=csc).nnz==0
+        with pytest.raises(ValueError,match="^scipy_projection_multiplicity_mismatch$"):
+            engine.walk("a",**args)
+        failed=engine.native_execution_counter_snapshot()
+        assert failed["queries_failed"]==before["queries_failed"]+2
+        assert failed["queries_succeeded"]==before["queries_succeeded"]
+        assert failed["native_adjacency_lookups"]==before["native_adjacency_lookups"]
+        csr.data[cp]=csc.data[ip]=count
+        assert engine.walk("a",**args)==baseline
+        assert ordered_graph_bytes(graph)==source and ordered_graph_bytes(engine.graph)==owned
+    finally:
+        engine.close()
+    record_testsuite_property("oi10_p7_1e_6_scipy_sparse_multiplicity",json.dumps({
+        "native_csr_and_csc_independent":True,"source_pair_occurrences":count,
+        "one_index_drift_refused":True,"correlated_count_drift_refused":True,
+        "failed_before_native_local_lookup":True,"restored_control":True,
+        "authority_claims":False},sort_keys=True))
