@@ -13214,3 +13214,215 @@ def test_p7_1e_9_ae32c_validated_record_mutation(tmp_path,monkeypatch,record_tes
     record_testsuite_property("oi10_p7_1e_9_ae32c_record_lock_mutation",json.dumps({
         "cells":cells,"actual_local_publication":True,"authorization_input_fixture_only":True,
         "protected_action":False},sort_keys=True))
+
+# P7.1e.10: original JSON source, persistent reconstruction and result consumers.
+P7_1E_10_PINS = {
+    "audit_engine.semantic_audit.graph.domain_integration":"0d83d6f1fb874e57c63e525721089ac2a1f27c1a",
+    "audit_engine.semantic_audit.graph.persistent_domain_state":"fd53ea65201ed5c8e87ffa893378a6ca0c4f837a",
+    "audit_engine.semantic_audit.ae32c.publication":"1dfcd59e64e91758af53aa435e6ce3607b0af030",
+    "core.knowledge_graph":"427783b0db940812cc2ce4d366af05181734759d",
+}
+
+
+def p7_1e_10_pin_sources():
+    import importlib
+    for name,expected in P7_1E_10_PINS.items():
+        raw=Path(importlib.import_module(name).__file__).read_bytes()
+        assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==expected
+
+
+def p7_1e_10_digest(value):
+    return hashlib.sha256(p7_1e_8_wire(value)).hexdigest()
+
+
+def p7_1e_10_record(pub,**updates):
+    args=dict(repository="fixture",source_revision="rev",source_snapshot_id="src",
+        graph_snapshot_id="graph",rule_registry_sha256="rules",finding_ledger_sha256="findings",
+        configuration_sha256="config",workflow_run_id=1,run_number=1,run_attempt=1,outcome="SUCCEEDED")
+    return pub.build_run_record(**{**args,**updates})
+
+
+def test_p7_1e_10_ge01_ge02_actual_json_source(tmp_path,capsys,record_testsuite_property):
+    from audit_engine.semantic_audit.graph import domain_integration as domain
+    from audit_engine.semantic_audit.graph import persistent_domain_state as ge
+    import pytest
+    p7_1e_10_pin_sources()
+    cells=[]
+    for label,token,reason in (
+        ("finite_typed",b'[true,1,-0.0,0.0,9007199254740993]',None),
+        ("nested_duplicate",b'{"x":1,"x":2}',"Invalid JSON input"),
+        ("nan",b'NaN',"Invalid JSON input"),
+        ("infinity",b'Infinity',"Invalid JSON input"),
+        ("overflow",b'1e999',"Domain input must be finite JSON"),
+        ("invalid_utf8",b'"\xff"',"Invalid JSON input"),
+    ):
+        repo=tmp_path/label
+        path,baseline=p7_1e_8_candidate(repo,"marker")
+        assert baseline.count(b'"marker"')==1
+        raw=baseline.replace(b'"marker"',token)
+        path.write_bytes(raw)
+        output=tmp_path/(label+".json")
+        ge01=["--repository",str(repo),"--knowledge-graph",str(path),"--output",str(output)]
+        ge02=["--repository",str(repo),"--knowledge-graph","candidate.json",
+              "--store",".graph-state/scientific","--expected-head","none"]
+        root=repo/".graph-state"/"scientific"
+        if reason is None:
+            # Numeric payload in the permissive projected field is a structural
+            # control, not a claim that a list is a valid scientific name.
+            assert domain.main(ge01)==0
+            projected=json.loads(output.read_bytes())
+            assert ge.main(ge02)==0
+            state=json.loads(capsys.readouterr().out)
+            store=ge.PersistentDomainGraphStore(root)
+            head,receipt,snap,computed=p7_1e_9_read_head(root)
+            assert computed==snap["snapshot_sha256"]
+            assert projected==snap==store.current_view().snapshot()
+            expected=json.loads(token)
+            attr=snap["graph"]["nodes"][0]["attributes"]["name"]
+            assert p7_1e_8_wire(attr)==p7_1e_8_wire(expected)==token+b"\n"
+            assert [type(x) for x in attr]==[bool,int,float,float,int]
+            assert state["generation"]==1 and receipt["snapshot_object_sha256"]
+            assert snap["input_sha256"]==hashlib.sha256(p7_1e_8_wire(json.loads(raw))[:-1]).hexdigest()
+            disposition="exact_typed_bytes"
+        else:
+            with pytest.raises(domain.GraphDomainError) as a:
+                domain.main(ge01)
+            with pytest.raises(domain.GraphDomainError) as b:
+                ge.main(ge02)
+            assert str(a.value)==str(b.value)==reason
+            assert not output.exists() and not root.exists()
+            disposition=reason
+        assert path.read_bytes()==raw
+        cells.append({"case":label,"disposition":disposition,"source_unchanged":True,
+                      "published":reason is None})
+    record_testsuite_property("oi10_p7_1e_10_ge_json_source",json.dumps({
+        "pins":P7_1E_10_PINS,"cells":cells,"protected_action":False},sort_keys=True))
+
+
+def p7_1e_10_write_object(root,kind,raw):
+    digest=hashlib.sha256(raw).hexdigest()
+    (root/kind/(digest+".json")).write_bytes(raw)
+    return digest
+
+
+def test_p7_1e_10_ge02_resealed_json_reconstruction(tmp_path,record_testsuite_property):
+    from audit_engine.semantic_audit.graph import persistent_domain_state as ge
+    import pytest
+    p7_1e_10_pin_sources()
+    cells=[]
+    for label,reason in (
+        ("canonical",None),
+        ("duplicate_key","Corrupted graph-state JSON"),
+        ("noncanonical_whitespace","Content-addressed object is corrupted"),
+        ("numeric_authority_flag","Graph-state snapshot claims forbidden authority"),
+        ("boolean_generation","Nonmonotone graph history"),
+    ):
+        root=tmp_path/label
+        store=ge.PersistentDomainGraphStore(root)
+        state=store.publish(p7_1e_8_view("reconstruction"),expected_head=None)
+        head,receipt,snap,computed=p7_1e_9_read_head(root)
+        assert computed==snap["snapshot_sha256"]
+        prior_head=(root/"HEAD.json").read_bytes()
+        raw=p7_1e_8_wire(snap)
+        if label=="duplicate_key":
+            # Same last-wins value and separate byte identity.
+            raw=b'{"schema_version":"ignored",'+raw[1:]
+            assert json.loads(raw)==snap
+        elif label=="noncanonical_whitespace":
+            raw=b" "+raw
+            assert json.loads(raw)==snap
+        elif label=="numeric_authority_flag":
+            snap["authoritative_mutation_permitted"]=0
+            snap.pop("snapshot_sha256")
+            snap["snapshot_sha256"]=hashlib.sha256(p7_1e_8_wire(snap)[:-1]).hexdigest()
+            raw=p7_1e_8_wire(snap)
+            assert type(json.loads(raw)["authoritative_mutation_permitted"]) is int
+        elif label=="boolean_generation":
+            receipt["generation"]=True
+        receipt["snapshot_object_sha256"]=p7_1e_10_write_object(root,"objects",raw)
+        receipt_raw=p7_1e_8_wire(receipt)
+        head["receipt_sha256"]=p7_1e_10_write_object(root,"commits",receipt_raw)
+        head.pop("head_sha256")
+        head["head_sha256"]=p7_1e_10_digest(head)
+        head_raw=p7_1e_8_wire(head)
+        (root/"HEAD.json").write_bytes(head_raw)
+        assert hashlib.sha256(raw).hexdigest()==receipt["snapshot_object_sha256"]
+        assert hashlib.sha256(receipt_raw).hexdigest()==head["receipt_sha256"]
+        assert p7_1e_10_digest({k:v for k,v in head.items() if k!="head_sha256"})==head["head_sha256"]
+        if reason is None:
+            assert head_raw==prior_head
+            assert store.verify()=={k:v for k,v in state.items() if k not in ("changed","transition")}
+            assert store.current_view().snapshot()==snap
+        else:
+            assert head_raw!=prior_head
+            with pytest.raises(ge.GraphStoreError) as a:
+                store.verify()
+            with pytest.raises(ge.GraphStoreError) as b:
+                store.current_view()
+            assert str(a.value)==str(b.value)==reason
+        assert (root/"HEAD.json").read_bytes()==head_raw
+        cells.append({"case":label,"all_content_addresses_resealed":True,
+                      "readback":reason or "verified","no_readback_write":True})
+    record_testsuite_property("oi10_p7_1e_10_ge_resealed_reconstruction",json.dumps({
+        "cells":cells,"protected_action":False},sort_keys=True))
+
+
+def test_p7_1e_10_ae32c_json_type_and_duplicate_reconstruction(tmp_path,record_testsuite_property):
+    from audit_engine.semantic_audit.ae32c import publication as pub
+    import pytest
+    p7_1e_10_pin_sources()
+    cells=[]
+    with pytest.raises(pub.PublicationError,match="^run_record_field_missing$"):
+        p7_1e_10_record(pub,graph_snapshot_id=0)
+    for label,changes,reason in (
+        ("integer_generation",{},None),
+        ("boolean_generation",{"generation":[True,1]},None),
+        ("float_generation",{"generation":[1.0,1]},"run_generation_invalid"),
+        ("zero_generation",{"generation":[0,1]},"run_generation_invalid"),
+        ("numeric_snapshot",{"graph_snapshot_id":0},None),
+    ):
+        path=tmp_path/(label+".json")
+        record=p7_1e_10_record(pub)
+        record.update(changes)
+        if changes:
+            with pytest.raises(pub.PublicationError,match="^run_record_integrity_invalid$"):
+                pub.publish_result(path,record,authorized_source_revision="rev")
+            assert not path.exists()
+            record.pop("record_sha256")
+            record["record_sha256"]=p7_1e_10_digest(record)
+        if reason:
+            with pytest.raises(pub.PublicationError) as caught:
+                pub.publish_result(path,record,authorized_source_revision="rev")
+            assert str(caught.value)==reason and not path.exists()
+        else:
+            result=pub.publish_result(path,record,authorized_source_revision="rev")
+            assert result["decision"]=="PUBLISHED"
+            state=json.loads(path.read_bytes())
+            assert p7_1e_8_wire(state["current"])==p7_1e_8_wire(record)
+            assert state["current"]["record_sha256"]==p7_1e_10_digest({k:v for k,v in record.items() if k!="record_sha256"})
+            assert state["state_sha256"]==p7_1e_10_digest({k:v for k,v in state.items() if k!="state_sha256"})
+            next_record=p7_1e_10_record(pub,workflow_run_id=2,run_number=2)
+            result=pub.publish_result(path,next_record,authorized_source_revision="rev")
+            assert result["decision"]=="PUBLISHED" and result["history_count"]==2
+        cells.append({"case":label,"result":reason or "published_and_next_generation_accepted",
+                      "generation_type":type(record["generation"][0]).__name__,
+                      "snapshot_type":type(record["graph_snapshot_id"]).__name__})
+    # Contrast exact canonical GE-02 reconstruction with AE32C last-wins JSON:
+    # actual persisted bytes differ but their parsed state and digest agree.
+    path=tmp_path/"duplicate-state.json"
+    first=p7_1e_10_record(pub)
+    pub.publish_result(path,first,authorized_source_revision="rev")
+    raw=path.read_bytes()
+    duplicate=b'{"repository":"discarded",'+raw[1:]
+    assert raw!=duplicate and json.loads(raw)==json.loads(duplicate)
+    path.write_bytes(duplicate)
+    second=p7_1e_10_record(pub,workflow_run_id=2,run_number=2)
+    result=pub.publish_result(path,second,authorized_source_revision="rev")
+    assert result["decision"]=="PUBLISHED" and result["history_count"]==2
+    state=json.loads(path.read_bytes())
+    assert path.read_bytes()==p7_1e_8_wire(state)
+    assert state["history"][0]["record"]==first and state["current"]==second
+    assert b"discarded" not in path.read_bytes()
+    record_testsuite_property("oi10_p7_1e_10_ae32c_json_reconstruction",json.dumps({
+        "cells":cells,"duplicate_state_key_last_wins_and_republished":True,
+        "builder_refused_numeric_snapshot":True,"protected_action":False},sort_keys=True))
