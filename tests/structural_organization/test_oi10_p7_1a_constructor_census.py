@@ -12788,3 +12788,230 @@ def test_p7_1e_7_explicit_empty_selector_and_irrelevant_addition(record_testsuit
     record_testsuite_property("oi10_p7_1e_7_selector_rebuild",json.dumps({
         "cells":cells,"explicit_empty_overinvalidation":True,
         "no_inference_of_reuse_authority_from_current":True,"reuse_executed":False},sort_keys=True))
+
+
+# P7.1e.8: original G4 / RI-01 producers and independent RDFLib parser.
+# All candidate sources and detached output files are isolated fixtures.
+P7_1E_8_PINS = {
+    "audit_engine.semantic_audit.graph.rdf_export":"8e8a8f7d0c4895a181259aa335d0454a28082825",
+    "audit_engine.semantic_audit.graph.rdf_interoperability":"0d79c7838ee20360a2eccc5a5c2c52c4ce9cb974",
+    "audit_engine.semantic_audit.graph.rdflib_query_layer":"d6f172fe730cd79025706b5f2ed7610e082b33fb",
+    "audit_engine.semantic_audit.graph.domain_integration":"0d83d6f1fb874e57c63e525721089ac2a1f27c1a",
+    "audit_engine.semantic_audit.graph.persistent_domain_state":"fd53ea65201ed5c8e87ffa893378a6ca0c4f837a",
+}
+
+
+def p7_1e_8_pin_sources():
+    import importlib
+    for name,expected in P7_1E_8_PINS.items():
+        raw=Path(importlib.import_module(name).__file__).read_bytes()
+        assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==expected
+
+
+def p7_1e_8_wire(value):
+    # Independent canonical manifest wire including GE-02 final LF.
+    return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":"),
+                      allow_nan=False).encode("utf-8")+b"\n"
+
+
+def p7_1e_8_view(text_value):
+    from graph_engine.model.semantic_graph import SemanticGraph,SemanticNode,SemanticEdge
+    from audit_engine.semantic_audit.graph.domain_integration import GraphDomainView
+    graph=SemanticGraph()
+    graph.add_node(SemanticNode("a","ScientificConcept",{"name":text_value,"nested":[True,1]},{}))
+    graph.add_node(SemanticNode("b","ScientificProposition",{"statement":"fixture"},{}))
+    for _ in range(2):
+        graph.add_edge(SemanticEdge("a","b","HAS_CONCEPT",{"weight":1},{}))
+    graph.add_edge(SemanticEdge("b","b","LOOP"))
+    return GraphDomainView(graph,"scientific_knowledge","a"*64)
+
+
+def p7_1e_8_parse(raw,format_name):
+    from rdflib import Graph
+    # Return only exact parsed terms or parser exception type, not arbitrary
+    # exception messages (which can contain invalid Unicode scalar values).
+    try:
+        return Graph().parse(data=raw.decode("utf-8"),format=format_name),None
+    except Exception as exc:
+        return None,type(exc).__name__
+
+
+def test_p7_1e_8_g4_supplementary_scalar_exact_roundtrip(record_testsuite_property):
+    from urllib.parse import quote
+    from rdflib import URIRef,Literal,__version__
+    from audit_engine.semantic_audit.graph.rdf_export import export_view,verify_export
+    from audit_engine.semantic_audit.graph.rdf_interoperability import (
+        verify_rdf_interoperability,RDFInteroperabilityError)
+    import pytest
+    p7_1e_8_pin_sources()
+    cells=[]
+    ns="urn:fea:semantic-graph:v1:"
+    subject=URIRef(ns+quote("node:a",safe=""))
+    predicate=URIRef(ns+quote("property:attributesJson",safe=""))
+    for label,value in (("bmp","alpha Δ é"),("supplementary","alpha \U0001F600")):
+        view=p7_1e_8_view(value)
+        before=p7_1e_8_wire(view.snapshot())
+        bundle=export_view(view)
+        assert verify_export(view,bundle) is True
+        assert bundle["manifest"]["edge_occurrence_count"]==3
+        assert hashlib.sha256(bundle["ntriples"]).hexdigest()==bundle["manifest"]["ntriples_sha256"]
+        assert hashlib.sha256(bundle["turtle"]).hexdigest()==bundle["manifest"]["turtle_sha256"]
+        if label=="supplementary":
+            assert b"\\ud83d\\ude00" in bundle["ntriples"]
+        expected=json.dumps({"name":value,"nested":[True,1]},ensure_ascii=False,
+                            sort_keys=True,separators=(",",":"))
+        parsed=[]
+        cell={"case":label,"canonical_export_regeneration":True}
+        for member,fmt in (("ntriples","nt"),("turtle","turtle")):
+            g,error=p7_1e_8_parse(bundle[member],fmt)
+            terms=[] if g is None else list(g.objects(subject,predicate))
+            exact=len(terms)==1 and isinstance(terms[0],Literal) and str(terms[0])==expected
+            parsed.append(g)
+            cell[fmt]={"parser_error":error,"exact_original_scalar":exact}
+        agree=all(g is not None for g in parsed) and set(parsed[0])==set(parsed[1])
+        exact=agree and all(cell[fmt]["exact_original_scalar"] for fmt in ("nt","turtle"))
+        if label=="bmp":
+            assert exact
+        # The independent term check determines the expected full verifier
+        # outcome; a future parser that truly preserves the scalar is not a
+        # failure of this test. Any acceptance of altered source terms is.
+        if exact:
+            report=verify_rdf_interoperability(view,bundle)
+            assert report["node_count"]==2 and report["edge_occurrence_count"]==3
+            assert report["independent_rdf_parser_equivalence"] is True
+            assert report["attributed_multigraph_structure_preserved"] is True
+            assert report["scientific_truth_established"] is False
+            assert report["automatic_approval_permitted"] is False
+            cell["full_verifier"]="exact_roundtrip"
+        else:
+            assert label=="supplementary"
+            with pytest.raises(RDFInteroperabilityError) as caught:
+                verify_rdf_interoperability(view,bundle)
+            reason=str(caught.value)
+            assert reason in ("An RDF serialization cannot be parsed",
+                              "RDF representations have different triple sets",
+                              "Invalid canonical JSON metadata",
+                              "RDF inverse projection differs from verified graph structure")
+            cell["full_verifier"]=reason
+        cell["parsed_graphs_agree"]=agree
+        assert p7_1e_8_wire(view.snapshot())==before
+        cells.append(cell)
+    record_testsuite_property("oi10_p7_1e_8_g4_unicode_roundtrip",json.dumps({
+        "pins":P7_1E_8_PINS,"rdflib_version":__version__,"cells":cells,
+        "source_unchanged":True,"authority_claims":False},sort_keys=True))
+
+
+def p7_1e_8_candidate(repo,name):
+    ident="00000000-0000-0000-0000-000000000001"
+    data={"concepts":{ident:{"concept_id":ident,"name":name,"type":"concept",
+                           "source_ids":[],"parent_concept_ids":[]}},
+          "propositions":{},"relationships":{}}
+    repo.mkdir()
+    raw=p7_1e_8_wire(data)
+    path=repo/"candidate.json"
+    path.write_bytes(raw)
+    return path,raw
+
+
+def test_p7_1e_8_ri01_actual_multiline_publication(tmp_path,record_testsuite_property):
+    from rdflib import Dataset
+    from audit_engine.semantic_audit.graph import rdflib_query_layer as ri
+    import pytest
+    p7_1e_8_pin_sources()
+    cells=[]
+    args=dict(mode="candidate",knowledge_graph="candidate.json",query_id="nodes_by_field",
+              argument="name",limit=10)
+    for label,value in (("single_line","alpha Δ"),("multiline","alpha Δ\nbeta")):
+        repo=tmp_path/("source-"+label)
+        path,source=p7_1e_8_candidate(repo,value)
+        view,state=ri.resolve_view(repo,mode="candidate",knowledge_graph="candidate.json")
+        assert state is None
+        before=p7_1e_8_wire(view.snapshot())
+        # All original producers invoked, including real G4 export and verifier.
+        derived=ri.build_verified_dataset(view)
+        results=derived.query("nodes_by_field","name",10)
+        assert len(results)==1 and results[0]["value"]["value"]==value
+        report,raw=ri.build_report(repo,**args)
+        assert results==report["results"] and raw==derived.nquads
+        assert hashlib.sha256(raw).hexdigest()==report["dataset_nquads_sha256"]
+        assert report["scientific_truth_established"] is False
+        assert report["automatic_approval_permitted"] is False
+        assert report["authoritative_mutation_permitted"] is False
+        output=tmp_path/("detached-"+label)
+        ri.write_report(output,repo,report,raw)
+        assert (output/"rdf-dataset.nq").read_bytes()==raw
+        assert (output/"rdf-query-report.json").read_bytes()==p7_1e_8_wire(report)
+        independent=Dataset(default_union=False)
+        error=None
+        try:
+            independent.parse(data=raw.decode("utf-8"),format="nquads")
+        except Exception as exc:
+            error=type(exc).__name__
+        if label=="single_line":
+            assert error is None
+        if error is None:
+            # Stronger independent oracle than the original verifier's count.
+            assert set(independent.quads((None,None,None,None)))==set(derived.dataset.quads((None,None,None,None)))
+            assert ri.verify_report(output,repo,**args)==report
+            result="exact_quad_roundtrip"
+        else:
+            assert label=="multiline"
+            assert b'"""' in raw and value.encode("utf-8") in raw
+            with pytest.raises(ri.RDFQueryLayerError,match="^Detached N-Quads cannot be parsed$"):
+                ri.verify_report(output,repo,**args)
+            result="published_bytes_exact_but_parser_refused"
+        assert path.read_bytes()==source and p7_1e_8_wire(view.snapshot())==before
+        cells.append({"case":label,"query_value_exact":True,"report_and_bytes_written":True,
+                      "nquads_parser_error":error,"full_readback":result,
+                      "source_unchanged":True})
+    record_testsuite_property("oi10_p7_1e_8_ri01_multiline_publication",json.dumps({
+        "actual_source_resolution_and_g4_consumer":True,"cells":cells,
+        "authority_claims":False},sort_keys=True))
+
+
+def test_p7_1e_8_g4_equivalent_lexical_variants_not_canonical(record_testsuite_property):
+    from copy import deepcopy
+    from audit_engine.semantic_audit.graph.rdf_export import export_view,verify_export,RDFExportError
+    from audit_engine.semantic_audit.graph.rdf_interoperability import verify_rdf_interoperability,RDFInteroperabilityError
+    import pytest
+    p7_1e_8_pin_sources()
+    view=p7_1e_8_view("lexical control")
+    original=export_view(view)
+    report=verify_rdf_interoperability(view,original)
+    assert report["edge_occurrence_count"]==3
+    before=p7_1e_8_wire(view.snapshot())
+    baseline,_=p7_1e_8_parse(original["ntriples"],"nt")
+    assert baseline is not None
+    cells=[]
+    xsd=b"http://www.w3.org/2001/XMLSchema#"
+    for label,old,new in (
+        ("boolean_zero",b'"false"^^<'+xsd+b"boolean>",b'"0"^^<'+xsd+b"boolean>"),
+        ("integer_leading_zero",b'"0"^^<'+xsd+b"nonNegativeInteger>",b'"00"^^<'+xsd+b"nonNegativeInteger>"),
+    ):
+        changed=deepcopy(original)
+        for key in ("ntriples","turtle"):
+            assert old in changed[key]
+            changed[key]=changed[key].replace(old,new,1)
+        with pytest.raises(RDFInteroperabilityError,match="^RDF file digest mismatch$"):
+            verify_rdf_interoperability(view,changed)
+        manifest=changed["manifest"]
+        for key in ("ntriples","turtle"):
+            manifest[key+"_sha256"]=hashlib.sha256(changed[key]).hexdigest()
+        manifest.pop("manifest_sha256")
+        manifest["manifest_sha256"]=hashlib.sha256(p7_1e_8_wire(manifest)).hexdigest()
+        assert manifest["manifest_sha256"]!=original["manifest"]["manifest_sha256"]
+        nt,nt_err=p7_1e_8_parse(changed["ntriples"],"nt")
+        ttl,ttl_err=p7_1e_8_parse(changed["turtle"],"turtle")
+        assert nt_err is None and ttl_err is None
+        equivalent=set(nt)==set(ttl)==set(baseline)
+        assert equivalent  # RDFLib's current normalization hypothesis.
+        with pytest.raises(RDFExportError,match="^RDF export ntriples differs from independently projected graph$"):
+            verify_export(view,changed)
+        with pytest.raises(RDFInteroperabilityError,match="^Unrecognized RDF triples or source provenance mismatch$"):
+            verify_rdf_interoperability(view,changed)
+        assert verify_rdf_interoperability(view,original)==report
+        assert p7_1e_8_wire(view.snapshot())==before
+        cells.append({"variant":label,"parsed_terms_equivalent":equivalent,
+                      "stale_digest_refused":True,"resealed_noncanonical_refused":True})
+    record_testsuite_property("oi10_p7_1e_8_g4_lexical_canonicality",json.dumps({
+        "cells":cells,"original_source_unchanged":True,"authority_claims":False},sort_keys=True))
