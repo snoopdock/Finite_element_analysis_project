@@ -519,7 +519,8 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards, external_summary, external_shards, original_summary, original_shards, reconcile_summary, reconcile_shards, provenance_summary, provenance_shards, ownership_summary = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards, external_summary, external_shards, original_summary, original_shards, reconcile_summary, reconcile_shards, provenance_summary, provenance_shards, ownership_summary, super_summary = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_35_super_call_summary", json.dumps(super_summary, sort_keys=True, separators=(",",":"), ensure_ascii=True))
     record_testsuite_property("oi10_p7_1d_34_raw_owner_summary", json.dumps(ownership_summary, sort_keys=True, separators=(",",":"), ensure_ascii=True))
     record_testsuite_property("oi10_p7_1d_33_provenance_summary", json.dumps(provenance_summary, sort_keys=True, separators=(",",":"), ensure_ascii=True))
     for i, shard in enumerate(provenance_shards):
@@ -1697,7 +1698,8 @@ def verify_p7_1c_alias_population(root, mutation):
     reconcile_summary, reconcile_shards = p7_1d_32_evidence(class_catalogs, all_class_shards, nested_shards, residual_shards, external_shards, original_shards, external_summary, original_summary)
     provenance_summary, provenance_shards = p7_1d_33_evidence(class_catalogs,reconcile_shards,original_summary)
     ownership_summary = p7_1d_34_evidence(provenance_summary,provenance_shards,original_summary)
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards, external_summary, external_shards, original_summary, original_shards, reconcile_summary, reconcile_shards, provenance_summary, provenance_shards, ownership_summary
+    super_summary = p7_1d_35_evidence(root,class_catalogs,objects,ownership_summary,original_summary)
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards, external_summary, external_shards, original_summary, original_shards, reconcile_summary, reconcile_shards, provenance_summary, provenance_shards, ownership_summary, super_summary
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -10168,6 +10170,37 @@ def p34_owner_receipt(receiver,code,triple):
     assert index in same_name
     return (index,kind,same_name)
 
+def p35_call_instruction(code,offset):
+    import dis
+    instructions=list(dis.get_instructions(code,show_caches=True))
+    indices=[i for i,v in enumerate(instructions) if v.offset==offset]
+    assert len(indices)==1
+    i=indices[0]
+    while i>0 and instructions[i].opname=="CACHE":
+        i-=1
+    op=instructions[i]
+    assert op.opname=="CALL", ("unexpected caller instruction",op.opname,offset)
+    pos=op.positions
+    assert all(type(v) is int for v in (pos.lineno,pos.end_lineno,pos.col_offset,pos.end_col_offset))
+    return op.offset,(pos.lineno,pos.end_lineno,pos.col_offset,pos.end_col_offset)
+
+def p35_super_frame_receipt(receiver,callee,root,name):
+    # Finite lane: child and immediate base each directly own the named function.
+    cls=type(receiver);mro=type.__getattribute__(cls,"__mro__")
+    assert len(mro)>=2
+    derived=type.__getattribute__(cls,"__dict__")[name]
+    base=type.__getattribute__(mro[1],"__dict__")[name]
+    assert type(derived) is type(base) is types.FunctionType
+    caller=callee.f_back
+    assert caller is not None and caller.f_code is derived.__code__ and callee.f_code is base.__code__
+    assert caller.f_locals.get(caller.f_code.co_varnames[0]) is receiver
+    assert callee.f_locals.get(callee.f_code.co_varnames[0]) is receiver
+    assert caller.f_locals.get("__class__") is cls
+    assert caller.f_globals.get("super",caller.f_builtins.get("super")) is builtins.super
+    offset,pos=p35_call_instruction(caller.f_code,caller.f_lasti)
+    path=pathlib.Path(caller.f_code.co_filename).resolve().relative_to(pathlib.Path(root).resolve()).as_posix()
+    return [path,caller.f_code.co_firstlineno,caller.f_code.co_qualname,caller.f_lasti,offset,list(pos)]
+
 class Observer:
     def __init__(self,root,cases,resolve_base):
         self.root=pathlib.Path(root).resolve()
@@ -10179,6 +10212,7 @@ class Observer:
         self.provenance=set()
         self.negative=set()
         self.owner_receipts=set()
+        self.super_call_receipts=[]
     def member_receipt(self,cls,method,code):
         raw=vars(cls)[method]
         fn=raw.fget if isinstance(raw,property) else raw
@@ -10235,7 +10269,12 @@ class Observer:
                 self.events[entry[1]]["methods"].add(triple)
                 cls,= [v for v in entry[0].__mro__ if (v.__module__,v.__qualname__)==triple[:2]]
                 self.provenance.add((*entry[1],*triple,*self.member_receipt(cls,triple[2],code)))
-                self.owner_receipts.add((*entry[1],*triple,*p34_owner_receipt(entry[0],code,triple)))
+                owner_receipt=p34_owner_receipt(entry[0],code,triple)
+                self.owner_receipts.add((*entry[1],*triple,*owner_receipt))
+                # Observe only the accepted later-owner lane, never general dispatch.
+                if entry[1]==(1290,3) and tuple(triple)==("graph_engine.model.semantic_graph","SemanticGraph","to_dict"):
+                    assert owner_receipt==(1,"function",(0,1))
+                    self.super_call_receipts.append([*entry[1],*triple,*p35_super_frame_receipt(selfobj,frame,self.root,"to_dict")])
         # Update code filter immediately after class creation; use event-local
         # member code identities rather than names for profile attribution.
         self.codes=set()
@@ -10316,7 +10355,7 @@ with redirect_stdout(sys.stderr),p33_generated_initializers(observer.generated):
     plugin=Plugin()
     status=pytest.main(["-q","-p","no:cacheprovider","-o","addopts=",*data["nodes"]],plugins=[plugin])
     assert status==0 and sorted(plugin.passed)==sorted(data["nodes"]), (status,plugin.passed)
-print(json.dumps({"rows":observer.rows(),"member_receipts":observer.receipts(),"negative_receipts":observer.negatives(),"owner_receipts":[list(x) for x in sorted(observer.owner_receipts)],"passed":sorted(plugin.passed),"implementation":sys.implementation.name,"version":list(sys.version_info[:3])},sort_keys=True,separators=(",",":")))
+print(json.dumps({"rows":observer.rows(),"member_receipts":observer.receipts(),"negative_receipts":observer.negatives(),"owner_receipts":[list(x) for x in sorted(observer.owner_receipts)],"super_call_receipts":observer.super_call_receipts,"passed":sorted(plugin.passed),"implementation":sys.implementation.name,"version":list(sys.version_info[:3])},sort_keys=True,separators=(",",":")))
 """
 
 
@@ -10376,7 +10415,7 @@ plugin=Plugin()
 with redirect_stdout(sys.stderr):
     status=pytest.main(["-q","-p","no:cacheprovider","-o","addopts=",*data["nodes"]],plugins=[plugin])
     assert status==0 and plugin.passed==data["nodes"],(status,plugin.passed)
-print(json.dumps({"rows":observer.rows(),"member_receipts":observer.receipts(),"negative_receipts":observer.negatives(),"owner_receipts":[list(x) for x in sorted(observer.owner_receipts)],"passed":plugin.passed,"implementation":sys.implementation.name,
+print(json.dumps({"rows":observer.rows(),"member_receipts":observer.receipts(),"negative_receipts":observer.negatives(),"owner_receipts":[list(x) for x in sorted(observer.owner_receipts)],"super_call_receipts":observer.super_call_receipts,"passed":plugin.passed,"implementation":sys.implementation.name,
                   "version":list(sys.version_info[:3])},sort_keys=True,separators=(",",":")))
 """
 
@@ -10477,6 +10516,7 @@ def p7_1d_31_probe(root,cases,nodes):
         "member_receipts":first["member_receipts"]+second["member_receipts"],
         "negative_receipts":first["negative_receipts"]+second["negative_receipts"],
         "owner_receipts":first["owner_receipts"]+second["owner_receipts"],
+        "super_call_receipts":first["super_call_receipts"]+second["super_call_receipts"],
         "contexts":{"current":{"nodes":current_nodes,"observed_case_keys":[r[:2] for r in first["rows"]]},
                     "historical":{**receipt,"nodes":history_nodes,"observed_case_keys":[r[:2] for r in second["rows"]]}}}
 
@@ -11008,3 +11048,128 @@ def test_p7_1d_34_property_nonexecution_and_wrapper_collision(tmp_path):
     try:ns["p34_owner_receipt"](A,fn.__code__,(A.__module__,A.__qualname__,"f"))
     except AssertionError:pass
     else:raise AssertionError("wrapper collision accepted")
+
+
+# P7.1d.35: one finite selected source call expression, not a call-graph promotion.
+P7_1D_34_OUTPUT_HASH = "6ced1227a8203b5296454f7aaab8342d5c236a93f683b4ae43f0c96b3c7c4c52"
+P7_1D_35_SOURCE = "tests/structural_organization/test_oi10_r4c3p6f4b_outer_integrity.py"
+P7_1D_35_BLOB = "518b83e26a6423c5194d9852179cc5140fcef907"
+P7_1D_35_KEY = [1290,3,"graph_engine.model.semantic_graph","SemanticGraph","to_dict"]
+P7_1D_35_CALLER = "test_custom_projection_no_extra_calls.<locals>.Derived.to_dict"
+
+def p35_source_span(raw,class_line,method_line,name):
+    import ast
+    classes=[n for n in ast.walk(ast.parse(raw)) if isinstance(n,ast.ClassDef) and n.lineno==class_line]
+    assert len(classes)==1
+    methods=[n for n in classes[0].body if isinstance(n,ast.FunctionDef) and n.name==name and n.lineno==method_line]
+    assert len(methods)==1
+    returns=[n.value for n in methods[0].body if isinstance(n,ast.Return)]
+    assert len(returns)==1
+    outer=returns[0]
+    assert isinstance(outer,ast.Call) and not outer.args and not outer.keywords
+    attr=outer.func
+    assert isinstance(attr,ast.Attribute) and attr.attr==name
+    inner=attr.value
+    assert isinstance(inner,ast.Call) and not inner.args and not inner.keywords
+    assert isinstance(inner.func,ast.Name) and inner.func.id=="super"
+    return [outer.lineno,outer.end_lineno,outer.col_offset,outer.end_col_offset]
+
+def p35_compiled_call_site(raw,path,line,qualname,lasti):
+    import types,dis
+    # Independently compile pinned source without importing or executing it.
+    pending=[compile(raw,path,"exec",dont_inherit=True)]
+    candidates=[]
+    while pending:
+        code=pending.pop()
+        if code.co_firstlineno==line and code.co_qualname==qualname:
+            candidates.append(code)
+        pending.extend(v for v in code.co_consts if isinstance(v,types.CodeType))
+    assert len(candidates)==1
+    instructions=list(dis.get_instructions(candidates[0],show_caches=True))
+    at=[i for i,v in enumerate(instructions) if v.offset==lasti]
+    assert len(at)==1
+    i=at[0]
+    while i>0 and instructions[i].opname=="CACHE":i-=1
+    op=instructions[i];assert op.opname=="CALL"
+    pos=op.positions
+    return op.offset,[pos.lineno,pos.end_lineno,pos.col_offset,pos.end_col_offset]
+
+
+def p7_1d_35_join(ownership,raw,receipts):
+    assert ownership["output_hash"]==P7_1D_34_OUTPUT_HASH
+    assert triage_digest(ownership["observations"])==P7_1D_34_OUTPUT_HASH
+    later=[r for r in ownership["observations"] if r[-1]=="later_raw_name_owner"]
+    assert later==[[*P7_1D_35_KEY,1,"function",[0,1],"later_raw_name_owner"]]
+    assert hashlib.sha1(b"blob "+str(len(raw)).encode("ascii")+b"\0"+raw).hexdigest()==P7_1D_35_BLOB
+    span=p35_source_span(raw,345,346,"to_dict")
+    assert len(receipts)==4
+    for r in receipts:
+        assert r[:5]==P7_1D_35_KEY
+        path,line,qualname,lasti,offset,pos=r[5:]
+        assert (path,line,qualname)==(P7_1D_35_SOURCE,346,P7_1D_35_CALLER)
+        assert type(lasti) is type(offset) is int and 0<=offset<=lasti and (lasti-offset)%2==0
+        assert pos==span
+        assert p35_compiled_call_site(raw,path,line,qualname,lasti)==(offset,pos)
+    assert all(r==receipts[0] for r in receipts)
+    return {"schema":"ae46/p7.1d.35/selected-super-call/v1","predecessor_hash":P7_1D_34_OUTPUT_HASH,
+            "source_blob":P7_1D_35_BLOB,"source_span":span,"observed_call_count":len(receipts),
+            "receipt":receipts[0],"output_hash":triage_digest(receipts),
+            "historical_edges_promoted":0,"static_call_sites_promoted":0,
+            "scope":"selected CPython caller frame and CALL source span, same receiver and class cell, builtin super binding; no general dispatch or static edge promotion"}
+
+def p7_1d_35_evidence(root,catalogs,objects,ownership,original):
+    path,blob,_=catalogs[1290]
+    assert (path,blob)==(P7_1D_35_SOURCE,P7_1D_35_BLOB)
+    raw=objects[blob];assert (root/path).read_bytes()==raw
+    obs=original["runtime_observation"]
+    assert obs["implementation"]=="cpython" and obs["version"][:2]==[3,11]
+    assert [1290,3] in obs["contexts"]["current"]["observed_case_keys"]
+    return p7_1d_35_join(ownership,raw,obs.pop("super_call_receipts"))
+
+
+def test_p7_1d_35_real_super_frame_identity(tmp_path):
+    ns={};exec(P7_1D_31_OBSERVER,ns)
+    import sys
+    source=tmp_path/"super_case.py"
+    raw="class A:\n def f(self):return 7\nclass B(A):\n def f(self):return super().f()\n"
+    env={"__name__":"super_case"};exec(compile(raw,str(source),"exec"),env)
+    obj=env["B"]();code=vars(env["A"])["f"].__code__;receipts=[]
+    def profile(frame,event,arg):
+        if event=="call" and frame.f_code is code:
+            receipts.append(ns["p35_super_frame_receipt"](obj,frame,tmp_path,"f"))
+    old=sys.getprofile()
+    try:
+        sys.setprofile(profile);assert obj.f()==7
+    finally:sys.setprofile(old)
+    assert len(receipts)==1 and receipts[0][:3]==["super_case.py",4,"B.f"]
+    assert receipts[0][-1]==p35_source_span(raw,3,4,"f")
+
+
+def test_p7_1d_35_direct_base_invocation_rejected(tmp_path):
+    ns={};exec(P7_1D_31_OBSERVER,ns)
+    import sys
+    class A:
+        def f(self):return 7
+    class B(A):
+        def f(self):return super().f()
+    obj=B();rejected=[]
+    def profile(frame,event,arg):
+        if event=="call" and frame.f_code is A.f.__code__:
+            try:ns["p35_super_frame_receipt"](obj,frame,tmp_path,"f")
+            except AssertionError:rejected.append(True)
+    old=sys.getprofile()
+    try:
+        sys.setprofile(profile);assert A.f(obj)==7
+    finally:sys.setprofile(old)
+    assert rejected==[True]
+
+
+def test_p7_1d_35_source_shape_rejected():
+    src="class B(A):\n def f(self):return super().f()\n"
+    assert p35_source_span(src,1,2,"f")==[2,2,20,31]
+    for bad in ("class B(A):\n def f(self):return A.f(self)\n",
+                "class B(A):\n def f(self):return super(B,self).f()\n",
+                "class B(A):\n def f(self):return super().g()\n"):
+        try:p35_source_span(bad,1,2,"f")
+        except AssertionError:pass
+        else:raise AssertionError("unexpected expression qualified")
