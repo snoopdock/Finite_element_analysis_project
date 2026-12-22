@@ -11435,3 +11435,256 @@ def test_p7_1e_1_actual_equivalent_rerecord_and_conflict(record_testsuite_proper
         "conflicting_old_reference_rejected": True,
         "pristine_rerecord_after_retained_mutation_rejected": True,
         "conflict_preserves_selected_reference": True}, sort_keys=True))
+
+
+# P7.1e.2: characterize exact-byte LFS parser and actual Git/graph consumers.
+# All commits and cache mutations are confined to pytest temporary directories.
+P7_1E_2_SOURCE_PINS = {
+    "audit_engine.semantic_audit.ae32c.lfs_payload_verifier": "47042c4c5d5eeb64076e144acbf43062693cbe24",
+    "audit_engine.semantic_audit.ae32c.git_object_source": "031a36dbc808d16c6cc5af472c79f86b0aa59b25",
+    "tools.ae32c_source_snapshot_manifest": "e00caa27b454d3dbb2fdf18019141a20b56861bd",
+    "tools.ae32c_graph_snapshot": "dfe2f3ae11f834b5e391d0469eefeaa44ec1a8aa",
+    "audit_engine.semantic_audit.ae32b.evidence_tools": "c3f86da9cfb9a258e9a4866200c4db2bf61f55b1",
+    "audit_engine.semantic_audit.ae32c.ae32b_projection_orchestrator": "689be62b962b26c1cbf584e3ce513794f52f06af",
+    "audit_engine.semantic_audit.ae32c.source_scope_inventory": "55a0ff2791ec8e98535ed42b221c23f891f0122f",
+    "audit_engine.semantic_audit.ae32c.assessment_trust": "6e3d430432894a8a170e713d900ecc4efd3c2512",
+}
+P7_1E_2_SEPARATORS = (0x0b, 0x0c, 0x1c, 0x1d, 0x1e)
+
+
+def p7_1e_2_pointer():
+    payload = b"payload"
+    oid = hashlib.sha256(payload).hexdigest()
+    return f"version https://git-lfs.github.com/spec/v1\noid sha256:{oid}\nsize 7\n".encode("ascii")
+
+
+def p7_1e_2_variants():
+    canonical = p7_1e_2_pointer()
+    return {"src/canonical.txt": canonical, **{
+        f"src/separator-{sep:02x}.txt": canonical.replace(b"\n", bytes([sep]), 1)
+        for sep in P7_1E_2_SEPARATORS}}
+
+
+def p7_1e_2_repo(tmp_path, variants):
+    import importlib
+    import subprocess
+    from tools.ae32c_source_snapshot_manifest import capture_manifest, verify_manifest
+    from audit_engine.semantic_audit.ae32c.git_object_source import GitObjectSourceProvider
+    for name, expected in P7_1E_2_SOURCE_PINS.items():
+        raw = Path(importlib.import_module(name).__file__).read_bytes()
+        assert hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() == expected
+    root = tmp_path / "repo"
+    root.mkdir()
+
+    def run(*args):
+        return subprocess.run(["git", *args], cwd=root, check=True, capture_output=True).stdout
+
+    run("init", "--object-format=sha1")
+    run("config", "user.email", "audit-test@example.invalid")
+    run("config", "user.name", "Audit Test")
+    run("config", "core.autocrlf", "false")
+    (root / "src").mkdir()
+    contents = {"src/graph.py": b"import networkx as nx\n", **variants}
+    for path, data in contents.items():
+        (root / path).write_bytes(data)
+    run("add", ".")
+    run("-c", "commit.gpgsign=false", "commit", "-m", "LFS exact-byte fixture")
+    manifest = capture_manifest(root, event_name="push", repository_name="test/repo",
+                                ref="refs/heads/test")
+    manifest_path = tmp_path / "source-manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    manifest = verify_manifest(root, manifest_path)
+    assert manifest["status"] == "VERIFIED"
+    provider = GitObjectSourceProvider(root, manifest)
+    entries = {row["path"]: row for row in provider.iter_entries()}
+    assert set(entries) == set(contents)
+    for path, data in contents.items():
+        assert run("show", "HEAD:" + path) == data
+        assert entries[path]["content_sha256"] == hashlib.sha256(data).hexdigest()
+        assert entries[path]["git_object_oid"] == hashlib.sha1(
+            f"blob {len(data)}\0".encode() + data).hexdigest()
+        assert provider.read_entry_prefix(path, 1024) == (data[:1024], len(data))
+    store = tmp_path / "objects"
+    oid = hashlib.sha256(b"payload").hexdigest()
+    obj = store / oid[:2] / oid[2:4] / oid
+    obj.parent.mkdir(parents=True)
+    obj.write_bytes(b"payload")
+    return root, manifest, provider, store, obj, contents
+
+
+def p7_1e_2_records(report, expected_paths):
+    records = {row["path"]: row for row in report["records"]}
+    assert len(records) == report["pointer_count"] == len(expected_paths)
+    assert set(records) == set(expected_paths)
+    assert report["scan_complete"] is True
+    assert all(report[k] is False for k in (
+        "remote_payload_provenance_verified", "atomic_snapshot_established", "production_approval"))
+    payload = {k: v for k, v in report.items() if k != "attestation_sha256"}
+    assert report["attestation_sha256"] == hashlib.sha256(
+        (json.dumps(payload, ensure_ascii=False, sort_keys=True,
+                    separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")).hexdigest()
+    return records
+
+
+def test_p7_1e_2_actual_git_pointer_and_payload_controls(tmp_path, record_testsuite_property):
+    from audit_engine.semantic_audit.ae32c.lfs_payload_verifier import (
+        parse_lfs_pointer, verify_lfs_payloads, LfsPayloadVerificationError,
+    )
+    import pytest
+    variants = p7_1e_2_variants()
+    canonical = p7_1e_2_pointer()
+    invalid = {
+        "src/bad-crlf.txt": (canonical.replace(b"\n", b"\r\n"), "lfs_pointer_line_ending_invalid"),
+        "src/bad-size.txt": (canonical.replace(b"size 7", b"size 07"), "lfs_pointer_size_field_invalid"),
+        "src/bad-terminal.txt": (canonical[:-1], "lfs_pointer_line_ending_invalid"),
+        "src/bad-bound.txt": (canonical + b"x" * (1024 - len(canonical)), "lfs_pointer_size_invalid"),
+    }
+    all_variants = {**variants, **{p: raw for p, (raw, _) in invalid.items()}}
+    _, manifest, provider, store, obj, _ = p7_1e_2_repo(tmp_path, all_variants)
+    report = verify_lfs_payloads(provider, store)
+    records = p7_1e_2_records(report, all_variants)
+    assert report["source_snapshot_id"] == manifest["source_snapshot_id"]
+    assert report["scanned_regular_blob_count"] == len(all_variants) + 1
+    assert report["status"] == "UNVERIFIED" and report["verified_payload_count"] == 6
+    assert report["unverified_payload_count"] == 4 and report["lfs_payload_verified"] is False
+    parsed = parse_lfs_pointer(canonical)
+    assert parsed == {"oid": hashlib.sha256(b"payload").hexdigest(), "size": 7, "extensions": {}}
+    for path, raw in variants.items():
+        assert parse_lfs_pointer(raw) == parsed
+        # Independently constructed LF-only byte oracle, not parser re-encoding.
+        assert (raw == canonical) is (path == "src/canonical.txt")
+        assert records[path]["status"] == "VERIFIED_LOCAL_PAYLOAD"
+        assert records[path]["pointer_sha256"] == hashlib.sha256(raw).hexdigest()
+        assert records[path]["sha256"] == parsed["oid"] and records[path]["actual_size"] == 7
+    assert len({records[p]["pointer_sha256"] for p in variants}) == 6
+    for path, (raw, reason) in invalid.items():
+        with pytest.raises(LfsPayloadVerificationError, match="^" + reason + "$"):
+            parse_lfs_pointer(raw)
+        assert records[path]["status"] == "UNVERIFIED" and records[path]["reason"] == reason
+    no_cache = verify_lfs_payloads(provider)
+    assert no_cache["status"] == "NOT_SUPPLIED" and no_cache["verified_payload_count"] == 0
+    absent = p7_1e_2_records(no_cache, all_variants)
+    assert all(absent[p]["reason"] == "lfs_object_store_not_supplied" for p in variants)
+    obj.write_bytes(b"PAYLOAD")  # equal length, distinct content
+    corrupt = verify_lfs_payloads(provider, store)
+    corrupt_rows = p7_1e_2_records(corrupt, all_variants)
+    assert corrupt["verified_payload_count"] == 0 and corrupt["unverified_payload_count"] == 10
+    assert all(corrupt_rows[p]["reason"] == "lfs_payload_sha256_mismatch:" + parsed["oid"]
+               for p in variants)
+    record_testsuite_property("oi10_p7_1e_2_git_pointer_payload", json.dumps({
+        "source_pins": P7_1E_2_SOURCE_PINS, "actual_committed_blobs": 11,
+        "lf_control": 1, "non_lf_accepted": list(P7_1E_2_SEPARATORS),
+        "rejected_negative_reasons": {p: reason for p, (_, reason) in invalid.items()},
+        "same_length_payload_hash_rejections": 6, "no_cache_unverified": 10,
+        "false_authority_flags": True}, sort_keys=True))
+
+
+def test_p7_1e_2_actual_graph_and_source_scope_consumers(tmp_path, record_testsuite_property):
+    from audit_engine.semantic_audit.ae32b.evidence_tools import RepositoryEvidenceTools
+    from audit_engine.semantic_audit.ae32c.ae32b_projection_orchestrator import (
+        prepare_ae32b_projection, install_prepared_ae32b_projection,
+    )
+    from audit_engine.semantic_audit.ae32c.assessment_trust import (
+        CanonicalAssessmentScope, canonical_trust_json,
+    )
+    from audit_engine.semantic_audit.ae32c.source_scope_inventory import (
+        SourceScopeInventoryError, verify_source_scope_inventory, verify_source_scope_receipt,
+    )
+    from audit_engine.semantic_audit.ae32c.graph_rule_finding_candidates import build_graph_rule_finding_candidates
+    from audit_engine.semantic_audit.ae32c.lfs_payload_verifier import verify_lfs_payloads
+    from audit_engine.semantic_audit.epistemic.assurance import AssuranceClaim
+    from audit_engine.semantic_audit.epistemic.coverage import CoverageObligation, ObligationDisposition
+    from audit_engine.semantic_audit.epistemic.rule_coverage import build_rule_derived_coverage_manifest
+    from tools.ae32c_graph_snapshot import build_graph_snapshot, verify_graph_manifest
+    import pytest
+    variants = p7_1e_2_variants()
+    root, manifest, provider, store, _, contents = p7_1e_2_repo(tmp_path, variants)
+    claim = AssuranceClaim("claim:p7-e2", "prop:p7-e2", "repository", "scope:p7-e2",
+                           manifest["source_snapshot_id"], "temporary exact-byte qualification")
+    tools = RepositoryEvidenceTools(root, source_revision=manifest["source"]["commit_oid"],
+                                    graph_backend="reference", source_provider=provider,
+                                    defer_graph_service=True)
+    try:
+        local = verify_lfs_payloads(provider, store)
+        assert local["status"] == "VERIFIED_LOCAL_PAYLOADS" and local["verified_payload_count"] == 6
+        graph_manifest = build_graph_snapshot(source_manifest=manifest, graph=tools.graph,
+            evidence_report=tools.report, represented_paths=set(tools.file_nodes),
+            file_hashes=dict(tools.file_hashes), python_runtime="3.11.test", lfs_attestation=local)
+        verify_graph_manifest(graph_manifest)
+        assert graph_manifest["coverage"]["lfs_payloads"]["verified_payload_count"] == 6
+        prep = prepare_ae32b_projection(tools, source_manifest=manifest, source_reader=provider,
+            claim=claim, rule_ids=("AE32A-GRAPH-SERVICE-UNUSED",), python_runtime="3.11.test")
+        assert prep.lfs_attestation["status"] == "NOT_SUPPLIED"
+        assert prep.lfs_attestation["unverified_payload_count"] == 6
+        units = {row["path"]: row for row in prep.base_graph_manifest["coverage"]["source_units"]}
+        assert set(units) == set(contents)
+        assert all(row["status"] == "represented" for row in units.values())
+        assessments = {oid: CoverageObligation(oid, ObligationDisposition.UNKNOWN,
+            limitation="temporary structural qualification, not semantic acceptance")
+            for oid in prep.plan.expected_obligation_ids}
+        coverage = build_rule_derived_coverage_manifest(claim, prep.plan, assessments=assessments)
+        installed = install_prepared_ae32b_projection(prep, coverage_manifest=coverage, scope_exclusions={})
+        candidates = build_graph_rule_finding_candidates(
+            rule_id="AE32C-GRAPH-IMPORT-OBSERVATION-SOURCE-TRACE", tools=tools, installation=installed)
+        def verify(exclusions):
+            payload = {"scope_id": claim.scope_id, "scope_version": "1", "repository_id": 12345,
+                       "include_paths": ["src"], "exclude_paths": list(exclusions)}
+            scope = CanonicalAssessmentScope(claim.scope_id, "1", 12345, ("src",), tuple(exclusions),
+                hashlib.sha256(canonical_trust_json(payload)).hexdigest())
+            return verify_source_scope_inventory(tools=tools, installation=installed,
+                candidate_set=candidates, scope=scope, policy_id="p7-e2-test", policy_sha256="a"*64)
+        with pytest.raises(SourceScopeInventoryError,
+                           match="^in_scope_lfs_pointer_payload_unverified:src/canonical.txt$"):
+            verify(())
+        ordinary = verify(tuple(sorted(variants)))
+        assert verify_source_scope_receipt(ordinary) and ordinary.in_scope_source_count == 1
+        assert ordinary.source_units[0][0] == "src/graph.py" and ordinary.excluded_source_count == 6
+        # Exclude only the canonical pointer, not the five alternate encodings.
+        receipt = verify(("src/canonical.txt",))
+        assert verify_source_scope_receipt(receipt)
+        assert receipt.source_entry_count == 7 and receipt.in_scope_source_count == 6
+        assert receipt.excluded_source_count == 1 and receipt.out_of_scope_source_count == 0
+        assert {row[0] for row in receipt.source_units} == set(contents) - {"src/canonical.txt"}
+        for row in receipt.source_units:
+            assert row[4] == hashlib.sha256(contents[row[0]]).hexdigest()
+        record_testsuite_property("oi10_p7_1e_2_actual_scope_classification", json.dumps({
+            "real_git_provider": True, "actual_graph_manifest_verifier": True,
+            "verified_local_pointer_records": 6, "projection_without_cache_unverified": 6,
+            "actual_projection_and_candidate_set": True, "canonical_scope_refusal": True,
+            "ordinary_scope_control": True, "non_lf_scope_receipt_count": 5,
+            "receipt_verified": True, "admission_or_authority_executed": False}, sort_keys=True))
+    finally:
+        tools.close()
+
+
+def test_p7_1e_2_actual_cache_disappearance_boundary(tmp_path, monkeypatch, record_testsuite_property):
+    import errno
+    import pytest
+    from audit_engine.semantic_audit.ae32c import lfs_payload_verifier as lfs
+    _, _, provider, store, obj, _ = p7_1e_2_repo(tmp_path,
+        {"src/canonical.txt": p7_1e_2_pointer()})
+    assert lfs.verify_lfs_payloads(provider, store)["verified_payload_count"] == 1
+    safe = lfs._safe_object_path
+    calls = []
+    def disappear(root, oid):
+        actual = safe(root, oid)
+        assert actual == obj and actual.read_bytes() == b"payload"
+        calls.append(actual)
+        actual.unlink()
+        return actual
+    with monkeypatch.context() as patch:
+        patch.setattr(lfs, "_safe_object_path", disappear)
+        with pytest.raises(FileNotFoundError) as outcome:
+            lfs.verify_lfs_payloads(provider, store)
+        assert outcome.value.errno == errno.ENOENT and Path(outcome.value.filename) == obj
+    assert calls == [obj] and not obj.exists() and lfs._safe_object_path is safe
+    missing = lfs.verify_lfs_payloads(provider, store)
+    row = p7_1e_2_records(missing, {"src/canonical.txt"})["src/canonical.txt"]
+    assert row["reason"] == "lfs_payload_missing:" + hashlib.sha256(b"payload").hexdigest()
+    obj.write_bytes(b"payload")
+    assert lfs.verify_lfs_payloads(provider, store)["verified_payload_count"] == 1
+    record_testsuite_property("oi10_p7_1e_2_cache_disappearance", json.dumps({
+        "real_git_source": True, "original_path_validation_reached": True,
+        "deterministic_post_validation_unlink": True, "precise_uncaught_enoent": True,
+        "missing_before_validation_report": True, "restored_cache_control": True,
+        "uncontrolled_race_claim": False}, sort_keys=True))
