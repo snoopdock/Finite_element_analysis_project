@@ -10276,16 +10276,151 @@ def p7_1d_31_material(catalogs,residual,objects):
     return cases,sorted(set(nodes)),sorted(sources)
 
 
-def p7_1d_31_probe(root,cases,nodes):
+P7_1D_31A_HISTORICAL_CHILD = r"""
+import json, pathlib, sys
+import pytest
+from contextlib import redirect_stdout
+data=json.load(sys.stdin)
+root=pathlib.Path(data["root"]).resolve()
+sys.path[:0]=[str(root),str(root/"tests/structural_organization")]
+sys.dont_write_bytecode=True
+assert len(data["cases"])==len(data["nodes"])==1
+observer=Observer(root,data["cases"],lambda _:object)
+class Plugin:
+    def __init__(self):self.passed=[]
+    @pytest.hookimpl(hookwrapper=True)
+    def pytest_runtest_call(self,item):
+        with observer.observe():yield
+    def pytest_runtest_logreport(self,report):
+        if report.when=="call" and report.passed:self.passed.append(report.nodeid)
+plugin=Plugin()
+with redirect_stdout(sys.stderr):
+    status=pytest.main(["-q","-p","no:cacheprovider","-o","addopts=",*data["nodes"]],plugins=[plugin])
+    assert status==0 and plugin.passed==data["nodes"],(status,plugin.passed)
+print(json.dumps({"rows":observer.rows(),"passed":plugin.passed,"implementation":sys.implementation.name,
+                  "version":list(sys.version_info[:3])},sort_keys=True,separators=(",",":")))
+"""
+
+P7_1D_31A_NODE = "tests/structural_organization/test_f2k6b2d2b_effective_binding.py::test_static_binding_does_not_invoke_descriptor"
+P7_1D_31A_TREE = "0f5ac28f20a7aedeb6f8db6b918d6ae563e1e2af"
+P7_1D_31A_COMMIT = "195ce226b4b60cf4ab96d7b11f2897c7baba3748"
+P7_1D_31A_CAPSULE = "docs/audit-engine/regression-campaign/p7_1d_31a_historical_blobs.json"
+P7_1D_31A_CAPSULE_SHA256 = "49db4346be5c45834f42e7ed406c574fb2c7777cef90614d574b54ad7f434792"
+P7_1D_31A_DESCRIPTOR_BLOB = "e940489e624ef9f8dd379418e8e6d62c7dd0883b"
+
+
+def p7_1d_31a_decode(raw):
+    assert hashlib.sha256(raw).hexdigest()==P7_1D_31A_CAPSULE_SHA256
+    entries=json.loads(raw)
+    assert len(entries)==17
+    blobs={}
+    for oid,encoded in entries.items():
+        packed=base64.b64decode(encoded,validate=True)
+        dec=zlib.decompressobj()
+        value=dec.decompress(packed,1024*1024+1)
+        assert len(value)<=1024*1024 and dec.eof and not dec.unused_data and not dec.unconsumed_tail
+        assert hashlib.sha1(b"blob "+str(len(value)).encode("ascii")+b"\0"+value).hexdigest()==oid
+        blobs[oid]=value
+    assert sum(map(len,blobs.values()))<=2*1024*1024
+    return blobs
+
+
+def p7_1d_31a_partition(cases,nodes):
+    assert len(nodes)==len(set(nodes))==11 and P7_1D_31A_NODE in nodes
+    path=P7_1D_31A_NODE.split("::")[0]
+    historical=[c for c in cases if c["path"]==path]
+    assert len(historical)==1 and historical[0]["lane"]=="pytest"
+    c=historical[0]
+    assert (c["fi"],c["ci"],c["name"],c["owner"],c["base"])==(
+        1227,1,"Sentinel","test_static_binding_does_not_invoke_descriptor",["builtins","object"])
+    current=[c for c in cases if c["path"]!=path]
+    assert len(current)==19
+    return current,[n for n in nodes if n!=P7_1D_31A_NODE],historical,[P7_1D_31A_NODE]
+
+
+def p7_1d_31a_materialize(root,target):
+    # Actual historical tracked tree, not old source patched into current imports.
+    # No git fetch, checkout mutation, runtime package install or credentials.
+    import test_f2b6_cumulative_extraction_gate as gate
+    rows=gate.tree_rows()
+    _,r2a=gate.oi09_r2a_producer_rows(rows)
+    historical=gate.f2k6b2d2b_historical_rows(r2a)
+    assert len(historical)==2581 and gate.git_tree(historical)==P7_1D_31A_TREE
+    current={p:(mode,oid) for p,mode,oid in rows}
+    blobs=p7_1d_31a_decode((root/P7_1D_31A_CAPSULE).read_bytes())
+    missing={oid for p,mode,oid in historical if current.get(p)!=(mode,oid)}
+    assert missing==set(blobs)
+    assert [oid for p,_,oid in historical if p==P7_1D_31A_NODE.split("::")[0]]==[P7_1D_31A_DESCRIPTOR_BLOB]
+    for path,mode,oid in historical:
+        rel=Path(path)
+        assert not rel.is_absolute() and ".." not in rel.parts
+        raw=blobs[oid] if oid in blobs else (root/rel).read_bytes()
+        assert gate.blob_id(raw)==oid,path
+        dest=target/rel
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        dest.write_bytes(raw)
+        dest.chmod(int(mode,8)&0o777)
+    return {"commit":P7_1D_31A_COMMIT,"tree":P7_1D_31A_TREE,"tracked_leaves":len(historical),
+            "restored_blobs":sorted(blobs),"capsule_sha256":P7_1D_31A_CAPSULE_SHA256,
+            "scope":"historical tracked source bytes; no historical Git metadata or dependency environment replay"}
+
+
+def p7_1d_31a_run(root,cases,nodes,child,timeout):
     import os,subprocess,sys
-    # Child uses normal original imports, actual checkout and selected pytest
-    # nodeids. Autoload disabled; no credentials supplied to fake IO seams.
     env=dict(os.environ);env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"]="1";env.pop("PYTEST_ADDOPTS",None)
-    result=subprocess.run([sys.executable,"-I","-c",P7_1D_31_OBSERVER+P7_1D_31_CHILD],
+    result=subprocess.run([sys.executable,"-I","-c",P7_1D_31_OBSERVER+child],
         input=json.dumps({"root":str(root),"cases":cases,"nodes":nodes}),
-        text=True,capture_output=True,cwd=root,env=env,timeout=90,check=False)
-    assert result.returncode==0,result.stderr[-8000:]
-    return json.loads(result.stdout)
+        text=True,capture_output=True,cwd=root,env=env,timeout=timeout,check=False)
+    assert result.returncode==0,result.stderr[-12000:]
+    observed=json.loads(result.stdout)
+    assert observed["passed"]==nodes
+    assert sorted(tuple(r[:2]) for r in observed["rows"])==sorted(
+        (c["fi"],c["ci"]) for c in cases if c["lane"]!="deferred_native")
+    return observed
+
+
+def p7_1d_31_probe(root,cases,nodes):
+    import tempfile,time
+    current,current_nodes,historical,history_nodes=p7_1d_31a_partition(cases,nodes)
+    # Retain a single 90-second child execution budget for both interpreters.
+    deadline=time.monotonic()+90
+    first=p7_1d_31a_run(root,current,current_nodes,P7_1D_31_CHILD,deadline-time.monotonic())
+    with tempfile.TemporaryDirectory(prefix="p7-1d-31a-") as directory:
+        historic_root=Path(directory)
+        receipt=p7_1d_31a_materialize(root,historic_root)
+        remaining=deadline-time.monotonic()
+        assert remaining>0,"historical materialization exhausted shared budget"
+        second=p7_1d_31a_run(historic_root,historical,history_nodes,P7_1D_31A_HISTORICAL_CHILD,remaining)
+    assert (first["implementation"],first["version"])==(second["implementation"],second["version"])
+    return {"passed":sorted(first["passed"]+second["passed"]),
+        "rows":sorted(first["rows"]+second["rows"],key=lambda r:r[:2]),
+        "implementation":first["implementation"],"version":first["version"],
+        "contexts":{"current":{"nodes":current_nodes,"observed_case_keys":[r[:2] for r in first["rows"]]},
+                    "historical":{**receipt,"nodes":history_nodes,"observed_case_keys":[r[:2] for r in second["rows"]]}}}
+
+
+def test_p7_1d_31a_capsule_exact_git_objects():
+    raw=(ROOT/P7_1D_31A_CAPSULE).read_bytes()
+    blobs=p7_1d_31a_decode(raw)
+    assert b"        return candidates\n" in blobs["0b321e8a3e1c2d6e750c8dcca47db13ae1de6b91"]
+    try:p7_1d_31a_decode(raw+b" ")
+    except AssertionError:pass
+    else:raise AssertionError("tampered capsule accepted")
+
+
+def test_p7_1d_31a_partition_fails_closed():
+    historic={"fi":1227,"ci":1,"path":P7_1D_31A_NODE.split("::")[0],"name":"Sentinel",
+              "lane":"pytest","owner":"test_static_binding_does_not_invoke_descriptor",
+              "base":["builtins","object"]}
+    current=[{"path":"other_%d.py"%i} for i in range(19)]
+    nodes=sorted([P7_1D_31A_NODE]+["other_%d.py::test_case"%i for i in range(10)])
+    a,b,c,d=p7_1d_31a_partition(current+[historic],nodes)
+    assert a==current and b==[n for n in nodes if n!=P7_1D_31A_NODE]
+    assert c==[historic] and d==[P7_1D_31A_NODE]
+    for cases,selection in [(current,nodes),(current+[historic],b),(current+[historic,historic],nodes)]:
+        try:p7_1d_31a_partition(cases,selection)
+        except AssertionError:pass
+        else:raise AssertionError("invalid historical routing accepted")
 
 
 def p7_1d_31_validate(cases,nodes,observed):
@@ -10378,5 +10513,5 @@ def p7_1d_31_evidence(root,catalogs,residual_shards,objects):
             "files":1465,"nested_classes":94,"source_file_indices":files,"scheduled_cases":18,
             "deferred_native_cases":2,"selected_pytest_nodes":nodes,"runtime_observation":observed,
             "input_hashes":hashes,"output_hash":triage_digest(payload),"historical_edges_promoted":0,
-            "scope":"finite original-context class construction and observed Python method calls; two explicit mocked external boundaries",
+            "scope":"finite original-context class construction and observed Python method calls; two explicit mocked external boundaries; one explicitly historical source context (not current runtime evidence)",
             "shard_sha256":[json.loads(e)["sha256"] for e in shards]},shards

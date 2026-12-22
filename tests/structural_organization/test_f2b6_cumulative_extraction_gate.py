@@ -2768,7 +2768,15 @@ OI10_P7_1D_31_ORIGINALS = {
     "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "d42bd28a3235aa296fe7a3ee70bcec3c7061ed48",
 }
 OI10_P7_1D_31_ADDITIONS = {"docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1d.31-Original-Context-Reachability-51030033919.md"}
-EXPECTED_ENTRY_COUNT = 2962
+OI10_P7_1D_31A_PREDECESSOR_TREE = '85c01bd9efa9582648d961e9a015aa113f1e3a7f'
+OI10_P7_1D_31A_ORIGINALS = {
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "be8816da89e8225d453b71d7845c835c2f002b9c",
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "a1f3ff17b41e51121d777f646a8a438219ed17f9",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "b69cce09dbfdc12bc38f6821ea6eeef6b0acb400",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "24d6464e921b6c50b0a4a7dcc1413e1741e6266b"
+}
+OI10_P7_1D_31A_ADDITIONS = {'docs/audit-engine/regression-campaign/p7_1d_31a_historical_blobs.json', 'docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1d.31a-Historical-Context-Reconstruction-51039575392.md'}
+EXPECTED_ENTRY_COUNT = 2964
 
 
 def blob_id(data):
@@ -2895,6 +2903,8 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
+    rows = restore_rows(rows, OI10_P7_1D_31A_ORIGINALS, OI10_P7_1D_31A_ADDITIONS)
+    assert git_tree(rows) == OI10_P7_1D_31A_PREDECESSOR_TREE
     accepted_p7_1d_30 = restore_rows(rows, OI10_P7_1D_31_ORIGINALS, OI10_P7_1D_31_ADDITIONS)
     assert git_tree(accepted_p7_1d_30) == OI10_P7_1D_31_PREDECESSOR_TREE
     accepted_p7_1d_29 = restore_rows(accepted_p7_1d_30, OI10_P7_1D_30_ORIGINALS, OI10_P7_1D_30_ADDITIONS)
@@ -3301,10 +3311,91 @@ def oi09_r2a_producer_rows(rows):
     return failed, producer
 
 
+def f2k6b2d2b_historical_rows(measured_oi09_r2a, record_testsuite_property=lambda *_: None):
+    """Reconstruct measured F2k.6B.2d.2b rows using the existing pinned chain."""
+    measured_oi09_r1 = restore_rows(measured_oi09_r2a, OI09_R2A_ORIGINALS, OI09_R2A_ADDITIONS)
+    assert git_tree(measured_oi09_r1) == OI09_R2A_MEASURED_TREE
+    record_testsuite_property("oi09_r2a_reconstructed_measured_r1_tree", OI09_R2A_MEASURED_TREE)
+    measured_f2k6d3b = restore_rows(measured_oi09_r1, OI09_R1_ORIGINALS, OI09_R1_ADDITIONS)
+    assert git_tree(measured_f2k6d3b) == OI09_R1_MEASURED_TREE
+    record_testsuite_property("oi09_r1_reconstructed_measured_f2k6d3b_tree", OI09_R1_MEASURED_TREE)
+    measured_f2k6d3a = restore_rows(measured_f2k6d3b, F2K6D3B_ORIGINALS, F2K6D3B_ADDITIONS)
+    assert git_tree(measured_f2k6d3a) == F2K6D3B_MEASURED_TREE
+    record_testsuite_property("f2k6d3b_reconstructed_measured_tree", F2K6D3B_MEASURED_TREE)
+    second_correction_parent = restore_rows(measured_f2k6d3a, F2K6D3_SECOND_CORRECTION_ORIGINALS, set())
+    assert git_tree(second_correction_parent) == F2K6D3_SECOND_CORRECTION_PARENT_TREE
+    record_testsuite_property("f2k6d3_second_correction_reconstructed_parent_tree", F2K6D3_SECOND_CORRECTION_PARENT_TREE)
+    first_corrected_f2k6d3 = restore_rows(second_correction_parent, F2K6D3_SECOND_CORRECTION_OI_ORIGINAL, set())
+    assert git_tree(first_corrected_f2k6d3) == F2K6D3_FIRST_CORRECTED_TESTED_TREE
+    record_testsuite_property("f2k6d3_second_correction_reconstructed_measured_tree", F2K6D3_FIRST_CORRECTED_TESTED_TREE)
+    failed_f2k6d3 = restore_rows(first_corrected_f2k6d3, F2K6D3_CORRECTION_ORIGINALS, set())
+    assert git_tree(failed_f2k6d3) == F2K6D3_FAILED_TREE
+    record_testsuite_property("f2k6d3_correction_reconstructed_failed_tree", F2K6D3_FAILED_TREE)
+    parent_f2k6d3 = restore_rows(failed_f2k6d3, F2K6D3_ORIGINALS, F2K6D3_ADDITIONS)
+    assert git_tree(parent_f2k6d3) == F2K6D3_PARENT_TREE
+    record_testsuite_property("f2k6d3_reconstructed_concurrent_parent_tree", F2K6D3_PARENT_TREE)
+    central_f2k6d2 = restore_rows(parent_f2k6d3, F2K6D3_CENTRAL_OI_ORIGINAL, set())
+    assert git_tree(central_f2k6d2) == F2K6D2_CENTRAL_TESTED_TREE
+    record_testsuite_property("f2k6d3_reconstructed_central_f2k6d2_tree", F2K6D2_CENTRAL_TESTED_TREE)
+    native_f2k6d2 = restore_rows(central_f2k6d2, F2K6D3_NATIVE_OI_ORIGINAL, set())
+    assert git_tree(native_f2k6d2) == F2K6D2_NATIVE_TESTED_TREE
+    record_testsuite_property("f2k6d3_reconstructed_native_f2k6d2_tree", F2K6D2_NATIVE_TESTED_TREE)
+    refinement_parent_f2k6d2 = restore_rows(native_f2k6d2, F2K6D2_REFINEMENT_ORIGINALS, set())
+    assert git_tree(refinement_parent_f2k6d2) == F2K6D2_REFINEMENT_PARENT_TREE
+    record_testsuite_property("f2k6d2_refinement_reconstructed_concurrent_parent_tree", F2K6D2_REFINEMENT_PARENT_TREE)
+    draft_f2k6d2 = restore_rows(refinement_parent_f2k6d2, F2K6D2_REFINEMENT_CONCURRENT_OI_ORIGINAL, set())
+    assert git_tree(draft_f2k6d2) == F2K6D2_DRAFT_TREE
+    record_testsuite_property("f2k6d2_refinement_reconstructed_draft_tree", F2K6D2_DRAFT_TREE)
+    parent_f2k6d2 = restore_rows(draft_f2k6d2, F2K6D2_ORIGINALS, F2K6D2_ADDITIONS)
+    assert git_tree(parent_f2k6d2) == F2K6D2_PARENT_TREE
+    record_testsuite_property("f2k6d2_reconstructed_concurrent_parent_tree", F2K6D2_PARENT_TREE)
+    tested_f2k6d1 = restore_rows(parent_f2k6d2, F2K6D2_CONCURRENT_OI_ORIGINAL, set())
+    assert git_tree(tested_f2k6d1) == F2K6D1_TESTED_TREE
+    record_testsuite_property("f2k6d2_reconstructed_f2k6d1_tested_tree", F2K6D1_TESTED_TREE)
+    parent_f2k6d1 = restore_rows(tested_f2k6d1, F2K6D1_ORIGINALS, F2K6D1_ADDITIONS)
+    assert git_tree(parent_f2k6d1) == F2K6D1_PARENT_TREE
+    record_testsuite_property("f2k6d1_reconstructed_concurrent_parent_tree", F2K6D1_PARENT_TREE)
+    tested_f2k6c4 = restore_rows(parent_f2k6d1, F2K6D1_CONCURRENT_OI_ORIGINAL, set())
+    assert git_tree(tested_f2k6c4) == F2K6C4_TESTED_TREE
+    record_testsuite_property("f2k6d1_reconstructed_f2k6c4_tested_tree", F2K6C4_TESTED_TREE)
+    draft_f2k6c4 = restore_rows(tested_f2k6c4, F2K6C4_REFINEMENT_ORIGINALS, set())
+    assert git_tree(draft_f2k6c4) == F2K6C4_DRAFT_TREE
+    record_testsuite_property("f2k6c4_refinement_reconstructed_draft_tree", F2K6C4_DRAFT_TREE)
+    tested_f2k6c3 = restore_rows(draft_f2k6c4, F2K6C4_ORIGINALS, F2K6C4_ADDITIONS)
+    assert git_tree(tested_f2k6c3) == F2K6C3_TESTED_TREE
+    record_testsuite_property("f2k6c4_reconstructed_f2k6c3_tested_tree", F2K6C3_TESTED_TREE)
+    tested_f2k6c2 = restore_rows(tested_f2k6c3, F2K6C3_ORIGINALS, F2K6C3_ADDITIONS)
+    assert git_tree(tested_f2k6c2) == F2K6C2_TESTED_TREE
+    record_testsuite_property("f2k6c3_reconstructed_f2k6c2_tested_tree", F2K6C2_TESTED_TREE)
+    draft_f2k6c2 = restore_rows(tested_f2k6c2, F2K6C2_REFINEMENT_ORIGINALS, set())
+    assert git_tree(draft_f2k6c2) == F2K6C2_DRAFT_TREE
+    record_testsuite_property("f2k6c2_refinement_reconstructed_draft_tree", F2K6C2_DRAFT_TREE)
+    tested_f2k6c1 = restore_rows(draft_f2k6c2, F2K6C2_ORIGINALS, F2K6C2_ADDITIONS)
+    assert git_tree(tested_f2k6c1) == F2K6C1_TESTED_TREE
+    record_testsuite_property("f2k6c2_reconstructed_f2k6c1_tested_tree", F2K6C1_TESTED_TREE)
+    failed_f2k6c1 = restore_rows(tested_f2k6c1, F2K6C1_CORRECTION_ORIGINALS, set())
+    assert git_tree(failed_f2k6c1) == F2K6C1_FAILED_TREE
+    record_testsuite_property("f2k6c1_correction_reconstructed_failed_tree", F2K6C1_FAILED_TREE)
+    tested_f2k6b2e = restore_rows(failed_f2k6c1, F2K6C1_ORIGINALS, F2K6C1_ADDITIONS)
+    assert git_tree(tested_f2k6b2e) == F2K6B2E_TESTED_TREE
+    record_testsuite_property("f2k6c1_reconstructed_f2k6b2e_tested_tree", F2K6B2E_TESTED_TREE)
+    tested_f2k6b2d2d = restore_rows(tested_f2k6b2e, F2K6B2E_ORIGINALS, F2K6B2E_ADDITIONS)
+    assert git_tree(tested_f2k6b2d2d) == F2K6B2D2D_TESTED_TREE
+    record_testsuite_property("f2k6b2e_reconstructed_f2k6b2d2d_tested_tree", F2K6B2D2D_TESTED_TREE)
+    tested_f2k6b2d2c = restore_rows(tested_f2k6b2d2d, F2K6B2D2D_ORIGINALS, F2K6B2D2D_ADDITIONS)
+    assert git_tree(tested_f2k6b2d2c) == F2K6B2D2C_TESTED_TREE
+    record_testsuite_property("f2k6b2d2d_reconstructed_f2k6b2d2c_tested_tree", F2K6B2D2C_TESTED_TREE)
+    tested_f2k6b2d2b = restore_rows(tested_f2k6b2d2c, F2K6B2D2C_ORIGINALS, F2K6B2D2C_ADDITIONS)
+    assert git_tree(tested_f2k6b2d2b) == F2K6B2D2B_TESTED_TREE
+    record_testsuite_property("f2k6b2d2c_reconstructed_f2k6b2d2b_tested_tree", F2K6B2D2B_TESTED_TREE)
+    return tested_f2k6b2d2b
+
+
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_p7_1d_31a_reconstructed_failed_p7_1d_31_tree", OI10_P7_1D_31A_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1d_31_reconstructed_p7_1d_30_tree", OI10_P7_1D_31_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1d_30_reconstructed_p7_1d_29_tree", OI10_P7_1D_30_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1d_29_reconstructed_p7_1d_28_tree", OI10_P7_1D_29_PREDECESSOR_TREE)
@@ -3500,81 +3591,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     record_testsuite_property("oi09_r2b2_reconstructed_measured_r2b1_tree", OI09_R2B2_MEASURED_TREE)
     record_testsuite_property("oi09_r2b1_correction_reconstructed_failed_tree", git_tree(failed_oi09_r2b1))
     record_testsuite_property("oi09_r2b1_reconstructed_measured_r2a_tree", OI09_R2B1_MEASURED_TREE)
-    measured_oi09_r1 = restore_rows(measured_oi09_r2a, OI09_R2A_ORIGINALS, OI09_R2A_ADDITIONS)
-    assert git_tree(measured_oi09_r1) == OI09_R2A_MEASURED_TREE
-    record_testsuite_property("oi09_r2a_reconstructed_measured_r1_tree", OI09_R2A_MEASURED_TREE)
-    measured_f2k6d3b = restore_rows(measured_oi09_r1, OI09_R1_ORIGINALS, OI09_R1_ADDITIONS)
-    assert git_tree(measured_f2k6d3b) == OI09_R1_MEASURED_TREE
-    record_testsuite_property("oi09_r1_reconstructed_measured_f2k6d3b_tree", OI09_R1_MEASURED_TREE)
-    measured_f2k6d3a = restore_rows(measured_f2k6d3b, F2K6D3B_ORIGINALS, F2K6D3B_ADDITIONS)
-    assert git_tree(measured_f2k6d3a) == F2K6D3B_MEASURED_TREE
-    record_testsuite_property("f2k6d3b_reconstructed_measured_tree", F2K6D3B_MEASURED_TREE)
-    second_correction_parent = restore_rows(measured_f2k6d3a, F2K6D3_SECOND_CORRECTION_ORIGINALS, set())
-    assert git_tree(second_correction_parent) == F2K6D3_SECOND_CORRECTION_PARENT_TREE
-    record_testsuite_property("f2k6d3_second_correction_reconstructed_parent_tree", F2K6D3_SECOND_CORRECTION_PARENT_TREE)
-    first_corrected_f2k6d3 = restore_rows(second_correction_parent, F2K6D3_SECOND_CORRECTION_OI_ORIGINAL, set())
-    assert git_tree(first_corrected_f2k6d3) == F2K6D3_FIRST_CORRECTED_TESTED_TREE
-    record_testsuite_property("f2k6d3_second_correction_reconstructed_measured_tree", F2K6D3_FIRST_CORRECTED_TESTED_TREE)
-    failed_f2k6d3 = restore_rows(first_corrected_f2k6d3, F2K6D3_CORRECTION_ORIGINALS, set())
-    assert git_tree(failed_f2k6d3) == F2K6D3_FAILED_TREE
-    record_testsuite_property("f2k6d3_correction_reconstructed_failed_tree", F2K6D3_FAILED_TREE)
-    parent_f2k6d3 = restore_rows(failed_f2k6d3, F2K6D3_ORIGINALS, F2K6D3_ADDITIONS)
-    assert git_tree(parent_f2k6d3) == F2K6D3_PARENT_TREE
-    record_testsuite_property("f2k6d3_reconstructed_concurrent_parent_tree", F2K6D3_PARENT_TREE)
-    central_f2k6d2 = restore_rows(parent_f2k6d3, F2K6D3_CENTRAL_OI_ORIGINAL, set())
-    assert git_tree(central_f2k6d2) == F2K6D2_CENTRAL_TESTED_TREE
-    record_testsuite_property("f2k6d3_reconstructed_central_f2k6d2_tree", F2K6D2_CENTRAL_TESTED_TREE)
-    native_f2k6d2 = restore_rows(central_f2k6d2, F2K6D3_NATIVE_OI_ORIGINAL, set())
-    assert git_tree(native_f2k6d2) == F2K6D2_NATIVE_TESTED_TREE
-    record_testsuite_property("f2k6d3_reconstructed_native_f2k6d2_tree", F2K6D2_NATIVE_TESTED_TREE)
-    refinement_parent_f2k6d2 = restore_rows(native_f2k6d2, F2K6D2_REFINEMENT_ORIGINALS, set())
-    assert git_tree(refinement_parent_f2k6d2) == F2K6D2_REFINEMENT_PARENT_TREE
-    record_testsuite_property("f2k6d2_refinement_reconstructed_concurrent_parent_tree", F2K6D2_REFINEMENT_PARENT_TREE)
-    draft_f2k6d2 = restore_rows(refinement_parent_f2k6d2, F2K6D2_REFINEMENT_CONCURRENT_OI_ORIGINAL, set())
-    assert git_tree(draft_f2k6d2) == F2K6D2_DRAFT_TREE
-    record_testsuite_property("f2k6d2_refinement_reconstructed_draft_tree", F2K6D2_DRAFT_TREE)
-    parent_f2k6d2 = restore_rows(draft_f2k6d2, F2K6D2_ORIGINALS, F2K6D2_ADDITIONS)
-    assert git_tree(parent_f2k6d2) == F2K6D2_PARENT_TREE
-    record_testsuite_property("f2k6d2_reconstructed_concurrent_parent_tree", F2K6D2_PARENT_TREE)
-    tested_f2k6d1 = restore_rows(parent_f2k6d2, F2K6D2_CONCURRENT_OI_ORIGINAL, set())
-    assert git_tree(tested_f2k6d1) == F2K6D1_TESTED_TREE
-    record_testsuite_property("f2k6d2_reconstructed_f2k6d1_tested_tree", F2K6D1_TESTED_TREE)
-    parent_f2k6d1 = restore_rows(tested_f2k6d1, F2K6D1_ORIGINALS, F2K6D1_ADDITIONS)
-    assert git_tree(parent_f2k6d1) == F2K6D1_PARENT_TREE
-    record_testsuite_property("f2k6d1_reconstructed_concurrent_parent_tree", F2K6D1_PARENT_TREE)
-    tested_f2k6c4 = restore_rows(parent_f2k6d1, F2K6D1_CONCURRENT_OI_ORIGINAL, set())
-    assert git_tree(tested_f2k6c4) == F2K6C4_TESTED_TREE
-    record_testsuite_property("f2k6d1_reconstructed_f2k6c4_tested_tree", F2K6C4_TESTED_TREE)
-    draft_f2k6c4 = restore_rows(tested_f2k6c4, F2K6C4_REFINEMENT_ORIGINALS, set())
-    assert git_tree(draft_f2k6c4) == F2K6C4_DRAFT_TREE
-    record_testsuite_property("f2k6c4_refinement_reconstructed_draft_tree", F2K6C4_DRAFT_TREE)
-    tested_f2k6c3 = restore_rows(draft_f2k6c4, F2K6C4_ORIGINALS, F2K6C4_ADDITIONS)
-    assert git_tree(tested_f2k6c3) == F2K6C3_TESTED_TREE
-    record_testsuite_property("f2k6c4_reconstructed_f2k6c3_tested_tree", F2K6C3_TESTED_TREE)
-    tested_f2k6c2 = restore_rows(tested_f2k6c3, F2K6C3_ORIGINALS, F2K6C3_ADDITIONS)
-    assert git_tree(tested_f2k6c2) == F2K6C2_TESTED_TREE
-    record_testsuite_property("f2k6c3_reconstructed_f2k6c2_tested_tree", F2K6C2_TESTED_TREE)
-    draft_f2k6c2 = restore_rows(tested_f2k6c2, F2K6C2_REFINEMENT_ORIGINALS, set())
-    assert git_tree(draft_f2k6c2) == F2K6C2_DRAFT_TREE
-    record_testsuite_property("f2k6c2_refinement_reconstructed_draft_tree", F2K6C2_DRAFT_TREE)
-    tested_f2k6c1 = restore_rows(draft_f2k6c2, F2K6C2_ORIGINALS, F2K6C2_ADDITIONS)
-    assert git_tree(tested_f2k6c1) == F2K6C1_TESTED_TREE
-    record_testsuite_property("f2k6c2_reconstructed_f2k6c1_tested_tree", F2K6C1_TESTED_TREE)
-    failed_f2k6c1 = restore_rows(tested_f2k6c1, F2K6C1_CORRECTION_ORIGINALS, set())
-    assert git_tree(failed_f2k6c1) == F2K6C1_FAILED_TREE
-    record_testsuite_property("f2k6c1_correction_reconstructed_failed_tree", F2K6C1_FAILED_TREE)
-    tested_f2k6b2e = restore_rows(failed_f2k6c1, F2K6C1_ORIGINALS, F2K6C1_ADDITIONS)
-    assert git_tree(tested_f2k6b2e) == F2K6B2E_TESTED_TREE
-    record_testsuite_property("f2k6c1_reconstructed_f2k6b2e_tested_tree", F2K6B2E_TESTED_TREE)
-    tested_f2k6b2d2d = restore_rows(tested_f2k6b2e, F2K6B2E_ORIGINALS, F2K6B2E_ADDITIONS)
-    assert git_tree(tested_f2k6b2d2d) == F2K6B2D2D_TESTED_TREE
-    record_testsuite_property("f2k6b2e_reconstructed_f2k6b2d2d_tested_tree", F2K6B2D2D_TESTED_TREE)
-    tested_f2k6b2d2c = restore_rows(tested_f2k6b2d2d, F2K6B2D2D_ORIGINALS, F2K6B2D2D_ADDITIONS)
-    assert git_tree(tested_f2k6b2d2c) == F2K6B2D2C_TESTED_TREE
-    record_testsuite_property("f2k6b2d2d_reconstructed_f2k6b2d2c_tested_tree", F2K6B2D2C_TESTED_TREE)
-    tested_f2k6b2d2b = restore_rows(tested_f2k6b2d2c, F2K6B2D2C_ORIGINALS, F2K6B2D2C_ADDITIONS)
-    assert git_tree(tested_f2k6b2d2b) == F2K6B2D2B_TESTED_TREE
-    record_testsuite_property("f2k6b2d2c_reconstructed_f2k6b2d2b_tested_tree", F2K6B2D2B_TESTED_TREE)
+    tested_f2k6b2d2b = f2k6b2d2b_historical_rows(measured_oi09_r2a, record_testsuite_property)
     tested_f2k6b2d2a = restore_rows(tested_f2k6b2d2b, F2K6B2D2B_ORIGINALS, F2K6B2D2B_ADDITIONS)
     assert git_tree(tested_f2k6b2d2a) == F2K6B2D2A_TESTED_TREE
     record_testsuite_property("f2k6b2d2b_reconstructed_f2k6b2d2a_tested_tree", F2K6B2D2A_TESTED_TREE)
