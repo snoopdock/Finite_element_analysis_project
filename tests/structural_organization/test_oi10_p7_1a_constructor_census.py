@@ -13426,3 +13426,277 @@ def test_p7_1e_10_ae32c_json_type_and_duplicate_reconstruction(tmp_path,record_t
     record_testsuite_property("oi10_p7_1e_10_ae32c_json_reconstruction",json.dumps({
         "cells":cells,"duplicate_state_key_last_wins_and_republished":True,
         "builder_refused_numeric_snapshot":True,"protected_action":False},sort_keys=True))
+
+# P7.1e.11 — actual lazy backend and controlled process execution boundaries.
+P7_1E_11_PINS = {
+    "audit_engine.semantic_audit.graph.backend.backend_factory":"abd1e28e6d09a44258a59cc871ce27e47e93d94a",
+    "audit_engine.semantic_audit.graph.backend.backend_pipeline":"b64e86d025e0a8674947bc39b183b6704e2b9f9f",
+    "audit_engine.semantic_audit.graph.backend.capability_registry":"0e6bf5f15bee71ed14eddd54dd41838e7466681f",
+    "audit_engine.semantic_audit.graph.backend.backend_selector":"87ea5b9c8b1c1eb9a1667c96cb53c232d5e6760c",
+    "audit_engine.semantic_audit.graph.backend.execution_context":"9d8b43e9c7ae0775383f0e29f4846bb9bbfc3d19",
+    "audit_engine.semantic_audit.graph.backend.execution_result":"30e689aa97006089ac0e085a9dc9a6283146373f",
+    "audit_engine.semantic_audit.graph.backend.networkx_adapter":"3b770bc3fb54820cd4190114e0fc8eab39003f93",
+    "audit_engine.semantic_audit.high_assurance.external_process":"d9e11021d5ec72892deda05c38ef3f3f45404c3c",
+}
+
+
+def p7_1e_11_pin_sources():
+    import importlib
+    for name,expected in P7_1E_11_PINS.items():
+        raw=Path(importlib.import_module(name).__file__).read_bytes()
+        assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==expected
+
+
+def p7_1e_11_pipeline():
+    from audit_engine.semantic_audit.graph.backend.backend_factory import BackendFactory
+    from audit_engine.semantic_audit.graph.backend.backend_pipeline import BackendPipeline
+    from audit_engine.semantic_audit.graph.backend.backend_selector import BackendSelectionPolicy
+    from audit_engine.semantic_audit.graph.backend.capability_registry import create_default_registry
+    from audit_engine.semantic_audit.graph.backend.execution_context import BackendExecutionContext
+    registry=create_default_registry()
+    context=BackendExecutionContext(p7_1e_8_view("dynamic").graph,task_type="fixture")
+    return registry,BackendPipeline(BackendSelectionPolicy(registry),BackendFactory()),context
+
+
+def test_p7_1e_11_actual_backend_selection_and_native_invocation(monkeypatch,record_testsuite_property):
+    import pytest
+    import networkx as nx
+    from audit_engine.semantic_audit.graph.backend.networkx_adapter import NetworkXAdapter
+    p7_1e_11_pin_sources()
+    registry,pipeline,context=p7_1e_11_pipeline()
+    before=p7_1e_8_wire(context.graph.to_dict())
+    calls=[]
+    actual=pipeline.factory.create
+    def observe(name,ctx):
+        assert ctx is context
+        adapter=actual(name,ctx)
+        calls.append((name,adapter))
+        return adapter
+    with monkeypatch.context() as patch:
+        patch.setattr(pipeline.factory,"create",observe)
+        with pytest.raises(ValueError,match="unavailable or does not satisfy"):
+            pipeline.execute({"multiedges":False},context,preferred_backend="networkx")
+        with pytest.raises(ValueError,match="unavailable or does not satisfy"):
+            pipeline.execute({},context,preferred_backend="fixture-unknown")
+        assert not calls
+        result=pipeline.execute({"multiedges":True,"metadata":True},context,preferred_backend="networkx")
+    assert len(calls)==1 and calls[0]==("networkx",result.output)
+    adapter=result.output
+    assert type(adapter) is NetworkXAdapter and type(adapter.backend_graph()) is nx.MultiDiGraph
+    assert adapter.semantic_graph is context.graph
+    assert result.summary()=={"backend":"networkx","metadata":{"task_type":"fixture"},
+                             "provenance_count":1,"transformation_count":1,"lossless":True}
+    assert adapter.backend_graph().number_of_edges()==3
+    assert adapter.backend_graph().number_of_edges("a","b")==2
+    assert adapter.backend_graph().number_of_edges("b","b")==1
+    assert adapter.neighbors("a")==["b"]
+    observed=list(adapter.iter_adjacent_edge_occurrences("b","both"))
+    assert [r.occurrence_id for r in observed]==[0,1,2]
+    assert [(r.source_id,r.target_id,r.relation_type) for r in observed]==[
+        (e.source_id,e.target_id,e.relation_type) for e in context.graph.edges]
+    assert [p7_1e_8_wire(r.attributes) for r in observed]==[p7_1e_8_wire(e.attributes) for e in context.graph.edges]
+    state=registry.describe()["networkx"]["acceptance_state"]
+    assert state["production_approval"] is False and state["native_adjacency_conformance"]=="not_run"
+    assert p7_1e_8_wire(context.graph.to_dict())==before
+    record_testsuite_property("oi10_p7_1e_11_dynamic_backend_native",json.dumps({
+        "pins":P7_1E_11_PINS,"rejected_before_factory":2,"actual_create_count":1,
+        "backend":"networkx","version":nx.__version__,"native_occurrence_ids":[r.occurrence_id for r in observed],
+        "source_unchanged":True,"production_approval":False},sort_keys=True))
+
+
+def test_p7_1e_11_pipeline_exception_cleanup_and_cause(monkeypatch,record_testsuite_property):
+    import pytest
+    from audit_engine.semantic_audit.graph.backend.networkx_adapter import NetworkXAdapter
+    p7_1e_11_pin_sources()
+    cells=[]
+    for cleanup_fails in (False,True):
+        _,pipeline,context=p7_1e_11_pipeline()
+        saved=pipeline.factory.create
+        calls=[]
+        adapters=[]
+        primary=RuntimeError("fixture loss report failed")
+        secondary=OSError("fixture cleanup failed")
+        def observe(name,ctx):
+            adapter=saved(name,ctx)
+            adapters.append(adapter)
+            return adapter
+        def fail_loss(self):
+            assert self is adapters[0] and self.backend_graph().number_of_edges()==3
+            calls.append("loss_report")
+            raise primary
+        def close(self):
+            assert self is adapters[0]
+            calls.append("close")
+            if cleanup_fails:
+                raise secondary
+        original=NetworkXAdapter.loss_report
+        original_close=getattr(NetworkXAdapter,"close",None)
+        before=p7_1e_8_wire(context.graph.to_dict())
+        with monkeypatch.context() as patch:
+            patch.setattr(pipeline.factory,"create",observe)
+            patch.setattr(NetworkXAdapter,"loss_report",fail_loss)
+            # NetworkX has no external resource to close: this is a synthetic
+            # cleanup seam on a real factory-produced adapter, not worker teardown.
+            patch.setattr(NetworkXAdapter,"close",close,raising=False)
+            with pytest.raises((RuntimeError,OSError)) as caught:
+                pipeline.execute({"metadata":True},context,preferred_backend="networkx")
+            assert caught.value is (secondary if cleanup_fails else primary)
+            if cleanup_fails:
+                assert caught.value.__context__ is primary
+        assert calls==["loss_report","close"] and len(adapters)==1
+        assert NetworkXAdapter.loss_report is original and getattr(NetworkXAdapter,"close",None) is original_close
+        assert p7_1e_8_wire(context.graph.to_dict())==before
+        clean=pipeline.execute({"metadata":True},context,preferred_backend="networkx")
+        assert clean.output.backend_graph().number_of_edges()==3
+        cells.append({"cleanup_fails":cleanup_fails,"calls":calls,"primary_is_top_level":not cleanup_fails,
+                      "primary_retained_as_context":cleanup_fails,"binding_restored":True,"clean_replay":True})
+    record_testsuite_property("oi10_p7_1e_11_pipeline_cleanup",json.dumps({
+        "cells":cells,"actual_factory":True,"synthetic_cleanup_hook":True,"live_worker":False},sort_keys=True))
+
+
+P7_1E_11_CHILD = r"""
+import json,os,sys,time
+from pathlib import Path
+mode,marker=sys.argv[1:]
+request=json.loads(sys.stdin.buffer.read())
+Path(marker).write_text(json.dumps({"cwd":os.getcwd(),"home":os.environ["HOME"],
+    "tmp":os.environ["TMPDIR"],"pid":os.getpid(),"request":request},sort_keys=True),encoding="utf-8")
+protocol=request["transport_protocol"]
+if mode=="timeout":
+    time.sleep(5)
+elif mode=="oversize":
+    sys.stderr.buffer.write(b"x"*8192);sys.stderr.flush()
+elif mode=="nonzero":
+    sys.exit(7)
+elif mode=="malformed":
+    sys.stdout.write("{}{}")
+elif mode=="duplicate":
+    sys.stdout.write('{"transport_protocol":"discarded","transport_protocol":'+json.dumps(protocol)+',"payload":{"echo":1}}')
+elif mode=="wrong_protocol":
+    sys.stdout.write(json.dumps({"transport_protocol":"wrong","payload":{}}))
+else:
+    sys.stdout.write(json.dumps({"transport_protocol":protocol,"payload":{"echo":request["payload"]}},
+                                sort_keys=True,separators=(",",":"),ensure_ascii=False))
+    sys.stderr.write("fixture-diagnostic")
+"""
+
+
+def p7_1e_11_runner(ep,mode,marker,*,ack=True,wrong_digest=False,small_input=False):
+    import sys
+    executable=Path(sys.executable).resolve()
+    digest=hashlib.sha256(executable.read_bytes()).hexdigest()
+    spec=ep.ExternalProcessSpec("fixture-execution","1",str(executable),
+        "0"*64 if wrong_digest else digest,("-c",P7_1E_11_CHILD,mode,str(marker)))
+    return ep.ControlledJsonSubprocessRunner(spec,
+        risk_acknowledgement=ep.ExternalProcessRiskAcknowledgement(ack,ack),
+        max_input_bytes=1 if small_input else 65536,
+        max_stderr_bytes=1024 if mode=="oversize" else 65536)
+
+
+def test_p7_1e_11_external_preflight_no_child(tmp_path,monkeypatch,record_testsuite_property):
+    import pytest
+    from audit_engine.semantic_audit.high_assurance import external_process as ep
+    p7_1e_11_pin_sources()
+    calls=[]
+    actual=ep.subprocess.Popen
+    def observe(*args,**kwargs):
+        calls.append("spawn")
+        return actual(*args,**kwargs)
+    cells=[]
+    with monkeypatch.context() as patch:
+        patch.setattr(ep.subprocess,"Popen",observe)
+        for label,kwargs,reason in (
+            ("no_ack",{"ack":False},"external process denied: network isolation is not enforced and was not acknowledged"),
+            ("digest_mismatch",{"wrong_digest":True},"registered executable digest mismatch"),
+            ("input_limit",{"small_input":True},"external process input exceeds configured byte limit"),
+        ):
+            marker=tmp_path/label
+            runner=p7_1e_11_runner(ep,"success",marker,**kwargs)
+            with pytest.raises(ep.ExternalProcessError) as caught:
+                runner.run({"fixture":1},timeout_ms=1000)
+            assert str(caught.value)==reason and not marker.exists() and not calls
+            cells.append({"case":label,"reason":reason,"child_started":False})
+    assert ep.subprocess.Popen is actual
+    record_testsuite_property("oi10_p7_1e_11_external_preflight",json.dumps({
+        "cells":cells,"binding_restored":True,"protected_action":False},sort_keys=True))
+
+
+def test_p7_1e_11_external_actual_terminal_and_cleanup(tmp_path,monkeypatch,record_testsuite_property):
+    import pytest
+    from audit_engine.semantic_audit.high_assurance import external_process as ep
+    p7_1e_11_pin_sources()
+    request={"fixture":"alpha Δ","number":1}
+    cells=[]
+    actual=ep.subprocess.Popen
+    for mode,reason in (
+        ("success",None),("duplicate",None),
+        ("wrong_protocol","external process transport protocol mismatch"),
+        ("malformed","external process stdout is not exactly one JSON document"),
+        ("nonzero","external process returned non-zero status 7"),
+        ("oversize","external process stderr exceeds configured byte limit"),
+        ("timeout","external process timeout"),
+    ):
+        marker=tmp_path/mode
+        spawned=[]
+        def observe(*args,**kwargs):
+            assert kwargs["shell"] is False and kwargs["start_new_session"] is True
+            child=actual(*args,**kwargs)
+            spawned.append((child,Path(kwargs["cwd"])))
+            return child
+        runner=p7_1e_11_runner(ep,mode,marker)
+        try:
+            with monkeypatch.context() as patch:
+                patch.setattr(ep.subprocess,"Popen",observe)
+                if reason:
+                    with pytest.raises(ep.ExternalProcessError) as caught:
+                        runner.run(request,timeout_ms=1000)
+                    assert str(caught.value)==reason
+                else:
+                    result=runner.run(request,timeout_ms=1000)
+                    expected={"echo":request} if mode=="success" else {"echo":1}
+                    assert dict(result.payload)==expected
+                    protocol=runner.spec.protocol_version
+                    encoded=json.dumps({"transport_protocol":protocol,"payload":request},
+                                       ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
+                    if mode=="success":
+                        response=json.dumps({"transport_protocol":protocol,"payload":expected},
+                                            ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
+                        stderr=b"fixture-diagnostic"
+                    else:
+                        response=('{"transport_protocol":"discarded","transport_protocol":'+json.dumps(protocol)+
+                                  ',"payload":{"echo":1}}').encode()
+                        stderr=b""
+                    tr=result.transcript
+                    assert tr.input_sha256==hashlib.sha256(encoded).hexdigest()
+                    assert tr.stdout_sha256==hashlib.sha256(response).hexdigest() and tr.stdout_bytes==len(response)
+                    assert tr.stderr_sha256==hashlib.sha256(stderr).hexdigest() and tr.stderr_bytes==len(stderr)
+                    assert tr.return_code==0 and tr.network_isolation_enforced is False and tr.filesystem_isolation_enforced is False
+            assert len(spawned)==1
+            child,workdir=spawned[0]
+            assert child.poll() is not None and not workdir.exists()
+            # If a heavily loaded runner times out before executing the marker,
+            # retain the observed absence, but never claim reached execution.
+            reached=marker.exists()
+            if mode!="timeout":
+                assert reached
+            if reached:
+                evidence=json.loads(marker.read_bytes())
+                assert evidence["pid"]==child.pid
+                assert evidence["cwd"]==evidence["home"]==evidence["tmp"]==str(workdir)
+                assert evidence["request"]=={"transport_protocol":runner.spec.protocol_version,"payload":request}
+            cells.append({"case":mode,"outcome":reason or "accepted","child_reached_marker":reached,
+                          "direct_child_reaped":True,"workdir_removed":True,
+                          "duplicate_transport_key_last_wins":mode=="duplicate"})
+        finally:
+            # Observer retains Popen objects, so explicitly release retained pipe
+            # handles. This is not a claim that the original runner closes them.
+            for child,_ in spawned:
+                if child.poll() is None:
+                    child.kill();child.wait(timeout=1)
+                for stream in (child.stdout,child.stderr):
+                    if stream is not None:
+                        stream.close()
+        assert ep.subprocess.Popen is actual
+    record_testsuite_property("oi10_p7_1e_11_external_terminal_cleanup",json.dumps({
+        "cells":cells,"actual_subprocess":True,"os_sandbox_claim":False,
+        "descendant_cleanup_qualified":False,"observer_pipe_cleanup":True,"protected_action":False},sort_keys=True))
