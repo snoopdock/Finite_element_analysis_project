@@ -11688,3 +11688,259 @@ def test_p7_1e_2_actual_cache_disappearance_boundary(tmp_path, monkeypatch, reco
         "deterministic_post_validation_unlink": True, "precise_uncaught_enoent": True,
         "missing_before_validation_report": True, "restored_cache_control": True,
         "uncontrolled_race_claim": False}, sort_keys=True))
+
+
+# P7.1e.3: exact occurrence multiset, ownership and native typed correspondence.
+# Independent byte/ordinal oracle does not call production identity or projection.
+P7_1E_3_SOURCE_PINS = {
+    "graph_engine.model.semantic_graph": "b174b838bec42b8a34f721afc0b52ee8824dd975",
+    "graph_engine.model.edge_projection": "b0ca1dcc0cf584609277683293964a08f5b219f9",
+    "graph_engine.model.snapshot_integrity": "c2ce596f2b3c5cfe38a82df91fbab98576946506",
+    "graph_engine.algorithms.bounded_traversal": "8c20fdca919402b10226e01467889d90967ca8d1",
+    "audit_engine.semantic_audit.graph.analysis.identity": "d98d7c832a49bd1f1fe0f172186d448c796244be",
+    "audit_engine.semantic_audit.graph.analysis.traversal": "7a78668b4c8e18375448d03381c433e32f91f7fd",
+    "audit_engine.semantic_audit.graph.analysis.evidence": "0f3ad4ed9a9ea29af99c6e71bfa1a36f5bba0ee2",
+    "audit_engine.semantic_audit.graph.analysis.ordered_capture": "669e3ccef1d456b5b11f665a866fb811ff0804ee",
+    "audit_engine.semantic_audit.graph.analysis.canonical_capture": "b0bd4fafeb9c583c3dac77e076206b8dedddd765",
+    "audit_engine.semantic_audit.graph.backend.networkx_traversal": "0756c30e62bc05a600f4fc5d467885975e457dc2",
+    "audit_engine.semantic_audit.graph.backend.networkx_adapter": "3b770bc3fb54820cd4190114e0fc8eab39003f93",
+}
+
+
+def p7_1e_3_pin_sources():
+    import importlib
+    for name, expected in P7_1E_3_SOURCE_PINS.items():
+        raw = Path(importlib.import_module(name).__file__).read_bytes()
+        assert hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() == expected
+
+
+def p7_1e_3_wire(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True,
+                      separators=(",", ":"), allow_nan=False).encode("utf-8")
+
+
+def p7_1e_3_fixture(reverse=False, shared=True):
+    from copy import deepcopy
+    from graph_engine.model.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge
+    # Positions 0 and 2 have equal complete payload. Position 3 compares equal
+    # under Python bool/int equality, but differs in canonical typed bytes.
+    rows = [
+        {"source": "a", "target": "b", "relation": "IMPORTS",
+         "attributes": {"nested": [True]}, "metadata": {"tag": "parallel"}},
+        {"source": "a", "target": "a", "relation": "IMPORTS",
+         "attributes": {"nested": ["loop"]}, "metadata": {}},
+        {"source": "a", "target": "b", "relation": "IMPORTS",
+         "attributes": {"nested": [True]}, "metadata": {"tag": "parallel"}},
+        {"source": "a", "target": "b", "relation": "IMPORTS",
+         "attributes": {"nested": [1]}, "metadata": {"tag": "parallel"}},
+        {"source": "c", "target": "a", "relation": "IMPORTS",
+         "attributes": {"nested": ["incoming"]}, "metadata": {}},
+        {"source": "a", "target": "b", "relation": "USES",
+         "attributes": {}, "metadata": {}},
+    ]
+    edges = [SemanticEdge(row["source"], row["target"], row["relation"],
+                          deepcopy(row["attributes"]), deepcopy(row["metadata"])) for row in rows]
+    if shared:
+        edges[2] = edges[0]
+    if reverse:
+        rows.reverse()
+        edges.reverse()
+    graph = SemanticGraph()
+    for node in ("a", "b", "c", "isolated"):
+        graph.add_node(SemanticNode(node, "SoftwareModule"))
+    for edge in edges:
+        graph.add_edge(edge)
+    return graph, rows
+
+
+def p7_1e_3_expected(rows, direction, limit=None):
+    """Independent finite one-hop oracle over input ordinals; no traversal API."""
+    selected = []
+    incident_count = 0
+    for ordinal, row in enumerate(rows):
+        source, target = row["source"], row["target"]
+        outgoing = source == "a" and direction in ("outgoing", "both")
+        incoming = target == "a" and direction in ("incoming", "both")
+        if not (outgoing or incoming):
+            continue
+        incident_count += 1
+        if row["relation"] != "IMPORTS":
+            continue
+        neighbor = target if outgoing else source
+        evidence_id = "edge:" + hashlib.sha256(p7_1e_3_wire(row)).hexdigest()[:24]
+        key = (neighbor, row["relation"], source, target, ordinal)
+        selected.append((key, (source, target, row["relation"], "a", neighbor, evidence_id, 1), row))
+    selected.sort(key=lambda item: item[0])
+    stopped = limit is not None and len(selected) > limit
+    if limit is not None:
+        selected = selected[:limit]
+    return selected, incident_count, stopped
+
+
+def p7_1e_3_assert_walk(result, expected, stopped):
+    steps = [(s.source_id, s.target_id, s.relation_type, s.traversed_from,
+              s.traversed_to, s.evidence_id, s.depth) for s in result.steps]
+    wanted = [s for _, s, _ in expected]
+    assert steps == wanted and Counter(steps) == Counter(wanted)
+    assert result.examined_edges == len(expected)
+    assert result.truncated is stopped
+    assert result.stop_reason == ("max_traversal_steps" if stopped else None)
+    expected_evidence = {step[5]: row for _, step, row in expected}
+    assert [r.evidence_id for r in result.evidence] == sorted(expected_evidence)
+    for record in result.evidence:
+        row = expected_evidence[record.evidence_id]
+        assert (record.subject_id, record.object_id, record.predicate) == (
+            row["source"], row["target"], row["relation"])
+        assert p7_1e_3_wire(record.provenance) == p7_1e_3_wire({
+            "edge_attributes": row["attributes"], "edge_metadata": row["metadata"]})
+    hit_steps = {}
+    for step in wanted:
+        if step[4] != "a":
+            hit_steps.setdefault(step[4], step)
+    assert result.visited_nodes == tuple(sorted(hit_steps))
+    for hit in result.hits:
+        assert hit.depth == 1 and len(hit.path) == 1
+        s = hit.path[0]
+        assert (s.source_id, s.target_id, s.relation_type, s.traversed_from,
+                s.traversed_to, s.evidence_id, s.depth) == hit_steps[hit.node_id]
+
+
+def test_p7_1e_3_actual_reference_and_networkx_occurrence_oracle(record_testsuite_property):
+    from audit_engine.semantic_audit.graph.analysis.traversal import GraphTraversalEngine
+    from audit_engine.semantic_audit.graph.backend.networkx_traversal import NetworkXGraphTraversalEngine
+    p7_1e_3_pin_sources()
+    cells = []
+    for reverse in (False, True):
+        graph, rows = p7_1e_3_fixture(reverse)
+        assert len(rows) == 6 and len({p7_1e_3_wire(row) for row in rows}) == 5
+        ref = GraphTraversalEngine(graph)
+        native = NetworkXGraphTraversalEngine(graph, verify_parity=True)
+        # Native occurrence IDs are snapshot positions, even for equal-valued
+        # records and repeated Python object references. No cross-snapshot ID claim.
+        records = list(native.adapter.iter_native_edge_occurrences())
+        assert Counter(r.occurrence_id for r in records) == Counter(range(6))
+        for r in records:
+            assert p7_1e_3_wire({"source": r.source_id, "target": r.target_id,
+                "relation": r.relation_type, "attributes": r.attributes,
+                "metadata": r.metadata}) == p7_1e_3_wire(rows[r.occurrence_id])
+        for direction, limit in (("both", None), ("outgoing", None), ("incoming", None), ("both", 2)):
+            expected, incident, stopped = p7_1e_3_expected(rows, direction, limit)
+            kwargs = dict(direction=direction, relation_types=["IMPORTS"], max_depth=1, max_steps=limit)
+            result = ref.walk("a", **kwargs)
+            p7_1e_3_assert_walk(result, expected, stopped)
+            before = native.native_execution_counter_snapshot()
+            observed = native.walk("a", **kwargs)
+            after = native.native_execution_counter_snapshot()
+            p7_1e_3_assert_walk(observed, expected, stopped)
+            assert observed == result
+            assert after["native_adjacency_lookups"] - before["native_adjacency_lookups"] == 1
+            assert after["native_edge_occurrences_read"] - before["native_edge_occurrences_read"] == incident
+            assert after["parity_verified_queries"] - before["parity_verified_queries"] == 1
+            # Deliberately losing multiplicity is not equivalent to this oracle.
+            if direction == "both" and limit is None:
+                assert len(expected) == 5 and len(result.evidence) == 4
+                assert len({step for _, step, _ in expected}) < len(expected)
+            cells.append([reverse, direction, limit, len(expected), len(result.evidence), incident, stopped])
+    record_testsuite_property("oi10_p7_1e_3_occurrence_oracle", json.dumps({
+        "source_pins": P7_1E_3_SOURCE_PINS, "actual_backends": ["reference", "networkx"],
+        "cells": cells, "native_exact_ordinal_coverage": 6,
+        "distinct_content_not_occurrence_identity": True, "first_hit_and_bound_exact": True},
+        sort_keys=True))
+
+
+def test_p7_1e_3_actual_canonical_copy_alias_and_type_boundaries(record_testsuite_property):
+    import pytest
+    from audit_engine.semantic_audit.graph.analysis.identity import graph_fingerprint
+    from audit_engine.semantic_audit.graph.analysis.canonical_capture import normalize_graph
+    from audit_engine.semantic_audit.graph.analysis.ordered_capture import ordered_graph_bytes, OrderedBindingError
+    from graph_engine.model.snapshot_integrity import freeze_ordered, equal_ordered
+    p7_1e_3_pin_sources()
+    source, rows = p7_1e_3_fixture()
+    split, _ = p7_1e_3_fixture(shared=False)
+    reversed_graph, _ = p7_1e_3_fixture(reverse=True)
+    assert source.edges[0] is source.edges[2] and split.edges[0] is not split.edges[2]
+    assert source.edges[0] == source.edges[3]  # bool/int value equality
+    before = ordered_graph_bytes(source)
+    assert before == ordered_graph_bytes(split) != ordered_graph_bytes(reversed_graph)
+    assert graph_fingerprint(source) == graph_fingerprint(split) == graph_fingerprint(reversed_graph)
+    normalized = normalize_graph(source)
+    normalized_reversed = normalize_graph(reversed_graph)
+    after = ordered_graph_bytes(normalized)
+    assert after == ordered_graph_bytes(normalized_reversed)
+    observed = json.loads(after)["graph"]["edges"]
+    assert [p7_1e_3_wire(row) for row in observed] == sorted(p7_1e_3_wire(row) for row in rows)
+    assert Counter(map(p7_1e_3_wire, observed)) == Counter(map(p7_1e_3_wire, rows))
+    duplicates = [i for i, row in enumerate(observed) if p7_1e_3_wire(row) == p7_1e_3_wire(rows[0])]
+    assert len(duplicates) == 2
+    first, second = [normalized.edges[i] for i in duplicates]
+    assert first is not second and first.attributes["nested"] is not second.attributes["nested"]
+    first.attributes["nested"].append("isolated")
+    assert second.attributes["nested"] == [True] and ordered_graph_bytes(source) == before
+    assert ordered_graph_bytes(normalized_reversed) == after
+    assert ordered_graph_bytes(normalized) != after
+    assert not equal_ordered([1], freeze_ordered([True]))
+    assert not equal_ordered([-0.0], freeze_ordered([0.0]))
+    for nonfinite in (float("nan"), float("inf"), float("-inf")):
+        with pytest.raises(ValueError, match="unsupported witness float"):
+            freeze_ordered(nonfinite)
+    # Ordered capture's restricted domain is distinct from the witness domain.
+    source.edges[0].attributes["nested"] = [0.0]
+    with pytest.raises(OrderedBindingError, match="^graph_value_type$"):
+        ordered_graph_bytes(source)
+    record_testsuite_property("oi10_p7_1e_3_alias_and_typed_value", json.dumps({
+        "source_shared_occurrences": 2, "normalized_separate_occurrences": 2,
+        "exact_multiset_count": 6, "value_wire_ignores_alias_topology": True,
+        "ordered_wire_distinguishes_permutation": True, "canonical_normalization_detaches": True,
+        "typed_witness_bool_int_and_signed_zero_distinct": True,
+        "nonfinite_witness_rejected": 3, "ordered_capture_float_rejected": True}, sort_keys=True))
+
+
+def test_p7_1e_3_actual_networkx_type_equal_projection_mutation(record_testsuite_property):
+    from audit_engine.semantic_audit.graph.analysis.ordered_capture import ordered_graph_bytes
+    from audit_engine.semantic_audit.graph.backend.networkx_traversal import (
+        NetworkXGraphTraversalEngine, BackendProjectionError,
+    )
+    import pytest
+    p7_1e_3_pin_sources()
+    graph, rows = p7_1e_3_fixture()
+    native = NetworkXGraphTraversalEngine(graph, verify_parity=True)
+    kwargs = dict(direction="both", relation_types=["IMPORTS"], max_depth=1)
+    expected, _, stopped = p7_1e_3_expected(rows, "both")
+    baseline = native.walk("a", **kwargs)
+    p7_1e_3_assert_walk(baseline, expected, stopped)
+    source_bytes = ordered_graph_bytes(graph)
+    owned_bytes = ordered_graph_bytes(native.graph)
+    data = native.native_graph.get_edge_data("a", "b", 0)
+    assert data["attributes"]["nested"] == [True] and type(data["attributes"]["nested"][0]) is bool
+    before = native.native_execution_counter_snapshot()
+    # Real native projection only. Python equality says True == 1, but the
+    # independent typed-byte oracle detects a changed occurrence payload.
+    data["attributes"]["nested"][0] = 1
+    assert type(native.graph.edges[0].attributes["nested"][0]) is bool
+    assert ordered_graph_bytes(graph) == source_bytes and ordered_graph_bytes(native.graph) == owned_bytes
+    current = next(r for r in native.adapter.iter_native_edge_occurrences() if r.occurrence_id == 0)
+    assert current.attributes == rows[0]["attributes"]
+    assert p7_1e_3_wire(current.attributes) != p7_1e_3_wire(rows[0]["attributes"])
+    observed = native.walk("a", **kwargs)
+    p7_1e_3_assert_walk(observed, expected, stopped)
+    assert observed == baseline
+    mid = native.native_execution_counter_snapshot()
+    assert mid["queries_succeeded"] == before["queries_succeeded"] + 1
+    assert mid["parity_verified_queries"] == before["parity_verified_queries"] + 1
+    assert type(data["attributes"]["nested"][0]) is int
+    # Distinguish the equality gap from a disabled verifier with a genuinely
+    # unequal value mutation and an exact refusal, then restore and requery.
+    data["attributes"]["nested"][0] = 2
+    with pytest.raises(BackendProjectionError, match="^networkx_projection_semantic_payload_mismatch$"):
+        native.walk("a", **kwargs)
+    failed = native.native_execution_counter_snapshot()
+    assert failed["queries_failed"] == mid["queries_failed"] + 1
+    assert failed["queries_succeeded"] == mid["queries_succeeded"]
+    data["attributes"]["nested"][0] = True
+    assert native.walk("a", **kwargs) == baseline
+    assert ordered_graph_bytes(graph) == source_bytes and ordered_graph_bytes(native.graph) == owned_bytes
+    record_testsuite_property("oi10_p7_1e_3_networkx_typed_projection", json.dumps({
+        "actual_native_occurrence": 0, "native_bool_to_int_typed_difference": True,
+        "canonical_source_and_owned_bytes_unchanged": True, "query_and_parity_accepted": True,
+        "returned_canonical_evidence_unchanged": True, "unequal_mutation_refused": True,
+        "restored_control": True, "no_production_authority_claim": True}, sort_keys=True))
