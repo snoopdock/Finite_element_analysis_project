@@ -12596,3 +12596,195 @@ def test_p7_1e_6_actual_scipy_csr_csc_and_multiplicity(record_testsuite_property
         "one_index_drift_refused":True,"correlated_count_drift_refused":True,
         "failed_before_native_local_lookup":True,"restored_control":True,
         "authority_claims":False},sort_keys=True))
+
+
+# P7.1e.7: original incremental planner compared to independent one-hop
+# occurrence oracle and two fresh actual analyzer products. No reuse invoked.
+P7_1E_7_PINS = {
+    "audit_engine.semantic_audit.evolution.incremental": "e724c9c6102293a804fbd26f3130f52cc2ad4724",
+    "audit_engine.semantic_audit.evolution.invalidation": "5e5c50ad6fbe9e7089ed7c684e5ade7049c98749",
+    "audit_engine.semantic_audit.evolution.propagation": "62e77c9513d1af1ea476b53eca73108db380f13c",
+    "audit_engine.semantic_audit.evolution.impact": "65c71bd1246735fd72367e5a9e19b52ef5d73d87",
+    "audit_engine.semantic_audit.evolution.delta": "eb2f5d1ded60a6df2675bbeb305a616dcfb6ff4a",
+    "audit_engine.semantic_audit.evolution.service": "1f219944fc557376d1149f265952beb2191a81fd",
+    "audit_engine.semantic_audit.evolution.reverification": "076989c1c23fed2363d745bac603d4df4be2bb23",
+    "audit_engine.semantic_audit.evolution.snapshots": "aba4fa4576d0b75a364e0a0d48508cdd08194abc",
+    "audit_engine.semantic_audit.graph.analysis.helpers": "303bf586465d173cbce01104303d396c64bcb57a",
+    "audit_engine.semantic_audit.graph.analysis.dependency": "516f0dc2eaaea40b46573d2df74554a40811df87",
+    "audit_engine.semantic_audit.graph.service": "835eb3eaebe64135cc2bd3d9938598241e4e8b33",
+    "graph_engine.contracts.selector_preparation": "b5235b6a841a3d42788f050227b282c88dc8a481",
+}
+
+
+def p7_1e_7_pin_sources():
+    import importlib
+    p7_1e_3_pin_sources()
+    for name,expected in P7_1E_7_PINS.items():
+        raw=Path(importlib.import_module(name).__file__).read_bytes()
+        assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==expected
+
+
+def p7_1e_7_row(source,target,relation="IMPORTS"):
+    return {"source":source,"target":target,"relation":relation,
+            "attributes":{"nested":[True]},"metadata":{"fixture":"p7.1e.7"}}
+
+
+def p7_1e_7_graph(rows):
+    from copy import deepcopy
+    from graph_engine.model.semantic_graph import SemanticGraph,SemanticNode,SemanticEdge
+    graph=SemanticGraph()
+    for node in ("a","b","c","remote","other"):
+        graph.add_node(SemanticNode(node,"SoftwareModule"))
+    for row in rows:
+        graph.add_edge(SemanticEdge(row["source"],row["target"],row["relation"],
+                                   deepcopy(row["attributes"]),deepcopy(row["metadata"])))
+    return graph
+
+
+def p7_1e_7_oracle(rows,allowed,limit):
+    # Independent finite outgoing one-hop oracle. No delta, planner, traversal,
+    # evidence or identity production functions. Ignore graph-bound identity
+    # fields deliberately, not semantic result status or examination counts.
+    candidates=[(ordinal,row) for ordinal,row in enumerate(rows)
+                if row["source"]=="a" and row["relation"] in allowed]
+    candidates.sort(key=lambda pair:(pair[1]["target"],pair[1]["relation"],
+                                    pair[1]["source"],pair[1]["target"],pair[0]))
+    stopped=limit is not None and len(candidates)>limit
+    selected=[row for _,row in (candidates if limit is None else candidates[:limit])]
+    found=sorted({row["target"] for row in selected if row["target"]!="a"})
+    expected_evidence={"edge:"+hashlib.sha256(p7_1e_3_wire(row)).hexdigest()[:24]:row
+                       for row in selected}
+    return dict(discovered=found,examined=len(selected),truncated=stopped,
+                stop_reason="max_traversal_steps" if stopped else None,
+                status="incomplete" if stopped else ("completed" if found else "no_match"),
+                evidence=expected_evidence)
+
+
+def p7_1e_7_assert_result(result,oracle):
+    assert list(result.discovered_entities)==oracle["discovered"]
+    assert result.status.value==oracle["status"]
+    assert result.metadata["examined_edges"]==oracle["examined"]
+    assert result.metadata["truncated"] is oracle["truncated"]
+    assert result.metadata["stop_reason"]==oracle["stop_reason"]
+    assert [r.evidence_id for r in result.evidence]==sorted(oracle["evidence"])
+    for record in result.evidence:
+        row=oracle["evidence"][record.evidence_id]
+        assert (record.subject_id,record.object_id,record.predicate)==(
+            row["source"],row["target"],row["relation"])
+        assert p7_1e_3_wire(record.provenance)==p7_1e_3_wire({
+            "edge_attributes":row["attributes"],"edge_metadata":row["metadata"]})
+
+
+def p7_1e_7_run(before_rows,after_rows,*,selector=None,limit=None):
+    from audit_engine.semantic_audit.graph.service import SemanticGraphAnalysisService
+    from audit_engine.semantic_audit.graph.queries import GraphQuery,QueryType
+    from audit_engine.semantic_audit.graph.analysis.context import SemanticContext
+    from audit_engine.semantic_audit.evolution import SemanticGraphEvolutionService,IncrementalReverificationService
+    context=SemanticContext()
+    before,after=p7_1e_7_graph(before_rows),p7_1e_7_graph(after_rows)
+    constraints={"direction":"outgoing","max_depth":1}
+    if selector is not None:
+        constraints["relation_types"]=list(selector)
+    if limit is not None:
+        constraints["max_traversal_steps"]=limit
+    query=GraphQuery("p7.1e.7",QueryType.DEPENDENCY,["a"],constraints)
+    allowed=("IMPORTS","DEPENDS_ON") if selector is None else tuple(selector)
+    before_expected=p7_1e_7_oracle(before_rows,allowed,limit)
+    after_expected=p7_1e_7_oracle(after_rows,allowed,limit)
+    old=SemanticGraphAnalysisService(before,semantic_context=context).analyze(query)
+    fresh=SemanticGraphAnalysisService(after,semantic_context=context).analyze(query)
+    p7_1e_7_assert_result(old,before_expected)
+    p7_1e_7_assert_result(fresh,after_expected)
+    assert old.graph_fingerprint!=fresh.graph_fingerprint and old.analysis_id!=fresh.analysis_id
+    original=p7_1e_3_wire(old.to_dict())
+    evolution=SemanticGraphEvolutionService().compare(
+        before_graph=before,after_graph=after,before_context=context,artifacts=[old])
+    planned=IncrementalReverificationService().assess(evolution=evolution,artifacts=[old])
+    assert p7_1e_3_wire(old.to_dict())==original
+    assert planned.impact_report.before_snapshot_id==evolution.before_snapshot.snapshot_id
+    assert planned.impact_report.after_snapshot_id==evolution.after_snapshot.snapshot_id
+    assert not planned.impact_report.unresolved_upstream_ids
+    return old,fresh,evolution,planned,before_expected,after_expected
+
+
+def p7_1e_7_impact(old,evolution,planned,*,validity,reason,coarse):
+    from audit_engine.semantic_audit.evolution import ArtifactValidity
+    got=planned.impact_report.by_id(old.analysis_id)
+    assert got is not None and got.validity is ArtifactValidity(validity)
+    assert got.reasons==(() if reason is None else (reason,))
+    assert len(evolution.invalidation_report.artifacts)==1
+    assert evolution.invalidation_report.artifacts[0].validity is ArtifactValidity(coarse)
+    tasks=planned.reverification_plan.tasks
+    if validity=="current":
+        assert not tasks and planned.reverification_plan.is_empty and not got.change_ids
+    else:
+        assert len(tasks)==1 and tasks[0].artifact_id==old.analysis_id
+        assert tasks[0].action.value=="rerun_analysis" and tasks[0].validity is got.validity
+        assert tasks[0].change_ids==got.change_ids and got.change_ids
+    return {"impact":validity,"reason":reason,"coarse":coarse,"tasks":len(tasks)}
+
+
+def test_p7_1e_7_duplicate_occurrence_removal_vs_full_recomputation(record_testsuite_property):
+    p7_1e_7_pin_sources()
+    ab=p7_1e_7_row("a","b")
+    old,fresh,evolution,planned,b,a=p7_1e_7_run([ab,ab],[ab])
+    assert (b["examined"],a["examined"])==(2,1) and b["evidence"]==a["evidence"]
+    assert old.evidence==fresh.evidence and old.observations==fresh.observations
+    delta=evolution.graph_delta
+    assert len(delta.removed_edges)==1 and not delta.removed_evidence_ids and not delta.added_edges
+    assert delta.removed_edges[0].edge_fingerprint==old.evidence[0].evidence_id
+    partial=p7_1e_7_impact(old,evolution,planned,validity="current",reason=None,coarse="recheck_required")
+    old,fresh,evolution,planned,b,a=p7_1e_7_run([ab],[])
+    assert (b["examined"],a["examined"])==(1,0) and a["status"]=="no_match"
+    assert evolution.graph_delta.removed_evidence_ids==(old.evidence[0].evidence_id,)
+    full=p7_1e_7_impact(old,evolution,planned,validity="stale",
+                         reason="supporting_evidence_removed",coarse="stale")
+    record_testsuite_property("oi10_p7_1e_7_duplicate_removal_rebuild",json.dumps({
+        "pins":P7_1E_7_PINS,"partial_removal":partial,"full_removal":full,
+        "partial_examined_before_after":[2,1],"partial_evidence_unchanged":True,
+        "independent_rebuild_different_despite_current_plan":True,"reuse_executed":False},sort_keys=True))
+
+
+def test_p7_1e_7_unexamined_frontier_removal_vs_full_recomputation(record_testsuite_property):
+    p7_1e_7_pin_sources()
+    ab,ac=p7_1e_7_row("a","b"),p7_1e_7_row("a","c")
+    old,fresh,evolution,planned,b,a=p7_1e_7_run([ab,ac],[ab],limit=1)
+    assert b["status"]=="incomplete" and a["status"]=="completed"
+    assert b["examined"]==a["examined"]==1 and b["evidence"]==a["evidence"]
+    assert old.evidence==fresh.evidence and old.observations==fresh.observations
+    assert len(evolution.graph_delta.removed_edges)==1
+    assert set(evolution.graph_delta.removed_evidence_ids).isdisjoint(r.evidence_id for r in old.evidence)
+    assert evolution.graph_delta.removed_edges[0].target_id=="c"
+    removed=p7_1e_7_impact(old,evolution,planned,validity="current",reason=None,coarse="recheck_required")
+    # Reverse transition: adding the same edge is a relevant frontier change.
+    old,fresh,evolution,planned,b,a=p7_1e_7_run([ab],[ab,ac],limit=1)
+    assert b["status"]=="completed" and a["status"]=="incomplete"
+    added=p7_1e_7_impact(old,evolution,planned,validity="recheck_required",
+                        reason="relevant_neighborhood_changed",coarse="recheck_required")
+    record_testsuite_property("oi10_p7_1e_7_unexamined_removal_rebuild",json.dumps({
+        "removed":removed,"reverse_addition":added,"removal_status":["incomplete","completed"],
+        "same_evidence_and_examination_count":True,"stop_reason_changed":True,
+        "independent_rebuild_different_despite_current_plan":True,"reuse_executed":False},sort_keys=True))
+
+
+def test_p7_1e_7_explicit_empty_selector_and_irrelevant_addition(record_testsuite_property):
+    p7_1e_7_pin_sources()
+    ab=p7_1e_7_row("a","b")
+    uses=p7_1e_7_row("a","c","USES")
+    cells=[]
+    for selector,extra,validity,reason,changed,label in (
+        (None,uses,"current",None,False,"default_unselected"),
+        ([],uses,"recheck_required","relevant_neighborhood_changed",False,"explicit_empty"),
+        (None,p7_1e_7_row("a","c"),"recheck_required","relevant_neighborhood_changed",True,"default_selected"),
+        (None,p7_1e_7_row("remote","other"),"current",None,False,"remote_selected"),
+    ):
+        old,fresh,evolution,planned,b,a=p7_1e_7_run([ab],[ab,extra],selector=selector)
+        assert old.parameters["relation_types"]==(["IMPORTS","DEPENDS_ON"] if selector is None else [])
+        assert (b!=a) is changed
+        if selector==[]:
+            assert b["status"]==a["status"]=="no_match" and b["examined"]==a["examined"]==0
+        impact=p7_1e_7_impact(old,evolution,planned,validity=validity,reason=reason,coarse="recheck_required")
+        cells.append({"mode":label,"semantic_oracle_changed":changed,**impact})
+    record_testsuite_property("oi10_p7_1e_7_selector_rebuild",json.dumps({
+        "cells":cells,"explicit_empty_overinvalidation":True,
+        "no_inference_of_reuse_authority_from_current":True,"reuse_executed":False},sort_keys=True))
