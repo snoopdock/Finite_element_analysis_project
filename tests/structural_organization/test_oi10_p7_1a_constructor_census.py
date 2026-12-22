@@ -12182,3 +12182,226 @@ def test_p7_1e_4_actual_task_local_catalog_and_replay(record_testsuite_property)
         "independent_replay_restores_exact_oracle": True,
         "new_attempt_not_auto_admitted": True, "publication_or_incremental_authority": False},
         sort_keys=True))
+
+
+# P7.1e.5: actual local Git object/ref persistence; injected response schedules
+# at the test adapter boundary. No remote, credentials or protected ref.
+P7_1E_5_PINS = {
+    "audit_engine.decision_ledger.ledger": "9bce4bf562e8138954127e3fb47ca96a4d1c17b9",
+    "audit_engine.decision_ledger.approval_consumption": "79c3c6613643c3e5f9f03dda47d2143ae8f24aad",
+}
+
+
+class P7_1E_5_LocalGit:
+    ref = "refs/heads/fixture"
+
+    def __init__(self, path):
+        self.path = path
+        path.mkdir()
+        self.git("init", "--bare", "--object-format=sha1")
+        self.before = None
+        self.after = None
+        self.before_ref = None
+        self.cas_rejections = 0
+        self.append_calls = 0
+
+    def git(self, *args, data=None, check=True):
+        import subprocess
+        proc = subprocess.run(["git", "-C", str(self.path),
+            "-c", "user.name=P7 fixture", "-c", "user.email=fixture@example.invalid",
+            "-c", "commit.gpgsign=false", *args], input=data, capture_output=True,
+            check=check, timeout=10)
+        return proc.stdout if check else proc
+
+    def oid(self, *args, **kwargs):
+        return self.git(*args, **kwargs).decode("ascii").strip()
+
+    def commit(self, records, parent=None):
+        rows = []
+        for name, raw in sorted(records.items()):
+            oid = self.oid("hash-object", "-w", "--stdin", data=raw)
+            assert oid == hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()
+            rows.append(f"100644 blob {oid}\t{name}\n")
+        tree = self.oid("mktree", data="".join(rows).encode("ascii"))
+        args = ["commit-tree", tree] + (["-p", parent] if parent else [])
+        return self.oid(*args, data=b"isolated qualification fixture\n")
+
+    def read_snapshot(self):
+        from audit_engine.decision_ledger.ledger import LedgerSnapshot
+        tip = self.oid("rev-parse", self.ref)
+        tree = self.oid("rev-parse", tip+"^{tree}")
+        records = {}
+        for row in self.git("ls-tree", "-z", tree).split(b"\0"):
+            if row:
+                meta, name = row.split(b"\t")
+                mode, kind, oid = meta.decode("ascii").split()
+                assert mode == "100644" and kind == "blob"
+                raw = self.git("cat-file", "blob", oid)
+                assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest() == oid
+                records[name.decode("ascii")] = raw
+        return LedgerSnapshot(tip, tree, records)
+
+    def is_descendant(self, ancestor, descendant):
+        result = self.git("merge-base", "--is-ancestor", ancestor, descendant, check=False)
+        assert result.returncode in (0, 1)
+        return result.returncode == 0
+
+    def append(self, *, expected_commit_sha, event_path, event_bytes):
+        from audit_engine.decision_ledger.ledger import LedgerConflict
+        self.append_calls += 1
+        hook, self.before = self.before, None
+        if hook:
+            hook(self)
+        snapshot = self.read_snapshot()
+        if event_path in snapshot.records or snapshot.commit_sha != expected_commit_sha:
+            raise LedgerConflict("fixture_expected_tip")
+        records = dict(snapshot.records)
+        records[event_path] = event_bytes
+        next_tip = self.commit(records, expected_commit_sha)
+        hook, self.before_ref = self.before_ref, None
+        if hook:
+            hook(self)
+        result = self.git("update-ref", self.ref, next_tip, expected_commit_sha, check=False)
+        if result.returncode:
+            self.cas_rejections += 1
+            raise LedgerConflict("fixture_cas")
+        hook, self.after = self.after, None
+        if hook:
+            hook(self)
+        return next_tip
+
+
+def p7_1e_5_setup(path):
+    import importlib
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from audit_engine.decision_ledger.ledger import LedgerPolicy, TrustedSigner, build_event, event_bytes
+    for name, expected in P7_1E_5_PINS.items():
+        raw = Path(importlib.import_module(name).__file__).read_bytes()
+        assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest() == expected
+    key = Ed25519PrivateKey.generate()
+    policy = LedgerPolicy({"fixture-key": TrustedSigner("fixture-key",
+        key.public_key().public_bytes_raw(), 1795952600, 1796053600,
+        roles=frozenset({"ledger_approver"}))})
+    signing = {"fixture-key": key}
+    actor = {"actor_id": "p7-fixture", "actor_type": "system"}
+    issue = build_event(event_id="issue-000001", event_type="approval_issued",
+        recorded_at="2026-11-29T12:00:00Z", actor=actor,
+        payload={"approval_id":"approval-00001", "nonce":"nonce-0000001",
+                 "approval_record_sha256":"a"*64, "repair_sha256":"b"*64,
+                 "base_snapshot_sha256":"c"*64, "after_snapshot_sha256":"d"*64,
+                 "approval_policy_sha256":"e"*64, "expires_at":1795957200},
+        previous_record_sha256=None, signing_keys=signing)
+    store = P7_1E_5_LocalGit(path)
+    tip = store.commit({"issue-000001.json": event_bytes(issue)})
+    store.git("update-ref", store.ref, tip, "0"*40)
+    args = dict(expected_commit_sha=tip, approval_id="approval-00001",
+        nonce="nonce-0000001", approval_record_sha256="a"*64,
+        operation_id="operation-00001", event_id="consume-000001",
+        actor=actor, signing_keys=signing, policy=policy,
+        now_epoch=lambda:1795953600, recorded_at=lambda:"2026-11-29T12:00:00Z")
+    return store, args
+
+
+def p7_1e_5_lost(store):
+    from audit_engine.decision_ledger.ledger import LedgerAmbiguousOutcome
+    raise LedgerAmbiguousOutcome("injected_local_response_loss")
+
+
+def p7_1e_5_verify(store, args, receipt):
+    from audit_engine.decision_ledger.ledger import verify_snapshot
+    snapshot = store.read_snapshot()
+    state = verify_snapshot(snapshot, args["policy"])
+    events = [e for e in state.ordered_events if e["event_type"] == "approval_consumed"]
+    assert len(events) == 1 and events[0]["record_sha256"] == receipt.event_digest
+    assert receipt.observed_commit_sha == snapshot.commit_sha
+    assert json.loads(snapshot.records[receipt.event_id+".json"]) == events[0]
+    assert not receipt.execution_authorized and not receipt.repository_mutation_authorized
+    return snapshot
+
+
+def test_p7_1e_5_actual_git_commit_response_schedules(tmp_path, record_testsuite_property):
+    from audit_engine.decision_ledger.approval_consumption import consume_approval, ApprovalConsumptionError
+    import pytest
+    cells = []
+    for mode in ("before", "after"):
+        store, args = p7_1e_5_setup(tmp_path/mode)
+        original = store.read_snapshot()
+        setattr(store, mode, p7_1e_5_lost)
+        if mode == "before":
+            with pytest.raises(ApprovalConsumptionError, match="ambiguous_outcome_event_not_found"):
+                consume_approval(store, max_retries=0, **args)
+            assert store.read_snapshot() == original
+            assert store.append_calls == 1
+        receipt = consume_approval(store, **args)
+        snap = p7_1e_5_verify(store,args,receipt)
+        assert receipt.recovered_after_ambiguous_outcome == (mode == "after")
+        assert store.is_descendant(original.commit_sha,snap.commit_sha)
+        assert store.oid("rev-list","--count",snap.commit_sha) == "2"
+        replay = consume_approval(store, **args)
+        assert replay.idempotent_replay and replay.event_digest == receipt.event_digest
+        assert store.read_snapshot() == snap
+        assert store.append_calls == (2 if mode == "before" else 1)
+        cells.append([mode, "unchanged_then_explicit_retry" if mode == "before" else
+                      "committed_then_recovered", "one_consumption", "idempotent_replay"])
+    record_testsuite_property("oi10_p7_1e_5_actual_git_response_schedules", json.dumps({
+        "source_pins":P7_1E_5_PINS, "cells":cells, "authority_claims":False},sort_keys=True))
+
+
+def test_p7_1e_5_actual_git_revocation_wins(tmp_path,record_testsuite_property):
+    from audit_engine.decision_ledger.approval_consumption import consume_approval, ApprovalConsumptionError
+    from audit_engine.decision_ledger.ledger import build_event, event_bytes, verify_snapshot
+    import pytest
+    store,args = p7_1e_5_setup(tmp_path/"revoked")
+    original = store.read_snapshot()
+    state = verify_snapshot(original,args["policy"])
+    event = build_event(event_id="revoke-000001",event_type="approval_revoked",
+        recorded_at=args["recorded_at"](), actor=args["actor"],
+        payload={"approval_id":args["approval_id"],"reason":"fixture race"},
+        previous_record_sha256=state.tip_digest,signing_keys=args["signing_keys"])
+    def competing(target):
+        target.append(expected_commit_sha=original.commit_sha,
+            event_path=event["event_id"]+".json",event_bytes=event_bytes(event))
+    store.before_ref = competing
+    with pytest.raises(ApprovalConsumptionError,match="^approval_revoked$"):
+        consume_approval(store,**args)
+    final = store.read_snapshot()
+    verified = verify_snapshot(final,args["policy"])
+    assert store.is_descendant(original.commit_sha,final.commit_sha)
+    assert store.oid("rev-list","--count",final.commit_sha) == "2"
+    assert verified.revoked_approvals == frozenset({args["approval_id"]})
+    assert not verified.consumed_approvals and "consume-000001.json" not in final.records
+    assert store.append_calls == 2 and store.cas_rejections == 1
+    record_testsuite_property("oi10_p7_1e_5_actual_git_revocation",json.dumps({
+        "actual_ref_cas_conflict":True,"revocation_persisted":True,
+        "consumption_refused_after_recheck":True,"authority_claims":False},sort_keys=True))
+
+
+def test_p7_1e_5_actual_git_non_descendant_recovery_contrast(tmp_path,record_testsuite_property):
+    from audit_engine.decision_ledger.approval_consumption import consume_approval, ApprovalConsumptionError
+    from audit_engine.decision_ledger.ledger import LedgerAmbiguousOutcome, verify_snapshot
+    import pytest
+    store,args = p7_1e_5_setup(tmp_path/"rewritten")
+    original = store.read_snapshot()
+    def rewrite(target):
+        committed = target.read_snapshot()
+        detached = target.commit(committed.records)  # valid signed bytes, unrelated Git root
+        assert not target.is_descendant(original.commit_sha,detached)
+        target.git("update-ref",target.ref,detached,committed.commit_sha)
+        raise LedgerAmbiguousOutcome("injected_loss_and_ref_rewrite")
+    store.after = rewrite
+    # Characterization, not desired policy: recovery finds matching operation
+    # before checking ancestry; ordinary replay checks ancestry.
+    receipt = consume_approval(store,**args)
+    final = p7_1e_5_verify(store,args,receipt)
+    assert receipt.recovered_after_ambiguous_outcome
+    assert not store.is_descendant(original.commit_sha,final.commit_sha)
+    assert store.oid("rev-list","--count",final.commit_sha) == "1"
+    assert len(verify_snapshot(final,args["policy"]).ordered_events) == 2
+    with pytest.raises(ApprovalConsumptionError,match="ledger_ref_not_descendant_of_original_expected_tip"):
+        consume_approval(store,**args)
+    assert store.read_snapshot() == final and store.append_calls == 1
+    record_testsuite_property("oi10_p7_1e_5_non_descendant_recovery_contrast",json.dumps({
+        "signed_event_chain_valid":True,"git_ancestry_invalid":True,
+        "ambiguity_recovery_returns_non_authorizing_receipt":True,
+        "ordinary_idempotent_replay_refuses_same_ref":True,
+        "fixture_ref_rewrite_only":True,"authority_claims":False},sort_keys=True))
