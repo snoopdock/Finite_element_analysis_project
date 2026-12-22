@@ -11944,3 +11944,241 @@ def test_p7_1e_3_actual_networkx_type_equal_projection_mutation(record_testsuite
         "canonical_source_and_owned_bytes_unchanged": True, "query_and_parity_accepted": True,
         "returned_canonical_evidence_unchanged": True, "unequal_mutation_refused": True,
         "restored_control": True, "no_production_authority_claim": True}, sort_keys=True))
+
+
+# P7.1e.4: correspondence vs result truth, in isolated synthetic task-local
+# records only. No external approval, persistent publication, or production writes.
+P7_1E_4_SOURCE_PINS = {
+    "audit_engine.semantic_audit.evolution.intent_replay": "df5a3e31b5a49b14e40ab6285505004fc1d57a6e",
+    "audit_engine.semantic_audit.evolution.ordered_admission": "66a4d6791124b90d0b5b3e8355324a06a7d08593",
+    "audit_engine.semantic_audit.evolution.canonical_admission": "a00d11e723771afa337f8c5dc0266c7410810abd",
+    "audit_engine.semantic_audit.graph.analysis.intent_capture": "0cefbd2db01434192b028eea0705eb3286564406",
+    "audit_engine.semantic_audit.graph.analysis.ordered_capture": "669e3ccef1d456b5b11f665a866fb811ff0804ee",
+    "audit_engine.semantic_audit.graph.analysis.canonical_capture": "b0bd4fafeb9c583c3dac77e076206b8dedddd765",
+}
+P7_1E_4_REVISION = "e6cb32745c5c72792ef78b25e8505291c7db486e"
+
+
+def p7_1e_4_case():
+    import importlib
+    from audit_engine.semantic_audit.graph.analysis.context import SemanticContext
+    from audit_engine.semantic_audit.graph.queries import GraphQuery, QueryType
+    p7_1e_3_pin_sources()
+    for name, expected in P7_1E_4_SOURCE_PINS.items():
+        raw = Path(importlib.import_module(name).__file__).read_bytes()
+        assert hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() == expected
+    graph, rows = p7_1e_3_fixture(shared=False)
+    query = GraphQuery("p7.1e.4", QueryType.DEPENDENCY, ["a"],
+                       {"direction": "both", "relation_types": ["IMPORTS"], "max_depth": 1})
+    return graph, rows, query, SemanticContext()
+
+
+def p7_1e_4_wire(value):
+    # Independent canonical frame encoding: do not call production _wire or sha256.
+    return json.dumps(value, sort_keys=True, ensure_ascii=True,
+                      separators=(",", ":"), allow_nan=False).encode("ascii")
+
+
+def p7_1e_4_digest(value):
+    return hashlib.sha256(value).hexdigest()
+
+
+def p7_1e_4_oracle(result, rows):
+    # The e.3 independent fixture-ordinal oracle is unchanged. Check the
+    # dependency analyzer's public result, not a purported capture's self-report.
+    selected, _, stopped = p7_1e_3_expected(rows, "both")
+    expected = {step[5]: row for _, step, row in selected}
+    found = {"b", "c"}
+    evidence = result["evidence"]
+    actual = Counter(r["evidence_id"] for r in evidence)
+    return {
+        "discovered": set(result["discovered_entities"]) == found
+                      and len(result["discovered_entities"]) == len(found),
+        "examined": type(result["metadata"]["examined_edges"]) is int
+                    and result["metadata"]["examined_edges"] == len(selected),
+        "evidence_ids": actual == Counter(expected.keys()),
+        "evidence_bytes": all(r["evidence_id"] in expected and p7_1e_4_wire(r["provenance"])
+            == p7_1e_4_wire({"edge_attributes": expected[r["evidence_id"]]["attributes"],
+                              "edge_metadata": expected[r["evidence_id"]]["metadata"]})
+            for r in evidence),
+        "status": result["status"] == "completed" and not stopped,
+    }
+
+
+def p7_1e_4_mutate(bundle, kind, *, reseal):
+    from copy import deepcopy
+    changed = deepcopy(bundle)
+    result = changed["result"]
+    if kind == "discovered":
+        result["discovered_entities"] = ["b", "isolated"]
+    elif kind == "examined":
+        result["metadata"]["examined_edges"] = 4
+    elif kind == "evidence_ids":
+        result["evidence"].pop()
+    elif kind == "scope":
+        result["source_entities"] = ["isolated"]
+    else:
+        raise AssertionError(kind)
+    if reseal:
+        changed["receipt"]["result_sha256"] = p7_1e_4_digest(p7_1e_4_wire(result))
+    return changed
+
+
+def test_p7_1e_4_actual_v2_correspondence_vs_oracle(record_testsuite_property):
+    from audit_engine.semantic_audit.graph.analysis import intent_capture as v2
+    from audit_engine.semantic_audit.evolution.intent_replay import (
+        encode_bundle, read_bundle, CaptureAdmissionError,
+    )
+    import pytest
+    graph, rows, query, context = p7_1e_4_case()
+    cells = []
+    for backend in ("reference", "networkx"):
+        capture = v2.capture_analysis(graph, query, semantic_context=context, backend=backend)
+        raw = encode_bundle(capture)
+        bundle = json.loads(raw)
+        assert p7_1e_4_wire(bundle) == raw
+        anchor = p7_1e_4_digest(capture.receipt_bytes)
+        assert anchor == capture.receipt_sha256
+        args = dict(predecessor_graph=graph, predecessor_context=context)
+        assert read_bundle(raw, expected_receipt_sha256=anchor, **args) == capture
+        assert all(p7_1e_4_oracle(bundle["result"], rows).values())
+        for kind in ("discovered", "examined", "evidence_ids"):
+            stale = p7_1e_4_mutate(bundle, kind, reseal=False)
+            with pytest.raises(CaptureAdmissionError, match="^result_binding$"):
+                read_bundle(p7_1e_4_wire(stale), expected_receipt_sha256=anchor, **args)
+            changed = p7_1e_4_mutate(bundle, kind, reseal=True)
+            new_anchor = p7_1e_4_digest(p7_1e_4_wire(changed["receipt"]))
+            assert new_anchor != anchor
+            assert {k for k in bundle["receipt"] if bundle["receipt"][k] != changed["receipt"][k]} == {
+                "result_sha256"}
+            with pytest.raises(CaptureAdmissionError, match="^receipt_digest$"):
+                read_bundle(p7_1e_4_wire(changed), expected_receipt_sha256=anchor, **args)
+            # Supplied test digest is deliberately *not* an independent trust decision.
+            observed = read_bundle(p7_1e_4_wire(changed), expected_receipt_sha256=new_anchor, **args)
+            assert observed.result_bytes == p7_1e_4_wire(changed["result"])
+            verdict = p7_1e_4_oracle(json.loads(observed.result_bytes), rows)
+            assert {k for k, ok in verdict.items() if not ok} == {kind}
+            assert changed["receipt"]["publication_authorized"] is False
+            assert changed["receipt"]["producer_authenticated"] is False
+            cells.append([backend, kind, "stale_result_refused", "old_receipt_refused",
+                          "new_test_digest_correspondence_accepted", "independent_oracle_refused"])
+        bad = p7_1e_4_mutate(bundle, "scope", reseal=True)
+        with pytest.raises(CaptureAdmissionError, match="^result_scope$"):
+            read_bundle(p7_1e_4_wire(bad),
+                expected_receipt_sha256=p7_1e_4_digest(p7_1e_4_wire(bad["receipt"])), **args)
+        assert encode_bundle(capture) == raw
+    record_testsuite_property("oi10_p7_1e_4_v2_result_correspondence", json.dumps({
+        "source_pins": P7_1E_4_SOURCE_PINS, "actual_producers": ["reference", "networkx"],
+        "cells": cells, "resealed_wrong_source_refused": 2, "authority_claims": False},
+        sort_keys=True))
+
+
+def test_p7_1e_4_actual_ordered_canonical_nested_correspondence(record_testsuite_property):
+    from copy import deepcopy
+    from audit_engine.semantic_audit.graph.analysis.ordered_capture import capture_ordered, OrderedBindingError
+    from audit_engine.semantic_audit.graph.analysis.canonical_capture import capture_canonical
+    from audit_engine.semantic_audit.evolution.ordered_admission import read_ordered
+    from audit_engine.semantic_audit.evolution.canonical_admission import read_canonical
+    import pytest
+    graph, rows, query, context = p7_1e_4_case()
+    args = dict(semantic_context=context, backend="reference", producer_revision=P7_1E_4_REVISION)
+    read_args = dict(graph=graph, query=query, **args)
+    raw = capture_ordered(graph, query, **args)
+    original = json.loads(raw)
+    anchor = p7_1e_4_digest(raw)
+    pristine = read_ordered(raw, expected_sha256=anchor, **read_args)
+    assert all(p7_1e_4_oracle(json.loads(pristine.capture.result_bytes), rows).values())
+    changed = deepcopy(original)
+    changed["capture"] = p7_1e_4_mutate(original["capture"], "evidence_ids", reseal=True)
+    altered = p7_1e_4_wire(changed)
+    assert changed["binding"] == original["binding"] and changed["binding_sha256"] == original["binding_sha256"]
+    with pytest.raises(OrderedBindingError, match="^envelope_digest$"):
+        read_ordered(altered, expected_sha256=anchor, **read_args)
+    correspondence = read_ordered(altered, expected_sha256=p7_1e_4_digest(altered), **read_args)
+    assert correspondence.binding_sha256 == pristine.binding_sha256
+    assert {k for k, ok in p7_1e_4_oracle(json.loads(correspondence.capture.result_bytes), rows).items()
+            if not ok} == {"evidence_ids"}
+    assert not correspondence.publication_authorized and not correspondence.reuse_authorized
+    assert not correspondence.producer_authenticated
+    wrong = deepcopy(changed)
+    wrong["binding"]["ordered_graph_sha256"] = "0"*64
+    wrong["binding_sha256"] = p7_1e_4_digest(p7_1e_4_wire(wrong["binding"]))
+    wrong_raw = p7_1e_4_wire(wrong)
+    with pytest.raises(OrderedBindingError, match="^execution_binding$"):
+        read_ordered(wrong_raw, expected_sha256=p7_1e_4_digest(wrong_raw), **read_args)
+    canonical_raw = capture_canonical(graph, query, **args)
+    canonical = json.loads(canonical_raw)
+    pristine_canonical = read_canonical(canonical_raw,
+        expected_sha256=p7_1e_4_digest(canonical_raw), **read_args)
+    assert all(p7_1e_4_oracle(json.loads(pristine_canonical.ordered.capture.result_bytes), rows).values())
+    changed_canonical = deepcopy(canonical)
+    changed_canonical["ordered_capture"]["capture"] = p7_1e_4_mutate(
+        canonical["ordered_capture"]["capture"], "discovered", reseal=True)
+    stale_nested = p7_1e_4_wire(changed_canonical)
+    with pytest.raises(OrderedBindingError, match="^canonical_nested_digest$"):
+        read_canonical(stale_nested, expected_sha256=p7_1e_4_digest(stale_nested), **read_args)
+    changed_canonical["ordered_capture_sha256"] = p7_1e_4_digest(
+        p7_1e_4_wire(changed_canonical["ordered_capture"]))
+    changed_raw = p7_1e_4_wire(changed_canonical)
+    assert changed_canonical["source_binding"] == canonical["source_binding"]
+    assert changed_canonical["computation"] == canonical["computation"]
+    modified = read_canonical(changed_raw, expected_sha256=p7_1e_4_digest(changed_raw), **read_args)
+    assert modified.computation_sha256 == pristine_canonical.computation_sha256
+    assert {k for k, ok in p7_1e_4_oracle(json.loads(modified.ordered.capture.result_bytes), rows).items()
+            if not ok} == {"discovered"}
+    assert not modified.publication_authorized and not modified.reuse_authorized
+    assert not modified.producer_authenticated
+    record_testsuite_property("oi10_p7_1e_4_nested_correspondence", json.dumps({
+        "actual_ordered_and_canonical_producers": True, "old_envelope_digest_refused": True,
+        "resealed_wrong_binding_refused": True, "old_nested_digest_refused": True,
+        "ordered_resealed_missing_evidence_read": True, "canonical_resealed_discovery_read": True,
+        "independent_oracle_distinguishes_both": True, "authority_claims": False}, sort_keys=True))
+
+
+def test_p7_1e_4_actual_task_local_catalog_and_replay(record_testsuite_property):
+    from audit_engine.semantic_audit.graph.analysis import intent_capture as v2
+    from audit_engine.semantic_audit.evolution.intent_replay import (
+        encode_bundle, CaptureCatalog, CaptureAdmissionError, replay_capture, CaptureReplayStatus,
+    )
+    import pytest
+    graph, rows, query, context = p7_1e_4_case()
+    capture = v2.capture_analysis(graph, query, semantic_context=context, backend="reference")
+    raw = encode_bundle(capture)
+    bundle = json.loads(raw)
+    assert all(p7_1e_4_oracle(bundle["result"], rows).values())
+    original_anchor = p7_1e_4_digest(capture.receipt_bytes)
+    changed = p7_1e_4_mutate(bundle, "examined", reseal=True)
+    changed_raw = p7_1e_4_wire(changed)
+    changed_anchor = p7_1e_4_digest(p7_1e_4_wire(changed["receipt"]))
+    args = dict(predecessor_graph=graph, predecessor_context=context)
+    catalog = CaptureCatalog([original_anchor])
+    assert catalog.admit(raw, expected_receipt_sha256=original_anchor, **args) == original_anchor
+    with pytest.raises(CaptureAdmissionError, match="^unapproved_receipt$"):
+        catalog.admit(changed_raw, expected_receipt_sha256=changed_anchor, **args)
+    assert len(catalog) == 1 and catalog.get(changed_anchor) is None
+    collision = CaptureCatalog([original_anchor, changed_anchor])
+    collision.admit(raw, expected_receipt_sha256=original_anchor, **args)
+    with pytest.raises(CaptureAdmissionError, match="^attempt_collision$"):
+        collision.admit(changed_raw, expected_receipt_sha256=changed_anchor, **args)
+    assert len(collision) == 1 and collision.get(original_anchor) == capture
+    # A separate synthetic allowlist explicitly stipulates trust for this
+    # fixture digest. No external authority supplied or invoked.
+    fixture = CaptureCatalog([changed_anchor])
+    fixture.admit(changed_raw, expected_receipt_sha256=changed_anchor, **args)
+    assert not p7_1e_4_oracle(json.loads(fixture.get(changed_anchor).result_bytes), rows)["examined"]
+    outcome = replay_capture(fixture, changed_anchor, **args, successor_graph=graph,
+                             successor_context=context, backend="reference")
+    assert outcome.status is CaptureReplayStatus.REPLAYED and outcome.succeeded
+    assert outcome.capture is not None
+    assert all(p7_1e_4_oracle(json.loads(outcome.capture.result_bytes), rows).values())
+    assert json.loads(outcome.capture.receipt_bytes)["attempt_id"] != changed["receipt"]["attempt_id"]
+    assert outcome.capture.receipt_sha256 != changed_anchor
+    assert len(fixture) == 1 and fixture.get(outcome.capture.receipt_sha256) is None
+    assert outcome.to_dict()["publication_authorized"] is False
+    assert outcome.to_dict()["incremental_coverage_established"] is False
+    record_testsuite_property("oi10_p7_1e_4_catalog_replay_boundary", json.dumps({
+        "fixture_allowlist_only": True, "unapproved_digest_refused": True,
+        "same_attempt_collision_refused": True, "explicit_fixture_digest_read": True,
+        "independent_replay_restores_exact_oracle": True,
+        "new_attempt_not_auto_admitted": True, "publication_or_incremental_authority": False},
+        sort_keys=True))
