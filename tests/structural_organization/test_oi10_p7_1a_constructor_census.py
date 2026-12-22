@@ -519,7 +519,10 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards, external_summary, external_shards, original_summary, original_shards = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards, external_summary, external_shards, original_summary, original_shards, reconcile_summary, reconcile_shards = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_32_reconciliation_summary", json.dumps(reconcile_summary, sort_keys=True, separators=(",",":"), ensure_ascii=True))
+    for i, shard in enumerate(reconcile_shards):
+        record_testsuite_property("oi10_p7_1d_32_reconciliation_transport_%02d" % i, shard)
     record_testsuite_property("oi10_p7_1d_31_original_summary", json.dumps(original_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     for i, shard in enumerate(original_shards):
         record_testsuite_property("oi10_p7_1d_31_original_transport_%02d" % i, shard)
@@ -1687,7 +1690,8 @@ def verify_p7_1c_alias_population(root, mutation):
     residual_summary, residual_shards = p7_1d_29_evidence(class_catalogs, all_class_shards, nested_shards, objects)
     external_summary, external_shards = p7_1d_30_evidence(class_catalogs, residual_shards, objects)
     original_summary, original_shards = p7_1d_31_evidence(root, class_catalogs, residual_shards, objects)
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards, external_summary, external_shards, original_summary, original_shards
+    reconcile_summary, reconcile_shards = p7_1d_32_evidence(class_catalogs, all_class_shards, nested_shards, residual_shards, external_shards, original_shards, external_summary, original_summary)
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards, external_summary, external_shards, original_summary, original_shards, reconcile_summary, reconcile_shards
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -10514,4 +10518,216 @@ def p7_1d_31_evidence(root,catalogs,residual_shards,objects):
             "deferred_native_cases":2,"selected_pytest_nodes":nodes,"runtime_observation":observed,
             "input_hashes":hashes,"output_hash":triage_digest(payload),"historical_edges_promoted":0,
             "scope":"finite original-context class construction and observed Python method calls; two explicit mocked external boundaries; one explicitly historical source context (not current runtime evidence)",
+            "shard_sha256":[json.loads(e)["sha256"] for e in shards]},shards
+
+
+P7_1D_32_INPUT_HASHES = ['19f52c329c5e74f0985d745bc9df40822809ad9cc958a30bceb1e4181f10121e', '9380ac31f29e72db73691f1cd948edfd3c36be0e2b90cf17623de6f1fc5114fd', 'da651e736566230e45beaa9340fba005ef63a101519f67c19c401305bf140ecd', 'aeb6cb1405e57e1e92eb6ecc1e148c9f1da3d7238acd36394763314a4d65bd92', '825673865242ae24c9912dc874502fb123675beffe71490c6bda8b044592a511', 'a4112170c991f515428a54343a4d59afe4d1484a43254f2af6f4cdb4685dec2d']
+P7_1D_32_COUNTS = {'non_nested_static_only': 942, 'class_creation_events': 29, 'observed_member_pairs': 16, 'source_declared_member_candidates': 9, 'runtime_member_without_direct_declaration': 7, 'matching_isolated_mros': 16, 'nested_constructor_spelling_sites': 84, 'nested_method_spelling_sites': 28, 'current_original_context': 15, 'current_mocked_external_context': 2, 'nested_lexical_only': 74, 'historical_original_context': 1, 'native_context_deferred': 2, 'ancestor_identity_observed_only': 4}
+P7_1D_32_OUTPUT_HASH = '8e72e87815c99565f024add6e40f57272074129eebfc3eaff6ec602eed2e3fbd'
+
+# P7.1d.32: join existing evidence instead of adding another runtime campaign.
+def p7_1d_32_module_matches(path, module):
+    whole=path[:-3].replace("/",".")
+    # Pytest and the regression campaign load these source modules by basename.
+    return module==whole or (path.startswith(("tests/","docs/")) and module==whole.rsplit(".",1)[-1])
+
+
+def p7_1d_32_mro(catalogs,key,case,observed,isolated):
+    fi,ci=key
+    path,_,classes=catalogs[fi]
+    cls=classes[ci]
+    actual=observed[3]
+    assert observed[:2]==list(key) and type(observed[2]) is int and observed[2]>0
+    assert case["path"]==path and case["line"]==cls[0][1] and case["name"]==cls[1]
+    assert p7_1d_32_module_matches(path,actual[0][0])
+    assert actual[0][1]==case["owner"]+".<locals>."+cls[1]
+    assert actual[-1]==["builtins","object"]
+    assert len({tuple(x) for x in actual})==len(actual)
+    refs=[list(key)]
+    if isolated is None:
+        assert actual[1:]==[["builtins","object"]] and case["base"]==["builtins","object"]
+        refs.append(None)
+    else:
+        assert isolated[:2]==list(key)
+        reference=isolated[2]
+        assert len(reference)==len(actual)
+        assert reference[0]==["p7_1d_30_file_"+str(fi),cls[1]]
+        for expected,seen in zip(reference[1:],actual[1:]):
+            module,name=expected
+            if module.startswith("p7_1d_30_file_"):
+                ai=int(module.rsplit("_",1)[-1])
+                ap,_,ac=catalogs[ai]
+                choices=[i for i,c in enumerate(ac) if c[1]==name and not c[2]]
+                assert len(choices)==1 and seen[1]==name and p7_1d_32_module_matches(ap,seen[0])
+                refs.append([ai,choices[0]])
+            else:
+                # External and builtin ancestors are compared as observed,
+                # not reinterpreted using import spelling alone.
+                assert seen==expected
+                refs.append(None)
+    return [[*entry,ref] for entry,ref in zip(actual,refs)]
+
+
+def p7_1d_32_methods(catalogs,mro,methods):
+    owners={tuple(row[:2]):row[2] for row in mro}
+    assert len(owners)==len(mro)
+    assert methods==sorted(methods) and len({tuple(m) for m in methods})==len(methods)
+    result=[]
+    for module,owner,name in methods:
+        assert (module,owner) in owners
+        ref=owners[module,owner]
+        # No AST declaration claim for external members or synthesized methods.
+        if ref is None:
+            result.append([module,owner,name,"external_owner",None])
+            continue
+        fi,ci=ref
+        declared=[i for i,m in enumerate(catalogs[fi][2][ci][6]) if m[1]==name]
+        if len(declared)==1:
+            disposition="unique_direct_method_declaration_spelling"
+            target=[fi,ci,declared[0]]
+        else:
+            disposition="runtime_member_without_unique_direct_declaration"
+            target=None
+        result.append([module,owner,name,disposition,target])
+    return result
+
+
+def p7_1d_32_join(catalogs,all_class,nested,residual,external,original,isolated_summary,original_summary):
+    assert len(catalogs)==len(all_class)==len(nested)==len(residual)==len(external)==len(original)==1465
+    assert len({r[0] for r in catalogs})==1465
+    iso_rows=isolated_summary["runtime_observation"]["observed_mros"]
+    iso={tuple(r[:2]):r for r in iso_rows}
+    obs=original_summary["runtime_observation"]
+    runtime={tuple(r[:2]):r for r in obs["rows"]}
+    contexts=obs["contexts"]
+    current={tuple(k) for k in contexts["current"]["observed_case_keys"]}
+    historic={tuple(k) for k in contexts["historical"]["observed_case_keys"]}
+    assert len(iso)==len(iso_rows)==16 and len(runtime)==len(obs["rows"])==18
+    assert len(current)==17 and historic=={(1227,1)}
+    assert not current&historic and current|historic==set(runtime) and set(iso)<=current
+    assert contexts["historical"]["commit"]==P7_1D_31A_COMMIT and contexts["historical"]["tree"]==P7_1D_31A_TREE
+    assert contexts["historical"]["tracked_leaves"]==2581
+    assert contexts["historical"]["capsule_sha256"]==P7_1D_31A_CAPSULE_SHA256
+    assert sorted(contexts["current"]["nodes"]+contexts["historical"]["nodes"])==obs["passed"]==original_summary["selected_pytest_nodes"]
+    assert contexts["historical"]["nodes"]==[P7_1D_31A_NODE]
+    assert isolated_summary["runtime_observation"]["implementation"]==obs["implementation"]=="cpython"
+
+    payload=[];ancestors={};seen=set();isoseen=set();counts=Counter()
+    for fi,(cat,ac,scope,res,ext,ori) in enumerate(zip(catalogs,all_class,nested,residual,external,original)):
+        assert cat[:2]==ac[:2]==scope[:2]==res[:2]==ext[:2]==ori[:2]
+        classes=cat[2]
+        assert [x[0] for x in ac[4]]==list(range(len(classes)))
+        ns=[ci for ci,c in enumerate(classes) if c[2]]
+        assert all([x[0] for x in r[2]]==ns for r in (scope,res,ext,ori))
+        lookup={r[0]:(r,s,t,u) for r,s,t,u in zip(scope[2],res[2],ext[2],ori[2])}
+        out=[]
+        for ci,c in enumerate(classes):
+            key=fi,ci
+            state=ac[4][ci][1]
+            detail=None
+            tier="non_nested_static_only"
+            if ci in lookup:
+                n,r,e,o=lookup[ci]
+                assert n[1]==c[0] and r[:2]==e[:2]==o[:2]
+                case,observed=o[2:]
+                assert (observed is not None)==(key in runtime)
+                assert (e[2] is not None)==(key in iso)
+                if e[2] is not None:
+                    assert e[2][:2]==list(key) and e[2][-2:]==[True,True]
+                    isoseen.add(key)
+                if observed is None:
+                    if case is None:
+                        assert r[1]=="preserved_prior_lexical_candidate"
+                        tier="nested_lexical_only"
+                    else:
+                        assert case["lane"]=="deferred_native"
+                        tier="native_context_deferred"
+                    detail=[r[1],n[8],n[9],e[2],None]
+                else:
+                    assert case is not None and observed==runtime[key]
+                    assert (case["fi"],case["ci"])==key
+                    tier=("historical_original_context" if key in historic else
+                          "current_mocked_external_context" if case["lane"]=="mocked_external" else
+                          "current_original_context")
+                    if key in historic:assert case["lane"]=="pytest"
+                    else:assert case["lane"] in {"pytest","direct","mocked_external"}
+                    mro=p7_1d_32_mro(catalogs,key,case,observed,iso.get(key))
+                    if e[2] is not None and isinstance(e[2][2],list):
+                        assert mro[1][2]==e[2][2]
+                    methods=p7_1d_32_methods(catalogs,mro,observed[4])
+                    for v in mro[1:]:
+                        if v[2] is not None:ancestors.setdefault(tuple(v[2]),[]).append([fi,ci,tier])
+                    counts["class_creation_events"]+=observed[2]
+                    counts["observed_member_pairs"]+=len(methods)
+                    counts["source_declared_member_candidates"]+=sum(m[4] is not None for m in methods)
+                    counts["runtime_member_without_direct_declaration"]+=sum(m[3]=="runtime_member_without_unique_direct_declaration" for m in methods)
+                    counts["matching_isolated_mros"]+=int(key in iso)
+                    seen.add(key)
+                    detail=[r[1],n[8],n[9],e[2],[case["lane"],observed[2],mro,methods]]
+                counts["nested_constructor_spelling_sites"]+=len(n[8])
+                counts["nested_method_spelling_sites"]+=len(n[9])
+            counts[tier]+=1
+            out.append([ci,c[0],state,tier,detail,[]])
+        payload.append([*cat[:2],out])
+    assert seen==set(runtime) and isoseen==set(iso)
+    for (fi,ci),uses in sorted(ancestors.items()):
+        row=payload[fi][2][ci]
+        assert row[3]=="non_nested_static_only" and not row[5]
+        row[3]="ancestor_identity_observed_only"
+        row[5]=sorted(uses)
+        counts["non_nested_static_only"]-=1
+        counts["ancestor_identity_observed_only"]+=1
+    assert sum(len(r[2]) for r in payload)==1040
+    assert len(ancestors)==4
+    return payload,dict(counts)
+
+
+def test_p7_1d_32_owner_identity_not_name_only():
+    cat=[["package/a.py","a",[[[ "ClassDef",1,0,2,0],"Ancestor",[],[],[],[],[[["FunctionDef",2,1,2,9],"method","FunctionDef",[]]]]]]]
+    mro=[["package.a","Ancestor",[0,0]],["builtins","object",None]]
+    assert p7_1d_32_methods(cat,mro,[["package.a","Ancestor","method"]])[0][-1]==[0,0,0]
+    try:p7_1d_32_methods(cat,mro,[["other.a","Ancestor","method"]])
+    except AssertionError:pass
+    else:raise AssertionError("method owner name alone admitted")
+
+
+def test_p7_1d_32_generated_member_not_static_declaration():
+    cat=[["a.py","a",[[["ClassDef",1,0,2,0],"A",[],[],["dataclass"],[],[]]]]]
+    mro=[["a","A",[0,0]],["builtins","object",None]]
+    assert p7_1d_32_methods(cat,mro,[["a","A","__init__"]])[0][-2:]==[
+        "runtime_member_without_unique_direct_declaration",None]
+
+
+def test_p7_1d_32_mro_external_identity_mismatch():
+    cat=[["a.py","a",[[["ClassDef",3,0,4,0],"Child",[["FunctionDef",1,0]],[],[],[],[]]]]]
+    case={"path":"a.py","line":3,"name":"Child","owner":"owner","base":["builtins","int"]}
+    actual=[0,0,1,[["a","owner.<locals>.Child"],["builtins","int"],["builtins","object"]],[]]
+    isolated=[0,0,[["p7_1d_30_file_0","Child"],["builtins","int"],["builtins","object"]],"type"]
+    assert len(p7_1d_32_mro(cat,(0,0),case,actual,isolated))==3
+    actual[3][1]=["other","int"]
+    try:p7_1d_32_mro(cat,(0,0),case,actual,isolated)
+    except AssertionError:pass
+    else:raise AssertionError("external MRO module change admitted")
+
+
+def p7_1d_32_evidence(catalogs,all_class_shards,nested_shards,residual_shards,external_shards,original_shards,external_summary,original_summary):
+    def unpack(shards):
+        return [r for s in shards for r in json.loads(decode_mutation_transport(json.loads(s)))]
+    sources=[unpack(s) for s in (all_class_shards,nested_shards,residual_shards,external_shards,original_shards)]
+    hashes=[triage_digest(v) for v in (catalogs,*sources)]
+    assert hashes==P7_1D_32_INPUT_HASHES
+    payload,counts=p7_1d_32_join(catalogs,*sources,external_summary,original_summary)
+    assert counts==P7_1D_32_COUNTS
+    assert triage_digest(payload)==P7_1D_32_OUTPUT_HASH
+    shards=[];recovered=[]
+    for i in range(0,len(payload),100):
+        raw=json.dumps(payload[i:i+100],ensure_ascii=True,separators=(",",":")).encode("ascii")
+        e=encode_mutation_transport(raw);assert decode_mutation_transport(e)==raw
+        recovered.extend(json.loads(raw));shards.append(json.dumps(e,sort_keys=True,separators=(",",":")))
+    assert recovered==payload and len(shards)==15
+    return {"schema":"ae46/p7.1d.32/class-runtime-evidence-crosswalk/v1",
+            "files":1465,"catalog_classes":1040,"nested_classes":94,"counts":counts,
+            "input_hashes":hashes,"output_hash":P7_1D_32_OUTPUT_HASH,
+            "scope":"disjoint observed contexts, ancestor identity only, and preserved static candidates; method references are declaration spelling matches, not call-site proof",
+            "historical_edges_promoted":0,"static_call_sites_promoted":0,
             "shard_sha256":[json.loads(e)["sha256"] for e in shards]},shards
