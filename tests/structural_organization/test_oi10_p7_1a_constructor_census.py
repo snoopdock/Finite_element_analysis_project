@@ -479,6 +479,12 @@ alias(a, b)
 
 
 def test_p7_1b_pinned_mutation_census(record_testsuite_property):
+    original_record=record_testsuite_property
+    captured={}
+    def record_testsuite_property(name,value):
+        if name.startswith("oi10_p7_1d_"):
+            p36_capture(captured,name,value)
+        original_record(name,value)
     report = mutation_inventory(ROOT)
     assert report["python_files"] == 1465
     assert report["commit"] == git(ROOT, "rev-parse", "HEAD").decode().strip()
@@ -641,6 +647,9 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
         "new_probe_files": 9, "new_targeted_slots": 11,
         "cumulative_targeted_slots": 28, "runtime_qualified_by_scope_record": 0,
     }, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    closure=p36_verify_cumulative(captured,p36_load_manifest(ROOT))
+    original_record("oi10_p7_1d_36_closure_summary",json.dumps(closure,sort_keys=True,separators=(",",":"),ensure_ascii=True))
+
 
 
 def test_p7_1b_git_tree_not_workspace_control(tmp_path):
@@ -3518,11 +3527,14 @@ def test_p7_1d_2a_adjacency_iterable_consumer_source_witnesses(record_testsuite_
     assert Counter(row[4] for row in observed) == {
         "list_materialization": 6, "tuple_materialization": 3,
         "direct_assignment_len_dependency": 1, "direct_assignment_len_index_dependency": 1}
-    record_testsuite_property("oi10_p7_1d_2a_adjacency_iterable_scope", json.dumps({
+    iterable_scope=json.dumps({
         "schema": "ae46/p7.1d.2a/adjacency-iterable-scope/v1", "rows": observed,
         "calls": 11, "files": 6, "source_ledger_sha256": P7_1D_2_LEDGER,
         "scope_sha256": triage_digest(observed), "production_iterable_contract_residual": True,
-    }, ensure_ascii=True, separators=(",", ":"), sort_keys=True))
+    }, ensure_ascii=True, separators=(",", ":"), sort_keys=True)
+    key="oi10_p7_1d_2a_adjacency_iterable_scope"
+    p36_verify_slice({key:iterable_scope},{key:p36_load_manifest(ROOT)["entries"][key]})
+    record_testsuite_property(key,iterable_scope)
 
 
 # P7.1d.3: lexical module path candidates, NOT Python import resolution.
@@ -11173,3 +11185,106 @@ def test_p7_1d_35_source_shape_rejected():
         try:p35_source_span(bad,1,2,"f")
         except AssertionError:pass
         else:raise AssertionError("unexpected expression qualified")
+
+
+# P7.1d.36: closure of the finite investigation, not authorization to refactor.
+P7_1D_36_MANIFEST = "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1d.36-Consolidated-Closure-51075962604.json"
+P7_1D_36_MANIFEST_SHA256 = "613c4706b4f9d868f4f737c241d3343e2f5931bb66206c3901bc09836109f420"
+P7_1D_36_SEPARATE = "oi10_p7_1d_2a_adjacency_iterable_scope"
+
+def p36_load_manifest(root):
+    raw=(root/P7_1D_36_MANIFEST).read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==P7_1D_36_MANIFEST_SHA256
+    result=json.loads(raw)
+    assert result["schema"]=="ae46/p7.1d.36/closure-evidence-index/v1"
+    return result
+
+
+def p36_capture(captured,name,value):
+    assert name not in captured, ("duplicate evidence property",name)
+    captured[name]=value
+
+
+def p36_commitment(name,value):
+    if "transport" in name:
+        raw=decode_mutation_transport(json.loads(value))
+        kind="transport"
+    else:
+        raw=json.dumps(json.loads(value),sort_keys=True,separators=(",",":"),ensure_ascii=True).encode("ascii")
+        kind="json"
+    return {"kind":kind,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+
+
+def p36_verify_slice(captured,expected):
+    assert set(captured)==set(expected), ("evidence membership",sorted(set(captured)^set(expected)))
+    for name,value in captured.items():
+        assert p36_commitment(name,value)==expected[name], ("evidence commitment mismatch",name)
+
+
+def p36_verify_cumulative(captured,manifest):
+    import re
+    entries=manifest["entries"]
+    assert len(entries)==390 and len(manifest["reverse"])==38
+    assert Counter(v["kind"] for v in entries.values())=={"transport":351,"json":39}
+    assert {int(re.match(r"oi10_p7_1d_(\d+)",k).group(1)) for k in entries}==set(range(1,36))
+    expected={k:v for k,v in entries.items() if k!=P7_1D_36_SEPARATE}
+    p36_verify_slice(captured,expected)
+    def read(suffix):return json.loads(captured["oi10_p7_1d_"+suffix])
+    boundary=read("1_boundary_summary")["totals"]
+    operations=read("2_operation_dispositions")
+    imports=read("6_complete_summary")
+    graph=read("6_expanded_graph_summary")
+    reach=read("7_expanded_reach_summary")
+    caller=read("11_caller_summary")
+    route=read("12_path_summary")["counts"]
+    classes=read("32_reconciliation_summary")["counts"]
+    provenance=read("33_provenance_summary")["counts"]
+    ownership=read("34_raw_owner_summary")
+    selected=read("35_super_call_summary")
+    assert boundary["files"]==imports["files"]==graph["vertices"]==reach["vertices"]==caller["vertices"]==1465
+    assert boundary["candidate_calls"]==operations["calls"]==sum(operations["counts"].values())==307
+    assert boundary["imports"]==imports["total_imports"]==sum(imports["roles"].values())==14219
+    assert graph["internal_occurrences"]+sum(graph["excluded_occurrences"].values())==14219
+    assert graph["arcs"]==reach["arcs"]==3519 and reach["reachable_pairs"]==35360
+    assert boundary["calls"]==caller["all_calls"]==115634
+    assert caller["candidate_calls"]==route["candidate_calls"]==route["supported_calls"]+route["no_supported_identity"]==5601
+    partition={k:classes[k] for k in ("non_nested_static_only","ancestor_identity_observed_only","nested_lexical_only","current_original_context","current_mocked_external_context","historical_original_context","native_context_deferred")}
+    assert sum(partition.values())==provenance["classes"]==1040
+    assert sum(partition[k] for k in ("nested_lexical_only","current_original_context","current_mocked_external_context","historical_original_context","native_context_deferred"))==94
+    assert provenance["dataclass_generated_init"]+provenance["python_function"]+provenance["property_getter"]==classes["observed_member_pairs"]==sum(ownership["counts"].values())==16
+    assert selected["observed_call_count"]==4 and ownership["counts"]["later_raw_name_owner"]==1
+    assert selected["predecessor_hash"]==ownership["output_hash"]
+    assert manifest["decision"]["authority"]=="HOLD" and manifest["decision"]["OI-10"]=="OPEN"
+    assert manifest["decision"]["runtime_graph_complete"] is False and manifest["decision"]["relocation_authorized"] is False
+    return {"schema":"ae46/p7.1d.36/bounded-closure/v1","manifest_sha256":P7_1D_36_MANIFEST_SHA256,
+            "cumulative_properties_verified":len(expected),"separate_iterable_property_expected":1,
+            "reverse_tree_properties_expected":38,"transport_properties":351,"class_partition":partition,
+            "source_snapshot":manifest["source"],"decision":manifest["decision"],
+            "scope":"closure of enumerated finite investigations; independent iterable and inverse checks remain separate; no production or relocation authority"}
+
+
+def test_p7_1d_36_manifest_membership_and_duplicate_controls():
+    key="oi10_p7_1d_1_example"
+    value='{"a":1}'
+    expected={key:p36_commitment(key,value)}
+    p36_verify_slice({key:value},expected)
+    for bad in ({},{key:value,"extra":value},{key:'{"a":2}'}):
+        try:p36_verify_slice(bad,expected)
+        except AssertionError:pass
+        else:raise AssertionError("invalid evidence index slice accepted")
+    captured={}
+    p36_capture(captured,key,value)
+    try:p36_capture(captured,key,value)
+    except AssertionError:pass
+    else:raise AssertionError("duplicate evidence property accepted")
+
+
+def test_p7_1d_36_transport_commitment_control():
+    key="oi10_p7_1d_1_example_transport"
+    value=json.dumps(encode_mutation_transport(b'["frozen"]'))
+    expected={key:p36_commitment(key,value)}
+    p36_verify_slice({key:value},expected)
+    changed=json.dumps(encode_mutation_transport(b'["changed"]'))
+    try:p36_verify_slice({key:changed},expected)
+    except AssertionError:pass
+    else:raise AssertionError("resealed changed transport accepted")

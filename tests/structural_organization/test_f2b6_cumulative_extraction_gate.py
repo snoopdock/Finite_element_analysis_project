@@ -2808,7 +2808,15 @@ OI10_P7_1D_35_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "7f13e9c8293086600fe203385f45f48f6a409742"
 }
 OI10_P7_1D_35_ADDITIONS = {'docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1d.35-Selected-Super-Call-Qualification-51071556379.md'}
-EXPECTED_ENTRY_COUNT = 2968
+OI10_P7_1D_36_PREDECESSOR_TREE = '8f3818dcbda9ffa5dd15a2a293c6227dfa7ef346'
+OI10_P7_1D_36_ORIGINALS = {
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "caff7cb9a3408b1e9fce599dc62a782192b07787",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "ea3e79ae2d0181b505b926381171448addd3d693",
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "365716c3f0c4cc78f6b9d31722a0b1bd49dfe499",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "6c03722ec1e8aec8a2b61bc10eba6d53c71665bc"
+}
+OI10_P7_1D_36_ADDITIONS = {'docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1d.36-Consolidated-Closure-51075962604.md', 'docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1d.36-Consolidated-Closure-51075962604.json'}
+EXPECTED_ENTRY_COUNT = 2970
 
 
 def blob_id(data):
@@ -2935,6 +2943,8 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
+    rows = restore_rows(rows, OI10_P7_1D_36_ORIGINALS, OI10_P7_1D_36_ADDITIONS)
+    assert git_tree(rows) == OI10_P7_1D_36_PREDECESSOR_TREE
     rows = restore_rows(rows, OI10_P7_1D_35_ORIGINALS, OI10_P7_1D_35_ADDITIONS)
     assert git_tree(rows) == OI10_P7_1D_35_PREDECESSOR_TREE
     rows = restore_rows(rows, OI10_P7_1D_34_ORIGINALS, OI10_P7_1D_34_ADDITIONS)
@@ -3432,9 +3442,17 @@ def f2k6b2d2b_historical_rows(measured_oi09_r2a, record_testsuite_property=lambd
 
 
 def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
+    original_record=record_testsuite_property
+    reverse_receipts={}
+    def record_testsuite_property(name,value):
+        if name.startswith("oi10_p7_1d_") and "reconstructed" in name and not name.startswith("oi10_p7_1d_36_"):
+            assert name not in reverse_receipts
+            reverse_receipts[name]=value
+        original_record(name,value)
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("oi10_p7_1d_36_reconstructed_p7_1d_35_tree", OI10_P7_1D_36_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1d_35_reconstructed_p7_1d_34_tree", OI10_P7_1D_35_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1d_34_reconstructed_p7_1d_33_tree", OI10_P7_1D_34_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1d_33_reconstructed_p7_1d_32_tree", OI10_P7_1D_33_PREDECESSOR_TREE)
@@ -3916,6 +3934,10 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
         "historical_f2c_entry_count": len(tested),
         "reconstructed_baseline_tree": BASELINE_TREE,
     }, sort_keys=True))
+    index_bytes=(ROOT/"docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1d.36-Consolidated-Closure-51075962604.json").read_bytes()
+    assert hashlib.sha256(index_bytes).hexdigest()=="613c4706b4f9d868f4f737c241d3343e2f5931bb66206c3901bc09836109f420"
+    assert reverse_receipts==json.loads(index_bytes)["reverse"] and len(reverse_receipts)==38
+
 
 
 @pytest.mark.parametrize("change", ["blob", "mode", "path", "extra", "removed"])
