@@ -13015,3 +13015,202 @@ def test_p7_1e_8_g4_equivalent_lexical_variants_not_canonical(record_testsuite_p
                       "stale_digest_refused":True,"resealed_noncanonical_refused":True})
     record_testsuite_property("oi10_p7_1e_8_g4_lexical_canonicality",json.dumps({
         "cells":cells,"original_source_unchanged":True,"authority_claims":False},sort_keys=True))
+
+# P7.1e.9: deterministic schedule hooks, original GE-02/AE32C publishers.
+P7_1E_9_PINS = {
+    "audit_engine.semantic_audit.graph.persistent_domain_state":"fd53ea65201ed5c8e87ffa893378a6ca0c4f837a",
+    "audit_engine.semantic_audit.graph.domain_integration":"0d83d6f1fb874e57c63e525721089ac2a1f27c1a",
+    "audit_engine.semantic_audit.ae32c.publication":"1dfcd59e64e91758af53aa435e6ce3607b0af030",
+    "graph_engine.model.semantic_graph":"b174b838bec42b8a34f721afc0b52ee8824dd975",
+}
+
+
+def p7_1e_9_pin_sources():
+    import importlib
+    for name,expected in P7_1E_9_PINS.items():
+        raw=Path(importlib.import_module(name).__file__).read_bytes()
+        assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==expected
+
+
+def p7_1e_9_read_head(root):
+    # Independent byte, content address and HEAD checksum oracle; do not
+    # infer semantic validity from successful hashes.
+    head_raw=(root/"HEAD.json").read_bytes()
+    head=json.loads(head_raw)
+    assert head_raw==p7_1e_8_wire(head)
+    assert hashlib.sha256(p7_1e_8_wire({k:v for k,v in head.items() if k!="head_sha256"})).hexdigest()==head["head_sha256"]
+    receipt_raw=(root/"commits"/(head["receipt_sha256"]+".json")).read_bytes()
+    assert hashlib.sha256(receipt_raw).hexdigest()==head["receipt_sha256"]
+    receipt=json.loads(receipt_raw)
+    snap_raw=(root/"objects"/(receipt["snapshot_object_sha256"]+".json")).read_bytes()
+    assert hashlib.sha256(snap_raw).hexdigest()==receipt["snapshot_object_sha256"]
+    snap=json.loads(snap_raw)
+    assert snap_raw==p7_1e_8_wire(snap)
+    calculated=hashlib.sha256(p7_1e_8_wire({k:v for k,v in snap.items() if k!="snapshot_sha256"})[:-1]).hexdigest()
+    assert snap["authoritative_mutation_permitted"] is False
+    assert snap["scientific_truth_established"] is False
+    return head,receipt,snap,calculated
+
+
+def test_p7_1e_9_ge02_mutation_between_validation_and_lock(tmp_path,monkeypatch,record_testsuite_property):
+    from contextlib import contextmanager
+    from audit_engine.semantic_audit.graph import persistent_domain_state as ge
+    import pytest
+    p7_1e_9_pin_sources()
+    cells=[]
+    for mutate in (False,True):
+        root=tmp_path/("changed" if mutate else "clean")
+        store=ge.PersistentDomainGraphStore(root)
+        view=p7_1e_8_view("before")
+        captured=json.loads(p7_1e_8_wire(view.snapshot()))
+        original=store._lock
+        hits=[]
+        @contextmanager
+        def scheduled():
+            with original():
+                hits.append("acquired_after_snapshot_validation")
+                if mutate:
+                    view.graph.get_node("a").attributes["name"]="after"
+                yield
+        with monkeypatch.context() as patch:
+            patch.setattr(store,"_lock",scheduled)
+            if mutate:
+                with pytest.raises(ge.GraphStoreError,match="^Persisted graph failed independent structural reconstruction$"):
+                    store.publish(view,expected_head=None)
+            else:
+                result=store.publish(view,expected_head=None)
+                assert result["generation"]==1 and result["changed"] is True
+        assert hits==["acquired_after_snapshot_validation"]
+        assert not (root/".publication.lock").exists()
+        head,receipt,snap,computed=p7_1e_9_read_head(root)
+        assert receipt["generation"]==1 and receipt["parent_receipt_sha256"] is None
+        assert receipt["transition_object_sha256"] is None
+        assert snap["snapshot_sha256"]==captured["snapshot_sha256"]
+        if mutate:
+            assert snap["graph"]["nodes"][0]["attributes"]["name"]=="after"
+            assert snap["graph_fingerprint"]==captured["graph_fingerprint"]
+            assert receipt["graph_fingerprint"]==view.fingerprint!=captured["graph_fingerprint"]
+            assert computed!=snap["snapshot_sha256"]
+            with pytest.raises(ge.GraphStoreError,match="^Persisted graph failed independent structural reconstruction$"):
+                store.current_view()
+            status="head_advanced_but_readback_refused"
+        else:
+            assert snap==captured and computed==snap["snapshot_sha256"]
+            assert store.current_view().snapshot()==captured and store.verify()["head"]==head["receipt_sha256"]
+            status="verified"
+        cells.append({"mutated":mutate,"schedule":hits,"head_present":True,
+                      "content_addresses_valid":True,"snapshot_digest_valid":computed==snap["snapshot_sha256"],
+                      "readback":status,"lock_released":True})
+    record_testsuite_property("oi10_p7_1e_9_ge02_capture_lock_mutation",json.dumps({
+        "pins":P7_1E_9_PINS,"cells":cells,"protected_action":False},sort_keys=True))
+
+
+def test_p7_1e_9_ge02_precommit_postcommit_response_loss(tmp_path,monkeypatch,record_testsuite_property):
+    from audit_engine.semantic_audit.graph import persistent_domain_state as ge
+    import pytest
+    p7_1e_9_pin_sources()
+    cells=[]
+    for after in (False,True):
+        root=tmp_path/("after" if after else "before")
+        store=ge.PersistentDomainGraphStore(root)
+        initial=store.publish(p7_1e_8_view("first"),expected_head=None)
+        old_head=(root/"HEAD.json").read_bytes()
+        candidate=p7_1e_8_view("second")
+        expected=json.loads(p7_1e_8_wire(candidate.snapshot()))
+        original=ge._replace_head
+        hits=[]
+        def fault(path,raw):
+            hits.append("before")
+            if after:
+                original(path,raw)
+                hits.append("after")
+            raise OSError("fixture response interruption")
+        with monkeypatch.context() as patch:
+            patch.setattr(ge,"_replace_head",fault)
+            with pytest.raises(OSError,match="^fixture response interruption$"):
+                store.publish(candidate,expected_head=initial["head"])
+        assert hits==(["before","after"] if after else ["before"])
+        assert not (root/".publication.lock").exists()
+        assert not list(root.glob(".head-*.tmp"))
+        assert len(list((root/"commits").glob("*.json")))==2
+        assert len(list((root/"objects").glob("*.json")))==2
+        assert len(list((root/"transitions").glob("*.json")))==1
+        state=store.verify()
+        assert state["generation"]==(2 if after else 1)
+        assert ((root/"HEAD.json").read_bytes()!=old_head) is after
+        if after:
+            assert store.current_view().snapshot()==expected
+            with pytest.raises(ge.GraphStoreError,match="^Stale graph-state expected HEAD$"):
+                store.publish(candidate,expected_head=initial["head"])
+            retry=store.publish(candidate,expected_head=state["head"])
+            assert retry["changed"] is False
+        else:
+            assert state["head"]==initial["head"]
+            retry=store.publish(candidate,expected_head=initial["head"])
+            assert retry["changed"] is True
+        head,receipt,snap,computed=p7_1e_9_read_head(root)
+        assert receipt["generation"]==2 and receipt["parent_receipt_sha256"]==initial["head"]
+        assert computed==snap["snapshot_sha256"] and snap==expected
+        assert store.verify()["commits_verified"]==2
+        assert len(list((root/"commits").glob("*.json")))==2
+        cells.append({"fault":"post_replace" if after else "pre_replace","schedule":hits,
+                      "generation_after_fault":state["generation"],"reachable_after_fault":state["commits_verified"],
+                      "retry_changed":retry["changed"],"verified_generation":2,"lock_released":True})
+    record_testsuite_property("oi10_p7_1e_9_ge02_commit_boundary",json.dumps({
+        "cells":cells,"actual_head_and_cas":True,"protected_action":False},sort_keys=True))
+
+
+def test_p7_1e_9_ae32c_validated_record_mutation(tmp_path,monkeypatch,record_testsuite_property):
+    from contextlib import contextmanager
+    from audit_engine.semantic_audit.ae32c import publication as pub
+    import pytest
+    p7_1e_9_pin_sources()
+    cells=[]
+    for mutate in (False,True):
+        path=tmp_path/("changed.json" if mutate else "clean.json")
+        record=pub.build_run_record(repository="fixture",source_revision="rev",source_snapshot_id="src",
+            graph_snapshot_id="graph-before",rule_registry_sha256="rules",finding_ledger_sha256="findings",
+            configuration_sha256="config",workflow_run_id=1,run_number=1,run_attempt=1,outcome="SUCCEEDED")
+        original_record=json.loads(p7_1e_8_wire(record))
+        original=pub._lock
+        hits=[]
+        @contextmanager
+        def scheduled(lockpath):
+            with original(lockpath):
+                hits.append("acquired_after_record_validation")
+                if mutate:
+                    record["graph_snapshot_id"]="graph-after"
+                yield
+        with monkeypatch.context() as patch:
+            patch.setattr(pub,"_lock",scheduled)
+            result=pub.publish_result(path,record,authorized_source_revision="rev")
+        assert hits==["acquired_after_record_validation"] and result["decision"]=="PUBLISHED"
+        assert not path.with_name(path.name+".lock").exists()
+        raw=path.read_bytes()
+        state=json.loads(raw)
+        assert raw==p7_1e_8_wire(state)
+        assert hashlib.sha256(p7_1e_8_wire({k:v for k,v in state.items() if k!="state_sha256"})).hexdigest()==state["state_sha256"]==result["state_sha256"]
+        current=state["current"]
+        assert current==state["history"][0]["record"] and len(state["history"])==1
+        assert current["record_sha256"]==original_record["record_sha256"]==result["current_record_sha256"]
+        exact=hashlib.sha256(p7_1e_8_wire({k:v for k,v in current.items() if k!="record_sha256"})).hexdigest()==current["record_sha256"]
+        assert exact is (not mutate)
+        if mutate:
+            assert current["graph_snapshot_id"]=="graph-after"
+            with pytest.raises(pub.PublicationError,match="^run_record_integrity_invalid$"):
+                pub.verify_run_record(current)
+            with pytest.raises(pub.PublicationError,match="^run_record_integrity_invalid$"):
+                pub.publish_result(path,original_record,authorized_source_revision="rev")
+            assert path.read_bytes()==raw
+        else:
+            assert current==original_record
+            pub.verify_run_record(current)
+            repeat=pub.publish_result(path,original_record,authorized_source_revision="rev")
+            assert repeat["decision"]=="REJECTED" and repeat["reason"]=="generation_not_strictly_monotonic"
+        assert not path.with_name(path.name+".lock").exists()
+        cells.append({"mutated":mutate,"schedule":hits,"decision":result["decision"],
+                      "outer_state_digest_valid":True,"inner_record_digest_valid":exact,
+                      "next_publication_refused":mutate,"lock_released":True})
+    record_testsuite_property("oi10_p7_1e_9_ae32c_record_lock_mutation",json.dumps({
+        "cells":cells,"actual_local_publication":True,"authorization_input_fixture_only":True,
+        "protected_action":False},sort_keys=True))
