@@ -519,7 +519,10 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards, external_summary, external_shards = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards, external_summary, external_shards, original_summary, original_shards = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_31_original_summary", json.dumps(original_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    for i, shard in enumerate(original_shards):
+        record_testsuite_property("oi10_p7_1d_31_original_transport_%02d" % i, shard)
     record_testsuite_property("oi10_p7_1d_30_external_summary", json.dumps(external_summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
     for i, shard in enumerate(external_shards):
         record_testsuite_property("oi10_p7_1d_30_external_transport_%02d" % i, shard)
@@ -1683,7 +1686,8 @@ def verify_p7_1c_alias_population(root, mutation):
     nested_summary, nested_shards = p7_1d_28_evidence(class_catalogs, all_class_shards, reexport_shards, assignment_shards, objects)
     residual_summary, residual_shards = p7_1d_29_evidence(class_catalogs, all_class_shards, nested_shards, objects)
     external_summary, external_shards = p7_1d_30_evidence(class_catalogs, residual_shards, objects)
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards, external_summary, external_shards
+    original_summary, original_shards = p7_1d_31_evidence(root, class_catalogs, residual_shards, objects)
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards, external_summary, external_shards, original_summary, original_shards
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -10105,3 +10109,274 @@ def p7_1d_30_evidence(catalogs,residual_shards,objects):
             "hash_order":["catalog","residual_review","cases","normalized_runtime_records","payload"],
             "original_module_runtime_binding_proven":False,"original_context_dispatch_proven":False,
             "historical_edges_promoted":0,"shard_sha256":[json.loads(e)["sha256"] for e in shards]},shards
+
+
+
+P7_1D_31_OBSERVER = r"""
+import builtins, contextlib, pathlib, sys, types
+
+class Observer:
+    def __init__(self,root,cases,resolve_base):
+        self.root=pathlib.Path(root).resolve()
+        self.cases={(str(self.root/c["path"]),c["line"],c["name"]):c for c in cases if c["lane"]!="deferred_native"}
+        self.resolve_base=resolve_base
+        self.events={}
+        self.receivers={}
+    @contextlib.contextmanager
+    def observe(self):
+        original=builtins.__build_class__
+        oldprofile=sys.getprofile()
+        assert oldprofile is None
+        def build(fn,name,*bases,**kwargs):
+            result=original(fn,name,*bases,**kwargs)
+            code=fn.__code__
+            case=self.cases.get((code.co_filename,code.co_firstlineno,name))
+            if case is not None:
+                base=self.resolve_base(case)
+                assert result.__bases__==(base,) and result.__mro__==(result,*base.__mro__)
+                assert result.__qualname__==case["owner"]+".<locals>."+name
+                key=(case["fi"],case["ci"])
+                event=self.events.setdefault(key,{"creations":0,"mro":[[v.__module__,v.__qualname__] for v in result.__mro__],"methods":set()})
+                assert event["mro"]==[[v.__module__,v.__qualname__] for v in result.__mro__]
+                event["creations"]+=1
+                codes={}
+                for cls in result.__mro__:
+                    for method,value in vars(cls).items():
+                        if isinstance(value,property): value=value.fget
+                        if isinstance(value,types.FunctionType):
+                            codes[value.__code__]=[cls.__module__,cls.__qualname__,method]
+                self.receivers[id(result)]=(result,key,codes)
+            return result
+        def profile(frame,event,arg):
+            if event!="call":return
+            code=frame.f_code
+            if not code.co_varnames or not code.co_argcount:return
+            # Only record methods of registered actual class objects. No descriptor lookup.
+            if code not in self.codes:return
+            selfobj=frame.f_locals.get(code.co_varnames[0])
+            entry=self.receivers.get(id(type(selfobj)))
+            if entry is not None and entry[0] is type(selfobj) and code in entry[2]:
+                self.events[entry[1]]["methods"].add(tuple(entry[2][code]))
+        # Update code filter immediately after class creation; use event-local
+        # member code identities rather than names for profile attribution.
+        self.codes=set()
+        def wrapped(fn,name,*bases,**kwargs):
+            result=build(fn,name,*bases,**kwargs)
+            entry=self.receivers.get(id(result))
+            if entry is not None:self.codes.update(entry[2])
+            return result
+        try:
+            builtins.__build_class__=wrapped
+            sys.setprofile(profile)
+            yield
+        finally:
+            sys.setprofile(oldprofile)
+            builtins.__build_class__=original
+    def rows(self):
+        return [[*key,event["creations"],event["mro"],[list(v) for v in sorted(event["methods"])]] for key,event in sorted(self.events.items())]
+"""
+
+P7_1D_31_CHILD = r"""
+import ctypes, importlib, io, json, pathlib, sys, urllib.request
+from unittest.mock import patch
+import pytest
+from contextlib import redirect_stdout
+data=json.load(sys.stdin);root=pathlib.Path(data["root"]).resolve()
+sys.path[:0]=[str(root),str(root/"tests/structural_organization"),str(root/"docs/audit-engine/regression-campaign")]
+sys.dont_write_bytecode=True
+def base(case):
+    owner,name=case["base"]
+    return getattr(importlib.import_module(owner),name)
+observer=Observer(root,data["cases"],base)
+
+# Direct original-context calls; two are explicit external-interface seams.
+with redirect_stdout(sys.stderr):
+    controller=importlib.import_module("audit_engine.semantic_audit.ae29.controller")
+    evidence=importlib.import_module("audit_engine.semantic_audit.ae32b.evidence_tools")
+    reps=importlib.import_module("profile_p6f4e_representations")
+    neutral=importlib.import_module("graph_engine.model.snapshot_integrity")
+    publisher=importlib.import_module("tools.ae32c_trusted_publisher")
+    with observer.observe():
+        stub=controller._snapshot_stub("p7.1d.31-digest")
+        assert stub.snapshot_sha256=="p7.1d.31-digest" and dict(stub.files)=={}
+    with observer.observe():
+        result=reps.semantic_gate(neutral)
+        assert set(result)=={"current","flat","compact"}
+        assert all(v["unsupported_capture"]>0 and v["detachment"]==2 for v in result.values())
+    class Kernel:
+        def GetFileInformationByHandleEx(self,*args):raise AssertionError("unreplaced")
+    class Call:
+        def __call__(self,handle,kind,pointer,size):
+            assert handle==7 and kind==9 and size==2*ctypes.sizeof(ctypes.c_uint32)
+            fields=ctypes.cast(pointer,ctypes.POINTER(ctypes.c_uint32))
+            fields[0]=17;fields[1]=3
+            return 1
+    kernel=Kernel();kernel.GetFileInformationByHandleEx=Call()
+    with observer.observe():
+        assert evidence._windows_handle_attributes(kernel,7)==17
+    requests=[]
+    class Opener:
+        def open(self,request,timeout):
+            assert timeout==60;requests.append(request.full_url)
+            return io.BytesIO(b"probe-only")
+    def fake_opener(handler):
+        obj=handler()
+        assert obj.redirect_request(None,None,302,"",{},"https://example.invalid") is None
+        return Opener()
+    with patch.object(urllib.request,"build_opener",fake_opener),observer.observe():
+        assert publisher._download_artifact("https://example.invalid","probe-token","owner/repo",1)==b"probe-only"
+    assert requests==["https://example.invalid/repos/owner/repo/actions/artifacts/1/zip"]
+
+    class Plugin:
+        def __init__(self):self.passed=[]
+        @pytest.hookimpl(hookwrapper=True)
+        def pytest_runtest_call(self,item):
+            with observer.observe():yield
+        def pytest_runtest_logreport(self,report):
+            if report.when=="call" and report.passed:self.passed.append(report.nodeid)
+    plugin=Plugin()
+    status=pytest.main(["-q","-p","no:cacheprovider","-o","addopts=",*data["nodes"]],plugins=[plugin])
+    assert status==0 and sorted(plugin.passed)==sorted(data["nodes"]), (status,plugin.passed)
+print(json.dumps({"rows":observer.rows(),"passed":sorted(plugin.passed),"implementation":sys.implementation.name,"version":list(sys.version_info[:3])},sort_keys=True,separators=(",",":")))
+"""
+
+
+def p7_1d_31_material(catalogs,residual,objects):
+    import pathlib
+    mode={202:"direct",220:"mocked_external",510:"direct",1374:"mocked_external",1238:"deferred_native"}
+    node_suffix={(1263,0):"[subclass-graph_type]",(1287,1):"[graph_subclass]",(1287,2):"[record_subclass]",
+                 (1290,1):"[graph_subclass]",(1290,2):"[record_subclass]"}
+    sources={};cases=[];nodes=[]
+    def tree(fi):
+        if fi not in sources:
+            path,blob,_=catalogs[fi];raw=objects[blob]
+            assert hashlib.sha1(b"blob "+str(len(raw)).encode("ascii")+b"\0"+raw).hexdigest()==blob
+            enc,_=tokenize.detect_encoding(io.BytesIO(raw).readline)
+            sources[fi]=ast.parse(raw.decode(enc),filename=path)
+        return sources[fi]
+    for fi,r in enumerate(residual):
+        assert r[:2]==catalogs[fi][:2]
+        for n in r[2]:
+            if n[1]=="preserved_prior_lexical_candidate":continue
+            ci=n[0];c=catalogs[fi][2][ci];t=tree(fi)
+            cls=next(z for z in ast.walk(t) if isinstance(z,ast.ClassDef) and alias_span(z)==c[0])
+            fn=next(z for z in ast.walk(t) if isinstance(z,ast.FunctionDef) and z.lineno==c[2][-1][1])
+            lane=mode.get(fi,"pytest")
+            if not n[7]:base=["builtins","object"]
+            else:
+                assert len(n[7])==1
+                origin=n[7][0][1]
+                if origin[0]=="builtin_spelling_candidate":base=["builtins",origin[1]]
+                elif origin[0]=="external_import_spelling_candidate":base=origin[1].rsplit(".",1)
+                else:
+                    ai,ac=origin[1:3];tree(ai)
+                    base=[catalogs[ai][0][:-3].replace("/","."),catalogs[ai][2][ac][1]]
+            cases.append({"fi":fi,"ci":ci,"path":r[0],"line":cls.lineno,"name":cls.name,"owner":fn.name,"lane":lane,"base":base})
+            if lane=="pytest":nodes.append(r[0]+"::"+fn.name+node_suffix.get((fi,ci),""))
+    return cases,sorted(set(nodes)),sorted(sources)
+
+
+def p7_1d_31_probe(root,cases,nodes):
+    import os,subprocess,sys
+    # Child uses normal original imports, actual checkout and selected pytest
+    # nodeids. Autoload disabled; no credentials supplied to fake IO seams.
+    env=dict(os.environ);env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"]="1";env.pop("PYTEST_ADDOPTS",None)
+    result=subprocess.run([sys.executable,"-I","-c",P7_1D_31_OBSERVER+P7_1D_31_CHILD],
+        input=json.dumps({"root":str(root),"cases":cases,"nodes":nodes}),
+        text=True,capture_output=True,cwd=root,env=env,timeout=90,check=False)
+    assert result.returncode==0,result.stderr[-8000:]
+    return json.loads(result.stdout)
+
+
+def p7_1d_31_validate(cases,nodes,observed):
+    assert observed["passed"]==nodes
+    rows=observed["rows"];expected={(c["fi"],c["ci"]) for c in cases if c["lane"]!="deferred_native"}
+    assert len(rows)==len(expected) and {tuple(r[:2]) for r in rows}==expected
+    bykey={tuple(r[:2]):r for r in rows}
+    for c in cases:
+        key=c["fi"],c["ci"]
+        if key not in expected:continue
+        r=bykey[key]
+        assert isinstance(r[2],int) and r[2]>0 and r[3][0][1]==c["owner"]+".<locals>."+c["name"]
+        assert r[3][-1]==["builtins","object"]
+        assert all(len(m)==3 for m in r[4])
+    # Required positive and negative method observations, not counts tied to
+    # an interpreter implementation. Negative means only this observed call lane.
+    for key,method in [((202,2),"snapshot_sha256"),((1014,0),"iter_adjacent_edge_occurrences"),
+                       ((1197,0),"__getattribute__"),((1290,3),"to_dict"),((1374,1),"redirect_request")]:
+        if key in expected:assert method in {m[2] for m in bykey[key][4]}
+    for key,method in [((1196,1),"__radd__"),((1227,1),"__get__")]:
+        if key in expected:assert method not in {m[2] for m in bykey[key][4]}
+    return bykey
+
+
+def p7_1d_31_observer_fixture(tmp_path,wrong=False,reach=True):
+    import builtins,sys
+    source=tmp_path/"fixture.py"
+    source.write_text("def owner():\n class Child(int):\n  def marker(self): return 7\n x=Child(2)\n return x.marker()\n",encoding="utf-8")
+    env={};exec(compile(source.read_text(),str(source),"exec"),env)
+    c={"fi":0,"ci":0,"path":"fixture.py","line":2,"name":"Child","owner":"owner","lane":"direct","base":["builtins","int"]}
+    ns={};exec(P7_1D_31_OBSERVER,ns)
+    observer=ns["Observer"](tmp_path,[c],lambda _:str if wrong else int)
+    original=builtins.__build_class__;before=sys.getprofile()
+    try:
+        with observer.observe():
+            if reach:assert env["owner"]()==7
+    finally:
+        assert builtins.__build_class__ is original and sys.getprofile() is before
+    return observer.rows()
+
+
+def test_p7_1d_31_original_class_and_method_observation(tmp_path):
+    rows=p7_1d_31_observer_fixture(tmp_path)
+    # The fixture has an actual enclosing function, not extracted class AST.
+    assert len(rows)==1 and rows[0][:3]==[0,0,1]
+    assert rows[0][3][0][1]=="owner.<locals>.Child"
+    assert any(m[2]=="marker" for m in rows[0][4])
+
+
+def test_p7_1d_31_wrong_base_fails_closed_and_restores_hooks(tmp_path):
+    try:p7_1d_31_observer_fixture(tmp_path,wrong=True)
+    except AssertionError:pass
+    else:raise AssertionError("wrong base accepted")
+
+
+def test_p7_1d_31_unreached_class_not_observed(tmp_path):
+    assert p7_1d_31_observer_fixture(tmp_path,reach=False)==[]
+
+
+def test_p7_1d_31_missing_runtime_case_rejected():
+    case={"fi":0,"ci":0,"lane":"direct","name":"Child","owner":"owner"}
+    try:p7_1d_31_validate([case],[],{"passed":[],"rows":[]})
+    except AssertionError:pass
+    else:raise AssertionError("missing observed target accepted")
+
+
+def p7_1d_31_evidence(root,catalogs,residual_shards,objects):
+    residual=[r for s in residual_shards for r in json.loads(decode_mutation_transport(json.loads(s)))]
+    assert len(catalogs)==len(residual)==1465
+    cases,nodes,files=p7_1d_31_material(catalogs,residual,objects)
+    assert len(cases)==20 and len(nodes)==11 and len(files)==15
+    assert Counter(c["lane"] for c in cases)=={"pytest":11,"direct":5,"mocked_external":2,"deferred_native":2}
+    # Verify actual working-tree source bytes as well as Git objects before imports.
+    for fi in files:
+        path,blob,_=catalogs[fi]
+        assert (root/path).read_bytes()==objects[blob]
+    hashes=[triage_digest(v) for v in (catalogs,residual,cases,nodes)]
+    assert hashes==['19f52c329c5e74f0985d745bc9df40822809ad9cc958a30bceb1e4181f10121e', 'aeb6cb1405e57e1e92eb6ecc1e148c9f1da3d7238acd36394763314a4d65bd92', 'bfd89fb8a0c1f7f5e9fbf0a7a654613ce03350b77db99fce9fd2f554374e246b', '417bbce1fdd4a25d2cd8d506140aa6c4963a39ea3d95103dc4ce04eb6458a934']
+    observed=p7_1d_31_probe(root,cases,nodes)
+    bykey=p7_1d_31_validate(cases,nodes,observed)
+    casekey={(c["fi"],c["ci"]):c for c in cases}
+    payload=[[*r[:2],[[n[0],n[1],casekey.get((fi,n[0])),bykey.get((fi,n[0]))] for n in r[2]]] for fi,r in enumerate(residual)]
+    shards=[];recovered=[]
+    for i in range(0,len(payload),100):
+        raw=json.dumps(payload[i:i+100],ensure_ascii=True,separators=(",",":")).encode("ascii")
+        e=encode_mutation_transport(raw);assert decode_mutation_transport(e)==raw
+        recovered.extend(json.loads(raw));shards.append(json.dumps(e,sort_keys=True,separators=(",",":")))
+    assert recovered==payload and len(shards)==15
+    return {"schema":"ae46/p7.1d.31/original-context-finite-runtime-qualification/v1",
+            "files":1465,"nested_classes":94,"source_file_indices":files,"scheduled_cases":18,
+            "deferred_native_cases":2,"selected_pytest_nodes":nodes,"runtime_observation":observed,
+            "input_hashes":hashes,"output_hash":triage_digest(payload),"historical_edges_promoted":0,
+            "scope":"finite original-context class construction and observed Python method calls; two explicit mocked external boundaries",
+            "shard_sha256":[json.loads(e)["sha256"] for e in shards]},shards
