@@ -519,7 +519,10 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
-    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards, external_summary, external_shards, original_summary, original_shards, reconcile_summary, reconcile_shards = verify_p7_1c_alias_population(ROOT, report)
+    alias_summary, alias_transport, route_summary, route_transport, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards, external_summary, external_shards, original_summary, original_shards, reconcile_summary, reconcile_shards, provenance_summary, provenance_shards = verify_p7_1c_alias_population(ROOT, report)
+    record_testsuite_property("oi10_p7_1d_33_provenance_summary", json.dumps(provenance_summary, sort_keys=True, separators=(",",":"), ensure_ascii=True))
+    for i, shard in enumerate(provenance_shards):
+        record_testsuite_property("oi10_p7_1d_33_provenance_transport_%02d" % i, shard)
     record_testsuite_property("oi10_p7_1d_32_reconciliation_summary", json.dumps(reconcile_summary, sort_keys=True, separators=(",",":"), ensure_ascii=True))
     for i, shard in enumerate(reconcile_shards):
         record_testsuite_property("oi10_p7_1d_32_reconciliation_transport_%02d" % i, shard)
@@ -1691,7 +1694,8 @@ def verify_p7_1c_alias_population(root, mutation):
     external_summary, external_shards = p7_1d_30_evidence(class_catalogs, residual_shards, objects)
     original_summary, original_shards = p7_1d_31_evidence(root, class_catalogs, residual_shards, objects)
     reconcile_summary, reconcile_shards = p7_1d_32_evidence(class_catalogs, all_class_shards, nested_shards, residual_shards, external_shards, original_shards, external_summary, original_summary)
-    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards, external_summary, external_shards, original_summary, original_shards, reconcile_summary, reconcile_shards
+    provenance_summary, provenance_shards = p7_1d_33_evidence(class_catalogs,reconcile_shards,original_summary)
+    return summary, encoded, route_summary, route_encoded, boundary_summary, boundary_transport, operation_dispositions, import_summary, import_transport, graph_summary, graph_transport, reach_summary, reach_transport, service_evidence, complete_summary, complete_shards, expanded_summary, expanded_transport, expanded_reach_summary, expanded_reach_transport, context_summary, context_shards, cycle_transport, tier_summary, tier_transports, sensitivity_summary, sensitivity_transport, joint_summary, joint_transport, caller_summary, owner_transport, caller_shards, path_summary, path_shards, binding_summary, binding_shards, receiver_summary, receiver_shards, factory_summary, factory_shards, parameter_summary, parameter_shards, instance_summary, instance_shards, inheritance_summary, inheritance_shards, closure_summary, closure_shards, all_class_summary, all_class_shards, receiver_candidate_summary, receiver_candidate_shards, field_summary, field_shards, origin_summary, origin_shards, ancestry_summary, ancestry_shards, base_summary, base_shards, reexport_summary, reexport_shards, assignment_summary, assignment_shards, nested_summary, nested_shards, residual_summary, residual_shards, external_summary, external_shards, original_summary, original_shards, reconcile_summary, reconcile_shards, provenance_summary, provenance_shards
 
 
 def test_p7_1c_alias_direction_and_ambiguity_controls():
@@ -10117,7 +10121,19 @@ def p7_1d_30_evidence(catalogs,residual_shards,objects):
 
 
 P7_1D_31_OBSERVER = r"""
-import builtins, contextlib, pathlib, sys, types
+import builtins, contextlib, dataclasses, pathlib, sys, types
+
+@contextlib.contextmanager
+def p33_generated_initializers(registry):
+    # CPython 3.11 dataclass implementation seam; no filename-only inference.
+    original=dataclasses._create_fn
+    def wrapped(*args,**kwargs):
+        fn=original(*args,**kwargs)
+        if fn.__name__=="__init__":registry[id(fn)]=fn
+        return fn
+    dataclasses._create_fn=wrapped
+    try:yield
+    finally:dataclasses._create_fn=original
 
 class Observer:
     def __init__(self,root,cases,resolve_base):
@@ -10126,6 +10142,23 @@ class Observer:
         self.resolve_base=resolve_base
         self.events={}
         self.receivers={}
+        self.generated={}
+        self.provenance=set()
+        self.negative=set()
+    def member_receipt(self,cls,method,code):
+        raw=vars(cls)[method]
+        fn=raw.fget if isinstance(raw,property) else raw
+        assert isinstance(fn,types.FunctionType) and fn.__code__ is code
+        if self.generated.get(id(fn)) is fn:
+            assert method=="__init__" and raw is fn and "__dataclass_fields__" in vars(cls)
+            assert dataclasses.is_dataclass(cls)
+            return ("dataclass_generated_init",None,None)
+        path=pathlib.Path(code.co_filename).resolve().relative_to(self.root).as_posix()
+        return ("property_getter" if isinstance(raw,property) else "python_function",path,code.co_firstlineno)
+    def receipts(self):
+        return [list(x) for x in sorted(self.provenance)]
+    def negatives(self):
+        return [list(x) for x in sorted(self.negative)]
     @contextlib.contextmanager
     def observe(self):
         original=builtins.__build_class__
@@ -10150,6 +10183,10 @@ class Observer:
                         if isinstance(value,types.FunctionType):
                             codes[value.__code__]=[cls.__module__,cls.__qualname__,method]
                 self.receivers[id(result)]=(result,key,codes)
+                neg={(1196,1):"__radd__",(1227,1):"__get__"}.get(key)
+                if neg is not None:
+                    fn=vars(result)[neg]
+                    self.negative.add((*key,neg,*self.member_receipt(result,neg,fn.__code__)))
             return result
         def profile(frame,event,arg):
             if event!="call":return
@@ -10160,7 +10197,10 @@ class Observer:
             selfobj=frame.f_locals.get(code.co_varnames[0])
             entry=self.receivers.get(id(type(selfobj)))
             if entry is not None and entry[0] is type(selfobj) and code in entry[2]:
-                self.events[entry[1]]["methods"].add(tuple(entry[2][code]))
+                triple=tuple(entry[2][code])
+                self.events[entry[1]]["methods"].add(triple)
+                cls,= [v for v in entry[0].__mro__ if (v.__module__,v.__qualname__)==triple[:2]]
+                self.provenance.add((*entry[1],*triple,*self.member_receipt(cls,triple[2],code)))
         # Update code filter immediately after class creation; use event-local
         # member code identities rather than names for profile attribution.
         self.codes=set()
@@ -10194,7 +10234,7 @@ def base(case):
 observer=Observer(root,data["cases"],base)
 
 # Direct original-context calls; two are explicit external-interface seams.
-with redirect_stdout(sys.stderr):
+with redirect_stdout(sys.stderr),p33_generated_initializers(observer.generated):
     controller=importlib.import_module("audit_engine.semantic_audit.ae29.controller")
     evidence=importlib.import_module("audit_engine.semantic_audit.ae32b.evidence_tools")
     reps=importlib.import_module("profile_p6f4e_representations")
@@ -10241,7 +10281,7 @@ with redirect_stdout(sys.stderr):
     plugin=Plugin()
     status=pytest.main(["-q","-p","no:cacheprovider","-o","addopts=",*data["nodes"]],plugins=[plugin])
     assert status==0 and sorted(plugin.passed)==sorted(data["nodes"]), (status,plugin.passed)
-print(json.dumps({"rows":observer.rows(),"passed":sorted(plugin.passed),"implementation":sys.implementation.name,"version":list(sys.version_info[:3])},sort_keys=True,separators=(",",":")))
+print(json.dumps({"rows":observer.rows(),"member_receipts":observer.receipts(),"negative_receipts":observer.negatives(),"passed":sorted(plugin.passed),"implementation":sys.implementation.name,"version":list(sys.version_info[:3])},sort_keys=True,separators=(",",":")))
 """
 
 
@@ -10301,7 +10341,7 @@ plugin=Plugin()
 with redirect_stdout(sys.stderr):
     status=pytest.main(["-q","-p","no:cacheprovider","-o","addopts=",*data["nodes"]],plugins=[plugin])
     assert status==0 and plugin.passed==data["nodes"],(status,plugin.passed)
-print(json.dumps({"rows":observer.rows(),"passed":plugin.passed,"implementation":sys.implementation.name,
+print(json.dumps({"rows":observer.rows(),"member_receipts":observer.receipts(),"negative_receipts":observer.negatives(),"passed":plugin.passed,"implementation":sys.implementation.name,
                   "version":list(sys.version_info[:3])},sort_keys=True,separators=(",",":")))
 """
 
@@ -10399,6 +10439,8 @@ def p7_1d_31_probe(root,cases,nodes):
     return {"passed":sorted(first["passed"]+second["passed"]),
         "rows":sorted(first["rows"]+second["rows"],key=lambda r:r[:2]),
         "implementation":first["implementation"],"version":first["version"],
+        "member_receipts":first["member_receipts"]+second["member_receipts"],
+        "negative_receipts":first["negative_receipts"]+second["negative_receipts"],
         "contexts":{"current":{"nodes":current_nodes,"observed_case_keys":[r[:2] for r in first["rows"]]},
                     "historical":{**receipt,"nodes":history_nodes,"observed_case_keys":[r[:2] for r in second["rows"]]}}}
 
@@ -10731,3 +10773,128 @@ def p7_1d_32_evidence(catalogs,all_class_shards,nested_shards,residual_shards,ex
             "scope":"disjoint observed contexts, ancestor identity only, and preserved static candidates; method references are declaration spelling matches, not call-site proof",
             "historical_edges_promoted":0,"static_call_sites_promoted":0,
             "shard_sha256":[json.loads(e)["sha256"] for e in shards]},shards
+
+
+# P7.1d.33: qualify member origin, not merely declaration-name coincidence.
+def p7_1d_33_join(catalogs,reconciled,receipts,negatives):
+    assert len(catalogs)==len(reconciled)==1465
+    assert triage_digest(catalogs)==P7_1D_32_INPUT_HASHES[0]
+    assert triage_digest(reconciled)==P7_1D_32_OUTPUT_HASH
+    observed={tuple(r[:5]):r[5:] for r in receipts}
+    assert len(observed)==len(receipts)==16
+    negative={tuple(r[:3]):r[3:] for r in negatives}
+    assert len(negative)==len(negatives)==2
+    assert set(negative)=={(1196,1,"__radd__"),(1227,1,"__get__")}
+    counts=Counter();out=[];seen=set();generated=set()
+    for fi,(cat,rec) in enumerate(zip(catalogs,reconciled)):
+        assert cat[:2]==rec[:2] and len(cat[2])==len(rec[2])
+        classes=[]
+        for ci,(c,r) in enumerate(zip(cat[2],rec[2])):
+            assert r[0]==ci and r[1]==c[0]
+            counts["classes"]+=1
+            counts["class_decorator_spelling"]+=bool(c[4])
+            counts["direct_method_declarations"]+=len(c[6])
+            counts["method_decorator_spelling"]+=sum(bool(m[3]) for m in c[6])
+            links=[]
+            if r[3] in {"current_original_context","current_mocked_external_context","historical_original_context"}:
+                methods=r[4][-1][-1]
+                for module,owner,name,disposition,target in methods:
+                    key=(fi,ci,module,owner,name)
+                    assert key in observed
+                    kind,path,line=observed[key];seen.add(key);counts[kind]+=1
+                    if target is None:
+                        assert disposition=="runtime_member_without_unique_direct_declaration"
+                        assert kind=="dataclass_generated_init" and name=="__init__" and path is line is None
+                        refs=[v[2] for v in r[4][-1][2] if v[:2]==[module,owner]]
+                        assert len(refs)==1 and refs[0] is not None
+                        ai,ac=refs[0];anc=catalogs[ai][2][ac]
+                        assert anc[4] and not any(m[1]==name for m in anc[6])
+                        generated.add((ai,ac))
+                        links.append([module,owner,name,kind,refs[0],None,None])
+                    else:
+                        ai,ac,mi=target;method=catalogs[ai][2][ac][6][mi]
+                        assert method[1]==name and path==catalogs[ai][0]
+                        expected="property_getter" if method[3]==["property"] else "python_function"
+                        assert kind==expected
+                        assert (line==method[0][1] if not method[3] else 0<line<=method[0][1])
+                        links.append([module,owner,name,kind,target,path,line])
+            negatives_here=[]
+            for name in ("__radd__","__get__"):
+                key=(fi,ci,name)
+                if key in negative:
+                    kind,path,line=negative[key]
+                    method,=[m for m in c[6] if m[1]==name]
+                    assert kind=="python_function" and path==cat[0] and line==method[0][1]
+                    assert not any(k[:2]==(fi,ci) and k[4]==name for k in observed)
+                    negatives_here.append([name,kind,path,line,"not_observed_in_selected_call_lane"])
+                    counts["negative_lane_controls"]+=1
+            classes.append([ci,c[0],c[4],[[m[0],m[1],m[3]] for m in c[6]],r[3],links,negatives_here])
+        out.append([*cat[:2],classes])
+    assert seen==set(observed) and generated=={(202,1),(541,0),(541,2)}
+    assert counts["classes"]==1040 and counts["direct_method_declarations"]==2801
+    assert counts["class_decorator_spelling"]==325 and counts["method_decorator_spelling"]==180
+    assert counts["dataclass_generated_init"]==7 and counts["python_function"]==8
+    assert counts["property_getter"]==1 and counts["negative_lane_controls"]==2
+    return out,dict(counts)
+
+
+def p7_1d_33_evidence(catalogs,reconcile_shards,original_summary):
+    rec=[r for s in reconcile_shards for r in json.loads(decode_mutation_transport(json.loads(s)))]
+    obs=original_summary["runtime_observation"]
+    payload,counts=p7_1d_33_join(catalogs,rec,obs.pop("member_receipts"),obs.pop("negative_receipts"))
+    shards=[];recovered=[]
+    for i in range(0,len(payload),100):
+        raw=json.dumps(payload[i:i+100],ensure_ascii=True,separators=(",",":")).encode("ascii")
+        e=encode_mutation_transport(raw);assert decode_mutation_transport(e)==raw
+        recovered.extend(json.loads(raw));shards.append(json.dumps(e,sort_keys=True,separators=(",",":")))
+    assert recovered==payload and len(shards)==15
+    return {"schema":"ae46/p7.1d.33/member-provenance/v1","files":1465,"counts":counts,
+            "input_hashes": [P7_1D_32_INPUT_HASHES[0],P7_1D_32_OUTPUT_HASH],
+            "output_hash":triage_digest(payload),"historical_edges_promoted":0,"static_call_sites_promoted":0,
+            "scope":"static decorator spellings and finite call-frame/raw-member identity; CPython dataclass generator interception; no general descriptor dispatch or call-site proof",
+            "shard_sha256":[json.loads(e)["sha256"] for e in shards]},shards
+
+
+def test_p7_1d_33_generator_identity_and_restoration(tmp_path):
+    ns={};exec(P7_1D_31_OBSERVER,ns)
+    import dataclasses
+    old=dataclasses._create_fn
+    generated={}
+    with ns["p33_generated_initializers"](generated):
+        @dataclasses.dataclass
+        class A:
+            value:int
+        assert A(3).value==3
+        fn=vars(A)["__init__"]
+        assert generated[id(fn)] is fn
+    assert dataclasses._create_fn is old
+    assert ns["Observer"](tmp_path,[],lambda _:None).generated=={}
+    try:
+        with ns["p33_generated_initializers"](generated):raise RuntimeError("control")
+    except RuntimeError:pass
+    assert dataclasses._create_fn is old
+
+
+def test_p7_1d_33_raw_property_and_wrong_code(tmp_path):
+    ns={};exec(P7_1D_31_OBSERVER,ns)
+    source=tmp_path/"property_control.py"
+    env={}
+    exec(compile("class A:\n @property\n def value(self): raise RuntimeError('not invoked')\n",str(source),"exec"),env)
+    cls=env["A"];fn=vars(cls)["value"].fget
+    ob=ns["Observer"](tmp_path,[],lambda _:None)
+    assert ob.member_receipt(cls,"value",fn.__code__)==("property_getter","property_control.py",2)
+    try:ob.member_receipt(cls,"value",(lambda:None).__code__)
+    except AssertionError:pass
+    else:raise AssertionError("wrong member code accepted")
+
+
+def test_p7_1d_33_generated_label_requires_real_dataclass(tmp_path):
+    ns={};exec(P7_1D_31_OBSERVER,ns)
+    ob=ns["Observer"](tmp_path,[],lambda _:None)
+    class Fake:
+        def __init__(self):pass
+    fn=vars(Fake)["__init__"]
+    ob.generated[id(fn)]=fn
+    try:ob.member_receipt(Fake,"__init__",fn.__code__)
+    except AssertionError:pass
+    else:raise AssertionError("unqualified generated method accepted")
