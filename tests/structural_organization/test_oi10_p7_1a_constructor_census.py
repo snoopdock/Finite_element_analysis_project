@@ -654,7 +654,9 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
         json.loads(decode_mutation_transport(json.loads(alias_transport))),
         json.loads(decode_mutation_transport(json.loads(boundary_transport))),
         f1_manifest)
-    original_record("oi10_p7_1f_1_source_reconciliation",json.dumps(f1_result,sort_keys=True,separators=(",",":"),ensure_ascii=True))
+    f1_value=json.dumps(f1_result,sort_keys=True,separators=(",",":"),ensure_ascii=True)
+    p71f2_verify_f1_receipt("oi10_p7_1f_1_source_reconciliation",f1_value,p71f2_load_manifest(ROOT))
+    original_record("oi10_p7_1f_1_source_reconciliation",f1_value)
     closure=p36_verify_cumulative(captured,p36_load_manifest(ROOT))
     original_record("oi10_p7_1d_36_closure_summary",json.dumps(closure,sort_keys=True,separators=(",",":"),ensure_ascii=True))
 
@@ -13950,7 +13952,12 @@ def p13_record_property(record_testsuite_property):
     if capture.require_full:
         p36_verify_slice(captured,expected)
         f1_result=p71f1_verify_behavioral_pins(captured,p71f1_load_manifest(ROOT))
-        record_testsuite_property("oi10_p7_1f_1_behavioral_pin_replay",json.dumps(f1_result,sort_keys=True,separators=(",",":"),ensure_ascii=True))
+        f1_value=json.dumps(f1_result,sort_keys=True,separators=(",",":"),ensure_ascii=True)
+        f2_manifest=p71f2_load_manifest(ROOT)
+        p71f2_verify_f1_receipt("oi10_p7_1f_1_behavioral_pin_replay",f1_value,f2_manifest)
+        record_testsuite_property("oi10_p7_1f_1_behavioral_pin_replay",f1_value)
+        f2_result=p71f2_verify_matrix(f2_manifest,p13_load_manifest(ROOT),p71f1_load_manifest(ROOT),ROOT,captured=captured)
+        record_testsuite_property("oi10_p7_1f_2_contract_reconciliation",json.dumps(f2_result,sort_keys=True,separators=(",",":"),ensure_ascii=True))
         record_testsuite_property("oi10_p7_1e_13_closure_summary",json.dumps({
             "schema":"ae46/p7.1e.13/bounded-closure/v1",
             "manifest_sha256":P7_1E_13_MANIFEST_SHA256,
@@ -14130,3 +14137,138 @@ def test_p7_1f_1_join_negative_controls():
     assert p71f1_pin_map(pins)=={p:oid}
     with _p13_pytest.raises(AssertionError):
         p71f1_pin_map(pins+[["oi10_p7_1e_other","pins","fixture",p,old]])
+
+
+# P7.1f.2: preserve original evidence and reconcile prospective responsibilities.
+P7_1F_2_MANIFEST="docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1f.2-Responsibility-Contract-Residual-Reconciliation-51396035121.json"
+P7_1F_2_MANIFEST_SHA256="39d4cf46bf830079c7fdf95d53942d5281b859eb5877f0b062191aaee595e616"
+
+
+def p71f2_load_manifest(root):
+    raw=(root/P7_1F_2_MANIFEST).read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==P7_1F_2_MANIFEST_SHA256
+    result=json.loads(raw)
+    assert result["schema"]=="ae46/p7.1f.2/contract-residual-crosswalk/v1"
+    return result
+
+
+def p71f2_verify_f1_receipt(name,value,manifest):
+    assert set(manifest["f1_receipts"])=={"oi10_p7_1f_1_source_reconciliation","oi10_p7_1f_1_behavioral_pin_replay"}
+    assert p36_commitment(name,value)==manifest["f1_receipts"][name]
+
+
+def p71f2_historical_crosswalk(root,manifest):
+    import re
+    docs=manifest["source_documents"]
+    assert set(docs)=={"a_closure","p6f_decision"}
+    for doc in docs.values():
+        raw=(root/doc["path"]).read_bytes()
+        assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==doc["blob"]
+    lines=(root/docs["a_closure"]["path"]).read_text(encoding="utf-8").splitlines()
+    forward={};reverse={};labels={}
+    for line in lines:
+        match=re.match(r"^\| (Q\d\d) / [^|]+\|",line)
+        if match:
+            name=match.group(1)
+            assert name not in forward
+            forward[name]=re.findall(r"\bR\d+\b",line.split("|")[-2])
+        match=re.match(r"^\| (R\d+) \| ([^|]+) \| Q(\d\d(?:/\d\d)*)",line)
+        if match:
+            name=match.group(1)
+            assert name not in reverse
+            labels[name]=match.group(2).strip()
+            reverse[name]=["Q"+x for x in match.group(3).split("/")]
+    assert set(forward)=={f"Q{i:02d}" for i in range(1,11)}
+    assert set(reverse)=={f"R{i}" for i in range(1,14)}
+    assert all(len(v)==len(set(v)) and set(v)<=set(reverse) for v in forward.values())
+    assert all(len(v)==len(set(v)) and set(v)<=set(forward) for v in reverse.values())
+    return forward,reverse,labels
+
+
+def p71f2_verify_matrix(m,e,f1,root,*,captured=None):
+    assert m["retained_manifests"]=={"d":P7_1D_36_MANIFEST_SHA256,"e":P7_1E_13_MANIFEST_SHA256,"f1":P7_1F_1_MANIFEST_SHA256}
+    forward,reverse,labels=p71f2_historical_crosswalk(root,m)
+    assert forward==m["historical_q_to_r"] and reverse==m["historical_r_to_q"]
+    fl={(q,r) for q,rs in forward.items() for r in rs}
+    rl={(q,r) for r,qs in reverse.items() for q in qs}
+    assert len(fl)==56 and len(rl)==57 and fl<=rl
+    assert rl-fl=={("Q03","R3")}
+    assert m["asymmetries"]==[{"qualification":"Q03","residual":"R3","source_direction":"reverse_only","disposition":"retain_union_link_without_modifying_history"}]
+    union=fl|rl
+    assert m["reconciled_q_to_r"]=={q:sorted((r for q1,r in union if q1==q),key=lambda r:int(r[1:])) for q in forward}
+    assert set(m["residuals"])==set(reverse)
+    owners={"neutral_graph_engine","graph_adapter_boundary","audit_engine","persistence_publication_boundary","format_source_boundary","execution_infrastructure","validation_infrastructure"}
+    for r,value in m["residuals"].items():
+        assert value["label"]==labels[r] and value["status"]=="OPEN"
+        assert value["qualifications"]==sorted(q for q,r1 in union if r1==r)
+        assert value["proposed_owner"] in owners|{"shared_graph_audit_boundary"}
+    assert m["qualification_status"]=={q:v["status"] for q,v in e["qualification"].items()}
+    assert m["qualification_status"]["Q10"]=="OPEN_DEFERRED"
+    assert m["other_residuals"]==e["decision"]["other_residuals"]
+    assert set(m["contract_families"])=={f"C{i:02d}" for i in range(1,10)}
+    counts=Counter();qsets={c:set() for c in m["contract_families"]}
+    seen=set();pin_counts=Counter(row[0] for row in f1["behavioral_pins"])
+    for row in m["behavioral_rows"]:
+        key=row["property"];c=row["primary_contract"];t=row["tranche"];qs=row["qualifications"]
+        assert key not in seen and key in e["entries"] and c in qsets
+        assert key.startswith(f"oi10_p7_1e_{t}_") and type(t) is int
+        assert row["commitment"]==e["entries"][key]
+        assert type(row["explicit_pin_references"]) is int and row["explicit_pin_references"]==pin_counts[key]
+        assert len(qs)==len(set(qs)) and "Q09" in qs and "Q10" not in qs
+        assert all(q in e["qualification"] and t in e["qualification"][q]["tranches"] for q in qs)
+        assert isinstance(row["observed"],str) and row["observed"].strip()
+        assert isinstance(row["limit"],str) and row["limit"].strip()
+        if captured is not None:
+            assert p36_commitment(key,captured[key])==row["commitment"]
+        seen.add(key);counts[c]+=1;qsets[c].update(qs)
+    assert seen==set(e["entries"]) and len(seen)==37
+    if captured is not None:
+        assert set(captured)==seen
+    assert sum(row["explicit_pin_references"] for row in m["behavioral_rows"])==77
+    assert {q for qs in qsets.values() for q in qs}==set(forward)-{"Q10"}
+    assert dict(counts)=={"C01":3,"C02":2,"C03":5,"C04":6,"C05":5,"C06":9,"C07":4,"C08":3}
+    for c,family in m["contract_families"].items():
+        assert family["status"]=="PROPOSED_NOT_IMPLEMENTED" and family["proposed_owner"] in owners
+        assert family["qualifications"]==sorted(qsets[c] if c!="C09" else {"Q09","Q10"})
+        assert family["name"].strip() and family["requirement"].strip() and family["phase"].strip()
+    assert m["contract_families"]["C01"]["proposed_owner"]==m["contract_families"]["C02"]["proposed_owner"]=="neutral_graph_engine"
+    assert m["contract_families"]["C07"]["proposed_owner"]=="audit_engine"
+    assert m["contract_families"]["C09"]["phase"]=="deferred_or_separately_authorized"
+    decision=m["decision"]
+    assert decision["OI10"]=="OPEN" and decision["authority"]=="HOLD"
+    assert decision["static_sites_promoted"]==0 and decision["all_contracts_proposed"] is True
+    assert all(decision[k] is False for k in ("production_change_authorized","relocation_authorized","incremental_reuse_authorized","universal_runtime_coverage"))
+    assert decision["next"]=="P7.1f.3" and decision["following"]=="P7.2"
+    return {"schema":"ae46/p7.1f.2/contract-reconciliation/v1","manifest_sha256":P7_1F_2_MANIFEST_SHA256,
+            "behavioral_properties":len(seen),"explicit_pin_references":77,
+            "contract_families":9,"property_counts_by_contract":{c:counts[c] for c in sorted(qsets)},
+            "open_qualifications":10,"open_residuals":13,"historical_forward_links":len(fl),
+            "historical_reverse_links":len(rl),"preserved_union_links":len(union),
+            "asymmetries":m["asymmetries"],"actual_behavioral_replay":captured is not None,
+            "decision":decision}
+
+
+def test_p7_1f_2_contract_index():
+    m=p71f2_load_manifest(ROOT)
+    p71f2_verify_matrix(m,p13_load_manifest(ROOT),p71f1_load_manifest(ROOT),ROOT)
+
+
+def test_p7_1f_2_crosswalk_negative_controls():
+    import copy
+    m=p71f2_load_manifest(ROOT);e=p13_load_manifest(ROOT);f1=p71f1_load_manifest(ROOT)
+    for mutate in (
+        lambda x:x["behavioral_rows"].pop(),
+        lambda x:x["behavioral_rows"].append(copy.deepcopy(x["behavioral_rows"][0])),
+        lambda x:x["behavioral_rows"][0]["commitment"].update(sha256="0"*64),
+        lambda x:x["behavioral_rows"][0].update(explicit_pin_references=99),
+        lambda x:x["reconciled_q_to_r"]["Q03"].remove("R3"),
+        lambda x:x["residuals"]["R13"].update(status="CLOSED"),
+        lambda x:x["qualification_status"].update(Q10="OPEN"),
+        lambda x:x["contract_families"]["C07"].update(proposed_owner="neutral_graph_engine"),
+        lambda x:x["decision"].update(production_change_authorized=True),
+    ):
+        bad=copy.deepcopy(m);mutate(bad)
+        with _p13_pytest.raises(AssertionError):
+            p71f2_verify_matrix(bad,e,f1,ROOT)
+    with _p13_pytest.raises(AssertionError):
+        p71f2_verify_f1_receipt("oi10_p7_1f_1_source_reconciliation",'{"changed":true}',m)

@@ -1,0 +1,1256 @@
+{
+  "schema": "ae46/p7.1f.2/contract-residual-crosswalk/v1",
+  "source": {
+    "run_id": 51396035121,
+    "job_id": 158802774329,
+    "artifact_id": 17688628599,
+    "commit": "7a5cde1fd7c8d2e5cfadca32b249168efc9a5471",
+    "tree": "e5a40c16bdbd153b64adfb5fedfca3b8f3823759",
+    "engine": "ab463540b2871d3f6cbde1346bf3f32894cac41c",
+    "outer_sha256": "d7db7e2502e15647a698b86b4f5e3f3462e5744cbf603f54dfbae233fff0f455",
+    "inner_sha256": "1836bba9b8f91542b92ca9c8c28e83767c535bfe8e7e342621ed5bdc3efdb8a7",
+    "report_sha256": "3c3abe4e670ece58f66744b286d779990da37ecfa8d0a2f7b48a61498fc51480"
+  },
+  "source_documents": {
+    "a_closure": {
+      "path": "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1a-Consolidated-Technical-Closure-49897037106.md",
+      "blob": "56aebfacd0cb8bd834ce9c75bc0dba740579d144"
+    },
+    "p6f_decision": {
+      "path": "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P6f5c-Consolidated-Qualification-Decision.md",
+      "blob": "6a3edb1e08aa94c9195f10b2d47c12355859e816"
+    }
+  },
+  "retained_manifests": {
+    "d": "613c4706b4f9d868f4f737c241d3343e2f5931bb66206c3901bc09836109f420",
+    "e": "6eacdcb141a8aca3d326660428093b49eb208e0d4bb95f275f9d253b1920e781",
+    "f1": "0689ba118577f2e0edaef8ef519a40a1f0a27b089b53ccea200597fbe8328c44"
+  },
+  "f1_receipts": {
+    "oi10_p7_1f_1_source_reconciliation": {
+      "kind": "json",
+      "sha256": "35ee16079d7d7f9f6cc5ca59950eb45c095e099123231ec6a1c18ad1cc248194",
+      "bytes": 708
+    },
+    "oi10_p7_1f_1_behavioral_pin_replay": {
+      "kind": "json",
+      "sha256": "c3ea9a2eb9c0be56f4b977eee16825569007dc0a1cecb7597236e28bd678bf2f",
+      "bytes": 373
+    }
+  },
+  "contract_families": {
+    "C01": {
+      "proposed_owner": "neutral_graph_engine",
+      "name": "Ownership and stable capture",
+      "requirement": "Define borrowed, detached, immutable/versioned and mutable working roles; prevent unnoticed mutation of retained result identity. Explicit export/copy and conflict semantics.",
+      "phase": "P7.2_core",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "qualifications": [
+        "Q01",
+        "Q09"
+      ]
+    },
+    "C02": {
+      "proposed_owner": "neutral_graph_engine",
+      "name": "Exact occurrence/value identity",
+      "requirement": "Separate typed value, graph content fingerprint, ordered occurrence, context, result and receipt identity; preserve duplicates, ordinals and legacy digest namespace; reject unsupported domains.",
+      "phase": "P7.2_core",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "qualifications": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q09"
+      ]
+    },
+    "C03": {
+      "proposed_owner": "graph_adapter_boundary",
+      "name": "Adapter projection and operation contract",
+      "requirement": "Specify occurrence-preserving typed native projection, adapter ownership, capability selection and result parity; keep separate backend implementations and relevance-based routing.",
+      "phase": "P7.2_interface",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "qualifications": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q07",
+        "Q09"
+      ]
+    },
+    "C04": {
+      "proposed_owner": "audit_engine",
+      "name": "Result correspondence and incremental currentness",
+      "requirement": "Independently verify effective selector, examined occurrences, evidence, status and stop reason against a clean rebuild; no reuse from digest/current plan alone.",
+      "phase": "P7.2_dependency_then_separate_qualification",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "qualifications": [
+        "Q03",
+        "Q05",
+        "Q08",
+        "Q09"
+      ]
+    },
+    "C05": {
+      "proposed_owner": "persistence_publication_boundary",
+      "name": "Capture, commit and recovery",
+      "requirement": "Bind validated immutable data to atomic publication boundary; separate precommit failure, committed-response-lost, replay, ancestry and monotone fence.",
+      "phase": "P7.2_dependency_then_separate_qualification",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "qualifications": [
+        "Q01",
+        "Q04",
+        "Q07",
+        "Q08",
+        "Q09"
+      ]
+    },
+    "C06": {
+      "proposed_owner": "format_source_boundary",
+      "name": "Representation, source and strict decoding",
+      "requirement": "Specify grammar and typed domain by format; independent byte/value correspondence and writer/reader symmetry; controlled missing-source outcomes, no universal conversion.",
+      "phase": "separate_domain_qualification",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "qualifications": [
+        "Q03",
+        "Q06",
+        "Q08",
+        "Q09"
+      ]
+    },
+    "C07": {
+      "proposed_owner": "audit_engine",
+      "name": "Trust, evidence admission and authority",
+      "requirement": "Keep signer currentness, receipt issuance, scope, coverage, provenance, admission and protected action distinct; fail closed at actual policy consumer.",
+      "phase": "separate_policy_qualification",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "qualifications": [
+        "Q04",
+        "Q06",
+        "Q08",
+        "Q09"
+      ]
+    },
+    "C08": {
+      "proposed_owner": "execution_infrastructure",
+      "name": "Controlled dispatch and cleanup",
+      "requirement": "Bind selected callable, invocation marker, typed transport and terminal outcomes; preserve primary/cleanup cause, enforce limits and account for resource cleanup.",
+      "phase": "separate_operational_qualification",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "qualifications": [
+        "Q06",
+        "Q07",
+        "Q09"
+      ]
+    },
+    "C09": {
+      "proposed_owner": "validation_infrastructure",
+      "name": "Independent validation and deferred operational obligations",
+      "requirement": "Retain historical identities, native environment accounting, independent discriminating oracles, 480-second robustness and 600-second hard bound. No performance competition or unqualified reuse.",
+      "phase": "deferred_or_separately_authorized",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "qualifications": [
+        "Q09",
+        "Q10"
+      ]
+    }
+  },
+  "behavioral_rows": [
+    {
+      "property": "oi10_p7_1e_1_parameter_ownership",
+      "tranche": 1,
+      "primary_contract": "C01",
+      "qualifications": [
+        "Q01",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 955,
+        "kind": "json",
+        "sha256": "fe94d81608ece6edb1a7dd0c8755a213ec3c75906dc49314cd435e3060c40f39"
+      },
+      "explicit_pin_references": 7,
+      "observed": "Nested parameter alias changes retained result under valid graph/context freshness; recomputed identity differs.",
+      "limit": "Actual service fixture; no universal alias analysis."
+    },
+    {
+      "property": "oi10_p7_1e_1_evidence_ownership",
+      "tranche": 1,
+      "primary_contract": "C01",
+      "qualifications": [
+        "Q01",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 177,
+        "kind": "json",
+        "sha256": "9b762106832fca9c9d749c679aa49fd8467a941e36678f0a5a4ea75c20c52648"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Detached export but direct retained evidence is shared; IDs unchanged after direct mutation.",
+      "limit": "Caller graph unchanged; no production write."
+    },
+    {
+      "property": "oi10_p7_1e_1_rerecord_ownership",
+      "tranche": 1,
+      "primary_contract": "C01",
+      "qualifications": [
+        "Q01",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 257,
+        "kind": "json",
+        "sha256": "512ea735b29ea7dd81d8ebb8128a044f922f1bbed6180072f7e2e83ab424883e"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Equal rerecord replaces retained reference, conflict preserves selected reference.",
+      "limit": "Selected store/currentness route."
+    },
+    {
+      "property": "oi10_p7_1e_2_git_pointer_payload",
+      "tranche": 2,
+      "primary_contract": "C06",
+      "qualifications": [
+        "Q06",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 1180,
+        "kind": "json",
+        "sha256": "1ceae64009bbac312b628db150b1c156c93712842fb3e62eb5fc50814a7b082d"
+      },
+      "explicit_pin_references": 8,
+      "observed": "Five non-LF encodings accepted; same-length wrong payload refused.",
+      "limit": "Exact real Git fixture; no authority flags."
+    },
+    {
+      "property": "oi10_p7_1e_2_actual_scope_classification",
+      "tranche": 2,
+      "primary_contract": "C06",
+      "qualifications": [
+        "Q06",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 338,
+        "kind": "json",
+        "sha256": "01e761f00faa66be570e0ddbc4bb3ae79cca6a34e29e45cd8965545fdf065121"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Five non-LF representations receive scope receipts; canonical-pointer scope refusal control.",
+      "limit": "No admission or authority execution."
+    },
+    {
+      "property": "oi10_p7_1e_2_cache_disappearance",
+      "tranche": 2,
+      "primary_contract": "C06",
+      "qualifications": [
+        "Q06",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 241,
+        "kind": "json",
+        "sha256": "3a1d82fb1716a83b07ab35a9755d5920363230c80a3830c0724119e142586dfc"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Deterministic post-validation deletion propagates ENOENT; restored control succeeds.",
+      "limit": "Controlled scheduling only; not arbitrary race."
+    },
+    {
+      "property": "oi10_p7_1e_3_occurrence_oracle",
+      "tranche": 3,
+      "primary_contract": "C02",
+      "qualifications": [
+        "Q02",
+        "Q03",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 1486,
+        "kind": "json",
+        "sha256": "e5013ddcb8ada278242d317fdbd73168ba7f7cfca7d527c9b28f7b18dca4f183"
+      },
+      "explicit_pin_references": 11,
+      "observed": "Reference/NetworkX finite occurrence oracle distinguishes duplicates, first hit, bounds and order.",
+      "limit": "Finite typed domain, not universal backend equivalence."
+    },
+    {
+      "property": "oi10_p7_1e_3_alias_and_typed_value",
+      "tranche": 3,
+      "primary_contract": "C02",
+      "qualifications": [
+        "Q01",
+        "Q03",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 343,
+        "kind": "json",
+        "sha256": "7d669d48c83426f98d949721bf5be16974ef991fe5f38d3c7744aeac2f53f41e"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Typed witness separates bool/int and signed zero; normalization detaches; wire ignores alias topology.",
+      "limit": "Distinct alias and value contracts; unsupported nonfinite refused."
+    },
+    {
+      "property": "oi10_p7_1e_3_networkx_typed_projection",
+      "tranche": 3,
+      "primary_contract": "C03",
+      "qualifications": [
+        "Q02",
+        "Q03",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 294,
+        "kind": "json",
+        "sha256": "4f89db77e87981ac70c106417c86258f1a92f2f3bcea3954a083565a1dd02d63"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Native bool-to-int drift passes original parity; independent typed bytes distinguish; unequal control refused.",
+      "limit": "Native mutation fixture; no production approval."
+    },
+    {
+      "property": "oi10_p7_1e_4_v2_result_correspondence",
+      "tranche": 4,
+      "primary_contract": "C04",
+      "qualifications": [
+        "Q03",
+        "Q05",
+        "Q08",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 1599,
+        "kind": "json",
+        "sha256": "b94c5062f6df3d1eab4b91d5e70ffeda38b3bc1fad61e64414fdf0154f92129b"
+      },
+      "explicit_pin_references": 6,
+      "observed": "Resealed changed discovery/examination/evidence accepted by original correspondence; independent oracle refuses.",
+      "limit": "Test-only rehash; no authority."
+    },
+    {
+      "property": "oi10_p7_1e_4_nested_correspondence",
+      "tranche": 4,
+      "primary_contract": "C04",
+      "qualifications": [
+        "Q03",
+        "Q05",
+        "Q08",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 310,
+        "kind": "json",
+        "sha256": "8bba21a3d428cef00cab54c6c08fc946bc1a179968678665bf8c2b12d498675c"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Resealed incorrect nested discovery or evidence read; wrong binding and stale digests refused.",
+      "limit": "Ordered/canonical producer controls; no production admission."
+    },
+    {
+      "property": "oi10_p7_1e_4_catalog_replay_boundary",
+      "tranche": 4,
+      "primary_contract": "C04",
+      "qualifications": [
+        "Q05",
+        "Q08",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 268,
+        "kind": "json",
+        "sha256": "7ac092549bf1af187bd2e494918bc7c4f3568d97a96c4ab7fdcfaeb1175dcb10"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Fixture allowlist and replay enforce exact digest; new attempt not auto-admitted.",
+      "limit": "No publication/incremental authority."
+    },
+    {
+      "property": "oi10_p7_1e_5_actual_git_response_schedules",
+      "tranche": 5,
+      "primary_contract": "C05",
+      "qualifications": [
+        "Q04",
+        "Q07",
+        "Q08",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 384,
+        "kind": "json",
+        "sha256": "27a5d33d111a460bc2bddef97750ae9b9bdefc3add0a3243a37c02c831af7653"
+      },
+      "explicit_pin_references": 2,
+      "observed": "Before/after commit response-loss schedules recover one consumption and idempotent replay.",
+      "limit": "Local real Git fixture, no real approval."
+    },
+    {
+      "property": "oi10_p7_1e_5_actual_git_revocation",
+      "tranche": 5,
+      "primary_contract": "C07",
+      "qualifications": [
+        "Q04",
+        "Q08",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 126,
+        "kind": "json",
+        "sha256": "71adbc6a760d96ab58f4992d18d47d9039903e4f538fa2360146f696f56d0630"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Revocation wins actual CAS conflict and consumption recheck refuses.",
+      "limit": "Fixture signed ledger; not production authority."
+    },
+    {
+      "property": "oi10_p7_1e_5_non_descendant_recovery_contrast",
+      "tranche": 5,
+      "primary_contract": "C05",
+      "qualifications": [
+        "Q04",
+        "Q08",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 227,
+        "kind": "json",
+        "sha256": "d24f183ccf69e25f6b0eca8674c593786bc4571323cc370a95231ca34ce60d97"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Normal idempotent replay refuses non-descendant history; ambiguity recovery returns non-authorizing receipt.",
+      "limit": "Fixture-only ref rewrite; no permission grant."
+    },
+    {
+      "property": "oi10_p7_1e_6_native_occurrence_oracle",
+      "tranche": 6,
+      "primary_contract": "C03",
+      "qualifications": [
+        "Q02",
+        "Q03",
+        "Q07",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 1224,
+        "kind": "json",
+        "sha256": "dcc2a5572aae53c71e53268a719f85c1c4f5c74c003b738f2d65bac05c001e27"
+      },
+      "explicit_pin_references": 4,
+      "observed": "16 SciPy/igraph native cells agree with exact independent occurrence/typed oracle.",
+      "limit": "Actual installed versions, bounded graphs only."
+    },
+    {
+      "property": "oi10_p7_1e_6_native_payload_ownership",
+      "tranche": 6,
+      "primary_contract": "C03",
+      "qualifications": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q07",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 641,
+        "kind": "json",
+        "sha256": "dedab09f4ca497fd2304df602ba179e58a09fe75897a9afe14ab9b8f82623298"
+      },
+      "explicit_pin_references": 0,
+      "observed": "SciPy detached vs igraph shared native payload; equal type drift accepted; unequal refused.",
+      "limit": "Finite native mutation fixture; no crash diagnosis."
+    },
+    {
+      "property": "oi10_p7_1e_6_scipy_sparse_multiplicity",
+      "tranche": 6,
+      "primary_contract": "C03",
+      "qualifications": [
+        "Q02",
+        "Q03",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 226,
+        "kind": "json",
+        "sha256": "74ab81f5876ea6094d490893785b078c1aaf385857f186dbf3919a7e2472d0bd"
+      },
+      "explicit_pin_references": 0,
+      "observed": "One-index and correlated sparse count drift refused before local lookup.",
+      "limit": "Selected CSR/CSC pair and restored control."
+    },
+    {
+      "property": "oi10_p7_1e_7_duplicate_removal_rebuild",
+      "tranche": 7,
+      "primary_contract": "C04",
+      "qualifications": [
+        "Q03",
+        "Q05",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 1472,
+        "kind": "json",
+        "sha256": "f2b8c56114f9d6bf1da378662a442239f0988e3b52f34bfa8abb60c0773a4ec9"
+      },
+      "explicit_pin_references": 12,
+      "observed": "Partial duplicate removal changes full rebuild while plan current; full removal stale.",
+      "limit": "No actual reuse executed."
+    },
+    {
+      "property": "oi10_p7_1e_7_unexamined_removal_rebuild",
+      "tranche": 7,
+      "primary_contract": "C04",
+      "qualifications": [
+        "Q03",
+        "Q05",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 407,
+        "kind": "json",
+        "sha256": "771d50c06f3ffd0f2ce04152b168e1ee01ff35d99a0f5e6f793496012e4633b4"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Frontier removal changes incomplete/completed and stop reason despite current plan.",
+      "limit": "No actual reuse executed."
+    },
+    {
+      "property": "oi10_p7_1e_7_selector_rebuild",
+      "tranche": 7,
+      "primary_contract": "C04",
+      "qualifications": [
+        "Q03",
+        "Q05",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 719,
+        "kind": "json",
+        "sha256": "64036b7f9f069762cbcc4dd98794cc61a7485b3cc25ee192295a4367b21e4266"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Explicit empty conservatively over-invalidates; selected addition detected.",
+      "limit": "Four selector cells; no reuse authority."
+    },
+    {
+      "property": "oi10_p7_1e_8_g4_unicode_roundtrip",
+      "tranche": 8,
+      "primary_contract": "C06",
+      "qualifications": [
+        "Q06",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 1069,
+        "kind": "json",
+        "sha256": "c296c597cd68611bd4c3212dab052452cb99061092baf5d444803273f652aad1"
+      },
+      "explicit_pin_references": 5,
+      "observed": "BMP roundtrip; supplementary scalar exact roundtrip fails despite parser agreement.",
+      "limit": "RDFLib pinned version; not all Unicode behavior."
+    },
+    {
+      "property": "oi10_p7_1e_8_ri01_multiline_publication",
+      "tranche": 8,
+      "primary_contract": "C06",
+      "qualifications": [
+        "Q06",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 451,
+        "kind": "json",
+        "sha256": "47f9160a1875138eca9617c3092eb440aad514ce61406555cc5a436f283789f0"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Multiline published bytes and queried value agree but N-Quads parser refuses.",
+      "limit": "Selected source/publication path."
+    },
+    {
+      "property": "oi10_p7_1e_8_g4_lexical_canonicality",
+      "tranche": 8,
+      "primary_contract": "C06",
+      "qualifications": [
+        "Q06",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 323,
+        "kind": "json",
+        "sha256": "07ebf9b874b0927d8e41dd0071a0c0d4b5de9ff7256c076bf8e124e67f1c661d"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Equivalent boolean/integer lexical variants refused when stale or resealed.",
+      "limit": "Two variants; parsed equality not canonicality."
+    },
+    {
+      "property": "oi10_p7_1e_9_ge02_capture_lock_mutation",
+      "tranche": 9,
+      "primary_contract": "C05",
+      "qualifications": [
+        "Q01",
+        "Q04",
+        "Q08",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 824,
+        "kind": "json",
+        "sha256": "28006b17c4c017856642413587916c2f9190e4aceee1e8939edb6871f179b546"
+      },
+      "explicit_pin_references": 4,
+      "observed": "Mutation between capture validation and lock advances invalid HEAD; readback refuses.",
+      "limit": "Deterministic schedule; no universal concurrency result."
+    },
+    {
+      "property": "oi10_p7_1e_9_ge02_commit_boundary",
+      "tranche": 9,
+      "primary_contract": "C05",
+      "qualifications": [
+        "Q04",
+        "Q08",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 403,
+        "kind": "json",
+        "sha256": "b2563be756596db0e5834ef2c873c7c2bac4d9475e42620d79c7ab44b02c6138"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Pre/post replace fault recover different generations; replay idempotent.",
+      "limit": "Controlled CAS/HEAD schedule only."
+    },
+    {
+      "property": "oi10_p7_1e_9_ae32c_record_lock_mutation",
+      "tranche": 9,
+      "primary_contract": "C05",
+      "qualifications": [
+        "Q01",
+        "Q04",
+        "Q08",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 523,
+        "kind": "json",
+        "sha256": "0e7cb091b349616fe13a57217a09f3b375659e7995c3e0c4e717f693c5ef4d14"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Mutation after validation publishes inconsistent inner record; next publication refuses.",
+      "limit": "Local fixture authorization input; no protected action."
+    },
+    {
+      "property": "oi10_p7_1e_10_ge_json_source",
+      "tranche": 10,
+      "primary_contract": "C06",
+      "qualifications": [
+        "Q03",
+        "Q06",
+        "Q08",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 1008,
+        "kind": "json",
+        "sha256": "39aeffa31773eb7d3327280255fc821479cc7e5447dd27d7f422db1033037df2"
+      },
+      "explicit_pin_references": 4,
+      "observed": "Exact finite typed roundtrip; duplicate/nonfinite/overflow/invalid UTF-8 refused.",
+      "limit": "Selected GE01/02 input controls."
+    },
+    {
+      "property": "oi10_p7_1e_10_ge_resealed_reconstruction",
+      "tranche": 10,
+      "primary_contract": "C06",
+      "qualifications": [
+        "Q03",
+        "Q06",
+        "Q08",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 709,
+        "kind": "json",
+        "sha256": "79bd6add3d587fbb5561ed55bdb006edbd0f8c310df7956fa34c94d3e01d8dfa"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Resealed duplicate, whitespace, numeric authority flag and Boolean generation refused.",
+      "limit": "Actual readback controls; not all schema mutations."
+    },
+    {
+      "property": "oi10_p7_1e_10_ae32c_json_reconstruction",
+      "tranche": 10,
+      "primary_contract": "C06",
+      "qualifications": [
+        "Q03",
+        "Q06",
+        "Q08",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 723,
+        "kind": "json",
+        "sha256": "9b243915f5e09d02b0a45326ba82056ae8b5abf071e8caa04b710acf1aefe81e"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Boolean generation, numeric snapshot ID and duplicate state key accepted; invalid generation refused.",
+      "limit": "Producer/consumer asymmetry; no protected action."
+    },
+    {
+      "property": "oi10_p7_1e_11_dynamic_backend_native",
+      "tranche": 11,
+      "primary_contract": "C03",
+      "qualifications": [
+        "Q02",
+        "Q07",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 1021,
+        "kind": "json",
+        "sha256": "843c9b77a879a825ebf6a6a2ce44f12011b6c5fad255c1a24bc06763b06ea88d"
+      },
+      "explicit_pin_references": 8,
+      "observed": "Two selection refusals before factory; one actual NetworkX native invocation.",
+      "limit": "Installed library only; no broad registry/worker proof."
+    },
+    {
+      "property": "oi10_p7_1e_11_pipeline_cleanup",
+      "tranche": 11,
+      "primary_contract": "C08",
+      "qualifications": [
+        "Q07",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 410,
+        "kind": "json",
+        "sha256": "3e04359ece4a73d84ebf4dda9dbd18dd3a2d2ba08c07d6f442ba2deea47b94ba"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Primary error masked by cleanup error but retained as context; binding restored.",
+      "limit": "Synthetic cleanup hook on real factory adapter."
+    },
+    {
+      "property": "oi10_p7_1e_11_external_preflight",
+      "tranche": 11,
+      "primary_contract": "C08",
+      "qualifications": [
+        "Q07",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 402,
+        "kind": "json",
+        "sha256": "18121e0d14acbd603c9859b5f5eb5a742471437ad21e2bc43b50f4b6eedf211b"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Three preflight refusal lanes start no child.",
+      "limit": "Acknowledged limits; no OS sandbox proof."
+    },
+    {
+      "property": "oi10_p7_1e_11_external_terminal_cleanup",
+      "tranche": 11,
+      "primary_contract": "C08",
+      "qualifications": [
+        "Q06",
+        "Q07",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 1463,
+        "kind": "json",
+        "sha256": "c062ed13c62a26c1e206783b8bfc0da51f2a19a31f0bf0ab0f63695bb0e15ef1"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Seven direct child terminal paths reaped/removed workdir; duplicate protocol key last-wins.",
+      "limit": "No descendant/native worker cleanup or OS sandbox claim."
+    },
+    {
+      "property": "oi10_p7_1e_12_receipt_temporal",
+      "tranche": 12,
+      "primary_contract": "C07",
+      "qualifications": [
+        "Q08",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 1103,
+        "kind": "json",
+        "sha256": "dc131a013a1fd3089573d703499ac1f4fe074b03e4583a93c978d6daa7c18272"
+      },
+      "explicit_pin_references": 6,
+      "observed": "Fresh signer check refuses cutoff while prior issued capability remains policy/root valid.",
+      "limit": "No downstream authorization exercised."
+    },
+    {
+      "property": "oi10_p7_1e_12_candidate_binding",
+      "tranche": 12,
+      "primary_contract": "C07",
+      "qualifications": [
+        "Q08",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 701,
+        "kind": "json",
+        "sha256": "784b48400cb4f8124918270195e61138514a93cf517e60b8c6c85a6234e30366"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Signature-only receipt insufficient for rebound candidate, foreign scope or missing stores.",
+      "limit": "Exact UNKNOWN accepted; no semantic confirmation."
+    },
+    {
+      "property": "oi10_p7_1e_12_consumer_ledger_contrast",
+      "tranche": 12,
+      "primary_contract": "C07",
+      "qualifications": [
+        "Q06",
+        "Q08",
+        "Q09"
+      ],
+      "commitment": {
+        "bytes": 242,
+        "kind": "json",
+        "sha256": "f99739330f905e479eab0cfd82b7f2870f86bb07affebf9f2f9af2abc2931467"
+      },
+      "explicit_pin_references": 0,
+      "observed": "Nonhex digest writer refuses; disposable resealed reader accepts; authority reseal refuses.",
+      "limit": "No deployed tamper or semantic replay."
+    }
+  ],
+  "historical_q_to_r": {
+    "Q01": [
+      "R3",
+      "R6",
+      "R7"
+    ],
+    "Q02": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R7",
+      "R11"
+    ],
+    "Q03": [
+      "R1",
+      "R2",
+      "R6",
+      "R8"
+    ],
+    "Q04": [
+      "R3",
+      "R5",
+      "R6",
+      "R7",
+      "R10"
+    ],
+    "Q05": [
+      "R2",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R12",
+      "R13"
+    ],
+    "Q06": [
+      "R1",
+      "R3",
+      "R5",
+      "R6",
+      "R10"
+    ],
+    "Q07": [
+      "R4",
+      "R5",
+      "R7",
+      "R9",
+      "R10",
+      "R11"
+    ],
+    "Q08": [
+      "R3",
+      "R5",
+      "R6",
+      "R7",
+      "R10"
+    ],
+    "Q09": [
+      "R2",
+      "R3",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R10"
+    ],
+    "Q10": [
+      "R4",
+      "R5",
+      "R8",
+      "R9",
+      "R10",
+      "R11",
+      "R12",
+      "R13"
+    ]
+  },
+  "historical_r_to_q": {
+    "R1": [
+      "Q02",
+      "Q03",
+      "Q06"
+    ],
+    "R2": [
+      "Q02",
+      "Q03",
+      "Q05",
+      "Q09"
+    ],
+    "R3": [
+      "Q01",
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q06",
+      "Q08",
+      "Q09"
+    ],
+    "R4": [
+      "Q02",
+      "Q07",
+      "Q10"
+    ],
+    "R5": [
+      "Q04",
+      "Q05",
+      "Q06",
+      "Q07",
+      "Q08",
+      "Q09",
+      "Q10"
+    ],
+    "R6": [
+      "Q01",
+      "Q03",
+      "Q04",
+      "Q05",
+      "Q06",
+      "Q08",
+      "Q09"
+    ],
+    "R7": [
+      "Q01",
+      "Q02",
+      "Q04",
+      "Q05",
+      "Q07",
+      "Q08",
+      "Q09"
+    ],
+    "R8": [
+      "Q03",
+      "Q05",
+      "Q09",
+      "Q10"
+    ],
+    "R9": [
+      "Q07",
+      "Q10"
+    ],
+    "R10": [
+      "Q04",
+      "Q06",
+      "Q07",
+      "Q08",
+      "Q09",
+      "Q10"
+    ],
+    "R11": [
+      "Q02",
+      "Q07",
+      "Q10"
+    ],
+    "R12": [
+      "Q05",
+      "Q10"
+    ],
+    "R13": [
+      "Q05",
+      "Q10"
+    ]
+  },
+  "reconciled_q_to_r": {
+    "Q01": [
+      "R3",
+      "R6",
+      "R7"
+    ],
+    "Q02": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R7",
+      "R11"
+    ],
+    "Q03": [
+      "R1",
+      "R2",
+      "R3",
+      "R6",
+      "R8"
+    ],
+    "Q04": [
+      "R3",
+      "R5",
+      "R6",
+      "R7",
+      "R10"
+    ],
+    "Q05": [
+      "R2",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R12",
+      "R13"
+    ],
+    "Q06": [
+      "R1",
+      "R3",
+      "R5",
+      "R6",
+      "R10"
+    ],
+    "Q07": [
+      "R4",
+      "R5",
+      "R7",
+      "R9",
+      "R10",
+      "R11"
+    ],
+    "Q08": [
+      "R3",
+      "R5",
+      "R6",
+      "R7",
+      "R10"
+    ],
+    "Q09": [
+      "R2",
+      "R3",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R10"
+    ],
+    "Q10": [
+      "R4",
+      "R5",
+      "R8",
+      "R9",
+      "R10",
+      "R11",
+      "R12",
+      "R13"
+    ]
+  },
+  "asymmetries": [
+    {
+      "qualification": "Q03",
+      "residual": "R3",
+      "source_direction": "reverse_only",
+      "disposition": "retain_union_link_without_modifying_history"
+    }
+  ],
+  "residuals": {
+    "R1": {
+      "label": "Native typed-equality scope",
+      "status": "OPEN",
+      "proposed_owner": "graph_adapter_boundary",
+      "qualifications": [
+        "Q02",
+        "Q03",
+        "Q06"
+      ]
+    },
+    "R2": {
+      "label": "Fingerprint versus ordered occurrence",
+      "status": "OPEN",
+      "proposed_owner": "neutral_graph_engine",
+      "qualifications": [
+        "Q02",
+        "Q03",
+        "Q05",
+        "Q09"
+      ]
+    },
+    "R3": {
+      "label": "Alias/currentness",
+      "status": "OPEN",
+      "proposed_owner": "shared_graph_audit_boundary",
+      "qualifications": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q08",
+        "Q09"
+      ]
+    },
+    "R4": {
+      "label": "Historical igraph native crash root cause",
+      "status": "OPEN",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q02",
+        "Q07",
+        "Q10"
+      ]
+    },
+    "R5": {
+      "label": "Wider historical/interaction/reliability",
+      "status": "OPEN",
+      "proposed_owner": "validation_infrastructure",
+      "qualifications": [
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10"
+      ]
+    },
+    "R6": {
+      "label": "Result identity independent of guard",
+      "status": "OPEN",
+      "proposed_owner": "shared_graph_audit_boundary",
+      "qualifications": [
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q08",
+        "Q09"
+      ]
+    },
+    "R7": {
+      "label": "Optimization-only fault boundaries",
+      "status": "OPEN",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q01",
+        "Q02",
+        "Q04",
+        "Q05",
+        "Q07",
+        "Q08",
+        "Q09"
+      ]
+    },
+    "R8": {
+      "label": "Independent reference attribution",
+      "status": "OPEN",
+      "proposed_owner": "validation_infrastructure",
+      "qualifications": [
+        "Q03",
+        "Q05",
+        "Q09",
+        "Q10"
+      ]
+    },
+    "R9": {
+      "label": "Environment/time variance",
+      "status": "OPEN",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q07",
+        "Q10"
+      ]
+    },
+    "R10": {
+      "label": "Distributed source-pin maintenance",
+      "status": "OPEN",
+      "proposed_owner": "validation_infrastructure",
+      "qualifications": [
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10"
+      ]
+    },
+    "R11": {
+      "label": "Incomplete Docker worker accounting",
+      "status": "OPEN",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q02",
+        "Q07",
+        "Q10"
+      ]
+    },
+    "R12": {
+      "label": "Reference-product reuse unqualified",
+      "status": "OPEN",
+      "proposed_owner": "audit_engine",
+      "qualifications": [
+        "Q05",
+        "Q10"
+      ]
+    },
+    "R13": {
+      "label": "NetworkX hard-bound timeout, unlocalized computational stage",
+      "status": "OPEN",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q05",
+        "Q10"
+      ]
+    }
+  },
+  "qualification_status": {
+    "Q01": "OPEN",
+    "Q02": "OPEN",
+    "Q03": "OPEN",
+    "Q04": "OPEN",
+    "Q05": "OPEN",
+    "Q06": "OPEN",
+    "Q07": "OPEN",
+    "Q08": "OPEN",
+    "Q09": "OPEN",
+    "Q10": "OPEN_DEFERRED"
+  },
+  "other_residuals": [
+    "ITERABLE-CONTRACT",
+    "live_graph_tool",
+    "live_SNAP",
+    "unresolved_import_binding_and_dynamic_dispatch",
+    "native_worker_and_descendant_cleanup",
+    "computational_480_600",
+    "Node_infrastructure"
+  ],
+  "decision": {
+    "OI10": "OPEN",
+    "authority": "HOLD",
+    "static_sites_promoted": 0,
+    "production_change_authorized": false,
+    "relocation_authorized": false,
+    "incremental_reuse_authorized": false,
+    "universal_runtime_coverage": false,
+    "all_contracts_proposed": true,
+    "next": "P7.1f.3",
+    "following": "P7.2"
+  }
+}
