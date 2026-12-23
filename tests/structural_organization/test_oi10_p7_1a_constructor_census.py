@@ -14537,3 +14537,239 @@ def test_p7_2_1_version_and_projection_scope():
     assert not correspondence(valid[:-1])
     assert not correspondence([valid[0],valid[0],valid[2]])
     assert not correspondence(list(zip(("n2","n0","n1"),occ1)))
+
+
+# P7.2.2: independent finite refinement; historical P7.2.1 remains unchanged.
+P7_2_2_MANIFEST = "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.2.2-Representation-Ownership-Qualification-51406859468.json"
+P7_2_2_SHA256 = "55f863809ca5ae6417ba33fd054b2455839ae7827c5a8e01c540c9908ff1f13b"
+
+
+def p722_manifest():
+    raw=(ROOT/P7_2_2_MANIFEST).read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==P7_2_2_SHA256
+    m=json.loads(raw)
+    assert m["schema"]=="ae46/p7.2.2/qualification/v1"
+    return m
+
+
+def p722_key(value):
+    """Independent structural equality oracle; not JSON or Python mixed-type equality."""
+    import math
+    import struct
+    remaining=4096
+    def key(v,depth):
+        nonlocal remaining
+        remaining-=1
+        if remaining<0 or depth>16:
+            raise ValueError("value budget")
+        t=type(v)
+        if v is None: return ("null",)
+        if t is bool: return ("bool",v)
+        if t is int and v.bit_length()<=4096: return ("int",v)
+        if t is float and math.isfinite(v): return ("float",struct.pack("!d",v))
+        if t is str:
+            if len(v)>262144 or any(0xd800<=ord(c)<=0xdfff for c in v):
+                raise ValueError("not a Unicode scalar string")
+            return ("str",v)
+        if t is list: return ("list",tuple(key(x,depth+1) for x in v))
+        if t is dict and all(type(k) is str for k in v):
+            return ("map",tuple((key(k,depth+1),key(x,depth+1)) for k,x in v.items()))
+        raise ValueError("unsupported exact value")
+    return key(value,0)
+
+
+def p722_decode(raw):
+    """Strict inverse of the finite canonical tagged syntax, restricted to scalar strings."""
+    if type(raw) is not bytes or len(raw)>262144:
+        raise ValueError("byte domain")
+    try:
+        tree=json.loads(raw.decode("ascii"))
+    except (ValueError,RecursionError) as exc:
+        raise ValueError("invalid wire syntax") from exc
+    if json.dumps(tree,ensure_ascii=True,separators=(",",":")).encode("ascii")!=raw:
+        raise ValueError("noncanonical wire syntax")
+    remaining=4096
+    def value(r,depth):
+        nonlocal remaining
+        remaining-=1
+        if remaining<0 or depth>16 or type(r) is not list or not r or type(r[0]) is not str:
+            raise ValueError("tag or budget")
+        tag=r[0]
+        if tag=="null" and len(r)==1: return None
+        if len(r)!=2: raise ValueError("arity")
+        x=r[1]
+        if tag=="bool" and type(x) is bool: return x
+        if tag=="str" and type(x) is str:
+            p722_key(x)
+            return x
+        if tag=="int" and type(x) is str:
+            i=int(x)
+            if str(i)==x and i.bit_length()<=4096: return i
+        if tag=="float" and type(x) is str:
+            import math
+            try:
+                f=float.fromhex(x)
+            except (ValueError,OverflowError) as exc:
+                raise ValueError("invalid float") from exc
+            if math.isfinite(f) and f.hex()==x: return f
+        if tag=="list" and type(x) is list: return [value(v,depth+1) for v in x]
+        if tag=="map" and type(x) is list:
+            result={}
+            for pair in x:
+                if type(pair) is not list or len(pair)!=2: raise ValueError("pair")
+                k=value(pair[0],depth+1)
+                if type(k) is not str or k in result: raise ValueError("map key")
+                result[k]=value(pair[1],depth+1)
+            return result
+        raise ValueError("invalid tag")
+    result=value(tree,0)
+    p722_key(result)
+    return result
+
+
+def p722_capture(graph, *, lineage="L", revision=0):
+    # Stable synchronous access is an external prerequisite, not proven here.
+    p722_key(lineage)
+    # Independent extraction from actual object fields; ordered rows, not aliases.
+    rows=[[[n.node_id,n.entity_type,n.attributes,n.metadata] for n in graph.nodes],
+          [[e.source_id,e.target_id,e.relation_type,e.attributes,e.metadata] for e in graph.edges]]
+    expected=p722_key(rows)
+    snapshot=p721_capture(graph,lineage=lineage,revision=revision,stable_source=True)
+    assert expected==p722_key(p722_decode(snapshot[1]))
+    return snapshot
+
+
+def p722_correspondence(snapshot, rows):
+    """Locally supplied version tags; not an attestation from the native adapter."""
+    expected=p722_decode(snapshot[1])[1]
+    if len(rows)!=len(expected) or {occ for occ,_ in rows}!=set(snapshot[2]):
+        return False
+    return all(p722_key(row)==p722_key(expected[occ[1]]) for occ,row in rows)
+
+
+def test_p7_2_2_source_and_predecessor_receipt(record_testsuite_property):
+    m=p722_manifest()
+    assert m["predecessor_manifest_sha256"]==P7_2_1_CONTRACT_SHA256
+    assert m["decision"]=={"OI10":"OPEN","authority":"HOLD","production_change_authorized":False,
+        "contract_status":"PROPOSED_TEST_ONLY","relocation_authorized":False,
+        "incremental_reuse_authorized":False,"next":"P7.2.3"}
+    assert m["source_pins"]==p721_load_contract(ROOT)["source_pins"]
+    assert m["reference_domain"]=="Unicode scalar strings only; ordered map; no normalization"
+    for path,expected in m["source_pins"].items():
+        raw=git(ROOT,"show","HEAD:"+path)
+        assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==expected
+    p7_1e_6_pin_sources()
+    actual={}
+    test_p7_2_1_source_and_contract(lambda name,val: actual.update({name:val}))
+    assert set(actual)=={"oi10_p7_2_1_reference_contract"}
+    assert p36_commitment("oi10_p7_2_1_reference_contract",next(iter(actual.values())))==m["predecessor_receipt"]
+    record_testsuite_property("oi10_p7_2_2_refinement_contract",json.dumps({
+        "manifest_sha256":P7_2_2_SHA256,"predecessor_receipt":m["predecessor_receipt"],
+        "source_pins":m["source_pins"],"adapter_pins":P7_1E_3_SOURCE_PINS|P7_1E_6_PINS,
+        "decision":m["decision"],"reference_domain":m["reference_domain"]},sort_keys=True))
+
+
+def test_p7_2_2_independent_roundtrip_and_partition():
+    values=[None,True,False,0,1,-1,0.0,-0.0,1.0,5e-324,1e308,"","1","é","e\u0301",
+            "\U0001f600","\x00","\n",[],{},[1,True],[True,1],{"a":1,"b":2},{"b":2,"a":1}]
+    assert len({p722_key(v) for v in values})==len(values)
+    assert len({p721_exact_bytes(v) for v in values})==len(values)
+    shared=[True,{"x":"\U0001f600"}]
+    values.extend([{"z":[shared,shared]},[{"é":-0.0},None]])
+    for v in values:
+        decoded=p722_decode(p721_exact_bytes(v))
+        assert p722_key(decoded)==p722_key(v)
+    restored=p722_decode(p721_exact_bytes([shared,shared]))
+    assert restored[0] is not restored[1]
+    assert p722_key(restored[0])==p722_key(restored[1])
+
+
+def test_p7_2_2_unicode_collision_and_decoder_refusal():
+    scalar="\U0001f600"; surrogate="\ud83d\ude00"
+    assert scalar!=surrogate and p721_exact_bytes(scalar)==p721_exact_bytes(surrogate)
+    for v in (surrogate,"\ud800","\udfff",{surrogate:1},[surrogate]):
+        with _p13_pytest.raises(ValueError): p722_key(v)
+    assert p722_decode(p721_exact_bytes(scalar))==scalar
+    for raw in (b'["str","\\ud800"]',b'["bool",1]',b'["int","01"]',
+        b'["float","-inf"]',b'["float","0x1p+99999"]',b'["float","0x1p+0"]',b'["null",0]',
+        b'["map",[[["str","a"],["int","1"]],[["str","a"],["int","2"]]]]',
+        b'["map",[[["int","1"],["null"]]]]',b'["unknown",0]',b'["null"] ',
+        b'["str","\\u0061"]',b'{}',b'x'*262145):
+        with _p13_pytest.raises(ValueError): p722_decode(raw)
+    g,_=p721_fixture()
+    with _p13_pytest.raises(ValueError): p722_capture(g,lineage=surrogate)
+    g.edges[0].attributes["bad"]=surrogate
+    with _p13_pytest.raises(ValueError): p722_capture(g)
+
+
+def test_p7_2_2_actual_consumer_ownership(record_testsuite_property):
+    from audit_engine.semantic_audit.graph.analysis.engine import GraphAnalysisEngine
+    from audit_engine.semantic_audit.graph.queries import GraphQuery,QueryType
+    g,_=p7_1e_3_fixture()
+    engine=GraphAnalysisEngine(g,traversal_backend="reference")
+    try:
+        frozen=p722_capture(g)
+        assert p722_capture(engine.graph)==frozen
+        engine.execute(GraphQuery("p722-before",QueryType.DEPENDENCY,["a"]))
+        g.edges.reverse()
+        assert p722_capture(g)!=frozen and p722_capture(engine.graph)==frozen
+        engine.execute(GraphQuery("p722-reordered",QueryType.DEPENDENCY,["a"]))
+        g.edges[0].metadata["changed"]=True
+        with _p13_pytest.raises(RuntimeError,match="canonical_graph_changed:before_analysis"):
+            engine.execute(GraphQuery("p722-changed",QueryType.DEPENDENCY,["a"]))
+        assert p722_capture(engine.graph)==frozen
+    finally:
+        engine.close()
+    record_testsuite_property("oi10_p7_2_2_consumer_ownership",json.dumps({
+        "owned_capture_unchanged":True,"legacy_reorder_accepted":True,
+        "ordered_capture_difference":True,"legacy_content_mutation_refused":True,
+        "production_guard_changed":False},sort_keys=True))
+
+
+def test_p7_2_2_actual_adapter_correspondence(record_testsuite_property):
+    from audit_engine.semantic_audit.graph.backend.networkx_traversal import NetworkXGraphTraversalEngine
+    from audit_engine.semantic_audit.graph.backend.adapter_traversal import NativeAdapterGraphTraversalEngine
+    cells=[]
+    for backend in ("networkx","scipy","igraph"):
+        g,rows=p7_1e_3_fixture()
+        snapshot=p722_capture(g)
+        engine=(NetworkXGraphTraversalEngine(g,verify_parity=True) if backend=="networkx"
+                else NativeAdapterGraphTraversalEngine(g,backend,verify_parity=True))
+        def observed():
+            if backend=="networkx":
+                pairs=[(r.occurrence_id,p7_1e_6_edge_record(r)) for r in engine.adapter.iter_native_edge_occurrences()]
+            else:
+                pairs=[(r["occurrence"],r) for r in engine.adapter.iter_native_edges()]
+            return [((snapshot[0],i),[r[k] for k in ("source","target","relation","attributes","metadata")])
+                    for i,r in pairs]
+        try:
+            actual=observed()
+            assert p722_correspondence(snapshot,actual) and p722_correspondence(snapshot,actual[::-1])
+            assert not p722_correspondence(snapshot,actual[:-1])
+            assert not p722_correspondence(snapshot,[actual[0]]+actual[:-1])
+            foreign=p722_capture(g,revision=1)
+            assert not p722_correspondence(foreign,actual)
+            if backend=="networkx":
+                live=engine.native_graph.get_edge_data("a","b",0)["attributes"]
+            elif backend=="scipy":
+                live=engine.adapter.metadata["edges"][0]["attributes"]
+            else:
+                live=engine.native_graph.es[0]["attributes"]
+            args=dict(direction="both",relation_types=["IMPORTS"],max_depth=1)
+            expected,_,stopped=p7_1e_3_expected(rows,"both")
+            before=engine.walk("a",**args)
+            p7_1e_3_assert_walk(before,expected,stopped)
+            live["nested"][0]=1
+            assert not p722_correspondence(snapshot,observed())
+            assert p722_capture(g)==snapshot and p722_capture(engine.graph)==snapshot
+            assert engine.walk("a",**args)==before
+            live["nested"][0]=True
+            assert p722_correspondence(snapshot,observed())
+            cells.append({"backend":backend,"occurrences":len(actual),"typed_drift_refused":True,
+                          "legacy_parity_accepted":True,"source_and_owned_unchanged":True})
+        finally:
+            close=getattr(engine,"close",None)
+            if callable(close): close()
+    record_testsuite_property("oi10_p7_2_2_adapter_correspondence",json.dumps({
+        "cells":cells,"version_binding":"local test context, not native attestation",
+        "production_adapter_changed":False},sort_keys=True))

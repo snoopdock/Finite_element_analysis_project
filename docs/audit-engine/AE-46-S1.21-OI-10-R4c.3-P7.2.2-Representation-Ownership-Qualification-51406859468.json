@@ -1,0 +1,46 @@
+{
+  "schema": "ae46/p7.2.2/qualification/v1",
+  "accepted": {
+    "run": 51406859468,
+    "job": 158840470903,
+    "artifact": 17692684996,
+    "commit": "5f2ea86668f8a5490233a2b584944788ff9dd7f8",
+    "tree": "a9fde388437ad196a9f60423c87300ec66246aa4",
+    "engine": "ab463540b2871d3f6cbde1346bf3f32894cac41c",
+    "profile": "G3.0.115",
+    "outer_sha256": "398102fb3fdd5f9b74cb1894f15c33f9c507264c744bee7905ce1e656ee36fa3",
+    "bundle_sha256": "74ecf144c9b887d40698a30d00c698d3f7dee6c2e9211972b2f84b9a7adc7454",
+    "report_sha256": "1855652cea1aa0e80ec6a15d131ac26aec885c8323582092078ad2220206e590",
+    "counts": {
+      "targeted": 3715,
+      "independent": 60,
+      "leaves": 2993,
+      "properties": 2904
+    }
+  },
+  "predecessor_manifest_sha256": "8febe96553f2a8fe968fe813cc332e8cdd1bf907fc90c97456e1b5c90c21f01e",
+  "predecessor_receipt": {
+    "kind": "json",
+    "bytes": 1086,
+    "sha256": "022532f923d51396ae05a579182cea860cfebbcf47ddcae7e75c547c5cad8ae1"
+  },
+  "source_pins": {
+    "graph_engine/model/semantic_graph.py": "b174b838bec42b8a34f721afc0b52ee8824dd975",
+    "graph_engine/model/snapshot_integrity.py": "c2ce596f2b3c5cfe38a82df91fbab98576946506",
+    "graph_engine/model/edge_projection.py": "b0ca1dcc0cf584609277683293964a08f5b219f9",
+    "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "b004a3671501be2e4a8a39841a22eea3588e5fc9",
+    "audit_engine/semantic_audit/graph/analysis/engine.py": "8f45666ca9423bc621026a464022da0d3e4ce636",
+    "audit_engine/semantic_audit/graph/persistent_domain_state.py": "fd53ea65201ed5c8e87ffa893378a6ca0c4f837a",
+    "audit_engine/semantic_audit/graph/analysis/identity.py": "d98d7c832a49bd1f1fe0f172186d448c796244be"
+  },
+  "reference_domain": "Unicode scalar strings only; ordered map; no normalization",
+  "decision": {
+    "OI10": "OPEN",
+    "authority": "HOLD",
+    "production_change_authorized": false,
+    "contract_status": "PROPOSED_TEST_ONLY",
+    "relocation_authorized": false,
+    "incremental_reuse_authorized": false,
+    "next": "P7.2.3"
+  }
+}

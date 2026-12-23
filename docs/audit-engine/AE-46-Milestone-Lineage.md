@@ -1,6 +1,6 @@
 # AE-46 — Living milestone lineage: why the work branched
 
-**As of 2026-12-23:** P7.1f.3 closure accepted on exact source `c938c0e1d619e95fac94cc06d2153d81ea136bc4`, [run 51402592798](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51402592798); P7.2.1 contract baseline candidate pending CI. OI-10 OPEN, authority HOLD. All work remains on `stage1/section-uuids`.
+**As of 2026-12-23:** P7.1f.3 closure accepted on exact source `c938c0e1d619e95fac94cc06d2153d81ea136bc4`, [run 51402592798](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51402592798); P7.2.1 contract baseline accepted on exact source `5f2ea86668f8a5490233a2b584944788ff9dd7f8`, [run 51406859468](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51406859468); P7.2.2 refinement and actual ownership/adapter qualification pending CI. OI-10 OPEN, authority HOLD. All work remains on `stage1/section-uuids`.
 
 This is a navigation map of **work-package branching**, not a Git branch diagram and not a replacement for the detailed [structural roadmap](AE-46-Structural-Organization-Roadmap.md) or [operational improvement backlog](AE-46-Operational-Improvement-Backlog.md). A solid edge is a recorded progression or scope decomposition; a dotted edge is conditional, deferred, planned, or a retained blocker. Nodes aggregate many intervening tranches, incident corrections and validation runs; they do not imply that every prerequisite or the entire S1 program is closed. Labels on edges indicate why the work took that direction.
 
@@ -23,7 +23,7 @@ flowchart TD
     P7["P7 research: versioned snapshot and ownership"]
     P71["P7.1a-f: bounded investigation"]
     P713["P7.1f.3: bounded closure accepted"]
-    P72["P7.2.1: versioned snapshot contract baseline, CI pending"]
+    P72["P7.2.1: versioned snapshot contract baseline, accepted"]
     Hold["OI-10 remains OPEN; protected authority HOLD"]
     Future["S2-S6: broader consolidation and retirement plan"]
     Start --> S0 --> S1
@@ -43,7 +43,8 @@ flowchart TD
     classDef pending fill:#fff4d6,stroke:#a16207,color:#422006
     classDef next fill:#e0edff,stroke:#2563eb,color:#172554
     classDef held fill:#fce7e7,stroke:#b91c1c,color:#450a0a
-    class P72 pending
+    P72 -->|"independent refinement and actual projections"| P722["P7.2.2: scalar domain and ownership qualification, CI pending"]
+    class P722 pending
     class Future,Plan next
     class Hold held
 ```
@@ -156,7 +157,7 @@ flowchart TD
     F1["f.1: exact path/blob join, 77 pin references"]
     F2["f.2: nine contracts, 57 Q/R links"]
     F3["f.3: bounded consolidated closure accepted"]
-    P72["P7.2.1: contract baseline, CI pending"]
+    P72["P7.2.1: contract baseline, accepted"]
     C1["C01: ownership and stable capture"]
     C2["C02: exact occurrence and value identity"]
     C3["C03: adapter projection and operation interface"]
@@ -171,7 +172,8 @@ flowchart TD
     P72 -.-> Rest
     classDef pending fill:#fff4d6,stroke:#a16207,color:#422006
     classDef next fill:#e0edff,stroke:#2563eb,color:#172554
-    class P72 pending
+    P72 -->|"independent refinement and actual projections"| P722["P7.2.2: scalar domain and ownership qualification, CI pending"]
+    class P722 pending
     class C1,C2,C3,Rest next
 ```
 
@@ -214,4 +216,9 @@ Initial edition is a retrospective, compressed decision lineage from the linked 
 
 ### 2026-12-23 — P7.2.1 initiated
 
-P7.1f.3 → P7.2.1: the accepted closure justifies contract formulation rather than more general discovery. [P7.2.1 specification and source-bounded reference controls](AE-46-S1.21-OI-10-R4c.3-P7.2.1-Versioned-Snapshot-Contract-51402592798.md); candidate pending CI. P7.2.2 remains conditional: independent refinement and real ownership/adapter qualification; no implementation promotion yet.
+P7.1f.3 → P7.2.1: the accepted closure justifies contract formulation rather than more general discovery. [P7.2.1 specification and source-bounded reference controls](AE-46-S1.21-OI-10-R4c.3-P7.2.1-Versioned-Snapshot-Contract-51402592798.md); accepted in run 51406859468. P7.2.2 initiated: independent refinement and real ownership/adapter qualification; no implementation promotion yet.
+
+
+### 2026-12-23 — P7.2.2 initiated
+
+P7.2.1 → P7.2.2: the passing baseline permits stronger representation qualification. Python JSON ASCII escaping conflates a valid supplementary scalar and an explicit surrogate pair; the proposed refined domain refuses all surrogate code points rather than altering the accepted historical encoding. Independently decode and compare typed ordered content, exercise reference consumer ownership and native NetworkX/SciPy/igraph correspondence, including typed-equal projection drift. [Qualification report](AE-46-S1.21-OI-10-R4c.3-P7.2.2-Representation-Ownership-Qualification-51406859468.md). P7.2.3 remains conditional on CI and a bounded design disposition. No production authority.
