@@ -1,0 +1,363 @@
+{
+  "counts": {
+    "all_properties": 2892,
+    "behavioral_properties": 37,
+    "independent_tests": 60,
+    "retained_d_properties": 390,
+    "retained_d_reverse": 38,
+    "retained_d_transports": 351,
+    "reverse_tree_properties": 12,
+    "targeted_tests": 3702,
+    "tracked_leaves": 2982
+  },
+  "d_manifest_sha256": "613c4706b4f9d868f4f737c241d3343e2f5931bb66206c3901bc09836109f420",
+  "decision": {
+    "OI-10": "OPEN",
+    "authority": "HOLD",
+    "bounded_investigation": "sufficient_for_P7.1f_after_consolidation_CI",
+    "following": "P7.2",
+    "incremental_reuse_authorized": false,
+    "next": "P7.1f",
+    "other_residuals": [
+      "ITERABLE-CONTRACT",
+      "live_graph_tool",
+      "live_SNAP",
+      "unresolved_import_binding_and_dynamic_dispatch",
+      "native_worker_and_descendant_cleanup",
+      "computational_480_600",
+      "Node_infrastructure"
+    ],
+    "production_change_authorized": false,
+    "relocation_authorized": false,
+    "residuals_open": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "R10",
+      "R11",
+      "R12",
+      "R13"
+    ]
+  },
+  "entries": {
+    "oi10_p7_1e_10_ae32c_json_reconstruction": {
+      "bytes": 723,
+      "kind": "json",
+      "sha256": "9b243915f5e09d02b0a45326ba82056ae8b5abf071e8caa04b710acf1aefe81e"
+    },
+    "oi10_p7_1e_10_ge_json_source": {
+      "bytes": 1008,
+      "kind": "json",
+      "sha256": "39aeffa31773eb7d3327280255fc821479cc7e5447dd27d7f422db1033037df2"
+    },
+    "oi10_p7_1e_10_ge_resealed_reconstruction": {
+      "bytes": 709,
+      "kind": "json",
+      "sha256": "79bd6add3d587fbb5561ed55bdb006edbd0f8c310df7956fa34c94d3e01d8dfa"
+    },
+    "oi10_p7_1e_11_dynamic_backend_native": {
+      "bytes": 1021,
+      "kind": "json",
+      "sha256": "843c9b77a879a825ebf6a6a2ce44f12011b6c5fad255c1a24bc06763b06ea88d"
+    },
+    "oi10_p7_1e_11_external_preflight": {
+      "bytes": 402,
+      "kind": "json",
+      "sha256": "18121e0d14acbd603c9859b5f5eb5a742471437ad21e2bc43b50f4b6eedf211b"
+    },
+    "oi10_p7_1e_11_external_terminal_cleanup": {
+      "bytes": 1463,
+      "kind": "json",
+      "sha256": "c062ed13c62a26c1e206783b8bfc0da51f2a19a31f0bf0ab0f63695bb0e15ef1"
+    },
+    "oi10_p7_1e_11_pipeline_cleanup": {
+      "bytes": 410,
+      "kind": "json",
+      "sha256": "3e04359ece4a73d84ebf4dda9dbd18dd3a2d2ba08c07d6f442ba2deea47b94ba"
+    },
+    "oi10_p7_1e_12_candidate_binding": {
+      "bytes": 701,
+      "kind": "json",
+      "sha256": "784b48400cb4f8124918270195e61138514a93cf517e60b8c6c85a6234e30366"
+    },
+    "oi10_p7_1e_12_consumer_ledger_contrast": {
+      "bytes": 242,
+      "kind": "json",
+      "sha256": "f99739330f905e479eab0cfd82b7f2870f86bb07affebf9f2f9af2abc2931467"
+    },
+    "oi10_p7_1e_12_receipt_temporal": {
+      "bytes": 1103,
+      "kind": "json",
+      "sha256": "dc131a013a1fd3089573d703499ac1f4fe074b03e4583a93c978d6daa7c18272"
+    },
+    "oi10_p7_1e_1_evidence_ownership": {
+      "bytes": 177,
+      "kind": "json",
+      "sha256": "9b762106832fca9c9d749c679aa49fd8467a941e36678f0a5a4ea75c20c52648"
+    },
+    "oi10_p7_1e_1_parameter_ownership": {
+      "bytes": 955,
+      "kind": "json",
+      "sha256": "fe94d81608ece6edb1a7dd0c8755a213ec3c75906dc49314cd435e3060c40f39"
+    },
+    "oi10_p7_1e_1_rerecord_ownership": {
+      "bytes": 257,
+      "kind": "json",
+      "sha256": "512ea735b29ea7dd81d8ebb8128a044f922f1bbed6180072f7e2e83ab424883e"
+    },
+    "oi10_p7_1e_2_actual_scope_classification": {
+      "bytes": 338,
+      "kind": "json",
+      "sha256": "01e761f00faa66be570e0ddbc4bb3ae79cca6a34e29e45cd8965545fdf065121"
+    },
+    "oi10_p7_1e_2_cache_disappearance": {
+      "bytes": 241,
+      "kind": "json",
+      "sha256": "3a1d82fb1716a83b07ab35a9755d5920363230c80a3830c0724119e142586dfc"
+    },
+    "oi10_p7_1e_2_git_pointer_payload": {
+      "bytes": 1180,
+      "kind": "json",
+      "sha256": "1ceae64009bbac312b628db150b1c156c93712842fb3e62eb5fc50814a7b082d"
+    },
+    "oi10_p7_1e_3_alias_and_typed_value": {
+      "bytes": 343,
+      "kind": "json",
+      "sha256": "7d669d48c83426f98d949721bf5be16974ef991fe5f38d3c7744aeac2f53f41e"
+    },
+    "oi10_p7_1e_3_networkx_typed_projection": {
+      "bytes": 294,
+      "kind": "json",
+      "sha256": "4f89db77e87981ac70c106417c86258f1a92f2f3bcea3954a083565a1dd02d63"
+    },
+    "oi10_p7_1e_3_occurrence_oracle": {
+      "bytes": 1486,
+      "kind": "json",
+      "sha256": "e5013ddcb8ada278242d317fdbd73168ba7f7cfca7d527c9b28f7b18dca4f183"
+    },
+    "oi10_p7_1e_4_catalog_replay_boundary": {
+      "bytes": 268,
+      "kind": "json",
+      "sha256": "7ac092549bf1af187bd2e494918bc7c4f3568d97a96c4ab7fdcfaeb1175dcb10"
+    },
+    "oi10_p7_1e_4_nested_correspondence": {
+      "bytes": 310,
+      "kind": "json",
+      "sha256": "8bba21a3d428cef00cab54c6c08fc946bc1a179968678665bf8c2b12d498675c"
+    },
+    "oi10_p7_1e_4_v2_result_correspondence": {
+      "bytes": 1599,
+      "kind": "json",
+      "sha256": "b94c5062f6df3d1eab4b91d5e70ffeda38b3bc1fad61e64414fdf0154f92129b"
+    },
+    "oi10_p7_1e_5_actual_git_response_schedules": {
+      "bytes": 384,
+      "kind": "json",
+      "sha256": "27a5d33d111a460bc2bddef97750ae9b9bdefc3add0a3243a37c02c831af7653"
+    },
+    "oi10_p7_1e_5_actual_git_revocation": {
+      "bytes": 126,
+      "kind": "json",
+      "sha256": "71adbc6a760d96ab58f4992d18d47d9039903e4f538fa2360146f696f56d0630"
+    },
+    "oi10_p7_1e_5_non_descendant_recovery_contrast": {
+      "bytes": 227,
+      "kind": "json",
+      "sha256": "d24f183ccf69e25f6b0eca8674c593786bc4571323cc370a95231ca34ce60d97"
+    },
+    "oi10_p7_1e_6_native_occurrence_oracle": {
+      "bytes": 1224,
+      "kind": "json",
+      "sha256": "dcc2a5572aae53c71e53268a719f85c1c4f5c74c003b738f2d65bac05c001e27"
+    },
+    "oi10_p7_1e_6_native_payload_ownership": {
+      "bytes": 641,
+      "kind": "json",
+      "sha256": "dedab09f4ca497fd2304df602ba179e58a09fe75897a9afe14ab9b8f82623298"
+    },
+    "oi10_p7_1e_6_scipy_sparse_multiplicity": {
+      "bytes": 226,
+      "kind": "json",
+      "sha256": "74ab81f5876ea6094d490893785b078c1aaf385857f186dbf3919a7e2472d0bd"
+    },
+    "oi10_p7_1e_7_duplicate_removal_rebuild": {
+      "bytes": 1472,
+      "kind": "json",
+      "sha256": "f2b8c56114f9d6bf1da378662a442239f0988e3b52f34bfa8abb60c0773a4ec9"
+    },
+    "oi10_p7_1e_7_selector_rebuild": {
+      "bytes": 719,
+      "kind": "json",
+      "sha256": "64036b7f9f069762cbcc4dd98794cc61a7485b3cc25ee192295a4367b21e4266"
+    },
+    "oi10_p7_1e_7_unexamined_removal_rebuild": {
+      "bytes": 407,
+      "kind": "json",
+      "sha256": "771d50c06f3ffd0f2ce04152b168e1ee01ff35d99a0f5e6f793496012e4633b4"
+    },
+    "oi10_p7_1e_8_g4_lexical_canonicality": {
+      "bytes": 323,
+      "kind": "json",
+      "sha256": "07ebf9b874b0927d8e41dd0071a0c0d4b5de9ff7256c076bf8e124e67f1c661d"
+    },
+    "oi10_p7_1e_8_g4_unicode_roundtrip": {
+      "bytes": 1069,
+      "kind": "json",
+      "sha256": "c296c597cd68611bd4c3212dab052452cb99061092baf5d444803273f652aad1"
+    },
+    "oi10_p7_1e_8_ri01_multiline_publication": {
+      "bytes": 451,
+      "kind": "json",
+      "sha256": "47f9160a1875138eca9617c3092eb440aad514ce61406555cc5a436f283789f0"
+    },
+    "oi10_p7_1e_9_ae32c_record_lock_mutation": {
+      "bytes": 523,
+      "kind": "json",
+      "sha256": "0e7cb091b349616fe13a57217a09f3b375659e7995c3e0c4e717f693c5ef4d14"
+    },
+    "oi10_p7_1e_9_ge02_capture_lock_mutation": {
+      "bytes": 824,
+      "kind": "json",
+      "sha256": "28006b17c4c017856642413587916c2f9190e4aceee1e8939edb6871f179b546"
+    },
+    "oi10_p7_1e_9_ge02_commit_boundary": {
+      "bytes": 403,
+      "kind": "json",
+      "sha256": "b2563be756596db0e5834ef2c873c7c2bac4d9475e42620d79c7ab44b02c6138"
+    }
+  },
+  "qualification": {
+    "Q01": {
+      "finding": "Actual retained-result aliases and freshness mismatch; canonical detached projection does not establish universal ownership.",
+      "status": "OPEN",
+      "tranches": [
+        1,
+        3,
+        6,
+        9
+      ]
+    },
+    "Q02": {
+      "finding": "Reference/NetworkX/SciPy/igraph finite occurrence controls; equal-typed drift accepted and igraph shared native payload; live graph-tool/SNAP deferred.",
+      "status": "OPEN",
+      "tranches": [
+        3,
+        6,
+        11
+      ]
+    },
+    "Q03": {
+      "finding": "Independent typed/ordinal controls distinguish value identity, multiplicity, ordering and result correspondence; original parity and resealed result checks weaker.",
+      "status": "OPEN",
+      "tranches": [
+        3,
+        4,
+        6,
+        7,
+        10
+      ]
+    },
+    "Q04": {
+      "finding": "Git response-loss recovery and GE-02 commit controls; validation-to-lock mutation can publish inconsistent records; no universal atomicity.",
+      "status": "OPEN",
+      "tranches": [
+        5,
+        9
+      ]
+    },
+    "Q05": {
+      "finding": "Resealed wrong correspondence and rebuild differences under current plan; conservative overinvalidation also observed; no reuse authority.",
+      "status": "OPEN",
+      "tranches": [
+        4,
+        7
+      ]
+    },
+    "Q06": {
+      "finding": "LFS non-LF scope, RDF Unicode/multiline and read-write type/duplicate policy contrasts; format-specific contracts remain required.",
+      "status": "OPEN",
+      "tranches": [
+        2,
+        8,
+        10,
+        11,
+        12
+      ]
+    },
+    "Q07": {
+      "finding": "Actual adapter dispatch, child preflight/termination and cleanup; synthetic cleanup hook, descendant cleanup and live worker not qualified.",
+      "status": "OPEN",
+      "tranches": [
+        5,
+        6,
+        11
+      ]
+    },
+    "Q08": {
+      "finding": "Signature/currentness, scope and receipt distinctions; previously issued signer capability, ancestry recovery and verification asymmetries; protected actions not exercised.",
+      "status": "OPEN",
+      "tranches": [
+        4,
+        5,
+        9,
+        10,
+        12
+      ]
+    },
+    "Q09": {
+      "finding": "Independent discriminating oracles exercised; characterize bounded observed limitations, not universal defects.",
+      "status": "OPEN",
+      "tranches": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "Q10": {
+      "finding": "Original packaging, environment, computational and native residuals preserved; routine profile replay is not new computational qualification.",
+      "status": "OPEN_DEFERRED",
+      "tranches": []
+    }
+  },
+  "reverse": {
+    "oi10_p7_1e_10_reconstructed_p7_1e_9_tree": "26ca35a2ec2b0b9daefb0252a32db63aa36c24f4",
+    "oi10_p7_1e_11_reconstructed_p7_1e_10_tree": "07106d1491a6bea54b2bae3da611313fbe82e197",
+    "oi10_p7_1e_12_reconstructed_p7_1e_11_tree": "5fcad43fd25626c61ab2c19f0eb1351e75254ac2",
+    "oi10_p7_1e_1_reconstructed_p7_1d_36_tree": "4ce1286c040f95cfc0d98861f606f6c067d26bb6",
+    "oi10_p7_1e_2_reconstructed_p7_1e_1_tree": "5f427d9158eceeaab5bdf19d7b9ebec82129176a",
+    "oi10_p7_1e_3_reconstructed_p7_1e_2_tree": "f2f2aad752cacc5c26a83f34c55b2baf1ced3ef0",
+    "oi10_p7_1e_4_reconstructed_p7_1e_3_tree": "b74b9b8005f61f97ca4fad69ede86b7d6195016d",
+    "oi10_p7_1e_5_reconstructed_p7_1e_4_tree": "a7e4a578c8fa7cea89db63a024a2a39d58824aca",
+    "oi10_p7_1e_6_reconstructed_p7_1e_5_tree": "591c67cacd624f002680d04c6e0d0a57b1e22340",
+    "oi10_p7_1e_7_reconstructed_p7_1e_6_tree": "fa53d61d09cea25a7296b2a1bed5e1272befe6cb",
+    "oi10_p7_1e_8_reconstructed_p7_1e_7_tree": "1aaebc5fcc43cb78379801c0e4656363b9c83d71",
+    "oi10_p7_1e_9_reconstructed_p7_1e_8_tree": "7d84d433d8e391fbf1c16380d5e03264eb6a76d8"
+  },
+  "schema": "ae46/p7.1e.13/bounded-closure-index/v1",
+  "source": {
+    "artifact_id": 17686505546,
+    "commit": "bb467b6226251a968d3e46894a76fe4ce9becb0e",
+    "engine": "ab463540b2871d3f6cbde1346bf3f32894cac41c",
+    "inner_sha256": "e44f196daae7470bc589fc9712606fa5be4ec77e0928e0286ce316d549d29703",
+    "job_id": 158770023350,
+    "outer_sha256": "aa4d9d73085abacff6a50fb7ff3000a89d33e3715bc430497b4a6fcff7ef2c48",
+    "report_sha256": "85669bb81c8ad8bb2b80ff75657122b983e0b7ff756823cee1cb58bbe14f385f",
+    "run_id": 51386616600,
+    "tree": "4e700106a0e83c2651530d7da11fc1ee96fdf26f"
+  }
+}

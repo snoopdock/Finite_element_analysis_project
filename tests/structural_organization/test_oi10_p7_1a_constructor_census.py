@@ -11337,7 +11337,7 @@ def p7_1e_1_read(memory, result):
                       current_semantic_context_fingerprint=result.semantic_context.fingerprint)
 
 
-def test_p7_1e_1_actual_parameter_export_and_freshness(record_testsuite_property):
+def test_p7_1e_1_actual_parameter_export_and_freshness(p13_record_property):
     from copy import deepcopy
     from audit_engine.semantic_audit.graph.analysis.helpers import make_analysis_id
     from audit_engine.semantic_audit.graph.analysis.identity import graph_fingerprint
@@ -11373,7 +11373,7 @@ def test_p7_1e_1_actual_parameter_export_and_freshness(record_testsuite_property
         current_semantic_context_fingerprint="different") is None
     assert service.memory.get(result.analysis_id, current_graph_fingerprint="different",
         current_semantic_context_fingerprint="different", allow_stale=True) is result
-    record_testsuite_property("oi10_p7_1e_1_parameter_ownership", json.dumps({
+    p13_record_property("oi10_p7_1e_1_parameter_ownership", json.dumps({
         "source_pins": P7_1E_1_SOURCE_PINS, "actual_service": True,
         "outer_detached": True, "nested_shared": True, "two_readers_same": True,
         "direct_and_export_mutation_visible": True, "independent_result_unchanged": True,
@@ -11381,7 +11381,7 @@ def test_p7_1e_1_actual_parameter_export_and_freshness(record_testsuite_property
         "explicit_stale_controls": True}, sort_keys=True))
 
 
-def test_p7_1e_1_actual_evidence_export_vs_direct_mutation(record_testsuite_property):
+def test_p7_1e_1_actual_evidence_export_vs_direct_mutation(p13_record_property):
     from copy import deepcopy
     from audit_engine.semantic_audit.graph.analysis.identity import graph_fingerprint
     graph, _, service, result = p7_1e_1_actual_result()
@@ -11399,13 +11399,13 @@ def test_p7_1e_1_actual_evidence_export_vs_direct_mutation(record_testsuite_prop
     assert graph_fingerprint(graph) == result.graph_fingerprint
     assert result.evidence[0].evidence_id == baseline["evidence"][0]["evidence_id"]
     assert result.analysis_id == baseline["analysis_id"]
-    record_testsuite_property("oi10_p7_1e_1_evidence_ownership", json.dumps({
+    p13_record_property("oi10_p7_1e_1_evidence_ownership", json.dumps({
         "actual_service": True, "export_detached": True, "direct_result_shared": True,
         "caller_graph_unchanged": True, "fresh_read_exposes_changed_provenance": True,
         "stored_ids_unchanged": True}, sort_keys=True))
 
 
-def test_p7_1e_1_actual_equivalent_rerecord_and_conflict(record_testsuite_property):
+def test_p7_1e_1_actual_equivalent_rerecord_and_conflict(p13_record_property):
     from copy import deepcopy
     from audit_engine.semantic_audit.graph.service import SemanticGraphAnalysisService
     import pytest
@@ -11429,7 +11429,7 @@ def test_p7_1e_1_actual_equivalent_rerecord_and_conflict(record_testsuite_proper
         memory.record(pristine)
     assert len(memory) == 1 and p7_1e_1_read(memory, second) is second
     assert second.parameters["relation_types"][-1] == "RETAINED_REFERENCE"
-    record_testsuite_property("oi10_p7_1e_1_rerecord_ownership", json.dumps({
+    p13_record_property("oi10_p7_1e_1_rerecord_ownership", json.dumps({
         "actual_service": True, "equal_rerecord_replaces_reference": True,
         "old_reference_detached_after_replacement": True,
         "conflicting_old_reference_rejected": True,
@@ -11526,7 +11526,7 @@ def p7_1e_2_records(report, expected_paths):
     return records
 
 
-def test_p7_1e_2_actual_git_pointer_and_payload_controls(tmp_path, record_testsuite_property):
+def test_p7_1e_2_actual_git_pointer_and_payload_controls(tmp_path, p13_record_property):
     from audit_engine.semantic_audit.ae32c.lfs_payload_verifier import (
         parse_lfs_pointer, verify_lfs_payloads, LfsPayloadVerificationError,
     )
@@ -11571,7 +11571,7 @@ def test_p7_1e_2_actual_git_pointer_and_payload_controls(tmp_path, record_testsu
     assert corrupt["verified_payload_count"] == 0 and corrupt["unverified_payload_count"] == 10
     assert all(corrupt_rows[p]["reason"] == "lfs_payload_sha256_mismatch:" + parsed["oid"]
                for p in variants)
-    record_testsuite_property("oi10_p7_1e_2_git_pointer_payload", json.dumps({
+    p13_record_property("oi10_p7_1e_2_git_pointer_payload", json.dumps({
         "source_pins": P7_1E_2_SOURCE_PINS, "actual_committed_blobs": 11,
         "lf_control": 1, "non_lf_accepted": list(P7_1E_2_SEPARATORS),
         "rejected_negative_reasons": {p: reason for p, (_, reason) in invalid.items()},
@@ -11579,7 +11579,7 @@ def test_p7_1e_2_actual_git_pointer_and_payload_controls(tmp_path, record_testsu
         "false_authority_flags": True}, sort_keys=True))
 
 
-def test_p7_1e_2_actual_graph_and_source_scope_consumers(tmp_path, record_testsuite_property):
+def test_p7_1e_2_actual_graph_and_source_scope_consumers(tmp_path, p13_record_property):
     from audit_engine.semantic_audit.ae32b.evidence_tools import RepositoryEvidenceTools
     from audit_engine.semantic_audit.ae32c.ae32b_projection_orchestrator import (
         prepare_ae32b_projection, install_prepared_ae32b_projection,
@@ -11647,7 +11647,7 @@ def test_p7_1e_2_actual_graph_and_source_scope_consumers(tmp_path, record_testsu
         assert {row[0] for row in receipt.source_units} == set(contents) - {"src/canonical.txt"}
         for row in receipt.source_units:
             assert row[4] == hashlib.sha256(contents[row[0]]).hexdigest()
-        record_testsuite_property("oi10_p7_1e_2_actual_scope_classification", json.dumps({
+        p13_record_property("oi10_p7_1e_2_actual_scope_classification", json.dumps({
             "real_git_provider": True, "actual_graph_manifest_verifier": True,
             "verified_local_pointer_records": 6, "projection_without_cache_unverified": 6,
             "actual_projection_and_candidate_set": True, "canonical_scope_refusal": True,
@@ -11657,7 +11657,7 @@ def test_p7_1e_2_actual_graph_and_source_scope_consumers(tmp_path, record_testsu
         tools.close()
 
 
-def test_p7_1e_2_actual_cache_disappearance_boundary(tmp_path, monkeypatch, record_testsuite_property):
+def test_p7_1e_2_actual_cache_disappearance_boundary(tmp_path, monkeypatch, p13_record_property):
     import errno
     import pytest
     from audit_engine.semantic_audit.ae32c import lfs_payload_verifier as lfs
@@ -11683,7 +11683,7 @@ def test_p7_1e_2_actual_cache_disappearance_boundary(tmp_path, monkeypatch, reco
     assert row["reason"] == "lfs_payload_missing:" + hashlib.sha256(b"payload").hexdigest()
     obj.write_bytes(b"payload")
     assert lfs.verify_lfs_payloads(provider, store)["verified_payload_count"] == 1
-    record_testsuite_property("oi10_p7_1e_2_cache_disappearance", json.dumps({
+    p13_record_property("oi10_p7_1e_2_cache_disappearance", json.dumps({
         "real_git_source": True, "original_path_validation_reached": True,
         "deterministic_post_validation_unlink": True, "precise_uncaught_enoent": True,
         "missing_before_validation_report": True, "restored_cache_control": True,
@@ -11805,7 +11805,7 @@ def p7_1e_3_assert_walk(result, expected, stopped):
                 s.traversed_to, s.evidence_id, s.depth) == hit_steps[hit.node_id]
 
 
-def test_p7_1e_3_actual_reference_and_networkx_occurrence_oracle(record_testsuite_property):
+def test_p7_1e_3_actual_reference_and_networkx_occurrence_oracle(p13_record_property):
     from audit_engine.semantic_audit.graph.analysis.traversal import GraphTraversalEngine
     from audit_engine.semantic_audit.graph.backend.networkx_traversal import NetworkXGraphTraversalEngine
     p7_1e_3_pin_sources()
@@ -11841,14 +11841,14 @@ def test_p7_1e_3_actual_reference_and_networkx_occurrence_oracle(record_testsuit
                 assert len(expected) == 5 and len(result.evidence) == 4
                 assert len({step for _, step, _ in expected}) < len(expected)
             cells.append([reverse, direction, limit, len(expected), len(result.evidence), incident, stopped])
-    record_testsuite_property("oi10_p7_1e_3_occurrence_oracle", json.dumps({
+    p13_record_property("oi10_p7_1e_3_occurrence_oracle", json.dumps({
         "source_pins": P7_1E_3_SOURCE_PINS, "actual_backends": ["reference", "networkx"],
         "cells": cells, "native_exact_ordinal_coverage": 6,
         "distinct_content_not_occurrence_identity": True, "first_hit_and_bound_exact": True},
         sort_keys=True))
 
 
-def test_p7_1e_3_actual_canonical_copy_alias_and_type_boundaries(record_testsuite_property):
+def test_p7_1e_3_actual_canonical_copy_alias_and_type_boundaries(p13_record_property):
     import pytest
     from audit_engine.semantic_audit.graph.analysis.identity import graph_fingerprint
     from audit_engine.semantic_audit.graph.analysis.canonical_capture import normalize_graph
@@ -11887,7 +11887,7 @@ def test_p7_1e_3_actual_canonical_copy_alias_and_type_boundaries(record_testsuit
     source.edges[0].attributes["nested"] = [0.0]
     with pytest.raises(OrderedBindingError, match="^graph_value_type$"):
         ordered_graph_bytes(source)
-    record_testsuite_property("oi10_p7_1e_3_alias_and_typed_value", json.dumps({
+    p13_record_property("oi10_p7_1e_3_alias_and_typed_value", json.dumps({
         "source_shared_occurrences": 2, "normalized_separate_occurrences": 2,
         "exact_multiset_count": 6, "value_wire_ignores_alias_topology": True,
         "ordered_wire_distinguishes_permutation": True, "canonical_normalization_detaches": True,
@@ -11895,7 +11895,7 @@ def test_p7_1e_3_actual_canonical_copy_alias_and_type_boundaries(record_testsuit
         "nonfinite_witness_rejected": 3, "ordered_capture_float_rejected": True}, sort_keys=True))
 
 
-def test_p7_1e_3_actual_networkx_type_equal_projection_mutation(record_testsuite_property):
+def test_p7_1e_3_actual_networkx_type_equal_projection_mutation(p13_record_property):
     from audit_engine.semantic_audit.graph.analysis.ordered_capture import ordered_graph_bytes
     from audit_engine.semantic_audit.graph.backend.networkx_traversal import (
         NetworkXGraphTraversalEngine, BackendProjectionError,
@@ -11939,7 +11939,7 @@ def test_p7_1e_3_actual_networkx_type_equal_projection_mutation(record_testsuite
     data["attributes"]["nested"][0] = True
     assert native.walk("a", **kwargs) == baseline
     assert ordered_graph_bytes(graph) == source_bytes and ordered_graph_bytes(native.graph) == owned_bytes
-    record_testsuite_property("oi10_p7_1e_3_networkx_typed_projection", json.dumps({
+    p13_record_property("oi10_p7_1e_3_networkx_typed_projection", json.dumps({
         "actual_native_occurrence": 0, "native_bool_to_int_typed_difference": True,
         "canonical_source_and_owned_bytes_unchanged": True, "query_and_parity_accepted": True,
         "returned_canonical_evidence_unchanged": True, "unequal_mutation_refused": True,
@@ -12024,7 +12024,7 @@ def p7_1e_4_mutate(bundle, kind, *, reseal):
     return changed
 
 
-def test_p7_1e_4_actual_v2_correspondence_vs_oracle(record_testsuite_property):
+def test_p7_1e_4_actual_v2_correspondence_vs_oracle(p13_record_property):
     from audit_engine.semantic_audit.graph.analysis import intent_capture as v2
     from audit_engine.semantic_audit.evolution.intent_replay import (
         encode_bundle, read_bundle, CaptureAdmissionError,
@@ -12067,13 +12067,13 @@ def test_p7_1e_4_actual_v2_correspondence_vs_oracle(record_testsuite_property):
             read_bundle(p7_1e_4_wire(bad),
                 expected_receipt_sha256=p7_1e_4_digest(p7_1e_4_wire(bad["receipt"])), **args)
         assert encode_bundle(capture) == raw
-    record_testsuite_property("oi10_p7_1e_4_v2_result_correspondence", json.dumps({
+    p13_record_property("oi10_p7_1e_4_v2_result_correspondence", json.dumps({
         "source_pins": P7_1E_4_SOURCE_PINS, "actual_producers": ["reference", "networkx"],
         "cells": cells, "resealed_wrong_source_refused": 2, "authority_claims": False},
         sort_keys=True))
 
 
-def test_p7_1e_4_actual_ordered_canonical_nested_correspondence(record_testsuite_property):
+def test_p7_1e_4_actual_ordered_canonical_nested_correspondence(p13_record_property):
     from copy import deepcopy
     from audit_engine.semantic_audit.graph.analysis.ordered_capture import capture_ordered, OrderedBindingError
     from audit_engine.semantic_audit.graph.analysis.canonical_capture import capture_canonical
@@ -12128,14 +12128,14 @@ def test_p7_1e_4_actual_ordered_canonical_nested_correspondence(record_testsuite
             if not ok} == {"discovered"}
     assert not modified.publication_authorized and not modified.reuse_authorized
     assert not modified.producer_authenticated
-    record_testsuite_property("oi10_p7_1e_4_nested_correspondence", json.dumps({
+    p13_record_property("oi10_p7_1e_4_nested_correspondence", json.dumps({
         "actual_ordered_and_canonical_producers": True, "old_envelope_digest_refused": True,
         "resealed_wrong_binding_refused": True, "old_nested_digest_refused": True,
         "ordered_resealed_missing_evidence_read": True, "canonical_resealed_discovery_read": True,
         "independent_oracle_distinguishes_both": True, "authority_claims": False}, sort_keys=True))
 
 
-def test_p7_1e_4_actual_task_local_catalog_and_replay(record_testsuite_property):
+def test_p7_1e_4_actual_task_local_catalog_and_replay(p13_record_property):
     from audit_engine.semantic_audit.graph.analysis import intent_capture as v2
     from audit_engine.semantic_audit.evolution.intent_replay import (
         encode_bundle, CaptureCatalog, CaptureAdmissionError, replay_capture, CaptureReplayStatus,
@@ -12176,7 +12176,7 @@ def test_p7_1e_4_actual_task_local_catalog_and_replay(record_testsuite_property)
     assert len(fixture) == 1 and fixture.get(outcome.capture.receipt_sha256) is None
     assert outcome.to_dict()["publication_authorized"] is False
     assert outcome.to_dict()["incremental_coverage_established"] is False
-    record_testsuite_property("oi10_p7_1e_4_catalog_replay_boundary", json.dumps({
+    p13_record_property("oi10_p7_1e_4_catalog_replay_boundary", json.dumps({
         "fixture_allowlist_only": True, "unapproved_digest_refused": True,
         "same_attempt_collision_refused": True, "explicit_fixture_digest_read": True,
         "independent_replay_restores_exact_oracle": True,
@@ -12319,7 +12319,7 @@ def p7_1e_5_verify(store, args, receipt):
     return snapshot
 
 
-def test_p7_1e_5_actual_git_commit_response_schedules(tmp_path, record_testsuite_property):
+def test_p7_1e_5_actual_git_commit_response_schedules(tmp_path, p13_record_property):
     from audit_engine.decision_ledger.approval_consumption import consume_approval, ApprovalConsumptionError
     import pytest
     cells = []
@@ -12343,11 +12343,11 @@ def test_p7_1e_5_actual_git_commit_response_schedules(tmp_path, record_testsuite
         assert store.append_calls == (2 if mode == "before" else 1)
         cells.append([mode, "unchanged_then_explicit_retry" if mode == "before" else
                       "committed_then_recovered", "one_consumption", "idempotent_replay"])
-    record_testsuite_property("oi10_p7_1e_5_actual_git_response_schedules", json.dumps({
+    p13_record_property("oi10_p7_1e_5_actual_git_response_schedules", json.dumps({
         "source_pins":P7_1E_5_PINS, "cells":cells, "authority_claims":False},sort_keys=True))
 
 
-def test_p7_1e_5_actual_git_revocation_wins(tmp_path,record_testsuite_property):
+def test_p7_1e_5_actual_git_revocation_wins(tmp_path,p13_record_property):
     from audit_engine.decision_ledger.approval_consumption import consume_approval, ApprovalConsumptionError
     from audit_engine.decision_ledger.ledger import build_event, event_bytes, verify_snapshot
     import pytest
@@ -12371,12 +12371,12 @@ def test_p7_1e_5_actual_git_revocation_wins(tmp_path,record_testsuite_property):
     assert verified.revoked_approvals == frozenset({args["approval_id"]})
     assert not verified.consumed_approvals and "consume-000001.json" not in final.records
     assert store.append_calls == 2 and store.cas_rejections == 1
-    record_testsuite_property("oi10_p7_1e_5_actual_git_revocation",json.dumps({
+    p13_record_property("oi10_p7_1e_5_actual_git_revocation",json.dumps({
         "actual_ref_cas_conflict":True,"revocation_persisted":True,
         "consumption_refused_after_recheck":True,"authority_claims":False},sort_keys=True))
 
 
-def test_p7_1e_5_actual_git_non_descendant_recovery_contrast(tmp_path,record_testsuite_property):
+def test_p7_1e_5_actual_git_non_descendant_recovery_contrast(tmp_path,p13_record_property):
     from audit_engine.decision_ledger.approval_consumption import consume_approval, ApprovalConsumptionError
     from audit_engine.decision_ledger.ledger import LedgerAmbiguousOutcome, verify_snapshot
     import pytest
@@ -12400,7 +12400,7 @@ def test_p7_1e_5_actual_git_non_descendant_recovery_contrast(tmp_path,record_tes
     with pytest.raises(ApprovalConsumptionError,match="ledger_ref_not_descendant_of_original_expected_tip"):
         consume_approval(store,**args)
     assert store.read_snapshot() == final and store.append_calls == 1
-    record_testsuite_property("oi10_p7_1e_5_non_descendant_recovery_contrast",json.dumps({
+    p13_record_property("oi10_p7_1e_5_non_descendant_recovery_contrast",json.dumps({
         "signed_event_chain_valid":True,"git_ancestry_invalid":True,
         "ambiguity_recovery_returns_non_authorizing_receipt":True,
         "ordinary_idempotent_replay_refuses_same_ref":True,
@@ -12431,7 +12431,7 @@ def p7_1e_6_edge_record(record):
             "metadata": record.metadata}
 
 
-def test_p7_1e_6_actual_native_exact_occurrence_oracle(record_testsuite_property):
+def test_p7_1e_6_actual_native_exact_occurrence_oracle(p13_record_property):
     from audit_engine.semantic_audit.graph.backend.adapter_traversal import NativeAdapterGraphTraversalEngine
     from audit_engine.semantic_audit.graph.analysis.models import TraversalDirection
     from scipy.sparse import csr_matrix
@@ -12482,13 +12482,13 @@ def test_p7_1e_6_actual_native_exact_occurrence_oracle(record_testsuite_property
             finally:
                 engine.close()
     assert len(cells) == 16 and all(versions.values())
-    record_testsuite_property("oi10_p7_1e_6_native_occurrence_oracle",json.dumps({
+    p13_record_property("oi10_p7_1e_6_native_occurrence_oracle",json.dumps({
         "pins":P7_1E_6_PINS,"actual_library_versions":versions,"cells":cells,
         "exact_occurrence_and_typed_payloads":True,"detached_local_records":True,
         "authority_claims":False},sort_keys=True))
 
 
-def test_p7_1e_6_actual_native_payload_ownership_and_typed_drift(record_testsuite_property):
+def test_p7_1e_6_actual_native_payload_ownership_and_typed_drift(p13_record_property):
     from audit_engine.semantic_audit.graph.backend.adapter_traversal import (
         NativeAdapterGraphTraversalEngine, NativeAdapterProjectionError)
     from audit_engine.semantic_audit.graph.analysis.ordered_capture import ordered_graph_bytes
@@ -12544,12 +12544,12 @@ def test_p7_1e_6_actual_native_payload_ownership_and_typed_drift(record_testsuit
                           "unequal_mutation_refused_before_local_lookup":True,"restored":True})
         finally:
             engine.close()
-    record_testsuite_property("oi10_p7_1e_6_native_payload_ownership",json.dumps({
+    p13_record_property("oi10_p7_1e_6_native_payload_ownership",json.dumps({
         "cells":cells,"canonical_source_and_owned_unchanged":True,
         "authority_claims":False},sort_keys=True))
 
 
-def test_p7_1e_6_actual_scipy_csr_csc_and_multiplicity(record_testsuite_property):
+def test_p7_1e_6_actual_scipy_csr_csc_and_multiplicity(p13_record_property):
     from audit_engine.semantic_audit.graph.backend.adapter_traversal import NativeAdapterGraphTraversalEngine
     from audit_engine.semantic_audit.graph.analysis.ordered_capture import ordered_graph_bytes
     import numpy as np
@@ -12591,7 +12591,7 @@ def test_p7_1e_6_actual_scipy_csr_csc_and_multiplicity(record_testsuite_property
         assert ordered_graph_bytes(graph)==source and ordered_graph_bytes(engine.graph)==owned
     finally:
         engine.close()
-    record_testsuite_property("oi10_p7_1e_6_scipy_sparse_multiplicity",json.dumps({
+    p13_record_property("oi10_p7_1e_6_scipy_sparse_multiplicity",json.dumps({
         "native_csr_and_csc_independent":True,"source_pair_occurrences":count,
         "one_index_drift_refused":True,"correlated_count_drift_refused":True,
         "failed_before_native_local_lookup":True,"restored_control":True,
@@ -12724,7 +12724,7 @@ def p7_1e_7_impact(old,evolution,planned,*,validity,reason,coarse):
     return {"impact":validity,"reason":reason,"coarse":coarse,"tasks":len(tasks)}
 
 
-def test_p7_1e_7_duplicate_occurrence_removal_vs_full_recomputation(record_testsuite_property):
+def test_p7_1e_7_duplicate_occurrence_removal_vs_full_recomputation(p13_record_property):
     p7_1e_7_pin_sources()
     ab=p7_1e_7_row("a","b")
     old,fresh,evolution,planned,b,a=p7_1e_7_run([ab,ab],[ab])
@@ -12739,13 +12739,13 @@ def test_p7_1e_7_duplicate_occurrence_removal_vs_full_recomputation(record_tests
     assert evolution.graph_delta.removed_evidence_ids==(old.evidence[0].evidence_id,)
     full=p7_1e_7_impact(old,evolution,planned,validity="stale",
                          reason="supporting_evidence_removed",coarse="stale")
-    record_testsuite_property("oi10_p7_1e_7_duplicate_removal_rebuild",json.dumps({
+    p13_record_property("oi10_p7_1e_7_duplicate_removal_rebuild",json.dumps({
         "pins":P7_1E_7_PINS,"partial_removal":partial,"full_removal":full,
         "partial_examined_before_after":[2,1],"partial_evidence_unchanged":True,
         "independent_rebuild_different_despite_current_plan":True,"reuse_executed":False},sort_keys=True))
 
 
-def test_p7_1e_7_unexamined_frontier_removal_vs_full_recomputation(record_testsuite_property):
+def test_p7_1e_7_unexamined_frontier_removal_vs_full_recomputation(p13_record_property):
     p7_1e_7_pin_sources()
     ab,ac=p7_1e_7_row("a","b"),p7_1e_7_row("a","c")
     old,fresh,evolution,planned,b,a=p7_1e_7_run([ab,ac],[ab],limit=1)
@@ -12761,13 +12761,13 @@ def test_p7_1e_7_unexamined_frontier_removal_vs_full_recomputation(record_testsu
     assert b["status"]=="completed" and a["status"]=="incomplete"
     added=p7_1e_7_impact(old,evolution,planned,validity="recheck_required",
                         reason="relevant_neighborhood_changed",coarse="recheck_required")
-    record_testsuite_property("oi10_p7_1e_7_unexamined_removal_rebuild",json.dumps({
+    p13_record_property("oi10_p7_1e_7_unexamined_removal_rebuild",json.dumps({
         "removed":removed,"reverse_addition":added,"removal_status":["incomplete","completed"],
         "same_evidence_and_examination_count":True,"stop_reason_changed":True,
         "independent_rebuild_different_despite_current_plan":True,"reuse_executed":False},sort_keys=True))
 
 
-def test_p7_1e_7_explicit_empty_selector_and_irrelevant_addition(record_testsuite_property):
+def test_p7_1e_7_explicit_empty_selector_and_irrelevant_addition(p13_record_property):
     p7_1e_7_pin_sources()
     ab=p7_1e_7_row("a","b")
     uses=p7_1e_7_row("a","c","USES")
@@ -12785,7 +12785,7 @@ def test_p7_1e_7_explicit_empty_selector_and_irrelevant_addition(record_testsuit
             assert b["status"]==a["status"]=="no_match" and b["examined"]==a["examined"]==0
         impact=p7_1e_7_impact(old,evolution,planned,validity=validity,reason=reason,coarse="recheck_required")
         cells.append({"mode":label,"semantic_oracle_changed":changed,**impact})
-    record_testsuite_property("oi10_p7_1e_7_selector_rebuild",json.dumps({
+    p13_record_property("oi10_p7_1e_7_selector_rebuild",json.dumps({
         "cells":cells,"explicit_empty_overinvalidation":True,
         "no_inference_of_reuse_authority_from_current":True,"reuse_executed":False},sort_keys=True))
 
@@ -12836,7 +12836,7 @@ def p7_1e_8_parse(raw,format_name):
         return None,type(exc).__name__
 
 
-def test_p7_1e_8_g4_supplementary_scalar_exact_roundtrip(record_testsuite_property):
+def test_p7_1e_8_g4_supplementary_scalar_exact_roundtrip(p13_record_property):
     from urllib.parse import quote
     from rdflib import URIRef,Literal,__version__
     from audit_engine.semantic_audit.graph.rdf_export import export_view,verify_export
@@ -12896,7 +12896,7 @@ def test_p7_1e_8_g4_supplementary_scalar_exact_roundtrip(record_testsuite_proper
         cell["parsed_graphs_agree"]=agree
         assert p7_1e_8_wire(view.snapshot())==before
         cells.append(cell)
-    record_testsuite_property("oi10_p7_1e_8_g4_unicode_roundtrip",json.dumps({
+    p13_record_property("oi10_p7_1e_8_g4_unicode_roundtrip",json.dumps({
         "pins":P7_1E_8_PINS,"rdflib_version":__version__,"cells":cells,
         "source_unchanged":True,"authority_claims":False},sort_keys=True))
 
@@ -12913,7 +12913,7 @@ def p7_1e_8_candidate(repo,name):
     return path,raw
 
 
-def test_p7_1e_8_ri01_actual_multiline_publication(tmp_path,record_testsuite_property):
+def test_p7_1e_8_ri01_actual_multiline_publication(tmp_path,p13_record_property):
     from rdflib import Dataset
     from audit_engine.semantic_audit.graph import rdflib_query_layer as ri
     import pytest
@@ -12964,12 +12964,12 @@ def test_p7_1e_8_ri01_actual_multiline_publication(tmp_path,record_testsuite_pro
         cells.append({"case":label,"query_value_exact":True,"report_and_bytes_written":True,
                       "nquads_parser_error":error,"full_readback":result,
                       "source_unchanged":True})
-    record_testsuite_property("oi10_p7_1e_8_ri01_multiline_publication",json.dumps({
+    p13_record_property("oi10_p7_1e_8_ri01_multiline_publication",json.dumps({
         "actual_source_resolution_and_g4_consumer":True,"cells":cells,
         "authority_claims":False},sort_keys=True))
 
 
-def test_p7_1e_8_g4_equivalent_lexical_variants_not_canonical(record_testsuite_property):
+def test_p7_1e_8_g4_equivalent_lexical_variants_not_canonical(p13_record_property):
     from copy import deepcopy
     from audit_engine.semantic_audit.graph.rdf_export import export_view,verify_export,RDFExportError
     from audit_engine.semantic_audit.graph.rdf_interoperability import verify_rdf_interoperability,RDFInteroperabilityError
@@ -13013,7 +13013,7 @@ def test_p7_1e_8_g4_equivalent_lexical_variants_not_canonical(record_testsuite_p
         assert p7_1e_8_wire(view.snapshot())==before
         cells.append({"variant":label,"parsed_terms_equivalent":equivalent,
                       "stale_digest_refused":True,"resealed_noncanonical_refused":True})
-    record_testsuite_property("oi10_p7_1e_8_g4_lexical_canonicality",json.dumps({
+    p13_record_property("oi10_p7_1e_8_g4_lexical_canonicality",json.dumps({
         "cells":cells,"original_source_unchanged":True,"authority_claims":False},sort_keys=True))
 
 # P7.1e.9: deterministic schedule hooks, original GE-02/AE32C publishers.
@@ -13052,7 +13052,7 @@ def p7_1e_9_read_head(root):
     return head,receipt,snap,calculated
 
 
-def test_p7_1e_9_ge02_mutation_between_validation_and_lock(tmp_path,monkeypatch,record_testsuite_property):
+def test_p7_1e_9_ge02_mutation_between_validation_and_lock(tmp_path,monkeypatch,p13_record_property):
     from contextlib import contextmanager
     from audit_engine.semantic_audit.graph import persistent_domain_state as ge
     import pytest
@@ -13101,11 +13101,11 @@ def test_p7_1e_9_ge02_mutation_between_validation_and_lock(tmp_path,monkeypatch,
         cells.append({"mutated":mutate,"schedule":hits,"head_present":True,
                       "content_addresses_valid":True,"snapshot_digest_valid":computed==snap["snapshot_sha256"],
                       "readback":status,"lock_released":True})
-    record_testsuite_property("oi10_p7_1e_9_ge02_capture_lock_mutation",json.dumps({
+    p13_record_property("oi10_p7_1e_9_ge02_capture_lock_mutation",json.dumps({
         "pins":P7_1E_9_PINS,"cells":cells,"protected_action":False},sort_keys=True))
 
 
-def test_p7_1e_9_ge02_precommit_postcommit_response_loss(tmp_path,monkeypatch,record_testsuite_property):
+def test_p7_1e_9_ge02_precommit_postcommit_response_loss(tmp_path,monkeypatch,p13_record_property):
     from audit_engine.semantic_audit.graph import persistent_domain_state as ge
     import pytest
     p7_1e_9_pin_sources()
@@ -13156,11 +13156,11 @@ def test_p7_1e_9_ge02_precommit_postcommit_response_loss(tmp_path,monkeypatch,re
         cells.append({"fault":"post_replace" if after else "pre_replace","schedule":hits,
                       "generation_after_fault":state["generation"],"reachable_after_fault":state["commits_verified"],
                       "retry_changed":retry["changed"],"verified_generation":2,"lock_released":True})
-    record_testsuite_property("oi10_p7_1e_9_ge02_commit_boundary",json.dumps({
+    p13_record_property("oi10_p7_1e_9_ge02_commit_boundary",json.dumps({
         "cells":cells,"actual_head_and_cas":True,"protected_action":False},sort_keys=True))
 
 
-def test_p7_1e_9_ae32c_validated_record_mutation(tmp_path,monkeypatch,record_testsuite_property):
+def test_p7_1e_9_ae32c_validated_record_mutation(tmp_path,monkeypatch,p13_record_property):
     from contextlib import contextmanager
     from audit_engine.semantic_audit.ae32c import publication as pub
     import pytest
@@ -13211,7 +13211,7 @@ def test_p7_1e_9_ae32c_validated_record_mutation(tmp_path,monkeypatch,record_tes
         cells.append({"mutated":mutate,"schedule":hits,"decision":result["decision"],
                       "outer_state_digest_valid":True,"inner_record_digest_valid":exact,
                       "next_publication_refused":mutate,"lock_released":True})
-    record_testsuite_property("oi10_p7_1e_9_ae32c_record_lock_mutation",json.dumps({
+    p13_record_property("oi10_p7_1e_9_ae32c_record_lock_mutation",json.dumps({
         "cells":cells,"actual_local_publication":True,"authorization_input_fixture_only":True,
         "protected_action":False},sort_keys=True))
 
@@ -13242,7 +13242,7 @@ def p7_1e_10_record(pub,**updates):
     return pub.build_run_record(**{**args,**updates})
 
 
-def test_p7_1e_10_ge01_ge02_actual_json_source(tmp_path,capsys,record_testsuite_property):
+def test_p7_1e_10_ge01_ge02_actual_json_source(tmp_path,capsys,p13_record_property):
     from audit_engine.semantic_audit.graph import domain_integration as domain
     from audit_engine.semantic_audit.graph import persistent_domain_state as ge
     import pytest
@@ -13295,7 +13295,7 @@ def test_p7_1e_10_ge01_ge02_actual_json_source(tmp_path,capsys,record_testsuite_
         assert path.read_bytes()==raw
         cells.append({"case":label,"disposition":disposition,"source_unchanged":True,
                       "published":reason is None})
-    record_testsuite_property("oi10_p7_1e_10_ge_json_source",json.dumps({
+    p13_record_property("oi10_p7_1e_10_ge_json_source",json.dumps({
         "pins":P7_1E_10_PINS,"cells":cells,"protected_action":False},sort_keys=True))
 
 
@@ -13305,7 +13305,7 @@ def p7_1e_10_write_object(root,kind,raw):
     return digest
 
 
-def test_p7_1e_10_ge02_resealed_json_reconstruction(tmp_path,record_testsuite_property):
+def test_p7_1e_10_ge02_resealed_json_reconstruction(tmp_path,p13_record_property):
     from audit_engine.semantic_audit.graph import persistent_domain_state as ge
     import pytest
     p7_1e_10_pin_sources()
@@ -13363,11 +13363,11 @@ def test_p7_1e_10_ge02_resealed_json_reconstruction(tmp_path,record_testsuite_pr
         assert (root/"HEAD.json").read_bytes()==head_raw
         cells.append({"case":label,"all_content_addresses_resealed":True,
                       "readback":reason or "verified","no_readback_write":True})
-    record_testsuite_property("oi10_p7_1e_10_ge_resealed_reconstruction",json.dumps({
+    p13_record_property("oi10_p7_1e_10_ge_resealed_reconstruction",json.dumps({
         "cells":cells,"protected_action":False},sort_keys=True))
 
 
-def test_p7_1e_10_ae32c_json_type_and_duplicate_reconstruction(tmp_path,record_testsuite_property):
+def test_p7_1e_10_ae32c_json_type_and_duplicate_reconstruction(tmp_path,p13_record_property):
     from audit_engine.semantic_audit.ae32c import publication as pub
     import pytest
     p7_1e_10_pin_sources()
@@ -13423,7 +13423,7 @@ def test_p7_1e_10_ae32c_json_type_and_duplicate_reconstruction(tmp_path,record_t
     assert path.read_bytes()==p7_1e_8_wire(state)
     assert state["history"][0]["record"]==first and state["current"]==second
     assert b"discarded" not in path.read_bytes()
-    record_testsuite_property("oi10_p7_1e_10_ae32c_json_reconstruction",json.dumps({
+    p13_record_property("oi10_p7_1e_10_ae32c_json_reconstruction",json.dumps({
         "cells":cells,"duplicate_state_key_last_wins_and_republished":True,
         "builder_refused_numeric_snapshot":True,"protected_action":False},sort_keys=True))
 
@@ -13458,7 +13458,7 @@ def p7_1e_11_pipeline():
     return registry,BackendPipeline(BackendSelectionPolicy(registry),BackendFactory()),context
 
 
-def test_p7_1e_11_actual_backend_selection_and_native_invocation(monkeypatch,record_testsuite_property):
+def test_p7_1e_11_actual_backend_selection_and_native_invocation(monkeypatch,p13_record_property):
     import pytest
     import networkx as nx
     from audit_engine.semantic_audit.graph.backend.networkx_adapter import NetworkXAdapter
@@ -13498,13 +13498,13 @@ def test_p7_1e_11_actual_backend_selection_and_native_invocation(monkeypatch,rec
     state=registry.describe()["networkx"]["acceptance_state"]
     assert state["production_approval"] is False and state["native_adjacency_conformance"]=="not_run"
     assert p7_1e_8_wire(context.graph.to_dict())==before
-    record_testsuite_property("oi10_p7_1e_11_dynamic_backend_native",json.dumps({
+    p13_record_property("oi10_p7_1e_11_dynamic_backend_native",json.dumps({
         "pins":P7_1E_11_PINS,"rejected_before_factory":2,"actual_create_count":1,
         "backend":"networkx","version":nx.__version__,"native_occurrence_ids":[r.occurrence_id for r in observed],
         "source_unchanged":True,"production_approval":False},sort_keys=True))
 
 
-def test_p7_1e_11_pipeline_exception_cleanup_and_cause(monkeypatch,record_testsuite_property):
+def test_p7_1e_11_pipeline_exception_cleanup_and_cause(monkeypatch,p13_record_property):
     import pytest
     from audit_engine.semantic_audit.graph.backend.networkx_adapter import NetworkXAdapter
     p7_1e_11_pin_sources()
@@ -13550,7 +13550,7 @@ def test_p7_1e_11_pipeline_exception_cleanup_and_cause(monkeypatch,record_testsu
         assert clean.output.backend_graph().number_of_edges()==3
         cells.append({"cleanup_fails":cleanup_fails,"calls":calls,"primary_is_top_level":not cleanup_fails,
                       "primary_retained_as_context":cleanup_fails,"binding_restored":True,"clean_replay":True})
-    record_testsuite_property("oi10_p7_1e_11_pipeline_cleanup",json.dumps({
+    p13_record_property("oi10_p7_1e_11_pipeline_cleanup",json.dumps({
         "cells":cells,"actual_factory":True,"synthetic_cleanup_hook":True,"live_worker":False},sort_keys=True))
 
 
@@ -13593,7 +13593,7 @@ def p7_1e_11_runner(ep,mode,marker,*,ack=True,wrong_digest=False,small_input=Fal
         max_stderr_bytes=1024 if mode=="oversize" else 65536)
 
 
-def test_p7_1e_11_external_preflight_no_child(tmp_path,monkeypatch,record_testsuite_property):
+def test_p7_1e_11_external_preflight_no_child(tmp_path,monkeypatch,p13_record_property):
     import pytest
     from audit_engine.semantic_audit.high_assurance import external_process as ep
     p7_1e_11_pin_sources()
@@ -13617,11 +13617,11 @@ def test_p7_1e_11_external_preflight_no_child(tmp_path,monkeypatch,record_testsu
             assert str(caught.value)==reason and not marker.exists() and not calls
             cells.append({"case":label,"reason":reason,"child_started":False})
     assert ep.subprocess.Popen is actual
-    record_testsuite_property("oi10_p7_1e_11_external_preflight",json.dumps({
+    p13_record_property("oi10_p7_1e_11_external_preflight",json.dumps({
         "cells":cells,"binding_restored":True,"protected_action":False},sort_keys=True))
 
 
-def test_p7_1e_11_external_actual_terminal_and_cleanup(tmp_path,monkeypatch,record_testsuite_property):
+def test_p7_1e_11_external_actual_terminal_and_cleanup(tmp_path,monkeypatch,p13_record_property):
     import pytest
     from audit_engine.semantic_audit.high_assurance import external_process as ep
     p7_1e_11_pin_sources()
@@ -13697,7 +13697,7 @@ def test_p7_1e_11_external_actual_terminal_and_cleanup(tmp_path,monkeypatch,reco
                     if stream is not None:
                         stream.close()
         assert ep.subprocess.Popen is actual
-    record_testsuite_property("oi10_p7_1e_11_external_terminal_cleanup",json.dumps({
+    p13_record_property("oi10_p7_1e_11_external_terminal_cleanup",json.dumps({
         "cells":cells,"actual_subprocess":True,"os_sandbox_claim":False,
         "descendant_cleanup_qualified":False,"observer_pipe_cleanup":True,"protected_action":False},sort_keys=True))
 
@@ -13725,7 +13725,7 @@ def p7_1e_12_fixtures(monkeypatch):
         "test_m7520_qualification_consumer_gate")]
 
 
-def test_p7_1e_12_authorization_receipt_temporal_boundary(monkeypatch,record_testsuite_property):
+def test_p7_1e_12_authorization_receipt_temporal_boundary(monkeypatch,p13_record_property):
     import base64
     from dataclasses import replace
     import pytest
@@ -13754,12 +13754,12 @@ def test_p7_1e_12_authorization_receipt_temporal_boundary(monkeypatch,record_tes
         cells.append({"case":label,"fresh_before":True,"fresh_at_cutoff":False,
             "issued_capability_at_cutoff":True,"copied_capability":False,
             "before_issuance":False,"at_policy_root_expiry":False})
-    record_testsuite_property("oi10_p7_1e_12_receipt_temporal",json.dumps({
+    p13_record_property("oi10_p7_1e_12_receipt_temporal",json.dumps({
         "pins":P7_1E_12_PINS,"cells":cells,"independent_signature_verified":True,
         "downstream_authorization_exercised":False},sort_keys=True))
 
 
-def test_p7_1e_12_signed_candidate_scope_and_consumer_binding(monkeypatch,record_testsuite_property):
+def test_p7_1e_12_signed_candidate_scope_and_consumer_binding(monkeypatch,p13_record_property):
     import base64
     from dataclasses import replace
     import pytest
@@ -13815,11 +13815,11 @@ def test_p7_1e_12_signed_candidate_scope_and_consumer_binding(monkeypatch,record
                 "candidate_consumer":reason or "accepted","semantic_confirmation":False})
     finally:
         fixture.tearDown()
-    record_testsuite_property("oi10_p7_1e_12_candidate_binding",json.dumps({
+    p13_record_property("oi10_p7_1e_12_candidate_binding",json.dumps({
         "cells":cells,"actual_candidate_consumer":True,"protected_action":False},sort_keys=True))
 
 
-def test_p7_1e_12_consumer_preflight_ledger_read_write_contrast(monkeypatch,record_testsuite_property):
+def test_p7_1e_12_consumer_preflight_ledger_read_write_contrast(monkeypatch,p13_record_property):
     import sqlite3
     import pytest
     from audit_engine.semantic_audit.epistemic.qualification_consumer_gate import QualificationConsumerGateError
@@ -13867,8 +13867,108 @@ def test_p7_1e_12_consumer_preflight_ledger_read_write_contrast(monkeypatch,reco
             store.get(forbidden["check_id"])
     finally:
         fixture.tearDown()
-    record_testsuite_property("oi10_p7_1e_12_consumer_ledger_contrast",json.dumps({
+    p13_record_property("oi10_p7_1e_12_consumer_ledger_contrast",json.dumps({
         "actual_preflight":True,"normal_nonhex_write_refused":True,
         "append_only_trigger_refused":True,"disposable_external_reseal":True,
         "nonhex_read_accepted":True,"authorization_reseal_refused":True,
         "semantic_replay":False,"protected_action":False},sort_keys=True))
+
+
+# P7.1e.13: exact behavioral commitment replay, no new production probe.
+import pytest as _p13_pytest
+
+P7_1E_13_MANIFEST = "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1e.13-Consolidated-Closure-51386616600.json"
+P7_1E_13_MANIFEST_SHA256 = "6eacdcb141a8aca3d326660428093b49eb208e0d4bb95f275f9d253b1920e781"
+
+
+def p13_load_manifest(root):
+    raw=(root/P7_1E_13_MANIFEST).read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==P7_1E_13_MANIFEST_SHA256
+    manifest=json.loads(raw)
+    assert manifest["schema"]=="ae46/p7.1e.13/bounded-closure-index/v1"
+    return manifest
+
+
+def p13_verify_index(manifest,root):
+    import re
+    entries=manifest["entries"]
+    reverse=manifest["reverse"]
+    assert len(entries)==37 and len(reverse)==12
+    assert Counter(int(re.match(r"oi10_p7_1e_(\d+)_",k).group(1)) for k in entries)=={
+        **{i:3 for i in range(1,13) if i!=11},11:4}
+    assert all(v["kind"]=="json" for v in entries.values())
+    assert set(manifest["qualification"])=={f"Q{i:02d}" for i in range(1,11)}
+    assert all(x["status"]=="OPEN" for k,x in manifest["qualification"].items() if k!="Q10")
+    assert manifest["qualification"]["Q10"]["status"]=="OPEN_DEFERRED"
+    assert set().union(*(set(x["tranches"]) for x in manifest["qualification"].values()))==set(range(1,13))
+    assert manifest["decision"]["OI-10"]=="OPEN" and manifest["decision"]["authority"]=="HOLD"
+    assert manifest["decision"]["next"]=="P7.1f"
+    assert manifest["decision"]["bounded_investigation"]=="sufficient_for_P7.1f_after_consolidation_CI"
+    assert all(manifest["decision"][k] is False for k in ("production_change_authorized","relocation_authorized","incremental_reuse_authorized"))
+    assert set(manifest["decision"]["residuals_open"])=={f"R{i}" for i in range(1,14)}
+    assert manifest["d_manifest_sha256"]==P7_1D_36_MANIFEST_SHA256
+    d=p36_load_manifest(root)
+    assert len(d["entries"])==390 and len(d["reverse"])==38
+    assert Counter(v["kind"] for v in d["entries"].values())=={"transport":351,"json":39}
+    # Interpret the existing inverse assertions without importing or executing
+    # the test gate. The gate itself reconstructs every tree from actual rows.
+    gate=ast.parse((root/"tests/structural_organization/test_f2b6_cumulative_extraction_gate.py").read_bytes())
+    constants={n.targets[0].id:n.value.value for n in gate.body if isinstance(n,ast.Assign)
+        and len(n.targets)==1 and isinstance(n.targets[0],ast.Name) and isinstance(n.value,ast.Constant)}
+    expected={f"oi10_p7_1e_{i}_reconstructed_p7_1e_{i-1}_tree":
+        constants[f"OI10_P7_1E_{i}_PREDECESSOR_TREE"] for i in range(2,13)}
+    expected["oi10_p7_1e_1_reconstructed_p7_1d_36_tree"]=constants["OI10_P7_1E_1_PREDECESSOR_TREE"]
+    assert reverse==expected
+    return entries
+
+
+@_p13_pytest.fixture(scope="module")
+def p13_record_property(record_testsuite_property):
+    # Explicit fixture only for e.1–e.12; the historical recorders remain
+    # unchanged. Full replay is required if the closure test is selected.
+    manifest=p13_load_manifest(ROOT)
+    expected=manifest["entries"]
+    captured={}
+    def capture(name,value):
+        assert name in expected, ("unexpected P7.1e evidence",name)
+        assert p36_commitment(name,value)==expected[name], ("P7.1e evidence commitment mismatch",name)
+        p36_capture(captured,name,value)
+        record_testsuite_property(name,value)
+    capture.require_full=False
+    yield capture
+    if capture.require_full:
+        p36_verify_slice(captured,expected)
+        record_testsuite_property("oi10_p7_1e_13_closure_summary",json.dumps({
+            "schema":"ae46/p7.1e.13/bounded-closure/v1",
+            "manifest_sha256":P7_1E_13_MANIFEST_SHA256,
+            "behavioral_properties_verified":len(captured),
+            "reverse_tree_properties_expected":len(manifest["reverse"]),
+            "retained_d_manifest_sha256":manifest["d_manifest_sha256"],
+            "decision":manifest["decision"]},sort_keys=True,separators=(",",":"),ensure_ascii=True))
+
+
+def test_p7_1e_13_consolidated_membership(p13_record_property):
+    manifest=p13_load_manifest(ROOT)
+    entries=p13_verify_index(manifest,ROOT)
+    # Reconcile the declared property emitters independently of execution,
+    # including duplicate declarations. The fixture checks actual emission.
+    module=ast.parse(Path(__file__).read_bytes())
+    declared=[n.args[0].value for n in ast.walk(module) if isinstance(n,ast.Call)
+        and isinstance(n.func,ast.Name) and n.func.id=="p13_record_property"
+        and n.args and isinstance(n.args[0],ast.Constant)]
+    assert len(declared)==len(set(declared))==37 and set(declared)==set(entries)
+    p13_record_property.require_full=True
+
+
+def test_p7_1e_13_commitment_negative_controls():
+    key="oi10_p7_1e_13_fixture"
+    value='{"observed":true}'
+    expected={key:p36_commitment(key,value)}
+    p36_verify_slice({key:value},expected)
+    for bad in ({},{key:value,"extra":value},{key:'{"observed":false}'}):
+        with _p13_pytest.raises(AssertionError):
+            p36_verify_slice(bad,expected)
+    seen={}
+    p36_capture(seen,key,value)
+    with _p13_pytest.raises(AssertionError):
+        p36_capture(seen,key,value)
