@@ -1,6 +1,6 @@
 # AE-46 — Living milestone lineage: why the work branched
 
-**As of 2026-12-23:** P7.1f.2 accepted (run [51399611519](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51399611519)); P7.1f.3 closure candidate committed at `c938c0e1d619e95fac94cc06d2153d81ea136bc4`, validation pending as of this record; P7.2 is next, conditional on closure. OI-10 OPEN, authority HOLD. All work remains on `stage1/section-uuids`.
+**As of 2026-12-23:** P7.1f.3 closure accepted on exact source `c938c0e1d619e95fac94cc06d2153d81ea136bc4`, [run 51402592798](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51402592798); P7.2.1 contract baseline candidate pending CI. OI-10 OPEN, authority HOLD. All work remains on `stage1/section-uuids`.
 
 This is a navigation map of **work-package branching**, not a Git branch diagram and not a replacement for the detailed [structural roadmap](AE-46-Structural-Organization-Roadmap.md) or [operational improvement backlog](AE-46-Operational-Improvement-Backlog.md). A solid edge is a recorded progression or scope decomposition; a dotted edge is conditional, deferred, planned, or a retained blocker. Nodes aggregate many intervening tranches, incident corrections and validation runs; they do not imply that every prerequisite or the entire S1 program is closed. Labels on edges indicate why the work took that direction.
 
@@ -22,8 +22,8 @@ flowchart TD
     P6["P6 through P6f.5c: regression and computational qualification"]
     P7["P7 research: versioned snapshot and ownership"]
     P71["P7.1a-f: bounded investigation"]
-    P713["P7.1f.3: consolidated closure, CI pending"]
-    P72["P7.2: versioned snapshot contract, next"]
+    P713["P7.1f.3: bounded closure accepted"]
+    P72["P7.2.1: versioned snapshot contract baseline, CI pending"]
     Hold["OI-10 remains OPEN; protected authority HOLD"]
     Future["S2-S6: broader consolidation and retirement plan"]
     Start --> S0 --> S1
@@ -38,13 +38,13 @@ flowchart TD
     R43 -.->|"promotion remains blocked"| Hold
     P6 -->|"ownership and integrity cost residuals"| P7
     P7 --> P71 --> P713
-    P713 -.->|"only after exact closure qualification"| P72
+    P713 -->|"closure qualification accepted"| P72
     P72 -.->|"not production authority"| Hold
     classDef pending fill:#fff4d6,stroke:#a16207,color:#422006
     classDef next fill:#e0edff,stroke:#2563eb,color:#172554
     classDef held fill:#fce7e7,stroke:#b91c1c,color:#450a0a
-    class P713 pending
-    class P72,Future,Plan next
+    class P72 pending
+    class Future,Plan next
     class Hold held
 ```
 
@@ -155,8 +155,8 @@ flowchart TD
     F["P7.1f: cross-stage reconciliation"]
     F1["f.1: exact path/blob join, 77 pin references"]
     F2["f.2: nine contracts, 57 Q/R links"]
-    F3["f.3: bounded consolidated closure, CI pending"]
-    P72["P7.2: versioned snapshot contract, proposed"]
+    F3["f.3: bounded consolidated closure accepted"]
+    P72["P7.2.1: contract baseline, CI pending"]
     C1["C01: ownership and stable capture"]
     C2["C02: exact occurrence and value identity"]
     C3["C03: adapter projection and operation interface"]
@@ -164,15 +164,15 @@ flowchart TD
     P6 -->|"compare failures rather than loosen budget"| P6a -->|"shared construction and digest costs"| P6c --> P6e --> P6f2 --> P6f3 --> P6f4 --> P6f5 -->|"9/10 completed; one NetworkX timeout"| P6f5c
     P6f5c -->|"persistent integrity needs explicit ownership semantics"| P7 --> A -->|"construction is not mutation closure"| B -->|"route count is not actual alias ownership"| C -->|"ownership crosses adapters and consumers"| D -->|"static paths are not behavioral proof"| E -->|"join evidence and residuals"| F
     F --> F1 --> F2 --> F3
-    F3 -.->|"after closure CI"| P72
+    F3 -->|"closure accepted"| P72
     P72 --> C1
     P72 --> C2
     P72 --> C3
     P72 -.-> Rest
     classDef pending fill:#fff4d6,stroke:#a16207,color:#422006
     classDef next fill:#e0edff,stroke:#2563eb,color:#172554
-    class F3 pending
-    class P72,C1,C2,C3,Rest next
+    class P72 pending
+    class C1,C2,C3,Rest next
 ```
 
 | Stage | Reason and retained boundary |
@@ -187,8 +187,8 @@ flowchart TD
 | P7.1e (12 tranches + closure) | Static candidates cannot settle actual correspondence/ownership; use discriminating behavior tests, yielding 37 retained properties. |
 | P7.1f.1 | Compare exact current/frozen source path and blob; 1463/1465 equal, two explicit test-module drifts; 77 pin references over 63 paths. |
 | P7.1f.2 | Group all behavioral properties into nine proposed contracts and reconcile 56 forward/57 reverse links into a union of 57. Historical Q03–R3 is reverse-only; neither history nor obligations removed. |
-| P7.1f.3 | Consolidated closure assessment pending. Close only the **bounded investigation** after CI, retaining all open qualifications and residuals. |
-| P7.2 | Next conditional contract design: C01 stable capture/ownership, C02 exact typed value and occurrence identity, C03 neutral adapter interface. C04–C09 retain dependent or separate qualification scope. No adoption, relocation, incremental-reuse or protected-authority claim. |
+| P7.1f.3 | Consolidated closure accepted on run 51402592798. Only the **bounded investigation** is closed; all open qualifications and residuals are retained. |
+| P7.2 | P7.2.1 candidate contract design and finite reference qualification: C01 stable capture/ownership, C02 exact typed value and occurrence identity, C03 neutral adapter interface. C04–C09 retain dependent or separate qualification scope. No adoption, relocation, incremental-reuse or protected-authority claim. |
 
 ## 5. Primary repository records
 
@@ -209,4 +209,9 @@ When advancing a milestone or opening a new branch of investigation:
 5. Preserve source-specific test evidence: include this document's old blob in the next cumulative tree inverse whenever it changes. New diagram additions/changes are exact tracked deltas, not ignored documentation patterns; never weaken historical tree checks or reinterpret an in-flight workflow's revision. Verify the branch head and workflow checkout pin.
 6. Retain the single branch policy; no main/workflow changes for maintaining this map.
 
-Initial edition is a retrospective, compressed decision lineage from the linked roadmap/records, not every intermediate correction or a full proof of all source claims. This edition adds one tracked documentation leaf and an exact cumulative tree inverse to the P7.1f.3 candidate, keeping separate the pending CI source and the later diagram commit. 
+Initial edition is a retrospective, compressed decision lineage from the linked roadmap/records, not every intermediate correction or a full proof of all source claims. This edition adds one tracked documentation leaf and an exact cumulative tree inverse to the P7.1f.3 candidate, keeping separate the subsequently accepted CI source and the later diagram commit. 
+
+
+### 2026-12-23 — P7.2.1 initiated
+
+P7.1f.3 → P7.2.1: the accepted closure justifies contract formulation rather than more general discovery. [P7.2.1 specification and source-bounded reference controls](AE-46-S1.21-OI-10-R4c.3-P7.2.1-Versioned-Snapshot-Contract-51402592798.md); candidate pending CI. P7.2.2 remains conditional: independent refinement and real ownership/adapter qualification; no implementation promotion yet.

@@ -13976,7 +13976,9 @@ def p13_record_property(record_testsuite_property):
         p71f3_verify_receipt("oi10_p7_1e_13_closure_summary",e_value,f3_manifest)
         record_testsuite_property("oi10_p7_1e_13_closure_summary",e_value)
         f3_result=p71f3_verify_index(f3_manifest,p36_load_manifest(ROOT),manifest,p71f1_load_manifest(ROOT),f2_manifest)
-        record_testsuite_property("oi10_p7_1f_3_bounded_investigation_closure",json.dumps(f3_result,sort_keys=True,separators=(",",":"),ensure_ascii=True))
+        closure_value=json.dumps(f3_result,sort_keys=True,separators=(",",":"),ensure_ascii=True)
+        assert p36_commitment("oi10_p7_1f_3_bounded_investigation_closure",closure_value)==p721_load_contract(ROOT)["accepted_closure"]["receipt"]
+        record_testsuite_property("oi10_p7_1f_3_bounded_investigation_closure",closure_value)
 
 
 def test_p7_1e_13_consolidated_membership(p13_record_property):
@@ -14380,3 +14382,158 @@ def test_p7_1f_3_closure_negative_controls():
             p71f3_verify_index(bad,d,e,f1,f2)
     with _p13_pytest.raises(AssertionError):
         p71f3_verify_receipt("oi10_p7_1f_2_contract_reconciliation",'{"changed":true}',m)
+
+
+# P7.2.1: test-only contract reference, not a production snapshot API.
+P7_2_1_CONTRACT="docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.2.1-Versioned-Snapshot-Contract-51402592798.json"
+P7_2_1_CONTRACT_SHA256="8febe96553f2a8fe968fe813cc332e8cdd1bf907fc90c97456e1b5c90c21f01e"
+
+
+def p721_load_contract(root):
+    raw=(root/P7_2_1_CONTRACT).read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==P7_2_1_CONTRACT_SHA256
+    m=json.loads(raw)
+    assert m["schema"]=="ae46/p7.2.1/contract-candidate/v1"
+    return m
+
+
+def p721_exact_bytes(value):
+    """Finite reference encoding: typed, ordered, no custom callbacks or aliases."""
+    remaining=4096
+    def encode(v,depth):
+        nonlocal remaining
+        remaining-=1
+        if remaining<0 or depth>16:
+            raise ValueError("reference value budget")
+        t=type(v)
+        if t is type(None): return ["null"]
+        if t is bool: return ["bool",v]
+        if t is int:
+            if v.bit_length()>4096: raise ValueError("reference integer budget")
+            return ["int",str(v)]
+        if t is float:
+            h=v.hex()
+            if h in ("inf","-inf","nan"): raise ValueError("nonfinite")
+            return ["float",h]
+        if t is str:
+            if len(v)>262144: raise ValueError("reference string budget")
+            return ["str",v]
+        if t is list:
+            return ["list",[encode(item,depth+1) for item in v]]
+        if t is dict:
+            if any(type(k) is not str for k in v): raise ValueError("non-string key")
+            return ["map",[[encode(k,depth+1),encode(item,depth+1)] for k,item in v.items()]]
+        raise ValueError("unsupported exact type")
+    raw=json.dumps(encode(value,0),ensure_ascii=True,separators=(",",":")).encode("ascii")
+    if len(raw)>262144: raise ValueError("reference encoded budget")
+    return raw
+
+
+def p721_capture(graph, *, lineage, revision, stable_source):
+    """Caller attests stable synchronous access; this prototype cannot enforce it."""
+    from graph_engine.model.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge
+    if stable_source is not True: raise ValueError("stable source prerequisite")
+    if type(lineage) is not str or not lineage.strip() or type(revision) is not int or revision<0:
+        raise ValueError("version context")
+    if type(graph) is not SemanticGraph or type(graph.nodes) is not list or type(graph.edges) is not list:
+        raise ValueError("unsupported graph")
+    def field(v):
+        if type(v) is not str or not v.strip(): raise ValueError("invalid graph identity field")
+        return v
+    def payload(v):
+        if type(v) is not dict: raise ValueError("invalid record payload")
+        return v
+    nodes=[];edges=[];seen=set()
+    for n in graph.nodes:
+        if type(n) is not SemanticNode: raise ValueError("unsupported node")
+        k=field(n.node_id)
+        if k in seen: raise ValueError("duplicate node")
+        seen.add(k)
+        nodes.append([k,field(n.entity_type),payload(n.attributes),payload(n.metadata)])
+    for e in graph.edges:
+        if type(e) is not SemanticEdge: raise ValueError("unsupported edge")
+        a,b=field(e.source_id),field(e.target_id)
+        if a not in seen or b not in seen: raise ValueError("dangling edge")
+        edges.append([a,b,field(e.relation_type),payload(e.attributes),payload(e.metadata)])
+    raw=p721_exact_bytes([nodes,edges])
+    digest=hashlib.sha256(b"ae46/ordered-snapshot-reference/v1\0"+raw).hexdigest()
+    version=(lineage,revision,digest)
+    return (version,raw,tuple((version,i) for i in range(len(edges))))
+
+
+def p721_fixture():
+    from graph_engine.model.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge
+    attrs={"nested":[True,1,1.0,-0.0]};n=SemanticNode("a","entity",attrs)
+    other=SemanticNode("b","entity");edge=SemanticEdge("a","b","rel",attrs)
+    loop=SemanticEdge("a","a","loop")
+    return SemanticGraph([n,other],[edge,loop,edge]),attrs
+
+
+def test_p7_2_1_source_and_contract(record_testsuite_property):
+    m=p721_load_contract(ROOT)
+    assert m["scope"]==["C01","C02","C03"] and m["decision"]=={
+        "OI10":"OPEN","authority":"HOLD","production_change_authorized":False,
+        "relocation_authorized":False,"incremental_reuse_authorized":False,
+        "live_adapter_qualification":False,"contract_status":"PROPOSED_TEST_ONLY","next":"P7.2.2"}
+    assert m["reference_limits"]=={"depth":16,"values":4096,"integer_bits":4096,"bytes":262144}
+    assert len(m["source_pins"])==7
+    for path,expected in m["source_pins"].items():
+        raw=git(ROOT,"show","HEAD:"+path)
+        assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==expected
+    record_testsuite_property("oi10_p7_2_1_reference_contract",json.dumps({
+        "schema":"ae46/p7.2.1/reference-contract-receipt/v1","manifest_sha256":P7_2_1_CONTRACT_SHA256,
+        "source_pins":m["source_pins"],"scope":m["scope"],"decision":m["decision"]},sort_keys=True,separators=(",",":")))
+
+
+def test_p7_2_1_capture_detaches_live_aliases():
+    g,attrs=p721_fixture()
+    captured=p721_capture(g,lineage="L",revision=0,stable_source=True)
+    assert g.to_dict()["nodes"][0]["attributes"] is attrs
+    assert g.edges[0] is g.edges[2]
+    attrs["nested"].append("changed");g.nodes.reverse()
+    assert captured[1]!=p721_capture(g,lineage="L",revision=0,stable_source=True)[1]
+    fresh,_=p721_fixture()
+    assert captured==p721_capture(fresh,lineage="L",revision=0,stable_source=True)
+    assert type(captured[1]) is bytes and len(captured[2])==3 and len(set(captured[2]))==3
+
+
+def test_p7_2_1_exact_value_and_legacy_order_contrast():
+    from audit_engine.semantic_audit.graph.analysis.identity import graph_fingerprint
+    assert p721_exact_bytes([True,1,1.0])==b'["list",[["bool",true],["int","1"],["float","0x1.0000000000000p+0"]]]'
+    assert len({p721_exact_bytes(x) for x in (True,1,1.0,0.0,-0.0,"1",None)})==7
+    assert p721_exact_bytes({"a":1,"b":2})!=p721_exact_bytes({"b":2,"a":1})
+    graph,_=p721_fixture();before=graph_fingerprint(graph)
+    snapshot=p721_capture(graph,lineage="L",revision=0,stable_source=True)
+    graph.edges[:]=[graph.edges[1],graph.edges[0],graph.edges[2]]
+    assert graph_fingerprint(graph)==before
+    assert p721_capture(graph,lineage="L",revision=0,stable_source=True)[0]!=snapshot[0]
+
+
+def test_p7_2_1_refuse_unsupported_and_invalid_domain():
+    cyc=[];cyc.append(cyc)
+    for value in (float("nan"),float("inf"),(1,),{1:2},object(),cyc,[0]*4097,1<<4096,"x"*262145):
+        with _p13_pytest.raises(ValueError): p721_exact_bytes(value)
+    g,_=p721_fixture()
+    with _p13_pytest.raises(ValueError): p721_capture(g,lineage="L",revision=0,stable_source=False)
+    with _p13_pytest.raises(ValueError): p721_capture(g,lineage="L",revision=True,stable_source=True)
+    g.nodes.append(g.nodes[0])
+    with _p13_pytest.raises(ValueError): p721_capture(g,lineage="L",revision=0,stable_source=True)
+    g.nodes.pop();g.nodes.pop()
+    with _p13_pytest.raises(ValueError): p721_capture(g,lineage="L",revision=0,stable_source=True)
+
+
+def test_p7_2_1_version_and_projection_scope():
+    graph,_=p721_fixture()
+    v0,raw,occ=p721_capture(graph,lineage="L",revision=0,stable_source=True)
+    v1,raw1,occ1=p721_capture(graph,lineage="L",revision=1,stable_source=True)
+    foreign,raw2,occ2=p721_capture(graph,lineage="M",revision=0,stable_source=True)
+    assert raw==raw1==raw2 and v0[2]==v1[2]==foreign[2]
+    assert len({v0,v1,foreign})==3 and not (set(occ)&set(occ1) or set(occ)&set(occ2))
+    # Synthetic mapping requirement, not evidence that a native adapter implements it.
+    def correspondence(rows):
+        return len(rows)==len(occ) and len({native for native,_ in rows})==len(rows) and {o for _,o in rows}==set(occ)
+    valid=list(zip(("n2","n0","n1"),occ))
+    assert correspondence(valid) and correspondence(valid[::-1])
+    assert not correspondence(valid[:-1])
+    assert not correspondence([valid[0],valid[0],valid[2]])
+    assert not correspondence(list(zip(("n2","n0","n1"),occ1)))

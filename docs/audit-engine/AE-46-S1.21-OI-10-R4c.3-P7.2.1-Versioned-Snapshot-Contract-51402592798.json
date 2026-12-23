@@ -1,0 +1,69 @@
+{
+  "schema": "ae46/p7.2.1/contract-candidate/v1",
+  "accepted_closure": {
+    "run": 51402592798,
+    "job": 158825587749,
+    "artifact": 17691898441,
+    "commit": "c938c0e1d619e95fac94cc06d2153d81ea136bc4",
+    "tree": "e80873ccc55a832d70bee953b2d73b5227e77591",
+    "engine": "ab463540b2871d3f6cbde1346bf3f32894cac41c",
+    "profile": "G3.0.115",
+    "outer_sha256": "c70e8768c47ae50981f44f0ec2a1a5b40bd9742076ebbbec4a3fb554b58c1110",
+    "bundle_sha256": "98b34f56d2bb33c08882bef5b8d385f3820b11d2ca75c7e4a9515d913bbb4bbb",
+    "report_sha256": "8277d10d8c5a454b3fd29bc8f068c8263e67a3f8ecaf0e087125165f371645ac",
+    "counts": {
+      "targeted": 3710,
+      "independent": 60,
+      "leaves": 2990,
+      "properties": 2901
+    },
+    "receipt": {
+      "kind": "json",
+      "sha256": "7f6b8d3986bbc43994828e582afd98224ee6dfa1aee6660c6881c2cf0bcc05ff",
+      "bytes": 845
+    }
+  },
+  "source_pins": {
+    "graph_engine/model/semantic_graph.py": "b174b838bec42b8a34f721afc0b52ee8824dd975",
+    "graph_engine/model/snapshot_integrity.py": "c2ce596f2b3c5cfe38a82df91fbab98576946506",
+    "graph_engine/model/edge_projection.py": "b0ca1dcc0cf584609277683293964a08f5b219f9",
+    "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "b004a3671501be2e4a8a39841a22eea3588e5fc9",
+    "audit_engine/semantic_audit/graph/analysis/engine.py": "8f45666ca9423bc621026a464022da0d3e4ce636",
+    "audit_engine/semantic_audit/graph/persistent_domain_state.py": "fd53ea65201ed5c8e87ffa893378a6ca0c4f837a",
+    "audit_engine/semantic_audit/graph/analysis/identity.py": "d98d7c832a49bd1f1fe0f172186d448c796244be"
+  },
+  "scope": [
+    "C01",
+    "C02",
+    "C03"
+  ],
+  "roles": {
+    "borrowed": "caller-owned mutable; no stable snapshot promise",
+    "working": "explicit mutable detached copy; not an accepted snapshot",
+    "capture": "deep value immutable after stable synchronous capture",
+    "projection": "backend-owned derived representation with exact version/occurrence correspondence"
+  },
+  "identities": {
+    "legacy": "unchanged legacy graph fingerprint; order insensitive",
+    "ordered_content": "domain-separated full SHA256 over typed ordered exact bytes",
+    "version": "explicit lineage and revision plus ordered content digest; no authority or freshness claim",
+    "occurrence": "version and edge ordinal; duplicates and self loops retained",
+    "result_receipt": "separate audit consumer responsibility"
+  },
+  "reference_limits": {
+    "depth": 16,
+    "values": 4096,
+    "integer_bits": 4096,
+    "bytes": 262144
+  },
+  "decision": {
+    "OI10": "OPEN",
+    "authority": "HOLD",
+    "production_change_authorized": false,
+    "relocation_authorized": false,
+    "incremental_reuse_authorized": false,
+    "live_adapter_qualification": false,
+    "contract_status": "PROPOSED_TEST_ONLY",
+    "next": "P7.2.2"
+  }
+}
