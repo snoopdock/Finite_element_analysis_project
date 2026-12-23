@@ -1,0 +1,212 @@
+# AE-46 — Living milestone lineage: why the work branched
+
+**As of 2026-12-23:** P7.1f.2 accepted (run [51399611519](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51399611519)); P7.1f.3 closure candidate committed at `c938c0e1d619e95fac94cc06d2153d81ea136bc4`, validation pending as of this record; P7.2 is next, conditional on closure. OI-10 OPEN, authority HOLD. All work remains on `stage1/section-uuids`.
+
+This is a navigation map of **work-package branching**, not a Git branch diagram and not a replacement for the detailed [structural roadmap](AE-46-Structural-Organization-Roadmap.md) or [operational improvement backlog](AE-46-Operational-Improvement-Backlog.md). A solid edge is a recorded progression or scope decomposition; a dotted edge is conditional, deferred, planned, or a retained blocker. Nodes aggregate many intervening tranches, incident corrections and validation runs; they do not imply that every prerequisite or the entire S1 program is closed. Labels on edges indicate why the work took that direction.
+
+## 1. Main lineage — from Graph Engine separation to P7.2
+
+```mermaid
+flowchart TD
+    Start["AE-46: independent shared Graph Engine"]
+    S0["S0: exact-HEAD inventory"]
+    S1["S1: ownership and dependency mapping"]
+    Method["S1 section 17: bottom-up restructuring method"]
+    Plan["P0-P9: overall restructuring plan"]
+    S20["S1.20 and S1.20A: compatibility, authority and package boundaries"]
+    F1["F1a/b: first neutral model and traversal vocabulary"]
+    F2["F2a-k: query, identity, admission and computational extraction"]
+    O9["S1.20 OI-09: replay-intent remediation"]
+    O10["S1.21 OI-10: path invalidation and currentness"]
+    R43["R4c.3: production-promotion decision"]
+    P6["P6 through P6f.5c: regression and computational qualification"]
+    P7["P7 research: versioned snapshot and ownership"]
+    P71["P7.1a-f: bounded investigation"]
+    P713["P7.1f.3: consolidated closure, CI pending"]
+    P72["P7.2: versioned snapshot contract, next"]
+    Hold["OI-10 remains OPEN; protected authority HOLD"]
+    Future["S2-S6: broader consolidation and retirement plan"]
+    Start --> S0 --> S1
+    S1 -->|"complete understanding before moving"| Method
+    Method -.->|"overall plan, not completion"| Plan
+    S1 -.->|"broader planned milestones"| Future
+    Method --> S20 --> F1 --> F2
+    F2 -->|"lossy selector/depth replay"| O9
+    O9 -->|"off-witness PATH shortcut left CURRENT"| O10
+    O10 -->|"guarded activation needs real authority and regression"| R43
+    R43 -->|"mandatory wider regression gate P6"| P6
+    R43 -.->|"promotion remains blocked"| Hold
+    P6 -->|"ownership and integrity cost residuals"| P7
+    P7 --> P71 --> P713
+    P713 -.->|"only after exact closure qualification"| P72
+    P72 -.->|"not production authority"| Hold
+    classDef pending fill:#fff4d6,stroke:#a16207,color:#422006
+    classDef next fill:#e0edff,stroke:#2563eb,color:#172554
+    classDef held fill:#fce7e7,stroke:#b91c1c,color:#450a0a
+    class P713 pending
+    class P72,Future,Plan next
+    class Hold held
+```
+
+The root problem was organizational and architectural: the top-level `graph_engine/` was largely schema/configuration, while much of the runtime lived under `audit_engine/semantic_audit/graph/`. AE-46 (2026-11-30) introduced S0–S6 to establish responsibility before relocation. S1 then expanded because old import paths, packaging, dynamic loaders, shared semantic contracts, domain integrations and Audit-owned evidence/authority could not safely be separated by a folder move. The desired architecture is a repository-owned neutral Graph Engine with Audit Engine and the future Scientific Supervisor as peer consumers. Optional libraries are computational alternatives selected by relevance, not competing sources of semantic truth.
+
+### Three distinct naming schemes — do not confuse them
+
+| Vocabulary | Meaning |
+| --- | --- |
+| S0–S6 | Original AE-46 structural milestones: baseline, ownership, canonical paths, bounded consolidation, justified decomposition, graph boundary, legacy retirement. |
+| Overall P0–P9 (roadmap §17.3) | Bottom-up method adopted inside S1: baseline, file digestion, clustering, dependency/behavior reconstruction, contract resolution, target tree, incremental migration, functional rework, integration, stabilized baseline. This is a planning frame; not a claim that phases P0–P6 were globally closed before the present P7. |
+| OI-10 R4c.3 P1–P7 | **Separate** mandatory production-promotion gates: semantic binding, authority freshness, role isolation, claim/call/terminal lifecycle, storage/deployment, full regression/installed boundary (**P6**), activation scope/reversibility (**P7**). They are not equivalent to the overall P phases. |
+| Current P6f/P7.1/P7.2 | P6f descends from the R4c.3 P6 regression campaign. P7.1/P7.2 are the subsequent explicitly authorized ownership/versioned-snapshot research and contract continuation after qualified P6f evidence. The research numbering does not certify the original P7 activation gate or close any other mandatory gate. |
+| F2k alternatives B/E/S/P/U | Local candidate identifiers, not S milestones or P phases. B selected over the alternatives; later S rejected and P qualified; U chosen as the authoritative producer preserving the selected representation. |
+
+## 2. Zoom A — S1.20 to neutral Graph Engine extraction and OI-09
+
+```mermaid
+flowchart TD
+    S["S1.20A.5: first-slice migration ledger and preflight"]
+    A["F1a: canonical model, legacy identity preserved"]
+    B["F1b: neutral traversal direction"]
+    Snap["M74-R01: bounded SNAP streaming transport"]
+    Q["F2a/b: query contract and pre-extraction tests"]
+    Res["F2c: lightweight query result relocation"]
+    D["F2d: request representation and admission"]
+    E["F2e: identity and edge projection"]
+    F["F2f: context, witness and evidence"]
+    G["F2g: analyzer binding and publication"]
+    H["F2h: public request to effective operation"]
+    I["F2i: shared traversal admission / selector preparation"]
+    ID["F2i.3B: broader contract deferred"]
+    J["F2j: neutral SCC computational kernel"]
+    JD["F2j.5: bounded closure by precise deferral"]
+    K["F2k: neutral traversal and executed occurrence witness"]
+    BE["F2k.5: compare B and E; select B"]
+    SP["F2k.6B: correction alternatives S and P; S rejected"]
+    U["Candidate U: single authoritative producer"]
+    Cut["F2k.6B.2e / 6C / 6D: production cut, migration, native qualification"]
+    O9["OI-09: replay selector and depth defect"]
+    S --> A --> B --> Q --> Res --> D --> E --> F --> G --> H --> I --> J --> K
+    A -->|"SNAP full-source limit"| Snap -->|"finite closure before F1b"| B
+    I -.-> ID
+    J -.-> JD
+    K -->|"contract and observer tests"| BE -->|"stale tokens and exception / extension compatibility"| SP -->|"preserve P contract with one producer"| U --> Cut
+    Cut -->|"PATH selector identity / replay evidence"| O9
+```
+
+| Decision | Why the branch was necessary |
+| --- | --- |
+| S1.20/A.5 → F1 | An exact compatible extraction unit had to be identified before more extensive rearrangement. F1a moved the canonical model without changing identity; F1b isolated traversal vocabulary. M74-R01 addressed the actual SNAP initialization limit rather than broadening the move. |
+| F2a/b → F2c | Query boundaries had mixed representations, behavior, packaging and replay constraints. The smallest proven result leaf was moved, preserving legacy alias identity. |
+| F2d–F2i | The remaining public intent, operation, witness, evidence, analyzer and selector contracts were investigated instead of moving mixed Audit responsibilities wholesale. F2i broader integration was precisely deferred where evidence did not support it. |
+| F2j | SCC was selected as a finite computational kernel separable from Audit policy. Closure was by measured evidence and authorized precise deferral, not unrestricted regression acceptance. |
+| F2k | Traversal walk and actual native executed occurrence correspondence required stronger semantics and observer controls; alternative B was selected, then positional/legacy representation issues led to P and U. Installed and native follow-ups checked the actual cut rather than merely the library names. |
+| F2k → OI-09 | PATH/STRUCTURAL relation filters and unbounded depth were not faithfully conveyed by historical replay identity. Remediation of the effective intent boundary took precedence over further extraction. |
+
+## 3. Zoom B — operational debt: OI-09 → OI-10 → R4c.3
+
+```mermaid
+flowchart TD
+    O9["OI-09: v1 effective-intent loss"]
+    R9["R1-R4: codec, legacy recovery/refusal, capture, replay, installed qualification"]
+    O10["OI-10: PATH invalidation frontier"]
+    R1["R1: reproduce false CURRENT"]
+    R2["R2: explicit conservative planning"]
+    R3ab["R3a/b: finite frontier certificate and transition predicate"]
+    R3c["R3c: content vs ordered occurrence and execution identity"]
+    R3d["R3d: envelope catalog, replay, link and independent planning"]
+    R3e["R3e: independent admission, preparation and scoped lifecycle"]
+    R4ab["R4a/b: activation decision and read-only route/policy binding"]
+    R4c1["R4c.1: approval and reservation model"]
+    R4c2["R4c.2: SQLite journal, evidence, checkpoint and recovery"]
+    R4c3["R4c.3: promotion HOLD, seven mandatory gates"]
+    P6["P6: wider regression and installed boundary"]
+    Other["P1-P5 and P7 original activation gate obligations remain"]
+    O9 --> R9 -->|"fresh recomputation exposes off-witness shortcut"| O10
+    O10 --> R1 -->|"avoid unsafe task omission"| R2 -->|"test when distance can be retained"| R3ab
+    R3ab -->|"same graph digest, different witness"| R3c
+    R3c -->|"need exact historical correspondence"| R3d -->|"legacy executor could not establish authority"| R3e
+    R3e -->|"guarded integration requires independent trust"| R4ab --> R4c1 --> R4c2
+    R4c2 -->|"local joint rollback counterexample; production unqualified"| R4c3
+    R4c3 -->|"regression gate not yet met"| P6
+    R4c3 -.->|"no release"| Other
+```
+
+OI-09 R4.3b achieved bounded operational qualification, not closure or default activation. A real negative PATH frontier remained: a shortcut absent from the previously selected witness could change a result while the planner retained CURRENT. OI-10 therefore investigated conservative invalidation, distance certificates, exact ordered execution binding, archive/replay correspondence and scoped re-verification. When the evidence chain reached operational admission, budget reservation, terminal observation and persistent recovery, it exposed a distinct authority problem. A locally consistent signed pair can both be rolled back, so R4c.3 held production promotion and required all seven gates. P6 wider regression was the next executable prerequisite, not a decision to release.
+
+## 4. Zoom C — P6 diagnosis to P7.2
+
+```mermaid
+flowchart TD
+    P6["P6: monolithic regression times out"]
+    P6a["P6a/b: paired regression, pinned fixtures and native diagnostics"]
+    P6c["P6c/d: construction index and fingerprint ordering"]
+    P6e["P6e: migration, guard attribution, ordered witness"]
+    P6f2["P6f.1/2: verification cost and ownership, integrity contract"]
+    P6f3["P6f.3: neutral integrity extraction"]
+    P6f4["P6f.4: outer and native integrity integration"]
+    P6f5["P6f.5: wider regression, native supplement, ten-run final campaign"]
+    P6f5c["P6f.5c: qualified limitation; stop tuning"]
+    P7["P7 research: ownership, mutation and versioned snapshots"]
+    A["P7.1a: construction census, 4294 tags"]
+    B["P7.1b: mutation census, 25003 frozen candidates"]
+    C["P7.1c: alias, retention and cross-store ownership"]
+    D["P7.1d: adapter/consumer and historical binding, 390 commitments"]
+    E["P7.1e: real behavioral controls, 37 properties"]
+    F["P7.1f: cross-stage reconciliation"]
+    F1["f.1: exact path/blob join, 77 pin references"]
+    F2["f.2: nine contracts, 57 Q/R links"]
+    F3["f.3: bounded consolidated closure, CI pending"]
+    P72["P7.2: versioned snapshot contract, proposed"]
+    C1["C01: ownership and stable capture"]
+    C2["C02: exact occurrence and value identity"]
+    C3["C03: adapter projection and operation interface"]
+    Rest["C04-C09: dependent and separate qualifications"]
+    P6 -->|"compare failures rather than loosen budget"| P6a -->|"shared construction and digest costs"| P6c --> P6e --> P6f2 --> P6f3 --> P6f4 --> P6f5 -->|"9/10 completed; one NetworkX timeout"| P6f5c
+    P6f5c -->|"persistent integrity needs explicit ownership semantics"| P7 --> A -->|"construction is not mutation closure"| B -->|"route count is not actual alias ownership"| C -->|"ownership crosses adapters and consumers"| D -->|"static paths are not behavioral proof"| E -->|"join evidence and residuals"| F
+    F --> F1 --> F2 --> F3
+    F3 -.->|"after closure CI"| P72
+    P72 --> C1
+    P72 --> C2
+    P72 --> C3
+    P72 -.-> Rest
+    classDef pending fill:#fff4d6,stroke:#a16207,color:#422006
+    classDef next fill:#e0edff,stroke:#2563eb,color:#172554
+    class F3 pending
+    class P72,C1,C2,C3,Rest next
+```
+
+| Stage | Reason and retained boundary |
+| --- | --- |
+| P6/P6a/P6b | A broad regression request timed out; exact source-paired campaigns, pinned fixtures and native-specific diagnostics classified rather than erased old failures. |
+| P6c/P6d/P6e | Shared repository construction and repeated integrity work were measured bottlenecks. Targeted indexing, ordering and witness investigations were qualified against historical identities. |
+| P6f | Shared ordered integrity witness, neutral extraction and outer/optional-native qualification. Comparative alternatives rejected when they failed hard conditions; no universal speed ranking. P6f.5a native supplement executed 82/82 existing IDs; P6f.5b 9/10 completed with parity, one NetworkX hard-bound timeout. P6f.5c accepted bounded computational limitation; stopped tuning, retained historical failures and 480/600-second objectives. |
+| P7.1a (37 tranches + closure) | Inventory every selected construction/factory/dynamic category before selecting any new snapshot representation: 4294 frozen tags. |
+| P7.1b | An object construction census cannot enumerate mutation effects. Frozen 25003 mutation candidates were classified without calling lexical findings runtime-proof. |
+| P7.1c | Mutations depend on retention/exposure and alias ownership, including cross-store behavior. |
+| P7.1d (36 + corrective tranches) | Aliases span adapters, consumers, imports, historical execution contexts, inheritance and dispatch. 390 retained evidence commitments, 351 transports. |
+| P7.1e (12 tranches + closure) | Static candidates cannot settle actual correspondence/ownership; use discriminating behavior tests, yielding 37 retained properties. |
+| P7.1f.1 | Compare exact current/frozen source path and blob; 1463/1465 equal, two explicit test-module drifts; 77 pin references over 63 paths. |
+| P7.1f.2 | Group all behavioral properties into nine proposed contracts and reconcile 56 forward/57 reverse links into a union of 57. Historical Q03–R3 is reverse-only; neither history nor obligations removed. |
+| P7.1f.3 | Consolidated closure assessment pending. Close only the **bounded investigation** after CI, retaining all open qualifications and residuals. |
+| P7.2 | Next conditional contract design: C01 stable capture/ownership, C02 exact typed value and occurrence identity, C03 neutral adapter interface. C04–C09 retain dependent or separate qualification scope. No adoption, relocation, incremental-reuse or protected-authority claim. |
+
+## 5. Primary repository records
+
+These records support the main decision edges; read the roadmap for the complete step-by-step timeline and exact validation runs.
+- [AE-46 S0 baseline](AE-46-S0-Repository-Structural-Baseline.md), [S1 ownership map](AE-46-S1-Ownership-and-Dependency-Map.md), [structural roadmap §§ 11, 17, S1.20](AE-46-Structural-Organization-Roadmap.md).
+- [A.5.2 migration ledger](AE-46-S1.20A.5.2-Responsibility-and-Migration-Ledger.md), [F1a](AE-46-S1.20-F1a-Canonical-Model-Extraction.md), [F2b.6 bounded gate](AE-46-S1.20-F2b.6-Cumulative-Qualification-and-Extraction-Gate.md), [F2j](AE-46-S1.20-F2j.1-SCC-Computational-Boundary.md), [F2k](AE-46-S1.20-F2k.1-Traversal-Computational-Boundary.md).
+- [OI-09 R1 replay intent](AE-46-S1.20-OI-09-R1-Replay-Intent-Remediation-Contract.md), [OI-09 R4.3b](AE-46-S1.20-OI-09-R4.3b-Bounded-Operational-Regression.md), [OI-10 R1 PATH frontier](AE-46-S1.21-OI-10-R1-Path-Frontier-Characterization.md), [R3c.3 remediation decision](AE-46-S1.21-OI-10-R3c.3-Remediation-Decision.md), [R4c.3 promotion decision and P1–P7 gate definitions](AE-46-S1.21-OI-10-R4c.3-Production-Promotion-and-Regression-Decision.md).
+- [P6f.5c computational limitation](AE-46-S1.21-OI-10-R4c.3-P6f5c-Consolidated-Qualification-Decision.md), [P7.1a original research sequence](AE-46-S1.21-OI-10-R4c.3-P7.1a-Construction-Ownership-Census.md).
+- [P7.1a closure](AE-46-S1.21-OI-10-R4c.3-P7.1a-Consolidated-Technical-Closure-49897037106.md), [P7.1b closure](AE-46-S1.21-OI-10-R4c.3-P7.1b-Consolidated-Technical-Closure-50048390641.md), [P7.1c.8](AE-46-S1.21-OI-10-R4c.3-P7.1c.8-Paired-Ownership-Cumulative-Reconciliation.md), [P7.1d closure](AE-46-S1.21-OI-10-R4c.3-P7.1d.36-Consolidated-Closure-51075962604.md), [P7.1e closure](AE-46-S1.21-OI-10-R4c.3-P7.1e.13-Consolidated-Closure-51386616600.md), [P7.1f.2](AE-46-S1.21-OI-10-R4c.3-P7.1f.2-Responsibility-Contract-Residual-Reconciliation-51396035121.md), [P7.1f.3 closure candidate](AE-46-S1.21-OI-10-R4c.3-P7.1f.3-Consolidated-P7.1-Closure-51399611519.md).
+
+## 6. Maintenance instructions — update this living map with milestone progression
+
+When advancing a milestone or opening a new branch of investigation:
+1. Update this single Markdown document in the same commit as the roadmap/backlog and associated milestone record. Preserve older nodes and append new child/dependency edges; do not rename historical IDs or conflate numbering schemes.
+2. Add the reason (finding, failed gate, owner decision, or explicit residual) on the edge or in the adjacent table. Link the authoritative decision/report and the exact accepted workflow run when available.
+3. Distinguish **candidate/pending**, **bounded accepted**, **closed by precise deferral**, **blocked/HOLD**, and **planned**. A pass at one scope is never a global acceptance.
+4. Keep the main graph legible; extend zoom diagrams for tranches rather than creating a separate file per minor adjustment. Update current/next and retained blockers (including OI-10 status) as evidence changes.
+5. Preserve source-specific test evidence: include this document's old blob in the next cumulative tree inverse whenever it changes. New diagram additions/changes are exact tracked deltas, not ignored documentation patterns; never weaken historical tree checks or reinterpret an in-flight workflow's revision. Verify the branch head and workflow checkout pin.
+6. Retain the single branch policy; no main/workflow changes for maintaining this map.
+
+Initial edition is a retrospective, compressed decision lineage from the linked roadmap/records, not every intermediate correction or a full proof of all source claims. This edition adds one tracked documentation leaf and an exact cumulative tree inverse to the P7.1f.3 candidate, keeping separate the pending CI source and the later diagram commit. 

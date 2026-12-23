@@ -2944,7 +2944,13 @@ OI10_P7_1F_3_ORIGINALS = {
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "07bdd06d5eb05cbf4c1619b71ec9cf908283add7",
 }
 OI10_P7_1F_3_ADDITIONS = {'docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1f.3-Consolidated-P7.1-Closure-51399611519.md', 'docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1f.3-Consolidated-P7.1-Closure-51399611519.json'}
-EXPECTED_ENTRY_COUNT = 2990
+AE46_LINEAGE_PREDECESSOR_TREE = 'e80873ccc55a832d70bee953b2d73b5227e77591'
+AE46_LINEAGE_ORIGINALS = {
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "fe248fda0896d488c30de2a3eba7183d454d88ad",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "7d6969fbe5ce6f2bcd05c3d64ed58bc24527c440",
+}
+AE46_LINEAGE_ADDITIONS = {'docs/audit-engine/AE-46-Milestone-Lineage.md'}
+EXPECTED_ENTRY_COUNT = 2991
 
 
 def blob_id(data):
@@ -3071,6 +3077,8 @@ def r4_2a_inverse_engine(raw):
 
 
 def r3d5_measured_rows(rows):
+    rows = restore_rows(rows, AE46_LINEAGE_ORIGINALS, AE46_LINEAGE_ADDITIONS)
+    assert git_tree(rows) == AE46_LINEAGE_PREDECESSOR_TREE
     rows = restore_rows(rows, OI10_P7_1F_3_ORIGINALS, OI10_P7_1F_3_ADDITIONS)
     assert git_tree(rows) == OI10_P7_1F_3_PREDECESSOR_TREE
     rows = restore_rows(rows, OI10_P7_1F_2_ORIGINALS, OI10_P7_1F_2_ADDITIONS)
@@ -3612,6 +3620,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("ae46_lineage_reconstructed_p7_1f_3_candidate_tree", AE46_LINEAGE_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1f_3_reconstructed_p7_1f_2_tree", OI10_P7_1F_3_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1f_2_reconstructed_p7_1f_1_tree", OI10_P7_1F_2_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_1f_1_reconstructed_p7_1e_13_tree", OI10_P7_1F_1_PREDECESSOR_TREE)
