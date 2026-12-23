@@ -656,9 +656,13 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
         f1_manifest)
     f1_value=json.dumps(f1_result,sort_keys=True,separators=(",",":"),ensure_ascii=True)
     p71f2_verify_f1_receipt("oi10_p7_1f_1_source_reconciliation",f1_value,p71f2_load_manifest(ROOT))
+    f3_manifest=p71f3_load_manifest(ROOT)
+    p71f3_verify_receipt("oi10_p7_1f_1_source_reconciliation",f1_value,f3_manifest)
     original_record("oi10_p7_1f_1_source_reconciliation",f1_value)
     closure=p36_verify_cumulative(captured,p36_load_manifest(ROOT))
-    original_record("oi10_p7_1d_36_closure_summary",json.dumps(closure,sort_keys=True,separators=(",",":"),ensure_ascii=True))
+    d_value=json.dumps(closure,sort_keys=True,separators=(",",":"),ensure_ascii=True)
+    p71f3_verify_receipt("oi10_p7_1d_36_closure_summary",d_value,f3_manifest)
+    original_record("oi10_p7_1d_36_closure_summary",d_value)
 
 
 
@@ -13955,16 +13959,24 @@ def p13_record_property(record_testsuite_property):
         f1_value=json.dumps(f1_result,sort_keys=True,separators=(",",":"),ensure_ascii=True)
         f2_manifest=p71f2_load_manifest(ROOT)
         p71f2_verify_f1_receipt("oi10_p7_1f_1_behavioral_pin_replay",f1_value,f2_manifest)
+        f3_manifest=p71f3_load_manifest(ROOT)
+        p71f3_verify_receipt("oi10_p7_1f_1_behavioral_pin_replay",f1_value,f3_manifest)
         record_testsuite_property("oi10_p7_1f_1_behavioral_pin_replay",f1_value)
         f2_result=p71f2_verify_matrix(f2_manifest,p13_load_manifest(ROOT),p71f1_load_manifest(ROOT),ROOT,captured=captured)
-        record_testsuite_property("oi10_p7_1f_2_contract_reconciliation",json.dumps(f2_result,sort_keys=True,separators=(",",":"),ensure_ascii=True))
-        record_testsuite_property("oi10_p7_1e_13_closure_summary",json.dumps({
+        f2_value=json.dumps(f2_result,sort_keys=True,separators=(",",":"),ensure_ascii=True)
+        p71f3_verify_receipt("oi10_p7_1f_2_contract_reconciliation",f2_value,f3_manifest)
+        record_testsuite_property("oi10_p7_1f_2_contract_reconciliation",f2_value)
+        e_value=json.dumps({
             "schema":"ae46/p7.1e.13/bounded-closure/v1",
             "manifest_sha256":P7_1E_13_MANIFEST_SHA256,
             "behavioral_properties_verified":len(captured),
             "reverse_tree_properties_expected":len(manifest["reverse"]),
             "retained_d_manifest_sha256":manifest["d_manifest_sha256"],
-            "decision":manifest["decision"]},sort_keys=True,separators=(",",":"),ensure_ascii=True))
+            "decision":manifest["decision"]},sort_keys=True,separators=(",",":"),ensure_ascii=True)
+        p71f3_verify_receipt("oi10_p7_1e_13_closure_summary",e_value,f3_manifest)
+        record_testsuite_property("oi10_p7_1e_13_closure_summary",e_value)
+        f3_result=p71f3_verify_index(f3_manifest,p36_load_manifest(ROOT),manifest,p71f1_load_manifest(ROOT),f2_manifest)
+        record_testsuite_property("oi10_p7_1f_3_bounded_investigation_closure",json.dumps(f3_result,sort_keys=True,separators=(",",":"),ensure_ascii=True))
 
 
 def test_p7_1e_13_consolidated_membership(p13_record_property):
@@ -14272,3 +14284,99 @@ def test_p7_1f_2_crosswalk_negative_controls():
             p71f2_verify_matrix(bad,e,f1,ROOT)
     with _p13_pytest.raises(AssertionError):
         p71f2_verify_f1_receipt("oi10_p7_1f_1_source_reconciliation",'{"changed":true}',m)
+
+
+# P7.1f.3: finite investigation closure, not remediation or unrestricted authority.
+P7_1F_3_MANIFEST="docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1f.3-Consolidated-P7.1-Closure-51399611519.json"
+P7_1F_3_MANIFEST_SHA256="a23f86a6d498e324cc673342cf45aa6dd2c50a23af74ae8b362aa1e26de2013a"
+
+
+def p71f3_load_manifest(root):
+    raw=(root/P7_1F_3_MANIFEST).read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==P7_1F_3_MANIFEST_SHA256
+    result=json.loads(raw)
+    assert result["schema"]=="ae46/p7.1f.3/bounded-investigation-closure/v1"
+    return result
+
+
+def p71f3_verify_receipt(name,value,m):
+    assert name in m["summary_receipts"]
+    assert p36_commitment(name,value)==m["summary_receipts"][name], ("closure receipt drift",name)
+
+
+def p71f3_verify_index(m,d,e,f1,f2):
+    assert m["retained_manifests"]=={"d":P7_1D_36_MANIFEST_SHA256,"e":P7_1E_13_MANIFEST_SHA256,
+                                    "f1":P7_1F_1_MANIFEST_SHA256,"f2":P7_1F_2_MANIFEST_SHA256}
+    assert d["decision"]["authority"]==e["decision"]["authority"]==f1["decision"]["authority"]==f2["decision"]["authority"]=="HOLD"
+    assert len(d["entries"])==390 and len(e["entries"])==37
+    assert Counter(v["kind"] for v in d["entries"].values())=={"transport":351,"json":39}
+    assert len(d["reverse"])==38 and len(e["reverse"])==12
+    assert m["source_identity"]==f1["counts"] and m["frozen_b_closure"]==f1["frozen_b_closure"]
+    assert m["counts"]=={"targeted":3708,"independent":60,"leaves":2988,"properties":2899,
+        "d_properties":len(d["entries"]),"d_transports":351,"e_properties":len(e["entries"]),
+        "d_inverse":len(d["reverse"]),"e_inverse":len(e["reverse"]),
+        "explicit_pins":len(f1["behavioral_pins"]),"pinned_paths":f1["counts"]["behavioral_pinned_paths"],
+        "source_paths":f1["counts"]["files"],"equal_blob_paths":f1["counts"]["equal_blob_paths"]}
+    assert m["counts"]["explicit_pins"]==77 and m["counts"]["pinned_paths"]==63
+    assert m["counts"]["source_paths"]==1465 and m["counts"]["equal_blob_paths"]==1463
+    for mkey,fkey in (("qualification_status","qualification_status"),("residuals","residuals"),
+        ("other_residuals","other_residuals"),("contract_families","contract_families"),
+        ("qualification_residual_union","reconciled_q_to_r"),("asymmetries","asymmetries")):
+        assert m[mkey]==f2[fkey]
+    assert set(m["qualification_status"])=={f"Q{i:02d}" for i in range(1,11)}
+    assert m["qualification_status"]["Q10"]=="OPEN_DEFERRED"
+    assert all(v=="OPEN" for k,v in m["qualification_status"].items() if k!="Q10")
+    assert set(m["residuals"])=={f"R{i}" for i in range(1,14)}
+    assert all(v["status"]=="OPEN" for v in m["residuals"].values())
+    assert sum(map(len,m["qualification_residual_union"].values()))==57
+    assert all(v["status"]=="PROPOSED_NOT_IMPLEMENTED" for v in m["contract_families"].values())
+    receipts=m["summary_receipts"]
+    assert set(receipts)==set(f2["f1_receipts"])|{"oi10_p7_1d_36_closure_summary",
+        "oi10_p7_1e_13_closure_summary","oi10_p7_1f_2_contract_reconciliation"}
+    assert all(receipts[k]==v for k,v in f2["f1_receipts"].items())
+    assert all(v["kind"]=="json" and type(v["bytes"]) is int and v["bytes"]>0
+        and len(v["sha256"])==64 and all(c in "0123456789abcdef" for c in v["sha256"]) for v in receipts.values())
+    assert m["exit_criteria"]=={"bounded_static_inventory":"SATISFIED",
+        "retained_historical_and_dynamic_evidence":"SATISFIED","behavioral_negative_controls":"SATISFIED",
+        "cross_stage_exact_source_identity":"SATISFIED_WITH_TWO_TEST_MODULE_DRIFTS",
+        "responsibility_and_residual_crosswalk":"SATISFIED_WITH_EXPLICIT_HISTORICAL_ASYMMETRY",
+        "universal_runtime_graph":"NOT_REQUIRED_NOT_ESTABLISHED","production_remediation":"NOT_REQUIRED_NOT_ESTABLISHED"}
+    assert m["decision"]=={"bounded_P7_1_investigation":"SUFFICIENT_FOR_P7_2_AFTER_CLOSURE_CI",
+        "general_discovery_required":False,"OI10":"OPEN","authority":"HOLD","production_change_authorized":False,
+        "relocation_authorized":False,"incremental_reuse_authorized":False,"universal_runtime_coverage":False,
+        "static_sites_promoted":0,"next":"P7.2","entry_scope":["C01","C02","C03"],
+        "qualification_status_preserved":True,"contract_status":"PROPOSED_NOT_IMPLEMENTED",
+        "targeted_qualification_required_for_new_evidence_gaps":True}
+    return {"schema":"ae46/p7.1f.3/bounded-investigation-closure-receipt/v1",
+        "manifest_sha256":P7_1F_3_MANIFEST_SHA256,"retained_manifest_count":4,
+        "retained_summary_commitments":len(receipts),"retained_d_properties":len(d["entries"]),
+        "retained_e_properties":len(e["entries"]),"preserved_union_links":57,
+        "open_qualifications":10,"open_residuals":13,"decision":m["decision"]}
+
+
+def test_p7_1f_3_closure_index():
+    p71f3_verify_index(p71f3_load_manifest(ROOT),p36_load_manifest(ROOT),p13_load_manifest(ROOT),
+                      p71f1_load_manifest(ROOT),p71f2_load_manifest(ROOT))
+
+
+def test_p7_1f_3_closure_negative_controls():
+    import copy
+    m=p71f3_load_manifest(ROOT);d=p36_load_manifest(ROOT);e=p13_load_manifest(ROOT)
+    f1=p71f1_load_manifest(ROOT);f2=p71f2_load_manifest(ROOT)
+    for mutate in (
+        lambda x:x["retained_manifests"].pop("d"),
+        lambda x:x["summary_receipts"].pop("oi10_p7_1f_2_contract_reconciliation"),
+        lambda x:x["counts"].update(equal_blob_paths=1465),
+        lambda x:x["qualification_residual_union"]["Q03"].remove("R3"),
+        lambda x:x["qualification_status"].update(Q10="CLOSED"),
+        lambda x:x["residuals"]["R1"].update(status="CLOSED"),
+        lambda x:x["decision"].update(authority="ALLOW"),
+        lambda x:x["decision"].update(universal_runtime_coverage=True),
+        lambda x:x["decision"].update(entry_scope=["C01","C02","C03","C07"]),
+        lambda x:x["exit_criteria"].update(production_remediation="SATISFIED"),
+    ):
+        bad=copy.deepcopy(m);mutate(bad)
+        with _p13_pytest.raises(AssertionError):
+            p71f3_verify_index(bad,d,e,f1,f2)
+    with _p13_pytest.raises(AssertionError):
+        p71f3_verify_receipt("oi10_p7_1f_2_contract_reconciliation",'{"changed":true}',m)

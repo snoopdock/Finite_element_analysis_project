@@ -1,0 +1,488 @@
+{
+  "schema": "ae46/p7.1f.3/bounded-investigation-closure/v1",
+  "source": {
+    "run": 51399611519,
+    "job": 158815222585,
+    "artifact": 17689768895,
+    "commit": "aace03924a6fec83dd205cb4861e967836dd8b75",
+    "tree": "c0d43fe828fdcf2ea72c7a8707c1af3f4b2f7fda",
+    "engine": "ab463540b2871d3f6cbde1346bf3f32894cac41c",
+    "profile": "G3.0.115",
+    "outer_sha256": "9f26b210c57a0913f4faa2001e317d692f3fff3257836639261bf6b41bdff85a",
+    "bundle_sha256": "7cef5f0e272dafe5a7d2f7e7ae03e30c21c4d7e512808b5ad7a981336eff5088",
+    "report_sha256": "ab245ccc417d4bd0fe9ed2a805003d898c25a05e15896ffa867b25c52e3de894"
+  },
+  "counts": {
+    "targeted": 3708,
+    "independent": 60,
+    "leaves": 2988,
+    "properties": 2899,
+    "d_properties": 390,
+    "d_transports": 351,
+    "e_properties": 37,
+    "d_inverse": 38,
+    "e_inverse": 12,
+    "explicit_pins": 77,
+    "pinned_paths": 63,
+    "source_paths": 1465,
+    "equal_blob_paths": 1463
+  },
+  "retained_manifests": {
+    "d": "613c4706b4f9d868f4f737c241d3343e2f5931bb66206c3901bc09836109f420",
+    "e": "6eacdcb141a8aca3d326660428093b49eb208e0d4bb95f275f9d253b1920e781",
+    "f1": "0689ba118577f2e0edaef8ef519a40a1f0a27b089b53ccea200597fbe8328c44",
+    "f2": "39d4cf46bf830079c7fdf95d53942d5281b859eb5877f0b062191aaee595e616"
+  },
+  "summary_receipts": {
+    "oi10_p7_1d_36_closure_summary": {
+      "kind": "json",
+      "sha256": "81b19bbbb8f9c8dff0bd4a3c7e1759500553b91d0eb46187b4779e472efcd161",
+      "bytes": 1523
+    },
+    "oi10_p7_1e_13_closure_summary": {
+      "kind": "json",
+      "sha256": "7d5de0be513256eccdba214be946062b7f2546cc52a3b0dbce4569fa26fe0623",
+      "bytes": 847
+    },
+    "oi10_p7_1f_1_source_reconciliation": {
+      "kind": "json",
+      "sha256": "35ee16079d7d7f9f6cc5ca59950eb45c095e099123231ec6a1c18ad1cc248194",
+      "bytes": 708
+    },
+    "oi10_p7_1f_1_behavioral_pin_replay": {
+      "kind": "json",
+      "sha256": "c3ea9a2eb9c0be56f4b977eee16825569007dc0a1cecb7597236e28bd678bf2f",
+      "bytes": 373
+    },
+    "oi10_p7_1f_2_contract_reconciliation": {
+      "kind": "json",
+      "sha256": "6c84f5a40d1cbae5d521c763d9dc9715c36fd2a8c9c766ccee99aad98dacaaf6",
+      "bytes": 910
+    }
+  },
+  "frozen_b_closure": {
+    "construction_sites": 4294,
+    "coordinate_status": {
+      "ambiguous_coordinate": 76,
+      "no_mutation_coordinate": 2653,
+      "unique_coordinate_pair": 1565
+    },
+    "mutation_sites": 25003
+  },
+  "source_identity": {
+    "alias_edges": 533504,
+    "alias_occurrences": 318153,
+    "behavioral_pinned_paths": 63,
+    "calls": 115634,
+    "candidate_calls": 307,
+    "construction_on_equal_blob": 4285,
+    "different_blob_paths": 2,
+    "equal_blob_paths": 1463,
+    "files": 1465,
+    "imports": 14219,
+    "mutation_on_equal_blob": 24654
+  },
+  "qualification_status": {
+    "Q01": "OPEN",
+    "Q02": "OPEN",
+    "Q03": "OPEN",
+    "Q04": "OPEN",
+    "Q05": "OPEN",
+    "Q06": "OPEN",
+    "Q07": "OPEN",
+    "Q08": "OPEN",
+    "Q09": "OPEN",
+    "Q10": "OPEN_DEFERRED"
+  },
+  "residuals": {
+    "R1": {
+      "label": "Native typed-equality scope",
+      "status": "OPEN",
+      "proposed_owner": "graph_adapter_boundary",
+      "qualifications": [
+        "Q02",
+        "Q03",
+        "Q06"
+      ]
+    },
+    "R2": {
+      "label": "Fingerprint versus ordered occurrence",
+      "status": "OPEN",
+      "proposed_owner": "neutral_graph_engine",
+      "qualifications": [
+        "Q02",
+        "Q03",
+        "Q05",
+        "Q09"
+      ]
+    },
+    "R3": {
+      "label": "Alias/currentness",
+      "status": "OPEN",
+      "proposed_owner": "shared_graph_audit_boundary",
+      "qualifications": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q08",
+        "Q09"
+      ]
+    },
+    "R4": {
+      "label": "Historical igraph native crash root cause",
+      "status": "OPEN",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q02",
+        "Q07",
+        "Q10"
+      ]
+    },
+    "R5": {
+      "label": "Wider historical/interaction/reliability",
+      "status": "OPEN",
+      "proposed_owner": "validation_infrastructure",
+      "qualifications": [
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10"
+      ]
+    },
+    "R6": {
+      "label": "Result identity independent of guard",
+      "status": "OPEN",
+      "proposed_owner": "shared_graph_audit_boundary",
+      "qualifications": [
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q08",
+        "Q09"
+      ]
+    },
+    "R7": {
+      "label": "Optimization-only fault boundaries",
+      "status": "OPEN",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q01",
+        "Q02",
+        "Q04",
+        "Q05",
+        "Q07",
+        "Q08",
+        "Q09"
+      ]
+    },
+    "R8": {
+      "label": "Independent reference attribution",
+      "status": "OPEN",
+      "proposed_owner": "validation_infrastructure",
+      "qualifications": [
+        "Q03",
+        "Q05",
+        "Q09",
+        "Q10"
+      ]
+    },
+    "R9": {
+      "label": "Environment/time variance",
+      "status": "OPEN",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q07",
+        "Q10"
+      ]
+    },
+    "R10": {
+      "label": "Distributed source-pin maintenance",
+      "status": "OPEN",
+      "proposed_owner": "validation_infrastructure",
+      "qualifications": [
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10"
+      ]
+    },
+    "R11": {
+      "label": "Incomplete Docker worker accounting",
+      "status": "OPEN",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q02",
+        "Q07",
+        "Q10"
+      ]
+    },
+    "R12": {
+      "label": "Reference-product reuse unqualified",
+      "status": "OPEN",
+      "proposed_owner": "audit_engine",
+      "qualifications": [
+        "Q05",
+        "Q10"
+      ]
+    },
+    "R13": {
+      "label": "NetworkX hard-bound timeout, unlocalized computational stage",
+      "status": "OPEN",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q05",
+        "Q10"
+      ]
+    }
+  },
+  "other_residuals": [
+    "ITERABLE-CONTRACT",
+    "live_graph_tool",
+    "live_SNAP",
+    "unresolved_import_binding_and_dynamic_dispatch",
+    "native_worker_and_descendant_cleanup",
+    "computational_480_600",
+    "Node_infrastructure"
+  ],
+  "contract_families": {
+    "C01": {
+      "proposed_owner": "neutral_graph_engine",
+      "name": "Ownership and stable capture",
+      "requirement": "Define borrowed, detached, immutable/versioned and mutable working roles; prevent unnoticed mutation of retained result identity. Explicit export/copy and conflict semantics.",
+      "phase": "P7.2_core",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "qualifications": [
+        "Q01",
+        "Q09"
+      ]
+    },
+    "C02": {
+      "proposed_owner": "neutral_graph_engine",
+      "name": "Exact occurrence/value identity",
+      "requirement": "Separate typed value, graph content fingerprint, ordered occurrence, context, result and receipt identity; preserve duplicates, ordinals and legacy digest namespace; reject unsupported domains.",
+      "phase": "P7.2_core",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "qualifications": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q09"
+      ]
+    },
+    "C03": {
+      "proposed_owner": "graph_adapter_boundary",
+      "name": "Adapter projection and operation contract",
+      "requirement": "Specify occurrence-preserving typed native projection, adapter ownership, capability selection and result parity; keep separate backend implementations and relevance-based routing.",
+      "phase": "P7.2_interface",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "qualifications": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q07",
+        "Q09"
+      ]
+    },
+    "C04": {
+      "proposed_owner": "audit_engine",
+      "name": "Result correspondence and incremental currentness",
+      "requirement": "Independently verify effective selector, examined occurrences, evidence, status and stop reason against a clean rebuild; no reuse from digest/current plan alone.",
+      "phase": "P7.2_dependency_then_separate_qualification",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "qualifications": [
+        "Q03",
+        "Q05",
+        "Q08",
+        "Q09"
+      ]
+    },
+    "C05": {
+      "proposed_owner": "persistence_publication_boundary",
+      "name": "Capture, commit and recovery",
+      "requirement": "Bind validated immutable data to atomic publication boundary; separate precommit failure, committed-response-lost, replay, ancestry and monotone fence.",
+      "phase": "P7.2_dependency_then_separate_qualification",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "qualifications": [
+        "Q01",
+        "Q04",
+        "Q07",
+        "Q08",
+        "Q09"
+      ]
+    },
+    "C06": {
+      "proposed_owner": "format_source_boundary",
+      "name": "Representation, source and strict decoding",
+      "requirement": "Specify grammar and typed domain by format; independent byte/value correspondence and writer/reader symmetry; controlled missing-source outcomes, no universal conversion.",
+      "phase": "separate_domain_qualification",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "qualifications": [
+        "Q03",
+        "Q06",
+        "Q08",
+        "Q09"
+      ]
+    },
+    "C07": {
+      "proposed_owner": "audit_engine",
+      "name": "Trust, evidence admission and authority",
+      "requirement": "Keep signer currentness, receipt issuance, scope, coverage, provenance, admission and protected action distinct; fail closed at actual policy consumer.",
+      "phase": "separate_policy_qualification",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "qualifications": [
+        "Q04",
+        "Q06",
+        "Q08",
+        "Q09"
+      ]
+    },
+    "C08": {
+      "proposed_owner": "execution_infrastructure",
+      "name": "Controlled dispatch and cleanup",
+      "requirement": "Bind selected callable, invocation marker, typed transport and terminal outcomes; preserve primary/cleanup cause, enforce limits and account for resource cleanup.",
+      "phase": "separate_operational_qualification",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "qualifications": [
+        "Q06",
+        "Q07",
+        "Q09"
+      ]
+    },
+    "C09": {
+      "proposed_owner": "validation_infrastructure",
+      "name": "Independent validation and deferred operational obligations",
+      "requirement": "Retain historical identities, native environment accounting, independent discriminating oracles, 480-second robustness and 600-second hard bound. No performance competition or unqualified reuse.",
+      "phase": "deferred_or_separately_authorized",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "qualifications": [
+        "Q09",
+        "Q10"
+      ]
+    }
+  },
+  "qualification_residual_union": {
+    "Q01": [
+      "R3",
+      "R6",
+      "R7"
+    ],
+    "Q02": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R7",
+      "R11"
+    ],
+    "Q03": [
+      "R1",
+      "R2",
+      "R3",
+      "R6",
+      "R8"
+    ],
+    "Q04": [
+      "R3",
+      "R5",
+      "R6",
+      "R7",
+      "R10"
+    ],
+    "Q05": [
+      "R2",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R12",
+      "R13"
+    ],
+    "Q06": [
+      "R1",
+      "R3",
+      "R5",
+      "R6",
+      "R10"
+    ],
+    "Q07": [
+      "R4",
+      "R5",
+      "R7",
+      "R9",
+      "R10",
+      "R11"
+    ],
+    "Q08": [
+      "R3",
+      "R5",
+      "R6",
+      "R7",
+      "R10"
+    ],
+    "Q09": [
+      "R2",
+      "R3",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R10"
+    ],
+    "Q10": [
+      "R4",
+      "R5",
+      "R8",
+      "R9",
+      "R10",
+      "R11",
+      "R12",
+      "R13"
+    ]
+  },
+  "asymmetries": [
+    {
+      "qualification": "Q03",
+      "residual": "R3",
+      "source_direction": "reverse_only",
+      "disposition": "retain_union_link_without_modifying_history"
+    }
+  ],
+  "exit_criteria": {
+    "bounded_static_inventory": "SATISFIED",
+    "retained_historical_and_dynamic_evidence": "SATISFIED",
+    "behavioral_negative_controls": "SATISFIED",
+    "cross_stage_exact_source_identity": "SATISFIED_WITH_TWO_TEST_MODULE_DRIFTS",
+    "responsibility_and_residual_crosswalk": "SATISFIED_WITH_EXPLICIT_HISTORICAL_ASYMMETRY",
+    "universal_runtime_graph": "NOT_REQUIRED_NOT_ESTABLISHED",
+    "production_remediation": "NOT_REQUIRED_NOT_ESTABLISHED"
+  },
+  "decision": {
+    "bounded_P7_1_investigation": "SUFFICIENT_FOR_P7_2_AFTER_CLOSURE_CI",
+    "general_discovery_required": false,
+    "OI10": "OPEN",
+    "authority": "HOLD",
+    "production_change_authorized": false,
+    "relocation_authorized": false,
+    "incremental_reuse_authorized": false,
+    "universal_runtime_coverage": false,
+    "static_sites_promoted": 0,
+    "next": "P7.2",
+    "entry_scope": [
+      "C01",
+      "C02",
+      "C03"
+    ],
+    "qualification_status_preserved": true,
+    "contract_status": "PROPOSED_NOT_IMPLEMENTED",
+    "targeted_qualification_required_for_new_evidence_gaps": true
+  }
+}
