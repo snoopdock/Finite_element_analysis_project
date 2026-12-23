@@ -13700,3 +13700,175 @@ def test_p7_1e_11_external_actual_terminal_and_cleanup(tmp_path,monkeypatch,reco
     record_testsuite_property("oi10_p7_1e_11_external_terminal_cleanup",json.dumps({
         "cells":cells,"actual_subprocess":True,"os_sandbox_claim":False,
         "descendant_cleanup_qualified":False,"observer_pipe_cleanup":True,"protected_action":False},sort_keys=True))
+
+
+# P7.1e.12: distinguish cryptographic receipt, consumer binding and preflight.
+P7_1E_12_PINS = {
+    "audit_engine/semantic_audit/ae32c/assessment_trust.py": "6e3d430432894a8a170e713d900ecc4efd3c2512",
+    "audit_engine/semantic_audit/epistemic/qualification_consumer_gate.py": "4d7f555443ba61bf027ec1368840d66ef1725fc6",
+    "tests/semantic_graph/test_ae32c_assessment_trust.py": "bbf8356dcd6edc85968e67682d1361b39780fc27",
+    "tests/semantic_graph/test_m7520_qualification_consumer_gate.py": "fa6565bf38da28d6ceec4c13a438276ece644b15",
+    "audit_engine/semantic_audit/ae32c/graph_rule_candidate_assessment.py": "ca2a9e1e1079aecdda525215961f84663c5ae48c",
+    "tests/semantic_graph/test_ae32c_graph_rule_candidate_assessment.py": "0b0b21688ca9dc3c7c7239b25a446dee84099164",
+}
+
+
+def p7_1e_12_fixtures(monkeypatch):
+    import importlib
+    root=Path(__file__).resolve().parents[2]
+    for path,expected in P7_1E_12_PINS.items():
+        raw=(root/path).read_bytes()
+        assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==expected
+    monkeypatch.syspath_prepend(str(root/"tests/semantic_graph"))
+    return [importlib.import_module(name) for name in (
+        "test_ae32c_assessment_trust","test_ae32c_graph_rule_candidate_assessment",
+        "test_m7520_qualification_consumer_gate")]
+
+
+def test_p7_1e_12_authorization_receipt_temporal_boundary(monkeypatch,record_testsuite_property):
+    import base64
+    from dataclasses import replace
+    import pytest
+    from audit_engine.semantic_audit.ae32c.assessment_trust import (
+        AssessmentTrustError,verify_signed_assessment_authorization,
+        verify_assessment_authorization_capability)
+    fixture,_,_=p7_1e_12_fixtures(monkeypatch)
+    now=fixture.NOW
+    cells=[]
+    for label,kwargs in (("expiry",{"not_after":now+2}),("revocation",{"revoked_at":now+2})):
+        key,trust,policy,_=fixture._fixtures(**kwargs)
+        envelope=fixture._envelope(key,policy)
+        key.public_key().verify(base64.b64decode(envelope["signature_ed25519"],validate=True),
+            b"AE32C-GRAPH-RULE-ASSESSMENT-V1\0"+p7_1e_8_wire(envelope["assessment"]))
+        def verify(at):
+            return verify_signed_assessment_authorization(envelope,policy=policy,trust_config=trust,now_epoch=at)
+        receipt=verify(now)
+        assert verify(now+1).assessment_sha256==receipt.assessment_sha256
+        with pytest.raises(AssessmentTrustError,match="^assessment_signer_not_currently_authorized$"):
+            verify(now+2)
+        def capable(value,at):
+            return verify_assessment_authorization_capability(value,now_epoch=at)
+        assert capable(receipt,now) and capable(receipt,now+2)
+        assert not capable(receipt,now-1) and not capable(replace(receipt),now)
+        assert not capable(receipt,min(receipt.policy_expires_at,receipt.trust_configuration_expires_at))
+        cells.append({"case":label,"fresh_before":True,"fresh_at_cutoff":False,
+            "issued_capability_at_cutoff":True,"copied_capability":False,
+            "before_issuance":False,"at_policy_root_expiry":False})
+    record_testsuite_property("oi10_p7_1e_12_receipt_temporal",json.dumps({
+        "pins":P7_1E_12_PINS,"cells":cells,"independent_signature_verified":True,
+        "downstream_authorization_exercised":False},sort_keys=True))
+
+
+def test_p7_1e_12_signed_candidate_scope_and_consumer_binding(monkeypatch,record_testsuite_property):
+    import base64
+    from dataclasses import replace
+    import pytest
+    from audit_engine.semantic_audit.ae32c.assessment_trust import verify_signed_assessment_authorization
+    from audit_engine.semantic_audit.ae32c.graph_rule_candidate_assessment import (
+        GraphRuleCandidateAssessmentError,verify_signed_graph_rule_candidate_assessment,
+        verify_graph_rule_candidate_assessment_capability)
+    from audit_engine.semantic_audit.ae32c.projection_input import canonical_digest
+    trust_fixture,candidate_fixture,_=p7_1e_12_fixtures(monkeypatch)
+    fixture=candidate_fixture.GraphRuleCandidateAssessmentTests()
+    fixture.setUp()
+    cells=[]
+    try:
+        before=p7_1e_8_wire(fixture.tools.graph_snapshot_v2_manifest["finding_ledger"])
+        for label,reason in (
+            ("exact",None),
+            ("rebound_candidate","signed_assessment_does_not_match_candidate_set"),
+            ("outside_scope","candidate_source_reference_outside_authorized_scope"),
+            ("confirmation_without_stores","assessment_persisted_coverage_stores_required"),
+        ):
+            kwargs={"scope_paths":["other"]} if label=="outside_scope" else {}
+            key,trust,policy,raw=trust_fixture._fixtures(**kwargs)
+            assessment=fixture._assess(assessor_id="assessor-0001",authority_id="authority-team-0001",
+                policy_version="1",scope_id="scope:repo",policy_sha256=policy.digest,
+                scope_definition_sha256=policy.scopes["scope:repo"].definition_sha256)
+            if label=="rebound_candidate":
+                assessment["candidate_set_sha256"]="0"*64
+            elif label=="confirmation_without_stores":
+                assessment["decision"]="CONFIRMED_WITHIN_DECLARED_SCOPE"
+            body={k:v for k,v in assessment.items() if k!="assessment_sha256"}
+            assessment["assessment_sha256"]=canonical_digest(body)
+            signature=key.sign(b"AE32C-GRAPH-RULE-ASSESSMENT-V1\0"+p7_1e_8_wire(assessment))
+            envelope={"assessment":assessment,"signer_key_id":"assessor-key-0001",
+                "signature_ed25519":base64.b64encode(signature).decode("ascii")}
+            auth=verify_signed_assessment_authorization(envelope,policy=policy,trust_config=trust,now_epoch=trust_fixture.NOW)
+            assert auth.assessment_sha256==assessment["assessment_sha256"]
+            def consume():
+                return verify_signed_graph_rule_candidate_assessment(fixture.candidate_set,envelope,
+                    policy_raw=raw,trust_config=trust,now_epoch=trust_fixture.NOW)
+            if reason:
+                with pytest.raises(GraphRuleCandidateAssessmentError,match="^"+reason+"$"):
+                    consume()
+            else:
+                verified=consume()
+                assert verified.candidate_set_sha256==fixture.candidate_set.candidate_set_sha256
+                assert verified.epistemic_coverage is None
+                assert verify_graph_rule_candidate_assessment_capability(verified)
+                assert not verify_graph_rule_candidate_assessment_capability(replace(verified))
+            assert all(assessment[k] is False for k in ("finding_created","finding_ledger_mutated",
+                "semantic_acceptance","obligation_satisfied","repair_authorized"))
+            assert p7_1e_8_wire(fixture.tools.graph_snapshot_v2_manifest["finding_ledger"])==before
+            cells.append({"case":label,"signature_authorization_receipt":True,
+                "candidate_consumer":reason or "accepted","semantic_confirmation":False})
+    finally:
+        fixture.tearDown()
+    record_testsuite_property("oi10_p7_1e_12_candidate_binding",json.dumps({
+        "cells":cells,"actual_candidate_consumer":True,"protected_action":False},sort_keys=True))
+
+
+def test_p7_1e_12_consumer_preflight_ledger_read_write_contrast(monkeypatch,record_testsuite_property):
+    import sqlite3
+    import pytest
+    from audit_engine.semantic_audit.epistemic.qualification_consumer_gate import QualificationConsumerGateError
+    _,_,consumer_fixture=p7_1e_12_fixtures(monkeypatch)
+    fixture=consumer_fixture.QualificationConsumerGateTests()
+    fixture.setUp()
+    try:
+        result=fixture.evaluate()
+        store=fixture.check_store
+        assert result["downstream_authorization"]=="NOT_EVALUATED" and result["semantic_replay_performed"] is False
+        assert result["consumer_preflight_status"]=="CURRENTNESS_CONFIRMED"
+        original=store.get(result["check_id"])
+        assert store.verify_integrity() and len(store.history())==1
+        assert original["current_context_sha256"]==hashlib.sha256(p7_1e_8_wire(fixture.context)).hexdigest()
+        def reseal(**changes):
+            body={k:v for k,v in original.items() if k!="check_id"}
+            body.update(changes)
+            return {**body,"check_id":hashlib.sha256(p7_1e_8_wire(body)).hexdigest()}
+        malformed=reseal(current_context_sha256="g"*64)
+        with pytest.raises(QualificationConsumerGateError,match="^consumer_check_payload_invalid$"):
+            store.record(malformed)
+        with pytest.raises(sqlite3.IntegrityError,match="append-only"):
+            store._db.execute("UPDATE qualification_consumer_checks SET payload=payload")
+        store._db.rollback()
+        assert store.get(result["check_id"])==original
+        # Disposable fixture only: simulate a fully resealed external rewrite,
+        # not access through the append-only API or an actual deployed ledger.
+        store._db.execute("DROP TRIGGER qualification_consumer_checks_no_update")
+        def rewrite(payload):
+            raw=p7_1e_8_wire(payload)
+            digest=hashlib.sha256(raw).hexdigest()
+            check_id=payload["check_id"]
+            event=hashlib.sha256(f"1\n{check_id}\n{digest}\n{'0'*64}".encode()).hexdigest()
+            store._db.execute("UPDATE qualification_consumer_checks SET check_id=?,payload=?,payload_sha256=?,event_hash=? WHERE sequence=1",
+                (check_id,raw.decode(),digest,event))
+            store._db.commit()
+        rewrite(malformed)
+        assert store.verify_integrity() and store.get(malformed["check_id"])==malformed
+        assert any(c not in "0123456789abcdef" for c in malformed["current_context_sha256"])
+        assert malformed["downstream_authorization"]=="NOT_EVALUATED"
+        forbidden=reseal(downstream_authorization="AUTHORIZED")
+        rewrite(forbidden)
+        assert not store.verify_integrity()
+        with pytest.raises(QualificationConsumerGateError,match="^consumer_ledger_integrity_failure$"):
+            store.get(forbidden["check_id"])
+    finally:
+        fixture.tearDown()
+    record_testsuite_property("oi10_p7_1e_12_consumer_ledger_contrast",json.dumps({
+        "actual_preflight":True,"normal_nonhex_write_refused":True,
+        "append_only_trigger_refused":True,"disposable_external_reseal":True,
+        "nonhex_read_accepted":True,"authorization_reseal_refused":True,
+        "semantic_replay":False,"protected_action":False},sort_keys=True))
