@@ -521,7 +521,8 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     remaining_summary = json.dumps(remaining_effects, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(remaining_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_remaining_effect_routes", remaining_summary)
-    closure = verify_p7_1b_closure(ROOT, report)
+    current_construction_rows=[]
+    closure = verify_p7_1b_closure(ROOT, report, current_construction_rows=current_construction_rows)
     closure_summary = json.dumps(closure, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(closure_summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_consolidated_closure", closure_summary)
@@ -647,6 +648,13 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
         "new_probe_files": 9, "new_targeted_slots": 11,
         "cumulative_targeted_slots": 28, "runtime_qualified_by_scope_record": 0,
     }, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
+    f1_manifest=p71f1_load_manifest(ROOT)
+    f1_result=p71f1_verify_source_join(
+        current_construction_rows,report["rows"],
+        json.loads(decode_mutation_transport(json.loads(alias_transport))),
+        json.loads(decode_mutation_transport(json.loads(boundary_transport))),
+        f1_manifest)
+    original_record("oi10_p7_1f_1_source_reconciliation",json.dumps(f1_result,sort_keys=True,separators=(",",":"),ensure_ascii=True))
     closure=p36_verify_cumulative(captured,p36_load_manifest(ROOT))
     original_record("oi10_p7_1d_36_closure_summary",json.dumps(closure,sort_keys=True,separators=(",",":"),ensure_ascii=True))
 
@@ -1414,7 +1422,7 @@ def closure_crosswalk(construction, mutation, route_rows):
             "runtime_qualified": 0}
 
 
-def verify_p7_1b_closure(root, mutation):
+def verify_p7_1b_closure(root, mutation, *, current_construction_rows=None):
     # Reconstruct the frozen pair of source inventories in a shallow checkout.
     test_raw = git(root, "show", "HEAD:" + REMAINING_EFFECT_STEM + "tests-b.json")
     assert len(test_raw) <= 512 * 1024
@@ -1427,7 +1435,10 @@ def verify_p7_1b_closure(root, mutation):
         historical[oid] = decode_mutation_transport(transports[oid])
     frozen = frozen_effect_rows(mutation["rows"], FROZEN_EFFECT_OVERRIDES, historical.__getitem__)
     assert triage_digest([[r["path"], r["blob"], r["site_sha256"]] for r in frozen]) == EFFECT_BASE_LEDGER
-    construction = frozen_construction_rows(inventory(root)["rows"], historical)
+    current_rows = inventory(root)["rows"]
+    if current_construction_rows is not None:
+        current_construction_rows.extend(current_rows)
+    construction = frozen_construction_rows(current_rows, historical)
     route_rows = []
     for ledger_path in (EFFECT_LEDGER_PATH, AUDIT_EFFECT_LEDGER_PATH,
                         *(REMAINING_EFFECT_STEM + p + ".json" for p in ("other", "tools", "tests-a", "tests-b"))):
@@ -13938,6 +13949,8 @@ def p13_record_property(record_testsuite_property):
     yield capture
     if capture.require_full:
         p36_verify_slice(captured,expected)
+        f1_result=p71f1_verify_behavioral_pins(captured,p71f1_load_manifest(ROOT))
+        record_testsuite_property("oi10_p7_1f_1_behavioral_pin_replay",json.dumps(f1_result,sort_keys=True,separators=(",",":"),ensure_ascii=True))
         record_testsuite_property("oi10_p7_1e_13_closure_summary",json.dumps({
             "schema":"ae46/p7.1e.13/bounded-closure/v1",
             "manifest_sha256":P7_1E_13_MANIFEST_SHA256,
@@ -13972,3 +13985,148 @@ def test_p7_1e_13_commitment_negative_controls():
     p36_capture(seen,key,value)
     with _p13_pytest.raises(AssertionError):
         p36_capture(seen,key,value)
+
+
+# P7.1f.1: exact file/blob reconciliation, never call/owner identity.
+P7_1F_1_MANIFEST="docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1f.1-Cross-Stage-Source-Reconciliation-51391670057.json"
+P7_1F_1_MANIFEST_SHA256="0689ba118577f2e0edaef8ef519a40a1f0a27b089b53ccea200597fbe8328c44"
+
+
+def p71f1_digest(value):
+    return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":"),ensure_ascii=True).encode("ascii")).hexdigest()
+
+
+def p71f1_load_manifest(root):
+    raw=(root/P7_1F_1_MANIFEST).read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==P7_1F_1_MANIFEST_SHA256
+    result=json.loads(raw)
+    assert result["schema"]=="ae46/p7.1f.1/cross-stage-source-index/v1"
+    return result
+
+
+def p71f1_pin_rows(captured):
+    rows=[]
+    for name,value in sorted(captured.items()):
+        decoded=json.loads(value)
+        for field in ("pins","source_pins"):
+            if field not in decoded:
+                continue
+            assert type(decoded[field]) is dict
+            for reference,blob in sorted(decoded[field].items()):
+                path=reference if "/" in reference else reference.replace(".","/")+".py"
+                assert path.endswith(".py") and type(blob) is str and len(blob)==40
+                assert all(x in "0123456789abcdef" for x in blob)
+                rows.append([name,field,reference,path,blob])
+    return sorted(rows)
+
+
+def p71f1_pin_map(rows):
+    assert len({tuple(row) for row in rows})==len(rows)
+    result={}
+    for name,field,reference,path,blob in rows:
+        assert field in ("pins","source_pins") and name.startswith("oi10_p7_1e_")
+        assert path==(reference if "/" in reference else reference.replace(".","/")+".py")
+        assert path.endswith(".py") and len(blob)==40 and all(x in "0123456789abcdef" for x in blob)
+        assert path not in result or result[path]==blob, ("conflicting behavioral source pins",path)
+        result[path]=blob
+    return result
+
+
+def p71f1_join(a,b,c,d,pins):
+    am={r["path"]:r for r in a};bm={r["path"]:r for r in b}
+    cm={r[0]:r for r in c};dm={r[0]:r for r in d}
+    assert len(am)==len(a)==len(bm)==len(b)==len(cm)==len(c)==len(dm)==len(d)
+    assert set(am)==set(bm)==set(cm)==set(dm)
+    assert set(pins)<=set(am)
+    rows=[];totals=Counter();drift=[]
+    for path in sorted(am):
+        ar,br,cr,dr=am[path],bm[path],cm[path],dm[path]
+        assert ar["blob"]==br["blob"], ("current blob mismatch",path)
+        assert cr[1]==dr[1] and cr[4]==dr[3], ("frozen identity/count mismatch",path)
+        assert ar["ast_status"]==br["ast_status"]=="parsed"
+        assert ar["call_count"]==br["call_count"]
+        assert cr[3]==sum(cr[5])
+        assert len(br["sites"])==sum(br["counts"].values())
+        same=ar["blob"]==cr[1]
+        a_count=len(ar["sites"]) if same else None
+        b_count=len(br["sites"]) if same else None
+        if same:
+            assert ar["call_count"]==cr[4]
+            totals["construction_on_equal_blob"]+=a_count
+            totals["mutation_on_equal_blob"]+=b_count
+        else:
+            drift.append(path)
+        totals["equal_blob_paths" if same else "different_blob_paths"]+=1
+        totals.update({"files":1,"alias_occurrences":cr[2],"alias_edges":cr[3],"calls":cr[4],
+                       "imports":dr[2],"candidate_calls":dr[5]})
+        if path in pins:
+            assert same and pins[path]==ar["blob"], ("behavioral pin not equal in all stages",path)
+            totals["behavioral_pinned_paths"]+=1
+        rows.append([path,cr[1],"equal_blob" if same else "different_blob",a_count,b_count,
+                     cr[2],cr[3],cr[4],dr[2],dr[4],dr[5],pins.get(path)])
+    return rows,dict(totals),drift
+
+
+def p71f1_verify_source_join(a,b,c,d,manifest):
+    pins=p71f1_pin_map(manifest["behavioral_pins"])
+    rows,counts,drift=p71f1_join(a,b,c,d,pins)
+    assert counts==manifest["counts"] and drift==manifest["different_blob_paths"]
+    assert p71f1_digest(rows)==manifest["rows_sha256"]
+    assert counts["equal_blob_paths"]+counts["different_blob_paths"]==counts["files"]==1465
+    return {"schema":"ae46/p7.1f.1/source-reconciliation/v1","manifest_sha256":P7_1F_1_MANIFEST_SHA256,
+            "rows_sha256":manifest["rows_sha256"],"counts":counts,"different_blob_paths":drift,
+            "static_sites_promoted":0,"runtime_graph_complete":False}
+
+
+def p71f1_verify_behavioral_pins(captured,manifest):
+    rows=p71f1_pin_rows(captured)
+    assert rows==manifest["behavioral_pins"]
+    assert len(rows)==manifest["behavioral_pin_count"]==77
+    assert len({r[0] for r in rows})==manifest["behavioral_pin_properties"]==12
+    assert len(p71f1_pin_map(rows))==manifest["counts"]["behavioral_pinned_paths"]==63
+    return {"schema":"ae46/p7.1f.1/behavioral-pin-replay/v1","manifest_sha256":P7_1F_1_MANIFEST_SHA256,
+            "pin_rows_sha256":p71f1_digest(rows),"pin_references":len(rows),"distinct_paths":63,
+            "explicit_pin_properties":12,"behavioral_properties":len(captured),
+            "static_sites_promoted":0,"runtime_graph_complete":False}
+
+
+def test_p7_1f_1_index_and_scope():
+    m=p71f1_load_manifest(ROOT)
+    assert m["retained_d_manifest_sha256"]==P7_1D_36_MANIFEST_SHA256
+    assert m["retained_e_manifest_sha256"]==P7_1E_13_MANIFEST_SHA256
+    e=p13_load_manifest(ROOT);d=p36_load_manifest(ROOT)
+    assert len(e["entries"])==37 and len(d["entries"])==390
+    assert {r[0] for r in m["behavioral_pins"]}<=set(e["entries"])
+    assert len(p71f1_pin_map(m["behavioral_pins"]))==63
+    assert len(m["row_fields"])==12 and len(m["behavioral_pin_fields"])==5
+    assert m["frozen_b_closure"]["construction_sites"]==4294
+    assert m["frozen_b_closure"]["mutation_sites"]==25003
+    assert sum(m["frozen_b_closure"]["coordinate_status"].values())==4294
+    decision=m["decision"]
+    assert decision["OI-10"]=="OPEN" and decision["authority"]=="HOLD"
+    assert decision["static_sites_promoted"]==0 and decision["universal_runtime_coverage"] is False
+    assert decision["production_change_authorized"] is False
+    assert set(decision["residuals_open"])=={f"R{i}" for i in range(1,14)}
+    assert set(decision["qualifications_open"])=={f"Q{i:02d}" for i in range(1,11)}
+
+
+def test_p7_1f_1_join_negative_controls():
+    import copy
+    p="fixture.py";oid="a"*40;old="b"*40
+    a=[{"path":p,"blob":oid,"ast_status":"parsed","call_count":1,"sites":[{}]}]
+    b=[{"path":p,"blob":oid,"ast_status":"parsed","call_count":1,"sites":[[]],"counts":{"candidate":1}}]
+    c=[[p,oid,1,1,1,[1],"digest"]]
+    d=[[p,oid,1,1,1,1,"digest",[]]]
+    rows,counts,drift=p71f1_join(a,b,c,d,{p:oid})
+    assert rows[0][2:5]==["equal_blob",1,1] and not drift
+    c2=copy.deepcopy(c);d2=copy.deepcopy(d);c2[0][1]=d2[0][1]=old
+    rows,_,drift=p71f1_join(a,b,c2,d2,{})
+    assert rows[0][2:5]==["different_blob",None,None] and drift==[p]
+    for args in ((a,b,c2,d2,{p:oid}), (a,b,c2,d,{}),(a,b,c,d,{p:old}),
+                 (a+a,b,c,d,{}),(a,b,[],d,{}),(a,b,c,d,{"absent.py":oid})):
+        with _p13_pytest.raises(AssertionError):
+            p71f1_join(*args)
+    pins=[["oi10_p7_1e_fixture","pins","fixture",p,oid]]
+    assert p71f1_pin_map(pins)=={p:oid}
+    with _p13_pytest.raises(AssertionError):
+        p71f1_pin_map(pins+[["oi10_p7_1e_other","pins","fixture",p,old]])
