@@ -1,0 +1,101 @@
+{
+  "schema": "ae46/p7.2.3/design-disposition/v1",
+  "accepted": {
+    "run": 51410413739,
+    "job": 158852818939,
+    "artifact": 17694364025,
+    "commit": "e66df7cbf22795566f46c79e2fc7704591c72717",
+    "tree": "6228649c843b075bb5ed10ff69d0618e0d67af6a",
+    "engine": "ab463540b2871d3f6cbde1346bf3f32894cac41c",
+    "profile": "G3.0.115",
+    "outer_sha256": "cbafa775ebd5016927d907c358236c540c1d974d976fca3ccff7ad55ffca4ac6",
+    "bundle_sha256": "334beee3a0c3d155f7bca316cff93816a4ae8ca75dd1830157297b4f94f8d095",
+    "report_sha256": "74641b5f27470bcb7a9befe97d220aafd7b8e861daea9e163a96806fcaebcb36",
+    "counts": {
+      "targeted": 3720,
+      "independent": 60,
+      "leaves": 2995,
+      "properties": 2908
+    }
+  },
+  "predecessor_manifest_sha256": "55f863809ca5ae6417ba33fd054b2455839ae7827c5a8e01c540c9908ff1f13b",
+  "predecessor_receipts": {
+    "oi10_p7_2_2_refinement_contract": {
+      "kind": "json",
+      "bytes": 2655,
+      "sha256": "7c0410d454fd545bcbe11400a53e024b6e75f20fda37be5c34bb0294f26c0f91"
+    },
+    "oi10_p7_2_2_consumer_ownership": {
+      "kind": "json",
+      "bytes": 169,
+      "sha256": "27e16c779252d6965fd7b1375f2a8a92d87f48f53e3dfd872873c93449dc5f8e"
+    },
+    "oi10_p7_2_2_adapter_correspondence": {
+      "kind": "json",
+      "bytes": 494,
+      "sha256": "9f5f2288c8d34f3cf52e7556f9a14dbe0e560986217698a84af844fddbf6dec7"
+    }
+  },
+  "qualification_status": {
+    "Q01": "OPEN",
+    "Q02": "OPEN",
+    "Q03": "OPEN",
+    "Q04": "OPEN",
+    "Q05": "OPEN",
+    "Q06": "OPEN",
+    "Q07": "OPEN",
+    "Q08": "OPEN",
+    "Q09": "OPEN",
+    "Q10": "OPEN_DEFERRED"
+  },
+  "residual_status": {
+    "R1": "OPEN",
+    "R2": "OPEN",
+    "R3": "OPEN",
+    "R4": "OPEN",
+    "R5": "OPEN",
+    "R6": "OPEN",
+    "R7": "OPEN",
+    "R8": "OPEN",
+    "R9": "OPEN",
+    "R10": "OPEN",
+    "R11": "OPEN",
+    "R12": "OPEN",
+    "R13": "OPEN"
+  },
+  "other_residuals": [
+    "ITERABLE-CONTRACT",
+    "live_graph_tool",
+    "live_SNAP",
+    "unresolved_import_binding_and_dynamic_dispatch",
+    "native_worker_and_descendant_cleanup",
+    "computational_480_600",
+    "Node_infrastructure"
+  ],
+  "design": {
+    "C01": "SELECT_CONTROLLED_EXCLUSIVE_CAPTURE_FOR_PROTOTYPE",
+    "C02": "SELECT_REFINED_TYPED_ORDERED_SCALAR_DOMAIN_FOR_PROTOTYPE",
+    "C03": "SELECT_VERSION_BOUND_EXACT_OCCURRENCE_INTERFACE_FOR_PROTOTYPE",
+    "alternatives": {
+      "caller_assertion": "REJECT_AS_ATTESTATION",
+      "double_read": "REJECT_AS_ATOMICITY_PROOF",
+      "uncoordinated_mutable_graph": "REFUSE",
+      "controlled_exclusive_source": "SELECT_FOR_PROTOTYPE",
+      "immutable_source": "FUTURE_COMPATIBLE"
+    },
+    "version_policy": "single in-memory issuer per lineage; monotone revision; exact byte idempotency; conflicting same revision refused; no durability",
+    "adapter_policy": "exact typed version and occurrence correspondence; native version attestation remains open; relevance-based selection"
+  },
+  "decision": {
+    "OI10": "OPEN",
+    "authority": "HOLD",
+    "production_change_authorized": false,
+    "relocation_authorized": false,
+    "incremental_reuse_authorized": false,
+    "contract_status": "PROPOSED_TEST_ONLY",
+    "next": "P7.2.4",
+    "following": "P7.2.5",
+    "P7_2_4": "controlled capture and revision issuance executable prototype",
+    "P7_2_5": "adapter version/occurrence interface qualification and phased adoption disposition"
+  }
+}

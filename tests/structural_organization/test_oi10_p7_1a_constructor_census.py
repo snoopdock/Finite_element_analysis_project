@@ -14773,3 +14773,140 @@ def test_p7_2_2_actual_adapter_correspondence(record_testsuite_property):
     record_testsuite_property("oi10_p7_2_2_adapter_correspondence",json.dumps({
         "cells":cells,"version_binding":"local test context, not native attestation",
         "production_adapter_changed":False},sort_keys=True))
+
+
+# P7.2.3: disposition of a proposed design, not production authority.
+P7_2_3_MANIFEST = "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.2.3-Design-Disposition-51410413739.json"
+P7_2_3_SHA256 = "39305abdc760ee30149b78bfc54d366dc48d86170e1013a8af99e4d0cdcedb8a"
+
+
+def p723_manifest():
+    raw=(ROOT/P7_2_3_MANIFEST).read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==P7_2_3_SHA256
+    result=json.loads(raw)
+    assert result["schema"]=="ae46/p7.2.3/design-disposition/v1"
+    return result
+
+
+def test_p7_2_3_disposition_and_accepted_receipts(record_testsuite_property):
+    m=p723_manifest()
+    f3=p71f3_load_manifest(ROOT)
+    assert m["predecessor_manifest_sha256"]==P7_2_2_SHA256
+    assert m["qualification_status"]==f3["qualification_status"]
+    assert m["residual_status"]=={k:v["status"] for k,v in f3["residuals"].items()}
+    assert m["other_residuals"]==f3["other_residuals"]
+    assert m["decision"]["authority"]=="HOLD" and m["decision"]["OI10"]=="OPEN"
+    assert all(m["decision"][k] is False for k in (
+        "production_change_authorized","relocation_authorized","incremental_reuse_authorized"))
+    assert m["decision"]["contract_status"]=="PROPOSED_TEST_ONLY"
+    assert m["decision"]["next"]=="P7.2.4" and m["decision"]["following"]=="P7.2.5"
+    assert m["design"]["C01"]=="SELECT_CONTROLLED_EXCLUSIVE_CAPTURE_FOR_PROTOTYPE"
+    assert m["design"]["C02"]=="SELECT_REFINED_TYPED_ORDERED_SCALAR_DOMAIN_FOR_PROTOTYPE"
+    assert m["design"]["C03"]=="SELECT_VERSION_BOUND_EXACT_OCCURRENCE_INTERFACE_FOR_PROTOTYPE"
+    assert m["design"]["alternatives"]=={
+        "caller_assertion":"REJECT_AS_ATTESTATION","double_read":"REJECT_AS_ATOMICITY_PROOF",
+        "uncoordinated_mutable_graph":"REFUSE","controlled_exclusive_source":"SELECT_FOR_PROTOTYPE",
+        "immutable_source":"FUTURE_COMPATIBLE"}
+    actual={}
+    # Re-execute the actual predecessor emitters (including real adapters)
+    # with a private collector. Original CI evidence properties are unmodified.
+    def collect(name,value):
+        assert name not in actual
+        actual[name]=p36_commitment(name,value)
+    test_p7_2_2_source_and_predecessor_receipt(collect)
+    test_p7_2_2_actual_consumer_ownership(collect)
+    test_p7_2_2_actual_adapter_correspondence(collect)
+    assert actual==m["predecessor_receipts"]
+    record_testsuite_property("oi10_p7_2_3_design_disposition",json.dumps({
+        "manifest_sha256":P7_2_3_SHA256,"predecessor_receipts":actual,
+        "design":m["design"],"decision":m["decision"],
+        "retained_qualification_status":m["qualification_status"],
+        "retained_residual_status":m["residual_status"]},sort_keys=True))
+
+
+def test_p7_2_3_deterministic_torn_double_observation(record_testsuite_property):
+    # Explicit read/write schedule over actual graph fields. This is not a
+    # claim to instrument p721_capture or prove any runtime thread interleaving.
+    from copy import deepcopy
+    g,_=p721_fixture()
+    n=g.nodes[0]; e=g.edges[0]
+    def writer(epoch):
+        # Both assignments form one logical writer transaction, not a Python
+        # atomic operation. Only completed writer states are admitted here.
+        n.metadata["epoch"]=epoch
+        e.metadata["epoch"]=epoch
+    def node_rows():
+        return deepcopy([[x.node_id,x.entity_type,x.attributes,x.metadata] for x in g.nodes])
+    def edge_rows():
+        return deepcopy([[x.source_id,x.target_id,x.relation_type,x.attributes,x.metadata] for x in g.edges])
+    writer(0); committed0=p722_capture(g)
+    writer(1); committed1=p722_capture(g)
+    # Reader ignores the writer's logical boundary. Repeat the same schedule
+    # after restoring state 0 (ABA); both observations can agree falsely.
+    samples=[]
+    for _ in range(2):
+        writer(0); left=node_rows()
+        writer(1); right=edge_rows()
+        assert left[0][3]["epoch"]==0 and right[0][4]["epoch"]==1
+        samples.append(p721_exact_bytes([left,right]))
+    assert samples[0]==samples[1]
+    assert p722_decode(samples[0])[0][0][3]["epoch"]==0
+    assert p722_decode(samples[0])[1][0][4]["epoch"]==1
+    assert samples[0] not in {committed0[1],committed1[1]}
+    assert p722_capture(g)==committed1
+    record_testsuite_property("oi10_p7_2_3_torn_observation",json.dumps({
+        "completed_writer_epochs":[0,1],"observed_epoch_pairs":[[0,1],[0,1]],
+        "two_reads_equal":True,"equals_completed_writer_state":False,
+        "scope":"deterministic split-read model over actual graph fields",
+        "runtime_concurrency_proven":False},sort_keys=True))
+
+
+def test_p7_2_3_version_context_is_not_revision_issuance(record_testsuite_property):
+    g,_=p721_fixture()
+    initial=p722_capture(g,lineage="L",revision=7)
+    same=p722_capture(g,lineage="L",revision=7)
+    g.nodes[0].metadata["epoch"]=1
+    changed=p722_capture(g,lineage="L",revision=7)
+    older=p722_capture(g,lineage="L",revision=6)
+    assert initial==same
+    assert initial[0][:2]==changed[0][:2] and initial[0][2]!=changed[0][2]
+    assert older[0][1]<changed[0][1] and older[1]==changed[1]
+    assert not set(initial[2])&set(changed[2])
+    # The reference capture permits conflicting and decreasing caller context.
+    # A controlled issuer must separately enforce one content per revision.
+    record_testsuite_property("oi10_p7_2_3_revision_context_gap",json.dumps({
+        "identical_capture_idempotent":True,"conflicting_same_revision_accepted_by_reference":True,
+        "decreasing_revision_accepted_by_reference":True,"occurrences_scoped_to_distinct_full_versions":True,
+        "production_issuer_implemented":False},sort_keys=True))
+
+
+def p723_route(source_mode,revision_mode,adapter_mode):
+    """Test-only decision classification, not a mechanism enforcing these claims."""
+    if source_mode not in ("exclusive_owned","immutable"):
+        return "REFUSE_SOURCE"
+    if revision_mode not in ("new_revision","identical_retry"):
+        return "REFUSE_REVISION"
+    if adapter_mode not in ("none","exact_bound"):
+        return "REFUSE_PROJECTION"
+    return "ELIGIBLE_PROTOTYPE_ONLY"
+
+
+def test_p7_2_3_design_admission_truth_table(record_testsuite_property):
+    from itertools import product
+    rows=[]
+    source=("exclusive_owned","immutable","borrowed","caller_asserted","double_read","unknown")
+    revision=("new_revision","identical_retry","same_revision_conflict","stale","unknown")
+    adapter=("none","exact_bound","local_tag_only","typed_drift","missing_occurrence","unknown")
+    for s,r,a in product(source,revision,adapter):
+        outcome=p723_route(s,r,a)
+        rows.append([s,r,a,outcome])
+    eligible={(s,r,a) for s,r,a,o in rows if o=="ELIGIBLE_PROTOTYPE_ONLY"}
+    assert eligible==set(product(source[:2],revision[:2],adapter[:2]))
+    assert Counter(o for _,_,_,o in rows)=={
+        "REFUSE_SOURCE":120,"REFUSE_REVISION":36,"REFUSE_PROJECTION":16,
+        "ELIGIBLE_PROTOTYPE_ONLY":8}
+    assert p723_route("exclusive_owned","new_revision","local_tag_only")=="REFUSE_PROJECTION"
+    assert p723_route("caller_asserted","new_revision","exact_bound")=="REFUSE_SOURCE"
+    record_testsuite_property("oi10_p7_2_3_admission_truth_table",json.dumps({
+        "cells":rows,"eligible_prototype_only":len(eligible),
+        "operational_enforcement_proven":False,"production_authorized":False},sort_keys=True))
