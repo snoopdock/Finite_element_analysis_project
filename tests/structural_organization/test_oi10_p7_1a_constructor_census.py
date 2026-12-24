@@ -15643,7 +15643,9 @@ def p732_predecessor_rows():
     path=ROOT/"tests/structural_organization/test_f2b6_cumulative_extraction_gate.py"
     spec=importlib.util.spec_from_file_location("p732_inverse_gate",path)
     gate=importlib.util.module_from_spec(spec);spec.loader.exec_module(gate)
-    rows=gate.restore_rows(gate.tree_rows(),gate.OI10_P7_4_3_ORIGINALS,gate.OI10_P7_4_3_ADDITIONS)
+    rows=gate.restore_rows(gate.tree_rows(),gate.OI10_P7_4_4_ORIGINALS,gate.OI10_P7_4_4_ADDITIONS)
+    assert gate.git_tree(rows)==p744_load()["source"]["tree"]
+    rows=gate.restore_rows(rows,gate.OI10_P7_4_3_ORIGINALS,gate.OI10_P7_4_3_ADDITIONS)
     assert gate.git_tree(rows)==p743_load()["source"]["tree"]
     rows=gate.restore_rows(rows,gate.OI10_P7_4_2_ORIGINALS,gate.OI10_P7_4_2_ADDITIONS)
     assert gate.git_tree(rows)==p742_load()["source"]["tree"]
@@ -16800,3 +16802,113 @@ def test_p7_4_3_concurrent_version_fence(monkeypatch,record_testsuite_property):
         "manifest_sha256":P743_SHA256,"synchronized_concurrent_revision_refusal":True,
         "post_capture_failure_refusal":True,"new_revision_review":True,"effect_calls":len(calls),
         "atomic_publication_claim":False},sort_keys=True))
+
+
+P744_MANIFEST = 'docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.4.4-Bounded-Detached-Disposition-51586845485.json'
+P744_SHA256 = 'a166304fbe2735722d07bd3b0d776e4a3730acb6ab1acf51227d17a396396a9b'
+
+
+def p744_load():
+    return p731_load(P744_MANIFEST,P744_SHA256,"ae46/p7.4.4/bounded-detached-disposition/v1")
+
+
+def test_p7_4_4_consolidated_qualification(tmp_path,monkeypatch,record_testsuite_property):
+    import math
+    m=p744_load(); prior=p743_load(); actual={}; resource={}
+    def collect(name,value):
+        if name=="oi10_p7_4_3_resource_observation":
+            assert not resource
+            resource.update(json.loads(value))
+        else:
+            assert name not in actual
+            actual[name]=p36_commitment(name,value)
+    with monkeypatch.context() as mp:
+        test_p7_4_3_accepted_prototype_receipts(tmp_path,mp,collect)
+    test_p7_4_3_permutation_qualification(collect)
+    test_p7_4_3_exact_caps_and_revision(collect)
+    with monkeypatch.context() as mp:
+        test_p7_4_3_correspondence_faults(mp,collect)
+    with monkeypatch.context() as mp:
+        test_p7_4_3_concurrent_version_fence(mp,collect)
+    assert actual==m["qualification_receipts"]
+    assert m["qualification_inverse"]=={"oi10_p7_4_3_reconstructed_p7_4_2_tree":prior["source"]["tree"]}
+    assert m["prior_manifest_sha256"]==P743_SHA256
+    for key in ("contract","retained_counts","runtime_pins","qualification_pins","qualification_status","residual_status","other_residuals"):
+        assert m[key]==prior[key]
+    accepted=m["accepted_resource_observation"]
+    assert p36_commitment("oi10_p7_4_3_resource_observation",json.dumps(accepted,sort_keys=True))==m["accepted_resource_receipt"]
+    assert set(resource)==set(accepted)
+    for k in ("manifest_sha256","measured_scope"):
+        assert resource[k]==accepted[k]
+    for observation in (resource,accepted):
+        duration=observation["elapsed_seconds"]
+        assert type(duration) is float and math.isfinite(duration) and duration>=0
+    # Compare deterministic semantic scope, never require equal wall clock.
+    assert m["source"]["tests"]==3761 and m["source"]["engine_tests"]==60
+    assert m["source"]["failed"]==m["source"]["skipped"]==0
+    assert m["source"]["junit_seconds"]<480
+    assert m["decision"]["P7.4.3"]=="ACCEPTED_BOUNDED_INDEPENDENT_QUALIFICATION"
+    assert m["decision"]["P7.4"]=="BOUNDED_DISPOSITION_CI_PENDING"
+    assert m["decision"]["authority"]=="HOLD" and m["decision"]["OI10"]=="OPEN"
+    assert all(v is False for k,v in m["decision"].items() if k.endswith("_authorized"))
+    # Code pins are source segments (not moving investigation file blob).
+    source=(ROOT/"tests/structural_organization/test_oi10_p7_1a_constructor_census.py").read_text(encoding="utf-8")
+    top={n.name:n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef)}
+    for name,digest in m["test_only_function_pins"].items():
+        assert hashlib.sha256(ast.get_source_segment(source,top[name]).encode("utf-8")).hexdigest()==digest
+    record_testsuite_property("oi10_p7_4_4_consolidated_qualification",json.dumps({
+        "manifest_sha256":P744_SHA256,"source":m["source"],"decision":m["decision"],
+        "replayed_deterministic_receipts":len(actual),"resource_scope_replayed":True,
+        "timings_compared":False,"retained_counts":m["retained_counts"],
+        "test_only_function_pins":len(m["test_only_function_pins"])},sort_keys=True))
+
+
+P744_GATES=("exact_source_and_receipts","independent_qualification","bounded_domain",
+    "derived_correspondence_disclosed","observational_fence_disclosed","residuals_and_authority_retained")
+
+
+def p744_disposition(action,gates):
+    """Test-only closure decision, never an activation/authorization API."""
+    if type(action) is not str or action not in ("retain_test_only","activate_production","native_cutover",
+            "publish","incremental_reuse","relocate","discard"):
+        return "REFUSE_ACTION"
+    if type(gates) is not dict or set(gates)!=set(P744_GATES):
+        return "REFUSE_GATE_SHAPE"
+    if action!="retain_test_only" or any(gates[k] is not True for k in P744_GATES):
+        return "HOLD"
+    return "ELIGIBLE_BOUNDED_CLOSE_AFTER_CI"
+
+
+def test_p7_4_4_disposition_boundary(record_testsuite_property):
+    from itertools import product
+    m=p744_load();d=m["disposition"]
+    assert d["gates"]==list(P744_GATES)
+    assert d["retained_route"]=="TEST_ONLY_EXPLICIT_DETACHED_REVIEW"
+    assert d["occurrence_claim"]=="DERIVED_CORRESPONDENCE_NOT_KERNEL_ATTESTATION"
+    assert d["currentness_claim"]=="OBSERVATIONAL_PRE_POST_NOT_ATOMIC_PUBLICATION"
+    assert d["next"]=="P7_PROGRAM_CONSOLIDATION_AND_P8_ENTRY_ASSESSMENT_ONLY"
+    actions=("retain_test_only","activate_production","native_cutover","publish","incremental_reuse","relocate","discard")
+    outcomes=Counter()
+    for bits in product((False,True),repeat=len(P744_GATES)):
+        gates=dict(zip(P744_GATES,bits))
+        for action in actions:
+            result=p744_disposition(action,gates)
+            assert result==("ELIGIBLE_BOUNDED_CLOSE_AFTER_CI" if action=="retain_test_only" and all(bits) else "HOLD")
+            outcomes[result]+=1
+    assert outcomes=={"HOLD":447,"ELIGIBLE_BOUNDED_CLOSE_AFTER_CI":1}
+    good=dict.fromkeys(P744_GATES,True)
+    for key in P744_GATES:
+        missing=dict(good);missing.pop(key)
+        assert p744_disposition("retain_test_only",missing)=="REFUSE_GATE_SHAPE"
+        assert p744_disposition("retain_test_only",dict(good,**{key:1}))=="HOLD"
+    for action in (None,"default","P8_ACTIVATE","close_OI10"):
+        assert p744_disposition(action,good)=="REFUSE_ACTION"
+    assert m["decision"]["P7.3"]=="CLOSED_BOUNDED_PILOT"
+    assert m["decision"]["P7.4.1"]=="ACCEPTED_SPECIFICATION_ONLY"
+    assert m["decision"]["P7.4.2"]=="ACCEPTED_TEST_ONLY_PROTOTYPE"
+    assert all(v is False for k,v in m["decision"].items() if k.endswith("_authorized"))
+    assert m["qualification_status"]==p743_load()["qualification_status"]
+    assert m["residual_status"]==p743_load()["residual_status"]
+    record_testsuite_property("oi10_p7_4_4_disposition_boundary",json.dumps({
+        "manifest_sha256":P744_SHA256,"outcomes":outcomes,"missing_or_typed_gate_controls":12,
+        "unknown_action_controls":4,"disposition":d,"authority":"HOLD","OI10":"OPEN"},sort_keys=True))
