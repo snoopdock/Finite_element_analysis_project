@@ -15643,7 +15643,9 @@ def p732_predecessor_rows():
     path=ROOT/"tests/structural_organization/test_f2b6_cumulative_extraction_gate.py"
     spec=importlib.util.spec_from_file_location("p732_inverse_gate",path)
     gate=importlib.util.module_from_spec(spec);spec.loader.exec_module(gate)
-    rows=gate.restore_rows(gate.tree_rows(),gate.OI10_P7_4_1_ORIGINALS,gate.OI10_P7_4_1_ADDITIONS)
+    rows=gate.restore_rows(gate.tree_rows(),gate.OI10_P7_4_2_ORIGINALS,gate.OI10_P7_4_2_ADDITIONS)
+    assert gate.git_tree(rows)==p742_load()["source"]["tree"]
+    rows=gate.restore_rows(rows,gate.OI10_P7_4_1_ORIGINALS,gate.OI10_P7_4_1_ADDITIONS)
     assert gate.git_tree(rows)==p741_load()["source"]["tree"]
     rows=gate.restore_rows(rows,gate.OI10_P7_3_4_ORIGINALS,gate.OI10_P7_3_4_ADDITIONS)
     assert gate.git_tree(rows)==p734_load()["source"]["tree"]
@@ -16250,3 +16252,284 @@ def test_p7_4_1_reference_characterization(record_testsuite_property):
         "manifest_sha256":P741_SHA256,"graph_fingerprint":fingerprint,"fixture_cases":observations,
         "typed_distinct_evidence":True,"duplicate_occurrence_preserved_in_oracle":True,
         "runtime_route_implemented":False},sort_keys=True))
+
+
+P742_MANIFEST = 'docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.4.2-Detached-Consumer-Prototype-51573280644.json'
+P742_SHA256 = 'f1435c832f1d335bd05e240f1e67f6607e567caaf9939237e4047cd4b331a19a'
+
+
+def p742_load():
+    return p731_load(P742_MANIFEST,P742_SHA256,"ae46/p7.4.2/detached-consumer-prototype/v1")
+
+
+def test_p7_4_2_specification_receipts(tmp_path,record_testsuite_property):
+    m=p742_load(); prior=p741_load(); actual={}
+    def collect(name,value):
+        assert name not in actual
+        actual[name]=p36_commitment(name,value)
+    test_p7_4_1_pilot_closure_receipts(tmp_path,collect)
+    test_p7_4_1_admission_specification(collect)
+    test_p7_4_1_reference_characterization(collect)
+    assert actual==m["specification_receipts"]
+    assert m["specification_inverse"]=={"oi10_p7_4_1_reconstructed_p7_3_4_tree":prior["source"]["tree"]}
+    assert m["prior_manifest_sha256"]==P741_SHA256
+    for key in ("contract","retained_counts","runtime_pins","qualification_pins","qualification_status","residual_status","other_residuals"):
+        assert m[key]==prior[key]
+    assert m["source"]["tests"]==3752 and m["source"]["engine_tests"]==60
+    assert m["source"]["failed"]==m["source"]["skipped"]==0
+    assert m["decision"]["P7.4.1"]=="ACCEPTED_SPECIFICATION_ONLY"
+    assert m["decision"]["authority"]=="HOLD" and m["decision"]["OI10"]=="OPEN"
+    assert all(v is False for k,v in m["decision"].items() if k.endswith("_authorized"))
+    record_testsuite_property("oi10_p7_4_2_specification_replay",json.dumps({
+        "manifest_sha256":P742_SHA256,"source":m["source"],"decision":m["decision"],
+        "replayed_receipts":len(actual),"retained_counts":m["retained_counts"]},sort_keys=True))
+
+
+def p742_request_admitted(request):
+    if type(request) is not dict or any(type(k) is not str for k in request):
+        return False
+    if set(request)!={"route","mode","root","direction","depth","steps","visited","relations"}:
+        return False
+    if any(type(request[k]) is not str for k in ("route","mode","root","direction")):
+        return False
+    if any(type(request[k]) is not int for k in ("depth","steps","visited")):
+        return False
+    return (request["route"]=="reference_one_hop" and request["mode"]=="detached_review_only"
+            and request["direction"]=="outgoing" and bool(request["root"].strip())
+            and p741_plain_json(request["root"]) and request["depth"]==1
+            and 1<=request["steps"]<=128 and 1<=request["visited"]<=129
+            and request["relations"] is None)
+
+
+def p742_records(graph):
+    # Independent record projection: no graph.to_dict or legacy fingerprint helper.
+    return ([{"id":n.node_id,"type":n.entity_type,"attributes":n.attributes,"metadata":n.metadata}
+             for n in graph.nodes],
+            [{"source":e.source_id,"target":e.target_id,"relation":e.relation_type,
+              "attributes":e.attributes,"metadata":e.metadata} for e in graph.edges])
+
+
+def p742_oracle(nodes,edges,request):
+    """Finite one-hop mathematical oracle; no legacy traversal/kernel/evidence calls."""
+    def eid(namespace,record,n):
+        return namespace+":"+hashlib.sha256(p741_json(record)).hexdigest()[:n]
+    root=request["root"]
+    graph_id=eid("graph",{"nodes":sorted(nodes,key=lambda r:(r["id"],r["type"],p741_json(r))),
+        "edges":sorted(edges,key=lambda r:(r["source"],r["target"],r["relation"],p741_json(r)))},32)
+    outgoing=sorted((i for i,e in enumerate(edges) if e["source"]==root),
+        key=lambda i:(edges[i]["target"],edges[i]["relation"],edges[i]["source"],edges[i]["target"],i))
+    # Derive consumed prefix analytically: step cap, then first excess discovery
+    # within the eligible prefix. Root is already visited; offending step counts.
+    prefix=outgoing[:request["steps"]]
+    discovered={root}; cutoff=None
+    for index,i in enumerate(prefix):
+        target=edges[i]["target"]
+        if target not in discovered and len(discovered)==request["visited"]:
+            cutoff=index+1
+            break
+        discovered.add(target)
+    if cutoff is not None:
+        prefix=prefix[:cutoff]; reason="max_visited_nodes"
+    else:
+        reason="max_traversal_steps" if len(outgoing)>len(prefix) else None
+    steps=[]; evidence={}; first={}
+    for i in prefix:
+        e=edges[i]; key=eid("edge",e,24)
+        item={"evidence_id":key,"subject_id":e["source"],"predicate":e["relation"],
+              "object_id":e["target"],"verification_status":"observed","source_kind":"semantic_edge",
+              "provenance":{"edge_attributes":e["attributes"],"edge_metadata":e["metadata"]}}
+        if key in evidence and p741_json(item)!=p741_json(evidence[key]):
+            raise ValueError("distinct payload collision")
+        evidence[key]=item
+        step={"source_id":e["source"],"target_id":e["target"],"relation_type":e["relation"],
+              "traversed_from":root,"traversed_to":e["target"],"depth":1,"evidence_id":key}
+        steps.append(step)
+        if e["target"] in discovered and e["target"]!=root:
+            first.setdefault(e["target"],step)
+    hits=[{"node_id":target,"depth":1,"path":[first[target]]} for target in sorted(first)]
+    return {"start_node":root,"direction":"outgoing","graph_fingerprint":graph_id,
+            "steps":steps,"hits":hits,"evidence":[evidence[k] for k in sorted(evidence)],
+            "visited_nodes":sorted(first),"examined_edges":len(prefix),"stop_reason":reason,
+            "truncated":reason is not None},tuple(prefix)
+
+
+def p742_result_projection(result):
+    return {"start_node":result.start_node,"direction":result.direction.value,
+            "graph_fingerprint":result.graph_fingerprint,"steps":[s.to_dict() for s in result.steps],
+            "hits":[h.to_dict() for h in result.hits],"evidence":[e.to_dict() for e in result.evidence],
+            "visited_nodes":list(result.visited_nodes),"examined_edges":result.examined_edges,
+            "stop_reason":result.stop_reason,"truncated":result.truncated}
+
+
+def p742_detached_review(owner,expected,request):
+    """Test-only executable prototype, never imported or selected by production.
+
+    Only actual local owner-issued identity is accepted. Pre/post currentness
+    is observational, not atomic publication. No fallback or implicit retry.
+    """
+    from graph_engine.model import versioned_snapshot as wire
+    from audit_engine.semantic_audit.graph.analysis import traversal as traversal_module
+    def refusal(reason):
+        return {"disposition":reason}
+    if not p742_request_admitted(request):
+        return refusal("REFUSE_REQUEST")
+    request=dict(request)
+    if type(owner) is not wire.SnapshotOwner:
+        return refusal("REFUSE_SNAPSHOT")
+    try:
+        captured=owner.capture()
+        if type(captured) is not wire.VersionedSnapshot:
+            return refusal("REFUSE_SNAPSHOT")
+        if type(expected) is not wire.SnapshotVersion or captured.version is not expected:
+            return refusal("REFUSE_STALE_OR_FOREIGN")
+        # Validate canonical bytes/digest again; do not infer validity from equality.
+        checked=wire.VersionedSnapshot(captured.version,captured.raw)
+        if checked.occurrences!=captured.occurrences:
+            return refusal("REFUSE_SNAPSHOT")
+        graph=wire.decode_graph(checked.raw)
+    except Exception:
+        return refusal("REFUSE_SNAPSHOT")
+    try:
+        nodes,edges=p742_records(graph)
+        if not p741_plain_json(nodes) or not p741_plain_json(edges) or not any(n["id"]==request["root"] for n in nodes):
+            return refusal("REFUSE_LEGACY_DOMAIN")
+        p741_json([nodes,edges])
+    except Exception:
+        return refusal("REFUSE_LEGACY_DOMAIN")
+    try:
+        # Oracle computed before the reference effect, so mutated inputs cannot
+        # silently redefine the expected result.
+        oracle,ordinals=p742_oracle(nodes,edges,request)
+        reference=getattr(traversal_module,"GraphTraversalEngine")
+        result=reference(graph).walk(request["root"],direction="outgoing",relation_types=None,max_depth=1,max_steps=request["steps"],max_visited_nodes=request["visited"])
+        if type(result) is not traversal_module.TraversalResult:
+            return refusal("REFUSE_CORRESPONDENCE")
+        if p741_json(p742_result_projection(result))!=p741_json(oracle):
+            return refusal("REFUSE_CORRESPONDENCE")
+        if wire.encode_working_graph(graph)!=checked.raw:
+            return refusal("REFUSE_CORRESPONDENCE")
+        all_occurrences=captured.occurrences
+        occurrences=tuple(all_occurrences[i] for i in ordinals)
+        if any(version is not expected or type(index) is not int or index!=ordinal
+               for (version,index),ordinal in zip(occurrences,ordinals)):
+            return refusal("REFUSE_CORRESPONDENCE")
+    except Exception:
+        return refusal("REFUSE_CORRESPONDENCE")
+    try:
+        current=owner.capture()
+        if type(current) is not wire.VersionedSnapshot or current.version is not expected or current.raw!=checked.raw:
+            return refusal("REFUSE_STALE_RESULT")
+    except Exception:
+        return refusal("REFUSE_STALE_RESULT")
+    return {"disposition":"DETACHED_REVIEW_ONLY","version":expected,"request":request,
+            "legacy_result":result,"step_occurrences":occurrences}
+
+
+def p742_fixture():
+    from graph_engine.model import semantic_graph as model
+    from graph_engine.model import versioned_snapshot as wire
+    graph_type=getattr(model,"SemanticGraph"); node_type=getattr(model,"SemanticNode"); edge_type=getattr(model,"SemanticEdge")
+    nodes=[["c","concept",{},{}],["a","concept",{"n":[True,1,1.0,-0.0]},{}],
+           ["b","concept",{},{}],["d","concept",{},{}]]
+    rows=[["a","b","R",{"v":1},{}],["a","a","R",{},{}],
+          ["a","b","R",{"v":1},{}],["a","c","R",{},{}],
+          ["a","b","R",{"v":True},{}],["d","a","R",{},{}],["b","d","R",{},{}]]
+    original=graph_type([node_type(*r) for r in nodes],[edge_type(*r) for r in rows])
+    return original,wire.SnapshotRegistry().open("p742-fixture",wire.encode_working_graph(original))
+
+
+def test_p7_4_2_detached_success(record_testsuite_property):
+    from graph_engine.model import versioned_snapshot as wire
+    original,owner=p742_fixture(); snap=owner.capture()
+    request=p742_load()["contract"]["request"]
+    observations=[]
+    cases=[(128,129,[1,0,2,4,3],None),(5,3,[1,0,2,4,3],None),
+           (4,3,[1,0,2,4],"max_traversal_steps"),(5,2,[1,0,2,4,3],"max_visited_nodes"),
+           (1,1,[1],"max_traversal_steps"),(2,1,[1,0],"max_visited_nodes"),
+           (1,129,[1],"max_traversal_steps")]
+    for steps,vis,ordinals,reason in cases:
+        req=dict(request,steps=steps,visited=vis); got=p742_detached_review(owner,snap.version,req)
+        assert set(got)==set(p742_load()["contract"]["result_fields"])
+        assert got["disposition"]=="DETACHED_REVIEW_ONLY" and got["version"] is snap.version
+        assert got["request"]==req and got["request"] is not req
+        assert [i for v,i in got["step_occurrences"]]==ordinals
+        assert all(v is snap.version for v,i in got["step_occurrences"])
+        result=got["legacy_result"]; assert result.stop_reason==reason
+        if steps==128:
+            assert result.steps[1].evidence_id==result.steps[2].evidence_id!=result.steps[3].evidence_id
+        observations.append({"steps":steps,"visited":vis,"ordinals":ordinals,"reason":reason,
+                             "graph_fingerprint":result.graph_fingerprint,"evidence_count":len(result.evidence)})
+    # Caller mutation of returned evidence/request must not alias the owned bytes.
+    got=p742_detached_review(owner,snap.version,request)
+    got["legacy_result"].evidence[0].provenance["edge_attributes"]["external"]=True
+    got["request"]["root"]="changed"
+    original.edges[0].attributes["changed"]=True
+    again=p742_detached_review(owner,snap.version,request)
+    assert again["disposition"]=="DETACHED_REVIEW_ONLY"
+    assert all("external" not in x.provenance["edge_attributes"] for x in again["legacy_result"].evidence)
+    assert owner.capture() is snap and owner.capture().raw==snap.raw
+    assert wire.encode_working_graph(original)!=snap.raw
+    record_testsuite_property("oi10_p7_4_2_detached_success",json.dumps({
+        "manifest_sha256":P742_SHA256,"cases":observations,"detached_mutation_controls":3,
+        "distinct_duplicate_ordinals":True,"production_route":False},sort_keys=True))
+
+
+def test_p7_4_2_preflight_refusals(monkeypatch,record_testsuite_property):
+    from graph_engine.model import versioned_snapshot as wire
+    from audit_engine.semantic_audit.graph.analysis import traversal as traversal_module
+    original,owner=p742_fixture();snap=owner.capture(); req=p742_load()["contract"]["request"]
+    calls=[]
+    def forbidden(*args,**kwargs):
+        calls.append(True)
+        raise AssertionError("preflight executed reference")
+    monkeypatch.setattr(traversal_module.GraphTraversalEngine,"walk",forbidden)
+    bad=[dict(req,**{k:v}) for k,v in (("route","native"),("mode","operational"),("root"," "),("depth",True),
+        ("depth",2),("direction","both"),("steps",0),("steps",129),("steps",True),
+        ("visited",0),("visited",130),("visited",False),("relations",[]))]
+    bad.extend([None,{k:v for k,v in req.items() if k!="root"},dict(req,extra=True)])
+    for r in bad:
+        assert p742_detached_review(owner,snap.version,r)=={"disposition":"REFUSE_REQUEST"}
+    foreign=wire.SnapshotRegistry().open("p742-fixture",snap.raw).capture().version
+    equal=wire.SnapshotVersion(snap.version.lineage,snap.version.revision,snap.version.digest)
+    assert foreign==equal==snap.version and foreign is not snap.version and equal is not snap.version
+    for token in (None,foreign,equal):
+        assert p742_detached_review(owner,token,req)=={"disposition":"REFUSE_STALE_OR_FOREIGN"}
+    assert p742_detached_review(None,snap.version,req)=={"disposition":"REFUSE_SNAPSHOT"}
+    assert p742_detached_review(owner,snap.version,dict(req,root="absent"))=={"disposition":"REFUSE_LEGACY_DOMAIN"}
+    original.nodes[0].attributes["outside"]=9007199254740992
+    outside=wire.SnapshotRegistry().open("outside",wire.encode_working_graph(original))
+    assert p742_detached_review(outside,outside.capture().version,req)=={"disposition":"REFUSE_LEGACY_DOMAIN"}
+    owner.commit(snap.version,1,snap.raw)
+    assert p742_detached_review(owner,snap.version,req)=={"disposition":"REFUSE_STALE_OR_FOREIGN"}
+    monkeypatch.setattr(owner,"capture",lambda: object())
+    assert p742_detached_review(owner,snap.version,req)=={"disposition":"REFUSE_SNAPSHOT"}
+    assert calls==[]
+    record_testsuite_property("oi10_p7_4_2_preflight_refusals",json.dumps({
+        "manifest_sha256":P742_SHA256,"request_refusals":len(bad),"stale_or_foreign":4,
+        "snapshot_refusals":2,"legacy_domain_refusals":2,"reference_calls":len(calls)},sort_keys=True))
+
+
+def test_p7_4_2_effect_refusals(monkeypatch,record_testsuite_property):
+    from dataclasses import replace
+    from audit_engine.semantic_audit.graph.analysis import traversal as traversal_module
+    _,owner=p742_fixture(); snap=owner.capture(); req=p742_load()["contract"]["request"]
+    reference=traversal_module.GraphTraversalEngine; walk=reference.walk
+    calls=[]
+    def wrong(self,*args,**kwargs):
+        calls.append("wrong")
+        return replace(walk(self,*args,**kwargs),examined_edges=999)
+    def failed(self,*args,**kwargs):
+        calls.append("failed")
+        raise RuntimeError("controlled failure")
+    def stale(self,*args,**kwargs):
+        calls.append("stale")
+        result=walk(self,*args,**kwargs)
+        owner.commit(snap.version,1,snap.raw)
+        return result
+    for fn,reason in ((wrong,"REFUSE_CORRESPONDENCE"),(failed,"REFUSE_CORRESPONDENCE"),(stale,"REFUSE_STALE_RESULT")):
+        monkeypatch.setattr(reference,"walk",fn)
+        assert p742_detached_review(owner,snap.version,req)=={"disposition":reason}
+    assert calls==["wrong","failed","stale"] and owner.capture().version.revision==1
+    record_testsuite_property("oi10_p7_4_2_effect_refusals",json.dumps({
+        "manifest_sha256":P742_SHA256,"correspondence_refusals":2,"stale_result_refusals":1,
+        "reference_calls":calls,"fallback_or_retry":False,"publication":False},sort_keys=True))

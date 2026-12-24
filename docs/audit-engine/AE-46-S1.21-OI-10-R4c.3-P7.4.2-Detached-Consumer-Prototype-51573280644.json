@@ -1,0 +1,214 @@
+{
+  "schema": "ae46/p7.4.2/detached-consumer-prototype/v1",
+  "source": {
+    "run": 51573280644,
+    "job": 159396975375,
+    "artifact": 17763586782,
+    "commit": "7ca8a6165b492cfc3fbf342a1fbdc5b6c5706dda",
+    "tree": "9ced54bb64ebbcd5a5cbf6c54acf56d250d06d86",
+    "engine": "ab463540b2871d3f6cbde1346bf3f32894cac41c",
+    "profile": "G3.0.115",
+    "status": "passed",
+    "tests": 3752,
+    "failed": 0,
+    "skipped": 0,
+    "engine_tests": 60,
+    "steps": 16,
+    "junit_seconds": 317.689,
+    "properties": 2948,
+    "leaves": 3014,
+    "python_files": 1466,
+    "regression": "not_run",
+    "artifact_sha256": "d32fb5244aadb349493cfeb397fe8ecd178f5c3ed3f6ab6d55a65f3eae4f2a76",
+    "bundle_sha256": "d087ee92a41bff8d86e211748779e090d7402d4a4513cc598afe6478b48787bb",
+    "report_sha256": "a934d74470c2410f978cb6f244d26bdc93c034e408045af150134bc5d9e1913f"
+  },
+  "specification_receipts": {
+    "oi10_p7_4_1_closure": {
+      "kind": "json",
+      "bytes": 1227,
+      "sha256": "6f50c51a64fc5a12c5a188a0114e7418ac2f963b388a3075edefcc9e287a19e2"
+    },
+    "oi10_p7_4_1_admission": {
+      "kind": "json",
+      "bytes": 1428,
+      "sha256": "7eb7e58449ab47f7c4b1eb0fee5cbac26f63eb63af6bcbb9c7e1aee096956bbd"
+    },
+    "oi10_p7_4_1_reference_characterization": {
+      "kind": "json",
+      "bytes": 991,
+      "sha256": "ba8091628d30df27afe5ff4c78ee4026a30262d454af5a8fee5afff904cc96ab"
+    }
+  },
+  "specification_inverse": {
+    "oi10_p7_4_1_reconstructed_p7_3_4_tree": "d92d15821d22efeb34114621073634332789d94e"
+  },
+  "prior_manifest_sha256": "8d9fc6be8e20254ebcf26b9dc1aa1ab67c0c830e2ee2f5bea244a45e1747cc36",
+  "contract": {
+    "consumer": "audit_engine.semantic_audit.graph.analysis.traversal.GraphTraversalEngine.walk",
+    "request": {
+      "route": "reference_one_hop",
+      "mode": "detached_review_only",
+      "root": "a",
+      "direction": "outgoing",
+      "depth": 1,
+      "steps": 128,
+      "visited": 129,
+      "relations": null
+    },
+    "gates": [
+      "explicit_review_only",
+      "stable_canonical_handoff",
+      "owner_token_scope",
+      "finite_query_budget",
+      "legacy_contract_admissible",
+      "typed_occurrence_correspondence",
+      "pre_post_currentness",
+      "no_publication_or_reuse"
+    ],
+    "payload_domain": "plain JSON subset; exact null/bool/UTF-8 scalar strings/safe integers/finite float/list/string-keyed plain map; snapshot limits remain binding",
+    "max_abs_integer": 9007199254740991,
+    "outcomes": [
+      "REFUSE_REQUEST",
+      "REFUSE_SNAPSHOT",
+      "REFUSE_STALE_OR_FOREIGN",
+      "REFUSE_LEGACY_DOMAIN",
+      "REFUSE_CORRESPONDENCE",
+      "REFUSE_STALE_RESULT",
+      "DETACHED_REVIEW_ONLY"
+    ],
+    "precedence": [
+      "request",
+      "snapshot_and_owner_preflight",
+      "legacy_domain_and_root",
+      "reference_walk",
+      "ordered_correspondence",
+      "post_currentness"
+    ],
+    "result_fields": [
+      "disposition",
+      "version",
+      "request",
+      "legacy_result",
+      "step_occurrences"
+    ],
+    "occurrence_key": [
+      "owner_issued_version",
+      "zero_based_source_edge_ordinal"
+    ],
+    "publication_authorized": false,
+    "automatic_fallback": false,
+    "incremental_reuse": false
+  },
+  "retained_counts": {
+    "d": 390,
+    "e": 37,
+    "d_e_inverse": 50,
+    "f": 5,
+    "p72": 18,
+    "p72_inverse": 5
+  },
+  "runtime_pins": {
+    "audit_engine/semantic_audit/graph/analysis/engine.py": "8f45666ca9423bc621026a464022da0d3e4ce636",
+    "audit_engine/semantic_audit/graph/analysis/identity.py": "d98d7c832a49bd1f1fe0f172186d448c796244be",
+    "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "b004a3671501be2e4a8a39841a22eea3588e5fc9",
+    "audit_engine/semantic_audit/graph/persistent_domain_state.py": "fd53ea65201ed5c8e87ffa893378a6ca0c4f837a",
+    "graph_engine/model/edge_projection.py": "b0ca1dcc0cf584609277683293964a08f5b219f9",
+    "graph_engine/model/semantic_graph.py": "b174b838bec42b8a34f721afc0b52ee8824dd975",
+    "graph_engine/model/snapshot_integrity.py": "c2ce596f2b3c5cfe38a82df91fbab98576946506",
+    "audit_engine/semantic_audit/graph/analysis/canonical_capture.py": "b0bd4fafeb9c583c3dac77e076206b8dedddd765",
+    "audit_engine/semantic_audit/graph/analysis/evidence.py": "0f3ad4ed9a9ea29af99c6e71bfa1a36f5bba0ee2",
+    "audit_engine/semantic_audit/graph/analysis/ordered_capture.py": "669e3ccef1d456b5b11f665a866fb811ff0804ee",
+    "audit_engine/semantic_audit/graph/analysis/traversal.py": "7a78668b4c8e18375448d03381c433e32f91f7fd",
+    "audit_engine/semantic_audit/graph/backend/igraph_adapter.py": "e0632fa6ecab44d39faba111d78723dd315cc571",
+    "audit_engine/semantic_audit/graph/backend/networkx_adapter.py": "3b770bc3fb54820cd4190114e0fc8eab39003f93",
+    "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "0756c30e62bc05a600f4fc5d467885975e457dc2",
+    "audit_engine/semantic_audit/graph/backend/optional_backend_support.py": "b20807023eaf0b1d71c1c21a1c5dfdf8f59ac16d",
+    "audit_engine/semantic_audit/graph/backend/scipy_adapter.py": "023b66efe032f5878919c4789404e5d83a19edeb",
+    "graph_engine/algorithms/bounded_traversal.py": "8c20fdca919402b10226e01467889d90967ca8d1",
+    "graph_engine/model/__init__.py": "9f038d871d3590d30b7256b08a5c5950ac70395f",
+    "pyproject.toml": "544652a120410c415c21924aa74bf6bd1e895661",
+    "graph_engine/model/versioned_snapshot.py": "f144af4d52bd0f7d39fcbfbcc59d398433cfdff7"
+  },
+  "qualification_pins": {
+    "tests/structural_organization/test_f1_packaging_baseline.py": "4210a8b51d8803e5e6358ca42ca6af52a17e7069",
+    "tests/structural_organization/test_f2b3_packaging_integrity.py": "39dddc957d335fbdabd34f92534f29e8b5263803",
+    "tests/structural_organization/test_oi10_r4c3p6f3a_packaging_contract.py": "479e9f1dc5811ca51ab2599a88f998d5e25988b3",
+    "docs/audit-engine/regression-campaign/p6f3a-packaging-migration.json": "46278fd7788223fa5aa1a1c4437fb93562df4488"
+  },
+  "qualification_status": {
+    "Q01": "OPEN",
+    "Q02": "OPEN",
+    "Q03": "OPEN",
+    "Q04": "OPEN",
+    "Q05": "OPEN",
+    "Q06": "OPEN",
+    "Q07": "OPEN",
+    "Q08": "OPEN",
+    "Q09": "OPEN",
+    "Q10": "OPEN_DEFERRED"
+  },
+  "residual_status": {
+    "R1": "OPEN",
+    "R2": "OPEN",
+    "R3": "OPEN",
+    "R4": "OPEN",
+    "R5": "OPEN",
+    "R6": "OPEN",
+    "R7": "OPEN",
+    "R8": "OPEN",
+    "R9": "OPEN",
+    "R10": "OPEN",
+    "R11": "OPEN",
+    "R12": "OPEN",
+    "R13": "OPEN"
+  },
+  "other_residuals": [
+    "ITERABLE-CONTRACT",
+    "live_graph_tool",
+    "live_SNAP",
+    "unresolved_import_binding_and_dynamic_dispatch",
+    "native_worker_and_descendant_cleanup",
+    "computational_480_600",
+    "Node_infrastructure"
+  ],
+  "decision": {
+    "P7.3": "CLOSED_BOUNDED_PILOT",
+    "P7.4.1": "ACCEPTED_SPECIFICATION_ONLY",
+    "P7.4.2": "TEST_ONLY_PROTOTYPE_CI_PENDING",
+    "qualified_module": "RETAIN_ADDITIVE_OPT_IN_ONLY",
+    "OI10": "OPEN",
+    "authority": "HOLD",
+    "production_change_authorized": false,
+    "consumer_activation_authorized": false,
+    "operational_publication_authorized": false,
+    "incremental_reuse_authorized": false,
+    "relocation_authorized": false
+  },
+  "prior_run_disposition": {
+    "run": 51570322979,
+    "commit": "dbc2b8825dfb1577b8d302ffa1080eaefed5fbc9",
+    "status": "passed_predecessor_only_not_P741",
+    "checkout_utc": "2026-12-24T10:57:01Z",
+    "candidate_commit_utc": "2026-12-24T10:58:09Z"
+  },
+  "prototype": {
+    "path": "tests/structural_organization/test_oi10_p7_1a_constructor_census.py",
+    "entry": "p742_detached_review",
+    "implementation_scope": "test-only, local owner, one reference walk, no publication",
+    "success_cases": 7,
+    "request_refusals": 16,
+    "stale_or_foreign": 4,
+    "snapshot_refusals": 2,
+    "legacy_domain_refusals": 2,
+    "correspondence_refusals": 2,
+    "stale_result_refusals": 1,
+    "detached_mutation_controls": 3,
+    "oracle": "independent one-hop sorted incidence prefix and first excess discovery; independent record projection and canonical JSON hashes",
+    "remaining": "independent qualification with broader fixtures, reordered occurrences, boundary controls, fault injection, resource observations; disposition conditional"
+  },
+  "next": [
+    "P7.4.3_INDEPENDENT_QUALIFICATION",
+    "P7.4.4_BOUNDED_DISPOSITION"
+  ]
+}
