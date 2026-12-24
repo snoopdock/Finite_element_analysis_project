@@ -486,7 +486,7 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
             p36_capture(captured,name,value)
         original_record(name,value)
     report = mutation_inventory(ROOT)
-    assert report["python_files"] == 1465
+    assert report["python_files"] == 1466
     assert report["commit"] == git(ROOT, "rev-parse", "HEAD").decode().strip()
     assert report["tree"] == git(ROOT, "rev-parse", "HEAD^{tree}").decode().strip()
     rows = {r["path"]: r for r in report["rows"]}
@@ -510,6 +510,9 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     summary = json.dumps(triage, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert len(summary.encode("ascii")) <= TRIAGE_MAX_SUMMARY_BYTES
     record_testsuite_property("oi10_p7_1b_mutation_route_triage", summary)
+    # Current census/triage above includes the new module. The exact historical
+    # population below is a separately reconstructed evidence view.
+    report = p732_historical_mutation(report)
     effects = verify_graph_effect_ledger(ROOT, report)
     record_testsuite_property("oi10_p7_1b_graph_effect_routes",
         json.dumps(effects, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
@@ -1267,6 +1270,8 @@ def remaining_effect_partitions(rows):
 
 
 def remaining_effect_objects(root, groups, historical):
+    # Shallow checkouts may not carry the two pre-pilot packaging blobs.
+    historical = {**historical, **{oid: raw for oid, raw in p732_historical_sources().values()}}
     requested = {r["blob"]: r["size"] for group in groups.values() for r in group
                  if r["blob"] not in historical}
     assert len(requested) <= MAX_FILES and sum(requested.values()) <= MAX_TOTAL
@@ -1441,7 +1446,7 @@ def verify_p7_1b_closure(root, mutation, *, current_construction_rows=None):
         historical[oid] = decode_mutation_transport(transports[oid])
     frozen = frozen_effect_rows(mutation["rows"], FROZEN_EFFECT_OVERRIDES, historical.__getitem__)
     assert triage_digest([[r["path"], r["blob"], r["site_sha256"]] for r in frozen]) == EFFECT_BASE_LEDGER
-    current_rows = inventory(root)["rows"]
+    current_rows = p732_historical_construction(inventory(root)["rows"])
     if current_construction_rows is not None:
         current_construction_rows.extend(current_rows)
     construction = frozen_construction_rows(current_rows, historical)
@@ -15559,7 +15564,8 @@ def test_p7_3_1_pilot_boundary_and_packaging(record_testsuite_property):
     assert m["closure_sha256"]==P7_2_CLOSURE_SHA256
     e=m["entry"]; c=m["contract"]
     assert e["new_module"]=="graph_engine/model/versioned_snapshot.py"
-    assert not (ROOT/e["new_module"]).exists()
+    assert e["new_module"] not in p732_predecessor_rows()
+    assert (ROOT/e["new_module"]).is_file()
     assert set(e["existing_files_pinned"])=={"graph_engine/model/semantic_graph.py",
         "graph_engine/model/snapshot_integrity.py","graph_engine/model/__init__.py","pyproject.toml"}
     for path,blob in e["existing_files_pinned"].items():
@@ -15620,3 +15626,281 @@ def test_p7_3_1_entry_gate_negative_matrix(record_testsuite_property):
     record_testsuite_property("oi10_p7_3_1_entry_gate_controls",json.dumps({
         "outcomes":dict(outcomes),"boolean_cells":1024,"typed_and_missing_gate_refusals":17,
         "production_activation_permitted":False,"operational_gate_implemented":False},sort_keys=True))
+
+
+P732_MANIFEST = 'docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.3.2-Additive-Snapshot-51545653873.json'
+P732_SHA256 = 'ea0d51188274015d15bb7f9718a05e92833110a1350337fa93186aa52342c001'
+
+
+def p732_manifest():
+    return p731_load(P732_MANIFEST,P732_SHA256,"ae46/p7.3.2/additive-snapshot/v1")
+
+
+def p732_predecessor_rows():
+    # The cumulative gate independently serializes the whole tree; do not
+    # infer historical absence from the new module's current working path.
+    import importlib.util
+    path=ROOT/"tests/structural_organization/test_f2b6_cumulative_extraction_gate.py"
+    spec=importlib.util.spec_from_file_location("p732_inverse_gate",path)
+    gate=importlib.util.module_from_spec(spec);spec.loader.exec_module(gate)
+    rows=gate.restore_rows(gate.tree_rows(),gate.OI10_P7_3_2_ORIGINALS,gate.OI10_P7_3_2_ADDITIONS)
+    assert gate.git_tree(rows)==p732_manifest()["source"]["tree"]
+    return {path:oid for path,mode,oid in rows}
+
+
+def p732_historical_sources():
+    sources={}
+    for path,entry in p732_manifest()["historical_packaging_sources"].items():
+        raw=decode_mutation_transport(entry["transport"])
+        assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==entry["blob"]
+        sources[path]=(entry["blob"],raw)
+    assert set(sources)==set(p732_manifest()["historical_scope"]["replayed_source_paths"])
+    return sources
+
+
+def p732_check_historical_population(rows):
+    m=p732_manifest();old=p732_predecessor_rows()
+    sources=p732_historical_sources(); scope=m["historical_scope"]
+    current={r["path"]:r["blob"] for r in rows}
+    previous={k:v for k,v in old.items() if k.endswith((".py",".pyi"))}
+    assert len(current)==len(rows)==scope["current_python_files"]
+    assert len(previous)==scope["python_files"]
+    assert set(current)-set(previous)==set(scope["removed_only"])
+    assert not set(previous)-set(current)
+    assert {k for k in previous if previous[k]!=current[k]}==set(sources)|set(scope["moving_investigation_paths"])
+    assert all(previous[k]==v[0] for k,v in sources.items())
+    assert current[m["new_module"]["path"]]==m["new_module"]["blob"]
+    return sources,set(scope["removed_only"])
+
+
+def p732_historical_construction(rows):
+    sources,removed=p732_check_historical_population(rows)
+    restored=[]
+    for row in rows:
+        path=row["path"]
+        if path in removed:
+            continue
+        if path in sources:
+            oid,raw=sources[path]
+            encoding,_=tokenize.detect_encoding(io.BytesIO(raw).readline)
+            data=candidate_sites(raw.decode(encoding),path)
+            assert data["ast_status"]=="parsed"
+            row={**row,**{k:v for k,v in data.items() if k!="imports"},"blob":oid,"size":len(raw)}
+        restored.append(row)
+    assert len(restored)==1465
+    return restored
+
+
+def p732_historical_mutation(report):
+    sources,removed=p732_check_historical_population(report["rows"])
+    rows=[];counts=Counter();scope_counts={};sizes={}
+    for row in report["rows"]:
+        path=row["path"]
+        if path in removed:
+            continue
+        if path in sources:
+            oid,raw=sources[path]
+            encoding,_=tokenize.detect_encoding(io.BytesIO(raw).readline)
+            data=mutation_sites(raw.decode(encoding),path)
+            row={**row,**data,"blob":oid,"size":len(raw),
+                 "site_sha256":triage_digest(data["sites"])}
+        rows.append(row)
+        counts.update(row["counts"])
+        scope_counts.setdefault(row["scope"],Counter()).update(row["counts"])
+        sizes[row["blob"]]=row["size"]
+    assert len(rows)==1465
+    result={**report,"rows":rows,"python_files":len(rows),"unique_blob_bytes":sum(sizes.values()),
+        "total_sites":sum(counts.values()),"counts":dict(counts),
+        "scope_counts":{k:dict(v) for k,v in scope_counts.items()},
+        "ledger_sha256":triage_digest([[r["path"],r["blob"],r["site_sha256"]] for r in rows]),
+        "population":"historical cohort projected from current tracked tree; packaging sources exactly restored"}
+    for k in ("call_count","unclassified_calls","ordinary_name_stores"):
+        result[k]=sum(r[k] for r in rows)
+    # Revalidate conservation rather than just changing the population count.
+    triage=mutation_route_triage(result)
+    assert triage["routed"]==result["total_sites"]
+    return result
+
+
+def test_p7_3_2_predecessor_and_structure(record_testsuite_property):
+    import sys
+    m=p732_manifest();old=p732_predecessor_rows()
+    actual={}
+    def collect(name,value):
+        assert name not in actual
+        actual[name]=p36_commitment(name,value)
+    test_p7_2_bounded_closure_receipts(collect)
+    test_p7_3_1_pilot_boundary_and_packaging(collect)
+    test_p7_3_1_entry_gate_negative_matrix(collect)
+    assert actual==m["predecessor_receipts"]
+    assert m["predecessor_inverse"]=={"oi10_p7_3_1_reconstructed_p7_2_5_tree":
+        "cfc2ee12602e087b6cbca0c96338f0dc70862016"}
+    module=m["new_module"]["path"]
+    raw=git(ROOT,"show","HEAD:"+module)
+    assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==m["new_module"]["blob"]
+    assert hashlib.sha256(raw).hexdigest()==m["new_module"]["sha256"]
+    assert module not in old
+    for path,oid in m["source_pins"].items():
+        assert old[path]==oid==git(ROOT,"rev-parse","HEAD:"+path).decode().strip()
+    for path,(oid,raw_old) in p732_historical_sources().items():
+        assert old[path]==oid
+        assert git(ROOT,"show","HEAD:"+path)!=raw_old
+    tree=ast.parse(raw);modules=set()
+    for n in ast.walk(tree):
+        if isinstance(n,ast.Import):
+            modules.update(a.name for a in n.names)
+        elif isinstance(n,ast.ImportFrom):
+            assert n.level==0
+            modules.add(n.module)
+    assert modules=={"dataclasses","hashlib","json","math","threading","graph_engine.model.semantic_graph"}
+    assert all(x.split(".")[0] in sys.stdlib_module_names or x=="graph_engine.model.semantic_graph" for x in modules)
+    assert m["decision"]["authority"]=="HOLD" and not m["decision"]["consumer_activation_authorized"]
+    record_testsuite_property("oi10_p7_3_2_structure",json.dumps({"source":m["new_module"],
+        "retained_receipts":len(actual),"historical_tree":m["source"]["tree"],"imports":sorted(modules),
+        "historical_scope":m["historical_scope"],"decision":m["decision"]},sort_keys=True))
+
+
+def test_p7_3_2_exact_wire_and_detachment(record_testsuite_property):
+    from graph_engine.model import versioned_snapshot as v
+    graph,alias=p721_fixture()
+    alias["unicode"]="é𝄞";alias["empty"]={};alias["null"]=None
+    alias["numbers"]=[-(2**4095),2**4096-1,5e-324,-0.0,0.0,1.0,True,1]
+    reference=p722_capture(graph)
+    raw=v.encode_working_graph(graph)
+    assert raw==reference[1]
+    clone=v.decode_graph(raw)
+    assert p722_capture(clone)[1]==raw
+    assert clone.nodes[0].attributes is not clone.edges[0].attributes
+    assert clone.edges[0] is not clone.edges[2]
+    snapshot=v.SnapshotRegistry().open("L",raw).capture()
+    assert snapshot.version.digest==hashlib.sha256(b"graph-engine/ordered-snapshot/v1\0"+raw).hexdigest()
+    assert snapshot.version.digest!=reference[0][2]
+    assert snapshot.occurrences==tuple((snapshot.version,i) for i in range(3))
+    alias["nested"][0]=False
+    clone.edges[0].attributes["nested"][0]="changed"
+    assert v.encode_working_graph(v.decode_graph(snapshot.raw))==raw
+    assert v.encode_working_graph(graph)!=raw
+    record_testsuite_property("oi10_p7_3_2_wire",json.dumps({"reference_bytes_equal":True,
+        "distinct_digest_namespace":True,"occurrences":len(snapshot.occurrences),"detached":True,
+        "bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()},sort_keys=True))
+
+
+def test_p7_3_2_refusal_matrix(record_testsuite_property):
+    from graph_engine.model import versioned_snapshot as v
+    from graph_engine.model.semantic_graph import SemanticGraph,SemanticNode,SemanticEdge
+    graph,_=p721_fixture();raw=v.encode_working_graph(graph)
+    values=[float("nan"),float("inf"),(1,2),{1:"x"},set(),b"x","\ud800"]
+    class Custom(str):pass
+    values.append(Custom("x"));cycle=[];cycle.append(cycle);values.append(cycle)
+    for value in values:
+        with _p13_pytest.raises(v.SnapshotRefusal):
+            v.encode_working_graph(SemanticGraph([SemanticNode("a","t",{"x":value})],[]))
+    malformed=[raw+b" ",bytearray(raw),b"["*5000,b'["int",1]',b'["float","0x1p+999999"]',
+               b'["map",[[["str","x"],["null"]],[["str","x"],["null"]]]]',
+               b'["str","\\ud800"]',b'["int","01"]',b'["float","nan"]',
+               p721_exact_bytes([[["a","t",{},{}],["a","t",{},{}]],[]]),
+               p721_exact_bytes([[["a","t",{},{}]],[["a","b","r",{},{}]]]),
+               p721_exact_bytes([[[" ","t",{},{}]],[]]),
+               p721_exact_bytes([[["a","t",[],{}]],[]]),
+               p721_exact_bytes([[],[[]]])]
+    for wire in malformed:
+        with _p13_pytest.raises(v.SnapshotRefusal):v.decode_graph(wire)
+    for bad in (SemanticGraph([SemanticNode("a","t"),SemanticNode("a","t")],[]),
+                SemanticGraph([],[SemanticEdge("a","b","r")]),
+                SemanticGraph([SemanticNode("","t")],[])):
+        with _p13_pytest.raises(v.SnapshotRefusal):v.encode_working_graph(bad)
+    record_testsuite_property("oi10_p7_3_2_refusal",json.dumps({"value_cases":len(values),
+        "wire_cases":len(malformed),"invalid_graph_cases":3,"typed_refusal":True},sort_keys=True))
+
+
+def test_p7_3_2_resource_boundaries(record_testsuite_property):
+    from graph_engine.model import versioned_snapshot as v
+    from graph_engine.model.semantic_graph import SemanticGraph,SemanticNode
+    def graph(value):return SemanticGraph([SemanticNode("n","t",{"x":value})],[])
+    def nested(n):
+        value=None
+        for _ in range(n):value=[value]
+        return value
+    byte_padding=v.MAX_BYTES-len(v.encode_working_graph(graph("")))
+    exact=[("depth",nested(12),nested(13)),
+           ("values",[None]*4086,[None]*4087),
+           ("integer",2**4096-1,2**4096),
+           ("bytes","x"*byte_padding,"x"*(byte_padding+1))]
+    def unchecked(x):
+        # Independent raw tagged form, bypassing reference budget for negative decoding.
+        if x is None:return ["null"]
+        if type(x) is int:return ["int",str(x)]
+        if type(x) is str:return ["str",x]
+        if type(x) is list:return ["list",[unchecked(y) for y in x]]
+        if type(x) is dict:return ["map",[[unchecked(k),unchecked(y)] for k,y in x.items()]]
+        raise AssertionError("fixture type")
+    cells=[]
+    for name,value,over in exact:
+        wire=v.encode_working_graph(graph(value))
+        assert wire==p722_capture(graph(value))[1]
+        assert v.encode_working_graph(v.decode_graph(wire))==wire
+        with _p13_pytest.raises(v.SnapshotRefusal):v.encode_working_graph(graph(over))
+        too=json.dumps(unchecked([[["n","t",{"x":over},{}]],[]]),ensure_ascii=True,separators=(",",":")).encode()
+        with _p13_pytest.raises(v.SnapshotRefusal):v.decode_graph(too)
+        cells.append([name,len(wire),len(too)])
+    assert cells[-1][1:]==[262144,262145]
+    record_testsuite_property("oi10_p7_3_2_limits",json.dumps({"cells":cells,"exact_accept":4,
+        "one_over_encode_refuse":4,"one_over_decode_refuse":4},sort_keys=True))
+
+
+def test_p7_3_2_owner_cas_and_issuer_scope(record_testsuite_property):
+    from dataclasses import FrozenInstanceError,replace
+    from graph_engine.model import versioned_snapshot as v
+    graph,_=p721_fixture();raw=v.encode_working_graph(graph)
+    registry=v.SnapshotRegistry();owner=registry.open("L",raw);first=owner.capture()
+    with _p13_pytest.raises(v.SnapshotRefusal):registry.open("L",raw)
+    with _p13_pytest.raises(v.SnapshotRefusal):registry.open("other",graph)
+    foreign=v.SnapshotRegistry().open("L",raw).capture()
+    assert foreign.version==first.version and foreign.version is not first.version
+    token,work=owner.checkout()
+    assert token is first.version
+    work.nodes[0].attributes["new"]=1
+    changed=v.encode_working_graph(work)
+    for expected,revision,wire in [(foreign.version,1,raw),(replace(token),1,raw),
+        (token,True,raw),(token,0,raw),(token,2,raw),(token,1,b"bad"),(token,1,work)]:
+        with _p13_pytest.raises(v.SnapshotRefusal):owner.commit(expected,revision,wire)
+        assert owner.capture() is first
+    with _p13_pytest.raises(FrozenInstanceError):first.version.revision=1
+    with _p13_pytest.raises(FrozenInstanceError):first.raw=changed
+    second=owner.commit(token,1,raw)
+    assert second.raw==first.raw and second.version!=first.version
+    assert owner.commit(token,1,raw) is second
+    with _p13_pytest.raises(v.SnapshotRefusal):owner.commit(token,1,changed)
+    assert owner.capture() is second
+    third=owner.commit(second.version,2,changed)
+    with _p13_pytest.raises(v.SnapshotRefusal):owner.commit(token,1,raw)
+    with _p13_pytest.raises(v.SnapshotRefusal):owner.commit(second.version,3,changed)
+    assert owner.capture() is third and third.raw==changed
+    assert owner.checkout()[1] is not work
+    record_testsuite_property("oi10_p7_3_2_owner",json.dumps({"same_tuple_foreign_refused":True,
+        "reconstructed_token_refused":True,"same_bytes_revision_distinct":True,"retry_identity":True,
+        "final_revision":third.version.revision,"direct_graph_admission_refused":True},sort_keys=True))
+
+
+def test_p7_3_2_concurrent_local_cas(record_testsuite_property):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+    from graph_engine.model import versioned_snapshot as v
+    graph,_=p721_fixture();raw=v.encode_working_graph(graph)
+    owner=v.SnapshotRegistry().open("L",raw);token=owner.capture().version
+    _,a=owner.checkout();_,b=owner.checkout()
+    a.nodes[0].attributes["winner"]="a";b.nodes[0].attributes["winner"]="b"
+    wires=[v.encode_working_graph(x) for x in (a,b)]
+    barrier=Barrier(2)
+    def contender(wire):
+        barrier.wait(timeout=5)
+        try:return owner.commit(token,1,wire)
+        except v.SnapshotRefusal:return None
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results=list(pool.map(contender,wires))
+    winner=[x for x in results if x is not None]
+    assert len(winner)==1 and owner.capture() is winner[0]
+    assert owner.capture().raw in wires and owner.capture().version.revision==1
+    assert owner.commit(token,1,owner.capture().raw) is winner[0]
+    record_testsuite_property("oi10_p7_3_2_concurrent",json.dumps({"contenders":2,"successful":1,
+        "conflicting_refused":1,"exact_retry":True,"scope":"single process, single owner, one race"},sort_keys=True))

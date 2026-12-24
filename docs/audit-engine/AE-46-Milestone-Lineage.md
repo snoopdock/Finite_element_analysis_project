@@ -1,10 +1,10 @@
 # AE-46 — Living milestone lineage: why the work branched
 
-**As of 2026-12-24:** P7.1f.3 closure accepted on exact source `c938c0e1d619e95fac94cc06d2153d81ea136bc4`, [run 51402592798](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51402592798); P7.2.1 contract baseline accepted on exact source `5f2ea86668f8a5490233a2b584944788ff9dd7f8`, [run 51406859468](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51406859468); P7.2.2 refinement and actual ownership/adapter qualification accepted on exact source `e66df7cbf22795566f46c79e2fc7704591c72717`, [run 51410413739](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51410413739); P7.2.3 design disposition accepted on exact source `cb3d8d96e4a7b5436daed54cea1e24d67c630966`, [run 51515610496](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51515610496); P7.2.4 controlled capture prototype accepted on exact source `94daff0b5d744f72cfa46c70fcbb99b4fc0132af`, [run 51517610966](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51517610966); P7.2.5 adapter qualification accepted on exact source `0a13735d34a9fec23369f1a414543ad6646bb3f7`, [run 51519849838](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51519849838); bounded P7.2 CLOSED; P7.3.1 specification pending CI. OI-10 OPEN, authority HOLD. All work remains on `stage1/section-uuids`.
+**As of 2026-12-24:** P7.1f.3 closure accepted on exact source `c938c0e1d619e95fac94cc06d2153d81ea136bc4`, [run 51402592798](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51402592798); P7.2.1 contract baseline accepted on exact source `5f2ea86668f8a5490233a2b584944788ff9dd7f8`, [run 51406859468](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51406859468); P7.2.2 refinement and actual ownership/adapter qualification accepted on exact source `e66df7cbf22795566f46c79e2fc7704591c72717`, [run 51410413739](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51410413739); P7.2.3 design disposition accepted on exact source `cb3d8d96e4a7b5436daed54cea1e24d67c630966`, [run 51515610496](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51515610496); P7.2.4 controlled capture prototype accepted on exact source `94daff0b5d744f72cfa46c70fcbb99b4fc0132af`, [run 51517610966](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51517610966); P7.2.5 adapter qualification accepted on exact source `0a13735d34a9fec23369f1a414543ad6646bb3f7`, [run 51519849838](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51519849838); bounded P7.2 CLOSED; P7.3.1 specification ACCEPTED on exact source `252ef169a9bf3d311fe1fbe5c81a0b057d452464`, [run 51545653873](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51545653873); P7.3.2 additive module candidate CI pending. OI-10 OPEN, authority HOLD. All work remains on `stage1/section-uuids`.
 
 This is a navigation map of **work-package branching**, not a Git branch diagram and not a replacement for the detailed [structural roadmap](AE-46-Structural-Organization-Roadmap.md) or [operational improvement backlog](AE-46-Operational-Improvement-Backlog.md). A solid edge is a recorded progression or scope decomposition; a dotted edge is conditional, deferred, planned, or a retained blocker. Nodes aggregate many intervening tranches, incident corrections and validation runs; they do not imply that every prerequisite or the entire S1 program is closed. Labels on edges indicate why the work took that direction.
 
-## 1. Main lineage — from Graph Engine separation to P7.2
+## 1. Main lineage — from Graph Engine separation to P7.3
 
 ```mermaid
 flowchart TD
@@ -47,12 +47,12 @@ flowchart TD
     P722 -->|"resolve atomicity and issuer gaps"| P723["P7.2.3: design disposition, accepted"]
     P723 -->|"controlled ownership and revision"| P724["P7.2.4: controlled capture prototype, accepted"]
     P724 -->|"exact version-bound interface"| P725["P7.2.5: adapter qualification and adoption disposition, accepted"]
-    P725 -->|"bounded P7.2 closure accepted"| P731["P7.3.1: pilot specification and entry/rollback gates, CI pending"]
-    P731 -.->|"candidate scope only"| P732["P7.3.2: additive neutral module candidate"]
-    P732 -.-> P733["P7.3.3: qualification"]
-    P733 -.-> P734["P7.3.4: pilot disposition"]
-    class P731 pending
-    class P732,P733,P734 next
+    P725 -->|"bounded P7.2 closure accepted"| P731["P7.3.1: pilot specification and entry/rollback gates accepted"]
+    P731 -->|"entry gates accepted; additive only"| P732["P7.3.2: neutral versioned snapshot module, CI pending"]
+    P732 -.->|"qualification before any opt-in"| P733["P7.3.3: installed/source and compatibility qualification"]
+    P733 -.-> P734["P7.3.4: explicit pilot disposition"]
+    class P732 pending
+    class P733,P734 next
     class Future,Plan next
     class Hold held
 ```
@@ -142,7 +142,7 @@ flowchart TD
 
 OI-09 R4.3b achieved bounded operational qualification, not closure or default activation. A real negative PATH frontier remained: a shortcut absent from the previously selected witness could change a result while the planner retained CURRENT. OI-10 therefore investigated conservative invalidation, distance certificates, exact ordered execution binding, archive/replay correspondence and scoped re-verification. When the evidence chain reached operational admission, budget reservation, terminal observation and persistent recovery, it exposed a distinct authority problem. A locally consistent signed pair can both be rolled back, so R4c.3 held production promotion and required all seven gates. P6 wider regression was the next executable prerequisite, not a decision to release.
 
-## 4. Zoom C — P6 diagnosis to P7.2
+## 4. Zoom C — P6 diagnosis to P7.3
 
 ```mermaid
 flowchart TD
@@ -184,12 +184,12 @@ flowchart TD
     P722 -->|"resolve atomicity and issuer gaps"| P723["P7.2.3: design disposition, accepted"]
     P723 -->|"controlled ownership and revision"| P724["P7.2.4: controlled capture prototype, accepted"]
     P724 -->|"exact version-bound interface"| P725["P7.2.5: adapter qualification and adoption disposition, accepted"]
-    P725 -->|"bounded P7.2 closure accepted"| P731["P7.3.1: pilot specification and entry/rollback gates, CI pending"]
-    P731 -.->|"candidate scope only"| P732["P7.3.2: additive neutral module candidate"]
-    P732 -.-> P733["P7.3.3: qualification"]
-    P733 -.-> P734["P7.3.4: pilot disposition"]
-    class P731 pending
-    class P732,P733,P734 next
+    P725 -->|"bounded P7.2 closure accepted"| P731["P7.3.1: pilot specification and entry/rollback gates accepted"]
+    P731 -->|"entry gates accepted; additive only"| P732["P7.3.2: neutral versioned snapshot module, CI pending"]
+    P732 -.->|"qualification before any opt-in"| P733["P7.3.3: installed/source and compatibility qualification"]
+    P733 -.-> P734["P7.3.4: explicit pilot disposition"]
+    class P732 pending
+    class P733,P734 next
     class C1,C2,C3,Rest next
 ```
 
@@ -258,3 +258,7 @@ P7.2.4 → P7.2.5: accepted local owned capture and monotone issuer permit actua
 ### 2026-12-24 — Bounded P7.2 closed; P7.3.1 initiated
 
 P7.2.5 → P7.3.1: accepted exact local C01–C03 prototype evidence permits a narrow additive pilot specification. [Closure report](AE-46-S1.21-OI-10-R4c.3-P7.2-Consolidated-Bounded-Closure-51519849838.md); [pilot specification](AE-46-S1.21-OI-10-R4c.3-P7.3.1-Pilot-Specification-51519849838.md). No production activation; existing Audit Engine callers, legacy identities, adapters, packaging rules, authority and incremental reuse remain unchanged. Candidate module and independent entry/rollback gates precede any consumer cutover.
+
+### P7.3.1 accepted; P7.3.2 additive neutral snapshot candidate initiated
+
+P7.3.1 ACCEPTED on exact source `252ef169a9bf3d311fe1fbe5c81a0b057d452464`, [run 51545653873](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51545653873): 3737/3737 targeted, 60/60 independent, 16/16 steps, 3005 leaves, 2929 properties, 375.141 s JUnit. The outer and CAS evidence, 390 d and 37 e commitments, 50 d/e inverses, five cross-stage summary receipts, 18 P7.2 receipts and five P7.2 inverses matched. The accepted pilot gates permit only the additive, opt-in neutral module `graph_engine/model/versioned_snapshot.py` (P7.3.2), not consumer activation. Its ordered typed wire, bounded codec, detached checkout, immutable capture, and local CAS slot are implemented; owner-issued version objects, not equal reconstructed tuples, are required as CAS tokens. Exact historic source population and package membership remain reconstructed; new source is separately included in full current census. [Implementation report](AE-46-S1.21-OI-10-R4c.3-P7.3.2-Additive-Snapshot-51545653873.md). Candidate CI PENDING; subsequent P7.3.3 qualifies installed/source equivalence, resource and compatibility behavior before P7.3.4 disposition. OI-10 OPEN, authority HOLD; all Q01–Q10 and R1–R13 remain open, Q10 deferred; C04–C09 and live graph-tool/SNAP not promoted. No production activation, route change, relocation, incremental reuse, dependency or timeout change.
