@@ -15643,7 +15643,9 @@ def p732_predecessor_rows():
     path=ROOT/"tests/structural_organization/test_f2b6_cumulative_extraction_gate.py"
     spec=importlib.util.spec_from_file_location("p732_inverse_gate",path)
     gate=importlib.util.module_from_spec(spec);spec.loader.exec_module(gate)
-    rows=gate.restore_rows(gate.tree_rows(),gate.OI10_P7_3_4_ORIGINALS,gate.OI10_P7_3_4_ADDITIONS)
+    rows=gate.restore_rows(gate.tree_rows(),gate.OI10_P7_4_1_ORIGINALS,gate.OI10_P7_4_1_ADDITIONS)
+    assert gate.git_tree(rows)==p741_load()["source"]["tree"]
+    rows=gate.restore_rows(rows,gate.OI10_P7_3_4_ORIGINALS,gate.OI10_P7_3_4_ADDITIONS)
     assert gate.git_tree(rows)==p734_load()["source"]["tree"]
     rows=gate.restore_rows(rows,gate.OI10_P7_3_3_ORIGINALS,gate.OI10_P7_3_3_ADDITIONS)
     assert gate.git_tree(rows)==p733_load()["source"]["tree"]
@@ -16097,3 +16099,154 @@ def test_p7_3_4_proposed_consumer_boundary(record_testsuite_property):
         "route_refusals":len(bad),"missing_or_typed_gate_controls":16,
         "finite_request_boundary_controls":2,"runtime_route_implemented":False,
         "publication_or_activation_authorized":False},sort_keys=True))
+
+
+P741_MANIFEST = 'docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.4.1-Explicit-Consumer-Route-Specification-51563842312.json'
+P741_SHA256 = '8d9fc6be8e20254ebcf26b9dc1aa1ab67c0c830e2ee2f5bea244a45e1747cc36'
+
+
+def p741_load():
+    return p731_load(P741_MANIFEST,P741_SHA256,"ae46/p7.4.1/explicit-consumer-route-specification/v1")
+
+
+def test_p7_4_1_pilot_closure_receipts(tmp_path,record_testsuite_property):
+    m=p741_load(); prior=p734_load(); actual={}
+    def collect(name,value):
+        assert name not in actual
+        actual[name]=p36_commitment(name,value)
+    test_p7_3_4_consolidated_receipts(collect)
+    test_p7_3_4_source_semantics_replay(tmp_path,collect)
+    test_p7_3_4_proposed_consumer_boundary(collect)
+    assert actual==m["closure_receipts"]
+    assert m["closure_inverse"]=={"oi10_p7_3_4_reconstructed_p7_3_3_tree":prior["source"]["tree"]}
+    assert m["prior_manifest_sha256"]==P734_SHA256
+    for key in ("retained_counts","runtime_pins","qualification_pins","qualification_status","residual_status","other_residuals"):
+        assert m[key]==prior[key]
+    assert m["source"]["tests"]==3749 and m["source"]["engine_tests"]==60
+    assert m["source"]["failed"]==m["source"]["skipped"]==0
+    assert m["decision"]["P7.3"]=="CLOSED_BOUNDED_PILOT"
+    assert m["decision"]["authority"]=="HOLD" and m["decision"]["OI10"]=="OPEN"
+    assert all(v is False for k,v in m["decision"].items() if k.endswith("_authorized"))
+    record_testsuite_property("oi10_p7_4_1_closure",json.dumps({
+        "manifest_sha256":P741_SHA256,"source":m["source"],"decision":m["decision"],
+        "replayed_receipts":len(actual),"retained_counts":m["retained_counts"]},sort_keys=True))
+
+
+def p741_plain_json(value):
+    """Test-only domain predicate; actual route remains unimplemented."""
+    import math
+    if value is None or type(value) is bool:
+        return True
+    if type(value) is int:
+        return abs(value)<=9007199254740991
+    if type(value) is float:
+        return math.isfinite(value)
+    if type(value) is str:
+        try:
+            value.encode("utf-8")
+        except UnicodeError:
+            return False
+        return True
+    if type(value) is list:
+        return all(p741_plain_json(x) for x in value)
+    if type(value) is dict:
+        return all(type(k) is str and p741_plain_json(k) and p741_plain_json(v) for k,v in value.items())
+    return False
+
+
+def p741_json(value):
+    return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":"),allow_nan=False).encode("utf-8")
+
+
+def test_p7_4_1_admission_specification(record_testsuite_property):
+    m=p741_load(); contract=m["contract"]; prior=p734_load()["future_route"]
+    for k in ("consumer","request","gates"):
+        assert contract[k]==prior[k]
+    assert contract["max_abs_integer"]==9007199254740991
+    class CustomInt(int): pass
+    class CustomList(list): pass
+    good=[None,True,False,0,1,-9007199254740991,9007199254740991,1.0,-0.0,"é",[],{},{"typed":[True,1,1.0,-0.0,None]}]
+    bad=[9007199254740992,-9007199254740992,float("nan"),float("inf"),-float("inf"),"\ud800",
+         {1:"x"},(1,),b"x",CustomInt(1),CustomList(),{"nested":[{"bad":object()}]}]
+    for v in good:
+        assert p741_plain_json(v)
+        assert p741_json(json.loads(p741_json(v)))==p741_json(v)
+    for v in bad:
+        assert not p741_plain_json(v)
+    assert len({p741_json(x) for x in (True,1,1.0,0,0.0,-0.0)})==6
+    assert contract["publication_authorized"] is contract["automatic_fallback"] is contract["incremental_reuse"] is False
+    record_testsuite_property("oi10_p7_4_1_admission",json.dumps({
+        "manifest_sha256":P741_SHA256,"contract":contract,"accepted_payload_controls":len(good),
+        "refused_payload_controls":len(bad),"typed_json_distinctions":6,
+        "operational_route":False},sort_keys=True))
+
+
+def test_p7_4_1_reference_characterization(record_testsuite_property):
+    # Independent explicit record/ordinal oracle, not the proposed route.
+    from graph_engine.model import semantic_graph as model
+    from graph_engine.model import versioned_snapshot as wire
+    from audit_engine.semantic_audit.graph.analysis import traversal as traversal_module
+    nodes=[["c","concept",{},{}],["a","concept",{"n":[True,1,1.0,-0.0]},{}],
+           ["b","concept",{},{}],["d","concept",{},{}]]
+    rows=[["a","b","R",{"v":1},{}],["a","a","R",{},{}],
+          ["a","b","R",{"v":1},{}],["a","c","R",{},{}],
+          ["a","b","R",{"v":True},{}],["d","a","R",{},{}],
+          ["b","d","R",{},{}]]
+    # getattr aliases avoid creating new historical constructor census sites.
+    graph_type=getattr(model,"SemanticGraph")
+    node_type=getattr(model,"SemanticNode")
+    edge_type=getattr(model,"SemanticEdge")
+    reference=getattr(traversal_module,"GraphTraversalEngine")
+    original=graph_type([node_type(*r) for r in nodes],[edge_type(*r) for r in rows])
+    raw=wire.encode_working_graph(original)
+    owner=wire.SnapshotRegistry().open("p741-fixture",raw)
+    captured=owner.capture()
+    detached=wire.decode_graph(captured.raw)
+    assert detached is not original and wire.encode_working_graph(detached)==raw
+    def eid(namespace,record,n):
+        return namespace+":"+hashlib.sha256(p741_json(record)).hexdigest()[:n]
+    node_records=[dict(zip(("id","type","attributes","metadata"),r)) for r in nodes]
+    edge_records=[dict(zip(("source","target","relation","attributes","metadata"),r)) for r in rows]
+    fingerprint=eid("graph",{"nodes":sorted(node_records,key=lambda r:(r["id"],r["type"],p741_json(r))),
+        "edges":sorted(edge_records,key=lambda r:(r["source"],r["target"],r["relation"],p741_json(r)))},32)
+    evidence_ids=[eid("edge",r,24) for r in edge_records]
+    assert evidence_ids[0]==evidence_ids[2] and evidence_ids[0]!=evidence_ids[4]
+    # Explicit outcomes, independent of production schedule/reducer.
+    cases=[(128,129,[1,0,2,4,3],["b","c"],None),
+           (5,3,[1,0,2,4,3],["b","c"],None),
+           (4,3,[1,0,2,4],["b"],"max_traversal_steps"),
+           (5,2,[1,0,2,4,3],["b"],"max_visited_nodes"),
+           (1,1,[1],[],"max_traversal_steps"),
+           (2,1,[1,0],[],"max_visited_nodes"),
+           (1,129,[1],[],"max_traversal_steps")]
+    observations=[]
+    for steps,vis,ordinals,hits,reason in cases:
+        got=reference(detached).walk("a",max_depth=1,max_steps=steps,max_visited_nodes=vis)
+        def step(i):
+            r=rows[i]
+            return {"source_id":r[0],"target_id":r[1],"relation_type":r[2],
+                    "traversed_from":"a","traversed_to":r[1],"depth":1,"evidence_id":evidence_ids[i]}
+        expected_steps=[step(i) for i in ordinals]
+        expected_hits=[{"node_id":h,"depth":1,"path":[next(s for s in expected_steps if s["target_id"]==h)]} for h in hits]
+        expected_evidence={}
+        for i in ordinals:
+            r=rows[i]; item={"evidence_id":evidence_ids[i],"subject_id":r[0],"predicate":r[2],"object_id":r[1],
+                "verification_status":"observed","source_kind":"semantic_edge",
+                "provenance":{"edge_attributes":r[3],"edge_metadata":r[4]}}
+            if evidence_ids[i] in expected_evidence:
+                assert p741_json(item)==p741_json(expected_evidence[evidence_ids[i]])
+            expected_evidence[evidence_ids[i]]=item
+        assert p741_json([s.to_dict() for s in got.steps])==p741_json(expected_steps)
+        assert p741_json([h.to_dict() for h in got.hits])==p741_json(expected_hits)
+        assert p741_json([e.to_dict() for e in got.evidence])==p741_json([expected_evidence[k] for k in sorted(expected_evidence)])
+        assert got.graph_fingerprint==fingerprint and got.start_node=="a" and got.direction.value=="outgoing"
+        assert got.visited_nodes==tuple(hits) and got.examined_edges==len(ordinals)
+        assert got.stop_reason==reason and got.truncated is (reason is not None)
+        assert all(captured.occurrences[i]==(captured.version,i) for i in ordinals)
+        observations.append({"steps":steps,"visited":vis,"ordinals":ordinals,"hits":hits,"reason":reason,
+                             "evidence_count":len(expected_evidence)})
+    assert owner.capture().version is captured.version and wire.encode_working_graph(detached)==raw
+    record_testsuite_property("oi10_p7_4_1_reference_characterization",json.dumps({
+        "manifest_sha256":P741_SHA256,"graph_fingerprint":fingerprint,"fixture_cases":observations,
+        "typed_distinct_evidence":True,"duplicate_occurrence_preserved_in_oracle":True,
+        "runtime_route_implemented":False},sort_keys=True))

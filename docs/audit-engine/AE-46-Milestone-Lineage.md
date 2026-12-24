@@ -1,6 +1,6 @@
 # AE-46 — Living milestone lineage: why the work branched
 
-**As of 2026-12-24:** P7.1f.3 closure accepted on exact source `c938c0e1d619e95fac94cc06d2153d81ea136bc4`, [run 51402592798](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51402592798); P7.2.1 contract baseline accepted on exact source `5f2ea86668f8a5490233a2b584944788ff9dd7f8`, [run 51406859468](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51406859468); P7.2.2 refinement and actual ownership/adapter qualification accepted on exact source `e66df7cbf22795566f46c79e2fc7704591c72717`, [run 51410413739](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51410413739); P7.2.3 design disposition accepted on exact source `cb3d8d96e4a7b5436daed54cea1e24d67c630966`, [run 51515610496](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51515610496); P7.2.4 controlled capture prototype accepted on exact source `94daff0b5d744f72cfa46c70fcbb99b4fc0132af`, [run 51517610966](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51517610966); P7.2.5 adapter qualification accepted on exact source `0a13735d34a9fec23369f1a414543ad6646bb3f7`, [run 51519849838](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51519849838); bounded P7.2 CLOSED; P7.3.1 specification ACCEPTED on exact source `252ef169a9bf3d311fe1fbe5c81a0b057d452464`, [run 51545653873](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51545653873); P7.3.2a and P7.3.3 accepted in run 51561010591; P7.3.4 bounded disposition CI pending. OI-10 OPEN, authority HOLD. All work remains on `stage1/section-uuids`.
+**As of 2026-12-24:** P7.1f.3 closure accepted on exact source `c938c0e1d619e95fac94cc06d2153d81ea136bc4`, [run 51402592798](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51402592798); P7.2.1 contract baseline accepted on exact source `5f2ea86668f8a5490233a2b584944788ff9dd7f8`, [run 51406859468](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51406859468); P7.2.2 refinement and actual ownership/adapter qualification accepted on exact source `e66df7cbf22795566f46c79e2fc7704591c72717`, [run 51410413739](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51410413739); P7.2.3 design disposition accepted on exact source `cb3d8d96e4a7b5436daed54cea1e24d67c630966`, [run 51515610496](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51515610496); P7.2.4 controlled capture prototype accepted on exact source `94daff0b5d744f72cfa46c70fcbb99b4fc0132af`, [run 51517610966](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51517610966); P7.2.5 adapter qualification accepted on exact source `0a13735d34a9fec23369f1a414543ad6646bb3f7`, [run 51519849838](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51519849838); bounded P7.2 CLOSED; P7.3.1 specification ACCEPTED on exact source `252ef169a9bf3d311fe1fbe5c81a0b057d452464`, [run 51545653873](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51545653873); P7.3.2a and P7.3.3 accepted in run 51561010591; P7.3 CLOSED_BOUNDED_PILOT in run 51563842312; P7.4.1 specification CI pending. OI-10 OPEN, authority HOLD. All work remains on `stage1/section-uuids`.
 
 This is a navigation map of **work-package branching**, not a Git branch diagram and not a replacement for the detailed [structural roadmap](AE-46-Structural-Organization-Roadmap.md) or [operational improvement backlog](AE-46-Operational-Improvement-Backlog.md). A solid edge is a recorded progression or scope decomposition; a dotted edge is conditional, deferred, planned, or a retained blocker. Nodes aggregate many intervening tranches, incident corrections and validation runs; they do not imply that every prerequisite or the entire S1 program is closed. Labels on edges indicate why the work took that direction.
 
@@ -51,10 +51,13 @@ flowchart TD
     P731 -->|"entry gates accepted; additive only"| P732["P7.3.2: additive module; initial historical gate failure"]
     P732 -->|"exact historical packaging correction"| P732a["P7.3.2a: historical correction accepted"]
     P732a -->|"correction and qualification passed"| P733["P7.3.3: six-cell installed/source qualification accepted"]
-    P733 -->|"qualified finite pilot; no consumer authority"| P734["P7.3.4: bounded pilot disposition, CI pending"]
-    P734 -.->|"after closure; specification only"| P741["P7.4.1: explicit reference consumer route specification"]
-    class P734 pending
-    class P741 next
+    P733 -->|"qualified finite pilot; no consumer authority"| P734["P7.3.4: bounded pilot CLOSED"]
+    P734 -->|"bounded closure; no activation"| P741["P7.4.1: explicit reference consumer route spec, CI pending"]
+    P741 -.->|"if accepted"| P742["P7.4.2: test-only detached prototype"]
+    P742 -.->|"if accepted"| P743["P7.4.3: independent qualification"]
+    P743 -.->|"if accepted"| P744["P7.4.4: bounded disposition"]
+    class P741 pending
+    class P742,P743,P744 next
     class Future,Plan next
     class Hold held
 ```
@@ -190,10 +193,13 @@ flowchart TD
     P731 -->|"entry gates accepted; additive only"| P732["P7.3.2: additive module; initial historical gate failure"]
     P732 -->|"exact historical packaging correction"| P732a["P7.3.2a: historical correction accepted"]
     P732a -->|"correction and qualification passed"| P733["P7.3.3: six-cell installed/source qualification accepted"]
-    P733 -->|"qualified finite pilot; no consumer authority"| P734["P7.3.4: bounded pilot disposition, CI pending"]
-    P734 -.->|"after closure; specification only"| P741["P7.4.1: explicit reference consumer route specification"]
-    class P734 pending
-    class P741 next
+    P733 -->|"qualified finite pilot; no consumer authority"| P734["P7.3.4: bounded pilot CLOSED"]
+    P734 -->|"bounded closure; no activation"| P741["P7.4.1: explicit reference consumer route spec, CI pending"]
+    P741 -.->|"if accepted"| P742["P7.4.2: test-only detached prototype"]
+    P742 -.->|"if accepted"| P743["P7.4.3: independent qualification"]
+    P743 -.->|"if accepted"| P744["P7.4.4: bounded disposition"]
+    class P741 pending
+    class P742,P743,P744 next
     class C1,C2,C3,Rest next
 ```
 
@@ -276,3 +282,8 @@ P7.3.1 ACCEPTED on exact source `252ef169a9bf3d311fe1fbe5c81a0b057d452464`, [run
 
 [Run 51561010591](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51561010591) ACCEPTED on exact source `0b87f2f236a845fb85222c709fa3dbcebf021820`: 3746/3746 targeted, 60/60 independent, 16/16 steps, 3010 leaves, 1466 Python paths, 2940 properties, 290.015 s JUnit. Independently verified detached ZIP/CAS/catalog, 390 d and 37 e commitments, 50 d/e inverses, five cross-stage summaries, 18 P7.2 receipts and five P7.2 inverses, all six P7.3.2 receipts and P7.3.3 inverse, 20 runtime source pins. Exact P6f.3a historical packaging receipt restored; the failed run remains failed. P7.3.3 source/direct-wheel/rebuilt-wheel in both import orders produced identical finite semantic observations; four limits, typed refusals, detached ownership, revision behavior and legacy class identity qualified. Timing is bounded observed evidence, not a universal capacity claim. P7.3.4 retains the qualified neutral module as additive opt-in only, proposes a future explicit detached one-hop Python reference consumer review route at `GraphTraversalEngine.walk`, and records exact closure evidence plus executable proposal-only negative gates; no runtime route added. P7.3.4 disposition CI PENDING. If accepted, P7.3 closes as a bounded pilot and P7.4.1 is the proposed next specification-only step; no production activation, no atomic publication, no native cutover, no incremental reuse or relocation authority. OI-10 OPEN, authority HOLD; all Q01–Q10 and R1–R13 open (Q10 deferred); C04–C09, live graph-tool/SNAP and other residuals not promoted. No main, dependency, profile or timeout change.
  [Disposition report](AE-46-S1.21-OI-10-R4c.3-P7.3.4-Bounded-Pilot-Disposition-51561010591.md).
+
+### P7.3 bounded closure accepted; P7.4.1 explicit consumer-route specification initiated
+
+[Run 51563842312](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51563842312) ACCEPTED on exact source `dbc2b8825dfb1577b8d302ffa1080eaefed5fbc9`: 3749/3749 targeted, 60/60 independent, 16/16 steps, 386.804 s JUnit, 3012 leaves, 2944 properties. Independently verified detached ZIP/CAS/catalog, historical receipts and inverses, 20 runtime/four qualification pins, six-cell stable semantics and P7.3.4 closure receipts. P7.3 CLOSED_BOUNDED_PILOT; retain opt-in local codec/owner only. P7.4.1 specifies the explicit reference one-hop detached review, strict typed JSON intersection, independent ordered occurrence sidecar and pre/post currentness (not atomic publication). Specification CI PENDING; subsequent P7.4.2 test-only prototype, P7.4.3 qualification, P7.4.4 bounded disposition are conditional. OI-10 OPEN, authority HOLD; no production activation, automatic fallback, publication, native cutover, incremental reuse, relocation, main, dependency or timeout change. Q01–Q10/R1–R13 remain open; Q10 deferred, C04–C09 and live graph-tool/SNAP not promoted.
+ [Closure and specification report](AE-46-S1.21-OI-10-R4c.3-P7.4.1-Explicit-Consumer-Route-Specification-51563842312.md).
