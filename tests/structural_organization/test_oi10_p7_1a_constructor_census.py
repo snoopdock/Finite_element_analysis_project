@@ -15643,7 +15643,9 @@ def p732_predecessor_rows():
     path=ROOT/"tests/structural_organization/test_f2b6_cumulative_extraction_gate.py"
     spec=importlib.util.spec_from_file_location("p732_inverse_gate",path)
     gate=importlib.util.module_from_spec(spec);spec.loader.exec_module(gate)
-    rows=gate.restore_rows(gate.tree_rows(),gate.OI10_P7_3_3_ORIGINALS,gate.OI10_P7_3_3_ADDITIONS)
+    rows=gate.restore_rows(gate.tree_rows(),gate.OI10_P7_3_4_ORIGINALS,gate.OI10_P7_3_4_ADDITIONS)
+    assert gate.git_tree(rows)==p734_load()["source"]["tree"]
+    rows=gate.restore_rows(rows,gate.OI10_P7_3_3_ORIGINALS,gate.OI10_P7_3_3_ADDITIONS)
     assert gate.git_tree(rows)==p733_load()["source"]["tree"]
     rows=gate.restore_rows(rows,gate.OI10_P7_3_2_ORIGINALS,gate.OI10_P7_3_2_ADDITIONS)
     assert gate.git_tree(rows)==p732_manifest()["source"]["tree"]
@@ -15950,3 +15952,148 @@ def test_p7_3_3_failed_run_receipt_replay(record_testsuite_property):
         "failed_source_not_promoted":True,"source_pins":m["source_pins"],
         "historical_sources":{k:v[0] for k,v in p733_historical_sources().items()},
         "decision":m["decision"]},sort_keys=True))
+
+
+P734_MANIFEST = 'docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.3.4-Bounded-Pilot-Disposition-51561010591.json'
+P734_SHA256 = 'ef7d5bc11703bfde7fe1629abc6b1bd1f97e3a8a7dcbdaed6acc49fcf9654f05'
+
+
+def p734_load():
+    return p731_load(P734_MANIFEST,P734_SHA256,"ae46/p7.3.4/bounded-pilot-disposition/v1")
+
+
+def test_p7_3_4_consolidated_receipts(record_testsuite_property):
+    m=p734_load()
+    actual={}
+    def collect(name,value):
+        assert name not in actual
+        actual[name]=p36_commitment(name,value)
+    test_p7_3_3_failed_run_receipt_replay(collect)
+    from test_oi10_r4c3p6f3a_packaging_contract import test_exact_packaging_migration
+    test_exact_packaging_migration(collect)
+    assert actual==m["replayed_receipts"]
+    assert m["p732_receipts"]==p733_load()["predecessor_receipts"]
+    assert m["p731_receipts"]==p732_manifest()["predecessor_receipts"]
+    assert m["p732_inverse"]==p733_load()["predecessor_inverse"]
+    assert m["p733_inverse"]=={"oi10_p7_3_3_reconstructed_p7_3_2_tree":p733_load()["source"]["tree"]}
+    accepted={"claim":"bounded single-process fixture qualification, not general resource or backend performance proof",
+        "observations":m["installed_observations"],"semantics":m["installed_semantics"],
+        "source_and_installed_equivalent":True,"wheel_builds_reused":True}
+    assert p36_commitment("oi10_p7_3_3_installed_source_equivalence",json.dumps(accepted,sort_keys=True))==m["accepted_installed_receipt"]
+    for path,oid in (m["runtime_pins"]|m["qualification_pins"]).items():
+        assert git(ROOT,"rev-parse","HEAD:"+path).decode().strip()==oid
+    d=p36_load_manifest(ROOT);e=p13_load_manifest(ROOT);f=p71f3_load_manifest(ROOT)
+    p2=p731_load(P7_2_CLOSURE_MANIFEST,P7_2_CLOSURE_SHA256,"ae46/p7.2/bounded-closure/v1")
+    assert m["retained_counts"]=={"d":len(d["entries"]),"e":len(e["entries"]),
+        "d_e_inverse":len(d["reverse"])+len(e["reverse"]),"f":len(f["summary_receipts"]),
+        "p72":len(p2["receipts"]),"p72_inverse":len(p2["inverse"])}
+    assert m["qualification_status"]==f["qualification_status"]
+    assert m["residual_status"]=={k:v["status"] for k,v in f["residuals"].items()}
+    assert m["other_residuals"]==f["other_residuals"]
+    assert m["source"]["status"]=="passed" and m["source"]["tests"]==3746
+    assert m["source"]["failed"]==m["source"]["skipped"]==0 and m["source"]["engine_tests"]==60
+    assert m["decision"]=={"P7.3":"BOUNDED_PILOT_DISPOSITION_PENDING_CI",
+        "qualified_module":"RETAIN_ADDITIVE_OPT_IN_ONLY","OI10":"OPEN","authority":"HOLD",
+        "production_change_authorized":False,"consumer_activation_authorized":False,
+        "operational_publication_authorized":False,"incremental_reuse_authorized":False,
+        "relocation_authorized":False,"next":"P7.4.1_EXPLICIT_CONSUMER_ROUTE_SPECIFICATION_ONLY"}
+    record_testsuite_property("oi10_p7_3_4_consolidated",json.dumps({
+        "manifest_sha256":P734_SHA256,"source":m["source"],"replayed_receipts":len(actual),
+        "retained_counts":m["retained_counts"],"runtime_pins":len(m["runtime_pins"]),
+        "qualification_pins":len(m["qualification_pins"]),"decision":m["decision"],
+        "qualification_status":m["qualification_status"],"residual_status":m["residual_status"]},sort_keys=True))
+
+
+def test_p7_3_4_source_semantics_replay(tmp_path,record_testsuite_property):
+    # The six-cell prior installed result is accepted evidence; the unchanged
+    # F1 packaging test also re-runs all six cells in this profile. Independently
+    # repeat its exact pinned source probe here and compare only deterministic
+    # semantics, never the prior wall-clock timings.
+    import os
+    import subprocess
+    import sys
+    m=p734_load()
+    path="tests/structural_organization/test_f1_packaging_baseline.py"
+    source=git(ROOT,"show","HEAD:"+path)
+    assert hashlib.sha1(f"blob {len(source)}\0".encode()+source).hexdigest()==m["qualification_pins"][path]
+    module=ast.parse(source)
+    node=next(n for n in module.body if isinstance(n,ast.Assign) and
+              any(isinstance(t,ast.Name) and t.id=="P733_PROBE" for t in n.targets))
+    probe=ast.literal_eval(node.value)
+    environment=tmp_path/"isolated"
+    subprocess.run([sys.executable,"-I","-m","venv","--without-pip",str(environment)],
+                   cwd=tmp_path,check=True,capture_output=True,timeout=60)
+    python=environment/("Scripts/python.exe" if os.name=="nt" else "bin/python")
+    cells={}
+    for order in ("neutral-first","legacy-first"):
+        completed=subprocess.run([str(python),"-I","-c",probe,str(ROOT),order],
+                                 cwd=tmp_path,check=True,capture_output=True,timeout=60)
+        cells[order]=json.loads(completed.stdout)
+        assert cells[order]["semantic"]==m["installed_semantics"]
+        assert cells[order]["elapsed_seconds"]>=0
+    assert len(m["installed_observations"])==6
+    assert set(m["installed_observations"])=={f"{env}/{order}" for env in
+        ("source","direct-wheel","rebuilt-wheel") for order in cells}
+    record_testsuite_property("oi10_p7_3_4_semantics_replay",json.dumps({
+        "manifest_sha256":P734_SHA256,"accepted_installed_cells":6,
+        "replayed_source_cells":2,"stable_semantics":m["installed_semantics"],
+        "timings_compared":False,"installed_matrix_reexecuted_by_f1":True},sort_keys=True))
+
+
+P734_GATES=("explicit_review_only","stable_canonical_handoff","owner_token_scope",
+    "finite_query_budget","legacy_contract_admissible","typed_occurrence_correspondence",
+    "pre_post_currentness","no_publication_or_reuse")
+
+
+def p734_proposal_disposition(request,gates):
+    """Test-only predicate of a future specification, not a runtime route."""
+    if type(request) is not dict or set(request)!={"route","mode","root","direction","depth","steps","visited","relations"}:
+        return "REFUSE_ROUTE"
+    if (type(request["route"]) is not str or request["route"]!="reference_one_hop"
+            or type(request["mode"]) is not str or request["mode"]!="detached_review_only"
+            or type(request["root"]) is not str or not request["root"].strip()
+            or type(request["direction"]) is not str or request["direction"]!="outgoing"
+            or type(request["depth"]) is not int or request["depth"]!=1
+            or type(request["steps"]) is not int or not 1<=request["steps"]<=128
+            or type(request["visited"]) is not int or not 1<=request["visited"]<=129
+            or request["relations"] is not None):
+        return "REFUSE_ROUTE"
+    if type(gates) is not dict or set(gates)!=set(P734_GATES):
+        return "REFUSE_GATE_SHAPE"
+    if any(gates[k] is not True for k in P734_GATES):
+        return "HOLD"
+    return "ELIGIBLE_FUTURE_SPECIFICATION_ONLY"
+
+
+def test_p7_3_4_proposed_consumer_boundary(record_testsuite_property):
+    from itertools import product
+    m=p734_load(); proposal=m["future_route"]
+    assert proposal["consumer"]=="audit_engine.semantic_audit.graph.analysis.traversal.GraphTraversalEngine.walk"
+    assert proposal["source_path"]=="audit_engine/semantic_audit/graph/analysis/traversal.py"
+    assert proposal["source_blob"]==m["runtime_pins"][proposal["source_path"]]
+    assert proposal["gates"]==list(P734_GATES)
+    request=proposal["request"]; outcomes=Counter()
+    for bits in product((False,True),repeat=len(P734_GATES)):
+        gates=dict(zip(P734_GATES,bits))
+        result=p734_proposal_disposition(request,gates)
+        assert result==("ELIGIBLE_FUTURE_SPECIFICATION_ONLY" if all(bits) else "HOLD")
+        outcomes[result]+=1
+    assert outcomes=={"HOLD":255,"ELIGIBLE_FUTURE_SPECIFICATION_ONLY":1}
+    good=dict.fromkeys(P734_GATES,True)
+    for k in good:
+        missing=dict(good);missing.pop(k)
+        assert p734_proposal_disposition(request,missing)=="REFUSE_GATE_SHAPE"
+        assert p734_proposal_disposition(request,dict(good,**{k:1}))=="HOLD"
+    bad=[dict(request,route=x) for x in ("default","native","publish","persist","incremental_reuse")]
+    bad += [dict(request,root=" "),dict(request,root=None),dict(request,mode="operational"),dict(request,direction="both"),dict(request,depth=True),
+            dict(request,depth=2),dict(request,steps=True),dict(request,steps=0),dict(request,steps=129),
+            dict(request,visited=False),dict(request,visited=0),dict(request,visited=130),dict(request,relations=[])]
+    for case in bad:
+        assert p734_proposal_disposition(case,good)=="REFUSE_ROUTE"
+    assert p734_proposal_disposition(dict(request,steps=1,visited=1),good)=="ELIGIBLE_FUTURE_SPECIFICATION_ONLY"
+    assert p734_proposal_disposition(dict(request,steps=128,visited=129),good)=="ELIGIBLE_FUTURE_SPECIFICATION_ONLY"
+    record_testsuite_property("oi10_p7_3_4_future_route",json.dumps({
+        "manifest_sha256":P734_SHA256,"consumer":proposal["consumer"],"gates":outcomes,
+        "route_refusals":len(bad),"missing_or_typed_gate_controls":16,
+        "finite_request_boundary_controls":2,"runtime_route_implemented":False,
+        "publication_or_activation_authorized":False},sort_keys=True))
