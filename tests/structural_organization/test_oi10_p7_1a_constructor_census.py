@@ -15643,7 +15643,9 @@ def p732_predecessor_rows():
     path=ROOT/"tests/structural_organization/test_f2b6_cumulative_extraction_gate.py"
     spec=importlib.util.spec_from_file_location("p732_inverse_gate",path)
     gate=importlib.util.module_from_spec(spec);spec.loader.exec_module(gate)
-    rows=gate.restore_rows(gate.tree_rows(),gate.OI10_P7_4_2_ORIGINALS,gate.OI10_P7_4_2_ADDITIONS)
+    rows=gate.restore_rows(gate.tree_rows(),gate.OI10_P7_4_3_ORIGINALS,gate.OI10_P7_4_3_ADDITIONS)
+    assert gate.git_tree(rows)==p743_load()["source"]["tree"]
+    rows=gate.restore_rows(rows,gate.OI10_P7_4_2_ORIGINALS,gate.OI10_P7_4_2_ADDITIONS)
     assert gate.git_tree(rows)==p742_load()["source"]["tree"]
     rows=gate.restore_rows(rows,gate.OI10_P7_4_1_ORIGINALS,gate.OI10_P7_4_1_ADDITIONS)
     assert gate.git_tree(rows)==p741_load()["source"]["tree"]
@@ -16533,3 +16535,268 @@ def test_p7_4_2_effect_refusals(monkeypatch,record_testsuite_property):
     record_testsuite_property("oi10_p7_4_2_effect_refusals",json.dumps({
         "manifest_sha256":P742_SHA256,"correspondence_refusals":2,"stale_result_refusals":1,
         "reference_calls":calls,"fallback_or_retry":False,"publication":False},sort_keys=True))
+
+
+P743_MANIFEST = 'docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.4.3-Independent-Detached-Qualification-51583719670.json'
+P743_SHA256 = '1302fd3cbc3eac7cb35124ccbe062fbf30a687890791e209f67991af55bf001b'
+
+
+def p743_load():
+    return p731_load(P743_MANIFEST,P743_SHA256,"ae46/p7.4.3/independent-detached-qualification/v1")
+
+
+def test_p7_4_3_accepted_prototype_receipts(tmp_path,monkeypatch,record_testsuite_property):
+    m=p743_load(); prior=p742_load(); actual={}
+    def collect(name,value):
+        assert name not in actual
+        actual[name]=p36_commitment(name,value)
+    test_p7_4_2_specification_receipts(tmp_path,collect)
+    test_p7_4_2_detached_success(collect)
+    # Isolate each monkeypatch case: its patched bindings must not escape.
+    with monkeypatch.context() as mp:
+        test_p7_4_2_preflight_refusals(mp,collect)
+    with monkeypatch.context() as mp:
+        test_p7_4_2_effect_refusals(mp,collect)
+    assert actual==m["prototype_receipts"]
+    assert m["prototype_inverse"]=={"oi10_p7_4_2_reconstructed_p7_4_1_tree":prior["source"]["tree"]}
+    assert m["prior_manifest_sha256"]==P742_SHA256
+    for key in ("contract","retained_counts","runtime_pins","qualification_pins","qualification_status","residual_status","other_residuals"):
+        assert m[key]==prior[key]
+    assert m["source"]["tests"]==3756 and m["source"]["engine_tests"]==60
+    assert m["source"]["failed"]==m["source"]["skipped"]==0
+    assert m["decision"]["P7.4.2"]=="ACCEPTED_TEST_ONLY_PROTOTYPE"
+    assert m["decision"]["authority"]=="HOLD" and m["decision"]["OI10"]=="OPEN"
+    assert all(v is False for k,v in m["decision"].items() if k.endswith("_authorized"))
+    record_testsuite_property("oi10_p7_4_3_prototype_replay",json.dumps({
+        "manifest_sha256":P743_SHA256,"source":m["source"],"decision":m["decision"],
+        "replayed_receipts":len(actual),"retained_counts":m["retained_counts"]},sort_keys=True))
+
+
+def p743_owner(nodes,edges,lineage="p743-fixture"):
+    from graph_engine.model import semantic_graph as model
+    from graph_engine.model import versioned_snapshot as wire
+    graph_type=getattr(model,"SemanticGraph"); node_type=getattr(model,"SemanticNode"); edge_type=getattr(model,"SemanticEdge")
+    graph=graph_type([node_type(*r) for r in nodes],[edge_type(*r) for r in edges])
+    return wire.SnapshotRegistry().open(lineage,wire.encode_working_graph(graph))
+
+
+def p743_canonical(value):
+    # Independent byte comparison; Python equality conflates bool/int/float.
+    return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":"),allow_nan=False).encode("utf-8")
+
+
+def p743_expected(nodes,edges,order,root,step_cap,visit_cap):
+    """Independent fixture oracle: order supplied by fixture construction,
+    not by sorting the prototype's graph, not by calling its oracle.
+    """
+    import hashlib
+    node_records=[{"id":n[0],"type":n[1],"attributes":n[2],"metadata":n[3]} for n in nodes]
+    edge_records=[{"source":e[0],"target":e[1],"relation":e[2],"attributes":e[3],"metadata":e[4]} for e in edges]
+    def digest(kind,payload,n):
+        return kind+":"+hashlib.sha256(p743_canonical(payload)).hexdigest()[:n]
+    graph_id=digest("graph",{"nodes":sorted(node_records,key=lambda r:(r["id"],r["type"],p743_canonical(r))),
+        "edges":sorted(edge_records,key=lambda r:(r["source"],r["target"],r["relation"],p743_canonical(r)))},32)
+    seen={root}; steps=[]; ordinals=[]; hits={}; evidence={}; reason=None
+    for i in order:
+        if len(steps)==step_cap:
+            reason="max_traversal_steps";break
+        row=edges[i]; eid=digest("edge",edge_records[i],24)
+        step={"source_id":row[0],"target_id":row[1],"relation_type":row[2],
+              "traversed_from":root,"traversed_to":row[1],"depth":1,"evidence_id":eid}
+        steps.append(step);ordinals.append(i)
+        evidence[eid]={"evidence_id":eid,"subject_id":row[0],"object_id":row[1],"predicate":row[2],
+                       "verification_status":"observed","source_kind":"semantic_edge",
+                       "provenance":{"edge_attributes":row[3],"edge_metadata":row[4]}}
+        if row[1] not in seen:
+            if len(seen)==visit_cap:
+                reason="max_visited_nodes";break
+            seen.add(row[1]);hits[row[1]]={"node_id":row[1],"depth":1,"path":[step]}
+    return {"start_node":root,"direction":"outgoing","graph_fingerprint":graph_id,
+            "steps":steps,"hits":[hits[k] for k in sorted(hits)],
+            "evidence":[evidence[k] for k in sorted(evidence)],"visited_nodes":sorted(hits),
+            "examined_edges":len(steps),"stop_reason":reason,"truncated":reason is not None},ordinals
+
+
+def p743_assert_case(owner,nodes,edges,order,root,steps,vis):
+    captured=owner.capture()
+    req=dict(p743_load()["contract"]["request"],root=root,steps=steps,visited=vis)
+    expected,ordinals=p743_expected(nodes,edges,order,root,steps,vis)
+    got=p742_detached_review(owner,captured.version,req)
+    assert got["disposition"]=="DETACHED_REVIEW_ONLY"
+    assert set(got)=={"disposition","version","request","legacy_result","step_occurrences"}
+    assert got["version"] is captured.version and p743_canonical(got["request"])==p743_canonical(req)
+    assert [i for v,i in got["step_occurrences"]]==ordinals and all(v is captured.version for v,i in got["step_occurrences"])
+    res=got["legacy_result"]
+    # Independent observation of public fields, not p742_result_projection.
+    observed={"start_node":res.start_node,"direction":res.direction.value,"graph_fingerprint":res.graph_fingerprint,
+              "steps":[s.to_dict() for s in res.steps],"hits":[h.to_dict() for h in res.hits],
+              "evidence":[e.to_dict() for e in res.evidence],"visited_nodes":list(res.visited_nodes),
+              "examined_edges":res.examined_edges,"stop_reason":res.stop_reason,"truncated":res.truncated}
+    assert p743_canonical(observed)==p743_canonical(expected)
+    assert owner.capture() is captured
+    return expected,ordinals
+
+
+def test_p7_4_3_permutation_qualification(record_testsuite_property):
+    from itertools import permutations,product
+    nodes=[["d","concept",{},{}],["c","concept",{},{}],["a","concept",{"typed":[True,1,1.0,-0.0]},{}],["b","concept",{},{}]]
+    rows=[["a","b","Z",{"v":1},{}],["a","a","LOOP",{},{}],
+          ["a","b","Z",{"v":1},{}],["a","b","Z",{"v":True},{}]]
+    counts=Counter();graph_ids=set();digests=set();ordinal_sequences=set();observations=[]
+    for perm in permutations(range(4)):
+        # Independently supplied order: self-loop, all stable b occurrences,
+        # then c. Incoming and second-hop edges can never be examined.
+        edges=[rows[i] for i in perm]+[["a","c","A",{},{}],["d","a","R",{},{}],["b","d","R",{},{}]]
+        order=[perm.index(1)]+[i for i,tag in enumerate(perm) if tag!=1]+[4]
+        owner=p743_owner(nodes,edges)
+        digests.add(owner.capture().version.digest)
+        for steps,vis in product((1,2,4,128),(1,2,129)):
+            result,ordinals=p743_assert_case(owner,nodes,edges,order,"a",steps,vis)
+            counts[result["stop_reason"] or "complete"]+=1
+            graph_ids.add(result["graph_fingerprint"])
+            if steps==128 and vis==129:
+                ordinal_sequences.add(tuple(ordinals))
+                observations.append((perm,ordinals,[x["evidence_id"] for x in result["steps"]]))
+    assert sum(counts.values())==288 and len(graph_ids)==1 and len(digests)==12 and len(ordinal_sequences)==4
+    record_testsuite_property("oi10_p7_4_3_permutation_qualification",json.dumps({
+        "manifest_sha256":P743_SHA256,"cases":sum(counts.values()),"outcomes":counts,
+        "distinct_snapshot_digests":len(digests),"distinct_legacy_graph_ids":len(graph_ids),
+        "distinct_full_ordinal_sequences":len(ordinal_sequences),"full_cases":observations,
+        "occurrence_limitation":"derived correspondence, not internal kernel ordinal attestation for indistinguishable duplicates"},sort_keys=True))
+
+
+def test_p7_4_3_exact_caps_and_revision(record_testsuite_property):
+    import time
+    nodes=[["a","concept",{},{}]]+[[f"n{i:03d}","concept",{},{}] for i in range(129)]
+    rows=[["a",f"n{i:03d}","R",{},{}] for i in range(129)]
+    cases=[(0,128,129,None,0),(128,128,129,None,128),(129,128,129,"max_traversal_steps",128),
+           (128,128,128,"max_visited_nodes",128),(129,1,1,"max_visited_nodes",1)]
+    observations=[];started=time.perf_counter()
+    for size,steps,vis,reason,count in cases:
+        # Reverse physical order, known ascending label order independently.
+        edges=list(reversed(rows[:size])); order=list(reversed(range(size))); owner=p743_owner(nodes,edges)
+        before=owner.capture()
+        result,ordinals=p743_assert_case(owner,nodes,edges,order,"a",steps,vis)
+        assert result["stop_reason"]==reason and result["examined_edges"]==count
+        # Same bytes at next revision preserve the semantic result, not token.
+        after=owner.commit(before.version,1,before.raw)
+        assert after.version is not before.version and after.version.digest==before.version.digest
+        req=dict(p743_load()["contract"]["request"],steps=steps,visited=vis)
+        assert p742_detached_review(owner,before.version,req)=={"disposition":"REFUSE_STALE_OR_FOREIGN"}
+        repeat,repeat_ordinals=p743_assert_case(owner,nodes,edges,order,"a",steps,vis)
+        assert p743_canonical(repeat)==p743_canonical(result) and repeat_ordinals==ordinals
+        observations.append({"edges":size,"steps":steps,"visited":vis,"reason":reason,"examined":count,"wire_bytes":len(after.raw)})
+    elapsed=time.perf_counter()-started
+    assert elapsed>=0
+    # Resource observation is recorded separately from deterministic semantics.
+    record_testsuite_property("oi10_p7_4_3_exact_caps_revision",json.dumps({
+        "manifest_sha256":P743_SHA256,"cells":observations,"old_token_refusals":5,
+        "same_bytes_new_revision_controls":5},sort_keys=True))
+    record_testsuite_property("oi10_p7_4_3_resource_observation",json.dumps({
+        "manifest_sha256":P743_SHA256,"elapsed_seconds":elapsed,
+        "measured_scope":"five fixtures twice plus five stale-token refusals; no capacity claim"},sort_keys=True))
+
+
+def test_p7_4_3_correspondence_faults(monkeypatch,record_testsuite_property):
+    from dataclasses import replace
+    import hashlib
+    from audit_engine.semantic_audit.graph.analysis import traversal as traversal_module
+    _,owner=p742_fixture(); snap=owner.capture(); req=p743_load()["contract"]["request"]
+    reference=traversal_module.GraphTraversalEngine; original=reference.walk
+    calls=[]
+    def changed_steps(res): return replace(res,steps=tuple(reversed(res.steps)))
+    def changed_hits(res): return replace(res,hits=())
+    def changed_evidence(res): return replace(res,evidence=res.evidence[:-1])
+    def changed_fingerprint(res): return replace(res,graph_fingerprint="graph:wrong")
+    def changed_stop(res): return replace(res,truncated=True,stop_reason="max_visited_nodes")
+    def changed_type(res):
+        # Result field value equality alone would accept bool in place of int.
+        evidence=next(e for e in res.evidence if type(e.provenance["edge_attributes"].get("v")) is int)
+        evidence.provenance["edge_attributes"]["v"]=True
+        return res
+    for change in (changed_steps,changed_hits,changed_evidence,changed_fingerprint,changed_stop,changed_type):
+        def wrong(self,*args,**kw):
+            calls.append(change.__name__)
+            return change(original(self,*args,**kw))
+        with monkeypatch.context() as mp:
+            mp.setattr(reference,"walk",wrong)
+            assert p742_detached_review(owner,snap.version,req)=={"disposition":"REFUSE_CORRESPONDENCE"}
+    def mutate_graph(self,*args,**kw):
+        calls.append("mutated_graph")
+        result=original(self,*args,**kw)
+        self.graph.nodes[0].attributes["changed"]=True
+        return result
+    with monkeypatch.context() as mp:
+        mp.setattr(reference,"walk",mutate_graph)
+        assert p742_detached_review(owner,snap.version,req)=={"disposition":"REFUSE_CORRESPONDENCE"}
+    # Force only edge-record hash collisions; snapshot/graph hashes unchanged.
+    real_sha=hashlib.sha256
+    class EdgeDigest:
+        def hexdigest(self):return "0"*64
+    def collision(data=b"",*args,**kw):
+        if type(data) is bytes:
+            try: value=json.loads(data)
+            except (ValueError,UnicodeError): value=None
+            if type(value) is dict and set(value)=={"source","target","relation","attributes","metadata"}:
+                return EdgeDigest()
+        return real_sha(data,*args,**kw)
+    def unexpected(*args,**kw):
+        calls.append("unexpected_collision_effect")
+        raise AssertionError("collision must refuse before effect")
+    with monkeypatch.context() as mp:
+        mp.setattr(hashlib,"sha256",collision)
+        mp.setattr(reference,"walk",unexpected)
+        assert p742_detached_review(owner,snap.version,req)=={"disposition":"REFUSE_CORRESPONDENCE"}
+    assert calls==["changed_steps","changed_hits","changed_evidence","changed_fingerprint","changed_stop","changed_type","mutated_graph"]
+    assert owner.capture() is snap
+    record_testsuite_property("oi10_p7_4_3_correspondence_faults",json.dumps({
+        "manifest_sha256":P743_SHA256,"refusals":8,"effect_calls":calls,"collision_effect_calls":0,
+        "forced_collision_not_natural":True,"fallback_or_publication":False},sort_keys=True))
+
+
+def test_p7_4_3_concurrent_version_fence(monkeypatch,record_testsuite_property):
+    from threading import Event,Thread
+    from audit_engine.semantic_audit.graph.analysis import traversal as traversal_module
+    _,owner=p742_fixture(); snap=owner.capture(); req=p743_load()["contract"]["request"]
+    reference=traversal_module.GraphTraversalEngine; original=reference.walk
+    arrived=Event();committed=Event();errors=[];calls=[]
+    def advance():
+        try:
+            if not arrived.wait(5):raise AssertionError("reference did not arrive")
+            owner.commit(snap.version,1,snap.raw)
+        except Exception as exc:
+            errors.append(str(exc))
+        finally:
+            committed.set()
+    def effect(self,*args,**kw):
+        calls.append("walk")
+        result=original(self,*args,**kw)
+        arrived.set()
+        if not committed.wait(5):raise AssertionError("owner commit did not finish")
+        return result
+    worker=Thread(target=advance,daemon=True);worker.start()
+    try:
+        with monkeypatch.context() as mp:
+            mp.setattr(reference,"walk",effect)
+            got=p742_detached_review(owner,snap.version,req)
+    finally:
+        arrived.set()
+        worker.join(timeout=6)
+    assert not worker.is_alive() and not errors and calls==["walk"]
+    assert got=={"disposition":"REFUSE_STALE_RESULT"}
+    current=owner.capture();assert current.version.revision==1 and current.raw==snap.raw
+    assert p742_detached_review(owner,current.version,req)["disposition"]=="DETACHED_REVIEW_ONLY"
+    # Check post-capture failure separately; never return a partial result.
+    capture=owner.capture; reads=[]
+    def failed_capture():
+        reads.append(True)
+        if len(reads)==2:raise RuntimeError("controlled post-capture failure")
+        return capture()
+    with monkeypatch.context() as mp:
+        mp.setattr(owner,"capture",failed_capture)
+        assert p742_detached_review(owner,current.version,req)=={"disposition":"REFUSE_STALE_RESULT"}
+    assert len(reads)==2
+    record_testsuite_property("oi10_p7_4_3_concurrent_fence",json.dumps({
+        "manifest_sha256":P743_SHA256,"synchronized_concurrent_revision_refusal":True,
+        "post_capture_failure_refusal":True,"new_revision_review":True,"effect_calls":len(calls),
+        "atomic_publication_claim":False},sort_keys=True))
