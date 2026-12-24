@@ -1,0 +1,75 @@
+{
+  "schema": "ae46/p7.3.1/pilot-specification/v1",
+  "closure_sha256": "440c1d1b6598fa41a6a38396c3b91f2dc4c7ddf84c70f068a29d7e9759c88e3c",
+  "entry": {
+    "new_module": "graph_engine/model/versioned_snapshot.py",
+    "existing_files_pinned": {
+      "graph_engine/model/semantic_graph.py": "b174b838bec42b8a34f721afc0b52ee8824dd975",
+      "graph_engine/model/snapshot_integrity.py": "c2ce596f2b3c5cfe38a82df91fbab98576946506",
+      "graph_engine/model/__init__.py": "9f038d871d3590d30b7256b08a5c5950ac70395f",
+      "pyproject.toml": "544652a120410c415c21924aa74bf6bd1e895661"
+    },
+    "dependency_direction": "stdlib and graph_engine.model.semantic_graph only; no audit_engine/native/test imports",
+    "consumer_activation": false,
+    "legacy_namespace_unchanged": true,
+    "scope": "additive opt-in neutral local codec and in-memory owner only"
+  },
+  "contract": {
+    "wire": "canonical tagged ordered JSON ASCII; Unicode scalar strings; exact values without normalization",
+    "digest_domain": "graph-engine/ordered-snapshot/v1\\0",
+    "limits": {
+      "depth": 16,
+      "values": 4096,
+      "integer_bits": 4096,
+      "bytes": 262144
+    },
+    "api": [
+      "encode_working_graph",
+      "decode_graph",
+      "SnapshotVersion",
+      "VersionedSnapshot",
+      "SnapshotRegistry.open",
+      "SnapshotOwner.capture",
+      "SnapshotOwner.checkout",
+      "SnapshotOwner.commit"
+    ],
+    "handoff": "stable source under explicit caller responsibility; no inferred stability, direct borrowed graph owner admission refused",
+    "issuer": "one owner per lineage per registry; exact current revision retry with last parent; next revision CAS; detached working copies",
+    "failure": "typed refusal, no state change, no silent fallback",
+    "rollback": "no default callers; exact inverse removes additive module and tests/docs only if needed; preserve prior source and receipts"
+  },
+  "entry_gates": [
+    "specification_accepted",
+    "baseline_exact",
+    "additive_neutral_scope",
+    "rollback_defined",
+    "no_default_route_change",
+    "stable_handoff_explicit",
+    "independent_oracle_planned",
+    "resource_bounds_fixed"
+  ],
+  "phases": [
+    [
+      "P7.3.2",
+      "Additive neutral module candidate; no existing consumer cutover"
+    ],
+    [
+      "P7.3.3",
+      "Independent implementation, packaging and compatibility qualification; bounded computational evidence"
+    ],
+    [
+      "P7.3.4",
+      "Pilot disposition; explicit consumer opt-in proposal or targeted correction"
+    ]
+  ],
+  "decision": {
+    "OI10": "OPEN",
+    "authority": "HOLD",
+    "production_change_authorized": false,
+    "consumer_activation_authorized": false,
+    "relocation_authorized": false,
+    "incremental_reuse_authorized": false,
+    "next": "P7.3.2",
+    "conditional": "specification CI accepted and entry gates satisfied; additive candidate only"
+  }
+}

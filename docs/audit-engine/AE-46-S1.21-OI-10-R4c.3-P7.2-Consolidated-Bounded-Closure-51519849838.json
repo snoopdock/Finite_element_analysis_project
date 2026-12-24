@@ -1,0 +1,224 @@
+{
+  "schema": "ae46/p7.2/bounded-closure/v1",
+  "accepted": {
+    "run": 51519849838,
+    "job": 159220837720,
+    "artifact": 17741925477,
+    "commit": "0a13735d34a9fec23369f1a414543ad6646bb3f7",
+    "tree": "cfc2ee12602e087b6cbca0c96338f0dc70862016",
+    "engine": "ab463540b2871d3f6cbde1346bf3f32894cac41c",
+    "profile": "G3.0.115",
+    "outer_sha256": "198887fb2d3fc854439919aec1a358e49050df7482c6f197feee4c0f9e4fe07a",
+    "bundle_sha256": "e3b8236102d535028ce4683d5baf76fc41e7e0909c359d25088ef29ab78ccb52",
+    "report_sha256": "a08d766a9080a5de0487c45b1f77796be427493c0ab01703a17e76eb2061b2fc",
+    "counts": {
+      "targeted": 3734,
+      "independent": 60,
+      "leaves": 3001,
+      "properties": 2925
+    },
+    "junit_seconds": 381.92
+  },
+  "phases": [
+    [
+      "P7.2.1",
+      51406859468,
+      "5f2ea86668f8a5490233a2b584944788ff9dd7f8",
+      3715
+    ],
+    [
+      "P7.2.2",
+      51410413739,
+      "e66df7cbf22795566f46c79e2fc7704591c72717",
+      3720
+    ],
+    [
+      "P7.2.3",
+      51515610496,
+      "cb3d8d96e4a7b5436daed54cea1e24d67c630966",
+      3724
+    ],
+    [
+      "P7.2.4",
+      51517610966,
+      "94daff0b5d744f72cfa46c70fcbb99b4fc0132af",
+      3729
+    ],
+    [
+      "P7.2.5",
+      51519849838,
+      "0a13735d34a9fec23369f1a414543ad6646bb3f7",
+      3734
+    ]
+  ],
+  "receipts": {
+    "oi10_p7_2_1_reference_contract": {
+      "kind": "json",
+      "bytes": 1086,
+      "sha256": "022532f923d51396ae05a579182cea860cfebbcf47ddcae7e75c547c5cad8ae1"
+    },
+    "oi10_p7_2_2_refinement_contract": {
+      "kind": "json",
+      "bytes": 2655,
+      "sha256": "7c0410d454fd545bcbe11400a53e024b6e75f20fda37be5c34bb0294f26c0f91"
+    },
+    "oi10_p7_2_2_consumer_ownership": {
+      "kind": "json",
+      "bytes": 169,
+      "sha256": "27e16c779252d6965fd7b1375f2a8a92d87f48f53e3dfd872873c93449dc5f8e"
+    },
+    "oi10_p7_2_2_adapter_correspondence": {
+      "kind": "json",
+      "bytes": 494,
+      "sha256": "9f5f2288c8d34f3cf52e7556f9a14dbe0e560986217698a84af844fddbf6dec7"
+    },
+    "oi10_p7_2_3_design_disposition": {
+      "kind": "json",
+      "bytes": 2005,
+      "sha256": "7ae4211184da12e3b6f91cf0cf08ec658ae9ccdf2599bfa58920188a5166a9f2"
+    },
+    "oi10_p7_2_3_torn_observation": {
+      "kind": "json",
+      "bytes": 232,
+      "sha256": "d3b7280a00812149b8da96b9fd0c01e994ed7ebef56e733908f0d75f147f9219"
+    },
+    "oi10_p7_2_3_revision_context_gap": {
+      "kind": "json",
+      "bytes": 231,
+      "sha256": "5d75810eb05b9a406066dda90b1148af44acb9734d7b5b6e73944b1f6c0dd80b"
+    },
+    "oi10_p7_2_3_admission_truth_table": {
+      "kind": "json",
+      "bytes": 11280,
+      "sha256": "b9995602922f18be46dc3699c64c9fb2ff7f047a2c683761821f5f8c1615a642"
+    },
+    "oi10_p7_2_4_prototype_scope": {
+      "kind": "json",
+      "bytes": 1299,
+      "sha256": "c80558bd62839c04e94d3635a14ac316dfd41733aa8f5eb3aae9250ee93ee510"
+    },
+    "oi10_p7_2_4_owned_state": {
+      "kind": "json",
+      "bytes": 264,
+      "sha256": "c377808b78ec8410a3e31a20d39172afb9bfccede2a9abdd61aebad759df9f03"
+    },
+    "oi10_p7_2_4_revision_cas": {
+      "kind": "json",
+      "bytes": 311,
+      "sha256": "cdc44331bc2a7ca8955da9e7fad2c307bf175658533ee7515078886f328b2162"
+    },
+    "oi10_p7_2_4_coordinated_capture": {
+      "kind": "json",
+      "bytes": 212,
+      "sha256": "e8c4933651ab6eec6d6269af195a51aa783ba6a712ce2f0b6a509556811ee1ab"
+    },
+    "oi10_p7_2_4_competing_writers": {
+      "kind": "json",
+      "bytes": 172,
+      "sha256": "a6f98936f68539190a22cc1e0683ea663e5ecda4e3a4417991404feb5e35599b"
+    },
+    "oi10_p7_2_5_adapter_disposition": {
+      "kind": "json",
+      "bytes": 1692,
+      "sha256": "0146ed4e0701fbcf5988c80a7ab2ee91dac8dc33f20cb643cdf233e405422d93"
+    },
+    "oi10_p7_2_5_native_walk": {
+      "kind": "json",
+      "bytes": 162,
+      "sha256": "afca10759af9fc77ebc76bde2db1ae3c00836f5f9775a91dce572db7b71c6cf2"
+    },
+    "oi10_p7_2_5_row_refusal": {
+      "kind": "json",
+      "bytes": 258,
+      "sha256": "3e07ab3e6d628de96364bfcbc98de1dee5998078b64345807b3dddb6fb4121d3"
+    },
+    "oi10_p7_2_5_native_drift_cleanup": {
+      "kind": "json",
+      "bytes": 398,
+      "sha256": "7b73823d3edd0b50a7414c27ee013e4eadc658e8d7117f052498ba8b4a6f2a9c"
+    },
+    "oi10_p7_2_5_currentness": {
+      "kind": "json",
+      "bytes": 415,
+      "sha256": "f7edcbea6db9a1935de6aaf4f494dc2e6f84e7cce03da6ac21b803f45df5211a"
+    }
+  },
+  "inverse": {
+    "oi10_p7_2_5_reconstructed_p7_2_4_tree": "3eb215db0864d171c1170dc786b40de18c436830",
+    "oi10_p7_2_4_reconstructed_p7_2_3_tree": "d6ebb881fcfc5be859368d0842ea1a6a7e3c5763",
+    "oi10_p7_2_3_reconstructed_p7_2_2_tree": "6228649c843b075bb5ed10ff69d0618e0d67af6a",
+    "oi10_p7_2_2_reconstructed_p7_2_1_tree": "a9fde388437ad196a9f60423c87300ec66246aa4",
+    "oi10_p7_2_1_reconstructed_lineage_tree": "edb102cb3a84346b6d9695bf76846cf9d8fd42b5"
+  },
+  "source_pins": {
+    "audit_engine/semantic_audit/graph/analysis/engine.py": "8f45666ca9423bc621026a464022da0d3e4ce636",
+    "audit_engine/semantic_audit/graph/analysis/identity.py": "d98d7c832a49bd1f1fe0f172186d448c796244be",
+    "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "b004a3671501be2e4a8a39841a22eea3588e5fc9",
+    "audit_engine/semantic_audit/graph/persistent_domain_state.py": "fd53ea65201ed5c8e87ffa893378a6ca0c4f837a",
+    "graph_engine/model/edge_projection.py": "b0ca1dcc0cf584609277683293964a08f5b219f9",
+    "graph_engine/model/semantic_graph.py": "b174b838bec42b8a34f721afc0b52ee8824dd975",
+    "graph_engine/model/snapshot_integrity.py": "c2ce596f2b3c5cfe38a82df91fbab98576946506",
+    "audit_engine/semantic_audit/graph/analysis/canonical_capture.py": "b0bd4fafeb9c583c3dac77e076206b8dedddd765",
+    "audit_engine/semantic_audit/graph/analysis/evidence.py": "0f3ad4ed9a9ea29af99c6e71bfa1a36f5bba0ee2",
+    "audit_engine/semantic_audit/graph/analysis/ordered_capture.py": "669e3ccef1d456b5b11f665a866fb811ff0804ee",
+    "audit_engine/semantic_audit/graph/analysis/traversal.py": "7a78668b4c8e18375448d03381c433e32f91f7fd",
+    "audit_engine/semantic_audit/graph/backend/igraph_adapter.py": "e0632fa6ecab44d39faba111d78723dd315cc571",
+    "audit_engine/semantic_audit/graph/backend/networkx_adapter.py": "3b770bc3fb54820cd4190114e0fc8eab39003f93",
+    "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "0756c30e62bc05a600f4fc5d467885975e457dc2",
+    "audit_engine/semantic_audit/graph/backend/optional_backend_support.py": "b20807023eaf0b1d71c1c21a1c5dfdf8f59ac16d",
+    "audit_engine/semantic_audit/graph/backend/scipy_adapter.py": "023b66efe032f5878919c4789404e5d83a19edeb",
+    "graph_engine/algorithms/bounded_traversal.py": "8c20fdca919402b10226e01467889d90967ca8d1"
+  },
+  "qualification_status": {
+    "Q01": "OPEN",
+    "Q02": "OPEN",
+    "Q03": "OPEN",
+    "Q04": "OPEN",
+    "Q05": "OPEN",
+    "Q06": "OPEN",
+    "Q07": "OPEN",
+    "Q08": "OPEN",
+    "Q09": "OPEN",
+    "Q10": "OPEN_DEFERRED"
+  },
+  "residual_status": {
+    "R1": "OPEN",
+    "R2": "OPEN",
+    "R3": "OPEN",
+    "R4": "OPEN",
+    "R5": "OPEN",
+    "R6": "OPEN",
+    "R7": "OPEN",
+    "R8": "OPEN",
+    "R9": "OPEN",
+    "R10": "OPEN",
+    "R11": "OPEN",
+    "R12": "OPEN",
+    "R13": "OPEN"
+  },
+  "other_residuals": [
+    "ITERABLE-CONTRACT",
+    "live_graph_tool",
+    "live_SNAP",
+    "unresolved_import_binding_and_dynamic_dispatch",
+    "native_worker_and_descendant_cleanup",
+    "computational_480_600",
+    "Node_infrastructure"
+  ],
+  "exit": {
+    "C01": "BOUNDED_TEST_PROTOTYPE_ACCEPTED",
+    "C02": "BOUNDED_TEST_PROTOTYPE_ACCEPTED",
+    "C03": "BOUNDED_THREE_BACKEND_ONE_HOP_PROTOTYPE_ACCEPTED",
+    "production": "NOT_AUTHORIZED",
+    "operational": "NOT_ESTABLISHED"
+  },
+  "decision": {
+    "P7_2": "CLOSED_BOUNDED_PROTOTYPE",
+    "OI10": "OPEN",
+    "authority": "HOLD",
+    "production_change_authorized": false,
+    "relocation_authorized": false,
+    "incremental_reuse_authorized": false,
+    "next": "P7.3.1"
+  }
+}

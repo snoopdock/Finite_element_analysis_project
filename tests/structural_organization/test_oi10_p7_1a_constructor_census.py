@@ -15477,3 +15477,146 @@ def test_p7_2_5_stale_foreign_and_mid_operation_refusal(record_testsuite_propert
     record_testsuite_property("oi10_p7_2_5_currentness",json.dumps({
         "cells":cells,"same_bytes_new_revision_stale":True,"native_work_executed_before_post_refusal":True,
         "no_atomic_publication_guarantee":True},sort_keys=True))
+
+
+# P7.2 bounded closure and P7.3.1 production pilot specification.
+P7_2_CLOSURE_MANIFEST = "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.2-Consolidated-Bounded-Closure-51519849838.json"
+P7_2_CLOSURE_SHA256 = "440c1d1b6598fa41a6a38396c3b91f2dc4c7ddf84c70f068a29d7e9759c88e3c"
+P7_3_1_MANIFEST = "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.3.1-Pilot-Specification-51519849838.json"
+P7_3_1_SHA256 = "c8fbdfd851f8bcf3f50427bc812f41a65b3bbe024779e74fa0d8faf877ddf03e"
+
+
+def p731_load(path,digest,schema):
+    raw=(ROOT/path).read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==digest
+    m=json.loads(raw)
+    assert m["schema"]==schema
+    return m
+
+
+def test_p7_2_bounded_closure_receipts(record_testsuite_property):
+    m=p731_load(P7_2_CLOSURE_MANIFEST,P7_2_CLOSURE_SHA256,"ae46/p7.2/bounded-closure/v1")
+    f3=p71f3_load_manifest(ROOT)
+    assert m["qualification_status"]==f3["qualification_status"]
+    assert m["residual_status"]=={k:v["status"] for k,v in f3["residuals"].items()}
+    assert m["other_residuals"]==f3["other_residuals"]
+    assert m["decision"]=={"P7_2":"CLOSED_BOUNDED_PROTOTYPE","OI10":"OPEN","authority":"HOLD",
+        "production_change_authorized":False,"relocation_authorized":False,
+        "incremental_reuse_authorized":False,"next":"P7.3.1"}
+    assert m["exit"]=={"C01":"BOUNDED_TEST_PROTOTYPE_ACCEPTED","C02":"BOUNDED_TEST_PROTOTYPE_ACCEPTED",
+        "C03":"BOUNDED_THREE_BACKEND_ONE_HOP_PROTOTYPE_ACCEPTED",
+        "production":"NOT_AUTHORIZED","operational":"NOT_ESTABLISHED"}
+    # Exact stage receipt chain, with live replay of the final stage. Its
+    # predecessor emitter recursively verifies the prior stage emitters.
+    p2=p722_manifest();p3=p723_manifest();p4=p724_manifest();p5=p725_manifest()
+    receipts={"oi10_p7_2_1_reference_contract":p2["predecessor_receipt"]}
+    for previous in (p3,p4,p5):
+        assert not set(receipts)&set(previous["predecessor_receipts"])
+        receipts.update(previous["predecessor_receipts"])
+    actual={}
+    def collect(name,value):
+        assert name not in actual
+        actual[name]=p36_commitment(name,value)
+    test_p7_2_5_predecessor_and_disposition(collect)
+    test_p7_2_5_actual_version_bound_native_walk(collect)
+    test_p7_2_5_occurrence_and_node_refusal_matrix(collect)
+    test_p7_2_5_actual_native_drift_and_cleanup(collect)
+    test_p7_2_5_stale_foreign_and_mid_operation_refusal(collect)
+    assert not set(receipts)&set(actual)
+    receipts.update(actual)
+    assert len(receipts)==18 and receipts==m["receipts"]
+    assert [row[0] for row in m["phases"]]==[f"P7.2.{i}" for i in range(1,6)]
+    assert [row[3] for row in m["phases"]]==[3715,3720,3724,3729,3734]
+    # Historical inverses are independently reconstructed by the cumulative
+    # gate in the same profile: its exact predecessor constants must agree.
+    gate=ast.parse((ROOT/"tests/structural_organization/test_f2b6_cumulative_extraction_gate.py").read_text())
+    constants={}
+    for node in gate.body:
+        if isinstance(node,ast.Assign) and isinstance(node.targets[0],ast.Name):
+            name=node.targets[0].id
+            if name in {f"OI10_P7_2_{i}_PREDECESSOR_TREE" for i in range(1,6)}:
+                constants[name]=ast.literal_eval(node.value)
+    keys=["oi10_p7_2_1_reconstructed_lineage_tree"]+[
+        f"oi10_p7_2_{i}_reconstructed_p7_2_{i-1}_tree" for i in range(2,6)]
+    assert m["inverse"]=={k:constants[f"OI10_P7_2_{i}_PREDECESSOR_TREE"] for i,k in enumerate(keys,1)}
+    assert len(m["source_pins"])==17
+    expected=p721_load_contract(ROOT)["source_pins"]|{
+        k.replace(".","/")+".py":v for k,v in (P7_1E_3_SOURCE_PINS|P7_1E_6_PINS).items()}
+    assert m["source_pins"]==expected
+    for path,blob in expected.items():
+        raw=git(ROOT,"show","HEAD:"+path)
+        assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==blob
+    record_testsuite_property("oi10_p7_2_bounded_closure",json.dumps({
+        "manifest_sha256":P7_2_CLOSURE_SHA256,"retained_receipts":len(receipts),
+        "reconstructed_predecessors":len(keys),"source_pins":len(expected),
+        "exit":m["exit"],"decision":m["decision"],"qualification_status":m["qualification_status"],
+        "residual_status":m["residual_status"]},sort_keys=True))
+
+
+def test_p7_3_1_pilot_boundary_and_packaging(record_testsuite_property):
+    import tomllib
+    m=p731_load(P7_3_1_MANIFEST,P7_3_1_SHA256,"ae46/p7.3.1/pilot-specification/v1")
+    assert m["closure_sha256"]==P7_2_CLOSURE_SHA256
+    e=m["entry"]; c=m["contract"]
+    assert e["new_module"]=="graph_engine/model/versioned_snapshot.py"
+    assert not (ROOT/e["new_module"]).exists()
+    assert set(e["existing_files_pinned"])=={"graph_engine/model/semantic_graph.py",
+        "graph_engine/model/snapshot_integrity.py","graph_engine/model/__init__.py","pyproject.toml"}
+    for path,blob in e["existing_files_pinned"].items():
+        raw=git(ROOT,"show","HEAD:"+path)
+        assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==blob
+    package=tomllib.loads((ROOT/"pyproject.toml").read_text())
+    assert "graph_engine.model" in package["tool"]["setuptools"]["packages"]["find"]["include"]
+    assert e["consumer_activation"] is False and e["legacy_namespace_unchanged"] is True
+    assert e["dependency_direction"]=="stdlib and graph_engine.model.semantic_graph only; no audit_engine/native/test imports"
+    assert c["limits"]=={"depth":16,"values":4096,"integer_bits":4096,"bytes":262144}
+    assert c["digest_domain"]==r"graph-engine/ordered-snapshot/v1\0"
+    assert c["api"]==["encode_working_graph","decode_graph","SnapshotVersion","VersionedSnapshot",
+        "SnapshotRegistry.open","SnapshotOwner.capture","SnapshotOwner.checkout","SnapshotOwner.commit"]
+    assert [p[0] for p in m["phases"]]==["P7.3.2","P7.3.3","P7.3.4"]
+    assert m["decision"]["authority"]=="HOLD" and m["decision"]["next"]=="P7.3.2"
+    assert all(m["decision"][k] is False for k in ("production_change_authorized",
+        "consumer_activation_authorized","relocation_authorized","incremental_reuse_authorized"))
+    record_testsuite_property("oi10_p7_3_1_pilot_specification",json.dumps({
+        "manifest_sha256":P7_3_1_SHA256,"closure_sha256":P7_2_CLOSURE_SHA256,
+        "entry":e,"contract":c,"phases":m["phases"],"decision":m["decision"],
+        "new_module_absent":True,"existing_packaging_include_verified":True},sort_keys=True))
+
+
+P731_GATES=("specification_accepted","baseline_exact","additive_neutral_scope","rollback_defined",
+    "no_default_route_change","stable_handoff_explicit","independent_oracle_planned","resource_bounds_fixed")
+
+
+def p731_candidate_disposition(request,gates):
+    """Test-only specification predicate; not an authority or runtime gate."""
+    if type(request) is not str or request!="additive_candidate":
+        return "REFUSE_ROUTE"
+    if type(gates) is not dict or set(gates)!=set(P731_GATES):
+        return "REFUSE_GATE_SHAPE"
+    if any(gates[k] is not True for k in P731_GATES):
+        return "HOLD"
+    return "ELIGIBLE_ADDITIVE_CANDIDATE_ONLY"
+
+
+def test_p7_3_1_entry_gate_negative_matrix(record_testsuite_property):
+    from itertools import product
+    m=p731_load(P7_3_1_MANIFEST,P7_3_1_SHA256,"ae46/p7.3.1/pilot-specification/v1")
+    assert m["entry_gates"]==list(P731_GATES)
+    outcomes=Counter()
+    for bits in product((False,True),repeat=len(P731_GATES)):
+        gates=dict(zip(P731_GATES,bits))
+        for route in ("additive_candidate","activate_consumer","relocate","incremental_reuse"):
+            observed=p731_candidate_disposition(route,gates)
+            expected=("ELIGIBLE_ADDITIVE_CANDIDATE_ONLY" if all(bits) else "HOLD") if route=="additive_candidate" else "REFUSE_ROUTE"
+            assert observed==expected
+            outcomes[observed]+=1
+    assert outcomes=={"HOLD":255,"ELIGIBLE_ADDITIVE_CANDIDATE_ONLY":1,"REFUSE_ROUTE":768}
+    all_true=dict.fromkeys(P731_GATES,True)
+    for gate in P731_GATES:
+        missing=dict(all_true);missing.pop(gate)
+        assert p731_candidate_disposition("additive_candidate",missing)=="REFUSE_GATE_SHAPE"
+        assert p731_candidate_disposition("additive_candidate",dict(all_true,**{gate:1}))=="HOLD"
+    assert p731_candidate_disposition("additive_candidate",dict(all_true,unknown=True))=="REFUSE_GATE_SHAPE"
+    record_testsuite_property("oi10_p7_3_1_entry_gate_controls",json.dumps({
+        "outcomes":dict(outcomes),"boolean_cells":1024,"typed_and_missing_gate_refusals":17,
+        "production_activation_permitted":False,"operational_gate_implemented":False},sort_keys=True))
