@@ -15643,7 +15643,9 @@ def p732_predecessor_rows():
     path=ROOT/"tests/structural_organization/test_f2b6_cumulative_extraction_gate.py"
     spec=importlib.util.spec_from_file_location("p732_inverse_gate",path)
     gate=importlib.util.module_from_spec(spec);spec.loader.exec_module(gate)
-    rows=gate.restore_rows(gate.tree_rows(),gate.OI10_P7_C_ORIGINALS,gate.OI10_P7_C_ADDITIONS)
+    rows=gate.restore_rows(gate.tree_rows(),gate.P8_0_ORIGINALS,gate.P8_0_ADDITIONS)
+    assert gate.git_tree(rows)==p80_load()["source"]["tree"]
+    rows=gate.restore_rows(rows,gate.OI10_P7_C_ORIGINALS,gate.OI10_P7_C_ADDITIONS)
     assert gate.git_tree(rows)==p7c_load()["source"]["tree"]
     rows=gate.restore_rows(rows,gate.OI10_P7_4_4_ORIGINALS,gate.OI10_P7_4_4_ADDITIONS)
     assert gate.git_tree(rows)==p744_load()["source"]["tree"]
@@ -17003,3 +17005,168 @@ def test_p7_consolidation_p8_entry_boundary(record_testsuite_property):
         "manifest_sha256":P7C_SHA256,"requirements":m["requirements"],"decision":m["decision"],
         "outcomes":outcomes,"missing_or_typed_gate_controls":10,"unknown_action_controls":3,
         "next":m["next"]},sort_keys=True))
+
+
+P80_MANIFEST = 'docs/audit-engine/AE-46-S1.21-P8.0-Read-Only-Architecture-Baseline-51593606464.json'
+P80_SHA256 = 'f163666194570d4ce48de4080b67f9a8ee5037ff2d304020cf82d02bdcb62656'
+
+
+def p80_load():
+    return p731_load(P80_MANIFEST,P80_SHA256,"ae46/p8.0/read-only-architecture-baseline/v1")
+
+
+def p80_scan(text,path):
+    # Scope-insensitive lexical candidates, never a resolved invocation graph.
+    from importlib.util import resolve_name
+    tree=ast.parse(text)
+    pkg=path.removesuffix(".py").replace("/",".").rsplit(".",1)[0]
+    imports=[]; aliases=set(); dynamics=[]; calls=[]
+    for node in ast.walk(tree):
+        if isinstance(node,ast.Import):
+            for a in node.names:
+                imports.append(a.name)
+                if a.name.split(".")[0]=="graph_engine":
+                    aliases.add(a.asname or a.name.split(".")[0])
+        elif isinstance(node,ast.ImportFrom):
+            mod=resolve_name("."*node.level+(node.module or ""),pkg) if node.level else node.module
+            imports.append(mod)
+            if mod.split(".")[0]=="graph_engine":
+                aliases.update(a.asname or a.name for a in node.names if a.name!="*")
+    for node in ast.walk(tree):
+        if isinstance(node,ast.Call):
+            name=spelling(node.func)
+            if name.split(".")[0] in aliases:
+                calls.append([node.lineno,node.col_offset,name])
+            if not name or name.rsplit(".",1)[-1] in DYNAMIC:
+                dynamics.append([node.lineno,node.col_offset,name])
+    return {"imports":sorted(set(imports)),"call_candidates":sorted(calls),"dynamic_candidates":sorted(dynamics)}
+
+
+def test_p8_0_pinned_architecture_inventory(tmp_path,monkeypatch,record_testsuite_property):
+    m=p80_load();prior=p7c_load();captured={}
+    def collect(name,value):
+        assert name not in captured
+        captured[name]=p36_commitment(name,value)
+    test_p7_consolidation_historical_closures(tmp_path,monkeypatch,collect)
+    test_p7_consolidation_p8_entry_boundary(collect)
+    assert captured==m["prior_receipts"] and m["prior_manifest_sha256"]==P7C_SHA256
+    assert m["prior_inverse"]==prior["source"]["tree"]
+    for k in ("qualification_status","residual_status","other_residuals","residual_crosswalk"):
+        assert m[k]==prior[k]
+    assert m["decision"]==dict(prior["decision"],P7_research="CLOSED_BOUNDED_CONSOLIDATED",P8_entry="READ_ONLY_BASELINE_CI_PENDING")
+    assert all(v is False for k,v in m["decision"].items() if k.endswith("_authorized"))
+    tracked=git(ROOT,"ls-tree","-r","--name-only","HEAD","graph_engine","audit_engine").decode().splitlines()
+    assert set(m["source_pins"])=={path for path in tracked if path.endswith(".py")}
+    rows={}
+    for path,oid in m["source_pins"].items():
+        raw=git(ROOT,"show","HEAD:"+path)
+        assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==oid
+        # The isolated probe uses working files only after exact content check.
+        assert (ROOT/path).read_bytes()==raw
+        rows[path]=p80_scan(raw,path)
+    g={k:v for k,v in rows.items() if k.startswith("graph_engine/")}
+    a={k:v for k,v in rows.items() if k.startswith("audit_engine/")}
+    assert len(g)==15 and len(a)==378
+    roots=sorted({i.split(".")[0] for r in g.values() for i in r["imports"]})
+    assert roots==m["graph_import_roots"]
+    importers=sorted(k for k,r in a.items() if any(i.split(".")[0]=="graph_engine" for i in r["imports"]))
+    assert importers==m["direct_audit_importers"]
+    control=p80_scan("from graph_engine.model import semantic_graph as g\ng.Graph()\ng = other\ng.Graph()\ngetattr(g, name)()", "audit_engine/example.py")
+    assert len(control["call_candidates"])==2 and len(control["dynamic_candidates"])==2
+    record_testsuite_property("p8_0_architecture_inventory",json.dumps({
+        "manifest_sha256":P80_SHA256,"graph_modules":len(g),"audit_modules":len(a),"graph_import_roots":roots,
+        "direct_audit_importers":importers,"rows":rows,"binding_claim":"LEXICAL_CANDIDATES_NOT_RESOLVED_OR_EXECUTED",
+        "decision":m["decision"],"gate_assessment":m["gate_assessment"]},sort_keys=True))
+
+
+def test_p8_0_isolated_graph_engine_two_consumers(tmp_path,record_testsuite_property):
+    import subprocess
+    import sys
+    m=p80_load();isolated=tmp_path/"neutral";isolated.mkdir()
+    for path,oid in m["source_pins"].items():
+        if not path.startswith("graph_engine/"):
+            continue
+        raw=git(ROOT,"show","HEAD:"+path)
+        assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==oid
+        dest=isolated/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
+    probe=r'''
+import importlib, importlib.util, json, pathlib, pkgutil, sys
+root=pathlib.Path(sys.argv[1])
+sys.path.insert(0,str(root))
+assert importlib.util.find_spec("audit_engine") is None
+import graph_engine
+mods=sorted(m.name for m in pkgutil.walk_packages(graph_engine.__path__,"graph_engine."))
+for name in mods:
+    module=importlib.import_module(name)
+    assert pathlib.Path(module.__file__).is_relative_to(root)
+from graph_engine.model.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge
+from graph_engine.algorithms.strong_components import strongly_connected_components
+from graph_engine.algorithms.bounded_traversal import drive
+from graph_engine.model.versioned_snapshot import encode_working_graph, decode_graph
+from graph_engine.queries.membership import missing_node_ids
+from graph_engine.queries.results import GraphQueryResult
+observations=[]
+for entity,relation in [("module","IMPORTS"),("scientific_claim","SUPPORTED_BY")]:
+    graph=SemanticGraph()
+    for n in ("A","B","C"):
+        graph.add_node(SemanticNode(n,entity))
+    for u,v in (("A","B"),("B","A")):
+        graph.add_edge(SemanticEdge(u,v,relation))
+    assert sorted(strongly_connected_components(["A","B","C"],graph.edges))==[["A","B"],["C"]]
+    state=drive("A",1,5,5,lambda n:[(rel,rel.target_id) for rel in graph.edges if rel.source_id==n],
+                lambda pending,edge: edge.relation_type)
+    assert [(h.node,h.depth) for h in state.hits]==[("B",1)]
+    assert missing_node_ids(graph,["C","X","X"])==["X","X"]
+    assert graph.to_dict()==decode_graph(encode_working_graph(graph)).to_dict()
+    assert GraphQueryResult("q",("B",)).to_dict()["entities"]==["B"]
+    for bad in (SemanticEdge("A","missing",relation),):
+        try:graph.add_edge(bad)
+        except ValueError:pass
+        else:raise AssertionError("dangling edge admitted")
+    assert len(graph.edges)==2
+    observations.append({"domain":entity,"scc":[["A","B"],["C"]],"one_hop":["B"],"dangling_refused":True,"round_trip":True})
+assert not any(n=="audit_engine" or n.startswith("audit_engine.") for n in sys.modules)
+assert not any(n in sys.modules for n in ("networkx","scipy","igraph","graph_tool","snap"))
+print(json.dumps({"modules":["graph_engine"]+mods,"observations":observations,"audit_absent":True,"optional_backends_not_loaded":True},sort_keys=True))
+'''
+    result=subprocess.run([sys.executable,"-I","-S","-c",probe,str(isolated)],cwd=tmp_path,
+                          capture_output=True,text=True,check=True,timeout=30)
+    observed=json.loads(result.stdout)
+    assert len(observed["modules"])==15
+    assert observed["audit_absent"] and observed["optional_backends_not_loaded"]
+    assert len(observed["observations"])==2
+    record_testsuite_property("p8_0_isolated_graph_engine",json.dumps(observed,sort_keys=True))
+
+
+def test_p8_0_backend_selection_boundary(record_testsuite_property):
+    # Execute only pure selection and unknown-name refusal; no native adapter
+    # creation, availability claim, or performance contest.
+    import runpy
+    m=p80_load();prefix="audit_engine/semantic_audit/graph/backend/"
+    for name in ("backend_selector.py","backend_factory.py"):
+        raw=(ROOT/(prefix+name)).read_bytes()
+        assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==m["source_pins"][prefix+name]
+    Selector=runpy.run_path(str(ROOT/(prefix+"backend_selector.py")))["BackendSelectionPolicy"]
+    Factory=runpy.run_path(str(ROOT/(prefix+"backend_factory.py")))["BackendFactory"]
+    assert set(Factory._ADAPTERS)==set(m["backend_names"])
+    class Registry:
+        def describe(self):
+            return {n:{"available":n in ("networkx","scipy"),"fixture_capability":n!="scipy"} for n in m["backend_names"]}
+    selector=Selector(Registry())
+    assert selector.find_backends({"fixture_capability":True})==["networkx"]
+    assert selector.select({},preferred_backend="scipy")=="scipy"
+    refused=[]
+    for name in ("igraph","graph-tool","snap"):
+        try:selector.select({},preferred_backend=name)
+        except ValueError:refused.append(name)
+        else:raise AssertionError("unavailable choice admitted")
+    try: selector.select({"fixture_capability":"impossible"})
+    except ValueError:pass
+    else:raise AssertionError("empty candidate set admitted")
+    try:Factory().create("unknown",None)
+    except ValueError:pass
+    else:raise AssertionError("unknown backend admitted")
+    record_testsuite_property("p8_0_backend_selection_boundary",json.dumps({
+        "backend_names":m["backend_names"],"fixture_only":True,"unavailable_refusals":refused,
+        "native_execution":False,"unavailable_not_fallback":True,"unknown_factory_refused":True,
+        "empty_selection_refused":True,"authority":"HOLD"},sort_keys=True))

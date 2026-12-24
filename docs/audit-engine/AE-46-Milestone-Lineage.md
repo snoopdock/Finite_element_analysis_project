@@ -1,6 +1,6 @@
 # AE-46 — Living milestone lineage: why the work branched
 
-**As of 2026-12-24:** P7.1f.3 closure accepted on exact source `c938c0e1d619e95fac94cc06d2153d81ea136bc4`, [run 51402592798](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51402592798); P7.2.1 contract baseline accepted on exact source `5f2ea86668f8a5490233a2b584944788ff9dd7f8`, [run 51406859468](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51406859468); P7.2.2 refinement and actual ownership/adapter qualification accepted on exact source `e66df7cbf22795566f46c79e2fc7704591c72717`, [run 51410413739](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51410413739); P7.2.3 design disposition accepted on exact source `cb3d8d96e4a7b5436daed54cea1e24d67c630966`, [run 51515610496](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51515610496); P7.2.4 controlled capture prototype accepted on exact source `94daff0b5d744f72cfa46c70fcbb99b4fc0132af`, [run 51517610966](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51517610966); P7.2.5 adapter qualification accepted on exact source `0a13735d34a9fec23369f1a414543ad6646bb3f7`, [run 51519849838](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51519849838); bounded P7.2 CLOSED; P7.3.1 specification ACCEPTED on exact source `252ef169a9bf3d311fe1fbe5c81a0b057d452464`, [run 51545653873](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51545653873); P7.3.2a and P7.3.3 accepted in run 51561010591; P7.3 CLOSED_BOUNDED_PILOT in run 51563842312; P7.4.1 specification ACCEPTED in run 51573280644; P7.4.2 test-only prototype ACCEPTED in run 51583719670; P7.4.3 independent qualification ACCEPTED in run 51586845485; P7.4 CLOSED_BOUNDED_TEST_ONLY in run 51591363578; P7 consolidation and P8 entry assessment CI pending. OI-10 OPEN, authority HOLD. All work remains on `stage1/section-uuids`.
+**As of 2026-12-24:** P7.1f.3 closure accepted on exact source `c938c0e1d619e95fac94cc06d2153d81ea136bc4`, [run 51402592798](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51402592798); P7.2.1 contract baseline accepted on exact source `5f2ea86668f8a5490233a2b584944788ff9dd7f8`, [run 51406859468](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51406859468); P7.2.2 refinement and actual ownership/adapter qualification accepted on exact source `e66df7cbf22795566f46c79e2fc7704591c72717`, [run 51410413739](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51410413739); P7.2.3 design disposition accepted on exact source `cb3d8d96e4a7b5436daed54cea1e24d67c630966`, [run 51515610496](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51515610496); P7.2.4 controlled capture prototype accepted on exact source `94daff0b5d744f72cfa46c70fcbb99b4fc0132af`, [run 51517610966](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51517610966); P7.2.5 adapter qualification accepted on exact source `0a13735d34a9fec23369f1a414543ad6646bb3f7`, [run 51519849838](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51519849838); bounded P7.2 CLOSED; P7.3.1 specification ACCEPTED on exact source `252ef169a9bf3d311fe1fbe5c81a0b057d452464`, [run 51545653873](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51545653873); P7.3.2a and P7.3.3 accepted in run 51561010591; P7.3 CLOSED_BOUNDED_PILOT in run 51563842312; P7.4.1 specification ACCEPTED in run 51573280644; P7.4.2 test-only prototype ACCEPTED in run 51583719670; P7.4.3 independent qualification ACCEPTED in run 51586845485; P7.4 CLOSED_BOUNDED_TEST_ONLY in run 51591363578; P7 bounded consolidation accepted in run 51593606464; P8.0 read-only architecture baseline CI pending. OI-10 OPEN, authority HOLD. All work remains on `stage1/section-uuids`.
 
 This is a navigation map of **work-package branching**, not a Git branch diagram and not a replacement for the detailed [structural roadmap](AE-46-Structural-Organization-Roadmap.md) or [operational improvement backlog](AE-46-Operational-Improvement-Backlog.md). A solid edge is a recorded progression or scope decomposition; a dotted edge is conditional, deferred, planned, or a retained blocker. Nodes aggregate many intervening tranches, incident corrections and validation runs; they do not imply that every prerequisite or the entire S1 program is closed. Labels on edges indicate why the work took that direction.
 
@@ -56,10 +56,11 @@ flowchart TD
     P741 -->|"specification accepted; test-only"| P742["P7.4.2: test-only detached prototype accepted"]
     P742 -->|"prototype accepted; qualify independently"| P743["P7.4.3: independent qualification accepted"]
     P743 -->|"qualification accepted; retain test-only"| P744["P7.4.4: bounded test-only closure accepted"]
-    P744 -->|"bounded closure accepted"| P7Review["P7 consolidation and P8 entry assessment, CI pending"]
-    P7Review -.->|"after consolidation CI; no activation"| P8Entry["P8 entry: read-only boundary baseline"]
-    class P7Review pending
-    class P8Entry next
+    P744 -->|"bounded closure accepted"| P7Review["P7 bounded consolidation accepted"]
+    P7Review -->|"consolidation accepted; no activation"| P8Entry["P8.0: read-only architecture baseline, CI pending"]
+    P8Entry -.->|"after baseline CI"| P8Gate["P8 entry gate disposition"]
+    class P8Entry pending
+    class P8Gate next
     class Future,Plan next
     class Hold held
 ```
@@ -200,10 +201,11 @@ flowchart TD
     P741 -->|"specification accepted; test-only"| P742["P7.4.2: test-only detached prototype accepted"]
     P742 -->|"prototype accepted; qualify independently"| P743["P7.4.3: independent qualification accepted"]
     P743 -->|"qualification accepted; retain test-only"| P744["P7.4.4: bounded test-only closure accepted"]
-    P744 -->|"bounded closure accepted"| P7Review["P7 consolidation and P8 entry assessment, CI pending"]
-    P7Review -.->|"after consolidation CI; no activation"| P8Entry["P8 entry: read-only boundary baseline"]
-    class P7Review pending
-    class P8Entry next
+    P744 -->|"bounded closure accepted"| P7Review["P7 bounded consolidation accepted"]
+    P7Review -->|"consolidation accepted; no activation"| P8Entry["P8.0: read-only architecture baseline, CI pending"]
+    P8Entry -.->|"after baseline CI"| P8Gate["P8 entry gate disposition"]
+    class P8Entry pending
+    class P8Gate next
     class C1,C2,C3,Rest next
 ```
 
@@ -310,3 +312,7 @@ P7.3.1 ACCEPTED on exact source `252ef169a9bf3d311fe1fbe5c81a0b057d452464`, [run
 ### P7.4.4 accepted; P7 consolidation and P8 entry assessment initiated
 
 [Run 51591363578](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51591363578) ACCEPTED on exact source `d03158a59cf5c1e63e9516c49c6dbdb9ac60d2a8`: 3763/3763 targeted, 60/60 independent, 16/16 steps, 321.639 s JUnit, 3020 leaves, 2963 properties. Detached evidence and prior receipts verified. P7.4 CLOSED_BOUNDED_TEST_ONLY. No further P7.4 step. P7 bounded research consolidation CI pending; original roadmap P7 overall exit NOT_ESTABLISHED; P8 entry assessment only, no activation. All Q/R residuals retained, OI-10 OPEN, authority HOLD. [Consolidation and P8 entry assessment](AE-46-S1.21-OI-10-R4c.3-P7-Consolidated-Closure-and-P8-Entry-Assessment-51591363578.md).
+
+### P7 consolidation accepted; P8.0 read-only baseline initiated
+
+[Run 51593606464](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51593606464) ACCEPTED on exact source `72b74c589f4fb4804dc8bb7d9d6436eed7dc6de3`: 3765/3765 targeted, 60/60 independent, 16/16 steps, 289.671 s, 3022 entries, 2966 properties. Bounded P7 research CLOSED_BOUNDED_CONSOLIDATED; original P7 overall exit NOT_ESTABLISHED. P8.0 read-only baseline CI pending: 15 neutral and 378 audit Python files, eleven direct audit importers; isolated two-domain probe and capability selection controls, no native live or production activation. OI-10 OPEN, authority HOLD; all Q/R retained. [P8.0 baseline](AE-46-S1.21-P8.0-Read-Only-Architecture-Baseline-51593606464.md).
