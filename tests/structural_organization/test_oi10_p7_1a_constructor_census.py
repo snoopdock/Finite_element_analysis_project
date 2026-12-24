@@ -14910,3 +14910,265 @@ def test_p7_2_3_design_admission_truth_table(record_testsuite_property):
     record_testsuite_property("oi10_p7_2_3_admission_truth_table",json.dumps({
         "cells":rows,"eligible_prototype_only":len(eligible),
         "operational_enforcement_proven":False,"production_authorized":False},sort_keys=True))
+
+
+# P7.2.4: isolated owned-state and revision-issuer prototype, never imported by production.
+P7_2_4_MANIFEST = "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.2.4-Controlled-Capture-Prototype-51515610496.json"
+P7_2_4_SHA256 = "b18dc9f2a5ac13f0c210cb5c6ee95f508c55ebde5f8850ac78cb3d7430188523"
+
+
+def p724_manifest():
+    raw=(ROOT/P7_2_4_MANIFEST).read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==P7_2_4_SHA256
+    m=json.loads(raw)
+    assert m["schema"]=="ae46/p7.2.4/controlled-capture-prototype/v1"
+    return m
+
+
+def p724_graph(raw):
+    """Decode owned immutable bytes into a fresh mutable value graph."""
+    from graph_engine.model.semantic_graph import SemanticGraph,SemanticNode,SemanticEdge
+    rows=p722_decode(raw)
+    if type(rows) is not list or len(rows)!=2 or any(type(r) is not list for r in rows):
+        raise ValueError("graph rows")
+    nodes,edges=rows
+    if any(type(r) is not list or len(r)!=4 for r in nodes) or any(
+        type(r) is not list or len(r)!=5 for r in edges):
+        raise ValueError("record shape")
+    return SemanticGraph([SemanticNode(*r) for r in nodes],[SemanticEdge(*r) for r in edges])
+
+
+def p724_snapshot(raw,lineage,revision):
+    if type(raw) is not bytes:
+        raise ValueError("immutable canonical bytes required")
+    result=p722_capture(p724_graph(raw),lineage=lineage,revision=revision)
+    if result[1]!=raw:
+        raise ValueError("noncanonical graph")
+    return result
+
+
+def p724_version(v):
+    if (type(v) is not tuple or len(v)!=3 or type(v[0]) is not str
+            or type(v[1]) is not int or v[1]<0 or type(v[2]) is not str
+            or len(v[2])!=64 or any(c not in "0123456789abcdef" for c in v[2])):
+        raise ValueError("invalid expected version")
+    p722_key(v[0])
+    return v
+
+
+class P724Owner:
+    """Trusted-code prototype: immutable state; one mutable working copy per checkout.
+
+    Lock protects this owner's state, not an externally mutable graph or another
+    registry. No user mutator callback is invoked while the state lock is held.
+    """
+    def __init__(self,lineage,raw):
+        from threading import RLock
+        self._lock=RLock()
+        self._lineage=lineage
+        self._current=p724_snapshot(raw,lineage,0)
+        self._last_parent=None
+
+    def capture(self):
+        with self._lock:
+            return self._current
+
+    def checkout(self):
+        snapshot=self.capture()
+        return snapshot[0],p724_graph(snapshot[1])
+
+    def commit(self,expected,revision,raw):
+        p724_version(expected)
+        if type(revision) is not int or revision<0:
+            raise ValueError("invalid requested revision")
+        # Validate a detached immutable candidate before taking the state lock.
+        # No mutable object/callback can cross into the owned state.
+        candidate=p724_snapshot(raw,self._lineage,revision)
+        with self._lock:
+            current=self._current
+            if revision==current[0][1] and expected==self._last_parent:
+                if raw!=current[1]:
+                    raise ValueError("conflicting retry")
+                return current
+            if expected!=current[0]:
+                raise ValueError("stale or foreign expected version")
+            if revision!=current[0][1]+1:
+                raise ValueError("revision must be next")
+            self._last_parent=current[0]
+            self._current=candidate
+            return candidate
+
+
+class P724Registry:
+    """Explicit process-local issuer scope; no global or durable uniqueness claim."""
+    def __init__(self):
+        from threading import Lock
+        self._lock=Lock()
+        self._owners={}
+
+    def open(self,lineage,raw):
+        candidate=P724Owner(lineage,raw)
+        with self._lock:
+            if lineage in self._owners:
+                raise ValueError("lineage already issued")
+            self._owners[lineage]=candidate
+            return candidate
+
+
+def p724_fixture():
+    g,_=p721_fixture()
+    raw=p722_capture(g)[1]
+    return P724Registry(),g,raw
+
+
+def test_p7_2_4_predecessor_and_scope(record_testsuite_property):
+    m=p724_manifest()
+    old=p723_manifest()
+    assert m["predecessor_manifest_sha256"]==P7_2_3_SHA256
+    for k in ("qualification_status","residual_status","other_residuals"):
+        assert m[k]==old[k]
+    assert m["decision"]=={"OI10":"OPEN","authority":"HOLD","production_change_authorized":False,
+        "relocation_authorized":False,"incremental_reuse_authorized":False,
+        "contract_status":"PROPOSED_TEST_ONLY","next":"P7.2.5"}
+    actual={}
+    def collect(name,value):
+        assert name not in actual
+        actual[name]=p36_commitment(name,value)
+    test_p7_2_3_disposition_and_accepted_receipts(collect)
+    test_p7_2_3_deterministic_torn_double_observation(collect)
+    test_p7_2_3_version_context_is_not_revision_issuance(collect)
+    test_p7_2_3_design_admission_truth_table(collect)
+    assert actual==m["predecessor_receipts"]
+    record_testsuite_property("oi10_p7_2_4_prototype_scope",json.dumps({
+        "manifest_sha256":P7_2_4_SHA256,"predecessor_receipts":actual,
+        "scope":m["scope"],"decision":m["decision"]},sort_keys=True))
+
+
+def test_p7_2_4_owned_bytes_and_detached_working_graphs(record_testsuite_property):
+    registry,g,raw=p724_fixture()
+    owner=registry.open("L",raw); initial=owner.capture()
+    with _p13_pytest.raises(ValueError):registry.open("L",raw)
+    with _p13_pytest.raises(ValueError):registry.open("borrowed",g)
+    with _p13_pytest.raises(ValueError):registry.open("mutable",bytearray(raw))
+    v,a=owner.checkout();w,b=owner.checkout()
+    assert v==w==initial[0] and a is not b
+    assert a.edges[0] is not a.edges[2] # value occurrence identity, not alias topology
+    g.nodes[0].attributes["nested"].append("external")
+    a.edges[0].attributes["nested"].append("working")
+    assert p722_capture(b)==initial and owner.capture()==initial
+    assert p722_capture(a)[1]!=initial[1]
+    candidate=p722_capture(a)[1]
+    committed=owner.commit(v,1,candidate)
+    a.nodes.reverse();a.edges[0].attributes["nested"].append("later")
+    assert owner.capture()==committed and committed[1]==candidate
+    assert initial[1]==raw and not set(initial[2])&set(committed[2])
+    assert p722_capture(owner.checkout()[1])[1]==candidate
+    assert all(type(x) is tuple for x in committed[2]) and type(committed[1]) is bytes
+    record_testsuite_property("oi10_p7_2_4_owned_state",json.dumps({
+        "external_mutation_isolated":True,"working_copy_isolated":True,"old_capture_unchanged":True,
+        "duplicate_lineage_refused_within_registry":True,"borrowed_graph_and_mutable_bytes_refused":True,
+        "value_occurrences_preserved":True,"stable_external_handoff_proven":False},sort_keys=True))
+
+
+def test_p7_2_4_revision_cas_retry_and_rollback(record_testsuite_property):
+    registry,_,raw=p724_fixture();owner=registry.open("L",raw)
+    zero=owner.capture();v,g=owner.checkout();g.nodes[0].metadata["epoch"]=1
+    data=p722_capture(g)[1];one=owner.commit(v,1,data)
+    assert owner.commit(v,1,data)==one
+    bad=(("conflict",v,1,raw),("stale",v,2,data),("skip",one[0],3,data),
+         ("decrease",one[0],0,data),("boolean",one[0],True,data),
+         ("foreign",("M",1,one[0][2]),2,data),
+         ("typed_expected",("L",True,one[0][2]),2,data),
+         ("malformed",one[0],2,b'["null"]'),
+         ("noncanonical",one[0],2,data+b" "),
+         ("mutable",one[0],2,bytearray(data)))
+    for _,expected,revision,value in bad:
+        with _p13_pytest.raises(ValueError):owner.commit(expected,revision,value)
+        assert owner.capture()==one
+    # Valid value syntax but dangling edge fails structural admission.
+    rows=p722_decode(data);rows[0].pop()
+    with _p13_pytest.raises(ValueError):owner.commit(one[0],2,p721_exact_bytes(rows))
+    assert owner.capture()==one
+    two=owner.commit(one[0],2,data)
+    assert two[0][1]==2 and two[1]==one[1] and two[0]!=one[0]
+    assert owner.commit(one[0],2,data)==two
+    with _p13_pytest.raises(ValueError):owner.commit(v,1,data)
+    assert owner.capture()==two and zero[1]==raw
+    record_testsuite_property("oi10_p7_2_4_revision_cas",json.dumps({
+        "refused": [x[0] for x in bad]+["dangling_edge","historical_retry"],
+        "issued_revisions":[0,1,2],"exact_current_retry":True,
+        "same_content_new_revision_distinct":True,"no_failed_state_change":True,
+        "durability_proven":False},sort_keys=True))
+
+
+def test_p7_2_4_coordinated_reader_writer(record_testsuite_property):
+    from threading import Thread,Event
+    from queue import Queue
+    registry,_,raw=p724_fixture();owner=registry.open("L",raw)
+    zero=owner.capture();v,g=owner.checkout()
+    g.nodes[0].metadata["epoch"]=1
+    g.edges[0].metadata["epoch"]=1
+    candidate=p722_capture(g)[1]
+    probe=Event();results=Queue()
+    def reader():
+        try:
+            # Show that the actual owner lock is held by another thread.
+            acquired=owner._lock.acquire(blocking=False)
+            if acquired:
+                owner._lock.release()
+                raise AssertionError("reader acquired writer lock")
+            probe.set()
+            results.put(("ok",owner.capture()))
+        except BaseException as exc:
+            probe.set();results.put(("error",exc))
+    worker=Thread(target=reader,daemon=True)
+    with owner._lock:
+        worker.start()
+        assert probe.wait(10),"reader lock probe timed out"
+        one=owner.commit(v,1,candidate)
+    worker.join(10);assert not worker.is_alive()
+    status,observed=results.get_nowait()
+    assert status=="ok",observed
+    assert observed==one and observed!=zero
+    decoded=p722_decode(observed[1])
+    assert (decoded[0][0][3]["epoch"],decoded[1][0][4]["epoch"])==(1,1)
+    record_testsuite_property("oi10_p7_2_4_coordinated_capture",json.dumps({
+        "actual_lock_probe_refused":True,"reader_after_writer_commit_matches":True,
+        "observed_epoch_pair":[1,1],"old_capture_unchanged":zero[1]==raw,
+        "timing_used_only_as_liveness_bound":True,"distributed_atomicity_proven":False},sort_keys=True))
+
+
+def test_p7_2_4_two_writers_one_revision(record_testsuite_property):
+    from threading import Barrier,Thread
+    from queue import Queue
+    registry,_,raw=p724_fixture();owner=registry.open("L",raw)
+    initial=owner.capture()
+    values=[]
+    for epoch in (1,2):
+        v,g=owner.checkout();assert v==initial[0]
+        g.nodes[0].metadata["epoch"]=epoch
+        values.append(p722_capture(g)[1])
+    rendezvous=Barrier(3,timeout=10);results=Queue()
+    def writer(data):
+        try:
+            rendezvous.wait()
+            result=owner.commit(initial[0],1,data)
+            results.put(("committed",result))
+        except ValueError as exc:
+            results.put(("refused",str(exc)))
+        except BaseException as exc:
+            results.put(("error",exc))
+    workers=[Thread(target=writer,args=(data,),daemon=True) for data in values]
+    for worker in workers:worker.start()
+    rendezvous.wait()
+    for worker in workers:worker.join(10);assert not worker.is_alive()
+    outcomes=[results.get_nowait(),results.get_nowait()]
+    assert Counter(status for status,_ in outcomes)=={"committed":1,"refused":1},outcomes
+    winner=next(x for status,x in outcomes if status=="committed")
+    assert next(x for status,x in outcomes if status=="refused")=="conflicting retry"
+    assert winner==owner.capture() and winner[1] in values and winner[0][1]==1
+    assert owner.commit(initial[0],1,winner[1])==winner
+    record_testsuite_property("oi10_p7_2_4_competing_writers",json.dumps({
+        "attempts":2,"committed":1,"conflicting_retry_refused":1,
+        "valid_winner":True,"winner_identity_intentionally_not_pinned":True,
+        "exact_retry":True,"process_local_scope":True},sort_keys=True))

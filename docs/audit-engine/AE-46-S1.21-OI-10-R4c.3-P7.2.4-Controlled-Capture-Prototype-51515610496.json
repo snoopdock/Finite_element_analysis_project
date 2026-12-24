@@ -1,0 +1,96 @@
+{
+  "schema": "ae46/p7.2.4/controlled-capture-prototype/v1",
+  "accepted": {
+    "run": 51515610496,
+    "job": 159207095279,
+    "artifact": 17739378784,
+    "commit": "cb3d8d96e4a7b5436daed54cea1e24d67c630966",
+    "tree": "d6ebb881fcfc5be859368d0842ea1a6a7e3c5763",
+    "engine": "ab463540b2871d3f6cbde1346bf3f32894cac41c",
+    "profile": "G3.0.115",
+    "outer_sha256": "8a7ed4782b1e4322333d02451039ca9a5fcbc0916ff41fd58a3b607db85175e2",
+    "bundle_sha256": "4d54c649541e7d51651c6b1b13e5af019675025ea31c72921d31c5daa7fc9a66",
+    "report_sha256": "11aa507a98c252dfdbbe7fff7034b0b371d2d67185e75bb56e07d44f83aeb634",
+    "counts": {
+      "targeted": 3724,
+      "independent": 60,
+      "leaves": 2997,
+      "properties": 2913
+    }
+  },
+  "predecessor_manifest_sha256": "39305abdc760ee30149b78bfc54d366dc48d86170e1013a8af99e4d0cdcedb8a",
+  "predecessor_receipts": {
+    "oi10_p7_2_3_design_disposition": {
+      "kind": "json",
+      "bytes": 2005,
+      "sha256": "7ae4211184da12e3b6f91cf0cf08ec658ae9ccdf2599bfa58920188a5166a9f2"
+    },
+    "oi10_p7_2_3_torn_observation": {
+      "kind": "json",
+      "bytes": 232,
+      "sha256": "d3b7280a00812149b8da96b9fd0c01e994ed7ebef56e733908f0d75f147f9219"
+    },
+    "oi10_p7_2_3_revision_context_gap": {
+      "kind": "json",
+      "bytes": 231,
+      "sha256": "5d75810eb05b9a406066dda90b1148af44acb9734d7b5b6e73944b1f6c0dd80b"
+    },
+    "oi10_p7_2_3_admission_truth_table": {
+      "kind": "json",
+      "bytes": 11280,
+      "sha256": "b9995602922f18be46dc3699c64c9fb2ff7f047a2c683761821f5f8c1615a642"
+    }
+  },
+  "qualification_status": {
+    "Q01": "OPEN",
+    "Q02": "OPEN",
+    "Q03": "OPEN",
+    "Q04": "OPEN",
+    "Q05": "OPEN",
+    "Q06": "OPEN",
+    "Q07": "OPEN",
+    "Q08": "OPEN",
+    "Q09": "OPEN",
+    "Q10": "OPEN_DEFERRED"
+  },
+  "residual_status": {
+    "R1": "OPEN",
+    "R2": "OPEN",
+    "R3": "OPEN",
+    "R4": "OPEN",
+    "R5": "OPEN",
+    "R6": "OPEN",
+    "R7": "OPEN",
+    "R8": "OPEN",
+    "R9": "OPEN",
+    "R10": "OPEN",
+    "R11": "OPEN",
+    "R12": "OPEN",
+    "R13": "OPEN"
+  },
+  "other_residuals": [
+    "ITERABLE-CONTRACT",
+    "live_graph_tool",
+    "live_SNAP",
+    "unresolved_import_binding_and_dynamic_dispatch",
+    "native_worker_and_descendant_cleanup",
+    "computational_480_600",
+    "Node_infrastructure"
+  ],
+  "scope": {
+    "ownership": "immutable canonical bytes; detached mutable working graph",
+    "issuer": "one owner per lineage per explicit in-memory registry",
+    "handoff": "stable provenance external prerequisite; no borrowed graph accepted by owner",
+    "commit": "lock-protected compare-and-swap; next revision; exact current retry with last parent",
+    "concurrency": "coordinated thread schedules; no distributed durability or adversarial isolation"
+  },
+  "decision": {
+    "OI10": "OPEN",
+    "authority": "HOLD",
+    "production_change_authorized": false,
+    "relocation_authorized": false,
+    "incremental_reuse_authorized": false,
+    "contract_status": "PROPOSED_TEST_ONLY",
+    "next": "P7.2.5"
+  }
+}
