@@ -1271,7 +1271,7 @@ def remaining_effect_partitions(rows):
 
 def remaining_effect_objects(root, groups, historical):
     # Shallow checkouts may not carry the two pre-pilot packaging blobs.
-    historical = {**historical, **{oid: raw for oid, raw in p732_historical_sources().values()}}
+    historical = {**historical, **{oid: raw for oid, raw in p733_historical_sources().values()}}
     requested = {r["blob"]: r["size"] for group in groups.values() for r in group
                  if r["blob"] not in historical}
     assert len(requested) <= MAX_FILES and sum(requested.values()) <= MAX_TOTAL
@@ -15643,7 +15643,9 @@ def p732_predecessor_rows():
     path=ROOT/"tests/structural_organization/test_f2b6_cumulative_extraction_gate.py"
     spec=importlib.util.spec_from_file_location("p732_inverse_gate",path)
     gate=importlib.util.module_from_spec(spec);spec.loader.exec_module(gate)
-    rows=gate.restore_rows(gate.tree_rows(),gate.OI10_P7_3_2_ORIGINALS,gate.OI10_P7_3_2_ADDITIONS)
+    rows=gate.restore_rows(gate.tree_rows(),gate.OI10_P7_3_3_ORIGINALS,gate.OI10_P7_3_3_ADDITIONS)
+    assert gate.git_tree(rows)==p733_load()["source"]["tree"]
+    rows=gate.restore_rows(rows,gate.OI10_P7_3_2_ORIGINALS,gate.OI10_P7_3_2_ADDITIONS)
     assert gate.git_tree(rows)==p732_manifest()["source"]["tree"]
     return {path:oid for path,mode,oid in rows}
 
@@ -15660,7 +15662,7 @@ def p732_historical_sources():
 
 def p732_check_historical_population(rows):
     m=p732_manifest();old=p732_predecessor_rows()
-    sources=p732_historical_sources(); scope=m["historical_scope"]
+    sources=p733_historical_sources(); scope=m["historical_scope"]
     current={r["path"]:r["blob"] for r in rows}
     previous={k:v for k,v in old.items() if k.endswith((".py",".pyi"))}
     assert len(current)==len(rows)==scope["current_python_files"]
@@ -15904,3 +15906,47 @@ def test_p7_3_2_concurrent_local_cas(record_testsuite_property):
     assert owner.commit(token,1,owner.capture().raw) is winner[0]
     record_testsuite_property("oi10_p7_3_2_concurrent",json.dumps({"contenders":2,"successful":1,
         "conflicting_refused":1,"exact_retry":True,"scope":"single process, single owner, one race"},sort_keys=True))
+
+
+P733_MANIFEST = 'docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.3.2a-P7.3.3-Qualification-51557230009.json'
+P733_SHA256 = 'f40630b8a3ae9885d9e7306f035c36ff4fc4c0bd1536ffc43c07585116948b5e'
+
+
+def p733_load():
+    return p731_load(P733_MANIFEST,P733_SHA256,"ae46/p7.3.3/conditional-qualification/v1")
+
+
+def p733_historical_sources():
+    sources=p732_historical_sources()
+    e=p733_load()["historic_guard_source"]
+    raw=decode_mutation_transport(e["transport"])
+    assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==e["blob"]
+    assert e["path"] not in sources
+    return {**sources,e["path"]:(e["blob"],raw)}
+
+
+def test_p7_3_3_failed_run_receipt_replay(record_testsuite_property):
+    m=p733_load();actual={}
+    def collect(name,value):
+        assert name not in actual
+        actual[name]=p36_commitment(name,value)
+    test_p7_3_2_predecessor_and_structure(collect)
+    test_p7_3_2_exact_wire_and_detachment(collect)
+    test_p7_3_2_refusal_matrix(collect)
+    test_p7_3_2_resource_boundaries(collect)
+    test_p7_3_2_owner_cas_and_issuer_scope(collect)
+    test_p7_3_2_concurrent_local_cas(collect)
+    assert actual==m["predecessor_receipts"]
+    assert m["source"]["status"]=="FAILED" and m["source"]["failed"]==1
+    assert m["predecessor_inverse"]=={"oi10_p7_3_2_reconstructed_p7_3_1_tree":p732_manifest()["source"]["tree"]}
+    old=p732_predecessor_rows()
+    for path,oid in m["source_pins"].items():
+        assert git(ROOT,"rev-parse","HEAD:"+path).decode().strip()==oid
+    for path,(oid,raw) in p733_historical_sources().items():
+        assert old[path]==oid and git(ROOT,"show","HEAD:"+path)!=raw
+    assert m["decision"]["authority"]=="HOLD" and not m["decision"]["consumer_activation_authorized"]
+    record_testsuite_property("oi10_p7_3_3_predecessor_replay",json.dumps({
+        "manifest_sha256":P733_SHA256,"receipts_replayed":len(actual),
+        "failed_source_not_promoted":True,"source_pins":m["source_pins"],
+        "historical_sources":{k:v[0] for k,v in p733_historical_sources().items()},
+        "decision":m["decision"]},sort_keys=True))

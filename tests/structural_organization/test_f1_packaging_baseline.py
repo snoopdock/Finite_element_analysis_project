@@ -329,6 +329,148 @@ def install_probe(wheel, temp, label):
             for order in ("new-first", "old-first")}
 
 
+# Same independent probe in isolated source, direct-wheel and rebuilt-wheel
+# processes. Explicit source insertion occurs only in the source cell.
+P733_PROBE = r"""
+import hashlib, importlib.util, json, math, sys, time
+from pathlib import Path
+from dataclasses import replace
+root = Path(sys.argv[1]).resolve() if sys.argv[1] != "-" else Path(sys.prefix).resolve()
+source = sys.argv[1] != "-"
+order = sys.argv[2]
+assert sys.prefix != sys.base_prefix
+if source:
+    sys.path.insert(0,str(root))
+name = "graph_engine.model.versioned_snapshot"
+assert name not in sys.modules
+if order == "legacy-first":
+    from audit_engine.semantic_audit.core import semantic_graph as legacy
+    assert name not in sys.modules
+else:
+    assert order == "neutral-first"
+    from graph_engine.model.semantic_graph import SemanticGraph
+    assert name not in sys.modules
+    assert not any(n == "audit_engine" or n.startswith("audit_engine.") for n in sys.modules)
+from graph_engine.model import versioned_snapshot as v
+from graph_engine.model.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge
+if order == "neutral-first":
+    assert not any(n == "audit_engine" or n.startswith("audit_engine.") for n in sys.modules)
+    from audit_engine.semantic_audit.core import semantic_graph as legacy
+assert legacy.SemanticGraph is SemanticGraph
+assert legacy.SemanticNode is SemanticNode and legacy.SemanticEdge is SemanticEdge
+for module in (v,sys.modules[SemanticGraph.__module__],legacy):
+    assert Path(module.__file__).resolve().is_relative_to(root)
+for name in ("networkx","scipy","igraph","graph_tool","snap","rdflib"):
+    assert importlib.util.find_spec(name) is None and name not in sys.modules
+start=time.perf_counter()
+def tag(x):
+    if x is None:return ["null"]
+    if type(x) is bool:return ["bool",x]
+    if type(x) is int:return ["int",str(x)]
+    if type(x) is float:return ["float",x.hex()]
+    if type(x) is str:return ["str",x]
+    if type(x) is list:return ["list",[tag(y) for y in x]]
+    if type(x) is dict:return ["map",[[tag(k),tag(y)] for k,y in x.items()]]
+    raise AssertionError("oracle type")
+def wire(rows):
+    return json.dumps(tag(rows),ensure_ascii=True,separators=(",",":")).encode("ascii")
+def refusal(fn):
+    try:fn()
+    except v.SnapshotRefusal:return
+    raise AssertionError("expected typed refusal")
+attrs={"vals":[True,1,1.0,-0.0,0.0,None,"é𝄞"],"z":{},"a":[]}
+nodes=[["a","T",attrs,{}],["b","T",{},{}]]
+edges=[["a","b","R",attrs,{}],["a","a","loop",{},{}],["a","b","R",attrs,{}]]
+g=SemanticGraph([SemanticNode(*r) for r in nodes],[SemanticEdge(*r) for r in edges])
+expected=wire([nodes,edges]);raw=v.encode_working_graph(g)
+assert raw==expected and v.encode_working_graph(v.decode_graph(raw))==expected
+clone=v.decode_graph(raw)
+assert clone.nodes[0].attributes is not clone.edges[0].attributes
+assert clone.edges[0] is not clone.edges[2]
+assert math.copysign(1,clone.nodes[0].attributes["vals"][3])==-1
+reg=v.SnapshotRegistry();owner=reg.open("pilot",raw);s0=owner.capture()
+assert s0.version.digest==hashlib.sha256(b"graph-engine/ordered-snapshot/v1\0"+raw).hexdigest()
+assert s0.occurrences==tuple((s0.version,i) for i in range(3))
+foreign=v.SnapshotRegistry().open("pilot",raw).capture()
+assert foreign.version==s0.version
+token,work=owner.checkout();assert token is s0.version
+work.nodes[0].attributes["changed"]=True
+changed=v.encode_working_graph(work)
+assert owner.capture() is s0 and changed!=raw
+for fn in (lambda:reg.open("pilot",raw),lambda:reg.open("invalid",g),
+           lambda:owner.commit(foreign.version,1,raw),
+           lambda:owner.commit(replace(token),1,raw),
+           lambda:owner.commit(token,True,raw),
+           lambda:owner.commit(token,2,raw),
+           lambda:owner.commit(token,1,b"bad")):
+    refusal(fn);assert owner.capture() is s0
+s1=owner.commit(token,1,raw)
+assert s1 is not s0 and s1.version!=s0.version and s1.raw==s0.raw
+assert owner.commit(token,1,raw) is s1
+refusal(lambda:owner.commit(token,1,changed))
+assert owner.capture() is s1
+s2=owner.commit(s1.version,2,changed)
+refusal(lambda:owner.commit(token,1,raw))
+assert owner.capture() is s2
+def graph(x):return SemanticGraph([SemanticNode("n","t",{"x":x})],[])
+def nested(n):
+    x=None
+    for _ in range(n):x=[x]
+    return x
+padding=262144-len(wire([[["n","t",{"x":""},{}]],[]]))
+limits=[]
+for label,good,bad in (("depth",nested(12),nested(13)),
+                       ("values",[None]*4086,[None]*4087),
+                       ("integer",2**4096-1,2**4096),
+                       ("bytes","x"*padding,"x"*(padding+1))):
+    want=wire([[["n","t",{"x":good},{}]],[]])
+    over=wire([[["n","t",{"x":bad},{}]],[]])
+    assert v.encode_working_graph(graph(good))==want
+    assert v.encode_working_graph(v.decode_graph(want))==want
+    refusal(lambda:v.encode_working_graph(graph(bad)))
+    refusal(lambda:v.decode_graph(over))
+    limits.append([label,len(want),len(over)])
+assert limits[-1][1:]==[262144,262145]
+malformed=[raw+b" ",bytearray(raw),b"["*5000,b'["int",1]',
+           b'["map",[[["str","x"],["null"]],[["str","x"],["null"]]]]',
+           b'["str","\\ud800"]',wire([[["a","T",{},{}],["a","T",{},{}]],[]]),
+           wire([[["a","T",{},{}]],[["a","b","R",{},{}]]])]
+for bad in malformed:refusal(lambda:v.decode_graph(bad))
+# Legacy graph remains mutable and class-identical; opt-in is detached.
+g.nodes[0].attributes["legacy"]=True
+assert g.to_dict()["nodes"][0]["attributes"]["legacy"] is True
+assert v.encode_working_graph(v.decode_graph(s0.raw))==expected
+print(json.dumps({"semantic":{"module_sha256":hashlib.sha256(Path(v.__file__).read_bytes()).hexdigest(),
+      "wire_sha256":hashlib.sha256(raw).hexdigest(),"digest":s0.version.digest,
+      "occurrences":len(s0.occurrences),"limits":limits,"malformed_refusals":len(malformed),
+      "owner_preflight_refusals":7,"foreign_equal_token_refused":True,"retry_identity":True,
+      "final_revision":s2.version.revision,"legacy_identity":True,"optional_backends_absent":True,
+      "explicit_import_only":True,"source_stability_inferred":False},
+      "elapsed_seconds":time.perf_counter()-start},sort_keys=True))
+"""
+
+
+def p733_probe_matrix(temp, source, expected):
+    results={}
+    for label,mode,src in (("source","direct",str(source.resolve())),
+                           ("direct-wheel","direct","-"),
+                           ("rebuilt-wheel","rebuilt","-")):
+        environment=temp/("venv-"+mode)
+        outside=temp/("outside-"+mode)
+        python=environment/("Scripts/python.exe" if os.name=="nt" else "bin/python")
+        for order in ("neutral-first","legacy-first"):
+            key=label+"/"+order
+            results[key]=json.loads(command([python,"-I","-c",P733_PROBE,src,order],outside).decode())
+    assert len(results)==6
+    semantics=[r["semantic"] for r in results.values()]
+    assert all(s==semantics[0] for s in semantics)
+    assert semantics[0]["module_sha256"]==hashlib.sha256(expected["graph_engine/model/versioned_snapshot.py"]).hexdigest()
+    assert all(r["elapsed_seconds"]>=0 for r in results.values())
+    return {"semantics":semantics[0],"observations":{k:r["elapsed_seconds"] for k,r in results.items()},
+            "source_and_installed_equivalent":True,"wheel_builds_reused":True,
+            "claim":"bounded single-process fixture qualification, not general resource or backend performance proof"}
+
+
 def test_f1_clean_distribution_baseline(tmp_path, record_testsuite_property):
     # Reconstruct the exact tracked source, not a mutable checkout or cached build.
     commit = git("rev-parse", "HEAD").decode().strip()
@@ -393,5 +535,7 @@ def test_f1_clean_distribution_baseline(tmp_path, record_testsuite_property):
                        'Requires-Dist: igraph<2.0,>=0.11; extra == "graph-core"',
                        "Provides-Extra: graph-igraph", 'Requires-Dist: igraph<2.0,>=0.11; extra == "graph-igraph"']
     assert sorted(direct["metadata_requirements"]) == sorted(baseline_config)
+    qualification = p733_probe_matrix(tmp_path, first, expected)
+    record_testsuite_property("oi10_p7_3_3_installed_source_equivalence", json.dumps(qualification, sort_keys=True))
     # This experiment intentionally does not equate archive bytes or assert
     # whole-repository installation correctness from four import probes.

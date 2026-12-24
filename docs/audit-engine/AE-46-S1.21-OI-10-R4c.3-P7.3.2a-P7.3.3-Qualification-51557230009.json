@@ -1,0 +1,362 @@
+{
+  "schema": "ae46/p7.3.3/conditional-qualification/v1",
+  "source": {
+    "run": 51557230009,
+    "job": 159343336133,
+    "artifact": 17757075219,
+    "commit": "61dcc2d8c7b8fdf227c7a9e8d28073f93c1bb237",
+    "tree": "95d77ead25a39cf88b33573e5e72193d33bc8a1d",
+    "engine": "ab463540b2871d3f6cbde1346bf3f32894cac41c",
+    "profile": "G3.0.115",
+    "artifact_sha256": "340f62c8659ef78756568e72ce5062b18e07eee49eaf6670d75c41d38ff51ef5",
+    "bundle_sha256": "c98f3f238f855240147ca4721a01103e4e51d0774d38c96fdec2a3b27ee933a7",
+    "report_sha256": "9ee22d72743ed1a563b9275dc384723e4e416c4db6bf8385da51c5d1871beb06",
+    "tests": 3743,
+    "passed": 3742,
+    "failed": 1,
+    "engine_tests": 60,
+    "junit_seconds": 318.372,
+    "properties": 2935,
+    "tree_leaves": 3008,
+    "status": "FAILED",
+    "failed_test": "test_oi10_r4c3p6f3a_packaging_contract.py::test_exact_packaging_migration"
+  },
+  "predecessor_receipts": {
+    "oi10_p7_3_2_structure": {
+      "kind": "json",
+      "bytes": 1064,
+      "sha256": "5f62795e5e9acb0bf964b4b1fdc38ddd8624e1cc265755faa7e61ddd8ac707e9"
+    },
+    "oi10_p7_3_2_wire": {
+      "kind": "json",
+      "bytes": 184,
+      "sha256": "f17c5e7c2c5f2c4770d5b8f0007cd4d4aaebba820f978f16b37732d69750a8da"
+    },
+    "oi10_p7_3_2_refusal": {
+      "kind": "json",
+      "bytes": 78,
+      "sha256": "5be8a3ebef5e334c37d4d6aae9cb92136d9e029cab4dead98ee2d27d9a047c28"
+    },
+    "oi10_p7_3_2_limits": {
+      "kind": "json",
+      "bytes": 169,
+      "sha256": "887af0685b192ff9c40a25ee49f46312aa1891f8f7289a44df86ea7f4467f26b"
+    },
+    "oi10_p7_3_2_owner": {
+      "kind": "json",
+      "bytes": 185,
+      "sha256": "b992faa9e77860fc43cb0e68a0d652862be462bf17c21f98675cd6b4c81bcf62"
+    },
+    "oi10_p7_3_2_concurrent": {
+      "kind": "json",
+      "bytes": 123,
+      "sha256": "44b19d0899e0f88ef514b3ff9521fa60e27c42c34ba440a530e2c04643300c40"
+    }
+  },
+  "predecessor_inverse": {
+    "oi10_p7_3_2_reconstructed_p7_3_1_tree": "95d5533125e5781db28e5a7ec63f5a9c775b981e"
+  },
+  "source_pins": {
+    "graph_engine/model/semantic_graph.py": "b174b838bec42b8a34f721afc0b52ee8824dd975",
+    "graph_engine/model/snapshot_integrity.py": "c2ce596f2b3c5cfe38a82df91fbab98576946506",
+    "graph_engine/model/__init__.py": "9f038d871d3590d30b7256b08a5c5950ac70395f",
+    "pyproject.toml": "544652a120410c415c21924aa74bf6bd1e895661",
+    "graph_engine/model/versioned_snapshot.py": "f144af4d52bd0f7d39fcbfbcc59d398433cfdff7"
+  },
+  "historic_guard_source": {
+    "path": "tests/structural_organization/test_oi10_r4c3p6f3a_packaging_contract.py",
+    "blob": "43927a90d5486e88a98b40e615c67845997cf933",
+    "transport": {
+      "schema": "ae46/p7.1b/mutation-transport/v1",
+      "encoding": "zlib+base64",
+      "raw_bytes": 4613,
+      "sha256": "20e7fca1a712a65036d881cb734c0684e9070fc5dc15e9d2371a77a06f1600ef",
+      "payload": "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"
+    }
+  },
+  "package_stages": [
+    {
+      "stage": "P7.3.2",
+      "records": {
+        "tests/structural_organization/test_f1_packaging_baseline.py": {
+          "old_blob": "62070c980766ea35011a8696444fcc65e9e5e41c",
+          "new_blob": "6152524be6a98e92dd011ebe7898a0b76fa9d691",
+          "edits": [
+            {
+              "old_start": 41,
+              "new_start": 41,
+              "old": [],
+              "new": [
+                "P732_FILES = {\"graph_engine/model/versioned_snapshot.py\"}\n"
+              ]
+            },
+            {
+              "old_start": 57,
+              "new_start": 58,
+              "old": [
+                "REQUIRED = {MODEL, ENUM} | SCHEMAS | GE_FILES | F2C_FILES | F2D5_FILES | F2E4_FILES | F2I3A_FILES | F2J4_FILES | F2K6_FILES | P6F3_FILES | OI09_R3_1_FILES | OI09_R3_2A_FILES | OI09_R3_2B_FILES | OI09_R3_2C1_FILES | OI09_R3_2C2_FILES | OI10_R2_FILES | OI10_R3C4A_FILES | OI10_R3C4B_FILES | OI10_R3D1_FILES | OI10_R3D2_FILES | OI10_R3D3_FILES | OI10_R3D4_FILES | OI10_R3E2_FILES | OI10_R3E3_FILES | OI10_R3E4_FILES | OI10_R4B_FILES\n"
+              ],
+              "new": [
+                "REQUIRED = {MODEL, ENUM} | SCHEMAS | GE_FILES | F2C_FILES | F2D5_FILES | F2E4_FILES | F2I3A_FILES | F2J4_FILES | F2K6_FILES | P6F3_FILES | P732_FILES | OI09_R3_1_FILES | OI09_R3_2A_FILES | OI09_R3_2B_FILES | OI09_R3_2C1_FILES | OI09_R3_2C2_FILES | OI10_R2_FILES | OI10_R3C4A_FILES | OI10_R3C4B_FILES | OI10_R3D1_FILES | OI10_R3D2_FILES | OI10_R3D3_FILES | OI10_R3D4_FILES | OI10_R3E2_FILES | OI10_R3E3_FILES | OI10_R3E4_FILES | OI10_R4B_FILES\n"
+              ]
+            },
+            {
+              "old_start": 238,
+              "new_start": 239,
+              "old": [
+                "    assert {n for n in names if n.startswith(\"graph_engine/\")} == GE_FILES | F2C_FILES | F2D5_FILES | F2E4_FILES | F2I3A_FILES | F2J4_FILES | F2K6_FILES | P6F3_FILES\n"
+              ],
+              "new": [
+                "    assert {n for n in names if n.startswith(\"graph_engine/\")} == GE_FILES | F2C_FILES | F2D5_FILES | F2E4_FILES | F2I3A_FILES | F2J4_FILES | F2K6_FILES | P6F3_FILES | P732_FILES\n"
+              ]
+            },
+            {
+              "old_start": 383,
+              "new_start": 384,
+              "old": [
+                "    assert member_digest(set(names) - GE_FILES - F2C_FILES - F2D5_FILES - F2E4_FILES - F2I3A_FILES - F2J4_FILES - F2K6_FILES - P6F3_FILES - OI09_R3_1_FILES - OI09_R3_2A_FILES - OI09_R3_2B_FILES - OI09_R3_2C1_FILES - OI09_R3_2C2_FILES - OI10_R2_FILES - OI10_R3C4A_FILES - OI10_R3C4B_FILES - OI10_R3D1_FILES - OI10_R3D2_FILES - OI10_R3D3_FILES - OI10_R3D4_FILES - OI10_R3E2_FILES - OI10_R3E3_FILES - OI10_R3E4_FILES - OI10_R4B_FILES) == BASELINE_SDIST_MEMBERS\n"
+              ],
+              "new": [
+                "    assert member_digest(set(names) - GE_FILES - F2C_FILES - F2D5_FILES - F2E4_FILES - F2I3A_FILES - F2J4_FILES - F2K6_FILES - P6F3_FILES - P732_FILES - OI09_R3_1_FILES - OI09_R3_2A_FILES - OI09_R3_2B_FILES - OI09_R3_2C1_FILES - OI09_R3_2C2_FILES - OI10_R2_FILES - OI10_R3C4A_FILES - OI10_R3C4B_FILES - OI10_R3D1_FILES - OI10_R3D2_FILES - OI10_R3D3_FILES - OI10_R3D4_FILES - OI10_R3E2_FILES - OI10_R3E3_FILES - OI10_R3E4_FILES - OI10_R4B_FILES) == BASELINE_SDIST_MEMBERS\n"
+              ]
+            },
+            {
+              "old_start": 385,
+              "new_start": 386,
+              "old": [
+                "        assert member_digest(set(wheel[\"members\"]) - GE_FILES - F2C_FILES - F2D5_FILES - F2E4_FILES - F2I3A_FILES - F2J4_FILES - F2K6_FILES - P6F3_FILES - OI09_R3_1_FILES - OI09_R3_2A_FILES - OI09_R3_2B_FILES - OI09_R3_2C1_FILES - OI09_R3_2C2_FILES - OI10_R2_FILES - OI10_R3C4A_FILES - OI10_R3C4B_FILES - OI10_R3D1_FILES - OI10_R3D2_FILES - OI10_R3D3_FILES - OI10_R3D4_FILES - OI10_R3E2_FILES - OI10_R3E3_FILES - OI10_R3E4_FILES - OI10_R4B_FILES) == BASELINE_WHEEL_MEMBERS\n"
+              ],
+              "new": [
+                "        assert member_digest(set(wheel[\"members\"]) - GE_FILES - F2C_FILES - F2D5_FILES - F2E4_FILES - F2I3A_FILES - F2J4_FILES - F2K6_FILES - P6F3_FILES - P732_FILES - OI09_R3_1_FILES - OI09_R3_2A_FILES - OI09_R3_2B_FILES - OI09_R3_2C1_FILES - OI09_R3_2C2_FILES - OI10_R2_FILES - OI10_R3C4A_FILES - OI10_R3C4B_FILES - OI10_R3D1_FILES - OI10_R3D2_FILES - OI10_R3D3_FILES - OI10_R3D4_FILES - OI10_R3E2_FILES - OI10_R3E3_FILES - OI10_R3E4_FILES - OI10_R4B_FILES) == BASELINE_WHEEL_MEMBERS\n"
+              ]
+            }
+          ]
+        },
+        "tests/structural_organization/test_f2b3_packaging_integrity.py": {
+          "old_blob": "de763da8d2006c3b344f1d33a177eacf01b8c59a",
+          "new_blob": "39dddc957d335fbdabd34f92534f29e8b5263803",
+          "edits": [
+            {
+              "old_start": 826,
+              "new_start": 826,
+              "old": [
+                "    additions = f1.F2C_FILES | f1.F2D5_FILES | f1.F2E4_FILES | f1.F2I3A_FILES | f1.F2J4_FILES | f1.F2K6_FILES | f1.P6F3_FILES | f1.OI09_R3_1_FILES | f1.OI09_R3_2A_FILES | f1.OI09_R3_2B_FILES | f1.OI09_R3_2C1_FILES | f1.OI09_R3_2C2_FILES | f1.OI10_R2_FILES | f1.OI10_R3C4A_FILES | f1.OI10_R3C4B_FILES | f1.OI10_R3D1_FILES | f1.OI10_R3D2_FILES | f1.OI10_R3D3_FILES | f1.OI10_R3D4_FILES | f1.OI10_R3E2_FILES | f1.OI10_R3E3_FILES | f1.OI10_R3E4_FILES | f1.OI10_R4B_FILES\n",
+                "    assert len(additions) == 28 == sum(map(len, (f1.F2C_FILES, f1.F2D5_FILES, f1.F2E4_FILES, f1.F2I3A_FILES, f1.F2J4_FILES, f1.F2K6_FILES, f1.P6F3_FILES, f1.OI09_R3_1_FILES, f1.OI09_R3_2A_FILES, f1.OI09_R3_2B_FILES, f1.OI09_R3_2C1_FILES, f1.OI09_R3_2C2_FILES, f1.OI10_R2_FILES, f1.OI10_R3C4A_FILES, f1.OI10_R3C4B_FILES, f1.OI10_R3D1_FILES, f1.OI10_R3D2_FILES, f1.OI10_R3D3_FILES, f1.OI10_R3D4_FILES, f1.OI10_R3E2_FILES, f1.OI10_R3E3_FILES, f1.OI10_R3E4_FILES, f1.OI10_R4B_FILES)))\n"
+              ],
+              "new": [
+                "    additions = f1.F2C_FILES | f1.F2D5_FILES | f1.F2E4_FILES | f1.F2I3A_FILES | f1.F2J4_FILES | f1.F2K6_FILES | f1.P6F3_FILES | f1.P732_FILES | f1.OI09_R3_1_FILES | f1.OI09_R3_2A_FILES | f1.OI09_R3_2B_FILES | f1.OI09_R3_2C1_FILES | f1.OI09_R3_2C2_FILES | f1.OI10_R2_FILES | f1.OI10_R3C4A_FILES | f1.OI10_R3C4B_FILES | f1.OI10_R3D1_FILES | f1.OI10_R3D2_FILES | f1.OI10_R3D3_FILES | f1.OI10_R3D4_FILES | f1.OI10_R3E2_FILES | f1.OI10_R3E3_FILES | f1.OI10_R3E4_FILES | f1.OI10_R4B_FILES\n",
+                "    assert len(additions) == 29 == sum(map(len, (f1.F2C_FILES, f1.F2D5_FILES, f1.F2E4_FILES, f1.F2I3A_FILES, f1.F2J4_FILES, f1.F2K6_FILES, f1.P6F3_FILES, f1.P732_FILES, f1.OI09_R3_1_FILES, f1.OI09_R3_2A_FILES, f1.OI09_R3_2B_FILES, f1.OI09_R3_2C1_FILES, f1.OI09_R3_2C2_FILES, f1.OI10_R2_FILES, f1.OI10_R3C4A_FILES, f1.OI10_R3C4B_FILES, f1.OI10_R3D1_FILES, f1.OI10_R3D2_FILES, f1.OI10_R3D3_FILES, f1.OI10_R3D4_FILES, f1.OI10_R3E2_FILES, f1.OI10_R3E3_FILES, f1.OI10_R3E4_FILES, f1.OI10_R4B_FILES)))\n"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "stage": "P7.3.3",
+      "records": {
+        "tests/structural_organization/test_f1_packaging_baseline.py": {
+          "old_blob": "6152524be6a98e92dd011ebe7898a0b76fa9d691",
+          "new_blob": "4210a8b51d8803e5e6358ca42ca6af52a17e7069",
+          "edits": [
+            {
+              "old_start": 331,
+              "new_start": 331,
+              "old": [],
+              "new": [
+                "# Same independent probe in isolated source, direct-wheel and rebuilt-wheel\n",
+                "# processes. Explicit source insertion occurs only in the source cell.\n",
+                "P733_PROBE = r\"\"\"\n",
+                "import hashlib, importlib.util, json, math, sys, time\n",
+                "from pathlib import Path\n",
+                "from dataclasses import replace\n",
+                "root = Path(sys.argv[1]).resolve() if sys.argv[1] != \"-\" else Path(sys.prefix).resolve()\n",
+                "source = sys.argv[1] != \"-\"\n",
+                "order = sys.argv[2]\n",
+                "assert sys.prefix != sys.base_prefix\n",
+                "if source:\n",
+                "    sys.path.insert(0,str(root))\n",
+                "name = \"graph_engine.model.versioned_snapshot\"\n",
+                "assert name not in sys.modules\n",
+                "if order == \"legacy-first\":\n",
+                "    from audit_engine.semantic_audit.core import semantic_graph as legacy\n",
+                "    assert name not in sys.modules\n",
+                "else:\n",
+                "    assert order == \"neutral-first\"\n",
+                "    from graph_engine.model.semantic_graph import SemanticGraph\n",
+                "    assert name not in sys.modules\n",
+                "    assert not any(n == \"audit_engine\" or n.startswith(\"audit_engine.\") for n in sys.modules)\n",
+                "from graph_engine.model import versioned_snapshot as v\n",
+                "from graph_engine.model.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge\n",
+                "if order == \"neutral-first\":\n",
+                "    assert not any(n == \"audit_engine\" or n.startswith(\"audit_engine.\") for n in sys.modules)\n",
+                "    from audit_engine.semantic_audit.core import semantic_graph as legacy\n",
+                "assert legacy.SemanticGraph is SemanticGraph\n",
+                "assert legacy.SemanticNode is SemanticNode and legacy.SemanticEdge is SemanticEdge\n",
+                "for module in (v,sys.modules[SemanticGraph.__module__],legacy):\n",
+                "    assert Path(module.__file__).resolve().is_relative_to(root)\n",
+                "for name in (\"networkx\",\"scipy\",\"igraph\",\"graph_tool\",\"snap\",\"rdflib\"):\n",
+                "    assert importlib.util.find_spec(name) is None and name not in sys.modules\n",
+                "start=time.perf_counter()\n",
+                "def tag(x):\n",
+                "    if x is None:return [\"null\"]\n",
+                "    if type(x) is bool:return [\"bool\",x]\n",
+                "    if type(x) is int:return [\"int\",str(x)]\n",
+                "    if type(x) is float:return [\"float\",x.hex()]\n",
+                "    if type(x) is str:return [\"str\",x]\n",
+                "    if type(x) is list:return [\"list\",[tag(y) for y in x]]\n",
+                "    if type(x) is dict:return [\"map\",[[tag(k),tag(y)] for k,y in x.items()]]\n",
+                "    raise AssertionError(\"oracle type\")\n",
+                "def wire(rows):\n",
+                "    return json.dumps(tag(rows),ensure_ascii=True,separators=(\",\",\":\")).encode(\"ascii\")\n",
+                "def refusal(fn):\n",
+                "    try:fn()\n",
+                "    except v.SnapshotRefusal:return\n",
+                "    raise AssertionError(\"expected typed refusal\")\n",
+                "attrs={\"vals\":[True,1,1.0,-0.0,0.0,None,\"\u00e9\ud834\udd1e\"],\"z\":{},\"a\":[]}\n",
+                "nodes=[[\"a\",\"T\",attrs,{}],[\"b\",\"T\",{},{}]]\n",
+                "edges=[[\"a\",\"b\",\"R\",attrs,{}],[\"a\",\"a\",\"loop\",{},{}],[\"a\",\"b\",\"R\",attrs,{}]]\n",
+                "g=SemanticGraph([SemanticNode(*r) for r in nodes],[SemanticEdge(*r) for r in edges])\n",
+                "expected=wire([nodes,edges]);raw=v.encode_working_graph(g)\n",
+                "assert raw==expected and v.encode_working_graph(v.decode_graph(raw))==expected\n",
+                "clone=v.decode_graph(raw)\n",
+                "assert clone.nodes[0].attributes is not clone.edges[0].attributes\n",
+                "assert clone.edges[0] is not clone.edges[2]\n",
+                "assert math.copysign(1,clone.nodes[0].attributes[\"vals\"][3])==-1\n",
+                "reg=v.SnapshotRegistry();owner=reg.open(\"pilot\",raw);s0=owner.capture()\n",
+                "assert s0.version.digest==hashlib.sha256(b\"graph-engine/ordered-snapshot/v1\\0\"+raw).hexdigest()\n",
+                "assert s0.occurrences==tuple((s0.version,i) for i in range(3))\n",
+                "foreign=v.SnapshotRegistry().open(\"pilot\",raw).capture()\n",
+                "assert foreign.version==s0.version\n",
+                "token,work=owner.checkout();assert token is s0.version\n",
+                "work.nodes[0].attributes[\"changed\"]=True\n",
+                "changed=v.encode_working_graph(work)\n",
+                "assert owner.capture() is s0 and changed!=raw\n",
+                "for fn in (lambda:reg.open(\"pilot\",raw),lambda:reg.open(\"invalid\",g),\n",
+                "           lambda:owner.commit(foreign.version,1,raw),\n",
+                "           lambda:owner.commit(replace(token),1,raw),\n",
+                "           lambda:owner.commit(token,True,raw),\n",
+                "           lambda:owner.commit(token,2,raw),\n",
+                "           lambda:owner.commit(token,1,b\"bad\")):\n",
+                "    refusal(fn);assert owner.capture() is s0\n",
+                "s1=owner.commit(token,1,raw)\n",
+                "assert s1 is not s0 and s1.version!=s0.version and s1.raw==s0.raw\n",
+                "assert owner.commit(token,1,raw) is s1\n",
+                "refusal(lambda:owner.commit(token,1,changed))\n",
+                "assert owner.capture() is s1\n",
+                "s2=owner.commit(s1.version,2,changed)\n",
+                "refusal(lambda:owner.commit(token,1,raw))\n",
+                "assert owner.capture() is s2\n",
+                "def graph(x):return SemanticGraph([SemanticNode(\"n\",\"t\",{\"x\":x})],[])\n",
+                "def nested(n):\n",
+                "    x=None\n",
+                "    for _ in range(n):x=[x]\n",
+                "    return x\n",
+                "padding=262144-len(wire([[[\"n\",\"t\",{\"x\":\"\"},{}]],[]]))\n",
+                "limits=[]\n",
+                "for label,good,bad in ((\"depth\",nested(12),nested(13)),\n",
+                "                       (\"values\",[None]*4086,[None]*4087),\n",
+                "                       (\"integer\",2**4096-1,2**4096),\n",
+                "                       (\"bytes\",\"x\"*padding,\"x\"*(padding+1))):\n",
+                "    want=wire([[[\"n\",\"t\",{\"x\":good},{}]],[]])\n",
+                "    over=wire([[[\"n\",\"t\",{\"x\":bad},{}]],[]])\n",
+                "    assert v.encode_working_graph(graph(good))==want\n",
+                "    assert v.encode_working_graph(v.decode_graph(want))==want\n",
+                "    refusal(lambda:v.encode_working_graph(graph(bad)))\n",
+                "    refusal(lambda:v.decode_graph(over))\n",
+                "    limits.append([label,len(want),len(over)])\n",
+                "assert limits[-1][1:]==[262144,262145]\n",
+                "malformed=[raw+b\" \",bytearray(raw),b\"[\"*5000,b'[\"int\",1]',\n",
+                "           b'[\"map\",[[[\"str\",\"x\"],[\"null\"]],[[\"str\",\"x\"],[\"null\"]]]]',\n",
+                "           b'[\"str\",\"\\\\ud800\"]',wire([[[\"a\",\"T\",{},{}],[\"a\",\"T\",{},{}]],[]]),\n",
+                "           wire([[[\"a\",\"T\",{},{}]],[[\"a\",\"b\",\"R\",{},{}]]])]\n",
+                "for bad in malformed:refusal(lambda:v.decode_graph(bad))\n",
+                "# Legacy graph remains mutable and class-identical; opt-in is detached.\n",
+                "g.nodes[0].attributes[\"legacy\"]=True\n",
+                "assert g.to_dict()[\"nodes\"][0][\"attributes\"][\"legacy\"] is True\n",
+                "assert v.encode_working_graph(v.decode_graph(s0.raw))==expected\n",
+                "print(json.dumps({\"semantic\":{\"module_sha256\":hashlib.sha256(Path(v.__file__).read_bytes()).hexdigest(),\n",
+                "      \"wire_sha256\":hashlib.sha256(raw).hexdigest(),\"digest\":s0.version.digest,\n",
+                "      \"occurrences\":len(s0.occurrences),\"limits\":limits,\"malformed_refusals\":len(malformed),\n",
+                "      \"owner_preflight_refusals\":7,\"foreign_equal_token_refused\":True,\"retry_identity\":True,\n",
+                "      \"final_revision\":s2.version.revision,\"legacy_identity\":True,\"optional_backends_absent\":True,\n",
+                "      \"explicit_import_only\":True,\"source_stability_inferred\":False},\n",
+                "      \"elapsed_seconds\":time.perf_counter()-start},sort_keys=True))\n",
+                "\"\"\"\n",
+                "\n",
+                "\n",
+                "def p733_probe_matrix(temp, source, expected):\n",
+                "    results={}\n",
+                "    for label,mode,src in ((\"source\",\"direct\",str(source.resolve())),\n",
+                "                           (\"direct-wheel\",\"direct\",\"-\"),\n",
+                "                           (\"rebuilt-wheel\",\"rebuilt\",\"-\")):\n",
+                "        environment=temp/(\"venv-\"+mode)\n",
+                "        outside=temp/(\"outside-\"+mode)\n",
+                "        python=environment/(\"Scripts/python.exe\" if os.name==\"nt\" else \"bin/python\")\n",
+                "        for order in (\"neutral-first\",\"legacy-first\"):\n",
+                "            key=label+\"/\"+order\n",
+                "            results[key]=json.loads(command([python,\"-I\",\"-c\",P733_PROBE,src,order],outside).decode())\n",
+                "    assert len(results)==6\n",
+                "    semantics=[r[\"semantic\"] for r in results.values()]\n",
+                "    assert all(s==semantics[0] for s in semantics)\n",
+                "    assert semantics[0][\"module_sha256\"]==hashlib.sha256(expected[\"graph_engine/model/versioned_snapshot.py\"]).hexdigest()\n",
+                "    assert all(r[\"elapsed_seconds\"]>=0 for r in results.values())\n",
+                "    return {\"semantics\":semantics[0],\"observations\":{k:r[\"elapsed_seconds\"] for k,r in results.items()},\n",
+                "            \"source_and_installed_equivalent\":True,\"wheel_builds_reused\":True,\n",
+                "            \"claim\":\"bounded single-process fixture qualification, not general resource or backend performance proof\"}\n",
+                "\n",
+                "\n"
+              ]
+            },
+            {
+              "old_start": 395,
+              "new_start": 537,
+              "old": [],
+              "new": [
+                "    qualification = p733_probe_matrix(tmp_path, first, expected)\n",
+                "    record_testsuite_property(\"oi10_p7_3_3_installed_source_equivalence\", json.dumps(qualification, sort_keys=True))\n"
+              ]
+            }
+          ]
+        },
+        "tests/structural_organization/test_f2b3_packaging_integrity.py": {
+          "old_blob": "39dddc957d335fbdabd34f92534f29e8b5263803",
+          "new_blob": "39dddc957d335fbdabd34f92534f29e8b5263803",
+          "edits": []
+        }
+      }
+    }
+  ],
+  "qualification": {
+    "environments": [
+      "source",
+      "direct-wheel",
+      "rebuilt-wheel"
+    ],
+    "orders": [
+      "neutral-first",
+      "legacy-first"
+    ],
+    "cells": 6,
+    "no_backend_dependencies": true,
+    "no_default_consumer_change": true,
+    "existing_wheel_builds_reused": true,
+    "resource_limits": {
+      "depth": 16,
+      "values": 4096,
+      "integer_bits": 4096,
+      "bytes": 262144
+    }
+  },
+  "decision": {
+    "OI10": "OPEN",
+    "authority": "HOLD",
+    "correction": "CANDIDATE_PENDING_CI",
+    "P7.3.3": "CONDITIONAL_QUALIFICATION_PENDING_CI",
+    "next": "P7.3.4 only after both correction and P7.3.3 evidence accepted",
+    "consumer_activation_authorized": false,
+    "relocation_authorized": false,
+    "incremental_reuse_authorized": false,
+    "production_change_authorized": false
+  }
+}
