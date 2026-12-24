@@ -15643,7 +15643,9 @@ def p732_predecessor_rows():
     path=ROOT/"tests/structural_organization/test_f2b6_cumulative_extraction_gate.py"
     spec=importlib.util.spec_from_file_location("p732_inverse_gate",path)
     gate=importlib.util.module_from_spec(spec);spec.loader.exec_module(gate)
-    rows=gate.restore_rows(gate.tree_rows(),gate.OI10_P7_4_4_ORIGINALS,gate.OI10_P7_4_4_ADDITIONS)
+    rows=gate.restore_rows(gate.tree_rows(),gate.OI10_P7_C_ORIGINALS,gate.OI10_P7_C_ADDITIONS)
+    assert gate.git_tree(rows)==p7c_load()["source"]["tree"]
+    rows=gate.restore_rows(rows,gate.OI10_P7_4_4_ORIGINALS,gate.OI10_P7_4_4_ADDITIONS)
     assert gate.git_tree(rows)==p744_load()["source"]["tree"]
     rows=gate.restore_rows(rows,gate.OI10_P7_4_3_ORIGINALS,gate.OI10_P7_4_3_ADDITIONS)
     assert gate.git_tree(rows)==p743_load()["source"]["tree"]
@@ -16912,3 +16914,92 @@ def test_p7_4_4_disposition_boundary(record_testsuite_property):
     record_testsuite_property("oi10_p7_4_4_disposition_boundary",json.dumps({
         "manifest_sha256":P744_SHA256,"outcomes":outcomes,"missing_or_typed_gate_controls":12,
         "unknown_action_controls":4,"disposition":d,"authority":"HOLD","OI10":"OPEN"},sort_keys=True))
+
+
+P7C_MANIFEST = 'docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7-Consolidated-Closure-and-P8-Entry-Assessment-51591363578.json'
+P7C_SHA256 = 'c608172a2d3abb5ecd42ed41e1d188b9891e17c9a93355e28f4a4daf4cb34ade'
+P7C_GATES = ('exact_evidence', 'four_bounded_closures', 'residuals_retained', 'scope_distinguished', 'activation_fenced')
+
+
+def p7c_load():
+    return p731_load(P7C_MANIFEST,P7C_SHA256,"ae46/p7/consolidation-and-p8-entry/v1")
+
+
+def test_p7_consolidation_historical_closures(tmp_path,monkeypatch,record_testsuite_property):
+    m=p7c_load(); actual={}
+    def collect(name,value):
+        assert name not in actual
+        actual[name]=p36_commitment(name,value)
+    test_p7_4_4_consolidated_qualification(tmp_path,monkeypatch,collect)
+    test_p7_4_4_disposition_boundary(collect)
+    assert actual==m["p744_receipts"]
+    assert m["p744_inverse"]=={"oi10_p7_4_4_reconstructed_p7_4_3_tree":p744_load()["source"]["tree"]}
+    assert m["closure_manifests"]=={P7_1F_3_MANIFEST:P7_1F_3_MANIFEST_SHA256,
+        P7_2_CLOSURE_MANIFEST:P7_2_CLOSURE_SHA256,P734_MANIFEST:P734_SHA256,P744_MANIFEST:P744_SHA256}
+    f=p71f3_load_manifest(ROOT)
+    p2=p731_load(P7_2_CLOSURE_MANIFEST,P7_2_CLOSURE_SHA256,"ae46/p7.2/bounded-closure/v1")
+    p3=p734_load(); p4=p744_load()
+    assert f["decision"]["bounded_P7_1_investigation"]=="SUFFICIENT_FOR_P7_2_AFTER_CLOSURE_CI"
+    assert p2["decision"]["P7_2"]=="CLOSED_BOUNDED_PROTOTYPE"
+    assert p3["decision"]["P7.3"]=="BOUNDED_PILOT_DISPOSITION_PENDING_CI"
+    assert p4["decision"]["P7.3"]=="CLOSED_BOUNDED_PILOT"
+    assert p4["decision"]["P7.4"]=="BOUNDED_DISPOSITION_CI_PENDING"
+    assert m["closures"]=={'P7.1': 'CLOSED_BOUNDED_INVESTIGATION', 'P7.2': 'CLOSED_BOUNDED_PROTOTYPE', 'P7.3': 'CLOSED_BOUNDED_PILOT', 'P7.4': 'CLOSED_BOUNDED_TEST_ONLY'}
+    for phase in (f,p2,p3,p4):
+        assert phase["decision"]["OI10"]=="OPEN" and phase["decision"]["authority"]=="HOLD"
+        assert not any(v for k,v in phase["decision"].items() if k.endswith("_authorized"))
+        assert phase["qualification_status"]==m["qualification_status"]
+        assert phase["other_residuals"]==m["other_residuals"]
+    assert m["residual_crosswalk"]==f["residuals"]
+    assert m["residual_status"]=={k:v["status"] for k,v in f["residuals"].items()}
+    for phase in (p2,p3,p4):
+        assert phase["residual_status"]==m["residual_status"]
+    assert m["limitations"]==p4["disposition"]["limitations"]
+    assert m["source"]["tests"]==3763 and m["source"]["engine_tests"]==60
+    assert m["source"]["status"]=="passed" and m["source"]["failed"]==m["source"]["skipped"]==0
+    record_testsuite_property("oi10_p7_consolidation_closures",json.dumps({
+        "manifest_sha256":P7C_SHA256,"source":m["source"],"closures":m["closures"],
+        "replayed_receipts":len(actual),"qualification_status":m["qualification_status"],
+        "residual_status":m["residual_status"],"other_residuals":m["other_residuals"]},sort_keys=True))
+
+
+def p7c_entry_disposition(action,gates):
+    if type(action) is not str or action not in ("consolidate_and_assess","declare_global_p7_closed",
+            "activate_p8","activate_consumer","publish","native_cutover","relocate","incremental_reuse"):
+        return "REFUSE_ACTION"
+    if type(gates) is not dict or set(gates)!=set(P7C_GATES):
+        return "REFUSE_GATE_SHAPE"
+    if action!="consolidate_and_assess" or any(gates[k] is not True for k in P7C_GATES):
+        return "HOLD"
+    return "ELIGIBLE_BOUNDED_CONSOLIDATION_AFTER_CI"
+
+
+def test_p7_consolidation_p8_entry_boundary(record_testsuite_property):
+    from itertools import product
+    m=p7c_load()
+    assert m["gates"]==list(P7C_GATES)
+    assert m["requirements"]=={'P7_STRUCTURE': 'MET_BOUNDED', 'P7_BEHAVIOR': 'MET_BOUNDED', 'P7_FAILURE_MODES': 'MET_BOUNDED', 'P7_INVARIANTS': 'MET_BOUNDED', 'P7_ALL_REWORKED_FUNCTIONS': 'NOT_ESTABLISHED', 'P8_POLICY_FREE_GRAPH_ENGINE': 'NOT_ESTABLISHED', 'P8_DOCUMENTED_AUDIT_CONSUMER': 'NOT_ESTABLISHED', 'P8_OPTIONAL_BACKENDS': 'NOT_ESTABLISHED', 'P8_LATER_CONSUMER_NEUTRALITY': 'NOT_ESTABLISHED'}
+    assert m["decision"]=={'P7_research': 'CONSOLIDATION_CI_PENDING', 'P7_overall_exit': 'NOT_ESTABLISHED', 'P8_entry': 'ASSESSMENT_ONLY', 'OI10': 'OPEN', 'authority': 'HOLD', 'production_change_authorized': False, 'consumer_activation_authorized': False, 'operational_publication_authorized': False, 'incremental_reuse_authorized': False, 'relocation_authorized': False, 'p8_activation_authorized': False}
+    assert len(m["qualification_status"])==10 and len(m["residual_status"])==13
+    assert m["next"]=="P8_ENTRY_READ_ONLY_BASELINE_ASSESSMENT_AFTER_CONSOLIDATION_CI"
+    actions=("consolidate_and_assess","declare_global_p7_closed","activate_p8","activate_consumer",
+        "publish","native_cutover","relocate","incremental_reuse")
+    outcomes=Counter()
+    for bits in product((False,True),repeat=len(P7C_GATES)):
+        gates=dict(zip(P7C_GATES,bits))
+        for action in actions:
+            result=p7c_entry_disposition(action,gates)
+            assert result==("ELIGIBLE_BOUNDED_CONSOLIDATION_AFTER_CI" if action=="consolidate_and_assess" and all(bits) else "HOLD")
+            outcomes[result]+=1
+    assert outcomes=={"HOLD":255,"ELIGIBLE_BOUNDED_CONSOLIDATION_AFTER_CI":1}
+    good=dict.fromkeys(P7C_GATES,True)
+    for k in P7C_GATES:
+        missing=dict(good);missing.pop(k)
+        assert p7c_entry_disposition("consolidate_and_assess",missing)=="REFUSE_GATE_SHAPE"
+        assert p7c_entry_disposition("consolidate_and_assess",dict(good,**{k:1}))=="HOLD"
+    for action in (None,"default","close_OI10"):
+        assert p7c_entry_disposition(action,good)=="REFUSE_ACTION"
+    record_testsuite_property("oi10_p7_consolidation_p8_entry",json.dumps({
+        "manifest_sha256":P7C_SHA256,"requirements":m["requirements"],"decision":m["decision"],
+        "outcomes":outcomes,"missing_or_typed_gate_controls":10,"unknown_action_controls":3,
+        "next":m["next"]},sort_keys=True))

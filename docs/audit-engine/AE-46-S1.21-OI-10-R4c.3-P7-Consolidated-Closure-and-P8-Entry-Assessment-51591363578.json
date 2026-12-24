@@ -1,0 +1,279 @@
+{
+  "schema": "ae46/p7/consolidation-and-p8-entry/v1",
+  "source": {
+    "run": 51591363578,
+    "job": 159457277393,
+    "artifact": 17770751172,
+    "commit": "d03158a59cf5c1e63e9516c49c6dbdb9ac60d2a8",
+    "tree": "b14b3b24dc1ed6fb15aa20eb2d79e1b0dda5280a",
+    "engine": "ab463540b2871d3f6cbde1346bf3f32894cac41c",
+    "profile": "G3.0.115",
+    "status": "passed",
+    "tests": 3763,
+    "failed": 0,
+    "skipped": 0,
+    "engine_tests": 60,
+    "steps": 16,
+    "junit_seconds": 321.639,
+    "properties": 2963,
+    "leaves": 3020,
+    "python_files": 1466,
+    "regression": "not_run",
+    "artifact_sha256": "fea9f3ebddf5a33b885b73e6a022ff19727b485cacb85e31603f850aade8a63f",
+    "bundle_sha256": "debb3f406454b09de6791d81a964a53ec0fd6b04eec78d7f0d265bbe074cc094",
+    "report_sha256": "5c2d28633b4ffed8e0e642caf5ffc506dd2ae66e0b505a0f5484fc70e7466f89"
+  },
+  "closure_manifests": {
+    "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1f.3-Consolidated-P7.1-Closure-51399611519.json": "a23f86a6d498e324cc673342cf45aa6dd2c50a23af74ae8b362aa1e26de2013a",
+    "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.2-Consolidated-Bounded-Closure-51519849838.json": "440c1d1b6598fa41a6a38396c3b91f2dc4c7ddf84c70f068a29d7e9759c88e3c",
+    "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.3.4-Bounded-Pilot-Disposition-51561010591.json": "ef7d5bc11703bfde7fe1629abc6b1bd1f97e3a8a7dcbdaed6acc49fcf9654f05",
+    "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.4.4-Bounded-Detached-Disposition-51586845485.json": "a166304fbe2735722d07bd3b0d776e4a3730acb6ab1acf51227d17a396396a9b"
+  },
+  "p744_receipts": {
+    "oi10_p7_4_4_consolidated_qualification": {
+      "kind": "json",
+      "sha256": "525cb0235ab915bd9b18a05b9e8dae7ff3b97c2a7db9c4a09ad4264581207f20",
+      "bytes": 1485
+    },
+    "oi10_p7_4_4_disposition_boundary": {
+      "kind": "json",
+      "sha256": "d2cdff4718ed768c55559ed2950f25c506ba21fc524d06ecae03d53565d65812",
+      "bytes": 1290
+    }
+  },
+  "p744_inverse": {
+    "oi10_p7_4_4_reconstructed_p7_4_3_tree": "9e2f9bdb8fb17cac2cbf4221b3692abc3fa706e2"
+  },
+  "closures": {
+    "P7.1": "CLOSED_BOUNDED_INVESTIGATION",
+    "P7.2": "CLOSED_BOUNDED_PROTOTYPE",
+    "P7.3": "CLOSED_BOUNDED_PILOT",
+    "P7.4": "CLOSED_BOUNDED_TEST_ONLY"
+  },
+  "requirements": {
+    "P7_STRUCTURE": "MET_BOUNDED",
+    "P7_BEHAVIOR": "MET_BOUNDED",
+    "P7_FAILURE_MODES": "MET_BOUNDED",
+    "P7_INVARIANTS": "MET_BOUNDED",
+    "P7_ALL_REWORKED_FUNCTIONS": "NOT_ESTABLISHED",
+    "P8_POLICY_FREE_GRAPH_ENGINE": "NOT_ESTABLISHED",
+    "P8_DOCUMENTED_AUDIT_CONSUMER": "NOT_ESTABLISHED",
+    "P8_OPTIONAL_BACKENDS": "NOT_ESTABLISHED",
+    "P8_LATER_CONSUMER_NEUTRALITY": "NOT_ESTABLISHED"
+  },
+  "qualification_status": {
+    "Q01": "OPEN",
+    "Q02": "OPEN",
+    "Q03": "OPEN",
+    "Q04": "OPEN",
+    "Q05": "OPEN",
+    "Q06": "OPEN",
+    "Q07": "OPEN",
+    "Q08": "OPEN",
+    "Q09": "OPEN",
+    "Q10": "OPEN_DEFERRED"
+  },
+  "residual_status": {
+    "R1": "OPEN",
+    "R2": "OPEN",
+    "R3": "OPEN",
+    "R4": "OPEN",
+    "R5": "OPEN",
+    "R6": "OPEN",
+    "R7": "OPEN",
+    "R8": "OPEN",
+    "R9": "OPEN",
+    "R10": "OPEN",
+    "R11": "OPEN",
+    "R12": "OPEN",
+    "R13": "OPEN"
+  },
+  "other_residuals": [
+    "ITERABLE-CONTRACT",
+    "live_graph_tool",
+    "live_SNAP",
+    "unresolved_import_binding_and_dynamic_dispatch",
+    "native_worker_and_descendant_cleanup",
+    "computational_480_600",
+    "Node_infrastructure"
+  ],
+  "residual_crosswalk": {
+    "R1": {
+      "label": "Native typed-equality scope",
+      "status": "OPEN",
+      "proposed_owner": "graph_adapter_boundary",
+      "qualifications": [
+        "Q02",
+        "Q03",
+        "Q06"
+      ]
+    },
+    "R2": {
+      "label": "Fingerprint versus ordered occurrence",
+      "status": "OPEN",
+      "proposed_owner": "neutral_graph_engine",
+      "qualifications": [
+        "Q02",
+        "Q03",
+        "Q05",
+        "Q09"
+      ]
+    },
+    "R3": {
+      "label": "Alias/currentness",
+      "status": "OPEN",
+      "proposed_owner": "shared_graph_audit_boundary",
+      "qualifications": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q08",
+        "Q09"
+      ]
+    },
+    "R4": {
+      "label": "Historical igraph native crash root cause",
+      "status": "OPEN",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q02",
+        "Q07",
+        "Q10"
+      ]
+    },
+    "R5": {
+      "label": "Wider historical/interaction/reliability",
+      "status": "OPEN",
+      "proposed_owner": "validation_infrastructure",
+      "qualifications": [
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10"
+      ]
+    },
+    "R6": {
+      "label": "Result identity independent of guard",
+      "status": "OPEN",
+      "proposed_owner": "shared_graph_audit_boundary",
+      "qualifications": [
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q08",
+        "Q09"
+      ]
+    },
+    "R7": {
+      "label": "Optimization-only fault boundaries",
+      "status": "OPEN",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q01",
+        "Q02",
+        "Q04",
+        "Q05",
+        "Q07",
+        "Q08",
+        "Q09"
+      ]
+    },
+    "R8": {
+      "label": "Independent reference attribution",
+      "status": "OPEN",
+      "proposed_owner": "validation_infrastructure",
+      "qualifications": [
+        "Q03",
+        "Q05",
+        "Q09",
+        "Q10"
+      ]
+    },
+    "R9": {
+      "label": "Environment/time variance",
+      "status": "OPEN",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q07",
+        "Q10"
+      ]
+    },
+    "R10": {
+      "label": "Distributed source-pin maintenance",
+      "status": "OPEN",
+      "proposed_owner": "validation_infrastructure",
+      "qualifications": [
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10"
+      ]
+    },
+    "R11": {
+      "label": "Incomplete Docker worker accounting",
+      "status": "OPEN",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q02",
+        "Q07",
+        "Q10"
+      ]
+    },
+    "R12": {
+      "label": "Reference-product reuse unqualified",
+      "status": "OPEN",
+      "proposed_owner": "audit_engine",
+      "qualifications": [
+        "Q05",
+        "Q10"
+      ]
+    },
+    "R13": {
+      "label": "NetworkX hard-bound timeout, unlocalized computational stage",
+      "status": "OPEN",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q05",
+        "Q10"
+      ]
+    }
+  },
+  "limitations": [
+    "one outgoing hop only; Python reference only; exact approved JSON intersection; no default route",
+    "stable owner-issued process-local version identity, not durable or security authority",
+    "sidecar derived and validated against canonical schedule; legacy identical steps cannot attest execution ordinal",
+    "pre/post owner checks cannot ensure uninterrupted atomic currentness or publication validity",
+    "no native live backend, persistence, incremental reuse, broad regression or production activation qualification",
+    "bounded timing observation only; no universal resource guarantee"
+  ],
+  "gates": [
+    "exact_evidence",
+    "four_bounded_closures",
+    "residuals_retained",
+    "scope_distinguished",
+    "activation_fenced"
+  ],
+  "decision": {
+    "P7_research": "CONSOLIDATION_CI_PENDING",
+    "P7_overall_exit": "NOT_ESTABLISHED",
+    "P8_entry": "ASSESSMENT_ONLY",
+    "OI10": "OPEN",
+    "authority": "HOLD",
+    "production_change_authorized": false,
+    "consumer_activation_authorized": false,
+    "operational_publication_authorized": false,
+    "incremental_reuse_authorized": false,
+    "relocation_authorized": false,
+    "p8_activation_authorized": false
+  },
+  "next": "P8_ENTRY_READ_ONLY_BASELINE_ASSESSMENT_AFTER_CONSOLIDATION_CI"
+}
