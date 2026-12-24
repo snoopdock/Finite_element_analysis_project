@@ -15172,3 +15172,308 @@ def test_p7_2_4_two_writers_one_revision(record_testsuite_property):
         "attempts":2,"committed":1,"conflicting_retry_refused":1,
         "valid_winner":True,"winner_identity_intentionally_not_pinned":True,
         "exact_retry":True,"process_local_scope":True},sort_keys=True))
+
+
+# P7.2.5: version-bound local adapter prototype; no production route changes.
+P7_2_5_MANIFEST = "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.2.5-Version-Bound-Adapter-Qualification-51517610966.json"
+P7_2_5_SHA256 = "7e924b04e21f36066ceb21e60bf319038234338558dca758542392591e272446"
+
+
+def p725_manifest():
+    raw=(ROOT/P7_2_5_MANIFEST).read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==P7_2_5_SHA256
+    m=json.loads(raw)
+    assert m["schema"]=="ae46/p7.2.5/version-bound-adapter-qualification/v1"
+    return m
+
+
+def p725_check_rows(snapshot,nodes,edges):
+    """Exact typed rows, strict identity, independent of native enumeration order."""
+    expected_nodes,expected_edges=p722_decode(snapshot[1])
+    by_id={row[0]:row for row in expected_nodes}
+    seen=set()
+    for row in nodes:
+        if type(row) is not list or len(row)!=4 or type(row[0]) is not str:
+            raise ValueError("node row")
+        key=row[0]
+        if key in seen or key not in by_id or p722_key(row)!=p722_key(by_id[key]):
+            raise ValueError("node correspondence")
+        seen.add(key)
+    if seen!=set(by_id):
+        raise ValueError("node coverage")
+    ordinals=set()
+    for version,i,row in edges:
+        if (p724_version(version)!=snapshot[0] or type(i) is not int
+                or i not in range(len(expected_edges)) or i in ordinals):
+            raise ValueError("edge occurrence binding")
+        if p722_key(row)!=p722_key(expected_edges[i]):
+            raise ValueError("edge typed correspondence")
+        ordinals.add(i)
+    if ordinals!=set(range(len(expected_edges))):
+        raise ValueError("edge coverage")
+
+
+class P725BoundAdapter:
+    """Trusted, synchronous local wrapper; labels belong to owner, not native attestation."""
+    def __init__(self,owner,backend):
+        from threading import RLock
+        from audit_engine.semantic_audit.graph.backend.networkx_traversal import NetworkXGraphTraversalEngine
+        from audit_engine.semantic_audit.graph.backend.adapter_traversal import NativeAdapterGraphTraversalEngine
+        if type(owner) is not P724Owner or backend not in ("networkx","scipy","igraph"):
+            raise ValueError("unqualified owner or backend")
+        self._lock=RLock()
+        self._owner=owner
+        self._snapshot=owner.capture()
+        self._backend=backend
+        self._engine=None
+        self._closed=False
+        graph=p724_graph(self._snapshot[1])
+        try:
+            self._engine=(NetworkXGraphTraversalEngine(graph,verify_parity=True)
+                if backend=="networkx" else NativeAdapterGraphTraversalEngine(graph,backend,verify_parity=True))
+            self._verify(self._owner,self._snapshot[0])
+        except BaseException:
+            self.close()
+            raise
+
+    def _rows(self):
+        adapter=self._engine.adapter
+        version=self._snapshot[0]
+        if self._backend=="networkx":
+            nodes=[[r.node_id,r.entity_type,r.attributes,r.metadata] for r in adapter.iter_native_nodes()]
+            pairs=[(r.occurrence_id,p7_1e_6_edge_record(r)) for r in adapter.iter_native_edge_occurrences()]
+        else:
+            # Do not let igraph int coercion or SciPy mixed-type sidecar
+            # equality hide a raw ordinal type change.
+            if self._backend=="igraph":
+                for edge in self._engine.native_graph.es:
+                    i=edge["semantic_occurrence"]
+                    if type(i) is not int or adapter._edge_ids.get(i)!=edge.index:
+                        raise ValueError("native occurrence identity")
+            else:
+                for records in (adapter.relations,adapter.metadata["edges"]):
+                    for i,row in enumerate(records):
+                        if type(row.get("occurrence")) is not int or row["occurrence"]!=i:
+                            raise ValueError("native occurrence identity")
+            nodes=[[r[k] for k in ("id","type","attributes","metadata")] for r in adapter.iter_native_nodes()]
+            pairs=[(r["occurrence"],r) for r in adapter.iter_native_edges()]
+        edges=[(version,i,[r[k] for k in ("source","target","relation","attributes","metadata")]) for i,r in pairs]
+        return nodes,edges
+
+    def _verify(self,owner,version):
+        if self._closed:
+            raise ValueError("closed projection")
+        if owner is not self._owner or p724_version(version)!=self._snapshot[0]:
+            raise ValueError("foreign owner or version")
+        if owner.capture()!=self._snapshot:
+            raise ValueError("stale projection")
+        # Canonical owned order and native occurrence payloads are separate checks.
+        if p722_capture(self._engine.graph,lineage=version[0],revision=version[1])!=self._snapshot:
+            raise ValueError("canonical projection changed")
+        p725_check_rows(self._snapshot,*self._rows())
+
+    def walk(self,owner,version,start):
+        with self._lock:
+            self._verify(owner,version)
+            result=self._engine.walk(start,direction="both",relation_types=["IMPORTS"],max_depth=1)
+            self._verify(owner,version)
+            # Last currentness observation, not an atomic publication permit.
+            if owner.capture()!=self._snapshot:
+                raise ValueError("stale projection")
+            return version,result
+
+    def close(self):
+        with self._lock:
+            if self._closed:return
+            self._closed=True
+            engine=self._engine
+            self._engine=None
+            close=getattr(engine,"close",None)
+            if callable(close):close()
+
+
+def p725_fixture():
+    graph,rows=p7_1e_3_fixture()
+    raw=p722_capture(graph)[1]
+    return P724Registry().open("L",raw),rows
+
+
+def test_p7_2_5_predecessor_and_disposition(record_testsuite_property):
+    m=p725_manifest();old=p724_manifest()
+    assert m["predecessor_manifest_sha256"]==P7_2_4_SHA256
+    for k in ("qualification_status","residual_status","other_residuals"):
+        assert m[k]==old[k]
+    assert m["scope"]["backends"]==["networkx","scipy","igraph"]
+    assert m["decision"]=={"OI10":"OPEN","authority":"HOLD","production_change_authorized":False,
+        "relocation_authorized":False,"incremental_reuse_authorized":False,
+        "contract_status":"PROPOSED_TEST_ONLY","bounded_p7_2":"SUFFICIENT_FOR_PILOT_SPECIFICATION_IF_CI_ACCEPTED",
+        "next":"P7.3.1","following_scope":"bounded production pilot specification and entry/rollback gates; not automatic activation"}
+    actual={}
+    def collect(name,value):
+        assert name not in actual
+        actual[name]=p36_commitment(name,value)
+    test_p7_2_4_predecessor_and_scope(collect)
+    test_p7_2_4_owned_bytes_and_detached_working_graphs(collect)
+    test_p7_2_4_revision_cas_retry_and_rollback(collect)
+    test_p7_2_4_coordinated_reader_writer(collect)
+    test_p7_2_4_two_writers_one_revision(collect)
+    assert actual==m["predecessor_receipts"]
+    record_testsuite_property("oi10_p7_2_5_adapter_disposition",json.dumps({
+        "manifest_sha256":P7_2_5_SHA256,"predecessor_receipts":actual,
+        "scope":m["scope"],"decision":m["decision"]},sort_keys=True))
+
+
+def test_p7_2_5_actual_version_bound_native_walk(record_testsuite_property):
+    cells=[]
+    for backend in ("networkx","scipy","igraph"):
+        owner,rows=p725_fixture();snapshot=owner.capture()
+        wrapper=P725BoundAdapter(owner,backend)
+        try:
+            engine=wrapper._engine
+            before=engine.native_execution_counter_snapshot()
+            v,result=wrapper.walk(owner,snapshot[0],"a")
+            after=engine.native_execution_counter_snapshot()
+            expected,incident,stopped=p7_1e_3_expected(rows,"both")
+            p7_1e_3_assert_walk(result,expected,stopped)
+            assert v==snapshot[0] and owner.capture()==snapshot
+            assert after["native_adjacency_lookups"]-before["native_adjacency_lookups"]==1
+            assert after["native_edge_occurrences_read"]-before["native_edge_occurrences_read"]==incident
+            assert after["parity_verified_queries"]-before["parity_verified_queries"]==1
+            nodes,edges=wrapper._rows()
+            assert len(nodes)==4 and len(edges)==6
+            p725_check_rows(snapshot,nodes[::-1],edges[::-1])
+            cells.append([backend,len(nodes),len(edges),incident,len(result.steps)])
+        finally:wrapper.close()
+    record_testsuite_property("oi10_p7_2_5_native_walk",json.dumps({
+        "cells":cells,"independent_finite_oracle":True,"version_bound_to_owner":True,
+        "publication_authority":False},sort_keys=True))
+
+
+def test_p7_2_5_occurrence_and_node_refusal_matrix(record_testsuite_property):
+    from copy import deepcopy
+    owner,_=p725_fixture();snapshot=owner.capture()
+    nodes,edges=p722_decode(snapshot[1])
+    version=snapshot[0]
+    rows=[(version,i,row) for i,row in enumerate(edges)]
+    p725_check_rows(snapshot,nodes,rows)
+    foreign=("M",version[1],version[2])
+    wrongrev=(version[0],version[1]+1,version[2])
+    typed=deepcopy(rows);typed[0][2][3]["nested"][0]=1
+    badnode=deepcopy(nodes);badnode[0][2]["new"]=True
+    cases=[
+        ("missing_node",nodes[:-1],rows),("duplicate_node",nodes+[nodes[0]],rows),
+        ("node_payload",badnode,rows),("missing_edge",nodes,rows[:-1]),
+        ("duplicate_edge",nodes,rows+[rows[0]]),
+        ("foreign_version",nodes,[(foreign,0,edges[0])]+rows[1:]),
+        ("wrong_revision",nodes,[(wrongrev,0,edges[0])]+rows[1:]),
+        ("boolean_ordinal",nodes,[(version,False,edges[0])]+rows[1:]),
+        ("typed_payload",nodes,typed)]
+    for _,n,e in cases:
+        with _p13_pytest.raises(ValueError):p725_check_rows(snapshot,n,e)
+    record_testsuite_property("oi10_p7_2_5_row_refusal",json.dumps({
+        "refused":[k for k,_,_ in cases],"scope":"independent synthetic row boundary controls",
+        "native_enumeration_order_irrelevant":True},sort_keys=True))
+
+
+def test_p7_2_5_actual_native_drift_and_cleanup(record_testsuite_property):
+    cells=[]
+    for backend in ("networkx","scipy","igraph"):
+        owner,_=p725_fixture();snapshot=owner.capture();wrapper=P725BoundAdapter(owner,backend)
+        engine=wrapper._engine
+        close=getattr(engine,"close",None);closed=[]
+        if callable(close):
+            def counted_close():
+                closed.append(True);close()
+            engine.close=counted_close
+        try:
+            if backend=="networkx":
+                live=engine.native_graph.get_edge_data("a","b",0)["attributes"]
+                node=engine.native_graph.nodes["a"]["attributes"]
+            elif backend=="scipy":
+                live=engine.adapter.metadata["edges"][0]["attributes"]
+                node=engine.adapter.metadata["nodes"]["a"]["attributes"]
+            else:
+                live=engine.native_graph.es[0]["attributes"]
+                node=engine.native_graph.vs[0]["attributes"]
+            before=engine.native_execution_counter_snapshot()
+            live["nested"][0]=1
+            with _p13_pytest.raises(ValueError,match="edge typed correspondence"):
+                wrapper.walk(owner,snapshot[0],"a")
+            live["nested"][0]=True
+            node["drift"]=True
+            with _p13_pytest.raises(ValueError,match="node correspondence"):
+                wrapper.walk(owner,snapshot[0],"a")
+            node.pop("drift")
+            if backend=="networkx":
+                ordinal=engine.native_graph.get_edge_data("a","b",0);key="__ae32_semantic_edge_occurrence__"
+            elif backend=="scipy":
+                ordinal=engine.adapter.metadata["edges"][0];key="occurrence"
+            else:
+                ordinal=engine.native_graph.es[0];key="semantic_occurrence"
+            ordinal[key]=False
+            with _p13_pytest.raises(ValueError):wrapper.walk(owner,snapshot[0],"a")
+            ordinal[key]=0
+            if backend=="networkx":engine.native_graph.remove_edge("a","b",0)
+            elif backend=="scipy":engine.native_graph.data[0]+=1
+            else:engine.native_graph.delete_edges(0)
+            # The actual adapter may refuse its corrupted structure before the
+            # independent row checker sees it; no native walk may execute.
+            with _p13_pytest.raises(ValueError):
+                wrapper.walk(owner,snapshot[0],"a")
+            assert engine.native_execution_counter_snapshot()==before
+            assert owner.capture()==snapshot
+        finally:
+            wrapper.close();wrapper.close()
+        assert len(closed)==int(callable(close))
+        assert wrapper._engine is None
+        with _p13_pytest.raises(ValueError,match="closed projection"):
+            wrapper.walk(owner,snapshot[0],"a")
+        cells.append([backend,"typed_edge","node_payload","typed_ordinal","native_structure","closed"])
+    record_testsuite_property("oi10_p7_2_5_native_drift_cleanup",json.dumps({
+        "cells":cells,"all_refused_before_native_walk":True,"owner_unchanged":True,
+        "engine_close_called_once_where_exposed":True,"worker_cleanup_proven":False},sort_keys=True))
+
+
+def test_p7_2_5_stale_foreign_and_mid_operation_refusal(record_testsuite_property):
+    cells=[]
+    for backend in ("networkx","scipy","igraph"):
+        owner,_=p725_fixture();snapshot=owner.capture()
+        # Separate registry can issue the identical tuple. Owner identity must
+        # still distinguish the scope, not merely equality of the token.
+        foreign=P724Registry().open("L",snapshot[1])
+        assert foreign.capture()==snapshot and foreign is not owner
+        wrapper=P725BoundAdapter(owner,backend);engine=wrapper._engine
+        try:
+            before=engine.native_execution_counter_snapshot()
+            with _p13_pytest.raises(ValueError,match="foreign owner or version"):
+                wrapper.walk(foreign,snapshot[0],"a")
+            with _p13_pytest.raises(ValueError,match="foreign owner or version"):
+                wrapper.walk(owner,("L",1,snapshot[0][2]),"a")
+            assert engine.native_execution_counter_snapshot()==before
+            native_walk=engine.walk
+            def advancing_walk(*args,**kwargs):
+                actual=native_walk(*args,**kwargs)
+                owner.commit(snapshot[0],1,snapshot[1])
+                return actual
+            engine.walk=advancing_walk
+            # Deterministic transition after actual native work, before return;
+            # no claim to simulate arbitrary thread interleavings.
+            with _p13_pytest.raises(ValueError,match="stale projection"):
+                wrapper.walk(owner,snapshot[0],"a")
+            engine.walk=native_walk
+            mid=engine.native_execution_counter_snapshot()
+            assert mid["parity_verified_queries"]==before["parity_verified_queries"]+1
+            current=owner.capture()
+            assert current[1]==snapshot[1] and current[0]!=snapshot[0]
+            with _p13_pytest.raises(ValueError,match="stale projection"):
+                wrapper.walk(owner,snapshot[0],"a")
+            assert engine.native_execution_counter_snapshot()==mid
+        finally:wrapper.close()
+        fresh=P725BoundAdapter(owner,backend)
+        try:
+            assert fresh.walk(owner,current[0],"a")[0]==current[0]
+        finally:fresh.close()
+        cells.append([backend,"foreign_owner","foreign_version","mid_operation_advance","stale","fresh_rebuild"])
+    record_testsuite_property("oi10_p7_2_5_currentness",json.dumps({
+        "cells":cells,"same_bytes_new_revision_stale":True,"native_work_executed_before_post_refusal":True,
+        "no_atomic_publication_guarantee":True},sort_keys=True))

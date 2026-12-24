@@ -1,6 +1,6 @@
 # AE-46 — Living milestone lineage: why the work branched
 
-**As of 2026-12-24:** P7.1f.3 closure accepted on exact source `c938c0e1d619e95fac94cc06d2153d81ea136bc4`, [run 51402592798](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51402592798); P7.2.1 contract baseline accepted on exact source `5f2ea86668f8a5490233a2b584944788ff9dd7f8`, [run 51406859468](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51406859468); P7.2.2 refinement and actual ownership/adapter qualification accepted on exact source `e66df7cbf22795566f46c79e2fc7704591c72717`, [run 51410413739](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51410413739); P7.2.3 design disposition accepted on exact source `cb3d8d96e4a7b5436daed54cea1e24d67c630966`, [run 51515610496](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51515610496); P7.2.4 controlled capture prototype pending CI. OI-10 OPEN, authority HOLD. All work remains on `stage1/section-uuids`.
+**As of 2026-12-24:** P7.1f.3 closure accepted on exact source `c938c0e1d619e95fac94cc06d2153d81ea136bc4`, [run 51402592798](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51402592798); P7.2.1 contract baseline accepted on exact source `5f2ea86668f8a5490233a2b584944788ff9dd7f8`, [run 51406859468](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51406859468); P7.2.2 refinement and actual ownership/adapter qualification accepted on exact source `e66df7cbf22795566f46c79e2fc7704591c72717`, [run 51410413739](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51410413739); P7.2.3 design disposition accepted on exact source `cb3d8d96e4a7b5436daed54cea1e24d67c630966`, [run 51515610496](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51515610496); P7.2.4 controlled capture prototype accepted on exact source `94daff0b5d744f72cfa46c70fcbb99b4fc0132af`, [run 51517610966](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51517610966); P7.2.5 adapter qualification pending CI. OI-10 OPEN, authority HOLD. All work remains on `stage1/section-uuids`.
 
 This is a navigation map of **work-package branching**, not a Git branch diagram and not a replacement for the detailed [structural roadmap](AE-46-Structural-Organization-Roadmap.md) or [operational improvement backlog](AE-46-Operational-Improvement-Backlog.md). A solid edge is a recorded progression or scope decomposition; a dotted edge is conditional, deferred, planned, or a retained blocker. Nodes aggregate many intervening tranches, incident corrections and validation runs; they do not imply that every prerequisite or the entire S1 program is closed. Labels on edges indicate why the work took that direction.
 
@@ -45,10 +45,11 @@ flowchart TD
     classDef held fill:#fce7e7,stroke:#b91c1c,color:#450a0a
     P72 -->|"independent refinement and actual projections"| P722["P7.2.2: scalar domain and ownership qualification, accepted"]
     P722 -->|"resolve atomicity and issuer gaps"| P723["P7.2.3: design disposition, accepted"]
-    P723 -->|"controlled ownership and revision"| P724["P7.2.4: controlled capture prototype, CI pending"]
-    P724 -.->|"exact version-bound interface"| P725["P7.2.5: adapter qualification and adoption disposition"]
-    class P724 pending
-    class P725 next
+    P723 -->|"controlled ownership and revision"| P724["P7.2.4: controlled capture prototype, accepted"]
+    P724 -->|"exact version-bound interface"| P725["P7.2.5: adapter qualification and adoption disposition, CI pending"]
+    P725 -.->|"if bounded CI accepted"| P731["P7.3.1: pilot specification and entry/rollback gates"]
+    class P725 pending
+    class P731 next
     class Future,Plan next
     class Hold held
 ```
@@ -178,10 +179,11 @@ flowchart TD
     classDef next fill:#e0edff,stroke:#2563eb,color:#172554
     P72 -->|"independent refinement and actual projections"| P722["P7.2.2: scalar domain and ownership qualification, accepted"]
     P722 -->|"resolve atomicity and issuer gaps"| P723["P7.2.3: design disposition, accepted"]
-    P723 -->|"controlled ownership and revision"| P724["P7.2.4: controlled capture prototype, CI pending"]
-    P724 -.->|"exact version-bound interface"| P725["P7.2.5: adapter qualification and adoption disposition"]
-    class P724 pending
-    class P725 next
+    P723 -->|"controlled ownership and revision"| P724["P7.2.4: controlled capture prototype, accepted"]
+    P724 -->|"exact version-bound interface"| P725["P7.2.5: adapter qualification and adoption disposition, CI pending"]
+    P725 -.->|"if bounded CI accepted"| P731["P7.3.1: pilot specification and entry/rollback gates"]
+    class P725 pending
+    class P731 next
     class C1,C2,C3,Rest next
 ```
 
@@ -240,3 +242,8 @@ P7.2.2 → P7.2.3: actual reference and three native adapter controls pass, but 
 ### 2026-12-24 — P7.2.4 initiated
 
 P7.2.3 → P7.2.4: accepted design disposition justifies a finite executable ownership prototype, not production admission. Immutable canonical state and detached checkouts avoid external alias bypass; the registry/owner serializes in-process issuance with compare-and-swap and exact retry. [Prototype report](AE-46-S1.21-OI-10-R4c.3-P7.2.4-Controlled-Capture-Prototype-51515610496.md). P7.2.5 remains conditional; live graph-tool/SNAP, persistence, distributed fencing and production authority remain separate open obligations.
+
+
+### 2026-12-24 — P7.2.5 initiated
+
+P7.2.4 → P7.2.5: accepted local owned capture and monotone issuer permit actual version-bound native projection qualification. [Qualification report](AE-46-S1.21-OI-10-R4c.3-P7.2.5-Version-Bound-Adapter-Qualification-51517610966.md). On acceptance, bounded P7.2 design/prototype can close for pilot-specification purposes only; P7.3.1 proposed for explicit entry, compatibility and rollback gates. No production activation; timing robustness, live graph-tool/SNAP and all other residual obligations retained.

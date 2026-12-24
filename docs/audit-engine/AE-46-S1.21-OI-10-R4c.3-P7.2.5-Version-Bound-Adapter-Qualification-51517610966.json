@@ -1,0 +1,115 @@
+{
+  "schema": "ae46/p7.2.5/version-bound-adapter-qualification/v1",
+  "accepted": {
+    "run": 51517610966,
+    "job": 159213567943,
+    "artifact": 17741205160,
+    "commit": "94daff0b5d744f72cfa46c70fcbb99b4fc0132af",
+    "tree": "3eb215db0864d171c1170dc786b40de18c436830",
+    "engine": "ab463540b2871d3f6cbde1346bf3f32894cac41c",
+    "profile": "G3.0.115",
+    "outer_sha256": "772bec80b1038c27068bcea58af6db68ef6979ddde4a47b075924dd662c5b900",
+    "bundle_sha256": "7640e995307410659a28b9bc89c1f52963ab3ebf4c8b2aafa28dcae79c7fc58d",
+    "report_sha256": "58a9efc3d69cfb27f1f6b5e7bcf94d557e0f0b076d740b1b6546197f39e07929",
+    "counts": {
+      "targeted": 3729,
+      "independent": 60,
+      "leaves": 2999,
+      "properties": 2919
+    },
+    "junit_seconds": 473.304
+  },
+  "predecessor_manifest_sha256": "b18dc9f2a5ac13f0c210cb5c6ee95f508c55ebde5f8850ac78cb3d7430188523",
+  "predecessor_receipts": {
+    "oi10_p7_2_4_prototype_scope": {
+      "kind": "json",
+      "bytes": 1299,
+      "sha256": "c80558bd62839c04e94d3635a14ac316dfd41733aa8f5eb3aae9250ee93ee510"
+    },
+    "oi10_p7_2_4_owned_state": {
+      "kind": "json",
+      "bytes": 264,
+      "sha256": "c377808b78ec8410a3e31a20d39172afb9bfccede2a9abdd61aebad759df9f03"
+    },
+    "oi10_p7_2_4_revision_cas": {
+      "kind": "json",
+      "bytes": 311,
+      "sha256": "cdc44331bc2a7ca8955da9e7fad2c307bf175658533ee7515078886f328b2162"
+    },
+    "oi10_p7_2_4_coordinated_capture": {
+      "kind": "json",
+      "bytes": 212,
+      "sha256": "e8c4933651ab6eec6d6269af195a51aa783ba6a712ce2f0b6a509556811ee1ab"
+    },
+    "oi10_p7_2_4_competing_writers": {
+      "kind": "json",
+      "bytes": 172,
+      "sha256": "a6f98936f68539190a22cc1e0683ea663e5ecda4e3a4417991404feb5e35599b"
+    }
+  },
+  "qualification_status": {
+    "Q01": "OPEN",
+    "Q02": "OPEN",
+    "Q03": "OPEN",
+    "Q04": "OPEN",
+    "Q05": "OPEN",
+    "Q06": "OPEN",
+    "Q07": "OPEN",
+    "Q08": "OPEN",
+    "Q09": "OPEN",
+    "Q10": "OPEN_DEFERRED"
+  },
+  "residual_status": {
+    "R1": "OPEN",
+    "R2": "OPEN",
+    "R3": "OPEN",
+    "R4": "OPEN",
+    "R5": "OPEN",
+    "R6": "OPEN",
+    "R7": "OPEN",
+    "R8": "OPEN",
+    "R9": "OPEN",
+    "R10": "OPEN",
+    "R11": "OPEN",
+    "R12": "OPEN",
+    "R13": "OPEN"
+  },
+  "other_residuals": [
+    "ITERABLE-CONTRACT",
+    "live_graph_tool",
+    "live_SNAP",
+    "unresolved_import_binding_and_dynamic_dispatch",
+    "native_worker_and_descendant_cleanup",
+    "computational_480_600",
+    "Node_infrastructure"
+  ],
+  "scope": {
+    "backends": [
+      "networkx",
+      "scipy",
+      "igraph"
+    ],
+    "operation": "bounded native walk with independent finite oracle",
+    "binding": "one explicit in-process owner instance and exact accepted version",
+    "projection": "node identity and typed payload; full edge occurrence correspondence",
+    "currentness": "pre/post version checks; no publication freshness guarantee",
+    "cleanup": "wrapper close and actual engine close where available; no worker cleanup claim",
+    "deferred": [
+      "graph-tool",
+      "live SNAP",
+      "C04-C09",
+      "480/600 operational qualification"
+    ]
+  },
+  "decision": {
+    "OI10": "OPEN",
+    "authority": "HOLD",
+    "production_change_authorized": false,
+    "relocation_authorized": false,
+    "incremental_reuse_authorized": false,
+    "contract_status": "PROPOSED_TEST_ONLY",
+    "bounded_p7_2": "SUFFICIENT_FOR_PILOT_SPECIFICATION_IF_CI_ACCEPTED",
+    "next": "P7.3.1",
+    "following_scope": "bounded production pilot specification and entry/rollback gates; not automatic activation"
+  }
+}
