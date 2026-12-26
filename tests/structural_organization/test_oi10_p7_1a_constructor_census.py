@@ -17170,3 +17170,366 @@ def test_p8_0_backend_selection_boundary(record_testsuite_property):
         "backend_names":m["backend_names"],"fixture_only":True,"unavailable_refusals":refused,
         "native_execution":False,"unavailable_not_fallback":True,"unknown_factory_refused":True,
         "empty_selection_refused":True,"authority":"HOLD"},sort_keys=True))
+
+
+# P8.1: test-only public service boundary qualification. The runtime
+# observer is deliberately non-replacing: the snapshot and traversal
+# binding guards must observe the original functions, not wrappers.
+P81_MANIFEST = "docs/audit-engine/AE-46-S1.21-P8.1-Public-Consumer-Boundary-Qualification-51602244144.json"
+P81_SHA256 = "e78a7f087b970b02a89a8ada783a3b206e68418e05fc1dbd16392690c1bb6184"
+
+
+def p81_load():
+    return p731_load(P81_MANIFEST, P81_SHA256, "ae46/p8.1/public-consumer-boundary/v1")
+
+
+def p81_graph():
+    from audit_engine.semantic_audit.core.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge
+    graph = SemanticGraph()
+    for node in ("A", "B", "C", "D"):
+        graph.add_node(SemanticNode(node, "PythonModule", {"path": node + ".py"}))
+    for index, (source, target, relation) in enumerate((
+        ("A", "B", "IMPORTS"), ("A", "B", "DEPENDS_ON"),
+        ("B", "C", "IMPORTS"), ("C", "B", "IMPORTS"), ("B", "A", "IMPORTS"),
+    )):
+        graph.add_edge(SemanticEdge(source, target, relation,
+                                   {"ordinal": index}, {"line": index + 1}))
+    return graph
+
+
+def p81_trace():
+    """Observe direct Python-call edges with executable module and code identities."""
+    import sys
+    from contextlib import contextmanager
+
+    @contextmanager
+    def capture():
+        calls = Counter()
+        previous = sys.getprofile()
+
+        def profile(frame, event, arg):
+            if event != "call" or frame.f_back is None:
+                return
+            module = frame.f_globals.get("__name__", "")
+            if not module.startswith("graph_engine."):
+                return
+            caller = frame.f_back
+            owner = caller.f_globals.get("__name__", "")
+            if not owner.startswith("audit_engine."):
+                return
+            receiver = caller.f_locals.get("self")
+            calls[(owner, caller.f_code.co_qualname, module, frame.f_code.co_qualname,
+                   type(receiver).__name__ if receiver is not None else "")] += 1
+
+        sys.setprofile(profile)
+        try:
+            yield calls
+        finally:
+            sys.setprofile(previous)
+    return capture()
+
+
+def p81_seen(calls, caller_suffix, callee_module, function):
+    return any(owner.endswith(caller_suffix) and target == callee_module and fn == function
+               for (owner, _, target, fn, _), count in calls.items() if count > 0)
+
+
+def p81_wire(calls):
+    return [dict(caller=owner, caller_function=where, callee=module,
+                 callee_function=function, receiver=receiver, count=count)
+            for (owner, where, module, function, receiver), count in sorted(calls.items())]
+
+
+def p81_assert_result(graph, result, query, expected):
+    # Independent literal adjacency oracle (not a second engine invocation).
+    # All evidence in this fixture must identify a real, distinct edge record.
+    assert result.query_id == query.query_id
+    assert result.source_entities == query.source_entities
+    assert result.status.value == "completed"
+    assert result.discovered_entities == expected
+    canonical = graph.to_dict()
+    dump = lambda value: json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    canonical["nodes"] = sorted(canonical["nodes"], key=lambda n: (n["id"], n["type"], dump(n)))
+    canonical["edges"] = sorted(canonical["edges"], key=lambda e: (e["source"], e["target"], e["relation"], dump(e)))
+    assert result.graph_fingerprint == "graph:" + hashlib.sha256(dump(canonical).encode("utf-8")).hexdigest()[:32]
+    assert result.analysis_id
+    edge_records = {}
+    for edge in graph.edges:
+        wire = {"source": edge.source_id, "target": edge.target_id,
+                "relation": edge.relation_type, "attributes": edge.attributes,
+                "metadata": edge.metadata}
+        digest = hashlib.sha256(json.dumps(wire, ensure_ascii=False, sort_keys=True,
+                                          separators=(",", ":")).encode("utf-8")).hexdigest()
+        edge_records["edge:" + digest[:24]] = edge
+    evidence = {item.evidence_id: item for item in result.evidence}
+    assert evidence and len(evidence) == len(result.evidence)
+    for eid, item in evidence.items():
+        edge = edge_records[eid]
+        assert (item.subject_id, item.predicate, item.object_id) == (
+            edge.source_id, edge.relation_type, edge.target_id)
+        assert item.verification_status.value == "observed"
+        assert item.provenance == {"edge_attributes": edge.attributes,
+                                   "edge_metadata": edge.metadata}
+    for observation in result.observations:
+        assert observation.evidence_ids
+        for eid in observation.evidence_ids:
+            item = evidence[eid]
+            assert (observation.subject_id, observation.predicate, observation.object_id) == (
+                item.subject_id, item.predicate, item.object_id)
+    assert result.observations
+
+
+def test_p8_1_source_pins_and_candidate_disposition(record_testsuite_property):
+    m = p81_load()
+    previous = p80_load()
+    assert m["baseline_manifest_sha256"] == P80_SHA256
+    assert m["baseline"]["commit"] == "1ff1eb73d9864408d912a56e3f223ce8a0591352"
+    assert m["baseline"]["tree"] == "a6bab2fe926f772fdaf2085b81e069a62f3c0d13"
+    assert m["baseline"]["run"] == 51602244144
+    assert m["baseline"]["profile"] == "G3.0.115"
+    assert m["baseline"]["conclusion"] == "success"
+    assert m["source_pins"] == previous["source_pins"]
+    assert m["decision"]["P8.1"] == "PUBLIC_CONSUMER_QUALIFICATION_CI_PENDING"
+    assert m["decision"]["OI10"] == "OPEN" and m["decision"]["authority"] == "HOLD"
+    assert all(v is False for k, v in m["decision"].items() if k.endswith("_authorized"))
+    for key in ("qualification_status", "residual_status", "other_residuals", "residual_crosswalk"):
+        assert m[key] == previous[key]
+    lexical = {}
+    for path in previous["direct_audit_importers"]:
+        raw = git(ROOT, "show", "HEAD:" + path)
+        assert hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == m["source_pins"][path]
+        assert (ROOT / path).read_bytes() == raw
+        lexical[path] = p80_scan(raw, path)
+    assert sorted(p for p, r in lexical.items() if r["call_candidates"]) == m["direct_call_candidates"]
+    assert sorted(p for p, r in lexical.items() if not r["call_candidates"]) == m["import_only_candidates"]
+    assert len(m["direct_call_candidates"]) == 8 and len(m["import_only_candidates"]) == 3
+    # Public facade and all executable engine Python files are still pinned by P8.0.
+    service = m["public_service"]
+    raw = git(ROOT, "show", "HEAD:" + service)
+    assert (ROOT / service).read_bytes() == raw
+    assert hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == m["source_pins"][service]
+    record_testsuite_property("p8_1_source_and_candidate_boundary", json.dumps({
+        "manifest_sha256": P81_SHA256, "baseline": m["baseline"], "lexical_rows": lexical,
+        "public_service": service, "decision": m["decision"], "limitations": m["limitations"],
+    }, sort_keys=True))
+
+
+def test_p8_1_public_service_actual_computation_and_result_integrity(record_testsuite_property):
+    from copy import deepcopy
+    from audit_engine.semantic_audit.graph.service import SemanticGraphAnalysisService
+    from audit_engine.semantic_audit.graph.queries import GraphQuery, QueryType
+    from audit_engine.semantic_audit.graph.analysis import SemanticContext
+    from audit_engine.semantic_audit.evolution.replay import replay_analysis, ReplayStatus
+
+    m = p81_load()
+    routes = {}
+    reference_payloads = {}
+    all_calls = Counter()
+    for backend in m["routes"]:
+        graph = p81_graph()
+        before = deepcopy(graph.to_dict())
+        with p81_trace() as calls:
+            service = SemanticGraphAnalysisService(graph, traversal_backend=backend,
+                                                    verify_backend_parity=True)
+            try:
+                queries = (
+                    (GraphQuery("p81-structural", QueryType.STRUCTURAL, ["A"],
+                                {"direction": "outgoing"}), ("B",)),
+                    (GraphQuery("p81-dependency", QueryType.DEPENDENCY, ["A"],
+                                {"direction": "outgoing", "max_depth": 3}), ("B", "C")),
+                    (GraphQuery("p81-path", QueryType.PATH, ["A"],
+                                {"direction": "outgoing", "target_entity": "C"}), ("C",)),
+                    (GraphQuery("p81-impact", QueryType.IMPACT, ["A"], {"max_depth": 3}), ("B", "C")),
+                )
+                results = {}
+                for query, expected in queries:
+                    result = service.analyze(query)
+                    p81_assert_result(graph, result, query, expected)
+                    assert service.memory.get(result.analysis_id) is result
+                    payload = result.to_dict()
+                    metadata = payload.pop("metadata")
+                    if backend == "reference":
+                        reference_payloads[query.query_id] = payload
+                        assert metadata["computation_backend"] == "python_reference_traversal"
+                        assert "backend_analysis_execution" not in metadata
+                    else:
+                        assert payload == reference_payloads[query.query_id]
+                        assert metadata["computation_backend"] == backend
+                        execution = metadata["backend_analysis_execution"]
+                        assert execution["walks_attempted"] == execution["walks_succeeded"] > 0
+                        assert execution["parity_verified_walks"] == execution["walks_succeeded"]
+                        assert execution["walks_failed"] == execution["parity_failures"] == 0
+                        assert execution["native_adjacency_lookups"] > 0
+                        assert execution["native_edge_occurrences_read"] > 0
+                    if query.query_type is QueryType.PATH:
+                        assert metadata["path_length"] == 2
+                    if query.query_type is QueryType.IMPACT:
+                        assert metadata["cycle_analysis_status"] == "complete"
+                        assert [tuple(c["node_ids"]) for c in metadata["dependency_cycles"]] == [("A", "B", "C")]
+                        for key in ("runtime_execution_proven", "severity_assessed",
+                                    "semantic_correctness_assessed", "automatic_approval_permitted",
+                                    "authoritative_graph_mutation_permitted"):
+                            assert metadata[key] is False
+                    results[query.query_id] = {"analysis_id": result.analysis_id, "status": result.status.value,
+                                               "entities": list(result.discovered_entities),
+                                               "evidence_ids": sorted(e.evidence_id for e in result.evidence),
+                                               "metadata": metadata}
+                    if query.query_type is QueryType.DEPENDENCY:
+                        predecessor = result
+                assert len(service.memory) == len(queries)
+                assert graph.to_dict() == before and service.engine.graph.to_dict() == before
+                assert service.engine.graph is not graph
+            finally:
+                service.engine.close()
+        assert p81_seen(calls, ".queries.validation", "graph_engine.queries.membership", "missing_node_ids")
+        assert p81_seen(calls, ".analysis.identity", "graph_engine.model.edge_projection", "project_edge_record")
+        assert p81_seen(calls, ".analysis.engine", "graph_engine.model.snapshot_integrity", "capture_witness")
+        assert p81_seen(calls, ".analysis.engine", "graph_engine.model.snapshot_integrity", "matches_witness")
+        assert p81_seen(calls, ".analysis.traversal", "graph_engine.contracts.selector_preparation", "prepare_relation_types")
+        assert p81_seen(calls, ".analysis.traversal", "graph_engine.algorithms.bounded_traversal", "drive")
+        assert p81_seen(calls, ".analysis.impact", "graph_engine.algorithms.strong_components", "strongly_connected_components")
+        if backend != "reference":
+            suffix = ".backend.networkx_traversal" if backend == "networkx" else ".backend.adapter_traversal"
+            assert p81_seen(calls, suffix, "graph_engine.model.snapshot_integrity", "capture_witness")
+            assert p81_seen(calls, suffix, "graph_engine.model.snapshot_integrity", "matches_witness")
+        # A drive on an actual selected traversal object is distinguishable
+        # from a second drive on the parity-reference traversal object.
+        receivers = {receiver for (_, _, target, fn, receiver), count in calls.items()
+                     if target == "graph_engine.algorithms.bounded_traversal" and fn == "drive" and count}
+        expected_receivers = {"GraphTraversalEngine"}
+        if backend != "reference":
+            expected_receivers.add("NetworkXGraphTraversalEngine" if backend == "networkx"
+                                   else "NativeAdapterGraphTraversalEngine")
+        assert receivers == expected_receivers
+        routes[backend] = {"calls": p81_wire(calls), "drive_receivers": sorted(receivers), "results": results}
+        all_calls.update(calls)
+        if backend == "reference":
+            with p81_trace() as replay_calls:
+                replayed = replay_analysis(predecessor, graph=graph, semantic_context=SemanticContext())
+                missing = replay_analysis(predecessor, graph=type(graph)(), semantic_context=SemanticContext())
+            assert replayed.status is ReplayStatus.REPLAYED
+            assert replayed.analysis.discovered_entities == ("B", "C")
+            assert replayed.analysis.evidence == predecessor.evidence
+            assert missing.status is ReplayStatus.SOURCE_NO_LONGER_PRESENT and missing.analysis is None
+            assert p81_seen(replay_calls, ".evolution.replay", "graph_engine.queries.membership", "missing_node_ids")
+            all_calls.update(replay_calls)
+            replay_receipt = {"replayed": replayed.to_dict(), "missing": missing.to_dict(),
+                              "calls": p81_wire(replay_calls)}
+    observed = {owner.replace(".", "/") + ".py" for owner, _, _, _, _ in all_calls}
+    assert set(m["direct_call_candidates"]) <= observed
+    record_testsuite_property("p8_1_actual_public_consumer_calls", json.dumps({
+        "manifest_sha256": P81_SHA256, "routes": routes, "replay": replay_receipt,
+        "eight_candidate_modules_reached": sorted(set(m["direct_call_candidates"]) & observed),
+        "other_observed_audit_callers": sorted(observed - set(m["direct_call_candidates"])),
+        "reference_comparison": "result_fields_except_route_specific_metadata",
+        "observer": "sys.setprofile_call_events_no_function_replacement",
+    }, sort_keys=True))
+
+
+def test_p8_1_public_rejection_and_no_publication(record_testsuite_property):
+    import pytest
+    from audit_engine.semantic_audit.graph.service import SemanticGraphAnalysisService
+    from audit_engine.semantic_audit.graph.queries import GraphQuery, QueryType
+    from audit_engine.semantic_audit.graph.queries.validation import GraphQueryValidationError
+    receipts = {}
+    for backend in p81_load()["routes"]:
+        service = SemanticGraphAnalysisService(p81_graph(), traversal_backend=backend)
+        try:
+            cases = (
+                ("empty", GraphQuery("empty", QueryType.DEPENDENCY, []), "at least one"),
+                ("missing", GraphQuery("missing", QueryType.DEPENDENCY, ["X"]), "absent"),
+                ("no_target", GraphQuery("no-target", QueryType.PATH, ["A"]), "target_entity"),
+                ("absent_target", GraphQuery("absent-target", QueryType.PATH, ["A"],
+                                             {"target_entity": "X"}), "absent"),
+                ("duplicate", GraphQuery("duplicate", QueryType.IMPACT, ["A", "A"]), "duplicate"),
+            )
+            rejected = []
+            for name, query, message in cases:
+                with p81_trace() as calls:
+                    with pytest.raises(GraphQueryValidationError, match=message):
+                        service.analyze(query)
+                assert len(service.memory) == 0
+                assert not any(target == "graph_engine.algorithms.bounded_traversal" and fn == "drive"
+                               for _, _, target, fn, _ in calls)
+                if name != "empty":
+                    assert p81_seen(calls, ".queries.validation", "graph_engine.queries.membership", "missing_node_ids")
+                rejected.append({"case": name, "calls": p81_wire(calls)})
+            receipts[backend] = rejected
+        finally:
+            service.engine.close()
+    record_testsuite_property("p8_1_public_rejection", json.dumps(receipts, sort_keys=True))
+
+
+def test_p8_1_mutation_detection_and_memory_integrity(record_testsuite_property):
+    from copy import deepcopy
+    from dataclasses import replace
+    import pytest
+    from audit_engine.semantic_audit.graph.service import SemanticGraphAnalysisService
+    from audit_engine.semantic_audit.graph.queries import GraphQuery, QueryType
+
+    receipts = {}
+    query = GraphQuery("p81-integrity", QueryType.DEPENDENCY, ["A"], {"direction": "outgoing"})
+    for backend in p81_load()["routes"]:
+        checks = []
+        for location, error in (("caller", "canonical_graph_changed"),
+                                ("owned", "canonical_snapshot_changed")):
+            graph = p81_graph()
+            service = SemanticGraphAnalysisService(graph, traversal_backend=backend)
+            try:
+                first = service.analyze(query)
+                before = deepcopy(first.to_dict())
+                # A conflicting identity must not overwrite previously retained evidence.
+                conflict = replace(first, metadata={**first.metadata, "p81_conflict": True})
+                with pytest.raises(ValueError, match="Analysis identity collision"):
+                    service.memory.record(conflict)
+                # The public service also guards a legacy identity collision
+                # between different sources with the same query ID/parameters.
+                other_query = GraphQuery(query.query_id, QueryType.DEPENDENCY, ["C"],
+                                         {"direction": "outgoing"})
+                with pytest.raises(ValueError, match="Analysis identity collision"):
+                    service.analyze(other_query)
+                assert len(service.memory) == 1
+                assert service.memory.get(first.analysis_id).to_dict() == before
+                target = graph if location == "caller" else service.engine.graph
+                target.edges[0].metadata["line"] = 999
+                fresh_query = GraphQuery("p81-mutation", QueryType.DEPENDENCY, ["A"])
+                with p81_trace() as calls:
+                    with pytest.raises(RuntimeError, match=error + ":before_analysis"):
+                        service.analyze(fresh_query)
+                assert len(service.memory) == 1
+                assert service.memory.get(first.analysis_id).to_dict() == before
+                assert not any(target_module == "graph_engine.algorithms.bounded_traversal" and fn == "drive"
+                               for _, _, target_module, fn, _ in calls)
+                assert p81_seen(calls, ".analysis.engine", "graph_engine.model.snapshot_integrity", "matches_witness")
+                checks.append({"mutation": location, "error": error, "prior_result_preserved": True,
+                               "identity_collision_refused": True, "calls": p81_wire(calls)})
+            finally:
+                service.engine.close()
+        # Controlled after-computation mutation: execute the real analyzer,
+        # then mutate the original caller graph before execute() can publish.
+        graph = p81_graph()
+        service = SemanticGraphAnalysisService(graph, traversal_backend=backend)
+        try:
+            analyzer = service.engine._analyzers[QueryType.DEPENDENCY]
+            original = analyzer.analyze
+
+            def mutate_after_actual_analysis(request):
+                actual = original(request)
+                graph.edges[0].metadata["line"] = 777
+                return actual
+
+            analyzer.analyze = mutate_after_actual_analysis
+            try:
+                with p81_trace() as calls:
+                    with pytest.raises(RuntimeError, match="canonical_graph_changed:after_analysis"):
+                        service.analyze(query)
+                assert len(service.memory) == 0
+                assert p81_seen(calls, ".analysis.traversal", "graph_engine.algorithms.bounded_traversal", "drive")
+                checks.append({"mutation": "caller_after_real_analyzer", "no_publication": True,
+                               "calls": p81_wire(calls)})
+            finally:
+                analyzer.analyze = original
+        finally:
+            service.engine.close()
+        receipts[backend] = checks
+    record_testsuite_property("p8_1_mutation_and_memory_integrity", json.dumps(receipts, sort_keys=True))
