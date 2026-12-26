@@ -2833,3 +2833,8 @@ P7.3.1 ACCEPTED on exact source `252ef169a9bf3d311fe1fbe5c81a0b057d452464`, [run
 ## P10.2 — Native occurrence projection
 
 [Run 51997076204](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51997076204/job/160768330470) accepted P10.1g on `ea8eb77ec32f7cc7b907820117ba2b9aeb70a0b0`. All 16 steps passed with 3,792 targeted tests, 60 engine tests, 3,011 properties, 3,069 tracked files and 349.387 seconds of targeted JUnit time. The archive digest, catalog checksums, nested bundle, report and seven P10.1 receipt hashes matched. No targeted failures, skips or errors. P10.2a proposed after CI. Qualify an exact typed payload check and stable occurrence ordering at the adapter boundary. Preserve public compatibility and separately assess parity-disabled routes. [Qualification report](AE-46-S1.22-P10.2-Native-Occurrence-Projection-51997076204.md).
+
+
+## P10.2a — Typed payloads, tie order and completeness
+
+[Run 51999069762](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51999069762/job/160774760890) accepted P10.2 as a gap characterization on `afc65877906f2339e9f55070e4fd8e820a72ec24`. All 16 steps passed with 3,793 targeted tests, 60 engine tests, 3,012 properties, 3,071 tracked files and 348.839 seconds of targeted JUnit time. The archive digest, catalog checksums, nested bundle, report and P10.1g receipt hash matched. No targeted failures, skips or errors. Next qualify incoming and bidirectional adjacency, self-loops, selection and traversal limits before any production change. Preserve ordinary unsupported-domain behavior and assess the cost of the detached index. [Qualification report](AE-46-S1.22-P10.2a-Typed-Order-and-Completeness-51999069762.md).
