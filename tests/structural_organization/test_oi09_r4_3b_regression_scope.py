@@ -303,7 +303,13 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
     spec=importlib.util.spec_from_file_location("p8_2b1_regression_gate",gate_path)
     gate=importlib.util.module_from_spec(spec);spec.loader.exec_module(gate)
     _,_,live_modules,historical_modules=gate.p8_2b1_population_projection(gate.tree_rows())
-    assert modules==live_modules
+    _,_,current_modules,accepted_modules=gate.p8_2c_population_projection(gate.tree_rows())
+    assert modules==current_modules and accepted_modules==live_modules
+    new_dedicated=current_modules-accepted_modules
+    assert len(new_dedicated)==1 and new_dedicated.isdisjoint(p7_1a_profile["target_tests"])
+    assert all(tracked[p]==gate.P8_2C_PYTHON_ADDITIONS[p] for p in new_dedicated)
+    newest_deferred=current_modules-set(p7_1a_profile["target_tests"])
+    assert len(newest_deferred)==365
     dedicated=live_modules-historical_modules
     assert len(dedicated)==1 and dedicated.isdisjoint(p7_1a_profile["target_tests"])
     assert all(tracked[p]==gate.P8_2B1_PYTHON_ADDITIONS[p] for p in dedicated)
@@ -317,6 +323,7 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
     assert current_deferred==modules-set(p6f4c_profile["target_tests"])
     assert len(current_deferred)==363
     assert actual_deferred==current_deferred|dedicated
+    assert newest_deferred==actual_deferred|new_dedicated
     assert len(modules)==507 and set(p6f4c_profile["target_tests"])<=modules
     assert len(modules-set(p6f4c_profile["target_tests"]))==363
     modules=modules-{p6f4c_gate}
@@ -467,14 +474,18 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
              if line.startswith("tests/") and "::" in line]
     assert len(nodeids)==len(set(nodeids))==118
     assert set(nodeids)==expected,(sorted(expected-set(nodeids)),sorted(set(nodeids)-expected))
-    record_testsuite_property("p8_2b1_current_regression_population",json.dumps({
+    accepted_receipt=gate.p8_2c_load_manifest()["accepted_inventory_receipts"]["p8_2b1_current_regression_population"]
+    historical_receipt=json.loads(accepted_receipt)
+    assert historical_receipt["current_test_modules"]==len(live_modules)
+    assert historical_receipt["current_noncentral_modules"]==len(actual_deferred)
+    assert historical_receipt["separately_qualified_modules"]==sorted(dedicated)
+    record_testsuite_property("p8_2b1_current_regression_population",accepted_receipt)
+    record_testsuite_property("p8_2c_current_regression_population",json.dumps({
         "source":git("rev-parse","HEAD").decode().strip(),
-        "current_test_modules":len(live_modules),"central_target_modules":145,
-        "current_noncentral_modules":len(actual_deferred),
-        "historical_test_modules":len(historical_modules),
-        "historical_deferred_modules":len(current_deferred),
-        "separately_qualified_modules":sorted(dedicated),
-        "historical_receipt_fields_retained":True},sort_keys=True))
+        "current_test_modules":len(current_modules),"central_target_modules":145,
+        "current_noncentral_modules":len(newest_deferred),"historical_test_modules":508,
+        "historical_deferred_modules":363,"dedicated_modules":sorted(dedicated|new_dedicated),
+        "accepted_predecessor_receipt_replayed":True},sort_keys=True))
     record_testsuite_property("oi09_r4_3b_collection",json.dumps({
         "source":git("rev-parse","HEAD").decode().strip(),
         "baseline_modules":87,"added_existing_modules":20,"scope_gate_modules":1,

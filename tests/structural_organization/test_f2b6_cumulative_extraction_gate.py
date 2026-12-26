@@ -3076,7 +3076,13 @@ P8_2B1_ADDITIONS = {'docs/audit-engine/AE-46-S1.21-P8.2b.1-Historical-Inventory-
 P8_2B1_MANIFEST = 'docs/audit-engine/AE-46-S1.21-P8.2b.1-Historical-Inventory-Reconciliation-51934480050.json'
 P8_2B1_MANIFEST_BLOB = 'f5e71a84fa3cb61ef3366e2106a92c7aefbca4e4'
 P8_2B1_PYTHON_ADDITIONS = {'tests/structural_organization/test_p8_2b_live_optional_public_service.py': 'c2de39056eb2718142ee07ef8c2a52d333ab9b38', 'tools/run_p8_2b_public_native_campaign.py': 'a731b801ba1c4315b317e188709c0fd62b80f286'}
-EXPECTED_ENTRY_COUNT = 3038
+P8_2C_PREDECESSOR_TREE = '0e1660d89fffdccda78c399d804fdbb0f13be6cc'
+P8_2C_ORIGINALS = {'tests/structural_organization/test_f2b6_cumulative_extraction_gate.py': 'cdcea77d56351b06b52825a7825ad114bf039f8b', 'tests/structural_organization/test_oi10_p7_1a_constructor_census.py': 'd0276f1ec0f1609f1d3c6c42ce171a8173434b64', 'tests/structural_organization/test_oi09_r4_3b_regression_scope.py': 'ae642f55897c0188ae604f7fab364d7291705c85', 'docs/audit-engine/AE-46-Milestone-Lineage.md': '0820642651c95ab1de8d3a2e47c02a507c86ae0d', 'docs/audit-engine/AE-46-Operational-Improvement-Backlog.md': 'a1e9b7c105bfe6f49bfc082e88060958eecc9316', 'docs/audit-engine/AE-46-Structural-Organization-Roadmap.md': 'd8e900b88b3fef0d28cf4334fabbc4ff6f4a8fe0'}
+P8_2C_ADDITIONS = {'docs/audit-engine/AE-46-S1.21-P8.2c-Live-Isolated-SNAP-Public-Consumer-51937848376.json', 'docs/audit-engine/AE-46-S1.21-P8.2c-Live-Isolated-SNAP-Public-Consumer-51937848376.md', '.github/workflows/p8_2c_snap_public_worker.yml', 'tests/structural_organization/test_p8_2c_live_snap_public_service.py', 'tools/run_p8_2c_snap_public_campaign.py'}
+P8_2C_MANIFEST = 'docs/audit-engine/AE-46-S1.21-P8.2c-Live-Isolated-SNAP-Public-Consumer-51937848376.json'
+P8_2C_MANIFEST_BLOB = '82c31d65e2569e6d8b46ce2b46a8c78bfa3d5731'
+P8_2C_PYTHON_ADDITIONS = {'tests/structural_organization/test_p8_2c_live_snap_public_service.py': '5d68bae904badd126a0553a1ccd8e1e382a7571a', 'tools/run_p8_2c_snap_public_campaign.py': '8b334ef88ee921aec6ad14ce62f19a4275cbe66d'}
+EXPECTED_ENTRY_COUNT = 3043
 
 
 def blob_id(data):
@@ -3202,7 +3208,14 @@ def r4_2a_inverse_engine(raw):
     return restored
 
 
+def p8_2c_predecessor_rows(rows):
+    rows = restore_rows(rows, P8_2C_ORIGINALS, P8_2C_ADDITIONS)
+    assert git_tree(rows) == P8_2C_PREDECESSOR_TREE
+    return rows
+
+
 def p8_2b1_predecessor_rows(rows):
+    rows = p8_2c_predecessor_rows(rows)
     rows = restore_rows(rows, P8_2B1_ORIGINALS, P8_2B1_ADDITIONS)
     assert git_tree(rows) == P8_2B1_PREDECESSOR_TREE
     return rows
@@ -3811,6 +3824,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("p8_2c_reconstructed_accepted_p8_2b1_tree", P8_2C_PREDECESSOR_TREE)
     record_testsuite_property("p8_2b1_reconstructed_failed_p8_2b_tree", P8_2B1_PREDECESSOR_TREE)
     record_testsuite_property("p8_2b_reconstructed_accepted_p8_2a_tree", P8_2B_PREDECESSOR_TREE)
     record_testsuite_property("p8_2a_reconstructed_accepted_p8_1a_tree", P8_2A_PREDECESSOR_TREE)
@@ -5255,7 +5269,8 @@ def test_p8_2b_dedicated_optional_campaign_boundary(record_testsuite_property):
 def p8_2b1_population_projection(rows):
     """Verify exact current membership and explicitly separate the dedicated route."""
     prior = p8_2b_predecessor_rows(rows)
-    current = {p: oid for p, mode, oid in rows if p.endswith((".py", ".pyi"))}
+    accepted = p8_2c_predecessor_rows(rows)
+    current = {p: oid for p, mode, oid in accepted if p.endswith((".py", ".pyi"))}
     previous = {p: oid for p, mode, oid in prior if p.endswith((".py", ".pyi"))}
     assert len(current) == 1468 and len(previous) == 1466
     assert set(current) - set(previous) == set(P8_2B1_PYTHON_ADDITIONS)
@@ -5330,3 +5345,84 @@ def test_p8_2b1_historical_population_and_native_source_bridge(record_testsuite_
         "native_pins_unchanged": len(pins), "native_receipts_source": failure["source"],
         "native_rerun_claimed": False, "negative_controls": sorted(controls),
         "historical_contract_weakened": False}, sort_keys=True))
+
+
+def p8_2c_population_projection(rows):
+    """Preserve the accepted P8.2b.1 cohort, never infer it by count alone."""
+    prior = p8_2c_predecessor_rows(rows)
+    current = {p:oid for p,mode,oid in rows if p.endswith((".py",".pyi"))}
+    previous = {p:oid for p,mode,oid in prior if p.endswith((".py",".pyi"))}
+    assert len(current)==1470 and len(previous)==1468
+    assert set(current)-set(previous)==set(P8_2C_PYTHON_ADDITIONS)
+    assert not set(previous)-set(current)
+    assert all(current[p]==oid for p,oid in P8_2C_PYTHON_ADDITIONS.items())
+    assert {p for p in previous if current[p]!=previous[p]}=={
+        p for p in P8_2C_ORIGINALS if p.endswith((".py",".pyi"))}
+    def modules(pop):
+        return {p for p in pop if p.startswith("tests/") and p.endswith(".py")
+                and (Path(p).name.startswith("test_") or Path(p).name.endswith("_test.py"))}
+    actual, accepted = modules(current), modules(previous)
+    assert len(actual)==510 and len(accepted)==509
+    assert actual-accepted=={p for p in P8_2C_PYTHON_ADDITIONS if p.startswith("tests/")}
+    assert not accepted-actual
+    return current,previous,actual,accepted
+
+
+def p8_2c_load_manifest():
+    raw=(ROOT/P8_2C_MANIFEST).read_bytes()
+    assert blob_id(raw)==P8_2C_MANIFEST_BLOB
+    m=json.loads(raw)
+    assert m["schema"]=="ae46/p8.2c/live-isolated-snap-public-consumer/v1"
+    return m
+
+
+def test_p8_2c_isolated_worker_campaign_boundary(record_testsuite_property):
+    m=p8_2c_load_manifest()
+    rows=tree_rows()
+    assert len(rows)==EXPECTED_ENTRY_COUNT
+    current,previous,actual,accepted=p8_2c_population_projection(rows)
+    predecessor=dict((p,oid) for p,mode,oid in p8_2c_predecessor_rows(rows))
+    corrected=dict((p,oid) for p,mode,oid in rows)
+    assert m["accepted_p8_2b1"]["tree"]==P8_2C_PREDECESSOR_TREE
+    assert m["accepted_p8_2b1"]["targeted"]==3776
+    assert m["accepted_p8_2b1"]["properties"]==2985
+    assert m["accepted_p8_2b1"]["archive_independently_verified"]
+    assert m["delta"]["originals"]==P8_2C_ORIGINALS and set(m["delta"]["additions"])==P8_2C_ADDITIONS
+    assert m["population"]["new_python_pins"]==P8_2C_PYTHON_ADDITIONS
+    for p,oid in m["source_pins"].items():
+        assert predecessor[p]==corrected[p]==oid==blob_id((ROOT/p).read_bytes())
+    for p,oid in m["candidate_inputs"].items():
+        assert corrected[p]==oid==blob_id((ROOT/p).read_bytes())
+        if p.endswith(".py"):
+            compile((ROOT/p).read_bytes(),p,"exec")
+    wf=".github/workflows/p8_2c_snap_public_worker.yml"
+    text=(ROOT/wf).read_text()
+    cfg=yaml.load(text,Loader=yaml.BaseLoader)
+    assert set(cfg["on"])=={"workflow_dispatch"}
+    assert cfg["on"]["workflow_dispatch"]["inputs"]["expected_sha"]["required"]=="true"
+    job=cfg["jobs"]["snap-public-worker"]
+    assert job["timeout-minutes"]=="40"
+    assert "cmp .github/workflows/p8_2c_snap_public_worker.yml" in text
+    assert '[[ "$SOURCE_SHA" == "$EXPECTED_SHA" ]]' in text
+    assert "docker build --pull" in text and "tools/run_p8_2c_snap_public_campaign.py" in text
+    assert any(step.get("uses")=="actions/upload-artifact@v4" and step.get("if")=="always()" for step in job["steps"])
+    assert m["campaign"]["expected_tests"]==m["campaign"]["expected_properties"]==21
+    assert m["campaign"]["claim_in_process_snap_native"] is False
+    assert m["campaign"]["claim_actual_worker_state_corruption"] is False
+    assert m["campaign"]["claim_native_scc"] is False
+    old=json.loads((ROOT/P8_2B1_MANIFEST).read_bytes())
+    assert m["prior_native_receipts"]==old["native_receipts"]
+    assert m["qualification_status"]==old["qualification_status"] and m["residual_status"]==old["residual_status"]
+    assert m["decision"]["authority"]=="HOLD"
+    dedicated=next(p for p in P8_2C_PYTHON_ADDITIONS if p.startswith("tests/"))
+    for bad in ([r for r in rows if r[0]!=dedicated],
+                rows+[["tests/test_undeclared_p82c.py","100644","a"*40]],
+                [[p,mode,"a"*40 if p==dedicated else oid] for p,mode,oid in rows],
+                rows+[next(r for r in rows if r[0]==dedicated)]):
+        with pytest.raises(AssertionError):
+            p8_2c_population_projection(bad)
+    record_testsuite_property("p8_2c_campaign_boundary",json.dumps({
+        "accepted_tree":P8_2C_PREDECESSOR_TREE,"current_python":len(current),"previous_python":len(previous),
+        "current_tests":len(actual),"previous_tests":len(accepted),"native_execution":False,
+        "expected_native_tests":21,"source_pins":m["source_pins"],"campaign_pins":m["candidate_inputs"],
+        "negative_controls":4,"prior_receipts_retained":True,"authority":"HOLD"},sort_keys=True))

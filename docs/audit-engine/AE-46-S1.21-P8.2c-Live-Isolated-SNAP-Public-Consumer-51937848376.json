@@ -1,0 +1,195 @@
+{
+  "accepted_inventory_receipts": {
+    "p8_2b1_current_mutation_population": "{\"added_python\": {\"tests/structural_organization/test_p8_2b_live_optional_public_service.py\": \"c2de39056eb2718142ee07ef8c2a52d333ab9b38\", \"tools/run_p8_2b_public_native_campaign.py\": \"a731b801ba1c4315b317e188709c0fd62b80f286\"}, \"all_current_files_scanned\": true, \"historical_python_files\": 1465, \"python_files\": 1468, \"source\": \"7ea5a9b0c1c8c1f023a5ff566d79edbe75d4fc76\", \"tree\": \"0e1660d89fffdccda78c399d804fdbb0f13be6cc\"}",
+    "p8_2b1_current_regression_population": "{\"central_target_modules\": 145, \"current_noncentral_modules\": 364, \"current_test_modules\": 509, \"historical_deferred_modules\": 363, \"historical_receipt_fields_retained\": true, \"historical_test_modules\": 508, \"separately_qualified_modules\": [\"tests/structural_organization/test_p8_2b_live_optional_public_service.py\"], \"source\": \"7ea5a9b0c1c8c1f023a5ff566d79edbe75d4fc76\"}",
+    "p8_2b1_inventory_and_native_lineage": "{\"accepted_p8_2a_tree\": \"7be3dcae8dfeac03ac4bc194896d5d302e3ae98b\", \"current_python\": 1468, \"current_test_modules\": 509, \"failed_tree\": \"6f9cb55523610e61efb6e796fedef368802ee3bc\", \"historical_contract_weakened\": false, \"historical_test_modules\": 508, \"native_pins_unchanged\": 416, \"native_receipts_source\": \"37bd4f9401b0319158dc42ac5610d30c23fe2025\", \"native_rerun_claimed\": false, \"negative_controls\": [\"changed_native_input\", \"duplicate_path\", \"omitted_dedicated_test\", \"undeclared_python\"], \"pre_p8_2b_python\": 1466}",
+    "p8_2b1_reconstructed_failed_p8_2b_tree": "6f9cb55523610e61efb6e796fedef368802ee3bc"
+  },
+  "accepted_p8_2b1": {
+    "archive_independently_verified": true,
+    "artifact": 17908636643,
+    "artifact_sha256": "8bbae675c7d41087bc09f270573839957b48ece0e3d0a3fdd17eb3a71bc460f9",
+    "bundle_sha256": "caefcf770733af50846de572ef1a7ea99d4348511b205ee14a8023b19b5eb2d8",
+    "catalog_entry_sha256": "c5b4cf9ef3e196b030e350699a2fef05ba5561e58b1d364a4b9935021df77108",
+    "commit": "7ea5a9b0c1c8c1f023a5ff566d79edbe75d4fc76",
+    "engine": "c93cd59c9e22e2e63cdfc661588caafcd5cace04",
+    "independent": 60,
+    "job": 160581419987,
+    "junit_seconds": 373.595,
+    "leaves": 3038,
+    "profile": "G3.0.115",
+    "properties": 2985,
+    "receipt_sha256": "f8396b0d027b6ddbc63cafe5f00d9b6bce0b26c8a978f3c578b912ada6b1f346",
+    "report_sha256": "8afc9ba17ef03ec343695da8773a565441b300b119c9ff1ad56caa102fd0bcb8",
+    "run": 51937848376,
+    "steps": 16,
+    "targeted": 3776,
+    "tree": "0e1660d89fffdccda78c399d804fdbb0f13be6cc"
+  },
+  "campaign": {
+    "claim_actual_worker_state_corruption": false,
+    "claim_in_process_snap_native": false,
+    "claim_native_scc": false,
+    "claim_production_approval": false,
+    "expected_properties": 21,
+    "expected_tests": 21,
+    "host_python": "3.11",
+    "protocol": "ae32c/snap-worker/v4",
+    "query_labels": [
+      "structural",
+      "dependency",
+      "path",
+      "impact",
+      "incoming",
+      "both",
+      "isolated",
+      "relation",
+      "depth",
+      "step_bound",
+      "unreachable"
+    ],
+    "require_cleanup": true,
+    "require_direct_independent_tneanet_probe": true,
+    "require_exact_docker_image_id": true,
+    "require_native_worker_rpc": true,
+    "require_worker_kill_refusal": true,
+    "snap_stanford": "6.0.0",
+    "worker_python": "3.9"
+  },
+  "candidate_inputs": {
+    ".github/workflows/p8_2c_snap_public_worker.yml": "8615e2ce0ab0ea65371f55b8c8fe60829d24a0ab",
+    "tests/structural_organization/test_p8_2c_live_snap_public_service.py": "5d68bae904badd126a0553a1ccd8e1e382a7571a",
+    "tools/run_p8_2c_snap_public_campaign.py": "8b334ef88ee921aec6ad14ce62f19a4275cbe66d"
+  },
+  "central_gate": {
+    "expected_independent": 60,
+    "expected_leaves": 3043,
+    "expected_properties": 2989,
+    "expected_targeted": 3777,
+    "profile": "G3.0.115",
+    "separate_evidence": true
+  },
+  "decision": {
+    "OI10": "OPEN",
+    "P7_overall_exit": "NOT_ESTABLISHED",
+    "P7_research": "CLOSED_BOUNDED_CONSOLIDATED",
+    "P8_1": "ACCEPTED_BOUNDED_PUBLIC_CONSUMER_QUALIFICATION",
+    "P8_2a": "ACCEPTED_READ_ONLY_CURRENT_SOURCE_BRIDGE",
+    "P8_2b": "ACCEPTED_BOUNDED_IGRAPH_GRAPH_TOOL",
+    "P8_2b_1": "ACCEPTED",
+    "P8_2c": "LIVE_WORKER_AND_CENTRAL_VALIDATION_PENDING",
+    "P8_3": "GATED_ON_P8_2C",
+    "authority": "HOLD",
+    "consumer_activation_authorized": false,
+    "incremental_reuse_authorized": false,
+    "operational_publication_authorized": false,
+    "production_change_authorized": false,
+    "relocation_authorized": false
+  },
+  "delta": {
+    "additions": [
+      "tests/structural_organization/test_p8_2c_live_snap_public_service.py",
+      "tools/run_p8_2c_snap_public_campaign.py",
+      ".github/workflows/p8_2c_snap_public_worker.yml",
+      "docs/audit-engine/AE-46-S1.21-P8.2c-Live-Isolated-SNAP-Public-Consumer-51937848376.json",
+      "docs/audit-engine/AE-46-S1.21-P8.2c-Live-Isolated-SNAP-Public-Consumer-51937848376.md"
+    ],
+    "originals": {
+      "docs/audit-engine/AE-46-Milestone-Lineage.md": "0820642651c95ab1de8d3a2e47c02a507c86ae0d",
+      "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "a1e9b7c105bfe6f49bfc082e88060958eecc9316",
+      "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "d8e900b88b3fef0d28cf4334fabbc4ff6f4a8fe0",
+      "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "cdcea77d56351b06b52825a7825ad114bf039f8b",
+      "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "ae642f55897c0188ae604f7fab364d7291705c85",
+      "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "d0276f1ec0f1609f1d3c6c42ce171a8173434b64"
+    }
+  },
+  "population": {
+    "central_targets": 145,
+    "current_noncentral": 365,
+    "current_python": 1470,
+    "current_tests": 510,
+    "frozen_python": 1465,
+    "historical_deferred": 363,
+    "historical_tests": 508,
+    "new_python_pins": {
+      "tests/structural_organization/test_p8_2c_live_snap_public_service.py": "5d68bae904badd126a0553a1ccd8e1e382a7571a",
+      "tools/run_p8_2c_snap_public_campaign.py": "8b334ef88ee921aec6ad14ce62f19a4275cbe66d"
+    },
+    "previous_python": 1468,
+    "previous_tests": 509
+  },
+  "prior_native_receipts": {
+    "graph-tool": {
+      "artifact": 17906682855,
+      "artifact_sha256": "551298899379a42b76e899a1f2ebe87627b0bbf196358310b4c47bc7aa1f15cb",
+      "job": 160571802134,
+      "junit_sha256": "0e8b7335cbcf1f85ef8c733dfb5a7f1f79c341a6132df7a6f221c326845ff08d",
+      "native_credit": true,
+      "package_version": "3.9",
+      "properties": 20,
+      "python": "3.11.18",
+      "run": 51934793663,
+      "source": "37bd4f9401b0319158dc42ac5610d30c23fe2025",
+      "state": "native_executed",
+      "tests": 20
+    },
+    "igraph": {
+      "artifact": 17906084007,
+      "artifact_sha256": "f0afefd5c24be22402cedee89ca0e7a4e96c9a38aea54a540a77f47578ab2bbd",
+      "job": 160571802316,
+      "junit_sha256": "c6e8205e6492d827842c74991f80105f45ae2917bd8063c6d82db67d2dac7fc7",
+      "native_credit": true,
+      "package_version": "1.0.0",
+      "properties": 20,
+      "python": "3.11.18",
+      "run": 51934793663,
+      "source": "37bd4f9401b0319158dc42ac5610d30c23fe2025",
+      "state": "native_executed",
+      "tests": 20
+    }
+  },
+  "qualification_status": {
+    "Q01": "OPEN",
+    "Q02": "OPEN",
+    "Q03": "OPEN",
+    "Q04": "OPEN",
+    "Q05": "OPEN",
+    "Q06": "OPEN",
+    "Q07": "OPEN",
+    "Q08": "OPEN",
+    "Q09": "OPEN",
+    "Q10": "OPEN_DEFERRED"
+  },
+  "residual_status": {
+    "R1": "OPEN",
+    "R10": "OPEN",
+    "R11": "OPEN",
+    "R12": "OPEN",
+    "R13": "OPEN",
+    "R2": "OPEN",
+    "R3": "OPEN",
+    "R4": "OPEN",
+    "R5": "OPEN",
+    "R6": "OPEN",
+    "R7": "OPEN",
+    "R8": "OPEN",
+    "R9": "OPEN"
+  },
+  "schema": "ae46/p8.2c/live-isolated-snap-public-consumer/v1",
+  "source_pins": {
+    ".github/environments/e85-snap-python39-requirements.txt": "a0fb902d64c160cd8339c51f9c72d6146bcdcfcb",
+    ".github/snap-worker/Dockerfile": "b91389dcc0f6afff0f5253f75c60e95f92936c19",
+    "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "b004a3671501be2e4a8a39841a22eea3588e5fc9",
+    "audit_engine/semantic_audit/graph/backend/backend_factory.py": "abd1e28e6d09a44258a59cc871ce27e47e93d94a",
+    "audit_engine/semantic_audit/graph/backend/capability_registry.py": "0e6bf5f15bee71ed14eddd54dd41838e7466681f",
+    "audit_engine/semantic_audit/graph/backend/snap_adapter.py": "bb6a0d6b5cbde18b3ff1a0596b2e5dae38f6a129",
+    "audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py": "df66bcf305dbcac1430c3deccedf8cefe97ea303",
+    "audit_engine/semantic_audit/graph/service.py": "835eb3eaebe64135cc2bd3d9938598241e4e8b33",
+    "docs/audit-engine/AE-46-S1.21-P8.2a-Current-Source-Bridge-and-Qualification-51921929705.json": "a24ccef6a20b0f877fff0903bdf3f37faa23b62a",
+    "docs/audit-engine/AE-46-S1.21-P8.2b-Live-Optional-Public-Consumer-Qualification-51928921715.json": "6aab0e7186aa4be83e5867aa768314dee5d75472",
+    "docs/audit-engine/AE-46-S1.21-P8.2b.1-Historical-Inventory-Reconciliation-51934480050.json": "f5e71a84fa3cb61ef3366e2106a92c7aefbca4e4",
+    "requirements.txt": "82e2799728b207e57320e408b50d4ea257d29f35",
+    "tests/structural_organization/test_p8_2b_live_optional_public_service.py": "c2de39056eb2718142ee07ef8c2a52d333ab9b38",
+    "tools/snap_worker.py": "404434fb9494f965144a8b0d908cc36499cb22e9"
+  }
+}
