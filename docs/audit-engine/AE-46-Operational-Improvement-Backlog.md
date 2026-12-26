@@ -2379,3 +2379,8 @@ R10: reconcile declared additions before dispatch (current versus frozen cohorts
 ## P10.1a — Ordered source guards
 
 [Run 51983927218](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51983927218/job/160726544159) accepted P10.1 on `a712e88e17177ab6d29d5a743465b57b63e12aee`. All 16 steps passed with 3,785 targeted tests, 60 engine tests, 3,004 properties, 3,055 tracked files and 519.078 seconds of targeted JUnit time. The archive digest, catalog checksums, nested bundle and report matched. No targeted failures, skips or errors. OI-10 remains open. Restored unversioned mutations escape point checks. Late refusal leaves a private record. The Node action deprecation warning persists. [Qualification report](AE-46-S1.22-P10.1a-Ordered-Source-Guards-51983927218.md).
+
+
+## P10.1b — Version-bound publication
+
+[Run 51986097872](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51986097872/job/160733422546) accepted P10.1a on `d750745585a53b714326d2f3128a3746b44fc9d4`. All 16 steps passed with 3,786 targeted tests, 60 engine tests, 3,005 properties, 3,057 tracked files and 409.206 seconds of targeted JUnit time. The archive digest, catalog checksums, nested bundle, report and P10.1 receipt hash matched. No targeted failures, skips or errors. OI-10 remains open. Separate validation and publication permit a stale write. The local coordinator requires all writers to participate. Durable recovery, bypass writers and Node action deprecations remain open. [Qualification report](AE-46-S1.22-P10.1b-Version-Bound-Publication-51986097872.md).
