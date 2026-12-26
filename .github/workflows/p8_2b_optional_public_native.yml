@@ -1,0 +1,145 @@
+name: AE-46 P8.2b Live Optional Public Consumer Qualification
+run-name: P8.2b — igraph and graph-tool on exact Stage1 source
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Exact full P8.2b Stage1 commit SHA
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  live-public-native:
+    name: P8.2b public native — ${{ matrix.backend }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        backend: [igraph, graph-tool]
+    env:
+      AE46_P8_2B_BACKEND: ${{ matrix.backend }}
+      CONDA_OVERRIDE_ARCHSPEC: x86_64
+      PYTHONFAULTHANDLER: "1"
+    steps:
+      - name: Checkout requested development branch
+        uses: actions/checkout@v4
+        with:
+          ref: stage1/section-uuids
+          persist-credentials: false
+      - name: Checkout executed dispatcher definition
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: .p82b-dispatcher
+          sparse-checkout: .github/workflows/p8_2b_optional_public_native.yml
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Pin source and workflow identities
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p reports/p8_2b
+          printf '{"state":"provisioning_pending","native_credit":false}\n' > reports/p8_2b/status.json
+          [[ "$GITHUB_REF" == "refs/heads/main" ]]
+          [[ "$EXPECTED_SHA" =~ ^[a-f0-9]{40}$ ]]
+          SOURCE_SHA="$(git rev-parse HEAD)"
+          TREE_SHA="$(git rev-parse HEAD^{tree})"
+          [[ "$SOURCE_SHA" == "$EXPECTED_SHA" ]]
+          [[ "$(git -C .p82b-dispatcher rev-parse HEAD)" == "$WORKFLOW_SHA" ]]
+          cmp .github/workflows/p8_2b_optional_public_native.yml .p82b-dispatcher/.github/workflows/p8_2b_optional_public_native.yml
+          [[ -z "$(git status --porcelain --untracked-files=no)" ]]
+          echo "AE46_SOURCE_SHA=$SOURCE_SHA" >> "$GITHUB_ENV"
+          printf '%s\n' "$SOURCE_SHA" > reports/p8_2b/source.txt
+          printf '%s\n' "$TREE_SHA" > reports/p8_2b/source-tree.txt
+          printf '%s\n' "$WORKFLOW_SHA" > reports/p8_2b/dispatcher.txt
+          printf '%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > reports/p8_2b/run.txt
+          sha256sum .github/workflows/p8_2b_optional_public_native.yml \
+            .github/environments/e85-graph-tool.yml requirements.txt \
+            tools/run_p8_2b_public_native_campaign.py \
+            tests/structural_organization/test_p8_2b_live_optional_public_service.py \
+            docs/audit-engine/AE-46-S1.21-P8.2a-Current-Source-Bridge-and-Qualification-51921929705.json \
+            > reports/p8_2b/source-inputs.sha256
+      - name: Set up igraph Python
+        if: matrix.backend == 'igraph'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Provision igraph and capture installed closure
+        if: matrix.backend == 'igraph'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements.txt 2>&1 | tee reports/p8_2b/provisioning.log
+          python -m pip freeze --all > reports/p8_2b/pip-freeze.txt
+      - name: Provision separate graph-tool environment
+        if: matrix.backend == 'graph-tool'
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: .github/environments/e85-graph-tool.yml
+          environment-name: ae32-e85-graph-tool
+          cache-environment: false
+          init-shell: bash
+      - name: Capture graph-tool environment and enforce historical build guard
+        if: matrix.backend == 'graph-tool'
+        shell: micromamba-shell {0}
+        run: |
+          set -euo pipefail
+          micromamba list --explicit -n ae32-e85-graph-tool > reports/p8_2b/conda-explicit.txt
+          PACKAGE="$(grep 'graph-tool-base-' reports/p8_2b/conda-explicit.txt | tail -n 1)"
+          case "$PACKAGE" in *"_100.conda") ;; *) echo "Unexpected graph-tool build: $PACKAGE"; exit 1;; esac
+          python -m pip freeze --all > reports/p8_2b/pip-freeze.txt
+      - name: Live igraph public consumer qualification
+        if: matrix.backend == 'igraph'
+        shell: bash
+        run: python tools/run_p8_2b_public_native_campaign.py
+      - name: Live graph-tool public consumer qualification
+        if: matrix.backend == 'graph-tool'
+        shell: micromamba-shell {0}
+        run: python tools/run_p8_2b_public_native_campaign.py
+      - name: Finalize status and checksum evidence even on failure
+        if: always()
+        shell: bash
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          mkdir -p reports/p8_2b
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = Path("reports/p8_2b/status.json")
+          s = json.loads(p.read_text()) if p.is_file() else {"state": "not_started", "native_credit": False}
+          if s["state"] in ("provisioning_pending", "not_started"):
+              s.update(state="dispatch_or_provisioning_failed", native_credit=False)
+          if s["state"] in ("preflight_started", "live_tests_started"):
+              s.update(state="interrupted_or_process_failure", native_credit=False)
+          s["job_status_before_upload"] = os.environ["JOB_STATUS"]
+          s["backend"] = os.environ["AE46_P8_2B_BACKEND"]
+          if os.environ["JOB_STATUS"] != "success":
+              s["native_credit"] = False
+          p.write_text(json.dumps(s, indent=2, sort_keys=True) + "\n")
+          PY
+          (cd reports/p8_2b && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          cat reports/p8_2b/status.json
+          if [[ "$JOB_STATUS" == "success" ]]; then
+            python3 - <<'PY'
+          import json
+          from pathlib import Path
+          s = json.loads(Path("reports/p8_2b/status.json").read_text())
+          assert s["state"] == "native_executed" and s["native_credit"] is True
+          assert s["tests"] == s["properties"] == 20
+          PY
+          fi
+      - name: Upload route-specific evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p8-2b-${{ matrix.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports/p8_2b/
+          if-no-files-found: error
+          retention-days: 30

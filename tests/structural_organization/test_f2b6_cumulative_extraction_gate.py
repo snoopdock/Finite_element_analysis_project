@@ -3065,7 +3065,12 @@ P8_2A_ORIGINALS = {"tests/structural_organization/test_f2b6_cumulative_extractio
 P8_2A_ADDITIONS = {"docs/audit-engine/AE-46-S1.21-P8.2a-Current-Source-Bridge-and-Qualification-51921929705.json", "docs/audit-engine/AE-46-S1.21-P8.2a-Current-Source-Bridge-and-Qualification-51921929705.md"}
 P8_2A_MANIFEST = 'docs/audit-engine/AE-46-S1.21-P8.2a-Current-Source-Bridge-and-Qualification-51921929705.json'
 P8_2A_MANIFEST_BLOB = 'a24ccef6a20b0f877fff0903bdf3f37faa23b62a'
-EXPECTED_ENTRY_COUNT = 3031
+P8_2B_PREDECESSOR_TREE = '7be3dcae8dfeac03ac4bc194896d5d302e3ae98b'
+P8_2B_ORIGINALS = {"tests/structural_organization/test_f2b6_cumulative_extraction_gate.py":"ac755759184a0b13ef5517ee6dc7c72ad8511e96","docs/audit-engine/AE-46-Milestone-Lineage.md":"a3d2043bbd2a2feb31b2aa43c7e39f846f94724e","docs/audit-engine/AE-46-Operational-Improvement-Backlog.md":"6720b1077b56e59013760a91f084944b5b36b30a","docs/audit-engine/AE-46-Structural-Organization-Roadmap.md":"4a4ccd5d3e00a94d917ac8a5f00899062916cffb"}
+P8_2B_ADDITIONS = {"tests/structural_organization/test_p8_2b_live_optional_public_service.py", "tools/run_p8_2b_public_native_campaign.py", ".github/workflows/p8_2b_optional_public_native.yml", "docs/audit-engine/AE-46-S1.21-P8.2b-Live-Optional-Public-Consumer-Qualification-51928921715.json", "docs/audit-engine/AE-46-S1.21-P8.2b-Live-Optional-Public-Consumer-Qualification-51928921715.md"}
+P8_2B_MANIFEST = 'docs/audit-engine/AE-46-S1.21-P8.2b-Live-Optional-Public-Consumer-Qualification-51928921715.json'
+P8_2B_MANIFEST_BLOB = '6aab0e7186aa4be83e5867aa768314dee5d75472'
+EXPECTED_ENTRY_COUNT = 3036
 
 
 def blob_id(data):
@@ -3191,7 +3196,14 @@ def r4_2a_inverse_engine(raw):
     return restored
 
 
+def p8_2b_predecessor_rows(rows):
+    rows = restore_rows(rows, P8_2B_ORIGINALS, P8_2B_ADDITIONS)
+    assert git_tree(rows) == P8_2B_PREDECESSOR_TREE
+    return rows
+
+
 def p8_2a_predecessor_rows(rows):
+    rows = p8_2b_predecessor_rows(rows)
     rows = restore_rows(rows, P8_2A_ORIGINALS, P8_2A_ADDITIONS)
     assert git_tree(rows) == P8_2A_PREDECESSOR_TREE
     return rows
@@ -3786,6 +3798,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("p8_2b_reconstructed_accepted_p8_2a_tree", P8_2B_PREDECESSOR_TREE)
     record_testsuite_property("p8_2a_reconstructed_accepted_p8_1a_tree", P8_2A_PREDECESSOR_TREE)
     record_testsuite_property("p8_1a_reconstructed_failed_p8_1_tree", P8_1A_PREDECESSOR_TREE)
     record_testsuite_property("p8_1_reconstructed_p8_0_tree", P8_1_PREDECESSOR_TREE)
@@ -5059,9 +5072,9 @@ def test_p8_1a_shared_inverse_prefix_and_historical_omission(record_testsuite_pr
                    or (isinstance(node.func, ast.Attribute) and node.func.attr == "p8_prefix_to_p7_consolidation")
                    for node in calls) == 1
         assert not any(isinstance(node, ast.Name) and node.id in
-                       {"P8_2A_ORIGINALS", "P8_1A_ORIGINALS", "P8_1_ORIGINALS", "P8_0_ORIGINALS"}
+                       {"P8_2B_ORIGINALS", "P8_2A_ORIGINALS", "P8_1A_ORIGINALS", "P8_1_ORIGINALS", "P8_0_ORIGINALS"}
                        or isinstance(node, ast.Attribute) and node.attr in
-                       {"P8_2A_ORIGINALS", "P8_1A_ORIGINALS", "P8_1_ORIGINALS", "P8_0_ORIGINALS"}
+                       {"P8_2B_ORIGINALS", "P8_2A_ORIGINALS", "P8_1A_ORIGINALS", "P8_1_ORIGINALS", "P8_0_ORIGINALS"}
                        for node in ast.walk(fn))
     record_testsuite_property("p8_1a_historical_consumer_reconstruction", json.dumps({
         "failed_source_tree": git_tree(candidate),
@@ -5171,4 +5184,55 @@ def test_p8_2a_current_optional_source_bridge(record_testsuite_property):
         "route_kinds": {name: route["kind"] for name, route in routes.items()},
         "native_execution": False, "runtime_campaign_pending": True,
         "historical_contract_weakened": False,
+    }, sort_keys=True))
+
+
+def test_p8_2b_dedicated_optional_campaign_boundary(record_testsuite_property):
+    """Central profile verifies the live-campaign specification, not native execution."""
+    raw = (ROOT / P8_2B_MANIFEST).read_bytes()
+    assert blob_id(raw) == P8_2B_MANIFEST_BLOB
+    m = json.loads(raw)
+    assert m["schema"] == "ae46/p8.2b/live-optional-public-consumer/v1"
+    assert m["accepted_p8_2a"]["tree"] == P8_2B_PREDECESSOR_TREE
+    assert m["accepted_p8_2a"]["tests"] == 3774
+    assert m["accepted_p8_2a"]["archive_verified"] is True
+    assert blob_id((ROOT / m["bridge"]["path"]).read_bytes()) == m["bridge"]["blob"] == P8_2A_MANIFEST_BLOB
+    pins = m["candidate_inputs"]
+    assert set(pins) == {
+        "tests/structural_organization/test_p8_2b_live_optional_public_service.py",
+        "tools/run_p8_2b_public_native_campaign.py",
+        ".github/workflows/p8_2b_optional_public_native.yml",
+    }
+    for path, oid in pins.items():
+        content = (ROOT / path).read_bytes()
+        assert blob_id(content) == oid, path
+        if path.endswith(".py"):
+            compile(content, path, "exec")
+    wf = m["workflow"]
+    raw_wf = (ROOT / wf["path"]).read_text(encoding="utf-8")
+    config = yaml.load(raw_wf, Loader=yaml.BaseLoader)
+    assert set(config["on"]) == {"workflow_dispatch"}
+    assert config["on"]["workflow_dispatch"]["inputs"]["expected_sha"]["required"] == "true"
+    job = config["jobs"]["live-public-native"]
+    assert job["strategy"]["matrix"]["backend"] == wf["matrix"] == ["igraph", "graph-tool"]
+    assert job["strategy"]["fail-fast"] == "false" and job["timeout-minutes"] == "40"
+    assert wf["test_count_per_route"] == wf["property_count_per_route"] == 20
+    assert any(step.get("uses") == "mamba-org/setup-micromamba@v2"
+               and step["with"]["environment-file"] == ".github/environments/e85-graph-tool.yml"
+               for step in job["steps"])
+    assert "cmp .github/workflows/p8_2b_optional_public_native.yml" in raw_wf
+    assert '[[ "$SOURCE_SHA" == "$EXPECTED_SHA" ]]' in raw_wf
+    assert any(step.get("uses") == "actions/upload-artifact@v4" and step.get("if") == "always()"
+               for step in job["steps"])
+    assert len(m["case_labels"]) == len(set(m["case_labels"])) == 11
+    assert m["acceptance"]["require_both_native_receipts"] is True
+    assert m["acceptance"]["require_central_regression"] is True
+    assert m["acceptance"]["unavailable_incompatible_crash_fail_closed"] is True
+    assert m["acceptance"]["claim_production_approval"] is False
+    assert m["decision"]["authority"] == "HOLD"
+    record_testsuite_property("p8_2b_dedicated_campaign_boundary", json.dumps({
+        "accepted_tree": P8_2B_PREDECESSOR_TREE, "manifest_blob": P8_2B_MANIFEST_BLOB,
+        "campaign_pins": pins, "routes": wf["matrix"], "expected_tests_per_route": 20,
+        "expected_properties_per_route": 20, "native_execution": False,
+        "live_receipts_required": True, "historical_contract_weakened": False,
     }, sort_keys=True))

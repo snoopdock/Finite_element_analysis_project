@@ -1,0 +1,310 @@
+{
+  "schema": "ae46/p8.2b/live-optional-public-consumer/v1",
+  "accepted_p8_2a": {
+    "run": 51928921715,
+    "job": 160553227348,
+    "artifact": 17904917845,
+    "artifact_sha256": "36906cede49587fbd2d318b40f490f9a4372fcdd9295939bf5f9398c2587678d",
+    "source": "275567861176c347b069b1c7b83f0428664acfe1",
+    "tree": "7be3dcae8dfeac03ac4bc194896d5d302e3ae98b",
+    "engine": "ab463540b2871d3f6cbde1346bf3f32894cac41c",
+    "profile": "G3.0.115",
+    "mode": "profile",
+    "steps": 16,
+    "tests": 3774,
+    "independent": 60,
+    "properties": 2979,
+    "leaves": 3031,
+    "junit_seconds": 403.12,
+    "bundle_sha256": "c47985058eac13eef09b444f8c811219fdada733dd6cc18e11a8c599c936e386",
+    "report_sha256": "453ad65587bfae4273786cfa8346aa10ff67a4db9f0c45cf26a29843b409e8fa",
+    "receipt_sha256": "4c519d60a0719c23fe7c5221329c73f3b1e02c33563c5fdc8bbaa51a87be2ecf",
+    "archive_verified": true,
+    "bridge": {
+      "accepted_tree": "d6e36ca516a0cc460c0ff9fd69efe8308b2f04bb",
+      "current_adapter": "b004a3671501be2e4a8a39841a22eea3588e5fc9",
+      "current_pins": 46,
+      "drift": [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py"
+      ],
+      "full_engine_pins": 393,
+      "historical_adapter": "1e52884f4f36625a09189f766dd0a1c969cdb842",
+      "historical_contract_weakened": false,
+      "historical_pins": 11,
+      "manifest_blob": "a24ccef6a20b0f877fff0903bdf3f37faa23b62a",
+      "matching_historical_pins": 10,
+      "native_execution": false,
+      "native_selection_ast_unchanged": true,
+      "reversible_hunks": 5,
+      "route_kinds": {
+        "graph-tool": "native_candidate",
+        "igraph": "native_candidate",
+        "snap-in-process": "canonical_fallback",
+        "snap-worker": "isolated_native_candidate"
+      },
+      "runtime_campaign_pending": true
+    },
+    "status": "ACCEPTED_READ_ONLY_CURRENT_SOURCE_BRIDGE"
+  },
+  "bridge": {
+    "path": "docs/audit-engine/AE-46-S1.21-P8.2a-Current-Source-Bridge-and-Qualification-51921929705.json",
+    "blob": "a24ccef6a20b0f877fff0903bdf3f37faa23b62a"
+  },
+  "candidate_inputs": {
+    "tests/structural_organization/test_p8_2b_live_optional_public_service.py": "c2de39056eb2718142ee07ef8c2a52d333ab9b38",
+    "tools/run_p8_2b_public_native_campaign.py": "a731b801ba1c4315b317e188709c0fd62b80f286",
+    ".github/workflows/p8_2b_optional_public_native.yml": "e329ec7aa69fa19ac005079339d9d8e5b0f45f20"
+  },
+  "workflow": {
+    "path": ".github/workflows/p8_2b_optional_public_native.yml",
+    "dispatcher_branch": "main",
+    "target_branch": "stage1/section-uuids",
+    "expected_sha_required": true,
+    "matrix": [
+      "igraph",
+      "graph-tool"
+    ],
+    "fail_fast": false,
+    "timeout_minutes": 40,
+    "test_count_per_route": 20,
+    "property_count_per_route": 20,
+    "artifact_per_route": true,
+    "source_and_dispatcher_byte_match_required": true
+  },
+  "routes": {
+    "igraph": {
+      "adapter": "IGraphAdapter",
+      "kind": "native_candidate",
+      "environment": "Python 3.11; requirements.txt igraph>=0.11,<2.0; capture exact installed package version and module identity",
+      "required": [
+        "public_service",
+        "actual_native_adjacency",
+        "positive_native_counters",
+        "independent_oracle",
+        "reference_parity",
+        "receiver_identity",
+        "mutation_rejection",
+        "resource_cleanup",
+        "record_crash_or_unavailable"
+      ],
+      "native_scc_claim": false
+    },
+    "graph-tool": {
+      "adapter": "GraphToolAdapter",
+      "kind": "native_candidate",
+      "environment": "Separate conda-forge, Python 3.11, graph-tool-base=3.9, historical generic _100.conda build guard; capture explicit package list",
+      "required": [
+        "public_service",
+        "actual_native_adjacency",
+        "positive_native_counters",
+        "independent_oracle",
+        "reference_parity",
+        "receiver_identity",
+        "mutation_rejection",
+        "resource_cleanup",
+        "record_unavailable"
+      ],
+      "native_scc_claim": false
+    }
+  },
+  "workload": {
+    "baseline_test": "tests/structural_organization/test_oi10_p7_1a_constructor_census.py",
+    "baseline_blob": "3e7cdd6b7fdc78afa8a3ebbd01c65de3559558cd",
+    "fixture": "p81_graph",
+    "nodes": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "edges": [
+      [
+        "A",
+        "B",
+        "IMPORTS"
+      ],
+      [
+        "A",
+        "B",
+        "DEPENDS_ON"
+      ],
+      [
+        "B",
+        "C",
+        "IMPORTS"
+      ],
+      [
+        "C",
+        "B",
+        "IMPORTS"
+      ],
+      [
+        "B",
+        "A",
+        "IMPORTS"
+      ]
+    ],
+    "public_queries": [
+      {
+        "query": "STRUCTURAL",
+        "source": [
+          "A"
+        ],
+        "parameters": {
+          "direction": "outgoing"
+        },
+        "expected": [
+          "B"
+        ]
+      },
+      {
+        "query": "DEPENDENCY",
+        "source": [
+          "A"
+        ],
+        "parameters": {
+          "direction": "outgoing",
+          "max_depth": 3
+        },
+        "expected": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "query": "PATH",
+        "source": [
+          "A"
+        ],
+        "parameters": {
+          "direction": "outgoing",
+          "target_entity": "C"
+        },
+        "expected": [
+          "C"
+        ]
+      },
+      {
+        "query": "IMPACT",
+        "source": [
+          "A"
+        ],
+        "parameters": {
+          "max_depth": 3
+        },
+        "expected": [
+          "B",
+          "C"
+        ]
+      }
+    ],
+    "extensions": [
+      "incoming and both directions with exact edge occurrence identity",
+      "disconnected D and empty adjacency",
+      "bounded traversal and relation selection",
+      "caller and owned mutation; after-real-computation mutation",
+      "invalid queries; no publication; prior-result preservation",
+      "positive native receiver/counter checks separate from parity reference",
+      "live-verifier fallback on invalid witness and constructor failure cleanup"
+    ],
+    "evidence_labels": [
+      "native_executed",
+      "canonical_fallback",
+      "unavailable",
+      "incompatible",
+      "failed"
+    ],
+    "not_native": [
+      "discovery",
+      "projection only",
+      "reference parity",
+      "simulated worker",
+      "backend name",
+      "native SCC inference"
+    ]
+  },
+  "case_labels": [
+    "structural",
+    "dependency",
+    "path",
+    "impact",
+    "incoming",
+    "both",
+    "isolated",
+    "relation",
+    "depth",
+    "step_bound",
+    "unreachable"
+  ],
+  "controls": [
+    "real binding receiver and native graph type",
+    "selected and parity reference drives, genuine returned occurrence tuple and native read oracle outside counters",
+    "per-analysis and adapter delta agreement",
+    "internal parity disabled plus separate public reference comparison",
+    "invalid queries with no native work or new publication",
+    "caller/owned/after-computation mutation",
+    "positive matching witness roles and live fingerprint fallback including controlled match fault",
+    "actual native projection occurrence corruption",
+    "post-acquisition failure synchronous close-hook and Python ownership release"
+  ],
+  "central_gate": {
+    "profile": "G3.0.115",
+    "separate_evidence": true,
+    "expected_targeted": 3775,
+    "expected_independent": 60,
+    "expected_leaves": 3036,
+    "expected_properties": 2981
+  },
+  "acceptance": {
+    "require_both_native_receipts": true,
+    "require_central_regression": true,
+    "unavailable_incompatible_crash_fail_closed": true,
+    "claim_native_scc": false,
+    "claim_machine_instruction_trace": false,
+    "claim_binary_deallocation": false,
+    "claim_production_approval": false,
+    "claim_transitive_environment_lock": false
+  },
+  "decision": {
+    "P8_1": "ACCEPTED_BOUNDED_PUBLIC_CONSUMER_QUALIFICATION",
+    "P8_2a": "ACCEPTED_READ_ONLY_CURRENT_SOURCE_BRIDGE",
+    "P8_2b": "LIVE_CAMPAIGN_AND_CENTRAL_VALIDATION_PENDING",
+    "P7_research": "CLOSED_BOUNDED_CONSOLIDATED",
+    "P7_overall_exit": "NOT_ESTABLISHED",
+    "OI10": "OPEN",
+    "authority": "HOLD",
+    "production_change_authorized": false,
+    "consumer_activation_authorized": false,
+    "operational_publication_authorized": false,
+    "relocation_authorized": false,
+    "incremental_reuse_authorized": false,
+    "P8_2c": "GATED_ON_BOUNDED_P8_2B_REVIEW"
+  },
+  "qualification_status": {
+    "Q01": "OPEN",
+    "Q02": "OPEN",
+    "Q03": "OPEN",
+    "Q04": "OPEN",
+    "Q05": "OPEN",
+    "Q06": "OPEN",
+    "Q07": "OPEN",
+    "Q08": "OPEN",
+    "Q09": "OPEN",
+    "Q10": "OPEN_DEFERRED"
+  },
+  "residual_status": {
+    "R1": "OPEN",
+    "R2": "OPEN",
+    "R3": "OPEN",
+    "R4": "OPEN",
+    "R5": "OPEN",
+    "R6": "OPEN",
+    "R7": "OPEN",
+    "R8": "OPEN",
+    "R9": "OPEN",
+    "R10": "OPEN",
+    "R11": "OPEN",
+    "R12": "OPEN",
+    "R13": "OPEN"
+  }
+}
