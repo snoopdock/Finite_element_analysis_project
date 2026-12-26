@@ -2808,3 +2808,8 @@ P7.3.1 ACCEPTED on exact source `252ef169a9bf3d311fe1fbe5c81a0b057d452464`, [run
 ## P10.1c — Writer coverage and retry recovery
 
 [Run 51989213167](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51989213167/job/160743297657) accepted P10.1b on `89a89df57910721ae4e565a3d885d72c057f3d1d`. All 16 steps passed with 3,787 targeted tests, 60 engine tests, 3,006 properties, 3,059 tracked files and 338.593 seconds of targeted JUnit time. The archive digest, catalog checksums, nested bundle, report and P10.1a receipt hash matched. No targeted failures, skips or errors. Keep C01/C02 and C05 open. Next test a single writer interface and retained operation receipts, including stale historical success and unknown outcomes. [Qualification report](AE-46-S1.22-P10.1c-Writer-Coverage-and-Retry-Recovery-51989213167.md).
+
+
+## P10.1d — Exclusive writer and operation receipts
+
+[Run 51990448657](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51990448657/job/160747213936) accepted P10.1c on `0d57f624efdb033c86babf5cb623cfa3f1cd5a9e`. All 16 steps passed with 3,788 targeted tests, 60 engine tests, 3,007 properties, 3,061 tracked files and 357.423 seconds of targeted JUnit time. The archive digest, catalog checksums, nested bundle, report and P10.1b receipt hash matched. No targeted failures, skips or errors. Keep C01/C02 and C05 open. Next assess operation identity across writer lifetimes and retention limits before any persistence decision. [Qualification report](AE-46-S1.22-P10.1d-Exclusive-Writer-and-Receipts-51990448657.md).
