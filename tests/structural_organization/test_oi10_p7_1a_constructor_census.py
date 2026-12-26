@@ -1289,7 +1289,8 @@ def remaining_effect_partitions(rows):
 def remaining_effect_objects(root, groups, historical):
     # Shallow checkouts may not carry the two pre-pilot packaging blobs.
     historical = {**historical, **{oid: raw for oid, raw in p733_historical_sources().values()},
-                  **{oid: raw for oid, raw in p8_2b1_historical_sources().values()}}
+                  **{oid: raw for oid, raw in p8_2b1_historical_sources().values()},
+                  **{oid: raw for oid, raw in p9_2a_historical_consumer_source().values()}}
     requested = {r["blob"]: r["size"] for group in groups.values() for r in group
                  if r["blob"] not in historical}
     assert len(requested) <= MAX_FILES and sum(requested.values()) <= MAX_TOTAL
@@ -10518,13 +10519,15 @@ def p7_1d_31a_materialize(root,target):
     assert len(historical)==2581 and gate.git_tree(historical)==P7_1D_31A_TREE
     current={p:(mode,oid) for p,mode,oid in rows}
     blobs=p7_1d_31a_decode((root/P7_1D_31A_CAPSULE).read_bytes())
-    missing={oid for p,mode,oid in historical if current.get(p)!=(mode,oid)}
-    assert missing==set(blobs)
+    # Keep the original capsule cohort and receipt intact. The seven separately
+    # authorized removed cache objects come from exact P9.2 evidence transport.
+    cache=gate.p9_2a_cache_transport(historical,rows,blobs)
+    materialized={**blobs,**cache}
     assert [oid for p,_,oid in historical if p==P7_1D_31A_NODE.split("::")[0]]==[P7_1D_31A_DESCRIPTOR_BLOB]
     for path,mode,oid in historical:
         rel=Path(path)
         assert not rel.is_absolute() and ".." not in rel.parts
-        raw=blobs[oid] if oid in blobs else (root/rel).read_bytes()
+        raw=materialized[oid] if oid in materialized else (root/rel).read_bytes()
         assert gate.blob_id(raw)==oid,path
         dest=target/rel
         dest.parent.mkdir(parents=True,exist_ok=True)
@@ -15729,6 +15732,13 @@ def p8_2b1_historical_sources():
     return {e["path"]:(e["blob"],raw)}
 
 
+def p9_2a_historical_consumer_source():
+    import test_f2b6_cumulative_extraction_gate as gate
+    path=gate.P9_2A_CONSUMER
+    raw=gate.p9_2a_old_source(path)
+    return {path:(gate.P9_2A_ORIGINALS[path],raw)}
+
+
 def p732_check_historical_population(rows):
     m=p732_manifest();old=p732_predecessor_rows()
     sources=p733_historical_sources(); scope=m["historical_scope"]
@@ -15749,6 +15759,13 @@ def p732_check_historical_population(rows):
     assert set(P8_2B1_CENSUS_ADDITIONS).isdisjoint(previous)
     current={p:oid for p,oid in current.items() if p not in P8_2B1_CENSUS_ADDITIONS}
     restored=p8_2b1_historical_sources()
+    correction=p9_2a_historical_consumer_source()
+    assert set(correction).isdisjoint(set(sources)|set(restored))
+    # Verify the exact observed current blob before restoring the historical
+    # consumer source, to avoid accepting an arbitrary supplied census row.
+    for path in correction:
+        assert current[path]==git(ROOT,"rev-parse","HEAD:"+path).decode().strip()
+    restored.update(correction)
     assert set(restored).isdisjoint(sources)
     for path,(oid,raw) in restored.items():
         assert previous[path]==oid and current[path]!=oid

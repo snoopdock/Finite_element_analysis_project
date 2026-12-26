@@ -210,9 +210,9 @@ def test_current_consumer_census(domain,record_testsuite_property):
     rows = {r["path"]:r for r in report["rows"]}
     # The cumulative gate independently pins HEAD's exact leaf count and
     # reconstructs the measured G3.0.58 tree; the current census grows with HEAD.
-    from test_f2b6_cumulative_extraction_gate import EXPECTED_ENTRY_COUNT
+    from test_f2b6_cumulative_extraction_gate import EXPECTED_ENTRY_COUNT, p9_2a_check_consumer_opaque_rows
     assert len(rows) == report["entry_count"] == EXPECTED_ENTRY_COUNT
-    assert report["statuses"] == {"excluded_opaque_format":13,"scanned":EXPECTED_ENTRY_COUNT-13}
+    p9_2a_check_consumer_opaque_rows(rows,report["statuses"])
     assert report["commit"] == git(ROOT,"rev-parse","HEAD").decode().strip()
     assert report["tree"] == git(ROOT,"rev-parse","HEAD^{tree}").decode().strip()
     assert not any(r.get("ast_status") == "parse_error" or r.get("unresolved_relative") for r in rows.values())

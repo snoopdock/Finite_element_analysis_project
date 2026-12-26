@@ -3110,7 +3110,14 @@ P9_2_ADDITIONS = {'docs/audit-engine/AE-46-S1.21-P9.2-Tracked-Bytecode-Hygiene-a
 P9_2_REMOVED = {'audit_engine/semantic_audit/ae02/__pycache__/__init__.cpython-313.pyc': '32ef896f096706f3335168c3d36c189cf16b43ab', 'audit_engine/semantic_audit/ae02/__pycache__/coverage.cpython-313.pyc': '7260884ba75939aad3a1b28abc4744d38e07005a', 'audit_engine/semantic_audit/ae02/__pycache__/delta.cpython-313.pyc': 'a32bd34e1a66554d0cbf825cdf2f5d0e2014208d', 'audit_engine/semantic_audit/ae02/__pycache__/lifecycle.cpython-313.pyc': 'e330fff92e5c26adf891a43b169aa8748a627b9a', 'audit_engine/semantic_audit/ae02/__pycache__/snapshots.cpython-313.pyc': '803763adcf66e86a207862a50531ba23fa929695', 'core/__pycache__/citation_syntax.cpython-313.pyc': '67c6f9141db230f069aca07bd58b346a8eeda46a', 'tests/__pycache__/test_citation_syntax_continuation.cpython-313.pyc': '27b69f56a5e4edabdef92f326e4aa94caa576555'}
 P9_2_MANIFEST = 'docs/audit-engine/AE-46-S1.21-P9.2-Tracked-Bytecode-Hygiene-and-Compatibility-Retention-51956212684.json'
 P9_2_MANIFEST_BLOB = '8ecf84c021913361424d9a1cff3992bffe8ee4b1'
-EXPECTED_ENTRY_COUNT = 3047
+P9_2A_FAILED_TREE = 'a2e3ab9b9b17b24c1986658b120acbd6b0743de7'
+P9_2A_ORIGINALS = {'tests/structural_organization/test_f2b6_cumulative_extraction_gate.py': '8c63a4b3fa8e13ec076da667df79a65006f96084', 'tests/structural_organization/test_f2k6c3_consumer_conformance.py': 'b2191e648c2c365d28543ae40b5780be05dd30f4', 'tests/structural_organization/test_oi10_p7_1a_constructor_census.py': 'e1c595f94c7510f5acc00a329ecca9d3eda2c91b', 'docs/audit-engine/AE-46-Milestone-Lineage.md': '2b926e37d3ae7050f79e4c16a3cdc85e2bf78837', 'docs/audit-engine/AE-46-Operational-Improvement-Backlog.md': '20046946b503490c4bf6ff8e38de09f350e5b7d8', 'docs/audit-engine/AE-46-Structural-Organization-Roadmap.md': 'd981b66f66164fb79574261d034a1335c56449ec'}
+P9_2A_ADDITIONS = {'docs/audit-engine/AE-46-S1.21-P9.2a-Historical-Consumer-and-Evidence-Reconciliation-51960642211.md', 'docs/audit-engine/AE-46-S1.21-P9.2a-Historical-Consumer-and-Evidence-Reconciliation-51960642211.json'}
+P9_2A_MANIFEST = 'docs/audit-engine/AE-46-S1.21-P9.2a-Historical-Consumer-and-Evidence-Reconciliation-51960642211.json'
+P9_2A_MANIFEST_BLOB = '224c525c544f117665a83b7bfd2ba03bcbb3eb32'
+P9_2A_CONSUMER = 'tests/structural_organization/test_f2k6c3_consumer_conformance.py'
+P9_2A_OI10 = 'tests/structural_organization/test_oi10_p7_1a_constructor_census.py'
+EXPECTED_ENTRY_COUNT = 3049
 
 
 def blob_id(data):
@@ -3236,7 +3243,17 @@ def r4_2a_inverse_engine(raw):
     return restored
 
 
+def p9_2a_predecessor_rows(rows):
+    by_path={p:oid for p,mode,oid in rows}
+    assert len(by_path)==len(rows)
+    assert by_path.get(P9_2A_MANIFEST)==P9_2A_MANIFEST_BLOB
+    restored=restore_rows(rows,P9_2A_ORIGINALS,P9_2A_ADDITIONS)
+    assert len(restored)==3047 and git_tree(restored)==P9_2A_FAILED_TREE
+    return restored
+
+
 def p9_2_predecessor_rows(rows):
+    rows=p9_2a_predecessor_rows(rows)
     by_path = {p: oid for p,mode,oid in rows}
     assert len(by_path) == len(rows)
     assert by_path.get(P9_2_MANIFEST) == P9_2_MANIFEST_BLOB
@@ -6368,8 +6385,8 @@ def p9_2_decode(record, max_size):
 
 def p9_2_historical_bytes(rows,m):
     """Rebuild removed and modified historical blobs without a parent checkout."""
-    current={p:(mode,oid) for p,mode,oid in rows}
-    assert len(current)==len(rows)
+    failed=p9_2a_predecessor_rows(rows)
+    current={p:(mode,oid) for p,mode,oid in failed}
     prefix=m["append_only_prefixes"]
     transport=m["historical_transport"]
     assert set(prefix)|set(transport)==set(P9_2_ORIGINALS)|set(P9_2_REMOVED)
@@ -6383,7 +6400,7 @@ def p9_2_historical_bytes(rows,m):
         assert blob_id(raw)==record["blob"]==expected[path]
         data[record["blob"]]=raw
     for path,record in prefix.items():
-        raw=(ROOT/path).read_bytes()
+        raw=p9_2a_parent_doc(path,rows)
         assert blob_id(raw)==current[path][1]
         old=raw[:record["size_bytes"]]
         assert len(old)==record["size_bytes"] and len(raw)>len(old)
@@ -6392,6 +6409,11 @@ def p9_2_historical_bytes(rows,m):
         assert blob_id(old)==record["blob"]==expected[path]
         data[record["blob"]]=old
     assert set(data)==set(expected.values())
+    for path in (P9_2A_CONSUMER,P9_2A_OI10):
+        raw=p9_2a_old_source(path)
+        assert blob_id(raw)==current[path][1]
+        assert blob_id(raw) not in data
+        data[blob_id(raw)]=raw
     return data
 
 
@@ -6478,10 +6500,10 @@ def test_p9_2_tracked_bytecode_hygiene_and_compatibility_retention(tmp_path,reco
     m=p9_2_load_manifest()
     rows=tree_rows(); previous=p9_2_predecessor_rows(rows)
     current={p:(mode,oid) for p,mode,oid in rows}; prior={p:(mode,oid) for p,mode,oid in previous}
-    assert len(rows)==EXPECTED_ENTRY_COUNT==3047 and len(previous)==3052
+    assert len(rows)==EXPECTED_ENTRY_COUNT==3049 and len(previous)==3052
     assert set(prior)-set(current)==set(P9_2_REMOVED)
-    assert set(current)-set(prior)==P9_2_ADDITIONS
-    assert {p for p in set(current)&set(prior) if current[p]!=prior[p]}==set(P9_2_ORIGINALS)
+    assert set(current)-set(prior)==P9_2_ADDITIONS|P9_2A_ADDITIONS
+    assert {p for p in set(current)&set(prior) if current[p]!=prior[p]}==set(P9_2_ORIGINALS)|set(P9_2A_ORIGINALS)
     assert not any(p.endswith(".pyc") or "/__pycache__/" in p for p in current)
     assert {p for p in current if p.endswith((".py",".pyi"))}=={p for p in prior if p.endswith((".py",".pyi"))}
     assert sum(p.endswith((".py",".pyi")) for p in current)==1471
@@ -6557,7 +6579,7 @@ def test_p9_2_tracked_bytecode_hygiene_and_compatibility_retention(tmp_path,reco
         if signals:current_hits[path]={"path":path,"blob":oid,"format":fmt,"signals":signals}
         if path in prior and prior[path]==current[path]:
             assert current_hits.get(path)==old_hits.get(path),path
-    assert sum(formats.values())==len(rows) and formats=={"utf8_text":3047}
+    assert sum(formats.values())==len(rows) and formats=={"utf8_text":EXPECTED_ENTRY_COUNT}
     actual_exacts=[h for h in current_hits.values() if any(".cpython-313.pyc" in k for k in h["signals"])]
     # New exact-path signals must be qualification/history evidence, not
     # new runtime consumers. This gate itself pins the exact deletion paths.
@@ -6607,7 +6629,146 @@ def test_p9_2_tracked_bytecode_hygiene_and_compatibility_retention(tmp_path,reco
         "retained_opaque_fixtures":m["current_f2c_opaque"],"historical_opaque_count":13,
         "retained_metadata":m["retained_metadata"],"retained_compatibility":m["retained_compatibility"],
         "formats":dict(formats),"reference_hit_paths":len(current_hits),"current_exact_cache_reference_rows":actual_exacts,
-        "unchanged_reference_paths_checked":len(set(current)&set(prior))-len(P9_2_ORIGINALS),
+        "unchanged_reference_paths_checked":len(set(current)&set(prior))-len(set(P9_2_ORIGINALS)|set(P9_2A_ORIGINALS)),
         "source_probe":result,"with_without_exact_equality":True,"negative_tree_controls":5,
         "negative_transport_controls":2,"decision":m["decision"],"qualification_status":m["qualification_status"],
+        "residual_status":m["residual_status"]},sort_keys=True))
+
+def p9_2a_load_manifest():
+    raw=(ROOT/P9_2A_MANIFEST).read_bytes()
+    assert blob_id(raw)==P9_2A_MANIFEST_BLOB
+    m=json.loads(raw)
+    assert m["schema"]=="ae46/p9.2a/historical-consumer-and-evidence-reconciliation/v1"
+    assert m["delta"]["originals"]==P9_2A_ORIGINALS and set(m["delta"]["additions"])==P9_2A_ADDITIONS
+    assert m["delta"]["removed"]=={}
+    assert m["prior_p9_2_manifest"]=={"path":P9_2_MANIFEST,"blob":P9_2_MANIFEST_BLOB}
+    assert m["removed_cache_blobs"]==P9_2_REMOVED
+    assert set(m["prior_test_source_transport"])=={P9_2A_CONSUMER,P9_2A_OI10}
+    assert set(m["append_only_prefixes"])==set(P9_2A_ORIGINALS)-{P9_2A_CONSUMER,P9_2A_OI10,"tests/structural_organization/test_f2b6_cumulative_extraction_gate.py"}
+    assert sum(r["size_bytes"] for r in m["prior_test_source_transport"].values())<=2*1024*1024
+    return m
+
+
+def p9_2a_old_source(path):
+    m=p9_2a_load_manifest()
+    assert path in (P9_2A_CONSUMER,P9_2A_OI10)
+    r=m["prior_test_source_transport"][path]
+    raw=p9_2_decode(r,2*1024*1024)
+    assert blob_id(raw)==P9_2A_ORIGINALS[path]
+    return raw
+
+
+def p9_2a_parent_doc(path,rows):
+    m=p9_2a_load_manifest()
+    r=m["append_only_prefixes"][path]
+    current={p:oid for p,mode,oid in rows}
+    raw=(ROOT/path).read_bytes()
+    assert blob_id(raw)==current[path]
+    n=r["size_bytes"]
+    assert 0<n<len(raw) and n<=4*1024*1024
+    prior=raw[:n]
+    assert blob_id(prior)==r["blob"]==P9_2A_ORIGINALS[path]
+    assert hashlib.sha256(prior).hexdigest()==r["sha256"]
+    assert hashlib.sha256(raw[n:]).hexdigest()==r["append_sha256"]
+    return prior
+
+
+def p9_2a_check_consumer_opaque_rows(rows,statuses):
+    m=p9_2a_load_manifest(); p92=p9_2_load_manifest()
+    expected=m["opaque_fixture_blobs"]
+    historical=set(p92["accepted_f2c_opaque"])
+    assert historical==set(expected)|set(P9_2_REMOVED) and len(historical)==13
+    assert set(expected).isdisjoint(P9_2_REMOVED) and len(expected)==6
+    assert set(expected)==set(p92["current_f2c_opaque"])
+    assert len(rows)==EXPECTED_ENTRY_COUNT
+    assert statuses=={"excluded_opaque_format":6,"scanned":EXPECTED_ENTRY_COUNT-6}
+    assert all(r["status"] in statuses for r in rows.values())
+    assert sum(r["status"]=="scanned" for r in rows.values())==statuses["scanned"]
+    assert {p:r["blob"] for p,r in rows.items() if r["status"]=="excluded_opaque_format"}==expected
+    prior={p:oid for p,mode,oid in p9_2_predecessor_rows(tree_rows())}
+    assert all(prior[p]==oid for p,oid in expected.items())
+    assert set(P9_2_REMOVED).isdisjoint(rows)
+    return expected
+
+
+def p9_2a_cache_transport(historical,current,capsule):
+    """Exclusive supplemental cache objects for one exact historical tree."""
+    m=p9_2a_load_manifest()
+    assert git_tree(historical)==m["historic_p7_tree"] and len(historical)==2581
+    assert len(current)==len({p for p,mode,oid in current})==EXPECTED_ENTRY_COUNT
+    history={p:(mode,oid) for p,mode,oid in historical}
+    now={p:(mode,oid) for p,mode,oid in current}
+    assert len(history)==len(historical)
+    assert all(history.get(p)==("100644",oid) and p not in now for p,oid in P9_2_REMOVED.items())
+    p92=p9_2_load_manifest(); cache={}
+    for path,oid in P9_2_REMOVED.items():
+        record=p92["historical_transport"][path]
+        raw=p9_2_decode(record,p92["limits"]["blob_bytes"])
+        assert blob_id(raw)==oid
+        cache[oid]=raw
+    assert len(cache)==7 and sum(map(len,cache.values()))==16825
+    assert set(capsule).isdisjoint(cache)
+    assert all(blob_id(raw)==oid for oid,raw in capsule.items())
+    missing={oid for p,mode,oid in historical if now.get(p)!=(mode,oid)}
+    assert missing==set(capsule)|set(cache)
+    return cache
+
+
+def test_p9_2a_historical_consumer_and_evidence_reconciliation(record_testsuite_property):
+    import test_oi10_p7_1a_constructor_census as census
+    m=p9_2a_load_manifest(); rows=tree_rows()
+    failed=p9_2a_predecessor_rows(rows)
+    prior=p9_2_predecessor_rows(rows)
+    assert len(rows)==m["expected"]["leaves"]==3049
+    f=m["failed_p9_2"]
+    assert (f["run"],f["outcome"],f["passed"],f["failed"],f["independent"],f["properties"])==(51960642211,"failed",3776,5,60,2597)
+    assert f["tree"]==git_tree(failed)==P9_2A_FAILED_TREE and not f["catalog_published"]
+    evidence=p9_2_decode(m["failed_run_successful_p9_2_property"],4*1024*1024)
+    r=json.loads(evidence)
+    assert r["source"]==f["commit"] and r["current_tree"]==f["tree"]
+    assert r["removed"]==P9_2_REMOVED and r["removed_bytes"]==16825 and r["with_without_exact_equality"]
+    assert not r["source_probe"]["historical_bytecode_executed"]
+    assert len(r["source_probe"]["origins"])==7 and len(r["source_probe"]["citation_cases"])==6 and len(r["source_probe"]["refusals"])==4
+    assert r["decision"]==m["decision"] and r["qualification_status"]==m["qualification_status"] and r["residual_status"]==m["residual_status"]
+    data=p9_2_historical_bytes(rows,p9_2_load_manifest())
+    old={p:oid for p,mode,oid in prior}
+    for path in (P9_2A_CONSUMER,P9_2A_OI10):
+        assert old[path]==P9_2A_ORIGINALS[path] and data[old[path]]==p9_2a_old_source(path)
+    current={p:{"blob":oid,"status":"excluded_opaque_format" if p in m["opaque_fixture_blobs"] else "scanned"} for p,mode,oid in rows}
+    counts={"excluded_opaque_format":6,"scanned":3043}
+    assert p9_2a_check_consumer_opaque_rows(current,counts)==m["opaque_fixture_blobs"]
+    fixture=next(iter(m["opaque_fixture_blobs"])); plain=next(p for p in current if p not in m["opaque_fixture_blobs"])
+    controls=0
+    for bad,status in (({p:v for p,v in current.items() if p!=fixture},counts),
+                       ({**current,fixture:{**current[fixture],"blob":"a"*40}},counts),
+                       ({**current,fixture:{**current[fixture],"status":"scanned"},
+                         plain:{**current[plain],"status":"excluded_opaque_format"}},counts),
+                       (current,{"excluded_opaque_format":13,"scanned":3036})):
+        with pytest.raises(AssertionError):p9_2a_check_consumer_opaque_rows(bad,status)
+        controls+=1
+    _,r2a=oi09_r2a_producer_rows(rows)
+    historical=f2k6b2d2b_historical_rows(r2a)
+    capsule_raw=(ROOT/census.P7_1D_31A_CAPSULE).read_bytes()
+    assert hashlib.sha256(capsule_raw).hexdigest()==m["historic_p7_capsule_sha256"]==census.P7_1D_31A_CAPSULE_SHA256
+    capsule=census.p7_1d_31a_decode(capsule_raw)
+    cache=p9_2a_cache_transport(historical,rows,capsule)
+    assert set(cache)==set(P9_2_REMOVED.values())
+    oid=next(iter(capsule)); cache_oid=next(iter(cache))
+    for bad in ({k:v for k,v in capsule.items() if k!=oid},
+                {**capsule,oid:capsule[oid]+b"x"},
+                {**capsule,cache_oid:cache[cache_oid]},
+                {**capsule,blob_id(b"unexpected"):b"unexpected"}):
+        with pytest.raises(AssertionError):p9_2a_cache_transport(historical,rows,bad)
+        controls+=1
+    with pytest.raises(AssertionError):p9_2a_cache_transport(historical,rows[:-1],capsule)
+    controls+=1
+    record_testsuite_property("p9_2a_historical_consumer_and_evidence_reconciliation",json.dumps({
+        "source":git(ROOT,"rev-parse","HEAD").decode().strip(),"current_tree":git_tree(rows),
+        "failed_p9_2":f,"failed_p9_2_successful_property_sha256":hashlib.sha256(evidence).hexdigest(),
+        "reconstructed_p9_1_tree":git_tree(prior),"opaque_fixture_blobs":m["opaque_fixture_blobs"],
+        "historical_opaque_count":13,"current_opaque_count":6,"historical_p7_tree":git_tree(historical),
+        "original_capsule_sha256":m["historic_p7_capsule_sha256"],"original_capsule_blobs":sorted(capsule),
+        "supplemental_cache_blobs":sorted(cache),"supplemental_cache_bytes":sum(map(len,cache.values())),
+        "prior_test_source_blobs":{p:old[p] for p in (P9_2A_CONSUMER,P9_2A_OI10)},
+        "negative_controls":controls,"decision":m["decision"],"qualification_status":m["qualification_status"],
         "residual_status":m["residual_status"]},sort_keys=True))
