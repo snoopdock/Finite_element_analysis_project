@@ -3153,7 +3153,12 @@ P10_1D_MANIFEST = 'docs/audit-engine/AE-46-S1.22-P10.1d-Exclusive-Writer-and-Rec
 P10_1D_REPORT = 'docs/audit-engine/AE-46-S1.22-P10.1d-Exclusive-Writer-and-Receipts-51990448657.md'
 P10_1D_ADDITIONS = {P10_1D_MANIFEST, P10_1D_REPORT}
 P10_1D_BLOB = '1c098e0df6173ff219bffcf25c9a95b2a03c5f94'
-EXPECTED_ENTRY_COUNT = 3063
+P10_1E_ORIGINALS = {'tests/structural_organization/test_f2b6_cumulative_extraction_gate.py': '20d3ddb1be9300270abf607e3f065c977496b674', 'docs/audit-engine/AE-46-Milestone-Lineage.md': '535070d1d7d77cbeb811d9e4d8bf13336f786fe5', 'docs/audit-engine/AE-46-Operational-Improvement-Backlog.md': '706490ef00a52c48ea9eed5709e83bba71338fbc', 'docs/audit-engine/AE-46-Structural-Organization-Roadmap.md': 'd1dec6869c1c339c5093792b27290ae48f584f13'}
+P10_1E_MANIFEST = 'docs/audit-engine/AE-46-S1.22-P10.1e-Writer-Lifetime-and-Retention-51991850169.json'
+P10_1E_REPORT = 'docs/audit-engine/AE-46-S1.22-P10.1e-Writer-Lifetime-and-Retention-51991850169.md'
+P10_1E_ADDITIONS = {P10_1E_MANIFEST, P10_1E_REPORT}
+P10_1E_BLOB = '7444805d4280a85b5b33ec1667b1560534ed60c9'
+EXPECTED_ENTRY_COUNT = 3065
 
 
 def blob_id(data):
@@ -3279,7 +3284,30 @@ def r4_2a_inverse_engine(raw):
     return restored
 
 
+def p10_1e_predecessor_rows(rows):
+    assert {p:h for p,mode,h in rows}.get(P10_1E_MANIFEST)==P10_1E_BLOB
+    restored=restore_rows(rows,P10_1E_ORIGINALS,P10_1E_ADDITIONS)
+    assert len(restored)==3063 and git_tree(restored)=="12e364ff9d423d73eb9a3fe2c63e25f08d6d3065"
+    return restored
+
+
+def p10_1e_manifest():
+    data=(ROOT/P10_1E_MANIFEST).read_bytes()
+    assert blob_id(data)==P10_1E_BLOB
+    return json.loads(data)
+
+
+def p10_1e_parent_doc(path,rows):
+    n,old,tail=p10_1e_manifest()["prefixes"][path]
+    raw=(ROOT/path).read_bytes()
+    assert blob_id(raw)=={p:h for p,mode,h in rows}[path]
+    assert hashlib.sha256(raw[:n]).hexdigest()==old and hashlib.sha256(raw[n:]).hexdigest()==tail
+    assert blob_id(raw[:n])==P10_1E_ORIGINALS[path]
+    return raw[:n]
+
+
 def p10_1d_predecessor_rows(rows):
+    rows=p10_1e_predecessor_rows(rows)
     assert {p:h for p,mode,h in rows}.get(P10_1D_MANIFEST)==P10_1D_BLOB
     restored=restore_rows(rows,P10_1D_ORIGINALS,P10_1D_ADDITIONS)
     assert len(restored)==3061 and git_tree(restored)=="9279249b20e44ceef00614525c24cf05582b6779"
@@ -3294,8 +3322,8 @@ def p10_1d_manifest():
 
 def p10_1d_parent_doc(path,rows):
     n,old,tail=p10_1d_manifest()["prefixes"][path]
-    raw=(ROOT/path).read_bytes()
-    assert blob_id(raw)=={p:h for p,mode,h in rows}[path]
+    raw=p10_1e_parent_doc(path,rows)
+    assert blob_id(raw)=={p:h for p,mode,h in p10_1e_predecessor_rows(rows)}[path]
     assert hashlib.sha256(raw[:n]).hexdigest()==old and hashlib.sha256(raw[n:]).hexdigest()==tail
     assert blob_id(raw[:n])==P10_1D_ORIGINALS[path]
     return raw[:n]
@@ -6671,9 +6699,9 @@ def test_p9_2_tracked_bytecode_hygiene_and_compatibility_retention(tmp_path,reco
     m=p9_2_load_manifest()
     rows=tree_rows(); previous=p9_2_predecessor_rows(rows)
     current={p:(mode,oid) for p,mode,oid in rows}; prior={p:(mode,oid) for p,mode,oid in previous}
-    assert len(rows)==EXPECTED_ENTRY_COUNT==3063 and len(previous)==3052
+    assert len(rows)==EXPECTED_ENTRY_COUNT==3065 and len(previous)==3052
     assert set(prior)-set(current)==set(P9_2_REMOVED)
-    assert set(current)-set(prior)==P9_2_ADDITIONS|P9_2A_ADDITIONS|P9_3_ADDITIONS|P10_0_ADDITIONS|P10_1_ADDITIONS|P10_1A_ADDITIONS|P10_1B_ADDITIONS|P10_1C_ADDITIONS|P10_1D_ADDITIONS
+    assert set(current)-set(prior)==P9_2_ADDITIONS|P9_2A_ADDITIONS|P9_3_ADDITIONS|P10_0_ADDITIONS|P10_1_ADDITIONS|P10_1A_ADDITIONS|P10_1B_ADDITIONS|P10_1C_ADDITIONS|P10_1D_ADDITIONS|P10_1E_ADDITIONS
     assert {p for p in set(current)&set(prior) if current[p]!=prior[p]}==set(P9_2_ORIGINALS)|set(P9_2A_ORIGINALS)|set(P9_3_ORIGINALS)|set(P10_0_ORIGINALS)
     assert not any(p.endswith(".pyc") or "/__pycache__/" in p for p in current)
     assert {p for p in current if p.endswith((".py",".pyi"))}=={p for p in prior if p.endswith((".py",".pyi"))}
@@ -7006,8 +7034,8 @@ def test_p9_3_final_structural_organization_assessment(record_testsuite_property
     from itertools import product
     m=p9_3_load_manifest();rows=tree_rows();previous=p9_3_predecessor_rows(rows)
     current={p:(mode,oid) for p,mode,oid in rows};prior={p:(mode,oid) for p,mode,oid in previous}
-    assert len(rows)==EXPECTED_ENTRY_COUNT==3063 and len(p10_0_predecessor_rows(rows))==m["expected"]["leaves"]==3051
-    assert set(current)-set(prior)==P9_3_ADDITIONS|P10_0_ADDITIONS|P10_1_ADDITIONS|P10_1A_ADDITIONS|P10_1B_ADDITIONS|P10_1C_ADDITIONS|P10_1D_ADDITIONS and set(prior)<=set(current)
+    assert len(rows)==EXPECTED_ENTRY_COUNT==3065 and len(p10_0_predecessor_rows(rows))==m["expected"]["leaves"]==3051
+    assert set(current)-set(prior)==P9_3_ADDITIONS|P10_0_ADDITIONS|P10_1_ADDITIONS|P10_1A_ADDITIONS|P10_1B_ADDITIONS|P10_1C_ADDITIONS|P10_1D_ADDITIONS|P10_1E_ADDITIONS and set(prior)<=set(current)
     assert {p for p in prior if prior[p]!=current[p]}==set(P9_3_ORIGINALS)|set(P10_0_ORIGINALS)
     assert all(p.startswith("docs/") or p=="tests/structural_organization/test_f2b6_cumulative_extraction_gate.py" for p in P9_3_ORIGINALS)
     for p in m["append_only_prefixes"]:assert blob_id(p9_3_parent_doc(p,rows))==prior[p][1]
@@ -7212,8 +7240,8 @@ def test_p10_0_residual_migration_qualification_entry(record_testsuite_property)
     from copy import deepcopy
     m=p10_0_load_manifest();rows=tree_rows();previous=p10_0_predecessor_rows(rows)
     current={p:(mode,oid) for p,mode,oid in rows};prior={p:(mode,oid) for p,mode,oid in previous}
-    assert len(rows)==EXPECTED_ENTRY_COUNT==3063 and len(p10_1_predecessor_rows(rows))==m["expected"]["leaves"]==3053
-    assert set(current)-set(prior)==P10_0_ADDITIONS|P10_1_ADDITIONS|P10_1A_ADDITIONS|P10_1B_ADDITIONS|P10_1C_ADDITIONS|P10_1D_ADDITIONS and set(prior)<=set(current)
+    assert len(rows)==EXPECTED_ENTRY_COUNT==3065 and len(p10_1_predecessor_rows(rows))==m["expected"]["leaves"]==3053
+    assert set(current)-set(prior)==P10_0_ADDITIONS|P10_1_ADDITIONS|P10_1A_ADDITIONS|P10_1B_ADDITIONS|P10_1C_ADDITIONS|P10_1D_ADDITIONS|P10_1E_ADDITIONS and set(prior)<=set(current)
     assert {p for p in prior if prior[p]!=current[p]}==set(P10_0_ORIGINALS)
     for p in m["append_only_prefixes"]:assert blob_id(p10_0_parent_doc(p,rows))==prior[p][1]
     a=m["accepted_p9_3"]
@@ -7449,7 +7477,7 @@ def test_p10_1_consumer_ownership_and_ordered_occurrences(record_testsuite_prope
     previous = p10_1_predecessor_rows(rows)
     m = p10_1_manifest()
     assert m["originals"] == P10_1_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3063 and len(p10_1a_predecessor_rows(rows)) == m["expected"][2] == 3055
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3065 and len(p10_1a_predecessor_rows(rows)) == m["expected"][2] == 3055
     assert blob_id((ROOT/P10_1_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_1_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
     assert receipt["current_tree"] == git_tree(previous)
@@ -7566,7 +7594,7 @@ def test_p10_1a_ordered_source_guards(record_testsuite_property):
     previous = p10_1a_predecessor_rows(rows)
     m = p10_1a_manifest()
     assert m["originals"] == P10_1A_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3063 and len(p10_1b_predecessor_rows(rows)) == m["expected"][2] == 3057
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3065 and len(p10_1b_predecessor_rows(rows)) == m["expected"][2] == 3057
     assert blob_id((ROOT/P10_1A_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_1A_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
     assert receipt["current_tree"] == git_tree(previous)
@@ -7725,7 +7753,7 @@ def test_p10_1b_version_bound_publication(record_testsuite_property):
     previous = p10_1b_predecessor_rows(rows)
     m = p10_1b_manifest()
     assert m["originals"] == P10_1B_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3063 and len(p10_1c_predecessor_rows(rows)) == m["expected"][2] == 3059
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3065 and len(p10_1c_predecessor_rows(rows)) == m["expected"][2] == 3059
     assert blob_id((ROOT/P10_1B_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_1B_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
     assert receipt["current_tree"] == git_tree(previous)
@@ -7859,7 +7887,7 @@ def test_p10_1c_writer_coverage_and_retry_recovery(record_testsuite_property):
     previous = p10_1c_predecessor_rows(rows)
     m = p10_1c_manifest()
     assert m["originals"] == P10_1C_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3063 and len(p10_1d_predecessor_rows(rows)) == m["expected"][2] == 3061
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3065 and len(p10_1d_predecessor_rows(rows)) == m["expected"][2] == 3061
     assert blob_id((ROOT/P10_1C_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_1C_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
     assert receipt["current_tree"] == git_tree(previous)
@@ -8019,7 +8047,7 @@ def test_p10_1d_exclusive_writer_and_receipts(record_testsuite_property):
     previous = p10_1d_predecessor_rows(rows)
     m = p10_1d_manifest()
     assert m["originals"] == P10_1D_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == m["expected"][2] == 3063
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3065 and len(p10_1e_predecessor_rows(rows)) == m["expected"][2] == 3063
     assert blob_id((ROOT/P10_1D_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_1D_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
     assert receipt["current_tree"] == git_tree(previous)
@@ -8033,6 +8061,159 @@ def test_p10_1d_exclusive_writer_and_receipts(record_testsuite_property):
     digest = json.loads(p9_2_decode(prior, 1024*1024))["results"]["result_sha256"]
     results = p10_1d_receipt_probe(digest)
     record_testsuite_property("p10_1d_exclusive_writer_and_receipts", json.dumps({
+        "source":git(ROOT,"rev-parse","HEAD").decode().strip(), "current_tree":git_tree(rows),
+        "accepted":m["accepted"], "prior_sha256":m["previous"]["sha256"], "results":results,
+        "operational_publication":False, "qualification_status":receipt["qualification_status"],
+        "residual_status":receipt["residual_status"], "other_residuals":receipt["other_residuals"],
+        "OI10":"OPEN", "authority":"HOLD"}, sort_keys=True))
+
+
+def p10_1e_lifetime_probe(digest):
+    from threading import Lock
+    LocalReview, raw, changed, query = p10_1b_fixture(digest)
+
+    class Window:
+        """Serial test model. One pending stage and a contiguous receipt suffix."""
+        def __init__(self, limit):
+            if type(limit) is not int or limit < 1:
+                raise ValueError("invalid retention limit")
+            self.limit = limit
+            self.epoch = object()
+            self.local = LocalReview()
+            self.lock = Lock()
+            self.high = 0
+            self.pending = None
+            self.history = {}
+            self.closed = False
+
+        def stage(self):
+            with self.lock:
+                if self.closed or self.pending is not None:
+                    raise RuntimeError("unavailable")
+                if self.high and self.history[self.high][0] is self.local.owner.capture().version:
+                    raise RuntimeError("already published")
+                item = self.local.stage()
+                # Transfer the payload out of the prior test fixture's issuance list.
+                transferred = self.local.issued.pop()
+                assert transferred is item and not self.local.issued
+                key = (self.epoch, self.high + 1)
+                self.pending = (key, item)
+                return key
+
+        def advance(self):
+            with self.lock:
+                if self.closed or self.pending is not None:
+                    raise RuntimeError("unavailable")
+                parent = self.local.owner.capture().version
+                return self.local.owner.commit(parent, parent.revision + 1, raw).version
+
+        def resolve(self, key, write=False):
+            with self.lock:
+                if (self.closed or type(key) is not tuple or len(key) != 2 or
+                        key[0] is not self.epoch or type(key[1]) is not int or key[1] < 1):
+                    return "unknown"
+                n = key[1]
+                current = self.local.owner.capture().version
+                if n <= self.high:
+                    if n <= self.high - self.limit:
+                        return "expired"
+                    return "current" if self.history[n][0] is current else "historical"
+                if self.pending is None or self.pending[0] != key:
+                    return "unknown"
+                if not write:
+                    return "pending"
+                version, payload = self.pending[1]
+                assert version is current and hashlib.sha256(payload).hexdigest() == digest
+                self.history[n] = (version, payload)
+                self.high = n
+                self.pending = None
+                if n > self.limit:
+                    del self.history[n - self.limit]
+                return "stored"
+
+        def close(self):
+            with self.lock:
+                self.closed = True
+                self.history.clear()
+                self.pending = None
+
+    for invalid in (False, 0, -1):
+        with pytest.raises(ValueError):
+            Window(invalid)
+    rows = []
+    pairs = 0
+    for limit in (1, 2, 4):
+        writer = Window(limit)
+        keys = []
+        for n in range(1, 9):
+            if n > 1:
+                version = writer.advance()
+                assert version.revision == n - 1
+            key = writer.stage()
+            keys.append(key)
+            assert writer.resolve(key) == "pending"
+            with pytest.raises(RuntimeError):
+                writer.advance()
+            with pytest.raises(RuntimeError):
+                writer.stage()
+            assert writer.resolve((key[0], n + 1), True) == "unknown"
+            assert writer.resolve((key[0], True), True) == "unknown"
+            assert writer.resolve(key, True) == "stored"
+            with pytest.raises(RuntimeError):
+                writer.stage()
+            assert writer.high == n and writer.pending is None
+            assert list(writer.history) == list(range(max(1, n - limit + 1), n + 1))
+            assert not writer.local.issued and not writer.local.records
+            before = dict(writer.history)
+            for i, old in enumerate(keys, 1):
+                pairs += 1
+                expected = "current" if i == n else ("historical" if n-i < limit else "expired")
+                assert writer.resolve(old) == writer.resolve((old[0], i), True) == expected
+            assert writer.history == before and writer.high == n
+        rows.append({"limit":limit, "retained":len(writer.history), "expired":8-limit})
+        writer.advance()
+        abandoned = writer.stage()
+        writer.close()
+        writer.close()
+        assert not writer.history and writer.pending is None
+        with pytest.raises(RuntimeError):
+            writer.stage()
+        with pytest.raises(RuntimeError):
+            writer.advance()
+        fresh = Window(limit)
+        new = fresh.stage()
+        assert new[1] == keys[0][1] and new[0] is not keys[0][0]
+        for old in keys + [abandoned]:
+            assert writer.resolve(old, True) == fresh.resolve(old, True) == "unknown"
+        assert fresh.high == 0 and not fresh.history
+        assert fresh.resolve(new, True) == "stored"
+        assert fresh.resolve(keys[0], True) == "unknown" and fresh.high == 1
+        fresh.close()
+    assert pairs == 108
+    return {"windows":rows, "replay_pairs":pairs, "epoch_change":"unknown",
+            "identity":"live_epoch_and_sequence", "durable":False, "pending_limit":1}
+
+
+def test_p10_1e_writer_lifetime_and_retention(record_testsuite_property):
+    rows = tree_rows()
+    previous = p10_1e_predecessor_rows(rows)
+    m = p10_1e_manifest()
+    assert m["originals"] == P10_1E_ORIGINALS and m["authority"] == "HOLD"
+    assert len(rows) == EXPECTED_ENTRY_COUNT == m["expected"][2] == 3065
+    assert blob_id((ROOT/P10_1E_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_1E_REPORT]
+    receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
+    assert receipt["current_tree"] == git_tree(previous)
+    assert receipt["source"] == m["accepted"]["source_commit_sha"] == "f2b38e6d1ae1a110ac623603098ab6db3f1e263c"
+    assert m["accepted"]["github_run_id"] == "51991850169"
+    prior = p10_1d_manifest()["previous"]
+    assert receipt["prior_sha256"] == prior["sha256"]
+    assert receipt["results"]["new_registry"] == "unknown" and receipt["results"]["durable"] is False
+    assert receipt["authority"] == "HOLD" and receipt["operational_publication"] is False
+    older = p10_1c_manifest()["previous"]
+    assert json.loads(p9_2_decode(prior, 1024*1024))["prior_sha256"] == older["sha256"]
+    digest = json.loads(p9_2_decode(older, 1024*1024))["results"]["result_sha256"]
+    results = p10_1e_lifetime_probe(digest)
+    record_testsuite_property("p10_1e_writer_lifetime_and_retention", json.dumps({
         "source":git(ROOT,"rev-parse","HEAD").decode().strip(), "current_tree":git_tree(rows),
         "accepted":m["accepted"], "prior_sha256":m["previous"]["sha256"], "results":results,
         "operational_publication":False, "qualification_status":receipt["qualification_status"],

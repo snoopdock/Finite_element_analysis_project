@@ -404,3 +404,8 @@ P7.3.1 ACCEPTED on exact source `252ef169a9bf3d311fe1fbe5c81a0b057d452464`, [run
 ## P10.1d — Exclusive writer and operation receipts
 
 [Run 51990448657](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51990448657/job/160747213936) accepted P10.1c on `0d57f624efdb033c86babf5cb623cfa3f1cd5a9e`. All 16 steps passed with 3,788 targeted tests, 60 engine tests, 3,007 properties, 3,061 tracked files and 357.423 seconds of targeted JUnit time. The archive digest, catalog checksums, nested bundle, report and P10.1b receipt hash matched. No targeted failures, skips or errors. P10.1d tests an exclusive public writer interface and operation receipts on the reference fixture. CI pending. [Qualification report](AE-46-S1.22-P10.1d-Exclusive-Writer-and-Receipts-51990448657.md).
+
+
+## P10.1e — Writer lifetime and receipt retention
+
+[Run 51991850169](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51991850169/job/160751704003) accepted P10.1d on `f2b38e6d1ae1a110ac623603098ab6db3f1e263c`. All 16 steps passed with 3,789 targeted tests, 60 engine tests, 3,008 properties, 3,063 tracked files and 361.597 seconds of targeted JUnit time. The archive digest, catalog checksums, nested bundle, report and P10.1c receipt hash matched. No targeted failures, skips or errors. P10.1e tests bounded receipt retention and writer lifetime on the reference fixture. CI pending. [Qualification report](AE-46-S1.22-P10.1e-Writer-Lifetime-and-Retention-51991850169.md).

@@ -2394,3 +2394,8 @@ R10: reconcile declared additions before dispatch (current versus frozen cohorts
 ## P10.1d — Exclusive writer and operation receipts
 
 [Run 51990448657](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51990448657/job/160747213936) accepted P10.1c on `0d57f624efdb033c86babf5cb623cfa3f1cd5a9e`. All 16 steps passed with 3,788 targeted tests, 60 engine tests, 3,007 properties, 3,061 tracked files and 357.423 seconds of targeted JUnit time. The archive digest, catalog checksums, nested bundle, report and P10.1b receipt hash matched. No targeted failures, skips or errors. OI-10 remains open. Live receipts distinguish historical publication from an absent operation. A fresh writer loses the ledger and returns unknown for an old handle. Retention and durable recovery remain open. Node action deprecations persist. [Qualification report](AE-46-S1.22-P10.1d-Exclusive-Writer-and-Receipts-51990448657.md).
+
+
+## P10.1e — Writer lifetime and receipt retention
+
+[Run 51991850169](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51991850169/job/160751704003) accepted P10.1d on `f2b38e6d1ae1a110ac623603098ab6db3f1e263c`. All 16 steps passed with 3,789 targeted tests, 60 engine tests, 3,008 properties, 3,063 tracked files and 361.597 seconds of targeted JUnit time. The archive digest, catalog checksums, nested bundle, report and P10.1c receipt hash matched. No targeted failures, skips or errors. OI-10 remains open. Sequence expiry assumes contiguous publication. Replacement writers have no prior outcomes. Abandoned pending work, restart identity, durable recovery and Node action deprecations remain open. [Qualification report](AE-46-S1.22-P10.1e-Writer-Lifetime-and-Retention-51991850169.md).
