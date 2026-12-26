@@ -2374,3 +2374,8 @@ R10: reconcile declared additions before dispatch (current versus frozen cohorts
 ## P10.1 — Consumer ownership and ordered occurrences
 
 [P10.0 run 51982290149](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51982290149) passed on `dca08429f8b76a1da1614584d3f9c0b974db353f`. All 16 steps, 3,784 targeted and 60 independent tests passed. JUnit recorded 339.120 s, zero skips or errors. The evidence contains 3,003 properties for 3,053 tracked files. The P10.0 receipt confirms 57 links and all 15 negative controls. OI-10 remains OPEN. A reversal of edge order changes snapshot bytes while the legacy service accepts the caller mutation and records a result. Local ordinal tokens lack version binding. Keep C01/C02 open. Node action deprecation warnings persist. [Qualification report](AE-46-S1.22-P10.1-Consumer-Ownership-and-Ordered-Occurrences-51982290149.md).
+
+
+## P10.1a — Ordered source guards
+
+[Run 51983927218](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51983927218/job/160726544159) accepted P10.1 on `a712e88e17177ab6d29d5a743465b57b63e12aee`. All 16 steps passed with 3,785 targeted tests, 60 engine tests, 3,004 properties, 3,055 tracked files and 519.078 seconds of targeted JUnit time. The archive digest, catalog checksums, nested bundle and report matched. No targeted failures, skips or errors. OI-10 remains open. Restored unversioned mutations escape point checks. Late refusal leaves a private record. The Node action deprecation warning persists. [Qualification report](AE-46-S1.22-P10.1a-Ordered-Source-Guards-51983927218.md).

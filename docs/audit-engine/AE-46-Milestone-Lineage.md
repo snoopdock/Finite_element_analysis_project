@@ -384,3 +384,8 @@ P7.3.1 ACCEPTED on exact source `252ef169a9bf3d311fe1fbe5c81a0b057d452464`, [run
 ## P10.1 — Consumer ownership and ordered occurrences
 
 [P10.0 run 51982290149](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51982290149) passed on `dca08429f8b76a1da1614584d3f9c0b974db353f`. All 16 steps, 3,784 targeted and 60 independent tests passed. JUnit recorded 339.120 s, zero skips or errors. The evidence contains 3,003 properties for 3,053 tracked files. The P10.0 receipt confirms 57 links and all 15 negative controls. P10.0 accepted. P10.1 now exercises the public reference service with a detached checkout and a caller graph. CI pending. [Qualification report](AE-46-S1.22-P10.1-Consumer-Ownership-and-Ordered-Occurrences-51982290149.md).
+
+
+## P10.1a — Ordered source guards
+
+[Run 51983927218](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51983927218/job/160726544159) accepted P10.1 on `a712e88e17177ab6d29d5a743465b57b63e12aee`. All 16 steps passed with 3,785 targeted tests, 60 engine tests, 3,004 properties, 3,055 tracked files and 519.078 seconds of targeted JUnit time. The archive digest, catalog checksums, nested bundle and report matched. No targeted failures, skips or errors. P10.1a adds seven test-only reference service cases. CI pending. [Qualification report](AE-46-S1.22-P10.1a-Ordered-Source-Guards-51983927218.md).
