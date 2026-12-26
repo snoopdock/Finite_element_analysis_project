@@ -3104,7 +3104,13 @@ P9_1_ORIGINALS = {'docs/audit-engine/AE-46-Milestone-Lineage.md': '930d4ba2654d2
 P9_1_ADDITIONS = {'docs/audit-engine/AE-46-S1.21-P9.1-Stabilized-Baseline-Entry-and-Compatibility-Census-51954096303.json', 'docs/audit-engine/AE-46-S1.21-P9.1-Stabilized-Baseline-Entry-and-Compatibility-Census-51954096303.md'}
 P9_1_MANIFEST = 'docs/audit-engine/AE-46-S1.21-P9.1-Stabilized-Baseline-Entry-and-Compatibility-Census-51954096303.json'
 P9_1_MANIFEST_BLOB = 'ccc9b53e9ee28d59461801d28e90661dac848aca'
-EXPECTED_ENTRY_COUNT = 3052
+P9_2_PREDECESSOR_TREE = '2670f1b2a84039dfee931376f97552c88553a811'
+P9_2_ORIGINALS = {'docs/audit-engine/AE-46-Milestone-Lineage.md': '0e3f00c924c595a33d1fdba6920525f4706a64fb', 'docs/audit-engine/AE-46-Operational-Improvement-Backlog.md': 'e48daa5e88893feebb2c287108f65e113d01e093', 'docs/audit-engine/AE-46-Structural-Organization-Roadmap.md': '8751bd9359fea4fe98ed4f805f78cfcd33c4e7eb', 'tests/structural_organization/test_f2b6_cumulative_extraction_gate.py': '850860c5e4ac0d39a8920288799d1064eeed3f2d'}
+P9_2_ADDITIONS = {'docs/audit-engine/AE-46-S1.21-P9.2-Tracked-Bytecode-Hygiene-and-Compatibility-Retention-51956212684.json', 'docs/audit-engine/AE-46-S1.21-P9.2-Tracked-Bytecode-Hygiene-and-Compatibility-Retention-51956212684.md'}
+P9_2_REMOVED = {'audit_engine/semantic_audit/ae02/__pycache__/__init__.cpython-313.pyc': '32ef896f096706f3335168c3d36c189cf16b43ab', 'audit_engine/semantic_audit/ae02/__pycache__/coverage.cpython-313.pyc': '7260884ba75939aad3a1b28abc4744d38e07005a', 'audit_engine/semantic_audit/ae02/__pycache__/delta.cpython-313.pyc': 'a32bd34e1a66554d0cbf825cdf2f5d0e2014208d', 'audit_engine/semantic_audit/ae02/__pycache__/lifecycle.cpython-313.pyc': 'e330fff92e5c26adf891a43b169aa8748a627b9a', 'audit_engine/semantic_audit/ae02/__pycache__/snapshots.cpython-313.pyc': '803763adcf66e86a207862a50531ba23fa929695', 'core/__pycache__/citation_syntax.cpython-313.pyc': '67c6f9141db230f069aca07bd58b346a8eeda46a', 'tests/__pycache__/test_citation_syntax_continuation.cpython-313.pyc': '27b69f56a5e4edabdef92f326e4aa94caa576555'}
+P9_2_MANIFEST = 'docs/audit-engine/AE-46-S1.21-P9.2-Tracked-Bytecode-Hygiene-and-Compatibility-Retention-51956212684.json'
+P9_2_MANIFEST_BLOB = '8ecf84c021913361424d9a1cff3992bffe8ee4b1'
+EXPECTED_ENTRY_COUNT = 3047
 
 
 def blob_id(data):
@@ -3230,7 +3236,22 @@ def r4_2a_inverse_engine(raw):
     return restored
 
 
+def p9_2_predecessor_rows(rows):
+    by_path = {p: oid for p,mode,oid in rows}
+    assert len(by_path) == len(rows)
+    assert by_path.get(P9_2_MANIFEST) == P9_2_MANIFEST_BLOB
+    assert set(P9_2_REMOVED).isdisjoint(by_path)
+    restored = restore_rows(rows + [[p,"100644",oid] for p,oid in P9_2_REMOVED.items()],
+                            P9_2_ORIGINALS, P9_2_ADDITIONS)
+    assert git_tree(restored) == P9_2_PREDECESSOR_TREE
+    return restored
+
+
 def p9_1_predecessor_rows(rows):
+    return p9_1_restore_predecessor_rows(p9_2_predecessor_rows(rows))
+
+
+def p9_1_restore_predecessor_rows(rows):
     by_path = {p: oid for p,mode,oid in rows}
     assert len(by_path) == len(rows)
     assert by_path.get(P9_1_MANIFEST) == P9_1_MANIFEST_BLOB
@@ -3890,6 +3911,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("p9_2_reconstructed_accepted_p9_1_tree", P9_2_PREDECESSOR_TREE)
     record_testsuite_property("p9_1_reconstructed_accepted_p8_4_tree", P9_1_PREDECESSOR_TREE)
     record_testsuite_property("p8_4_reconstructed_accepted_p8_3a_tree", P8_4_PREDECESSOR_TREE)
     record_testsuite_property("p8_3a_reconstructed_failed_p8_3_tree", P8_3A_PREDECESSOR_TREE)
@@ -4994,7 +5016,12 @@ def test_result_specific_static_census(record_testsuite_property):
     assert all(r["status"] in {"scanned", "excluded_opaque_format"} for r in rows)
     assert not any(r.get("ast_status") == "parse_error" or r.get("unresolved_relative") for r in rows)
     opaque = [r for r in rows if r["status"] != "scanned"]
-    assert len(opaque) == 13
+    p92=p9_2_load_manifest()
+    historical=set(p92["accepted_f2c_opaque"])
+    current_opaque={r["path"] for r in opaque}
+    assert len(historical)==13 and len(current_opaque)==6
+    assert current_opaque==set(p92["current_f2c_opaque"])==historical-set(P9_2_REMOVED)
+    assert set(P9_2_REMOVED)<=historical
     definitions = [(r["path"], d["line"]) for r in rows for d in r.get("symbol_definitions", [])
                    if d["name"] == "GraphQueryResult"]
     assert definitions == [(NEUTRAL, 12)]
@@ -5028,6 +5055,8 @@ def test_result_specific_static_census(record_testsuite_property):
         "statuses": report["statuses"], "ast_statuses": report["ast_statuses"],
         "definitions": definitions, "imports": imports, "candidates": hits,
         "opaque_paths": [r["path"] for r in opaque],
+        "accepted_p9_1_opaque_paths": sorted(historical),
+        "exact_removed_cache_paths": sorted(P9_2_REMOVED),
         "possible_python_dependents": report["possible_python_dependents"],
         "interpretation": "static screening only; not resolved calls, binary or external closure",
     }, sort_keys=True))
@@ -6074,10 +6103,14 @@ def test_p8_4_bounded_consolidation_and_metadata_isolation(tmp_path, record_test
         "closure_candidate_only":True,"production_activation":False},sort_keys=True))
 
 
-def p9_1_read_objects(rows, limits):
+def p9_1_read_objects(rows, limits, supplied=None):
     """Read each unique Git object exactly once; size-check before allocating."""
     from io import BytesIO
-    ids=sorted({oid for _,_,oid in rows})
+    all_ids={oid for _,_,oid in rows}
+    supplied={} if supplied is None else dict(supplied)
+    assert set(supplied)<=all_ids
+    assert all(blob_id(b)==oid and len(b)<=limits["blob_bytes"] for oid,b in supplied.items())
+    ids=sorted(all_ids-set(supplied))
     assert len(rows)<=limits["entries"]
     request=("\n".join(ids)+"\n").encode("ascii")
     sizes=git(ROOT,"cat-file","--batch-check",data=request).decode("ascii").splitlines()
@@ -6089,9 +6122,9 @@ def p9_1_read_objects(rows, limits):
         n=int(size)
         assert 0<=n<=limits["blob_bytes"]
         expected[oid]=n
-    assert sum(expected.values())<=limits["total_bytes"]
+    assert sum(expected.values())+sum(len(b) for b in supplied.values())<=limits["total_bytes"]
     stream=BytesIO(git(ROOT,"cat-file","--batch",data=request))
-    objects={}
+    objects=dict(supplied)
     for oid in ids:
         header=stream.readline().decode("ascii").rstrip("\n")
         assert header==f"{oid} blob {expected[oid]}"
@@ -6150,11 +6183,13 @@ def test_p9_1_stabilized_baseline_ownership_and_compatibility_census(record_test
     assert blob_id(raw)==P9_1_MANIFEST_BLOB
     m=json.loads(raw)
     assert m["schema"]=="ae46/p9.1/stabilized-baseline-entry/v1"
-    rows=tree_rows()
-    previous=p9_1_predecessor_rows(rows)
+    head=tree_rows()
+    rows=p9_2_predecessor_rows(head)
+    previous=p9_1_restore_predecessor_rows(rows)
+    p92=p9_2_load_manifest()
     current={p:(mode,oid) for p,mode,oid in rows}
     prior={p:(mode,oid) for p,mode,oid in previous}
-    assert len(rows)==EXPECTED_ENTRY_COUNT==m["expected"]["leaves"]==3052
+    assert len(rows)==m["expected"]["leaves"]==3052
     assert len(previous)==m["accepted_p8_4"]["leaves"]==3050
     assert m["delta"]["originals"]==P9_1_ORIGINALS
     assert set(m["delta"]["additions"])==P9_1_ADDITIONS
@@ -6200,7 +6235,7 @@ def test_p9_1_stabilized_baseline_ownership_and_compatibility_census(record_test
     # census, receive an exact content read. Bound sizes before reading.
     limits=m["scan_limits"]
     assert limits=={"entries":20000,"blob_bytes":4194304,"total_bytes":134217728}
-    data=p9_1_read_objects(rows,limits)
+    data=p9_1_read_objects(rows,limits,p9_2_historical_bytes(head,p92))
     for p,oid in m["review_source_pins"].items():
         assert prior[p]==current[p] and current[p][1]==oid==blob_id(data[oid])
     assert b"__pycache__/" in data[current[".gitignore"][1]].splitlines()
@@ -6284,9 +6319,9 @@ def test_p9_1_stabilized_baseline_ownership_and_compatibility_census(record_test
                 [[p,mode,"a"*40 if p==P9_1_MANIFEST else oid] for p,mode,oid in rows],
                 rows+[next(r for r in rows if r[0]==P9_1_MANIFEST)]):
         with pytest.raises(AssertionError):
-            p9_1_predecessor_rows(bad)
-    record_testsuite_property("p9_1_stabilized_baseline_ownership_and_compatibility_census",json.dumps({
-        "source":git(ROOT,"rev-parse","HEAD").decode().strip(),"current_tree":git_tree(rows),
+            p9_1_restore_predecessor_rows(bad)
+    replay=json.dumps({
+        "source":p92["accepted_p9_1"]["commit"],"current_tree":git_tree(rows),
         "accepted_p8_4_tree":P9_1_PREDECESSOR_TREE,"accepted_run":accepted["run"],"entry_count":len(rows),
         "unique_blobs":len(data),"unique_bytes":sum(len(b) for b in data.values()),"path_bytes":total,
         "formats":dict(formats),"ownership_paths":len(inventory),"role_candidates":dict(roles),"source_imports_replayed":len(imports),
@@ -6294,4 +6329,285 @@ def test_p9_1_stabilized_baseline_ownership_and_compatibility_census(record_test
         "reference_tokens":sorted(tokens),"reference_counts":dict(occurrences),"reference_hits":hits,
         "scan_kind":"literal byte signals across all tracked blobs; not resolved references",
         "negative_tree_controls":4,"reference_signal_controls":2,"decision":m["decision"],
-        "qualification_status":m["qualification_status"],"residual_status":m["residual_status"]},sort_keys=True))
+        "qualification_status":m["qualification_status"],"residual_status":m["residual_status"]},sort_keys=True)
+    expected=p9_2_decode(p92["accepted_census_receipt"],p92["limits"]["blob_bytes"])
+    assert replay.encode()==expected
+    assert hashlib.sha256(expected).hexdigest()==p92["accepted_property_hashes"]["p9_1_stabilized_baseline_ownership_and_compatibility_census"]
+    record_testsuite_property("p9_1_stabilized_baseline_ownership_and_compatibility_census",replay)
+
+
+def p9_2_load_manifest():
+    raw=(ROOT/P9_2_MANIFEST).read_bytes()
+    assert blob_id(raw)==P9_2_MANIFEST_BLOB
+    m=json.loads(raw)
+    assert m["schema"]=="ae46/p9.2/tracked-bytecode-hygiene/v1"
+    assert m["delta"]=={"originals":P9_2_ORIGINALS,"additions":m["delta"]["additions"],"removed":P9_2_REMOVED}
+    assert set(m["delta"]["additions"])==P9_2_ADDITIONS
+    return m
+
+
+def p9_2_decode(record, max_size):
+    """Bounded exact historical transport; bytes are data, never deserialized code."""
+    import base64
+    import zlib
+    assert record["codec"]=="zlib+base64"
+    size=record["size_bytes"]
+    assert type(size) is int and 0<=size<=max_size
+    encoded=record["encoded"]
+    assert isinstance(encoded,str) and len(encoded)<=2*max_size
+    compressed=base64.b64decode(encoded,validate=True)
+    assert len(compressed)<=max_size
+    decompressor=zlib.decompressobj()
+    raw=decompressor.decompress(compressed,size+1)
+    assert len(raw)==size and decompressor.eof and not decompressor.unused_data and not decompressor.unconsumed_tail
+    assert hashlib.sha256(raw).hexdigest()==record["sha256"]
+    if "blob" in record:
+        assert blob_id(raw)==record["blob"]
+    return raw
+
+
+def p9_2_historical_bytes(rows,m):
+    """Rebuild removed and modified historical blobs without a parent checkout."""
+    current={p:(mode,oid) for p,mode,oid in rows}
+    assert len(current)==len(rows)
+    prefix=m["append_only_prefixes"]
+    transport=m["historical_transport"]
+    assert set(prefix)|set(transport)==set(P9_2_ORIGINALS)|set(P9_2_REMOVED)
+    assert set(prefix).isdisjoint(transport)
+    assert set(prefix)<=set(P9_2_ORIGINALS)
+    assert sum(r["size_bytes"] for r in [*prefix.values(),*transport.values()])<=m["limits"]["historical_transport_total_bytes"]
+    expected={**P9_2_ORIGINALS,**P9_2_REMOVED}
+    data={}
+    for path,record in transport.items():
+        raw=p9_2_decode(record,m["limits"]["blob_bytes"])
+        assert blob_id(raw)==record["blob"]==expected[path]
+        data[record["blob"]]=raw
+    for path,record in prefix.items():
+        raw=(ROOT/path).read_bytes()
+        assert blob_id(raw)==current[path][1]
+        old=raw[:record["size_bytes"]]
+        assert len(old)==record["size_bytes"] and len(raw)>len(old)
+        assert hashlib.sha256(old).hexdigest()==record["sha256"]
+        assert hashlib.sha256(raw[len(old):]).hexdigest()==record["append_sha256"]
+        assert blob_id(old)==record["blob"]==expected[path]
+        data[record["blob"]]=old
+    assert set(data)==set(expected.values())
+    return data
+
+
+P9_2_SOURCE_PROBE = r"""
+import hashlib
+import importlib
+import importlib.util
+import json
+from pathlib import Path
+import sys
+root=Path(sys.argv[1]).resolve()
+assert sys.flags.isolated and sys.dont_write_bytecode
+# Never run historical CPython 3.13 caches, including if this test is
+# accidentally requested on an interpreter that could use them.
+assert sys.implementation.cache_tag!="cpython-313"
+assert importlib.util.MAGIC_NUMBER.hex()!="f30d0d0a"
+sys.path.insert(0,str(root))
+specs=[
+ ("audit_engine.semantic_audit.ae02","audit_engine/semantic_audit/ae02/__init__.py"),
+ ("audit_engine.semantic_audit.ae02.coverage","audit_engine/semantic_audit/ae02/coverage.py"),
+ ("audit_engine.semantic_audit.ae02.delta","audit_engine/semantic_audit/ae02/delta.py"),
+ ("audit_engine.semantic_audit.ae02.lifecycle","audit_engine/semantic_audit/ae02/lifecycle.py"),
+ ("audit_engine.semantic_audit.ae02.snapshots","audit_engine/semantic_audit/ae02/snapshots.py"),
+ ("core.citation_syntax","core/citation_syntax.py"),
+ ("p92_citation_regressions","tests/test_citation_syntax_continuation.py"),
+]
+modules={}; origins={}
+for name,path in specs:
+    if name=="p92_citation_regressions":
+        spec=importlib.util.spec_from_file_location(name,root/path)
+        mod=importlib.util.module_from_spec(spec)
+        sys.modules[name]=mod
+        spec.loader.exec_module(mod)
+    else:
+        mod=importlib.import_module(name)
+    assert Path(mod.__spec__.origin).resolve()==(root/path).resolve()
+    assert Path(mod.__file__).resolve()==(root/path).resolve()
+    cache=Path(mod.__cached__)
+    assert cache==Path(importlib.util.cache_from_source(str(root/path)))
+    assert not cache.exists() and cache.suffix==".pyc"
+    b=(root/path).read_bytes()
+    origins[path]={"module":name,"source_blob":hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest(),
+                   "cache_path":cache.relative_to(root).as_posix(),"current_cache_absent":True}
+    modules[name]=mod
+coverage=modules["audit_engine.semantic_audit.ae02.coverage"]
+delta=modules["audit_engine.semantic_audit.ae02.delta"]
+life=modules["audit_engine.semantic_audit.ae02.lifecycle"]
+snap=modules["audit_engine.semantic_audit.ae02.snapshots"]
+public=modules["audit_engine.semantic_audit.ae02"]
+assert public.CoverageMatrix is coverage.CoverageMatrix and public.AuditDelta is delta.AuditDelta
+assert public.AuditSnapshot is snap.AuditSnapshot and public.FindingLifecycleManager is life.FindingLifecycleManager
+entry=coverage.CoverageEntry("fixture-rule",1,1,1,1,0,coverage.CoverageStatus.VERIFIED,())
+matrix=coverage.CoverageMatrix().add(entry)
+assert matrix.clean_claim_allowed()
+try:matrix.add(entry)
+except ValueError:pass
+else:raise AssertionError("duplicate coverage rule accepted")
+manager=life.FindingLifecycleManager()
+assert manager.transition("fixture","observed","fixture-evidence",actor="fixture")== "observed"
+assert manager.transition("fixture","verified","fixture-evidence",actor="fixture")=="verified"
+try:manager.transition("fixture","resolved","fixture-evidence",actor="fixture")
+except ValueError:pass
+else:raise AssertionError("invalid lifecycle transition accepted")
+try:delta.compare_snapshots({}, {})
+except TypeError:pass
+else:raise AssertionError("unverified delta input accepted")
+try:snap.load_generation(root,"../malformed")
+except ValueError:pass
+else:raise AssertionError("malformed generation identifier accepted")
+citation=modules["p92_citation_regressions"]
+cases=sorted(n for n in vars(citation) if n.startswith("test_") and callable(getattr(citation,n)))
+assert len(cases)==6
+for name in cases:getattr(citation,name)()
+print(json.dumps({"origins":origins,"python":sys.version.split()[0],"cache_tag":sys.implementation.cache_tag,
+                  "coverage":matrix.to_dict(),"lifecycle":manager.history,"citation_cases":cases,
+                  "refusals":["duplicate_coverage","invalid_lifecycle","unverified_delta","malformed_generation"],
+                  "historical_bytecode_executed":False,"public_aliases_preserved":True},sort_keys=True))
+"""
+
+
+def test_p9_2_tracked_bytecode_hygiene_and_compatibility_retention(tmp_path,record_testsuite_property):
+    """Remove only proven tracked cache artifacts; preserve historical evidence."""
+    from collections import Counter
+    m=p9_2_load_manifest()
+    rows=tree_rows(); previous=p9_2_predecessor_rows(rows)
+    current={p:(mode,oid) for p,mode,oid in rows}; prior={p:(mode,oid) for p,mode,oid in previous}
+    assert len(rows)==EXPECTED_ENTRY_COUNT==3047 and len(previous)==3052
+    assert set(prior)-set(current)==set(P9_2_REMOVED)
+    assert set(current)-set(prior)==P9_2_ADDITIONS
+    assert {p for p in set(current)&set(prior) if current[p]!=prior[p]}==set(P9_2_ORIGINALS)
+    assert not any(p.endswith(".pyc") or "/__pycache__/" in p for p in current)
+    assert {p for p in current if p.endswith((".py",".pyi"))}=={p for p in prior if p.endswith((".py",".pyi"))}
+    assert sum(p.endswith((".py",".pyi")) for p in current)==1471
+    assert sum(p.startswith("tests/") and p.endswith(".py") and
+               (Path(p).name.startswith("test_") or Path(p).name.endswith("_test.py")) for p in current)==510
+    assert len([p for p in current if p.startswith(("audit_engine/","graph_engine/"))])==437
+    assert len([p for p in current if p.startswith(("audit_engine/","graph_engine/")) and p.endswith(".py")])==393
+    accepted=m["accepted_p9_1"]
+    assert accepted["commit"]=="68fc8472de0f877f6446a1fc918c5bd9df34c7de" and accepted["tree"]==git_tree(previous)
+    assert accepted["run"]==51956212684 and accepted["artifact"]==17915178573
+    assert accepted["archive_independently_verified"] and accepted["targeted"]==3780 and accepted["independent"]==60
+    assert accepted["steps"]==16 and accepted["properties"]==2998 and accepted["python"]=="3.11.18"
+    assert not accepted["regression_requested"]
+    pin=m["prior_manifest"]
+    assert pin=={"path":P9_1_MANIFEST,"blob":P9_1_MANIFEST_BLOB}
+    assert prior[pin["path"]]==current[pin["path"]]==("100644",pin["blob"])
+    historical=p9_2_decode(m["accepted_census_receipt"],m["limits"]["blob_bytes"])
+    assert hashlib.sha256(historical).hexdigest()==m["accepted_property_hashes"]["p9_1_stabilized_baseline_ownership_and_compatibility_census"]
+    census=json.loads(historical)
+    assert census["source"]==accepted["commit"] and census["current_tree"]==accepted["tree"]
+    assert census["entry_count"]==3052 and census["source_imports_replayed"]==393 and census["ownership_paths"]==442
+    assert census["formats"]=={"opaque_bytes":7,"utf8_text":3045} and len(census["reference_hits"])==575
+    assert census["unique_blobs"]==2974 and census["unique_bytes"]==30936182
+    assert m["qualification_status"]==census["qualification_status"] and m["residual_status"]==census["residual_status"]
+    assert m["decision"]["OI10"]=="OPEN" and m["decision"]["authority"]=="HOLD"
+    assert m["decision"]["P7_overall_exit"]=="NOT_ESTABLISHED"
+    assert m["decision"]["seven_tracked_cache_removals_only"] and not any(v for k,v in m["decision"].items() if k.endswith("_authorized"))
+    assert not m["decision"]["global_caller_closure"] and not m["decision"]["supervisor_implemented"]
+    limits=m["limits"]
+    assert limits=={"entries":20000,"blob_bytes":4194304,"total_bytes":134217728,"historical_transport_total_bytes":4194304}
+    historic_data=p9_2_historical_bytes(rows,m)
+    data=p9_1_read_objects(rows,{k:v for k,v in limits.items() if k!="historical_transport_total_bytes"})
+    assert m["accepted_f1_statuses"]=={"excluded_unclassified_extension":49,"scanned":3003}
+    assert len(m["accepted_f2c_opaque"])==13 and set(m["current_f2c_opaque"])==set(m["accepted_f2c_opaque"])-set(P9_2_REMOVED)
+    assert len(m["current_f2c_opaque"])==6 and all(p.endswith(".bin") and current[p]==prior[p] for p in m["current_f2c_opaque"])
+    for p,oid in m["review_source_pins"].items():
+        assert current[p]==prior[p] and current[p][1]==oid==blob_id(data[oid])
+    assert b"__pycache__/" in data[current[".gitignore"][1]].splitlines()
+    assert b"*.py[cod]" in data[current[".gitignore"][1]].splitlines()
+
+    caches=m["cache_candidates"]
+    assert len(caches)==7 and {r["path"]:r["blob"] for r in caches}==P9_2_REMOVED
+    expected_exacts=[h for h in census["reference_hits"] if any(".cpython-313.pyc" in k for k in h["signals"])]
+    assert expected_exacts==m["exact_cache_reference_rows"] and len(expected_exacts)==2
+    assert all(r["path"].startswith("docs/") and current[r["path"]]==prior[r["path"]] for r in expected_exacts)
+    assert sum(r["path"].startswith("audit_engine/") for r in caches)==5
+    for r in caches:
+        assert r["path"] not in current and prior[r["path"]][1]==r["blob"]
+        assert current[r["source_path"]]==prior[r["source_path"]] and current[r["source_path"]][1]==r["source_blob"]
+        b=historic_data[r["blob"]]
+        assert len(b)>=16 and b[:4].hex()=="f30d0d0a" and int.from_bytes(b[4:8],"little")==0
+        assert blob_id(b)==r["blob"]
+    for dist in m["accepted_distribution"].values():
+        assert dist["candidates_absent"] and not dist["compiled_or_cache_members"]
+    prior_manifest=json.loads((ROOT/P9_1_MANIFEST).read_bytes())
+    assert m["retained_metadata"]==prior_manifest["legacy_metadata"]
+    assert set(m["retained_compatibility"])==set(prior_manifest["compatibility_module_candidates"])
+    for p,r in {**m["retained_metadata"],**m["retained_compatibility"]}.items():
+        assert current[p]==prior[p] and current[p][1]==r["blob"]
+    for p,r in m["retained_compatibility"].items():
+        hits=[h for h in census["reference_hits"] if r["dotted_token"] in h["signals"]]
+        assert len(hits)==r["literal_path_count"] and sum(h["signals"][r["dotted_token"]]["count"] for h in hits)==r["occurrences"]
+        assert r["disposition"]=="retain_compatibility" and len(hits)>0
+
+    # Current byte scan is independent from the exact predecessor receipt.
+    # All unchanged paths must have identical literal-signal rows (including
+    # zero-hit paths). Only explicit candidate changes can differ.
+    old_hits={h["path"]:h for h in census["reference_hits"]}
+    current_hits={}; formats=Counter()
+    for path,mode,oid in rows:
+        fmt,signals=p9_1_reference_signals(data[oid],census["reference_tokens"])
+        formats[fmt]+=1
+        if signals:current_hits[path]={"path":path,"blob":oid,"format":fmt,"signals":signals}
+        if path in prior and prior[path]==current[path]:
+            assert current_hits.get(path)==old_hits.get(path),path
+    assert sum(formats.values())==len(rows) and formats=={"utf8_text":3047}
+    actual_exacts=[h for h in current_hits.values() if any(".cpython-313.pyc" in k for k in h["signals"])]
+    # New exact-path signals must be qualification/history evidence, not
+    # new runtime consumers. This gate itself pins the exact deletion paths.
+    assert all(h["path"].startswith("docs/") or h["path"]==
+               "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py" for h in actual_exacts)
+    assert all(current_hits[h["path"]]==h for h in expected_exacts)
+
+    # Build one isolated exact current checkout from Git objects, measuring
+    # normal source imports in two fresh processes. No tracked files modified.
+    isolated=tmp_path/"p92-isolated"; isolated.mkdir()
+    for path,mode,oid in rows:
+        dest=isolated/path; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(data[oid])
+    assert not list(isolated.rglob("*.pyc"))
+    obs={}
+    for variant in ("without_caches","with_historical_caches"):
+        if variant=="with_historical_caches":
+            for p,oid in P9_2_REMOVED.items():
+                dest=isolated/p; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(historic_data[oid])
+        actual={p.relative_to(isolated).as_posix() for p in isolated.rglob("*.pyc")}
+        assert actual==(set(P9_2_REMOVED) if variant=="with_historical_caches" else set())
+        proc=subprocess.run([sys.executable,"-I","-B","-c",P9_2_SOURCE_PROBE,str(isolated)],
+                            cwd=tmp_path,capture_output=True,text=True,timeout=60,check=False)
+        assert proc.returncode==0,proc.stdout+"\n"+proc.stderr
+        obs[variant]=json.loads(proc.stdout)
+        actual_after={p.relative_to(isolated).as_posix() for p in isolated.rglob("*.pyc")}
+        assert actual_after==actual
+        for p in actual_after:assert blob_id((isolated/p).read_bytes())==P9_2_REMOVED[p]
+    assert obs["without_caches"]==obs["with_historical_caches"]
+    result=obs["without_caches"]
+    assert {p:r["source_blob"] for p,r in result["origins"].items()}=={r["source_path"]:r["source_blob"] for r in caches}
+    assert result["public_aliases_preserved"] and not result["historical_bytecode_executed"]
+    assert len(result["citation_cases"])==6 and len(result["refusals"])==4
+    for bad in ([r for r in rows if r[0]!=P9_2_MANIFEST],
+                rows+[["docs/audit-engine/undeclared_p92.md","100644","a"*40]],
+                rows+[[next(iter(P9_2_REMOVED)),"100644",next(iter(P9_2_REMOVED.values()))]],
+                [[p,mode,"a"*40 if p==P9_2_MANIFEST else oid] for p,mode,oid in rows],
+                rows+[next(r for r in rows if r[0]==P9_2_MANIFEST)]):
+        with pytest.raises(AssertionError):p9_2_predecessor_rows(bad)
+    record=m["historical_transport"][next(iter(P9_2_REMOVED))]
+    for bad in (dict(record,sha256="0"*64),dict(record,size_bytes=record["size_bytes"]-1)):
+        with pytest.raises(AssertionError):p9_2_decode(bad,limits["blob_bytes"])
+    record_testsuite_property("p9_2_tracked_bytecode_hygiene_and_compatibility_retention",json.dumps({
+        "source":git(ROOT,"rev-parse","HEAD").decode().strip(),"current_tree":git_tree(rows),
+        "accepted_p9_1_tree":P9_2_PREDECESSOR_TREE,"accepted_run":accepted["run"],
+        "historical_census_sha256":hashlib.sha256(historical).hexdigest(),"entry_count":len(rows),
+        "removed":P9_2_REMOVED,"removed_bytes":sum(len(historic_data[oid]) for oid in P9_2_REMOVED.values()),
+        "retained_opaque_fixtures":m["current_f2c_opaque"],"historical_opaque_count":13,
+        "retained_metadata":m["retained_metadata"],"retained_compatibility":m["retained_compatibility"],
+        "formats":dict(formats),"reference_hit_paths":len(current_hits),"current_exact_cache_reference_rows":actual_exacts,
+        "unchanged_reference_paths_checked":len(set(current)&set(prior))-len(P9_2_ORIGINALS),
+        "source_probe":result,"with_without_exact_equality":True,"negative_tree_controls":5,
+        "negative_transport_controls":2,"decision":m["decision"],"qualification_status":m["qualification_status"],
+        "residual_status":m["residual_status"]},sort_keys=True))
