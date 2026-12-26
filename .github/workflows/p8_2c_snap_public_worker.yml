@@ -1,0 +1,132 @@
+name: AE-46 P8.2c Live Isolated SNAP Public Consumer Qualification
+run-name: P8.2c — SNAP worker on exact Stage1 source
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Exact full P8.2c Stage1 commit SHA
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  snap-public-worker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      AE46_P8_2C: live
+      AE32C_SNAP_WORKER_IMAGE: ae46-p82c-snap-worker:ci
+      PYTHONFAULTHANDLER: "1"
+    steps:
+      - name: Checkout requested development source
+        uses: actions/checkout@v4
+        with:
+          ref: stage1/section-uuids
+          persist-credentials: false
+      - name: Checkout executed dispatcher definition
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: .p82c-dispatcher
+          sparse-checkout: .github/workflows/p8_2c_snap_public_worker.yml
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Pin source and workflow identities
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p reports/p8_2c
+          printf '{"state":"provisioning_pending","native_credit":false}\n' > reports/p8_2c/status.json
+          [[ "$GITHUB_REF" == "refs/heads/main" ]]
+          [[ "$EXPECTED_SHA" =~ ^[a-f0-9]{40}$ ]]
+          SOURCE_SHA="$(git rev-parse HEAD)"
+          [[ "$SOURCE_SHA" == "$EXPECTED_SHA" ]]
+          [[ "$(git -C .p82c-dispatcher rev-parse HEAD)" == "$WORKFLOW_SHA" ]]
+          cmp .github/workflows/p8_2c_snap_public_worker.yml .p82c-dispatcher/.github/workflows/p8_2c_snap_public_worker.yml
+          [[ -z "$(git status --porcelain --untracked-files=no)" ]]
+          echo "AE46_SOURCE_SHA=$SOURCE_SHA" >> "$GITHUB_ENV"
+          printf '%s\n' "$SOURCE_SHA" > reports/p8_2c/source.txt
+          git rev-parse HEAD^{tree} > reports/p8_2c/source-tree.txt
+          printf '%s\n' "$WORKFLOW_SHA" > reports/p8_2c/dispatcher.txt
+          printf '%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > reports/p8_2c/run.txt
+          sha256sum .github/workflows/p8_2c_snap_public_worker.yml \
+            .github/snap-worker/Dockerfile .github/environments/e85-snap-python39-requirements.txt \
+            tools/snap_worker.py requirements.txt tools/run_p8_2c_snap_public_campaign.py \
+            tests/structural_organization/test_p8_2c_live_snap_public_service.py \
+            tests/structural_organization/test_p8_2b_live_optional_public_service.py \
+            docs/audit-engine/AE-46-S1.21-P8.2a-Current-Source-Bridge-and-Qualification-51921929705.json \
+            > reports/p8_2c/source-inputs.sha256
+      - name: Set up host Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Provision host requirements without SNAP
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements.txt 2>&1 | tee reports/p8_2c/provisioning.log
+          python -m pip freeze --all > reports/p8_2c/host-pip-freeze.txt
+          python -c 'import importlib.util; assert importlib.util.find_spec("snap") is None'
+      - name: Build exact isolated worker from three tracked inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker info --format '{{.ServerVersion}}' > reports/p8_2c/docker-version.txt
+          CONTEXT="$(mktemp -d)"
+          trap 'rm -rf "$CONTEXT"' EXIT
+          for p in .github/snap-worker/Dockerfile .github/environments/e85-snap-python39-requirements.txt tools/snap_worker.py; do
+            install -D "$p" "$CONTEXT/$p"
+          done
+          docker build --pull --file "$CONTEXT/.github/snap-worker/Dockerfile" \
+            --tag "$AE32C_SNAP_WORKER_IMAGE" "$CONTEXT" 2>&1 | tee reports/p8_2c/worker-build.log
+          IMAGE_ID="$(docker image inspect "$AE32C_SNAP_WORKER_IMAGE" --format '{{.Id}}')"
+          [[ "$IMAGE_ID" =~ ^sha256:[a-f0-9]{64}$ ]]
+          echo "AE32C_SNAP_WORKER_IMAGE_ID=$IMAGE_ID" >> "$GITHUB_ENV"
+          printf '%s\n' "$IMAGE_ID" > reports/p8_2c/image-id.txt
+      - name: Execute isolated SNAP public service campaign
+        shell: bash
+        run: python tools/run_p8_2c_snap_public_campaign.py
+      - name: Finalize status and checksum evidence
+        if: always()
+        shell: bash
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          mkdir -p reports/p8_2c
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path("reports/p8_2c/status.json")
+          s=json.loads(p.read_text()) if p.is_file() else {"state":"not_started","native_credit":False}
+          if s["state"] in ("provisioning_pending","not_started"):
+              s.update(state="dispatch_or_provisioning_failed",native_credit=False)
+          if s["state"]=="live_tests_started":
+              s.update(state="interrupted_or_process_failure",native_credit=False)
+          s["job_status_before_upload"]=os.environ["JOB_STATUS"]
+          if os.environ["JOB_STATUS"]!="success":
+              s["native_credit"]=False
+          p.write_text(json.dumps(s,indent=2,sort_keys=True)+"\n")
+          PY
+          (cd reports/p8_2c && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          cat reports/p8_2c/status.json
+          if [[ "$JOB_STATUS" == "success" ]]; then
+            python3 - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path("reports/p8_2c/status.json").read_text())
+          assert s["state"]=="native_executed" and s["native_credit"] is True
+          assert s["tests"]==s["properties"]==21
+          PY
+          fi
+      - name: Upload SNAP evidence even if qualification fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p8-2c-snap-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports/p8_2c/
+          if-no-files-found: error
+          retention-days: 30
