@@ -486,7 +486,7 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
             p36_capture(captured,name,value)
         original_record(name,value)
     report = mutation_inventory(ROOT)
-    assert report["python_files"] == 1470
+    assert report["python_files"] == 1471
     assert report["commit"] == git(ROOT, "rev-parse", "HEAD").decode().strip()
     assert report["tree"] == git(ROOT, "rev-parse", "HEAD^{tree}").decode().strip()
     rows = {r["path"]: r for r in report["rows"]}
@@ -495,12 +495,18 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     assert all(rows[p]["blob"]==oid for p,oid in P8_2C_CENSUS_ADDITIONS.items())
     accepted_receipt=p8_2c_census_manifest()["accepted_inventory_receipts"]["p8_2b1_current_mutation_population"]
     historical_receipt=json.loads(accepted_receipt)
-    assert historical_receipt["python_files"]==len(rows)-len(P8_2C_CENSUS_ADDITIONS)==1468
+    assert historical_receipt["python_files"]==len(rows)-len(P8_2C_CENSUS_ADDITIONS)-len(P8_3_CENSUS_ADDITIONS)==1468
     assert historical_receipt["added_python"]==P8_2B1_CENSUS_ADDITIONS
     record_testsuite_property("p8_2b1_current_mutation_population",accepted_receipt)
-    record_testsuite_property("p8_2c_current_mutation_population",json.dumps({
+    assert all(rows[p]["blob"]==oid for p,oid in P8_3_CENSUS_ADDITIONS.items())
+    p82c_receipt=p8_3_census_manifest()["accepted_inventory_receipts"]["p8_2c_current_mutation_population"]
+    historical_p82c=json.loads(p82c_receipt)
+    assert historical_p82c["python_files"]==len(rows)-len(P8_3_CENSUS_ADDITIONS)==1470
+    assert historical_p82c["added_python"]==P8_2C_CENSUS_ADDITIONS
+    record_testsuite_property("p8_2c_current_mutation_population",p82c_receipt)
+    record_testsuite_property("p8_3_current_mutation_population",json.dumps({
         "source":report["commit"],"tree":report["tree"],"python_files":len(rows),
-        "added_python":P8_2C_CENSUS_ADDITIONS,"projected_predecessor_python_files":1468,
+        "added_python":P8_3_CENSUS_ADDITIONS,"projected_predecessor_python_files":1470,
         "historical_python_files":1465,"all_current_files_scanned":True},sort_keys=True))
     model = rows["graph_engine/model/semantic_graph.py"]
     assert model["blob"] == "b174b838bec42b8a34f721afc0b52ee8824dd975"
@@ -15696,6 +15702,16 @@ P8_2C_CENSUS_SHA256 = "ec42c111c2b2be44c20ba8f144f8fc35f383a894908fb8de38b5ba806
 P8_2C_CENSUS_ADDITIONS = {'tests/structural_organization/test_p8_2c_live_snap_public_service.py': '5d68bae904badd126a0553a1ccd8e1e382a7571a', 'tools/run_p8_2c_snap_public_campaign.py': '8b334ef88ee921aec6ad14ce62f19a4275cbe66d'}
 
 
+P8_3_CENSUS_MANIFEST = 'docs/audit-engine/AE-46-S1.21-P8.3-Independent-Consumer-and-Architectural-Neutrality-51940632010.json'
+P8_3_CENSUS_SHA256 = '49f7f608274ba7c12d627cd3ebe50a64550f7118fd20c6bb90e0547fee22f633'
+P8_3_CENSUS_ADDITIONS = {'tests/fixtures/graph_engine/independent_consumer.py': 'd4875e248a197a1b13baa8f8f5beeaa716fb8e85'}
+
+
+def p8_3_census_manifest():
+    return p731_load(P8_3_CENSUS_MANIFEST,P8_3_CENSUS_SHA256,
+                     "ae46/p8.3/independent-consumer-neutrality/v1")
+
+
 def p8_2c_census_manifest():
     return p731_load(P8_2C_CENSUS_MANIFEST,P8_2C_CENSUS_SHA256,
                      "ae46/p8.2c/live-isolated-snap-public-consumer/v1")
@@ -15718,7 +15734,11 @@ def p732_check_historical_population(rows):
     sources=p733_historical_sources(); scope=m["historical_scope"]
     current={r["path"]:r["blob"] for r in rows}
     previous={k:v for k,v in old.items() if k.endswith((".py",".pyi"))}
-    assert len(current)==len(rows)==1470
+    assert len(current)==len(rows)==1471
+    assert all(current[p]==oid for p,oid in P8_3_CENSUS_ADDITIONS.items())
+    assert set(P8_3_CENSUS_ADDITIONS).isdisjoint(set(previous)|set(P8_2B1_CENSUS_ADDITIONS)|set(P8_2C_CENSUS_ADDITIONS))
+    current={p:oid for p,oid in current.items() if p not in P8_3_CENSUS_ADDITIONS}
+    assert len(current)==1470
     assert all(current[p]==oid for p,oid in P8_2C_CENSUS_ADDITIONS.items())
     assert set(P8_2C_CENSUS_ADDITIONS).isdisjoint(set(previous)|set(P8_2B1_CENSUS_ADDITIONS))
     current={p:oid for p,oid in current.items() if p not in P8_2C_CENSUS_ADDITIONS}
@@ -15741,7 +15761,7 @@ def p732_check_historical_population(rows):
     assert {k for k in previous if previous[k]!=current[k]}==set(sources)|set(scope["moving_investigation_paths"])
     assert all(previous[k]==v[0] for k,v in sources.items())
     assert current[m["new_module"]["path"]]==m["new_module"]["blob"]
-    return {**sources,**restored},set(scope["removed_only"])|set(P8_2B1_CENSUS_ADDITIONS)|set(P8_2C_CENSUS_ADDITIONS)
+    return {**sources,**restored},set(scope["removed_only"])|set(P8_2B1_CENSUS_ADDITIONS)|set(P8_2C_CENSUS_ADDITIONS)|set(P8_3_CENSUS_ADDITIONS)
 
 
 def p732_historical_construction(rows):
