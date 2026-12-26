@@ -2384,3 +2384,8 @@ R10: reconcile declared additions before dispatch (current versus frozen cohorts
 ## P10.1b — Version-bound publication
 
 [Run 51986097872](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51986097872/job/160733422546) accepted P10.1a on `d750745585a53b714326d2f3128a3746b44fc9d4`. All 16 steps passed with 3,786 targeted tests, 60 engine tests, 3,005 properties, 3,057 tracked files and 409.206 seconds of targeted JUnit time. The archive digest, catalog checksums, nested bundle, report and P10.1 receipt hash matched. No targeted failures, skips or errors. OI-10 remains open. Separate validation and publication permit a stale write. The local coordinator requires all writers to participate. Durable recovery, bypass writers and Node action deprecations remain open. [Qualification report](AE-46-S1.22-P10.1b-Version-Bound-Publication-51986097872.md).
+
+
+## P10.1c — Writer coverage and retry recovery
+
+[Run 51989213167](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51989213167/job/160743297657) accepted P10.1b on `89a89df57910721ae4e565a3d885d72c057f3d1d`. All 16 steps passed with 3,787 targeted tests, 60 engine tests, 3,006 properties, 3,059 tracked files and 338.593 seconds of targeted JUnit time. The archive digest, catalog checksums, nested bundle, report and P10.1a receipt hash matched. No targeted failures, skips or errors. OI-10 remains open. Direct owner commits can evade the coordinator lock. A stale retry cannot establish the previous write outcome. The Node action deprecation warning persists. [Qualification report](AE-46-S1.22-P10.1c-Writer-Coverage-and-Retry-Recovery-51989213167.md).
