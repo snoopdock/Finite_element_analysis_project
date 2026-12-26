@@ -3089,7 +3089,12 @@ P8_3_MANIFEST = 'docs/audit-engine/AE-46-S1.21-P8.3-Independent-Consumer-and-Arc
 P8_3_MANIFEST_BLOB = '3588c095b1f6b3810c63a29f729be878f50fe087'
 P8_3_FIXTURE = 'tests/fixtures/graph_engine/independent_consumer.py'
 P8_3_FIXTURE_BLOB = 'd4875e248a197a1b13baa8f8f5beeaa716fb8e85'
-EXPECTED_ENTRY_COUNT = 3046
+P8_3A_PREDECESSOR_TREE = '60991ddf6bbd34990a58683ae88557244f6ec70f'
+P8_3A_ORIGINALS = {'tests/structural_organization/test_f2b6_cumulative_extraction_gate.py': 'cb4418e871524cde810e855821aece13b5b4cdad', 'docs/audit-engine/AE-46-Milestone-Lineage.md': '2f101c48bfee1841061455f61938906a41058061', 'docs/audit-engine/AE-46-Structural-Organization-Roadmap.md': 'a852766682c0df2180ccb2262f34e11075f0ba35', 'docs/audit-engine/AE-46-Operational-Improvement-Backlog.md': 'bc447bb152dd41827d7f126f8fb297a13a28536d'}
+P8_3A_ADDITIONS = {'docs/audit-engine/AE-46-S1.21-P8.3a-Runtime-Import-Provenance-Correction-51942892221.json', 'docs/audit-engine/AE-46-S1.21-P8.3a-Runtime-Import-Provenance-Correction-51942892221.md'}
+P8_3A_MANIFEST = 'docs/audit-engine/AE-46-S1.21-P8.3a-Runtime-Import-Provenance-Correction-51942892221.json'
+P8_3A_MANIFEST_BLOB = 'c0204e45674604e87dd7f2633248781aaf31a01f'
+EXPECTED_ENTRY_COUNT = 3048
 
 
 def blob_id(data):
@@ -3215,7 +3220,17 @@ def r4_2a_inverse_engine(raw):
     return restored
 
 
+def p8_3a_predecessor_rows(rows):
+    by_path = {p: oid for p,mode,oid in rows}
+    assert len(by_path) == len(rows)
+    assert by_path.get(P8_3A_MANIFEST) == P8_3A_MANIFEST_BLOB
+    restored = restore_rows(rows, P8_3A_ORIGINALS, P8_3A_ADDITIONS)
+    assert git_tree(restored) == P8_3A_PREDECESSOR_TREE
+    return restored
+
+
 def p8_3_predecessor_rows(rows):
+    rows = p8_3a_predecessor_rows(rows)
     by_path = {p: oid for p,mode,oid in rows}
     assert len(by_path) == len(rows)
     assert by_path.get(P8_3_FIXTURE) == P8_3_FIXTURE_BLOB
@@ -3842,6 +3857,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("p8_3a_reconstructed_failed_p8_3_tree", P8_3A_PREDECESSOR_TREE)
     record_testsuite_property("p8_3_reconstructed_accepted_p8_2c_tree", P8_3_PREDECESSOR_TREE)
     record_testsuite_property("p8_2c_reconstructed_accepted_p8_2b1_tree", P8_2C_PREDECESSOR_TREE)
     record_testsuite_property("p8_2b1_reconstructed_failed_p8_2b_tree", P8_2B1_PREDECESSOR_TREE)
@@ -5449,6 +5465,7 @@ def test_p8_2c_isolated_worker_campaign_boundary(record_testsuite_property):
 
 P8_3_ISOLATED_BOOTSTRAP = r"""
 import contextlib
+import hashlib
 import importlib.util
 import io
 import json
@@ -5459,25 +5476,96 @@ import sys
 root = Path(sys.argv[1]).resolve()
 assert sys.flags.isolated and sys.flags.no_site
 assert sorted(p.name for p in root.iterdir()) == ["graph_engine", "independent_consumer.py"]
+# Pin the interpreter's actual standard-library copy source before the consumer
+# directory enters sys.path. Do not preimport copy to evade the import guard.
+# Resolve from already loaded interpreter standard-library module origins.
+# sysconfig.get_path() can load a platform-specific _sysconfigdata module
+# whose generated name is outside sys.stdlib_module_names.
+stdlib = Path(contextlib.__file__).resolve().parent
+assert Path(json.__file__).resolve().parents[1] == stdlib
+assert stdlib.is_relative_to(Path(sys.base_prefix).resolve())
+copy_file = (stdlib / "copy.py").resolve()
+assert copy_file.is_file() and copy_file.parent == stdlib
+copy_source = copy_file.read_bytes()
+trusted_copy_code = compile(copy_source, str(copy_file), "exec",
+                            dont_inherit=True, optimize=sys.flags.optimize)
+copy_digest = hashlib.sha256(copy_source).hexdigest()
+copy_statement = "from org.python.core import PyStringMap"
+copy_lines = [i for i,line in enumerate(copy_source.decode("utf-8").splitlines(),1)
+              if line.strip() == copy_statement]
+assert len(copy_lines) <= 1
+assert "copy" not in sys.modules
 sys.path.insert(0, str(root))
 assert importlib.util.find_spec("audit_engine") is None
 attempts = []
+blocked_stdlib_probes = []
+negative_controls = []
+frozen_import_frames = {"<frozen importlib._bootstrap>",
+                        "<frozen importlib._bootstrap_external>"}
+
+
+def is_known_copy_probe(fullname, caller):
+    # This is attribution of a refused probe, NOT an allow-list exception.
+    if fullname != "org" or caller is None or not copy_lines:
+        return False
+    module = sys.modules.get("copy")
+    return (module is not None
+            and caller.f_globals is module.__dict__
+            and caller.f_globals.get("__name__") == "copy"
+            and caller.f_code.co_name == "<module>"
+            and caller.f_code == trusted_copy_code
+            and caller.f_lineno in copy_lines
+            and Path(caller.f_code.co_filename).resolve() == copy_file
+            and getattr(module, "__file__", None) is not None
+            and Path(module.__file__).resolve() == copy_file
+            and getattr(module, "__spec__", None) is not None
+            and module.__spec__.name == "copy"
+            and module.__spec__.origin is not None
+            and Path(module.__spec__.origin).resolve() == copy_file)
+
+
 class GraphOnlyImports:
     def find_spec(self, fullname, path=None, target=None):
         top = fullname.split(".")[0]
         if top != "graph_engine" and top not in sys.stdlib_module_names:
-            attempts.append(fullname)
+            caller = sys._getframe(1)
+            while caller is not None and caller.f_code.co_filename in frozen_import_frames:
+                caller = caller.f_back
+            if is_known_copy_probe(fullname, caller):
+                blocked_stdlib_probes.append({
+                    "attempted_root": fullname, "origin_module": "copy",
+                    "origin_path": str(copy_file), "source_sha256": copy_digest,
+                    "source_line": caller.f_lineno, "statement": copy_statement,
+                    "action": "blocked", "origin_verified": True})
+            else:
+                attempts.append(fullname)
+            # Even the recognized CPython/Jython compatibility check is denied.
             raise ImportError("external dependency prohibited: " + fullname)
         return None
 
-sys.meta_path.insert(0, GraphOnlyImports())
-try:
-    import audit_engine
-except ImportError:
-    assert attempts == ["audit_engine"]
-else:
-    raise AssertionError("import guard did not reject Audit Engine")
-attempts.clear()
+
+guard = GraphOnlyImports()
+sys.meta_path.insert(0, guard)
+
+
+def expect_blocked(label, invoke, expected):
+    before = len(attempts)
+    probe_count = len(blocked_stdlib_probes)
+    try:
+        invoke()
+    except ImportError as exc:
+        assert str(exc) == "external dependency prohibited: " + expected
+    else:
+        raise AssertionError("import guard admitted " + label)
+    assert attempts[before:] == [expected], (label, attempts[before:])
+    assert len(blocked_stdlib_probes) == probe_count, label
+    negative_controls.append(label)
+    del attempts[before:]
+
+
+for name in ("audit_engine","networkx","scipy","igraph","graph_tool","snap","org"):
+    expect_blocked(name, lambda name=name: importlib.import_module(name), name)
+assert not attempts and not blocked_stdlib_probes
 calls = {}
 checked_files = set()
 def observe(frame, event, arg):
@@ -5502,6 +5590,30 @@ try:
 finally:
     sys.setprofile(None)
 assert not attempts, attempts
+# Because copy is first loaded under the guard, an interpreter whose trusted
+# source contains the compatibility statement must actually exhibit one denial.
+assert "copy" in sys.modules
+assert Path(sys.modules["copy"].__file__).resolve() == copy_file
+assert len(blocked_stdlib_probes) == len(copy_lines), (blocked_stdlib_probes, copy_lines)
+assert [r["source_line"] for r in blocked_stdlib_probes] == copy_lines
+# Negative controls use the exact same import statement. An identical
+# statement alone, a copy-named module, or a forged trusted filename is
+# insufficient; the caller must be the genuine loaded stdlib module.
+for label, filename, globals_name, spec in (
+    ("consumer_same_statement", root / "independent_consumer.py", "independent_consumer", None),
+    ("lookalike_copy_module", root / "copy.py", "copy", None),
+    ("forged_trusted_filename", copy_file, "copy", sys.modules["copy"].__spec__),
+):
+    line = copy_lines[0] if copy_lines else 60
+    code = compile("\n" * (line-1) + copy_statement, str(filename), "exec")
+    namespace = {"__name__": globals_name, "__file__": str(filename), "__spec__": spec}
+    expect_blocked(label, lambda: exec(code, namespace), "org")
+# Even genuine module globals plus a forged filename cannot attest a
+# separately compiled fragment as the complete trusted module code object.
+expect_blocked("forged_code_in_real_copy_globals",
+               lambda: exec(code, sys.modules["copy"].__dict__), "org")
+assert not attempts and sys.meta_path[0] is guard
+assert not any(n == "org" or n.startswith("org.") for n in sys.modules)
 receipt = json.loads(buffer.getvalue())
 actual_modules = sorted(n for n in sys.modules if n == "graph_engine" or n.startswith("graph_engine."))
 assert sorted(receipt["imported_graph_modules"]) == actual_modules
@@ -5510,7 +5622,13 @@ foreign = [n for n in sys.modules if n.split(".")[0] not in sys.stdlib_module_na
            and n.split(".")[0] not in {"__main__", "graph_engine"}]
 assert not foreign, foreign
 receipt.update({"graph_only_import_guard": True, "actual_modules": actual_modules,
-                "observed_calls": calls, "external_import_attempts": attempts})
+                "observed_calls": calls, "external_import_attempts": attempts,
+                "import_provenance": {
+                    "python_version": sys.version.split()[0], "stdlib_copy_path": str(copy_file),
+                    "stdlib_copy_sha256": copy_digest, "expected_probe_lines": copy_lines,
+                    "blocked_stdlib_probes": blocked_stdlib_probes,
+                    "negative_controls": negative_controls, "foreign_loaded": foreign,
+                    "org_loaded": False, "blocklist_relaxed": False}})
 print(json.dumps(receipt, sort_keys=True))
 """
 
@@ -5523,12 +5641,41 @@ def test_p8_3_independent_graph_consumer(tmp_path, record_testsuite_property):
     assert m["schema"]=="ae46/p8.3/independent-consumer-neutrality/v1"
     rows=tree_rows()
     assert len(rows)==EXPECTED_ENTRY_COUNT
+    correction_raw=(ROOT/P8_3A_MANIFEST).read_bytes()
+    assert blob_id(correction_raw)==P8_3A_MANIFEST_BLOB
+    correction=json.loads(correction_raw)
+    assert correction["schema"]=="ae46/p8.3a/runtime-import-provenance/v1"
+    failed=p8_3a_predecessor_rows(rows)
     prior=p8_3_predecessor_rows(rows)
     previous={p:oid for p,mode,oid in prior}
+    failed_map={p:oid for p,mode,oid in failed}
     current={p:oid for p,mode,oid in rows}
+    assert len(failed)==3046 and git_tree(failed)==P8_3A_PREDECESSOR_TREE
+    assert correction["failed_p8_3"]["tree"]==P8_3A_PREDECESSOR_TREE
+    assert correction["failed_p8_3"]["failed"]==1 and correction["failed_p8_3"]["properties"]==2991
+    assert correction["failed_p8_3"]["targeted_passed"]==3777
+    assert correction["failed_p8_3"]["archive_independently_verified"]
+    assert correction["failed_p8_3"]["missing_property"]=="p8_3_independent_consumer_neutrality"
+    assert correction["delta"]["originals"]==P8_3A_ORIGINALS
+    assert set(correction["delta"]["additions"])==P8_3A_ADDITIONS
+    assert correction["p8_3_manifest"]=={"path":P8_3_MANIFEST,"blob":P8_3_MANIFEST_BLOB}
+    assert {p for p in current if p not in failed_map}==P8_3A_ADDITIONS
+    assert {p for p in failed_map if failed_map[p]!=current[p]}==set(P8_3A_ORIGINALS)
+    assert correction["graph_package_pins"]==m["graph_package_pins"]
+    assert correction["fixture_pins"]==m["fixture_pins"]
+    assert correction["qualification_status"]==m["qualification_status"]
+    assert correction["residual_status"]==m["residual_status"]
+    assert correction["residual_asset_boundary"]==m["residual_asset_boundary"]
+    assert correction["decision"]["authority"]=="HOLD"
+    assert not correction["decision"]["consumer_activation_authorized"]
+    failed_receipts=correction["failed_inventory_receipts"]
+    assert failed_receipts["p8_3_reconstructed_accepted_p8_2c_tree"]==P8_3_PREDECESSOR_TREE
+    fm=json.loads(failed_receipts["p8_3_current_mutation_population"])
+    assert fm["tree"]==P8_3A_PREDECESSOR_TREE and fm["python_files"]==1471
+    assert fm["source"]==correction["failed_p8_3"]["source"]
     assert len(prior)==3043 and m["accepted_p8_2c"]["tree"]==git_tree(prior)==P8_3_PREDECESSOR_TREE
-    assert {p for p in current if p not in previous}==P8_3_ADDITIONS
-    assert {p for p in previous if previous[p]!=current[p]}==set(P8_3_ORIGINALS)
+    assert {p for p in failed_map if p not in previous}==P8_3_ADDITIONS
+    assert {p for p in previous if previous[p]!=failed_map[p]}==set(P8_3_ORIGINALS)
     assert m["delta"]["originals"]==P8_3_ORIGINALS and set(m["delta"]["additions"])==P8_3_ADDITIONS
     assert m["accepted_p8_2c"]["targeted"]==3777 and m["accepted_p8_2c"]["properties"]==2989
     assert m["accepted_p8_2c"]["archive_independently_verified"]
@@ -5594,6 +5741,25 @@ def test_p8_3_independent_graph_consumer(tmp_path, record_testsuite_property):
     assert result["directed_topologies"]==512 and result["independent_root_walks"]==1536
     assert result["policy_invariant"] and result["domain_relabeling_invariant"] and result["snapshot_detached"]
     assert result["graph_only_import_guard"] and not result["external_import_attempts"]
+    provenance=result["import_provenance"]
+    assert provenance["python_version"]==sys.version.split()[0]
+    assert not provenance["foreign_loaded"] and not provenance["org_loaded"]
+    assert provenance["blocklist_relaxed"] is False
+    controls=correction["controls"]["direct_blocked"]+correction["controls"]["origin_controls"]
+    assert provenance["negative_controls"]==controls and len(controls)==11
+    probes=provenance["blocked_stdlib_probes"]
+    assert len(probes)==len(provenance["expected_probe_lines"])<=1
+    # The exact CI runtime that failed must exhibit the measured optional probe.
+    if provenance["python_version"]==correction["failed_p8_3"]["python"]:
+        assert len(probes)==1 and provenance["expected_probe_lines"]==[60]
+    for probe in probes:
+        assert probe=={
+            "attempted_root":"org","origin_module":"copy",
+            "origin_path":provenance["stdlib_copy_path"],
+            "source_sha256":provenance["stdlib_copy_sha256"],
+            "source_line":provenance["expected_probe_lines"][0],
+            "statement":correction["cause"]["statement"],
+            "action":"blocked","origin_verified":True}
     expected_modules=sorted(p[:-3].replace("/__init__","").replace("/",".") for p in pins if p.endswith(".py"))
     assert result["actual_modules"]==expected_modules and len(expected_modules)==15
     assert len(result["literal_bound_cases"])==9 and len(result["refusals"])==4
@@ -5611,6 +5777,23 @@ def test_p8_3_independent_graph_consumer(tmp_path, record_testsuite_property):
                 rows+[next(r for r in rows if r[0]==P8_3_FIXTURE)]):
         with pytest.raises(AssertionError):
             p8_3_predecessor_rows(bad)
+    # The correction's own inverse must reject omission, altered manifest,
+    # undeclared addition and duplicates before constructing historical trees.
+    for bad in ([r for r in rows if r[0]!=P8_3A_MANIFEST],
+                rows+[["docs/audit-engine/undeclared_p83a.md","100644","a"*40]],
+                [[p,mode,"a"*40 if p==P8_3A_MANIFEST else oid] for p,mode,oid in rows],
+                rows+[next(r for r in rows if r[0]==P8_3A_MANIFEST)]):
+        with pytest.raises(AssertionError):
+            p8_3a_predecessor_rows(bad)
+    record_testsuite_property("p8_3a_runtime_import_provenance",json.dumps({
+        "source":git(ROOT,"rev-parse","HEAD").decode().strip(),
+        "failed_p8_3":correction["failed_p8_3"],
+        "failed_inventory_receipts":failed_receipts,
+        "provenance":provenance,"unexpected_attempts":result["external_import_attempts"],
+        "unchanged_graph_package_pins":m["graph_package_pins"],
+        "unchanged_fixture_pins":m["fixture_pins"],
+        "failed_tree_reconstructed":P8_3A_PREDECESSOR_TREE,
+        "negative_tree_controls":4,"authority":"HOLD"},sort_keys=True))
     record_testsuite_property("p8_3_independent_consumer_neutrality",json.dumps({
         "source":git(ROOT,"rev-parse","HEAD").decode().strip(),"predecessor_tree":P8_3_PREDECESSOR_TREE,
         "package_pins":pins,"fixture_pins":m["fixture_pins"],"result":result,

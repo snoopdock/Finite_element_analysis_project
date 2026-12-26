@@ -1,0 +1,176 @@
+{
+  "cause": {
+    "attempted_root": "org",
+    "blocked": true,
+    "ci_runtime": "3.11.18",
+    "local_runtime": "3.12.16",
+    "optional_import_error_caught_by_stdlib": true,
+    "source_blob": "1b276afe08121ecaca04a199446c22e77dd19bf4",
+    "source_sha256": "27dcfc53a4b9d4fbc3d90c74e549eb6eca9301524d6d2fbff9a6589cf51b6fd5",
+    "source_url": "https://github.com/python/cpython/blob/v3.11.18/Lib/copy.py#L59-L62",
+    "statement": "from org.python.core import PyStringMap",
+    "stdlib_module": "copy",
+    "stdlib_path": "Lib/copy.py",
+    "third_party_loaded": false
+  },
+  "central_gate": {
+    "expected_independent": 60,
+    "expected_leaves": 3048,
+    "expected_properties": 2994,
+    "expected_targeted": 3778,
+    "profile": "G3.0.115",
+    "separate_evidence": true
+  },
+  "controls": {
+    "actual_stdlib_probe": "deny + attest only if exact module, trusted path, original top-level frame, source statement, module identity and full compiled source code object; expected one if present in stdlib source, else zero",
+    "blocklist_never_relaxed": true,
+    "direct_blocked": [
+      "audit_engine",
+      "networkx",
+      "scipy",
+      "igraph",
+      "graph_tool",
+      "snap",
+      "org"
+    ],
+    "origin_controls": [
+      "consumer_same_statement",
+      "lookalike_copy_module",
+      "forged_trusted_filename",
+      "forged_code_in_real_copy_globals"
+    ]
+  },
+  "decision": {
+    "OI10": "OPEN",
+    "P7_overall_exit": "NOT_ESTABLISHED",
+    "P7_research": "CLOSED_BOUNDED_CONSOLIDATED",
+    "P8_1": "ACCEPTED_BOUNDED_PUBLIC_CONSUMER_QUALIFICATION",
+    "P8_2a": "ACCEPTED_READ_ONLY_CURRENT_SOURCE_BRIDGE",
+    "P8_2b": "ACCEPTED_BOUNDED_IGRAPH_GRAPH_TOOL",
+    "P8_2b_1": "ACCEPTED",
+    "P8_2c": "ACCEPTED_BOUNDED_ISOLATED_SNAP_AND_CENTRAL",
+    "P8_3": "FAILED_ONE_ISOLATION_INSTRUMENT_ASSERTION",
+    "P8_3a": "CORRECTION_CENTRAL_VALIDATION_PENDING",
+    "P8_4": "GATED_ON_P8_3A",
+    "authority": "HOLD",
+    "consumer_activation_authorized": false,
+    "incremental_reuse_authorized": false,
+    "operational_publication_authorized": false,
+    "production_change_authorized": false,
+    "relocation_authorized": false
+  },
+  "delta": {
+    "additions": [
+      "docs/audit-engine/AE-46-S1.21-P8.3a-Runtime-Import-Provenance-Correction-51942892221.json",
+      "docs/audit-engine/AE-46-S1.21-P8.3a-Runtime-Import-Provenance-Correction-51942892221.md"
+    ],
+    "originals": {
+      "docs/audit-engine/AE-46-Milestone-Lineage.md": "2f101c48bfee1841061455f61938906a41058061",
+      "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "bc447bb152dd41827d7f126f8fb297a13a28536d",
+      "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "a852766682c0df2180ccb2262f34e11075f0ba35",
+      "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "cb4418e871524cde810e855821aece13b5b4cdad"
+    }
+  },
+  "failed_inventory_receipts": {
+    "p8_3_current_mutation_population": "{\"added_python\": {\"tests/fixtures/graph_engine/independent_consumer.py\": \"d4875e248a197a1b13baa8f8f5beeaa716fb8e85\"}, \"all_current_files_scanned\": true, \"historical_python_files\": 1465, \"projected_predecessor_python_files\": 1470, \"python_files\": 1471, \"source\": \"30345fefba418785888b4e4deb39764992091d9b\", \"tree\": \"60991ddf6bbd34990a58683ae88557244f6ec70f\"}",
+    "p8_3_reconstructed_accepted_p8_2c_tree": "a006972749c64e45b0c4b4597e2eddb924164be5"
+  },
+  "failed_p8_3": {
+    "archive_independently_verified": true,
+    "artifact": 17910980517,
+    "artifact_sha256": "4f7b4a49de6ffc6f944f4530a260c087ec917d0dfa7049f4c77211e8bf5723d6",
+    "assertion": "AssertionError: ['org']",
+    "bundle_sha256": "59160524e7d20aa21ea07de29ec790fd12e9a2e691fc9124e7a48e81ac5c71d1",
+    "bundle_verified_failed_outcome": true,
+    "catalog_publication_refused": true,
+    "engine": "350421041110a4fb9e6c872d79f71093102b9fc7",
+    "errors": 0,
+    "failed": 1,
+    "failed_test": "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py::test_p8_3_independent_graph_consumer",
+    "independent": 60,
+    "job": 160597275416,
+    "junit_seconds": 492.788,
+    "junit_sha256": "f62559d091401b26a1d929f44adbc1a04cb41de8f4806be4ed39b9dda159fb8b",
+    "leaves": 3046,
+    "missing_property": "p8_3_independent_consumer_neutrality",
+    "properties": 2991,
+    "python": "3.11.18",
+    "receipt_sha256": "f8e1eee2c2ba3cfd5193458b4698fb4064a9e8e259da1fd78c2099e9fba29dab",
+    "regression_requested": false,
+    "report_sha256": "d88cca15856b47e0a74e5fa6dcd0a5041b6e7fd82a7eb24aca1973733a959974",
+    "run": 51942892221,
+    "skipped": 0,
+    "source": "30345fefba418785888b4e4deb39764992091d9b",
+    "targeted_passed": 3777,
+    "targeted_total": 3778,
+    "tree": "60991ddf6bbd34990a58683ae88557244f6ec70f"
+  },
+  "fixture_pins": {
+    "tests/fixtures/graph_engine/independent_consumer.py": "d4875e248a197a1b13baa8f8f5beeaa716fb8e85"
+  },
+  "graph_package_pins": {
+    "graph_engine/__init__.py": "9462e14249eed0335c20a576b7c509b716e1357a",
+    "graph_engine/algorithms/__init__.py": "f25088e07463a7be41dea93fe39ce56ec49933a5",
+    "graph_engine/algorithms/bounded_traversal.py": "8c20fdca919402b10226e01467889d90967ca8d1",
+    "graph_engine/algorithms/strong_components.py": "20cba3839d4555f589523febc86adc9eb715e609",
+    "graph_engine/contracts/__init__.py": "cfd8281b845894b17383d4507a151603903408f5",
+    "graph_engine/contracts/selector_preparation.py": "b5235b6a841a3d42788f050227b282c88dc8a481",
+    "graph_engine/contracts/traversal.py": "717b062a1f8153a558e86ab1f2378c26610a0bdd",
+    "graph_engine/impact_profiles/GE-03.yaml": "5402c2bd9281e696475de1142487a84d2969d1be",
+    "graph_engine/impact_schema.json": "1954e8e3849a18c7c5139f2cee0ceaf19df9dc59",
+    "graph_engine/model/__init__.py": "9f038d871d3590d30b7256b08a5c5950ac70395f",
+    "graph_engine/model/edge_projection.py": "b0ca1dcc0cf584609277683293964a08f5b219f9",
+    "graph_engine/model/semantic_graph.py": "b174b838bec42b8a34f721afc0b52ee8824dd975",
+    "graph_engine/model/snapshot_integrity.py": "c2ce596f2b3c5cfe38a82df91fbab98576946506",
+    "graph_engine/model/versioned_snapshot.py": "f144af4d52bd0f7d39fcbfbcc59d398433cfdff7",
+    "graph_engine/queries/__init__.py": "8cf154edd8c782e3ee206121c912e77f29454864",
+    "graph_engine/queries/membership.py": "77dd262609e402f0c2e25e5c213840a7113e4c4f",
+    "graph_engine/queries/results.py": "1f8999a867e9cafa2e61477866f356462d99a1b3"
+  },
+  "p8_3_manifest": {
+    "blob": "3588c095b1f6b3810c63a29f729be878f50fe087",
+    "path": "docs/audit-engine/AE-46-S1.21-P8.3-Independent-Consumer-and-Architectural-Neutrality-51940632010.json"
+  },
+  "population": {
+    "central_targets": 145,
+    "current_python": 1471,
+    "current_test_modules": 510,
+    "historical_deferred": 363,
+    "historical_python": 1465,
+    "historical_test_modules": 508,
+    "noncentral": 365,
+    "previous_python": 1471
+  },
+  "qualification_status": {
+    "Q01": "OPEN",
+    "Q02": "OPEN",
+    "Q03": "OPEN",
+    "Q04": "OPEN",
+    "Q05": "OPEN",
+    "Q06": "OPEN",
+    "Q07": "OPEN",
+    "Q08": "OPEN",
+    "Q09": "OPEN",
+    "Q10": "OPEN_DEFERRED"
+  },
+  "residual_asset_boundary": {
+    "graph_engine/impact_profiles/GE-03.yaml": "legacy test-target qualification descriptor refers to tests/semantic_graph/test_ge03_impact_analysis.py outside Graph Engine; not executed in independent consumer; ownership/classification deferred to P8.4",
+    "graph_engine/impact_schema.json": "legacy impact result requirement descriptor, not exercised by P8.3; its ownership/neutrality needs explicit classification, not a proven runtime policy dependency"
+  },
+  "residual_status": {
+    "R1": "OPEN",
+    "R10": "OPEN",
+    "R11": "OPEN",
+    "R12": "OPEN",
+    "R13": "OPEN",
+    "R2": "OPEN",
+    "R3": "OPEN",
+    "R4": "OPEN",
+    "R5": "OPEN",
+    "R6": "OPEN",
+    "R7": "OPEN",
+    "R8": "OPEN",
+    "R9": "OPEN"
+  },
+  "schema": "ae46/p8.3a/runtime-import-provenance/v1"
+}
