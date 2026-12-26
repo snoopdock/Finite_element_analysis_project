@@ -1,0 +1,956 @@
+{
+  "accepted_p9_3": {
+    "artifact": 17924294362,
+    "artifact_sha256": "6209f701c2ef398f2c37341503ebc8a2b29659d63c89b6cddbda20f16f263048",
+    "bundle_sha256": "cd1392e3bcb15c93b78276a5549341fde0bf2dc3f211096f1c16bd4044d4b093",
+    "catalog_entry_sha256": "67a09a15aab0e582682a8e556f27662e8e59d012c54151b9a586f49d1be5f0a7",
+    "catalog_index_sha256": "ff851c1e13fc6ebbb0f27b987495b4a5964d6b7ac581bb5eb59cf7e68f34dfc9",
+    "commit": "cec676a9b7e41352cb4021a4e89407a39da92db4",
+    "engine": "350421041110a4fb9e6c872d79f71093102b9fc7",
+    "independent": 60,
+    "job": 160713204071,
+    "junit_seconds": 321.776,
+    "leaves": 3051,
+    "profile": "G3.0.115",
+    "properties": 3002,
+    "python": "3.11.18",
+    "regression": "not_run",
+    "report_sha256": "3331cb7b5e2e18455ab24f215ad368b5497ddcfcf49b81271a5c180f93a7b348",
+    "run": 51979738952,
+    "status": "passed",
+    "steps": 16,
+    "targeted": 3783,
+    "tree": "c6021524577e72e7ab0a7ff1c4a028d558448c37"
+  },
+  "accepted_receipts": {
+    "oi10_p7_1f_2_contract_reconciliation": {
+      "blob": "9509949073c4f7df9c292e678823ab082ccf1555",
+      "codec": "zlib+base64",
+      "encoded": "eNptUl1v2zAM/C969hp/O/ZrO2ADhqXb6zAIskTFwmTJk+SkXpD/Psp1ghboEyUSR/LueCGMh5lp2sPATso6fDqYNFtIF9wMCWF+GUcIToEn3a8LEcpP1qugrCEdcRCYMnQ2+KVamT/0rMJg50BHK5RclDnSQflg3UIS8hcnKak429A/0gKzDrwSWMHEz/j3dnYcqFAO+H3MCZwHao1eyPV3Qt6sOzk7gQvrfkWTEG5NcMiKSjYqvabbhAjgyq/NLuTwNUux6eH583ccx7SmN4xfu1kP4k5/RjpOBdSDfDl8e0KAtFrbMzLD1HPzkGNKGe5gBBNW+WbcdMP9i50k0x5bGXgJr5BMPkSiOEvMK0XKB2aOH6IcaPsq2EdVH7DEKfoB6+6jDbGaJgQtiZrFhWYT1AhIEhPsCBv4mhB4mbTiKtAJPXQgwYHhUbAGdXy1Dc3SVFp3Zk6sBmO1qt9Vb+bcqogdmVESfKB+YHlVI+uiFSWXZd3LfZGmTcsbKWRbiapoy1xU+T7r91ULfbVvGpn2aZ1nbcYYQNVWUGc1yoU2G/ruhHBalm6F2xXFXBG1BQ/uBOLNbW7LbQezoCCojKf9cvc/XsdjmuEhJRhz0uUxFoiLsSRdHWO1/ev1sh7ThnRljPsN16IBqK7nA4wMuTMo69202p7vbqM+4XVbw/FCVyq7U0au/wEVFTcN",
+      "sha256": "6c84f5a40d1cbae5d521c763d9dc9715c36fd2a8c9c766ccee99aad98dacaaf6",
+      "size_bytes": 910
+    },
+    "oi10_p7_3_4_future_route": {
+      "blob": "dd96c87181ea5f1780482828a7401891cf731877",
+      "codec": "zlib+base64",
+      "encoded": "eNpNUMtuwjAQ/BWUcxURIAnpraWBRoqgauHQk7W218Fq4qR+UFHEv9cOqtqbZ3bGM7uXiPXKuA51dD+JwHFpCapGKowNdqCsZGRk40bDcIxBQXs20sRWwwm1gTbehMH+F5Y38xe0H9HdJBJSSYtE46dDYwntneKgz8SnWt23xqfOvKwBi+F9icq62lSPdUnWh/3htSRvL+WqWlerh32125Ldtn73ssRbnnf1U3Cn6dUjX1WKkGCOMEuzsAyKnKeUJUk+nVPBMReYZLMCKMtoQnkiihznsIScM8oBeQaMLQrBRJGlCzFNQ/1OGiNVQ3pN7HlATkLR/+WTzKsGR1vJwMpeBSUwK083BM4eey2/kXutgNagl+vejScRzt9r/GQZWOeP3Xl+nMpuaLFDZf+c1x/B0pNA",
+      "sha256": "2c23c1ac4700e9c8146569e35a0035a8499c8d6d92ec64c047a7c195c22e6940",
+      "size_bytes": 428
+    },
+    "oi10_p7_3_4_semantics_replay": {
+      "blob": "78174b1c6391ba769e91d7513dd9f3b4e352a09b",
+      "codec": "zlib+base64",
+      "encoded": "eNptUstu4zAM/JXC5x4k6+n9lSIwJIpMhFVsry23CYr++1LeoslhL7LBITnDIT+7AIBLxTTmaauhFP4DLGXrfr3Y15fuEb2GuubbuCLeEPZWEe8jSc6r646ceg1TJtzquF1CbywDHZJLJoKUTqhICR2htP0QItgoY5I0OFTBB5cgpoDJsho9ENBgjSZhOm674lLCnem2eV8Bf9T1jLG2WHDckLlrhhb+7FI+s4pGnzzS4A0aVI4fI3UKg7UopNcWUtIerCHpPIBP0MsoeojoyUWHgoxo9HhbSoZcx3xd5rWO81Tuj5kpT6GwJ+95y/P0rYrmFfN5GvHPzmCdf+PEKbRvmB6VBc8B7mNOyMrrU8uSr7m2Sd7eusSrubCKXmt+jDm9vrx176HsuHFUWe/98RncgeSp4hlXhqTS/t97APFej4re9vJo1b7mdDq2Vljvlf09JIbDW9+AOe3N259laiMFKSuM0qiInIOojLDGgk0WTfJBWwcuseeJ/Q7KaZ+E6cFrrSj65uYMsK8rToCNRrXIUtk59ikGYKPSNoa4sScPQ+aPCddxYXklny/1Wac77qOu//Px+1zaieTCCB84IXO3HRCXt5yPvD5PmIIHL6wzEKUQvdDDkIxwJCWS90EK2VvJQ3sDJgpyimAgBU4KFZxxofvinpX3N523EebrEp7ovv4CMbwWEw==",
+      "sha256": "7d256521ef8f65a297443002cc6f99943c662fbc8b6dd648c629b090a03edc9e",
+      "size_bytes": 876
+    },
+    "oi10_p7_4_4_disposition_boundary": {
+      "blob": "2a46ed444fdcec9c9858fc93f70a8a10425e56fa",
+      "codec": "zlib+base64",
+      "encoded": "eNp1VGuP2zYQ/CuEPzuIX2c1uU8+m0mU+iRDUi4JioCgKNpHnEyqfLgxDvnvHdLu9YCigGFAq93Zmd1ZPY/KfDoZvSejckeL0ZiMePCPxip/jsFP5XYTg51yg3HKK6MRfh6JYK3UXkvnmOi5OiaEu5pWD6smL4vVlu0qynZl3bCibNiqKe/zNdt9udvm65QRUQ/cS4fKP0byJxeeOROskIzrjlkppBq8i2lKd3KQ+NOe/Rl4r/ZK8EQFL1sT8KZjnTlylSKdtOqEiDDgCNqxEKiQIHrjZBdzTOukPSUQ3rP9fxNQqTr0conNy0zAy6MNcn4gqVdH5RPIRYXRkpjgD0bpA3k0AzG6P9+S3RnVmli5lzZ2uoaTZsKHwRrQJZ/rsiBKe2mdFBHzlmhDOrnnoffEAldGYs7ztgfEX1raN8q5gFIgCGziTW8E78kJCCgnKg4MnMfA8aQL9lJoCfBDFEP+XXUERr7gllzHR6CbnDDsDkvC0wGynSeCa6NVbOPEo+xCL29JLw9cnK/90isvBxdTY2PusWQPtegaZYFBpzD12HOw8i185S9yCBDF00uh1C5YSYJOQ7FhSDy8OSpBXvkvKhpC2189ceF81YQBakRPkvTxr+XiCT4akyGOCCyxjDFmLqw8Ag3MrQwOodYa3uHhABu4C+c45C6kxRDsTV3MQ/7Pj8TDG3DBK6Nd1w5OkBSXlPpdPE8OgVsOnTIZS8ufPl7ULsMZlR+r1T1bl0VdbvNNOh62KjZs9xujRVN9Z6u6pnV9jwdWFtvvyd/iMiHY+uU8N7TKH+gGSFVF611ZbGixpuk8f6dVQbe40obWzct5/uN1djEfIOLr1IPRbztcct6wDW1W60+ArehDTr+OfqHwyLXaY+nMPfLZzTJW8ulyOZ8s9q2cZfObbDbrJlnbzdtJl2VLueDzbD7hol3ydsrF/mY6m2XdNOPzd0v8+Ls28jnC7pgpM5b58wBe8fuBM9femj5e4HQWpQcvzDF9V55HdJt/zO+2lN2VX6AX4rdlTdnqQ0Mrts5jzfj6lXtPFosssg/6ScOPjKdlv8Zf/PoboWbKSw==",
+      "sha256": "d79f7531eadce08def54053040079d8b739eb6f8751015d811cc72f378d4fb3f",
+      "size_bytes": 1327
+    },
+    "oi10_p7_consolidation_closures": {
+      "blob": "b60ab6d6b297ad626b14445ac80639c051477504",
+      "codec": "zlib+base64",
+      "encoded": "eNptVMlu5DYQ/ZWBzonBfcnNY3cGDRjdHrkTYBAEQpEsupVRS4oWB8bA/z6k2psCn6RXG+u9KvJH4ZtunAcci98+/Shu9QVNP8XVzf5uc1193v+xu07f7e7Pzd1h++XysN3vil8+5Tj2QdxtuT/sD99uN88x/KOY7c3+8OwXH/gP6aRqv7v5VjyloBO0dcRxqsYjMKlyvFfEUM2ABQ7OSfRBMAyCIg3UGGeNTb/aW7CcS4nMRAEiQBTecQEB89nddMShSqzrMEOTuf9VbA+b8vLzzebXq/3uUF5eLU029QNW9wP0x2rquubVdLe7vM1gblORrnnAUNWnvhumytVtqNv7CtpQhccWTrWvQj32MPljzmhhygX+64bvqYUlCkePbYB2qnyD0M59jvPdqZ+nFNy10FTCkEoRkh27LmBVt3GAcRpmP6XhFX8n+7+JSR1rv6RUY0qdz0P9SpaZ7m83y+y+EraGfA3FGso1VGuo19CsoV1BSl5gdb35fVOWm+tlxgP2DTwmBQf0WPdT7pot9vN43nMpV1TKt5Jn+D8vW8MV0XLtXPtWGpQrCcqVAuVKgHLFv3yjn2mO3Tx4XFjAMNUR/JQA1VoTLWna6BTz4ni37hHBRo4uhCiBc2eMdJqjAsJYjNRqpp0w0oN3RiKnivBoJIG06QYUj7kTN7ehwXdFAzrHoyBKSOGIDai0pcFQsEqA5OhJDMoRgei1CTqSwJR0DokW3hMrnhf0VE9LNcKpNCCtj9JTVBytpMoL61VwwVlIVzYwMDkL2/u6zSoU4ITiUhDHjKaBR+VdQMqFcpFHzowViZOg/i2rmtJLkPdAkWSLUDcYEsrgn85lMaUVMgmiueXZOLd1khJ914acxhm9UNzmO4zwsDx5nLCc3g9dTNVyW1/4BbmgVBZnc49pJEsosyoX7R+nY7pfOTxbqVBq2dX7tK5junm5RttN1TC3xXm586vwJr30LDCj0iRFjBgMElSCeYgyRi+JCkkpVAqJk0QCiVIYEb0mqNNJ0dil6JyPkYku5UlDbfJ6fa/7/lWP1ytT9DCOybzYsF9azg2/SMn1wmoacGHvqHDcMRHSHIOKjkoARtCxoC1SR0IAyQyB4unpJ1uOvT4=",
+      "sha256": "cf26f7c61e9e40e13ebaf7ede9a5c425c22bb6c9f46c212e8a343f969b75cfaa",
+      "size_bytes": 1595
+    },
+    "oi10_p7_consolidation_p8_entry": {
+      "blob": "51782793fd6115a466614d7898f4e36950f75b8e",
+      "codec": "zlib+base64",
+      "encoded": "eNqFk1tv4jAQhf9Klec+EEhK6JtJDFgNNsqlK55GxjEQbUjYXLrtVvz3HadUu6rI7puV+XxmfM7k3cq0ypu8Kq3Hu3dLMHuEB0tsKLfu76zNFKoXXcuiAP2at6bERQI0Tsg8ZPGKBleq1o2WtToawhc8FiELSMIEB58BigWML3vUA1229ZvhSBzTOF5TnoDg4daUZdceqzpv+/pKhL28qsqmO+kapGrzF9nisHAFf+kMyb0sGo1gXqpan1BfFjhQ1+jbWHXGFxkVxM7drsjVPzTP3n/bnusq61RfV0dZHgba1rqoBjtdEDjJMt/rpoXmKMfug7FAPYw8ezqW42widztXq8wZ68yxtZ3ZnrebeTM8TtVMziYT19Vjb+9IJ5N7R+0mjsy0se+UN01eHqCqoX076wwOstWAprZ1VTTYxR4hVerXPl4MCAOJthBREvS5wJzENGScwl+BkUVCI/iatGlXda2qTrrp9wnvLdk8pDAXKQ9o8OXGVYWZIe6vgT/ejV330vv1o8s/8vwQwzUjYYiDfRPRE2otUu4bmXh4Led0RZ6ZiAyxpsnnGNfqgrAwjSisRUDj2wjjzyRihCcD9TiJUj9BkVtlDwLhp8YvnJakAUv69+OXaGhkD0Ly6azhgNM0iUjIku3wFbExNpAQk/Kf8F+Lh9ENmu9vYRFRCsuIbFaY9hKzvXXDhNCV38vqZ9n/A2a//2zN5PIbubxNZQ==",
+      "sha256": "cb3a1c1b9a3b13e6977c6d8543e2663889b856736ff9ce72c9f53466fd31172b",
+      "size_bytes": 1084
+    },
+    "p9_3_final_structural_organization_assessment": {
+      "blob": "bc9a05788c70e8e3ca0a7a86ee44fb880d5ea637",
+      "codec": "zlib+base64",
+      "encoded": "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",
+      "sha256": "ee72dea10140ee2a8b6b540dd255bc34dbc3c92e2aafdf0af99804e5bebb0e86",
+      "size_bytes": 11009
+    }
+  },
+  "append_only_prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": {
+      "append_sha256": "0a4ca9e9baa288b4a6ba6bfe9859a0a751572282573b17de17f1a81b0221b58f",
+      "blob": "7bc6e2974d46ace4cf427f482c3ed3e2bc5caeee",
+      "sha256": "beba55856d7edb9ff8bbe6c373dd0094f80571f47119295ebe0163349f6d0370",
+      "size_bytes": 61379
+    },
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": {
+      "append_sha256": "0a4ca9e9baa288b4a6ba6bfe9859a0a751572282573b17de17f1a81b0221b58f",
+      "blob": "c8f47e6fd9763c3f4afbc50be10d77a9cdb2706b",
+      "sha256": "886fdb0239c87cd2959258d35388de933f7c5af5b9442092afda623b120f2125",
+      "size_bytes": 754947
+    },
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": {
+      "append_sha256": "0a4ca9e9baa288b4a6ba6bfe9859a0a751572282573b17de17f1a81b0221b58f",
+      "blob": "bb380c26fd9523ba26c32cf2000f57ad45fe99e7",
+      "sha256": "02407882dad6434966add5ae531dfde0cdc9d311ee14ab04a89b978fa72247d8",
+      "size_bytes": 582556
+    }
+  },
+  "asymmetries": [
+    {
+      "disposition": "retain_union_link_without_modifying_history",
+      "qualification": "Q03",
+      "residual": "R3",
+      "source_direction": "reverse_only"
+    }
+  ],
+  "contract_dispositions": {
+    "C01": {
+      "activation": "HOLD",
+      "bounded_evidence": "BOUNDED_LOCAL_PILOT_ONLY",
+      "lane": "P10.1",
+      "qualifications": [
+        "Q01",
+        "Q09"
+      ],
+      "related_residuals": [
+        "R2",
+        "R3",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R10"
+      ],
+      "remaining_qualification": "Actual public consumer ownership and stable capture admission; prove borrowed/owned/export boundaries, not just digest or guard."
+    },
+    "C02": {
+      "activation": "HOLD",
+      "bounded_evidence": "BOUNDED_LOCAL_PILOT_ONLY",
+      "lane": "P10.1",
+      "qualifications": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q09"
+      ],
+      "related_residuals": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R10",
+        "R11"
+      ],
+      "remaining_qualification": "Actual ordered duplicate occurrence/typed-value identity and correspondence through the finite selected service route; reject unsupported domains."
+    },
+    "C03": {
+      "activation": "HOLD",
+      "bounded_evidence": "BOUNDED_PUBLIC_NATIVE_ROUTES",
+      "lane": "P10.2_CANDIDATE",
+      "qualifications": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q07",
+        "Q09"
+      ],
+      "related_residuals": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11"
+      ],
+      "remaining_qualification": "Typed native occurrence projection, capability/refusal and independent parity outside finite P8 cases."
+    },
+    "C04": {
+      "activation": "HOLD",
+      "bounded_evidence": "TEST_ONLY_DETACHED_ROUTE",
+      "lane": "P10.3_CANDIDATE",
+      "qualifications": [
+        "Q03",
+        "Q05",
+        "Q08",
+        "Q09"
+      ],
+      "related_residuals": [
+        "R1",
+        "R2",
+        "R3",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R10",
+        "R12",
+        "R13"
+      ],
+      "remaining_qualification": "Clean rebuild correspondence, stop/evidence and currentness under source changes; no incremental reuse."
+    },
+    "C05": {
+      "activation": "HOLD",
+      "bounded_evidence": "OPEN_BOUNDARY",
+      "lane": "SEPARATE_PUBLICATION_QUALIFICATION",
+      "qualifications": [
+        "Q01",
+        "Q04",
+        "Q07",
+        "Q08",
+        "Q09"
+      ],
+      "related_residuals": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11"
+      ],
+      "remaining_qualification": "Atomic capture-to-publication, response loss, retry, ancestry, fence and failure recovery."
+    },
+    "C06": {
+      "activation": "HOLD",
+      "bounded_evidence": "OPEN_BOUNDARY",
+      "lane": "SEPARATE_FORMAT_QUALIFICATION",
+      "qualifications": [
+        "Q03",
+        "Q06",
+        "Q08",
+        "Q09"
+      ],
+      "related_residuals": [
+        "R1",
+        "R2",
+        "R3",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R10"
+      ],
+      "remaining_qualification": "Format-specific grammar, representation and byte/value scope; no universal conversion."
+    },
+    "C07": {
+      "activation": "HOLD",
+      "bounded_evidence": "OPEN_BOUNDARY",
+      "lane": "SEPARATE_POLICY_QUALIFICATION",
+      "qualifications": [
+        "Q04",
+        "Q06",
+        "Q08",
+        "Q09"
+      ],
+      "related_residuals": [
+        "R1",
+        "R2",
+        "R3",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R10"
+      ],
+      "remaining_qualification": "Protected consumer admission, scope, trust, signer/receipt and authority."
+    },
+    "C08": {
+      "activation": "HOLD",
+      "bounded_evidence": "OPEN_BOUNDARY",
+      "lane": "SEPARATE_OPERATIONAL_QUALIFICATION",
+      "qualifications": [
+        "Q06",
+        "Q07",
+        "Q09"
+      ],
+      "related_residuals": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11"
+      ],
+      "remaining_qualification": "Dispatch identity, terminal outcome and descendant cleanup accounting, independent failure injection."
+    },
+    "C09": {
+      "activation": "HOLD",
+      "bounded_evidence": "OPEN_DEFERRED",
+      "lane": "SEPARATE_VALIDATION_QUALIFICATION",
+      "qualifications": [
+        "Q09",
+        "Q10"
+      ],
+      "related_residuals": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12",
+        "R13"
+      ],
+      "remaining_qualification": "Independent oracles, original native/environment and 480/600 resource obligations; no competition."
+    }
+  },
+  "contract_families": {
+    "C01": {
+      "name": "Ownership and stable capture",
+      "phase": "P7.2_core",
+      "proposed_owner": "neutral_graph_engine",
+      "qualifications": [
+        "Q01",
+        "Q09"
+      ],
+      "requirement": "Define borrowed, detached, immutable/versioned and mutable working roles; prevent unnoticed mutation of retained result identity. Explicit export/copy and conflict semantics.",
+      "status": "PROPOSED_NOT_IMPLEMENTED"
+    },
+    "C02": {
+      "name": "Exact occurrence/value identity",
+      "phase": "P7.2_core",
+      "proposed_owner": "neutral_graph_engine",
+      "qualifications": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q09"
+      ],
+      "requirement": "Separate typed value, graph content fingerprint, ordered occurrence, context, result and receipt identity; preserve duplicates, ordinals and legacy digest namespace; reject unsupported domains.",
+      "status": "PROPOSED_NOT_IMPLEMENTED"
+    },
+    "C03": {
+      "name": "Adapter projection and operation contract",
+      "phase": "P7.2_interface",
+      "proposed_owner": "graph_adapter_boundary",
+      "qualifications": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q07",
+        "Q09"
+      ],
+      "requirement": "Specify occurrence-preserving typed native projection, adapter ownership, capability selection and result parity; keep separate backend implementations and relevance-based routing.",
+      "status": "PROPOSED_NOT_IMPLEMENTED"
+    },
+    "C04": {
+      "name": "Result correspondence and incremental currentness",
+      "phase": "P7.2_dependency_then_separate_qualification",
+      "proposed_owner": "audit_engine",
+      "qualifications": [
+        "Q03",
+        "Q05",
+        "Q08",
+        "Q09"
+      ],
+      "requirement": "Independently verify effective selector, examined occurrences, evidence, status and stop reason against a clean rebuild; no reuse from digest/current plan alone.",
+      "status": "PROPOSED_NOT_IMPLEMENTED"
+    },
+    "C05": {
+      "name": "Capture, commit and recovery",
+      "phase": "P7.2_dependency_then_separate_qualification",
+      "proposed_owner": "persistence_publication_boundary",
+      "qualifications": [
+        "Q01",
+        "Q04",
+        "Q07",
+        "Q08",
+        "Q09"
+      ],
+      "requirement": "Bind validated immutable data to atomic publication boundary; separate precommit failure, committed-response-lost, replay, ancestry and monotone fence.",
+      "status": "PROPOSED_NOT_IMPLEMENTED"
+    },
+    "C06": {
+      "name": "Representation, source and strict decoding",
+      "phase": "separate_domain_qualification",
+      "proposed_owner": "format_source_boundary",
+      "qualifications": [
+        "Q03",
+        "Q06",
+        "Q08",
+        "Q09"
+      ],
+      "requirement": "Specify grammar and typed domain by format; independent byte/value correspondence and writer/reader symmetry; controlled missing-source outcomes, no universal conversion.",
+      "status": "PROPOSED_NOT_IMPLEMENTED"
+    },
+    "C07": {
+      "name": "Trust, evidence admission and authority",
+      "phase": "separate_policy_qualification",
+      "proposed_owner": "audit_engine",
+      "qualifications": [
+        "Q04",
+        "Q06",
+        "Q08",
+        "Q09"
+      ],
+      "requirement": "Keep signer currentness, receipt issuance, scope, coverage, provenance, admission and protected action distinct; fail closed at actual policy consumer.",
+      "status": "PROPOSED_NOT_IMPLEMENTED"
+    },
+    "C08": {
+      "name": "Controlled dispatch and cleanup",
+      "phase": "separate_operational_qualification",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q06",
+        "Q07",
+        "Q09"
+      ],
+      "requirement": "Bind selected callable, invocation marker, typed transport and terminal outcomes; preserve primary/cleanup cause, enforce limits and account for resource cleanup.",
+      "status": "PROPOSED_NOT_IMPLEMENTED"
+    },
+    "C09": {
+      "name": "Independent validation and deferred operational obligations",
+      "phase": "deferred_or_separately_authorized",
+      "proposed_owner": "validation_infrastructure",
+      "qualifications": [
+        "Q09",
+        "Q10"
+      ],
+      "requirement": "Retain historical identities, native environment accounting, independent discriminating oracles, 480-second robustness and 600-second hard bound. No performance competition or unqualified reuse.",
+      "status": "PROPOSED_NOT_IMPLEMENTED"
+    }
+  },
+  "current_seam": {
+    "engine_python": 393,
+    "package_import_candidates": [
+      "audit_engine/semantic_audit/graph/analysis/engine.py",
+      "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+      "audit_engine/semantic_audit/graph/backend/networkx_traversal.py"
+    ],
+    "pilot": "graph_engine/model/versioned_snapshot.py",
+    "pilot_classes": {
+      "SnapshotOwner": [
+        "capture",
+        "checkout",
+        "commit"
+      ],
+      "SnapshotRegistry": [
+        "open"
+      ],
+      "SnapshotVersion": [],
+      "VersionedSnapshot": [
+        "occurrences"
+      ]
+    },
+    "production_pilot_direct_imports": [],
+    "scope": "qualified source lexical inventory and pinned AST routes only; no dynamic closure or consumer activation",
+    "service": "audit_engine/semantic_audit/graph/service.py",
+    "snapshot_integrity_calls": {
+      "audit_engine/semantic_audit/graph/analysis/engine.py": [
+        [
+          "capture_witness",
+          59,
+          11
+        ],
+        [
+          "matches_witness",
+          67,
+          11
+        ],
+        [
+          "plain_payload",
+          55,
+          11
+        ]
+      ],
+      "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": [
+        [
+          "capture_witness",
+          67,
+          11
+        ],
+        [
+          "matches_witness",
+          78,
+          15
+        ],
+        [
+          "plain_payload",
+          63,
+          11
+        ]
+      ],
+      "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": [
+        [
+          "capture_witness",
+          110,
+          11
+        ],
+        [
+          "matches_witness",
+          118,
+          11
+        ],
+        [
+          "plain_payload",
+          98,
+          11
+        ]
+      ]
+    },
+    "source_pins": {
+      "audit_engine/semantic_audit/graph/analysis/engine.py": "8f45666ca9423bc621026a464022da0d3e4ce636",
+      "audit_engine/semantic_audit/graph/analysis/traversal.py": "7a78668b4c8e18375448d03381c433e32f91f7fd",
+      "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "b004a3671501be2e4a8a39841a22eea3588e5fc9",
+      "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "0756c30e62bc05a600f4fc5d467885975e457dc2",
+      "audit_engine/semantic_audit/graph/service.py": "835eb3eaebe64135cc2bd3d9938598241e4e8b33",
+      "graph_engine/__init__.py": "9462e14249eed0335c20a576b7c509b716e1357a",
+      "graph_engine/model/__init__.py": "9f038d871d3590d30b7256b08a5c5950ac70395f",
+      "graph_engine/model/semantic_graph.py": "b174b838bec42b8a34f721afc0b52ee8824dd975",
+      "graph_engine/model/snapshot_integrity.py": "c2ce596f2b3c5cfe38a82df91fbab98576946506",
+      "graph_engine/model/versioned_snapshot.py": "f144af4d52bd0f7d39fcbfbcc59d398433cfdff7"
+    },
+    "traversal": "audit_engine/semantic_audit/graph/analysis/traversal.py"
+  },
+  "decision": {
+    "OI10": "OPEN",
+    "P10": "RESIDUAL_MIGRATION_QUALIFICATION_ENTRY_CI_PENDING",
+    "P7_overall_exit": "NOT_ESTABLISHED",
+    "P8": "CLOSED_BOUNDED_QUALIFIED",
+    "P9": "CLOSED_BOUNDED_STRUCTURAL_ACCEPTANCE",
+    "P9_unrestricted": "NOT_ESTABLISHED",
+    "authority": "HOLD",
+    "compatibility_removal_authorized": false,
+    "consumer_activation_authorized": false,
+    "full_regression_qualified": false,
+    "global_caller_closure": false,
+    "incremental_reuse_authorized": false,
+    "operational_publication_authorized": false,
+    "production_change_authorized": false,
+    "relocation_authorized": false,
+    "supervisor_implemented": false
+  },
+  "delta": {
+    "additions": [
+      "docs/audit-engine/AE-46-S1.22-P10.0-P9-Acceptance-and-Residual-Migration-Qualification-51979738952.json",
+      "docs/audit-engine/AE-46-S1.22-P10.0-P9-Acceptance-and-Residual-Migration-Qualification-51979738952.md"
+    ],
+    "originals": {
+      "docs/audit-engine/AE-46-Milestone-Lineage.md": "7bc6e2974d46ace4cf427f482c3ed3e2bc5caeee",
+      "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "c8f47e6fd9763c3f4afbc50be10d77a9cdb2706b",
+      "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "bb380c26fd9523ba26c32cf2000f57ad45fe99e7",
+      "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "300ea437b26fdca7efdf56f2597821c7357208eb"
+    },
+    "removed": {}
+  },
+  "expected": {
+    "engine_paths": 437,
+    "engine_python": 393,
+    "independent": 60,
+    "leaves": 3053,
+    "properties": 3003,
+    "python_files": 1471,
+    "targeted": 3784,
+    "test_modules": 510
+  },
+  "historical_manifests": {
+    "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7-Consolidated-Closure-and-P8-Entry-Assessment-51591363578.json": {
+      "blob": "425957ec45a010543136f958d91c4a8cf9eb331e",
+      "sha256": "c608172a2d3abb5ecd42ed41e1d188b9891e17c9a93355e28f4a4daf4cb34ade"
+    },
+    "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1e.13-Consolidated-Closure-51386616600.json": {
+      "blob": "7ba9cfa3e2a0e84f1cf745f94d7b4fadd9673d19",
+      "sha256": "6eacdcb141a8aca3d326660428093b49eb208e0d4bb95f275f9d253b1920e781"
+    },
+    "docs/audit-engine/AE-46-S1.21-OI-10-R4c.3-P7.1f.2-Responsibility-Contract-Residual-Reconciliation-51396035121.json": {
+      "blob": "7a6ac9cc3ee0048056ad021dd039e994f70208d0",
+      "sha256": "39d4cf46bf830079c7fdf95d53942d5281b859eb5877f0b062191aaee595e616"
+    }
+  },
+  "next": {
+    "checks": [
+      "identify actual service-to-traversal call and ownership/identity handoff against current witness path",
+      "characterize one outgoing hop and approved typed JSON domain, including duplicate ordered occurrences and equal-valued distinct records",
+      "compare detached local owner capture/checkout and current borrowed-graph public route using independent literal occurrence oracle",
+      "refuse stale/foreign token, unsupported domain, altered occurrence or source mutation without result or authority publication",
+      "explicitly distinguish observational pre/post currentness from atomic capture/publication; no reuse",
+      "compare exact legacy result fields, stop reason, evidence and input bindings; preserve public compatibility"
+    ],
+    "consumer": "audit_engine.semantic_audit.graph.analysis.traversal.GraphTraversalEngine.walk",
+    "contracts": [
+      "C01",
+      "C02"
+    ],
+    "direct_residual_focus": [
+      "R2",
+      "R3",
+      "R6"
+    ],
+    "entry": "read-only/test-only, conditional on P10.0 validation; no default route change",
+    "id": "P10.1",
+    "no_activation": true,
+    "pilot": "graph_engine/model/versioned_snapshot.py",
+    "primary_qualifications": [
+      "Q01",
+      "Q02",
+      "Q03",
+      "Q09"
+    ],
+    "public_boundary": "audit_engine.semantic_audit.graph.service.SemanticGraphAnalysisService.analyze",
+    "title": "C01/C02 actual-consumer ownership and ordered-occurrence gap qualification"
+  },
+  "other_residuals": [
+    "ITERABLE-CONTRACT",
+    "live_graph_tool",
+    "live_SNAP",
+    "unresolved_import_binding_and_dynamic_dispatch",
+    "native_worker_and_descendant_cleanup",
+    "computational_480_600",
+    "Node_infrastructure"
+  ],
+  "prior_p9_3_manifest": {
+    "blob": "099caccee8b44a96116196afc2a81c8e8386081a",
+    "path": "docs/audit-engine/AE-46-S1.21-P9.3-Final-Structural-Organization-Assessment-51963806548.json"
+  },
+  "qualifications": {
+    "Q01": {
+      "finding": "Actual retained-result aliases and freshness mismatch; canonical detached projection does not establish universal ownership.",
+      "status": "OPEN",
+      "tranches": [
+        1,
+        3,
+        6,
+        9
+      ]
+    },
+    "Q02": {
+      "finding": "Reference/NetworkX/SciPy/igraph finite occurrence controls; equal-typed drift accepted and igraph shared native payload; live graph-tool/SNAP deferred.",
+      "status": "OPEN",
+      "tranches": [
+        3,
+        6,
+        11
+      ]
+    },
+    "Q03": {
+      "finding": "Independent typed/ordinal controls distinguish value identity, multiplicity, ordering and result correspondence; original parity and resealed result checks weaker.",
+      "status": "OPEN",
+      "tranches": [
+        3,
+        4,
+        6,
+        7,
+        10
+      ]
+    },
+    "Q04": {
+      "finding": "Git response-loss recovery and GE-02 commit controls; validation-to-lock mutation can publish inconsistent records; no universal atomicity.",
+      "status": "OPEN",
+      "tranches": [
+        5,
+        9
+      ]
+    },
+    "Q05": {
+      "finding": "Resealed wrong correspondence and rebuild differences under current plan; conservative overinvalidation also observed; no reuse authority.",
+      "status": "OPEN",
+      "tranches": [
+        4,
+        7
+      ]
+    },
+    "Q06": {
+      "finding": "LFS non-LF scope, RDF Unicode/multiline and read-write type/duplicate policy contrasts; format-specific contracts remain required.",
+      "status": "OPEN",
+      "tranches": [
+        2,
+        8,
+        10,
+        11,
+        12
+      ]
+    },
+    "Q07": {
+      "finding": "Actual adapter dispatch, child preflight/termination and cleanup; synthetic cleanup hook, descendant cleanup and live worker not qualified.",
+      "status": "OPEN",
+      "tranches": [
+        5,
+        6,
+        11
+      ]
+    },
+    "Q08": {
+      "finding": "Signature/currentness, scope and receipt distinctions; previously issued signer capability, ancestry recovery and verification asymmetries; protected actions not exercised.",
+      "status": "OPEN",
+      "tranches": [
+        4,
+        5,
+        9,
+        10,
+        12
+      ]
+    },
+    "Q09": {
+      "finding": "Independent discriminating oracles exercised; characterize bounded observed limitations, not universal defects.",
+      "status": "OPEN",
+      "tranches": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "Q10": {
+      "finding": "Original packaging, environment, computational and native residuals preserved; routine profile replay is not new computational qualification.",
+      "status": "OPEN_DEFERRED",
+      "tranches": []
+    }
+  },
+  "reconciled_q_to_r": {
+    "Q01": [
+      "R3",
+      "R6",
+      "R7"
+    ],
+    "Q02": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R7",
+      "R11"
+    ],
+    "Q03": [
+      "R1",
+      "R2",
+      "R3",
+      "R6",
+      "R8"
+    ],
+    "Q04": [
+      "R3",
+      "R5",
+      "R6",
+      "R7",
+      "R10"
+    ],
+    "Q05": [
+      "R2",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R12",
+      "R13"
+    ],
+    "Q06": [
+      "R1",
+      "R3",
+      "R5",
+      "R6",
+      "R10"
+    ],
+    "Q07": [
+      "R4",
+      "R5",
+      "R7",
+      "R9",
+      "R10",
+      "R11"
+    ],
+    "Q08": [
+      "R3",
+      "R5",
+      "R6",
+      "R7",
+      "R10"
+    ],
+    "Q09": [
+      "R2",
+      "R3",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R10"
+    ],
+    "Q10": [
+      "R4",
+      "R5",
+      "R8",
+      "R9",
+      "R10",
+      "R11",
+      "R12",
+      "R13"
+    ]
+  },
+  "residuals": {
+    "R1": {
+      "label": "Native typed-equality scope",
+      "proposed_owner": "graph_adapter_boundary",
+      "qualifications": [
+        "Q02",
+        "Q03",
+        "Q06"
+      ],
+      "status": "OPEN"
+    },
+    "R10": {
+      "label": "Distributed source-pin maintenance",
+      "proposed_owner": "validation_infrastructure",
+      "qualifications": [
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10"
+      ],
+      "status": "OPEN"
+    },
+    "R11": {
+      "label": "Incomplete Docker worker accounting",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q02",
+        "Q07",
+        "Q10"
+      ],
+      "status": "OPEN"
+    },
+    "R12": {
+      "label": "Reference-product reuse unqualified",
+      "proposed_owner": "audit_engine",
+      "qualifications": [
+        "Q05",
+        "Q10"
+      ],
+      "status": "OPEN"
+    },
+    "R13": {
+      "label": "NetworkX hard-bound timeout, unlocalized computational stage",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q05",
+        "Q10"
+      ],
+      "status": "OPEN"
+    },
+    "R2": {
+      "label": "Fingerprint versus ordered occurrence",
+      "proposed_owner": "neutral_graph_engine",
+      "qualifications": [
+        "Q02",
+        "Q03",
+        "Q05",
+        "Q09"
+      ],
+      "status": "OPEN"
+    },
+    "R3": {
+      "label": "Alias/currentness",
+      "proposed_owner": "shared_graph_audit_boundary",
+      "qualifications": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q08",
+        "Q09"
+      ],
+      "status": "OPEN"
+    },
+    "R4": {
+      "label": "Historical igraph native crash root cause",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q02",
+        "Q07",
+        "Q10"
+      ],
+      "status": "OPEN"
+    },
+    "R5": {
+      "label": "Wider historical/interaction/reliability",
+      "proposed_owner": "validation_infrastructure",
+      "qualifications": [
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10"
+      ],
+      "status": "OPEN"
+    },
+    "R6": {
+      "label": "Result identity independent of guard",
+      "proposed_owner": "shared_graph_audit_boundary",
+      "qualifications": [
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q08",
+        "Q09"
+      ],
+      "status": "OPEN"
+    },
+    "R7": {
+      "label": "Optimization-only fault boundaries",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q01",
+        "Q02",
+        "Q04",
+        "Q05",
+        "Q07",
+        "Q08",
+        "Q09"
+      ],
+      "status": "OPEN"
+    },
+    "R8": {
+      "label": "Independent reference attribution",
+      "proposed_owner": "validation_infrastructure",
+      "qualifications": [
+        "Q03",
+        "Q05",
+        "Q09",
+        "Q10"
+      ],
+      "status": "OPEN"
+    },
+    "R9": {
+      "label": "Environment/time variance",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q07",
+        "Q10"
+      ],
+      "status": "OPEN"
+    }
+  },
+  "schema": "ae46/p10.0/p9-acceptance-and-residual-migration-qualification-entry/v1"
+}

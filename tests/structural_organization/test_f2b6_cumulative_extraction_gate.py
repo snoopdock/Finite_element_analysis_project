@@ -3123,7 +3123,12 @@ P9_3_ADDITIONS = {'docs/audit-engine/AE-46-S1.21-P9.3-Final-Structural-Organizat
 P9_3_MANIFEST = 'docs/audit-engine/AE-46-S1.21-P9.3-Final-Structural-Organization-Assessment-51963806548.json'
 P9_3_MANIFEST_BLOB = '099caccee8b44a96116196afc2a81c8e8386081a'
 P9_3_GATES = ['exact_predecessor_and_source_identity', 'source_bound_accepted_receipts', 'current_engine_population_and_import_boundary', 'compatibility_and_packaging_retention', 'backend_route_claims_bounded', 'residuals_and_authority_retained']
-EXPECTED_ENTRY_COUNT = 3051
+P10_0_PREDECESSOR_TREE = 'c6021524577e72e7ab0a7ff1c4a028d558448c37'
+P10_0_ORIGINALS = {'tests/structural_organization/test_f2b6_cumulative_extraction_gate.py': '300ea437b26fdca7efdf56f2597821c7357208eb', 'docs/audit-engine/AE-46-Milestone-Lineage.md': '7bc6e2974d46ace4cf427f482c3ed3e2bc5caeee', 'docs/audit-engine/AE-46-Operational-Improvement-Backlog.md': 'c8f47e6fd9763c3f4afbc50be10d77a9cdb2706b', 'docs/audit-engine/AE-46-Structural-Organization-Roadmap.md': 'bb380c26fd9523ba26c32cf2000f57ad45fe99e7'}
+P10_0_ADDITIONS = {'docs/audit-engine/AE-46-S1.22-P10.0-P9-Acceptance-and-Residual-Migration-Qualification-51979738952.md', 'docs/audit-engine/AE-46-S1.22-P10.0-P9-Acceptance-and-Residual-Migration-Qualification-51979738952.json'}
+P10_0_MANIFEST = 'docs/audit-engine/AE-46-S1.22-P10.0-P9-Acceptance-and-Residual-Migration-Qualification-51979738952.json'
+P10_0_MANIFEST_BLOB = 'f44e377b8b6b5e73d2ceee15a8b674b71f1b1134'
+EXPECTED_ENTRY_COUNT = 3053
 
 
 def blob_id(data):
@@ -3249,7 +3254,17 @@ def r4_2a_inverse_engine(raw):
     return restored
 
 
+def p10_0_predecessor_rows(rows):
+    by_path={p:oid for p,mode,oid in rows}
+    assert len(by_path)==len(rows)
+    assert by_path.get(P10_0_MANIFEST)==P10_0_MANIFEST_BLOB
+    restored=restore_rows(rows,P10_0_ORIGINALS,P10_0_ADDITIONS)
+    assert len(restored)==3051 and git_tree(restored)==P10_0_PREDECESSOR_TREE
+    return restored
+
+
 def p9_3_predecessor_rows(rows):
+    rows=p10_0_predecessor_rows(rows)
     by_path={p:oid for p,mode,oid in rows}
     assert len(by_path)==len(rows)
     assert by_path.get(P9_3_MANIFEST)==P9_3_MANIFEST_BLOB
@@ -6516,10 +6531,10 @@ def test_p9_2_tracked_bytecode_hygiene_and_compatibility_retention(tmp_path,reco
     m=p9_2_load_manifest()
     rows=tree_rows(); previous=p9_2_predecessor_rows(rows)
     current={p:(mode,oid) for p,mode,oid in rows}; prior={p:(mode,oid) for p,mode,oid in previous}
-    assert len(rows)==EXPECTED_ENTRY_COUNT==3051 and len(previous)==3052
+    assert len(rows)==EXPECTED_ENTRY_COUNT==3053 and len(previous)==3052
     assert set(prior)-set(current)==set(P9_2_REMOVED)
-    assert set(current)-set(prior)==P9_2_ADDITIONS|P9_2A_ADDITIONS|P9_3_ADDITIONS
-    assert {p for p in set(current)&set(prior) if current[p]!=prior[p]}==set(P9_2_ORIGINALS)|set(P9_2A_ORIGINALS)|set(P9_3_ORIGINALS)
+    assert set(current)-set(prior)==P9_2_ADDITIONS|P9_2A_ADDITIONS|P9_3_ADDITIONS|P10_0_ADDITIONS
+    assert {p for p in set(current)&set(prior) if current[p]!=prior[p]}==set(P9_2_ORIGINALS)|set(P9_2A_ORIGINALS)|set(P9_3_ORIGINALS)|set(P10_0_ORIGINALS)
     assert not any(p.endswith(".pyc") or "/__pycache__/" in p for p in current)
     assert {p for p in current if p.endswith((".py",".pyi"))}=={p for p in prior if p.endswith((".py",".pyi"))}
     assert sum(p.endswith((".py",".pyi")) for p in current)==1471
@@ -6645,7 +6660,7 @@ def test_p9_2_tracked_bytecode_hygiene_and_compatibility_retention(tmp_path,reco
         "retained_opaque_fixtures":m["current_f2c_opaque"],"historical_opaque_count":13,
         "retained_metadata":m["retained_metadata"],"retained_compatibility":m["retained_compatibility"],
         "formats":dict(formats),"reference_hit_paths":len(current_hits),"current_exact_cache_reference_rows":actual_exacts,
-        "unchanged_reference_paths_checked":len(set(current)&set(prior))-len(set(P9_2_ORIGINALS)|set(P9_2A_ORIGINALS)|set(P9_3_ORIGINALS)),
+        "unchanged_reference_paths_checked":len(set(current)&set(prior))-len(set(P9_2_ORIGINALS)|set(P9_2A_ORIGINALS)|set(P9_3_ORIGINALS)|set(P10_0_ORIGINALS)),
         "source_probe":result,"with_without_exact_equality":True,"negative_tree_controls":5,
         "negative_transport_controls":2,"decision":m["decision"],"qualification_status":m["qualification_status"],
         "residual_status":m["residual_status"]},sort_keys=True))
@@ -6805,8 +6820,8 @@ def p9_3_load_manifest():
 
 def p9_3_parent_doc(path,rows):
     record=p9_3_load_manifest()["append_only_prefixes"][path]
-    raw=(ROOT/path).read_bytes()
-    assert blob_id(raw)=={p:oid for p,mode,oid in rows}[path]
+    raw=p10_0_parent_doc(path,rows)
+    assert blob_id(raw)=={p:oid for p,mode,oid in p10_0_predecessor_rows(rows)}[path]
     n=record["size_bytes"]
     assert 0<n<len(raw) and n<=4*1024*1024
     old=raw[:n]
@@ -6851,9 +6866,9 @@ def test_p9_3_final_structural_organization_assessment(record_testsuite_property
     from itertools import product
     m=p9_3_load_manifest();rows=tree_rows();previous=p9_3_predecessor_rows(rows)
     current={p:(mode,oid) for p,mode,oid in rows};prior={p:(mode,oid) for p,mode,oid in previous}
-    assert len(rows)==EXPECTED_ENTRY_COUNT==m["expected"]["leaves"]==3051
-    assert set(current)-set(prior)==P9_3_ADDITIONS and set(prior)<=set(current)
-    assert {p for p in prior if prior[p]!=current[p]}==set(P9_3_ORIGINALS)
+    assert len(rows)==EXPECTED_ENTRY_COUNT==3053 and len(p10_0_predecessor_rows(rows))==m["expected"]["leaves"]==3051
+    assert set(current)-set(prior)==P9_3_ADDITIONS|P10_0_ADDITIONS and set(prior)<=set(current)
+    assert {p for p in prior if prior[p]!=current[p]}==set(P9_3_ORIGINALS)|set(P10_0_ORIGINALS)
     assert all(p.startswith("docs/") or p=="tests/structural_organization/test_f2b6_cumulative_extraction_gate.py" for p in P9_3_ORIGINALS)
     for p in m["append_only_prefixes"]:assert blob_id(p9_3_parent_doc(p,rows))==prior[p][1]
     a=m["accepted_p9_2a"]
@@ -6981,3 +6996,178 @@ def test_p9_3_final_structural_organization_assessment(record_testsuite_property
         "outcomes":dict(results),"negative_gate_controls":9,"negative_tree_controls":4,"negative_inventory_controls":3,
         "disposition":p9_3_disposition(good,*args),"decision":d,"qualification_status":m["qualification_status"],"residual_status":m["residual_status"],
         "other_residuals":m["other_residuals"],"p7_requirements":m["p7_requirements"]},sort_keys=True))
+
+def p10_0_load_manifest():
+    raw=(ROOT/P10_0_MANIFEST).read_bytes()
+    assert blob_id(raw)==P10_0_MANIFEST_BLOB
+    m=json.loads(raw)
+    assert m["schema"]=="ae46/p10.0/p9-acceptance-and-residual-migration-qualification-entry/v1"
+    assert m["delta"]["originals"]==P10_0_ORIGINALS and set(m["delta"]["additions"])==P10_0_ADDITIONS and m["delta"]["removed"]=={}
+    assert m["prior_p9_3_manifest"]=={"path":P9_3_MANIFEST,"blob":P9_3_MANIFEST_BLOB}
+    assert set(m["append_only_prefixes"])==set(P10_0_ORIGINALS)-{"tests/structural_organization/test_f2b6_cumulative_extraction_gate.py"}
+    return m
+
+
+def p10_0_parent_doc(path,rows):
+    record=p10_0_load_manifest()["append_only_prefixes"][path]
+    raw=(ROOT/path).read_bytes()
+    assert blob_id(raw)=={p:oid for p,mode,oid in rows}[path]
+    n=record["size_bytes"]
+    assert 0<n<len(raw) and n<=4*1024*1024
+    old=raw[:n]
+    assert blob_id(old)==record["blob"]==P10_0_ORIGINALS[path]
+    assert hashlib.sha256(old).hexdigest()==record["sha256"]
+    assert hashlib.sha256(raw[n:]).hexdigest()==record["append_sha256"]
+    return old
+
+
+def p10_0_verify_obligations(m,f,e,c):
+    assert m["qualifications"]==e["qualification"] and len(m["qualifications"])==10
+    assert {q:v["status"] for q,v in m["qualifications"].items()}==f["qualification_status"]==c["qualification_status"]
+    assert f["qualification_status"]=={**{f"Q{i:02d}":"OPEN" for i in range(1,10)},"Q10":"OPEN_DEFERRED"}
+    assert m["residuals"]==f["residuals"] and len(m["residuals"])==13
+    assert {r:v["status"] for r,v in m["residuals"].items()}==c["residual_status"]=={f"R{i}":"OPEN" for i in range(1,14)}
+    assert m["other_residuals"]==f["other_residuals"]==c["other_residuals"] and len(m["other_residuals"])==7
+    forward={(q,r) for q,rs in f["historical_q_to_r"].items() for r in rs}
+    reverse={(q,r) for r,qs in f["historical_r_to_q"].items() for q in qs}
+    assert len(forward)==56 and len(reverse)==57 and forward<=reverse and reverse-forward=={("Q03","R3")}
+    assert m["asymmetries"]==f["asymmetries"]==[{"qualification":"Q03","residual":"R3","source_direction":"reverse_only","disposition":"retain_union_link_without_modifying_history"}]
+    assert m["reconciled_q_to_r"]==f["reconciled_q_to_r"]
+    union=forward|reverse
+    assert union=={(q,r) for q,rs in m["reconciled_q_to_r"].items() for r in rs}
+    assert m["contract_families"]==f["contract_families"] and len(m["contract_families"])==9
+    assert len(f["behavioral_rows"])==37 and {r["property"] for r in f["behavioral_rows"]}==set(e["entries"])
+    assert all(r["commitment"]==e["entries"][r["property"]] for r in f["behavioral_rows"])
+    assert set(m["contract_dispositions"])==set(f["contract_families"])
+    for k,row in m["contract_dispositions"].items():
+        family=f["contract_families"][k]
+        assert family["status"]=="PROPOSED_NOT_IMPLEMENTED" and row["activation"]=="HOLD"
+        assert row["qualifications"]==family["qualifications"]
+        assert row["related_residuals"]==sorted({r for q in row["qualifications"] for r in m["reconciled_q_to_r"][q]},key=lambda x:int(x[1:]))
+        assert row["remaining_qualification"] and row["bounded_evidence"] and row["lane"]
+    assert {k for k,row in m["contract_dispositions"].items() if row["lane"]=="P10.1"}=={"C01","C02"}
+    assert m["next"]["contracts"]==["C01","C02"] and m["next"]["id"]=="P10.1"
+    assert m["next"]["primary_qualifications"]==["Q01","Q02","Q03","Q09"] and m["next"]["direct_residual_focus"]==["R2","R3","R6"]
+    assert m["next"]["no_activation"] is True and len(m["next"]["checks"])==6
+    d=m["decision"]
+    assert d["P9"]=="CLOSED_BOUNDED_STRUCTURAL_ACCEPTANCE" and d["P9_unrestricted"]==d["P7_overall_exit"]=="NOT_ESTABLISHED"
+    assert d["P8"]=="CLOSED_BOUNDED_QUALIFIED" and d["OI10"]=="OPEN" and d["authority"]=="HOLD"
+    assert d["P10"]=="RESIDUAL_MIGRATION_QUALIFICATION_ENTRY_CI_PENDING"
+    assert all(v is False for k,v in d.items() if k.endswith("_authorized"))
+    assert d["global_caller_closure"] is d["supervisor_implemented"] is d["full_regression_qualified"] is False
+    return len(union)
+
+
+def p10_0_seam_calls(raw):
+    t=ast.parse(raw)
+    imports=[n for n in ast.walk(t) if isinstance(n,ast.ImportFrom) and n.module=="graph_engine.model" and n.level==0]
+    assert any(a.name=="snapshot_integrity" and a.asname=="_snapshot_integrity" for n in imports for a in n.names)
+    assert not any(a.name=="versioned_snapshot" for n in imports for a in n.names)
+    calls=sorted([[n.func.attr,n.lineno,n.col_offset] for n in ast.walk(t) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id=="_snapshot_integrity"])
+    assert {v[0] for v in calls}=={"plain_payload","capture_witness","matches_witness"}
+    return calls
+
+
+def test_p10_0_residual_migration_qualification_entry(record_testsuite_property):
+    from copy import deepcopy
+    m=p10_0_load_manifest();rows=tree_rows();previous=p10_0_predecessor_rows(rows)
+    current={p:(mode,oid) for p,mode,oid in rows};prior={p:(mode,oid) for p,mode,oid in previous}
+    assert len(rows)==EXPECTED_ENTRY_COUNT==m["expected"]["leaves"]==3053
+    assert set(current)-set(prior)==P10_0_ADDITIONS and set(prior)<=set(current)
+    assert {p for p in prior if prior[p]!=current[p]}==set(P10_0_ORIGINALS)
+    for p in m["append_only_prefixes"]:assert blob_id(p10_0_parent_doc(p,rows))==prior[p][1]
+    a=m["accepted_p9_3"]
+    assert a["commit"]=="cec676a9b7e41352cb4021a4e89407a39da92db4" and a["tree"]==git_tree(previous)
+    assert (a["run"],a["artifact"],a["status"],a["targeted"],a["independent"],a["steps"],a["properties"],a["leaves"])==(51979738952,17924294362,"passed",3783,60,16,3002,3051)
+    assert a["regression"]=="not_run"
+    values={k:p9_2_decode(v,4*1024*1024) for k,v in m["accepted_receipts"].items()}
+    assert sum(map(len,values.values()))<=4*1024*1024
+    proof={k:json.loads(v) for k,v in values.items()}
+    closure=proof["p9_3_final_structural_organization_assessment"]
+    assert closure["source"]==a["commit"] and closure["current_tree"]==a["tree"]
+    assert closure["disposition"]=="ELIGIBLE_BOUNDED_STRUCTURAL_ACCEPTANCE_AFTER_CI"
+    assert closure["outcomes"]=={"ELIGIBLE_BOUNDED_STRUCTURAL_ACCEPTANCE_AFTER_CI":1,"HOLD":63}
+    assert closure["engine_paths"]==437 and closure["engine_python"]==393
+    assert len(closure["direct_audit_importers"])==11 and len(closure["observed_audit_consumer_modules"])==8
+    prior_m=p9_3_load_manifest()
+    assert closure["accepted_receipt_sha256"]=={k:v["sha256"] for k,v in prior_m["accepted_receipts"].items()}
+    assert closure["qualification_status"]=={q:v["status"] for q,v in m["qualifications"].items()}
+    assert closure["residual_status"]=={r:v["status"] for r,v in m["residuals"].items()}
+    assert closure["other_residuals"]==m["other_residuals"]
+    historical={}
+    for path,pin in m["historical_manifests"].items():
+        raw=(ROOT/path).read_bytes()
+        assert current[path]==prior[path]==("100644",pin["blob"]) and blob_id(raw)==pin["blob"]
+        assert hashlib.sha256(raw).hexdigest()==pin["sha256"]
+        j=json.loads(raw);historical[j["schema"]]=j
+    assert len(historical)==3
+    f=historical["ae46/p7.1f.2/contract-residual-crosswalk/v1"]
+    e=historical["ae46/p7.1e.13/bounded-closure-index/v1"]
+    c=historical["ae46/p7/consolidation-and-p8-entry/v1"]
+    assert p10_0_verify_obligations(m,f,e,c)==57
+    reconciliation=proof["oi10_p7_1f_2_contract_reconciliation"]
+    assert reconciliation["actual_behavioral_replay"] and reconciliation["behavioral_properties"]==37 and reconciliation["contract_families"]==9
+    pilot_receipt=proof["oi10_p7_3_4_semantics_replay"]["stable_semantics"]
+    assert pilot_receipt["explicit_import_only"] and not pilot_receipt["source_stability_inferred"]
+    future=proof["oi10_p7_3_4_future_route"]
+    assert future["consumer"]==m["next"]["consumer"] and not future["publication_or_activation_authorized"] and not future["runtime_route_implemented"]
+    detached=proof["oi10_p7_4_4_disposition_boundary"]
+    assert detached["disposition"]["retained_route"]=="TEST_ONLY_EXPLICIT_DETACHED_REVIEW"
+    assert detached["disposition"]["currentness_claim"]=="OBSERVATIONAL_PRE_POST_NOT_ATOMIC_PUBLICATION"
+    assert detached["disposition"]["occurrence_claim"]=="DERIVED_CORRESPONDENCE_NOT_KERNEL_ATTESTATION"
+    assert proof["oi10_p7_consolidation_p8_entry"]["decision"]["P7_overall_exit"]=="NOT_ESTABLISHED"
+
+    seam=m["current_seam"]
+    original=json.loads((ROOT/P9_1_MANIFEST).read_bytes())
+    inventory=[r for r in original["ownership_inventory"] if r["kind"]=="python"]
+    assert len(inventory)==seam["engine_python"]==393
+    # P9.3 separately replays all source imports; the targeted seam resolves
+    # the package-level from-import bindings not distinguished by that inventory.
+    assert sorted(r["path"] for r in inventory if any(i in ("graph_engine","graph_engine.model") for i in r["imports"]))==sorted(seam["package_import_candidates"])
+    assert not any("graph_engine.model.versioned_snapshot" in i for r in inventory for i in r["imports"])
+    assert seam["production_pilot_direct_imports"]==[]
+    assert len(seam["source_pins"])==10
+    data={}
+    for p,oid in seam["source_pins"].items():
+        raw=(ROOT/p).read_bytes();assert blob_id(raw)==oid and current[p]==prior[p]==("100644",oid)
+        data[p]=raw
+    calls={p:p10_0_seam_calls(data[p]) for p in seam["package_import_candidates"]}
+    assert calls==seam["snapshot_integrity_calls"] and len(calls)==3
+    assert set(calls)<=set(closure["observed_audit_consumer_modules"])
+    assert hashlib.sha256(data[seam["pilot"]]).hexdigest()==pilot_receipt["module_sha256"]
+    t=ast.parse(data[seam["pilot"]]);classes={n.name:sorted(v.name for v in n.body if isinstance(v,ast.FunctionDef) and not v.name.startswith("_")) for n in t.body if isinstance(n,ast.ClassDef) and n.name in {"SnapshotRegistry","SnapshotOwner","VersionedSnapshot","SnapshotVersion"}}
+    assert classes==seam["pilot_classes"]=={"SnapshotVersion":[],"VersionedSnapshot":["occurrences"],"SnapshotOwner":["capture","checkout","commit"],"SnapshotRegistry":["open"]}
+    for p in ("graph_engine/__init__.py","graph_engine/model/__init__.py"):
+        assert not any(isinstance(n,(ast.Import,ast.ImportFrom)) and any("versioned_snapshot" in a.name for a in n.names) for n in ast.walk(ast.parse(data[p])))
+    service=ast.parse(data[seam["service"]])
+    analyze=next(n for n in ast.walk(service) if isinstance(n,ast.FunctionDef) and n.name=="analyze")
+    assert len(analyze.body)==1 and ast.unparse(analyze.body[0])=="return self.engine.execute(query)"
+    walk=next(n for n in ast.walk(ast.parse(data[seam["traversal"]])) if isinstance(n,ast.FunctionDef) and n.name=="walk")
+    assert [a.arg for a in walk.args.args]==["self","start_node"]
+    assert [a.arg for a in walk.args.kwonlyargs]==["direction","relation_types","max_depth","max_visited_nodes","max_steps"]
+
+    controls=(lambda x:x["qualifications"].pop("Q01"),lambda x:x["qualifications"]["Q10"].update(status="CLOSED"),
+              lambda x:x["residuals"].pop("R3"),lambda x:x["residuals"]["R1"].update(proposed_owner="audit_engine"),
+              lambda x:x["reconciled_q_to_r"]["Q03"].remove("R3"),lambda x:x["contract_dispositions"]["C01"].update(activation="APPROVED"),
+              lambda x:x["contract_dispositions"]["C03"].update(lane="P10.1"),lambda x:x["decision"].update(consumer_activation_authorized=True),
+              lambda x:x["next"].update(no_activation=False))
+    for change in controls:
+        bad=deepcopy(m);change(bad)
+        with pytest.raises(AssertionError):p10_0_verify_obligations(bad,f,e,c)
+    for bad in ([r for r in rows if r[0]!=P10_0_MANIFEST],rows+[["docs/undeclared.md","100644","a"*40]],
+                [[p,mode,"a"*40 if p==P10_0_MANIFEST else oid] for p,mode,oid in rows],rows+[next(r for r in rows if r[0]==P10_0_MANIFEST)]):
+        with pytest.raises(AssertionError):p10_0_predecessor_rows(bad)
+    # Mutated lexical binding and missing witness operation must be refused.
+    example=data[seam["package_import_candidates"][0]]
+    for bad in (example.replace(b"import snapshot_integrity as _snapshot_integrity",b"import versioned_snapshot as _snapshot_integrity",1),
+                example.replace(b"_snapshot_integrity.capture_witness(",b"_snapshot_integrity.unknown(",1)):
+        assert bad!=example
+        with pytest.raises(AssertionError):p10_0_seam_calls(bad)
+    record_testsuite_property("p10_0_residual_migration_qualification_entry",json.dumps({
+        "source":git(ROOT,"rev-parse","HEAD").decode().strip(),"current_tree":git_tree(rows),"accepted_p9_3":a,
+        "accepted_receipt_sha256":{k:hashlib.sha256(v).hexdigest() for k,v in values.items()},
+        "qualification_status":closure["qualification_status"],"residual_status":closure["residual_status"],"other_residuals":m["other_residuals"],
+        "historical_manifests":m["historical_manifests"],"contract_dispositions":m["contract_dispositions"],
+        "qualification_count":10,"residual_count":13,"family_count":9,"behavioral_properties":37,"reconciled_links":57,
+        "asymmetries":m["asymmetries"],"current_seam":seam,"decision":m["decision"],"next":m["next"],
+        "negative_obligation_controls":len(controls),"negative_tree_controls":4,"negative_seam_controls":2},sort_keys=True))
