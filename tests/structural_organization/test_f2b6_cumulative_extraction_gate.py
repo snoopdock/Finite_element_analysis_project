@@ -3099,7 +3099,12 @@ P8_4_ORIGINALS = {'tests/structural_organization/test_f2b6_cumulative_extraction
 P8_4_ADDITIONS = {'docs/audit-engine/AE-46-S1.21-P8.4-Bounded-Consolidation-and-Closure-Assessment-51950817004.json', 'docs/audit-engine/AE-46-S1.21-P8.4-Bounded-Consolidation-and-Closure-Assessment-51950817004.md'}
 P8_4_MANIFEST = 'docs/audit-engine/AE-46-S1.21-P8.4-Bounded-Consolidation-and-Closure-Assessment-51950817004.json'
 P8_4_MANIFEST_BLOB = 'c5b3e7b991279548cf12ad4dfbd067d994d0c7a3'
-EXPECTED_ENTRY_COUNT = 3050
+P9_1_PREDECESSOR_TREE = 'f7172e24099b999f1c0c6742ff3e43b658e58469'
+P9_1_ORIGINALS = {'docs/audit-engine/AE-46-Milestone-Lineage.md': '930d4ba2654d28b82eccb329f10e78479bb78863', 'docs/audit-engine/AE-46-Operational-Improvement-Backlog.md': '560b83e1d6e9b1f67c8884240a920b6e78ac0df7', 'docs/audit-engine/AE-46-Structural-Organization-Roadmap.md': '3611dbe50c8de581786664a5f4369a978e79477d', 'tests/structural_organization/test_f2b6_cumulative_extraction_gate.py': '5513f63f6ec7b292dd103b5af787992411b5edd7'}
+P9_1_ADDITIONS = {'docs/audit-engine/AE-46-S1.21-P9.1-Stabilized-Baseline-Entry-and-Compatibility-Census-51954096303.json', 'docs/audit-engine/AE-46-S1.21-P9.1-Stabilized-Baseline-Entry-and-Compatibility-Census-51954096303.md'}
+P9_1_MANIFEST = 'docs/audit-engine/AE-46-S1.21-P9.1-Stabilized-Baseline-Entry-and-Compatibility-Census-51954096303.json'
+P9_1_MANIFEST_BLOB = 'ccc9b53e9ee28d59461801d28e90661dac848aca'
+EXPECTED_ENTRY_COUNT = 3052
 
 
 def blob_id(data):
@@ -3225,7 +3230,20 @@ def r4_2a_inverse_engine(raw):
     return restored
 
 
+def p9_1_predecessor_rows(rows):
+    by_path = {p: oid for p,mode,oid in rows}
+    assert len(by_path) == len(rows)
+    assert by_path.get(P9_1_MANIFEST) == P9_1_MANIFEST_BLOB
+    restored = restore_rows(rows, P9_1_ORIGINALS, P9_1_ADDITIONS)
+    assert git_tree(restored) == P9_1_PREDECESSOR_TREE
+    return restored
+
+
 def p8_4_predecessor_rows(rows):
+    return p8_4_restore_predecessor_rows(p9_1_predecessor_rows(rows))
+
+
+def p8_4_restore_predecessor_rows(rows):
     by_path = {p: oid for p,mode,oid in rows}
     assert len(by_path) == len(rows)
     assert by_path.get(P8_4_MANIFEST) == P8_4_MANIFEST_BLOB
@@ -3872,6 +3890,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("p9_1_reconstructed_accepted_p8_4_tree", P9_1_PREDECESSOR_TREE)
     record_testsuite_property("p8_4_reconstructed_accepted_p8_3a_tree", P8_4_PREDECESSOR_TREE)
     record_testsuite_property("p8_3a_reconstructed_failed_p8_3_tree", P8_3A_PREDECESSOR_TREE)
     record_testsuite_property("p8_3_reconstructed_accepted_p8_2c_tree", P8_3_PREDECESSOR_TREE)
@@ -5828,11 +5847,11 @@ def test_p8_4_bounded_consolidation_and_metadata_isolation(tmp_path, record_test
     assert blob_id(raw)==P8_4_MANIFEST_BLOB
     m=json.loads(raw)
     assert m["schema"]=="ae46/p8.4/bounded-consolidation-closure-assessment/v1"
-    rows=tree_rows()
-    predecessor=p8_4_predecessor_rows(rows)
+    rows=p9_1_predecessor_rows(tree_rows())
+    predecessor=p8_4_restore_predecessor_rows(rows)
     current={p:oid for p,mode,oid in rows}
     previous={p:oid for p,mode,oid in predecessor}
-    assert len(rows)==EXPECTED_ENTRY_COUNT==3050 and len(predecessor)==3048
+    assert len(rows)==3050 and len(predecessor)==3048
     assert git_tree(predecessor)==m["accepted_p8_3a"]["tree"]==P8_4_PREDECESSOR_TREE
     assert m["delta"]["originals"]==P8_4_ORIGINALS and set(m["delta"]["additions"])==P8_4_ADDITIONS
     assert set(previous)<=set(current)
@@ -6038,7 +6057,7 @@ def test_p8_4_bounded_consolidation_and_metadata_isolation(tmp_path, record_test
                 [[p,mode,"a"*40 if p==P8_4_MANIFEST else oid] for p,mode,oid in rows],
                 rows+[next(r for r in rows if r[0]==P8_4_MANIFEST)]):
         with pytest.raises(AssertionError):
-            p8_4_predecessor_rows(bad)
+            p8_4_restore_predecessor_rows(bad)
     record_testsuite_property("p8_4_bounded_consolidation_and_metadata_isolation",json.dumps({
         "source":git(ROOT,"rev-parse","HEAD").decode().strip(),
         "accepted_predecessor_tree":P8_4_PREDECESSOR_TREE,"manifest_pins":m["previous_manifest_pins"],
@@ -6053,3 +6072,226 @@ def test_p8_4_bounded_consolidation_and_metadata_isolation(tmp_path, record_test
         "historical_python":1465,"qualification_status":m["qualification_status"],
         "residual_status":m["residual_status"],"authority":"HOLD",
         "closure_candidate_only":True,"production_activation":False},sort_keys=True))
+
+
+def p9_1_read_objects(rows, limits):
+    """Read each unique Git object exactly once; size-check before allocating."""
+    from io import BytesIO
+    ids=sorted({oid for _,_,oid in rows})
+    assert len(rows)<=limits["entries"]
+    request=("\n".join(ids)+"\n").encode("ascii")
+    sizes=git(ROOT,"cat-file","--batch-check",data=request).decode("ascii").splitlines()
+    assert len(sizes)==len(ids)
+    expected={}
+    for oid,line in zip(ids,sizes):
+        actual,kind,size=line.split()
+        assert actual==oid and kind=="blob"
+        n=int(size)
+        assert 0<=n<=limits["blob_bytes"]
+        expected[oid]=n
+    assert sum(expected.values())<=limits["total_bytes"]
+    stream=BytesIO(git(ROOT,"cat-file","--batch",data=request))
+    objects={}
+    for oid in ids:
+        header=stream.readline().decode("ascii").rstrip("\n")
+        assert header==f"{oid} blob {expected[oid]}"
+        data=stream.read(expected[oid])
+        assert len(data)==expected[oid] and stream.read(1)==b"\n"
+        assert blob_id(data)==oid
+        objects[oid]=data
+    assert stream.read()==b""
+    return objects
+
+
+def p9_1_reference_signals(data, tokens):
+    """Byte-level substring signals, including opaque formats, not resolved callers."""
+    try:
+        text=data.decode("utf-8")
+        textual="\0" not in text
+    except UnicodeDecodeError:
+        textual=False
+    hits={}
+    for token in tokens:
+        needle=token.encode("ascii")
+        count=data.count(needle)
+        if count:
+            # Report exact counts; cap only the preview lines, never the counts.
+            # No line interpretation for opaque data.
+            lines=[]
+            if textual:
+                offset=0
+                for _ in range(min(count,12)):
+                    pos=data.index(needle,offset)
+                    lines.append(data.count(b"\n",0,pos)+1)
+                    offset=pos+len(needle)
+            hits[token]={"count":count,"first_occurrence_lines":lines,
+                         "line_preview_truncated":textual and count>12}
+    return ("utf8_text" if textual else "opaque_bytes"),hits
+
+
+def p9_1_imports(data,path):
+    from importlib.util import resolve_name
+    tree=ast.parse(data,filename=path)
+    package=path.removesuffix(".py").replace("/",".").rsplit(".",1)[0]
+    imports=[]
+    for node in ast.walk(tree):
+        if isinstance(node,ast.Import):
+            imports.extend(a.name for a in node.names)
+        elif isinstance(node,ast.ImportFrom):
+            imports.append(resolve_name("."*node.level+(node.module or ""),package)
+                           if node.level else node.module)
+    return sorted(set(imports))
+
+
+def test_p9_1_stabilized_baseline_ownership_and_compatibility_census(record_testsuite_property):
+    """Source-bound P9 entry; a scan is not permission to remove or relocate."""
+    from collections import Counter
+    raw=(ROOT/P9_1_MANIFEST).read_bytes()
+    assert blob_id(raw)==P9_1_MANIFEST_BLOB
+    m=json.loads(raw)
+    assert m["schema"]=="ae46/p9.1/stabilized-baseline-entry/v1"
+    rows=tree_rows()
+    previous=p9_1_predecessor_rows(rows)
+    current={p:(mode,oid) for p,mode,oid in rows}
+    prior={p:(mode,oid) for p,mode,oid in previous}
+    assert len(rows)==EXPECTED_ENTRY_COUNT==m["expected"]["leaves"]==3052
+    assert len(previous)==m["accepted_p8_4"]["leaves"]==3050
+    assert m["delta"]["originals"]==P9_1_ORIGINALS
+    assert set(m["delta"]["additions"])==P9_1_ADDITIONS
+    assert set(prior)<=set(current) and set(current)-set(prior)==P9_1_ADDITIONS
+    assert {p for p in prior if prior[p]!=current[p]}==set(P9_1_ORIGINALS)
+    assert {p for p in current if p.endswith((".py",".pyi"))}=={p for p in prior if p.endswith((".py",".pyi"))}
+    assert sum(p.endswith((".py",".pyi")) for p in current)==1471
+    assert sum(p.startswith("tests/") and p.endswith(".py") and
+               (Path(p).name.startswith("test_") or Path(p).name.endswith("_test.py")) for p in current)==510
+    accepted=m["accepted_p8_4"]
+    assert accepted["commit"]=="e0f2995c3d7650775332a19cbf1e47a7cc056050"
+    assert accepted["run"]==51954096303 and accepted["artifact"]==17914384242
+    assert accepted["archive_independently_verified"] and accepted["tree"]==git_tree(previous)
+    assert accepted["targeted"]==3779 and accepted["independent"]==60 and accepted["steps"]==16
+    assert accepted["properties"]==2996 and accepted["python"]=="3.11.18" and not accepted["regression_requested"]
+    for k,value in m["accepted_receipts"].items():
+        assert hashlib.sha256(value.encode()).hexdigest()==m["accepted_property_hashes"][k]
+    closure=json.loads(m["accepted_receipts"]["p8_4_bounded_consolidation_and_metadata_isolation"])
+    assert closure["source"]==accepted["commit"] and closure["with_without_exact_equality"]
+    assert closure["distinct_unchanged_source_pins"]==425 and closure["negative_tree_controls"]==4
+    assert closure["asset_free_result"]["directed_topologies"]==512
+    assert closure["asset_free_result"]["independent_root_walks"]==1536
+    prov=closure["asset_free_result"]["import_provenance"]
+    assert prov["python_version"]=="3.11.18" and len(prov["negative_controls"])==11
+    assert not prov["foreign_loaded"] and not prov["blocklist_relaxed"]
+    assert len(prov["blocked_stdlib_probes"])==1 and prov["blocked_stdlib_probes"][0]["source_line"]==60
+    assert prov["blocked_stdlib_probes"][0]["action"]=="blocked"
+    assert m["accepted_receipts"]["p8_4_reconstructed_accepted_p8_3a_tree"]==P8_4_PREDECESSOR_TREE
+    assert json.loads(m["accepted_receipts"]["p8_3_current_mutation_population"])["tree"]==P9_1_PREDECESSOR_TREE
+    pin=m["previous_manifest"]
+    assert pin=={"path":P8_4_MANIFEST,"blob":P8_4_MANIFEST_BLOB}
+    assert prior[pin["path"]]==current[pin["path"]]==("100644",pin["blob"])
+    assert m["qualification_status"]==closure["qualification_status"]
+    assert m["residual_status"]==closure["residual_status"]
+    assert m["decision"]["P8"]=="CLOSED_BOUNDED_QUALIFIED"
+    assert m["decision"]["P9"]=="ENTRY_CENSUS_CI_PENDING"
+    assert m["decision"]["P7_overall_exit"]=="NOT_ESTABLISHED"
+    assert m["decision"]["OI10"]=="OPEN" and m["decision"]["authority"]=="HOLD"
+    assert not any(v for k,v in m["decision"].items() if k.endswith("_authorized"))
+    assert not m["decision"]["global_caller_closure"] and not m["decision"]["supervisor_implemented"]
+
+    # All tracked paths, including formats excluded from earlier F1 lexical
+    # census, receive an exact content read. Bound sizes before reading.
+    limits=m["scan_limits"]
+    assert limits=={"entries":20000,"blob_bytes":4194304,"total_bytes":134217728}
+    data=p9_1_read_objects(rows,limits)
+    for p,oid in m["review_source_pins"].items():
+        assert prior[p]==current[p] and current[p][1]==oid==blob_id(data[oid])
+    assert b"__pycache__/" in data[current[".gitignore"][1]].splitlines()
+    assert b"*.py[cod]" in data[current[".gitignore"][1]].splitlines()
+    inventory=m["ownership_inventory"]
+    declared={r["path"]:r for r in inventory}
+    actual={p for p in current if p.startswith(("audit_engine/","graph_engine/"))}
+    assert len(declared)==len(inventory)==len(actual)==442 and set(declared)==actual
+    assert sum(p.startswith("audit_engine/") for p in actual)==425
+    assert sum(p.startswith("graph_engine/") for p in actual)==17
+    assert m["role_labels_provisional"]
+    roles=Counter()
+    imports={}
+    for path,r in declared.items():
+        assert prior[path]==current[path] and current[path][1]==r["blob"]
+        assert r["disposition"] in {"retain_current_owner","retain_pending_review"}
+        assert r["owner"] in {"audit_engine","graph_engine","repository_hygiene"}
+        assert r["role_candidate"]
+        roles[r["role_candidate"]]+=1
+        if r["kind"]=="python":
+            assert path.endswith(".py") and r["owner"]==path.split("/")[0]
+            imports[path]=p9_1_imports(data[r["blob"]],path)
+            assert imports[path]==r["imports"],path
+        else:
+            assert not path.endswith(".py")
+    assert len(imports)==393
+    direct=sorted(p for p,ii in imports.items() if p.startswith("audit_engine/") and
+                  any(i.split(".")[0]=="graph_engine" for i in ii))
+    roots=sorted({i.split(".")[0] for p,ii in imports.items() if p.startswith("graph_engine/") for i in ii})
+    assert direct==m["direct_audit_importers"] and len(direct)==11
+    assert roots==m["graph_import_roots"] and "audit_engine" not in roots
+
+    caches=m["cache_candidates"]
+    assert len(caches)==7 and {r["path"] for r in caches}=={p for p in current if p.endswith(".pyc")}
+    assert sum(r["path"].startswith("audit_engine/") for r in caches)==5
+    cache_headers={}
+    import importlib.util
+    for cache in caches:
+        p=cache["path"]; source=cache["source_path"]
+        assert cache["disposition"]=="candidate_only_no_deletion"
+        assert current[p]==prior[p] and current[p][1]==cache["blob"]
+        assert current[source]==prior[source] and current[source][1]==cache["source_blob"]
+        assert "/__pycache__/" in p and source.endswith(".py")
+        b=data[cache["blob"]]
+        assert len(b)>=16 and b[2:4]==b"\r\n"
+        cache_headers[p]={"magic_hex":b[:4].hex(),"matches_current_interpreter":b[:4]==importlib.util.MAGIC_NUMBER,
+                          "flags":int.from_bytes(b[4:8],"little"),"source":source}
+    for dist in m["actual_distribution_receipt"].values():
+        assert not dist["compiled_or_cache_members"] and dist["candidates_absent"]
+    assert m["legacy_metadata"]==closure["asset_disposition"]
+    candidates=[*m["legacy_metadata"],*(r["path"] for r in caches),*m["compatibility_module_candidates"]]
+    for path in candidates:
+        assert current[path]==prior[path]
+    tokens={"__pycache__",".pyc","impact_profiles","impact_schema.json","GE-03.yaml"}
+    for path in candidates:
+        tokens.add(path)
+        tokens.add(Path(path).name)
+        if path.endswith(".py"):
+            tokens.add(path.removesuffix(".py").replace("/","."))
+    # Whole-repository byte scan; generated evidence/qualification references
+    # are not silently discarded and never interpreted as executable uses.
+    formats=Counter(); hits=[]; occurrences=Counter(); total=0
+    for path,mode,oid in rows:
+        b=data[oid]; total+=len(b)
+        fmt,signals=p9_1_reference_signals(b,sorted(tokens))
+        formats[fmt]+=1
+        if signals:
+            hits.append({"path":path,"blob":oid,"format":fmt,"signals":signals})
+            occurrences.update({k:v["count"] for k,v in signals.items()})
+    assert sum(formats.values())==len(rows) and len(data)==len({oid for _,_,oid in rows})
+    assert all(v>0 for v in occurrences.values())
+    assert any(h["path"]==".gitignore" and "__pycache__" in h["signals"] for h in hits)
+    for path in (P9_1_MANIFEST,P8_4_MANIFEST,"pyproject.toml","MANIFEST.in"):
+        assert any(h["path"]==path for h in hits)
+    fmt,signals=p9_1_reference_signals(b"\x00\xffimpact_schema.json",["impact_schema.json"])
+    assert fmt=="opaque_bytes" and signals["impact_schema.json"]=={"count":1,"first_occurrence_lines":[],"line_preview_truncated":False}
+    fmt,signals=p9_1_reference_signals(b"x\n"+b"GE-03.yaml\n"*13,["GE-03.yaml","absent"])
+    assert fmt=="utf8_text" and signals=={"GE-03.yaml":{"count":13,"first_occurrence_lines":list(range(2,14)),"line_preview_truncated":True}}
+    for bad in ([r for r in rows if r[0]!=P9_1_MANIFEST],
+                rows+[["docs/audit-engine/undeclared_p91.md","100644","a"*40]],
+                [[p,mode,"a"*40 if p==P9_1_MANIFEST else oid] for p,mode,oid in rows],
+                rows+[next(r for r in rows if r[0]==P9_1_MANIFEST)]):
+        with pytest.raises(AssertionError):
+            p9_1_predecessor_rows(bad)
+    record_testsuite_property("p9_1_stabilized_baseline_ownership_and_compatibility_census",json.dumps({
+        "source":git(ROOT,"rev-parse","HEAD").decode().strip(),"current_tree":git_tree(rows),
+        "accepted_p8_4_tree":P9_1_PREDECESSOR_TREE,"accepted_run":accepted["run"],"entry_count":len(rows),
+        "unique_blobs":len(data),"unique_bytes":sum(len(b) for b in data.values()),"path_bytes":total,
+        "formats":dict(formats),"ownership_paths":len(inventory),"role_candidates":dict(roles),"source_imports_replayed":len(imports),
+        "direct_audit_importers":direct,"graph_import_roots":roots,"cache_candidates":cache_headers,
+        "reference_tokens":sorted(tokens),"reference_counts":dict(occurrences),"reference_hits":hits,
+        "scan_kind":"literal byte signals across all tracked blobs; not resolved references",
+        "negative_tree_controls":4,"reference_signal_controls":2,"decision":m["decision"],
+        "qualification_status":m["qualification_status"],"residual_status":m["residual_status"]},sort_keys=True))
