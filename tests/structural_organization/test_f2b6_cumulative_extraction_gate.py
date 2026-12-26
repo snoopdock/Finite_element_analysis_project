@@ -3128,7 +3128,12 @@ P10_0_ORIGINALS = {'tests/structural_organization/test_f2b6_cumulative_extractio
 P10_0_ADDITIONS = {'docs/audit-engine/AE-46-S1.22-P10.0-P9-Acceptance-and-Residual-Migration-Qualification-51979738952.md', 'docs/audit-engine/AE-46-S1.22-P10.0-P9-Acceptance-and-Residual-Migration-Qualification-51979738952.json'}
 P10_0_MANIFEST = 'docs/audit-engine/AE-46-S1.22-P10.0-P9-Acceptance-and-Residual-Migration-Qualification-51979738952.json'
 P10_0_MANIFEST_BLOB = 'f44e377b8b6b5e73d2ceee15a8b674b71f1b1134'
-EXPECTED_ENTRY_COUNT = 3053
+P10_1_ORIGINALS = {'tests/structural_organization/test_f2b6_cumulative_extraction_gate.py': 'd38d7ecc3fbd2574877e9d270b1a1e30b8e0abc4', 'docs/audit-engine/AE-46-Milestone-Lineage.md': '9ba4f2617076523882be2ad1a4fd4c3d51611f4a', 'docs/audit-engine/AE-46-Operational-Improvement-Backlog.md': '46595fcb1937e2e840076e66b8969d7f2aceb367', 'docs/audit-engine/AE-46-Structural-Organization-Roadmap.md': 'ec640522bcc1e81a1ea2ff9f9d2ae6718f544550'}
+P10_1_MANIFEST = 'docs/audit-engine/AE-46-S1.22-P10.1-Consumer-Ownership-and-Ordered-Occurrences-51982290149.json'
+P10_1_REPORT = 'docs/audit-engine/AE-46-S1.22-P10.1-Consumer-Ownership-and-Ordered-Occurrences-51982290149.md'
+P10_1_ADDITIONS = {P10_1_MANIFEST, P10_1_REPORT}
+P10_1_BLOB = '9ae3d00ffafaa066ff481ec18c220dd2f5799250'
+EXPECTED_ENTRY_COUNT = 3055
 
 
 def blob_id(data):
@@ -3254,7 +3259,30 @@ def r4_2a_inverse_engine(raw):
     return restored
 
 
+def p10_1_predecessor_rows(rows):
+    assert {p:h for p,mode,h in rows}.get(P10_1_MANIFEST)==P10_1_BLOB
+    restored=restore_rows(rows,P10_1_ORIGINALS,P10_1_ADDITIONS)
+    assert len(restored)==3053 and git_tree(restored)=="87040bdc064260f44afc7e423c51d0681cecfc11"
+    return restored
+
+
+def p10_1_manifest():
+    data=(ROOT/P10_1_MANIFEST).read_bytes()
+    assert blob_id(data)==P10_1_BLOB
+    return json.loads(data)
+
+
+def p10_1_parent_doc(path,rows):
+    n,old,tail=p10_1_manifest()["prefixes"][path]
+    raw=(ROOT/path).read_bytes()
+    assert blob_id(raw)=={p:h for p,mode,h in rows}[path]
+    assert hashlib.sha256(raw[:n]).hexdigest()==old and hashlib.sha256(raw[n:]).hexdigest()==tail
+    assert blob_id(raw[:n])==P10_1_ORIGINALS[path]
+    return raw[:n]
+
+
 def p10_0_predecessor_rows(rows):
+    rows=p10_1_predecessor_rows(rows)
     by_path={p:oid for p,mode,oid in rows}
     assert len(by_path)==len(rows)
     assert by_path.get(P10_0_MANIFEST)==P10_0_MANIFEST_BLOB
@@ -6531,9 +6559,9 @@ def test_p9_2_tracked_bytecode_hygiene_and_compatibility_retention(tmp_path,reco
     m=p9_2_load_manifest()
     rows=tree_rows(); previous=p9_2_predecessor_rows(rows)
     current={p:(mode,oid) for p,mode,oid in rows}; prior={p:(mode,oid) for p,mode,oid in previous}
-    assert len(rows)==EXPECTED_ENTRY_COUNT==3053 and len(previous)==3052
+    assert len(rows)==EXPECTED_ENTRY_COUNT==3055 and len(previous)==3052
     assert set(prior)-set(current)==set(P9_2_REMOVED)
-    assert set(current)-set(prior)==P9_2_ADDITIONS|P9_2A_ADDITIONS|P9_3_ADDITIONS|P10_0_ADDITIONS
+    assert set(current)-set(prior)==P9_2_ADDITIONS|P9_2A_ADDITIONS|P9_3_ADDITIONS|P10_0_ADDITIONS|P10_1_ADDITIONS
     assert {p for p in set(current)&set(prior) if current[p]!=prior[p]}==set(P9_2_ORIGINALS)|set(P9_2A_ORIGINALS)|set(P9_3_ORIGINALS)|set(P10_0_ORIGINALS)
     assert not any(p.endswith(".pyc") or "/__pycache__/" in p for p in current)
     assert {p for p in current if p.endswith((".py",".pyi"))}=={p for p in prior if p.endswith((".py",".pyi"))}
@@ -6866,8 +6894,8 @@ def test_p9_3_final_structural_organization_assessment(record_testsuite_property
     from itertools import product
     m=p9_3_load_manifest();rows=tree_rows();previous=p9_3_predecessor_rows(rows)
     current={p:(mode,oid) for p,mode,oid in rows};prior={p:(mode,oid) for p,mode,oid in previous}
-    assert len(rows)==EXPECTED_ENTRY_COUNT==3053 and len(p10_0_predecessor_rows(rows))==m["expected"]["leaves"]==3051
-    assert set(current)-set(prior)==P9_3_ADDITIONS|P10_0_ADDITIONS and set(prior)<=set(current)
+    assert len(rows)==EXPECTED_ENTRY_COUNT==3055 and len(p10_0_predecessor_rows(rows))==m["expected"]["leaves"]==3051
+    assert set(current)-set(prior)==P9_3_ADDITIONS|P10_0_ADDITIONS|P10_1_ADDITIONS and set(prior)<=set(current)
     assert {p for p in prior if prior[p]!=current[p]}==set(P9_3_ORIGINALS)|set(P10_0_ORIGINALS)
     assert all(p.startswith("docs/") or p=="tests/structural_organization/test_f2b6_cumulative_extraction_gate.py" for p in P9_3_ORIGINALS)
     for p in m["append_only_prefixes"]:assert blob_id(p9_3_parent_doc(p,rows))==prior[p][1]
@@ -7010,8 +7038,8 @@ def p10_0_load_manifest():
 
 def p10_0_parent_doc(path,rows):
     record=p10_0_load_manifest()["append_only_prefixes"][path]
-    raw=(ROOT/path).read_bytes()
-    assert blob_id(raw)=={p:oid for p,mode,oid in rows}[path]
+    raw=p10_1_parent_doc(path,rows)
+    assert blob_id(raw)=={p:oid for p,mode,oid in p10_1_predecessor_rows(rows)}[path]
     n=record["size_bytes"]
     assert 0<n<len(raw) and n<=4*1024*1024
     old=raw[:n]
@@ -7072,8 +7100,8 @@ def test_p10_0_residual_migration_qualification_entry(record_testsuite_property)
     from copy import deepcopy
     m=p10_0_load_manifest();rows=tree_rows();previous=p10_0_predecessor_rows(rows)
     current={p:(mode,oid) for p,mode,oid in rows};prior={p:(mode,oid) for p,mode,oid in previous}
-    assert len(rows)==EXPECTED_ENTRY_COUNT==m["expected"]["leaves"]==3053
-    assert set(current)-set(prior)==P10_0_ADDITIONS and set(prior)<=set(current)
+    assert len(rows)==EXPECTED_ENTRY_COUNT==3055 and len(p10_1_predecessor_rows(rows))==m["expected"]["leaves"]==3053
+    assert set(current)-set(prior)==P10_0_ADDITIONS|P10_1_ADDITIONS and set(prior)<=set(current)
     assert {p for p in prior if prior[p]!=current[p]}==set(P10_0_ORIGINALS)
     for p in m["append_only_prefixes"]:assert blob_id(p10_0_parent_doc(p,rows))==prior[p][1]
     a=m["accepted_p9_3"]
@@ -7171,3 +7199,157 @@ def test_p10_0_residual_migration_qualification_entry(record_testsuite_property)
         "qualification_count":10,"residual_count":13,"family_count":9,"behavioral_properties":37,"reconciled_links":57,
         "asymmetries":m["asymmetries"],"current_seam":seam,"decision":m["decision"],"next":m["next"],
         "negative_obligation_controls":len(controls),"negative_tree_controls":4,"negative_seam_controls":2},sort_keys=True))
+
+
+def p10_1_consumer_probe():
+    from copy import deepcopy
+    from unittest.mock import patch
+    from audit_engine.semantic_audit.graph.service import SemanticGraphAnalysisService
+    from audit_engine.semantic_audit.graph.queries import GraphQuery, QueryType
+    from graph_engine.model.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge
+    from graph_engine.model.versioned_snapshot import SnapshotRegistry, SnapshotRefusal, encode_working_graph
+    from graph_engine.algorithms import bounded_traversal as kernel
+
+    graph = SemanticGraph([SemanticNode(k, "item") for k in "ABC"], [
+        SemanticEdge("A", target, "LINK", {"value": [value]})
+        for target, value in (("C", None), ("B", True), ("B", True), ("B", 1), ("B", 1.0))
+    ])
+    query = GraphQuery("p101", QueryType.STRUCTURAL, ("A",))
+    raw = encode_working_graph(graph)
+    owner = SnapshotRegistry().open("p101", raw)
+    snap = owner.capture()
+    token, detached = owner.checkout()
+    assert token is snap.version and encode_working_graph(detached) == raw
+    assert snap.occurrences == tuple((token, i) for i in range(5))
+    assert detached.edges[1] == detached.edges[2] and detached.edges[1] is not detached.edges[2]
+    assert detached.edges[1].attributes["value"] is not graph.edges[1].attributes["value"]
+    expected = [(1,"B","true"), (2,"B","true"), (3,"B","1"), (4,"B","1.0"), (0,"C","null")]
+
+    def run(source, corrupt=False, mutate=False):
+        service = SemanticGraphAnalysisService(source)
+        engine = service.engine
+        canonical = engine.graph
+        assert engine._caller_graph is source and canonical is engine.traversal_engine.graph
+        assert canonical is not source and encode_working_graph(canonical) == raw
+        assert canonical.edges[1].attributes["value"] is not source.edges[1].attributes["value"]
+        ordinal = {id(edge): i for i,edge in enumerate(canonical.edges)}
+        assert len(ordinal) == 5
+        drive = kernel.drive
+        seen = []
+
+        def observe(root, depth, steps, visited, provider, effect):
+            assert (root, depth) == ("A", 1)
+            def examine(pending, edge):
+                i = ordinal[id(edge)]
+                assert type(pending.token) is int and pending.token == i
+                assert pending.current == "A" and pending.depth == 1
+                seen.append((i, pending.neighbor, json.dumps(edge.attributes["value"][0])))
+                return effect(pending, edge)
+            state = drive(root, depth, steps, visited, provider, examine)
+            assert state.stop_reason is None and state.examined == 5
+            observed = [s.incidence.token for s in state.steps]
+            if corrupt:
+                observed[1] = observed[0]
+            if observed != [1,2,3,4,0] or seen != expected:
+                raise ValueError("occurrence mismatch")
+            if mutate:
+                source.edges[0].attributes["value"].append("changed")
+            return state
+
+        try:
+            with patch.object(kernel, "drive", observe):
+                if corrupt or mutate:
+                    with pytest.raises(ValueError if corrupt else RuntimeError) as error:
+                        service.analyze(query)
+                    assert str(error.value) == ("occurrence mismatch" if corrupt else "canonical_graph_changed:after_analysis")
+                    assert seen == expected and len(service.memory) == 0
+                    return
+                result = service.analyze(query)
+            assert seen == expected and len(service.memory) == 1
+            assert result.discovered_entities == ("B","C") and len(result.evidence) == 4
+            assert result.source_entities == ("A",) and result.query_id == "p101"
+            assert encode_working_graph(source) == encode_working_graph(canonical) == raw
+            return result
+        finally:
+            engine.close()
+
+    baseline = SemanticGraphAnalysisService(graph)
+    try:
+        unobserved = baseline.analyze(query)
+    finally:
+        baseline.engine.close()
+    original = run(graph)
+    assert original == unobserved
+    checked = run(detached)
+    assert original == checked and original.to_dict() == checked.to_dict()
+    assert json.dumps(original.to_dict(), sort_keys=True) == json.dumps(checked.to_dict(), sort_keys=True)
+    run(deepcopy(graph), corrupt=True)
+    run(deepcopy(graph), mutate=True)
+    detached.edges[1].attributes["value"].append("private")
+    assert detached.edges[2].attributes["value"] == [True]
+    assert owner.capture() is snap and encode_working_graph(graph) == raw
+    invalid = deepcopy(graph)
+    invalid.edges[0].attributes["value"] = {1,2}
+    with pytest.raises(SnapshotRefusal):
+        encode_working_graph(invalid)
+    foreign = SnapshotRegistry().open("p101", raw).capture().version
+    assert foreign == token and foreign is not token
+    with pytest.raises(SnapshotRefusal):
+        owner.commit(foreign, 1, raw)
+    assert owner.capture() is snap
+    reordered = deepcopy(graph)
+    reordered.edges.reverse()
+    changed = encode_working_graph(reordered)
+    assert changed != raw
+    current = owner.commit(token, 1, changed)
+    with pytest.raises(SnapshotRefusal):
+        owner.commit(token, 2, raw)
+    assert owner.capture() is current and snap.raw == raw
+    # Characterize the existing order-insensitive guard separately from ordered admission.
+    def review(source, expected_version):
+        if owner.capture().version is not expected_version:
+            raise SnapshotRefusal("version mismatch")
+        if encode_working_graph(source) != owner.capture().raw:
+            raise SnapshotRefusal("ordered input mismatch")
+        return SemanticGraphAnalysisService(source)
+
+    for source, version in ((graph, current.version), (reordered, token), (graph, foreign)):
+        with pytest.raises(SnapshotRefusal):
+            review(source, version)
+    service = review(reordered, current.version)
+    try:
+        reordered.edges.reverse()
+        assert encode_working_graph(reordered) != encode_working_graph(service.engine.graph)
+        legacy = service.analyze(query)
+        assert legacy.graph_fingerprint == original.graph_fingerprint
+        assert len(service.memory) == 1
+    finally:
+        service.engine.close()
+    return {"ordinals":[v[0] for v in expected], "evidence_records":len(original.evidence),
+            "discovered":list(original.discovered_entities), "stop_reason":None,
+            "result_sha256":hashlib.sha256(json.dumps(original.to_dict(),sort_keys=True).encode()).hexdigest(),
+            "order_only_source_change":"LEGACY_ACCEPTED", "ordered_change_detected":True,
+            "kernel_tokens":"LOCAL_ORDINAL_ONLY", "activation":"HOLD"}
+
+
+def test_p10_1_consumer_ownership_and_ordered_occurrences(record_testsuite_property):
+    rows = tree_rows()
+    previous = p10_1_predecessor_rows(rows)
+    m = p10_1_manifest()
+    assert m["originals"] == P10_1_ORIGINALS and m["authority"] == "HOLD"
+    assert len(rows) == EXPECTED_ENTRY_COUNT == m["expected"][2] == 3055
+    assert blob_id((ROOT/P10_1_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_1_REPORT]
+    receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
+    assert receipt["current_tree"] == git_tree(previous)
+    assert receipt["source"] == m["accepted"]["source_commit_sha"] == "dca08429f8b76a1da1614584d3f9c0b974db353f"
+    assert m["accepted"]["github_run_id"] == "51982290149"
+    assert receipt["next"]["contracts"] == ["C01", "C02"]
+    assert receipt["reconciled_links"] == 57 and receipt["decision"]["authority"] == "HOLD"
+    assert [receipt["negative_"+k+"_controls"] for k in ("obligation","tree","seam")] == [9,4,2]
+    observation = p10_1_consumer_probe()
+    record_testsuite_property("p10_1_consumer_ownership_and_ordered_occurrences", json.dumps({
+        "source": git(ROOT,"rev-parse","HEAD").decode().strip(), "current_tree":git_tree(rows),
+        "accepted":m["accepted"], "prior_sha256":m["previous"]["sha256"],
+        "observation":observation, "scope":"reference_one_hop", "atomic_publication":False,
+        "qualification_status":receipt["qualification_status"], "residual_status":receipt["residual_status"],
+        "other_residuals":receipt["other_residuals"], "OI10":"OPEN", "authority":"HOLD"}, sort_keys=True))
