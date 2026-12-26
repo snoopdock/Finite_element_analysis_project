@@ -3094,7 +3094,12 @@ P8_3A_ORIGINALS = {'tests/structural_organization/test_f2b6_cumulative_extractio
 P8_3A_ADDITIONS = {'docs/audit-engine/AE-46-S1.21-P8.3a-Runtime-Import-Provenance-Correction-51942892221.json', 'docs/audit-engine/AE-46-S1.21-P8.3a-Runtime-Import-Provenance-Correction-51942892221.md'}
 P8_3A_MANIFEST = 'docs/audit-engine/AE-46-S1.21-P8.3a-Runtime-Import-Provenance-Correction-51942892221.json'
 P8_3A_MANIFEST_BLOB = 'c0204e45674604e87dd7f2633248781aaf31a01f'
-EXPECTED_ENTRY_COUNT = 3048
+P8_4_PREDECESSOR_TREE = '653d5abd8151e4e2f49ca8db59bb988b382b7e11'
+P8_4_ORIGINALS = {'tests/structural_organization/test_f2b6_cumulative_extraction_gate.py': '19bfb4d8fb3935a2bf497df871d362a8680514f2', 'docs/audit-engine/AE-46-Milestone-Lineage.md': 'd26091df7b36741c2a81a9f950de5b77a4b55ebd', 'docs/audit-engine/AE-46-Structural-Organization-Roadmap.md': '24c165ce353e3501398e7ba6c3f40606a883a2d2', 'docs/audit-engine/AE-46-Operational-Improvement-Backlog.md': 'd9c615d8766519765824a931bc078ee5c632b973'}
+P8_4_ADDITIONS = {'docs/audit-engine/AE-46-S1.21-P8.4-Bounded-Consolidation-and-Closure-Assessment-51950817004.json', 'docs/audit-engine/AE-46-S1.21-P8.4-Bounded-Consolidation-and-Closure-Assessment-51950817004.md'}
+P8_4_MANIFEST = 'docs/audit-engine/AE-46-S1.21-P8.4-Bounded-Consolidation-and-Closure-Assessment-51950817004.json'
+P8_4_MANIFEST_BLOB = 'c5b3e7b991279548cf12ad4dfbd067d994d0c7a3'
+EXPECTED_ENTRY_COUNT = 3050
 
 
 def blob_id(data):
@@ -3220,7 +3225,17 @@ def r4_2a_inverse_engine(raw):
     return restored
 
 
+def p8_4_predecessor_rows(rows):
+    by_path = {p: oid for p,mode,oid in rows}
+    assert len(by_path) == len(rows)
+    assert by_path.get(P8_4_MANIFEST) == P8_4_MANIFEST_BLOB
+    restored = restore_rows(rows, P8_4_ORIGINALS, P8_4_ADDITIONS)
+    assert git_tree(restored) == P8_4_PREDECESSOR_TREE
+    return restored
+
+
 def p8_3a_predecessor_rows(rows):
+    rows = p8_4_predecessor_rows(rows)
     by_path = {p: oid for p,mode,oid in rows}
     assert len(by_path) == len(rows)
     assert by_path.get(P8_3A_MANIFEST) == P8_3A_MANIFEST_BLOB
@@ -3857,6 +3872,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("p8_4_reconstructed_accepted_p8_3a_tree", P8_4_PREDECESSOR_TREE)
     record_testsuite_property("p8_3a_reconstructed_failed_p8_3_tree", P8_3A_PREDECESSOR_TREE)
     record_testsuite_property("p8_3_reconstructed_accepted_p8_2c_tree", P8_3_PREDECESSOR_TREE)
     record_testsuite_property("p8_2c_reconstructed_accepted_p8_2b1_tree", P8_2C_PREDECESSOR_TREE)
@@ -5645,10 +5661,12 @@ def test_p8_3_independent_graph_consumer(tmp_path, record_testsuite_property):
     assert blob_id(correction_raw)==P8_3A_MANIFEST_BLOB
     correction=json.loads(correction_raw)
     assert correction["schema"]=="ae46/p8.3a/runtime-import-provenance/v1"
+    corrected=p8_4_predecessor_rows(rows)
     failed=p8_3a_predecessor_rows(rows)
     prior=p8_3_predecessor_rows(rows)
     previous={p:oid for p,mode,oid in prior}
     failed_map={p:oid for p,mode,oid in failed}
+    corrected_map={p:oid for p,mode,oid in corrected}
     current={p:oid for p,mode,oid in rows}
     assert len(failed)==3046 and git_tree(failed)==P8_3A_PREDECESSOR_TREE
     assert correction["failed_p8_3"]["tree"]==P8_3A_PREDECESSOR_TREE
@@ -5659,8 +5677,8 @@ def test_p8_3_independent_graph_consumer(tmp_path, record_testsuite_property):
     assert correction["delta"]["originals"]==P8_3A_ORIGINALS
     assert set(correction["delta"]["additions"])==P8_3A_ADDITIONS
     assert correction["p8_3_manifest"]=={"path":P8_3_MANIFEST,"blob":P8_3_MANIFEST_BLOB}
-    assert {p for p in current if p not in failed_map}==P8_3A_ADDITIONS
-    assert {p for p in failed_map if failed_map[p]!=current[p]}==set(P8_3A_ORIGINALS)
+    assert {p for p in corrected_map if p not in failed_map}==P8_3A_ADDITIONS
+    assert {p for p in failed_map if failed_map[p]!=corrected_map[p]}==set(P8_3A_ORIGINALS)
     assert correction["graph_package_pins"]==m["graph_package_pins"]
     assert correction["fixture_pins"]==m["fixture_pins"]
     assert correction["qualification_status"]==m["qualification_status"]
@@ -5801,3 +5819,237 @@ def test_p8_3_independent_graph_consumer(tmp_path, record_testsuite_property):
         "current_test_modules":510,"negative_tree_controls":4,
         "accepted_inventory_receipts":receipts,"residual_asset_boundary":m["residual_asset_boundary"],
         "production_supervisor":False,"production_activation":False,"authority":"HOLD"},sort_keys=True))
+
+
+def test_p8_4_bounded_consolidation_and_metadata_isolation(tmp_path, record_testsuite_property):
+    """Bounded P8 closure assessment, not P9 or production activation."""
+    import tomllib
+    raw=(ROOT/P8_4_MANIFEST).read_bytes()
+    assert blob_id(raw)==P8_4_MANIFEST_BLOB
+    m=json.loads(raw)
+    assert m["schema"]=="ae46/p8.4/bounded-consolidation-closure-assessment/v1"
+    rows=tree_rows()
+    predecessor=p8_4_predecessor_rows(rows)
+    current={p:oid for p,mode,oid in rows}
+    previous={p:oid for p,mode,oid in predecessor}
+    assert len(rows)==EXPECTED_ENTRY_COUNT==3050 and len(predecessor)==3048
+    assert git_tree(predecessor)==m["accepted_p8_3a"]["tree"]==P8_4_PREDECESSOR_TREE
+    assert m["delta"]["originals"]==P8_4_ORIGINALS and set(m["delta"]["additions"])==P8_4_ADDITIONS
+    assert set(previous)<=set(current)
+    assert set(current)-set(previous)==P8_4_ADDITIONS
+    assert {p for p in previous if previous[p]!=current[p]}==set(P8_4_ORIGINALS)
+    assert {p:oid for p,oid in current.items() if p.endswith((".py",".pyi")) and p not in P8_4_ORIGINALS}=={
+        p:oid for p,oid in previous.items() if p.endswith((".py",".pyi")) and p not in P8_4_ORIGINALS}
+    assert sum(p.endswith((".py",".pyi")) for p in current)==1471
+    assert sum(p.startswith("tests/") and p.endswith(".py") and
+               (Path(p).name.startswith("test_") or Path(p).name.endswith("_test.py")) for p in current)==510
+    stage=m["accepted_p8_3a"]
+    assert stage["commit"]=="b65f279868fbc512cad55a97518c2df11a10292d"
+    assert stage["archive_independently_verified"] and stage["targeted"]==3778 and stage["properties"]==2994
+    assert stage["independent"]==60 and stage["steps"]==16 and stage["python"]=="3.11.18"
+    assert not stage["regression_requested"]
+    manifests={}
+    for name,pin in m["previous_manifest_pins"].items():
+        path,oid=pin["path"],pin["blob"]
+        data=(ROOT/path).read_bytes()
+        assert previous[path]==current[path]==oid==blob_id(data)
+        manifests[name]=json.loads(data)
+    assert set(manifests)=={"P8.0","P8.1","P8.1a","P8.2a","P8.2b","P8.2b.1","P8.2c","P8.3","P8.3a"}
+    p80,p81,p81a,p82a,p82b,p82b1,p82c,p83,p83a=(manifests[k] for k in (
+        "P8.0","P8.1","P8.1a","P8.2a","P8.2b","P8.2b.1","P8.2c","P8.3","P8.3a"))
+    baseline=m["verified_p8_0_archive"]
+    assert baseline["commit"]==p81["baseline"]["commit"]
+    assert baseline["tree"]==p81["baseline"]["tree"]==P8_1_PREDECESSOR_TREE
+    assert baseline["artifact_sha256"]==p81["baseline"]["artifact_digest"].removeprefix("sha256:")
+    assert baseline["archive_independently_verified"] and baseline["targeted"]==3768
+    p80_receipts=m["p8_0_archive_properties"]
+    assert p80_receipts["p8_0_reconstructed_p7_consolidation_tree"]==P8_0_PREDECESSOR_TREE
+    assert json.loads(p80_receipts["p8_0_isolated_graph_engine"])["audit_absent"] is True
+    assert json.loads(p80_receipts["p8_0_backend_selection_boundary"])["native_execution"] is False
+    assert m["accepted_stage_receipts"]=={
+        "P8.0":baseline,"P8.1a":p82a["accepted_p8_1"],"P8.2a":p82b["accepted_p8_2a"],
+        "P8.2b.1":p82c["accepted_p8_2b1"],"P8.2c":p83["accepted_p8_2c"],"P8.3a":stage}
+    assert m["failed_stage_receipts"]=={
+        "P8.1":p81a["prior_run"],"P8.2b-central":p82b1["failed_central"],"P8.3":p83a["failed_p8_3"]}
+    assert m["native_receipts"]=={**p83["prior_native_receipts"],"snap-worker":p83["native_snap_receipt"]}
+    assert p82b1["native_receipts"]==p83["prior_native_receipts"]
+    assert p82b1["source_bridge"]["native_credit_on_corrected_source"] is False
+    assert all(v["source"]==p82b1["source_bridge"]["native_execution_source"]
+               and v["tests"]==v["properties"]==20 and v["native_credit"]
+               for v in p83["prior_native_receipts"].values())
+    assert p83["native_snap_receipt"]["source"]==p83["accepted_p8_2c"]["commit"]
+    assert p83["native_snap_receipt"]["tests"]==p83["native_snap_receipt"]["properties"]==21
+    assert not p83["native_snap_receipt"]["native_scc_claim"]
+    scope=m["scope"]
+    assert set(scope["public_consumer_routes"])==set(p81["routes"])=={"reference","networkx","scipy"}
+    assert scope["route_selection_not_performance_ranking"] is True
+    assert set(scope["direct_candidate_modules"])==set(p81["direct_call_candidates"])
+    assert scope["import_only_candidates"]==p81["import_only_candidates"]
+    assert len(scope["direct_candidate_modules"])==8 and len(scope["import_only_candidates"])==3
+    for route,data in scope["public_consumer_routes"].items():
+        assert data["query_results"]==["p81-dependency","p81-impact","p81-path","p81-structural"]
+        assert data["observed_call_records"]>0
+    assert not any(scope[k] for k in ("native_execution_rerun_claimed","native_scc_claim",
+        "snap_inprocess_native_claim","supervisor_implemented","global_repository_neutrality_claim"))
+    assert m["qualification_status"]==p83a["qualification_status"]
+    assert m["residual_status"]==p83a["residual_status"]
+    assert m["other_residuals"]==p80["other_residuals"]
+    decision=m["decision"]
+    assert decision["authority"]=="HOLD" and decision["OI10"]=="OPEN"
+    assert decision["P7_overall_exit"]=="NOT_ESTABLISHED"
+    assert all(not decision[k] for k in ("consumer_activation_authorized",
+        "incremental_reuse_authorized","operational_publication_authorized",
+        "production_change_authorized","relocation_authorized"))
+
+    # Reconcile all measured production/bridge and native campaign source
+    # identities against both trees; the original live gates check source bytes.
+    assert p80["source_pins"]==p81["source_pins"] and len(p81["source_pins"])==393
+    assert len(p82a["current_source_pins"])==46
+    assert set(p81["source_pins"])=={p for p in current if p.startswith(("audit_engine/","graph_engine/")) and p.endswith(".py")}
+    combined={}
+    for pins in (p81["source_pins"],p82a["current_source_pins"],p82b["candidate_inputs"],
+                 p82c["source_pins"],p82c["candidate_inputs"],m["graph_package_pins"],m["fixture_pins"]):
+        for p,oid in pins.items():
+            assert current[p]==previous[p]==oid, p
+            assert p not in combined or combined[p]==oid, p
+            combined[p]=oid
+    assert m["graph_package_pins"]==p83["graph_package_pins"]==p83a["graph_package_pins"]
+    assert m["fixture_pins"]==p83["fixture_pins"]==p83a["fixture_pins"]
+
+    receipts=m["accepted_inventory_and_consumer_receipts"]
+    old_result=json.loads(receipts["p8_3_independent_consumer_neutrality"])
+    old_provenance=json.loads(receipts["p8_3a_runtime_import_provenance"])
+    assert old_result["source"]==old_provenance["source"]==stage["commit"]
+    assert receipts["p8_3a_reconstructed_failed_p8_3_tree"]==P8_3A_PREDECESSOR_TREE
+    assert receipts["p8_3_reconstructed_accepted_p8_2c_tree"]==P8_3_PREDECESSOR_TREE
+    assert old_provenance["failed_inventory_receipts"]==p83a["failed_inventory_receipts"]
+    assert json.loads(receipts["p8_3_current_mutation_population"])["tree"]==P8_4_PREDECESSOR_TREE
+    assert json.loads(receipts["p8_2c_current_regression_population"])["current_test_modules"]==510
+    assert old_provenance["provenance"]["python_version"]=="3.11.18"
+    assert old_provenance["provenance"]["stdlib_copy_sha256"]==p83a["cause"]["source_sha256"]
+    assert len(old_provenance["provenance"]["blocked_stdlib_probes"])==1
+    assert old_provenance["provenance"]["blocked_stdlib_probes"][0]["action"]=="blocked"
+    assert not old_provenance["unexpected_attempts"] and not old_provenance["provenance"]["foreign_loaded"]
+    assert old_result["result"]["import_provenance"]==old_provenance["provenance"]
+    for k in ("p8_3_independent_consumer_neutrality","p8_3a_runtime_import_provenance","p8_3_current_mutation_population"):
+        assert hashlib.sha256(receipts[k].encode()).hexdigest()==m["receipt_property_sha256"][k]
+
+    # Repository-only compatibility metadata: explicitly excluded from all
+    # measured distributions, not the current native GE-03 report contract.
+    asset_pins={p:oid for p,oid in m["graph_package_pins"].items() if not p.endswith(".py")}
+    python_pins={p:oid for p,oid in m["graph_package_pins"].items() if p.endswith(".py")}
+    assert len(asset_pins)==2 and len(python_pins)==15
+    assert set(asset_pins)==set(m["asset_disposition"])
+    for p,oid in {**m["asset_review_source_pins"],**m["graph_package_pins"],**m["fixture_pins"]}.items():
+        assert previous[p]==current[p]==oid==blob_id((ROOT/p).read_bytes()),p
+    for p,oid in asset_pins.items():
+        assert m["asset_disposition"][p]["blob"]==oid
+        assert m["asset_disposition"][p]["relocation_authorized"] is False
+    cfg=tomllib.loads((ROOT/"pyproject.toml").read_text())
+    assert cfg["tool"]["setuptools"]["exclude-package-data"]["graph_engine"]==[
+        "impact_schema.json","impact_profiles/*","impact_profiles/**/*"]
+    manifest=(ROOT/"MANIFEST.in").read_text().splitlines()
+    assert "exclude graph_engine/impact_schema.json" in manifest
+    assert "prune graph_engine/impact_profiles" in manifest
+    dist=m["packaging_evidence"]
+    assert dist["source"]==stage["commit"]
+    assert dist["property_sha256"]==m["receipt_property_sha256"]["f1_distribution_baseline"]
+    assert set(dist["distributions"])=={"sdist","direct_wheel","sdist_rebuilt_wheel"}
+    for record in dist["distributions"].values():
+        assert set(record["graph_members"])==set(python_pins)
+        assert record["legacy_assets_absent"]
+    profile=yaml.safe_load((ROOT/"graph_engine/impact_profiles/GE-03.yaml").read_text())
+    legacy_test="tests/semantic_graph/test_ge03_impact_analysis.py"
+    native_test="tests/semantic_graph/test_ge03_native_impact_analysis.py"
+    assert profile["id"]=="GE-03" and profile["target_tests"]==[legacy_test]
+    schema=json.loads((ROOT/"graph_engine/impact_schema.json").read_bytes())
+    legacy_fields=schema["required"]
+    assert legacy_fields==m["asset_disposition"]["graph_engine/impact_schema.json"]["legacy_required"]
+    tiny=ast.parse((ROOT/legacy_test).read_bytes())
+    assert len(tiny.body)==1 and isinstance(tiny.body[0],ast.FunctionDef)
+    assert tiny.body[0].name=="test_impact_contract"
+    dictionaries=[n for n in ast.walk(tiny) if isinstance(n,ast.Dict)]
+    assert len(dictionaries)==1 and [ast.literal_eval(k) for k in dictionaries[0].keys]==legacy_fields
+    assert len([n for n in ast.walk(tiny) if isinstance(n,ast.Assert)])==2
+    g43=yaml.safe_load((ROOT/"validation/profiles/G4.3.yaml").read_text())
+    assert g43["target_tests"]==[native_test]
+    central=yaml.safe_load((ROOT/"validation/profiles/G3.0.115.yaml").read_text())
+    assert len(central["target_tests"])==145
+    assert legacy_test not in central["target_tests"] and native_test not in central["target_tests"]
+    native=ast.parse((ROOT/"audit_engine/semantic_audit/graph/native_impact_analysis.py").read_bytes())
+    analyze=next(n for n in native.body if isinstance(n,ast.FunctionDef) and n.name=="analyze")
+    report=next(n.value for n in ast.walk(analyze) if isinstance(n,ast.Assign) and isinstance(n.value,ast.Dict)
+                and any(isinstance(t,ast.Name) and t.id=="report" for t in n.targets))
+    fields={ast.literal_eval(k):v for k,v in zip(report.keys,report.values)}
+    assert set(legacy_fields).isdisjoint(fields)
+    assert {"baseline_snapshot_sha256","compared_snapshot_sha256","review_candidates",
+            "review_candidate_count","provenance_verified"}<=set(fields)
+    assert all(ast.literal_eval(fields[k]) is False for k in (
+        "scientific_truth_established","automatic_approval_permitted","authoritative_graph_mutation_permitted"))
+    # Bounded lexical inspection of all 15 neutral sources and the selected
+    # native report implementation; no global dynamic-reference absence claim.
+    inspected=[*python_pins,"audit_engine/semantic_audit/graph/native_impact_analysis.py"]
+    for p in inspected:
+        tree=ast.parse((ROOT/p).read_bytes(),filename=p)
+        for node in ast.walk(tree):
+            if isinstance(node,ast.Constant) and isinstance(node.value,str):
+                assert not any(token in node.value for token in (
+                    "impact_schema.json","GE-03.yaml","impact_profiles")), (p,node.lineno)
+
+    # Metamorphic comparison: same exact source-backed consumer, same
+    # interpreter, with and without the two repository-only metadata files.
+    isolated=tmp_path/"p8-4-isolated"
+    isolated.mkdir()
+    for path,oid in {**m["graph_package_pins"],**m["fixture_pins"]}.items():
+        data=(ROOT/path).read_bytes()
+        assert blob_id(data)==oid
+        dest=isolated/(path if path in m["graph_package_pins"] else "independent_consumer.py")
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        dest.write_bytes(data)
+    outside=tmp_path/"outside"
+    outside.mkdir()
+    observations={}
+    for variant in ("with_legacy_metadata","without_legacy_metadata"):
+        if variant=="without_legacy_metadata":
+            for p in asset_pins:
+                (isolated/p).unlink()
+            (isolated/"graph_engine/impact_profiles").rmdir()
+        actual={p.relative_to(isolated).as_posix() for p in isolated.rglob("*") if p.is_file()}
+        assert actual==set(python_pins)|({"independent_consumer.py"})|(
+            set(asset_pins) if variant=="with_legacy_metadata" else set())
+        call=subprocess.run([sys.executable,"-I","-S","-B","-c",P8_3_ISOLATED_BOOTSTRAP,str(isolated)],
+                            cwd=outside,capture_output=True,text=True,timeout=60,check=False)
+        assert call.returncode==0,call.stdout+"\n"+call.stderr
+        observations[variant]=json.loads(call.stdout)
+    assert observations["with_legacy_metadata"]==observations["without_legacy_metadata"]
+    result=observations["without_legacy_metadata"]
+    for k in ("directed_topologies","independent_root_walks","policy_invariant","domain_relabeling_invariant",
+              "snapshot_detached","literal_bound_cases","refusals","literal_occurrence_tokens","actual_modules"):
+        assert result[k]==old_result["result"][k],k
+    assert not result["external_import_attempts"] and not result["import_provenance"]["foreign_loaded"]
+    assert len(result["import_provenance"]["negative_controls"])==11
+    for method in ("graph_engine.algorithms.bounded_traversal:drive",
+                   "graph_engine.algorithms.strong_components:strongly_connected_components"):
+        assert result["observed_calls"][method]==old_result["result"]["observed_calls"][method]
+    for p in asset_pins:
+        assert blob_id((ROOT/p).read_bytes())==asset_pins[p]  # real repository untouched
+    for bad in ([r for r in rows if r[0]!=P8_4_MANIFEST],
+                rows+[["docs/audit-engine/undeclared_p84.md","100644","a"*40]],
+                [[p,mode,"a"*40 if p==P8_4_MANIFEST else oid] for p,mode,oid in rows],
+                rows+[next(r for r in rows if r[0]==P8_4_MANIFEST)]):
+        with pytest.raises(AssertionError):
+            p8_4_predecessor_rows(bad)
+    record_testsuite_property("p8_4_bounded_consolidation_and_metadata_isolation",json.dumps({
+        "source":git(ROOT,"rev-parse","HEAD").decode().strip(),
+        "accepted_predecessor_tree":P8_4_PREDECESSOR_TREE,"manifest_pins":m["previous_manifest_pins"],
+        "distinct_unchanged_source_pins":len(combined),"accepted_run":stage["run"],
+        "verified_p8_0_run":baseline["run"],"routes":scope["public_consumer_routes"],
+        "native_receipts":m["native_receipts"],"native_execution_rerun_claimed":False,
+        "package_pins":m["graph_package_pins"],"fixture_pins":m["fixture_pins"],
+        "asset_disposition":m["asset_disposition"],"packaging_evidence":dist,
+        "asset_free_result":result,"with_without_exact_equality":True,
+        "static_inspection_sources":inspected,"global_reference_absence_claim":False,
+        "negative_tree_controls":4,"current_python":1471,"current_test_modules":510,
+        "historical_python":1465,"qualification_status":m["qualification_status"],
+        "residual_status":m["residual_status"],"authority":"HOLD",
+        "closure_candidate_only":True,"production_activation":False},sort_keys=True))

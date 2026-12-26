@@ -1,0 +1,741 @@
+{
+  "accepted_inventory_and_consumer_receipts": {
+    "p8_2c_current_regression_population": "{\"accepted_predecessor_receipt_replayed\": true, \"central_target_modules\": 145, \"current_noncentral_modules\": 365, \"current_test_modules\": 510, \"dedicated_modules\": [\"tests/structural_organization/test_p8_2b_live_optional_public_service.py\", \"tests/structural_organization/test_p8_2c_live_snap_public_service.py\"], \"historical_deferred_modules\": 363, \"historical_test_modules\": 508, \"source\": \"b65f279868fbc512cad55a97518c2df11a10292d\"}",
+    "p8_3_current_mutation_population": "{\"added_python\": {\"tests/fixtures/graph_engine/independent_consumer.py\": \"d4875e248a197a1b13baa8f8f5beeaa716fb8e85\"}, \"all_current_files_scanned\": true, \"historical_python_files\": 1465, \"projected_predecessor_python_files\": 1470, \"python_files\": 1471, \"source\": \"b65f279868fbc512cad55a97518c2df11a10292d\", \"tree\": \"653d5abd8151e4e2f49ca8db59bb988b382b7e11\"}",
+    "p8_3_independent_consumer_neutrality": "{\"accepted_inventory_receipts\": {\"p8_2c_campaign_boundary\": \"{\\\"accepted_tree\\\": \\\"0e1660d89fffdccda78c399d804fdbb0f13be6cc\\\", \\\"authority\\\": \\\"HOLD\\\", \\\"campaign_pins\\\": {\\\".github/workflows/p8_2c_snap_public_worker.yml\\\": \\\"8615e2ce0ab0ea65371f55b8c8fe60829d24a0ab\\\", \\\"tests/structural_organization/test_p8_2c_live_snap_public_service.py\\\": \\\"5d68bae904badd126a0553a1ccd8e1e382a7571a\\\", \\\"tools/run_p8_2c_snap_public_campaign.py\\\": \\\"8b334ef88ee921aec6ad14ce62f19a4275cbe66d\\\"}, \\\"current_python\\\": 1470, \\\"current_tests\\\": 510, \\\"expected_native_tests\\\": 21, \\\"native_execution\\\": false, \\\"negative_controls\\\": 4, \\\"previous_python\\\": 1468, \\\"previous_tests\\\": 509, \\\"prior_receipts_retained\\\": true, \\\"source_pins\\\": {\\\".github/environments/e85-snap-python39-requirements.txt\\\": \\\"a0fb902d64c160cd8339c51f9c72d6146bcdcfcb\\\", \\\".github/snap-worker/Dockerfile\\\": \\\"b91389dcc0f6afff0f5253f75c60e95f92936c19\\\", \\\"audit_engine/semantic_audit/graph/backend/adapter_traversal.py\\\": \\\"b004a3671501be2e4a8a39841a22eea3588e5fc9\\\", \\\"audit_engine/semantic_audit/graph/backend/backend_factory.py\\\": \\\"abd1e28e6d09a44258a59cc871ce27e47e93d94a\\\", \\\"audit_engine/semantic_audit/graph/backend/capability_registry.py\\\": \\\"0e6bf5f15bee71ed14eddd54dd41838e7466681f\\\", \\\"audit_engine/semantic_audit/graph/backend/snap_adapter.py\\\": \\\"bb6a0d6b5cbde18b3ff1a0596b2e5dae38f6a129\\\", \\\"audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py\\\": \\\"df66bcf305dbcac1430c3deccedf8cefe97ea303\\\", \\\"audit_engine/semantic_audit/graph/service.py\\\": \\\"835eb3eaebe64135cc2bd3d9938598241e4e8b33\\\", \\\"docs/audit-engine/AE-46-S1.21-P8.2a-Current-Source-Bridge-and-Qualification-51921929705.json\\\": \\\"a24ccef6a20b0f877fff0903bdf3f37faa23b62a\\\", \\\"docs/audit-engine/AE-46-S1.21-P8.2b-Live-Optional-Public-Consumer-Qualification-51928921715.json\\\": \\\"6aab0e7186aa4be83e5867aa768314dee5d75472\\\", \\\"docs/audit-engine/AE-46-S1.21-P8.2b.1-Historical-Inventory-Reconciliation-51934480050.json\\\": \\\"f5e71a84fa3cb61ef3366e2106a92c7aefbca4e4\\\", \\\"requirements.txt\\\": \\\"82e2799728b207e57320e408b50d4ea257d29f35\\\", \\\"tests/structural_organization/test_p8_2b_live_optional_public_service.py\\\": \\\"c2de39056eb2718142ee07ef8c2a52d333ab9b38\\\", \\\"tools/snap_worker.py\\\": \\\"404434fb9494f965144a8b0d908cc36499cb22e9\\\"}}\", \"p8_2c_current_mutation_population\": \"{\\\"added_python\\\": {\\\"tests/structural_organization/test_p8_2c_live_snap_public_service.py\\\": \\\"5d68bae904badd126a0553a1ccd8e1e382a7571a\\\", \\\"tools/run_p8_2c_snap_public_campaign.py\\\": \\\"8b334ef88ee921aec6ad14ce62f19a4275cbe66d\\\"}, \\\"all_current_files_scanned\\\": true, \\\"historical_python_files\\\": 1465, \\\"projected_predecessor_python_files\\\": 1468, \\\"python_files\\\": 1470, \\\"source\\\": \\\"a14a0e2b5fcd48a3b9ed2586d683fda9eba6ee9c\\\", \\\"tree\\\": \\\"a006972749c64e45b0c4b4597e2eddb924164be5\\\"}\", \"p8_2c_current_regression_population\": \"{\\\"accepted_predecessor_receipt_replayed\\\": true, \\\"central_target_modules\\\": 145, \\\"current_noncentral_modules\\\": 365, \\\"current_test_modules\\\": 510, \\\"dedicated_modules\\\": [\\\"tests/structural_organization/test_p8_2b_live_optional_public_service.py\\\", \\\"tests/structural_organization/test_p8_2c_live_snap_public_service.py\\\"], \\\"historical_deferred_modules\\\": 363, \\\"historical_test_modules\\\": 508, \\\"source\\\": \\\"a14a0e2b5fcd48a3b9ed2586d683fda9eba6ee9c\\\"}\", \"p8_2c_reconstructed_accepted_p8_2b1_tree\": \"0e1660d89fffdccda78c399d804fdbb0f13be6cc\"}, \"authority\": \"HOLD\", \"current_python\": 1471, \"current_test_modules\": 510, \"fixture_pins\": {\"tests/fixtures/graph_engine/independent_consumer.py\": \"d4875e248a197a1b13baa8f8f5beeaa716fb8e85\"}, \"historical_python\": 1465, \"negative_tree_controls\": 4, \"package_pins\": {\"graph_engine/__init__.py\": \"9462e14249eed0335c20a576b7c509b716e1357a\", \"graph_engine/algorithms/__init__.py\": \"f25088e07463a7be41dea93fe39ce56ec49933a5\", \"graph_engine/algorithms/bounded_traversal.py\": \"8c20fdca919402b10226e01467889d90967ca8d1\", \"graph_engine/algorithms/strong_components.py\": \"20cba3839d4555f589523febc86adc9eb715e609\", \"graph_engine/contracts/__init__.py\": \"cfd8281b845894b17383d4507a151603903408f5\", \"graph_engine/contracts/selector_preparation.py\": \"b5235b6a841a3d42788f050227b282c88dc8a481\", \"graph_engine/contracts/traversal.py\": \"717b062a1f8153a558e86ab1f2378c26610a0bdd\", \"graph_engine/impact_profiles/GE-03.yaml\": \"5402c2bd9281e696475de1142487a84d2969d1be\", \"graph_engine/impact_schema.json\": \"1954e8e3849a18c7c5139f2cee0ceaf19df9dc59\", \"graph_engine/model/__init__.py\": \"9f038d871d3590d30b7256b08a5c5950ac70395f\", \"graph_engine/model/edge_projection.py\": \"b0ca1dcc0cf584609277683293964a08f5b219f9\", \"graph_engine/model/semantic_graph.py\": \"b174b838bec42b8a34f721afc0b52ee8824dd975\", \"graph_engine/model/snapshot_integrity.py\": \"c2ce596f2b3c5cfe38a82df91fbab98576946506\", \"graph_engine/model/versioned_snapshot.py\": \"f144af4d52bd0f7d39fcbfbcc59d398433cfdff7\", \"graph_engine/queries/__init__.py\": \"8cf154edd8c782e3ee206121c912e77f29454864\", \"graph_engine/queries/membership.py\": \"77dd262609e402f0c2e25e5c213840a7113e4c4f\", \"graph_engine/queries/results.py\": \"1f8999a867e9cafa2e61477866f356462d99a1b3\"}, \"predecessor_tree\": \"a006972749c64e45b0c4b4597e2eddb924164be5\", \"previous_python\": 1470, \"production_activation\": false, \"production_supervisor\": false, \"residual_asset_boundary\": {\"graph_engine/impact_profiles/GE-03.yaml\": \"legacy test-target qualification descriptor refers to tests/semantic_graph/test_ge03_impact_analysis.py outside Graph Engine; not executed in independent consumer; ownership/classification deferred to P8.4\", \"graph_engine/impact_schema.json\": \"legacy impact result requirement descriptor, not exercised by P8.3; its ownership/neutrality needs explicit classification, not a proven runtime policy dependency\"}, \"result\": {\"actual_modules\": [\"graph_engine\", \"graph_engine.algorithms\", \"graph_engine.algorithms.bounded_traversal\", \"graph_engine.algorithms.strong_components\", \"graph_engine.contracts\", \"graph_engine.contracts.selector_preparation\", \"graph_engine.contracts.traversal\", \"graph_engine.model\", \"graph_engine.model.edge_projection\", \"graph_engine.model.semantic_graph\", \"graph_engine.model.snapshot_integrity\", \"graph_engine.model.versioned_snapshot\", \"graph_engine.queries\", \"graph_engine.queries.membership\", \"graph_engine.queries.results\"], \"directed_topologies\": 512, \"distance_oracle\": \"relation layers\", \"domain_relabeling_invariant\": true, \"external_import_attempts\": [], \"graph_only_import_guard\": true, \"import_provenance\": {\"blocked_stdlib_probes\": [{\"action\": \"blocked\", \"attempted_root\": \"org\", \"origin_module\": \"copy\", \"origin_path\": \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/copy.py\", \"origin_verified\": true, \"source_line\": 60, \"source_sha256\": \"27dcfc53a4b9d4fbc3d90c74e549eb6eca9301524d6d2fbff9a6589cf51b6fd5\", \"statement\": \"from org.python.core import PyStringMap\"}], \"blocklist_relaxed\": false, \"expected_probe_lines\": [60], \"foreign_loaded\": [], \"negative_controls\": [\"audit_engine\", \"networkx\", \"scipy\", \"igraph\", \"graph_tool\", \"snap\", \"org\", \"consumer_same_statement\", \"lookalike_copy_module\", \"forged_trusted_filename\", \"forged_code_in_real_copy_globals\"], \"org_loaded\": false, \"python_version\": \"3.11.18\", \"stdlib_copy_path\": \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/copy.py\", \"stdlib_copy_sha256\": \"27dcfc53a4b9d4fbc3d90c74e549eb6eca9301524d6d2fbff9a6589cf51b6fd5\"}, \"imported_graph_modules\": [\"graph_engine\", \"graph_engine.algorithms\", \"graph_engine.algorithms.bounded_traversal\", \"graph_engine.algorithms.strong_components\", \"graph_engine.contracts\", \"graph_engine.contracts.selector_preparation\", \"graph_engine.contracts.traversal\", \"graph_engine.model\", \"graph_engine.model.edge_projection\", \"graph_engine.model.semantic_graph\", \"graph_engine.model.snapshot_integrity\", \"graph_engine.model.versioned_snapshot\", \"graph_engine.queries\", \"graph_engine.queries.membership\", \"graph_engine.queries.results\"], \"independent_root_walks\": 1536, \"literal_bound_cases\": [\"depth_zero\", \"depth_one\", \"steps_zero\", \"steps_one\", \"steps_three\", \"steps_exact\", \"visited_one\", \"visited_two\", \"isolated\"], \"literal_occurrence_tokens\": [0, 1, 2, 3, 4, 5, 6], \"observed_calls\": {\"graph_engine.algorithms.bounded_traversal:<genexpr>\": 8719, \"graph_engine.algorithms.bounded_traversal:<lambda>\": 1939, \"graph_engine.algorithms.bounded_traversal:<module>\": 1, \"graph_engine.algorithms.bounded_traversal:Examination\": 1, \"graph_engine.algorithms.bounded_traversal:Hit\": 1, \"graph_engine.algorithms.bounded_traversal:LegacyBuilder\": 1, \"graph_engine.algorithms.bounded_traversal:OccurrenceRow\": 1, \"graph_engine.algorithms.bounded_traversal:PairBuilder\": 1, \"graph_engine.algorithms.bounded_traversal:Pending\": 1, \"graph_engine.algorithms.bounded_traversal:SealedRows\": 1, \"graph_engine.algorithms.bounded_traversal:State\": 1, \"graph_engine.algorithms.bounded_traversal:__init__\": 6222, \"graph_engine.algorithms.bounded_traversal:__iter__\": 3485, \"graph_engine.algorithms.bounded_traversal:append_indexed\": 7003, \"graph_engine.algorithms.bounded_traversal:begin\": 5234, \"graph_engine.algorithms.bounded_traversal:commit\": 5231, \"graph_engine.algorithms.bounded_traversal:drive\": 1549, \"graph_engine.algorithms.bounded_traversal:finish\": 6222, \"graph_engine.algorithms.bounded_traversal:next_expansion\": 5034, \"graph_engine.algorithms.bounded_traversal:paired_token\": 5234, \"graph_engine.algorithms.bounded_traversal:stopped\": 13953, \"graph_engine.algorithms.bounded_traversal:token_at\": 5234, \"graph_engine.algorithms.strong_components:<dictcomp>\": 1028, \"graph_engine.algorithms.strong_components:<module>\": 1, \"graph_engine.algorithms.strong_components:strongly_connected_components\": 514, \"graph_engine.algorithms:<module>\": 1, \"graph_engine.contracts.selector_preparation:<module>\": 1, \"graph_engine.contracts.traversal:<module>\": 1, \"graph_engine.contracts.traversal:TraversalDirection\": 1, \"graph_engine.contracts:<module>\": 1, \"graph_engine.model.edge_projection:<module>\": 1, \"graph_engine.model.edge_projection:_EdgeRecord\": 1, \"graph_engine.model.semantic_graph:<genexpr>\": 2, \"graph_engine.model.semantic_graph:<module>\": 1, \"graph_engine.model.semantic_graph:SemanticEdge\": 1, \"graph_engine.model.semantic_graph:SemanticGraph\": 1, \"graph_engine.model.semantic_graph:SemanticNode\": 1, \"graph_engine.model.semantic_graph:add_edge\": 2319, \"graph_engine.model.semantic_graph:add_node\": 1547, \"graph_engine.model.semantic_graph:get_node\": 7738, \"graph_engine.model.semantic_graph:has_node\": 7738, \"graph_engine.model.snapshot_integrity:<module>\": 1, \"graph_engine.model.versioned_snapshot:<genexpr>\": 6003, \"graph_engine.model.versioned_snapshot:<listcomp>\": 22, \"graph_engine.model.versioned_snapshot:<module>\": 1, \"graph_engine.model.versioned_snapshot:SnapshotOwner\": 1, \"graph_engine.model.versioned_snapshot:SnapshotRefusal\": 1, \"graph_engine.model.versioned_snapshot:SnapshotRegistry\": 1, \"graph_engine.model.versioned_snapshot:SnapshotVersion\": 1, \"graph_engine.model.versioned_snapshot:VersionedSnapshot\": 1, \"graph_engine.model.versioned_snapshot:_Budget\": 1, \"graph_engine.model.versioned_snapshot:__init__\": 10, \"graph_engine.model.versioned_snapshot:_decode\": 2, \"graph_engine.model.versioned_snapshot:_encode\": 9, \"graph_engine.model.versioned_snapshot:_encode_working_graph\": 8, \"graph_engine.model.versioned_snapshot:_identity\": 279, \"graph_engine.model.versioned_snapshot:_integer_text\": 140, \"graph_engine.model.versioned_snapshot:_parse_integer\": 14, \"graph_engine.model.versioned_snapshot:_payload\": 216, \"graph_engine.model.versioned_snapshot:_scalar_string\": 1006, \"graph_engine.model.versioned_snapshot:_validate_rows\": 9, \"graph_engine.model.versioned_snapshot:decode_graph\": 2, \"graph_engine.model.versioned_snapshot:emit\": 3973, \"graph_engine.model.versioned_snapshot:encode_working_graph\": 8, \"graph_engine.model.versioned_snapshot:quoted\": 667, \"graph_engine.model.versioned_snapshot:visit\": 2462, \"graph_engine.model:<module>\": 1, \"graph_engine.queries.membership:<listcomp>\": 1551, \"graph_engine.queries.membership:<module>\": 1, \"graph_engine.queries.membership:_NodeMembership\": 1, \"graph_engine.queries.membership:missing_node_ids\": 1551, \"graph_engine.queries.results:<module>\": 1, \"graph_engine.queries.results:GraphQueryResult\": 1, \"graph_engine.queries:<module>\": 1, \"graph_engine:<module>\": 1}, \"policy_invariant\": true, \"refusals\": [\"missing_root\", \"duplicate_node\", \"dangling_edge\", \"truncated_snapshot\"], \"scc_oracle\": \"mutual reachability\", \"snapshot_detached\": true}, \"source\": \"b65f279868fbc512cad55a97518c2df11a10292d\"}",
+    "p8_3_reconstructed_accepted_p8_2c_tree": "a006972749c64e45b0c4b4597e2eddb924164be5",
+    "p8_3a_reconstructed_failed_p8_3_tree": "60991ddf6bbd34990a58683ae88557244f6ec70f",
+    "p8_3a_runtime_import_provenance": "{\"authority\": \"HOLD\", \"failed_inventory_receipts\": {\"p8_3_current_mutation_population\": \"{\\\"added_python\\\": {\\\"tests/fixtures/graph_engine/independent_consumer.py\\\": \\\"d4875e248a197a1b13baa8f8f5beeaa716fb8e85\\\"}, \\\"all_current_files_scanned\\\": true, \\\"historical_python_files\\\": 1465, \\\"projected_predecessor_python_files\\\": 1470, \\\"python_files\\\": 1471, \\\"source\\\": \\\"30345fefba418785888b4e4deb39764992091d9b\\\", \\\"tree\\\": \\\"60991ddf6bbd34990a58683ae88557244f6ec70f\\\"}\", \"p8_3_reconstructed_accepted_p8_2c_tree\": \"a006972749c64e45b0c4b4597e2eddb924164be5\"}, \"failed_p8_3\": {\"archive_independently_verified\": true, \"artifact\": 17910980517, \"artifact_sha256\": \"4f7b4a49de6ffc6f944f4530a260c087ec917d0dfa7049f4c77211e8bf5723d6\", \"assertion\": \"AssertionError: ['org']\", \"bundle_sha256\": \"59160524e7d20aa21ea07de29ec790fd12e9a2e691fc9124e7a48e81ac5c71d1\", \"bundle_verified_failed_outcome\": true, \"catalog_publication_refused\": true, \"engine\": \"350421041110a4fb9e6c872d79f71093102b9fc7\", \"errors\": 0, \"failed\": 1, \"failed_test\": \"tests/structural_organization/test_f2b6_cumulative_extraction_gate.py::test_p8_3_independent_graph_consumer\", \"independent\": 60, \"job\": 160597275416, \"junit_seconds\": 492.788, \"junit_sha256\": \"f62559d091401b26a1d929f44adbc1a04cb41de8f4806be4ed39b9dda159fb8b\", \"leaves\": 3046, \"missing_property\": \"p8_3_independent_consumer_neutrality\", \"properties\": 2991, \"python\": \"3.11.18\", \"receipt_sha256\": \"f8e1eee2c2ba3cfd5193458b4698fb4064a9e8e259da1fd78c2099e9fba29dab\", \"regression_requested\": false, \"report_sha256\": \"d88cca15856b47e0a74e5fa6dcd0a5041b6e7fd82a7eb24aca1973733a959974\", \"run\": 51942892221, \"skipped\": 0, \"source\": \"30345fefba418785888b4e4deb39764992091d9b\", \"targeted_passed\": 3777, \"targeted_total\": 3778, \"tree\": \"60991ddf6bbd34990a58683ae88557244f6ec70f\"}, \"failed_tree_reconstructed\": \"60991ddf6bbd34990a58683ae88557244f6ec70f\", \"negative_tree_controls\": 4, \"provenance\": {\"blocked_stdlib_probes\": [{\"action\": \"blocked\", \"attempted_root\": \"org\", \"origin_module\": \"copy\", \"origin_path\": \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/copy.py\", \"origin_verified\": true, \"source_line\": 60, \"source_sha256\": \"27dcfc53a4b9d4fbc3d90c74e549eb6eca9301524d6d2fbff9a6589cf51b6fd5\", \"statement\": \"from org.python.core import PyStringMap\"}], \"blocklist_relaxed\": false, \"expected_probe_lines\": [60], \"foreign_loaded\": [], \"negative_controls\": [\"audit_engine\", \"networkx\", \"scipy\", \"igraph\", \"graph_tool\", \"snap\", \"org\", \"consumer_same_statement\", \"lookalike_copy_module\", \"forged_trusted_filename\", \"forged_code_in_real_copy_globals\"], \"org_loaded\": false, \"python_version\": \"3.11.18\", \"stdlib_copy_path\": \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/copy.py\", \"stdlib_copy_sha256\": \"27dcfc53a4b9d4fbc3d90c74e549eb6eca9301524d6d2fbff9a6589cf51b6fd5\"}, \"source\": \"b65f279868fbc512cad55a97518c2df11a10292d\", \"unchanged_fixture_pins\": {\"tests/fixtures/graph_engine/independent_consumer.py\": \"d4875e248a197a1b13baa8f8f5beeaa716fb8e85\"}, \"unchanged_graph_package_pins\": {\"graph_engine/__init__.py\": \"9462e14249eed0335c20a576b7c509b716e1357a\", \"graph_engine/algorithms/__init__.py\": \"f25088e07463a7be41dea93fe39ce56ec49933a5\", \"graph_engine/algorithms/bounded_traversal.py\": \"8c20fdca919402b10226e01467889d90967ca8d1\", \"graph_engine/algorithms/strong_components.py\": \"20cba3839d4555f589523febc86adc9eb715e609\", \"graph_engine/contracts/__init__.py\": \"cfd8281b845894b17383d4507a151603903408f5\", \"graph_engine/contracts/selector_preparation.py\": \"b5235b6a841a3d42788f050227b282c88dc8a481\", \"graph_engine/contracts/traversal.py\": \"717b062a1f8153a558e86ab1f2378c26610a0bdd\", \"graph_engine/impact_profiles/GE-03.yaml\": \"5402c2bd9281e696475de1142487a84d2969d1be\", \"graph_engine/impact_schema.json\": \"1954e8e3849a18c7c5139f2cee0ceaf19df9dc59\", \"graph_engine/model/__init__.py\": \"9f038d871d3590d30b7256b08a5c5950ac70395f\", \"graph_engine/model/edge_projection.py\": \"b0ca1dcc0cf584609277683293964a08f5b219f9\", \"graph_engine/model/semantic_graph.py\": \"b174b838bec42b8a34f721afc0b52ee8824dd975\", \"graph_engine/model/snapshot_integrity.py\": \"c2ce596f2b3c5cfe38a82df91fbab98576946506\", \"graph_engine/model/versioned_snapshot.py\": \"f144af4d52bd0f7d39fcbfbcc59d398433cfdff7\", \"graph_engine/queries/__init__.py\": \"8cf154edd8c782e3ee206121c912e77f29454864\", \"graph_engine/queries/membership.py\": \"77dd262609e402f0c2e25e5c213840a7113e4c4f\", \"graph_engine/queries/results.py\": \"1f8999a867e9cafa2e61477866f356462d99a1b3\"}, \"unexpected_attempts\": []}"
+  },
+  "accepted_p8_3a": {
+    "archive_independently_verified": true,
+    "artifact": 17913332044,
+    "artifact_sha256": "683081b252d3bf2e43aeaaef54acba47e3b7ca7906cf14e3822fd8cef71bd7ce",
+    "bundle_bytes": 31706231,
+    "bundle_sha256": "00c2587707dfafce67315387f8d78454d3b5c0e870524ff056a44eea5b00b89c",
+    "catalog_entry_sha256": "5dc869416b6ea102af0b25d9a07c3c380c022060dae8c957611a5d0840ab2cb7",
+    "catalog_index_sha256": "7e586253b70c6b28a9ee7434dadad546c51c8def3891f565a6cfedbaf1136a84",
+    "commit": "b65f279868fbc512cad55a97518c2df11a10292d",
+    "engine": "350421041110a4fb9e6c872d79f71093102b9fc7",
+    "independent": 60,
+    "job": 160622089481,
+    "junit_seconds": 335.534,
+    "junit_sha256": "8faba8302647a255d2ff621b7a5aaa7cd35266a619d24c76b9396909a3d9c3a5",
+    "leaves": 3048,
+    "profile": "G3.0.115",
+    "properties": 2994,
+    "python": "3.11.18",
+    "receipt_sha256": "5ff31f96d8d804cda2701c8e63c1e6fd60b83a2582df7eb6310180eb14b97436",
+    "regression_requested": false,
+    "report_sha256": "44a3fa54c8c61d9c7600be7d2467b3f1cebca37cd760c7920e22300fce2421b1",
+    "run": 51950817004,
+    "steps": 16,
+    "targeted": 3778,
+    "tree": "653d5abd8151e4e2f49ca8db59bb988b382b7e11"
+  },
+  "accepted_stage_receipts": {
+    "P8.0": {
+      "archive_independently_verified": true,
+      "artifact": 17775337841,
+      "artifact_sha256": "e6dd918abb0b285900fbbea28b469004174dc8b196d5a896798e739caf1b516a",
+      "bundle_bytes": 31484389,
+      "bundle_sha256": "175b38551dc9c2fca34b5d88f6551ebf2c050e2f55db13435e2eb56fdd48039f",
+      "catalog_entry_sha256": "4548a35b5165ffdf3a5bd3d43776db73f6000edf5285da4774e5f876f799d160",
+      "catalog_index_sha256": "f1bb0681e8dc4ee081a69929807a35d5ecee265549d48b960e9818b9a5e14c61",
+      "commit": "1ff1eb73d9864408d912a56e3f223ce8a0591352",
+      "engine": "ab463540b2871d3f6cbde1346bf3f32894cac41c",
+      "independent": 60,
+      "job": 159493611562,
+      "junit_seconds": 334.972,
+      "junit_sha256": "1833fcc3a8a781d3803808654fd23626415e527c88eda2df6d75327d6213b99d",
+      "leaves": 3024,
+      "profile": "G3.0.115",
+      "properties": 2970,
+      "python": "3.11.18",
+      "receipt_sha256": "b6ab6c55b9be1d865cdfab4f156cac638de35606233b931be7f38132c6e8858d",
+      "regression_requested": false,
+      "report_sha256": "f2d4099d2cb2f5d2343dc9085b7dfaf763347124b78763906556c1b7b56f8315",
+      "run": 51602244144,
+      "steps": 16,
+      "targeted": 3768,
+      "tree": "a6bab2fe926f772fdaf2085b81e069a62f3c0d13"
+    },
+    "P8.1a": {
+      "additional_regression": "not_run",
+      "archive_opened": true,
+      "artifact": 17902735446,
+      "artifact_sha256": "796e14961519da45389b5789d91c8769fa1a98f13dae7370fcbe8bd9a1482bbc",
+      "bundle_sha256": "fc98ac458c102f759c4f2ab14a2804936aa65a8a1d705915f90c971c3130e6a6",
+      "commit": "b004b5f7184376dd6d13681a5a68342c8f616ce9",
+      "conclusion": "ACCEPTED_BOUNDED_PUBLIC_CONSUMER_QUALIFICATION",
+      "engine": "ab463540b2871d3f6cbde1346bf3f32894cac41c",
+      "independent": 60,
+      "job": 160531025148,
+      "junit_seconds": 428.446,
+      "leaves": 3029,
+      "profile": "G3.0.115",
+      "properties": 2977,
+      "regression_mode": "profile",
+      "report_sha256": "cdb5892cc079280831b7cf686a2a4f9e5d7b9bc9e93b75306553306b3123644b",
+      "run": 51921929705,
+      "separate_evidence": true,
+      "steps": 16,
+      "targeted": {
+        "errors": 0,
+        "passed": 3773,
+        "skipped": 0,
+        "total": 3773
+      },
+      "tree": "d6e36ca516a0cc460c0ff9fd69efe8308b2f04bb",
+      "verified_checks": [
+        "outer SHA256",
+        "report and receipt SHA256",
+        "catalog entry and index SHA256",
+        "inner bundle SHA256 and size",
+        "log, JUnit and all four property shards bound to report and identical in bundle",
+        "historical reconstruction and P8.1 properties inspected"
+      ]
+    },
+    "P8.2a": {
+      "archive_verified": true,
+      "artifact": 17904917845,
+      "artifact_sha256": "36906cede49587fbd2d318b40f490f9a4372fcdd9295939bf5f9398c2587678d",
+      "bridge": {
+        "accepted_tree": "d6e36ca516a0cc460c0ff9fd69efe8308b2f04bb",
+        "current_adapter": "b004a3671501be2e4a8a39841a22eea3588e5fc9",
+        "current_pins": 46,
+        "drift": [
+          "audit_engine/semantic_audit/graph/backend/adapter_traversal.py"
+        ],
+        "full_engine_pins": 393,
+        "historical_adapter": "1e52884f4f36625a09189f766dd0a1c969cdb842",
+        "historical_contract_weakened": false,
+        "historical_pins": 11,
+        "manifest_blob": "a24ccef6a20b0f877fff0903bdf3f37faa23b62a",
+        "matching_historical_pins": 10,
+        "native_execution": false,
+        "native_selection_ast_unchanged": true,
+        "reversible_hunks": 5,
+        "route_kinds": {
+          "graph-tool": "native_candidate",
+          "igraph": "native_candidate",
+          "snap-in-process": "canonical_fallback",
+          "snap-worker": "isolated_native_candidate"
+        },
+        "runtime_campaign_pending": true
+      },
+      "bundle_sha256": "c47985058eac13eef09b444f8c811219fdada733dd6cc18e11a8c599c936e386",
+      "engine": "ab463540b2871d3f6cbde1346bf3f32894cac41c",
+      "independent": 60,
+      "job": 160553227348,
+      "junit_seconds": 403.12,
+      "leaves": 3031,
+      "mode": "profile",
+      "profile": "G3.0.115",
+      "properties": 2979,
+      "receipt_sha256": "4c519d60a0719c23fe7c5221329c73f3b1e02c33563c5fdc8bbaa51a87be2ecf",
+      "report_sha256": "453ad65587bfae4273786cfa8346aa10ff67a4db9f0c45cf26a29843b409e8fa",
+      "run": 51928921715,
+      "source": "275567861176c347b069b1c7b83f0428664acfe1",
+      "status": "ACCEPTED_READ_ONLY_CURRENT_SOURCE_BRIDGE",
+      "steps": 16,
+      "tests": 3774,
+      "tree": "7be3dcae8dfeac03ac4bc194896d5d302e3ae98b"
+    },
+    "P8.2b.1": {
+      "archive_independently_verified": true,
+      "artifact": 17908636643,
+      "artifact_sha256": "8bbae675c7d41087bc09f270573839957b48ece0e3d0a3fdd17eb3a71bc460f9",
+      "bundle_sha256": "caefcf770733af50846de572ef1a7ea99d4348511b205ee14a8023b19b5eb2d8",
+      "catalog_entry_sha256": "c5b4cf9ef3e196b030e350699a2fef05ba5561e58b1d364a4b9935021df77108",
+      "commit": "7ea5a9b0c1c8c1f023a5ff566d79edbe75d4fc76",
+      "engine": "c93cd59c9e22e2e63cdfc661588caafcd5cace04",
+      "independent": 60,
+      "job": 160581419987,
+      "junit_seconds": 373.595,
+      "leaves": 3038,
+      "profile": "G3.0.115",
+      "properties": 2985,
+      "receipt_sha256": "f8396b0d027b6ddbc63cafe5f00d9b6bce0b26c8a978f3c578b912ada6b1f346",
+      "report_sha256": "8afc9ba17ef03ec343695da8773a565441b300b119c9ff1ad56caa102fd0bcb8",
+      "run": 51937848376,
+      "steps": 16,
+      "targeted": 3776,
+      "tree": "0e1660d89fffdccda78c399d804fdbb0f13be6cc"
+    },
+    "P8.2c": {
+      "archive_independently_verified": true,
+      "artifact": 17909103273,
+      "artifact_sha256": "500efc007b3dbe1d0779794e73992f47f3ba3fd0e3f6c3d50d1edf05fb56111f",
+      "bundle_sha256": "4f4378f9afaf07a1e63c5417be09f75bb9d4ac441818ffe120e1292336faf9ab",
+      "commit": "a14a0e2b5fcd48a3b9ed2586d683fda9eba6ee9c",
+      "engine": "350421041110a4fb9e6c872d79f71093102b9fc7",
+      "independent": 60,
+      "job": 160590136779,
+      "junit_seconds": 328.892,
+      "leaves": 3043,
+      "main_intervening_generated_only": true,
+      "properties": 2989,
+      "receipt_sha256": "a18eddefe0a07edb098a2ad7f50350bee52248695bbf933da4ef188ca23c8a76",
+      "regression_requested": false,
+      "report_sha256": "7e453d1e7e2dd05addc35f5c76bedb8a480785ff921e558360b342dfcd566ed0",
+      "run": 51940632010,
+      "steps": 16,
+      "targeted": 3777,
+      "tree": "a006972749c64e45b0c4b4597e2eddb924164be5"
+    },
+    "P8.3a": {
+      "archive_independently_verified": true,
+      "artifact": 17913332044,
+      "artifact_sha256": "683081b252d3bf2e43aeaaef54acba47e3b7ca7906cf14e3822fd8cef71bd7ce",
+      "bundle_bytes": 31706231,
+      "bundle_sha256": "00c2587707dfafce67315387f8d78454d3b5c0e870524ff056a44eea5b00b89c",
+      "catalog_entry_sha256": "5dc869416b6ea102af0b25d9a07c3c380c022060dae8c957611a5d0840ab2cb7",
+      "catalog_index_sha256": "7e586253b70c6b28a9ee7434dadad546c51c8def3891f565a6cfedbaf1136a84",
+      "commit": "b65f279868fbc512cad55a97518c2df11a10292d",
+      "engine": "350421041110a4fb9e6c872d79f71093102b9fc7",
+      "independent": 60,
+      "job": 160622089481,
+      "junit_seconds": 335.534,
+      "junit_sha256": "8faba8302647a255d2ff621b7a5aaa7cd35266a619d24c76b9396909a3d9c3a5",
+      "leaves": 3048,
+      "profile": "G3.0.115",
+      "properties": 2994,
+      "python": "3.11.18",
+      "receipt_sha256": "5ff31f96d8d804cda2701c8e63c1e6fd60b83a2582df7eb6310180eb14b97436",
+      "regression_requested": false,
+      "report_sha256": "44a3fa54c8c61d9c7600be7d2467b3f1cebca37cd760c7920e22300fce2421b1",
+      "run": 51950817004,
+      "steps": 16,
+      "targeted": 3778,
+      "tree": "653d5abd8151e4e2f49ca8db59bb988b382b7e11"
+    }
+  },
+  "asset_disposition": {
+    "graph_engine/impact_profiles/GE-03.yaml": {
+      "blob": "5402c2bd9281e696475de1142487a84d2969d1be",
+      "disposition": "retain compatibility path; exclude distributions; no runtime claim",
+      "legacy_target": "tests/semantic_graph/test_ge03_impact_analysis.py",
+      "owner": "legacy repository validation metadata",
+      "relocation_authorized": false
+    },
+    "graph_engine/impact_schema.json": {
+      "blob": "1954e8e3849a18c7c5139f2cee0ceaf19df9dc59",
+      "disposition": "retain compatibility path; exclude distributions; not current native impact report schema",
+      "legacy_required": [
+        "source_snapshot",
+        "node_count",
+        "edge_count",
+        "impact_candidates"
+      ],
+      "owner": "legacy repository report-shape descriptor",
+      "relocation_authorized": false
+    }
+  },
+  "asset_review_source_pins": {
+    "MANIFEST.in": "114a8745a94b10d6840fe08319918cda96751f4f",
+    "audit_engine/semantic_audit/graph/native_impact_analysis.py": "188a5ed40fe7cb3b8604647bff7b6d4f7cea30c8",
+    "docs/architecture/GE-03_dependency_propagation.md": "674c60155dfcbbf86c2e78ae6d20bea5f4441880",
+    "docs/architecture/GE-03_native_dependency_propagation.md": "34f0ee5af3312e49e189748e4ff4d93602d9457a",
+    "pyproject.toml": "544652a120410c415c21924aa74bf6bd1e895661",
+    "tests/semantic_graph/test_ge03_impact_analysis.py": "f0f2a1e569e3dd3414e035bfc4cfd5ef06c6f117",
+    "tests/semantic_graph/test_ge03_native_impact_analysis.py": "8b9239ac9e4c006744e92fdd516cac8e21aa37af",
+    "tests/structural_organization/test_f1_packaging_baseline.py": "4210a8b51d8803e5e6358ca42ca6af52a17e7069",
+    "validation/profiles/G3.0.115.yaml": "8a2c6708401ef84fbcde20d124dd61367df84f76",
+    "validation/profiles/G4.3.yaml": "9181893f233ea65c9a3d0d56a5650c6a151e1db9"
+  },
+  "central_gate": {
+    "expected_independent": 60,
+    "expected_leaves": 3050,
+    "expected_properties": 2996,
+    "expected_targeted": 3779,
+    "profile": "G3.0.115",
+    "separate_evidence": true
+  },
+  "decision": {
+    "OI10": "OPEN",
+    "P7_overall_exit": "NOT_ESTABLISHED",
+    "P7_research": "CLOSED_BOUNDED_CONSOLIDATED",
+    "P8_1": "ACCEPTED_BOUNDED_PUBLIC_CONSUMER_QUALIFICATION",
+    "P8_2a": "ACCEPTED_READ_ONLY_CURRENT_SOURCE_BRIDGE",
+    "P8_2b": "ACCEPTED_BOUNDED_IGRAPH_GRAPH_TOOL",
+    "P8_2b_1": "ACCEPTED",
+    "P8_2c": "ACCEPTED_BOUNDED_ISOLATED_SNAP_AND_CENTRAL",
+    "P8_3": "ACCEPTED_BOUNDED_INDEPENDENT_CONSUMER",
+    "P8_3a": "ACCEPTED_RUNTIME_IMPORT_PROVENANCE",
+    "P8_4": "BOUNDED_CONSOLIDATION_CI_PENDING",
+    "P8_overall": "CLOSURE_CANDIDATE_WITH_EXPLICIT_RESIDUALS",
+    "P9": "GATED_ON_P8_4_ACCEPTANCE",
+    "authority": "HOLD",
+    "consumer_activation_authorized": false,
+    "incremental_reuse_authorized": false,
+    "operational_publication_authorized": false,
+    "production_change_authorized": false,
+    "relocation_authorized": false
+  },
+  "delta": {
+    "additions": [
+      "docs/audit-engine/AE-46-S1.21-P8.4-Bounded-Consolidation-and-Closure-Assessment-51950817004.json",
+      "docs/audit-engine/AE-46-S1.21-P8.4-Bounded-Consolidation-and-Closure-Assessment-51950817004.md"
+    ],
+    "originals": {
+      "docs/audit-engine/AE-46-Milestone-Lineage.md": "d26091df7b36741c2a81a9f950de5b77a4b55ebd",
+      "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "d9c615d8766519765824a931bc078ee5c632b973",
+      "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "24c165ce353e3501398e7ba6c3f40606a883a2d2",
+      "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "19bfb4d8fb3935a2bf497df871d362a8680514f2"
+    }
+  },
+  "failed_stage_receipts": {
+    "P8.1": {
+      "artifact": 17898170610,
+      "artifact_digest": "sha256:e3b5ae938a1bbe68d88a66766a60a0e714669d16960cce25b6c83b64c7e99bde",
+      "catalog": "refused failed verification",
+      "conclusion": "failure",
+      "engine": "ab463540b2871d3f6cbde1346bf3f32894cac41c",
+      "evidence_basis": "Observed Actions run and job logs; archive not independently opened.",
+      "evidence_verifier": "verified failed outcome",
+      "independent": {
+        "passed": 60,
+        "total": 60
+      },
+      "job": 160496258872,
+      "junit_seconds": 259.55,
+      "profile": "G3.0.115",
+      "run": 51911071479,
+      "source_commit": "7a7e0f001f66a13d4c9d244b55a4caa9f9f95927",
+      "source_tree": "dbeff87d4964c494b34f064c3e350cb6a4bb0063",
+      "targeted": {
+        "failed": 11,
+        "passed": 3761,
+        "total": 3772
+      }
+    },
+    "P8.2b-central": {
+      "artifact": 17907400310,
+      "artifact_sha256": "6d4d184b69f235edb0f31626d5f05d3bed6030226107394b779fc5f21c077189",
+      "bundle_sha256": "814b5d679bbba6e291fb4c1c6dc899ddf6f3396f94eefdfdcff9e442290c7cd5",
+      "engine": "c93cd59c9e22e2e63cdfc661588caafcd5cace04",
+      "errors": 0,
+      "failed": 2,
+      "failure_paths": [
+        "tests/structural_organization/test_oi09_r4_3b_regression_scope.py::test_bounded_operational_regression_collection",
+        "tests/structural_organization/test_oi10_p7_1a_constructor_census.py::test_p7_1b_pinned_mutation_census"
+      ],
+      "independent": 60,
+      "job": 160570795445,
+      "junit_seconds": 226.788,
+      "leaves": 3036,
+      "passed": 3773,
+      "profile": "G3.0.115",
+      "properties": 2577,
+      "report_sha256": "2a0bb2f911a26b97b525db87bd3b75ebbe11ed018585756bccab9a9c5297d9cd",
+      "run": 51934480050,
+      "skipped": 0,
+      "source": "37bd4f9401b0319158dc42ac5610d30c23fe2025",
+      "targeted": 3775,
+      "tree": "6f9cb55523610e61efb6e796fedef368802ee3bc"
+    },
+    "P8.3": {
+      "archive_independently_verified": true,
+      "artifact": 17910980517,
+      "artifact_sha256": "4f7b4a49de6ffc6f944f4530a260c087ec917d0dfa7049f4c77211e8bf5723d6",
+      "assertion": "AssertionError: ['org']",
+      "bundle_sha256": "59160524e7d20aa21ea07de29ec790fd12e9a2e691fc9124e7a48e81ac5c71d1",
+      "bundle_verified_failed_outcome": true,
+      "catalog_publication_refused": true,
+      "engine": "350421041110a4fb9e6c872d79f71093102b9fc7",
+      "errors": 0,
+      "failed": 1,
+      "failed_test": "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py::test_p8_3_independent_graph_consumer",
+      "independent": 60,
+      "job": 160597275416,
+      "junit_seconds": 492.788,
+      "junit_sha256": "f62559d091401b26a1d929f44adbc1a04cb41de8f4806be4ed39b9dda159fb8b",
+      "leaves": 3046,
+      "missing_property": "p8_3_independent_consumer_neutrality",
+      "properties": 2991,
+      "python": "3.11.18",
+      "receipt_sha256": "f8e1eee2c2ba3cfd5193458b4698fb4064a9e8e259da1fd78c2099e9fba29dab",
+      "regression_requested": false,
+      "report_sha256": "d88cca15856b47e0a74e5fa6dcd0a5041b6e7fd82a7eb24aca1973733a959974",
+      "run": 51942892221,
+      "skipped": 0,
+      "source": "30345fefba418785888b4e4deb39764992091d9b",
+      "targeted_passed": 3777,
+      "targeted_total": 3778,
+      "tree": "60991ddf6bbd34990a58683ae88557244f6ec70f"
+    }
+  },
+  "fixture_pins": {
+    "tests/fixtures/graph_engine/independent_consumer.py": "d4875e248a197a1b13baa8f8f5beeaa716fb8e85"
+  },
+  "graph_package_pins": {
+    "graph_engine/__init__.py": "9462e14249eed0335c20a576b7c509b716e1357a",
+    "graph_engine/algorithms/__init__.py": "f25088e07463a7be41dea93fe39ce56ec49933a5",
+    "graph_engine/algorithms/bounded_traversal.py": "8c20fdca919402b10226e01467889d90967ca8d1",
+    "graph_engine/algorithms/strong_components.py": "20cba3839d4555f589523febc86adc9eb715e609",
+    "graph_engine/contracts/__init__.py": "cfd8281b845894b17383d4507a151603903408f5",
+    "graph_engine/contracts/selector_preparation.py": "b5235b6a841a3d42788f050227b282c88dc8a481",
+    "graph_engine/contracts/traversal.py": "717b062a1f8153a558e86ab1f2378c26610a0bdd",
+    "graph_engine/impact_profiles/GE-03.yaml": "5402c2bd9281e696475de1142487a84d2969d1be",
+    "graph_engine/impact_schema.json": "1954e8e3849a18c7c5139f2cee0ceaf19df9dc59",
+    "graph_engine/model/__init__.py": "9f038d871d3590d30b7256b08a5c5950ac70395f",
+    "graph_engine/model/edge_projection.py": "b0ca1dcc0cf584609277683293964a08f5b219f9",
+    "graph_engine/model/semantic_graph.py": "b174b838bec42b8a34f721afc0b52ee8824dd975",
+    "graph_engine/model/snapshot_integrity.py": "c2ce596f2b3c5cfe38a82df91fbab98576946506",
+    "graph_engine/model/versioned_snapshot.py": "f144af4d52bd0f7d39fcbfbcc59d398433cfdff7",
+    "graph_engine/queries/__init__.py": "8cf154edd8c782e3ee206121c912e77f29454864",
+    "graph_engine/queries/membership.py": "77dd262609e402f0c2e25e5c213840a7113e4c4f",
+    "graph_engine/queries/results.py": "1f8999a867e9cafa2e61477866f356462d99a1b3"
+  },
+  "native_receipts": {
+    "graph-tool": {
+      "artifact": 17906682855,
+      "artifact_sha256": "551298899379a42b76e899a1f2ebe87627b0bbf196358310b4c47bc7aa1f15cb",
+      "job": 160571802134,
+      "junit_sha256": "0e8b7335cbcf1f85ef8c733dfb5a7f1f79c341a6132df7a6f221c326845ff08d",
+      "native_credit": true,
+      "package_version": "3.9",
+      "properties": 20,
+      "python": "3.11.18",
+      "run": 51934793663,
+      "source": "37bd4f9401b0319158dc42ac5610d30c23fe2025",
+      "state": "native_executed",
+      "tests": 20
+    },
+    "igraph": {
+      "artifact": 17906084007,
+      "artifact_sha256": "f0afefd5c24be22402cedee89ca0e7a4e96c9a38aea54a540a77f47578ab2bbd",
+      "job": 160571802316,
+      "junit_sha256": "c6e8205e6492d827842c74991f80105f45ae2917bd8063c6d82db67d2dac7fc7",
+      "native_credit": true,
+      "package_version": "1.0.0",
+      "properties": 20,
+      "python": "3.11.18",
+      "run": 51934793663,
+      "source": "37bd4f9401b0319158dc42ac5610d30c23fe2025",
+      "state": "native_executed",
+      "tests": 20
+    },
+    "snap-worker": {
+      "actual_worker_state_corruption_claim": false,
+      "artifact": 17909357617,
+      "artifact_sha256": "5f2eda7233b6f892b7ddfd5aba7ebcbfc62739c90cf7f2410d1255732a8cb078",
+      "direct_probe_cases": 12,
+      "dispatcher": "350421041110a4fb9e6c872d79f71093102b9fc7",
+      "elapsed_junit_seconds": 18.989,
+      "image_id": "sha256:29f93fd8411bdeb3f74d198045331baf33e52ef8ee25993d58a2f57fdb4f6e1f",
+      "in_process_snap_claim": false,
+      "independent_runner_verified": true,
+      "job": 160590648869,
+      "job_status_before_upload": "success",
+      "junit_sha256": "39bf41fe04f74894a4fda8ffd7b44500d72fc873bd7b7cb6f277850f1e63a85a",
+      "native_credit": true,
+      "native_scc_claim": false,
+      "properties": 21,
+      "pytest_exit": 0,
+      "route": "snap-isolated-worker",
+      "run": 51940790443,
+      "snap_version": "6.0.0",
+      "source": "a14a0e2b5fcd48a3b9ed2586d683fda9eba6ee9c",
+      "source_blob_pins": {
+        ".github/environments/e85-snap-python39-requirements.txt": "a0fb902d64c160cd8339c51f9c72d6146bcdcfcb",
+        ".github/snap-worker/Dockerfile": "b91389dcc0f6afff0f5253f75c60e95f92936c19",
+        ".github/workflows/p8_2c_snap_public_worker.yml": "8615e2ce0ab0ea65371f55b8c8fe60829d24a0ab",
+        "docs/audit-engine/AE-46-S1.21-P8.2a-Current-Source-Bridge-and-Qualification-51921929705.json": "a24ccef6a20b0f877fff0903bdf3f37faa23b62a",
+        "requirements.txt": "82e2799728b207e57320e408b50d4ea257d29f35",
+        "tests/structural_organization/test_p8_2b_live_optional_public_service.py": "c2de39056eb2718142ee07ef8c2a52d333ab9b38",
+        "tests/structural_organization/test_p8_2c_live_snap_public_service.py": "5d68bae904badd126a0553a1ccd8e1e382a7571a",
+        "tools/run_p8_2c_snap_public_campaign.py": "8b334ef88ee921aec6ad14ce62f19a4275cbe66d",
+        "tools/snap_worker.py": "404434fb9494f965144a8b0d908cc36499cb22e9"
+      },
+      "source_sha256_verified": {
+        ".github/environments/e85-snap-python39-requirements.txt": "eabc6be5d0c7d391ae5aaca06339b7d575a8da825119cf5ce1ee788aae0b0ebb",
+        ".github/snap-worker/Dockerfile": "b5a9fab8046849d33f176fdf26e4831ad3cdadd6a57f4c4fca54372a1275978c",
+        ".github/workflows/p8_2c_snap_public_worker.yml": "17f522526df7c6a5835382c1c7b2fdcc36520b0e29e3220f6d9ab843a20d481d",
+        "docs/audit-engine/AE-46-S1.21-P8.2a-Current-Source-Bridge-and-Qualification-51921929705.json": "ca8f87af987d56cd7e612649cffe3b920a1efed96a263f6a2e68cbf81792a07c",
+        "requirements.txt": "cb421414ed4dbba6a9e1e5f5cc1e6a913f096f5344233cec6f661c0b5db6e3e2",
+        "tests/structural_organization/test_p8_2b_live_optional_public_service.py": "30cf5605ca0981c6577ab4b211e40b86f34fa1e162b6216ae9acec5744224de3",
+        "tests/structural_organization/test_p8_2c_live_snap_public_service.py": "7cbd68a01442988c5c761730ebea49686b0454119f87ed191e844dd8ba4156b1",
+        "tools/run_p8_2c_snap_public_campaign.py": "b167fbc46822630da1527464058c50eda9a9cdb52b7677efc41bcc3295abfc4c",
+        "tools/snap_worker.py": "61f7424cac07348a98949e4c39f51e40f4c73cd8272021fe48e53ea7f7376c6b"
+      },
+      "source_tree": "a006972749c64e45b0c4b4597e2eddb924164be5",
+      "state": "native_executed",
+      "steps": 14,
+      "tests": 21,
+      "worker_python": "3.9.25"
+    }
+  },
+  "other_residuals": [
+    "ITERABLE-CONTRACT",
+    "live_graph_tool",
+    "live_SNAP",
+    "unresolved_import_binding_and_dynamic_dispatch",
+    "native_worker_and_descendant_cleanup",
+    "computational_480_600",
+    "Node_infrastructure"
+  ],
+  "p8_0_archive_properties": {
+    "p8_0_backend_selection_boundary": "{\"authority\": \"HOLD\", \"backend_names\": [\"networkx\", \"scipy\", \"igraph\", \"graph-tool\", \"snap\"], \"empty_selection_refused\": true, \"fixture_only\": true, \"native_execution\": false, \"unavailable_not_fallback\": true, \"unavailable_refusals\": [\"igraph\", \"graph-tool\", \"snap\"], \"unknown_factory_refused\": true}",
+    "p8_0_isolated_graph_engine": "{\"audit_absent\": true, \"modules\": [\"graph_engine\", \"graph_engine.algorithms\", \"graph_engine.algorithms.bounded_traversal\", \"graph_engine.algorithms.strong_components\", \"graph_engine.contracts\", \"graph_engine.contracts.selector_preparation\", \"graph_engine.contracts.traversal\", \"graph_engine.model\", \"graph_engine.model.edge_projection\", \"graph_engine.model.semantic_graph\", \"graph_engine.model.snapshot_integrity\", \"graph_engine.model.versioned_snapshot\", \"graph_engine.queries\", \"graph_engine.queries.membership\", \"graph_engine.queries.results\"], \"observations\": [{\"dangling_refused\": true, \"domain\": \"module\", \"one_hop\": [\"B\"], \"round_trip\": true, \"scc\": [[\"A\", \"B\"], [\"C\"]]}, {\"dangling_refused\": true, \"domain\": \"scientific_claim\", \"one_hop\": [\"B\"], \"round_trip\": true, \"scc\": [[\"A\", \"B\"], [\"C\"]]}], \"optional_backends_not_loaded\": true}",
+    "p8_0_reconstructed_p7_consolidation_tree": "7801debada04445356a5de08ff839e4823324899"
+  },
+  "packaging_evidence": {
+    "distributions": {
+      "direct_wheel": {
+        "graph_members": [
+          "graph_engine/__init__.py",
+          "graph_engine/algorithms/__init__.py",
+          "graph_engine/algorithms/bounded_traversal.py",
+          "graph_engine/algorithms/strong_components.py",
+          "graph_engine/contracts/__init__.py",
+          "graph_engine/contracts/selector_preparation.py",
+          "graph_engine/contracts/traversal.py",
+          "graph_engine/model/__init__.py",
+          "graph_engine/model/edge_projection.py",
+          "graph_engine/model/semantic_graph.py",
+          "graph_engine/model/snapshot_integrity.py",
+          "graph_engine/model/versioned_snapshot.py",
+          "graph_engine/queries/__init__.py",
+          "graph_engine/queries/membership.py",
+          "graph_engine/queries/results.py"
+        ],
+        "legacy_assets_absent": true,
+        "member_count": 618,
+        "sha256": "f1c9f530163d659bee5fd2d4932b54401f1ce58ac7191e834b20061d08e5524f"
+      },
+      "sdist": {
+        "graph_members": [
+          "graph_engine/__init__.py",
+          "graph_engine/algorithms/__init__.py",
+          "graph_engine/algorithms/bounded_traversal.py",
+          "graph_engine/algorithms/strong_components.py",
+          "graph_engine/contracts/__init__.py",
+          "graph_engine/contracts/selector_preparation.py",
+          "graph_engine/contracts/traversal.py",
+          "graph_engine/model/__init__.py",
+          "graph_engine/model/edge_projection.py",
+          "graph_engine/model/semantic_graph.py",
+          "graph_engine/model/snapshot_integrity.py",
+          "graph_engine/model/versioned_snapshot.py",
+          "graph_engine/queries/__init__.py",
+          "graph_engine/queries/membership.py",
+          "graph_engine/queries/results.py"
+        ],
+        "legacy_assets_absent": true,
+        "member_count": 692,
+        "sha256": "71c0be50c57abab5f7f7929d552c4541db63fc8186f3b2c3a30f4321a06a2d67"
+      },
+      "sdist_rebuilt_wheel": {
+        "graph_members": [
+          "graph_engine/__init__.py",
+          "graph_engine/algorithms/__init__.py",
+          "graph_engine/algorithms/bounded_traversal.py",
+          "graph_engine/algorithms/strong_components.py",
+          "graph_engine/contracts/__init__.py",
+          "graph_engine/contracts/selector_preparation.py",
+          "graph_engine/contracts/traversal.py",
+          "graph_engine/model/__init__.py",
+          "graph_engine/model/edge_projection.py",
+          "graph_engine/model/semantic_graph.py",
+          "graph_engine/model/snapshot_integrity.py",
+          "graph_engine/model/versioned_snapshot.py",
+          "graph_engine/queries/__init__.py",
+          "graph_engine/queries/membership.py",
+          "graph_engine/queries/results.py"
+        ],
+        "legacy_assets_absent": true,
+        "member_count": 618,
+        "sha256": "e2b84730dd23b295605802522ec9ff165d387332cce2eca9724b1da3da4454ab"
+      }
+    },
+    "property": "f1_distribution_baseline",
+    "property_sha256": "080b626384254e0e18b9154891280e273e92ea2f661417df2adb9c9832df6cfc",
+    "source": "b65f279868fbc512cad55a97518c2df11a10292d"
+  },
+  "population": {
+    "central_targets": 145,
+    "current_python": 1471,
+    "current_test_modules": 510,
+    "historical_deferred": 363,
+    "historical_python": 1465,
+    "historical_test_modules": 508,
+    "noncentral": 365,
+    "previous_python": 1471
+  },
+  "previous_manifest_pins": {
+    "P8.0": {
+      "blob": "d104a7cf81f8c861f8bb14f52ded906116bc28bc",
+      "path": "docs/audit-engine/AE-46-S1.21-P8.0-Read-Only-Architecture-Baseline-51593606464.json"
+    },
+    "P8.1": {
+      "blob": "170cc6863ada69cd123c38750b8e632a10d7ba9c",
+      "path": "docs/audit-engine/AE-46-S1.21-P8.1-Public-Consumer-Boundary-Qualification-51602244144.json"
+    },
+    "P8.1a": {
+      "blob": "5461c9a862626bbed292b2b49ce1d503e641d7af",
+      "path": "docs/audit-engine/AE-46-S1.21-P8.1a-Historical-Consumer-Reconstruction-Correction-51911071479.json"
+    },
+    "P8.2a": {
+      "blob": "a24ccef6a20b0f877fff0903bdf3f37faa23b62a",
+      "path": "docs/audit-engine/AE-46-S1.21-P8.2a-Current-Source-Bridge-and-Qualification-51921929705.json"
+    },
+    "P8.2b": {
+      "blob": "6aab0e7186aa4be83e5867aa768314dee5d75472",
+      "path": "docs/audit-engine/AE-46-S1.21-P8.2b-Live-Optional-Public-Consumer-Qualification-51928921715.json"
+    },
+    "P8.2b.1": {
+      "blob": "f5e71a84fa3cb61ef3366e2106a92c7aefbca4e4",
+      "path": "docs/audit-engine/AE-46-S1.21-P8.2b.1-Historical-Inventory-Reconciliation-51934480050.json"
+    },
+    "P8.2c": {
+      "blob": "82c31d65e2569e6d8b46ce2b46a8c78bfa3d5731",
+      "path": "docs/audit-engine/AE-46-S1.21-P8.2c-Live-Isolated-SNAP-Public-Consumer-51937848376.json"
+    },
+    "P8.3": {
+      "blob": "3588c095b1f6b3810c63a29f729be878f50fe087",
+      "path": "docs/audit-engine/AE-46-S1.21-P8.3-Independent-Consumer-and-Architectural-Neutrality-51940632010.json"
+    },
+    "P8.3a": {
+      "blob": "c0204e45674604e87dd7f2633248781aaf31a01f",
+      "path": "docs/audit-engine/AE-46-S1.21-P8.3a-Runtime-Import-Provenance-Correction-51942892221.json"
+    }
+  },
+  "qualification_status": {
+    "Q01": "OPEN",
+    "Q02": "OPEN",
+    "Q03": "OPEN",
+    "Q04": "OPEN",
+    "Q05": "OPEN",
+    "Q06": "OPEN",
+    "Q07": "OPEN",
+    "Q08": "OPEN",
+    "Q09": "OPEN",
+    "Q10": "OPEN_DEFERRED"
+  },
+  "receipt_property_sha256": {
+    "f1_distribution_baseline": "080b626384254e0e18b9154891280e273e92ea2f661417df2adb9c9832df6cfc",
+    "p8_0_architecture_inventory": "4ed719f298367cf4d172d57f9155e43429d71fae7a1a633cf21f665605b3cab8",
+    "p8_0_isolated_graph_engine": "f25e59a35aecd57db2f02139bd56a3b373efd310421cf2c855934519ece6fd8e",
+    "p8_1_actual_public_consumer_calls": "daedf00ad8609c490c3e37b01255a865b0fd3678ec1a2d6b22bf1ad78cff7181",
+    "p8_1_mutation_and_memory_integrity": "f499b2b4e53b4c6175a27322777447c76b06bfe52045f983d52d203572f4cf36",
+    "p8_1_public_rejection": "c07946102bae0574c7080212a166cbe6d74998af717c6f2386e31112be687263",
+    "p8_2a_current_source_bridge": "bd2c4f038a750e4eac87ab67d55292c20c0e405076d250a81ec30346a1802129",
+    "p8_2b1_inventory_and_native_lineage": "caa6fa55ba5436fabc6f551a9331212bca9cafa2c61a927a35734faa2d534b45",
+    "p8_2c_campaign_boundary": "ac538a70984478640558fe5fd1e8f22f983cc1d28608b25cecd99261a253ba47",
+    "p8_3_current_mutation_population": "910417eefe020f72aa2ea4b1575ab4d7a28987677f8c829724a56254090b14c7",
+    "p8_3_independent_consumer_neutrality": "eb423f8c273f5b0b5a366216229abe497bf8ef7cd098cd9aea8ed1826b1d008a",
+    "p8_3a_runtime_import_provenance": "78e8fd32ead403e0ba238c5f0bb5a7d9bcc7c24fd7b1c52e204987e0c0b15dc0"
+  },
+  "residual_scope": {
+    "P7": "original P7 exit remains NOT_ESTABLISHED; bounded native observations do not retire broad P7 residuals",
+    "P8_asset_ownership": "classified legacy repository-only, path retention decision; asset-free behavioral check pending CI",
+    "P9_reference_inventory": "whole repository consumer/ownership assessment, dynamic references not established"
+  },
+  "residual_status": {
+    "R1": "OPEN",
+    "R10": "OPEN",
+    "R11": "OPEN",
+    "R12": "OPEN",
+    "R13": "OPEN",
+    "R2": "OPEN",
+    "R3": "OPEN",
+    "R4": "OPEN",
+    "R5": "OPEN",
+    "R6": "OPEN",
+    "R7": "OPEN",
+    "R8": "OPEN",
+    "R9": "OPEN"
+  },
+  "schema": "ae46/p8.4/bounded-consolidation-closure-assessment/v1",
+  "scope": {
+    "direct_candidate_modules": [
+      "audit_engine/semantic_audit/evolution/replay.py",
+      "audit_engine/semantic_audit/graph/analysis/engine.py",
+      "audit_engine/semantic_audit/graph/analysis/identity.py",
+      "audit_engine/semantic_audit/graph/analysis/impact.py",
+      "audit_engine/semantic_audit/graph/analysis/traversal.py",
+      "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+      "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+      "audit_engine/semantic_audit/graph/queries/validation.py"
+    ],
+    "global_repository_neutrality_claim": false,
+    "import_only_candidates": [
+      "audit_engine/semantic_audit/core/semantic_graph.py",
+      "audit_engine/semantic_audit/graph/analysis/models.py",
+      "audit_engine/semantic_audit/graph/queries/results.py"
+    ],
+    "native_execution_rerun_claimed": false,
+    "native_scc_claim": false,
+    "public_consumer_routes": {
+      "networkx": {
+        "drive_receivers": [
+          "GraphTraversalEngine",
+          "NetworkXGraphTraversalEngine"
+        ],
+        "observed_call_records": 38,
+        "query_results": [
+          "p81-dependency",
+          "p81-impact",
+          "p81-path",
+          "p81-structural"
+        ]
+      },
+      "reference": {
+        "drive_receivers": [
+          "GraphTraversalEngine"
+        ],
+        "observed_call_records": 25,
+        "query_results": [
+          "p81-dependency",
+          "p81-impact",
+          "p81-path",
+          "p81-structural"
+        ]
+      },
+      "scipy": {
+        "drive_receivers": [
+          "GraphTraversalEngine",
+          "NativeAdapterGraphTraversalEngine"
+        ],
+        "observed_call_records": 37,
+        "query_results": [
+          "p81-dependency",
+          "p81-impact",
+          "p81-path",
+          "p81-structural"
+        ]
+      }
+    },
+    "route_selection_not_performance_ranking": true,
+    "snap_inprocess_native_claim": false,
+    "supervisor_implemented": false
+  },
+  "verified_p8_0_archive": {
+    "archive_independently_verified": true,
+    "artifact": 17775337841,
+    "artifact_sha256": "e6dd918abb0b285900fbbea28b469004174dc8b196d5a896798e739caf1b516a",
+    "bundle_bytes": 31484389,
+    "bundle_sha256": "175b38551dc9c2fca34b5d88f6551ebf2c050e2f55db13435e2eb56fdd48039f",
+    "catalog_entry_sha256": "4548a35b5165ffdf3a5bd3d43776db73f6000edf5285da4774e5f876f799d160",
+    "catalog_index_sha256": "f1bb0681e8dc4ee081a69929807a35d5ecee265549d48b960e9818b9a5e14c61",
+    "commit": "1ff1eb73d9864408d912a56e3f223ce8a0591352",
+    "engine": "ab463540b2871d3f6cbde1346bf3f32894cac41c",
+    "independent": 60,
+    "job": 159493611562,
+    "junit_seconds": 334.972,
+    "junit_sha256": "1833fcc3a8a781d3803808654fd23626415e527c88eda2df6d75327d6213b99d",
+    "leaves": 3024,
+    "profile": "G3.0.115",
+    "properties": 2970,
+    "python": "3.11.18",
+    "receipt_sha256": "b6ab6c55b9be1d865cdfab4f156cac638de35606233b931be7f38132c6e8858d",
+    "regression_requested": false,
+    "report_sha256": "f2d4099d2cb2f5d2343dc9085b7dfaf763347124b78763906556c1b7b56f8315",
+    "run": 51602244144,
+    "steps": 16,
+    "targeted": 3768,
+    "tree": "a6bab2fe926f772fdaf2085b81e069a62f3c0d13"
+  }
+}
