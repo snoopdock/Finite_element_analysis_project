@@ -3070,7 +3070,13 @@ P8_2B_ORIGINALS = {"tests/structural_organization/test_f2b6_cumulative_extractio
 P8_2B_ADDITIONS = {"tests/structural_organization/test_p8_2b_live_optional_public_service.py", "tools/run_p8_2b_public_native_campaign.py", ".github/workflows/p8_2b_optional_public_native.yml", "docs/audit-engine/AE-46-S1.21-P8.2b-Live-Optional-Public-Consumer-Qualification-51928921715.json", "docs/audit-engine/AE-46-S1.21-P8.2b-Live-Optional-Public-Consumer-Qualification-51928921715.md"}
 P8_2B_MANIFEST = 'docs/audit-engine/AE-46-S1.21-P8.2b-Live-Optional-Public-Consumer-Qualification-51928921715.json'
 P8_2B_MANIFEST_BLOB = '6aab0e7186aa4be83e5867aa768314dee5d75472'
-EXPECTED_ENTRY_COUNT = 3036
+P8_2B1_PREDECESSOR_TREE = '6f9cb55523610e61efb6e796fedef368802ee3bc'
+P8_2B1_ORIGINALS = {'tests/structural_organization/test_f2b6_cumulative_extraction_gate.py': 'b7b42bf9aa5d1b1e861658fd636b3594b8c46b32', 'tests/structural_organization/test_oi10_p7_1a_constructor_census.py': '3e7cdd6b7fdc78afa8a3ebbd01c65de3559558cd', 'tests/structural_organization/test_oi09_r4_3b_regression_scope.py': 'de4cb040fb9a85b5a3144e2525699d42bf01659f', 'docs/audit-engine/AE-46-Milestone-Lineage.md': '9944477eaa2eaf1ee43805a5eaefcbbc014b354b', 'docs/audit-engine/AE-46-Structural-Organization-Roadmap.md': 'a614803c26d2558bb5a2bc95c62cf1dde05a7be1', 'docs/audit-engine/AE-46-Operational-Improvement-Backlog.md': 'd1db9cb09488771d463de0d4c97c22882a87b254'}
+P8_2B1_ADDITIONS = {'docs/audit-engine/AE-46-S1.21-P8.2b.1-Historical-Inventory-Reconciliation-51934480050.json', 'docs/audit-engine/AE-46-S1.21-P8.2b.1-Historical-Inventory-Reconciliation-51934480050.md'}
+P8_2B1_MANIFEST = 'docs/audit-engine/AE-46-S1.21-P8.2b.1-Historical-Inventory-Reconciliation-51934480050.json'
+P8_2B1_MANIFEST_BLOB = 'f5e71a84fa3cb61ef3366e2106a92c7aefbca4e4'
+P8_2B1_PYTHON_ADDITIONS = {'tests/structural_organization/test_p8_2b_live_optional_public_service.py': 'c2de39056eb2718142ee07ef8c2a52d333ab9b38', 'tools/run_p8_2b_public_native_campaign.py': 'a731b801ba1c4315b317e188709c0fd62b80f286'}
+EXPECTED_ENTRY_COUNT = 3038
 
 
 def blob_id(data):
@@ -3196,7 +3202,14 @@ def r4_2a_inverse_engine(raw):
     return restored
 
 
+def p8_2b1_predecessor_rows(rows):
+    rows = restore_rows(rows, P8_2B1_ORIGINALS, P8_2B1_ADDITIONS)
+    assert git_tree(rows) == P8_2B1_PREDECESSOR_TREE
+    return rows
+
+
 def p8_2b_predecessor_rows(rows):
+    rows = p8_2b1_predecessor_rows(rows)
     rows = restore_rows(rows, P8_2B_ORIGINALS, P8_2B_ADDITIONS)
     assert git_tree(rows) == P8_2B_PREDECESSOR_TREE
     return rows
@@ -3798,6 +3811,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("p8_2b1_reconstructed_failed_p8_2b_tree", P8_2B1_PREDECESSOR_TREE)
     record_testsuite_property("p8_2b_reconstructed_accepted_p8_2a_tree", P8_2B_PREDECESSOR_TREE)
     record_testsuite_property("p8_2a_reconstructed_accepted_p8_1a_tree", P8_2A_PREDECESSOR_TREE)
     record_testsuite_property("p8_1a_reconstructed_failed_p8_1_tree", P8_1A_PREDECESSOR_TREE)
@@ -5236,3 +5250,83 @@ def test_p8_2b_dedicated_optional_campaign_boundary(record_testsuite_property):
         "expected_properties_per_route": 20, "native_execution": False,
         "live_receipts_required": True, "historical_contract_weakened": False,
     }, sort_keys=True))
+
+
+def p8_2b1_population_projection(rows):
+    """Verify exact current membership and explicitly separate the dedicated route."""
+    prior = p8_2b_predecessor_rows(rows)
+    current = {p: oid for p, mode, oid in rows if p.endswith((".py", ".pyi"))}
+    previous = {p: oid for p, mode, oid in prior if p.endswith((".py", ".pyi"))}
+    assert len(current) == 1468 and len(previous) == 1466
+    assert set(current) - set(previous) == set(P8_2B1_PYTHON_ADDITIONS)
+    assert not set(previous) - set(current)
+    assert all(current[p] == oid for p, oid in P8_2B1_PYTHON_ADDITIONS.items())
+    assert {p for p in previous if current[p] != previous[p]} == {
+        p for p in P8_2B1_ORIGINALS if p.endswith((".py", ".pyi"))}
+    def modules(population):
+        return {p for p in population if p.startswith("tests/") and p.endswith(".py")
+                and (Path(p).name.startswith("test_") or Path(p).name.endswith("_test.py"))}
+    current_tests, historical_tests = modules(current), modules(previous)
+    assert len(current_tests) == 509 and len(historical_tests) == 508
+    assert current_tests - historical_tests == {
+        p for p in P8_2B1_PYTHON_ADDITIONS if p.startswith("tests/")}
+    assert not historical_tests - current_tests
+    return current, previous, current_tests, historical_tests
+
+
+def test_p8_2b1_historical_population_and_native_source_bridge(record_testsuite_property):
+    """Exact source lineage; native execution is credited only to the measured predecessor."""
+    mraw = (ROOT / P8_2B1_MANIFEST).read_bytes()
+    assert blob_id(mraw) == P8_2B1_MANIFEST_BLOB
+    m = json.loads(mraw)
+    assert m["schema"] == "ae46/p8.2b.1/historical-inventory-reconciliation/v1"
+    assert m["correction_delta"]["originals"] == P8_2B1_ORIGINALS
+    assert set(m["correction_delta"]["additions"]) == P8_2B1_ADDITIONS
+    rows = tree_rows()
+    assert len(rows) == EXPECTED_ENTRY_COUNT
+    current, previous, current_tests, historical_tests = p8_2b1_population_projection(rows)
+    assert m["population"]["new_python_pins"] == P8_2B1_PYTHON_ADDITIONS
+    failure = m["failed_central"]
+    assert failure["tree"] == P8_2B1_PREDECESSOR_TREE
+    assert (failure["passed"], failure["targeted"], failure["failed"], failure["independent"]) == (3773, 3775, 2, 60)
+    p8a = json.loads((ROOT / P8_2A_MANIFEST).read_bytes())
+    p8b = json.loads((ROOT / P8_2B_MANIFEST).read_bytes())
+    full = json.loads((ROOT / p8a["prior_full_engine_pin_manifest"]["path"]).read_bytes())["source_pins"]
+    failed_rows = dict((path, oid) for path, mode, oid in p8_2b1_predecessor_rows(rows))
+    corrected_rows = dict((path, oid) for path, mode, oid in rows)
+    # The complete native source envelope and all its declared pins are identical.
+    pins = {**full, **p8a["current_source_pins"], **p8b["candidate_inputs"]}
+    assert len(full) == 393 and len(p8a["current_source_pins"]) == 46 and len(p8b["candidate_inputs"]) == 3
+    assert all(failed_rows[p] == corrected_rows[p] == oid for p, oid in pins.items())
+    assert len(m["native_input_sha256"]) == 6
+    for p, digest in m["native_input_sha256"].items():
+        raw = (ROOT / p).read_bytes()
+        assert failed_rows[p] == corrected_rows[p] == blob_id(raw)
+        assert hashlib.sha256(raw).hexdigest() == digest
+    assert set(m["native_receipts"]) == {"igraph", "graph-tool"}
+    for receipt in m["native_receipts"].values():
+        assert receipt["source"] == failure["source"] and receipt["run"] == 51934793663
+        assert receipt["native_credit"] is True and receipt["state"] == "native_executed"
+        assert receipt["tests"] == receipt["properties"] == 20
+    assert m["source_bridge"]["native_credit_on_corrected_source"] is False
+    assert m["decision"]["authority"] == "HOLD"
+    assert m["qualification_status"] == p8b["qualification_status"]
+    assert m["residual_status"] == p8b["residual_status"]
+    # Fail closed on omissions, unrelated additions and native input drift.
+    path = m["population"]["dedicated_test"]
+    controls = {
+        "omitted_dedicated_test": [r for r in rows if r[0] != path],
+        "undeclared_python": rows + [["tests/test_undeclared_p8.py", "100644", "a" * 40]],
+        "changed_native_input": [[p, mode, "a" * 40 if p == path else oid] for p, mode, oid in rows],
+        "duplicate_path": rows + [next(r for r in rows if r[0] == path)],
+    }
+    for altered in controls.values():
+        with pytest.raises(AssertionError):
+            p8_2b1_population_projection(altered)
+    record_testsuite_property("p8_2b1_inventory_and_native_lineage", json.dumps({
+        "failed_tree": failure["tree"], "accepted_p8_2a_tree": P8_2B_PREDECESSOR_TREE,
+        "current_python": len(current), "pre_p8_2b_python": len(previous),
+        "current_test_modules": len(current_tests), "historical_test_modules": len(historical_tests),
+        "native_pins_unchanged": len(pins), "native_receipts_source": failure["source"],
+        "native_rerun_claimed": False, "negative_controls": sorted(controls),
+        "historical_contract_weakened": False}, sort_keys=True))

@@ -486,11 +486,16 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
             p36_capture(captured,name,value)
         original_record(name,value)
     report = mutation_inventory(ROOT)
-    assert report["python_files"] == 1466
+    assert report["python_files"] == 1468
     assert report["commit"] == git(ROOT, "rev-parse", "HEAD").decode().strip()
     assert report["tree"] == git(ROOT, "rev-parse", "HEAD^{tree}").decode().strip()
     rows = {r["path"]: r for r in report["rows"]}
     assert len(rows) == report["python_files"]
+    assert all(rows[p]["blob"] == oid for p,oid in P8_2B1_CENSUS_ADDITIONS.items())
+    record_testsuite_property("p8_2b1_current_mutation_population",json.dumps({
+        "source":report["commit"],"tree":report["tree"],"python_files":len(rows),
+        "added_python":P8_2B1_CENSUS_ADDITIONS,"historical_python_files":1465,
+        "all_current_files_scanned":True},sort_keys=True))
     model = rows["graph_engine/model/semantic_graph.py"]
     assert model["blob"] == "b174b838bec42b8a34f721afc0b52ee8824dd975"
     assert model["counts"].get("collection_method", 0) > 0
@@ -1271,7 +1276,8 @@ def remaining_effect_partitions(rows):
 
 def remaining_effect_objects(root, groups, historical):
     # Shallow checkouts may not carry the two pre-pilot packaging blobs.
-    historical = {**historical, **{oid: raw for oid, raw in p733_historical_sources().values()}}
+    historical = {**historical, **{oid: raw for oid, raw in p733_historical_sources().values()},
+                  **{oid: raw for oid, raw in p8_2b1_historical_sources().values()}}
     requested = {r["blob"]: r["size"] for group in groups.values() for r in group
                  if r["blob"] not in historical}
     assert len(requested) <= MAX_FILES and sum(requested.values()) <= MAX_TOTAL
@@ -15674,19 +15680,48 @@ def p732_historical_sources():
     return sources
 
 
+P8_2B1_CENSUS_MANIFEST = 'docs/audit-engine/AE-46-S1.21-P8.2b.1-Historical-Inventory-Reconciliation-51934480050.json'
+P8_2B1_CENSUS_SHA256 = "dcc8609195d7c06ee6c1a73b510ec80a343fe0a412c0aacb4fc25c34b9f93bcf"
+P8_2B1_CENSUS_ADDITIONS = {'tests/structural_organization/test_p8_2b_live_optional_public_service.py': 'c2de39056eb2718142ee07ef8c2a52d333ab9b38', 'tools/run_p8_2b_public_native_campaign.py': 'a731b801ba1c4315b317e188709c0fd62b80f286'}
+
+
+def p8_2b1_historical_sources():
+    m=p731_load(P8_2B1_CENSUS_MANIFEST,P8_2B1_CENSUS_SHA256,
+                "ae46/p8.2b.1/historical-inventory-reconciliation/v1")
+    e=m["historic_regression_source"]
+    assert e["path"]=='tests/structural_organization/test_oi09_r4_3b_regression_scope.py'
+    assert e["blob"]=='de4cb040fb9a85b5a3144e2525699d42bf01659f'
+    assert e["p7_3_1_tree"]==p732_manifest()["source"]["tree"]
+    raw=decode_mutation_transport(e["transport"])
+    assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==e["blob"]
+    return {e["path"]:(e["blob"],raw)}
+
+
 def p732_check_historical_population(rows):
     m=p732_manifest();old=p732_predecessor_rows()
     sources=p733_historical_sources(); scope=m["historical_scope"]
     current={r["path"]:r["blob"] for r in rows}
     previous={k:v for k,v in old.items() if k.endswith((".py",".pyi"))}
-    assert len(current)==len(rows)==scope["current_python_files"]
+    assert len(current)==len(rows)==1468
+    # Preserve the old P7.3.2 cohort and exact source checks. Remove only
+    # the two declared P8.2b additions, after proving their measured identities.
+    assert all(current[p]==oid for p,oid in P8_2B1_CENSUS_ADDITIONS.items())
+    assert set(P8_2B1_CENSUS_ADDITIONS).isdisjoint(previous)
+    current={p:oid for p,oid in current.items() if p not in P8_2B1_CENSUS_ADDITIONS}
+    restored=p8_2b1_historical_sources()
+    assert set(restored).isdisjoint(sources)
+    for path,(oid,raw) in restored.items():
+        assert previous[path]==oid and current[path]!=oid
+        # The old regression source is independently carried for shallow replay.
+        current[path]=oid
+    assert len(current)==scope["current_python_files"]
     assert len(previous)==scope["python_files"]
     assert set(current)-set(previous)==set(scope["removed_only"])
     assert not set(previous)-set(current)
     assert {k for k in previous if previous[k]!=current[k]}==set(sources)|set(scope["moving_investigation_paths"])
     assert all(previous[k]==v[0] for k,v in sources.items())
     assert current[m["new_module"]["path"]]==m["new_module"]["blob"]
-    return sources,set(scope["removed_only"])
+    return {**sources,**restored},set(scope["removed_only"])|set(P8_2B1_CENSUS_ADDITIONS)
 
 
 def p732_historical_construction(rows):
