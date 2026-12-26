@@ -3060,7 +3060,12 @@ P8_1A_PREDECESSOR_TREE = 'dbeff87d4964c494b34f064c3e350cb6a4bb0063'
 P8_1A_ORIGINALS = {'tests/structural_organization/test_oi10_p7_1a_constructor_census.py':'709eeeaa7183fd31013f4c73d8d6731ce7893a20','tests/structural_organization/test_f2b6_cumulative_extraction_gate.py':'346db054783ac83ba09eb7d0b7e5cf5aeab94dec','docs/audit-engine/AE-46-Milestone-Lineage.md':'41a756b468fa3b31d3df292664d15f85e68bba51','docs/audit-engine/AE-46-Structural-Organization-Roadmap.md':'dd8b65ce09cdbcf1d4d17919f24c0a020b921dfe','docs/audit-engine/AE-46-Operational-Improvement-Backlog.md':'0dae7511c1887f82a5b1b0235609fae6256db9f4'}
 P8_1A_ADDITIONS = {'docs/audit-engine/AE-46-S1.21-P8.1a-Historical-Consumer-Reconstruction-Correction-51911071479.json', 'docs/audit-engine/AE-46-S1.21-P8.1a-Historical-Consumer-Reconstruction-Correction-51911071479.md', 'docs/audit-engine/AE-46-S1.21-P8.2-Optional-Backend-Integration-Entry-Assessment.md'}
 P8_1_OMISSION_TREE = 'b3dda33ab728c7c80265803ca8d2d4e0ea5c7391'
-EXPECTED_ENTRY_COUNT = 3029
+P8_2A_PREDECESSOR_TREE = 'd6e36ca516a0cc460c0ff9fd69efe8308b2f04bb'
+P8_2A_ORIGINALS = {"tests/structural_organization/test_f2b6_cumulative_extraction_gate.py":"22b0a9699b89568b1812d2f84d765132ec045e37","docs/audit-engine/AE-46-Milestone-Lineage.md":"19343c4692b2a35a9dbfcf5a54e47d3956babb96","docs/audit-engine/AE-46-Operational-Improvement-Backlog.md":"912c6dba6ee1787815ee845fffef31025ec8a284","docs/audit-engine/AE-46-Structural-Organization-Roadmap.md":"7d3b2d3a519e785d411eea7acb1fbd6cd29307b7"}
+P8_2A_ADDITIONS = {"docs/audit-engine/AE-46-S1.21-P8.2a-Current-Source-Bridge-and-Qualification-51921929705.json", "docs/audit-engine/AE-46-S1.21-P8.2a-Current-Source-Bridge-and-Qualification-51921929705.md"}
+P8_2A_MANIFEST = 'docs/audit-engine/AE-46-S1.21-P8.2a-Current-Source-Bridge-and-Qualification-51921929705.json'
+P8_2A_MANIFEST_BLOB = 'a24ccef6a20b0f877fff0903bdf3f37faa23b62a'
+EXPECTED_ENTRY_COUNT = 3031
 
 
 def blob_id(data):
@@ -3186,12 +3191,19 @@ def r4_2a_inverse_engine(raw):
     return restored
 
 
+def p8_2a_predecessor_rows(rows):
+    rows = restore_rows(rows, P8_2A_ORIGINALS, P8_2A_ADDITIONS)
+    assert git_tree(rows) == P8_2A_PREDECESSOR_TREE
+    return rows
+
+
 def p8_prefix_to_p7_consolidation(rows):
     """Shared exact newest-to-oldest prefix for both historical consumers.
 
     Keep every intermediate tree assertion. A new stage must extend this
     prefix, rather than independently updating each older consumer.
     """
+    rows = p8_2a_predecessor_rows(rows)
     rows = restore_rows(rows, P8_1A_ORIGINALS, P8_1A_ADDITIONS)
     assert git_tree(rows) == P8_1A_PREDECESSOR_TREE
     rows = restore_rows(rows, P8_1_ORIGINALS, P8_1_ADDITIONS)
@@ -3774,6 +3786,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("p8_2a_reconstructed_accepted_p8_1a_tree", P8_2A_PREDECESSOR_TREE)
     record_testsuite_property("p8_1a_reconstructed_failed_p8_1_tree", P8_1A_PREDECESSOR_TREE)
     record_testsuite_property("p8_1_reconstructed_p8_0_tree", P8_1_PREDECESSOR_TREE)
     record_testsuite_property("p8_0_reconstructed_p7_consolidation_tree", P8_0_PREDECESSOR_TREE)
@@ -5009,15 +5022,17 @@ def test_actual_neutral_and_legacy_source_import_orders(tmp_path, record_testsui
 
 def test_p8_1a_shared_inverse_prefix_and_historical_omission(record_testsuite_property):
     """Reproduce the failed run's omitted inverse without weakening any pin."""
-    current = tree_rows()
-    assert len(current) == EXPECTED_ENTRY_COUNT
+    head = tree_rows()
+    assert len(head) == EXPECTED_ENTRY_COUNT
+    current = p8_2a_predecessor_rows(head)
+    assert len(current) == 3029
     candidate = restore_rows(current, P8_1A_ORIGINALS, P8_1A_ADDITIONS)
     assert git_tree(candidate) == P8_1A_PREDECESSOR_TREE
     baseline = restore_rows(candidate, P8_1_ORIGINALS, P8_1_ADDITIONS)
     assert git_tree(baseline) == P8_1_PREDECESSOR_TREE
     correct = restore_rows(baseline, P8_0_ORIGINALS, P8_0_ADDITIONS)
     assert git_tree(correct) == P8_0_PREDECESSOR_TREE
-    assert p8_prefix_to_p7_consolidation(current) == correct
+    assert p8_prefix_to_p7_consolidation(head) == correct
 
     # Negative control: exactly the first missing inverse in run 51911071479.
     wrong = restore_rows(candidate, P8_0_ORIGINALS, P8_0_ADDITIONS)
@@ -5044,9 +5059,9 @@ def test_p8_1a_shared_inverse_prefix_and_historical_omission(record_testsuite_pr
                    or (isinstance(node.func, ast.Attribute) and node.func.attr == "p8_prefix_to_p7_consolidation")
                    for node in calls) == 1
         assert not any(isinstance(node, ast.Name) and node.id in
-                       {"P8_1A_ORIGINALS", "P8_1_ORIGINALS", "P8_0_ORIGINALS"}
+                       {"P8_2A_ORIGINALS", "P8_1A_ORIGINALS", "P8_1_ORIGINALS", "P8_0_ORIGINALS"}
                        or isinstance(node, ast.Attribute) and node.attr in
-                       {"P8_1A_ORIGINALS", "P8_1_ORIGINALS", "P8_0_ORIGINALS"}
+                       {"P8_2A_ORIGINALS", "P8_1A_ORIGINALS", "P8_1_ORIGINALS", "P8_0_ORIGINALS"}
                        for node in ast.walk(fn))
     record_testsuite_property("p8_1a_historical_consumer_reconstruction", json.dumps({
         "failed_source_tree": git_tree(candidate),
@@ -5056,5 +5071,104 @@ def test_p8_1a_shared_inverse_prefix_and_historical_omission(record_testsuite_pr
         "unexpected_paths": sorted(P8_1_ADDITIONS),
         "shared_prefix_consumers": ["r3d5_measured_rows", "p732_predecessor_rows"],
         "leaf_counts": [len(current), len(candidate), len(baseline), len(correct)],
+        "historical_contract_weakened": False,
+    }, sort_keys=True))
+
+
+def test_p8_2a_current_optional_source_bridge(record_testsuite_property):
+    """Exact current-source bridge; no optional import or native execution."""
+    raw = (ROOT / P8_2A_MANIFEST).read_bytes()
+    assert blob_id(raw) == P8_2A_MANIFEST_BLOB
+    manifest = json.loads(raw)
+    assert manifest["schema"] == "ae46/p8.2a/current-source-bridge/v1"
+    accepted = manifest["accepted_p8_1"]
+    assert accepted["tree"] == P8_2A_PREDECESSOR_TREE
+    assert accepted["commit"] == "b004b5f7184376dd6d13681a5a68342c8f616ce9"
+    assert accepted["targeted"] == {"passed": 3773, "total": 3773, "errors": 0, "skipped": 0}
+    assert accepted["archive_opened"] is True
+    historical = manifest["historical_test"]
+    historical_raw = (ROOT / historical["path"]).read_bytes()
+    assert blob_id(historical_raw) == historical["blob"]
+    tree = ast.parse(historical_raw)
+    pin_nodes = [n for n in tree.body if isinstance(n, ast.Assign)
+                 and any(isinstance(t, ast.Name) and t.id == "PINS" for t in n.targets)]
+    assert len(pin_nodes) == 1
+    old_pins = ast.literal_eval(pin_nodes[0].value)
+    assert old_pins == historical["pins"] and len(old_pins) == 11
+    current_pins = manifest["current_source_pins"]
+    assert len(current_pins) == 46 and set(old_pins) <= set(current_pins)
+    for path, oid in current_pins.items():
+        assert blob_id((ROOT / path).read_bytes()) == oid, path
+    full = manifest["prior_full_engine_pin_manifest"]
+    full_raw = (ROOT / full["path"]).read_bytes()
+    assert blob_id(full_raw) == full["blob"]
+    full_pins = json.loads(full_raw)["source_pins"]
+    assert len(full_pins) == full["count"] == 393
+    for path, oid in full_pins.items():
+        assert blob_id((ROOT / path).read_bytes()) == oid, path
+    inverse = manifest["exact_inverse"]
+    target = inverse["path"]
+    drift = sorted(path for path, oid in old_pins.items() if current_pins[path] != oid)
+    assert drift == manifest["historical_pin_drift"] == [target]
+    assert target == "audit_engine/semantic_audit/graph/backend/adapter_traversal.py"
+    assert old_pins[target] == inverse["old"] == "1e52884f4f36625a09189f766dd0a1c969cdb842"
+    assert current_pins[target] == inverse["new"] == "b004a3671501be2e4a8a39841a22eea3588e5fc9"
+    current = (ROOT / target).read_bytes()
+    lines = current.splitlines(keepends=True)
+    hunks = inverse["hunks"]
+    assert len(hunks) == 5
+    last = 0
+    for h in hunks:
+        start, end = h["start"], h["end"]
+        assert last <= start <= end <= len(lines)
+        assert b"".join(lines[start:end]) == h["current"].encode("utf-8")
+        assert h["current"] != h["historical"]
+        last = end
+    for h in reversed(hunks):
+        lines[h["start"]:h["end"]] = h["historical"].encode("utf-8").splitlines(keepends=True)
+    restored = b"".join(lines)
+    assert blob_id(current) == inverse["new"]
+    assert blob_id(restored) == inverse["old"]
+    assert restored != current
+    # Compare executable ASTs of the selection predicate; the drift is not a
+    # change of adjacency dispatch. No optional library needs to be imported.
+    def native_predicate(source):
+        matches = [node.value for node in ast.walk(ast.parse(source))
+                   if isinstance(node, ast.Assign)
+                   and any(isinstance(t, ast.Attribute)
+                           and t.attr == "_uses_native_local_adjacency" for t in node.targets)]
+        assert len(matches) == 1
+        return ast.dump(matches[0], include_attributes=False)
+    assert native_predicate(restored) == native_predicate(current)
+    routes = manifest["routes"]
+    assert {name: route["kind"] for name, route in routes.items()} == {
+        "igraph": "native_candidate", "graph-tool": "native_candidate",
+        "snap-in-process": "canonical_fallback", "snap-worker": "isolated_native_candidate",
+    }
+    assert all(route["native_scc_claim"] is False for route in routes.values())
+    assert "zero_native_adjacency" in routes["snap-in-process"]["required"]
+    assert "positive_native_counters" not in routes["snap-in-process"]["required"]
+    for name in ("igraph", "graph-tool", "snap-worker"):
+        assert "positive_native_counters" in routes[name]["required"]
+    workload = manifest["workload"]
+    # Bind the accepted workload source, using the accepted predecessor tree
+    # rather than changing the old P8.1 fixture or running new native routes.
+    predecessor = {row[0]: row[2] for row in p8_2a_predecessor_rows(tree_rows())}
+    assert predecessor[workload["baseline_test"]] == workload["baseline_blob"]
+    assert [case["query"] for case in workload["public_queries"]] == [
+        "STRUCTURAL", "DEPENDENCY", "PATH", "IMPACT",
+    ]
+    assert len(workload["nodes"]) == 4 and len(workload["edges"]) == 5
+    assert manifest["decision"]["authority"] == "HOLD"
+    assert manifest["decision"]["production_change_authorized"] is False
+    assert manifest["decision"]["P8_2b"] == "GATED_ON_P8_2A"
+    record_testsuite_property("p8_2a_current_source_bridge", json.dumps({
+        "accepted_tree": accepted["tree"], "manifest_blob": P8_2A_MANIFEST_BLOB,
+        "historical_pins": len(old_pins), "matching_historical_pins": len(old_pins) - len(drift),
+        "drift": drift, "current_pins": len(current_pins), "full_engine_pins": len(full_pins),
+        "historical_adapter": blob_id(restored), "current_adapter": blob_id(current),
+        "reversible_hunks": len(hunks), "native_selection_ast_unchanged": True,
+        "route_kinds": {name: route["kind"] for name, route in routes.items()},
+        "native_execution": False, "runtime_campaign_pending": True,
         "historical_contract_weakened": False,
     }, sort_keys=True))

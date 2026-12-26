@@ -1,0 +1,384 @@
+{
+  "schema": "ae46/p8.2a/current-source-bridge/v1",
+  "accepted_p8_1": {
+    "run": 51921929705,
+    "job": 160531025148,
+    "artifact": 17902735446,
+    "artifact_sha256": "796e14961519da45389b5789d91c8769fa1a98f13dae7370fcbe8bd9a1482bbc",
+    "bundle_sha256": "fc98ac458c102f759c4f2ab14a2804936aa65a8a1d705915f90c971c3130e6a6",
+    "report_sha256": "cdb5892cc079280831b7cf686a2a4f9e5d7b9bc9e93b75306553306b3123644b",
+    "commit": "b004b5f7184376dd6d13681a5a68342c8f616ce9",
+    "tree": "d6e36ca516a0cc460c0ff9fd69efe8308b2f04bb",
+    "engine": "ab463540b2871d3f6cbde1346bf3f32894cac41c",
+    "profile": "G3.0.115",
+    "targeted": {
+      "passed": 3773,
+      "total": 3773,
+      "errors": 0,
+      "skipped": 0
+    },
+    "independent": 60,
+    "steps": 16,
+    "leaves": 3029,
+    "properties": 2977,
+    "junit_seconds": 428.446,
+    "regression_mode": "profile",
+    "additional_regression": "not_run",
+    "separate_evidence": true,
+    "archive_opened": true,
+    "verified_checks": [
+      "outer SHA256",
+      "report and receipt SHA256",
+      "catalog entry and index SHA256",
+      "inner bundle SHA256 and size",
+      "log, JUnit and all four property shards bound to report and identical in bundle",
+      "historical reconstruction and P8.1 properties inspected"
+    ],
+    "conclusion": "ACCEPTED_BOUNDED_PUBLIC_CONSUMER_QUALIFICATION"
+  },
+  "historical_test": {
+    "path": "tests/structural_organization/test_f2k6d1_optional_native.py",
+    "blob": "82fc50ac9fde636329a31f25adc0cdf0572f3be3",
+    "pins": {
+      "audit_engine/semantic_audit/graph/analysis/traversal.py": "7a78668b4c8e18375448d03381c433e32f91f7fd",
+      "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "1e52884f4f36625a09189f766dd0a1c969cdb842",
+      "graph_engine/algorithms/bounded_traversal.py": "8c20fdca919402b10226e01467889d90967ca8d1",
+      "audit_engine/semantic_audit/graph/backend/graph_tool_adapter.py": "d00e200739464bb485f09fc39229f377894a6b43",
+      "audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py": "df66bcf305dbcac1430c3deccedf8cefe97ea303",
+      "tools/snap_worker.py": "404434fb9494f965144a8b0d908cc36499cb22e9",
+      ".github/snap-worker/Dockerfile": "b91389dcc0f6afff0f5253f75c60e95f92936c19",
+      ".github/environments/e85-graph-tool.yml": "9e5f47ff53078053be3ccd5a0be6a0fcd06acd39",
+      ".github/environments/e85-snap-python39-requirements.txt": "a0fb902d64c160cd8339c51f9c72d6146bcdcfcb",
+      "tests/structural_organization/test_f2k5a_reference_qualification.py": "1f30eb1162f5c1106409d4d853f97d22d215c364",
+      "tests/structural_organization/test_f2k5b_occurrence_observation.py": "5b2bc5c4f373a48b759af2ea403957bed03ade32"
+    }
+  },
+  "current_source_pins": {
+    ".github/environments/e85-graph-tool.yml": "9e5f47ff53078053be3ccd5a0be6a0fcd06acd39",
+    ".github/environments/e85-snap-python39-requirements.txt": "a0fb902d64c160cd8339c51f9c72d6146bcdcfcb",
+    ".github/snap-worker/Dockerfile": "b91389dcc0f6afff0f5253f75c60e95f92936c19",
+    ".github/workflows/f2k6d1_optional_native_conformance.yml": "7da2bfec04b21bfffb92ece1d71c3f289fe709fb",
+    ".github/workflows/f2k6d2_native_integrity.yml": "a7029055672d1d32cd89d2c934b03207eb89da4e",
+    ".github/workflows/f2k6d3_consumer_operational.yml": "4166d99e577d0749b2cc00e62e3479ff0dae6cd0",
+    ".github/workflows/f2k6d3b_current_provenance.yml": "3fa34f5f0f6c9759e54f67217a6766c2bb959ebb",
+    "audit_engine/semantic_audit/graph/analysis/traversal.py": "7a78668b4c8e18375448d03381c433e32f91f7fd",
+    "audit_engine/semantic_audit/graph/backend/__init__.py": "1a3ef5cbe75c3565b225f9243db3a4b4a4134273",
+    "audit_engine/semantic_audit/graph/backend/adapter_interface.py": "544a17ccba56c7cf29d3b7bf0d2d919f9977bae9",
+    "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "b004a3671501be2e4a8a39841a22eea3588e5fc9",
+    "audit_engine/semantic_audit/graph/backend/artifact_metadata.py": "6e607797ecaa603651595e4dad37ea9f9e5691a2",
+    "audit_engine/semantic_audit/graph/backend/backend_benchmark.py": "460f01879cc3f6bfdc828a5eeeaec85d5b701402",
+    "audit_engine/semantic_audit/graph/backend/backend_benchmark_campaign.py": "12014404e57ee4063368e870b3b481109d0cdf64",
+    "audit_engine/semantic_audit/graph/backend/backend_factory.py": "abd1e28e6d09a44258a59cc871ce27e47e93d94a",
+    "audit_engine/semantic_audit/graph/backend/backend_pipeline.py": "b64e86d025e0a8674947bc39b183b6704e2b9f9f",
+    "audit_engine/semantic_audit/graph/backend/backend_selector.py": "87ea5b9c8b1c1eb9a1667c96cb53c232d5e6760c",
+    "audit_engine/semantic_audit/graph/backend/capability_registry.py": "0e6bf5f15bee71ed14eddd54dd41838e7466681f",
+    "audit_engine/semantic_audit/graph/backend/execution_context.py": "9d8b43e9c7ae0775383f0e29f4846bb9bbfc3d19",
+    "audit_engine/semantic_audit/graph/backend/execution_result.py": "30e689aa97006089ac0e085a9dc9a6283146373f",
+    "audit_engine/semantic_audit/graph/backend/graph_tool_adapter.py": "d00e200739464bb485f09fc39229f377894a6b43",
+    "audit_engine/semantic_audit/graph/backend/igraph_adapter.py": "e0632fa6ecab44d39faba111d78723dd315cc571",
+    "audit_engine/semantic_audit/graph/backend/networkx_adapter.py": "3b770bc3fb54820cd4190114e0fc8eab39003f93",
+    "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "0756c30e62bc05a600f4fc5d467885975e457dc2",
+    "audit_engine/semantic_audit/graph/backend/optional_backend_support.py": "b20807023eaf0b1d71c1c21a1c5dfdf8f59ac16d",
+    "audit_engine/semantic_audit/graph/backend/provenance.py": "a379c05f05b02a63bd79173a322f0c0393ded00a",
+    "audit_engine/semantic_audit/graph/backend/provenance_artifact.py": "23db21a337a54f19eb1e937306cc195e5f1d567e",
+    "audit_engine/semantic_audit/graph/backend/provenance_serializer.py": "c81e6a9dbaa33fc2bb4bc5ec2f64c724730b16b1",
+    "audit_engine/semantic_audit/graph/backend/scipy_adapter.py": "023b66efe032f5878919c4789404e5d83a19edeb",
+    "audit_engine/semantic_audit/graph/backend/snap_adapter.py": "bb6a0d6b5cbde18b3ff1a0596b2e5dae38f6a129",
+    "audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py": "df66bcf305dbcac1430c3deccedf8cefe97ea303",
+    "audit_engine/semantic_audit/graph/service.py": "835eb3eaebe64135cc2bd3d9938598241e4e8b33",
+    "graph_engine/algorithms/bounded_traversal.py": "8c20fdca919402b10226e01467889d90967ca8d1",
+    "pyproject.toml": "544652a120410c415c21924aa74bf6bd1e895661",
+    "requirements.txt": "82e2799728b207e57320e408b50d4ea257d29f35",
+    "tests/semantic_graph/test_gb01_optional_native_backends.py": "b56080f80e56428873aa48853b7e7266b158771a",
+    "tests/semantic_graph/test_snap_worker_adapter.py": "de89c43c6280376100599c86a0aab591782f6a21",
+    "tests/semantic_graph/test_snap_worker_docker_lifecycle.py": "e9633b56f1e0868eeafa8c227f427b0c4198ec3e",
+    "tests/semantic_graph/test_snap_worker_stream_protocol.py": "1cfb57cf0b980e5b785e50288c242327102cc207",
+    "tests/structural_organization/test_f2k5a_reference_qualification.py": "1f30eb1162f5c1106409d4d853f97d22d215c364",
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py": "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    "tests/structural_organization/test_f2k6d1_optional_native.py": "82fc50ac9fde636329a31f25adc0cdf0572f3be3",
+    "tests/structural_organization/test_f2k6d2_native_integrity.py": "3d16cac5bfc0a35ed86cbd35ad5cdac4555431ae",
+    "tests/structural_organization/test_f2k6d3_consumer_operational.py": "e42b9fdf99b1816f02f6985cd25ef58445489aa3",
+    "tests/structural_organization/test_oi10_r4c3p6f4c_native_integrity.py": "ad15ace38d2eed9dbb877c3587e08bdcd5dbad8d",
+    "tools/snap_worker.py": "404434fb9494f965144a8b0d908cc36499cb22e9"
+  },
+  "prior_full_engine_pin_manifest": {
+    "path": "docs/audit-engine/AE-46-S1.21-P8.1-Public-Consumer-Boundary-Qualification-51602244144.json",
+    "blob": "170cc6863ada69cd123c38750b8e632a10d7ba9c",
+    "count": 393
+  },
+  "historical_pin_drift": [
+    "audit_engine/semantic_audit/graph/backend/adapter_traversal.py"
+  ],
+  "exact_inverse": {
+    "path": "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+    "old": "1e52884f4f36625a09189f766dd0a1c969cdb842",
+    "new": "b004a3671501be2e4a8a39841a22eea3588e5fc9",
+    "hunks": [
+      {
+        "start": 9,
+        "end": 10,
+        "current": "from graph_engine.model import snapshot_integrity as _snapshot_integrity\n",
+        "historical": ""
+      },
+      {
+        "start": 31,
+        "end": 85,
+        "current": "\n\n# P6f.4c: the general native consumer retains its own live verifier authority.\n# Keep the neutral representation independent of audit and native libraries.\n_P6F4C_FINGERPRINT = graph_fingerprint\n_P6F4C_TO_DICT = SemanticGraph.to_dict\n_P6F4C_IDENTITY_BINDINGS = tuple(\n    (name, graph_fingerprint.__globals__[name])\n    for name in (\"_canonical_json\", \"_sort_graph_records\", \"deterministic_id\", \"json\", \"hashlib\")\n)\n_P6F4C_JSON_DUMPS = graph_fingerprint.__globals__[\"json\"].dumps\n_P6F4C_SHA256 = graph_fingerprint.__globals__[\"hashlib\"].sha256\n_P6F4C_NEUTRAL_BINDINGS = tuple(\n    (name, getattr(_snapshot_integrity, name))\n    for name in (\"plain_payload\", \"freeze_ordered\", \"equal_ordered\",\n                 \"capture_witness\", \"matches_witness\", \"UNSUPPORTED\")\n)\n\n\ndef _p6f4c_bindings_current():\n    return (graph_fingerprint is _P6F4C_FINGERPRINT\n            and SemanticGraph.to_dict is _P6F4C_TO_DICT\n            and all(_P6F4C_FINGERPRINT.__globals__.get(name) is original\n                    for name, original in _P6F4C_IDENTITY_BINDINGS)\n            and _P6F4C_FINGERPRINT.__globals__[\"json\"].dumps is _P6F4C_JSON_DUMPS\n            and _P6F4C_FINGERPRINT.__globals__[\"hashlib\"].sha256 is _P6F4C_SHA256\n            and all(getattr(_snapshot_integrity, name, None) is original\n                    for name, original in _P6F4C_NEUTRAL_BINDINGS))\n\n\ndef _p6f4c_payload(graph):\n    return _snapshot_integrity.plain_payload(graph, _P6F4C_TO_DICT)\n\n\ndef _p6f4c_capture(graph, expected):\n    return _snapshot_integrity.capture_witness(\n        graph, expected, bindings_current=_p6f4c_bindings_current,\n        payload_of=_p6f4c_payload, freeze=_snapshot_integrity.freeze_ordered,\n        equal=_snapshot_integrity.equal_ordered, fingerprint=graph_fingerprint,\n    )\n\n\ndef _p6f4c_matches(graph, captured, expected):\n    if captured is None:\n        return False\n    try:\n        return _snapshot_integrity.matches_witness(\n            graph, captured, expected, bindings_current=_p6f4c_bindings_current,\n            payload_of=_p6f4c_payload, equal=_snapshot_integrity.equal_ordered,\n        )\n    except Exception:\n        # An optimization-only failure is a miss. The caller still executes\n        # the original live verifier, outside this exception boundary.\n        return False\n",
+        "historical": ""
+      },
+      {
+        "start": 191,
+        "end": 239,
+        "current": "        try:\n            self.native_graph = self.adapter.export()\n            self._uses_native_local_adjacency = (\n                backend_name in {\"scipy\", \"igraph\", \"graph-tool\"}\n                or bool(getattr(self.adapter, \"is_isolated_worker\", False))\n            )\n            # Edge evidence must be pinned to the same owned snapshot as traversal.\n            self._edge_occurrences = tuple(self.graph.edges)\n            self._projection_validated = False\n            self._projection_node_count = 0\n            self._projection_edge_occurrence_count = 0\n            self._last_query_native_metrics = {\n                \"native_adjacency_lookups\": 0,\n                \"native_edge_occurrences_read\": 0,\n            }\n            self._metrics = {\n                \"queries_attempted\": 0,\n                \"queries_succeeded\": 0,\n                \"queries_failed\": 0,\n                \"parity_verified_queries\": 0,\n                \"parity_failures\": 0,\n                \"total_examined_edges\": 0,\n                \"total_visited_nodes\": 0,\n                \"native_projection_reads\": 0,\n                \"native_adjacency_lookups\": 0,\n                \"native_edge_occurrences_read\": 0,\n            }\n            # Fail during construction if the native projection is already corrupt.\n            # The complete audit is repeated before and after every bounded query.\n            self._build_adjacency()\n            # Preserve the complete legacy initial projection audit (including\n            # both live source guards) before attempting the optional capture.\n            self._p6f4c_witness = None\n            try:\n                self._p6f4c_witness = _p6f4c_capture(self._caller_graph, self._source_fingerprint)\n            except Exception:\n                self._p6f4c_witness = None\n        except BaseException:\n            # Projection/export failure after adapter acquisition must close\n            # external resources synchronously, not wait for finalization.\n            self.close()\n            raise\n\n    def close(self) -> None:\n        \"\"\"Release owned adapter resources where the adapter exposes close.\"\"\"\n        close = getattr(self.adapter, \"close\", None)\n        if callable(close):\n            close()\n",
+        "historical": "        self.native_graph = self.adapter.export()\n        self._uses_native_local_adjacency = (\n            backend_name in {\"scipy\", \"igraph\", \"graph-tool\"}\n            or bool(getattr(self.adapter, \"is_isolated_worker\", False))\n        )\n        # Edge evidence must be pinned to the same owned snapshot as traversal.\n        self._edge_occurrences = tuple(self.graph.edges)\n        self._projection_validated = False\n        self._projection_node_count = 0\n        self._projection_edge_occurrence_count = 0\n        self._last_query_native_metrics = {\n            \"native_adjacency_lookups\": 0,\n            \"native_edge_occurrences_read\": 0,\n        }\n        self._metrics = {\n            \"queries_attempted\": 0,\n            \"queries_succeeded\": 0,\n            \"queries_failed\": 0,\n            \"parity_verified_queries\": 0,\n            \"parity_failures\": 0,\n            \"total_examined_edges\": 0,\n            \"total_visited_nodes\": 0,\n            \"native_projection_reads\": 0,\n            \"native_adjacency_lookups\": 0,\n            \"native_edge_occurrences_read\": 0,\n        }\n        # Fail during construction if the native projection is already corrupt.\n        # The complete audit is repeated before and after every bounded query.\n        self._build_adjacency()\n"
+      },
+      {
+        "start": 248,
+        "end": 251,
+        "current": "        captured = getattr(self, \"_p6f4c_witness\", None)\n        if (not _p6f4c_matches(self.graph, captured, self._source_fingerprint)\n                and graph_fingerprint(self.graph) != self._source_fingerprint):\n",
+        "historical": "        if graph_fingerprint(self.graph) != self._source_fingerprint:\n"
+      },
+      {
+        "start": 252,
+        "end": 254,
+        "current": "        if (not _p6f4c_matches(self._caller_graph, captured, self._source_fingerprint)\n                and graph_fingerprint(self._caller_graph) != self._source_fingerprint):\n",
+        "historical": "        if graph_fingerprint(self._caller_graph) != self._source_fingerprint:\n"
+      }
+    ],
+    "encoding": "utf-8 lines with terminators; zero-based current slice coordinates; apply in reverse"
+  },
+  "delta_disposition": [
+    "neutral snapshot integrity binding and witness capture/check",
+    "fallback to original live fingerprint on absent/invalid witness or matching exception",
+    "synchronous close on adapter acquisition/export/projection failure and explicit close",
+    "native local adjacency selection unchanged"
+  ],
+  "routes": {
+    "igraph": {
+      "adapter": "IGraphAdapter",
+      "kind": "native_candidate",
+      "environment": "Python 3.11; requirements.txt igraph>=0.11,<2.0; capture exact installed package version and module identity",
+      "required": [
+        "public_service",
+        "actual_native_adjacency",
+        "positive_native_counters",
+        "independent_oracle",
+        "reference_parity",
+        "receiver_identity",
+        "mutation_rejection",
+        "resource_cleanup",
+        "record_crash_or_unavailable"
+      ],
+      "native_scc_claim": false
+    },
+    "graph-tool": {
+      "adapter": "GraphToolAdapter",
+      "kind": "native_candidate",
+      "environment": "Separate conda-forge, Python 3.11, graph-tool-base=3.9, historical generic _100.conda build guard; capture explicit package list",
+      "required": [
+        "public_service",
+        "actual_native_adjacency",
+        "positive_native_counters",
+        "independent_oracle",
+        "reference_parity",
+        "receiver_identity",
+        "mutation_rejection",
+        "resource_cleanup",
+        "record_unavailable"
+      ],
+      "native_scc_claim": false
+    },
+    "snap-in-process": {
+      "adapter": "SNAPAdapter",
+      "kind": "canonical_fallback",
+      "environment": "Explicit compatible SNAP installation without configured worker image; never infer installation or native adjacency from registry",
+      "required": [
+        "public_service",
+        "fallback_receiver",
+        "zero_native_adjacency",
+        "independent_oracle",
+        "reference_parity",
+        "mutation_rejection",
+        "record_unavailable"
+      ],
+      "native_scc_claim": false
+    },
+    "snap-worker": {
+      "adapter": "SNAPWorkerAdapter",
+      "kind": "isolated_native_candidate",
+      "environment": "Host Python 3.11; worker Python 3.9, snap-stanford==6.0.0, Docker; configured image and exact image ID, worker file and dependency provenance",
+      "required": [
+        "public_service",
+        "actual_worker_native_adjacency",
+        "positive_native_counters",
+        "unique_RPC_identity",
+        "independent_oracle",
+        "reference_parity",
+        "receiver_identity",
+        "mutation_rejection",
+        "malformed_response_rejected",
+        "constructor_failure_cleanup",
+        "worker_cleanup",
+        "record_unavailable"
+      ],
+      "native_scc_claim": false
+    }
+  },
+  "workload": {
+    "baseline_test": "tests/structural_organization/test_oi10_p7_1a_constructor_census.py",
+    "baseline_blob": "3e7cdd6b7fdc78afa8a3ebbd01c65de3559558cd",
+    "fixture": "p81_graph",
+    "nodes": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "edges": [
+      [
+        "A",
+        "B",
+        "IMPORTS"
+      ],
+      [
+        "A",
+        "B",
+        "DEPENDS_ON"
+      ],
+      [
+        "B",
+        "C",
+        "IMPORTS"
+      ],
+      [
+        "C",
+        "B",
+        "IMPORTS"
+      ],
+      [
+        "B",
+        "A",
+        "IMPORTS"
+      ]
+    ],
+    "public_queries": [
+      {
+        "query": "STRUCTURAL",
+        "source": [
+          "A"
+        ],
+        "parameters": {
+          "direction": "outgoing"
+        },
+        "expected": [
+          "B"
+        ]
+      },
+      {
+        "query": "DEPENDENCY",
+        "source": [
+          "A"
+        ],
+        "parameters": {
+          "direction": "outgoing",
+          "max_depth": 3
+        },
+        "expected": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "query": "PATH",
+        "source": [
+          "A"
+        ],
+        "parameters": {
+          "direction": "outgoing",
+          "target_entity": "C"
+        },
+        "expected": [
+          "C"
+        ]
+      },
+      {
+        "query": "IMPACT",
+        "source": [
+          "A"
+        ],
+        "parameters": {
+          "max_depth": 3
+        },
+        "expected": [
+          "B",
+          "C"
+        ]
+      }
+    ],
+    "extensions": [
+      "incoming and both directions with exact edge occurrence identity",
+      "disconnected D and empty adjacency",
+      "bounded traversal and relation selection",
+      "caller and owned mutation; after-real-computation mutation",
+      "invalid queries; no publication; prior-result preservation",
+      "positive native receiver/counter checks separate from parity reference",
+      "live-verifier fallback on invalid witness and constructor failure cleanup"
+    ],
+    "evidence_labels": [
+      "native_executed",
+      "canonical_fallback",
+      "unavailable",
+      "incompatible",
+      "failed"
+    ],
+    "not_native": [
+      "discovery",
+      "projection only",
+      "reference parity",
+      "simulated worker",
+      "backend name",
+      "native SCC inference"
+    ]
+  },
+  "decision": {
+    "P8_1": "ACCEPTED_BOUNDED_PUBLIC_CONSUMER_QUALIFICATION",
+    "P8_2a": "SOURCE_BRIDGE_CI_PENDING",
+    "P8_2b": "GATED_ON_P8_2A",
+    "P7_research": "CLOSED_BOUNDED_CONSOLIDATED",
+    "P7_overall_exit": "NOT_ESTABLISHED",
+    "OI10": "OPEN",
+    "authority": "HOLD",
+    "production_change_authorized": false,
+    "consumer_activation_authorized": false,
+    "operational_publication_authorized": false,
+    "relocation_authorized": false,
+    "incremental_reuse_authorized": false
+  },
+  "residual_status": {
+    "R1": "OPEN",
+    "R2": "OPEN",
+    "R3": "OPEN",
+    "R4": "OPEN",
+    "R5": "OPEN",
+    "R6": "OPEN",
+    "R7": "OPEN",
+    "R8": "OPEN",
+    "R9": "OPEN",
+    "R10": "OPEN",
+    "R11": "OPEN",
+    "R12": "OPEN",
+    "R13": "OPEN"
+  },
+  "qualification_status": {
+    "Q01": "OPEN",
+    "Q02": "OPEN",
+    "Q03": "OPEN",
+    "Q04": "OPEN",
+    "Q05": "OPEN",
+    "Q06": "OPEN",
+    "Q07": "OPEN",
+    "Q08": "OPEN",
+    "Q09": "OPEN",
+    "Q10": "OPEN_DEFERRED"
+  }
+}
