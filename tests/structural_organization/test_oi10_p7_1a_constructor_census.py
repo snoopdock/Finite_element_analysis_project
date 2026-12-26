@@ -15643,7 +15643,7 @@ def p732_predecessor_rows():
     path=ROOT/"tests/structural_organization/test_f2b6_cumulative_extraction_gate.py"
     spec=importlib.util.spec_from_file_location("p732_inverse_gate",path)
     gate=importlib.util.module_from_spec(spec);spec.loader.exec_module(gate)
-    rows=gate.restore_rows(gate.tree_rows(),gate.P8_0_ORIGINALS,gate.P8_0_ADDITIONS)
+    rows=gate.p8_prefix_to_p7_consolidation(gate.tree_rows())
     assert gate.git_tree(rows)==p80_load()["source"]["tree"]
     rows=gate.restore_rows(rows,gate.OI10_P7_C_ORIGINALS,gate.OI10_P7_C_ADDITIONS)
     assert gate.git_tree(rows)==p7c_load()["source"]["tree"]

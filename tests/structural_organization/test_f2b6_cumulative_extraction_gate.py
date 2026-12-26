@@ -3056,7 +3056,11 @@ P8_0_ADDITIONS = {'docs/audit-engine/AE-46-S1.21-P8.0-Read-Only-Architecture-Bas
 P8_1_PREDECESSOR_TREE = 'a6bab2fe926f772fdaf2085b81e069a62f3c0d13'
 P8_1_ORIGINALS = {'docs/audit-engine/AE-46-Milestone-Lineage.md': '3f73639aeb6c3cd2f31ac25a01b1ca12f2729e12', 'docs/audit-engine/AE-46-Operational-Improvement-Backlog.md': '4562887c0dc6f1f6fb33d70ab2bc2368a360c5ef', 'docs/audit-engine/AE-46-Structural-Organization-Roadmap.md': '04c3eae2aa49c6353367263b4ac5bed2a353ad4c', 'tests/structural_organization/test_f2b6_cumulative_extraction_gate.py': '8c20c8450c0dce25ff10dd07c2374480d867e252', 'tests/structural_organization/test_oi10_p7_1a_constructor_census.py': '38bbc57c87a2f3932aba7d8db47e4709bcd0815e'}
 P8_1_ADDITIONS = {'docs/audit-engine/AE-46-S1.21-P8.1-Public-Consumer-Boundary-Qualification-51602244144.json', 'docs/audit-engine/AE-46-S1.21-P8.1-Public-Consumer-Boundary-Qualification-51602244144.md'}
-EXPECTED_ENTRY_COUNT = 3026
+P8_1A_PREDECESSOR_TREE = 'dbeff87d4964c494b34f064c3e350cb6a4bb0063'
+P8_1A_ORIGINALS = {'tests/structural_organization/test_oi10_p7_1a_constructor_census.py':'709eeeaa7183fd31013f4c73d8d6731ce7893a20','tests/structural_organization/test_f2b6_cumulative_extraction_gate.py':'346db054783ac83ba09eb7d0b7e5cf5aeab94dec','docs/audit-engine/AE-46-Milestone-Lineage.md':'41a756b468fa3b31d3df292664d15f85e68bba51','docs/audit-engine/AE-46-Structural-Organization-Roadmap.md':'dd8b65ce09cdbcf1d4d17919f24c0a020b921dfe','docs/audit-engine/AE-46-Operational-Improvement-Backlog.md':'0dae7511c1887f82a5b1b0235609fae6256db9f4'}
+P8_1A_ADDITIONS = {'docs/audit-engine/AE-46-S1.21-P8.1a-Historical-Consumer-Reconstruction-Correction-51911071479.json', 'docs/audit-engine/AE-46-S1.21-P8.1a-Historical-Consumer-Reconstruction-Correction-51911071479.md', 'docs/audit-engine/AE-46-S1.21-P8.2-Optional-Backend-Integration-Entry-Assessment.md'}
+P8_1_OMISSION_TREE = 'b3dda33ab728c7c80265803ca8d2d4e0ea5c7391'
+EXPECTED_ENTRY_COUNT = 3029
 
 
 def blob_id(data):
@@ -3182,11 +3186,23 @@ def r4_2a_inverse_engine(raw):
     return restored
 
 
-def r3d5_measured_rows(rows):
+def p8_prefix_to_p7_consolidation(rows):
+    """Shared exact newest-to-oldest prefix for both historical consumers.
+
+    Keep every intermediate tree assertion. A new stage must extend this
+    prefix, rather than independently updating each older consumer.
+    """
+    rows = restore_rows(rows, P8_1A_ORIGINALS, P8_1A_ADDITIONS)
+    assert git_tree(rows) == P8_1A_PREDECESSOR_TREE
     rows = restore_rows(rows, P8_1_ORIGINALS, P8_1_ADDITIONS)
     assert git_tree(rows) == P8_1_PREDECESSOR_TREE
     rows = restore_rows(rows, P8_0_ORIGINALS, P8_0_ADDITIONS)
     assert git_tree(rows) == P8_0_PREDECESSOR_TREE
+    return rows
+
+
+def r3d5_measured_rows(rows):
+    rows = p8_prefix_to_p7_consolidation(rows)
     rows = restore_rows(rows, OI10_P7_C_ORIGINALS, OI10_P7_C_ADDITIONS)
     assert git_tree(rows) == OI10_P7_C_PREDECESSOR_TREE
     rows = restore_rows(rows, OI10_P7_4_4_ORIGINALS, OI10_P7_4_4_ADDITIONS)
@@ -3758,6 +3774,7 @@ def test_pre_extraction_tree_is_exactly_pinned(record_testsuite_property):
     rows = tree_rows()
     assert len(rows) == EXPECTED_ENTRY_COUNT
     failed_oi09_r2b1, measured_oi09_r2a = oi09_r2a_producer_rows(rows)
+    record_testsuite_property("p8_1a_reconstructed_failed_p8_1_tree", P8_1A_PREDECESSOR_TREE)
     record_testsuite_property("p8_1_reconstructed_p8_0_tree", P8_1_PREDECESSOR_TREE)
     record_testsuite_property("p8_0_reconstructed_p7_consolidation_tree", P8_0_PREDECESSOR_TREE)
     record_testsuite_property("oi10_p7_consolidation_reconstructed_p7_4_4_tree", OI10_P7_C_PREDECESSOR_TREE)
@@ -4987,4 +5004,57 @@ def test_actual_neutral_and_legacy_source_import_orders(tmp_path, record_testsui
     record_testsuite_property("f2c_source_import_identity", json.dumps({
         "selected_behavior": neutral, "neutral_first_guard": True,
         "legacy_first_identity": True, "source_blob": RESULT_BLOB,
+    }, sort_keys=True))
+
+
+def test_p8_1a_shared_inverse_prefix_and_historical_omission(record_testsuite_property):
+    """Reproduce the failed run's omitted inverse without weakening any pin."""
+    current = tree_rows()
+    assert len(current) == EXPECTED_ENTRY_COUNT
+    candidate = restore_rows(current, P8_1A_ORIGINALS, P8_1A_ADDITIONS)
+    assert git_tree(candidate) == P8_1A_PREDECESSOR_TREE
+    baseline = restore_rows(candidate, P8_1_ORIGINALS, P8_1_ADDITIONS)
+    assert git_tree(baseline) == P8_1_PREDECESSOR_TREE
+    correct = restore_rows(baseline, P8_0_ORIGINALS, P8_0_ADDITIONS)
+    assert git_tree(correct) == P8_0_PREDECESSOR_TREE
+    assert p8_prefix_to_p7_consolidation(current) == correct
+
+    # Negative control: exactly the first missing inverse in run 51911071479.
+    wrong = restore_rows(candidate, P8_0_ORIGINALS, P8_0_ADDITIONS)
+    assert git_tree(wrong) == P8_1_OMISSION_TREE
+    assert git_tree(wrong) != P8_0_PREDECESSOR_TREE
+    wrong_by_path = {row[0]: row for row in wrong}
+    correct_by_path = {row[0]: row for row in correct}
+    assert set(wrong_by_path) - set(correct_by_path) == P8_1_ADDITIONS
+    assert {path: row for path, row in wrong_by_path.items()
+            if path not in P8_1_ADDITIONS} == correct_by_path
+
+    # Both affected historical consumers must delegate the common prefix.
+    # The cumulative gate and constructor census continue their distinct
+    # historical tails; their existing manifest and tree assertions remain.
+    gate_source = ast.parse((ROOT / "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py").read_bytes())
+    census_source = ast.parse((ROOT / "tests/structural_organization/test_oi10_p7_1a_constructor_census.py").read_bytes())
+    gate_fn, = [node for node in gate_source.body if isinstance(node, ast.FunctionDef)
+                and node.name == "r3d5_measured_rows"]
+    census_fn, = [node for node in census_source.body if isinstance(node, ast.FunctionDef)
+                  and node.name == "p732_predecessor_rows"]
+    for fn in (gate_fn, census_fn):
+        calls = [node for node in ast.walk(fn) if isinstance(node, ast.Call)]
+        assert sum((isinstance(node.func, ast.Name) and node.func.id == "p8_prefix_to_p7_consolidation")
+                   or (isinstance(node.func, ast.Attribute) and node.func.attr == "p8_prefix_to_p7_consolidation")
+                   for node in calls) == 1
+        assert not any(isinstance(node, ast.Name) and node.id in
+                       {"P8_1A_ORIGINALS", "P8_1_ORIGINALS", "P8_0_ORIGINALS"}
+                       or isinstance(node, ast.Attribute) and node.attr in
+                       {"P8_1A_ORIGINALS", "P8_1_ORIGINALS", "P8_0_ORIGINALS"}
+                       for node in ast.walk(fn))
+    record_testsuite_property("p8_1a_historical_consumer_reconstruction", json.dumps({
+        "failed_source_tree": git_tree(candidate),
+        "p8_0_tree": git_tree(baseline),
+        "p7_consolidation_tree": git_tree(correct),
+        "omission_tree": git_tree(wrong),
+        "unexpected_paths": sorted(P8_1_ADDITIONS),
+        "shared_prefix_consumers": ["r3d5_measured_rows", "p732_predecessor_rows"],
+        "leaf_counts": [len(current), len(candidate), len(baseline), len(correct)],
+        "historical_contract_weakened": False,
     }, sort_keys=True))

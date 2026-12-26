@@ -1,0 +1,312 @@
+{
+  "schema": "ae46/p8.1a/historical-consumer-reconstruction/v1",
+  "prior_run": {
+    "run": 51911071479,
+    "job": 160496258872,
+    "artifact": 17898170610,
+    "artifact_digest": "sha256:e3b5ae938a1bbe68d88a66766a60a0e714669d16960cce25b6c83b64c7e99bde",
+    "source_commit": "7a7e0f001f66a13d4c9d244b55a4caa9f9f95927",
+    "source_tree": "dbeff87d4964c494b34f064c3e350cb6a4bb0063",
+    "engine": "ab463540b2871d3f6cbde1346bf3f32894cac41c",
+    "profile": "G3.0.115",
+    "targeted": {
+      "passed": 3761,
+      "total": 3772,
+      "failed": 11
+    },
+    "independent": {
+      "passed": 60,
+      "total": 60
+    },
+    "junit_seconds": 259.55,
+    "conclusion": "failure",
+    "evidence_verifier": "verified failed outcome",
+    "catalog": "refused failed verification",
+    "evidence_basis": "Observed Actions run and job logs; archive not independently opened."
+  },
+  "root_cause": "The constructor census independently began its inverse chain at P8.0 instead of P8.1; the cumulative gate included P8.1. All eleven failed tests share the incorrect historical helper.",
+  "inverse": {
+    "P8_1a": {
+      "originals": {
+        "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "709eeeaa7183fd31013f4c73d8d6731ce7893a20",
+        "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "346db054783ac83ba09eb7d0b7e5cf5aeab94dec",
+        "docs/audit-engine/AE-46-Milestone-Lineage.md": "41a756b468fa3b31d3df292664d15f85e68bba51",
+        "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "dd8b65ce09cdbcf1d4d17919f24c0a020b921dfe",
+        "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "0dae7511c1887f82a5b1b0235609fae6256db9f4"
+      },
+      "additions": [
+        "docs/audit-engine/AE-46-S1.21-P8.1a-Historical-Consumer-Reconstruction-Correction-51911071479.json",
+        "docs/audit-engine/AE-46-S1.21-P8.1a-Historical-Consumer-Reconstruction-Correction-51911071479.md",
+        "docs/audit-engine/AE-46-S1.21-P8.2-Optional-Backend-Integration-Entry-Assessment.md"
+      ],
+      "predecessor_tree": "dbeff87d4964c494b34f064c3e350cb6a4bb0063",
+      "expected_current_leaves": 3029
+    },
+    "P8_1": {
+      "predecessor_tree": "a6bab2fe926f772fdaf2085b81e069a62f3c0d13",
+      "leaves": 3024
+    },
+    "P8_0": {
+      "predecessor_tree": "7801debada04445356a5de08ff839e4823324899",
+      "leaves": 3022
+    },
+    "omission_tree": "b3dda33ab728c7c80265803ca8d2d4e0ea5c7391"
+  },
+  "scope": {
+    "historical_consumers": [
+      "r3d5_measured_rows",
+      "p732_predecessor_rows"
+    ],
+    "shared_prefix": "p8_prefix_to_p7_consolidation",
+    "changed_engine_files": 0,
+    "expected_targeted": 3773,
+    "expected_independent": 60,
+    "expected_evidence_properties": 2977,
+    "existing_manifest": "docs/audit-engine/AE-46-S1.21-P8.1-Public-Consumer-Boundary-Qualification-51602244144.json",
+    "existing_manifest_blob": "170cc6863ada69cd123c38750b8e632a10d7ba9c",
+    "retained_source_pins": 393
+  },
+  "decision": {
+    "P7_research": "CLOSED_BOUNDED_CONSOLIDATED",
+    "P7_overall_exit": "NOT_ESTABLISHED",
+    "P8_entry": "READ_ONLY_BASELINE_ACCEPTED",
+    "OI10": "OPEN",
+    "authority": "HOLD",
+    "production_change_authorized": false,
+    "consumer_activation_authorized": false,
+    "operational_publication_authorized": false,
+    "incremental_reuse_authorized": false,
+    "relocation_authorized": false,
+    "p8_activation_authorized": false,
+    "P8.1": "CORRECTION_CI_PENDING",
+    "P8.2": "READ_ONLY_ENTRY_ASSESSMENT_COMPLETE_RUNTIME_GATED"
+  },
+  "qualification_status": {
+    "Q01": "OPEN",
+    "Q02": "OPEN",
+    "Q03": "OPEN",
+    "Q04": "OPEN",
+    "Q05": "OPEN",
+    "Q06": "OPEN",
+    "Q07": "OPEN",
+    "Q08": "OPEN",
+    "Q09": "OPEN",
+    "Q10": "OPEN_DEFERRED"
+  },
+  "residual_status": {
+    "R1": "OPEN",
+    "R2": "OPEN",
+    "R3": "OPEN",
+    "R4": "OPEN",
+    "R5": "OPEN",
+    "R6": "OPEN",
+    "R7": "OPEN",
+    "R8": "OPEN",
+    "R9": "OPEN",
+    "R10": "OPEN",
+    "R11": "OPEN",
+    "R12": "OPEN",
+    "R13": "OPEN"
+  },
+  "other_residuals": [
+    "ITERABLE-CONTRACT",
+    "live_graph_tool",
+    "live_SNAP",
+    "unresolved_import_binding_and_dynamic_dispatch",
+    "native_worker_and_descendant_cleanup",
+    "computational_480_600",
+    "Node_infrastructure"
+  ],
+  "residual_crosswalk": {
+    "R1": {
+      "label": "Native typed-equality scope",
+      "status": "OPEN",
+      "proposed_owner": "graph_adapter_boundary",
+      "qualifications": [
+        "Q02",
+        "Q03",
+        "Q06"
+      ]
+    },
+    "R2": {
+      "label": "Fingerprint versus ordered occurrence",
+      "status": "OPEN",
+      "proposed_owner": "neutral_graph_engine",
+      "qualifications": [
+        "Q02",
+        "Q03",
+        "Q05",
+        "Q09"
+      ]
+    },
+    "R3": {
+      "label": "Alias/currentness",
+      "status": "OPEN",
+      "proposed_owner": "shared_graph_audit_boundary",
+      "qualifications": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q08",
+        "Q09"
+      ]
+    },
+    "R4": {
+      "label": "Historical igraph native crash root cause",
+      "status": "OPEN",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q02",
+        "Q07",
+        "Q10"
+      ]
+    },
+    "R5": {
+      "label": "Wider historical/interaction/reliability",
+      "status": "OPEN",
+      "proposed_owner": "validation_infrastructure",
+      "qualifications": [
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10"
+      ]
+    },
+    "R6": {
+      "label": "Result identity independent of guard",
+      "status": "OPEN",
+      "proposed_owner": "shared_graph_audit_boundary",
+      "qualifications": [
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q08",
+        "Q09"
+      ]
+    },
+    "R7": {
+      "label": "Optimization-only fault boundaries",
+      "status": "OPEN",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q01",
+        "Q02",
+        "Q04",
+        "Q05",
+        "Q07",
+        "Q08",
+        "Q09"
+      ]
+    },
+    "R8": {
+      "label": "Independent reference attribution",
+      "status": "OPEN",
+      "proposed_owner": "validation_infrastructure",
+      "qualifications": [
+        "Q03",
+        "Q05",
+        "Q09",
+        "Q10"
+      ]
+    },
+    "R9": {
+      "label": "Environment/time variance",
+      "status": "OPEN",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q07",
+        "Q10"
+      ]
+    },
+    "R10": {
+      "label": "Distributed source-pin maintenance",
+      "status": "OPEN",
+      "proposed_owner": "validation_infrastructure",
+      "qualifications": [
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10"
+      ]
+    },
+    "R11": {
+      "label": "Incomplete Docker worker accounting",
+      "status": "OPEN",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q02",
+        "Q07",
+        "Q10"
+      ]
+    },
+    "R12": {
+      "label": "Reference-product reuse unqualified",
+      "status": "OPEN",
+      "proposed_owner": "audit_engine",
+      "qualifications": [
+        "Q05",
+        "Q10"
+      ]
+    },
+    "R13": {
+      "label": "NetworkX hard-bound timeout, unlocalized computational stage",
+      "status": "OPEN",
+      "proposed_owner": "execution_infrastructure",
+      "qualifications": [
+        "Q05",
+        "Q10"
+      ]
+    }
+  },
+  "limitations": [
+    "Finite synthetic software graph, four public query types and replay; not repository-wide operational adoption or scientific-domain qualification.",
+    "Direct Python call events and receiver identity, not complete dynamic call graph or native binary instrumentation.",
+    "Native route counters and selected traversal receiver distinguish reference parity; no native SCC dispatch claim.",
+    "Result parity covers non-metadata fields plus selected policy/route metadata; no universal result-identity or atomicity claim.",
+    "Mutation controls cover before-analysis caller and owned graph content changes and a controlled caller change after real analysis, not all concurrent races or order-only mutations.",
+    "Legacy collision rejection is a bounded integrity control, not a proof of intent identity completeness.",
+    "No live igraph, graph-tool or SNAP qualification; no new publication, incremental reuse or authority.",
+    "Detached P8.0 archive not independently downloaded in this turn; no new closure of existing Q/R residuals."
+  ],
+  "p8_2_entry": {
+    "status": "READ_ONLY_ENTRY_ASSESSMENT_COMPLETE_RUNTIME_GATED",
+    "source_pins": {
+      "audit_engine/semantic_audit/graph/backend/backend_factory.py": "abd1e28e6d09a44258a59cc871ce27e47e93d94a",
+      "audit_engine/semantic_audit/graph/backend/backend_selector.py": "87ea5b9c8b1c1eb9a1667c96cb53c232d5e6760c",
+      "audit_engine/semantic_audit/graph/backend/capability_registry.py": "0e6bf5f15bee71ed14eddd54dd41838e7466681f",
+      "audit_engine/semantic_audit/graph/backend/optional_backend_support.py": "b20807023eaf0b1d71c1c21a1c5dfdf8f59ac16d",
+      "audit_engine/semantic_audit/graph/backend/igraph_adapter.py": "e0632fa6ecab44d39faba111d78723dd315cc571",
+      "audit_engine/semantic_audit/graph/backend/graph_tool_adapter.py": "d00e200739464bb485f09fc39229f377894a6b43",
+      "audit_engine/semantic_audit/graph/backend/snap_adapter.py": "bb6a0d6b5cbde18b3ff1a0596b2e5dae38f6a129",
+      "audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py": "df66bcf305dbcac1430c3deccedf8cefe97ea303",
+      "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "b004a3671501be2e4a8a39841a22eea3588e5fc9",
+      "requirements.txt": "82e2799728b207e57320e408b50d4ea257d29f35",
+      "tests/structural_organization/test_f2k6d1_optional_native.py": "82fc50ac9fde636329a31f25adc0cdf0572f3be3",
+      "tests/structural_organization/test_f2k6d2_native_integrity.py": "3d16cac5bfc0a35ed86cbd35ad5cdac4555431ae",
+      "tests/structural_organization/test_f2k6d3_consumer_operational.py": "e42b9fdf99b1816f02f6985cd25ef58445489aa3"
+    },
+    "historical_pin_drift": {
+      "path": "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+      "historical": "1e52884f4f36625a09189f766dd0a1c969cdb842",
+      "current": "b004a3671501be2e4a8a39841a22eea3588e5fc9",
+      "pins_total": 11,
+      "pins_matching": 10
+    },
+    "routes": {
+      "igraph": "Native local adjacency candidate; live measurement required",
+      "graph_tool": "Native local adjacency candidate; isolated environment; live measurement required",
+      "snap_in_process": "Canonical Python adjacency fallback; not native",
+      "snap_worker": "Separate worker route with configured AE32C_SNAP_WORKER_IMAGE; live native evidence required"
+    },
+    "activation_authorized": false
+  }
+}
