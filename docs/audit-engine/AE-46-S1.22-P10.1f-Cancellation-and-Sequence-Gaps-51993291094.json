@@ -1,0 +1,54 @@
+{
+  "accepted": {
+    "bundle_sha256": "ee159ab2ae126a1da6401cb56c2cb66c7c2f54cd4f231433b3b3a0947fafed21",
+    "byte_size": 32156662,
+    "engine_commit_sha": "350421041110a4fb9e6c872d79f71093102b9fc7",
+    "github_run_attempt": "1",
+    "github_run_id": "51993291094",
+    "report_sha256": "b49e85c495a792fab885ec3a3350fceb31f6e6560d7ee23c7d0d2dd6dabe2321",
+    "schema_version": "validation-evidence-cas-receipt/v1",
+    "source_commit_sha": "c97dcd087c67505fc86e821cb126d5348ab83093",
+    "source_profile_id": "G3.0.115"
+  },
+  "archive_sha256": "812d29ac2c1be373f037bfa48d12e427413387aed1ec29492825d6570998342f",
+  "artifact": 17930282085,
+  "authority": "HOLD",
+  "expected": [
+    3791,
+    60,
+    3067,
+    3010
+  ],
+  "originals": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "2de2dcc9d7686d35a12eee889727702aa252555a",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "af82f749efe5b545e2c0797e172d4deb6f472fef",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "ebc6e1cc691bf2b498a4f07a5eed5ccfc130a503",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "cf4ad25c8f77952cced33a0a807627e9f45f9f6c"
+  },
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      67793,
+      "08b51639c9637ea348b67cdecd2c93a39f7fa9fb6ec0b07b56129eb2a29ad959",
+      "c2682da3ea72d216f7d85d3580484c1cf10ec9c7c1140f68184acb0b73500b33"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      762045,
+      "8b61db875be3416efbdae4ce4a2c52341090da01dc2a9f9a1eb8b76995df5693",
+      "5bda18d88243a9cb7f5f5e9fe71c01c71a454e9ebebaa8ad20018877f8b4e380"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      589224,
+      "9c0bcc2a4c52ba140e5f66da93427dce55489a1e409e07c6f5517f28adcd5ed1",
+      "2ba30e46ade56e9fc081bb79fdee78663fd974101661ec437f77bda2ebaadae1"
+    ]
+  },
+  "previous": {
+    "blob": "154b99de0e1c4c5bd0b03a1fce63a46ca108cb91",
+    "codec": "zlib+base64",
+    "encoded": "eNpdVdtu3DYQ/ZVAz3XKm3jpmxNv2gCBnah+KwKBl9EuES2lUNS6ruF/L6l1kqVfBMzM4cycuempufuIUfPHm+bu8+62+e1No62FOYHLuqfGrMGN0C8HTVpeULQVRDA3ICmoZMZZzjkGrhkRlEgsFBNSikERhJ1BDDkOQC11QLFByooSwTym7NL/B9khJZgpLlBWQ9j7AL2djkefSshzPMQIRgxjjDQbjAJupSBOqEFgpChGxKjh7Hfv02E1fVxDr1OC45yKB/zK5AuzpsVKYdkizFWxR5inmC54WkUcc5JjJZk1dqCSawDOh0GDaQeCOdeZZ5t5t0o6pDUQqY2BnC2zFIrTxR7gqPsTxMVPoXg96dE7nbJ0BSfvIFi4snq5imDBz+n305bsMq3Rvi7EQAyVwB3WgHUphuWEckSRymG5M3TAQDi1Fw7mOA0+d+/M+E/6Fr3FuG2eS5PXdJiiT4/F8tfdp5vyzK4xQkh9ilBa05hWykGBVINDQokWqBBK5m4xbVrDucBSCSxkeTvNEDdieuzn1YzeblJ2M+hxgYJIB4h9hMW7Nauy5Z/m4/2uu373aXf1/u72vrt+f19cjf4E/T7q+dCnaRp/qv6+vf5chDVkJ9N4Atf749Y244PzYd/r4Hr3GPTR2975ZdbJHsqLkHPJDh6m+C2nsKFgsRCczmztCDqs81aA6Tiv6QcNJlHPESqG28nlMoYh6iXF1aY1QvM16+fop3i5HRpJzBHLH+4kEEEUd1xJqohEFKhs8xxhPYAV0hKkZRltJ2TGSqYdKbG+5+r44aV+/ZLTWZdtF78gfLmnXxCpRVqLrBbbWuS1KGpR1qKqxF/nor/Zfdh13e5mm6kfrb3MuatS7upL0+FXVlKLFaGuNta2imtXUe0qpl1FtKt4dr9ovtBZx3Sm4daozQgX05zvhT309qDDftuVNXwL00Mofspep5fV2gb3jC1jt8D3tSx9gc1wHtrR5y3PWHw+Q6N+7GftYwmMkczKhzzd08O2ME8N/Dv7uB1nse3F5duk8/0sJpzzv4TyCyipoeQVlF1AWQ1lz1+ffx6X840Uzrr8J7BctKgdrOSQJ9oaTLhrKcuHSeb7RJvn/wHT+9f3",
+    "sha256": "fae0600f36f2b47432653806ac37dfd498d657879d249db3953c226cd4ad85e9",
+    "size_bytes": 1638
+  },
+  "report": "495623f83a3caec1b259ff591e0d9b5397a19ecd",
+  "schema": "ae46/p10.1f/cancellation-gaps/v1"
+}

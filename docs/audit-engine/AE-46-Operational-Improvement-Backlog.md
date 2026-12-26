@@ -2399,3 +2399,8 @@ R10: reconcile declared additions before dispatch (current versus frozen cohorts
 ## P10.1e — Writer lifetime and receipt retention
 
 [Run 51991850169](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51991850169/job/160751704003) accepted P10.1d on `f2b38e6d1ae1a110ac623603098ab6db3f1e263c`. All 16 steps passed with 3,789 targeted tests, 60 engine tests, 3,008 properties, 3,063 tracked files and 361.597 seconds of targeted JUnit time. The archive digest, catalog checksums, nested bundle, report and P10.1c receipt hash matched. No targeted failures, skips or errors. OI-10 remains open. Sequence expiry assumes contiguous publication. Replacement writers have no prior outcomes. Abandoned pending work, restart identity, durable recovery and Node action deprecations remain open. [Qualification report](AE-46-S1.22-P10.1e-Writer-Lifetime-and-Retention-51991850169.md).
+
+
+## P10.1f — Cancellation and sequence gaps
+
+[Run 51993291094](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/51993291094/job/160756293481) accepted P10.1e on `c97dcd087c67505fc86e821cb126d5348ab83093`. All 16 steps passed with 3,790 targeted tests, 60 engine tests, 3,009 properties, 3,065 tracked files and 570.303 seconds of targeted JUnit time. The archive digest, catalog checksums, nested bundle, report and P10.1d receipt hash matched. No targeted failures, skips or errors. OI-10 remains open. Issuance must be consecutive and abandonment explicit in this experiment. Monitor suite duration. The P7.1b mutation census took 110.458 seconds and the F2b.3 installed distributions test took 74.584 seconds. Node action deprecations persist. [Qualification report](AE-46-S1.22-P10.1f-Cancellation-and-Sequence-Gaps-51993291094.md).
