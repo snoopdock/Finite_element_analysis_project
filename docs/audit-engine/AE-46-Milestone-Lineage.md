@@ -484,3 +484,8 @@ P7.3.1 ACCEPTED on exact source `252ef169a9bf3d311fe1fbe5c81a0b057d452464`, [run
 ## P10.2i.4 — End-to-end computation and publication
 
 [Run 52091464492](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52091464492/job/161071041141) accepted P10.2h.2a and the bounded P10.2i.1–3 probes at ba9915ee84ae. All 16 steps passed with 3,804 targeted tests, 60 engine tests and 3,024 properties. JUnit took 468.686 seconds with no failures, errors or skips. This was the G3.0.115 profile. Full regression was outside its scope. P10.2i.4 extends the public-service experiment through guarded publication. CI pending. P10.2j remains on hold. [Qualification report](AE-46-S1.29-P10.2i.4-End-to-End-and-Publication-52091464492.md).
+
+
+## P10.2j — Production adoption decision
+
+[Run 52121241009](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52121241009/job/161166377975) passed all 16 steps at deea8916a525. Profile G3.0.115 passed 3,805 targeted cases and 60 engine tests with 3,025 properties. Targeted JUnit took 365.253 seconds with no failures, errors or skips. Full regression was outside this profile. P10.2i.4 accepted as a bounded experiment. P10.2j retains production traversal and rejects deployment of the experimental shortcut. Decision checks await CI. [Decision report](AE-46-S1.30-P10.2j-Production-Adoption-Decision-52121241009.md).
