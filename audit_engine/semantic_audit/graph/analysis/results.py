@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -53,6 +54,6 @@ class GraphAnalysisResult:
             "observations": [value.to_dict() for value in self.observations],
             "evidence": [value.to_dict() for value in self.evidence],
             "verification_summary": verification_counts,
-            "parameters": dict(self.parameters),
-            "metadata": dict(self.metadata),
+            "parameters": deepcopy(self.parameters),
+            "metadata": deepcopy(self.metadata),
         }

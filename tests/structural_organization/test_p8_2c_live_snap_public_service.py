@@ -226,7 +226,7 @@ def execute_case(case, parity):
         walks = delta(before_walk, traversal.native_execution_counter_snapshot())
         baseline.literal_result(graph, result, q, case)
         assert baseline.comparable(result) == baseline.comparable(expected)
-        assert len(service.memory) == 1 and service.memory.get(result.analysis_id) is result
+        assert len(service.memory) == 1 and service.memory.get(result.analysis_id) == result and service.memory.get(result.analysis_id) is not result
         assert graph.to_dict() == pristine == service.engine.graph.to_dict()
         counts = result.metadata["backend_analysis_execution"]
         assert result.metadata["computation_backend"] == "snap"

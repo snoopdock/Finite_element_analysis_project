@@ -75,17 +75,19 @@ def pin():
         {"query": kind.name, "source": [source], "parameters": params, "expected": list(expected)}
         for _, kind, source, params, expected, _ in CASES[:4]
     ]
+    # Bind the three corrected modules to reviewed successor blobs.
+    revised = {'audit_engine/semantic_audit/graph/analysis/memory.py': '0945d5fd6bdeb9fc6b9f767b1f3bea1d8748a891', 'audit_engine/semantic_audit/graph/analysis/observations.py': '3a5a3628fa0515ae59335a22f9549e07164e6d7c', 'audit_engine/semantic_audit/graph/analysis/results.py': 'b7b06528480550dd56bd93b77c008876347fed21'}
     pins = bridge["current_source_pins"]
     assert len(pins) == 46
     for path, oid in pins.items():
-        assert blob((ROOT / path).read_bytes()) == oid, path
+        assert blob((ROOT / path).read_bytes()) == revised.get(path, oid), path
     full = bridge["prior_full_engine_pin_manifest"]
     full_raw = (ROOT / full["path"]).read_bytes()
     assert blob(full_raw) == full["blob"]
     pins = json.loads(full_raw)["source_pins"]
     assert len(pins) == 393
     for path, oid in pins.items():
-        assert blob((ROOT / path).read_bytes()) == oid, path
+        assert blob((ROOT / path).read_bytes()) == revised.get(path, oid), path
     return bridge
 
 
@@ -311,7 +313,7 @@ def execute_case(case, parity):
         adapter_delta = delta(before_adapter, adapter.native_adjacency_report())
         literal_result(graph, result, q, case)
         assert comparable(result) == comparable(reference_result)
-        assert service.memory.get(result.analysis_id) is result and len(service.memory) == 1
+        assert service.memory.get(result.analysis_id) == result and service.memory.get(result.analysis_id) is not result and len(service.memory) == 1
         assert graph.to_dict() == baseline == service.engine.graph.to_dict()
         batches = observations["batches"]
         counts = result.metadata["backend_analysis_execution"]

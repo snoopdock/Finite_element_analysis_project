@@ -478,6 +478,9 @@ alias(a, b)
         raise AssertionError("parse failure must not be silently omitted")
 
 
+P102H1_NATIVE_TESTS = {'tests/structural_organization/test_p8_2b_live_optional_public_service.py': '9f38b3a237b0ac036c6c05249f8869cf7e03a643', 'tests/structural_organization/test_p8_2c_live_snap_public_service.py': '8829db76e9c73467b5f5ffc852f877dfd88c7139'}
+
+
 def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     original_record=record_testsuite_property
     captured={}
@@ -491,8 +494,8 @@ def test_p7_1b_pinned_mutation_census(record_testsuite_property):
     assert report["tree"] == git(ROOT, "rev-parse", "HEAD^{tree}").decode().strip()
     rows = {r["path"]: r for r in report["rows"]}
     assert len(rows) == report["python_files"]
-    assert all(rows[p]["blob"] == oid for p,oid in P8_2B1_CENSUS_ADDITIONS.items())
-    assert all(rows[p]["blob"]==oid for p,oid in P8_2C_CENSUS_ADDITIONS.items())
+    assert all(rows[p]["blob"] == P102H1_NATIVE_TESTS.get(p,oid) for p,oid in P8_2B1_CENSUS_ADDITIONS.items())
+    assert all(rows[p]["blob"]==P102H1_NATIVE_TESTS.get(p,oid) for p,oid in P8_2C_CENSUS_ADDITIONS.items())
     accepted_receipt=p8_2c_census_manifest()["accepted_inventory_receipts"]["p8_2b1_current_mutation_population"]
     historical_receipt=json.loads(accepted_receipt)
     assert historical_receipt["python_files"]==len(rows)-len(P8_2C_CENSUS_ADDITIONS)-len(P8_3_CENSUS_ADDITIONS)==1468
@@ -799,6 +802,10 @@ def test_p7_1b_transport_rejects_malformed_and_oversized():
 TRIAGE_SCHEMA = "ae46/p7.1b/route-triage/v1"
 TRIAGE_MAX_SUMMARY_BYTES = 48 * 1024
 TRIAGE_SOURCE_REVIEW = {
+    ("audit_engine/semantic_audit/graph/analysis/memory.py", "0945d5fd6bdeb9fc6b9f767b1f3bea1d8748a891"): {
+        42: ("attribute_store", "", "registry_initialization"),
+        55: ("subscript_store", "", "retained_result_insertion"),
+    },
     ("graph_engine/model/semantic_graph.py", "b174b838bec42b8a34f721afc0b52ee8824dd975"): {
         122: ("collection_method", "self.nodes.append", "graph_record_retention"),
         168: ("collection_method", "missing_nodes.append", "local_diagnostic"),
@@ -1122,6 +1129,16 @@ def effect_route_rows(source, row):
     return labels
 
 
+def p102h1_effect_blob(root, oid):
+    import test_f2b6_cumulative_extraction_gate as gate
+    if oid in P102H1_OLD_ENGINE:
+        return gate.p10_2h1_production()[oid]
+    return git(root, "cat-file", "blob", oid)
+
+
+P102H1_OLD_ENGINE = ['9081a6ab6ae7a09bb86be16b597bbd8bf63821fb', 'ae0977ccddbb861de731976eb3fe9f1589b68707', 'ddbfebe12ef4519afb25f17559ef6432862ccddc']
+
+
 def verify_graph_effect_ledger(root, report):
     raw = git(root, "show", "HEAD:" + EFFECT_LEDGER_PATH)
     assert len(raw) <= 256 * 1024
@@ -1133,7 +1150,7 @@ def verify_graph_effect_ledger(root, report):
     counts = Counter()
     for row, frozen in zip(selected, dossier["rows"]):
         assert [row["path"], row["blob"], row["site_sha256"]] == frozen[:3]
-        source = git(root, "cat-file", "blob", row["blob"])
+        source = p102h1_effect_blob(root, row["blob"])
         assert hashlib.sha1(b"blob " + str(len(source)).encode("ascii") + b"\0" + source).hexdigest() == row["blob"]
         encoding, _ = tokenize.detect_encoding(io.BytesIO(source).readline)
         labels = effect_route_rows(source.decode(encoding), row)
@@ -1207,7 +1224,7 @@ def verify_audit_effect_ledger(root, report):
     selected = audit_effect_partition(report["rows"])
     assert len(selected) == 235 and dossier["sites"] == 5974
     counts, responsibilities = replay_audit_effect_routes(
-        selected, dossier, lambda blob: git(root, "cat-file", "blob", blob))
+        selected, dossier, lambda blob: p102h1_effect_blob(root, blob))
     assert len(responsibilities) == 49
     return {"schema": dossier["schema"], "baseline_commit": EFFECT_BASE,
             "baseline_ledger": EFFECT_BASE_LEDGER, "predecessor_commit": AUDIT_EFFECT_BASE,
@@ -10522,7 +10539,7 @@ def p7_1d_31a_materialize(root,target):
     # Keep the original capsule cohort and receipt intact. The seven separately
     # authorized removed cache objects come from exact P9.2 evidence transport.
     cache=gate.p9_2a_cache_transport(historical,rows,blobs)
-    materialized={**blobs,**cache}
+    materialized={**blobs,**cache,**gate.p10_2h1_production()}
     assert [oid for p,_,oid in historical if p==P7_1D_31A_NODE.split("::")[0]]==[P7_1D_31A_DESCRIPTOR_BLOB]
     for path,mode,oid in historical:
         rel=Path(path)
@@ -11346,6 +11363,40 @@ P7_1E_1_SOURCE_PINS = {
 }
 
 
+
+
+def p102h1_replay(test):
+    """Run only the three pinned P7.1e.1 characterizations in a historical package."""
+    from functools import wraps
+    @wraps(test)
+    def replay(p13_record_property):
+        import inspect
+        import subprocess
+        import sys
+        import tempfile
+        import test_f2b6_cumulative_extraction_gate as gate
+        with tempfile.TemporaryDirectory() as directory:
+            dest = Path(directory)
+            for path in (ROOT/"audit_engine").rglob("*.py"):
+                rel = path.relative_to(ROOT)
+                target = dest/rel
+                target.parent.mkdir(parents=True,exist_ok=True)
+                target.write_bytes(gate.p10_2h1_prior(rel.as_posix()))
+            runner = """import json, hashlib, sys
+from pathlib import Path
+sys.path[:0] = [sys.argv[1], sys.argv[2]]
+"""
+            runner += "P7_1E_1_SOURCE_PINS = " + repr(P7_1E_1_SOURCE_PINS) + "\n"
+            for fn in (p7_1c_4_small_graph,p7_1e_1_actual_result,p7_1e_1_read,test):
+                runner += inspect.getsource(fn).removeprefix("@p102h1_replay\n") + "\n"
+            runner += test.__name__ + "(lambda k,v: print(json.dumps([k,v])))\n"
+            raw = subprocess.check_output([sys.executable,"-I","-B","-c",runner,
+                                           str(dest),str(ROOT)],cwd=dest)
+            name, value = json.loads(raw)
+            p13_record_property(name,value)
+    return replay
+
+
 def p7_1e_1_actual_result():
     import importlib
     from audit_engine.semantic_audit.graph.service import SemanticGraphAnalysisService
@@ -11380,6 +11431,7 @@ def p7_1e_1_read(memory, result):
                       current_semantic_context_fingerprint=result.semantic_context.fingerprint)
 
 
+@p102h1_replay
 def test_p7_1e_1_actual_parameter_export_and_freshness(p13_record_property):
     from copy import deepcopy
     from audit_engine.semantic_audit.graph.analysis.helpers import make_analysis_id
@@ -11424,6 +11476,7 @@ def test_p7_1e_1_actual_parameter_export_and_freshness(p13_record_property):
         "explicit_stale_controls": True}, sort_keys=True))
 
 
+@p102h1_replay
 def test_p7_1e_1_actual_evidence_export_vs_direct_mutation(p13_record_property):
     from copy import deepcopy
     from audit_engine.semantic_audit.graph.analysis.identity import graph_fingerprint
@@ -11448,6 +11501,7 @@ def test_p7_1e_1_actual_evidence_export_vs_direct_mutation(p13_record_property):
         "stored_ids_unchanged": True}, sort_keys=True))
 
 
+@p102h1_replay
 def test_p7_1e_1_actual_equivalent_rerecord_and_conflict(p13_record_property):
     from copy import deepcopy
     from audit_engine.semantic_audit.graph.service import SemanticGraphAnalysisService
@@ -15736,7 +15790,10 @@ def p9_2a_historical_consumer_source():
     import test_f2b6_cumulative_extraction_gate as gate
     path=gate.P9_2A_CONSUMER
     raw=gate.p9_2a_old_source(path)
-    return {path:(gate.P9_2A_ORIGINALS[path],raw)}
+    sources = {path:(gate.P9_2A_ORIGINALS[path],raw)}
+    sources.update({p:(gate.blob_id(b),b) for p,b in gate.p10_2h1_sources().items()
+                    if p.startswith("audit_engine/")})
+    return sources
 
 
 def p732_check_historical_population(rows):
@@ -15749,13 +15806,13 @@ def p732_check_historical_population(rows):
     assert set(P8_3_CENSUS_ADDITIONS).isdisjoint(set(previous)|set(P8_2B1_CENSUS_ADDITIONS)|set(P8_2C_CENSUS_ADDITIONS))
     current={p:oid for p,oid in current.items() if p not in P8_3_CENSUS_ADDITIONS}
     assert len(current)==1470
-    assert all(current[p]==oid for p,oid in P8_2C_CENSUS_ADDITIONS.items())
+    assert all(current[p]==P102H1_NATIVE_TESTS.get(p,oid) for p,oid in P8_2C_CENSUS_ADDITIONS.items())
     assert set(P8_2C_CENSUS_ADDITIONS).isdisjoint(set(previous)|set(P8_2B1_CENSUS_ADDITIONS))
     current={p:oid for p,oid in current.items() if p not in P8_2C_CENSUS_ADDITIONS}
     assert len(current)==1468
     # Preserve the old P7.3.2 cohort and exact source checks. Remove only
     # the two declared P8.2b additions, after proving their measured identities.
-    assert all(current[p]==oid for p,oid in P8_2B1_CENSUS_ADDITIONS.items())
+    assert all(current[p]==P102H1_NATIVE_TESTS.get(p,oid) for p,oid in P8_2B1_CENSUS_ADDITIONS.items())
     assert set(P8_2B1_CENSUS_ADDITIONS).isdisjoint(previous)
     current={p:oid for p,oid in current.items() if p not in P8_2B1_CENSUS_ADDITIONS}
     restored=p8_2b1_historical_sources()
@@ -17150,9 +17207,10 @@ def test_p8_0_pinned_architecture_inventory(tmp_path,monkeypatch,record_testsuit
     tracked=git(ROOT,"ls-tree","-r","--name-only","HEAD","graph_engine","audit_engine").decode().splitlines()
     assert set(m["source_pins"])=={path for path in tracked if path.endswith(".py")}
     rows={}
+    import test_f2b6_cumulative_extraction_gate as gate
     for path,oid in m["source_pins"].items():
         raw=git(ROOT,"show","HEAD:"+path)
-        assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==oid
+        assert gate.blob_id(gate.p10_2h1_prior(path)) == oid
         # The isolated probe uses working files only after exact content check.
         assert (ROOT/path).read_bytes()==raw
         rows[path]=p80_scan(raw,path)
@@ -17437,7 +17495,7 @@ def test_p8_1_public_service_actual_computation_and_result_integrity(record_test
                 for query, expected in queries:
                     result = service.analyze(query)
                     p81_assert_result(graph, result, query, expected)
-                    assert service.memory.get(result.analysis_id) is result
+                    assert service.memory.get(result.analysis_id) == result and service.memory.get(result.analysis_id) is not result
                     payload = result.to_dict()
                     metadata = payload.pop("metadata")
                     if backend == "reference":

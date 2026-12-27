@@ -2873,3 +2873,8 @@ P7.3.1 ACCEPTED on exact source `252ef169a9bf3d311fe1fbe5c81a0b057d452464`, [run
 ## P10.2h — Snapshot and result isolation
 
 [Run 52062172677](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52062172677/job/160977503129) accepted P10.2g at `e04deaad8284a01dcd55ca994a82f18d79b1bdb8`. All 16 steps passed with 3,800 targeted tests, 60 engine tests, 3,019 properties and 3,085 tracked files. Targeted JUnit took 366.921 seconds with zero failures, errors or skips. The archive, bundle, nested evidence files, catalog checksums, report and prior receipt hash verified. After CI, prioritize P10.2h.1 result retention and export isolation before P10.2i strategy comparison. Check identity compatibility, copy costs, conflicts and historical evidence. Keep strict verification and production hold. [Qualification report](AE-46-S1.27-P10.2h-Snapshot-and-Result-Isolation-52062172677.md).
+
+
+## P10.2h.1 — Result retention and export isolation
+
+[Run 52067144667](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52067144667/job/160993292947) accepted P10.2h at `3ba0787a6e1166852b88567a9c24fbe4c518e719`. All 16 steps passed with 3,801 targeted tests, 60 engine tests, 3,020 properties and 3,087 tracked files. Targeted JUnit took 427.737 seconds with zero failures, errors or skips. The archive, bundle, nested evidence files, catalog checksums, report and prior receipt hash verified. Require the P10.2h.1 correction campaign before P10.2i verification strategy comparison. Keep revision-only substitution on hold. [Qualification report](AE-46-S1.28-P10.2h.1-Result-Retention-and-Export-Isolation-52067144667.md).

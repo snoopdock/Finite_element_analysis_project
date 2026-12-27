@@ -7,6 +7,7 @@ management beyond graph-fingerprint and optional semantic-context staleness chec
 
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import dataclass
 
 from .results import GraphAnalysisResult
@@ -14,7 +15,7 @@ from .results import GraphAnalysisResult
 
 @dataclass(frozen=True)
 class AnalysisMemoryEntry:
-    """One immutable analysis result retained by the workspace."""
+    """One privately owned analysis result retained by the workspace."""
 
     result: GraphAnalysisResult
 
@@ -42,6 +43,10 @@ class GraphAnalysisMemory:
 
     def record(self, result: GraphAnalysisResult) -> None:
         """Store a result, rejecting conflicting content for an existing ID."""
+        # Frozen records can contain mutable provenance, parameters and metadata.
+        # Compare and publish the same detached value. A failed copy or conflict
+        # must leave the previous entry untouched.
+        result = deepcopy(result)
         existing = self._entries.get(result.analysis_id)
         if existing is not None and existing.result.to_dict() != result.to_dict():
             raise ValueError(
@@ -57,7 +62,7 @@ class GraphAnalysisMemory:
         allow_stale: bool = False,
         current_semantic_context_fingerprint: str | None = None,
     ) -> GraphAnalysisResult | None:
-        """Return a result unless a supplied freshness dimension differs.
+        """Return a detached result unless a supplied freshness dimension differs.
 
         Omitting context retains legacy graph-only retrieval. Supplying both
         fingerprints requires both to match; allow_stale explicitly bypasses
@@ -71,7 +76,7 @@ class GraphAnalysisMemory:
             semantic_context_fingerprint=current_semantic_context_fingerprint,
         ):
             return None
-        return entry.result
+        return deepcopy(entry.result)
 
     def stale_analysis_ids(
         self,

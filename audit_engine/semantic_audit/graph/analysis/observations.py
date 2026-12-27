@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -60,5 +61,5 @@ class SemanticObservation:
             "object_id": self.object_id,
             "evidence_ids": list(self.evidence_ids),
             "depth": self.depth,
-            "metadata": dict(self.metadata),
+            "metadata": deepcopy(self.metadata),
         }
