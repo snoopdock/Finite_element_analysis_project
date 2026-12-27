@@ -479,3 +479,8 @@ P7.3.1 ACCEPTED on exact source `252ef169a9bf3d311fe1fbe5c81a0b057d452464`, [run
 ## P10.2h.2a — Historical consumer and evidence reconciliation
 
 [Run 52087868575](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52087868575/job/161059443973) tested b27aa40c8a77. The 60 engine tests passed. Targeted results were 3,795 passed, nine failed and one teardown error. P10.2h.2a reconciles the remaining memory consumers, activation and P6 source identities and the P7.1e.4 receipt. G3.0.115 revalidation is pending. OI-10 and C03 remain open. P10.2i.4 awaits a successful campaign. Production traversal remains unchanged. [Qualification details](AE-46-S1.28-P10.2h.1-Result-Retention-and-Export-Isolation-52067144667.md#p102h2a--historical-consumer-and-evidence-reconciliation).
+
+
+## P10.2i.4 — End-to-end computation and publication
+
+[Run 52091464492](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52091464492/job/161071041141) accepted P10.2h.2a and the bounded P10.2i.1–3 probes at ba9915ee84ae. All 16 steps passed with 3,804 targeted tests, 60 engine tests and 3,024 properties. JUnit took 468.686 seconds with no failures, errors or skips. This was the G3.0.115 profile. Full regression was outside its scope. P10.2i.4 extends the public-service experiment through guarded publication. CI pending. P10.2j remains on hold. [Qualification report](AE-46-S1.29-P10.2i.4-End-to-End-and-Publication-52091464492.md).
