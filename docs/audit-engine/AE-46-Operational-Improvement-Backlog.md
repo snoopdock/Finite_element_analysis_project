@@ -2429,3 +2429,8 @@ R10: reconcile declared additions before dispatch (current versus frozen cohorts
 ## P10.2c — Integrity index cost and reuse
 
 [Run 52047986465](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52047986465/job/160932029062) accepted P10.2b on `0c9efb9dd139b6ce94f1e20cbe5a071f71c2aed6`. All 16 steps passed with 3,795 targeted tests, 60 engine tests, 3,014 properties, 3,075 tracked files and 449.889 seconds of targeted JUnit time. The archive digest, catalog checksums, nested bundle, report and P10.2a receipt hash matched. No targeted failures, skips or errors. OI-10 and C03 remain open. Reuse saves retained memory but adds validation work, depends on private witness layout and cannot handle every legacy payload. Retain the Node action deprecation warning. [Qualification report](AE-46-S1.22-P10.2c-Integrity-Index-Cost-and-Reuse-52047986465.md).
+
+
+## P10.2d — Snapshot eligibility and repeated calls
+
+[Run 52050520704](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52050520704/job/160940236376) accepted P10.2c at `0c0ceb8a487ebab52c7b9361dbc7d45bd9084ac9`. All 16 steps passed with 3,796 targeted tests, 60 engine tests, 3,015 properties and 3,077 tracked files. Targeted JUnit took 480.128 seconds with zero failures, errors or skips. The archive, bundle, nested evidence files, catalog checksums, report and prior receipt hash verified. OI-10 and C03 remain open. The test bridge depends on private bindings and an independently retained baseline. Node action deprecation remains open. [Qualification report](AE-46-S1.23-P10.2d-Snapshot-Eligibility-and-Repeated-Calls-52050520704.md).

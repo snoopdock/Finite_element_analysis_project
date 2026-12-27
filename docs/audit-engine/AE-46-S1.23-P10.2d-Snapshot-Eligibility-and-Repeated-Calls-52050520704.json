@@ -1,0 +1,54 @@
+{
+  "accepted": {
+    "bundle_sha256": "0115ffdbab53d0fd417ec40681f7868e365974abe60b6e9374ebb87410f5348d",
+    "byte_size": 32236086,
+    "engine_commit_sha": "350421041110a4fb9e6c872d79f71093102b9fc7",
+    "github_run_attempt": "1",
+    "github_run_id": "52050520704",
+    "report_sha256": "c5fbd9248583d0d8ca4e31c0597d2c152421e26a269b2cc7d9e09eef833bd669",
+    "schema_version": "validation-evidence-cas-receipt/v1",
+    "source_commit_sha": "0c0ceb8a487ebab52c7b9361dbc7d45bd9084ac9",
+    "source_profile_id": "G3.0.115"
+  },
+  "archive_sha256": "dacf25c3ab232ec62f5415b0a1cbcbbc033d5fc956efe4ebfda7412ee0edf52e",
+  "artifact": 17953055364,
+  "authority": "HOLD",
+  "expected": [
+    3797,
+    60,
+    3079,
+    3016
+  ],
+  "originals": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "cb1beb8d482a991a65fc6a63994cacd4b6c1e918",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "f501f78e72d255eaf8585c9fe4b176274720511d",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "07afb4478a020add41da0cca87a02d83e323cee3",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "0b270b3a8e5e10ebdb6f8dce94aeb17afc7405ca"
+  },
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      72072,
+      "54fa6c38a395a27503d14f31e1720302a598c68a11a0b1d8b5863876abbda692",
+      "7f47f0e7f522e7b46bf99a0c5ca7d122735699ac553235f4bb3a860a5694963a"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      767198,
+      "49b3c4f453f026ad958ed2f258ebbcb9d4d303cf3cf89e6d26c90a8cfb91796a",
+      "12e4c93b660d74543c574bdb43efe81921d9ee68bb637ccd7f6db7e0b3f39daf"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      593985,
+      "2fdcec4581cafcb2847a6246cc0529eac64d39585663925c48eaa35bbb448c02",
+      "7268e0401e877c6caeac44e574e942eb21d3e964141990be063aebb9754f5232"
+    ]
+  },
+  "previous": {
+    "blob": "3ea44d8e6b1349b4bcc3498e306d5357cf9031c7",
+    "codec": "zlib+base64",
+    "encoded": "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",
+    "sha256": "9fb6553f05163696cb0dc7273a93165149bfd499d4ccd48a134e6e883df54853",
+    "size_bytes": 5978
+  },
+  "report": "19b458136e10cda79c6e4153b32f4119ebe1237f",
+  "schema": "ae46/p10.2d/repeated-calls/v1"
+}
