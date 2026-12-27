@@ -2444,3 +2444,8 @@ R10: reconcile declared additions before dispatch (current versus frozen cohorts
 ## P10.2f — Verification growth and transient mutation
 
 [Run 52056243453](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52056243453/job/160958626658) accepted P10.2e at `358b3f6359b0ae6fe7cadd1cf9d2d7b3e9fb7969`. All 16 steps passed with 3,798 targeted tests, 60 engine tests, 3,017 properties and 3,081 tracked files. Targeted JUnit took 431.756 seconds with zero failures, errors or skips. The archive, bundle, nested evidence files, catalog checksums, report and prior receipt hash verified. OI-10 and C03 remain open. NetworkX already repeats source checks per neighborhood. Both schedules miss changes restored between observations. Retain the Node action deprecation warning. [Qualification report](AE-46-S1.25-P10.2f-Verification-Growth-and-Transient-Mutation-52056243453.md).
+
+
+## P10.2g — Mutation ownership and revision reliability
+
+[Run 52057885726](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52057885726/job/160963840430) accepted P10.2f at `7fc61b3f89f2938c1a8d1b0ba7e1089e22677d99`. All 16 steps passed with 3,799 targeted tests, 60 engine tests, 3,018 properties and 3,083 tracked files. Targeted JUnit took 545.535 seconds with zero failures, errors or skips. The archive, bundle, nested evidence files, catalog checksums, report and prior receipt hash verified. OI-10 and C03 remain open. Owner tokens track committed state. Detached working records and native payloads can change independently. Retain strict controls and the Node action deprecation warning. [Qualification report](AE-46-S1.26-P10.2g-Mutation-Ownership-and-Revision-Reliability-52057885726.md).

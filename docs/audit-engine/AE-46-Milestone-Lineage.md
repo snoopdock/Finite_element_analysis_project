@@ -454,3 +454,8 @@ P7.3.1 ACCEPTED on exact source `252ef169a9bf3d311fe1fbe5c81a0b057d452464`, [run
 ## P10.2f — Verification growth and transient mutation
 
 [Run 52056243453](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52056243453/job/160958626658) accepted P10.2e at `358b3f6359b0ae6fe7cadd1cf9d2d7b3e9fb7969`. All 16 steps passed with 3,798 targeted tests, 60 engine tests, 3,017 properties and 3,081 tracked files. Targeted JUnit took 431.756 seconds with zero failures, errors or skips. The archive, bundle, nested evidence files, catalog checksums, report and prior receipt hash verified. P10.2f measures verification growth and probes transient mutation. CI pending. [Qualification report](AE-46-S1.25-P10.2f-Verification-Growth-and-Transient-Mutation-52056243453.md).
+
+
+## P10.2g — Mutation ownership and revision reliability
+
+[Run 52057885726](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52057885726/job/160963840430) accepted P10.2f at `7fc61b3f89f2938c1a8d1b0ba7e1089e22677d99`. All 16 steps passed with 3,799 targeted tests, 60 engine tests, 3,018 properties and 3,083 tracked files. Targeted JUnit took 545.535 seconds with zero failures, errors or skips. The archive, bundle, nested evidence files, catalog checksums, report and prior receipt hash verified. P10.2g tests owner transitions, detached mutations and stale service bindings on both native routes. CI pending. [Qualification report](AE-46-S1.26-P10.2g-Mutation-Ownership-and-Revision-Reliability-52057885726.md).
