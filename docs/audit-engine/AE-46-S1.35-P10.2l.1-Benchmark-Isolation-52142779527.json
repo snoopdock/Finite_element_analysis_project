@@ -1,0 +1,66 @@
+{
+  "archive_sha256": "6e81155276e05cfd60b07cb3dcfbceddf5fce886a2138f1b3d374e7b5165c746",
+  "artifact": 17990330610,
+  "authority": "HOLD",
+  "expected": [
+    3811,
+    60,
+    3103,
+    3033
+  ],
+  "failed": {
+    "bundle_sha256": "969531c11116a0c8fbd9d7d015c4f41c59aa993159fbe38c37795c843a5d1ca8",
+    "byte_size": 32389882,
+    "engine_commit_sha": "350421041110a4fb9e6c872d79f71093102b9fc7",
+    "github_run_attempt": "1",
+    "github_run_id": "52142779527",
+    "report_sha256": "115d6cc3a8fff85e71c9d56459886ddbe9303e3c1d74f1639208557758d85a61",
+    "schema_version": "validation-evidence-cas-receipt/v1",
+    "source_commit_sha": "8072132d44f3d683bfadd53dd8fed595be4b67e8",
+    "source_profile_id": "G3.0.115"
+  },
+  "originals": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "1d28748ee0125e01dcf93a695840382636a15db8",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "26d441fc1d83598988719395a1b76c2adbc8b919",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "1a09526b3ff7b66ba8f4d05fe0c7b92b2c6fef2e",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "e069485c249e29fd24e00d65e48f6591ae69eb8b",
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "3e8d1689f54ce7ba018d7911df1f2d374918c49d"
+  },
+  "outcome": {
+    "errors": 0,
+    "failures": 1,
+    "skipped": 0,
+    "tests": 3810
+  },
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      80392,
+      "82741a85516c779d4070c014229d6ffc82dcc255c0caf0e4d9c84313e5ff0711",
+      "4c09be2dd350f8b1e1c7fda72e3033128ce48625adea89443842e35771c1abd7"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      776622,
+      "86720d8981c5c0a7df11622970d94aa1884e106899b2fb05e712fc02935adde4",
+      "4c09be2dd350f8b1e1c7fda72e3033128ce48625adea89443842e35771c1abd7"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      602981,
+      "fd1f49b1432f41b77e13ebdb2f0e36f7f94dab5aaa623924bd1edfbdd8887c70",
+      "4c09be2dd350f8b1e1c7fda72e3033128ce48625adea89443842e35771c1abd7"
+    ]
+  },
+  "previous": {
+    "blob": "9e11b8e6f105134554b44bd84c72a532333f2f37",
+    "codec": "zlib+base64",
+    "encoded": "eNqdVttuGzcQ/RVDz47KuXHIPrdoCxRN3w1D4C659qLSSlitnLpB/r1DrtI6ToukfRG4h3PjmTOk3m/e/gRu8+3N5u2v3/+yub3ZpL4vp6Vkw95vusuU92V3fkwovlplHshh8V1WLrFLXej6oaQhFc1CmAg9MQj43melfpDgfQyO2CWvkWPN0D0vFnL8o1hAQlJmVYPL9DBOZdcfD4dxqSlrPhLHCI4BwCUeulh8HxSzxkHBRQKHXRx6rXEfxuXx0u3my7RLy1IOp6VGgFdbYz3ZRhDYCQlqc53L6TgvL845EJCT3g7rul5iSBG5t9/orOCcB+4Gz5khA0gZAkI3DBzMg7uuGxLXoOf+sRzS7qnM5/E41ahPaT/mtNjXm/I05jL15U2fzm/m0pfxtHzz1Io9Hy9z/5oIUSTLwwNi7jUMDri3+pzlTwCUJTlJKYYXAU7zcRite+uJf6Ct25r15kNt8nw4G3i3Oc3jcd4tc6pVpn31Xp5PJb+A7qv9ZXk8zuPyXCP9+Pbn76phf5nnMi1mWmorN5hB06DZoxVX0BbgJUBHEJN3ORtTUFxqGjiUdL7M5WD+rZD3mz7t922J7vaGbm+g5s0mxUcDobnkMU27XPZL2k3VVKLzwlv39+a0RgjBO0Hayu0NxgjRR91KjTcdc6kmENG+Tmmcz1efO0JhhxgtubNGOlVzuMPa8EixBrJzoVBDA6Dzig0FFo8rGigGbUnR9smvKIE44RoXGQy+2gaANQJ7I+pqKxo1thpEPOkaN5rsPEiLABEY7+tZ5uNlabxPZXl3nH/7vfL6bswrYRiszy9YDZaK+BWthP/IK9XTBficWJvCCDYZWLdMSxhDhLB1X6DW3KwjiFqdVH1EX10MRw8BnFQcjU9WWXHwgY3ZloSdi4Gv9ug9Q4vDzsr8yz7YoDqsOEWlK532QeRUfMW9tYEcXe2NRF3rEWGMeq0HomWjFTfZBPk/VFcB41cJ2JgkS191+inRxHYeDLHukJgo0Gj+ooLFrkOu1VtQtdY00uzqZVHgFshYJllRIFNrsyVRlSuqleOGegpB3Iqyt/xVQF6MSIUVDUg+NFsVa0yjlijYCDQF242FHvVag+nEu7WGKEE/pfXcj6fn/8zpv6gXvI1RoM/Vy2A3NGAjle0aJ3T0Re2a2pC9YHXxom5VItt8o3FdURciYRtUe/i8I29Usy1tauEj6plMhAwxsnLTZtUZeA41gnXX1L/aUrTG1QKNdBuwtS1RRYllzYZO4xpBVQPUGkzZNgr0FaTet/Ndb/Ih7c+lAvMxX/r6LO36xzQ9tMf/46Y9jfv0/PECiFUVBFa2cWUzohzb0lsF7WDXx6cWEJyiKTyz/WfIPpC9i9n+JOQchpIlSle481rak7WMh3F62D2kVnvL/eFPKYRA5g==",
+    "sha256": "b7448da401ea59d2f6fe9d107c2dba9fdcffe2a44f7553f99be1f4f17ae7dea2",
+    "size_bytes": 2204
+  },
+  "replay": {
+    "addition": "    # A private exec namespace still imports the global registration policy.\n    # Run this historical, single-threaded replay under a private policy.\n    from unittest.mock import patch\n    from audit_engine.semantic_audit.graph.analysis import traversal\n    original = traversal._binding_policy\n    private = traversal.BindingPolicy()\n    private.expected = {cls:dict(row) for cls,row in original.expected.items()}\n    try:\n        with patch.object(traversal, \"_binding_policy\", private):\n            p722_historical_adapter_correspondence(record_testsuite_property)\n    finally:\n        assert traversal._binding_policy is original\n    assert len(private.expected) == len(original.expected) + 2\n\n\ndef p722_historical_adapter_correspondence(record_testsuite_property):\n",
+    "after": "0a0ae7b4f807221966555f5d06f4146fc1cec340",
+    "path": "tests/structural_organization/test_oi10_p7_1a_constructor_census.py"
+  },
+  "report": "e1e059778d14576436b769c501586a829ba8eb34",
+  "schema": "ae46/p10.2l.1/isolation/v1"
+}

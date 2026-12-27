@@ -14886,6 +14886,22 @@ def test_p7_2_2_actual_consumer_ownership(record_testsuite_property):
 
 
 def test_p7_2_2_actual_adapter_correspondence(record_testsuite_property):
+    # A private exec namespace still imports the global registration policy.
+    # Run this historical, single-threaded replay under a private policy.
+    from unittest.mock import patch
+    from audit_engine.semantic_audit.graph.analysis import traversal
+    original = traversal._binding_policy
+    private = traversal.BindingPolicy()
+    private.expected = {cls:dict(row) for cls,row in original.expected.items()}
+    try:
+        with patch.object(traversal, "_binding_policy", private):
+            p722_historical_adapter_correspondence(record_testsuite_property)
+    finally:
+        assert traversal._binding_policy is original
+    assert len(private.expected) == len(original.expected) + 2
+
+
+def p722_historical_adapter_correspondence(record_testsuite_property):
     # P7.2.3 replays this historical emitter byte-for-byte. Execute its
     # checked pre-P10.2k traversal classes in private namespaces. The live
     # P7.1e.3, P7.1e.6 and P10.2k probes require refusal on current code.

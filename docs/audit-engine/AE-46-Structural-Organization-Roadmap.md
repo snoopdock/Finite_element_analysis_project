@@ -2918,3 +2918,8 @@ Run 52134356179 failed eight checks. The [replay correction](AE-46-S1.33-P10.2k.
 ## P10.2l — Validation and traversal costs
 
 P10.2k.2 passed run 52140535277. The [cost investigation](AE-46-S1.34-P10.2l-Validation-and-Traversal-Costs-52140535277.md) separates historical replay from paired traversal measurements. G3.0.115 pending. OI-10 remains open and optimization stays on hold.
+
+
+## P10.2l.1 — Benchmark isolation
+
+Run 52142779527 exposed four leaked class registrations. The [benchmark correction](AE-46-S1.35-P10.2l.1-Benchmark-Isolation-52142779527.md) isolates each pair and verifies binding identities on normal and exceptional exits. G3.0.115 pending. OI-10 remains open and optimization stays on hold.
