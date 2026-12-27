@@ -2509,3 +2509,8 @@ Run 52142779527 exposed four leaked class registrations. The [benchmark correcti
 ## P10.2m — Historical Git tree reuse
 
 P10.2l.1 passed run 52155633390. [Bounded test-only tree reuse](AE-46-S1.36-P10.2m-Historical-Tree-Reuse-52155633390.md) awaits G3.0.115 validation. OI-10 remains open and production adoption remains on hold.
+
+
+## P10.3 — Incremental currentness and recomputation
+
+OI-09/OI-10 remain open. Track order-only PATH evidence drift, absent versus empty relation filters on replay and unsupported IMPACT tasks together. Require sealed query intent, ordered snapshot correspondence and explicit unsupported handling before reuse. [Qualification and run 52159713423](AE-46-S1.37-P10.3-Incremental-Currentness-52159713423.md). P10.3 awaits G3.0.115. Adoption remains on hold.
