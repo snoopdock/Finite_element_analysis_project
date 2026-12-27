@@ -27,7 +27,7 @@ from audit_engine.semantic_audit.graph.backend.backend_selector import BackendSe
 from audit_engine.semantic_audit.graph.backend.capability_registry import create_default_registry
 from audit_engine.semantic_audit.graph.backend.execution_context import BackendExecutionContext
 from audit_engine.semantic_audit.graph.backend.optional_backend_support import (
-    BackendUnavailableError, make_projection,
+    BackendUnavailableError, make_projection, projection_equal,
 )
 
 
@@ -281,7 +281,7 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
             if not isinstance(ident, str) or ident in observed_nodes:
                 raise NativeAdapterProjectionError("native_node_identity_invalid_or_duplicate")
             observed_nodes[ident] = item
-        if observed_nodes != expected_nodes:
+        if not projection_equal(observed_nodes, expected_nodes):
             raise NativeAdapterProjectionError("native_node_projection_semantic_mismatch")
 
         # Native-adjacency backends need a complete audit, not a duplicate
@@ -306,8 +306,8 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
                 item.get("source") != edge.source_id
                 or item.get("target") != edge.target_id
                 or item.get("relation") != edge.relation_type
-                or item.get("attributes") != edge.attributes
-                or item.get("metadata") != edge.metadata
+                or not projection_equal(item.get("attributes"), edge.attributes)
+                or not projection_equal(item.get("metadata"), edge.metadata)
             ):
                 raise NativeAdapterProjectionError("native_edge_projection_semantic_mismatch")
             if outgoing is not None and incoming is not None:
@@ -360,8 +360,8 @@ class NativeAdapterGraphTraversalEngine(GraphTraversalEngine):
                 record.source_id != edge.source_id
                 or record.target_id != edge.target_id
                 or record.relation_type != edge.relation_type
-                or record.attributes != edge.attributes
-                or record.metadata != edge.metadata
+                or not projection_equal(record.attributes, edge.attributes)
+                or not projection_equal(record.metadata, edge.metadata)
             ):
                 raise NativeAdapterProjectionError(f"{self._backend_name}_native_edge_occurrence_semantic_mismatch")
             if relation_types is not None and edge.relation_type not in relation_types:

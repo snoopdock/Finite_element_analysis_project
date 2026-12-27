@@ -77,6 +77,7 @@ def pin():
     ]
     # Bind the three corrected modules to reviewed successor blobs.
     revised = {'audit_engine/semantic_audit/graph/analysis/memory.py': '01099ae0037f54e2b792dc7f84efc4dd25f21ba4', 'audit_engine/semantic_audit/graph/analysis/intent_capture.py': '4c34204f9cd9548589a2856df521fc803f0478a7', 'audit_engine/semantic_audit/graph/analysis/results.py': 'b7b06528480550dd56bd93b77c008876347fed21', 'audit_engine/semantic_audit/graph/analysis/observations.py': '3a5a3628fa0515ae59335a22f9549e07164e6d7c'}
+    revised.update({'audit_engine/semantic_audit/graph/backend/adapter_traversal.py': 'cfeddb02eb7af30256ad231b242d7ff8ec999716', 'audit_engine/semantic_audit/graph/backend/networkx_traversal.py': '8cc928a2f6d3eec235c41beb5e2305dbea5027da', 'audit_engine/semantic_audit/graph/backend/optional_backend_support.py': '7c45d22632375c9ec1eb872eb943177a63165a80'})
     pins = bridge["current_source_pins"]
     assert len(pins) == 46
     for path, oid in pins.items():

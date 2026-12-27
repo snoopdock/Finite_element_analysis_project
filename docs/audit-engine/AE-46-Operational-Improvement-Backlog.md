@@ -2479,3 +2479,8 @@ R10: reconcile declared additions before dispatch (current versus frozen cohorts
 ## P10.2j — Production adoption decision
 
 [Run 52121241009](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52121241009/job/161166377975) passed all 16 steps at deea8916a525. Profile G3.0.115 passed 3,805 targeted cases and 60 engine tests with 3,025 properties. Targeted JUnit took 365.253 seconds with no failures, errors or skips. Full regression was outside this profile. OI-10 / C03 stays open. The existing native routes accepted a boolean-to-integer edit even on a visited edge with parity on and off. The canonical evidence stayed correct. The candidate refused the visited edit but missed unvisited drift. Verify exact typed projection integrity independently of the performance proposal. RDFLib and Node action deprecations remain open. [Decision report](AE-46-S1.30-P10.2j-Production-Adoption-Decision-52121241009.md).
+
+
+## P10.2k — Typed native projection integrity
+
+P10.2j passed run 52122885326. The [correction](AE-46-S1.31-P10.2k-Typed-Native-Projection-Integrity-52122885326.md) requires both visited and unvisited Boolean-to-integer edits to be rejected before publication. G3.0.115 pending. OI-10 remains open for lifetime ownership and performance.

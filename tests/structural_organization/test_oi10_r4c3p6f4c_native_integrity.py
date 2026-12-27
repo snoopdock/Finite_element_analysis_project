@@ -60,6 +60,10 @@ def replace_once(raw, old, new):
 
 def inverse_source(path, raw, manifest_raw=None):
     """Check current and intermediate byte identities, exact inverse and forward."""
+    if path == ADAPTER and blob(raw) == "cfeddb02eb7af30256ad231b242d7ff8ec999716":
+        import test_f2b6_cumulative_extraction_gate as ledger
+        assert raw == (ROOT / path).read_bytes()
+        raw = ledger.p10_2k_prior(path)
     if manifest_raw is None:
         manifest_raw = (ROOT / MANIFEST).read_bytes()
     assert blob(manifest_raw) == MANIFEST_BLOB and sha(manifest_raw) == MANIFEST_SHA256
@@ -124,6 +128,9 @@ def methods(raw):
 
 def test_static_boundary_and_dependency_contract():
     raw = (ROOT / ADAPTER).read_bytes()
+    import test_f2b6_cumulative_extraction_gate as ledger
+    assert blob(raw) == ledger.p10_2k_manifest()["after"][ADAPTER]
+    raw = ledger.p10_2k_prior(ADAPTER)
     old = inverse_source(ADAPTER, raw)
     before, after = methods(old), methods(raw)
     assert before.keys() == after.keys()

@@ -173,3 +173,32 @@ class NativeAdapterMixin:
 
     def backend_graph(self):
         return self.graph
+
+
+def projection_equal(native, canonical):
+    """Compare nested projection data without Python's numeric type coercion.
+
+    Mapping order is immaterial. Sequence order and scalar types are part
+    of the payload. Compare in place during the existing projection audit.
+    """
+    kind = type(canonical)
+    if type(native) is not kind:
+        return False
+    if kind is dict:
+        if len(native) != len(canonical):
+            return False
+        for key, value in canonical.items():
+            if key not in native or not projection_equal(native[key], value):
+                return False
+        # Plain string keys are the common graph format. Non-string keys
+        # must also survive Python's equality between True, 1 and 1.0.
+        if any(type(key) is not str for key in canonical):
+            return {(type(k), k) for k in native} == {(type(k), k) for k in canonical}
+        return True
+    if kind in (list, tuple):
+        return len(native) == len(canonical) and all(
+            projection_equal(a, b) for a, b in zip(native, canonical)
+        )
+    if kind is float:
+        return native == canonical and native.hex() == canonical.hex()
+    return native == canonical

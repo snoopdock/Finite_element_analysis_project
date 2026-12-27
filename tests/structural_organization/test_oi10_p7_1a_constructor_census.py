@@ -478,7 +478,7 @@ alias(a, b)
         raise AssertionError("parse failure must not be silently omitted")
 
 
-P102H1_NATIVE_TESTS = {'tests/structural_organization/test_p8_2b_live_optional_public_service.py': '7443f808e33d19380ac874c3f060597686da2419', 'tests/structural_organization/test_p8_2c_live_snap_public_service.py': '8829db76e9c73467b5f5ffc852f877dfd88c7139'}
+P102H1_NATIVE_TESTS = {'tests/structural_organization/test_p8_2b_live_optional_public_service.py': '94a502f9a70172b8288b0c7907c4434a4c065519', 'tests/structural_organization/test_p8_2c_live_snap_public_service.py': '8829db76e9c73467b5f5ffc852f877dfd88c7139'}
 
 
 def test_p7_1b_pinned_mutation_census(record_testsuite_property):
@@ -1131,7 +1131,7 @@ def effect_route_rows(source, row):
 
 def p102h1_effect_blob(root, oid):
     import test_f2b6_cumulative_extraction_gate as gate
-    if oid in P102H1_OLD_ENGINE:
+    if oid in P102H1_OLD_ENGINE or oid in ['b004a3671501be2e4a8a39841a22eea3588e5fc9', '0756c30e62bc05a600f4fc5d467885975e457dc2', 'b20807023eaf0b1d71c1c21a1c5dfdf8f59ac16d']:
         return gate.p10_2h1_production()[oid]
     return git(root, "cat-file", "blob", oid)
 
@@ -11807,6 +11807,11 @@ P7_1E_3_SOURCE_PINS = {
 def p7_1e_3_pin_sources():
     import importlib
     for name, expected in P7_1E_3_SOURCE_PINS.items():
+        import test_f2b6_cumulative_extraction_gate as gate
+        path = name.replace(".", "/") + ".py"
+        if path in gate.P10_2K_SOURCES:
+            assert gate.blob_id(gate.p10_2k_prior(path)) == expected
+            expected = gate.p10_2k_manifest()["after"][path]
         raw = Path(importlib.import_module(name).__file__).read_bytes()
         assert hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() == expected
 
@@ -12018,15 +12023,14 @@ def test_p7_1e_3_actual_networkx_type_equal_projection_mutation(p13_record_prope
     current = next(r for r in native.adapter.iter_native_edge_occurrences() if r.occurrence_id == 0)
     assert current.attributes == rows[0]["attributes"]
     assert p7_1e_3_wire(current.attributes) != p7_1e_3_wire(rows[0]["attributes"])
-    observed = native.walk("a", **kwargs)
-    p7_1e_3_assert_walk(observed, expected, stopped)
-    assert observed == baseline
+    with pytest.raises(BackendProjectionError, match="^networkx_projection_semantic_payload_mismatch$"):
+        native.walk("a", **kwargs)
     mid = native.native_execution_counter_snapshot()
-    assert mid["queries_succeeded"] == before["queries_succeeded"] + 1
-    assert mid["parity_verified_queries"] == before["parity_verified_queries"] + 1
+    assert mid["queries_failed"] == before["queries_failed"] + 1
+    assert mid["queries_succeeded"] == before["queries_succeeded"]
+    assert mid["parity_verified_queries"] == before["parity_verified_queries"]
     assert type(data["attributes"]["nested"][0]) is int
-    # Distinguish the equality gap from a disabled verifier with a genuinely
-    # unequal value mutation and an exact refusal, then restore and requery.
+    # Unequal edit and restoration are separate controls.
     data["attributes"]["nested"][0] = 2
     with pytest.raises(BackendProjectionError, match="^networkx_projection_semantic_payload_mismatch$"):
         native.walk("a", **kwargs)
@@ -12038,8 +12042,8 @@ def test_p7_1e_3_actual_networkx_type_equal_projection_mutation(p13_record_prope
     assert ordered_graph_bytes(graph) == source_bytes and ordered_graph_bytes(native.graph) == owned_bytes
     p13_record_property("oi10_p7_1e_3_networkx_typed_projection", json.dumps({
         "actual_native_occurrence": 0, "native_bool_to_int_typed_difference": True,
-        "canonical_source_and_owned_bytes_unchanged": True, "query_and_parity_accepted": True,
-        "returned_canonical_evidence_unchanged": True, "unequal_mutation_refused": True,
+        "canonical_source_and_owned_bytes_unchanged": True, "query_and_parity_accepted": False,
+        "typed_mutation_refused": True, "unequal_mutation_refused": True,
         "restored_control": True, "no_production_authority_claim": True}, sort_keys=True))
 
 
@@ -12522,6 +12526,11 @@ def p7_1e_6_pin_sources():
     import importlib
     p7_1e_3_pin_sources()
     for name, expected in P7_1E_6_PINS.items():
+        import test_f2b6_cumulative_extraction_gate as gate
+        path = name.replace(".", "/") + ".py"
+        if path in gate.P10_2K_SOURCES:
+            assert gate.blob_id(gate.p10_2k_prior(path)) == expected
+            expected = gate.p10_2k_manifest()["after"][path]
         raw = Path(importlib.import_module(name).__file__).read_bytes()
         assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest() == expected
 
@@ -12622,12 +12631,13 @@ def test_p7_1e_6_actual_native_payload_ownership_and_typed_drift(p13_record_prop
             assert p7_1e_3_wire(native["attributes"]) != p7_1e_3_wire(rows[0]["attributes"])
             assert ordered_graph_bytes(graph)==source and ordered_graph_bytes(engine.graph)==owned
             before = engine.native_execution_counter_snapshot()
-            observed = engine.walk("a",**args)
-            p7_1e_3_assert_walk(observed,expected,stopped)
-            assert observed == baseline
+            with pytest.raises(NativeAdapterProjectionError,match="^native_edge_projection_semantic_mismatch$"):
+                engine.walk("a",**args)
             mid = engine.native_execution_counter_snapshot()
-            assert mid["queries_succeeded"]==before["queries_succeeded"]+1
-            assert mid["parity_verified_queries"]==before["parity_verified_queries"]+1
+            assert mid["queries_failed"]==before["queries_failed"]+1
+            assert mid["queries_succeeded"]==before["queries_succeeded"]
+            assert mid["native_adjacency_lookups"]==before["native_adjacency_lookups"]
+            assert mid["parity_verified_queries"]==before["parity_verified_queries"]
             live["nested"][0] = 2
             with pytest.raises(NativeAdapterProjectionError,match="^native_edge_projection_semantic_mismatch$"):
                 engine.walk("a",**args)
@@ -12641,7 +12651,7 @@ def test_p7_1e_6_actual_native_payload_ownership_and_typed_drift(p13_record_prop
             cells.append({"backend":backend,"native_and_projection_share_payload":backend=="igraph",
                           "native_full_read_shares_payload":backend=="igraph",
                           "native_type_drift_detected_by_independent_bytes":True,
-                          "original_query_and_parity_accepted_equal_drift":True,
+                          "typed_drift_refused_before_local_lookup":True,
                           "unequal_mutation_refused_before_local_lookup":True,"restored":True})
         finally:
             engine.close()
@@ -14811,8 +14821,19 @@ def test_p7_2_2_actual_consumer_ownership(record_testsuite_property):
 
 
 def test_p7_2_2_actual_adapter_correspondence(record_testsuite_property):
-    from audit_engine.semantic_audit.graph.backend.networkx_traversal import NetworkXGraphTraversalEngine
-    from audit_engine.semantic_audit.graph.backend.adapter_traversal import NativeAdapterGraphTraversalEngine
+    # P7.2.3 replays this historical emitter byte-for-byte. Execute its
+    # checked pre-P10.2k traversal classes in private namespaces. The live
+    # P7.1e.3, P7.1e.6 and P10.2k probes require refusal on current code.
+    import test_f2b6_cumulative_extraction_gate as gate
+    def predecessor(module, name):
+        path = "audit_engine/semantic_audit/graph/backend/" + module + ".py"
+        raw = gate.p10_2k_prior(path)
+        assert gate.blob_id(raw) == gate.P10_2K_ORIGINALS[path]
+        scope = {"__name__":"historical_" + module}
+        exec(compile(raw, path, "exec"), scope)
+        return scope[name]
+    NetworkXGraphTraversalEngine = predecessor("networkx_traversal", "NetworkXGraphTraversalEngine")
+    NativeAdapterGraphTraversalEngine = predecessor("adapter_traversal", "NativeAdapterGraphTraversalEngine")
     cells=[]
     for backend in ("networkx","scipy","igraph"):
         g,rows=p7_1e_3_fixture()
@@ -15628,6 +15649,10 @@ def test_p7_2_bounded_closure_receipts(record_testsuite_property):
         k.replace(".","/")+".py":v for k,v in (P7_1E_3_SOURCE_PINS|P7_1E_6_PINS).items()}
     assert m["source_pins"]==expected
     for path,blob in expected.items():
+        import test_f2b6_cumulative_extraction_gate as gate
+        if path in gate.P10_2K_SOURCES:
+            assert gate.blob_id(gate.p10_2k_prior(path)) == blob
+            blob = gate.p10_2k_manifest()["after"][path]
         raw=git(ROOT,"show","HEAD:"+path)
         assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==blob
     record_testsuite_property("oi10_p7_2_bounded_closure",json.dumps({
@@ -15795,8 +15820,8 @@ def p9_2a_historical_consumer_source():
     path=gate.P9_2A_CONSUMER
     raw=gate.p9_2a_old_source(path)
     sources = {path:(gate.P9_2A_ORIGINALS[path],raw)}
-    sources.update({p:(gate.blob_id(b),b) for p,b in gate.p10_2h1_sources().items()
-                    if p.startswith("audit_engine/") or p in ('tests/structural_organization/test_oi09_r3_3_activation_gate.py', 'tests/structural_organization/test_oi10_r3c5_system_qualification.py', 'tests/structural_organization/test_f2b4_query_characterization.py', 'tests/structural_organization/test_f2b5_computational_characterization.py', 'tests/structural_organization/test_f2g1_analyzer_binding.py', 'tests/structural_organization/test_f2g2_binding_contract.py', 'tests/structural_organization/test_f2g4_integration_boundary.py', 'tests/structural_organization/test_f2h1_public_operation_boundary.py', 'tests/structural_organization/test_f2h2_operation_contract.py', 'tests/structural_organization/test_f2h3_operation_bridge.py', 'tests/structural_organization/test_oi09_r2a_intent_roundtrip.py', 'tests/structural_organization/test_f2f1_witness_boundary.py', 'tests/structural_organization/test_oi09_r2b1_legacy_binding.py', 'tests/structural_organization/test_f2k6c1_current_conformance.py', 'tests/structural_organization/test_f2k6c2_mutation_conformance.py', 'tests/structural_organization/test_oi10_r4c3p6e_migration_and_guards.py', 'tests/structural_organization/test_oi10_r4c3p6f4b1_consumer_ledger.py')})
+    sources.update({p:(gate.blob_id(b),b) for p,b in (gate.p10_2k_sources() | gate.p10_2h1_sources()).items()
+                    if p.startswith("audit_engine/") or p.endswith("/test_oi10_r4c3p6f4c_native_integrity.py") or p in ('tests/structural_organization/test_oi09_r3_3_activation_gate.py', 'tests/structural_organization/test_oi10_r3c5_system_qualification.py', 'tests/structural_organization/test_f2b4_query_characterization.py', 'tests/structural_organization/test_f2b5_computational_characterization.py', 'tests/structural_organization/test_f2g1_analyzer_binding.py', 'tests/structural_organization/test_f2g2_binding_contract.py', 'tests/structural_organization/test_f2g4_integration_boundary.py', 'tests/structural_organization/test_f2h1_public_operation_boundary.py', 'tests/structural_organization/test_f2h2_operation_contract.py', 'tests/structural_organization/test_f2h3_operation_bridge.py', 'tests/structural_organization/test_oi09_r2a_intent_roundtrip.py', 'tests/structural_organization/test_f2f1_witness_boundary.py', 'tests/structural_organization/test_oi09_r2b1_legacy_binding.py', 'tests/structural_organization/test_f2k6c1_current_conformance.py', 'tests/structural_organization/test_f2k6c2_mutation_conformance.py', 'tests/structural_organization/test_oi10_r4c3p6e_migration_and_guards.py', 'tests/structural_organization/test_oi10_r4c3p6f4b1_consumer_ledger.py')})
     return sources
 
 
@@ -17451,7 +17476,10 @@ def test_p8_1_source_pins_and_candidate_disposition(record_testsuite_property):
     lexical = {}
     for path in previous["direct_audit_importers"]:
         raw = git(ROOT, "show", "HEAD:" + path)
-        assert hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == m["source_pins"][path]
+        import test_f2b6_cumulative_extraction_gate as gate
+        expected = m["source_pins"][path]
+        assert gate.blob_id(gate.p10_2k_prior(path)) == expected
+        assert gate.blob_id(raw) == gate.p10_2k_manifest()["after"].get(path, expected)
         assert (ROOT / path).read_bytes() == raw
         lexical[path] = p80_scan(raw, path)
     assert sorted(p for p, r in lexical.items() if r["call_candidates"]) == m["direct_call_candidates"]

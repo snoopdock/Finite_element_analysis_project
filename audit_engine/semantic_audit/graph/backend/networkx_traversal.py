@@ -32,7 +32,7 @@ from audit_engine.semantic_audit.graph.backend.capability_registry import create
 from audit_engine.semantic_audit.graph.backend.execution_context import BackendExecutionContext
 from audit_engine.semantic_audit.graph.backend.optional_backend_support import (
     BackendUnavailableError,
-    make_projection,
+    make_projection, projection_equal,
 )
 from audit_engine.semantic_audit.graph.analysis.identity import edge_fingerprint, graph_fingerprint
 
@@ -237,11 +237,11 @@ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
             raise BackendProjectionError("networkx_projection_node_identity_mismatch")
         for node in self.graph.nodes:
             native_data = self.native_graph.nodes[node.node_id]
-            if native_data != {
+            if not projection_equal(native_data, {
                 "entity_type": node.entity_type,
                 "attributes": node.attributes,
                 "metadata": node.metadata,
-            }:
+            }):
                 raise BackendProjectionError("networkx_projection_node_payload_mismatch")
         self._metrics["projection_validation_nodes"] = len(expected_nodes)
 
@@ -258,8 +258,8 @@ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
                 edge.source_id != source
                 or edge.target_id != target
                 or data.get("relation") != edge.relation_type
-                or data.get("attributes") != edge.attributes
-                or data.get("metadata") != edge.metadata
+                or not projection_equal(data.get("attributes"), edge.attributes)
+                or not projection_equal(data.get("metadata"), edge.metadata)
             ):
                 raise BackendProjectionError("networkx_projection_semantic_payload_mismatch")
 
@@ -291,11 +291,11 @@ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
             raise BackendProjectionError("networkx_projection_node_missing_during_query")
         canonical_node = self.graph.get_node(node_id)
         native_node = self.native_graph.nodes[node_id]
-        if canonical_node is None or native_node != {
+        if canonical_node is None or not projection_equal(native_node, {
             "entity_type": canonical_node.entity_type,
             "attributes": canonical_node.attributes,
             "metadata": canonical_node.metadata,
-        }:
+        }):
             raise BackendProjectionError("networkx_projection_node_payload_mismatch")
 
         if isinstance(direction, str):
@@ -319,8 +319,8 @@ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
                 edge.source_id != record.source_id
                 or edge.target_id != record.target_id
                 or edge.relation_type != record.relation_type
-                or edge.attributes != record.attributes
-                or edge.metadata != record.metadata
+                or not projection_equal(record.attributes, edge.attributes)
+                or not projection_equal(record.metadata, edge.metadata)
             ):
                 raise BackendProjectionError("networkx_projection_semantic_payload_mismatch")
             self._metrics["native_edge_occurrences_validated"] += 1
