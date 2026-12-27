@@ -444,3 +444,8 @@ P7.3.1 ACCEPTED on exact source `252ef169a9bf3d311fe1fbe5c81a0b057d452464`, [run
 ## P10.2d — Snapshot eligibility and repeated calls
 
 [Run 52050520704](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52050520704/job/160940236376) accepted P10.2c at `0c0ceb8a487ebab52c7b9361dbc7d45bd9084ac9`. All 16 steps passed with 3,796 targeted tests, 60 engine tests, 3,015 properties and 3,077 tracked files. Targeted JUnit took 480.128 seconds with zero failures, errors or skips. The archive, bundle, nested evidence files, catalog checksums, report and prior receipt hash verified. P10.2d tests snapshot eligibility and repeated calls. CI pending. [Qualification report](AE-46-S1.23-P10.2d-Snapshot-Eligibility-and-Repeated-Calls-52050520704.md).
+
+
+## P10.2e — Read-only snapshot and invalidation
+
+[Run 52051902485](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52051902485/job/160944697072) accepted P10.2d at `1ef08f341fcd3bb4aecb8f904d7cf654f7acd3c8`. All 16 steps passed with 3,797 targeted tests, 60 engine tests, 3,016 properties and 3,079 tracked files. Targeted JUnit took 462.647 seconds with zero failures, errors or skips. The archive, bundle, nested evidence files, catalog checksums, report and prior receipt hash verified. P10.2e assesses a query-scoped read-only snapshot view and owner invalidation. CI pending. [Qualification report](AE-46-S1.24-P10.2e-Read-Only-Snapshot-and-Invalidation-52051902485.md).
