@@ -182,3 +182,78 @@ def failed_reconciliation(artifact_type: str, artifact_id: str, reason: str) -> 
         disposition=ReconciliationDisposition.EXECUTION_FAILED,
         details={"reason": reason},
     )
+
+
+class OrderedAnalysisSession:
+    """Opt-in, single-request reconciliation for a serial, trusted caller.
+
+    Capture the original query before its parameters are normalized. Supply
+    the current semantic context on every call. Keep one private result and
+    never import a legacy result, publish a receipt or dispatch a replay task.
+    The caller must own the graph during resolve and keep the runtime fixed.
+    """
+
+    def __init__(self, query, *, traversal_backend="reference"):
+        import json
+        from threading import Lock
+        from audit_engine.semantic_audit.graph.analysis.intent_capture import seal_intent
+        from audit_engine.semantic_audit.graph.queries import GraphQuery, QueryType
+
+        if type(traversal_backend) is not str or traversal_backend not in ("reference", "networkx", "scipy"):
+            raise ValueError("Unsupported analysis backend")
+        if type(query) is not GraphQuery or type(query.query_type) is not QueryType:
+            raise ValueError("An original GraphQuery is required")
+        if query.query_type is QueryType.IMPACT:
+            # The legacy replay catalog has no IMPACT operation. Admit only
+            # the qualified single-source default and run the public service.
+            if len(query.source_entities) != 1 or query.constraints:
+                raise ValueError("IMPACT requires one source and default constraints")
+            request = query.to_dict()
+        else:
+            request = json.loads(seal_intent(query))["request"]
+        self._request = json.dumps(request, allow_nan=False, sort_keys=True).encode()
+        self._backend = traversal_backend
+        self._entry = None
+        self._lock = Lock()
+
+    def resolve(self, graph, *, semantic_context):
+        """Return (detached analysis, action). Failure leaves the prior entry intact."""
+        if not self._lock.acquire(blocking=False):
+            raise RuntimeError("Analysis session already in use")
+        try:
+            return self._resolve(graph, semantic_context)
+        finally:
+            self._lock.release()
+
+    def _resolve(self, graph, context):
+        import json
+        from copy import deepcopy
+        from graph_engine.model.versioned_snapshot import encode_working_graph, decode_graph
+        from audit_engine.semantic_audit.graph.analysis.context import SemanticContext
+        from audit_engine.semantic_audit.graph.queries import GraphQuery
+        from audit_engine.semantic_audit.graph.service import SemanticGraphAnalysisService
+
+        if type(context) is not SemanticContext:
+            raise ValueError("Explicit semantic context required")
+        fields = context.to_dict()
+        if any(v is not None and type(v) is not str for v in fields.values()):
+            raise ValueError("Unsupported semantic context value")
+        snapshot = encode_working_graph(graph)
+        key = (snapshot, tuple(sorted(fields.items())), self._request, self._backend)
+        if self._entry is not None and self._entry[0] == key:
+            return deepcopy(self._entry[1]), "retain"
+
+        query = GraphQuery(**json.loads(self._request))
+        service = SemanticGraphAnalysisService(
+            decode_graph(snapshot), semantic_context=SemanticContext(**fields),
+            traversal_backend=self._backend, verify_backend_parity=True,
+        )
+        try:
+            result = service.analyze(query)
+        finally:
+            service.engine.close()
+        exported = deepcopy(result)
+        if encode_working_graph(graph) != snapshot or context.to_dict() != fields:
+            raise ValueError("Analysis input changed during computation")
+        self._entry = (key, result)
+        return exported, "refresh"

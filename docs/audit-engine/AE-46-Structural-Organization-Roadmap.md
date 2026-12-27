@@ -2933,3 +2933,8 @@ P10.2l.1 passed run 52155633390. [Bounded test-only tree reuse](AE-46-S1.36-P10.
 ## P10.3 — Incremental currentness and recomputation
 
 Resolve the C04 replay and currentness gaps before production adoption. Group C05–06 publication and decoding in P10.4, C07–08 authority and cleanup in P10.5, C03/C08/C09 backend and independent regression in P10.6, then reconcile C01–09 and the residual register in P10.7. [Qualification and run 52159713423](AE-46-S1.37-P10.3-Incremental-Currentness-52159713423.md). P10.3 awaits G3.0.115. Adoption remains on hold.
+
+
+## P10.3a — Ordered analysis reconciliation
+
+C04 now has an opt-in implementation. Assess adoption separately and carry ordered scope, exact intent and failure isolation into C05–06 publication and decoding. [Correction report](AE-46-S1.38-P10.3a-Ordered-Reconciliation-52162450225.md). G3.0.115 pending.

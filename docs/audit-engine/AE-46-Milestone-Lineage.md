@@ -524,3 +524,8 @@ P10.2l.1 passed run 52155633390. [Bounded test-only tree reuse](AE-46-S1.36-P10.
 ## P10.3 — Incremental currentness and recomputation
 
 P10.2m accepted on 2e08ea63a05f with 3,812 targeted and 60 engine tests. P10.3 adds a 138-file source inventory, 168 differential cases and 504 obligation selection checks. Production behavior remains unchanged. [Qualification and run 52159713423](AE-46-S1.37-P10.3-Incremental-Currentness-52159713423.md). P10.3 awaits G3.0.115. Adoption remains on hold.
+
+
+## P10.3a — Ordered analysis reconciliation
+
+Run 52162450225 accepted P10.3 on f37c82104100 with 3,813 targeted and 60 engine tests. P10.3a exercises the new session across the same 168 cases and adds failure controls. [Correction report](AE-46-S1.38-P10.3a-Ordered-Reconciliation-52162450225.md). G3.0.115 pending.

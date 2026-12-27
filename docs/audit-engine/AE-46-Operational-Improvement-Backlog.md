@@ -2514,3 +2514,8 @@ P10.2l.1 passed run 52155633390. [Bounded test-only tree reuse](AE-46-S1.36-P10.
 ## P10.3 — Incremental currentness and recomputation
 
 OI-09/OI-10 remain open. Track order-only PATH evidence drift, absent versus empty relation filters on replay and unsupported IMPACT tasks together. Require sealed query intent, ordered snapshot correspondence and explicit unsupported handling before reuse. [Qualification and run 52159713423](AE-46-S1.37-P10.3-Incremental-Currentness-52159713423.md). P10.3 awaits G3.0.115. Adoption remains on hold.
+
+
+## P10.3a — Ordered analysis reconciliation
+
+OI-09/OI-10 remain open for legacy migration. Opt-in sessions bind original filters, ordered snapshots and explicit context. Default single-source IMPACT refreshes directly. No publication authority. [Correction report](AE-46-S1.38-P10.3a-Ordered-Reconciliation-52162450225.md). G3.0.115 pending.
