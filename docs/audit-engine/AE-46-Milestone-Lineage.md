@@ -434,3 +434,8 @@ P7.3.1 ACCEPTED on exact source `252ef169a9bf3d311fe1fbe5c81a0b057d452464`, [run
 ## P10.2b — Directional projection integrity
 
 [Run 52043584743](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52043584743/job/160917804760) accepted P10.2a on `a2a8d305ac4ea908cde410a1d0eef43ab804cb2b`. All 16 steps passed with 3,794 targeted tests, 60 engine tests, 3,013 properties, 3,073 tracked files and 468.897 seconds of targeted JUnit time. The archive digest, catalog checksums, nested bundle, report and P10.2 receipt hash matched. No targeted failures, skips or errors. P10.2b exercises incoming, outgoing and bidirectional projection integrity under filtering and traversal limits. CI pending. [Qualification report](AE-46-S1.22-P10.2b-Directional-Projection-52043584743.md).
+
+
+## P10.2c — Integrity index cost and reuse
+
+[Run 52047986465](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52047986465/job/160932029062) accepted P10.2b on `0c9efb9dd139b6ce94f1e20cbe5a071f71c2aed6`. All 16 steps passed with 3,795 targeted tests, 60 engine tests, 3,014 properties, 3,075 tracked files and 449.889 seconds of targeted JUnit time. The archive digest, catalog checksums, nested bundle, report and P10.2a receipt hash matched. No targeted failures, skips or errors. P10.2c compares detached indexing with reuse of verified ordered witnesses and degree counts. CI pending. [Qualification report](AE-46-S1.22-P10.2c-Integrity-Index-Cost-and-Reuse-52047986465.md).

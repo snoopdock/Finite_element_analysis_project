@@ -1,0 +1,140 @@
+{
+  "accepted": {
+    "bundle_sha256": "d3646aba642c62778aaf98588600e151cd27c979088e5f7ed4f572c7f1c392a8",
+    "byte_size": 32219392,
+    "engine_commit_sha": "350421041110a4fb9e6c872d79f71093102b9fc7",
+    "github_run_attempt": "1",
+    "github_run_id": "52047986465",
+    "report_sha256": "1db6b262d8fef9d61beab91eaed09c8569c2723f2cc923b4ad417a337a7ed0b0",
+    "schema_version": "validation-evidence-cas-receipt/v1",
+    "source_commit_sha": "0c9efb9dd139b6ce94f1e20cbe5a071f71c2aed6",
+    "source_profile_id": "G3.0.115"
+  },
+  "archive_sha256": "c2fc6a17d0b9c000d00fcc21bee2f123ec6b45e4aff4c1fa081bc5c46b4a371d",
+  "artifact": 17951078475,
+  "authority": "HOLD",
+  "expected": [
+    3796,
+    60,
+    3077,
+    3015
+  ],
+  "local_measurements": {
+    "networkx": [
+      {
+        "count_slots": 96,
+        "detached": [
+          854920,
+          22235,
+          173640,
+          174798
+        ],
+        "detached_entries": 480,
+        "edges": 128,
+        "loops": 32,
+        "reuse": [
+          1606745,
+          30501,
+          3992,
+          35024
+        ],
+        "rows_checked": 7,
+        "shared_witness": true
+      },
+      {
+        "count_slots": 96,
+        "detached": [
+          6841336,
+          229180,
+          1279020,
+          1280178
+        ],
+        "detached_entries": 4064,
+        "edges": 1024,
+        "loops": 32,
+        "reuse": [
+          9434662,
+          270691,
+          3992,
+          207664
+        ],
+        "rows_checked": 63,
+        "shared_witness": true
+      }
+    ],
+    "scipy": [
+      {
+        "count_slots": 96,
+        "detached": [
+          1109554,
+          23594,
+          173640,
+          174798
+        ],
+        "detached_entries": 480,
+        "edges": 128,
+        "loops": 32,
+        "reuse": [
+          1454715,
+          25322,
+          3992,
+          35024
+        ],
+        "rows_checked": 7,
+        "shared_witness": true
+      },
+      {
+        "count_slots": 96,
+        "detached": [
+          7082901,
+          216425,
+          1279020,
+          1280178
+        ],
+        "detached_entries": 4064,
+        "edges": 1024,
+        "loops": 32,
+        "reuse": [
+          12960393,
+          234631,
+          3992,
+          207664
+        ],
+        "rows_checked": 63,
+        "shared_witness": true
+      }
+    ]
+  },
+  "originals": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "88d61c25361833efc60253c0f9bfe83d6cbf736b",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "a2248a7115a467388f3911948e5ab311302f8c66",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "3b2d6a9243adacb2eda8aa79802516bca1fd6048",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "b27fc3aaaef382987ad1f45fadec01f7a38d8237"
+  },
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      71364,
+      "fdfc1fb14f34131f3586d78b5437186fad5a2cc65b045c6c6b3777895c71254c",
+      "13fc23ccb9f95b61f11a0d1f047b1879ca39bae65655d8b0004ad210ee8b8425"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      766397,
+      "90c32d43da106eb24d04103afbbced2226642f30f872240cb40842fc09f24130",
+      "af9cda292b8b69d6ff641225a63636295b91ad0ab3ac6668e70d1355fd440c6f"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      593218,
+      "08c959779dc7ec0154f4c253ca1e34bedc191b955833f5665140009cdab65258",
+      "3d9f11b714089692b5868774a48b3d653e5c9bc22c71ed9d696f8e322394d713"
+    ]
+  },
+  "previous": {
+    "blob": "17a56ad67d64e5e333e81df0def7697dce1a9522",
+    "codec": "zlib+base64",
+    "encoded": "eNrtWNtu5EYO/ZWgn3eSul/y5tidXQMDO+n4ZbEIBBaL5Ra2W9Lq4ow3mH8PS52ZWJMvGKCfDJLyKV7OoVr1++5W6N333+ye9r88NY8P7//d3N0f9rdP948PN++b25uHu/u7m6f97h/f7B7vpaiPPv60f6g2INIwU2bf77u0dPlEzXQEZV19KiUMYBxkZ43Q4J1GS1J7X7zOFKX3kTSJTMZqEaO2HE7aa0XBS51zPSG9zgzZ/p8YUCslnLKC3dQ9tx012J/P7VyPrOdpK4ySwkgpBZiSIjkMXmUfi5ciailUigV9xX1u5+OSmnHpGphnOg9zRZBfhNpa2c4qYbQNxhtd4yMN/Ti/qRNz8gAuiiBBOLSOlKWoISGmUCKlUN1YBFrDHfHagAVtDTlQMRSooBMe6QzNC41T23cV9QVObYaZrXf00mbqkN4hTO9GQmqH+buXNdmpX0b8shGgIGQtLKAh4LSQW8wtkVkQFcOJBWEwqfQGYBj70vL0LhX/U38rvpXS7j7WIS/zsR/b+bVG/vX4/q7+Gy7jSN3czCPR2qOAkWeWQtJCmEwCokIC9FYZnqeBFDkhXGd6hnlsP6yc6Wj+rR//++G7H+E00eo6tpmLbfpzO9VWTOz8z45zm2mkCyXote9yc2q54t2v7Oj68QynCwf7+bh2QAgUqSSygYzPzvtMEAyS9cV6UYrmqSino3TFBJVM9Aki6kDFF5SqnpOZ2iuYwBJd0C5ZF0JS2giwDpAZi5E5aYsEnRGVclbIqEMRQqM3xZvoCoCoYPQBcKWYV+RU4RKtyzwZ75XImpmFMlMCSom14aiQ8MHYCN4m0AXBCZmzYSpXsHYlSHKZs2fOR8uIykRlhHKUhXbemCQdTwRcAtaCNEwGGzM6Z7ITKkTh17S6vlvHV1mblBeZH9RKopHFYx2nLDap4vhs6a2lkMHEwpzlGTvMnnmmwCeqWNx6Gi9ccDroErQgnY1SypPnVZCssMbabAprhXyhUoCyhVC8guh4IDwyL7RZwZa1W0LHwELREMEYXg1kjeFKeJB1ufAfgUoqLEUY4ZUizAbIecHVWJ0uUNNMw7SSwknFLZWRmRp08C7lpBG5P1kIMo5RSESesM0oXVYxR6eTAQ8ZgC5746Wd2svC2/loLO8Vpk0dZLTFAwMmVp2SBYvnVcehZDEI3h0iOYkpQimBZRDRpFVcI5Vl+rRA3xL7+zpmlvVwonlt72cJ/D3Sj9Q+r5zo8SJMXAOnvh/+7p0I6zHHS2wLNf0Gq3duqenHzPNk5/w6XI4d4PXUQ959rJl/lu7TuFyVe1XuVblfi3InbIfX6xv3qturbr9C3V5ft1fZXmX7tci2pt4PNK4f8nBqhiWdWlwtfrDUd/AnRjQjTW1e2LUq+f5pf7j54f3+3e3jw9Ph5vZpTbR9oeZ5hOHYzH1/+uz65eHmp2osHYP0pxfKTXterylS2+W2e26AK8mvHZxbbHI7DTDjcSU258IA9ac8p7A+RRNSl4G/7vFE0C3D+sHPxS/zpzJMEI0TqzIe+kxN25URpnlccF5GWpfNMLb9+OaWpBSKRfAKyMY6QZUFJVtmPe8UqBpncgTris8xa4lML5+9kaypEiK5tev/4+605c/+NROns0wrI34W8u291M9CbU29Nc3WtFvTbU2/NcPWjBvzr+ux5m7/4/5w2N/9yd7LaN/mfNikfNjerB3kF1G1NTcFHbbBbWxT62FT6mFT6WFT6GFT5+GvMj9+vjS6rPxIJcWcWcPJIUVTJCmB/EIB4Xk5SlS8vNzu4x8TxeMM",
+    "sha256": "1ea8eb1db17fd18956647536d67622628b0c6063b308becc949c1cad1c5eef0d",
+    "size_bytes": 5224
+  },
+  "report": "b3c9b7ef30c4e8d5785c7f1f71e84c82c0e285f3",
+  "schema": "ae46/p10.2c/cost-reuse/v1"
+}
