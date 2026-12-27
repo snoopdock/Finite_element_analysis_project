@@ -60,6 +60,10 @@ def replace_once(raw, old, new):
 
 def inverse_source(path, raw, manifest_raw=None):
     """Check current and intermediate byte identities, exact inverse and forward."""
+    if path in (U, NEUTRAL_TEST):
+        import test_f2b6_cumulative_extraction_gate as ledger
+        assert raw == (ROOT / path).read_bytes()
+        raw = ledger.p10_2k1_prior(path)
     if path == ADAPTER and blob(raw) == "cfeddb02eb7af30256ad231b242d7ff8ec999716":
         import test_f2b6_cumulative_extraction_gate as ledger
         assert raw == (ROOT / path).read_bytes()

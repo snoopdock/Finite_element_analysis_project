@@ -3544,13 +3544,23 @@ P7_1D_2A_ADJACENCY_SCOPE = [
 ]
 
 
+def p10_2k1_source(path, expected):
+    """Check HEAD independently before reading the exact pre-correction bytes."""
+    import test_f2b6_cumulative_extraction_gate as gate
+    live = git(ROOT, "show", "HEAD:" + path)
+    assert live == (ROOT / path).read_bytes()
+    assert gate.blob_id(live) == gate.p10_2k_manifest()["after"].get(path, expected)
+    prior = gate.p10_2k_prior(path)
+    assert gate.blob_id(prior) == expected
+    return prior
+
+
 def test_p7_1d_2a_adjacency_iterable_consumer_source_witnesses(record_testsuite_property):
     observed = []
     objects = {}
     for path, blob, span, callee, role in P7_1D_2A_ADJACENCY_SCOPE:
         if path not in objects:
-            assert git(ROOT, "rev-parse", "HEAD:" + path).decode("ascii").strip() == blob
-            raw = git(ROOT, "cat-file", "blob", blob)
+            raw = p10_2k1_source(path, blob)
             assert hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() == blob
             encoding, _ = tokenize.detect_encoding(io.BytesIO(raw).readline)
             objects[path] = ast.parse(raw.decode(encoding), filename=path)
@@ -14042,6 +14052,15 @@ def p13_record_property(record_testsuite_property):
     captured={}
     def capture(name,value):
         assert name in expected, ("unexpected P7.1e evidence",name)
+        if name in ("oi10_p7_1e_3_networkx_typed_projection", "oi10_p7_1e_6_native_payload_ownership"):
+            # Separate today's observation from the archived pre-correction
+            # receipt. Both commitments are mandatory and independently checked.
+            import test_f2b6_cumulative_extraction_gate as gate
+            pair = gate.p10_2k1_manifest()["evidence"][name]
+            assert p36_commitment(name,value) == pair["live"]
+            record_testsuite_property("p10_2k1_live_" + name, value)
+            value = pair["historical"]
+            assert p36_commitment(name,value) == pair["previous"]
         assert p36_commitment(name,value)==expected[name], ("P7.1e evidence commitment mismatch",name)
         p36_capture(captured,name,value)
         record_testsuite_property(name,value)
@@ -14572,7 +14591,7 @@ def test_p7_2_1_source_and_contract(record_testsuite_property):
     assert m["reference_limits"]=={"depth":16,"values":4096,"integer_bits":4096,"bytes":262144}
     assert len(m["source_pins"])==7
     for path,expected in m["source_pins"].items():
-        raw=git(ROOT,"show","HEAD:"+path)
+        raw=p10_2k1_source(path,expected)
         assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==expected
     record_testsuite_property("oi10_p7_2_1_reference_contract",json.dumps({
         "schema":"ae46/p7.2.1/reference-contract-receipt/v1","manifest_sha256":P7_2_1_CONTRACT_SHA256,
@@ -14750,7 +14769,7 @@ def test_p7_2_2_source_and_predecessor_receipt(record_testsuite_property):
     assert m["source_pins"]==p721_load_contract(ROOT)["source_pins"]
     assert m["reference_domain"]=="Unicode scalar strings only; ordered map; no normalization"
     for path,expected in m["source_pins"].items():
-        raw=git(ROOT,"show","HEAD:"+path)
+        raw=p10_2k1_source(path,expected)
         assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==expected
     p7_1e_6_pin_sources()
     actual={}
@@ -15820,8 +15839,8 @@ def p9_2a_historical_consumer_source():
     path=gate.P9_2A_CONSUMER
     raw=gate.p9_2a_old_source(path)
     sources = {path:(gate.P9_2A_ORIGINALS[path],raw)}
-    sources.update({p:(gate.blob_id(b),b) for p,b in (gate.p10_2k_sources() | gate.p10_2h1_sources()).items()
-                    if p.startswith("audit_engine/") or p.endswith("/test_oi10_r4c3p6f4c_native_integrity.py") or p in ('tests/structural_organization/test_oi09_r3_3_activation_gate.py', 'tests/structural_organization/test_oi10_r3c5_system_qualification.py', 'tests/structural_organization/test_f2b4_query_characterization.py', 'tests/structural_organization/test_f2b5_computational_characterization.py', 'tests/structural_organization/test_f2g1_analyzer_binding.py', 'tests/structural_organization/test_f2g2_binding_contract.py', 'tests/structural_organization/test_f2g4_integration_boundary.py', 'tests/structural_organization/test_f2h1_public_operation_boundary.py', 'tests/structural_organization/test_f2h2_operation_contract.py', 'tests/structural_organization/test_f2h3_operation_bridge.py', 'tests/structural_organization/test_oi09_r2a_intent_roundtrip.py', 'tests/structural_organization/test_f2f1_witness_boundary.py', 'tests/structural_organization/test_oi09_r2b1_legacy_binding.py', 'tests/structural_organization/test_f2k6c1_current_conformance.py', 'tests/structural_organization/test_f2k6c2_mutation_conformance.py', 'tests/structural_organization/test_oi10_r4c3p6e_migration_and_guards.py', 'tests/structural_organization/test_oi10_r4c3p6f4b1_consumer_ledger.py')})
+    sources.update({p:(gate.blob_id(b),b) for p,b in (gate.p10_2k1_sources() | gate.p10_2k_sources() | gate.p10_2h1_sources()).items()
+                    if p.startswith("audit_engine/") or p.endswith(("/test_oi10_r4c3p6f4c_native_integrity.py", "/test_f2k6b2e_production_u.py", "/test_oi10_r4c3p6f3_neutral_integrity.py")) or p in ('tests/structural_organization/test_oi09_r3_3_activation_gate.py', 'tests/structural_organization/test_oi10_r3c5_system_qualification.py', 'tests/structural_organization/test_f2b4_query_characterization.py', 'tests/structural_organization/test_f2b5_computational_characterization.py', 'tests/structural_organization/test_f2g1_analyzer_binding.py', 'tests/structural_organization/test_f2g2_binding_contract.py', 'tests/structural_organization/test_f2g4_integration_boundary.py', 'tests/structural_organization/test_f2h1_public_operation_boundary.py', 'tests/structural_organization/test_f2h2_operation_contract.py', 'tests/structural_organization/test_f2h3_operation_bridge.py', 'tests/structural_organization/test_oi09_r2a_intent_roundtrip.py', 'tests/structural_organization/test_f2f1_witness_boundary.py', 'tests/structural_organization/test_oi09_r2b1_legacy_binding.py', 'tests/structural_organization/test_f2k6c1_current_conformance.py', 'tests/structural_organization/test_f2k6c2_mutation_conformance.py', 'tests/structural_organization/test_oi10_r4c3p6e_migration_and_guards.py', 'tests/structural_organization/test_oi10_r4c3p6f4b1_consumer_ledger.py')})
     return sources
 
 

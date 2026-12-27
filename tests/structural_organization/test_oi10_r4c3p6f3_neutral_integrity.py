@@ -52,7 +52,10 @@ def reconstruct(raw_manifest, current):
     # P6f.4c explicitly reconstructs the exact intermediate U qualification
     # source before the original P6f.3 inverse; its old manifest is unchanged.
     from test_oi10_r4c3p6f4c_native_integrity import inverse_source
+    import test_f2b6_cumulative_extraction_gate as ledger
     current = dict(current)
+    assert current[RUNTIME] == (ROOT / RUNTIME).read_bytes()
+    current[RUNTIME] = ledger.p10_2k_prior(RUNTIME)
     current[PIN] = inverse_source(PIN, current[PIN])
     restored = {}
     for row in records:
@@ -83,7 +86,8 @@ def functions(raw):
 def test_migration_and_unchanged_boundary_class(record_testsuite_property):
     restored = reconstruct((ROOT / MANIFEST).read_bytes(),
                            {p: (ROOT / p).read_bytes() for p in HISTORICAL})
-    old, new = restored[RUNTIME], (ROOT / RUNTIME).read_bytes()
+    import test_f2b6_cumulative_extraction_gate as ledger
+    old, new = restored[RUNTIME], ledger.p10_2k_prior(RUNTIME)
     marker = b"class NetworkXGraphTraversalEngine"
     assert old[old.index(marker):] == new[new.index(marker):]
     assert digest((ROOT / NEUTRAL).read_bytes()) == NEUTRAL_HASH

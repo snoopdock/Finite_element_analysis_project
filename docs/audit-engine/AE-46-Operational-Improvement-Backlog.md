@@ -2484,3 +2484,8 @@ R10: reconcile declared additions before dispatch (current versus frozen cohorts
 ## P10.2k — Typed native projection integrity
 
 P10.2j passed run 52122885326. The [correction](AE-46-S1.31-P10.2k-Typed-Native-Projection-Integrity-52122885326.md) requires both visited and unvisited Boolean-to-integer edits to be rejected before publication. G3.0.115 pending. OI-10 remains open for lifetime ownership and performance.
+
+
+## P10.2k.1 — Historical reconciliation
+
+Run 52126821480 failed historical checks. The [source and evidence correction](AE-46-S1.32-P10.2k.1-Historical-Reconciliation-52126821480.md) preserves typed rejection and the old receipts separately. G3.0.115 pending. OI-10 remains open and optimization stays on hold.

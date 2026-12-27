@@ -2903,3 +2903,8 @@ P7.3.1 ACCEPTED on exact source `252ef169a9bf3d311fe1fbe5c81a0b057d452464`, [run
 ## P10.2k — Typed native projection integrity
 
 P10.2j passed run 52122885326. The [correction](AE-46-S1.31-P10.2k-Typed-Native-Projection-Integrity-52122885326.md) requires both visited and unvisited Boolean-to-integer edits to be rejected before publication. G3.0.115 pending. Keep the optimization on hold pending validation and ownership qualification.
+
+
+## P10.2k.1 — Historical reconciliation
+
+Run 52126821480 failed historical checks. The [source and evidence correction](AE-46-S1.32-P10.2k.1-Historical-Reconciliation-52126821480.md) preserves typed rejection and the old receipts separately. G3.0.115 pending. OI-10 remains open and optimization stays on hold.

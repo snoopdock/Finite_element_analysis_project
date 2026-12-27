@@ -30,6 +30,11 @@ SOURCE = {
 P6F4C_ADAPTER_PATH = "audit_engine/semantic_audit/graph/backend/adapter_traversal.py"
 P6F4C_HISTORICAL_ADAPTER_SHA256 = SOURCE[P6F4C_ADAPTER_PATH]
 SOURCE = {**SOURCE, P6F4C_ADAPTER_PATH: "1b569e6e93b480400a0200cf2491b2a147681cee1376d88faf975ae1909a7301"}
+# Keep the intermediate source mapping for the original inverse. The same
+# live hashes apply to checkout, wheel members and installed modules.
+P10_2K_PREVIOUS_SOURCE = SOURCE
+P10_2K_NATIVE = {'audit_engine/semantic_audit/graph/backend/adapter_traversal.py': 'd09d2f30a77330138b3f90c7f4c65c5d85c0fa5fcd82512850906ceb367a6439', 'audit_engine/semantic_audit/graph/backend/networkx_traversal.py': '403688f37a132b71cfb39cef3e8aa853cf84d669c3268e1cf0d0ef2c5dbfd849'}
+SOURCE = {**SOURCE, **P10_2K_NATIVE}
 TRACES = dict(line.split() for line in """shard_P1-1-0-2 377a6efd6ae241b3c41f874f7d534639526533116c2eb8a5297dfa4a42372f87
 shard_P1-2-0-16 895bf3bfb8111aa0afadb46c2272d9a2867786f7b7519453ce328bd26fb4b4df
 shard_P1-3-0-64 1d9d1fb9f6a873a6b059b1844adcc5786a5e46e78b2d29d5180640d9ab50db6c
@@ -118,6 +123,9 @@ def _assert_current_sources(read):
     from test_oi10_r4c3p6f4c_native_integrity import inverse_source
     raw = {p: read(p) for p in SOURCE}
     assert {p: hashlib.sha256(value).hexdigest() for p, value in raw.items()} == SOURCE
+    import test_f2b6_cumulative_extraction_gate as ledger
+    for path in P10_2K_NATIVE:
+        assert hashlib.sha256(ledger.p10_2k_prior(path)).hexdigest() == P10_2K_PREVIOUS_SOURCE[path]
     previous = inverse_source(P6F4C_ADAPTER_PATH, raw[P6F4C_ADAPTER_PATH])
     assert hashlib.sha256(previous).hexdigest() == P6F4C_HISTORICAL_ADAPTER_SHA256
 
