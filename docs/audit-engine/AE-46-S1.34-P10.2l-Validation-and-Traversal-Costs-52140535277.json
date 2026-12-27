@@ -1,0 +1,339 @@
+{
+  "artifact": 17988931449,
+  "authority": "HOLD",
+  "comparison": [
+    {
+      "case_total_ms": 404770,
+      "digest": "9f1b05d273bad7b7a6379da536b594fec6b95a5e893a958dfcd983799f8d748b",
+      "groups": {
+        "F1 and F2b.3 packaging": 54933,
+        "P10.2i.4 experiment": 14181,
+        "mutation census": 85585,
+        "other census module tests": 46924,
+        "other cumulative gate tests": 43439,
+        "remaining tests": 159708
+      },
+      "junit_ms": 416203,
+      "properties": 3026,
+      "receipt": {
+        "bundle_sha256": "f6c49c17e261a123f9dbd74b927112bde59fbc0b5fe31e624a4f78573dd0c005",
+        "byte_size": 32360683,
+        "engine_commit_sha": "350421041110a4fb9e6c872d79f71093102b9fc7",
+        "github_run_attempt": "1",
+        "github_run_id": "52122885326",
+        "report_sha256": "fa651c6873894bd10b7b99bd3d08d4ea87876b0d7d2d4d1126b6c6e9b45eafaf",
+        "schema_version": "validation-evidence-cas-receipt/v1",
+        "source_commit_sha": "35e323ee5e30125a0ac5a2233acfda55d89b5f32",
+        "source_profile_id": "G3.0.115"
+      },
+      "tests": 3806,
+      "warm": {
+        "networkx": 58637493,
+        "scipy": 21726339
+      }
+    },
+    {
+      "case_total_ms": 544403,
+      "digest": "7a1d5af0ca5fb8f7a1990ba4e83cde1d46aa9e0c1d8f537b718416749a81f984",
+      "groups": {
+        "F1 and F2b.3 packaging": 77775,
+        "P10.2i.4 experiment": 20716,
+        "mutation census": 92132,
+        "other census module tests": 53939,
+        "other cumulative gate tests": 73321,
+        "remaining tests": 226520
+      },
+      "junit_ms": 558574,
+      "properties": 3031,
+      "receipt": {
+        "bundle_sha256": "d4f302e6bd74e9bab8bcfeafae7d532a326341516c6d73cf5866980340a67949",
+        "byte_size": 32374477,
+        "engine_commit_sha": "350421041110a4fb9e6c872d79f71093102b9fc7",
+        "github_run_attempt": "1",
+        "github_run_id": "52140535277",
+        "report_sha256": "f31305cf300bc598a924c8a990237ddf4bf64d41d115ef821bff4805c4bbbfa4",
+        "schema_version": "validation-evidence-cas-receipt/v1",
+        "source_commit_sha": "5723f824f22dc78f014c5cf0115a113d5a05aa98",
+        "source_profile_id": "G3.0.115"
+      },
+      "tests": 3809,
+      "warm": {
+        "networkx": 94050214,
+        "scipy": 37993736
+      }
+    }
+  ],
+  "expected": [
+    3810,
+    60,
+    3101,
+    3032
+  ],
+  "local_pairs": [
+    {
+      "calls": [
+        20,
+        3,
+        1
+      ],
+      "depth": 1,
+      "median_delta_ns": 583092.0,
+      "median_ns": [
+        18326979.5,
+        19683655.0
+      ],
+      "nodes": 192,
+      "pairs_ns": [
+        [
+          19056974,
+          19500069
+        ],
+        [
+          18456546,
+          19974390
+        ],
+        [
+          17878321,
+          19867241
+        ],
+        [
+          19643510,
+          19064035
+        ],
+        [
+          27616127,
+          22465233
+        ],
+        [
+          18197413,
+          21461128
+        ],
+        [
+          17858292,
+          18581381
+        ],
+        [
+          18055914,
+          18248859
+        ]
+      ],
+      "route": "networkx",
+      "width": 128
+    },
+    {
+      "calls": [
+        82,
+        34,
+        1
+      ],
+      "depth": 32,
+      "median_delta_ns": -94539.5,
+      "median_ns": [
+        73939067.0,
+        74386453.0
+      ],
+      "nodes": 192,
+      "pairs_ns": [
+        [
+          75434292,
+          75195259
+        ],
+        [
+          73934726,
+          72409561
+        ],
+        [
+          74255570,
+          75125265
+        ],
+        [
+          73262362,
+          75002343
+        ],
+        [
+          73377491,
+          74946091
+        ],
+        [
+          73943408,
+          71600114
+        ],
+        [
+          73172959,
+          73222913
+        ],
+        [
+          74997997,
+          73826815
+        ]
+      ],
+      "route": "networkx",
+      "width": 128
+    },
+    {
+      "calls": [
+        20,
+        2,
+        1
+      ],
+      "depth": 1,
+      "median_delta_ns": 631117.5,
+      "median_ns": [
+        22853577.0,
+        23559039.5
+      ],
+      "nodes": 192,
+      "pairs_ns": [
+        [
+          23618136,
+          23367446
+        ],
+        [
+          44516193,
+          23706788
+        ],
+        [
+          22733459,
+          23061795
+        ],
+        [
+          22537510,
+          24006481
+        ],
+        [
+          22816943,
+          23411291
+        ],
+        [
+          22890211,
+          23774559
+        ],
+        [
+          22408960,
+          23076847
+        ],
+        [
+          22964251,
+          24196772
+        ]
+      ],
+      "route": "scipy",
+      "width": 128
+    },
+    {
+      "calls": [
+        20,
+        2,
+        1
+      ],
+      "depth": 32,
+      "median_delta_ns": 345931.5,
+      "median_ns": [
+        25860903.5,
+        26232012.0
+      ],
+      "nodes": 192,
+      "pairs_ns": [
+        [
+          27348062,
+          26358550
+        ],
+        [
+          26264921,
+          25774807
+        ],
+        [
+          25520320,
+          26200245
+        ],
+        [
+          26133968,
+          27356695
+        ],
+        [
+          25572086,
+          26263779
+        ],
+        [
+          25850158,
+          25862096
+        ],
+        [
+          25297601,
+          26615269
+        ],
+        [
+          25871649,
+          25872361
+        ]
+      ],
+      "route": "scipy",
+      "width": 128
+    }
+  ],
+  "local_replay": {
+    "counts": {
+      "manifest": 4,
+      "tree": 24
+    },
+    "samples": [
+      {
+        "manifest": 2315444,
+        "total": 123286684,
+        "tree": 109724736
+      },
+      {
+        "manifest": 2316605,
+        "total": 128656363,
+        "tree": 113415892
+      },
+      {
+        "manifest": 2197069,
+        "total": 125228916,
+        "tree": 111539711
+      },
+      {
+        "manifest": 2255796,
+        "total": 126534191,
+        "tree": 112574102
+      },
+      {
+        "manifest": 2444715,
+        "total": 150594227,
+        "tree": 134947853
+      }
+    ]
+  },
+  "originals": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "13f5d90e035d7b554cc6ac9770c12f9276b0a2df",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "ab20dac6987a253272655190a52905f308e7b08a",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "e4040f92c0ce95c966f99848f88e960f88789cb2",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "1d48c45ee9a9b5d9a53631fcf02ef8422c8ecc47"
+  },
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      80087,
+      "6f9187d1324a033c357e876a99fe2179863c22d7b7b79fdcc8982759ad9758e1",
+      "bde9af89defd74363e9939afc5d1f1640f65a49e29b7c6257c9e1c7fedb5bd54"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      776317,
+      "feeb2ef44f115b935afbd9b141851061f6910c72d62d39782c87bbfe205fd628",
+      "bde9af89defd74363e9939afc5d1f1640f65a49e29b7c6257c9e1c7fedb5bd54"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      602676,
+      "88386366de462e6ce2dc8688057f331f0c2b1bba729709842bcdf01938681937",
+      "bde9af89defd74363e9939afc5d1f1640f65a49e29b7c6257c9e1c7fedb5bd54"
+    ]
+  },
+  "previous": {
+    "blob": "e9053395526b31271caeeaff6a49a942aaa23c9c",
+    "codec": "zlib+base64",
+    "encoded": "eNpdUsGK3DAM/ZUl587Wku3Y7rmlLZRO76UE2ZZnDJlkcJyB7bL/XntayrInoyf56T1Jz8PxK4jhw8Nw/PHp+/DuYaC9nteS61MHvxy/fexg2EvhpU61MHccNAMr71lDiGMwZLXwPo7KMlmSyQlydjSu/02UZ47t1/Pg9yXOPG1nQj12HmMiS1QBAIO3SDF48sxJysA8RougDZgYtSPj0KGUKTqH42gjWYnQ+f1TbZT5dxeGBqQTIzSYl1NeeArr5ZJrb9n7SS0UglAAIEgl73gM1mA0LhkQToJA71IwnfeU63n3U9mXiWrly7Xenb9J5e5s0AhSST3CX8uFr2upr33KNg3jvddgY3RWQmSRbCIXDcfQstaiEEY6Q81BsLYpjIED2qRJcyfdwpkvNN24bHldOuuN5hyptujAtxx5CXwItB0KB87X+v52F7utewlvB+GN1aa5V1YrlAIF4Oi1wdRi0pYFe+NtlK8IrmVNbZP/HH+Wj+IRQA8vrWLhU5Nx602WWtZ5axWy4avfuDTB09xW0cGf4NpuwOlfLXvN81qna156BlVHyhr30A1N4UzL6X42ieaN/8u4T9ugTBZVQozB2CRABR3aA5oAZNQkNLUDHF7+AC422MM=",
+    "sha256": "d3b68ed7bcd6d8c19a2b736c97af812ec729a7cbed062d34d1d1debbad4be2dd",
+    "size_bytes": 735
+  },
+  "report": "3245a0ca4d908a5ac221e83ca3843a6e042faa05",
+  "schema": "ae46/p10.2l/overhead/v1"
+}

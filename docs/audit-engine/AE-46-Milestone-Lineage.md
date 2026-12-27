@@ -504,3 +504,8 @@ Run 52126821480 failed historical checks. The [source and evidence correction](A
 ## P10.2k.2 — Transitive replay
 
 Run 52134356179 failed eight checks. The [replay correction](AE-46-S1.33-P10.2k.2-Transitive-Replay-52134356179.md) reconciles the two class locations and all 24 pilot pins. G3.0.115 pending. OI-10 remains open and optimization stays on hold.
+
+
+## P10.2l — Validation and traversal costs
+
+P10.2k.2 passed run 52140535277. The [cost investigation](AE-46-S1.34-P10.2l-Validation-and-Traversal-Costs-52140535277.md) separates historical replay from paired traversal measurements. G3.0.115 pending. OI-10 remains open and optimization stays on hold.
