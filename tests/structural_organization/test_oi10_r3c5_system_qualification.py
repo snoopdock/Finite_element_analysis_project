@@ -70,6 +70,11 @@ def emit(record, name, **values):
            "reuse_authorized": False, "publication_authorized": False, **values}, sort_keys=True))
 
 
+def assert_detached(stored, expected):
+    assert stored is not expected and type(stored) is type(expected)
+    assert v2._wire(stored.to_dict()) == v2._wire(expected.to_dict())
+
+
 @pytest.mark.parametrize("backend", r3c.BACKENDS)
 @pytest.mark.parametrize("kind", ("attributes", "metadata"))
 def test_working_memory_label_only_collision(kind, backend, record_testsuite_property):
@@ -80,13 +85,19 @@ def test_working_memory_label_only_collision(kind, backend, record_testsuite_pro
     args = dict(current_graph_fingerprint=good.graph_fingerprint,
                 current_semantic_context_fingerprint=ctx.fingerprint)
     assert mem.get(historical.analysis_id, **args) is None
-    assert mem.get(historical.analysis_id, current_graph_fingerprint=good.graph_fingerprint) is historical
-    assert mem.get(good.analysis_id, **args) is label
+    prior = mem.get(historical.analysis_id, current_graph_fingerprint=good.graph_fingerprint)
+    assert_detached(prior, historical)
+    retrieved = mem.get(good.analysis_id, **args)
+    assert_detached(retrieved, label)
+    assert variant(retrieved, kind) == [2]
+    retrieved.evidence[0].provenance["edge_" + kind]["variant"] = 99
+    assert variant(label, kind) == [2]
     assert mem.stale_analysis_ids(good.graph_fingerprint,
                                   semantic_context_fingerprint=ctx.fingerprint) == (historical.analysis_id,)
     with pytest.raises(ValueError, match="Analysis identity collision"):
         mem.record(good)
-    assert len(mem) == 2 and mem.get(good.analysis_id, **args) is label
+    assert len(mem) == 2
+    assert_detached(mem.get(good.analysis_id, **args), label)
     emit(record_testsuite_property,"working_"+kind+"_"+backend,
          legacy_context_separated=True, label_only_lookup_accepted=True,
          actual_canonical_record_refused=True, existing_witness=2, canonical_witness=1)
@@ -213,7 +224,8 @@ def test_cross_backend_canonical_memory_alias(kind,record_testsuite_property):
     mem.record(good)
     with pytest.raises(ValueError,match="Analysis identity collision"):
         mem.record(actual)
-    assert len(mem)==1 and mem.get(good.analysis_id) is good
+    assert len(mem) == 1
+    assert_detached(mem.get(good.analysis_id), good)
     emit(record_testsuite_property,"cross_backend_"+kind,
          same_analysis_id=True, distinct_computational_binding=True,
          different_result_bytes=True, conflict_refused=True)

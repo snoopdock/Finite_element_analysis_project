@@ -2883,3 +2883,8 @@ P7.3.1 ACCEPTED on exact source `252ef169a9bf3d311fe1fbe5c81a0b057d452464`, [run
 ## P10.2h.1a through P10.2j — Retention correction and bounded traversal experiment
 
 [Run 52079932246](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52079932246/job/161034030057) failed at 84d06a590412. The engine suite passed 60 tests. Targeted results were 2,565 passed, 1,237 failed and one teardown error. Catalog publication and verification correctly refused failed evidence. P10.2h.1a repairs detached capture and consumer checks. P10.2h.2 adds typed retry comparison. P10.2i.1–3 are bounded experiments pending G3.0.115. P10.2j holds production adoption. OI-10 and C03 remain open. [Decision and qualification scope](AE-46-S1.28-P10.2h.1-Result-Retention-and-Export-Isolation-52067144667.md#validation-correction-and-finite-programme).
+
+
+## P10.2h.2a — Historical consumer and evidence reconciliation
+
+[Run 52087868575](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52087868575/job/161059443973) tested b27aa40c8a77. The 60 engine tests passed. Targeted results were 3,795 passed, nine failed and one teardown error. P10.2h.2a reconciles the remaining memory consumers, activation and P6 source identities and the P7.1e.4 receipt. G3.0.115 revalidation is pending. OI-10 and C03 remain open. P10.2i.4 awaits a successful campaign. Production traversal remains unchanged. [Qualification details](AE-46-S1.28-P10.2h.1-Result-Retention-and-Export-Isolation-52067144667.md#p102h2a--historical-consumer-and-evidence-reconciliation).

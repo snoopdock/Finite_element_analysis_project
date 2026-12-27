@@ -392,7 +392,7 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
         assert src["targets"]==declared
         assert set(src["modules"])==set(declared)|set(p6_paths)
         assert not set(declared)&set(p6_paths)
-    assert all(p6["sources"]["candidate"]["modules"][p]==p6["sources"]["baseline"]["modules"][p]==tracked[p] for p in p6_paths)
+    verify_p6_retention_sources(p6, p6_paths, tracked, gate)
     assert len(modules)==498 and set(full_checkpoint_profile["target_tests"])<=modules
     modules=modules-{full_checkpoint_gate}
     assert len(modules)==497 and set(checkpoint_profile["target_tests"])<=modules
@@ -500,3 +500,19 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
         "collection_returncode":result.returncode,
         "scope":"explicit bounded regression; no repository-wide coverage claim"
     },sort_keys=True))
+
+
+
+def verify_p6_retention_sources(plan, paths, tracked, gate):
+    """Keep both P6 source sets fixed and account for exactly two migrated consumers."""
+    migrated = {"tests/structural_organization/test_f2f1_witness_boundary.py",
+                "tests/structural_organization/test_f2g2_binding_contract.py"}
+    candidate = plan["sources"]["candidate"]["modules"]
+    baseline = plan["sources"]["baseline"]["modules"]
+    assert {p for p in paths if tracked[p] != candidate[p]} == migrated
+    successors = gate.p10_2h1_manifest()["after"]
+    for path in paths:
+        assert candidate[path] == baseline[path], path
+        if path in migrated:
+            assert tracked[path] == successors[path], path
+            assert gate.blob_id(gate.p10_2h1_prior(path)) == candidate[path], path

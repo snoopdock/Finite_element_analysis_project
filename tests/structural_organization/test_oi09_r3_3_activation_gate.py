@@ -155,7 +155,12 @@ def test_activation_source_pins(record_testsuite_property):
     rows = {path: oid for path, mode, oid in current}
     expected = dict(PINS)
     assert PINS[ORDERED_CAPTURE_PATH] == "6422f87859b2c807f365fd944294b3a4f9bd2bd7"
-    expected[ORDERED_CAPTURE_PATH] = ORDERED_CAPTURE_BLOB
+    # Check the ordered-capture revision before applying the retention change.
+    intermediate = ledger.p10_2h1_prior(ORDERED_CAPTURE_PATH)
+    assert ledger.blob_id(intermediate) == ORDERED_CAPTURE_BLOB
+    live = ledger.p10_2h1_manifest()["after"][ORDERED_CAPTURE_PATH]
+    assert live != ORDERED_CAPTURE_BLOB
+    expected[ORDERED_CAPTURE_PATH] = live
     assert {path: rows.get(path) for path in expected} == expected
     measured_integration = ledger.r3d5_measured_rows(current)
     planning = ledger.restore_rows(measured_integration, ledger.OI10_R3D5_ORIGINALS,
@@ -191,7 +196,7 @@ def test_activation_source_pins(record_testsuite_property):
     emit(record_testsuite_property, "source_scope", {
         "pins": PINS, "current_pins": expected,
         "authorized_delta": {ORDERED_CAPTURE_PATH: {"before": PINS[ORDERED_CAPTURE_PATH],
-                                                   "after": ORDERED_CAPTURE_BLOB}},
+                                                   "ordered": ORDERED_CAPTURE_BLOB, "after": live}},
         "accepted_integration_tree": ledger.OI10_R3D5_MEASURED_TREE,
         "accepted_planning_tree": ledger.OI10_R3D5_BASE_TREE,
         "accepted_archive_tree": ledger.OI10_R3D4_BASE_TREE,
