@@ -514,3 +514,8 @@ P10.2k.2 passed run 52140535277. The [cost investigation](AE-46-S1.34-P10.2l-Val
 ## P10.2l.1 — Benchmark isolation
 
 Run 52142779527 exposed four leaked class registrations. The [benchmark correction](AE-46-S1.35-P10.2l.1-Benchmark-Isolation-52142779527.md) isolates each pair and verifies binding identities on normal and exceptional exits. G3.0.115 pending. OI-10 remains open and optimization stays on hold.
+
+
+## P10.2m — Historical Git tree reuse
+
+P10.2l.1 passed run 52155633390. [Bounded test-only tree reuse](AE-46-S1.36-P10.2m-Historical-Tree-Reuse-52155633390.md) awaits G3.0.115 validation. OI-10 remains open and production adoption remains on hold.
