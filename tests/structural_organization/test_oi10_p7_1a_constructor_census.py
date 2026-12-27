@@ -478,7 +478,7 @@ alias(a, b)
         raise AssertionError("parse failure must not be silently omitted")
 
 
-P102H1_NATIVE_TESTS = {'tests/structural_organization/test_p8_2b_live_optional_public_service.py': '9f38b3a237b0ac036c6c05249f8869cf7e03a643', 'tests/structural_organization/test_p8_2c_live_snap_public_service.py': '8829db76e9c73467b5f5ffc852f877dfd88c7139'}
+P102H1_NATIVE_TESTS = {'tests/structural_organization/test_p8_2b_live_optional_public_service.py': '7443f808e33d19380ac874c3f060597686da2419', 'tests/structural_organization/test_p8_2c_live_snap_public_service.py': '8829db76e9c73467b5f5ffc852f877dfd88c7139'}
 
 
 def test_p7_1b_pinned_mutation_census(record_testsuite_property):
@@ -802,9 +802,9 @@ def test_p7_1b_transport_rejects_malformed_and_oversized():
 TRIAGE_SCHEMA = "ae46/p7.1b/route-triage/v1"
 TRIAGE_MAX_SUMMARY_BYTES = 48 * 1024
 TRIAGE_SOURCE_REVIEW = {
-    ("audit_engine/semantic_audit/graph/analysis/memory.py", "0945d5fd6bdeb9fc6b9f767b1f3bea1d8748a891"): {
-        42: ("attribute_store", "", "registry_initialization"),
-        55: ("subscript_store", "", "retained_result_insertion"),
+    ("audit_engine/semantic_audit/graph/analysis/memory.py", "01099ae0037f54e2b792dc7f84efc4dd25f21ba4"): {
+        44: ("attribute_store", "", "registry_initialization"),
+        59: ("subscript_store", "", "retained_result_insertion"),
     },
     ("graph_engine/model/semantic_graph.py", "b174b838bec42b8a34f721afc0b52ee8824dd975"): {
         122: ("collection_method", "self.nodes.append", "graph_record_retention"),
@@ -1136,7 +1136,7 @@ def p102h1_effect_blob(root, oid):
     return git(root, "cat-file", "blob", oid)
 
 
-P102H1_OLD_ENGINE = ['9081a6ab6ae7a09bb86be16b597bbd8bf63821fb', 'ae0977ccddbb861de731976eb3fe9f1589b68707', 'ddbfebe12ef4519afb25f17559ef6432862ccddc']
+P102H1_OLD_ENGINE = ['0cefbd2db01434192b028eea0705eb3286564406', '9081a6ab6ae7a09bb86be16b597bbd8bf63821fb', 'ae0977ccddbb861de731976eb3fe9f1589b68707', 'ddbfebe12ef4519afb25f17559ef6432862ccddc']
 
 
 def verify_graph_effect_ledger(root, report):
@@ -10539,7 +10539,7 @@ def p7_1d_31a_materialize(root,target):
     # Keep the original capsule cohort and receipt intact. The seven separately
     # authorized removed cache objects come from exact P9.2 evidence transport.
     cache=gate.p9_2a_cache_transport(historical,rows,blobs)
-    materialized={**blobs,**cache,**gate.p10_2h1_production()}
+    materialized={**blobs,**cache,**gate.p10_2h1_historical_objects(historical)}
     assert [oid for p,_,oid in historical if p==P7_1D_31A_NODE.split("::")[0]]==[P7_1D_31A_DESCRIPTOR_BLOB]
     for path,mode,oid in historical:
         rel=Path(path)
@@ -12061,7 +12061,11 @@ def p7_1e_4_case():
     from audit_engine.semantic_audit.graph.analysis.context import SemanticContext
     from audit_engine.semantic_audit.graph.queries import GraphQuery, QueryType
     p7_1e_3_pin_sources()
+    import test_f2b6_cumulative_extraction_gate as ledger
     for name, expected in P7_1E_4_SOURCE_PINS.items():
+        path = name.replace(".", "/") + ".py"
+        assert ledger.blob_id(ledger.p10_2h1_prior(path)) == expected
+        expected = ledger.p10_2h1_manifest()["after"].get(path, expected)
         raw = Path(importlib.import_module(name).__file__).read_bytes()
         assert hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() == expected
     graph, rows = p7_1e_3_fixture(shared=False)
@@ -12165,7 +12169,7 @@ def test_p7_1e_4_actual_v2_correspondence_vs_oracle(p13_record_property):
                 expected_receipt_sha256=p7_1e_4_digest(p7_1e_4_wire(bad["receipt"])), **args)
         assert encode_bundle(capture) == raw
     p13_record_property("oi10_p7_1e_4_v2_result_correspondence", json.dumps({
-        "source_pins": P7_1E_4_SOURCE_PINS, "actual_producers": ["reference", "networkx"],
+        "source_pins": P7_1E_4_SOURCE_PINS, "live_intent_capture": "4c34204f9cd9548589a2856df521fc803f0478a7", "actual_producers": ["reference", "networkx"],
         "cells": cells, "resealed_wrong_source_refused": 2, "authority_claims": False},
         sort_keys=True))
 
@@ -15792,7 +15796,7 @@ def p9_2a_historical_consumer_source():
     raw=gate.p9_2a_old_source(path)
     sources = {path:(gate.P9_2A_ORIGINALS[path],raw)}
     sources.update({p:(gate.blob_id(b),b) for p,b in gate.p10_2h1_sources().items()
-                    if p.startswith("audit_engine/")})
+                    if p.startswith("audit_engine/") or p in ('tests/structural_organization/test_f2b4_query_characterization.py', 'tests/structural_organization/test_f2b5_computational_characterization.py', 'tests/structural_organization/test_f2g1_analyzer_binding.py', 'tests/structural_organization/test_f2g2_binding_contract.py', 'tests/structural_organization/test_f2g4_integration_boundary.py', 'tests/structural_organization/test_f2h1_public_operation_boundary.py', 'tests/structural_organization/test_f2h2_operation_contract.py', 'tests/structural_organization/test_f2h3_operation_bridge.py', 'tests/structural_organization/test_oi09_r2a_intent_roundtrip.py', 'tests/structural_organization/test_f2f1_witness_boundary.py', 'tests/structural_organization/test_oi09_r2b1_legacy_binding.py', 'tests/structural_organization/test_f2k6c1_current_conformance.py', 'tests/structural_organization/test_f2k6c2_mutation_conformance.py', 'tests/structural_organization/test_oi10_r4c3p6e_migration_and_guards.py', 'tests/structural_organization/test_oi10_r4c3p6f4b1_consumer_ledger.py')})
     return sources
 
 

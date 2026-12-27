@@ -56,7 +56,12 @@ def reconcile(path, expected, current, record_raw):
 
 
 def verify_migration(path, expected):
-    return reconcile(path, expected, (ROOT / path).read_bytes(), (ROOT / RECORD).read_bytes())
+    import test_f2b6_cumulative_extraction_gate as ledger
+    current = (ROOT / path).read_bytes()
+    if path == C2:
+        assert blob(current) == ledger.p10_2h1_manifest()["after"][path]
+        current = ledger.p10_2h1_prior(path)
+    return reconcile(path, expected, current, (ROOT / RECORD).read_bytes())
 
 
 @pytest.mark.parametrize("path", [EDGE, C2])

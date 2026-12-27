@@ -63,7 +63,7 @@ def observe(request, graph=None, **options):
         measured.graph() if graph is None else graph, **options)
     with measured.observe(service) as (trace, walks, snapshots):
         result = service.analyze(request)
-    assert service.memory.get(result.analysis_id) is result
+    assert ((detached := service.memory.get(result.analysis_id)) is not result and detached == result)
     assert trace == measured.expected_trace(request.query_type.value, len(walks),
                                             request.query_type.value == "impact")
     return result, [WalkArguments.from_observation(w["bound"]) for w in walks]

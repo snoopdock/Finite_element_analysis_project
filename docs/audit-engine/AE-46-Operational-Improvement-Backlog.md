@@ -2459,3 +2459,8 @@ R10: reconcile declared additions before dispatch (current versus frozen cohorts
 ## P10.2h.1 — Result retention and export isolation
 
 [Run 52067144667](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52067144667/job/160993292947) accepted P10.2h at `3ba0787a6e1166852b88567a9c24fbe4c518e719`. All 16 steps passed with 3,801 targeted tests, 60 engine tests, 3,020 properties and 3,087 tracked files. Targeted JUnit took 427.737 seconds with zero failures, errors or skips. The archive, bundle, nested evidence files, catalog checksums, report and prior receipt hash verified. OI-10 / C03 retention correction awaits CI. Check copy costs on representative workloads. Strict graph verification and the Node action deprecation warning remain open. [Qualification report](AE-46-S1.28-P10.2h.1-Result-Retention-and-Export-Isolation-52067144667.md).
+
+
+## P10.2h.1a through P10.2j — Retention correction and bounded traversal experiment
+
+[Run 52079932246](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52079932246/job/161034030057) failed at 84d06a590412. The engine suite passed 60 tests. Targeted results were 2,565 passed, 1,237 failed and one teardown error. Catalog publication and verification correctly refused failed evidence. P10.2h.1a repairs detached capture and consumer checks. P10.2h.2 adds typed retry comparison. P10.2i.1–3 are bounded experiments pending G3.0.115. P10.2j holds production adoption. OI-10 and C03 remain open. [Decision and qualification scope](AE-46-S1.28-P10.2h.1-Result-Retention-and-Export-Isolation-52067144667.md#validation-correction-and-finite-programme).

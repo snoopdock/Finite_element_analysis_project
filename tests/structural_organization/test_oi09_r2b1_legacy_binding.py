@@ -131,6 +131,8 @@ def test_producer_blob_scope(record_testsuite_property):
     assert PINS[ledger.R4_2A_ENGINE_PATH] == ledger.R4_2A_HISTORICAL_ENGINE_BLOB
     # The intermediate R4.2a pin remains immutable; verify both inverses below.
     current_pins[ledger.R4_2A_ENGINE_PATH] = ledger.P6F4B_ENGINE_BLOB
+    successors = ledger.p10_2h1_manifest()["after"]
+    current_pins.update({p: successors[p] for p in PINS if p in successors})
     for path, oid in PINS.items():
         assert producer_by_path[path] == ("100644", oid), path
         assert current_by_path[path] == ("100644", current_pins[path]), path
@@ -142,7 +144,7 @@ def test_producer_blob_scope(record_testsuite_property):
             assert ledger.blob_id(intermediate) == ledger.R4_2A_CURRENT_ENGINE_BLOB
             historical = ledger.r4_2a_inverse_engine(intermediate)
         else:
-            historical = committed
+            historical = ledger.p10_2h1_prior(path)
         assert ledger.blob_id(historical) == oid, path
     emit(record_testsuite_property, "producer_pins", {
         "producer": PRODUCER, "producer_tree": ledger.git_tree(producer),

@@ -85,7 +85,7 @@ def test_wrong_operation_with_same_graph_query_id_and_source():
     with patch.object(engine._analyzers[request.query_type], "analyze", return_value=foreign):
         published = engine.execute(request)
     assert published.analysis_type.value == "dependency"
-    assert engine.memory.get(published.analysis_id) is published
+    assert ((detached := engine.memory.get(published.analysis_id)) is not published and detached == published)
 
 
 def test_wrong_source_with_same_operation_query_id_and_graph():
@@ -99,7 +99,7 @@ def test_wrong_source_with_same_operation_query_id_and_graph():
         published = engine.execute(request)
     assert published.source_entities == ("b",)
     assert published.discovered_entities == ("c",)
-    assert engine.memory.get(published.analysis_id) is published
+    assert ((detached := engine.memory.get(published.analysis_id)) is not published and detached == published)
 
 
 def test_nested_query_constraint_alias_can_change_admitted_operation():
@@ -122,7 +122,7 @@ def test_nested_query_constraint_alias_can_change_admitted_operation():
     assert relations == []
     assert result.status.value == "no_match"
     assert result.discovered_entities == ()
-    assert engine.memory.get(result.analysis_id) is result
+    assert ((detached := engine.memory.get(result.analysis_id)) is not result and detached == result)
 
 
 def test_impact_projection_uses_canonical_source_order_not_raw_order():

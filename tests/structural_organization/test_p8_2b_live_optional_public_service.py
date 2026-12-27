@@ -76,7 +76,7 @@ def pin():
         for _, kind, source, params, expected, _ in CASES[:4]
     ]
     # Bind the three corrected modules to reviewed successor blobs.
-    revised = {'audit_engine/semantic_audit/graph/analysis/memory.py': '0945d5fd6bdeb9fc6b9f767b1f3bea1d8748a891', 'audit_engine/semantic_audit/graph/analysis/observations.py': '3a5a3628fa0515ae59335a22f9549e07164e6d7c', 'audit_engine/semantic_audit/graph/analysis/results.py': 'b7b06528480550dd56bd93b77c008876347fed21'}
+    revised = {'audit_engine/semantic_audit/graph/analysis/memory.py': '01099ae0037f54e2b792dc7f84efc4dd25f21ba4', 'audit_engine/semantic_audit/graph/analysis/intent_capture.py': '4c34204f9cd9548589a2856df521fc803f0478a7', 'audit_engine/semantic_audit/graph/analysis/results.py': 'b7b06528480550dd56bd93b77c008876347fed21', 'audit_engine/semantic_audit/graph/analysis/observations.py': '3a5a3628fa0515ae59335a22f9549e07164e6d7c'}
     pins = bridge["current_source_pins"]
     assert len(pins) == 46
     for path, oid in pins.items():

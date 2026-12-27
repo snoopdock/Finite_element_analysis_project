@@ -73,7 +73,7 @@ def test_legacy_analysis_collision_and_candidate_run_records_are_distinct(record
     assert first.discovered_entities == ("b",) and other.discovered_entities == ("c",)
     with pytest.raises(ValueError, match="Analysis identity collision"):
         legacy.execute(request("same", "b"))
-    assert len(legacy.memory) == 1 and legacy.memory.get(first.analysis_id) is first
+    assert len(legacy.memory) == 1 and ((detached := legacy.memory.get(first.analysis_id)) is not first and detached == first)
     runner = candidate.R3Runner(candidate.baseline.factories())
     c1 = runner.execute(graph, old.plan(source="a"), "structural", "one")
     c2 = runner.execute(graph, old.plan(source="b"), "structural", "two")
@@ -187,7 +187,7 @@ def test_alternate_context_legacy_publication_but_candidate_refusal(record_tests
     legacy = engine(graph, semantic_context=context)
     actual = legacy.execute(request("context"))
     assert actual.semantic_context is context
-    assert legacy.memory.get(actual.analysis_id, current_semantic_context_fingerprint=context.fingerprint) is actual
+    assert ((detached := legacy.memory.get(actual.analysis_id, current_semantic_context_fingerprint=context.fingerprint)) is not actual and detached == actual)
     runner = candidate.R3Runner(candidate.baseline.factories())
     outcome = runner.execute(graph, old.plan(), "structural", "context", context.to_dict())
     assert (outcome.status, outcome.reason) == ("refused", "context version")

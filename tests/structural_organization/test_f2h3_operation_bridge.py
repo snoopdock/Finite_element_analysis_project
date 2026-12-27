@@ -122,7 +122,7 @@ def paired(name, kind, constraints, directory, backend="reference"):
     assert route.traversal is tr and route.graph is selected.engine.graph
     assert type(a) is type(b) and a.to_dict() == b.to_dict()
     assert a.query_id == b.query_id == name and b.source_entities == ("a",)
-    assert selected.memory.get(b.analysis_id) is b
+    assert ((detached := selected.memory.get(b.analysis_id)) is not b and detached == b)
     assert json.dumps(q.to_dict(),sort_keys=True) == original
     assert bridge.records and all(r["route"]=="typed_roundtrip" and r["disposition"]=="returned"
                                   for r in bridge.records)
@@ -245,7 +245,7 @@ def test_persistent_instance_with_two_real_calls():
         for name in ("caller-one","caller-two"):
             r=selected.analyze(queries.GraphQuery(name,"structural",["a"]))
             assert r.query_id==name and r.discovered_entities==("b","d")
-            assert selected.memory.get(r.analysis_id) is r
+            assert ((detached := selected.memory.get(r.analysis_id)) is not r and detached == r)
         assert spy.call_count==2
     assert selected.engine._analyzers[queries.QueryType.STRUCTURAL] is route
     assert len(bridge.records)==len(selected.memory)==2

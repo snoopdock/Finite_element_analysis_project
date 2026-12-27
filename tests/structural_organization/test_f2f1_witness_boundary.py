@@ -222,7 +222,7 @@ def test_observation_metadata_alias_differs_from_evidence_export():
     nested["orientation"]["from"] = "c"
     assert obs.metadata["orientation"]["from"] == "c"
     obs.to_dict()["metadata"]["orientation"]["from"] = "b"
-    assert obs.metadata["orientation"]["from"] == "b"
+    assert obs.metadata["orientation"]["from"] == "c"
     assert obs.observation_id == oid
     graph.edges[0].attributes["nested"]["v"] = 2
     assert evidence.provenance["edge_attributes"]["nested"]["v"] == 1

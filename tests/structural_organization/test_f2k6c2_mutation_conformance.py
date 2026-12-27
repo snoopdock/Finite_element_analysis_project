@@ -129,7 +129,7 @@ def emit(record,label,value):
 
 def test_migration_inventory(record_testsuite_property):
     production.pin()
-    assert prior.blob("tests/structural_organization/test_f2k6c1_current_conformance.py") == "ebfaba2e3ec375df90d71783f811cb232d3911c8"
+    prior.verify_retention_migration("tests/structural_organization/test_f2k6c1_current_conformance.py", "ebfaba2e3ec375df90d71783f811cb232d3911c8")
     restored = [r[0] for r in RESTORED]
     assert len(restored) == len(set(restored)) == 12
     assert len(PENDING) == len(set(PENDING)) == 23
@@ -144,7 +144,7 @@ def test_migration_inventory(record_testsuite_property):
         if path == "tests/structural_organization/test_f2e4_edge_projection.py":
             verify_migration(path, sha)
         else:
-            assert prior.blob(path) == sha
+            prior.verify_retention_migration(path, sha)
     assert all((ROOT/path).is_file() for path in PENDING)
     assert prior.blob("tests/structural_organization/test_f2k5a_reference_qualification.py") == "1f30eb1162f5c1106409d4d853f97d22d215c364"
     emit(record_testsuite_property,"migration",{"previously_measured_modules":RESTORED,

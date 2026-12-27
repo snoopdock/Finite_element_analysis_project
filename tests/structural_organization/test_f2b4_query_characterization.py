@@ -478,24 +478,25 @@ def test_query_nested_mutation_changes_future_computation_not_past_normalized_pa
     assert len(service.memory) == 2 and service.memory.get(first.analysis_id).to_dict() == old_payload
 
 
-def test_legacy_result_projection_mutation_can_change_published_memory_under_same_id():
+def test_result_projection_mutation_preserves_published_memory_under_same_id():
     g = mixed_graph()
     s = SemanticGraphAnalysisService(g)
     q = GraphQuery("mutable-result", "dependency", ["a"], {"relation_types": ["DEPENDS_ON"]})
     first = s.analyze(q)
     original = deepcopy(first.to_dict())
     identity = first.analysis_id
-    assert s.memory.get(identity) is first
+    stored = s.memory.get(identity)
+    assert stored is not first and stored.to_dict() == original
     projection = first.to_dict()
     projection["parameters"]["relation_types"].append("SUPPORTED_BY")
-    assert first.parameters["relation_types"] == ["DEPENDS_ON", "SUPPORTED_BY"]
-    assert s.memory.get(identity).to_dict() != original
+    assert first.parameters["relation_types"] == ["DEPENDS_ON"]
+    assert s.memory.get(identity).to_dict() == original
     assert first.analysis_id == identity and first.discovered_entities == ("b",)
-    reject(lambda: s.analyze(q), ValueError,
+    assert s.analyze(q).to_dict() == original
+    first.parameters["relation_types"].append("SUPPORTED_BY")
+    reject(lambda: s.memory.record(first), ValueError,
            f"Analysis identity collision with different content: {identity}")
-    # Rejection cannot restore an already mutated stored object.
-    assert len(s.memory) == 1 and s.memory.get(identity) is first
-    assert s.memory.get(identity).parameters["relation_types"] == ["DEPENDS_ON", "SUPPORTED_BY"]
+    assert len(s.memory) == 1 and s.memory.get(identity).to_dict() == original
 
 
 def test_evidence_projection_is_detached_but_direct_provenance_remains_mutable():
@@ -511,9 +512,10 @@ def test_evidence_projection_is_detached_but_direct_provenance_remains_mutable()
     assert evidence.provenance["edge_metadata"]["line"] == 7
     evidence.provenance["edge_metadata"]["line"] = 99
     assert evidence.evidence_id == identity
-    assert s.memory.get(first.analysis_id).evidence[0].provenance["edge_metadata"]["line"] == 99
+    assert s.memory.get(first.analysis_id).evidence[0].provenance["edge_metadata"]["line"] == 7
+    assert s.analyze(q).evidence[0].provenance["edge_metadata"]["line"] == 7
     assert g.edges[0].metadata["line"] == 7
-    reject(lambda: s.analyze(q), ValueError,
+    reject(lambda: s.memory.record(first), ValueError,
            f"Analysis identity collision with different content: {first.analysis_id}")
 
 
@@ -622,12 +624,12 @@ def test_memory_freshness_uses_only_supplied_dimensions_and_rejects_conflict():
     old = SemanticGraphAnalysisService(g, memory=memory, semantic_context=old_context).analyze(q)
     new = SemanticGraphAnalysisService(g, memory=memory, semantic_context=new_context).analyze(q)
     assert len(memory) == 2 and old.analysis_id != new.analysis_id
-    assert memory.get(old.analysis_id, current_graph_fingerprint=new.graph_fingerprint) is old
+    assert ((detached := memory.get(old.analysis_id, current_graph_fingerprint=new.graph_fingerprint)) is not old and detached == old)
     assert memory.get(old.analysis_id, current_semantic_context_fingerprint=new_context.fingerprint) is None
     assert memory.get(old.analysis_id, current_graph_fingerprint="other",
                       current_semantic_context_fingerprint=new_context.fingerprint) is None
-    assert memory.get(old.analysis_id, current_graph_fingerprint="other", allow_stale=True,
-                      current_semantic_context_fingerprint=new_context.fingerprint) is old
+    assert ((detached := memory.get(old.analysis_id, current_graph_fingerprint="other", allow_stale=True,
+                      current_semantic_context_fingerprint=new_context.fingerprint)) is not old and detached == old)
     assert memory.stale_analysis_ids(new.graph_fingerprint,
                                      semantic_context_fingerprint=new_context.fingerprint) == (old.analysis_id,)
     stored = deepcopy(old.to_dict())

@@ -59,11 +59,14 @@ def original_pins(raw):
 
 
 def test_exact_consumer_migration_and_engine_chain(record_testsuite_property):
-    current = {p: (ROOT / p).read_bytes() for p in OLD}
+    current = {p: history.p10_2h1_prior(p) for p in OLD}
     restored = reconstruct((ROOT / MANIFEST).read_bytes(), current)
     for path in OLD:
         assert original_pins(restored[path]) == original_pins(current[path])
-        assert history.blob_id(history.git(ROOT, "show", "HEAD:" + path)) == NEW[path]
+        live = history.git(ROOT, "show", "HEAD:" + path)
+        assert live == (ROOT / path).read_bytes()
+        assert history.blob_id(live) == history.p10_2h1_manifest()["after"].get(path, NEW[path])
+        assert original_pins(live) == original_pins(current[path])
     engine = (ROOT / history.R4_2A_ENGINE_PATH).read_bytes()
     assert history.blob_id(engine) == history.P6F4B_ENGINE_BLOB
     intermediate = history.p6f4b_inverse_engine(engine)
@@ -79,7 +82,7 @@ def test_exact_consumer_migration_and_engine_chain(record_testsuite_property):
 @pytest.mark.parametrize("target", ["manifest", *OLD])
 def test_consumer_migration_rejects_tampering(target):
     raw = (ROOT / MANIFEST).read_bytes()
-    current = {p: (ROOT / p).read_bytes() for p in OLD}
+    current = {p: history.p10_2h1_prior(p) for p in OLD}
     if target == "manifest":
         raw += b" "
     else:

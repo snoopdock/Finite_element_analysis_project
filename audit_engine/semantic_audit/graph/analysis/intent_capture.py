@@ -382,11 +382,14 @@ def _capture_analysis(graph, query, *, semantic_context=None, backend="reference
         if backend in _OPTIONAL_NATIVE_MODES:
             _require(_optional_native_evidence_valid(result.metadata, backend,
                                                       result.status.value, legacy_graph), "native_evidence")
-        _require(len(engine.memory) == 1 and engine.memory.get(result.analysis_id) is result,
+        # A private result must survive a detached read with exactly the same wire value.
+        retained = engine.memory.get(result.analysis_id)
+        result_raw = _wire(result.to_dict())
+        _require(len(engine.memory) == 1 and type(retained) is type(result) and
+                 retained is not result and _wire(retained.to_dict()) == result_raw,
                  "private_memory_scope")
         instance = sha256(_wire({"schema": INSTANCE_SCHEMA, "intent_sha256": plan.intent_sha256,
                                  "snapshot_sha256": snapshot, "context": context_value}))
-        result_raw = _wire(result.to_dict())
         receipt = _wire({"schema": ATTEMPT_SCHEMA, "attempt_id": attempt,
                          "intent_envelope_sha256": sha256(intent), "intent_sha256": plan.intent_sha256,
                          "instance_sha256": instance, "snapshot_sha256": snapshot,

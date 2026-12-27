@@ -646,7 +646,7 @@ def test_current_analyzer_route_uses_owned_graph_traversal_context_and_publicati
     monkeypatch.setattr(memory, "record", publish)
     result = service.analyze(q)
     assert events == ["validate", "analyze", "publish"]
-    assert len(memory) == 1 and memory.get(result.analysis_id) is result
+    assert len(memory) == 1 and ((detached := memory.get(result.analysis_id)) is not result and detached == result)
     assert g.to_dict() == engine.graph.to_dict() == original
 
 
@@ -724,5 +724,5 @@ def test_injected_primitive_result_binding_is_not_independently_validated(monkey
     assert result.query_id == "wrong-query" and result.source_entities == ("d",)
     assert result.graph_fingerprint == "graph:wrong-snapshot"
     assert result.discovered_entities == ("b",)
-    assert len(service.memory) == 1 and service.memory.get(result.analysis_id) is result
+    assert len(service.memory) == 1 and ((detached := service.memory.get(result.analysis_id)) is not result and detached == result)
     assert g.to_dict() == before

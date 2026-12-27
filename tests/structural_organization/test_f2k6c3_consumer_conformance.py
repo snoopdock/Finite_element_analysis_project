@@ -126,7 +126,7 @@ def selected_procedures():
     Collection wrappers are distinct current test identities.
     """
     for path,sha,count,excluded in PARTIAL:
-        assert first.blob(path) == sha
+        first.verify_retention_migration(path, sha)
         module = importlib.import_module(Path(path).stem)
         names = [node.name for node in ast.parse((ROOT/path).read_bytes()).body
                  if isinstance(node,ast.FunctionDef) and node.name.startswith("test_")]

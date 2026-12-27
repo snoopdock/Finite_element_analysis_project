@@ -100,6 +100,13 @@ BACKENDS = ("reference","networkx","scipy","igraph")
 NATIVE = BACKENDS[1:]
 
 
+def verify_retention_migration(path, historical):
+    """Check both current source and the pinned pre-isolation consumer."""
+    import test_f2b6_cumulative_extraction_gate as ledger
+    assert blob(path) == ledger.p10_2h1_manifest()["after"].get(path, historical)
+    assert ledger.blob_id(ledger.p10_2h1_prior(path)) == historical
+
+
 def blob(path):
     raw = (ROOT/path).read_bytes()
     return hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
@@ -128,7 +135,8 @@ def test_migration_inventory_and_source_pins(record_testsuite_property):
     assert targets("G3.0.56") == prior+restored+[
         "tests/structural_organization/test_f2k6c1_current_conformance.py"]
     for path,sha,count in RESTORED:
-        assert blob(path) == sha and count > 0
+        verify_retention_migration(path, sha)
+        assert count > 0
     assert all((ROOT/path).is_file() for path in PENDING)
     # Pin reused independent procedures, not the obsolete runtime pins in
     # their historical test entry points.

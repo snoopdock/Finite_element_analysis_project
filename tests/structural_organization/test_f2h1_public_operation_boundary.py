@@ -166,7 +166,7 @@ def test_actual_public_operation_arguments(name,kind,constraints,expected,discov
     assert result.parameters["relation_types"] == list(expected[2] or ())
     assert result.parameters["max_depth"] == expected[3]
     assert result.parameters["direction"] == expected[1]
-    assert service.memory.get(result.analysis_id) is result
+    assert ((detached := service.memory.get(result.analysis_id)) is not result and detached == result)
     assert "backend_analysis_execution" not in result.metadata
     if name == "path-default":
         assert result.parameters["target_entity"] == "c" and result.metadata["path_length"] == 2
@@ -276,7 +276,7 @@ def test_native_impact_interval_is_actual_counter_delta(record_testsuite_propert
     assert facts["canonical_cycle_scan"]["computation_backend"] == "python_canonical"
     assert facts["canonical_cycle_scan"]["status"] == result.metadata["cycle_analysis_status"]
     assert facts["canonical_cycle_scan"]["edge_count"] == result.metadata["cycle_scan_edge_count"]
-    assert service.memory.get(result.analysis_id) is result
+    assert ((detached := service.memory.get(result.analysis_id)) is not result and detached == result)
     property_value(record_testsuite_property,"native-interval",request,trace,walks,snapshots,result)
 
 

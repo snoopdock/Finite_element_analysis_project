@@ -3213,12 +3213,12 @@ P10_2H_MANIFEST = 'docs/audit-engine/AE-46-S1.27-P10.2h-Snapshot-and-Result-Isol
 P10_2H_REPORT = 'docs/audit-engine/AE-46-S1.27-P10.2h-Snapshot-and-Result-Isolation-52062172677.md'
 P10_2H_ADDITIONS = {P10_2H_MANIFEST, P10_2H_REPORT}
 P10_2H_BLOB = 'f4806385d4a801e19572168b2d57ed27d2aa7f7e'
-P10_2H1_ORIGINALS = {'tests/structural_organization/test_f2b6_cumulative_extraction_gate.py': 'ac5d4ccb719f14ab75bb223a91ffd5711706a0a4', 'docs/audit-engine/AE-46-Milestone-Lineage.md': 'c936265dccf4372ecd457624f895211f7d693fb2', 'docs/audit-engine/AE-46-Operational-Improvement-Backlog.md': 'b6ea4598a43fc0b04e1f7d06feb996ca889a1949', 'docs/audit-engine/AE-46-Structural-Organization-Roadmap.md': '06ac4cb1f954077e2a6a7ccad3db5870fffcc182', 'audit_engine/semantic_audit/graph/analysis/memory.py': 'ae0977ccddbb861de731976eb3fe9f1589b68707', 'audit_engine/semantic_audit/graph/analysis/observations.py': '9081a6ab6ae7a09bb86be16b597bbd8bf63821fb', 'audit_engine/semantic_audit/graph/analysis/results.py': 'ddbfebe12ef4519afb25f17559ef6432862ccddc', 'tests/structural_organization/test_oi09_r4_3b_regression_scope.py': '4f8e5e2efebdc46f9fe14251f658e2fb194c712d', 'tests/structural_organization/test_oi10_p7_1a_constructor_census.py': '3b51e13f30289a09e6d7889ae54bd68e92d68b5b', 'tests/structural_organization/test_p8_2b_live_optional_public_service.py': 'c2de39056eb2718142ee07ef8c2a52d333ab9b38', 'tests/structural_organization/test_p8_2c_live_snap_public_service.py': '5d68bae904badd126a0553a1ccd8e1e382a7571a'}
+P10_2H1_ORIGINALS = {'audit_engine/semantic_audit/graph/analysis/memory.py': 'ae0977ccddbb861de731976eb3fe9f1589b68707', 'audit_engine/semantic_audit/graph/analysis/observations.py': '9081a6ab6ae7a09bb86be16b597bbd8bf63821fb', 'audit_engine/semantic_audit/graph/analysis/results.py': 'ddbfebe12ef4519afb25f17559ef6432862ccddc', 'docs/audit-engine/AE-46-Milestone-Lineage.md': 'c936265dccf4372ecd457624f895211f7d693fb2', 'docs/audit-engine/AE-46-Operational-Improvement-Backlog.md': 'b6ea4598a43fc0b04e1f7d06feb996ca889a1949', 'docs/audit-engine/AE-46-Structural-Organization-Roadmap.md': '06ac4cb1f954077e2a6a7ccad3db5870fffcc182', 'tests/structural_organization/test_f2b6_cumulative_extraction_gate.py': 'ac5d4ccb719f14ab75bb223a91ffd5711706a0a4', 'tests/structural_organization/test_oi09_r4_3b_regression_scope.py': '4f8e5e2efebdc46f9fe14251f658e2fb194c712d', 'tests/structural_organization/test_oi10_p7_1a_constructor_census.py': '3b51e13f30289a09e6d7889ae54bd68e92d68b5b', 'tests/structural_organization/test_p8_2b_live_optional_public_service.py': 'c2de39056eb2718142ee07ef8c2a52d333ab9b38', 'tests/structural_organization/test_p8_2c_live_snap_public_service.py': '5d68bae904badd126a0553a1ccd8e1e382a7571a', 'audit_engine/semantic_audit/graph/analysis/intent_capture.py': '0cefbd2db01434192b028eea0705eb3286564406', 'tests/structural_organization/test_f2b4_query_characterization.py': '0d7dd2f2b8cc18cf478161ce62f962ee7744a577', 'tests/structural_organization/test_f2b5_computational_characterization.py': '768a538c98633241ec763950e46f40a94907b7cc', 'tests/structural_organization/test_f2g1_analyzer_binding.py': '72f630022f5db58cd48673df971182c644592ee2', 'tests/structural_organization/test_f2g2_binding_contract.py': '7a56a39e582ff0a18b16dde8a4726098f3a5f45d', 'tests/structural_organization/test_f2g4_integration_boundary.py': '8349f80d3628b309edcff54898ced948cab543e5', 'tests/structural_organization/test_f2h1_public_operation_boundary.py': 'f9fc7fa25beb3abf8de08e0bb0d58266fa3cf933', 'tests/structural_organization/test_f2h2_operation_contract.py': '9136f886bc5ae05649eb771325b792e49cdd14a9', 'tests/structural_organization/test_f2h3_operation_bridge.py': '7eff52022a00ae377d4b1f19395927f8706d739d', 'tests/structural_organization/test_oi09_r2a_intent_roundtrip.py': '67c2bc41d87207acd6266772bc34ff8824a48019', 'tests/structural_organization/test_f2f1_witness_boundary.py': '199852f77fcb1341f80950b94b6bc3a222db3b69', 'tests/structural_organization/test_oi09_r2b1_legacy_binding.py': '53ac3c909362df86d9367d2c867188645bdb7e40', 'tests/structural_organization/test_f2k6c1_current_conformance.py': 'ebfaba2e3ec375df90d71783f811cb232d3911c8', 'tests/structural_organization/test_f2k6c2_mutation_conformance.py': '646da806e333aa256f53d94f9f2412a34345dbdb', 'tests/structural_organization/test_f2k6c3_consumer_conformance.py': '7cac71011215c3c451e3e1d3928e77b5c8ba8a13', 'tests/structural_organization/test_oi10_r4c3p6e_migration_and_guards.py': 'ae842338c5ac2c080f42bdd056446f48963f3c6f', 'tests/structural_organization/test_oi10_r4c3p6f4b1_consumer_ledger.py': '03a449482fe2effd8d18a94d312accb21a58bced'}
 P10_2H1_MANIFEST = 'docs/audit-engine/AE-46-S1.28-P10.2h.1-Result-Retention-and-Export-Isolation-52067144667.json'
 P10_2H1_REPORT = 'docs/audit-engine/AE-46-S1.28-P10.2h.1-Result-Retention-and-Export-Isolation-52067144667.md'
 P10_2H1_ADDITIONS = {P10_2H1_MANIFEST, P10_2H1_REPORT}
-P10_2H1_BLOB = 'dfed9c320898d24301c1bfc84794d99699b38942'
-P10_2H1_SOURCES = ['audit_engine/semantic_audit/graph/analysis/memory.py', 'audit_engine/semantic_audit/graph/analysis/observations.py', 'audit_engine/semantic_audit/graph/analysis/results.py', 'tests/structural_organization/test_oi09_r4_3b_regression_scope.py', 'tests/structural_organization/test_oi10_p7_1a_constructor_census.py', 'tests/structural_organization/test_p8_2b_live_optional_public_service.py', 'tests/structural_organization/test_p8_2c_live_snap_public_service.py']
+P10_2H1_BLOB = '4ccedadd32ee41975e883ac65a8e905e41cbd1d7'
+P10_2H1_SOURCES = ['audit_engine/semantic_audit/graph/analysis/intent_capture.py', 'audit_engine/semantic_audit/graph/analysis/memory.py', 'audit_engine/semantic_audit/graph/analysis/observations.py', 'audit_engine/semantic_audit/graph/analysis/results.py', 'tests/structural_organization/test_f2b4_query_characterization.py', 'tests/structural_organization/test_f2b5_computational_characterization.py', 'tests/structural_organization/test_f2f1_witness_boundary.py', 'tests/structural_organization/test_f2g1_analyzer_binding.py', 'tests/structural_organization/test_f2g2_binding_contract.py', 'tests/structural_organization/test_f2g4_integration_boundary.py', 'tests/structural_organization/test_f2h1_public_operation_boundary.py', 'tests/structural_organization/test_f2h2_operation_contract.py', 'tests/structural_organization/test_f2h3_operation_bridge.py', 'tests/structural_organization/test_f2k6c1_current_conformance.py', 'tests/structural_organization/test_f2k6c2_mutation_conformance.py', 'tests/structural_organization/test_f2k6c3_consumer_conformance.py', 'tests/structural_organization/test_oi09_r2a_intent_roundtrip.py', 'tests/structural_organization/test_oi09_r2b1_legacy_binding.py', 'tests/structural_organization/test_oi09_r4_3b_regression_scope.py', 'tests/structural_organization/test_oi10_p7_1a_constructor_census.py', 'tests/structural_organization/test_oi10_r4c3p6e_migration_and_guards.py', 'tests/structural_organization/test_oi10_r4c3p6f4b1_consumer_ledger.py', 'tests/structural_organization/test_p8_2b_live_optional_public_service.py', 'tests/structural_organization/test_p8_2c_live_snap_public_service.py']
 EXPECTED_ENTRY_COUNT = 3089
 
 
@@ -7251,7 +7251,7 @@ def p9_2a_cache_transport(historical,current,capsule):
     assert set(capsule).isdisjoint(cache)
     assert all(blob_id(raw)==oid for oid,raw in capsule.items())
     missing={oid for p,mode,oid in historical if now.get(p)!=(mode,oid)}
-    assert missing==set(capsule)|set(cache)|set(p10_2h1_production())
+    assert missing==set(capsule)|set(cache)|set(p10_2h1_historical_objects(historical))
     return cache
 
 
@@ -10276,6 +10276,11 @@ def p10_2h1_prior(path):
     return (ROOT/path).read_bytes()
 
 
+def p10_2h1_historical_objects(rows):
+    wanted = {oid for _, _, oid in rows}
+    return {blob_id(b): b for b in p10_2h1_sources().values() if blob_id(b) in wanted}
+
+
 def p10_2h1_production():
     return {blob_id(raw):raw for path,raw in p10_2h1_sources().items()
             if path.startswith("audit_engine/")}
@@ -10386,12 +10391,16 @@ def test_p10_2h1_retention_correction(record_testsuite_property):
     assert m["accepted"]["github_run_id"] == "52067144667"
     assert receipt["prior_sha256"] == p10_2h_manifest()["previous"]["sha256"]
     assert receipt["C03"] == "RESULT_ALIAS_OPEN" and receipt["authority"] == "HOLD"
+    failed = m["failed_candidate"]
+    assert git_tree(restore_rows(rows, failed["changed_from_failed"], set())) == failed["tree"]
     for path,raw in p10_2h1_sources().items():
         assert current[path] == m["after"][path] != blob_id(raw)
         actual = (ROOT/path).read_bytes()
         compile(actual,path,"exec")
         if path.startswith("audit_engine/"):
-            assert set(p9_1_imports(actual,path)) == set(p9_1_imports(raw,path)) | {"copy"}
+            added = {"memory.py": {"copy", "enum", "functools"}, "observations.py": {"copy"},
+                     "results.py": {"copy"}, "intent_capture.py": set()}
+            assert set(p9_1_imports(actual,path)) == set(p9_1_imports(raw,path)) | added[Path(path).name]
         with pytest.raises(AssertionError):
             p10_2h1_predecessor_rows([[p,mode,"0"*40 if p == path else h] for p,mode,h in rows])
     outcomes = {}
@@ -10407,3 +10416,191 @@ def test_p10_2h1_retention_correction(record_testsuite_property):
         "memory":outcomes, "C03":"RESULT_ISOLATION_CORRECTED", "operational_publication":False,
         "qualification_status":receipt["qualification_status"], "residual_status":receipt["residual_status"],
         "other_residuals":receipt["other_residuals"], "OI10":"OPEN", "authority":"HOLD"}, sort_keys=True))
+
+
+def test_p10_2h2_typed_retries_and_capture(record_testsuite_property):
+    from dataclasses import replace
+    from unittest.mock import patch
+    from audit_engine.semantic_audit.graph.analysis.memory import GraphAnalysisMemory
+    from audit_engine.semantic_audit.graph.analysis.intent_capture import capture_analysis, IntentCaptureError
+    from audit_engine.semantic_audit.graph.queries import GraphQuery, QueryType
+    from audit_engine.semantic_audit.graph.service import SemanticGraphAnalysisService
+
+    query = GraphQuery("retry", QueryType.STRUCTURAL, ("A",))
+    _, graph = p10_2g_seed().checkout()
+    capture_analysis(graph, query)
+    original = GraphAnalysisMemory.get
+    def forged(memory, key):
+        value = original(memory, key)
+        value.evidence[0].provenance["edge_attributes"]["data"][0] = 1
+        return value
+    with patch.object(GraphAnalysisMemory, "get", forged):
+        with pytest.raises(IntentCaptureError) as refused:
+            capture_analysis(graph, query)
+        assert str(refused.value) == "private_memory_scope"
+    counts = {}
+    for route in ("reference", "networkx", "scipy"):
+        service = SemanticGraphAnalysisService(graph, traversal_backend=route)
+        try:
+            actual = service.analyze(query)
+            key = actual.analysis_id
+            prior = service.memory._entries[key]
+            with patch.object(type(actual), "to_dict", side_effect=AssertionError("retry export")):
+                service.memory.record(actual)
+            assert service.memory._entries[key] is prior
+            actual.evidence[0].provenance["edge_attributes"]["data"][0] = 1
+            with pytest.raises(ValueError):
+                service.memory.record(actual)
+            clean = service.memory.get(key)
+            assert clean.evidence[0].provenance["edge_attributes"]["data"][0] is True
+            count = 1
+            for field in ("metadata", "parameters"):
+                for left, right in ((True, 1), (1, 1.0), (-0.0, 0.0), ([1], (1,)), ([1, 2], [2, 1])):
+                    memory = GraphAnalysisMemory()
+                    def item(v):
+                        return replace(clean, **{field: {"nested": [v], "other": 0}})
+                    memory.record(item(left))
+                    entry = memory._entries[key]
+                    memory.record(replace(clean, **{field: {"other": 0, "nested": [left]}}))
+                    with pytest.raises(ValueError):
+                        memory.record(item(right))
+                    assert memory._entries[key] is entry
+                    assert repr(getattr(memory.get(key), field)["nested"][0]) == repr(left)
+                    count += 1
+            counts[route] = count
+        finally:
+            service.engine.close()
+    record_testsuite_property("p10_2h2_typed_retries", json.dumps(counts, sort_keys=True))
+
+
+def p10_2i_session(owner, route):
+    """Test-only pinned adjacency access. No public dispatch or result publication."""
+    from audit_engine.semantic_audit.graph.service import SemanticGraphAnalysisService
+    from graph_engine.model.versioned_snapshot import decode_graph
+    from graph_engine.contracts.traversal import TraversalDirection
+
+    snapshot = owner.capture()
+    trusted = decode_graph(snapshot.raw)
+    nodes = frozenset(node.node_id for node in trusted.nodes)
+    verify = p10_2b_guard(trusted)
+    service = SemanticGraphAnalysisService(decode_graph(snapshot.raw), traversal_backend=route,
+                                          verify_backend_parity=False)
+    adapter = service.engine.traversal_engine.adapter
+
+    def read(node, direction, relations=None, *, latest=False):
+        if node not in nodes:
+            raise ValueError("unknown node")
+        if latest and owner.capture() is not snapshot:
+            raise RuntimeError("stale admission")
+        rows = list(adapter.iter_adjacent_edge_occurrences(node, TraversalDirection(direction)))
+        verify(node, direction, rows)
+        answer = tuple(row.occurrence_id for row in rows
+                       if relations is None or row.relation_type in relations)
+        if latest and owner.capture() is not snapshot:
+            raise RuntimeError("stale completion")
+        return snapshot.version, answer
+
+    return read, service  # instrumentation handle for fault injection only
+
+
+def test_p10_2i_version_bound_rows(record_testsuite_property):
+    import sys
+    from dataclasses import replace
+    from unittest.mock import patch
+    from graph_engine.model import snapshot_integrity
+    from graph_engine.model.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge
+    from graph_engine.model.versioned_snapshot import SnapshotRegistry, encode_working_graph
+    from audit_engine.semantic_audit.graph.queries import GraphQuery, QueryType
+
+    costs = []
+    def measured(action):
+        hits = [0, 0]
+        def observe(frame, event, arg):
+            if event == "call":
+                if frame.f_code is snapshot_integrity.matches_witness.__code__:
+                    hits[0] += 1
+                elif frame.f_code is SemanticGraph.get_node.__code__:
+                    hits[1] += 1
+        previous = sys.getprofile()
+        try:
+            sys.setprofile(observe)
+            return action(), hits
+        finally:
+            sys.setprofile(previous)
+
+    for route in ("networkx", "scipy"):
+        for size, width in ((16, 1), (64, 1), (64, 128)):
+            graph = SemanticGraph([SemanticNode(str(i), "T") for i in range(size)], [
+                SemanticEdge(str(i), str((i+1) % size), "LINK", {"data": ["x"*width]})
+                for i in range(size)])
+            owner = SnapshotRegistry().open("ring", encode_working_graph(graph))
+            read, service = p10_2i_session(owner, route)
+            try:
+                for depth in (1, 4, 8):
+                    query = GraphQuery("ring"+str(depth), QueryType.DEPENDENCY, ("0",),
+                                       {"direction":"outgoing", "max_depth":depth, "relation_types":["LINK"]})
+                    result, native = measured(lambda: service.analyze(query))
+                    assert set(result.discovered_entities) == {str(i+1) for i in range(depth)}
+                    assert native[0] == (18+2*depth if route == "networkx" else 20)
+                    for repeat in range(2):
+                        rows, local = measured(lambda: [read(str(i), "outgoing", latest=True)
+                                                        for i in range(depth)])
+                        assert all(v is owner.capture().version and ids == (i,)
+                                   for i, (v, ids) in enumerate(rows))
+                        assert local == [0, 0]
+                    costs.append([route, size, width, depth, native, local])
+            finally:
+                service.engine.close()
+
+        graph = SemanticGraph([SemanticNode(k, "T") for k in "ABC"], [
+            SemanticEdge("A", "B", "LINK", {"v":[True]}), SemanticEdge("A", "B", "LINK"),
+            SemanticEdge("A", "A", "LOOP"), SemanticEdge("C", "A", "LINK")])
+        raw = encode_working_graph(graph)
+        owner = SnapshotRegistry().open("faults", raw)
+        read, service = p10_2i_session(owner, route)
+        try:
+            adapter = service.engine.traversal_engine.adapter
+            real = adapter.iter_adjacent_edge_occurrences
+            token, work = owner.checkout()
+            graph.edges[0].attributes["v"][0] = 1
+            work.edges[0].attributes["v"][0] = 1
+            assert sorted(read("A", "both")[1]) == [0, 1, 2, 3]
+            assert sorted(read("A", "incoming")[1]) == [2, 3]
+            assert read("A", "outgoing", {"LINK"})[1] == (0, 1)
+            assert read("A", "both", set())[1] == ()
+            with pytest.raises(ValueError):
+                read("missing", "both")
+            for fault in ("omit", "duplicate", "reverse", "data", "metadata", "ordinal"):
+                def damaged(node, side):
+                    rows = list(real(node, side))
+                    index = next(i for i, r in enumerate(rows) if r.occurrence_id == 0)
+                    if fault == "omit":
+                        return rows[:index]+rows[index+1:]
+                    if fault == "duplicate":
+                        return rows+[rows[index]]
+                    if fault == "reverse":
+                        return rows[::-1]
+                    edit = {"data":{"attributes":{"v":[1]}}, "metadata":{"metadata":{"m":1}},
+                            "ordinal":{"occurrence_id":False}}[fault]
+                    rows[index] = replace(rows[index], **edit)
+                    return rows
+                with patch.object(adapter, "iter_adjacent_edge_occurrences", damaged):
+                    with pytest.raises(RuntimeError):
+                        read("A", "outgoing", {"LOOP"})
+            def publish(node, side):
+                batch = list(real(node, side))
+                owner.commit(token, 1, encode_working_graph(work))
+                return batch
+            with patch.object(adapter, "iter_adjacent_edge_occurrences", publish):
+                with pytest.raises(RuntimeError) as err:
+                    read("A", "both", latest=True)
+                assert str(err.value) == "stale completion"
+            owner.commit(owner.capture().version, 2, raw)
+            assert read("A", "both")[0] is token
+            with pytest.raises(RuntimeError):
+                read("A", "both", latest=True)
+        finally:
+            service.engine.close()
+    record_testsuite_property("p10_2i_version_bound_rows", json.dumps({
+        "columns":["backend","nodes","payload_width","depth","service_matches_get_node","rows_matches_get_node"],
+        "cases":costs, "publication":"HOLD", "scope":"adapter rows only"}, sort_keys=True))

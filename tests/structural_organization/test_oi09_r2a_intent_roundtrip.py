@@ -134,7 +134,7 @@ def run(graph, query, plan, **options):
     assert trace == measured.expected_trace(query.query_type.value, 1)
     assert len(walks) == 1
     assert observed(plan, WalkArguments.from_observation(walks[0]["bound"]))
-    assert service.memory.get(result.analysis_id) is result
+    assert ((detached := service.memory.get(result.analysis_id)) is not result and detached == result)
     assert len(service.memory) == 1
     if plan["operation"] == "path":
         assert result.parameters["target_entity"] == plan["target"]

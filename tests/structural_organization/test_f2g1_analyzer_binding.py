@@ -39,7 +39,7 @@ def test_constructor_owned_graph_shared_traversal_and_service_memory():
     first = engine._analyzers.copy()
     result = service.analyze(query())
     assert result.discovered_entities == ("b",)
-    assert service.memory.get(result.analysis_id) is result
+    assert ((detached := service.memory.get(result.analysis_id)) is not result and detached == result)
     assert all(engine._analyzers[k] is v for k,v in first.items())
 
 
@@ -80,7 +80,7 @@ def test_foreign_graph_result_injection_characterizes_current_gap():
     with patch.object(analyzer, "analyze", return_value=foreign):
         published = engine.execute(request)
     assert published.graph_fingerprint == foreign.graph_fingerprint
-    assert engine.memory.get(published.analysis_id) is published
+    assert ((detached := engine.memory.get(published.analysis_id)) is not published and detached == published)
     assert published.evidence == foreign.evidence
 
 
@@ -94,7 +94,7 @@ def test_foreign_query_identity_injection_characterizes_current_gap():
         result = engine.execute(request)
     assert result.query_id == "other-query" and result.source_entities == ("b",)
     assert result.discovered_entities == ("c",)
-    assert engine.memory.get(result.analysis_id) is result
+    assert ((detached := engine.memory.get(result.analysis_id)) is not result and detached == result)
 
 
 def test_context_change_during_analysis_characterizes_current_binding():
@@ -113,7 +113,7 @@ def test_context_change_during_analysis_characterizes_current_binding():
     with patch.object(analyzer, "analyze", side_effect=change):
         result = engine.execute(request)
     assert result.semantic_context is second
-    assert engine.memory.get(result.analysis_id) is result
+    assert ((detached := engine.memory.get(result.analysis_id)) is not result and detached == result)
     assert result.analysis_id != engine_module.GraphAnalysisEngine(
         graph(), semantic_context=first).execute(request).analysis_id
 

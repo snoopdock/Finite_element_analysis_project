@@ -8,7 +8,9 @@ management beyond graph-fingerprint and optional semantic-context staleness chec
 from __future__ import annotations
 
 from copy import deepcopy
-from dataclasses import dataclass
+from dataclasses import dataclass, fields, is_dataclass
+from enum import Enum
+from functools import lru_cache
 
 from .results import GraphAnalysisResult
 
@@ -48,7 +50,9 @@ class GraphAnalysisMemory:
         # must leave the previous entry untouched.
         result = deepcopy(result)
         existing = self._entries.get(result.analysis_id)
-        if existing is not None and existing.result.to_dict() != result.to_dict():
+        if existing is not None:
+            if _same_content(existing.result, result):
+                return
             raise ValueError(
                 f"Analysis identity collision with different content: {result.analysis_id}"
             )
@@ -103,3 +107,43 @@ class GraphAnalysisMemory:
 # Compatibility alias for the former Audit Engine-specific public name.
 # The canonical implementation and ownership are GraphAnalysisMemory.
 AuditWorkingMemory = GraphAnalysisMemory
+
+
+@lru_cache(maxsize=32)
+def _field_names(record_type):
+    return tuple(field.name for field in fields(record_type))
+
+
+def _same_content(left, right):
+    """Compare detached analysis records without exporting two mutable trees.
+
+    Mapping order is immaterial. Sequence order, scalar types and the sign
+    of zero are significant. Unknown payload classes cannot prove a retry.
+    """
+    kind = type(left)
+    if kind is not type(right):
+        return False
+    if kind in (str, bool, int, type(None)) or isinstance(left, Enum):
+        return left == right
+    if kind is float:
+        return left == right and left.hex() == right.hex()
+    if kind is dict:
+        if len(left) != len(right) or not all(type(k) is str for k in right):
+            return False
+        for key, value in left.items():
+            if type(key) is not str or key not in right or not _same_content(value, right[key]):
+                return False
+        return True
+    if kind in (list, tuple):
+        if len(left) != len(right):
+            return False
+        for a, b in zip(left, right):
+            if not _same_content(a, b):
+                return False
+        return True
+    if is_dataclass(kind):
+        for name in _field_names(kind):
+            if not _same_content(getattr(left, name), getattr(right, name)):
+                return False
+        return True
+    return False
