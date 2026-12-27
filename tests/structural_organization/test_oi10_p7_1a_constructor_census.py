@@ -10691,19 +10691,65 @@ def test_p7_1d_31_missing_runtime_case_rejected():
     else:raise AssertionError("missing observed target accepted")
 
 
+P10_2K2_PROBE = "tests/structural_organization/test_oi10_r4c3p6f3_neutral_integrity.py"
+
+
+def p10_2k2_locations(before, live, cases):
+    """Translate only the two class locations used by the live observer."""
+    owner = "test_unsupported_capture_keeps_legacy_disposition"
+    names = {"DerivedGraph", "DerivedNode"}
+
+    def locate(raw):
+        functions = [n for n in ast.parse(raw).body if isinstance(n, ast.FunctionDef) and n.name == owner]
+        assert len(functions) == 1
+        fn = functions[0]
+        children = [n for n in ast.walk(fn) if isinstance(n, ast.ClassDef)]
+        assert len(children) == 2 and {n.name for n in children} == names
+        start = min([fn.lineno] + [n.lineno for n in fn.decorator_list])
+        return raw.splitlines(keepends=True)[start-1:fn.end_lineno], {n.name:n.lineno for n in children}
+
+    original, old_lines = locate(before)
+    current, lines = locate(live)
+    assert original == current
+    selected = [c for c in cases if c["path"] == P10_2K2_PROBE]
+    assert len(selected) == 2 and {c["name"] for c in selected} == names
+    for case in selected:
+        assert case["owner"] == owner and case["lane"] == "pytest"
+        assert case["line"] == old_lines[case["name"]]
+    return [dict(c, line=lines[c["name"]]) if c["path"] == P10_2K2_PROBE else c for c in cases]
+
+
+def p10_2k2_observer_cases(root, catalogs, files, objects, cases):
+    import test_f2b6_cumulative_extraction_gate as gate
+    assert Path(root).resolve() == ROOT.resolve()
+    observed = None
+    for fi in files:
+        path, blob, _ = catalogs[fi]
+        live = (root/path).read_bytes()
+        if path != P10_2K2_PROBE:
+            assert live == objects[blob], path
+            continue
+        assert observed is None and live == git(root, "show", "HEAD:" + path)
+        assert gate.blob_id(live) == gate.p10_2k1_manifest()["after"][path]
+        before = gate.p10_2k1_prior(path)
+        assert gate.blob_id(before) == blob and before == objects[blob]
+        observed = p10_2k2_locations(before, live, cases)
+    assert observed is not None
+    return observed
+
+
 def p7_1d_31_evidence(root,catalogs,residual_shards,objects):
     residual=[r for s in residual_shards for r in json.loads(decode_mutation_transport(json.loads(s)))]
     assert len(catalogs)==len(residual)==1465
     cases,nodes,files=p7_1d_31_material(catalogs,residual,objects)
     assert len(cases)==20 and len(nodes)==11 and len(files)==15
     assert Counter(c["lane"] for c in cases)=={"pytest":11,"direct":5,"mocked_external":2,"deferred_native":2}
-    # Verify actual working-tree source bytes as well as Git objects before imports.
-    for fi in files:
-        path,blob,_=catalogs[fi]
-        assert (root/path).read_bytes()==objects[blob]
+    # Keep historical locations in the receipt. Only the child observer
+    # needs the matching class coordinates in the verified working tree.
+    observer_cases = p10_2k2_observer_cases(root,catalogs,files,objects,cases)
     hashes=[triage_digest(v) for v in (catalogs,residual,cases,nodes)]
     assert hashes==['19f52c329c5e74f0985d745bc9df40822809ad9cc958a30bceb1e4181f10121e', 'aeb6cb1405e57e1e92eb6ecc1e148c9f1da3d7238acd36394763314a4d65bd92', 'bfd89fb8a0c1f7f5e9fbf0a7a654613ce03350b77db99fce9fd2f554374e246b', '417bbce1fdd4a25d2cd8d506140aa6c4963a39ea3d95103dc4ce04eb6458a934']
-    observed=p7_1d_31_probe(root,cases,nodes)
+    observed=p7_1d_31_probe(root,observer_cases,nodes)
     bykey=p7_1d_31_validate(cases,nodes,observed)
     casekey={(c["fi"],c["ci"]):c for c in cases}
     payload=[[*r[:2],[[n[0],n[1],casekey.get((fi,n[0])),bykey.get((fi,n[0]))] for n in r[2]]] for fi,r in enumerate(residual)]
@@ -16190,7 +16236,8 @@ def test_p7_3_4_consolidated_receipts(record_testsuite_property):
         "source_and_installed_equivalent":True,"wheel_builds_reused":True}
     assert p36_commitment("oi10_p7_3_3_installed_source_equivalence",json.dumps(accepted,sort_keys=True))==m["accepted_installed_receipt"]
     for path,oid in (m["runtime_pins"]|m["qualification_pins"]).items():
-        assert git(ROOT,"rev-parse","HEAD:"+path).decode().strip()==oid
+        # Verify current HEAD and working bytes, then the exact pilot input.
+        p10_2k1_source(path, oid)
     d=p36_load_manifest(ROOT);e=p13_load_manifest(ROOT);f=p71f3_load_manifest(ROOT)
     p2=p731_load(P7_2_CLOSURE_MANIFEST,P7_2_CLOSURE_SHA256,"ae46/p7.2/bounded-closure/v1")
     assert m["retained_counts"]=={"d":len(d["entries"]),"e":len(e["entries"]),

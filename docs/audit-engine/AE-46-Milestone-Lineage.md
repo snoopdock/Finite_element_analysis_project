@@ -499,3 +499,8 @@ P10.2j passed run 52122885326. The [correction](AE-46-S1.31-P10.2k-Typed-Native-
 ## P10.2k.1 — Historical reconciliation
 
 Run 52126821480 failed historical checks. The [source and evidence correction](AE-46-S1.32-P10.2k.1-Historical-Reconciliation-52126821480.md) preserves typed rejection and the old receipts separately. G3.0.115 pending. OI-10 remains open and optimization stays on hold.
+
+
+## P10.2k.2 — Transitive replay
+
+Run 52134356179 failed eight checks. The [replay correction](AE-46-S1.33-P10.2k.2-Transitive-Replay-52134356179.md) reconciles the two class locations and all 24 pilot pins. G3.0.115 pending. OI-10 remains open and optimization stays on hold.
