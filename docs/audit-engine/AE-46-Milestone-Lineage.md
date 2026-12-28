@@ -564,3 +564,8 @@ Manual 52234004833 passed 3,821 targeted and 60 engine cases. Run 52233969957 co
 ## P10.7a.1 — Dedicated fixture reconciliation
 
 Native 52237514531 passed 145 executions of 125 distinct cases. Manual 52237583171 failed one obsolete OI-09 check. P10.7a.1 awaits validation. [Report](AE-46-S1.45-P10.7a.1-Fixture-Reconciliation-52237583171.md). Authority remains on hold.
+
+
+## P10.7b — Paired audit diagnostics
+
+P10.7a.1 is committed at 7b5901e8bc4a. P10.7b prepares a 152-case reference and 153-case candidate. Both await CI. [Report](AE-46-S1.46-P10.7b-Paired-Audit-52233969957.md). Authority remains on hold.

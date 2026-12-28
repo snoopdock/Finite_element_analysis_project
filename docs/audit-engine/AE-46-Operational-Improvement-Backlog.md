@@ -2554,3 +2554,8 @@ OI-10 and OI-12 stay open. Track 1,098 structural failures, 27 errors, seven aud
 ## P10.7a.1 — Dedicated fixture reconciliation
 
 Keep generic nonpasses separate from native evidence. Check both the current and original identity at every dedicated fixture migration. [Report](AE-46-S1.45-P10.7a.1-Fixture-Reconciliation-52237583171.md). Authority remains on hold.
+
+
+## P10.7b — Paired audit diagnostics
+
+Keep scope translation, pilot limits, scripted discovery and recovery budget open until the seven failures and surrounding controls are verified. [Report](AE-46-S1.46-P10.7b-Paired-Audit-52233969957.md). Authority remains on hold.

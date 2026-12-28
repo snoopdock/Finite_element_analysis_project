@@ -1,0 +1,135 @@
+name: OI-10 P10.7b Paired Regression Diagnostics
+run-name: P10.7b audit and decision frame comparison
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      AE32D_CANDIDATE_SOURCE_ROOT: ${{ github.workspace }}/fixtures/candidate
+      AE32D_CASE_SOURCE_ROOT: ${{ github.workspace }}/fixtures/case
+      AE32D_EXTENDED_SOURCE_ROOT: ${{ github.workspace }}/fixtures/extended
+    steps:
+      - name: Checkout campaign
+        uses: actions/checkout@v4
+        with:
+          path: campaign
+          persist-credentials: false
+      - name: Checkout reference
+        uses: actions/checkout@v4
+        with:
+          ref: 7b5901e8bc4a1c34808148eca47b6804a3e17f7e
+          path: baseline
+          persist-credentials: false
+      - name: Checkout disposable evaluation copy
+        uses: actions/checkout@v4
+        with:
+          ref: 7b5901e8bc4a1c34808148eca47b6804a3e17f7e
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: afcb1cba064de6f3d680f6be3085a365c6687c7b
+          path: fixtures/candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: dd80be6e7a3e0a912beace92ce0fac446ea6ed61
+          path: fixtures/case
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c0d700c0a2599aabda8957f54e750a812ea2ef5d
+          path: fixtures/extended
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify inputs and prepare isolated comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+          test "$(git -C campaign rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C fixtures/candidate rev-parse 'HEAD^{tree}')" = 5c9698d05a3ca3b6ded1f8f3fad5b6a902220c6a
+          test "$(git -C fixtures/case rev-parse 'HEAD^{tree}')" = 592378024c64b1cb3da7c91126a2d59a6e99d606
+          test "$(git -C fixtures/extended rev-parse 'HEAD^{tree}')" = a1ea7a4c1373851975430be417236bccae06982c
+          for arm in baseline candidate; do
+            test "$(git -C "$arm" rev-parse 'HEAD^{tree}')" = 48c50202e369aed4b950c1972d4670f3823346d4
+            test -z "$(git -C "$arm" status --porcelain)"
+          done
+          cp campaign/docs/audit-engine/AE-46-S1.46-P10.7b-Paired-Audit-52233969957.json results/manifest.json
+          patch="$GITHUB_WORKSPACE/campaign/docs/audit-engine/regression-campaign/p107b.patch"
+          echo "bf233d884d3f6ed601656c4f886cadf5b98367713385f2a72793804765244939  $patch" | sha256sum -c -
+          git -C candidate apply --check "$patch"
+          git -C candidate apply "$patch"
+          python -m pip install -r baseline/requirements.txt 'jsonschema>=4.20,<5'
+          python -m pip check
+          python -m pip freeze --all > results/dependencies.txt
+      - name: Compare exact failures and surrounding contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os, subprocess, sys
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          out = Path("results").resolve()
+          manifest = json.loads((out/"manifest.json").read_bytes())
+          def require(condition, message):
+              if not condition:
+                  raise RuntimeError(message)
+          def verify(arm, index):
+              for path, hashes in manifest["pins"].items():
+                  require(hashlib.sha256((arm/path).read_bytes()).hexdigest() == hashes[index], path)
+              changed = subprocess.check_output(["git","diff","--name-only"],cwd=arm,text=True)
+              require(set(changed.splitlines()) == (set(manifest["pins"]) if index else set()), "unexpected diff")
+          reports = []
+          for i,label in enumerate(("baseline","candidate")):
+              arm = Path(label)
+              verify(arm,i)
+              xml = out/(label+".xml")
+              with (out/(label+".log")).open("wb") as stream:
+                  result = subprocess.run([sys.executable,"-m","pytest",*manifest["modules"],"-vv","-ra",
+                      "--tb=short","-o","junit_family=xunit1","--junitxml",str(xml)], cwd=arm,
+                      stdout=stream,stderr=subprocess.STDOUT,timeout=900)
+              verify(arm,i)
+              require(result.returncode in (0,1), "collection or runner failure")
+              rows = {}
+              for case in ET.parse(xml).iter("testcase"):
+                  key = "::".join([case.attrib[k] for k in ("file","classname","name")])
+                  require(key not in rows, "duplicate case")
+                  rows[key] = next((k for k in ("failure","error","skipped") if case.find(k) is not None),"pass")
+              require(rows and {k.split("::")[0] for k in rows} == set(manifest["modules"]), "missing module")
+              reports.append(rows)
+              (out/(label+".json")).write_text(json.dumps(rows,sort_keys=True,indent=2))
+              print(label, len(rows), [k for k,v in rows.items() if v != "pass"], flush=True)
+              require(result.returncode == int("failure" in rows.values()), "inconsistent exit")
+          before,after = reports
+          require(sorted(before) == manifest["identities"], "historical collection drift")
+          guard = manifest["guard"]
+          require(set(after) == set(before) | {guard} and guard not in before,"identity drift")
+          require({k for k,v in before.items() if v=="failure"} == set(manifest["failures"]),"baseline drift")
+          require(set(before.values()) == {"pass","failure"} and set(after.values()) == {"pass"},"unresolved cases")
+          print("Seven previous failures recovered and coverage controls passed. No deployment.")
+          PY
+      - name: Preserve both results
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p results
+          echo "$GITHUB_SHA" > results/campaign.txt
+          cd results
+          sha256sum -- *.txt *.json *.log *.xml > SHA256SUMS || exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p107b-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
