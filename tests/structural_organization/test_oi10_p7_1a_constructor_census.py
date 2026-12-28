@@ -17331,7 +17331,15 @@ def test_p8_0_pinned_architecture_inventory(tmp_path,monkeypatch,record_testsuit
     roots=sorted({i.split(".")[0] for r in g.values() for i in r["imports"]})
     assert roots==m["graph_import_roots"]
     importers=sorted(k for k,r in a.items() if any(i.split(".")[0]=="graph_engine" for i in r["imports"]))
-    assert importers==m["direct_audit_importers"]
+    session = "audit_engine/semantic_audit/evolution/reconciliation.py"
+    assert session not in m["direct_audit_importers"]
+    assert importers == sorted(m["direct_audit_importers"] + [session])
+    assert [i for i in a[session]["imports"] if i.split(".")[0] == "graph_engine"] == [
+        "graph_engine.model.versioned_snapshot"]
+    assert sorted(c[2] for c in a[session]["call_candidates"]) == [
+        "decode_graph", "encode_working_graph", "encode_working_graph"]
+    historical = p80_scan(gate.p10_3a_prior(session), session)
+    assert not any(i.split(".")[0] == "graph_engine" for i in historical["imports"])
     control=p80_scan("from graph_engine.model import semantic_graph as g\ng.Graph()\ng = other\ng.Graph()\ngetattr(g, name)()", "audit_engine/example.py")
     assert len(control["call_candidates"])==2 and len(control["dynamic_candidates"])==2
     record_testsuite_property("p8_0_architecture_inventory",json.dumps({

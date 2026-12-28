@@ -2938,3 +2938,8 @@ Resolve the C04 replay and currentness gaps before production adoption. Group C0
 ## P10.3a — Ordered analysis reconciliation
 
 C04 now has an opt-in implementation. Assess adoption separately and carry ordered scope, exact intent and failure isolation into C05–06 publication and decoding. [Correction report](AE-46-S1.38-P10.3a-Ordered-Reconciliation-52162450225.md). G3.0.115 pending.
+
+
+## P10.3b and P10.4 — Consumers and publication
+
+P10.4 starts with local C05–06 publication and decoding qualification. Production adoption, durable directory sync, writer coordination and authority remain pending. [Correction and pilot](AE-46-S1.39-P10.3b-Consumer-Correction-and-P10.4-Publication-52208870558.md). Awaiting G3.0.115.

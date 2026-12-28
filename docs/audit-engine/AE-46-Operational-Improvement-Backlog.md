@@ -2519,3 +2519,8 @@ OI-09/OI-10 remain open. Track order-only PATH evidence drift, absent versus emp
 ## P10.3a — Ordered analysis reconciliation
 
 OI-09/OI-10 remain open for legacy migration. Opt-in sessions bind original filters, ordered snapshots and explicit context. Default single-source IMPACT refreshes directly. No publication authority. [Correction report](AE-46-S1.38-P10.3a-Ordered-Reconciliation-52162450225.md). G3.0.115 pending.
+
+
+## P10.3b and P10.4 — Consumers and publication
+
+OI-09, OI-10 and OI-12 stay open. Check both query and graph importer inventories on each consumer change. Direct JSON writes still lack guaranteed atomic recovery. [Correction and pilot](AE-46-S1.39-P10.3b-Consumer-Correction-and-P10.4-Publication-52208870558.md). Awaiting G3.0.115.

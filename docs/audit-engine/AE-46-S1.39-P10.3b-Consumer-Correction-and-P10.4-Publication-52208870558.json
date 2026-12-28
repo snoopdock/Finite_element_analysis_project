@@ -1,0 +1,90 @@
+{
+  "after": {
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py": "b30a0548e564e44155d5ad23c4dff7b629509ce6",
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "a3c8dcb69a8cc240b1af96874d207d802d2e9fb1"
+  },
+  "archive_sha256": "7153436ac9cd10f521771f7eef06d14b92d0bba77f03fe54c69ca95ea5b6b730",
+  "artifact": 18015558251,
+  "authority": "HOLD",
+  "edits": {
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py": [
+      "        assert {p for p,r in rows.items() if r.get(\"target_imports\") and not p.startswith(\"tests/\")} == module.EXPECTED_RUNTIME|module.EXPECTED_TOOLS|{\"audit_engine/semantic_audit/graph/analysis/intent_capture.py\",\"audit_engine/semantic_audit/evolution/legacy_intent.py\",\"tools/qualify_oi09_r4_1_installed.py\"}",
+      "        session = \"audit_engine/semantic_audit/evolution/reconciliation.py\"\n        assert direct[session] == [\"GraphQuery\", \"QueryType\"]\n        assert {i[\"module\"] for i in rows[session][\"target_imports\"]} == {module.PREFIX}\n        assert {p for p,r in rows.items() if r.get(\"target_imports\") and not p.startswith(\"tests/\")} == module.EXPECTED_RUNTIME|module.EXPECTED_TOOLS|{session,\"audit_engine/semantic_audit/graph/analysis/intent_capture.py\",\"audit_engine/semantic_audit/evolution/legacy_intent.py\",\"tools/qualify_oi09_r4_1_installed.py\"}"
+    ],
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": [
+      "    assert importers==m[\"direct_audit_importers\"]",
+      "    session = \"audit_engine/semantic_audit/evolution/reconciliation.py\"\n    assert session not in m[\"direct_audit_importers\"]\n    assert importers == sorted(m[\"direct_audit_importers\"] + [session])\n    assert [i for i in a[session][\"imports\"] if i.split(\".\")[0] == \"graph_engine\"] == [\n        \"graph_engine.model.versioned_snapshot\"]\n    assert sorted(c[2] for c in a[session][\"call_candidates\"]) == [\n        \"decode_graph\", \"encode_working_graph\", \"encode_working_graph\"]\n    historical = p80_scan(gate.p10_3a_prior(session), session)\n    assert not any(i.split(\".\")[0] == \"graph_engine\" for i in historical[\"imports\"])"
+    ]
+  },
+  "expected": [
+    3816,
+    60,
+    3111,
+    3038
+  ],
+  "failed": {
+    "bundle_sha256": "3270eeb558a09735a6b03e76df7ba467dd5b428dcc08db51fd726f439260390d",
+    "byte_size": 32201604,
+    "engine_commit_sha": "350421041110a4fb9e6c872d79f71093102b9fc7",
+    "github_run_attempt": "1",
+    "github_run_id": "52208870558",
+    "report_sha256": "86b31175e224f17563ad3d5eceaad8092edb173667be20805da40d28be20c467",
+    "schema_version": "validation-evidence-cas-receipt/v1",
+    "source_commit_sha": "a659a6f7531a6d856f966da0a8476f7d4c3a3da5",
+    "source_profile_id": "G3.0.115"
+  },
+  "originals": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "353cd4973e0e290fa17c051e2cf32f2ddd4aa357",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "3936e9700ad92a0378b99316c6c2b5d7e2937e35",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "5e805440dd5186ec71ceb391aef7302132740966",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "80322916774b599a69f22e69fe2df19acdea4e9d",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py": "164088440d23efb9219ab8763c5318ef390ce948",
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "3b76fd85e50569b9ff59e998114fe4bf49843c80"
+  },
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      81711,
+      "29baf88e4ecd24a54f3a40d206d99567a12997ac5d55a708507e637a4b458028",
+      "10e14417e691513089fba61b382569179f58a0ca979e1599b22127694064e534"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      778013,
+      "e41ee8890b6434d1061d30f12047ed0395600d925e841ead8d828d7f6cba4749",
+      "4b0a5d2292e4515bde6b99fec62ef4c994539f0aad163046c6084ad8d9823946"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      604359,
+      "8824ef31d9597bb187d055a292e0d97d3233b11996c25a67fd17aade4c755f7d",
+      "ca44f0ab7732ecada2c1416d5d896f071665819333f82d256d609d9a0a579246"
+    ]
+  },
+  "previous": {
+    "OI10": "OPEN",
+    "accepted": {
+      "bundle_sha256": "0aff5ceee9bba507e358b02a37ba0694b82be938ae41141a31cc21b183d41b95",
+      "byte_size": 32487054,
+      "engine_commit_sha": "350421041110a4fb9e6c872d79f71093102b9fc7",
+      "github_run_attempt": "1",
+      "github_run_id": "52162450225",
+      "report_sha256": "eb191d2cb6e4d2396a0a8b8152b17eb6a03b857f54bf624d5fa9311ba4dde448",
+      "schema_version": "validation-evidence-cas-receipt/v1",
+      "source_commit_sha": "f37c8210410038c881ebd3541f140b4a49a29b30",
+      "source_profile_id": "G3.0.115"
+    },
+    "authority": "HOLD",
+    "controls": {
+      "detached_query": true,
+      "post_compute_drift_refused": true,
+      "prior_survived_failure": true,
+      "reentry_refused": true,
+      "retry_without_execution": true,
+      "unsupported_refused": true
+    },
+    "current_tree": "cde2fd847b7ffb5af8bfb288015eee914cdf0ac1",
+    "default_changed": false,
+    "source": "a659a6f7531a6d856f966da0a8476f7d4c3a3da5"
+  },
+  "report": "3daa315834ed7f9431772cecbff4813d8d44edfc",
+  "schema": "ae46/p10.3b-4/v1",
+  "session": "5711411518bc1362293256945a184503fc482247"
+}
