@@ -624,3 +624,8 @@ C09.1 starts at 1362318e24a5. Reconciled all 9,801 archived node IDs from 20 bat
 ## C09.1 correction and C09.2–3 execution
 
 Run 52324552668 failed one of 3,837 targeted tests. The extra identity was the sole P10.7d paired addition. Corrected collection expects 9,818 combined and 5,981 deferred. [Report](AE-46-S1.57-C09-Collection-Correction-and-Execution.md). Authority remains on hold.
+
+
+## C09.4 — Bounded interaction comparison
+
+52353693698 confirmed 9,818 identities. 52364800049 recorded 9,817 JUnit results and a timeout. 52364879761 passed 11 of 14 jobs. The three public jobs rejected a stale source pin. [Report](AE-46-S1.58-C09-Regression-Review-and-Interactions.md). Authority remains on hold.

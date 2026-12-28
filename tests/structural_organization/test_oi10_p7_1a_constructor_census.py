@@ -478,7 +478,7 @@ alias(a, b)
         raise AssertionError("parse failure must not be silently omitted")
 
 
-P102H1_NATIVE_TESTS = {'tests/structural_organization/test_p8_2b_live_optional_public_service.py': '557029f1a8de7228c3025be80c5ade608686cb5a', 'tests/structural_organization/test_p8_2c_live_snap_public_service.py': '8829db76e9c73467b5f5ffc852f877dfd88c7139'}
+P102H1_NATIVE_TESTS = {'tests/structural_organization/test_p8_2b_live_optional_public_service.py': '7f2c418b92ae3712c2a9a6e59d9b741e26207978', 'tests/structural_organization/test_p8_2c_live_snap_public_service.py': '8829db76e9c73467b5f5ffc852f877dfd88c7139'}
 
 
 def test_p7_1b_pinned_mutation_census(record_testsuite_property):

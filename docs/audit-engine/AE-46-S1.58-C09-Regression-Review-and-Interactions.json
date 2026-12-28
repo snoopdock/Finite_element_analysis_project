@@ -1,0 +1,447 @@
+{
+  "after": {
+    ".github/workflows/oi10_r4c3_p6f5a_native_supplement.yml": "596ebffad127475fc981845e918b02f278e04309",
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "b5bb54051845e4ea772fbb34609e9cffba0ae7e0",
+    "tests/structural_organization/test_p8_2b_live_optional_public_service.py": "7f2c418b92ae3712c2a9a6e59d9b741e26207978"
+  },
+  "authority": "HOLD",
+  "evidence": {
+    "p106-after": {
+      "count": 381,
+      "id": 18079916415,
+      "outcomes": {
+        "failure": 6,
+        "pass": 297,
+        "skipped": 78
+      },
+      "seconds": 32.724,
+      "sha256": "45f83e863d02903a2ad7bee71cd6fc21332d7a8cc8137806268e9036c04106f7",
+      "status": "failed"
+    },
+    "p106-assurance-1": {
+      "count": 176,
+      "id": 18080415147,
+      "outcomes": {
+        "pass": 176
+      },
+      "seconds": 5.475,
+      "sha256": "745f667d7617a9e6f8a4dad8ae26ff3c7c559f690831ebf7c53fdec522f4ee14",
+      "status": "passed"
+    },
+    "p106-assurance-2": {
+      "count": 294,
+      "id": 18078083440,
+      "outcomes": {
+        "pass": 294
+      },
+      "seconds": 7.278,
+      "sha256": "ac389be3ed6d5d7963bec7bba0fe8723fa989ead5ed934b3d77aa161c483b3cb",
+      "status": "passed"
+    },
+    "p106-audit-1": {
+      "count": 678,
+      "id": 18078407941,
+      "outcomes": {
+        "pass": 678
+      },
+      "seconds": 57.476,
+      "sha256": "447e4a6008eff356605026145a29ad03b9281ec3d2ca0d55e9ca045bc9c2d306",
+      "status": "passed"
+    },
+    "p106-audit-2": {
+      "count": 648,
+      "id": 18078403256,
+      "outcomes": {
+        "pass": 648
+      },
+      "seconds": 8.032,
+      "sha256": "50960273296de3c2258522b47d0af51c8c732037c6db098be96903c975bc2d50",
+      "status": "passed"
+    },
+    "p106-audit-3": {
+      "count": 313,
+      "id": 18078882868,
+      "outcomes": {
+        "pass": 313
+      },
+      "seconds": 12.04,
+      "sha256": "c36ee16949c55edac82bf5f343988375eae31354c0d853793df8a4ab1ba684cd",
+      "status": "passed"
+    },
+    "p106-before": {
+      "count": 343,
+      "id": 18079132850,
+      "outcomes": {
+        "pass": 340,
+        "skipped": 3
+      },
+      "seconds": 109.95,
+      "sha256": "24f9baadc8b09e89f91f01169fc72ccf8cc29a1c4c5c9e8c189ab3cc532f2925",
+      "status": "passed"
+    },
+    "p106-graph-1": {
+      "count": 572,
+      "id": 18079651131,
+      "outcomes": {
+        "pass": 567,
+        "skipped": 5
+      },
+      "seconds": 17.244,
+      "sha256": "d13a5a9d0862d8d7d73c344768a0b74d63cd5fb8780e31eaabaab6028ce2ac50",
+      "status": "passed"
+    },
+    "p106-graph-3": {
+      "count": 574,
+      "id": 18079705984,
+      "outcomes": {
+        "pass": 572,
+        "skipped": 2
+      },
+      "seconds": 20.409,
+      "sha256": "52356e602e8af2f21c85fb2db001a8c07f15fea173f5e3c1ce35dfa8060a8f58",
+      "status": "passed"
+    },
+    "p106-graph-tool": {
+      "count": 1,
+      "id": 18078847519,
+      "outcomes": {
+        "skipped": 1
+      },
+      "seconds": 0.314,
+      "sha256": "b25fba0dba8cb7d7b17892e5879a39b1293b3ef73ff3fecb8cfc4491d646efed",
+      "status": "all_cases_skipped"
+    },
+    "p106-igraph": {
+      "count": 1,
+      "id": 18078948971,
+      "outcomes": {
+        "pass": 1
+      },
+      "seconds": 372.522,
+      "sha256": "b03d9161b4395842ed01b91326ad7fef6aa450fbcc0cb882507cdbc94bd64666",
+      "status": "passed"
+    },
+    "p106-networkx": {
+      "count": 1,
+      "id": 18078629051,
+      "seconds": 600.002,
+      "sha256": "609c724a16b0f86c85a6fd0191e1c7bc17940fd29fe16d41e3b50d6ca4ab24c2",
+      "status": "timeout"
+    },
+    "p106-root-1": {
+      "count": 220,
+      "id": 18077904021,
+      "outcomes": {
+        "pass": 220
+      },
+      "seconds": 2.017,
+      "sha256": "e0c2038f0cf99e3bf16ff1644952a2433bce19d24a5c200fc8547a3a051e1075",
+      "status": "passed"
+    },
+    "p106-root-2": {
+      "count": 144,
+      "id": 18080175161,
+      "outcomes": {
+        "pass": 144
+      },
+      "seconds": 0.668,
+      "sha256": "fdb75f6417f6b1c860b3e4060d61bc339c462a93b12f569bc0c67d564a74b825",
+      "status": "passed"
+    },
+    "p106-root-3": {
+      "count": 159,
+      "id": 18077254965,
+      "outcomes": {
+        "pass": 155,
+        "skipped": 4
+      },
+      "seconds": 1.067,
+      "sha256": "4c844defe34dbd358ebf0401970948dc38783b392a9a7c4020b65c0f046e8044",
+      "status": "passed"
+    },
+    "p106-scipy": {
+      "count": 1,
+      "id": 18079253490,
+      "outcomes": {
+        "pass": 1
+      },
+      "seconds": 383.589,
+      "sha256": "bd2b1405590c66a691a964b66ca0651ff9a40287b1d656a314bc43fce4715575",
+      "status": "passed"
+    },
+    "p106-snap": {
+      "count": 1,
+      "id": 18077424578,
+      "outcomes": {
+        "skipped": 1
+      },
+      "seconds": 0.315,
+      "sha256": "8fa8d694bcebfd6f5434f3028f03ba0246aa9e98da4621b4ec021f4e8e07e3b2",
+      "status": "all_cases_skipped"
+    },
+    "p106-structure-1": {
+      "count": 271,
+      "id": 18078493358,
+      "outcomes": {
+        "error": 2,
+        "failure": 37,
+        "pass": 232
+      },
+      "seconds": 60.758,
+      "sha256": "946d1b1cd5a1197bc29ae97af2563ad7c03a32bb412703f42f3df9c9a6b27f64",
+      "status": "failed"
+    },
+    "p106-structure-2": {
+      "count": 1203,
+      "id": 18079226932,
+      "outcomes": {
+        "error": 25,
+        "failure": 1061,
+        "pass": 24,
+        "skipped": 93
+      },
+      "seconds": 63.609,
+      "sha256": "84b5b4f59d5f7d2e12c4c47b8c5227f23db80265a5035deb9a08bed275d9d740",
+      "status": "failed"
+    },
+    "p106-targeted": {
+      "count": 3837,
+      "id": 18079483131,
+      "outcomes": {
+        "pass": 3837
+      },
+      "seconds": 759.429,
+      "sha256": "ebd9337b9402342c4d7c407fa281bc33be59b7011e9199108a470e9693fa9b5a",
+      "status": "passed"
+    },
+    "p107a-native-graph-tool-g4": {
+      "count": 15,
+      "id": 18080420007,
+      "outcomes": {
+        "pass": 15
+      },
+      "seconds": 0.765,
+      "sha256": "942f8950bfaec66927cdb0d71a2cfca0b057b410f5b6bd35277e89978fe676d0",
+      "status": "passed"
+    },
+    "p107a-native-graph-tool-legacy": {
+      "count": 3,
+      "id": 18078118210,
+      "outcomes": {
+        "pass": 3
+      },
+      "seconds": 0.916,
+      "sha256": "4ce507a281f2d0668bbf59dd9d641619b79cc1f1bfc310d561e28ddeb6fca17e",
+      "status": "passed"
+    },
+    "p107a-native-graph-tool-repository": {
+      "count": 1,
+      "id": 18080745738,
+      "outcomes": {
+        "pass": 1
+      },
+      "seconds": 463.772,
+      "sha256": "90275dd31e822f26b40076808ff7e55bd1a590cef59ed3ec906fdc12edd3e89f",
+      "status": "passed"
+    },
+    "p107a-native-graph-tool-task": {
+      "count": 23,
+      "id": 18079381603,
+      "outcomes": {
+        "pass": 23
+      },
+      "seconds": 7.229,
+      "sha256": "bad68b9041472cffb68bd5545df14b679c15f3acdc08576b302c7aedf7375ad2",
+      "status": "passed"
+    },
+    "p107a-native-snap-allocation": {
+      "count": 1,
+      "id": 18077449920,
+      "outcomes": {
+        "pass": 1
+      },
+      "seconds": 5.526,
+      "sha256": "cfa0f32297ae6b5bf426ec531733a7253dec031c3d6004a825023de0ee0fc1db",
+      "status": "passed"
+    },
+    "p107a-native-snap-g4": {
+      "count": 17,
+      "id": 18079666279,
+      "outcomes": {
+        "pass": 17
+      },
+      "seconds": 18.361,
+      "sha256": "192f5ad50925aa35e7f36f119b10148c25d1063fb6c3b48ef584fca8f60e4c57",
+      "status": "passed"
+    },
+    "p107a-native-snap-repository": {
+      "count": 1,
+      "id": 18078669778,
+      "outcomes": {
+        "pass": 1
+      },
+      "seconds": 559.12,
+      "sha256": "f488ac82a55fe3a0d8985ca3e1ef77158a74266ed5fced5c9809198c5497e30d",
+      "status": "passed"
+    },
+    "p107a-native-snap-task": {
+      "count": 23,
+      "id": 18079786756,
+      "outcomes": {
+        "pass": 23
+      },
+      "seconds": 43.5,
+      "sha256": "ec8f4e56a482bccf443b7c3850bf9fda10ebd7d64ed827900c7d5569e94b86ea",
+      "status": "passed"
+    },
+    "p107g-publication": {
+      "id": 18079102794,
+      "outcomes": {
+        "pass": 5
+      },
+      "sha256": "40f3ccfdb23947ba68a240e025e7bcfca7ede4731e307d3902ad092926544fc5"
+    },
+    "p107g-windows": {
+      "id": 18079451280,
+      "outcomes": {
+        "pass": 2
+      },
+      "sha256": "d5d442fc8871300f034e87040222c2d237afd179992e0e3198de7123b736d221"
+    },
+    "p107h-snap": {
+      "id": 18077924107,
+      "receipt": {
+        "attempt": "1",
+        "closure": false,
+        "image": "sha256:07153693ae2b7f8eee72932fbac14c8a8e7032629f6cfc566e81dd2c556d5c99",
+        "original_pass_credit": 0,
+        "run": "52364879761",
+        "source": "99677ffe1a36608a932f4155f3c8b884905c118b",
+        "successors": [
+          "gb011",
+          "e83",
+          "e85"
+        ],
+        "tree": "06ec11a4aff48e041f5cefd10e8a1176fc10407f"
+      },
+      "sha256": "ad83a7b436384fa92083491b7f0bad3ca99f25f8ad57c7432717a76820be9678"
+    },
+    "p8-2b-graph-tool": {
+      "id": 18078058421,
+      "outcomes": {
+        "error": 20
+      },
+      "sha256": "edfce808bff0862b1d66cfd78a8c6500cae7c4b3beba2aa05def42c8f0765ea6"
+    },
+    "p8-2b-igraph": {
+      "id": 18076794950,
+      "outcomes": {
+        "error": 20
+      },
+      "sha256": "53a33e787ab2129239813b5a7baa57f2b6322be5f533a7d1d49f0654e05550a1"
+    },
+    "p8-2c-snap": {
+      "id": 18078183169,
+      "outcomes": {
+        "error": 21
+      },
+      "sha256": "00eda25826924fdaa9b74780d50a72beebcc7608e3760d548e888a76004f285f"
+    }
+  },
+  "expected": [
+    3837,
+    60,
+    3154,
+    3059
+  ],
+  "fixture": "tests/structural_organization/test_p8_2b_live_optional_public_service.py",
+  "insert": "    # C09.3 confirmed the P10.7d decision-frame adoption.\n    revised[\"audit_engine/semantic_audit/ae32c/graph_rule_engine.py\"] = \"f494ada213444c1ce9b348e77d246d2d1f82a119\"\n",
+  "interactions": {
+    "counts": {
+      "tests/semantic_audit_orchestration/test_adaptive_session.py": 7,
+      "tests/semantic_graph/test_ae32c_decision_frame.py": 3,
+      "tests/semantic_graph/test_ae32c_publication.py": 8,
+      "tests/semantic_graph/test_analysis_serialization.py": 2,
+      "tests/semantic_graph/test_e82_networkx_traversal_backend.py": 42,
+      "tests/semantic_graph/test_m7518_qualification_reconciliation_store.py": 23,
+      "tests/semantic_graph/test_m7519_qualification_reconciliation_currentness.py": 10,
+      "tests/semantic_graph/test_snap_worker_adapter.py": 15,
+      "tests/semantic_graph/test_snap_worker_stream_protocol.py": 18,
+      "tests/semantic_graph_evolution/test_snapshots.py": 6
+    },
+    "identities": {
+      "tests/semantic_audit_orchestration/test_adaptive_session.py": "4fc69a2ba40e817f301956ee1bef137ade45fdebad61fea620aceaa50a058b00",
+      "tests/semantic_graph/test_ae32c_decision_frame.py": "efa5923e64ef7a9f6fb3794cad260e4663409a4f60949d86d8d8a9cbe97311cf",
+      "tests/semantic_graph/test_ae32c_publication.py": "21daff2a2eb64352b89db0f922d8e905442e889847cc660cbd2f5a77a175a733",
+      "tests/semantic_graph/test_analysis_serialization.py": "1241ea280d5e7d779f7d17d42b9a0d8510ead2bdb351f9685727d37406f3b65f",
+      "tests/semantic_graph/test_e82_networkx_traversal_backend.py": "599cf8d449e66c4233a75e675b5ebf51fa2e9d6b08947bdab0cd64608888358a",
+      "tests/semantic_graph/test_m7518_qualification_reconciliation_store.py": "6ec27484e12bf418e07cd11721cbc0fe1965a1850f87e89b741b2b50e3733214",
+      "tests/semantic_graph/test_m7519_qualification_reconciliation_currentness.py": "31bdca873879c17cbe24208500a5ff7dde19f2ad3e28114554706b9b37760e84",
+      "tests/semantic_graph/test_snap_worker_adapter.py": "04364e3c96e6eba3936980617f71e84993d233b7cc19356d04adc517145f7066",
+      "tests/semantic_graph/test_snap_worker_stream_protocol.py": "f36f4f4a2e3039d5e267de07304bb124f0b4e33cc841430dd533f0ec55d48812",
+      "tests/semantic_graph_evolution/test_snapshots.py": "564642fe4537f28125a64e4a83e838ba40966629544fb9b832395329b904a8f2"
+    },
+    "modules": [
+      "tests/semantic_audit_orchestration/test_adaptive_session.py",
+      "tests/semantic_graph/test_e82_networkx_traversal_backend.py",
+      "tests/semantic_graph/test_ae32c_decision_frame.py",
+      "tests/semantic_graph/test_ae32c_publication.py",
+      "tests/semantic_graph/test_snap_worker_adapter.py",
+      "tests/semantic_graph/test_snap_worker_stream_protocol.py",
+      "tests/semantic_graph/test_analysis_serialization.py",
+      "tests/semantic_graph_evolution/test_snapshots.py",
+      "tests/semantic_graph/test_m7518_qualification_reconciliation_store.py",
+      "tests/semantic_graph/test_m7519_qualification_reconciliation_currentness.py"
+    ],
+    "source": "99677ffe1a36608a932f4155f3c8b884905c118b",
+    "tree": "06ec11a4aff48e041f5cefd10e8a1176fc10407f"
+  },
+  "native": ".github/workflows/oi10_r4c3_p6f5a_native_supplement.yml",
+  "native_prefix": 41676,
+  "originals": {
+    ".github/workflows/oi10_r4c3_p6f5a_native_supplement.yml": "96baa316ed1fccc6c59264ce9e358619165c9376",
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "d26f683bed85e1d895011deeb2d0f1b4dc18e151",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "57ba1ea22b5775eab98d9f3890906012a2c9543e",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "104102f58f1583b442f240884f1571dbd7bffb50",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "9475af469fb5768681b2c8070880b895227ae7cd",
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "4dbace3f7529f6c4c96f5dd2b4e4ea68599bcbcd",
+    "tests/structural_organization/test_p8_2b_live_optional_public_service.py": "557029f1a8de7228c3025be80c5ade608686cb5a"
+  },
+  "outcome_sha256": "b073a75c1ad8d7a4f1cc9de487d5b2e18065373197f414d8d6b72d2fd5d4ecc6",
+  "outcomes": {
+    "error": 27,
+    "failure": 1104,
+    "pass": 8499,
+    "skipped": 187
+  },
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      87388,
+      "0e7235e6806c051580d79da93878c692a13eb1e19e5022187d4a6da4f223aac9",
+      "63c9777dc1b0161700385595ccb39ff4dee2b9b600db46f610eef50d8cc72dca"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      783984,
+      "cef0bbd1a8bc184ef30e189beaa93482ffb3d74f76e2740eb4a10d37260e70f4",
+      "195897885d8293e3d1f3b343f7d158e0b20be393e6949fdecc879c914d227aea"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      609845,
+      "ef4f9e2b9238796059b410baecb2db32fddfa4165d0060af829cb2d5930a45c7",
+      "ac7137b1ee6ef10fd5a4cb2ac818ed0541918f7a56df0666a81aee0fd67a50f7"
+    ]
+  },
+  "report": "32a250ae5e4e460fb842efe682053faee475f592",
+  "runs": {
+    "native": "52364879761",
+    "profile": "52353693698",
+    "wide": "52364800049"
+  },
+  "schema": "ae46/c09.4/v1",
+  "source": "99677ffe1a36608a932f4155f3c8b884905c118b",
+  "timeout": [
+    "tests/semantic_graph/test_m74_full_repository_task_campaign.py::test_m74_full_repository_source_derived_task_campaign[networkx]"
+  ],
+  "tree": "06ec11a4aff48e041f5cefd10e8a1176fc10407f",
+  "workflow": "e42b274b1a0d3c1b6b935e8233626105807177be"
+}

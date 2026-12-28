@@ -3033,3 +3033,8 @@ C09 is a separate five-step programme. Start with exact collection, then execute
 ## C09.1 correction and C09.2–3 execution
 
 C09.1 correction awaits confirmation. Include the P10.7d decision-frame guard in graph-1. C09.2 and C09.3 are prepared for the same revision after collection passes. [Report](AE-46-S1.57-C09-Collection-Correction-and-Execution.md). Authority remains on hold.
+
+
+## C09.4 — Bounded interaction comparison
+
+C09.1 accepted. C09.2 and C09.3 measured on 99677ffe1a36. C09.4 compares ten modules in isolation and in two shared orders on that same revision. C09 remains open. [Report](AE-46-S1.58-C09-Regression-Review-and-Interactions.md). Authority remains on hold.

@@ -2614,3 +2614,8 @@ OI-10 / C09.1 awaits combined and deferred collection. Retain historical failure
 ## C09.1 correction and C09.2–3 execution
 
 Keep C09 blocked. Reconcile all 5,981 deferred identities, including the decision-frame addition. Preserve historical adapter pins and review 52 older native matches separately. [Report](AE-46-S1.57-C09-Collection-Correction-and-Execution.md). Authority remains on hold.
+
+
+## C09.4 — Bounded interaction comparison
+
+Retain the 600-second NetworkX timeout, 1,125 structural outcomes and 52 older native matches. Verify the corrected P8 public fixture before granting native credit. [Report](AE-46-S1.58-C09-Regression-Review-and-Interactions.md). Authority remains on hold.

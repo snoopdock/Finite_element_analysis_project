@@ -85,6 +85,8 @@ def pin():
         'audit_engine/semantic_audit/evolution/serialization.py': 'e24e39d26dd532a309bfade9e221bafb7972706f',
         'audit_engine/semantic_audit/graph/analysis/serialization.py': '7992545cdfd542df5fd187095c272128627ea667',
     })
+    # C09.3 confirmed the P10.7d decision-frame adoption.
+    revised["audit_engine/semantic_audit/ae32c/graph_rule_engine.py"] = "f494ada213444c1ce9b348e77d246d2d1f82a119"
     pins = bridge["current_source_pins"]
     assert len(pins) == 46
     for path, oid in pins.items():

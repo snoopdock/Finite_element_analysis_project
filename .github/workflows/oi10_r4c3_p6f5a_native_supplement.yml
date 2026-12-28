@@ -826,3 +826,163 @@ jobs:
           path: results/
           retention-days: 30
           if-no-files-found: error
+
+  interaction:
+    name: C09.4 / isolated and shared process comparison
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 99677ffe1a36608a932f4155f3c8b884905c118b
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: diagnostic
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check frozen source and read reviewed selection
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+          test "$(git -C diagnostic rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C source rev-parse HEAD)" = 99677ffe1a36608a932f4155f3c8b884905c118b
+          test "$(git -C source rev-parse HEAD^{tree})" = 06ec11a4aff48e041f5cefd10e8a1176fc10407f
+          echo "$GITHUB_SHA" > results/dispatcher.txt
+          python -m pip install -r source/requirements.txt 'jsonschema>=4.20,<5'
+          python -m pip freeze --all > results/dependencies.txt
+          python - <<'PY'
+          import json,pathlib
+          data=json.loads(pathlib.Path("diagnostic/docs/audit-engine/AE-46-S1.58-C09-Regression-Review-and-Interactions.json").read_bytes())
+          pathlib.Path("results/plan.json").write_text(json.dumps(data["interactions"]))
+          PY
+      - name: Compare exact JUnit identities and outcomes in both orders
+        working-directory: source
+        run: |
+          python -B - <<'PY'
+          import collections, hashlib, json, os, pathlib, subprocess, sys
+          import xml.etree.ElementTree as ET
+          root = pathlib.Path.cwd()
+          out = root.parent / "results"
+          plan = json.loads((out / "plan.json").read_text())
+          modules = plan["modules"]
+          def digest(items):
+              return hashlib.sha256(json.dumps(sorted(items)).encode()).hexdigest()
+          def git(*args):
+              return subprocess.check_output(["git",*args],text=True).strip()
+          def clean():
+              if git("rev-parse","HEAD") != plan["source"] or git("rev-parse","HEAD^{tree}") != plan["tree"] or git("status","--porcelain","--untracked-files=no"):
+                  raise RuntimeError("source mismatch")
+          clean()
+          observations = {}
+          def run(label, paths):
+              xml = out / (label+".xml")
+              cmd = [sys.executable,"-B","-m","pytest","-q","--tb=short","-p","no:cacheprovider",
+                     "-o","junit_family=xunit1","--junitxml",str(xml),*paths]
+              with (out / (label+".log")).open("wb") as stream:
+                  result = subprocess.run(cmd,stdout=stream,stderr=subprocess.STDOUT,timeout=600)
+              clean()
+              cases = list(ET.parse(xml).iter("testcase"))
+              ids = [(x.get("classname"),x.get("name")) for x in cases]
+              owners = []
+              for c,n in ids:
+                  matches = [p for p in paths if (c+".").startswith(p[:-3].replace("/",".")+".")]
+                  if len(matches) != 1:
+                      raise ValueError((c,n))
+                  owners.append(matches[0])
+              actual = [p for i,p in enumerate(owners) if i == 0 or owners[i-1] != p]
+              passed = result.returncode == 0 and not any(x.find(k) is not None for x in cases for k in ("skipped","failure","error"))
+              counts = collections.Counter(owners)
+              valid = actual == paths and len(ids) == len(set(ids)) and all(
+                  counts[p] == plan["counts"][p] and digest([x for x,q in zip(ids,owners) if q==p]) == plan["identities"][p] for p in paths)
+              observations[label] = dict(count=len(ids),identities=digest(ids),order=actual,passed=passed,valid=valid)
+              print(label,len(ids),passed,valid,flush=True)
+              (out/"observations.json").write_text(json.dumps(observations,sort_keys=True))
+              return set(ids)
+          baseline = set()
+          for i,p in enumerate(modules):
+              baseline.update(run("isolated-"+str(i),[p]))
+          forward = run("forward",modules)
+          reverse = run("reverse",modules[::-1])
+          if not (baseline == forward == reverse and len(baseline) == 134 and all(x["passed"] and x["valid"] for x in observations.values())):
+              raise RuntimeError("interaction or identity discrepancy")
+          (out/"receipt.json").write_text(json.dumps(dict(plan,run=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],
+              tested_orders=2,closure=False,production=False),sort_keys=True))
+          PY
+      - name: Checksum observations
+        if: always()
+        run: cd results && sha256sum *.json *.txt *.log *.xml > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c094-interactions-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+
+  networkx-confirmation:
+    name: C09.2 / frozen NetworkX confirmation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 99677ffe1a36608a932f4155f3c8b884905c118b
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Repeat the same case under the original 600 second limit
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+          cd source
+          test "$(git rev-parse HEAD)" = 99677ffe1a36608a932f4155f3c8b884905c118b
+          test "$(git rev-parse HEAD^{tree})" = 06ec11a4aff48e041f5cefd10e8a1176fc10407f
+          git rev-parse HEAD HEAD^{tree} > ../results/source.txt
+          python -m pip install -r requirements.txt 'jsonschema>=4.20,<5'
+          python -m pip freeze --all > ../results/dependencies.txt
+          test -z "$(git status --porcelain --untracked-files=no)"
+          python - <<'PY'
+          import json, os, pathlib, sys, xml.etree.ElementTree as ET
+          sys.path.insert(0,"docs/audit-engine/regression-campaign")
+          from run_p6_batch import run_command
+          node = "tests/semantic_graph/test_m74_full_repository_task_campaign.py::test_m74_full_repository_source_derived_task_campaign[networkx]"
+          root = pathlib.Path.cwd()
+          out = root.parent/"results"
+          cmd = [sys.executable,"-m","pytest",node]
+          collect = run_command(cmd+["--collect-only","-q"],root,out/"collection.log",180)
+          if collect["status"]!="passed" or (out/"collection.log").read_text().splitlines().count(node)!=1:
+              raise RuntimeError("unexpected selection")
+          result = run_command(cmd+["-o","faulthandler_timeout=60","-s","-vv","-ra","--tb=short","--durations=20",
+              "-o","junit_family=xunit1","--junitxml",str(out/"results.xml")],root,out/"execution.log",600)
+          (out/"execution.json").write_text(json.dumps(dict(result,case=node,dispatcher=os.environ["GITHUB_SHA"],
+              run=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"])))
+          print(result)
+          if result["status"]!="passed":
+              raise RuntimeError(result["status"])
+          case, = ET.parse(out/"results.xml").iter("testcase")
+          if case.get("name") != node.split("::")[1] or any(case.find(k) is not None for k in ("skipped","error","failure")):
+              raise RuntimeError("NetworkX did not pass")
+          PY
+      - name: Verify source and checksum evidence
+        if: always()
+        run: |
+          test -z "$(git -C source status --porcelain --untracked-files=no)"
+          cd results
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c092-networkx-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
