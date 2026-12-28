@@ -307,12 +307,12 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
     assert modules==current_modules and accepted_modules==live_modules
     new_dedicated=current_modules-accepted_modules
     assert len(new_dedicated)==1 and new_dedicated.isdisjoint(p7_1a_profile["target_tests"])
-    assert all(tracked[p]==(gate.p10_2h1_manifest()["after"] | gate.p10_2k_manifest()["after"])[p] and gate.blob_id(gate.p10_2h1_prior(p))==gate.P8_2C_PYTHON_ADDITIONS[p] for p in new_dedicated)
+    gate.p10_7a1_check_dedicated(tracked, new_dedicated, gate.P8_2C_PYTHON_ADDITIONS)
     newest_deferred=current_modules-set(p7_1a_profile["target_tests"])
     assert len(newest_deferred)==365
     dedicated=live_modules-historical_modules
     assert len(dedicated)==1 and dedicated.isdisjoint(p7_1a_profile["target_tests"])
-    assert all(tracked[p]==(gate.p10_2h1_manifest()["after"] | gate.p10_2k_manifest()["after"])[p] and gate.blob_id(gate.p10_2h1_prior(p))==gate.P8_2B1_PYTHON_ADDITIONS[p] for p in dedicated)
+    gate.p10_7a1_check_dedicated(tracked, dedicated, gate.P8_2B1_PYTHON_ADDITIONS)
     actual_deferred=live_modules-set(p7_1a_profile["target_tests"])
     assert len(actual_deferred)==364
     modules=historical_modules

@@ -1,0 +1,123 @@
+{
+  "after": {
+    "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "9883df572e770d1d3f9dea2de7bcc783c4a9678a"
+  },
+  "archive_sha256": "58d961a4839fd6d9fe6329272a476c9be4d90aba2f8d322538191d6149924e3d",
+  "artifact": 18027137538,
+  "authority": "HOLD",
+  "edit": [
+    "    assert all(tracked[p]==(gate.p10_2h1_manifest()[\"after\"] | gate.p10_2k_manifest()[\"after\"])[p] and gate.blob_id(gate.p10_2h1_prior(p))==gate.P8_2C_PYTHON_ADDITIONS[p] for p in new_dedicated)\n    newest_deferred=current_modules-set(p7_1a_profile[\"target_tests\"])\n    assert len(newest_deferred)==365\n    dedicated=live_modules-historical_modules\n    assert len(dedicated)==1 and dedicated.isdisjoint(p7_1a_profile[\"target_tests\"])\n    assert all(tracked[p]==(gate.p10_2h1_manifest()[\"after\"] | gate.p10_2k_manifest()[\"after\"])[p] and gate.blob_id(gate.p10_2h1_prior(p))==gate.P8_2B1_PYTHON_ADDITIONS[p] for p in dedicated)\n",
+    "    gate.p10_7a1_check_dedicated(tracked, new_dedicated, gate.P8_2C_PYTHON_ADDITIONS)\n    newest_deferred=current_modules-set(p7_1a_profile[\"target_tests\"])\n    assert len(newest_deferred)==365\n    dedicated=live_modules-historical_modules\n    assert len(dedicated)==1 and dedicated.isdisjoint(p7_1a_profile[\"target_tests\"])\n    gate.p10_7a1_check_dedicated(tracked, dedicated, gate.P8_2B1_PYTHON_ADDITIONS)\n"
+  ],
+  "expected": [
+    3823,
+    60,
+    3126,
+    3045
+  ],
+  "failed": {
+    "bundle_sha256": "0009715cb87cf2a7c5cbc4229677e20aecdd317a022040d6cbe03eef96b34c54",
+    "byte_size": 32536371,
+    "engine_commit_sha": "350421041110a4fb9e6c872d79f71093102b9fc7",
+    "github_run_attempt": "1",
+    "github_run_id": "52237583171",
+    "report_sha256": "5e9975d1743f6ad5fa7206503ab0131a8690fb5cdd9a28ed002ba7ecd5115516",
+    "schema_version": "validation-evidence-cas-receipt/v1",
+    "source_commit_sha": "4393aaa25c52a8aa64d1d3b630aacd7e12affe83",
+    "source_profile_id": "G3.0.115"
+  },
+  "native": {
+    "p107a-native-graph-tool-g4-52237514531-1": {
+      "id": 18026592695,
+      "sha256": "b02b9364fe651abcc5b43a35b52b17f340053eff473aed4adf63999a4a715d54",
+      "source": "42031e98301772441ffce9d97b35847e4bc4bfc4",
+      "tests": 15
+    },
+    "p107a-native-graph-tool-legacy-52237514531-1": {
+      "id": 18026841232,
+      "sha256": "baea55ede59371b480356d6c0402173b76015b2df5253bfeee8224325511456b",
+      "source": "42031e98301772441ffce9d97b35847e4bc4bfc4",
+      "tests": 3
+    },
+    "p107a-native-graph-tool-repository-52237514531-1": {
+      "id": 18025514792,
+      "sha256": "b32215e9b2d4e1284785bd9c5df5702db121efe51ff3a9ef4981b343831cebed",
+      "source": "42031e98301772441ffce9d97b35847e4bc4bfc4",
+      "tests": 1
+    },
+    "p107a-native-graph-tool-task-52237514531-1": {
+      "id": 18025209539,
+      "sha256": "aee6bcfa1995112834651897e078e71310f6cf0fb240a89ed4b6a0e2c8fc9280",
+      "source": "42031e98301772441ffce9d97b35847e4bc4bfc4",
+      "tests": 23
+    },
+    "p107a-native-snap-allocation-52237514531-1": {
+      "id": 18027285430,
+      "sha256": "d566ef8f04eb39f4cdcc524c34509b012673fba438c7da1a9eeeb431af50a44d",
+      "source": "42031e98301772441ffce9d97b35847e4bc4bfc4",
+      "tests": 1
+    },
+    "p107a-native-snap-g4-52237514531-1": {
+      "id": 18025803485,
+      "sha256": "3cb937ad4e5367f0f2b4c4de69dbb438cec014731f12ecf786942de5b587c428",
+      "source": "42031e98301772441ffce9d97b35847e4bc4bfc4",
+      "tests": 17
+    },
+    "p107a-native-snap-repository-52237514531-1": {
+      "id": 18026956884,
+      "sha256": "5c08be5735b1abab1d39bc0e1fb4ec904cff2b1d2e45c0b0d5ba02f38ad3695e",
+      "source": "42031e98301772441ffce9d97b35847e4bc4bfc4",
+      "tests": 1
+    },
+    "p107a-native-snap-task-52237514531-1": {
+      "id": 18025593832,
+      "sha256": "20c5e0e1ddff0ca6a0c19824ecc018e85bdb78e673c19151ae60f9ddb2986457",
+      "source": "42031e98301772441ffce9d97b35847e4bc4bfc4",
+      "tests": 23
+    },
+    "p8-2b-graph-tool-52237514531-1": {
+      "id": 18027300430,
+      "sha256": "a4f22c8867c5a46220b41844f229b7520fa54530d7a78476455bb081725fdb00",
+      "source": "4393aaa25c52a8aa64d1d3b630aacd7e12affe83",
+      "tests": 20
+    },
+    "p8-2b-igraph-52237514531-1": {
+      "id": 18027105713,
+      "sha256": "87a80e0c6355be81493182dd2c280faa776ecb19903f3814690e177e9f08d002",
+      "source": "4393aaa25c52a8aa64d1d3b630aacd7e12affe83",
+      "tests": 20
+    },
+    "p8-2c-snap-52237514531-1": {
+      "id": 18025618724,
+      "sha256": "d160f9cbcb1ec8331d4901a2ac779226f3143280c12c51e0e2d53e4113381ba0",
+      "source": "4393aaa25c52a8aa64d1d3b630aacd7e12affe83",
+      "tests": 21
+    }
+  },
+  "originals": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "dc42f353c48936773d4c34d22f5a279ce69fadae",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "3602d43b0ed9240be8106f7094d77622e8cc0254",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "c448d35c703617ceefb985060175d383dda5f154",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "74e161f2832c50eb9e5cbfd6cec2eec814134d4a",
+    "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "34fb8ba36ae31048afe87c819c46e87217d69f46"
+  },
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      83517,
+      "4cd21d86e354291be65405f6600e8fe7831f1874578caae457c6eb88b78a7131",
+      "74246ffde72ea0f803ca9ff367376824d6966a045a40f5eb71823ea9b0d8c779"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      779814,
+      "de561aca6fb8b5152df97e8d250985b4850a6c7af0aabab2b822fefcadbae2cf",
+      "9fcb7f628a3f2a6dfdc3086ea46f43ddb8bfbbafe6e47266600f297c6cde53c1"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      606105,
+      "68ec24b8131e359f30b14f2a0852d5d8647c6fc631f91833356a4abf9e2ecf7f",
+      "9d3d0cafa29368e1dd9be07be2705cc792ce440acf0abf3518f107952a40df31"
+    ]
+  },
+  "report": "2c5877d0154960eae751a82d9428e5d9f2525e0d",
+  "schema": "ae46/p10.7a.1/v1"
+}

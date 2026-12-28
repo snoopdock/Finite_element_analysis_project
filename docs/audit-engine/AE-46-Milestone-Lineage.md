@@ -559,3 +559,8 @@ Run 52222683058 passed 3,820 targeted cases and 60 engine tests. Forced regressi
 ## P10.7a — Differential review and native supplement
 
 Manual 52234004833 passed 3,821 targeted and 60 engine cases. Run 52233969957 completed 9,801 cases with no timeout. All 5,934 historical outcomes were retained. Generic regression failed. [Report](AE-46-S1.44-P10.7a-Native-Regression-52233969957.md). Authority remains on hold.
+
+
+## P10.7a.1 — Dedicated fixture reconciliation
+
+Native 52237514531 passed 145 executions of 125 distinct cases. Manual 52237583171 failed one obsolete OI-09 check. P10.7a.1 awaits validation. [Report](AE-46-S1.45-P10.7a.1-Fixture-Reconciliation-52237583171.md). Authority remains on hold.

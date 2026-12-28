@@ -2549,3 +2549,8 @@ OI-10 and OI-12 stay open. Identify the 23 failure and 16 error markers using pe
 ## P10.7a — Differential review and native supplement
 
 OI-10 and OI-12 stay open. Track 1,098 structural failures, 27 errors, seven audit and decision frame failures and six native failures. [Report](AE-46-S1.44-P10.7a-Native-Regression-52233969957.md). Authority remains on hold.
+
+
+## P10.7a.1 — Dedicated fixture reconciliation
+
+Keep generic nonpasses separate from native evidence. Check both the current and original identity at every dedicated fixture migration. [Report](AE-46-S1.45-P10.7a.1-Fixture-Reconciliation-52237583171.md). Authority remains on hold.

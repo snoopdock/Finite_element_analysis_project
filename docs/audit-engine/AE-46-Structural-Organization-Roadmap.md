@@ -2968,3 +2968,8 @@ P10.6a partitions all 510 modules across 20 jobs. P10.7 assesses C01 through C09
 ## P10.7a — Differential review and native supplement
 
 P10.7a prepares eleven dedicated jobs for 125 distinct generic nonpasses. Keep native outcomes separate. [Report](AE-46-S1.44-P10.7a-Native-Regression-52233969957.md). Authority remains on hold.
+
+
+## P10.7a.1 — Dedicated fixture reconciliation
+
+P10.7a.1 restores both dedicated population checks. Continue with the seven deferred audit cases. [Report](AE-46-S1.45-P10.7a.1-Fixture-Reconciliation-52237583171.md). Authority remains on hold.
