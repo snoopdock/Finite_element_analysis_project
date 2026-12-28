@@ -2998,3 +2998,8 @@ P10.7d.1 reconciles P6 and P7 fixture consumers. Require integrated validation b
 ## P10.7e — Historical traversal replay
 
 P10.7e binds all 14 historical traversal modules to two exact original trees. Review independent replay results and current controls separately. [Report](AE-46-S1.50-P10.7e-Traversal-Replay-52278702049.md). Authority remains on hold.
+
+
+## P10.7f — Structural reconciliation and shared history
+
+P10.7f verifies replay of 1,263 historical cases and schedules 103 cases covering the ten remaining adverse outcomes. [Report](AE-46-S1.51-P10.7f-Structural-Reconciliation-52282900816.md). Authority remains on hold.

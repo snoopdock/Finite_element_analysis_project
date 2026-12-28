@@ -1,0 +1,137 @@
+{
+  "accepted": {
+    "bundle_sha256": "c68e5b0b095cbdae998aaf374d5cc26ab54e06df09f739fddcbc893f27e21ac2",
+    "byte_size": 32578861,
+    "engine_commit_sha": "350421041110a4fb9e6c872d79f71093102b9fc7",
+    "github_run_attempt": "1",
+    "github_run_id": "52283037012",
+    "report_sha256": "b167c006217ecef128b2e21852eb2cbd81f85c798ba11d1fd08df54c670af6ce",
+    "schema_version": "validation-evidence-cas-receipt/v1",
+    "source_commit_sha": "b4da96cd8d98df5daa90ef26fc337e1923af66e7",
+    "source_profile_id": "G3.0.115"
+  },
+  "arms": {
+    "G3.0.46": {
+      "commit": "0ecdc677975285aa7f032a6603ffc9ae60316fb1",
+      "count": 100,
+      "identities": "06b674061bb82f4bac62005bd0f5cbacbdf32077b9c6ef99f39bb6c6340b0ba5",
+      "modules": {
+        "tests/structural_organization/test_f2d1_query_boundary.py": "900174347c2e9e9061dbf4c962f7a66701019938",
+        "tests/structural_organization/test_f2e1_identity_boundary.py": "65f8fc225892c3cf565104076f214cb1bfa11e42",
+        "tests/structural_organization/test_f2e2_identity_contract.py": "ee06239038cd242d43cbdcf2e7e995b8239923c2",
+        "tests/structural_organization/test_f2f1_witness_boundary.py": "199852f77fcb1341f80950b94b6bc3a222db3b69",
+        "tests/structural_organization/test_f2f2_witness_contract.py": "842a37287e16a60778d271bd6e021f8515ebf462",
+        "tests/structural_organization/test_f2g2_binding_contract.py": "7a56a39e582ff0a18b16dde8a4726098f3a5f45d",
+        "tests/structural_organization/test_f2i1_shared_walk_admission.py": "104f51680a560fdca97d3d1d18f73c78321a13ed",
+        "tests/structural_organization/test_f2k1_traversal_boundary.py": "cd94d74100ddd937689e1f83e53a563a7ab6b670"
+      },
+      "run": 47547851178,
+      "tree": "123468e18bb6a889b22ec703ea66ab00fce7337a"
+    },
+    "G3.0.5": {
+      "commit": "2b75ca4066c04bf5ec2dcdb1e92bd236ac75035a",
+      "count": 3,
+      "identities": "fc05b6d9dd0a2b98ca0b4cfe01fb23e9f897b3e3b533ee18f191a587203c8620",
+      "modules": {
+        "tests/structural_organization/test_f1_residual_compatibility.py": "2f936ade75dfeada7e8562dee168a10c02524384"
+      },
+      "run": 46840406184,
+      "tree": "70608205ce30b162099d4d17b86777489096c24f"
+    }
+  },
+  "authority": "HOLD",
+  "evidence": {
+    "46": {
+      "artifact": 18045465751,
+      "receipt": {
+        "attempt": "1",
+        "campaign": "b4da96cd8d98df5daa90ef26fc337e1923af66e7",
+        "closure": false,
+        "commit": "0ecdc677975285aa7f032a6603ffc9ae60316fb1",
+        "current_equivalence": false,
+        "identities": "3f4b4c0a3ea7abbb056253e293ee03e85074784061c6a3dc637e7bdb314ff6d2",
+        "original_run": 47547851178,
+        "passed": 510,
+        "profile": "G3.0.46",
+        "run": "52282900816",
+        "tree": "123468e18bb6a889b22ec703ea66ab00fce7337a"
+      },
+      "sha256": "63407178868e00b6a5977d7bae3f6b83f06a960b8cd1e1831eaa2ababdd9a782"
+    },
+    "54": {
+      "artifact": 18043034742,
+      "receipt": {
+        "attempt": "1",
+        "campaign": "b4da96cd8d98df5daa90ef26fc337e1923af66e7",
+        "closure": false,
+        "commit": "1a169dfbd543458676b499a22d96b5e1cbeccfa2",
+        "current_equivalence": false,
+        "identities": "2dba0e1db23d7f8265cee16f009bcd2b3c7a53942a33ba42a48269674c7503ae",
+        "original_run": 47641083695,
+        "passed": 753,
+        "profile": "G3.0.54",
+        "run": "52282900816",
+        "tree": "12760070c4f874e5df075c81627a1c53cae44c91"
+      },
+      "sha256": "00a9df2c2ce0f61240994ecc8f3dcefb7cab514cf91f2ac86ea0df89151b27fd"
+    },
+    "old5": {
+      "artifact": 15583667165,
+      "sha256": "fe96da44874a21c2093f48c37c87ed5f4667f15e14f2f3f97f30d2075591d5ec"
+    },
+    "pair": {
+      "artifact": 18043199193,
+      "sha256": "a2101bf40c6b289f1910247b8ae39210dcaadfbd8de6f53207987bd0112319e8"
+    },
+    "run": {
+      "artifact": 18044143468,
+      "sha256": "ffca896b24bdfe6f49191ba46a5d30cb982300b19f0f6e238e8816d9d7958dd1"
+    }
+  },
+  "expected": [
+    3832,
+    60,
+    3140,
+    3054
+  ],
+  "later_modules": {
+    "tests/structural_organization/test_f1_residual_compatibility.py": "2f936ade75dfeada7e8562dee168a10c02524384",
+    "tests/structural_organization/test_f2d1_query_boundary.py": "900174347c2e9e9061dbf4c962f7a66701019938",
+    "tests/structural_organization/test_f2e1_identity_boundary.py": "65f8fc225892c3cf565104076f214cb1bfa11e42",
+    "tests/structural_organization/test_f2e2_identity_contract.py": "ee06239038cd242d43cbdcf2e7e995b8239923c2",
+    "tests/structural_organization/test_f2f1_witness_boundary.py": "64335effb77e720a13d218f5eb799b192f8a2b2a",
+    "tests/structural_organization/test_f2f2_witness_contract.py": "842a37287e16a60778d271bd6e021f8515ebf462",
+    "tests/structural_organization/test_f2g2_binding_contract.py": "b4f79046bf21d8da62cb8000c75fa61dc6b8220d",
+    "tests/structural_organization/test_f2i1_shared_walk_admission.py": "104f51680a560fdca97d3d1d18f73c78321a13ed",
+    "tests/structural_organization/test_f2k1_traversal_boundary.py": "cd94d74100ddd937689e1f83e53a563a7ab6b670"
+  },
+  "ledger_sha256": "42e5f3a8f2642339126e8cbeb568798a75b3ae9ca76c55f2b698efbf7f0c9169",
+  "originals": {
+    ".github/workflows/oi10_r4c3_p6_paired_regression.yml": "a17c82ff381c378148b5163eff41619c466e5389",
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "5959c02a7da15c75b09b3ba2dd2289c3cf72bb9d",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "1ca8c0c2d0ccf51023e90c976dbf858de9ab90f7",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "446099c4716887e85542e9da4bd11c681a7a354b",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "3621283c761c6dd28529e9b46dce808554745b79"
+  },
+  "prefix_bytes": 12375,
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      85113,
+      "f8cf2f2b27184e02097c610bc6100eacb4d0c599d2f20c1557d9f6e42cbe2938",
+      "623b5559e33a075f97fd9358cccee8d85f2ac942b2c0c695cf9c6df5247c7d6f"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      781559,
+      "f7e21dd39a8148cf830e2f1f135e1968bfb8358d00914c6bf2e96e8093aa659d",
+      "94693519ecd1b55c58b3cdd2ffd6f8be492e0ae6d27fbdf325d4e37bb3ec87a9"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      607683,
+      "de4b0b0a0eeab8c5363b02611823790137aef89a9b58678b2a443d0de6df7a27",
+      "df66271d6e47ae5544b0f6d0769599755c01e8d50b8dc48924677cc83ca08810"
+    ]
+  },
+  "report": "3adafd905e7bf98c372a1c4d89a9467d5b5e54c0",
+  "schema": "ae46/p10.7f/v1",
+  "workflow": "256d06e5e17d12f572834bc54bba1464d43ed789"
+}

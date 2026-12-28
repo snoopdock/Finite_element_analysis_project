@@ -589,3 +589,8 @@ Run 52275584449 on c4fac8a68df0 had three historical consumer failures. P10.7d.1
 ## P10.7e — Historical traversal replay
 
 Run 52278702049 verified P10.7d.1 on 38220ea3b474 with 3,828 targeted and 60 engine passes. P10.7e replay pending. [Report](AE-46-S1.50-P10.7e-Traversal-Replay-52278702049.md). Authority remains on hold.
+
+
+## P10.7f — Structural reconciliation and shared history
+
+Manual 52283037012 passed 3,830 targeted and 60 engine cases. Run 52282900816 passed both original traversal cohorts and the paired comparison. [Report](AE-46-S1.51-P10.7f-Structural-Reconciliation-52282900816.md). Authority remains on hold.
