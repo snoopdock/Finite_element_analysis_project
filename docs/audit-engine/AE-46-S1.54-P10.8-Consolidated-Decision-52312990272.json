@@ -1,0 +1,813 @@
+{
+  "accepted": {
+    "bundle_sha256": "f245ea1dae34fda6887a665197d6fcc6c41594e7f1ccd202273149c160f96d45",
+    "byte_size": 32590926,
+    "engine_commit_sha": "11bc91b80e236172ffa1c253cfd0c77c7840a356",
+    "github_run_attempt": "1",
+    "github_run_id": "52313085831",
+    "report_sha256": "0cdbc85af9b72caa0fb94cd5d6261eb3bbe1839a5e8e300f641010a1af885200",
+    "schema_version": "validation-evidence-cas-receipt/v1",
+    "source_commit_sha": "ba8269d78a0ae65f65800d8d5aa27e635af78a6b",
+    "source_profile_id": "G3.0.115"
+  },
+  "authority": "HOLD",
+  "cache": {
+    "cold_misses": 44,
+    "logical_rows": 136178,
+    "repeat_hits": 44,
+    "retained_rows": 8174,
+    "row_budget": 131072
+  },
+  "controls": {
+    "C01": "BOUNDED",
+    "C02": "BOUNDED",
+    "C03": "BOUNDED",
+    "C04": "BOUNDED",
+    "C05": "BOUNDED",
+    "C06": "BOUNDED",
+    "C07": "BOUNDED",
+    "C08": "BOUNDED",
+    "C09": "BLOCKED"
+  },
+  "decision": {
+    "carry": [
+      "Q01",
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q05",
+      "Q06",
+      "Q07",
+      "Q08",
+      "Q09",
+      "Q10",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "R10",
+      "R11",
+      "R12",
+      "R13"
+    ],
+    "current_equivalence": false,
+    "investigation": "CONCLUDE_BOUNDED",
+    "open_items": [
+      "OI-10",
+      "OI-12"
+    ],
+    "original_snap_pass_credit": 0,
+    "production": false
+  },
+  "evidence": {
+    "e46": {
+      "artifact": 18055968951,
+      "receipt": {
+        "attempt": "1",
+        "campaign": "ba8269d78a0ae65f65800d8d5aa27e635af78a6b",
+        "closure": false,
+        "commit": "0ecdc677975285aa7f032a6603ffc9ae60316fb1",
+        "current_equivalence": false,
+        "identities": "3f4b4c0a3ea7abbb056253e293ee03e85074784061c6a3dc637e7bdb314ff6d2",
+        "original_run": 47547851178,
+        "passed": 510,
+        "profile": "G3.0.46",
+        "run": "52312990272",
+        "tree": "123468e18bb6a889b22ec703ea66ab00fce7337a"
+      },
+      "sha256": "49b2b429c1190e3e6f3385e753dd5bf983e03fc8e7619b50fb7abee73983ff30"
+    },
+    "e54": {
+      "artifact": 18057996950,
+      "receipt": {
+        "attempt": "1",
+        "campaign": "ba8269d78a0ae65f65800d8d5aa27e635af78a6b",
+        "closure": false,
+        "commit": "1a169dfbd543458676b499a22d96b5e1cbeccfa2",
+        "current_equivalence": false,
+        "identities": "2dba0e1db23d7f8265cee16f009bcd2b3c7a53942a33ba42a48269674c7503ae",
+        "original_run": 47641083695,
+        "passed": 753,
+        "profile": "G3.0.54",
+        "run": "52312990272",
+        "tree": "12760070c4f874e5df075c81627a1c53cae44c91"
+      },
+      "sha256": "81448205bde5a2f48d2d2ddbd8ec80f9b70762d6f122c17f2ff3dbe25fc89641"
+    },
+    "f46": {
+      "artifact": 18055574720,
+      "receipt": {
+        "attempt": "1",
+        "campaign": "ba8269d78a0ae65f65800d8d5aa27e635af78a6b",
+        "closure": false,
+        "commit": "0ecdc677975285aa7f032a6603ffc9ae60316fb1",
+        "current_equivalence": false,
+        "identities": "06b674061bb82f4bac62005bd0f5cbacbdf32077b9c6ef99f39bb6c6340b0ba5",
+        "original_run": 47547851178,
+        "passed": 100,
+        "profile": "G3.0.46",
+        "run": "52312990272",
+        "tree": "123468e18bb6a889b22ec703ea66ab00fce7337a"
+      },
+      "sha256": "8cb0a9ac70f69a24ad1747d8992d201905e5bfd47908ea7d44802fd96598088d"
+    },
+    "f5": {
+      "artifact": 18057152314,
+      "receipt": {
+        "attempt": "1",
+        "campaign": "ba8269d78a0ae65f65800d8d5aa27e635af78a6b",
+        "closure": false,
+        "commit": "2b75ca4066c04bf5ec2dcdb1e92bd236ac75035a",
+        "current_equivalence": false,
+        "identities": "fc05b6d9dd0a2b98ca0b4cfe01fb23e9f897b3e3b533ee18f191a587203c8620",
+        "original_run": 46840406184,
+        "passed": 3,
+        "profile": "G3.0.5",
+        "run": "52312990272",
+        "tree": "70608205ce30b162099d4d17b86777489096c24f"
+      },
+      "sha256": "2b21d4f9a308f0d7056b2501e2b9d81e67e0414c388391a632295412b95f8062"
+    },
+    "pair": {
+      "artifact": 18058570091,
+      "sha256": "c600ed8bd7ca6a898cf74f8f29b6680ddb0d6db471dca8bbed0f618f44d54712"
+    },
+    "publication": {
+      "artifact": 18056982277,
+      "receipt": {
+        "attempt": "1",
+        "closure": false,
+        "group": "publication",
+        "identities": "2e6d6286fe6e7cad08d9866679ae84a84dc51f67dd9b2f8509d53db97340c494",
+        "passed": 5,
+        "run": "52312990272",
+        "source": "ba8269d78a0ae65f65800d8d5aa27e635af78a6b",
+        "tree": "d71477adeb6f9868564e0773fcf8a5e0c40ebe7c"
+      },
+      "sha256": "317c1df1ec2790a8c021ab8539880f3881bfeb1406478b7cbef5e35c0da20820"
+    },
+    "run": {
+      "artifact": 18056879883,
+      "sha256": "026c98e9ab5fb637d21ecf09e0566e2611df908e1b884a374d91c4cff5eea40f"
+    },
+    "snap": {
+      "artifact": 18058595015,
+      "e83": {
+        "adjacency": {
+          "incoming_native_edge_id_lookups": 0,
+          "native_adjacency_lookups": 3,
+          "native_edge_occurrences_read": 4,
+          "outgoing_native_edge_id_lookups": 3
+        },
+        "discovered": [
+          "B",
+          "C"
+        ],
+        "mode": "snap_isolated_worker_tneanet_edge_ids"
+      },
+      "e85": {
+        "backend": "snap",
+        "backend_execution": {
+          "native_adjacency_lookups": 34,
+          "native_edge_occurrences_read": 96,
+          "native_projection_reads": 377,
+          "parity_failures": 0,
+          "parity_verified_queries": 14,
+          "queries_attempted": 14,
+          "queries_failed": 0,
+          "queries_succeeded": 14,
+          "total_examined_edges": 84,
+          "total_visited_nodes": 42
+        },
+        "backend_loss_assessment": {
+          "details": {
+            "lossless": true,
+            "lost": [],
+            "scope": "isolated SNAP 6.0 worker; native topology and integer record slots; sealed worker-owned canonical JSON payloads (not native string columns); worker-local native edge IDs mapped to snapshot occurrence IDs",
+            "transformed": [
+              "semantic_node_ids_to_backend_integer_ids",
+              "native_integer_slots_to_sealed_canonical_json_bytes"
+            ]
+          },
+          "lossless": true
+        },
+        "backend_native_query_mode": "snap_isolated_worker_tneanet_edge_ids",
+        "canonical_graph_fingerprint": "graph:c6146d2473910927d9c7f113d92a4400",
+        "case_count": 7,
+        "conformance_cases": [
+          {
+            "evidence_count": 8,
+            "examined_edges": 8,
+            "graph_fingerprint": "graph:c6146d2473910927d9c7f113d92a4400",
+            "name": "outgoing_all",
+            "reference_parity": true,
+            "repeat_deterministic": true,
+            "status": "passed",
+            "step_count": 8,
+            "stop_reason": null,
+            "truncated": false,
+            "visited_nodes": [
+              "beta",
+              "delta",
+              "gamma"
+            ]
+          },
+          {
+            "evidence_count": 8,
+            "examined_edges": 8,
+            "graph_fingerprint": "graph:c6146d2473910927d9c7f113d92a4400",
+            "name": "incoming_all",
+            "reference_parity": true,
+            "repeat_deterministic": true,
+            "status": "passed",
+            "step_count": 8,
+            "stop_reason": null,
+            "truncated": false,
+            "visited_nodes": [
+              "delta",
+              "gamma",
+              "beta"
+            ]
+          },
+          {
+            "evidence_count": 8,
+            "examined_edges": 15,
+            "graph_fingerprint": "graph:c6146d2473910927d9c7f113d92a4400",
+            "name": "bidirectional_all",
+            "reference_parity": true,
+            "repeat_deterministic": true,
+            "status": "passed",
+            "step_count": 15,
+            "stop_reason": null,
+            "truncated": false,
+            "visited_nodes": [
+              "beta",
+              "delta",
+              "gamma"
+            ]
+          },
+          {
+            "evidence_count": 2,
+            "examined_edges": 2,
+            "graph_fingerprint": "graph:c6146d2473910927d9c7f113d92a4400",
+            "name": "relation_filter",
+            "reference_parity": true,
+            "repeat_deterministic": true,
+            "status": "passed",
+            "step_count": 2,
+            "stop_reason": null,
+            "truncated": false,
+            "visited_nodes": [
+              "beta"
+            ]
+          },
+          {
+            "evidence_count": 4,
+            "examined_edges": 4,
+            "graph_fingerprint": "graph:c6146d2473910927d9c7f113d92a4400",
+            "name": "depth_bound",
+            "reference_parity": true,
+            "repeat_deterministic": true,
+            "status": "passed",
+            "step_count": 4,
+            "stop_reason": null,
+            "truncated": false,
+            "visited_nodes": [
+              "beta",
+              "delta"
+            ]
+          },
+          {
+            "evidence_count": 4,
+            "examined_edges": 4,
+            "graph_fingerprint": "graph:c6146d2473910927d9c7f113d92a4400",
+            "name": "visited_node_bound",
+            "reference_parity": true,
+            "repeat_deterministic": true,
+            "status": "passed",
+            "step_count": 4,
+            "stop_reason": "max_visited_nodes",
+            "truncated": true,
+            "visited_nodes": [
+              "beta"
+            ]
+          },
+          {
+            "evidence_count": 1,
+            "examined_edges": 1,
+            "graph_fingerprint": "graph:c6146d2473910927d9c7f113d92a4400",
+            "name": "step_bound",
+            "reference_parity": true,
+            "repeat_deterministic": true,
+            "status": "passed",
+            "step_count": 1,
+            "stop_reason": "max_traversal_steps",
+            "truncated": true,
+            "visited_nodes": [
+              "beta"
+            ]
+          }
+        ],
+        "filesystem_mutations": 0,
+        "native_adjacency": {
+          "incoming_native_edge_id_lookups": 16,
+          "native_adjacency_lookups": 34,
+          "native_edge_occurrences_read": 96,
+          "outgoing_native_edge_id_lookups": 26
+        },
+        "native_library_version": "6.0.0",
+        "native_worker": {
+          "audit_memory": {
+            "completed": 29,
+            "max": {
+              "cgroup_current_bytes": 28086272,
+              "cgroup_peak_bytes": 28463104,
+              "peak_rss_bytes": 49254400
+            },
+            "post_warmup_max_rss_anon_kib": 25604,
+            "samples": [
+              {
+                "audit": 1,
+                "cgroup_current_bytes": 28086272,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 2,
+                "cgroup_current_bytes": 27820032,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 3,
+                "cgroup_current_bytes": 27820032,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 4,
+                "cgroup_current_bytes": 27820032,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 5,
+                "cgroup_current_bytes": 27820032,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 6,
+                "cgroup_current_bytes": 27820032,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 7,
+                "cgroup_current_bytes": 27820032,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 8,
+                "cgroup_current_bytes": 27820032,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 9,
+                "cgroup_current_bytes": 27820032,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 10,
+                "cgroup_current_bytes": 27820032,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 11,
+                "cgroup_current_bytes": 27820032,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 12,
+                "cgroup_current_bytes": 27815936,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 13,
+                "cgroup_current_bytes": 27803648,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 14,
+                "cgroup_current_bytes": 27803648,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 15,
+                "cgroup_current_bytes": 27803648,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 16,
+                "cgroup_current_bytes": 27803648,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 17,
+                "cgroup_current_bytes": 27803648,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 18,
+                "cgroup_current_bytes": 27803648,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 19,
+                "cgroup_current_bytes": 27803648,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 20,
+                "cgroup_current_bytes": 27803648,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 21,
+                "cgroup_current_bytes": 27803648,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 22,
+                "cgroup_current_bytes": 27803648,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 23,
+                "cgroup_current_bytes": 27803648,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 24,
+                "cgroup_current_bytes": 27803648,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 25,
+                "cgroup_current_bytes": 27803648,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 26,
+                "cgroup_current_bytes": 27803648,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 27,
+                "cgroup_current_bytes": 27799552,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 28,
+                "cgroup_current_bytes": 27799552,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              },
+              {
+                "audit": 29,
+                "cgroup_current_bytes": 27799552,
+                "peak_rss_bytes": 49254400,
+                "rss_anon_kib": 25604
+              }
+            ],
+            "warmup_anchor": {
+              "audit": 3,
+              "cgroup_current_bytes": 27820032,
+              "peak_rss_bytes": 49254400,
+              "rss_anon_kib": 25604
+            }
+          },
+          "container_image": "sha256:290d2e007291aafac48f0a57e72565e262587868abba6b59f8b5d2f9873a5182",
+          "container_image_id": "sha256:290d2e007291aafac48f0a57e72565e262587868abba6b59f8b5d2f9873a5182",
+          "container_policy": {
+            "capabilities": "all_dropped",
+            "cpu_limit": 1,
+            "ipc": "none",
+            "memory_limit": "512m",
+            "memory_swap_limit": "512m",
+            "network": "none",
+            "pid_limit": 64,
+            "provider_credentials_passed": false,
+            "repository_mount": false,
+            "root_filesystem": "read_only",
+            "writable_mounts": []
+          },
+          "edge_occurrence_count": 8,
+          "graph_fingerprint": "graph:c6146d2473910927d9c7f113d92a4400",
+          "initialization_batches": 2,
+          "last_memory": {
+            "cgroup_current_bytes": 27799552,
+            "container_memory_bytes": 536870912,
+            "guard_bytes": 402653184,
+            "peak_rss_bytes": 49254400
+          },
+          "memory": {
+            "cgroup_current_bytes": 20336640,
+            "cgroup_events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0
+            },
+            "cgroup_peak_bytes": 20336640,
+            "cgroup_stat_bytes": {
+              "anon": 19107840,
+              "file": 0,
+              "kernel": 688128,
+              "slab": 407008
+            },
+            "container_memory_bytes": 536870912,
+            "guard_bytes": 402653184,
+            "peak_rss_bytes": 41279488,
+            "process_kib": {
+              "RssAnon": 18616,
+              "RssFile": 21780,
+              "VmHWM": 40396,
+              "VmRSS": 40396
+            }
+          },
+          "native_attribute_access": "resolved_integer_column_indices",
+          "native_attribute_columns": {
+            "edge_occurrence": 0,
+            "edge_record": 1,
+            "node_record": 0
+          },
+          "node_count": 5,
+          "payload_bytes": 1925,
+          "payload_representation": "native_integer_record_slots_and_sealed_json_bytes",
+          "payload_sha256": "78c6785c32f74f35a6eac70beebde5b492753c545860653854a93de910ee5e69",
+          "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.36",
+          "python_version": "3.9.25",
+          "request_timeout_enforced": true,
+          "request_timeout_seconds": 120.0,
+          "snap_version": "6.0.0",
+          "transport": {
+            "edge_occurrence_count": 8,
+            "largest_record_bytes": 181,
+            "legacy_init_frame_bytes": 2097,
+            "max_frame_bytes": 16777216,
+            "max_result_bytes": 100663296,
+            "max_snapshot_bytes": 67108864,
+            "metrics": {
+              "max_request_frame_bytes": 1395,
+              "max_response_frame_bytes": 1493,
+              "max_response_stream_bytes": 2830,
+              "response_pages": 92
+            },
+            "native_attribute_access": "resolved_integer_column_indices",
+            "node_count": 5,
+            "payload_bytes": 1925,
+            "payload_representation": "native_integer_record_slots_and_sealed_json_bytes",
+            "payload_sha256": "78c6785c32f74f35a6eac70beebde5b492753c545860653854a93de910ee5e69",
+            "protocol": "ae32c/snap-worker/v4",
+            "target_frame_bytes": 1048576
+          }
+        },
+        "network_calls": 0,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "projection_round_trip": {
+          "edge_occurrence_count": 8,
+          "exact": true,
+          "node_count": 5,
+          "parallel_edge_occurrences": 3,
+          "round_trip_sha256": "a2c0d12aed407f322c425c5c557ef58d7e52b2814b9e2e83ef01ff859ca77ab3",
+          "self_loop_occurrences": 1,
+          "status": "passed"
+        },
+        "projection_type": "snap.TNEANet (isolated CPython 3.9 worker)",
+        "provider_calls": 0,
+        "python_version": "3.11.18",
+        "repeated_query_count": 14,
+        "repository_code_executed": false,
+        "schema_version": "ae32c/e85-native-backend-conformance/v1",
+        "source_revision": "ba8269d78a0ae65f65800d8d5aa27e635af78a6b",
+        "status": "passed",
+        "workflow_name": "OI-10 P10.7b Paired Regression Diagnostics",
+        "workflow_run_attempt": "1",
+        "workflow_run_id": "52312990272"
+      },
+      "files": {
+        "dependencies.txt": "693151e38a1c069a3b9e3d4d360194ef31b7a0036b5283fdd874309f34ba3d07",
+        "e83.json": "abe5a465e1658080026b9ff9b05fe78dfb1a5ea35363a48569574d2ddee6d19f",
+        "e85.json": "63ef2c0b0b5ff572cf12a799015b91ad4d918c7ba99a3bb2b4df9acf8bfceaec",
+        "gb011.json": "2fc764b6e3f689464e0c2765863425e645119d3a6d80f6613ffbb3d859d785df",
+        "image.txt": "8dc39668a1c951ac039936f6b67da029d5ceda97eccad5a5f1eda2422247ba42",
+        "inputs.txt": "864bd4d8cf687d413dd2824e1b01b30cf8171698157c6dfac1839101ed2dbb45",
+        "receipt.json": "f3a06b1bb9b20ffe82a00f3ca8e6759b3adfbfb8c0ac2eaf49187eb499a2aa26"
+      },
+      "gb011": {
+        "edges": [
+          {
+            "attributes": {
+              "ordinal": 1
+            },
+            "metadata": {
+              "line": 1
+            },
+            "occurrence": 0,
+            "relation": "SUPPORTS",
+            "source": "alpha",
+            "target": "beta"
+          },
+          {
+            "attributes": {
+              "ordinal": 2
+            },
+            "metadata": {
+              "line": 2
+            },
+            "occurrence": 1,
+            "relation": "REFERENCES",
+            "source": "alpha",
+            "target": "beta"
+          },
+          {
+            "attributes": {
+              "ordinal": 3
+            },
+            "metadata": {
+              "line": 3
+            },
+            "occurrence": 2,
+            "relation": "REFLEXIVE",
+            "source": "beta",
+            "target": "beta"
+          }
+        ],
+        "mapping": {
+          "backend_to_semantic": {
+            "0": "alpha",
+            "1": "beta"
+          },
+          "backend_to_semantic_edge_occurrence": {
+            "0": 0,
+            "1": 1,
+            "2": 2
+          },
+          "semantic_edge_occurrence_to_backend": {
+            "0": 0,
+            "1": 1,
+            "2": 2
+          },
+          "semantic_to_backend": {
+            "alpha": 0,
+            "beta": 1
+          }
+        },
+        "nodes": [
+          {
+            "attributes": {
+              "unicode": "\u03bb",
+              "value": 3
+            },
+            "id": "alpha",
+            "metadata": {
+              "source": "fem"
+            },
+            "type": "Concept"
+          },
+          {
+            "attributes": {
+              "tags": [
+                "x"
+              ]
+            },
+            "id": "beta",
+            "metadata": {
+              "source": "paper"
+            },
+            "type": "Proposition"
+          }
+        ]
+      },
+      "inputs": {
+        ".github/environments/e85-snap-python39-requirements.txt": "eabc6be5d0c7d391ae5aaca06339b7d575a8da825119cf5ce1ee788aae0b0ebb",
+        ".github/snap-worker/Dockerfile": "b5a9fab8046849d33f176fdf26e4831ad3cdadd6a57f4c4fca54372a1275978c",
+        "tools/snap_worker.py": "61f7424cac07348a98949e4c39f51e40f4c73cd8272021fe48e53ea7f7376c6b"
+      },
+      "receipt": {
+        "attempt": "1",
+        "closure": false,
+        "image": "sha256:290d2e007291aafac48f0a57e72565e262587868abba6b59f8b5d2f9873a5182",
+        "original_pass_credit": 0,
+        "run": "52312990272",
+        "source": "ba8269d78a0ae65f65800d8d5aa27e635af78a6b",
+        "successors": [
+          "gb011",
+          "e83",
+          "e85"
+        ],
+        "tree": "d71477adeb6f9868564e0773fcf8a5e0c40ebe7c"
+      },
+      "sha256": "77e9bfec470a5bc561ffd7c044d4eafb543af23ac2a50f2130127a675a279c7d"
+    },
+    "windows": {
+      "artifact": 18056333559,
+      "receipt": {
+        "attempt": "1",
+        "closure": false,
+        "group": "windows",
+        "identities": "c51db09d6473ab4b0795ca7b5b655fc5604bd699d6c7e8e1ab4350dad957d867",
+        "passed": 2,
+        "run": "52312990272",
+        "source": "ba8269d78a0ae65f65800d8d5aa27e635af78a6b",
+        "tree": "d71477adeb6f9868564e0773fcf8a5e0c40ebe7c"
+      },
+      "sha256": "2742c710a70e221a9189959e5bd252a2e7352da4fc6de59af8d6a254c16212ea"
+    }
+  },
+  "expected": [
+    3836,
+    60,
+    3146,
+    3058
+  ],
+  "manual": {
+    "engine": 60,
+    "gate": {
+      "C09": "BLOCKED",
+      "closure": false,
+      "current_tree": "d71477adeb6f9868564e0773fcf8a5e0c40ebe7c",
+      "environment_passed": 7,
+      "historical_replays": 1366,
+      "negative_controls": 7,
+      "original_snap_pass_credit": 0,
+      "worker_checks_pending_external_review": 3
+    },
+    "properties": 3057,
+    "seconds": 469.589,
+    "targeted": 3835
+  },
+  "originals": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "96a187bd725edb7f03677a950a3604e6aecddfae",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "a6abba642dd4c6d3d8594b98433aa9f8527fa53c",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "3c7475db70929e4e74075ab9237bbacd7ed9d332",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "00a29faeb69d41bdf2aba9ad4c71300069114c56"
+  },
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      86037,
+      "3ac13df7633b5a3b91b07390bbe5920ade547398083552b81530491fc4c07967",
+      "3d25abe75b3cad6cfbe98bea01d23926160eafd3778dff5151ed42c64cd3f2d0"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      782548,
+      "d2cdd879dd9a1ac9f216afc2d839017424a16a3b550fe7d596576e6b28960782",
+      "e54ca697e39252d6571da230ab63397445ab79fd5fa91f622c8ad5195dc95f37"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      608571,
+      "1a49c4e2b419c3bd55a4103cbf0179bcd9f441512e945633f846b520a5de6a46",
+      "24c380626e1e0ae093fd6f775262662054720d79562e99baa03f30b4c93ca7fd"
+    ]
+  },
+  "report": "cd00206a807d5bf57498913456df028a08d2985b",
+  "schema": "ae46/p10.8/v1",
+  "timing": {
+    "cold_ns": 287553426,
+    "warm_hits": 132,
+    "warm_ns": [
+      68216069,
+      66347179,
+      66730074
+    ]
+  },
+  "workflow": "e42b274b1a0d3c1b6b935e8233626105807177be"
+}

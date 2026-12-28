@@ -604,3 +604,8 @@ Manual 52301464661 passed 3,832 targeted and 60 engine cases. All five jobs in 5
 ## P10.7h — Isolated SNAP qualification and P10 decision criteria
 
 Manual 52305978310 passed 3,834 targeted and 60 engine cases. All seven jobs in 52306031384 passed, including 1,366 historical identities and seven environment cases. [Report](AE-46-S1.53-P10.7h-SNAP-Qualification-52306031384.md). Authority remains on hold.
+
+
+## P10.8 — Consolidated qualification decision
+
+Manual 52313085831 passed 3,835 targeted and 60 engine cases. All eight jobs in 52312990272 passed. The isolated SNAP worker passed three successor checks including 14 parity queries. No original host passes added. [Report](AE-46-S1.54-P10.8-Consolidated-Decision-52312990272.md). Authority remains on hold.

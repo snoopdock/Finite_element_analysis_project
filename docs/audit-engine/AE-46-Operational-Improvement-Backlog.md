@@ -2594,3 +2594,8 @@ Keep C09 open. Reconcile isolated SNAP worker requirements with three host-libra
 ## P10.7h — Isolated SNAP qualification and P10 decision criteria
 
 Keep C09, OI-10 and OI-12 open. Distinguish isolated SNAP coverage from host imports and historical replay from current integration. Track CI duration separately from cache sharing. [Report](AE-46-S1.53-P10.7h-SNAP-Qualification-52306031384.md). Authority remains on hold.
+
+
+## P10.8 — Consolidated qualification decision
+
+OI-10 and OI-12 stay open. Require current integrated evidence or reviewed equivalence for C09. Preserve Q01–Q10 and R1–R13. Profile the mutation census under controlled conditions and track Node action deprecations separately. [Report](AE-46-S1.54-P10.8-Consolidated-Decision-52312990272.md). Authority remains on hold.
