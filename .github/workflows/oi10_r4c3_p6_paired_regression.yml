@@ -375,3 +375,117 @@ jobs:
           path: replay/
           retention-days: 30
           if-no-files-found: error
+
+  environment:
+    name: P10.7g / ${{ matrix.group }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: windows
+            os: windows-2022
+          - group: publication
+            os: ubuntu-24.04
+    env:
+      GROUP: ${{ matrix.group }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact checkout bytes
+        if: runner.os == 'Windows'
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install test dependencies
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+          python -m pip install -r requirements.txt 'jsonschema>=4.20,<5'
+          if [[ "$GROUP" == publication ]]; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended
+            pdflatex --version > results/compiler.txt
+            python -m pip install pyoxigraph
+          fi
+          python -m pip check
+          python -m pip freeze --all > results/dependencies.txt
+      - name: Require exact case identities and successful execution
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, sys
+          import xml.etree.ElementTree as ET
+
+          def verify(raw, expected):
+              root = ET.fromstring(raw)
+              suites = list(root.iter("testsuite"))
+              if len(suites) != 1:
+                  raise ValueError("unexpected suite count")
+              suite, = suites
+              if int(suite.attrib["tests"]) != len(expected) or any(
+                  int(suite.attrib[k]) != 0 for k in ("failures", "errors", "skipped")
+              ):
+                  raise ValueError("incomplete or unsuccessful suite")
+              cases = list(root.iter("testcase"))
+              if any(e.tag in ("error", "failure", "skipped") for e in root.iter()):
+                  raise ValueError("adverse event")
+              observed = [(c.attrib["classname"], c.attrib["name"]) for c in cases]
+              if len(set(observed)) != len(observed) or sorted(observed) != sorted(expected):
+                  raise ValueError("case identity drift")
+              return hashlib.sha256(json.dumps(sorted(observed)).encode()).hexdigest()
+
+          def run():
+              plan = json.loads(pathlib.Path("docs/audit-engine/AE-46-S1.52-P10.7g-Structural-Closure-52301360268.json").read_bytes())
+              group = os.environ["GROUP"]
+              out = pathlib.Path("results")
+              expected = [(c,n) for c,n,_ in plan["groups"][group]]
+              if len(expected) != {"windows":2,"publication":5}[group]:
+                  raise ValueError("unexpected population")
+              def git(*args):
+                  return subprocess.check_output(["git",*args]).decode().strip()
+              def clean():
+                  if git("rev-parse","HEAD") != os.environ["GITHUB_SHA"] or git("status","--porcelain","--untracked-files=no"):
+                      raise ValueError("source revision or tracked bytes changed")
+              clean()
+              ids = []
+              for cls,name in expected:
+                  path = cls.replace(".","/")+".py"
+                  if git("hash-object",path) != plan["environment_modules"][path]:
+                      raise ValueError(path)
+                  ids.append(path+"::"+name)
+              xml = out/"results.xml"
+              with (out/"pytest.log").open("wb") as stream:
+                  result = subprocess.run([sys.executable,"-m","pytest","-vv","--tb=short","-o","junit_family=xunit2","--junitxml",str(xml),*ids],stdout=stream,stderr=subprocess.STDOUT)
+              print((out/"pytest.log").read_text(errors="replace")[-4500:],flush=True)
+              clean()
+              result.check_returncode()
+              digest = verify(xml.read_bytes(),expected)
+              receipt = dict(group=group,source=os.environ["GITHUB_SHA"],tree=git("rev-parse","HEAD^{tree}"),
+                             run=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],
+                             identities=digest,passed=len(ids),closure=False)
+              (out/"receipt.json").write_text(json.dumps(receipt,sort_keys=True))
+              print(receipt)
+          run()
+          PY
+      - name: Hash results
+        if: always()
+        run: |
+          cd results
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p107g-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
+          if-no-files-found: error

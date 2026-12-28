@@ -2584,3 +2584,8 @@ Keep 1,115 traversal outcomes and ten other structural results open. Require exa
 ## P10.7f — Structural reconciliation and shared history
 
 Preserve original failures alongside historical replay results. Tree snapshots now share immutable pages within a fixed row budget. Monitor both row and snapshot eviction. [Report](AE-46-S1.51-P10.7f-Structural-Reconciliation-52282900816.md). Authority remains on hold.
+
+
+## P10.7g — Structural evidence and environment coverage
+
+Keep C09 open. Reconcile isolated SNAP worker requirements with three host-library tests. Check current native coverage and measure shared-cache timings on CI. [Report](AE-46-S1.52-P10.7g-Structural-Closure-52301360268.md). Authority remains on hold.

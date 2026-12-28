@@ -1,0 +1,1315 @@
+{
+  "accepted": {
+    "bundle_sha256": "ecebf80b79721c368186e712c8028fbff587ea2a57b863820c399ca47bd81c18",
+    "byte_size": 32583259,
+    "engine_commit_sha": "350421041110a4fb9e6c872d79f71093102b9fc7",
+    "github_run_attempt": "1",
+    "github_run_id": "52301464661",
+    "report_sha256": "1847c171689aa86c195970f3c8d05f7bfd7a9197eae9656469acc0e9122977a7",
+    "schema_version": "validation-evidence-cas-receipt/v1",
+    "source_commit_sha": "8ab654c86a011a310bc8f41aeeb60ee301a41119",
+    "source_profile_id": "G3.0.115"
+  },
+  "authority": "HOLD",
+  "benchmark_ns": [
+    [
+      128301237,
+      103224176,
+      89716708,
+      108898293,
+      105380309,
+      137111719,
+      101252109,
+      100460202,
+      98284088,
+      91841251,
+      82796871,
+      97567134
+    ],
+    [
+      84798013,
+      76800864,
+      88382842,
+      76108348,
+      74602651,
+      85336717,
+      92008888,
+      77594794,
+      89324286,
+      94795475,
+      88080116,
+      107899571
+    ]
+  ],
+  "cache": {
+    "cold_misses": 42,
+    "logical_rows": 129896,
+    "repeat_hits": 42,
+    "retained_rows": 8003,
+    "row_budget": 131072
+  },
+  "environment_modules": {
+    "tests/semantic_graph/test_m74_repository_side_effects.py": "1577d5d28041ca83450dfcb9c411e6d2c003b38e",
+    "tests/semantic_graph/test_ri04_production_integration.py": "5bc1104b71cc7b23405465655f5a3fee5a81924c",
+    "tests/test_publication_integrity.py": "d92f27e7a9d7a768eafd6ab077e0d4dafd3908ce"
+  },
+  "evidence": {
+    "e46": {
+      "artifact": 18052506610,
+      "receipt": {
+        "attempt": "1",
+        "campaign": "8ab654c86a011a310bc8f41aeeb60ee301a41119",
+        "closure": false,
+        "commit": "0ecdc677975285aa7f032a6603ffc9ae60316fb1",
+        "current_equivalence": false,
+        "identities": "3f4b4c0a3ea7abbb056253e293ee03e85074784061c6a3dc637e7bdb314ff6d2",
+        "original_run": 47547851178,
+        "passed": 510,
+        "profile": "G3.0.46",
+        "run": "52301360268",
+        "tree": "123468e18bb6a889b22ec703ea66ab00fce7337a"
+      },
+      "sha256": "4e538eb6a90b0cbe93f41d85253e6184a50901fe4b7a5b2492ff2900404e0097"
+    },
+    "e54": {
+      "artifact": 18052851130,
+      "receipt": {
+        "attempt": "1",
+        "campaign": "8ab654c86a011a310bc8f41aeeb60ee301a41119",
+        "closure": false,
+        "commit": "1a169dfbd543458676b499a22d96b5e1cbeccfa2",
+        "current_equivalence": false,
+        "identities": "2dba0e1db23d7f8265cee16f009bcd2b3c7a53942a33ba42a48269674c7503ae",
+        "original_run": 47641083695,
+        "passed": 753,
+        "profile": "G3.0.54",
+        "run": "52301360268",
+        "tree": "12760070c4f874e5df075c81627a1c53cae44c91"
+      },
+      "sha256": "bfd4414bf5ad89353983423588765c4501e71e54113d2226ea68624d164a59fe"
+    },
+    "f46": {
+      "artifact": 18052761257,
+      "receipt": {
+        "attempt": "1",
+        "campaign": "8ab654c86a011a310bc8f41aeeb60ee301a41119",
+        "closure": false,
+        "commit": "0ecdc677975285aa7f032a6603ffc9ae60316fb1",
+        "current_equivalence": false,
+        "identities": "06b674061bb82f4bac62005bd0f5cbacbdf32077b9c6ef99f39bb6c6340b0ba5",
+        "original_run": 47547851178,
+        "passed": 100,
+        "profile": "G3.0.46",
+        "run": "52301360268",
+        "tree": "123468e18bb6a889b22ec703ea66ab00fce7337a"
+      },
+      "sha256": "2b64c198f935f3fc434311b1c1e4c516f5270ef26dec591c8c7ffa1f48693a25"
+    },
+    "f5": {
+      "artifact": 18050369602,
+      "receipt": {
+        "attempt": "1",
+        "campaign": "8ab654c86a011a310bc8f41aeeb60ee301a41119",
+        "closure": false,
+        "commit": "2b75ca4066c04bf5ec2dcdb1e92bd236ac75035a",
+        "current_equivalence": false,
+        "identities": "fc05b6d9dd0a2b98ca0b4cfe01fb23e9f897b3e3b533ee18f191a587203c8620",
+        "original_run": 46840406184,
+        "passed": 3,
+        "profile": "G3.0.5",
+        "run": "52301360268",
+        "tree": "70608205ce30b162099d4d17b86777489096c24f"
+      },
+      "sha256": "069178e61982b02cc53363aec1a6d775ffa1e58e9f2aeab8658670086979b834"
+    },
+    "n0": {
+      "artifact": 16039686354,
+      "identities": "6b2076b7e9851e9e0641c26b76f00858ec6189151d058af2a7f3df396a6ae64b",
+      "matched": 45,
+      "sha256": "34a7a74b3547c9f9d667f2e7fb1bb6076d2988e5d206eae72a58a916d0056e6a",
+      "source": "00f097dc64bb590354b9130e965cc4235f499fa5",
+      "tests": 46
+    },
+    "n1": {
+      "artifact": 16038849329,
+      "identities": "77264c688ba08f857c37656fa1b32e3c42f46fadd1c1c45e7325f662c2e1a03a",
+      "matched": 52,
+      "sha256": "edc1d31177d78aef97d025d1050c815fce3e3fcd95acfccc4188c4df2c18417f",
+      "source": "00f097dc64bb590354b9130e965cc4235f499fa5",
+      "tests": 53
+    },
+    "pair": {
+      "artifact": 18053690373,
+      "sha256": "c48841fbda355260ec1590fbbd83cdf9fc6d4676057263ed6bbeb6187e23e3c0"
+    },
+    "run": {
+      "artifact": 18053790937,
+      "sha256": "80d9dde5e3dd168f51a54c6b6f1f0fb93186849fd4ff810650bd015ed6f2617f"
+    }
+  },
+  "expected": [
+    3834,
+    60,
+    3142,
+    3056
+  ],
+  "groups": {
+    "inapplicable": [
+      [
+        "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+        "test_g4_snap_worker_projection_audit_is_refreshed_before_and_after_query[networkx]",
+        "fresh worker audit RPC is SNAP-specific"
+      ],
+      [
+        "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+        "test_g4_snap_worker_projection_audit_is_refreshed_before_and_after_query[scipy]",
+        "fresh worker audit RPC is SNAP-specific"
+      ],
+      [
+        "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+        "test_g4_snap_worker_projection_audit_is_refreshed_before_and_after_query[igraph]",
+        "fresh worker audit RPC is SNAP-specific"
+      ],
+      [
+        "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+        "test_g4_snap_worker_projection_audit_is_refreshed_before_and_after_query[graph-tool]",
+        "optional backend 'graph-tool' is not installed"
+      ],
+      [
+        "tests.semantic_graph.test_gb01_optional_native_backends",
+        "test_snap_json_only_does_not_silently_lose_python_objects[igraph]",
+        "JSON restriction is specific to SNAP"
+      ],
+      [
+        "tests.semantic_graph.test_gb01_optional_native_backends",
+        "test_snap_json_only_does_not_silently_lose_python_objects[graph-tool]",
+        "JSON restriction is specific to SNAP"
+      ]
+    ],
+    "native_history": [
+      [
+        "tests.structural_organization.test_f2k6d1_optional_native",
+        "test_environment_and_native_identity",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d1_optional_native",
+        "test_actual_native_delivery[isolated]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d1_optional_native",
+        "test_actual_native_delivery[both_loops]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d1_optional_native",
+        "test_actual_native_delivery[step_cap]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d1_optional_native",
+        "test_actual_native_delivery[visited_cap]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d1_optional_native",
+        "test_actual_native_delivery[incoming]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d1_optional_native",
+        "test_actual_native_delivery[empty_selector]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d1_optional_native",
+        "test_actual_native_delivery[diamond]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d1_optional_native",
+        "test_actual_native_delivery[depth_two]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d1_optional_native",
+        "test_native_delivery_fault[duplicate]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d1_optional_native",
+        "test_native_delivery_fault[missing]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d2_native_integrity",
+        "test_actual_native_operation_trace[isolated]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d2_native_integrity",
+        "test_actual_native_operation_trace[both_loops]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d2_native_integrity",
+        "test_actual_native_operation_trace[step_cap]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d2_native_integrity",
+        "test_actual_native_operation_trace[visited_cap]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d2_native_integrity",
+        "test_actual_native_operation_trace[incoming]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d2_native_integrity",
+        "test_actual_native_operation_trace[empty_selector]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d2_native_integrity",
+        "test_actual_native_operation_trace[diamond]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d2_native_integrity",
+        "test_actual_native_operation_trace[depth_two]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d2_native_integrity",
+        "test_reached_native_integrity_fault[wrong_id]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d2_native_integrity",
+        "test_reached_native_integrity_fault[bad_offset]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d2_native_integrity",
+        "test_reached_native_integrity_fault[bad_json]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d2_native_integrity",
+        "test_reached_native_integrity_fault[bad_count]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d2_native_integrity",
+        "test_reached_native_integrity_fault[eof]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d2_native_integrity",
+        "test_reached_native_integrity_fault[timeout]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d2_native_integrity",
+        "test_reached_native_integrity_fault[native_occurrence]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d2_native_integrity",
+        "test_reached_native_integrity_fault[native_slot]",
+        "separate native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d3_consumer_operational",
+        "test_observer_source_equivalence",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d3_consumer_operational",
+        "test_actual_optional_native_service[STRUCTURAL]",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d3_consumer_operational",
+        "test_actual_optional_native_service[DEPENDENCY]",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d3_consumer_operational",
+        "test_actual_optional_native_service[PATH]",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d3_consumer_operational",
+        "test_actual_optional_native_service[IMPACT]",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d3_consumer_operational",
+        "test_native_predecessor_reference_replay[DEPENDENCY]",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d3_consumer_operational",
+        "test_native_predecessor_reference_replay[PATH]",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d3_consumer_operational",
+        "test_native_default_intent_replay_characterization[DEPENDENCY]",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d3_consumer_operational",
+        "test_native_default_intent_replay_characterization[PATH]",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d3_consumer_operational",
+        "test_service_native_refusal_before_publication",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d3_consumer_operational",
+        "test_native_operational_budget[depth_zero-options0-0-0-0]",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d3_consumer_operational",
+        "test_native_operational_budget[step_one-options1-64-1-1]",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d3_consumer_operational",
+        "test_native_operational_budget[visited_one-options2-64-1-0]",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d3_consumer_operational",
+        "test_native_operational_budget[exact_steps-options3-64-64-64]",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d3_consumer_operational",
+        "test_effect_failure_accounting[memory_error]",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d3_consumer_operational",
+        "test_effect_failure_accounting[interrupt]",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d3_consumer_operational",
+        "test_repeated_lifecycle",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_f2k6d3_consumer_operational",
+        "test_installed_optional_native",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_oi09_r2b3_native_intent",
+        "test_native_bound_intent[struct_all]",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_oi09_r2b3_native_intent",
+        "test_native_bound_intent[struct_none]",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_oi09_r2b3_native_intent",
+        "test_native_bound_intent[dep_unbounded]",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_oi09_r2b3_native_intent",
+        "test_native_bound_intent[path_all]",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_oi09_r2b3_native_intent",
+        "test_native_bound_intent[path_none]",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_oi09_r2b3_native_intent",
+        "test_native_bound_intent[path_unbounded]",
+        "separate optional-native campaign"
+      ],
+      [
+        "tests.structural_organization.test_oi09_r2b3_native_intent",
+        "test_installed_bound_intent",
+        "separate optional-native campaign"
+      ]
+    ],
+    "publication": [
+      [
+        "tests.semantic_graph.test_ri04_production_integration",
+        "test_native_oxigraph_parity_when_installed",
+        "could not import 'pyoxigraph': No module named 'pyoxigraph'"
+      ],
+      [
+        "tests.test_publication_integrity",
+        "test_two_pass_compiler_produces_warning_free_pdf",
+        "pdflatex unavailable"
+      ],
+      [
+        "tests.test_publication_integrity",
+        "test_two_pass_compiler_rejects_unresolved_reference_warning",
+        "pdflatex unavailable"
+      ],
+      [
+        "tests.test_publication_integrity",
+        "test_compiler_adapts_to_three_pass_toc_label_convergence",
+        "pdflatex unavailable"
+      ],
+      [
+        "tests.test_publication_integrity",
+        "test_compiler_fails_closed_when_convergence_exceeds_bound",
+        "pdflatex unavailable"
+      ]
+    ],
+    "snap_review": [
+      [
+        "tests.semantic_graph.test_gb011_snap_python39_compat",
+        "test_native_snap_adapter_if_available",
+        "Stanford SNAP is binary-only; verified on Python 3.9 CI"
+      ],
+      [
+        "tests.semantic_graph.test_e83_multi_backend_traversal",
+        "test_real_optional_native_backend_query_when_installed[snap-snap]",
+        "snap native library is not installed in this interpreter"
+      ],
+      [
+        "tests.semantic_graph.test_e85_native_backend_conformance",
+        "test_native_backend_conformance_when_library_is_installed[snap]",
+        "snap native library is not installed in this interpreter"
+      ]
+    ],
+    "windows": [
+      [
+        "tests.semantic_graph.test_m74_repository_side_effects",
+        "test_snapshot_reader_rejects_windows_directory_junction",
+        "Windows junction/reparse-point behavior"
+      ],
+      [
+        "tests.semantic_graph.test_m74_repository_side_effects",
+        "test_snapshot_reader_rejects_junction_swap_after_component_inspection",
+        "Windows handle/reparse-point behavior"
+      ]
+    ]
+  },
+  "originals": {
+    ".github/workflows/oi10_r4c3_p6_paired_regression.yml": "256d06e5e17d12f572834bc54bba1464d43ed789",
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "4d46f5ffeca9625de8b6a5bada60715d5f1bc6f8",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "12eade041f002c59950f1fc18c995fda90717088",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "11fa4307ffac8d4d029c7210479d2cf310bcfb45",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "aec8c3153ee3cbaaf51db34f12c14692fb311543"
+  },
+  "prefix_bytes": 18284,
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      85417,
+      "14869daa2b4d5aa54613260b944dbd6716b74fe2f613aac58bddf3d203344e5a",
+      "9328d285e553a647fa54bb3875285a9fbad1beeac1e3a7f95b9edc51f1c90de4"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      781891,
+      "6d236c144d5f46415646d2ca4f4baaba29dfabca8a6427e005dfb6a8b2818bce",
+      "ceda02ae168886dec6acac731c45ba931c79b500027808621a710ad50c6f8ff5"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      607961,
+      "f55401d2ff5d9a0e82a8907336e2a1f8055bf894dfa422be6dd7e0406d22d0cf",
+      "7dce2587e28c05c244c16ca14ab0b4c6dc7ed2204aba8d0cd1caceedb9ef386f"
+    ]
+  },
+  "report": "5a8fa8c95f16228762f7eeac66f97d057945c2ce",
+  "schema": "ae46/p10.7g/v1",
+  "supplement": [
+    [
+      "tests.semantic_graph.test_e83_multi_backend_traversal",
+      "test_graph_tool_repository_conformance_routes_context_tools_through_native_adjacency",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_e83_multi_backend_traversal",
+      "test_real_optional_native_backend_query_when_installed[graph-tool-graph_tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_e85_native_backend_conformance",
+      "test_native_backend_conformance_when_library_is_installed[graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_full_repository_task_campaign",
+      "test_m74_full_repository_source_derived_task_campaign[graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_full_repository_task_campaign",
+      "test_m74_full_repository_source_derived_task_campaign[snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_repository_side_effects",
+      "test_g4_repository_evidence_operations_are_byte_and_mode_read_only[graph-tool]",
+      "failure",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_repository_side_effects",
+      "test_g4_repository_evidence_operations_are_byte_and_mode_read_only[snap]",
+      "failure",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_repository_side_effects",
+      "test_g4_repository_queries_use_constructed_snapshot_after_external_edit[graph-tool]",
+      "failure",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_repository_side_effects",
+      "test_g4_repository_queries_use_constructed_snapshot_after_external_edit[snap]",
+      "failure",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_repository_side_effects",
+      "test_g4_snap_close_serializes_against_a_pending_query_and_query_fails_closed",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_repository_side_effects",
+      "test_g4_source_edit_during_active_read_query_preserves_pinned_snapshot[graph-tool]",
+      "failure",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_repository_side_effects",
+      "test_g4_source_edit_during_active_read_query_preserves_pinned_snapshot[snap]",
+      "failure",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_analysis_engine_and_all_analyzers_share_one_owned_snapshot[graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_analysis_engine_and_all_analyzers_share_one_owned_snapshot[snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_analysis_orchestrator_rejects_caller_mutation_after_analysis[graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_analysis_orchestrator_rejects_caller_mutation_after_analysis[snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_caller_mutation_after_final_postflight_cannot_change_pinned_query_result[graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_caller_mutation_after_final_postflight_cannot_change_pinned_query_result[snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_canonical_mutation_during_native_adjacency_query_fails_closed[graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_canonical_mutation_during_native_adjacency_query_fails_closed[snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_corrupted_local_edge_occurrence_payload_fails_closed[graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_corrupted_local_edge_occurrence_payload_fails_closed[snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_engine_owned_canonical_snapshot_mutation_fails_closed[graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_engine_owned_canonical_snapshot_mutation_fails_closed[snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_evidence_provenance_is_detached_from_graph_and_serialized_copies[graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_evidence_provenance_is_detached_from_graph_and_serialized_copies[snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_missing_native_occurrence_is_rejected_by_reference_parity[graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_missing_native_occurrence_is_rejected_by_reference_parity[snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_off_neighborhood_native_mutation_during_query_fails_postflight[graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_off_neighborhood_native_mutation_during_query_fails_postflight[snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_off_neighborhood_native_projection_corruption_fails_before_bounded_query[graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_off_neighborhood_native_projection_corruption_fails_before_bounded_query[snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_projection_snapshot_is_deeply_isolated_and_stale_canonical_fails_closed[graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_projection_snapshot_is_deeply_isolated_and_stale_canonical_fails_closed[snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_repeated_queries_and_fresh_projection_reconstruction_are_stable[graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_repeated_queries_and_fresh_projection_reconstruction_are_stable[snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_snapshot_mutation_integrity",
+      "test_g4_snap_worker_projection_audit_is_refreshed_before_and_after_query[snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_bounded_queries_report_incomplete_instead_of_false_completion[dependency-graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_bounded_queries_report_incomplete_instead_of_false_completion[dependency-snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_bounded_queries_report_incomplete_instead_of_false_completion[path-graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_bounded_queries_report_incomplete_instead_of_false_completion[path-snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_controlled_repository_incident_workload_exercises_all_public_audit_tasks[graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_controlled_repository_incident_workload_exercises_all_public_audit_tasks[snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_fem_repository_workload_exercises_all_public_audit_tasks[graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_fem_repository_workload_exercises_all_public_audit_tasks[snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_impact_cycle_scan_budget_is_explicitly_incomplete[graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_impact_cycle_scan_budget_is_explicitly_incomplete[snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_impact_duplicate_and_oversized_change_sets_fail_closed[graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_impact_duplicate_and_oversized_change_sets_fail_closed[snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_impact_global_change_set_budgets_are_deterministic_and_incomplete[graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_impact_global_change_set_budgets_are_deterministic_and_incomplete[snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_impact_multi_source_attribution_ownership_and_cycle_evidence[graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_impact_multi_source_attribution_ownership_and_cycle_evidence[snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_public_analyzer_path_matches_reference_and_uses_native_backend[dependency-graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_public_analyzer_path_matches_reference_and_uses_native_backend[dependency-snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_public_analyzer_path_matches_reference_and_uses_native_backend[path-graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_public_analyzer_path_matches_reference_and_uses_native_backend[path-snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_public_analyzer_path_matches_reference_and_uses_native_backend[structural-graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_public_analyzer_path_matches_reference_and_uses_native_backend[structural-snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261101-dense_local_neighborhood-graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261101-dense_local_neighborhood-snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261101-disconnected_components-graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261101-disconnected_components-snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261101-hub_impact-graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261101-hub_impact-snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261101-parallel_evidence-graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261101-parallel_evidence-snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261101-sparse_dependency-graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261101-sparse_dependency-snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261102-dense_local_neighborhood-graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261102-dense_local_neighborhood-snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261102-disconnected_components-graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261102-disconnected_components-snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261102-hub_impact-graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261102-hub_impact-snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261102-parallel_evidence-graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261102-parallel_evidence-snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261102-sparse_dependency-graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_seeded_topology_workloads_cover_all_public_analysis_tasks[20261102-sparse_dependency-snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_structural_direction_and_self_loop_semantics[A-constraints0-expected_nodes0-expected_edges0-graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_structural_direction_and_self_loop_semantics[A-constraints0-expected_nodes0-expected_edges0-snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_structural_direction_and_self_loop_semantics[C-constraints1-expected_nodes1-expected_edges1-graph-tool]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_m74_task_suitability_acceptance",
+      "test_m74_structural_direction_and_self_loop_semantics[C-constraints1-expected_nodes1-expected_edges1-snap]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.semantic_graph.test_snap_worker_docker_lifecycle",
+      "test_snap_native_attribute_read_allocation_experiment",
+      "skipped",
+      1
+    ],
+    [
+      "tests.structural_organization.test_p8_2b_live_optional_public_service",
+      "test_actual_native_projection_corruption",
+      "skipped",
+      2
+    ],
+    [
+      "tests.structural_organization.test_p8_2b_live_optional_public_service",
+      "test_constructor_failure_and_in_process_release",
+      "skipped",
+      2
+    ],
+    [
+      "tests.structural_organization.test_p8_2b_live_optional_public_service",
+      "test_invalid_public_queries_and_no_publication",
+      "skipped",
+      2
+    ],
+    [
+      "tests.structural_organization.test_p8_2b_live_optional_public_service",
+      "test_live_public_query[both]",
+      "skipped",
+      2
+    ],
+    [
+      "tests.structural_organization.test_p8_2b_live_optional_public_service",
+      "test_live_public_query[dependency]",
+      "skipped",
+      2
+    ],
+    [
+      "tests.structural_organization.test_p8_2b_live_optional_public_service",
+      "test_live_public_query[depth]",
+      "skipped",
+      2
+    ],
+    [
+      "tests.structural_organization.test_p8_2b_live_optional_public_service",
+      "test_live_public_query[impact]",
+      "skipped",
+      2
+    ],
+    [
+      "tests.structural_organization.test_p8_2b_live_optional_public_service",
+      "test_live_public_query[incoming]",
+      "skipped",
+      2
+    ],
+    [
+      "tests.structural_organization.test_p8_2b_live_optional_public_service",
+      "test_live_public_query[isolated]",
+      "skipped",
+      2
+    ],
+    [
+      "tests.structural_organization.test_p8_2b_live_optional_public_service",
+      "test_live_public_query[path]",
+      "skipped",
+      2
+    ],
+    [
+      "tests.structural_organization.test_p8_2b_live_optional_public_service",
+      "test_live_public_query[relation]",
+      "skipped",
+      2
+    ],
+    [
+      "tests.structural_organization.test_p8_2b_live_optional_public_service",
+      "test_live_public_query[step_bound]",
+      "skipped",
+      2
+    ],
+    [
+      "tests.structural_organization.test_p8_2b_live_optional_public_service",
+      "test_live_public_query[structural]",
+      "skipped",
+      2
+    ],
+    [
+      "tests.structural_organization.test_p8_2b_live_optional_public_service",
+      "test_live_public_query[unreachable]",
+      "skipped",
+      2
+    ],
+    [
+      "tests.structural_organization.test_p8_2b_live_optional_public_service",
+      "test_mutation_and_prior_result[after_computation]",
+      "skipped",
+      2
+    ],
+    [
+      "tests.structural_organization.test_p8_2b_live_optional_public_service",
+      "test_mutation_and_prior_result[caller]",
+      "skipped",
+      2
+    ],
+    [
+      "tests.structural_organization.test_p8_2b_live_optional_public_service",
+      "test_mutation_and_prior_result[owned]",
+      "skipped",
+      2
+    ],
+    [
+      "tests.structural_organization.test_p8_2b_live_optional_public_service",
+      "test_native_without_internal_parity",
+      "skipped",
+      2
+    ],
+    [
+      "tests.structural_organization.test_p8_2b_live_optional_public_service",
+      "test_source_and_live_environment",
+      "skipped",
+      2
+    ],
+    [
+      "tests.structural_organization.test_p8_2b_live_optional_public_service",
+      "test_witness_miss_and_match_exception_use_live_verifier",
+      "skipped",
+      2
+    ],
+    [
+      "tests.structural_organization.test_p8_2c_live_snap_public_service",
+      "test_constructor_failure_releases_container",
+      "skipped",
+      1
+    ],
+    [
+      "tests.structural_organization.test_p8_2c_live_snap_public_service",
+      "test_corrupt_rpc_response",
+      "skipped",
+      1
+    ],
+    [
+      "tests.structural_organization.test_p8_2c_live_snap_public_service",
+      "test_invalid_public_query",
+      "skipped",
+      1
+    ],
+    [
+      "tests.structural_organization.test_p8_2c_live_snap_public_service",
+      "test_live_public_query[both]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.structural_organization.test_p8_2c_live_snap_public_service",
+      "test_live_public_query[dependency]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.structural_organization.test_p8_2c_live_snap_public_service",
+      "test_live_public_query[depth]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.structural_organization.test_p8_2c_live_snap_public_service",
+      "test_live_public_query[impact]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.structural_organization.test_p8_2c_live_snap_public_service",
+      "test_live_public_query[incoming]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.structural_organization.test_p8_2c_live_snap_public_service",
+      "test_live_public_query[isolated]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.structural_organization.test_p8_2c_live_snap_public_service",
+      "test_live_public_query[path]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.structural_organization.test_p8_2c_live_snap_public_service",
+      "test_live_public_query[relation]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.structural_organization.test_p8_2c_live_snap_public_service",
+      "test_live_public_query[step_bound]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.structural_organization.test_p8_2c_live_snap_public_service",
+      "test_live_public_query[structural]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.structural_organization.test_p8_2c_live_snap_public_service",
+      "test_live_public_query[unreachable]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.structural_organization.test_p8_2c_live_snap_public_service",
+      "test_mutation_prior_preserved[after_computation]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.structural_organization.test_p8_2c_live_snap_public_service",
+      "test_mutation_prior_preserved[caller]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.structural_organization.test_p8_2c_live_snap_public_service",
+      "test_mutation_prior_preserved[owned]",
+      "skipped",
+      1
+    ],
+    [
+      "tests.structural_organization.test_p8_2c_live_snap_public_service",
+      "test_source_and_real_container",
+      "skipped",
+      1
+    ],
+    [
+      "tests.structural_organization.test_p8_2c_live_snap_public_service",
+      "test_unconfigured_and_missing_image",
+      "skipped",
+      1
+    ],
+    [
+      "tests.structural_organization.test_p8_2c_live_snap_public_service",
+      "test_without_internal_parity",
+      "skipped",
+      1
+    ],
+    [
+      "tests.structural_organization.test_p8_2c_live_snap_public_service",
+      "test_worker_killed_no_fallback",
+      "skipped",
+      1
+    ]
+  ],
+  "timing": {
+    "cold_ns": 268578798,
+    "warm_hits": 126,
+    "warm_ns": [
+      65912064,
+      65774376,
+      65729359
+    ]
+  },
+  "wide": {
+    "error": {
+      "count": 27,
+      "digest": "00ad94233f466cdd3dc4fff3f8afcd599c8b3c61d25af1f8c5d8fb8c6cb944ca"
+    },
+    "failure": {
+      "count": 1111,
+      "digest": "a8e846eb9b8de6784f39ae40423466c7ef27278fcdc7e54a292e550561ab6c27"
+    },
+    "pass": {
+      "count": 8476,
+      "digest": "64b236b8a9db804d948c90989d6e4cfc8069d4014a976f3c9dd98e005f92c3f9"
+    },
+    "skipped": {
+      "count": 187,
+      "digest": "8a4cd97c5c3b46a197c5c065277a97fbd27e547b5f7001a08714bb086170e7d9"
+    }
+  },
+  "workflow": "0e81edb4979dff444d5a50b6faf586596fc22508"
+}

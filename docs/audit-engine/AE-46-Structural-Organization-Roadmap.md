@@ -3003,3 +3003,8 @@ P10.7e binds all 14 historical traversal modules to two exact original trees. Re
 ## P10.7f — Structural reconciliation and shared history
 
 P10.7f verifies replay of 1,263 historical cases and schedules 103 cases covering the ten remaining adverse outcomes. [Report](AE-46-S1.51-P10.7f-Structural-Reconciliation-52282900816.md). Authority remains on hold.
+
+
+## P10.7g — Structural evidence and environment coverage
+
+P10.7g closes historical structural replay only. Validate seven environment-dependent cases and review three SNAP host checks separately. [Report](AE-46-S1.52-P10.7g-Structural-Closure-52301360268.md). Authority remains on hold.
