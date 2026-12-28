@@ -2953,3 +2953,8 @@ C05–06 now have a production single-writer path and trusted readback. Verify b
 ## P10.4b and P10.5 — Replay and authority
 
 P10.5 tests evidence admission, bounded verifier dispatch, refusal and cleanup. Production policy stays unchanged. Wider operational qualification remains open. [Report](AE-46-S1.41-P10.4b-Replay-and-P10.5-Authority-52216253080.md). Awaiting G3.0.115.
+
+
+## P10.6 — Backend operations and independent regression
+
+P10.6 covers one-hop backend execution, retries and independent evidence checks. Inspect forced regression before P10.7 reconciles C01 through C09. [Report](AE-46-S1.42-P10.6-Backend-Regression-52220063208.md). Authority remains on hold.

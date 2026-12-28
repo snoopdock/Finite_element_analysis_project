@@ -2534,3 +2534,8 @@ OI-09/OI-10 remain open. Local replacement is qualified separately from competin
 ## P10.4b and P10.5 — Replay and authority
 
 OI-10 and OI-12 remain open. Check transitive consumer pins and missing historical objects on every writer migration. C07–08 verification confers no publication authority. [Report](AE-46-S1.41-P10.4b-Replay-and-P10.5-Authority-52216253080.md). Awaiting G3.0.115.
+
+
+## P10.6 — Backend operations and independent regression
+
+OI-10 and OI-12 remain open. Track optional workers, external cleanup, full regression and the Node and RDFLib deprecations separately. [Report](AE-46-S1.42-P10.6-Backend-Regression-52220063208.md). Authority remains on hold.

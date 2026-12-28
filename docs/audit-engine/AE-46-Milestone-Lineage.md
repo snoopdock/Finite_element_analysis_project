@@ -544,3 +544,8 @@ Run 52213522354 accepted both corrected inventories and the P10.4 pilot. P10.4a 
 ## P10.4b and P10.5 — Replay and authority
 
 Run 52216253080 passed the writer controls and failed two historical checks. P10.4b reconciles the ledger and shallow replay. P10.5 starts authority and cleanup qualification. [Report](AE-46-S1.41-P10.4b-Replay-and-P10.5-Authority-52216253080.md). Awaiting G3.0.115.
+
+
+## P10.6 — Backend operations and independent regression
+
+Run 52220063208 accepts P10.4b and P10.5. All 3,819 targeted cases and 60 engine tests passed. P10.6 awaits CI. [Report](AE-46-S1.42-P10.6-Backend-Regression-52220063208.md). Authority remains on hold.
