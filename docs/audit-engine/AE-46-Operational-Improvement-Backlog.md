@@ -2604,3 +2604,8 @@ OI-10 and OI-12 stay open. Require current integrated evidence or reviewed equiv
 ## P10.8 accepted — bounded investigation complete
 
 OI-10 / C09 remains blocked. Collect the 365 deferred modules on one frozen revision, compare with 5,980 historical identities, and review additions, removals, environment gaps and interactions. OI-12, Q01–Q10 and R1–R13 retain their dispositions. [Report](AE-46-S1.55-P10-Acceptance-and-C09-Inventory-52316101810.md). Authority remains on hold.
+
+
+## C09.1 — Integrated regression inventory
+
+OI-10 / C09.1 awaits combined and deferred collection. Retain historical failures, distinguish collection from execution, and record any identity drift before accepting coverage. No authority change. [Report](AE-46-S1.56-C09-Integrated-Regression-Roadmap.md). Authority remains on hold.

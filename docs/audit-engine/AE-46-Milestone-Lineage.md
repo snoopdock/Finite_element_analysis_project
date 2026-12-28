@@ -614,3 +614,8 @@ Manual 52313085831 passed 3,835 targeted and 60 engine cases. All eight jobs in 
 ## P10.8 accepted — bounded investigation complete
 
 Run 52316101810 accepted f2c148627935 with 16 successful steps, 3,836 targeted tests, 60 engine tests and 14 decision controls. The 510-module inventory distinguishes the accepted profile from historical evidence. [Report](AE-46-S1.55-P10-Acceptance-and-C09-Inventory-52316101810.md). Authority remains on hold.
+
+
+## C09.1 — Integrated regression inventory
+
+C09.1 starts at 1362318e24a5. Reconciled all 9,801 archived node IDs from 20 batches with their JUnit results and the 510-module inventory. Current collection awaits G3.0.115. [Report](AE-46-S1.56-C09-Integrated-Regression-Roadmap.md). Authority remains on hold.

@@ -3023,3 +3023,8 @@ P10.7h accepted. P10.8 concludes the bounded investigation subject to decision v
 ## P10.8 accepted — bounded investigation complete
 
 P10.8 accepted at f2c148627935. The bounded P10 investigation is complete. P9 remains closed. The separate C09 integration work starts from 365 modules outside the profile. [Report](AE-46-S1.55-P10-Acceptance-and-C09-Inventory-52316101810.md). Authority remains on hold.
+
+
+## C09.1 — Integrated regression inventory
+
+C09 is a separate five-step programme. Start with exact collection, then execute current invariants, qualify environments, test interactions and issue a decision. P10 remains closed in scope. [Report](AE-46-S1.56-C09-Integrated-Regression-Roadmap.md). Authority remains on hold.
