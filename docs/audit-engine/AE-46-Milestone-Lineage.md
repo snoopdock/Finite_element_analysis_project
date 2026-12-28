@@ -569,3 +569,8 @@ Native 52237514531 passed 145 executions of 125 distinct cases. Manual 522375831
 ## P10.7b — Paired audit diagnostics
 
 P10.7a.1 is committed at 7b5901e8bc4a. P10.7b prepares a 152-case reference and 153-case candidate. Both await CI. [Report](AE-46-S1.46-P10.7b-Paired-Audit-52233969957.md). Authority remains on hold.
+
+
+## P10.7c — Structural preflight
+
+Run 52254527354 passed 3,824 targeted and 60 engine cases on d2aed99a42d9. Paired execution remains unverified. [Report](AE-46-S1.47-P10.7c-Structural-Reconciliation-52254527354.md). Authority remains on hold.

@@ -2559,3 +2559,8 @@ Keep generic nonpasses separate from native evidence. Check both the current and
 ## P10.7b — Paired audit diagnostics
 
 Keep scope translation, pilot limits, scripted discovery and recovery budget open until the seven failures and surrounding controls are verified. [Report](AE-46-S1.46-P10.7b-Paired-Audit-52233969957.md). Authority remains on hold.
+
+
+## P10.7c — Structural preflight
+
+Keep all 1,125 adverse cases open. Reconstruct source overlays independently and review occurrence, refusal and result semantics before migration. [Report](AE-46-S1.47-P10.7c-Structural-Reconciliation-52254527354.md). Authority remains on hold.

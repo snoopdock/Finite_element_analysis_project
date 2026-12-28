@@ -2978,3 +2978,8 @@ P10.7a.1 restores both dedicated population checks. Continue with the seven defe
 ## P10.7b — Paired audit diagnostics
 
 P10.7b compares eight audit modules in two isolated checkouts. Require the paired results before adoption or P10.7c historical reconciliation. [Report](AE-46-S1.46-P10.7b-Paired-Audit-52233969957.md). Authority remains on hold.
+
+
+## P10.7c — Structural preflight
+
+P10.7c preflight indexes both historical structure batches. Keep changes to historical assertions and adoption gated on the P10.7b comparison. [Report](AE-46-S1.47-P10.7c-Structural-Reconciliation-52254527354.md). Authority remains on hold.
