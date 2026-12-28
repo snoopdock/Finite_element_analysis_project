@@ -1131,12 +1131,17 @@ def effect_route_rows(source, row):
 
 def p102h1_effect_blob(root, oid):
     import test_f2b6_cumulative_extraction_gate as gate
-    if oid in P102H1_OLD_ENGINE or oid in ['b004a3671501be2e4a8a39841a22eea3588e5fc9', '0756c30e62bc05a600f4fc5d467885975e457dc2', 'b20807023eaf0b1d71c1c21a1c5dfdf8f59ac16d']:
-        return gate.p10_2h1_production()[oid]
+    # Resolve historical production bytes before asking a shallow clone.
+    # An invalid inverse must fail even when the object happens to be local.
+    if any(oid in originals.values() for originals in (
+            gate.P10_2H1_ORIGINALS, gate.P10_2K_ORIGINALS,
+            gate.P10_3A_ORIGINALS, gate.P10_4A_ORIGINALS)):
+        historical = gate.p10_2h1_production()
+        if oid in historical:
+            raw = historical[oid]
+            assert gate.blob_id(raw) == oid
+            return raw
     return git(root, "cat-file", "blob", oid)
-
-
-P102H1_OLD_ENGINE = ['0cefbd2db01434192b028eea0705eb3286564406', '9081a6ab6ae7a09bb86be16b597bbd8bf63821fb', 'ae0977ccddbb861de731976eb3fe9f1589b68707', 'ddbfebe12ef4519afb25f17559ef6432862ccddc']
 
 
 def verify_graph_effect_ledger(root, report):

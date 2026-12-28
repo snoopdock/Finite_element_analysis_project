@@ -3284,7 +3284,12 @@ P10_4A_MANIFEST = 'docs/audit-engine/AE-46-S1.40-P10.4a-Atomic-JSON-Publication-
 P10_4A_REPORT = 'docs/audit-engine/AE-46-S1.40-P10.4a-Atomic-JSON-Publication-52213522354.md'
 P10_4A_ADDITIONS = {P10_4A_MANIFEST, P10_4A_REPORT}
 P10_4A_BLOB = 'cdafcef6286a7a27231b435c6d20f95d8d1d59d9'
-EXPECTED_ENTRY_COUNT = 3113
+P10_4B_ORIGINALS = {'docs/audit-engine/AE-46-Milestone-Lineage.md': '493e8341079f34d73c6911b5c9c256f6d6fde1cf', 'docs/audit-engine/AE-46-Operational-Improvement-Backlog.md': '0dde6b66f657ee87e6a0e84b767859a7c32fd009', 'docs/audit-engine/AE-46-Structural-Organization-Roadmap.md': '62455455448cb0fc9f6f6f0cf4b269c11297c90d', 'tests/structural_organization/test_f2b6_cumulative_extraction_gate.py': '718e9d0b22c7ed35caa03e24861719d5fc831a44', 'tests/structural_organization/test_oi10_r4c3p6f4b1_consumer_ledger.py': '53199a0d5f33cc5c35a39b54c7d3be812fd48791', 'tests/structural_organization/test_oi10_p7_1a_constructor_census.py': 'ae249b9afb994613daaa5d171b4996ef17a34553'}
+P10_4B_MANIFEST = 'docs/audit-engine/AE-46-S1.41-P10.4b-Replay-and-P10.5-Authority-52216253080.json'
+P10_4B_REPORT = 'docs/audit-engine/AE-46-S1.41-P10.4b-Replay-and-P10.5-Authority-52216253080.md'
+P10_4B_ADDITIONS = {P10_4B_MANIFEST, P10_4B_REPORT}
+P10_4B_BLOB = '90ede4ae34b7bd0618f8be771540e7620b0936d2'
+EXPECTED_ENTRY_COUNT = 3115
 
 
 def blob_id(data):
@@ -3431,7 +3436,32 @@ def r4_2a_inverse_engine(raw):
     return restored
 
 
+def p10_4b_predecessor_rows(rows):
+    assert {p:h for p,mode,h in rows}.get(P10_4B_MANIFEST)==P10_4B_BLOB
+    current = {p:h for p,mode,h in rows}
+    assert all(current.get(p) == oid for p,oid in p10_4b_manifest()["after"].items())
+    restored=restore_rows(rows,P10_4B_ORIGINALS,P10_4B_ADDITIONS)
+    assert len(restored)==3113 and git_tree(restored)=="709415fe3a88c31e7f9e112b92f9183211f32b44"
+    return restored
+
+
+def p10_4b_manifest():
+    data=(ROOT/P10_4B_MANIFEST).read_bytes()
+    assert blob_id(data)==P10_4B_BLOB
+    return json.loads(data)
+
+
+def p10_4b_parent_doc(path,rows):
+    n,old,tail=p10_4b_manifest()["prefixes"][path]
+    raw=(ROOT/path).read_bytes()
+    assert blob_id(raw)=={p:h for p,mode,h in rows}[path]
+    assert hashlib.sha256(raw[:n]).hexdigest()==old and hashlib.sha256(raw[n:]).hexdigest()==tail
+    assert blob_id(raw[:n])==P10_4B_ORIGINALS[path]
+    return raw[:n]
+
+
 def p10_4a_predecessor_rows(rows):
+    rows=p10_4b_predecessor_rows(rows)
     assert {p:h for p,mode,h in rows}.get(P10_4A_MANIFEST)==P10_4A_BLOB
     current = {p:h for p,mode,h in rows}
     assert all(current.get(p) == oid for p,oid in p10_4a_manifest()["after"].items())
@@ -3448,8 +3478,8 @@ def p10_4a_manifest():
 
 def p10_4a_parent_doc(path,rows):
     n,old,tail=p10_4a_manifest()["prefixes"][path]
-    raw=(ROOT/path).read_bytes()
-    assert blob_id(raw)=={p:h for p,mode,h in rows}[path]
+    raw=p10_4b_parent_doc(path,rows)
+    assert blob_id(raw)=={p:h for p,mode,h in p10_4b_predecessor_rows(rows)}[path]
     assert hashlib.sha256(raw[:n]).hexdigest()==old and hashlib.sha256(raw[n:]).hexdigest()==tail
     assert blob_id(raw[:n])==P10_4A_ORIGINALS[path]
     return raw[:n]
@@ -7416,9 +7446,9 @@ def test_p9_2_tracked_bytecode_hygiene_and_compatibility_retention(tmp_path,reco
     m=p9_2_load_manifest()
     rows=tree_rows(); previous=p9_2_predecessor_rows(rows)
     current={p:(mode,oid) for p,mode,oid in rows}; prior={p:(mode,oid) for p,mode,oid in previous}
-    assert len(rows)==EXPECTED_ENTRY_COUNT==3113 and len(previous)==3052
+    assert len(rows)==EXPECTED_ENTRY_COUNT==3115 and len(previous)==3052
     assert set(prior)-set(current)==set(P9_2_REMOVED)
-    assert set(current)-set(prior)==P9_2_ADDITIONS|P9_2A_ADDITIONS|P9_3_ADDITIONS|P10_0_ADDITIONS|P10_1_ADDITIONS|P10_1A_ADDITIONS|P10_1B_ADDITIONS|P10_1C_ADDITIONS|P10_1D_ADDITIONS|P10_1E_ADDITIONS|P10_1F_ADDITIONS|P10_1G_ADDITIONS|P10_2_ADDITIONS|P10_2A_ADDITIONS|P10_2B_ADDITIONS|P10_2C_ADDITIONS|P10_2D_ADDITIONS|P10_2E_ADDITIONS|P10_2F_ADDITIONS|P10_2G_ADDITIONS|P10_2H_ADDITIONS|P10_2H1_ADDITIONS|P10_2I4_ADDITIONS|P10_2J_ADDITIONS|P10_2K_ADDITIONS|P10_2K1_ADDITIONS|P10_2K2_ADDITIONS|P10_2L_ADDITIONS|P10_2L1_ADDITIONS|P10_2M_ADDITIONS|P10_3_ADDITIONS|P10_3A_ADDITIONS|P10_3B_ADDITIONS|P10_4A_ADDITIONS
+    assert set(current)-set(prior)==P9_2_ADDITIONS|P9_2A_ADDITIONS|P9_3_ADDITIONS|P10_0_ADDITIONS|P10_1_ADDITIONS|P10_1A_ADDITIONS|P10_1B_ADDITIONS|P10_1C_ADDITIONS|P10_1D_ADDITIONS|P10_1E_ADDITIONS|P10_1F_ADDITIONS|P10_1G_ADDITIONS|P10_2_ADDITIONS|P10_2A_ADDITIONS|P10_2B_ADDITIONS|P10_2C_ADDITIONS|P10_2D_ADDITIONS|P10_2E_ADDITIONS|P10_2F_ADDITIONS|P10_2G_ADDITIONS|P10_2H_ADDITIONS|P10_2H1_ADDITIONS|P10_2I4_ADDITIONS|P10_2J_ADDITIONS|P10_2K_ADDITIONS|P10_2K1_ADDITIONS|P10_2K2_ADDITIONS|P10_2L_ADDITIONS|P10_2L1_ADDITIONS|P10_2M_ADDITIONS|P10_3_ADDITIONS|P10_3A_ADDITIONS|P10_3B_ADDITIONS|P10_4A_ADDITIONS|P10_4B_ADDITIONS
     assert {p for p in set(current)&set(prior) if current[p]!=prior[p]}==set(P9_2_ORIGINALS)|set(P9_2A_ORIGINALS)|set(P9_3_ORIGINALS)|set(P10_0_ORIGINALS)|set(P10_2H1_SOURCES)|set(P10_2K_SOURCES)|set(P10_2K1_SOURCES)|set(P10_3A_SOURCES)|set(P10_4A_SOURCES)
     assert not any(p.endswith(".pyc") or "/__pycache__/" in p for p in current)
     assert {p for p in current if p.endswith((".py",".pyi"))}=={p for p in prior if p.endswith((".py",".pyi"))}
@@ -7751,8 +7781,8 @@ def test_p9_3_final_structural_organization_assessment(record_testsuite_property
     from itertools import product
     m=p9_3_load_manifest();rows=tree_rows();previous=p9_3_predecessor_rows(rows)
     current={p:(mode,oid) for p,mode,oid in rows};prior={p:(mode,oid) for p,mode,oid in previous}
-    assert len(rows)==EXPECTED_ENTRY_COUNT==3113 and len(p10_0_predecessor_rows(rows))==m["expected"]["leaves"]==3051
-    assert set(current)-set(prior)==P9_3_ADDITIONS|P10_0_ADDITIONS|P10_1_ADDITIONS|P10_1A_ADDITIONS|P10_1B_ADDITIONS|P10_1C_ADDITIONS|P10_1D_ADDITIONS|P10_1E_ADDITIONS|P10_1F_ADDITIONS|P10_1G_ADDITIONS|P10_2_ADDITIONS|P10_2A_ADDITIONS|P10_2B_ADDITIONS|P10_2C_ADDITIONS|P10_2D_ADDITIONS|P10_2E_ADDITIONS|P10_2F_ADDITIONS|P10_2G_ADDITIONS|P10_2H_ADDITIONS|P10_2H1_ADDITIONS|P10_2I4_ADDITIONS|P10_2J_ADDITIONS|P10_2K_ADDITIONS|P10_2K1_ADDITIONS|P10_2K2_ADDITIONS|P10_2L_ADDITIONS|P10_2L1_ADDITIONS|P10_2M_ADDITIONS|P10_3_ADDITIONS|P10_3A_ADDITIONS|P10_3B_ADDITIONS|P10_4A_ADDITIONS and set(prior)<=set(current)
+    assert len(rows)==EXPECTED_ENTRY_COUNT==3115 and len(p10_0_predecessor_rows(rows))==m["expected"]["leaves"]==3051
+    assert set(current)-set(prior)==P9_3_ADDITIONS|P10_0_ADDITIONS|P10_1_ADDITIONS|P10_1A_ADDITIONS|P10_1B_ADDITIONS|P10_1C_ADDITIONS|P10_1D_ADDITIONS|P10_1E_ADDITIONS|P10_1F_ADDITIONS|P10_1G_ADDITIONS|P10_2_ADDITIONS|P10_2A_ADDITIONS|P10_2B_ADDITIONS|P10_2C_ADDITIONS|P10_2D_ADDITIONS|P10_2E_ADDITIONS|P10_2F_ADDITIONS|P10_2G_ADDITIONS|P10_2H_ADDITIONS|P10_2H1_ADDITIONS|P10_2I4_ADDITIONS|P10_2J_ADDITIONS|P10_2K_ADDITIONS|P10_2K1_ADDITIONS|P10_2K2_ADDITIONS|P10_2L_ADDITIONS|P10_2L1_ADDITIONS|P10_2M_ADDITIONS|P10_3_ADDITIONS|P10_3A_ADDITIONS|P10_3B_ADDITIONS|P10_4A_ADDITIONS|P10_4B_ADDITIONS and set(prior)<=set(current)
     assert {p for p in prior if prior[p]!=current[p]}==set(P9_3_ORIGINALS)|set(P10_0_ORIGINALS)|set(P10_2H1_SOURCES)|set(P10_2K_SOURCES)|set(P10_2K1_SOURCES)|set(P10_3A_SOURCES)|set(P10_4A_SOURCES)
     assert all(p.startswith("docs/") or p=="tests/structural_organization/test_f2b6_cumulative_extraction_gate.py" for p in P9_3_ORIGINALS)
     for p in m["append_only_prefixes"]:assert blob_id(p9_3_parent_doc(p,rows))==prior[p][1]
@@ -7958,8 +7988,8 @@ def test_p10_0_residual_migration_qualification_entry(record_testsuite_property)
     from copy import deepcopy
     m=p10_0_load_manifest();rows=tree_rows();previous=p10_0_predecessor_rows(rows)
     current={p:(mode,oid) for p,mode,oid in rows};prior={p:(mode,oid) for p,mode,oid in previous}
-    assert len(rows)==EXPECTED_ENTRY_COUNT==3113 and len(p10_1_predecessor_rows(rows))==m["expected"]["leaves"]==3053
-    assert set(current)-set(prior)==P10_0_ADDITIONS|P10_1_ADDITIONS|P10_1A_ADDITIONS|P10_1B_ADDITIONS|P10_1C_ADDITIONS|P10_1D_ADDITIONS|P10_1E_ADDITIONS|P10_1F_ADDITIONS|P10_1G_ADDITIONS|P10_2_ADDITIONS|P10_2A_ADDITIONS|P10_2B_ADDITIONS|P10_2C_ADDITIONS|P10_2D_ADDITIONS|P10_2E_ADDITIONS|P10_2F_ADDITIONS|P10_2G_ADDITIONS|P10_2H_ADDITIONS|P10_2H1_ADDITIONS|P10_2I4_ADDITIONS|P10_2J_ADDITIONS|P10_2K_ADDITIONS|P10_2K1_ADDITIONS|P10_2K2_ADDITIONS|P10_2L_ADDITIONS|P10_2L1_ADDITIONS|P10_2M_ADDITIONS|P10_3_ADDITIONS|P10_3A_ADDITIONS|P10_3B_ADDITIONS|P10_4A_ADDITIONS and set(prior)<=set(current)
+    assert len(rows)==EXPECTED_ENTRY_COUNT==3115 and len(p10_1_predecessor_rows(rows))==m["expected"]["leaves"]==3053
+    assert set(current)-set(prior)==P10_0_ADDITIONS|P10_1_ADDITIONS|P10_1A_ADDITIONS|P10_1B_ADDITIONS|P10_1C_ADDITIONS|P10_1D_ADDITIONS|P10_1E_ADDITIONS|P10_1F_ADDITIONS|P10_1G_ADDITIONS|P10_2_ADDITIONS|P10_2A_ADDITIONS|P10_2B_ADDITIONS|P10_2C_ADDITIONS|P10_2D_ADDITIONS|P10_2E_ADDITIONS|P10_2F_ADDITIONS|P10_2G_ADDITIONS|P10_2H_ADDITIONS|P10_2H1_ADDITIONS|P10_2I4_ADDITIONS|P10_2J_ADDITIONS|P10_2K_ADDITIONS|P10_2K1_ADDITIONS|P10_2K2_ADDITIONS|P10_2L_ADDITIONS|P10_2L1_ADDITIONS|P10_2M_ADDITIONS|P10_3_ADDITIONS|P10_3A_ADDITIONS|P10_3B_ADDITIONS|P10_4A_ADDITIONS|P10_4B_ADDITIONS and set(prior)<=set(current)
     assert {p for p in prior if prior[p]!=current[p]}==set(P10_0_ORIGINALS)|set(P10_2H1_SOURCES)|set(P10_2K_SOURCES)|set(P10_2K1_SOURCES)|set(P10_3A_SOURCES)|set(P10_4A_SOURCES)
     for p in m["append_only_prefixes"]:assert blob_id(p10_0_parent_doc(p,rows))==prior[p][1]
     a=m["accepted_p9_3"]
@@ -8197,7 +8227,7 @@ def test_p10_1_consumer_ownership_and_ordered_occurrences(record_testsuite_prope
     previous = p10_1_predecessor_rows(rows)
     m = p10_1_manifest()
     assert m["originals"] == P10_1_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_1a_predecessor_rows(rows)) == m["expected"][2] == 3055
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_1a_predecessor_rows(rows)) == m["expected"][2] == 3055
     assert blob_id((ROOT/P10_1_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_1_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
     assert receipt["current_tree"] == git_tree(previous)
@@ -8314,7 +8344,7 @@ def test_p10_1a_ordered_source_guards(record_testsuite_property):
     previous = p10_1a_predecessor_rows(rows)
     m = p10_1a_manifest()
     assert m["originals"] == P10_1A_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_1b_predecessor_rows(rows)) == m["expected"][2] == 3057
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_1b_predecessor_rows(rows)) == m["expected"][2] == 3057
     assert blob_id((ROOT/P10_1A_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_1A_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
     assert receipt["current_tree"] == git_tree(previous)
@@ -8473,7 +8503,7 @@ def test_p10_1b_version_bound_publication(record_testsuite_property):
     previous = p10_1b_predecessor_rows(rows)
     m = p10_1b_manifest()
     assert m["originals"] == P10_1B_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_1c_predecessor_rows(rows)) == m["expected"][2] == 3059
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_1c_predecessor_rows(rows)) == m["expected"][2] == 3059
     assert blob_id((ROOT/P10_1B_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_1B_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
     assert receipt["current_tree"] == git_tree(previous)
@@ -8607,7 +8637,7 @@ def test_p10_1c_writer_coverage_and_retry_recovery(record_testsuite_property):
     previous = p10_1c_predecessor_rows(rows)
     m = p10_1c_manifest()
     assert m["originals"] == P10_1C_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_1d_predecessor_rows(rows)) == m["expected"][2] == 3061
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_1d_predecessor_rows(rows)) == m["expected"][2] == 3061
     assert blob_id((ROOT/P10_1C_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_1C_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
     assert receipt["current_tree"] == git_tree(previous)
@@ -8767,7 +8797,7 @@ def test_p10_1d_exclusive_writer_and_receipts(record_testsuite_property):
     previous = p10_1d_predecessor_rows(rows)
     m = p10_1d_manifest()
     assert m["originals"] == P10_1D_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_1e_predecessor_rows(rows)) == m["expected"][2] == 3063
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_1e_predecessor_rows(rows)) == m["expected"][2] == 3063
     assert blob_id((ROOT/P10_1D_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_1D_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
     assert receipt["current_tree"] == git_tree(previous)
@@ -8919,7 +8949,7 @@ def test_p10_1e_writer_lifetime_and_retention(record_testsuite_property):
     previous = p10_1e_predecessor_rows(rows)
     m = p10_1e_manifest()
     assert m["originals"] == P10_1E_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_1f_predecessor_rows(rows)) == m["expected"][2] == 3065
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_1f_predecessor_rows(rows)) == m["expected"][2] == 3065
     assert blob_id((ROOT/P10_1E_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_1E_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
     assert receipt["current_tree"] == git_tree(previous)
@@ -9082,7 +9112,7 @@ def test_p10_1f_cancellation_and_sequence_gaps(record_testsuite_property):
     previous = p10_1f_predecessor_rows(rows)
     m = p10_1f_manifest()
     assert m["originals"] == P10_1F_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_1g_predecessor_rows(rows)) == m["expected"][2] == 3067
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_1g_predecessor_rows(rows)) == m["expected"][2] == 3067
     assert blob_id((ROOT/P10_1F_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_1F_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
     assert receipt["current_tree"] == git_tree(previous)
@@ -9156,7 +9186,7 @@ def test_p10_1g_consolidation_and_c03_entry(record_testsuite_property):
     previous = p10_1g_predecessor_rows(rows)
     m = p10_1g_manifest()
     assert m["originals"] == P10_1G_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_2_predecessor_rows(rows)) == m["expected"][2] == 3069
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_2_predecessor_rows(rows)) == m["expected"][2] == 3069
     assert blob_id((ROOT/P10_1G_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_1G_REPORT]
     sources = [p10_1a_manifest(), p10_1b_manifest(), p10_1c_manifest(), p10_1d_manifest(),
                p10_1e_manifest(), p10_1f_manifest(), m]
@@ -9331,7 +9361,7 @@ def test_p10_2_native_occurrence_projection(record_testsuite_property):
     previous = p10_2_predecessor_rows(rows)
     m = p10_2_manifest()
     assert m["originals"] == P10_2_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_2a_predecessor_rows(rows)) == m["expected"][2] == 3071
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_2a_predecessor_rows(rows)) == m["expected"][2] == 3071
     assert blob_id((ROOT/P10_2_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_2_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
     assert receipt["current_tree"] == git_tree(previous)
@@ -9501,7 +9531,7 @@ def test_p10_2a_typed_order_and_completeness(record_testsuite_property):
     previous = p10_2a_predecessor_rows(rows)
     m = p10_2a_manifest()
     assert m["originals"] == P10_2A_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_2b_predecessor_rows(rows)) == m["expected"][2] == 3073
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_2b_predecessor_rows(rows)) == m["expected"][2] == 3073
     assert blob_id((ROOT/P10_2A_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_2A_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
     assert receipt["current_tree"] == git_tree(previous)
@@ -9700,7 +9730,7 @@ def test_p10_2b_directional_projection(record_testsuite_property):
     previous = p10_2b_predecessor_rows(rows)
     m = p10_2b_manifest()
     assert m["originals"] == P10_2B_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_2c_predecessor_rows(rows)) == m["expected"][2] == 3075
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_2c_predecessor_rows(rows)) == m["expected"][2] == 3075
     assert blob_id((ROOT/P10_2B_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_2B_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
     assert receipt["current_tree"] == git_tree(previous)
@@ -9891,7 +9921,7 @@ def test_p10_2c_cost_and_reuse(record_testsuite_property):
     previous = p10_2c_predecessor_rows(rows)
     m = p10_2c_manifest()
     assert m["originals"] == P10_2C_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_2d_predecessor_rows(rows)) == m["expected"][2] == 3077
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_2d_predecessor_rows(rows)) == m["expected"][2] == 3077
     assert blob_id((ROOT/P10_2C_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_2C_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
     assert receipt["current_tree"] == git_tree(previous)
@@ -10134,7 +10164,7 @@ def test_p10_2d_repeated_calls(record_testsuite_property):
     previous = p10_2d_predecessor_rows(rows)
     m = p10_2d_manifest()
     assert m["originals"] == P10_2D_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_2e_predecessor_rows(rows)) == m["expected"][2] == 3079
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_2e_predecessor_rows(rows)) == m["expected"][2] == 3079
     assert blob_id((ROOT/P10_2D_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_2D_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
     assert receipt["current_tree"] == git_tree(previous)
@@ -10240,7 +10270,7 @@ def test_p10_2e_read_only_snapshot(record_testsuite_property):
     previous = p10_2e_predecessor_rows(rows)
     m = p10_2e_manifest()
     assert m["originals"] == P10_2E_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_2f_predecessor_rows(rows)) == m["expected"][2] == 3081
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_2f_predecessor_rows(rows)) == m["expected"][2] == 3081
     assert blob_id((ROOT/P10_2E_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_2E_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
     assert receipt["current_tree"] == git_tree(previous)
@@ -10375,7 +10405,7 @@ def test_p10_2f_verification_growth(record_testsuite_property):
     previous = p10_2f_predecessor_rows(rows)
     m = p10_2f_manifest()
     assert m["originals"] == P10_2F_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_2g_predecessor_rows(rows)) == m["expected"][2] == 3083
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_2g_predecessor_rows(rows)) == m["expected"][2] == 3083
     assert blob_id((ROOT/P10_2F_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_2F_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
     assert receipt["current_tree"] == git_tree(previous)
@@ -10556,7 +10586,7 @@ def test_p10_2g_revision_ownership(record_testsuite_property):
     previous = p10_2g_predecessor_rows(rows)
     m = p10_2g_manifest()
     assert m["originals"] == P10_2G_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_2h_predecessor_rows(rows)) == m["expected"][2] == 3085
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_2h_predecessor_rows(rows)) == m["expected"][2] == 3085
     assert blob_id((ROOT/P10_2G_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_2G_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
     assert receipt["current_tree"] == git_tree(previous)
@@ -10738,7 +10768,7 @@ def test_p10_2h_snapshot_isolation(record_testsuite_property):
     previous = p10_2h_predecessor_rows(rows)
     m = p10_2h_manifest()
     assert m["originals"] == P10_2H_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_2h1_predecessor_rows(rows)) == m["expected"][2] == 3087
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_2h1_predecessor_rows(rows)) == m["expected"][2] == 3087
     assert blob_id((ROOT/P10_2H_REPORT).read_bytes()) == m["report"] == {p:h for p,mode,h in rows}[P10_2H_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
     assert receipt["current_tree"] == git_tree(previous)
@@ -10766,7 +10796,7 @@ def test_p10_2h1_retention_correction(record_testsuite_property):
     previous = p10_2h1_predecessor_rows(rows)
     m = p10_2h1_manifest()
     assert m["originals"] == P10_2H1_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_2i4_predecessor_rows(rows)) == m["expected"][2] == 3089
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_2i4_predecessor_rows(rows)) == m["expected"][2] == 3089
     current = {p:h for p,mode,h in rows}
     assert blob_id((ROOT/P10_2H1_REPORT).read_bytes()) == m["report"] == current[P10_2H1_REPORT]
     receipt = json.loads(p9_2_decode(m["previous"], 1024*1024))
@@ -10788,7 +10818,7 @@ def test_p10_2h1_retention_correction(record_testsuite_property):
         "publication_authorized": False}, sort_keys=True))
     for path,raw in p10_2h1_sources().items():
         actual = p10_2k_prior(path)
-        assert current[path] == (p10_2k_manifest()["after"] | p10_2k1_manifest()["after"] | p10_2k2_manifest()["after"] | p10_3a_manifest()["after"] | p10_3b_manifest()["after"] | p10_4a_manifest()["after"]).get(path,m["after"][path])
+        assert current[path] == (p10_2k_manifest()["after"] | p10_2k1_manifest()["after"] | p10_2k2_manifest()["after"] | p10_3a_manifest()["after"] | p10_3b_manifest()["after"] | p10_4a_manifest()["after"] | p10_4b_manifest()["after"]).get(path,m["after"][path])
         assert blob_id(actual) == m["after"][path] != blob_id(raw)
         compile(actual,path,"exec")
         if path.startswith("audit_engine/"):
@@ -11367,7 +11397,7 @@ def test_p10_2i4_end_to_end_and_publication(record_testsuite_property):
     rows = tree_rows()
     prior = p10_2i4_predecessor_rows(rows)
     m = p10_2i4_manifest()
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_2j_predecessor_rows(rows)) == m["expected"][2] == 3091
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_2j_predecessor_rows(rows)) == m["expected"][2] == 3091
     assert m["originals"] == P10_2I4_ORIGINALS
     assert m["report"] == blob_id((ROOT/P10_2I4_REPORT).read_bytes()) == {p:h for p,_,h in rows}[P10_2I4_REPORT]
     assert m["accepted"]["github_run_id"] == "52091464492"
@@ -11521,7 +11551,7 @@ def test_p10_2j_adoption_decision(record_testsuite_property):
     rows = tree_rows()
     prior = p10_2j_predecessor_rows(rows)
     m = p10_2j_manifest()
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_2k_predecessor_rows(rows)) == m["expected"][2] == 3093
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_2k_predecessor_rows(rows)) == m["expected"][2] == 3093
     assert m["originals"] == P10_2J_ORIGINALS and m["authority"] == "HOLD"
     assert m["report"] == blob_id((ROOT/P10_2J_REPORT).read_bytes()) == {p:h for p,_,h in rows}[P10_2J_REPORT]
     accepted = m["accepted"]
@@ -11591,7 +11621,7 @@ def test_p10_2k_typed_projection_integrity(record_testsuite_property):
     from audit_engine.semantic_audit.graph.backend.optional_backend_support import projection_equal
     rows = tree_rows()
     m = p10_2k_manifest()
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_2k1_predecessor_rows(rows)) == m["expected"][2] == 3095
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_2k1_predecessor_rows(rows)) == m["expected"][2] == 3095
     assert m["originals"] == P10_2K_ORIGINALS
     assert blob_id((ROOT/P10_2K_REPORT).read_bytes()) == m["report"] == {p:h for p,_,h in rows}[P10_2K_REPORT]
     accepted = m["accepted"]
@@ -11638,7 +11668,7 @@ def test_p10_2k1_source_and_receipt_reconciliation(record_testsuite_property):
     m = p10_2k1_manifest()
     rows = tree_rows()
     prior = p10_2k1_predecessor_rows(rows)
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_2k2_predecessor_rows(rows)) == m["expected"][2] == 3097
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_2k2_predecessor_rows(rows)) == m["expected"][2] == 3097
     assert m["originals"] == P10_2K1_ORIGINALS
     assert m["report"] == blob_id((ROOT/P10_2K1_REPORT).read_bytes()) == {p:h for p,_,h in rows}[P10_2K1_REPORT]
     assert set(m["before"]) == set(m["after"]) == set(P10_2K1_SOURCES)
@@ -11697,7 +11727,7 @@ def test_p10_2k2_transitive_replay(record_testsuite_property):
     prior = p10_2k2_predecessor_rows(rows)
     m = p10_2k2_manifest()
     assert m["originals"] == P10_2K2_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_2l_predecessor_rows(rows)) == m["expected"][2] == 3099
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_2l_predecessor_rows(rows)) == m["expected"][2] == 3099
     assert blob_id((ROOT/P10_2K2_REPORT).read_bytes()) == m["report"] == {p:h for p,_,h in rows}[P10_2K2_REPORT]
     assert set(m["after"]) == {P9_2A_OI10}
     assert blob_id(p10_2k2_prior(P9_2A_OI10)) == P10_2K2_ORIGINALS[P9_2A_OI10]
@@ -11909,7 +11939,7 @@ def test_p10_2l_validation_and_traversal_costs(record_testsuite_property):
     prior = p10_2l_predecessor_rows(rows)
     m = p10_2l_manifest()
     assert m["originals"] == P10_2L_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_2l1_predecessor_rows(rows)) == m["expected"][2] == 3101
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_2l1_predecessor_rows(rows)) == m["expected"][2] == 3101
     assert blob_id((ROOT/P10_2L_REPORT).read_bytes()) == m["report"] == {p:h for p,_,h in rows}[P10_2L_REPORT]
     assert all(p.startswith(("tests/","docs/")) for p in P10_2L_ORIGINALS)
     old, accepted = m["comparison"]
@@ -11949,7 +11979,7 @@ def test_p10_2l1_exception_isolation(record_testsuite_property):
     prior = p10_2l1_predecessor_rows(rows)
     m = p10_2l1_manifest()
     assert m["originals"] == P10_2L1_ORIGINALS and m["authority"] == "HOLD"
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_2m_predecessor_rows(rows)) == m["expected"][2] == 3103
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_2m_predecessor_rows(rows)) == m["expected"][2] == 3103
     assert blob_id((ROOT/P10_2L1_REPORT).read_bytes()) == m["report"] == {p:h for p,_,h in rows}[P10_2L1_REPORT]
     assert all(p.startswith(("tests/","docs/")) for p in P10_2L1_ORIGINALS)
     assert m["failed"]["github_run_id"] == "52142779527"
@@ -11976,7 +12006,7 @@ def test_p10_2m_historical_tree_reuse(record_testsuite_property):
     rows = tree_rows()
     prior = p10_2m_predecessor_rows(rows)
     m = p10_2m_manifest()
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_3_predecessor_rows(rows)) == m["expected"][2] == 3105
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_3_predecessor_rows(rows)) == m["expected"][2] == 3105
     assert m["originals"] == P10_2M_ORIGINALS and m["authority"] == "HOLD"
     assert blob_id((ROOT/P10_2M_REPORT).read_bytes()) == m["report"] == {p:h for p,_,h in rows}[P10_2M_REPORT]
     for path in m["prefixes"]:
@@ -12209,7 +12239,7 @@ def test_p10_3_currentness(record_testsuite_property):
     rows = tree_rows()
     prior = p10_3_predecessor_rows(rows)
     m = p10_3_manifest()
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_3a_predecessor_rows(rows)) == m["expected"][2] == 3107
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_3a_predecessor_rows(rows)) == m["expected"][2] == 3107
     assert m["authority"] == "HOLD" and m["originals"] == P10_3_ORIGINALS
     assert blob_id((ROOT/P10_3_REPORT).read_bytes()) == m["report"] == {p:h for p,_,h in rows}[P10_3_REPORT]
     for path in m["prefixes"]:
@@ -12363,7 +12393,7 @@ def test_p10_3a_ordered_session(record_testsuite_property):
     rows = tree_rows()
     prior = p10_3a_predecessor_rows(rows)
     m = p10_3a_manifest()
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_3b_predecessor_rows(rows)) == m["expected"][2] == 3109
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_3b_predecessor_rows(rows)) == m["expected"][2] == 3109
     assert m["authority"] == "HOLD" and m["originals"] == P10_3A_ORIGINALS
     assert set(m["after"]) == set(P10_3A_SOURCES)
     assert blob_id((ROOT/P10_3A_REPORT).read_bytes()) == m["report"] == {p:h for p,_,h in rows}[P10_3A_REPORT]
@@ -12421,7 +12451,7 @@ def test_p10_3b_consumer_reconciliation(record_testsuite_property):
     rows = tree_rows()
     prior = p10_3b_predecessor_rows(rows)
     m = p10_3b_manifest()
-    assert len(rows) == EXPECTED_ENTRY_COUNT == 3113 and len(p10_4a_predecessor_rows(rows)) == m["expected"][2] == 3111
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_4a_predecessor_rows(rows)) == m["expected"][2] == 3111
     assert m["authority"] == "HOLD" and m["originals"] == P10_3B_ORIGINALS
     assert m["failed"]["github_run_id"] == "52208870558"
     assert m["failed"]["source_commit_sha"] == m["previous"]["source"] == "a659a6f7531a6d856f966da0a8476f7d4c3a3da5"
@@ -12625,7 +12655,7 @@ print(json.dumps(worker["p10_4_publication_worker"]()))
 
 
 def p10_4a_prior(path):
-    raw = (ROOT/path).read_bytes()
+    raw = p10_4b_prior(path)
     if path not in P10_4A_SOURCES:
         return raw
     m = p10_4a_manifest()
@@ -12645,7 +12675,7 @@ def test_p10_4a_publication_contract(record_testsuite_property):
     rows = tree_rows()
     prior = p10_4a_predecessor_rows(rows)
     m = p10_4a_manifest()
-    assert len(rows) == EXPECTED_ENTRY_COUNT == m["expected"][2] == 3113
+    assert len(rows) == EXPECTED_ENTRY_COUNT == 3115 and len(p10_4b_predecessor_rows(rows)) == m["expected"][2] == 3113
     assert m["originals"] == P10_4A_ORIGINALS and set(m["after"]) == set(P10_4A_SOURCES)
     assert m["accepted"]["github_run_id"] == "52213522354"
     assert m["accepted"]["source_commit_sha"] == m["pilot"]["source"] == "d6ebe53676473ecd4575bbed9bfc49a85feaf1bf"
@@ -12665,3 +12695,173 @@ def test_p10_4a_publication_contract(record_testsuite_property):
     record_testsuite_property("p10_4a_publication_contract",json.dumps({
         "source":git(ROOT,"rev-parse","HEAD").decode().strip(),"current_tree":git_tree(rows),
         "accepted":m["accepted"],"writers":2,"scope":"trusted_single_writer","authority":"HOLD"},sort_keys=True))
+
+
+def p10_4b_prior(path):
+    raw = (ROOT/path).read_bytes()
+    if path not in P10_4B_ORIGINALS or not path.startswith("tests/structural_organization/test_oi10_"):
+        return raw
+    m = p10_4b_manifest()
+    assert blob_id(raw) == m["after"][path]
+    old, new = (v.encode() for v in m["edits"][path])
+    assert raw.count(new) == 1
+    raw = raw.replace(new, old, 1)
+    assert blob_id(raw) == P10_4B_ORIGINALS[path]
+    return raw
+
+
+def test_p10_4b_historical_publication_consumers(record_testsuite_property):
+    from unittest.mock import patch
+    import test_oi10_p7_1a_constructor_census as census
+    rows = tree_rows()
+    prior = p10_4b_predecessor_rows(rows)
+    m = p10_4b_manifest()
+    assert len(rows) == EXPECTED_ENTRY_COUNT == m["expected"][2] == 3115
+    assert m["originals"] == P10_4B_ORIGINALS and set(m["after"]) == set(m["edits"])
+    assert m["failed"]["github_run_id"] == "52216253080"
+    assert m["failed"]["source_commit_sha"] == m["pilot"]["source"] == "89364b08a6846e025186fcde5fefd9a45ac77b04"
+    assert m["failed"]["bundle_sha256"] == "c0198115d9451476a47013a4bce23a72f0ada77f948b3a951bf17ce4189a13cc"
+    assert git_tree(prior) == m["pilot"]["current_tree"]
+    assert sum(x["writer_faults"] for x in m["pilot"]["routes"]) == 30
+    assert sum(x["reader_rejections"] for x in m["pilot"]["routes"]) == 60
+    assert blob_id((ROOT/P10_4B_REPORT).read_bytes()) == m["report"] == {p:h for p,_,h in rows}[P10_4B_REPORT]
+    for path in m["prefixes"]:
+        p10_4b_parent_doc(path, rows)
+    for path in m["after"]:
+        assert blob_id(p10_4b_prior(path)) == {p:h for p,_,h in prior}[path]
+        with pytest.raises(AssertionError):
+            p10_4b_predecessor_rows([[p,mode,"0"*40 if p == path else h] for p,mode,h in rows])
+    assert all(p.startswith(("tests/", "docs/")) for p in P10_4B_ORIGINALS)
+    historical = p10_2h1_production()
+    assert "7c260855ce25be31faa6d24498a47e9a24181ccd" in historical
+    with patch.object(census, "git", side_effect=LookupError("shallow checkout")):
+        for oid, raw in historical.items():
+            assert census.p102h1_effect_blob(ROOT, oid) == raw and blob_id(raw) == oid
+        with pytest.raises(LookupError):
+            census.p102h1_effect_blob(ROOT, "0"*40)
+    record_testsuite_property("p10_4b_historical_publication_consumers",json.dumps({
+        "source":git(ROOT,"rev-parse","HEAD").decode().strip(),"current_tree":git_tree(rows),
+        "failed":m["failed"],"offline_blobs":sorted(historical),"production_changed":False},sort_keys=True))
+
+
+def p10_5_authority_worker():
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+    from unittest.mock import patch
+    import test_oi10_r3e4_envelope_lifecycle as fixture
+    from audit_engine.semantic_audit.evolution.serialization import write_json_artifact, read_json_artifact
+    from audit_engine.semantic_audit.evolution.reconciliation import OrderedAnalysisSession
+    from audit_engine.semantic_audit.graph.service import SemanticGraphAnalysisService
+    from audit_engine.semantic_audit.graph.analysis.engine import GraphAnalysisEngine
+
+    life = fixture.life
+    records = []
+    counts_by_event = dict(anchor_refusals=0, flag_refusals=0, missing_verifiers=0, verifier_faults=0, engine_closes=0)
+    for mode in ("canonical","ordered"):
+        for backend in ("reference","networkx"):
+            for case in ("order","context","source_absent"):
+                for selection in fixture.ReplaySelectionMode:
+                    with TemporaryDirectory() as work:
+                        root = Path(work)
+                        args, prepared, _ = fixture.setup(root, mode, backend, case, selection)
+                        verifier = fixture.ObservationContractVerifier()
+                        service = fixture.service_for(verifier)
+                        raw = life.build_lifecycle_request(**args)
+                        anchor = fixture.probe.sha(raw)
+                        expected = {"request":raw.decode("utf-8"),"request_sha256":anchor}
+                        path = root/"local-request.json"
+                        write_json_artifact(expected,path)
+                        admitted = read_json_artifact(path,expected=expected)
+                        assert fixture.probe.sha(admitted["request"].encode()) == anchor
+                        with fixture.no_legacy(), patch.object(service,"verify",wraps=service.verify) as spy:
+                            for field in ("expected_lifecycle_request_sha256","expected_admission_sha256",
+                                          "expected_preparation_sha256","expected_archive_sha256"):
+                                altered = dict(args, expected_lifecycle_request_sha256=anchor)
+                                altered[field] = "0"*64
+                                try:
+                                    life.execute_envelope_lifecycle(verification_service=service, **altered)
+                                except life.EnvelopeLifecycleError:
+                                    counts_by_event["anchor_refusals"] += 1
+                                else:
+                                    raise AssertionError(field)
+                            assert spy.call_count == 0
+                        result, value, calls = fixture.invoke(args,service,verifier)
+                        fixture.check_record(value, prepared)
+                        eligible = case != "source_absent" and not (
+                            mode == "ordered" and selection is fixture.ReplaySelectionMode.EXACT_IDS)
+                        assert result.request_sha256 == admitted["request_sha256"]
+                        assert calls == ((1,2,1) if eligible else (0,0,0))
+                        assert value["status"] == ("locally_reconciled" if eligible else "blocked")
+                        assert (value["finding"] is not None) == eligible
+                        assert (value["receipt"] is not None) == eligible
+                        write_json_artifact(value,path)
+                        for flag in life.AUTHORITY_FLAGS:
+                            write_json_artifact(dict(value,**{flag:True}),path)
+                            try:
+                                read_json_artifact(path,expected=value)
+                            except ValueError:
+                                counts_by_event["flag_refusals"] += 1
+                            else:
+                                raise AssertionError(flag)
+                        write_json_artifact(value,path)
+                        assert read_json_artifact(path,expected=value) == value
+                        records.append([mode,backend,case,selection.value,value["status"],list(calls)])
+                        if not eligible or case != "order" or selection is not fixture.ReplaySelectionMode.ANALYSIS_SCOPE:
+                            continue
+
+                        _, missing, counts = fixture.invoke(args,fixture.service_for())
+                        assert missing["reason"] == "runtime_verifier_missing" and counts == (0,0,0)
+                        fixture.check_record(missing,prepared)
+                        counts_by_event["missing_verifiers"] += 1
+                        for fault, status in ((RuntimeError("injected"),"failed"),(KeyboardInterrupt(),"interrupted")):
+                            with fixture.no_legacy(), patch.object(service,"verify",side_effect=fault) as spy:
+                                failed = life.execute_envelope_lifecycle(
+                                    expected_lifecycle_request_sha256=anchor, verification_service=service, **args).to_dict()
+                            assert spy.call_count == 1 and failed["status"] == status
+                            assert failed["receipt"] is failed["finding"] is failed["rule_evaluation"] is None
+                            fixture.check_record(failed,prepared)
+                            counts_by_event["verifier_faults"] += 1
+
+                        # A failed or interrupted analysis must release its engine and session lock.
+                        session = OrderedAnalysisSession(args["query"],traversal_backend=backend)
+                        graph = args["predecessor_graph"]
+                        context = args["predecessor_context"]
+                        real_close = GraphAnalysisEngine.close
+                        with patch.object(GraphAnalysisEngine,"close",autospec=True,side_effect=real_close) as close:
+                            for fault in (RuntimeError("injected"),KeyboardInterrupt()):
+                                with patch.object(SemanticGraphAnalysisService,"analyze",side_effect=fault):
+                                    try:
+                                        session.resolve(graph,semantic_context=context)
+                                    except type(fault):
+                                        pass
+                                    else:
+                                        raise AssertionError("fault swallowed")
+                            assert close.call_count == 2
+                            assert session.resolve(graph,semantic_context=context)[1] == "refresh"
+                            assert session.resolve(graph,semantic_context=context)[1] == "retain"
+                            assert close.call_count == 3
+                            counts_by_event["engine_closes"] += close.call_count
+    return records, counts_by_event
+
+
+def test_p10_5_authority_and_cleanup(record_testsuite_property):
+    import sys, subprocess
+    script = """
+import json, runpy, sys
+assert __debug__
+sys.path[:0] = sys.argv[1:3]
+worker = runpy.run_path(sys.argv[3],run_name="_p10_5_worker")
+print(json.dumps(worker["p10_5_authority_worker"]()))
+"""
+    directory = ROOT/"tests/structural_organization"
+    run = subprocess.run([sys.executable,"-I","-B","-c",script,str(ROOT),str(directory),
+        str(directory/"test_f2b6_cumulative_extraction_gate.py")],cwd=ROOT,
+        capture_output=True,text=True,timeout=90,check=False)
+    assert run.returncode == 0, run.stderr[-4000:]
+    records, counts = json.loads(run.stdout)
+    assert counts == dict(anchor_refusals=144, flag_refusals=252, missing_verifiers=4, verifier_faults=8, engine_closes=12)
+    assert len(records) == len({tuple(row[:4]) for row in records}) == 36
+    assert sum(row[4] == "locally_reconciled" for row in records) == 20
+    record_testsuite_property("p10_5_authority_and_cleanup",json.dumps({
+        "source":git(ROOT,"rev-parse","HEAD").decode().strip(),"current_tree":git_tree(tree_rows()),
+        "records":records,"controls":counts,"authority":"HOLD","production_changed":False},sort_keys=True))

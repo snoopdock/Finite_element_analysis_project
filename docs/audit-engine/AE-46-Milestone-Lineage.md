@@ -539,3 +539,8 @@ Run 52208870558 failed two inventory tests despite passing 168 session cases and
 ## P10.4a — Atomic JSON publication
 
 Run 52213522354 accepted both corrected inventories and the P10.4 pilot. P10.4a migrates the two direct JSON writers. [Report](AE-46-S1.40-P10.4a-Atomic-JSON-Publication-52213522354.md). Awaiting G3.0.115.
+
+
+## P10.4b and P10.5 — Replay and authority
+
+Run 52216253080 passed the writer controls and failed two historical checks. P10.4b reconciles the ledger and shallow replay. P10.5 starts authority and cleanup qualification. [Report](AE-46-S1.41-P10.4b-Replay-and-P10.5-Authority-52216253080.md). Awaiting G3.0.115.

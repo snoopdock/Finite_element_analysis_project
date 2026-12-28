@@ -2948,3 +2948,8 @@ P10.4 starts with local C05–06 publication and decoding qualification. Product
 ## P10.4a — Atomic JSON publication
 
 C05–06 now have a production single-writer path and trusted readback. Verify before wider adoption. Preserve independent C07 authority checks. [Report](AE-46-S1.40-P10.4a-Atomic-JSON-Publication-52213522354.md). Awaiting G3.0.115.
+
+
+## P10.4b and P10.5 — Replay and authority
+
+P10.5 tests evidence admission, bounded verifier dispatch, refusal and cleanup. Production policy stays unchanged. Wider operational qualification remains open. [Report](AE-46-S1.41-P10.4b-Replay-and-P10.5-Authority-52216253080.md). Awaiting G3.0.115.

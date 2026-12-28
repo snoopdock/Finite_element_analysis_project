@@ -65,7 +65,10 @@ def test_exact_consumer_migration_and_engine_chain(record_testsuite_property):
         assert original_pins(restored[path]) == original_pins(current[path])
         live = history.git(ROOT, "show", "HEAD:" + path)
         assert live == (ROOT / path).read_bytes()
-        assert history.blob_id(live) == history.p10_2h1_manifest()["after"].get(path, NEW[path])
+        previous = history.p10_2h1_manifest()["after"].get(path, NEW[path])
+        expected = history.p10_4a_manifest()["after"].get(path, previous)
+        assert history.blob_id(live) == expected
+        assert history.blob_id(history.p10_4a_prior(path)) == previous
         assert original_pins(live) == original_pins(current[path])
     engine = (ROOT / history.R4_2A_ENGINE_PATH).read_bytes()
     assert history.blob_id(engine) == history.P6F4B_ENGINE_BLOB

@@ -1,0 +1,93 @@
+{
+  "after": {
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "96ce187527496d4cdabde719da6d688ccd48e02c",
+    "tests/structural_organization/test_oi10_r4c3p6f4b1_consumer_ledger.py": "58c7a14af23795f9b50d550d6a1d24e8fb18d9cb"
+  },
+  "archive_sha256": "2fb45321ffb21d7c5edd08d4e41e4ec5a39fe54d89498be96292881befbf098e",
+  "artifact": 18017753608,
+  "authority": "HOLD",
+  "edits": {
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": [
+      "    if oid in P102H1_OLD_ENGINE or oid in ['b004a3671501be2e4a8a39841a22eea3588e5fc9', '0756c30e62bc05a600f4fc5d467885975e457dc2', 'b20807023eaf0b1d71c1c21a1c5dfdf8f59ac16d']:\n        return gate.p10_2h1_production()[oid]\n    return git(root, \"cat-file\", \"blob\", oid)\n\n\nP102H1_OLD_ENGINE = ['0cefbd2db01434192b028eea0705eb3286564406', '9081a6ab6ae7a09bb86be16b597bbd8bf63821fb', 'ae0977ccddbb861de731976eb3fe9f1589b68707', 'ddbfebe12ef4519afb25f17559ef6432862ccddc']\n\n\n",
+      "    # Resolve historical production bytes before asking a shallow clone.\n    # An invalid inverse must fail even when the object happens to be local.\n    if any(oid in originals.values() for originals in (\n            gate.P10_2H1_ORIGINALS, gate.P10_2K_ORIGINALS,\n            gate.P10_3A_ORIGINALS, gate.P10_4A_ORIGINALS)):\n        historical = gate.p10_2h1_production()\n        if oid in historical:\n            raw = historical[oid]\n            assert gate.blob_id(raw) == oid\n            return raw\n    return git(root, \"cat-file\", \"blob\", oid)\n\n\n"
+    ],
+    "tests/structural_organization/test_oi10_r4c3p6f4b1_consumer_ledger.py": [
+      "        assert history.blob_id(live) == history.p10_2h1_manifest()[\"after\"].get(path, NEW[path])",
+      "        previous = history.p10_2h1_manifest()[\"after\"].get(path, NEW[path])\n        expected = history.p10_4a_manifest()[\"after\"].get(path, previous)\n        assert history.blob_id(live) == expected\n        assert history.blob_id(history.p10_4a_prior(path)) == previous"
+    ]
+  },
+  "expected": [
+    3819,
+    60,
+    3115,
+    3041
+  ],
+  "failed": {
+    "bundle_sha256": "c0198115d9451476a47013a4bce23a72f0ada77f948b3a951bf17ce4189a13cc",
+    "byte_size": 27281452,
+    "engine_commit_sha": "350421041110a4fb9e6c872d79f71093102b9fc7",
+    "github_run_attempt": "1",
+    "github_run_id": "52216253080",
+    "report_sha256": "1f7dae71f35c4b50533527323661323e2bff40cb253cebd80d7533d1a5e0222a",
+    "schema_version": "validation-evidence-cas-receipt/v1",
+    "source_commit_sha": "89364b08a6846e025186fcde5fefd9a45ac77b04",
+    "source_profile_id": "G3.0.115"
+  },
+  "originals": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "493e8341079f34d73c6911b5c9c256f6d6fde1cf",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "0dde6b66f657ee87e6a0e84b767859a7c32fd009",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "62455455448cb0fc9f6f6f0cf4b269c11297c90d",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "718e9d0b22c7ed35caa03e24861719d5fc831a44",
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "ae249b9afb994613daaa5d171b4996ef17a34553",
+    "tests/structural_organization/test_oi10_r4c3p6f4b1_consumer_ledger.py": "53199a0d5f33cc5c35a39b54c7d3be812fd48791"
+  },
+  "pilot": {
+    "authority": "HOLD",
+    "current_tree": "709415fe3a88c31e7f9e112b92f9183211f32b44",
+    "durability_established": false,
+    "production_changed": true,
+    "routes": [
+      {
+        "faults": 4,
+        "reader_rejections": 20,
+        "rejections": 11,
+        "route": "reference",
+        "writer_faults": 10
+      },
+      {
+        "faults": 4,
+        "reader_rejections": 20,
+        "rejections": 11,
+        "route": "networkx",
+        "writer_faults": 10
+      },
+      {
+        "faults": 4,
+        "reader_rejections": 20,
+        "rejections": 11,
+        "route": "scipy",
+        "writer_faults": 10
+      }
+    ],
+    "source": "89364b08a6846e025186fcde5fefd9a45ac77b04"
+  },
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      82301,
+      "3c51942d4b6c5210eb071d653a46b73e44486a1b8e15ed3585dcc2fe84156059",
+      "1e3ca9d6650a47ff74a8d190e316cbe616fad21e011aaa340f73fb7f7aa62341"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      778625,
+      "095f5b169159bf24a2bfa1b289b1d92a53b2c4c4c2fa73c8347ccfa88f731427",
+      "84c097a02afd8401260b2ce53078f02bf08758ca09972c952fd12304e4cb850d"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      604974,
+      "5d7a2e3590f96b1b0030b9a5116fcd0861fad2c341b7a23b1934769f65c07bfa",
+      "30898c597cea3f4950eaa34f977f854e3c3695a91081f3501bc40279323297d7"
+    ]
+  },
+  "report": "7e3600285349e83d24b1a01fb4e3f3c29f4570e7",
+  "schema": "ae46/p10.4b-5/v1"
+}

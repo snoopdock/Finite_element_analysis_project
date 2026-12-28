@@ -2529,3 +2529,8 @@ OI-09, OI-10 and OI-12 stay open. Check both query and graph importer inventorie
 ## P10.4a — Atomic JSON publication
 
 OI-09/OI-10 remain open. Local replacement is qualified separately from competing writers, crash cleanup, authority and multi-file transactions. [Report](AE-46-S1.40-P10.4a-Atomic-JSON-Publication-52213522354.md). Awaiting G3.0.115.
+
+
+## P10.4b and P10.5 — Replay and authority
+
+OI-10 and OI-12 remain open. Check transitive consumer pins and missing historical objects on every writer migration. C07–08 verification confers no publication authority. [Report](AE-46-S1.41-P10.4b-Replay-and-P10.5-Authority-52216253080.md). Awaiting G3.0.115.
