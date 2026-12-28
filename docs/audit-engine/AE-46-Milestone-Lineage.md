@@ -584,3 +584,8 @@ Manual 52268516960 passed 3,825 targeted and 60 engine tests. Paired 52267052212
 ## P10.7d.1 — Historical consumer correction
 
 Run 52275584449 on c4fac8a68df0 had three historical consumer failures. P10.7d.1 retains the paired repair and corrects those consumers. [Report](AE-46-S1.49-P10.7d.1-Historical-Consumers-52275584449.md). Authority remains on hold.
+
+
+## P10.7e — Historical traversal replay
+
+Run 52278702049 verified P10.7d.1 on 38220ea3b474 with 3,828 targeted and 60 engine passes. P10.7e replay pending. [Report](AE-46-S1.50-P10.7e-Traversal-Replay-52278702049.md). Authority remains on hold.

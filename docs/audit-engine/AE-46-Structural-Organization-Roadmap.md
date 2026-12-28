@@ -2993,3 +2993,8 @@ P10.7d adopts the six paired files. Next isolate full historical overlay executi
 ## P10.7d.1 — Historical consumer correction
 
 P10.7d.1 reconciles P6 and P7 fixture consumers. Require integrated validation before P10.7e traversal qualification. [Report](AE-46-S1.49-P10.7d.1-Historical-Consumers-52275584449.md). Authority remains on hold.
+
+
+## P10.7e — Historical traversal replay
+
+P10.7e binds all 14 historical traversal modules to two exact original trees. Review independent replay results and current controls separately. [Report](AE-46-S1.50-P10.7e-Traversal-Replay-52278702049.md). Authority remains on hold.

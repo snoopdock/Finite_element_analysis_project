@@ -133,3 +133,124 @@ jobs:
           path: results/
           if-no-files-found: error
           retention-days: 30
+
+  historical:
+    name: P10.7e traversal replay / ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: G3.0.46
+            revision: '0ecdc677975285aa7f032a6603ffc9ae60316fb1'
+          - profile: G3.0.54
+            revision: '1a169dfbd543458676b499a22d96b5e1cbeccfa2'
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: campaign
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.revision }}
+          path: measured
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare isolated measured source
+        run: |
+          set -euo pipefail
+          mkdir replay
+          test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+          test "$(git -C campaign rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C measured rev-parse HEAD)" = "${{ matrix.revision }}"
+          python -m pip install -r measured/requirements.txt 'jsonschema>=4.20,<5' setuptools wheel
+          python -m pip check
+          python -m pip freeze --all > replay/dependencies.txt
+      - name: Replay exact historical identities
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, sys
+          import xml.etree.ElementTree as ET
+
+          def verify(raw, expected):
+              root = ET.fromstring(raw)
+              suites = list(root.iter("testsuite"))
+              if len(suites) != 1:
+                  raise ValueError("unexpected suite count")
+              suite, = suites
+              if int(suite.attrib["tests"]) != len(expected) or any(
+                  int(suite.attrib[k]) != 0 for k in ("failures", "errors", "skipped")
+              ):
+                  raise ValueError("incomplete or unsuccessful suite")
+              cases = list(root.iter("testcase"))
+              if any(e.tag in ("error", "failure", "skipped") for e in root.iter()):
+                  raise ValueError("adverse event")
+              observed = [(c.attrib["classname"], c.attrib["name"]) for c in cases]
+              if len(set(observed)) != len(observed) or sorted(observed) != sorted(expected):
+                  raise ValueError("case identity drift")
+              return hashlib.sha256(json.dumps(sorted(observed)).encode()).hexdigest()
+
+          def run():
+              base = pathlib.Path("campaign/docs/audit-engine")
+              plan = json.loads((base/"AE-46-S1.50-P10.7e-Traversal-Replay-52278702049.json").read_bytes())
+              profile = os.environ["PROFILE"]
+              arm = plan["arms"][profile]
+              out = pathlib.Path("replay").resolve()
+              src = pathlib.Path("measured").resolve()
+              def git(*args):
+                  return subprocess.check_output(["git", *args], cwd=src).decode().strip()
+              def clean():
+                  if git("rev-parse","HEAD") != arm["commit"] or git("rev-parse","HEAD^{tree}") != arm["tree"]:
+                      raise ValueError("wrong measured revision")
+                  if git("status","--porcelain","--untracked-files=no"):
+                      raise ValueError("tracked source changed")
+              clean()
+              modules = arm["modules"]
+              ledger = (base/"AE-46-S1.47-P10.7c-Structural-Reconciliation-52254527354.json").read_bytes()
+              if hashlib.sha256(ledger).hexdigest() != plan["ledger_sha256"]:
+                  raise ValueError("ledger mismatch")
+              rows = {p:v for group in json.loads(ledger)["batches"].values() for p,v in group.items()}
+              expected = []
+              for path, oid in modules.items():
+                  if git("hash-object",path) != oid or rows[path][0] != oid:
+                      raise ValueError(path)
+                  expected.extend((path[:-3].replace("/","."), name) for name,_,_ in rows[path][1])
+              if len(expected) != arm["count"] or len(set(expected)) != len(expected):
+                  raise ValueError("invalid population")
+              xml = out/"results.xml"
+              with (out/"pytest.log").open("wb") as stream:
+                  result = subprocess.run([sys.executable,"-m","pytest","-q","--tb=short",
+                      "-o","junit_family=xunit2","--junitxml",str(xml),*modules],
+                      stdout=stream,stderr=subprocess.STDOUT,cwd=src)
+              print((out/"pytest.log").read_text(errors="replace")[-3500:],flush=True)
+              clean()
+              result.check_returncode()
+              digest = verify(xml.read_bytes(), expected)
+              if digest != arm["identities"]:
+                  raise ValueError("original JUnit identity mismatch")
+              receipt = dict(profile=profile,commit=arm["commit"],tree=arm["tree"],campaign=os.environ["GITHUB_SHA"],
+                             run=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],
+                             original_run=arm["run"],identities=digest,passed=len(expected),
+                             current_equivalence=False,closure=False)
+              (out/"receipt.json").write_text(json.dumps(receipt,sort_keys=True))
+              print(receipt)
+          run()
+          PY
+      - name: Hash replay evidence
+        if: always()
+        run: |
+          cd replay
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p107e-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: replay/
+          retention-days: 30
+          if-no-files-found: error

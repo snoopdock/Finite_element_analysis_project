@@ -2574,3 +2574,8 @@ Keep all 1,125 adverse structural results open. Three old blobs and two initial 
 ## P10.7d.1 — Historical consumer correction
 
 Retain all 1,125 adverse structural results. Require exact successor and shallow history checks for future migrations. [Report](AE-46-S1.49-P10.7d.1-Historical-Consumers-52275584449.md). Authority remains on hold.
+
+
+## P10.7e — Historical traversal replay
+
+Keep 1,115 traversal outcomes and ten other structural results open. Require exact identity reconciliation before disposition. Plan shared storage before the next snapshot exceeds the historical row budget. [Report](AE-46-S1.50-P10.7e-Traversal-Replay-52278702049.md). Authority remains on hold.

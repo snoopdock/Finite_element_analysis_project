@@ -1,0 +1,89 @@
+{
+  "accepted": {
+    "bundle_sha256": "814ef9d931ba5ea3d93ccf3840467b04846986f0fbbfa18017e6e3adb60a62b9",
+    "byte_size": 32574482,
+    "engine_commit_sha": "350421041110a4fb9e6c872d79f71093102b9fc7",
+    "github_run_attempt": "1",
+    "github_run_id": "52278702049",
+    "report_sha256": "ad5a6545f4b8ca1eda2af45ffe3524e03968a449b75aa7e065c4c295e78d67ec",
+    "schema_version": "validation-evidence-cas-receipt/v1",
+    "source_commit_sha": "38220ea3b474fe2ad0b976839152e636d89ad049",
+    "source_profile_id": "G3.0.115"
+  },
+  "archive_sha256": "a8dbae5978449ad021d2217ce78dc3e19ec49bf0d9ab3181a88f05c6e2ab8883",
+  "arms": {
+    "G3.0.46": {
+      "archive": "e1a6c49bccfa89130140a75f8ef13da8cd1a4b855529b91ba8ce50f7c2497deb",
+      "artifact": 15944825350,
+      "commit": "0ecdc677975285aa7f032a6603ffc9ae60316fb1",
+      "count": 510,
+      "identities": "3f4b4c0a3ea7abbb056253e293ee03e85074784061c6a3dc637e7bdb314ff6d2",
+      "modules": {
+        "tests/structural_organization/test_f2i3a_selector_extraction.py": "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+        "tests/structural_organization/test_f2k5a_reference_qualification.py": "1f30eb1162f5c1106409d4d853f97d22d215c364",
+        "tests/structural_organization/test_f2k5b_occurrence_observation.py": "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+        "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py": "863b41b08397dadd145119a8f45e5e07f4f091d1",
+        "tests/structural_organization/test_f2k5d_comparative_feasibility.py": "7616499f5f794b1446602129ee5635e07dae18aa",
+        "tests/structural_organization/test_f2k5e_finite_candidate_qualification.py": "a4cb4d308f7f6b4b3d661f276b64ca550ca66594"
+      },
+      "run": 47547851178,
+      "tree": "123468e18bb6a889b22ec703ea66ab00fce7337a"
+    },
+    "G3.0.54": {
+      "archive": "ea02219c2e5769fb2090e32c3d16e1635588458dc8d3393f14105568408a3987",
+      "artifact": 15984261730,
+      "commit": "1a169dfbd543458676b499a22d96b5e1cbeccfa2",
+      "count": 753,
+      "identities": "2dba0e1db23d7f8265cee16f009bcd2b3c7a53942a33ba42a48269674c7503ae",
+      "modules": {
+        "tests/structural_organization/test_f2k6_production_traversal.py": "3cc226d392de855a8d73d4056eed3c2f23d64047",
+        "tests/structural_organization/test_f2k6b2_correction_candidates.py": "3711651607f9d63f70b96789c35001c25a01f8e5",
+        "tests/structural_organization/test_f2k6b2d2a_unified_producer.py": "e4add8beddd1a6b3765839cc4d746edcc1ada3a4",
+        "tests/structural_organization/test_f2k6b2d2b_effective_binding.py": "e940489e624ef9f8dd379418e8e6d62c7dd0883b",
+        "tests/structural_organization/test_f2k6b2d2c_materialized_candidate.py": "8b22f6ac2e47f68a63fc7b0ef1b88c7fbf84eb6e",
+        "tests/structural_organization/test_f2k6b2d2d_operational_qualification.py": "b830f8587d7d706057e996bee0e9a30b9b367bc7",
+        "tests/structural_organization/test_f2k6b2d_p_finite_qualification.py": "c72387b31e105e0c473401f29edf13f6118ad7e8",
+        "tests/structural_organization/test_f2k6b_occurrence_compatibility.py": "e581250a731395a9bcce6a5598a66c5ef7a3da12"
+      },
+      "run": 47641083695,
+      "tree": "12760070c4f874e5df075c81627a1c53cae44c91"
+    }
+  },
+  "artifact": 18044810446,
+  "authority": "HOLD",
+  "expected": [
+    3830,
+    60,
+    3138,
+    3052
+  ],
+  "ledger_sha256": "42e5f3a8f2642339126e8cbeb568798a75b3ae9ca76c55f2b698efbf7f0c9169",
+  "originals": {
+    ".github/workflows/oi10_r4c3_p6_paired_regression.yml": "c4afa564d749304ff266a9e7d3e6eb612f0cad26",
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "c0eb602a6f80922a895b4b529da2979fda25e8ad",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "b9b3b80611f147be307901f63119c3753e3c8c9a",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "15aaded3a28a39472d3f3729b17042d7ccc8b17e",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "a906cd399437ad54360f01af5cd70a80c14aff4c"
+  },
+  "prefix_bytes": 6495,
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      84864,
+      "b03b0677e4e3161c533240dfe4c3aa31ab031171e68f062022d15de7985524d7",
+      "02ca3194f4ff18dc2066663e62e52818d8834bc38fa07ac2dc4ff6b7999aa605"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      781218,
+      "c8b7c2dfe9545ffbd564d418a84df75b4be078a2974e2c178c8bf222ed70f873",
+      "7196c00fc6e28a7e86970c7899b721c336299fdebad6b9c0f8e70cdf63ee6d1f"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      607404,
+      "aba06f6e8bb6afaab457d5b2d959aed87d1f0094bacdd6b9aa2b5d2c76f3a36e",
+      "34f4d40d8d2a1db683d3bad89a8df029050d4e0f67a11021b0cb677a30814a2b"
+    ]
+  },
+  "report": "aedf2086d308e4fff6f85267cc5de81a0aad4949",
+  "schema": "ae46/p10.7e/v1",
+  "workflow": "a17c82ff381c378148b5163eff41619c466e5389"
+}
