@@ -629,3 +629,8 @@ Run 52324552668 failed one of 3,837 targeted tests. The extra identity was the s
 ## C09.4 — Bounded interaction comparison
 
 52353693698 confirmed 9,818 identities. 52364800049 recorded 9,817 JUnit results and a timeout. 52364879761 passed 11 of 14 jobs. The three public jobs rejected a stale source pin. [Report](AE-46-S1.58-C09-Regression-Review-and-Interactions.md). Authority remains on hold.
+
+
+## C09.5 — Integrated acceptance blocked
+
+Manual 52370897730 passed 3,837 targeted and 60 engine tests. 52370821439 passed 15 of 16 jobs, including 61 corrected public checks and 402 interaction executions. The frozen NetworkX case timed out again. [Report](AE-46-S1.59-C09-Final-Decision-52370821439.md). Authority remains on hold.

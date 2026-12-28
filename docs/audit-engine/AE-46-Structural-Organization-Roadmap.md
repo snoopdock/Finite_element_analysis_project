@@ -3038,3 +3038,8 @@ C09.1 correction awaits confirmation. Include the P10.7d decision-frame guard in
 ## C09.4 — Bounded interaction comparison
 
 C09.1 accepted. C09.2 and C09.3 measured on 99677ffe1a36. C09.4 compares ten modules in isolation and in two shared orders on that same revision. C09 remains open. [Report](AE-46-S1.58-C09-Regression-Review-and-Interactions.md). Authority remains on hold.
+
+
+## C09.5 — Integrated acceptance blocked
+
+C09.5 concludes the five-step review with acceptance BLOCKED. C09.4 passed its bounded sample. Keep P10 closed within scope and retain production HOLD. [Report](AE-46-S1.59-C09-Final-Decision-52370821439.md). Authority remains on hold.

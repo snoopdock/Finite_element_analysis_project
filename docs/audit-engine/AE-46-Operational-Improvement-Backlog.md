@@ -2619,3 +2619,8 @@ Keep C09 blocked. Reconcile all 5,981 deferred identities, including the decisio
 ## C09.4 — Bounded interaction comparison
 
 Retain the 600-second NetworkX timeout, 1,125 structural outcomes and 52 older native matches. Verify the corrected P8 public fixture before granting native credit. [Report](AE-46-S1.58-C09-Regression-Review-and-Interactions.md). Authority remains on hold.
+
+
+## C09.5 — Integrated acceptance blocked
+
+OI-10 / C09 remains open. Address repeated source witness work in NetworkX, qualify the 52 native residuals and reconcile 1,125 historical structural outcomes. OI-12 remains open. [Report](AE-46-S1.59-C09-Final-Decision-52370821439.md). Authority remains on hold.
