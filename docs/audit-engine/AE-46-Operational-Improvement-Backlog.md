@@ -2569,3 +2569,8 @@ Keep all 1,125 adverse cases open. Reconstruct source overlays independently and
 ## P10.7d — Paired adoption
 
 Keep all 1,125 adverse structural results open. Three old blobs and two initial source edits are reproducible. Full replay and current behavior still require separate evidence. [Report](AE-46-S1.48-P10.7d-Paired-Adoption-52267052212.md). Authority remains on hold.
+
+
+## P10.7d.1 — Historical consumer correction
+
+Retain all 1,125 adverse structural results. Require exact successor and shallow history checks for future migrations. [Report](AE-46-S1.49-P10.7d.1-Historical-Consumers-52275584449.md). Authority remains on hold.

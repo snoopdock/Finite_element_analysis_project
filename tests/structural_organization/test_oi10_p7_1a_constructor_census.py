@@ -2544,12 +2544,31 @@ P7_1C_5_SCOPE = [
 # P7.1c.5 fixture semantics. Execute only selected, pinned class definitions,
 # not the enclosing diagnostic script or test module. This is intentionally
 # isolated fixture behavior, never a native backend/production qualification.
+def p10_7d_incident_source(path, blob):
+    """Validate HEAD and recover the exact pre-adoption witness in shallow clones."""
+    import test_f2b6_cumulative_extraction_gate as gate
+    oid = git(ROOT, "rev-parse", "HEAD:" + path).decode("ascii").strip()
+    if path != "tests/semantic_audit/test_ae32c_patch4_incident_evaluation.py":
+        assert oid == blob
+        return git(ROOT, "cat-file", "blob", blob)
+    live = (ROOT/path).read_bytes()
+    assert oid == gate.p10_7d_manifest()["after"][path] == gate.blob_id(live)
+    prior = gate.p10_7d_prior(path)
+    assert gate.blob_id(prior) == blob == gate.P10_7D_ORIGINALS[path]
+    def provider(raw):
+        node, = [n for n in ast.walk(ast.parse(raw)) if isinstance(n, ast.ClassDef)
+                 and n.name == "PreflightFakeProvider"]
+        return ast.dump(node)
+    assert provider(live) == provider(prior)
+    return prior
+
+
 def p7_1c_5_fixture(index, names, **bindings):
     import sys
     from types import ModuleType
     row = P7_1C_5_SCOPE[index]
     path, blob = row[:2]
-    raw = git(ROOT, "cat-file", "blob", blob)
+    raw = p10_7d_incident_source(path, blob)
     assert hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() == blob
     tree = ast.parse(raw, filename=path)
     selected = []
@@ -2865,8 +2884,7 @@ def test_p7_1c_5_residual_source_witnesses(record_testsuite_property):
     # All previously deferred source bytes, exact directed routes and lexical
     # class/method/span identities, including the three integration cases.
     for path, blob, count, mode, probe, witnesses, route_digest in P7_1C_5_SCOPE:
-        assert git(ROOT, "rev-parse", "HEAD:" + path).decode("ascii").strip() == blob
-        raw = git(ROOT, "cat-file", "blob", blob)
+        raw = p10_7d_incident_source(path, blob)
         assert hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() == blob
         source = raw.decode("utf-8")
         routes = []

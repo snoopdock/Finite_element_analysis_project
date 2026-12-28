@@ -1,0 +1,75 @@
+{
+  "after": {
+    "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "7806036e81d175397e9e6d96905e62692da97b8c",
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "4dbace3f7529f6c4c96f5dd2b4e4ea68599bcbcd"
+  },
+  "archive_sha256": "5e694c6824f1bcec806c44013f0f8ce0196476d8c00c75229b3e51291cc026c3",
+  "artifact": 18041599155,
+  "authority": "HOLD",
+  "edits": {
+    "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": [
+      [
+        "    \"\"\"Keep both P6 source sets fixed and account for exactly two migrated consumers.\"\"\"\n    migrated = {\"tests/structural_organization/test_f2f1_witness_boundary.py\",\n                \"tests/structural_organization/test_f2g2_binding_contract.py\"}\n    candidate = plan[\"sources\"][\"candidate\"][\"modules\"]\n    baseline = plan[\"sources\"][\"baseline\"][\"modules\"]\n    assert {p for p in paths if tracked[p] != candidate[p]} == migrated\n    successors = gate.p10_2h1_manifest()[\"after\"]\n    for path in paths:\n        assert candidate[path] == baseline[path], path\n        if path in migrated:\n            assert tracked[path] == successors[path], path\n            assert gate.blob_id(gate.p10_2h1_prior(path)) == candidate[path], path\n",
+        "    \"\"\"Bind all six reviewed successors to both original P6 source maps.\"\"\"\n    migrated = {\"tests/structural_organization/test_f2f1_witness_boundary.py\",\n                \"tests/structural_organization/test_f2g2_binding_contract.py\"}\n    paired = {p for p in gate.p10_7b_manifest()[\"pins\"] if p.startswith(\"tests/\")}\n    assert len(paired) == 4 and paired.isdisjoint(migrated)\n    candidate = plan[\"sources\"][\"candidate\"][\"modules\"]\n    baseline = plan[\"sources\"][\"baseline\"][\"modules\"]\n    assert {p for p in paths if tracked[p] != candidate[p]} == migrated | paired\n    earlier = gate.p10_2h1_manifest()[\"after\"]\n    adopted = gate.p10_7d_manifest()[\"after\"]\n    for path in paths:\n        assert candidate[path] == baseline[path], path\n        if path in migrated or path in paired:\n            expected = adopted[path] if path in paired else earlier[path]\n            assert tracked[path] == expected == gate.blob_id((ROOT/path).read_bytes()), path\n            assert gate.blob_id(gate.p10_2h1_prior(path)) == candidate[path], path\n"
+      ]
+    ],
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": [
+      [
+        "def p7_1c_5_fixture(index, names, **bindings):",
+        "def p10_7d_incident_source(path, blob):\n    \"\"\"Validate HEAD and recover the exact pre-adoption witness in shallow clones.\"\"\"\n    import test_f2b6_cumulative_extraction_gate as gate\n    oid = git(ROOT, \"rev-parse\", \"HEAD:\" + path).decode(\"ascii\").strip()\n    if path != \"tests/semantic_audit/test_ae32c_patch4_incident_evaluation.py\":\n        assert oid == blob\n        return git(ROOT, \"cat-file\", \"blob\", blob)\n    live = (ROOT/path).read_bytes()\n    assert oid == gate.p10_7d_manifest()[\"after\"][path] == gate.blob_id(live)\n    prior = gate.p10_7d_prior(path)\n    assert gate.blob_id(prior) == blob == gate.P10_7D_ORIGINALS[path]\n    def provider(raw):\n        node, = [n for n in ast.walk(ast.parse(raw)) if isinstance(n, ast.ClassDef)\n                 and n.name == \"PreflightFakeProvider\"]\n        return ast.dump(node)\n    assert provider(live) == provider(prior)\n    return prior\n\n\ndef p7_1c_5_fixture(index, names, **bindings):"
+      ],
+      [
+        "    path, blob = row[:2]\n    raw = git(ROOT, \"cat-file\", \"blob\", blob)\n    assert hashlib.sha1(f\"blob {len(raw)}",
+        "    path, blob = row[:2]\n    raw = p10_7d_incident_source(path, blob)\n    assert hashlib.sha1(f\"blob {len(raw)}"
+      ],
+      [
+        "    for path, blob, count, mode, probe, witnesses, route_digest in P7_1C_5_SCOPE:\n        assert git(ROOT, \"rev-parse\", \"HEAD:\" + path).decode(\"ascii\").strip() == blob\n        raw = git(ROOT, \"cat-file\", \"blob\", blob)",
+        "    for path, blob, count, mode, probe, witnesses, route_digest in P7_1C_5_SCOPE:\n        raw = p10_7d_incident_source(path, blob)"
+      ]
+    ]
+  },
+  "expected": [
+    3828,
+    60,
+    3136,
+    3050
+  ],
+  "failed": {
+    "bundle_sha256": "438d22ba5ca5b29c4611cf44574e6f05936103241c805381f227a28a4db48c09",
+    "byte_size": 32567658,
+    "engine_commit_sha": "350421041110a4fb9e6c872d79f71093102b9fc7",
+    "github_run_attempt": "1",
+    "github_run_id": "52275584449",
+    "report_sha256": "580f329d683fe91a5e91aaec25161ee74bf31ef89dc45f76b98c2b08b44f6d85",
+    "schema_version": "validation-evidence-cas-receipt/v1",
+    "source_commit_sha": "c4fac8a68df088625110bf5409e8a05fe0aa4f3b",
+    "source_profile_id": "G3.0.115"
+  },
+  "originals": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "5d779b0ae61200bf1e7f4eba74e4d381d4e5aeee",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "50b8e926120c2748bed97c30fd3a6bd40d4c77bb",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "dbb75fd89ece4b8a6d912062dfe9d1c589295465",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "aae395b867918af496fa7f0154f6edc6e001fd1d",
+    "tests/structural_organization/test_oi09_r4_3b_regression_scope.py": "9883df572e770d1d3f9dea2de7bcc783c4a9678a",
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "af477ee44816cb6fd59afbb0926fd3d9125fa188"
+  },
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      84582,
+      "0ab31e2c0d6ae7f15d45cdf8183358b89427966d83975a467035faeb79669f48",
+      "0685af6ba4bc7436a138de20b0ec0ee6e75db39e5b5b6ac249a5448820386b78"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      780954,
+      "f690c1821b4b5ecf4dd40174c2fca066cd27a0657e39a806453436cfa13e5d71",
+      "cc6126d588b7e2622f079e9d43d5b3a0fd82e7b647dab63133463d581e588c3d"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      607141,
+      "89ed29833ef7a3b51eef3ef488045a89c2681102ea63f131d0640f5cfd8829e2",
+      "ca9f9b003ed6038fd3a3ef584b3fc271cbbdeb030d52b7272264eff396f1148d"
+    ]
+  },
+  "report": "f7b522b3695e04f822ef3597b3ee940835f6a1b6",
+  "schema": "ae46/p10.7d.1/v1"
+}

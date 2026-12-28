@@ -504,15 +504,19 @@ def test_bounded_operational_regression_collection(record_testsuite_property):
 
 
 def verify_p6_retention_sources(plan, paths, tracked, gate):
-    """Keep both P6 source sets fixed and account for exactly two migrated consumers."""
+    """Bind all six reviewed successors to both original P6 source maps."""
     migrated = {"tests/structural_organization/test_f2f1_witness_boundary.py",
                 "tests/structural_organization/test_f2g2_binding_contract.py"}
+    paired = {p for p in gate.p10_7b_manifest()["pins"] if p.startswith("tests/")}
+    assert len(paired) == 4 and paired.isdisjoint(migrated)
     candidate = plan["sources"]["candidate"]["modules"]
     baseline = plan["sources"]["baseline"]["modules"]
-    assert {p for p in paths if tracked[p] != candidate[p]} == migrated
-    successors = gate.p10_2h1_manifest()["after"]
+    assert {p for p in paths if tracked[p] != candidate[p]} == migrated | paired
+    earlier = gate.p10_2h1_manifest()["after"]
+    adopted = gate.p10_7d_manifest()["after"]
     for path in paths:
         assert candidate[path] == baseline[path], path
-        if path in migrated:
-            assert tracked[path] == successors[path], path
+        if path in migrated or path in paired:
+            expected = adopted[path] if path in paired else earlier[path]
+            assert tracked[path] == expected == gate.blob_id((ROOT/path).read_bytes()), path
             assert gate.blob_id(gate.p10_2h1_prior(path)) == candidate[path], path

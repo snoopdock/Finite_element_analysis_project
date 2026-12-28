@@ -579,3 +579,8 @@ Run 52254527354 passed 3,824 targeted and 60 engine cases on d2aed99a42d9. Paire
 ## P10.7d — Paired adoption
 
 Manual 52268516960 passed 3,825 targeted and 60 engine tests. Paired 52267052212 reproduced seven failures and passed 153 candidate cases on the pinned fixture. [Report](AE-46-S1.48-P10.7d-Paired-Adoption-52267052212.md). Authority remains on hold.
+
+
+## P10.7d.1 — Historical consumer correction
+
+Run 52275584449 on c4fac8a68df0 had three historical consumer failures. P10.7d.1 retains the paired repair and corrects those consumers. [Report](AE-46-S1.49-P10.7d.1-Historical-Consumers-52275584449.md). Authority remains on hold.
