@@ -1,4 +1,4 @@
-name: OI-10 P10.7a Native Environment Supplement
+name: OI-10 C09.3 Native Environment Supplement
 
 on:
   workflow_dispatch:
@@ -57,7 +57,7 @@ env:
         require(not out.is_relative_to(root) and not out.is_relative_to(diagnostic), "output_inside_checkout")
         out.mkdir(parents=True, exist_ok=True)
         manifest = diagnostic / ROOT_PATH / MANIFEST
-        report = {"schema": "ae46/p10.7a/native-result/v1", "status": "error",
+        report = {"schema": "ae46/c09.3/native-result/v1", "status": "error",
                   "group": a.group, "source_commit": rev(root, "HEAD"), "source_tree": rev(root, "HEAD^{tree}"),
                   "diagnostic_commit": rev(diagnostic, "HEAD"), "diagnostic_tree": rev(diagnostic, "HEAD^{tree}"),
                   "github_run_id": os.getenv("GITHUB_RUN_ID"), "github_run_attempt": os.getenv("GITHUB_RUN_ATTEMPT"),
@@ -72,8 +72,11 @@ env:
                 require(oid(diagnostic, path) == rev(diagnostic, "HEAD:" + path) == expected, "diagnostic_pin:" + path)
             plan = json.loads(manifest.read_bytes())
             require(plan["schema"] == "ae46/p10.7a/native/v1"
-                    and plan["source_commit"] == report["source_commit"]
-                    and plan["source_tree"] == report["source_tree"], "source_identity")
+                    and plan["source_commit"] == "42031e98301772441ffce9d97b35847e4bc4bfc4"
+                    and plan["source_tree"] == "d02b4f42ffae5e5f8b2bd7a93da102f309a0901b", "historical_plan")
+            require(report["source_commit"] == report["diagnostic_commit"] == os.environ["GITHUB_SHA"]
+                    and report["source_tree"] == report["diagnostic_tree"], "source_identity")
+            report["selection_origin"] = plan["source_commit"]
             require(plan["collection_timeout_seconds"] == 180 and plan["execution_timeout_seconds"] == 1500, "limits")
             require(set(plan["groups"]) == {"graph-tool-g4", "graph-tool-task", "graph-tool-legacy",
                                             "snap-g4", "snap-task", "snap-allocation", "snap-repository", "graph-tool-repository"}, "groups")
@@ -145,7 +148,7 @@ env:
 
 jobs:
   graph-tool-native:
-    name: P10.7a native / ${{ matrix.group }}
+    name: C09.3 native / ${{ matrix.group }}
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     env:
@@ -161,7 +164,7 @@ jobs:
       - name: Checkout exact qualified source
         uses: actions/checkout@v4
         with:
-          ref: 42031e98301772441ffce9d97b35847e4bc4bfc4
+          ref: ${{ github.sha }}
           path: source
           persist-credentials: false
       - name: Checkout exact separate diagnostic
@@ -176,11 +179,11 @@ jobs:
           set -euo pipefail
           printf "%s" "$NATIVE_RUNNER" > "$RUNNER_TEMP/native.py"
           {
-            test "$(git -C source rev-parse HEAD)" = "42031e98301772441ffce9d97b35847e4bc4bfc4"
-            test "$(git -C source rev-parse 'HEAD^{tree}')" = "d02b4f42ffae5e5f8b2bd7a93da102f309a0901b"
+            test "$(git -C source rev-parse HEAD)" = "${{ github.sha }}"
+            test "$(git -C source rev-parse 'HEAD^{tree}')" = "$(git -C diagnostic rev-parse HEAD^{tree})"
             test "$(git -C diagnostic rev-parse HEAD)" = "${{ github.sha }}"
             test "$GITHUB_REF" = refs/heads/stage1/section-uuids
-            test "$(git hash-object "$RUNNER_TEMP/native.py")" = "14c68698541d383f47ad0303f30f6a103c140170"
+            test "$(git hash-object "$RUNNER_TEMP/native.py")" = "157769a112d60a98b63176afa26ffacbf0dcc696"
             test "$(git -C diagnostic rev-parse 'HEAD:docs/audit-engine/regression-campaign/p107a-native.json')" = "ea8b5433526b4e54132111e454ca54bc333a28c1"
             test "$(git -C diagnostic hash-object 'docs/audit-engine/regression-campaign/p107a-native.json')" = "ea8b5433526b4e54132111e454ca54bc333a28c1"
             test "$(git -C diagnostic rev-parse 'HEAD:docs/audit-engine/regression-campaign/run_p6_batch.py')" = "66c955dfe8400cc20a02a8b2363fd52b3340d701"
@@ -233,7 +236,7 @@ jobs:
           retention-days: 30
 
   snap-isolated-worker:
-    name: P10.7a native / ${{ matrix.group }}
+    name: C09.3 native / ${{ matrix.group }}
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     strategy:
@@ -249,7 +252,7 @@ jobs:
       - name: Checkout exact qualified source
         uses: actions/checkout@v4
         with:
-          ref: 42031e98301772441ffce9d97b35847e4bc4bfc4
+          ref: ${{ github.sha }}
           path: source
           persist-credentials: false
       - name: Checkout exact separate diagnostic
@@ -264,11 +267,11 @@ jobs:
           set -euo pipefail
           printf "%s" "$NATIVE_RUNNER" > "$RUNNER_TEMP/native.py"
           {
-            test "$(git -C source rev-parse HEAD)" = "42031e98301772441ffce9d97b35847e4bc4bfc4"
-            test "$(git -C source rev-parse 'HEAD^{tree}')" = "d02b4f42ffae5e5f8b2bd7a93da102f309a0901b"
+            test "$(git -C source rev-parse HEAD)" = "${{ github.sha }}"
+            test "$(git -C source rev-parse 'HEAD^{tree}')" = "$(git -C diagnostic rev-parse HEAD^{tree})"
             test "$(git -C diagnostic rev-parse HEAD)" = "${{ github.sha }}"
             test "$GITHUB_REF" = refs/heads/stage1/section-uuids
-            test "$(git hash-object "$RUNNER_TEMP/native.py")" = "14c68698541d383f47ad0303f30f6a103c140170"
+            test "$(git hash-object "$RUNNER_TEMP/native.py")" = "157769a112d60a98b63176afa26ffacbf0dcc696"
             test "$(git -C diagnostic rev-parse 'HEAD:docs/audit-engine/regression-campaign/p107a-native.json')" = "ea8b5433526b4e54132111e454ca54bc333a28c1"
             test "$(git -C diagnostic hash-object 'docs/audit-engine/regression-campaign/p107a-native.json')" = "ea8b5433526b4e54132111e454ca54bc333a28c1"
             test "$(git -C diagnostic rev-parse 'HEAD:docs/audit-engine/regression-campaign/run_p6_batch.py')" = "66c955dfe8400cc20a02a8b2363fd52b3340d701"
@@ -599,3 +602,227 @@ jobs:
           path: reports/p8_2c/
           if-no-files-found: error
           retention-days: 30
+
+  environment:
+    name: P10.7g / ${{ matrix.group }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: windows
+            os: windows-2022
+          - group: publication
+            os: ubuntu-24.04
+    env:
+      GROUP: ${{ matrix.group }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact checkout bytes
+        if: runner.os == 'Windows'
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install test dependencies
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+          python -m pip install -r requirements.txt 'jsonschema>=4.20,<5'
+          if [[ "$GROUP" == publication ]]; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended
+            pdflatex --version > results/compiler.txt
+            python -m pip install pyoxigraph
+          fi
+          python -m pip check
+          python -m pip freeze --all > results/dependencies.txt
+      - name: Require exact case identities and successful execution
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, sys
+          import xml.etree.ElementTree as ET
+
+          def verify(raw, expected):
+              root = ET.fromstring(raw)
+              suites = list(root.iter("testsuite"))
+              if len(suites) != 1:
+                  raise ValueError("unexpected suite count")
+              suite, = suites
+              if int(suite.attrib["tests"]) != len(expected) or any(
+                  int(suite.attrib[k]) != 0 for k in ("failures", "errors", "skipped")
+              ):
+                  raise ValueError("incomplete or unsuccessful suite")
+              cases = list(root.iter("testcase"))
+              if any(e.tag in ("error", "failure", "skipped") for e in root.iter()):
+                  raise ValueError("adverse event")
+              observed = [(c.attrib["classname"], c.attrib["name"]) for c in cases]
+              if len(set(observed)) != len(observed) or sorted(observed) != sorted(expected):
+                  raise ValueError("case identity drift")
+              return hashlib.sha256(json.dumps(sorted(observed)).encode()).hexdigest()
+
+          def run():
+              plan = json.loads(pathlib.Path("docs/audit-engine/AE-46-S1.52-P10.7g-Structural-Closure-52301360268.json").read_bytes())
+              group = os.environ["GROUP"]
+              out = pathlib.Path("results")
+              expected = [(c,n) for c,n,_ in plan["groups"][group]]
+              if len(expected) != {"windows":2,"publication":5}[group]:
+                  raise ValueError("unexpected population")
+              def git(*args):
+                  return subprocess.check_output(["git",*args]).decode().strip()
+              def clean():
+                  if git("rev-parse","HEAD") != os.environ["GITHUB_SHA"] or git("status","--porcelain","--untracked-files=no"):
+                      raise ValueError("source revision or tracked bytes changed")
+              clean()
+              ids = []
+              for cls,name in expected:
+                  path = cls.replace(".","/")+".py"
+                  if git("hash-object",path) != plan["environment_modules"][path]:
+                      raise ValueError(path)
+                  ids.append(path+"::"+name)
+              xml = out/"results.xml"
+              with (out/"pytest.log").open("wb") as stream:
+                  result = subprocess.run([sys.executable,"-m","pytest","-vv","--tb=short","-o","junit_family=xunit2","--junitxml",str(xml),*ids],stdout=stream,stderr=subprocess.STDOUT)
+              print((out/"pytest.log").read_text(errors="replace")[-4500:],flush=True)
+              clean()
+              result.check_returncode()
+              digest = verify(xml.read_bytes(),expected)
+              receipt = dict(group=group,source=os.environ["GITHUB_SHA"],tree=git("rev-parse","HEAD^{tree}"),
+                             run=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],
+                             identities=digest,passed=len(ids),closure=False)
+              (out/"receipt.json").write_text(json.dumps(receipt,sort_keys=True))
+              print(receipt)
+          run()
+          PY
+      - name: Hash results
+        if: always()
+        run: |
+          cd results
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p107g-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
+          if-no-files-found: error
+
+  snap:
+    name: P10.7h / isolated SNAP successors
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      AE32C_SOURCE_REVISION: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build isolated SNAP worker from tracked inputs
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "${{ github.workflow_sha }}" = "$GITHUB_SHA"
+          git diff --exit-code HEAD
+          python -m pip install -r requirements.txt
+          python -m pip freeze --all > results/dependencies.txt
+          context=$(mktemp -d)
+          trap 'rm -rf "$context"' EXIT
+          for p in .github/snap-worker/Dockerfile .github/environments/e85-snap-python39-requirements.txt tools/snap_worker.py; do
+            git show "HEAD:$p" | cmp - "$p"
+            install -D "$p" "$context/$p"
+            sha256sum "$p" >> results/inputs.txt
+          done
+          docker build --pull -t ae46-p107h:ci -f "$context/.github/snap-worker/Dockerfile" "$context"
+          image=$(docker image inspect ae46-p107h:ci --format '{{.Id}}')
+          echo "$image" > results/image.txt
+          [[ "$image" =~ ^sha256:[a-f0-9]{64}$ ]]
+          echo "AE32C_SNAP_WORKER_IMAGE=$image" >> "$GITHUB_ENV"
+          echo "AE32C_SNAP_WORKER_IMAGE_ID=$image" >> "$GITHUB_ENV"
+      - name: Check three worker behaviors
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import gc, importlib.util, json, os, subprocess, sys
+          from pathlib import Path
+          if not __debug__ or importlib.util.find_spec("snap") is not None:
+              raise RuntimeError("Require active assertions and a SNAP-free host")
+          from tools import gb01_native_smoke as smoke, gb03_native_backend_conformance as conf
+          sys.path.insert(0, "tests/semantic_graph")
+          from test_e83_multi_backend_traversal import graph_fixture, _query_result
+          def save(name, value):
+              Path("results", name+".json").write_text(json.dumps(value, sort_keys=True, allow_nan=False))
+          image = os.environ["AE32C_SNAP_WORKER_IMAGE_ID"]
+          mode = "snap_isolated_worker_tneanet_edge_ids"
+          g = smoke._fixture()
+          adapter = smoke.BackendFactory().create("snap", smoke.BackendExecutionContext(g))
+          try:
+              assert adapter.is_isolated_worker and adapter.worker_info["container_image"] == image
+              adapter.refresh_native_audit()
+              nodes, edges = list(adapter.iter_native_nodes()), list(adapter.iter_native_edges())
+              assert len(nodes) == 2 and {n["id"]:n for n in nodes} == conf._expected_nodes(g)
+              assert len(edges) == 3 and {e["occurrence"]:e for e in edges} == conf._expected_edges(g)
+              mapping = adapter.identity_mapping()
+              assert mapping["semantic_to_backend"] == {"alpha":0,"beta":1}
+              assert len(set(mapping["semantic_edge_occurrence_to_backend"].values())) == 3
+              assert adapter.neighbors("alpha") == adapter.neighbors("beta") == ["beta"]
+              assert [e["relation"] for e in adapter.edges()] == ["SUPPORTS","REFERENCES","REFLEXIVE"]
+              save("gb011",dict(nodes=nodes,edges=edges,mapping=mapping))
+          finally:
+              adapter.close()
+          graph = graph_fixture()
+          before = json.dumps(graph.to_dict(), sort_keys=True)
+          result, runtime = _query_result(graph, "snap")
+          assert json.dumps(graph.to_dict(), sort_keys=True) == before
+          assert result.discovered_entities == ("B","C")
+          assert runtime["active_computation_backend"] == "snap" and runtime["backend_native_query_mode"] == mode
+          assert runtime["backend_execution"]["parity_verified_queries"] == 1
+          assert runtime["native_adjacency"]["native_adjacency_lookups"] > 0
+          assert runtime["native_adjacency"]["native_edge_occurrences_read"] > 0
+          save("e83",dict(discovered=result.discovered_entities,mode=mode,adjacency=runtime["native_adjacency"]))
+          report = conf.run("snap")
+          assert report["status"] == "passed" and report["backend"] == "snap"
+          assert report["native_worker"]["container_image"] == image and report["backend_native_query_mode"] == mode
+          projection, metrics = report["projection_round_trip"], report["backend_execution"]
+          assert projection["exact"] is True and (projection["node_count"],projection["edge_occurrence_count"]) == (5,8)
+          assert report["case_count"] == 7 and metrics["parity_verified_queries"] == 14
+          assert metrics["queries_failed"] == metrics["parity_failures"] == 0
+          assert report["provider_calls"] == report["network_calls"] == 0
+          save("e85",report)
+          gc.collect()
+          env = os.environ
+          receipt = dict(source=env["GITHUB_SHA"],tree=subprocess.check_output(["git","rev-parse","HEAD^{tree}"],text=True).strip(),
+                         run=env["GITHUB_RUN_ID"],attempt=env["GITHUB_RUN_ATTEMPT"],image=image,
+                         successors=["gb011","e83","e85"],original_pass_credit=0,closure=False)
+          save("pending",receipt)
+          print(json.dumps(receipt))
+          PY
+          git diff --exit-code HEAD
+          test "$(docker image inspect "$AE32C_SNAP_WORKER_IMAGE" --format '{{.Id}}')" = "$AE32C_SNAP_WORKER_IMAGE_ID"
+          remaining=$(docker ps -aq --filter "ancestor=$AE32C_SNAP_WORKER_IMAGE_ID")
+          test -z "$remaining"
+          mv results/pending.json results/receipt.json
+          cd results
+          sha256sum *.txt *.json > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p107h-snap-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
+          if-no-files-found: error

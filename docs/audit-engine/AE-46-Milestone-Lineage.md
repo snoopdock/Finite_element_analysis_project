@@ -619,3 +619,8 @@ Run 52316101810 accepted f2c148627935 with 16 successful steps, 3,836 targeted t
 ## C09.1 — Integrated regression inventory
 
 C09.1 starts at 1362318e24a5. Reconciled all 9,801 archived node IDs from 20 batches with their JUnit results and the 510-module inventory. Current collection awaits G3.0.115. [Report](AE-46-S1.56-C09-Integrated-Regression-Roadmap.md). Authority remains on hold.
+
+
+## C09.1 correction and C09.2–3 execution
+
+Run 52324552668 failed one of 3,837 targeted tests. The extra identity was the sole P10.7d paired addition. Corrected collection expects 9,818 combined and 5,981 deferred. [Report](AE-46-S1.57-C09-Collection-Correction-and-Execution.md). Authority remains on hold.

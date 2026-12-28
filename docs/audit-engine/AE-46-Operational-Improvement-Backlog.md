@@ -2609,3 +2609,8 @@ OI-10 / C09 remains blocked. Collect the 365 deferred modules on one frozen revi
 ## C09.1 — Integrated regression inventory
 
 OI-10 / C09.1 awaits combined and deferred collection. Retain historical failures, distinguish collection from execution, and record any identity drift before accepting coverage. No authority change. [Report](AE-46-S1.56-C09-Integrated-Regression-Roadmap.md). Authority remains on hold.
+
+
+## C09.1 correction and C09.2–3 execution
+
+Keep C09 blocked. Reconcile all 5,981 deferred identities, including the decision-frame addition. Preserve historical adapter pins and review 52 older native matches separately. [Report](AE-46-S1.57-C09-Collection-Correction-and-Execution.md). Authority remains on hold.

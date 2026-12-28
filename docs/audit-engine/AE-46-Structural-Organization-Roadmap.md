@@ -3028,3 +3028,8 @@ P10.8 accepted at f2c148627935. The bounded P10 investigation is complete. P9 re
 ## C09.1 — Integrated regression inventory
 
 C09 is a separate five-step programme. Start with exact collection, then execute current invariants, qualify environments, test interactions and issue a decision. P10 remains closed in scope. [Report](AE-46-S1.56-C09-Integrated-Regression-Roadmap.md). Authority remains on hold.
+
+
+## C09.1 correction and C09.2–3 execution
+
+C09.1 correction awaits confirmation. Include the P10.7d decision-frame guard in graph-1. C09.2 and C09.3 are prepared for the same revision after collection passes. [Report](AE-46-S1.57-C09-Collection-Correction-and-Execution.md). Authority remains on hold.
