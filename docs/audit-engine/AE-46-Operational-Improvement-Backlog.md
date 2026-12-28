@@ -2589,3 +2589,8 @@ Preserve original failures alongside historical replay results. Tree snapshots n
 ## P10.7g — Structural evidence and environment coverage
 
 Keep C09 open. Reconcile isolated SNAP worker requirements with three host-library tests. Check current native coverage and measure shared-cache timings on CI. [Report](AE-46-S1.52-P10.7g-Structural-Closure-52301360268.md). Authority remains on hold.
+
+
+## P10.7h — Isolated SNAP qualification and P10 decision criteria
+
+Keep C09, OI-10 and OI-12 open. Distinguish isolated SNAP coverage from host imports and historical replay from current integration. Track CI duration separately from cache sharing. [Report](AE-46-S1.53-P10.7h-SNAP-Qualification-52306031384.md). Authority remains on hold.

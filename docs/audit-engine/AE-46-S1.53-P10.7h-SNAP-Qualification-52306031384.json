@@ -1,0 +1,170 @@
+{
+  "accepted": {
+    "bundle_sha256": "e72ff147853f81e54de65e1e64531e95fe3dc00838113919c0168bffbafa55cb",
+    "byte_size": 32587851,
+    "engine_commit_sha": "11bc91b80e236172ffa1c253cfd0c77c7840a356",
+    "github_run_attempt": "1",
+    "github_run_id": "52305978310",
+    "report_sha256": "39119c749b9859a8c124b211de028e617e5402edc3eb189f9d7da03ff37518f5",
+    "schema_version": "validation-evidence-cas-receipt/v1",
+    "source_commit_sha": "df202900bfa4e76e1a6055f6d8c1587d35b1519d",
+    "source_profile_id": "G3.0.115"
+  },
+  "authority": "HOLD",
+  "cache": {
+    "cold_misses": 43,
+    "logical_rows": 133036,
+    "repeat_hits": 43,
+    "retained_rows": 8093,
+    "row_budget": 131072
+  },
+  "evidence": {
+    "e46": {
+      "artifact": 18054501982,
+      "receipt": {
+        "attempt": "1",
+        "campaign": "df202900bfa4e76e1a6055f6d8c1587d35b1519d",
+        "closure": false,
+        "commit": "0ecdc677975285aa7f032a6603ffc9ae60316fb1",
+        "current_equivalence": false,
+        "identities": "3f4b4c0a3ea7abbb056253e293ee03e85074784061c6a3dc637e7bdb314ff6d2",
+        "original_run": 47547851178,
+        "passed": 510,
+        "profile": "G3.0.46",
+        "run": "52306031384",
+        "tree": "123468e18bb6a889b22ec703ea66ab00fce7337a"
+      },
+      "sha256": "f3e4a76046414d394bf25b7437fa23198dc3289e5718e5ae86bacbef843e2cc9"
+    },
+    "e54": {
+      "artifact": 18055336422,
+      "receipt": {
+        "attempt": "1",
+        "campaign": "df202900bfa4e76e1a6055f6d8c1587d35b1519d",
+        "closure": false,
+        "commit": "1a169dfbd543458676b499a22d96b5e1cbeccfa2",
+        "current_equivalence": false,
+        "identities": "2dba0e1db23d7f8265cee16f009bcd2b3c7a53942a33ba42a48269674c7503ae",
+        "original_run": 47641083695,
+        "passed": 753,
+        "profile": "G3.0.54",
+        "run": "52306031384",
+        "tree": "12760070c4f874e5df075c81627a1c53cae44c91"
+      },
+      "sha256": "9da8b10f5cfe37d430f95f6a5af20d2176eae5d745c532f2a3250615adfd9733"
+    },
+    "f46": {
+      "artifact": 18054501998,
+      "receipt": {
+        "attempt": "1",
+        "campaign": "df202900bfa4e76e1a6055f6d8c1587d35b1519d",
+        "closure": false,
+        "commit": "0ecdc677975285aa7f032a6603ffc9ae60316fb1",
+        "current_equivalence": false,
+        "identities": "06b674061bb82f4bac62005bd0f5cbacbdf32077b9c6ef99f39bb6c6340b0ba5",
+        "original_run": 47547851178,
+        "passed": 100,
+        "profile": "G3.0.46",
+        "run": "52306031384",
+        "tree": "123468e18bb6a889b22ec703ea66ab00fce7337a"
+      },
+      "sha256": "b198a9909f415d715fedff429baf1ac37656f047036c77a4f5b251e2a3da9847"
+    },
+    "f5": {
+      "artifact": 18052504452,
+      "receipt": {
+        "attempt": "1",
+        "campaign": "df202900bfa4e76e1a6055f6d8c1587d35b1519d",
+        "closure": false,
+        "commit": "2b75ca4066c04bf5ec2dcdb1e92bd236ac75035a",
+        "current_equivalence": false,
+        "identities": "fc05b6d9dd0a2b98ca0b4cfe01fb23e9f897b3e3b533ee18f191a587203c8620",
+        "original_run": 46840406184,
+        "passed": 3,
+        "profile": "G3.0.5",
+        "run": "52306031384",
+        "tree": "70608205ce30b162099d4d17b86777489096c24f"
+      },
+      "sha256": "00ed7c32f42411358b5715aeb692f56765b2d40528b56d294d26cd3a111b4834"
+    },
+    "pair": {
+      "artifact": 18052664326,
+      "sha256": "f231f9b6e596f4549d7e6a1a5cf00f0ea4a19405c67948054463aa08b8dc1f57"
+    },
+    "publication": {
+      "artifact": 18053738473,
+      "receipt": {
+        "attempt": "1",
+        "closure": false,
+        "group": "publication",
+        "identities": "2e6d6286fe6e7cad08d9866679ae84a84dc51f67dd9b2f8509d53db97340c494",
+        "passed": 5,
+        "run": "52306031384",
+        "source": "df202900bfa4e76e1a6055f6d8c1587d35b1519d",
+        "tree": "5b93436d4194210057b4cc86d65b653b67959a89"
+      },
+      "sha256": "b61f5134194a6e12e94280c923d7855be99ce55984ae20cca96f635ded5c11f0"
+    },
+    "run": {
+      "artifact": 18053789539,
+      "sha256": "531551c84013d2d46ecdb1ef49992be903cc31f6408dbcfa9fc333d0814a1460"
+    },
+    "windows": {
+      "artifact": 18053158461,
+      "receipt": {
+        "attempt": "1",
+        "closure": false,
+        "group": "windows",
+        "identities": "c51db09d6473ab4b0795ca7b5b655fc5604bd699d6c7e8e1ab4350dad957d867",
+        "passed": 2,
+        "run": "52306031384",
+        "source": "df202900bfa4e76e1a6055f6d8c1587d35b1519d",
+        "tree": "5b93436d4194210057b4cc86d65b653b67959a89"
+      },
+      "sha256": "b33d4747ae7198e57c2332c4bbbd71d2c08c378d82b421b82ab65cecb2c0f33b"
+    }
+  },
+  "expected": [
+    3835,
+    60,
+    3144,
+    3057
+  ],
+  "originals": {
+    ".github/workflows/oi10_r4c3_p6_paired_regression.yml": "0e81edb4979dff444d5a50b6faf586596fc22508",
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "b3e711742b3b6d4d7e61888c1b06d0bec1d7cbe4",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "ae6e3d7fe75711158153b306b8d1117b1d4214c2",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "d9f29d4bdfeee90460ef266406f2e0ce045bb938",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "4e20525a3f7483691d2f41423e7e6e83e040943b"
+  },
+  "prefix_bytes": 23454,
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      85708,
+      "82ff64e9b3b80157cecf8c572af3e26e318b2f614d81864a285eb814f7b2dfdf",
+      "f84fb9597654e672224d6f3a4db65243459c62c9869f5c74a069ea892e21b179"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      782204,
+      "5fe1caac285c7f3c9cd3cbac0d199910a3fdd043c967f5fbe31c1e28b26d274e",
+      "974051e5cd8765ba15308ce72108f3e34ea90babd0b59692b992044985504afd"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      608252,
+      "13195a979e87910830ae8bac32d983a526382d33c31d53eda71857f07dcb4ab6",
+      "1014145da90ff0614638c59001cd181c708030ac7351d87cc25d826da690a67f"
+    ]
+  },
+  "report": "68af3534b16511581cfb1291e28459babfd3d9a4",
+  "schema": "ae46/p10.7h/v1",
+  "timing": {
+    "cold_ns": 381250527,
+    "warm_hits": 129,
+    "warm_ns": [
+      76358612,
+      76345883,
+      75857141
+    ]
+  },
+  "workflow": "e42b274b1a0d3c1b6b935e8233626105807177be"
+}

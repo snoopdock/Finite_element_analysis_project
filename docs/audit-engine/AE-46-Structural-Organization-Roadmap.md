@@ -3008,3 +3008,8 @@ P10.7f verifies replay of 1,263 historical cases and schedules 103 cases coverin
 ## P10.7g — Structural evidence and environment coverage
 
 P10.7g closes historical structural replay only. Validate seven environment-dependent cases and review three SNAP host checks separately. [Report](AE-46-S1.52-P10.7g-Structural-Closure-52301360268.md). Authority remains on hold.
+
+
+## P10.7h — Isolated SNAP qualification and P10 decision criteria
+
+P9 remains closed in its bounded scope. P10.7g accepted for environment evidence. P10.7h qualifies three SNAP successor behaviors before the P10.8 decision. [Report](AE-46-S1.53-P10.7h-SNAP-Qualification-52306031384.md). Authority remains on hold.

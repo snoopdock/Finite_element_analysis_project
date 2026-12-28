@@ -599,3 +599,8 @@ Manual 52283037012 passed 3,830 targeted and 60 engine cases. Run 52282900816 pa
 ## P10.7g — Structural evidence and environment coverage
 
 Manual 52301464661 passed 3,832 targeted and 60 engine cases. All five jobs in 52301360268 passed, including 1,366 historical identities. [Report](AE-46-S1.52-P10.7g-Structural-Closure-52301360268.md). Authority remains on hold.
+
+
+## P10.7h — Isolated SNAP qualification and P10 decision criteria
+
+Manual 52305978310 passed 3,834 targeted and 60 engine cases. All seven jobs in 52306031384 passed, including 1,366 historical identities and seven environment cases. [Report](AE-46-S1.53-P10.7h-SNAP-Qualification-52306031384.md). Authority remains on hold.
