@@ -1,0 +1,601 @@
+name: OI-10 P10.7a Native Environment Supplement
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oi10-p107a-native-supplement
+  cancel-in-progress: false
+
+env:
+  NATIVE_RUNNER: |
+    """P10.7a supplemental native qualification: exact previously blocked node IDs."""
+    from __future__ import annotations
+    import argparse
+    import hashlib
+    import json
+    import os
+    from pathlib import Path
+    import subprocess
+    import sys
+    import xml.etree.ElementTree as ET
+    import run_p6_batch as prior
+
+    require, git, sha, write_json = prior.require, prior.git, prior.sha, prior.write_json
+    MANIFEST = "p107a-native.json"
+    ROOT_PATH = "docs/audit-engine/regression-campaign/"
+    MANIFEST_BLOB = "ea8b5433526b4e54132111e454ca54bc333a28c1"
+    RUNNER_BLOB = "66c955dfe8400cc20a02a8b2363fd52b3340d701"
+
+
+    def oid(root, path):
+        return git(root, "hash-object", path).decode().strip()
+
+
+    def rev(root, spec):
+        return git(root, "rev-parse", spec).decode().strip()
+
+
+    def clean(root):
+        require(not git(root, "status", "--porcelain", "--untracked-files=no"), "tracked_source_changed")
+
+
+    def digest(nodes):
+        return hashlib.sha256(("\n".join(sorted(nodes)) + "\n").encode()).hexdigest()
+
+
+    def main():
+        p = argparse.ArgumentParser(description=__doc__)
+        for n in ("source", "diagnostic", "output"):
+            p.add_argument("--" + n, type=Path, required=True)
+        p.add_argument("--group", required=True)
+        a = p.parse_args()
+        root, diagnostic, out = a.source.resolve(), a.diagnostic.resolve(), a.output.resolve()
+        require(not out.is_relative_to(root) and not out.is_relative_to(diagnostic), "output_inside_checkout")
+        out.mkdir(parents=True, exist_ok=True)
+        manifest = diagnostic / ROOT_PATH / MANIFEST
+        report = {"schema": "ae46/p10.7a/native-result/v1", "status": "error",
+                  "group": a.group, "source_commit": rev(root, "HEAD"), "source_tree": rev(root, "HEAD^{tree}"),
+                  "diagnostic_commit": rev(diagnostic, "HEAD"), "diagnostic_tree": rev(diagnostic, "HEAD^{tree}"),
+                  "github_run_id": os.getenv("GITHUB_RUN_ID"), "github_run_attempt": os.getenv("GITHUB_RUN_ATTEMPT"),
+                  "github_workflow_sha": os.getenv("GITHUB_WORKFLOW_SHA"), "python": sys.version,
+                  "manifest_sha256": sha(manifest), "script_sha256": sha(Path(__file__)),
+                  "qualification": "supplemental_finite_not_authority"}
+        try:
+            clean(root)
+            clean(diagnostic)
+            for path, expected in [(ROOT_PATH + MANIFEST, MANIFEST_BLOB),
+                                   (ROOT_PATH + "run_p6_batch.py", RUNNER_BLOB)]:
+                require(oid(diagnostic, path) == rev(diagnostic, "HEAD:" + path) == expected, "diagnostic_pin:" + path)
+            plan = json.loads(manifest.read_bytes())
+            require(plan["schema"] == "ae46/p10.7a/native/v1"
+                    and plan["source_commit"] == report["source_commit"]
+                    and plan["source_tree"] == report["source_tree"], "source_identity")
+            require(plan["collection_timeout_seconds"] == 180 and plan["execution_timeout_seconds"] == 1500, "limits")
+            require(set(plan["groups"]) == {"graph-tool-g4", "graph-tool-task", "graph-tool-legacy",
+                                            "snap-g4", "snap-task", "snap-allocation", "snap-repository", "graph-tool-repository"}, "groups")
+            every = [n for g in plan["groups"].values() for n in g["nodeids"]]
+            require(len(every) == len(set(every)) == 84, "partition")
+            for g in plan["groups"].values():
+                require(len(g["nodeids"]) == g["count"] and digest(g["nodeids"]) == g["nodeids_sha256"], "manifest_node_digest")
+            require(set(plan["source_pins"]) == {n.split("::")[0] for n in every}, "source_pin_scope")
+            for path, expected in plan["source_pins"].items():
+                require(oid(root, path) == rev(root, "HEAD:" + path) == expected, "source_pin:" + path)
+            require(not os.getenv("PYTEST_ADDOPTS") and not os.getenv("AE32C_M74_BACKEND"), "selection_override")
+            if a.group.startswith("snap-"):
+                image = os.environ["AE32C_SNAP_WORKER_IMAGE"]
+                image_id = os.environ["AE32C_SNAP_WORKER_IMAGE_ID"]
+                actual = subprocess.check_output(["docker", "image", "inspect", image, "--format", "{{.Id}}"], text=True).strip()
+                require(actual == image_id and image_id.startswith("sha256:") and len(image_id) == 71, "snap_image")
+                report.update(snap_image=image, snap_image_id=image_id)
+            else:
+                import graph_tool
+                report["graph_tool_version"] = graph_tool.__version__
+            part = plan["groups"][a.group]
+            nodes = part["nodeids"]
+            report["selected_nodeids"] = nodes
+            report["nodeids_sha256"] = part["nodeids_sha256"]
+            with (out / "dependencies.txt").open("wb") as stream:
+                subprocess.run([sys.executable, "-m", "pip", "freeze", "--all"], stdout=stream, check=True, timeout=60)
+            argv = [sys.executable, "-B", "-m", "pytest", *nodes]
+            report["collection"] = prior.run_command(argv + ["--collect-only", "-q"], root, out / "collection.log", 180)
+            require(report["collection"]["status"] == "passed", "collection")
+            collected = [s for s in (out / "collection.log").read_text(errors="replace").splitlines()
+                         if s.startswith("tests/") and "::" in s]
+            write_json(out / "collected_nodeids.json", collected)
+            require(len(collected) == len(set(collected)) == len(nodes)
+                    and digest(collected) == part["nodeids_sha256"] and set(collected) == set(nodes), "collection_identity")
+            report["execution"] = prior.run_command(argv + ["-s", "-vv", "-ra", "--tb=short", "--durations=20",
+                "-o", "faulthandler_timeout=60", "-o", "junit_family=xunit1", "--junitxml", str(out / "results.xml")],
+                root, out / "execution.log", 600 if a.group.endswith("-repository") else 1500)
+            report["status"] = report["execution"]["status"]
+            xml = out / "results.xml"
+            if xml.is_file():
+                cases = list(ET.parse(xml).iter("testcase"))
+                actual_nodes = [c.attrib["file"] + "::" + c.attrib["name"] for c in cases]
+                require(len(actual_nodes) == len(set(actual_nodes)) == len(nodes)
+                        and set(actual_nodes) == set(nodes), "junit_identity")
+                report["junit_counts"] = {"testcase_elements": len(cases),
+                    **{k: sum(c.find(t) is not None for c in cases)
+                       for k, t in (("failures", "failure"), ("errors", "error"), ("skipped", "skipped"))}}
+            else:
+                report["junit_counts"] = None
+            if report["status"] == "passed":
+                require(report["junit_counts"] is not None
+                        and all(report["junit_counts"][k] == 0 for k in ("failures", "errors", "skipped")), "native_not_fully_executed")
+            clean(root)
+            clean(diagnostic)
+        except Exception as exc:
+            report.update(status="error", error=type(exc).__name__ + ": " + str(exc))
+        finally:
+            report["files"] = {p.name: {"sha256": sha(p), "size_bytes": p.stat().st_size}
+                for p in sorted(out.iterdir()) if p.is_file() and p.name not in ("batch_report.json", "batch_report.sha256")}
+            path = out / "batch_report.json"
+            write_json(path, report)
+            (out / "batch_report.sha256").write_text(sha(path) + "  batch_report.json\n")
+            print(json.dumps({k: v for k, v in report.items() if k not in ("selected_nodeids", "files")}, sort_keys=True))
+        return 0 if report["status"] == "passed" else 1
+
+
+    if __name__ == "__main__":
+        raise SystemExit(main())
+
+jobs:
+  graph-tool-native:
+    name: P10.7a native / ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      CONDA_OVERRIDE_ARCHSPEC: x86_64
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        group: [graph-tool-g4, graph-tool-task, graph-tool-legacy, graph-tool-repository]
+    steps:
+      - name: Initialize evidence directory
+        run: mkdir -p p107a-native-evidence
+      - name: Checkout exact qualified source
+        uses: actions/checkout@v4
+        with:
+          ref: 42031e98301772441ffce9d97b35847e4bc4bfc4
+          path: source
+          persist-credentials: false
+      - name: Checkout exact separate diagnostic
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: diagnostic
+          persist-credentials: false
+      - name: Verify fixed source and diagnostic identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf "%s" "$NATIVE_RUNNER" > "$RUNNER_TEMP/native.py"
+          {
+            test "$(git -C source rev-parse HEAD)" = "42031e98301772441ffce9d97b35847e4bc4bfc4"
+            test "$(git -C source rev-parse 'HEAD^{tree}')" = "d02b4f42ffae5e5f8b2bd7a93da102f309a0901b"
+            test "$(git -C diagnostic rev-parse HEAD)" = "${{ github.sha }}"
+            test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+            test "$(git hash-object "$RUNNER_TEMP/native.py")" = "14c68698541d383f47ad0303f30f6a103c140170"
+            test "$(git -C diagnostic rev-parse 'HEAD:docs/audit-engine/regression-campaign/p107a-native.json')" = "ea8b5433526b4e54132111e454ca54bc333a28c1"
+            test "$(git -C diagnostic hash-object 'docs/audit-engine/regression-campaign/p107a-native.json')" = "ea8b5433526b4e54132111e454ca54bc333a28c1"
+            test "$(git -C diagnostic rev-parse 'HEAD:docs/audit-engine/regression-campaign/run_p6_batch.py')" = "66c955dfe8400cc20a02a8b2363fd52b3340d701"
+            test "$(git -C diagnostic hash-object 'docs/audit-engine/regression-campaign/run_p6_batch.py')" = "66c955dfe8400cc20a02a8b2363fd52b3340d701"
+            test -z "$(git -C source status --porcelain --untracked-files=no)"
+            test -z "$(git -C diagnostic status --porcelain --untracked-files=no)"
+            echo "source_commit=$(git -C source rev-parse HEAD)"
+            echo "source_tree=$(git -C source rev-parse 'HEAD^{tree}')"
+            echo "diagnostic_commit=$(git -C diagnostic rev-parse HEAD)"
+            echo "diagnostic_tree=$(git -C diagnostic rev-parse 'HEAD^{tree}')"
+          } 2>&1 | tee p107a-native-evidence/source-verification.log
+      - name: Provision existing graph-tool environment
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: source/.github/environments/e85-graph-tool.yml
+          environment-name: ae32c-p6f5a-graph-tool
+          cache-environment: false
+          init-shell: bash
+      - name: Verify generic build and record dependencies
+        shell: micromamba-shell {0}
+        run: |
+          set -euo pipefail
+          {
+            micromamba install -y -n ae32c-p6f5a-graph-tool -c conda-forge pip jsonschema 'cryptography>=44,<47'
+            PACKAGE="$(micromamba list --explicit -n ae32c-p6f5a-graph-tool | grep 'graph-tool-base-' | tail -n 1)"
+            case "$PACKAGE" in
+              *"_100.conda") echo "Verified generic x86-64 graph-tool build: $PACKAGE" ;;
+              *) echo "Unexpected graph-tool build: $PACKAGE" >&2; exit 1 ;;
+            esac
+            python --version
+            python -c "import graph_tool; print(graph_tool.__version__)"
+            micromamba list --explicit -n ae32c-p6f5a-graph-tool
+          } 2>&1 | tee p107a-native-evidence/setup.log
+      - name: Execute exact native supplemental identities
+        shell: micromamba-shell {0}
+        env:
+          GROUP: ${{ matrix.group }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          PYTHONPATH="$PWD/diagnostic/docs/audit-engine/regression-campaign" python -B -u "$RUNNER_TEMP/native.py" \
+            --source source --diagnostic diagnostic --output p107a-native-evidence --group "$GROUP"
+      - name: Upload evidence even on failure or timeout
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p107a-native-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: p107a-native-evidence/
+          if-no-files-found: error
+          retention-days: 30
+
+  snap-isolated-worker:
+    name: P10.7a native / ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        group: [snap-g4, snap-task, snap-allocation, snap-repository]
+    env:
+      AE32C_SNAP_WORKER_IMAGE: ae32c-snap-worker:p6f5a-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - name: Initialize evidence directory
+        run: mkdir -p p107a-native-evidence
+      - name: Checkout exact qualified source
+        uses: actions/checkout@v4
+        with:
+          ref: 42031e98301772441ffce9d97b35847e4bc4bfc4
+          path: source
+          persist-credentials: false
+      - name: Checkout exact separate diagnostic
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: diagnostic
+          persist-credentials: false
+      - name: Verify fixed source and diagnostic identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf "%s" "$NATIVE_RUNNER" > "$RUNNER_TEMP/native.py"
+          {
+            test "$(git -C source rev-parse HEAD)" = "42031e98301772441ffce9d97b35847e4bc4bfc4"
+            test "$(git -C source rev-parse 'HEAD^{tree}')" = "d02b4f42ffae5e5f8b2bd7a93da102f309a0901b"
+            test "$(git -C diagnostic rev-parse HEAD)" = "${{ github.sha }}"
+            test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+            test "$(git hash-object "$RUNNER_TEMP/native.py")" = "14c68698541d383f47ad0303f30f6a103c140170"
+            test "$(git -C diagnostic rev-parse 'HEAD:docs/audit-engine/regression-campaign/p107a-native.json')" = "ea8b5433526b4e54132111e454ca54bc333a28c1"
+            test "$(git -C diagnostic hash-object 'docs/audit-engine/regression-campaign/p107a-native.json')" = "ea8b5433526b4e54132111e454ca54bc333a28c1"
+            test "$(git -C diagnostic rev-parse 'HEAD:docs/audit-engine/regression-campaign/run_p6_batch.py')" = "66c955dfe8400cc20a02a8b2363fd52b3340d701"
+            test "$(git -C diagnostic hash-object 'docs/audit-engine/regression-campaign/run_p6_batch.py')" = "66c955dfe8400cc20a02a8b2363fd52b3340d701"
+            test -z "$(git -C source status --porcelain --untracked-files=no)"
+            test -z "$(git -C diagnostic status --porcelain --untracked-files=no)"
+            echo "source_commit=$(git -C source rev-parse HEAD)"
+            echo "source_tree=$(git -C source rev-parse 'HEAD^{tree}')"
+            echo "diagnostic_commit=$(git -C diagnostic rev-parse HEAD)"
+            echo "diagnostic_tree=$(git -C diagnostic rev-parse 'HEAD^{tree}')"
+          } 2>&1 | tee p107a-native-evidence/source-verification.log
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install declared dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            python --version
+            python -m pip install -r source/requirements.txt 'jsonschema>=4.20,<5'
+            python -m pip check
+          } 2>&1 | tee p107a-native-evidence/setup.log
+      - name: Build and verify dedicated SNAP image
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            docker build --pull --file source/.github/snap-worker/Dockerfile --tag "$AE32C_SNAP_WORKER_IMAGE" source
+            IMAGE_ID="$(docker image inspect "$AE32C_SNAP_WORKER_IMAGE" --format '{{.Id}}')"
+            [[ "$IMAGE_ID" =~ ^sha256:[0-9a-f]{64}$ ]]
+            test -z "$(docker ps -aq --filter "ancestor=$IMAGE_ID")"
+            echo "AE32C_SNAP_WORKER_IMAGE_ID=$IMAGE_ID" >> "$GITHUB_ENV"
+            echo "SNAP image: $IMAGE_ID"
+          } 2>&1 | tee p107a-native-evidence/snap-setup.log
+      - name: Execute exact native supplemental identities
+        shell: bash
+        env:
+          GROUP: ${{ matrix.group }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          PYTHONPATH="$PWD/diagnostic/docs/audit-engine/regression-campaign" python -B -u "$RUNNER_TEMP/native.py" \
+            --source source --diagnostic diagnostic --output p107a-native-evidence --group "$GROUP"
+      - name: Check and remove remaining dedicated worker containers
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p p107a-native-evidence
+          {
+            if [[ -z "${AE32C_SNAP_WORKER_IMAGE_ID:-}" ]]; then
+              echo "No verified worker image configured; no cleanup claim."
+              exit 0
+            fi
+            IDS="$(docker ps -aq --filter "ancestor=$AE32C_SNAP_WORKER_IMAGE_ID")"
+            if [[ -n "$IDS" ]]; then
+              echo "Residual container IDs after execution:"
+              printf '%s\n' "$IDS"
+              while IFS= read -r ID; do
+                docker rm --force "$ID"
+              done <<< "$IDS"
+            fi
+            test -z "$(docker ps -aq --filter "ancestor=$AE32C_SNAP_WORKER_IMAGE_ID")"
+            echo "No residual containers for the verified job image."
+          } 2>&1 | tee p107a-native-evidence/snap-post-execution-cleanup.log
+      - name: Upload evidence even on failure or timeout
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p107a-native-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: p107a-native-evidence/
+          if-no-files-found: error
+          retention-days: 30
+
+  live-public-native:
+    name: P8.2b public native — ${{ matrix.backend }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        backend: [igraph, graph-tool]
+    env:
+      AE46_P8_2B_BACKEND: ${{ matrix.backend }}
+      CONDA_OVERRIDE_ARCHSPEC: x86_64
+      PYTHONFAULTHANDLER: "1"
+    steps:
+      - name: Checkout requested development branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Checkout executed dispatcher definition
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: .p82b-dispatcher
+          sparse-checkout: .github/workflows/p8_2b_optional_public_native.yml
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Pin source and workflow identities
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p reports/p8_2b
+          printf '{"state":"provisioning_pending","native_credit":false}\n' > reports/p8_2b/status.json
+          [[ "$GITHUB_REF" == "refs/heads/stage1/section-uuids" ]]
+          [[ "$EXPECTED_SHA" =~ ^[a-f0-9]{40}$ ]]
+          SOURCE_SHA="$(git rev-parse HEAD)"
+          TREE_SHA="$(git rev-parse HEAD^{tree})"
+          [[ "$SOURCE_SHA" == "$EXPECTED_SHA" ]]
+          [[ "$(git -C .p82b-dispatcher rev-parse HEAD)" == "$WORKFLOW_SHA" ]]
+          cmp .github/workflows/p8_2b_optional_public_native.yml .p82b-dispatcher/.github/workflows/p8_2b_optional_public_native.yml
+          [[ -z "$(git status --porcelain --untracked-files=no)" ]]
+          echo "AE46_SOURCE_SHA=$SOURCE_SHA" >> "$GITHUB_ENV"
+          printf '%s\n' "$SOURCE_SHA" > reports/p8_2b/source.txt
+          printf '%s\n' "$TREE_SHA" > reports/p8_2b/source-tree.txt
+          printf '%s\n' "$WORKFLOW_SHA" > reports/p8_2b/dispatcher.txt
+          printf '%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > reports/p8_2b/run.txt
+          sha256sum .github/workflows/p8_2b_optional_public_native.yml \
+            .github/environments/e85-graph-tool.yml requirements.txt \
+            tools/run_p8_2b_public_native_campaign.py \
+            tests/structural_organization/test_p8_2b_live_optional_public_service.py \
+            docs/audit-engine/AE-46-S1.21-P8.2a-Current-Source-Bridge-and-Qualification-51921929705.json \
+            > reports/p8_2b/source-inputs.sha256
+      - name: Set up igraph Python
+        if: matrix.backend == 'igraph'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Provision igraph and capture installed closure
+        if: matrix.backend == 'igraph'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements.txt 2>&1 | tee reports/p8_2b/provisioning.log
+          python -m pip freeze --all > reports/p8_2b/pip-freeze.txt
+      - name: Provision separate graph-tool environment
+        if: matrix.backend == 'graph-tool'
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: .github/environments/e85-graph-tool.yml
+          environment-name: ae32-e85-graph-tool
+          cache-environment: false
+          init-shell: bash
+      - name: Capture graph-tool environment and enforce historical build guard
+        if: matrix.backend == 'graph-tool'
+        shell: micromamba-shell {0}
+        run: |
+          set -euo pipefail
+          micromamba list --explicit -n ae32-e85-graph-tool > reports/p8_2b/conda-explicit.txt
+          PACKAGE="$(grep 'graph-tool-base-' reports/p8_2b/conda-explicit.txt | tail -n 1)"
+          case "$PACKAGE" in *"_100.conda") ;; *) echo "Unexpected graph-tool build: $PACKAGE"; exit 1;; esac
+          python -m pip freeze --all > reports/p8_2b/pip-freeze.txt
+      - name: Live igraph public consumer qualification
+        if: matrix.backend == 'igraph'
+        shell: bash
+        run: python tools/run_p8_2b_public_native_campaign.py
+      - name: Live graph-tool public consumer qualification
+        if: matrix.backend == 'graph-tool'
+        shell: micromamba-shell {0}
+        run: python tools/run_p8_2b_public_native_campaign.py
+      - name: Finalize status and checksum evidence even on failure
+        if: always()
+        shell: bash
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          mkdir -p reports/p8_2b
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = Path("reports/p8_2b/status.json")
+          s = json.loads(p.read_text()) if p.is_file() else {"state": "not_started", "native_credit": False}
+          if s["state"] in ("provisioning_pending", "not_started"):
+              s.update(state="dispatch_or_provisioning_failed", native_credit=False)
+          if s["state"] in ("preflight_started", "live_tests_started"):
+              s.update(state="interrupted_or_process_failure", native_credit=False)
+          s["job_status_before_upload"] = os.environ["JOB_STATUS"]
+          s["backend"] = os.environ["AE46_P8_2B_BACKEND"]
+          if os.environ["JOB_STATUS"] != "success":
+              s["native_credit"] = False
+          p.write_text(json.dumps(s, indent=2, sort_keys=True) + "\n")
+          PY
+          (cd reports/p8_2b && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          cat reports/p8_2b/status.json
+          if [[ "$JOB_STATUS" == "success" ]]; then
+            python3 - <<'PY'
+          import json
+          from pathlib import Path
+          s = json.loads(Path("reports/p8_2b/status.json").read_text())
+          assert s["state"] == "native_executed" and s["native_credit"] is True
+          assert s["tests"] == s["properties"] == 20
+          PY
+          fi
+      - name: Upload route-specific evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p8-2b-${{ matrix.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports/p8_2b/
+          if-no-files-found: error
+          retention-days: 30
+
+  snap-public-worker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      AE46_P8_2C: live
+      AE32C_SNAP_WORKER_IMAGE: ae46-p82c-snap-worker:ci
+      PYTHONFAULTHANDLER: "1"
+    steps:
+      - name: Checkout requested development source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Checkout executed dispatcher definition
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: .p82c-dispatcher
+          sparse-checkout: .github/workflows/p8_2c_snap_public_worker.yml
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Pin source and workflow identities
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p reports/p8_2c
+          printf '{"state":"provisioning_pending","native_credit":false}\n' > reports/p8_2c/status.json
+          [[ "$GITHUB_REF" == "refs/heads/stage1/section-uuids" ]]
+          [[ "$EXPECTED_SHA" =~ ^[a-f0-9]{40}$ ]]
+          SOURCE_SHA="$(git rev-parse HEAD)"
+          [[ "$SOURCE_SHA" == "$EXPECTED_SHA" ]]
+          [[ "$(git -C .p82c-dispatcher rev-parse HEAD)" == "$WORKFLOW_SHA" ]]
+          cmp .github/workflows/p8_2c_snap_public_worker.yml .p82c-dispatcher/.github/workflows/p8_2c_snap_public_worker.yml
+          [[ -z "$(git status --porcelain --untracked-files=no)" ]]
+          echo "AE46_SOURCE_SHA=$SOURCE_SHA" >> "$GITHUB_ENV"
+          printf '%s\n' "$SOURCE_SHA" > reports/p8_2c/source.txt
+          git rev-parse HEAD^{tree} > reports/p8_2c/source-tree.txt
+          printf '%s\n' "$WORKFLOW_SHA" > reports/p8_2c/dispatcher.txt
+          printf '%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > reports/p8_2c/run.txt
+          sha256sum .github/workflows/p8_2c_snap_public_worker.yml \
+            .github/snap-worker/Dockerfile .github/environments/e85-snap-python39-requirements.txt \
+            tools/snap_worker.py requirements.txt tools/run_p8_2c_snap_public_campaign.py \
+            tests/structural_organization/test_p8_2c_live_snap_public_service.py \
+            tests/structural_organization/test_p8_2b_live_optional_public_service.py \
+            docs/audit-engine/AE-46-S1.21-P8.2a-Current-Source-Bridge-and-Qualification-51921929705.json \
+            > reports/p8_2c/source-inputs.sha256
+      - name: Set up host Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Provision host requirements without SNAP
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements.txt 2>&1 | tee reports/p8_2c/provisioning.log
+          python -m pip freeze --all > reports/p8_2c/host-pip-freeze.txt
+          python -c 'import importlib.util; assert importlib.util.find_spec("snap") is None'
+      - name: Build exact isolated worker from three tracked inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker info --format '{{.ServerVersion}}' > reports/p8_2c/docker-version.txt
+          CONTEXT="$(mktemp -d)"
+          trap 'rm -rf "$CONTEXT"' EXIT
+          for p in .github/snap-worker/Dockerfile .github/environments/e85-snap-python39-requirements.txt tools/snap_worker.py; do
+            install -D "$p" "$CONTEXT/$p"
+          done
+          docker build --pull --file "$CONTEXT/.github/snap-worker/Dockerfile" \
+            --tag "$AE32C_SNAP_WORKER_IMAGE" "$CONTEXT" 2>&1 | tee reports/p8_2c/worker-build.log
+          IMAGE_ID="$(docker image inspect "$AE32C_SNAP_WORKER_IMAGE" --format '{{.Id}}')"
+          [[ "$IMAGE_ID" =~ ^sha256:[a-f0-9]{64}$ ]]
+          echo "AE32C_SNAP_WORKER_IMAGE_ID=$IMAGE_ID" >> "$GITHUB_ENV"
+          printf '%s\n' "$IMAGE_ID" > reports/p8_2c/image-id.txt
+      - name: Execute isolated SNAP public service campaign
+        shell: bash
+        run: python tools/run_p8_2c_snap_public_campaign.py
+      - name: Finalize status and checksum evidence
+        if: always()
+        shell: bash
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          mkdir -p reports/p8_2c
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path("reports/p8_2c/status.json")
+          s=json.loads(p.read_text()) if p.is_file() else {"state":"not_started","native_credit":False}
+          if s["state"] in ("provisioning_pending","not_started"):
+              s.update(state="dispatch_or_provisioning_failed",native_credit=False)
+          if s["state"]=="live_tests_started":
+              s.update(state="interrupted_or_process_failure",native_credit=False)
+          s["job_status_before_upload"]=os.environ["JOB_STATUS"]
+          if os.environ["JOB_STATUS"]!="success":
+              s["native_credit"]=False
+          p.write_text(json.dumps(s,indent=2,sort_keys=True)+"\n")
+          PY
+          (cd reports/p8_2c && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          cat reports/p8_2c/status.json
+          if [[ "$JOB_STATUS" == "success" ]]; then
+            python3 - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path("reports/p8_2c/status.json").read_text())
+          assert s["state"]=="native_executed" and s["native_credit"] is True
+          assert s["tests"]==s["properties"]==21
+          PY
+          fi
+      - name: Upload SNAP evidence even if qualification fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p8-2c-snap-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports/p8_2c/
+          if-no-files-found: error
+          retention-days: 30

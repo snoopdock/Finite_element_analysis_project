@@ -554,3 +554,8 @@ Run 52220063208 accepts P10.4b and P10.5. All 3,819 targeted cases and 60 engine
 ## P10.6a and P10.7 — Regression recovery and preliminary assessment
 
 Run 52222683058 passed 3,820 targeted cases and 60 engine tests. Forced regression timed out at 28%. No campaign acceptance. [Report](AE-46-S1.43-P10.6a-Regression-P10.7-Assessment-52222683058.md). Authority remains on hold.
+
+
+## P10.7a — Differential review and native supplement
+
+Manual 52234004833 passed 3,821 targeted and 60 engine cases. Run 52233969957 completed 9,801 cases with no timeout. All 5,934 historical outcomes were retained. Generic regression failed. [Report](AE-46-S1.44-P10.7a-Native-Regression-52233969957.md). Authority remains on hold.

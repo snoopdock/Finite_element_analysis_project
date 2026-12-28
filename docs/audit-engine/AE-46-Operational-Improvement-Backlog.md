@@ -2544,3 +2544,8 @@ OI-10 and OI-12 remain open. Track optional workers, external cleanup, full regr
 ## P10.6a and P10.7 — Regression recovery and preliminary assessment
 
 OI-10 and OI-12 stay open. Identify the 23 failure and 16 error markers using per-case output. Reconcile all skips and timeouts. [Report](AE-46-S1.43-P10.6a-Regression-P10.7-Assessment-52222683058.md). Authority remains on hold.
+
+
+## P10.7a — Differential review and native supplement
+
+OI-10 and OI-12 stay open. Track 1,098 structural failures, 27 errors, seven audit and decision frame failures and six native failures. [Report](AE-46-S1.44-P10.7a-Native-Regression-52233969957.md). Authority remains on hold.
