@@ -1,0 +1,189 @@
+{
+  "archive_sha256": "ac3a297b2282ce08f028fdc88b2bfb4ab4af2480ae02642d0c7f7b9bbfdfc87e",
+  "artifact": 18021723837,
+  "authority": "HOLD",
+  "backend": {
+    "authority": "HOLD",
+    "current_tree": "a81a10bbc467887dc05bff4a2321839ab26ed546",
+    "prior_regression": "not_run",
+    "production_changed": false,
+    "records": [
+      [
+        "reference",
+        true,
+        {
+          "closes": 2,
+          "empty": 20,
+          "occurrences": 108,
+          "queries": 72
+        }
+      ],
+      [
+        "networkx",
+        false,
+        {
+          "closes": 2,
+          "dispatches": 72,
+          "empty": 20,
+          "occurrences": 108,
+          "queries": 72,
+          "retries": 4
+        }
+      ],
+      [
+        "networkx",
+        true,
+        {
+          "closes": 2,
+          "dispatches": 72,
+          "empty": 20,
+          "occurrences": 108,
+          "queries": 72,
+          "retries": 4
+        }
+      ],
+      [
+        "scipy",
+        false,
+        {
+          "closes": 2,
+          "dispatches": 72,
+          "empty": 20,
+          "occurrences": 108,
+          "queries": 72,
+          "retries": 4
+        }
+      ],
+      [
+        "scipy",
+        true,
+        {
+          "closes": 2,
+          "dispatches": 72,
+          "empty": 20,
+          "occurrences": 108,
+          "queries": 72,
+          "retries": 4
+        }
+      ]
+    ],
+    "regression_scope": "one-hop edge-list oracle",
+    "source": "9049b4d9a77f36604efe271926e3a1d5d61659ff"
+  },
+  "controls": {
+    "C01": "BOUNDED",
+    "C02": "BOUNDED",
+    "C03": "BOUNDED",
+    "C04": "BOUNDED",
+    "C05": "BOUNDED",
+    "C06": "BOUNDED",
+    "C07": "BOUNDED",
+    "C08": "BOUNDED",
+    "C09": "BLOCKED"
+  },
+  "expected": [
+    3821,
+    60,
+    3120,
+    3043
+  ],
+  "failed": {
+    "bundle_sha256": "0c52afd563c8cadf7b17ea7bd5e9656241f2a60bdea43bb948b666f81f86845e",
+    "byte_size": 32545292,
+    "engine_commit_sha": "350421041110a4fb9e6c872d79f71093102b9fc7",
+    "github_run_attempt": "1",
+    "github_run_id": "52222683058",
+    "report_sha256": "3f4cfa6c63e2ea237763781df515d0d5cbd83775ec267114f776253c5fe044fb",
+    "schema_version": "validation-evidence-cas-receipt/v1",
+    "source_commit_sha": "9049b4d9a77f36604efe271926e3a1d5d61659ff",
+    "source_profile_id": "G3.0.115"
+  },
+  "markers": {
+    ".": 2793,
+    "E": 16,
+    "F": 23,
+    "s": 8
+  },
+  "originals": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "9ea7cf2c66f9ee524143b8178c83e7dfc230fbee",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "e8106b465ee83efff476b0e594831f9ec1b82313",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "d4626b7c55eb388d590a83422e82afd455fea14d",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "dbfa15e80d34a66bc1e3560d8999c4937486017d"
+  },
+  "other_residuals": [
+    "ITERABLE-CONTRACT",
+    "live_graph_tool",
+    "live_SNAP",
+    "unresolved_import_binding_and_dynamic_dispatch",
+    "native_worker_and_descendant_cleanup",
+    "computational_480_600",
+    "Node_infrastructure"
+  ],
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      82880,
+      "94a92531f894df2736ac118d3228245b455cd871e167f86dc84eae46eb8d9a03",
+      "fb8c9fb4eee178c44a0065422d2f622c63d90f36f8d26652d40addf6ec2f04c4"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      779226,
+      "701a6cac5e57ac4c3cf0880ff7f35a231d0fabb025dc3b830fa53b6124dd9db4",
+      "97b50e6e8daf53467af7b1649c4e86aec4b27a59bad429069c9bf05f18504ab2"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      605574,
+      "45749fa65532b5221be9456a59ddec81a7c5aee07a02e408cd813495431c51c3",
+      "8590fee542739e2e48503fc9c3f73426e99d87e3e3fed658e9612f36a6701c63"
+    ]
+  },
+  "qualification_status": {
+    "Q01": "OPEN",
+    "Q02": "OPEN",
+    "Q03": "OPEN",
+    "Q04": "OPEN",
+    "Q05": "OPEN",
+    "Q06": "OPEN",
+    "Q07": "OPEN",
+    "Q08": "OPEN",
+    "Q09": "OPEN",
+    "Q10": "OPEN_DEFERRED"
+  },
+  "regression": {
+    "argv": [
+      "-m",
+      "pytest",
+      "tests",
+      "-q",
+      "-ra",
+      "--junitxml",
+      "/home/runner/work/Finite_element_analysis_project/Finite_element_analysis_project/validation-artifacts/regression.xml"
+    ],
+    "exit_code": null,
+    "junit": null,
+    "log": {
+      "path": "regression.log",
+      "sha256": "75ed4bd90e16b337933947217d3d60e549713a1129fcda2372e31544472ee683",
+      "size_bytes": 3211
+    },
+    "status": "timeout"
+  },
+  "report": "3da16479303c9eded5a668a38dcd2a99dd2ebef7",
+  "residual_status": {
+    "R1": "OPEN",
+    "R10": "OPEN",
+    "R11": "OPEN",
+    "R12": "OPEN",
+    "R13": "OPEN",
+    "R2": "OPEN",
+    "R3": "OPEN",
+    "R4": "OPEN",
+    "R5": "OPEN",
+    "R6": "OPEN",
+    "R7": "OPEN",
+    "R8": "OPEN",
+    "R9": "OPEN"
+  },
+  "schema": "ae46/p10.7/v1",
+  "workflow": ".github/workflows/oi10_r4c3_p6f5a_wider_regression.yml",
+  "workflow_blob": "db46e30adf8549cd33057e1fbbff1bb3ba477743"
+}

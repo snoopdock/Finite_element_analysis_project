@@ -549,3 +549,8 @@ Run 52216253080 passed the writer controls and failed two historical checks. P10
 ## P10.6 — Backend operations and independent regression
 
 Run 52220063208 accepts P10.4b and P10.5. All 3,819 targeted cases and 60 engine tests passed. P10.6 awaits CI. [Report](AE-46-S1.42-P10.6-Backend-Regression-52220063208.md). Authority remains on hold.
+
+
+## P10.6a and P10.7 — Regression recovery and preliminary assessment
+
+Run 52222683058 passed 3,820 targeted cases and 60 engine tests. Forced regression timed out at 28%. No campaign acceptance. [Report](AE-46-S1.43-P10.6a-Regression-P10.7-Assessment-52222683058.md). Authority remains on hold.

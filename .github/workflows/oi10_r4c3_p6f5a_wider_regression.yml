@@ -1,0 +1,157 @@
+name: OI-10 P10.6a Wider Regression Dossier
+run-name: P10.6a regression on ${{ github.ref_name }}
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oi10-p106-wider-regression
+  cancel-in-progress: false
+
+jobs:
+  regression:
+    name: P10.6a / ${{ matrix.batch }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        batch: [root-1, root-2, root-3, audit-1, audit-2, audit-3, graph-1, before, after, graph-3, assurance-1, assurance-2, structure-1, structure-2, targeted, networkx, scipy, igraph, graph-tool, snap]
+    steps:
+      - name: Initialize evidence directory
+        run: mkdir -p p106-evidence
+      - name: Checkout dispatched source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          persist-credentials: false
+      - name: Checkout immutable AE32D candidate fixture
+        if: matrix.batch == 'audit-3'
+        uses: actions/checkout@v4
+        with:
+          ref: afcb1cba064de6f3d680f6be3085a365c6687c7b
+          path: .ae32d-candidate-source
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Checkout immutable AE32D case fixture
+        if: matrix.batch == 'audit-3'
+        uses: actions/checkout@v4
+        with:
+          ref: dd80be6e7a3e0a912beace92ce0fac446ea6ed61
+          path: .ae32d-case-source
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Checkout immutable AE32D extended fixture
+        if: matrix.batch == 'audit-3'
+        uses: actions/checkout@v4
+        with:
+          ref: c0d700c0a2599aabda8957f54e750a812ea2ef5d
+          path: .ae32d-extended-source
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify fixed source and diagnostic identities
+        shell: bash
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          {
+            test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+            test "$(git -C source rev-parse HEAD)" = "$GITHUB_SHA"
+            git -C source rev-parse HEAD 'HEAD^{tree}'
+            cd source
+            test "$(git hash-object docs/audit-engine/regression-campaign/run_p6_batch.py)" = 66c955dfe8400cc20a02a8b2363fd52b3340d701
+            test "$(git hash-object docs/audit-engine/regression-campaign/p6f5a-regression-plan.json)" = eab68af31d9096e8b2758d0e97ed604f79695ff5
+            test "$(git hash-object docs/audit-engine/regression-campaign/p6f5a-graph2-plan.json)" = 45850b2e217af3dcabc535472b21009ca7651506
+            test "$(git hash-object validation/profiles/G3.0.115.yaml)" = 8a2c6708401ef84fbcde20d124dd61367df84f76
+            cd ..
+            if [[ "$BATCH" == audit-3 ]]; then
+              test "$(git -C .ae32d-candidate-source rev-parse HEAD)" = "afcb1cba064de6f3d680f6be3085a365c6687c7b"
+              test "$(git -C .ae32d-candidate-source rev-parse 'HEAD^{tree}')" = "5c9698d05a3ca3b6ded1f8f3fad5b6a902220c6a"
+              echo "fixture_candidate_commit=$(git -C .ae32d-candidate-source rev-parse HEAD)"
+              echo "fixture_candidate_tree=$(git -C .ae32d-candidate-source rev-parse 'HEAD^{tree}')" 
+              test "$(git -C .ae32d-case-source rev-parse HEAD)" = "dd80be6e7a3e0a912beace92ce0fac446ea6ed61"
+              test "$(git -C .ae32d-case-source rev-parse 'HEAD^{tree}')" = "592378024c64b1cb3da7c91126a2d59a6e99d606"
+              echo "fixture_case_commit=$(git -C .ae32d-case-source rev-parse HEAD)"
+              echo "fixture_case_tree=$(git -C .ae32d-case-source rev-parse 'HEAD^{tree}')" 
+              test "$(git -C .ae32d-extended-source rev-parse HEAD)" = "c0d700c0a2599aabda8957f54e750a812ea2ef5d"
+              test "$(git -C .ae32d-extended-source rev-parse 'HEAD^{tree}')" = "a1ea7a4c1373851975430be417236bccae06982c"
+              echo "fixture_extended_commit=$(git -C .ae32d-extended-source rev-parse HEAD)"
+              echo "fixture_extended_tree=$(git -C .ae32d-extended-source rev-parse 'HEAD^{tree}')" 
+            fi
+          } 2>&1 | tee p106-evidence/source-verification.log
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install declared dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            python --version
+            python -m pip install -r source/requirements.txt 'jsonschema>=4.20,<5'
+            python -m pip check
+          } 2>&1 | tee p106-evidence/setup.log
+      - name: Execute source-bound batch
+        shell: bash
+        env:
+          BATCH: ${{ matrix.batch }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          test -z "${PYTEST_ADDOPTS:-}"
+          test -z "${AE32C_M74_BACKEND:-}"
+          if [[ "$BATCH" == audit-3 ]]; then
+            export AE32D_CANDIDATE_SOURCE_ROOT="$GITHUB_WORKSPACE/.ae32d-candidate-source"
+            export AE32D_CASE_SOURCE_ROOT="$GITHUB_WORKSPACE/.ae32d-case-source"
+            export AE32D_EXTENDED_SOURCE_ROOT="$GITHUB_WORKSPACE/.ae32d-extended-source"
+          fi
+          export JOBS="targeted root-1 root-2 root-3 audit-1 audit-2 audit-3 graph-1 before after graph-3 assurance-1 assurance-2 structure-1 structure-2 networkx scipy igraph graph-tool snap"
+          python -B - <<'PYTHON'
+          import hashlib, json, os, subprocess, sys
+          from pathlib import Path
+          root = Path("source")
+          campaign = root/"docs/audit-engine/regression-campaign"
+          sys.path.insert(0, str(campaign.resolve()))
+          from run_p6_batch import git, tracked_modules, require, write_json, sha
+
+          out = Path("p106-evidence")
+          plan = json.loads((campaign/"p6f5a-regression-plan.json").read_bytes())
+          split = json.loads((campaign/"p6f5a-graph2-plan.json").read_bytes())
+          modules = tracked_modules(root)
+          targets = [line.strip()[2:] for line in (root/"validation/profiles/G3.0.115.yaml").read_text().splitlines()
+                     if line.strip().startswith("- tests/")]
+          batches = plan["deferred_batches"]
+          batches["structure-2"].extend(["tests/structural_organization/test_p8_2b_live_optional_public_service.py",
+                                         "tests/structural_organization/test_p8_2c_live_snap_public_service.py"])
+          all_paths = targets + sum(batches.values(), [])
+          require(len(targets) == 145 and len(all_paths) == len(set(all_paths)) == 510
+                  and set(all_paths) == set(modules), "incomplete partition")
+          require(set(batches) - {"graph-2"} | set(split["batches"]) | {"targeted"} == set(os.environ["JOBS"].split()),
+                  "job inventory")
+          plan["sources"] = {"candidate":dict(commit=os.environ["GITHUB_SHA"], tree=git(root,"rev-parse","HEAD^{tree}").decode().strip(),
+                                             profile="G3.0.115", modules=modules, targets=targets)}
+          plan["basis"] = dict(timeout_run=52222683058, parent_plan=sha(campaign/"p6f5a-regression-plan.json"))
+          write_json(out/"plan.json", plan)
+          split["original_plan_sha256"] = sha(out/"plan.json")
+          write_json(out/"split.json", split)
+          PYTHON
+          extra=()
+          case "$BATCH" in
+            before|after|networkx|scipy|igraph|graph-tool|snap) extra+=(--graph2-split p106-evidence/split.json) ;;
+          esac
+          python -B -u source/docs/audit-engine/regression-campaign/run_p6_batch.py --source source --plan p106-evidence/plan.json --variant candidate --batch "$BATCH" --evidence p106-evidence "${extra[@]}"
+      - name: Upload evidence even on failure or timeout
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p106-${{ matrix.batch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: p106-evidence/
+          if-no-files-found: error
+          retention-days: 30

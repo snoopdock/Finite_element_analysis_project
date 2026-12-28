@@ -2958,3 +2958,8 @@ P10.5 tests evidence admission, bounded verifier dispatch, refusal and cleanup. 
 ## P10.6 — Backend operations and independent regression
 
 P10.6 covers one-hop backend execution, retries and independent evidence checks. Inspect forced regression before P10.7 reconciles C01 through C09. [Report](AE-46-S1.42-P10.6-Backend-Regression-52220063208.md). Authority remains on hold.
+
+
+## P10.6a and P10.7 — Regression recovery and preliminary assessment
+
+P10.6a partitions all 510 modules across 20 jobs. P10.7 assesses C01 through C09 with closure blocked. [Report](AE-46-S1.43-P10.6a-Regression-P10.7-Assessment-52222683058.md). Authority remains on hold.
