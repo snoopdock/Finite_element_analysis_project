@@ -1,0 +1,102 @@
+{
+  "accepted": {
+    "bundle_sha256": "a7dc62148ace63a8c74448aa7aa7276ac705a1c4d132f122f5f2d585ac5ece7e",
+    "byte_size": 32515940,
+    "engine_commit_sha": "350421041110a4fb9e6c872d79f71093102b9fc7",
+    "github_run_attempt": "1",
+    "github_run_id": "52213522354",
+    "report_sha256": "10ada9e033f425d6e87c269a16c329c8bb83dfcd110fbe31d593934fed11757e",
+    "schema_version": "validation-evidence-cas-receipt/v1",
+    "source_commit_sha": "d6ebe53676473ecd4575bbed9bfc49a85feaf1bf",
+    "source_profile_id": "G3.0.115"
+  },
+  "after": {
+    "audit_engine/semantic_audit/evolution/serialization.py": "e24e39d26dd532a309bfade9e221bafb7972706f",
+    "audit_engine/semantic_audit/graph/analysis/serialization.py": "7992545cdfd542df5fd187095c272128627ea667",
+    "tests/structural_organization/test_oi09_r2b1_legacy_binding.py": "54ac07a115503ec3d92d2bc611fbdae1ee1f0ddb",
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "ae249b9afb994613daaa5d171b4996ef17a34553"
+  },
+  "archive_sha256": "196a31e9b47adfd435c221e7f3629bbaf780c687e35ad6edd794dc30c587ce63",
+  "artifact": 18017103626,
+  "authority": "HOLD",
+  "edits": {
+    "audit_engine/semantic_audit/evolution/serialization.py": [
+      "\"\"\"Serialization helpers for G3.2 evolution artifacts.\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nfrom pathlib import Path\nfrom typing import Any\n\n\ndef write_json_artifact(payload: Any, path: str | Path) -> None:\n    target = Path(path)\n    target.parent.mkdir(parents=True, exist_ok=True)\n    if hasattr(payload, 'to_dict'):\n        payload = payload.to_dict()\n    target.write_text(json.dumps(payload, indent=2, sort_keys=True), encoding='utf-8')\n",
+      "\"\"\"Serialization helpers for G3.2 evolution artifacts.\"\"\"\n\nfrom __future__ import annotations\n\nfrom pathlib import Path\nfrom typing import Any\n\nfrom audit_engine.semantic_audit.graph.analysis.serialization import (\n    publish_json_artifact, read_json_artifact as _read_json_artifact,\n)\n\n\ndef write_json_artifact(payload: Any, path: str | Path) -> None:\n    if hasattr(payload, \"to_dict\"):\n        payload = payload.to_dict()\n    publish_json_artifact(payload, path)\n\n\ndef read_json_artifact(path: str | Path, *, expected: Any) -> Any:\n    \"\"\"Recover a complete artifact against a trusted expected value.\"\"\"\n    if hasattr(expected, \"to_dict\"):\n        expected = expected.to_dict()\n    return _read_json_artifact(path, expected=expected)\n"
+    ],
+    "audit_engine/semantic_audit/graph/analysis/serialization.py": [
+      "\"\"\"Serialization of reusable semantic graph analysis artifacts.\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nfrom pathlib import Path\nfrom typing import Iterable\n\nfrom .results import ANALYSIS_SCHEMA_VERSION, GraphAnalysisResult\n\n\nclass AnalysisArtifactSerializer:\n    @staticmethod\n    def result_to_dict(result: GraphAnalysisResult) -> dict:\n        return result.to_dict()\n\n    @staticmethod\n    def bundle_to_dict(results: Iterable[GraphAnalysisResult]) -> dict:\n        materialized = list(results)\n        return {\n            \"schema_version\": ANALYSIS_SCHEMA_VERSION,\n            \"result_count\": len(materialized),\n            \"results\": [result.to_dict() for result in materialized],\n        }\n\n    @classmethod\n    def write_bundle(\n        cls,\n        results: Iterable[GraphAnalysisResult],\n        output_path: str | Path,\n    ) -> Path:\n        path = Path(output_path)\n        path.parent.mkdir(parents=True, exist_ok=True)\n        path.write_text(\n            json.dumps(cls.bundle_to_dict(results), indent=2, ensure_ascii=False),\n            encoding=\"utf-8\",\n        )\n        return path\n",
+      "\"\"\"Serialization of reusable semantic graph analysis artifacts.\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nimport math\nimport os\nimport stat\nimport tempfile\nfrom pathlib import Path\nfrom typing import Iterable\n\nfrom .results import ANALYSIS_SCHEMA_VERSION, GraphAnalysisResult\n\n\nclass AnalysisArtifactSerializer:\n    @staticmethod\n    def result_to_dict(result: GraphAnalysisResult) -> dict:\n        return result.to_dict()\n\n    @staticmethod\n    def bundle_to_dict(results: Iterable[GraphAnalysisResult]) -> dict:\n        materialized = list(results)\n        return {\n            \"schema_version\": ANALYSIS_SCHEMA_VERSION,\n            \"result_count\": len(materialized),\n            \"results\": [result.to_dict() for result in materialized],\n        }\n\n    @classmethod\n    def write_bundle(\n        cls,\n        results: Iterable[GraphAnalysisResult],\n        output_path: str | Path,\n    ) -> Path:\n        return publish_json_artifact(cls.bundle_to_dict(results), output_path, evolution=False)\n\n    @classmethod\n    def read_bundle(cls, path, *, expected_results):\n        \"\"\"Read only a bundle matching the supplied trusted results.\"\"\"\n        return read_json_artifact(path, expected=cls.bundle_to_dict(expected_results), evolution=False)\n\n\nMAX_ARTIFACT_BYTES = 64 * 1024 * 1024\n\n\nclass PublicationUncertain(OSError):\n    \"\"\"Replacement completed but the directory sync failed. Read back before retry.\"\"\"\n\n\ndef _unique_pairs(pairs):\n    result = {}\n    for key, value in pairs:\n        if key in result:\n            raise ValueError(\"Duplicate JSON member\")\n        result[key] = value\n    return result\n\n\ndef _finite(text):\n    number = float(text)\n    if not math.isfinite(number):\n        raise ValueError(\"Non-finite JSON number\")\n    return number\n\n\ndef _decode(raw):\n    if len(raw) > MAX_ARTIFACT_BYTES:\n        raise ValueError(\"Artifact exceeds size limit\")\n    try:\n        value = json.loads(raw.decode(\"utf-8\"), object_pairs_hook=_unique_pairs,\n                           parse_float=_finite, parse_constant=_finite)\n        # Reject unpaired surrogate escapes even in ASCII-escaped artifacts.\n        json.dumps(value, ensure_ascii=False, allow_nan=False).encode(\"utf-8\")\n        return value\n    except RecursionError as exc:\n        raise ValueError(\"Excessive JSON nesting\") from exc\n\n\ndef _encode(value, *, evolution):\n    raw = json.dumps(value, indent=2, ensure_ascii=evolution, sort_keys=evolution,\n                     allow_nan=False).encode(\"utf-8\")\n    _decode(raw)\n    return raw\n\n\ndef read_json_artifact(path, *, expected, evolution=True):\n    \"\"\"Verify exact bytes against a separately trusted payload before returning data.\"\"\"\n    target = Path(path)\n    if not stat.S_ISREG(target.lstat().st_mode):\n        raise ValueError(\"Expected a regular artifact\")\n    with target.open(\"rb\") as stream:\n        raw = stream.read(MAX_ARTIFACT_BYTES + 1)\n    value = _decode(raw)\n    if raw != _encode(expected, evolution=evolution):\n        raise ValueError(\"Artifact differs from expected publication\")\n    return value\n\n\ndef _sync_directory(directory):\n    if os.name == \"posix\":\n        fd = os.open(directory, os.O_RDONLY | getattr(os, \"O_DIRECTORY\", 0))\n        try:\n            os.fsync(fd)\n        finally:\n            os.close(fd)\n\n\ndef publish_json_artifact(payload, path, *, evolution=True):\n    \"\"\"Atomic replacement for a single writer in a trusted local directory.\n\n    Use a private sibling file. A retry replaces the entire artifact. Readers\n    never consume staging files. Directory sync is available on POSIX only.\n    \"\"\"\n    raw = _encode(payload, evolution=evolution)\n    target = Path(path)\n    target.parent.mkdir(parents=True, exist_ok=True)\n    try:\n        previous = target.lstat()\n    except FileNotFoundError:\n        previous = None\n    if previous is not None and not stat.S_ISREG(previous.st_mode):\n        raise ValueError(\"Refusing to replace non-regular artifact\")\n    with tempfile.NamedTemporaryFile(dir=target.parent, prefix=\".audit-\", delete=False) as stream:\n        stage = Path(stream.name)\n        try:\n            if stream.write(raw) != len(raw):\n                raise OSError(\"Incomplete artifact write\")\n            stream.flush()\n            if previous is not None:\n                os.chmod(stage, previous.st_mode & 0o777)\n            os.fsync(stream.fileno())\n            stream.close()\n            with stage.open(\"rb\") as check:\n                if check.read(len(raw) + 1) != raw:\n                    raise OSError(\"Staged artifact differs from encoded payload\")\n            os.replace(stage, target)\n            try:\n                _sync_directory(target.parent)\n            except OSError as exc:\n                raise PublicationUncertain(str(target)) from exc\n        finally:\n            try:\n                stream.close()\n            finally:\n                stage.unlink(missing_ok=True)\n    return target\n"
+    ],
+    "tests/structural_organization/test_oi09_r2b1_legacy_binding.py": [
+      "successors = ledger.p10_2h1_manifest()[\"after\"]",
+      "successors = ledger.p10_2h1_manifest()[\"after\"] | ledger.p10_4a_manifest()[\"after\"]"
+    ],
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": [
+      "(gate.p10_3a_sources() | gate.p10_2k1_sources()",
+      "(gate.p10_4a_sources() | gate.p10_3a_sources() | gate.p10_2k1_sources()"
+    ]
+  },
+  "expected": [
+    3817,
+    60,
+    3113,
+    3039
+  ],
+  "originals": {
+    "audit_engine/semantic_audit/evolution/serialization.py": "b06998335e8d6ab7a320283c3b04f7bbcc36cc15",
+    "audit_engine/semantic_audit/graph/analysis/serialization.py": "7c260855ce25be31faa6d24498a47e9a24181ccd",
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "bdc0e0deff286f11afd945c1125eb5a3a5646462",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "7d674470a40541751e0d57bbf269ab49bd97ef7f",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "291d967b5481f0aa206f694687fcdfd976ae0290",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "5b7a2c72f19580c59133f4e5c459457a89295876",
+    "tests/structural_organization/test_oi09_r2b1_legacy_binding.py": "6b3f003fc7b75a575aa95ca0bc931b36c46ec800",
+    "tests/structural_organization/test_oi10_p7_1a_constructor_census.py": "a3c8dcb69a8cc240b1af96874d207d802d2e9fb1"
+  },
+  "pilot": {
+    "authority": "HOLD",
+    "current_tree": "ab5612850e4afb784069aae1af5f8983bf5209b9",
+    "durability_established": false,
+    "production_changed": false,
+    "routes": [
+      {
+        "faults": 4,
+        "partial_writes": 2,
+        "rejections": 11,
+        "route": "reference"
+      },
+      {
+        "faults": 4,
+        "partial_writes": 2,
+        "rejections": 11,
+        "route": "networkx"
+      },
+      {
+        "faults": 4,
+        "partial_writes": 2,
+        "rejections": 11,
+        "route": "scipy"
+      }
+    ],
+    "source": "d6ebe53676473ecd4575bbed9bfc49a85feaf1bf"
+  },
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      82054,
+      "9dccdd5ffba27ad208cec1601aee46f5fa5090d5f4c0969adabe384071cf47d4",
+      "56b8f13e50cb0af2bb9aa3820602b185fb80087de82e052d15ba8345669bf2cd"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      778351,
+      "412bdf2b37ccd09b808895937150106ccd40e1f79bd0f0a1c76aa5545077b797",
+      "046ccd9b221deeb2ebd9effad42d36b6c92b2ade35e79006b049f307a1085856"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      604700,
+      "b547b7159f3934637604e7ee90dc761d440e57b5c4baaca6481db364ce3ec298",
+      "2952d022e7f0402c888f917493cda4a699f14bc6b46ff2a9301a6d8f954e1eab"
+    ]
+  },
+  "report": "1aa457cf42dcd736662d3c3a8ee9466c9329f35d",
+  "schema": "ae46/p10.4a/v1"
+}

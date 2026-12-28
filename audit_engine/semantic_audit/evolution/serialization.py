@@ -2,14 +2,22 @@
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from typing import Any
 
+from audit_engine.semantic_audit.graph.analysis.serialization import (
+    publish_json_artifact, read_json_artifact as _read_json_artifact,
+)
+
 
 def write_json_artifact(payload: Any, path: str | Path) -> None:
-    target = Path(path)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    if hasattr(payload, 'to_dict'):
+    if hasattr(payload, "to_dict"):
         payload = payload.to_dict()
-    target.write_text(json.dumps(payload, indent=2, sort_keys=True), encoding='utf-8')
+    publish_json_artifact(payload, path)
+
+
+def read_json_artifact(path: str | Path, *, expected: Any) -> Any:
+    """Recover a complete artifact against a trusted expected value."""
+    if hasattr(expected, "to_dict"):
+        expected = expected.to_dict()
+    return _read_json_artifact(path, expected=expected)

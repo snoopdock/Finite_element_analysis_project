@@ -2943,3 +2943,8 @@ C04 now has an opt-in implementation. Assess adoption separately and carry order
 ## P10.3b and P10.4 — Consumers and publication
 
 P10.4 starts with local C05–06 publication and decoding qualification. Production adoption, durable directory sync, writer coordination and authority remain pending. [Correction and pilot](AE-46-S1.39-P10.3b-Consumer-Correction-and-P10.4-Publication-52208870558.md). Awaiting G3.0.115.
+
+
+## P10.4a — Atomic JSON publication
+
+C05–06 now have a production single-writer path and trusted readback. Verify before wider adoption. Preserve independent C07 authority checks. [Report](AE-46-S1.40-P10.4a-Atomic-JSON-Publication-52213522354.md). Awaiting G3.0.115.

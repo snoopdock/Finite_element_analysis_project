@@ -2524,3 +2524,8 @@ OI-09/OI-10 remain open for legacy migration. Opt-in sessions bind original filt
 ## P10.3b and P10.4 — Consumers and publication
 
 OI-09, OI-10 and OI-12 stay open. Check both query and graph importer inventories on each consumer change. Direct JSON writes still lack guaranteed atomic recovery. [Correction and pilot](AE-46-S1.39-P10.3b-Consumer-Correction-and-P10.4-Publication-52208870558.md). Awaiting G3.0.115.
+
+
+## P10.4a — Atomic JSON publication
+
+OI-09/OI-10 remain open. Local replacement is qualified separately from competing writers, crash cleanup, authority and multi-file transactions. [Report](AE-46-S1.40-P10.4a-Atomic-JSON-Publication-52213522354.md). Awaiting G3.0.115.

@@ -534,3 +534,8 @@ Run 52162450225 accepted P10.3 on f37c82104100 with 3,813 targeted and 60 engine
 ## P10.3b and P10.4 — Consumers and publication
 
 Run 52208870558 failed two inventory tests despite passing 168 session cases and six controls. P10.3b reconciles both views while preserving the original P8.0 importers. [Correction and pilot](AE-46-S1.39-P10.3b-Consumer-Correction-and-P10.4-Publication-52208870558.md). Awaiting G3.0.115.
+
+
+## P10.4a — Atomic JSON publication
+
+Run 52213522354 accepted both corrected inventories and the P10.4 pilot. P10.4a migrates the two direct JSON writers. [Report](AE-46-S1.40-P10.4a-Atomic-JSON-Publication-52213522354.md). Awaiting G3.0.115.
