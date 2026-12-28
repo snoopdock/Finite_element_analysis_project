@@ -574,3 +574,8 @@ P10.7a.1 is committed at 7b5901e8bc4a. P10.7b prepares a 152-case reference and 
 ## P10.7c — Structural preflight
 
 Run 52254527354 passed 3,824 targeted and 60 engine cases on d2aed99a42d9. Paired execution remains unverified. [Report](AE-46-S1.47-P10.7c-Structural-Reconciliation-52254527354.md). Authority remains on hold.
+
+
+## P10.7d — Paired adoption
+
+Manual 52268516960 passed 3,825 targeted and 60 engine tests. Paired 52267052212 reproduced seven failures and passed 153 candidate cases on the pinned fixture. [Report](AE-46-S1.48-P10.7d-Paired-Adoption-52267052212.md). Authority remains on hold.

@@ -2163,13 +2163,13 @@ def test_live_prefetch_uses_incoming_calls_and_requires_model_source_follow_thro
     extractor_hash = tools.file_hashes["pipeline/extractor.py"]
     adapter_hash = tools.file_hashes["providers/adapter.py"]
     extractor_candidate = _source_reference_candidate_id({
-        "evidence_id": "E0002",
+        "evidence_id": "E0003",
         "path": "pipeline/extractor.py",
         "line": 6,
         "source_sha256": extractor_hash,
     })
     adapter_candidate = _source_reference_candidate_id({
-        "evidence_id": "E0003",
+        "evidence_id": "E0004",
         "path": "providers/adapter.py",
         "line": 6,
         "source_sha256": adapter_hash,
@@ -2190,7 +2190,7 @@ def test_live_prefetch_uses_incoming_calls_and_requires_model_source_follow_thro
             "root_cause": {
                 "statement": "The consumer reads provider.total_calls while the inspected adapter initializes self.calls; this supports a static interface-mismatch hypothesis, not a runtime reproduction.",
                 "confidence": "high",
-                "evidence_refs": ["E0002", "E0003"],
+                "evidence_refs": ["E0003", "E0004"],
                 "source_references": [
                     {"candidate_id": extractor_candidate},
                     {"candidate_id": adapter_candidate},
@@ -2200,7 +2200,7 @@ def test_live_prefetch_uses_incoming_calls_and_requires_model_source_follow_thro
                 "statement": "The consumer and adapter use different counter attribute names in the inspected source.",
                 "kind": "static_inference",
                 "confidence": "high",
-                "evidence_refs": ["E0002", "E0003"],
+                "evidence_refs": ["E0003", "E0004"],
                 "source_references": [
                     {"candidate_id": extractor_candidate},
                     {"candidate_id": adapter_candidate},
@@ -2215,8 +2215,6 @@ def test_live_prefetch_uses_incoming_calls_and_requires_model_source_follow_thro
         read_action("main.py"),
         read_action("providers/factory.py"),
         read_action("tests/checks.py"),
-        action_tool("find_related_tests", {"target": "pipeline/extractor.py"}),
-        action_tool("discover_case_context", {}),
         json.dumps(final),
     ])
     investigator = RepositoryInvestigator(
@@ -2241,7 +2239,7 @@ def test_live_prefetch_uses_incoming_calls_and_requires_model_source_follow_thro
         prefetch_required_graph_query=True,
         prefetch_required_context_trace=True,
         limits=InvestigationLimits(
-            max_rounds=7,
+            max_rounds=5,
             finalization_rounds_reserved=2,
             max_tool_calls=20,
             max_total_prompt_chars=200_000,

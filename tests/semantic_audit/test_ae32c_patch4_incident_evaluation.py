@@ -117,10 +117,10 @@ def test_controlled_incident_drives_real_evidence_tools_over_multiple_rounds():
                     "was not reproduced."
                 ),
                 "confidence": "medium",
-                "evidence_refs": ["E0002", "E0003"],
+                "evidence_refs": ["E0004", "E0005"],
                 "source_references": [
-                    {"evidence_id": "E0002", "path": "pipeline/extractor.py", "line": 6, "source_sha256": extractor_hash},
-                    {"evidence_id": "E0003", "path": "providers/adapter.py", "line": 6, "source_sha256": adapter_hash},
+                    {"evidence_id": "E0004", "path": "pipeline/extractor.py", "line": 6, "source_sha256": extractor_hash},
+                    {"evidence_id": "E0005", "path": "providers/adapter.py", "line": 6, "source_sha256": adapter_hash},
                 ],
             },
             "claims": [
@@ -128,7 +128,7 @@ def test_controlled_incident_drives_real_evidence_tools_over_multiple_rounds():
                     "statement": "The static caller imports the extractor and factory, and the factory imports the adapter.",
                     "kind": "observation",
                     "confidence": "medium",
-                    "evidence_refs": ["E0005", "E0008", "E0009"],
+                    "evidence_refs": ["E0007", "E0010", "E0011"],
                     "source_references": [],
                 },
                 {
@@ -138,7 +138,7 @@ def test_controlled_incident_drives_real_evidence_tools_over_multiple_rounds():
                     ),
                     "kind": "observation",
                     "confidence": "medium",
-                    "evidence_refs": ["E0006", "E0010"],
+                    "evidence_refs": ["E0008", "E0012"],
                     "source_references": [],
                 },
                 {
@@ -148,7 +148,7 @@ def test_controlled_incident_drives_real_evidence_tools_over_multiple_rounds():
                     ),
                     "kind": "limitation",
                     "confidence": "high",
-                    "evidence_refs": ["E0007"],
+                    "evidence_refs": ["E0009"],
                     "source_references": [],
                 },
             ],
@@ -218,6 +218,8 @@ def test_controlled_incident_drives_real_evidence_tools_over_multiple_rounds():
     assert continuity["evidence_records_preserved"] == len(report["evidence_ledger"])
     assert [item["tool"] for item in report["tool_calls"]] == [
         "repository_summary",
+        "find_related_tests",
+        "discover_case_context",
         "read_source_file",
         "read_source_file",
         "trace_execution_context",
@@ -235,9 +237,9 @@ def test_controlled_incident_drives_real_evidence_tools_over_multiple_rounds():
     assert report["budget"]["accepted_model_action_count"] == len(report["model_actions"])
     assert len(report["provider_round_telemetry"]) == 10
     assert all(item["request_status"] == "response_received" for item in report["provider_round_telemetry"])
-    assert report["tool_calls"][3]["status"] == "error"
-    assert report["tool_calls"][3]["summary"] == "argument_out_of_range"
-    assert all(item["status"] == "ok" for index, item in enumerate(report["tool_calls"]) if index != 3)
+    assert report["tool_calls"][5]["status"] == "error"
+    assert report["tool_calls"][5]["summary"] == "argument_out_of_range"
+    assert all(item["status"] == "ok" for index, item in enumerate(report["tool_calls"]) if index != 5)
 
     context = report["investigation_context_coverage"]
     assert context["status"] == "complete_for_available_static_context"
@@ -274,8 +276,8 @@ def test_controlled_incident_drives_real_evidence_tools_over_multiple_rounds():
     assert context["execution_assessment"]["runtime_reproduction_status"] == "not_performed_read_only"
     assert report["execution_assessment"]["tests_executed_by_investigator"] is False
     assert report["diagnosis"]["root_cause"]["source_references"] == [
-        {"evidence_id": "E0002", "path": "pipeline/extractor.py", "line": 6, "source_sha256": extractor_hash},
-        {"evidence_id": "E0003", "path": "providers/adapter.py", "line": 6, "source_sha256": adapter_hash},
+        {"evidence_id": "E0004", "path": "pipeline/extractor.py", "line": 6, "source_sha256": extractor_hash},
+        {"evidence_id": "E0005", "path": "providers/adapter.py", "line": 6, "source_sha256": adapter_hash},
     ]
 
 
@@ -295,9 +297,7 @@ def test_strict_context_contract_rejects_early_final_then_requires_trace_and_can
         _tool_action("trace_execution_context", {"target": "pipeline/extractor.py", "max_depth": 3, "max_results": 20}, "Trace the exact controlled target."),
         _tool_action("read_source_file", {"path": "main.py", "start_line": 1, "end_line": 99}, "Inspect the surfaced Python entrypoint."),
         _tool_action("read_source_file", {"path": "providers/factory.py", "start_line": 1, "end_line": 99}, "Inspect the surfaced provider factory."),
-        _tool_action("find_related_tests", {"target": "pipeline/extractor.py", "max_results": 10}, "Find related test sources."),
         _tool_action("read_source_file", {"path": "tests/checks.py", "start_line": 1, "end_line": 99}, "Inspect the surfaced test helper."),
-        _tool_action("discover_case_context", {"max_results": 10}, "Inspect the fixture description and incident metadata."),
         json.dumps(final),
     ])
     investigator = RepositoryInvestigator(

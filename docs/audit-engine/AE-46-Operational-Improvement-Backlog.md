@@ -2564,3 +2564,8 @@ Keep scope translation, pilot limits, scripted discovery and recovery budget ope
 ## P10.7c — Structural preflight
 
 Keep all 1,125 adverse cases open. Reconstruct source overlays independently and review occurrence, refusal and result semantics before migration. [Report](AE-46-S1.47-P10.7c-Structural-Reconciliation-52254527354.md). Authority remains on hold.
+
+
+## P10.7d — Paired adoption
+
+Keep all 1,125 adverse structural results open. Three old blobs and two initial source edits are reproducible. Full replay and current behavior still require separate evidence. [Report](AE-46-S1.48-P10.7d-Paired-Adoption-52267052212.md). Authority remains on hold.

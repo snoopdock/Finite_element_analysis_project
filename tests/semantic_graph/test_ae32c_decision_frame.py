@@ -53,6 +53,28 @@ from audit_engine.semantic_audit.ae32c.source_scope_inventory import (
 from audit_engine.decision_ledger.trust_config import canonical_trust_json
 
 
+class SourceCoverageBoundaryTests(unittest.TestCase):
+    def test_only_exact_fully_represented_inventory_is_complete(self):
+        from audit_engine.semantic_audit.ae32c.graph_rule_engine import _verified_source_status
+
+        represented = {"path": "src/a.py", "status": "represented"}
+        entries = [{"path": "src/a.py"}]
+        coverage = dict(schema="ae32c/graph-coverage/v1", status="COMPLETE_WITH_DECLARED_EXCLUSIONS",
+                        source_unit_count=1, represented_count=1, excluded_count=0,
+                        unaccounted_count=0, source_units=[represented])
+        self.assertEqual(_verified_source_status(coverage, entries), "COMPLETE")
+        for delta in (
+            dict(status="INCOMPLETE"), dict(schema="other"), dict(source_unit_count=True),
+            dict(represented_count=0), dict(excluded_count=1), dict(unaccounted_count=1),
+            dict(source_units=[]), dict(source_units=[dict(represented, status="excluded")]),
+            dict(source_units=[represented, represented], represented_count=2, source_unit_count=2),
+        ):
+            with self.subTest(delta=delta):
+                self.assertNotEqual(_verified_source_status(coverage | delta, entries), "COMPLETE")
+        for bad in (None, [], [{"path": "src/b.py"}], entries * 2):
+            self.assertNotEqual(_verified_source_status(coverage, bad), "COMPLETE")
+
+
 class DecisionFrameTests(unittest.TestCase):
     def setUp(self):
         self.fixture = projection_fixture.ProjectionInputEnvelopeTests()

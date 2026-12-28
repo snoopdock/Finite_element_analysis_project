@@ -1135,7 +1135,7 @@ def p102h1_effect_blob(root, oid):
     # An invalid inverse must fail even when the object happens to be local.
     if any(oid in originals.values() for originals in (
             gate.P10_2H1_ORIGINALS, gate.P10_2K_ORIGINALS,
-            gate.P10_3A_ORIGINALS, gate.P10_4A_ORIGINALS)):
+            gate.P10_3A_ORIGINALS, gate.P10_4A_ORIGINALS, gate.P10_7D_ORIGINALS)):
         historical = gate.p10_2h1_production()
         if oid in historical:
             raw = historical[oid]
@@ -15906,6 +15906,11 @@ def p9_2a_historical_consumer_source():
     path=gate.P9_2A_CONSUMER
     raw=gate.p9_2a_old_source(path)
     sources = {path:(gate.P9_2A_ORIGINALS[path],raw)}
+    # Restore the five paired Python sources only for the historical population.
+    for name in gate.p10_7b_manifest()["pins"]:
+        if name.endswith(".py"):
+            prior = gate.p10_7d_prior(name)
+            sources[name] = (gate.blob_id(prior), prior)
     sources.update({p:(gate.blob_id(b),b) for p,b in (gate.p10_4a_sources() | gate.p10_3a_sources() | gate.p10_2k1_sources() | gate.p10_2k_sources() | gate.p10_2h1_sources()).items()
                     if p.startswith("audit_engine/") or p.endswith(("/test_oi10_r4c3p6f4c_native_integrity.py", "/test_f2k6b2e_production_u.py", "/test_oi10_r4c3p6f3_neutral_integrity.py")) or p in ('tests/structural_organization/test_oi09_r3_3_activation_gate.py', 'tests/structural_organization/test_oi10_r3c5_system_qualification.py', 'tests/structural_organization/test_f2b4_query_characterization.py', 'tests/structural_organization/test_f2b5_computational_characterization.py', 'tests/structural_organization/test_f2g1_analyzer_binding.py', 'tests/structural_organization/test_f2g2_binding_contract.py', 'tests/structural_organization/test_f2g4_integration_boundary.py', 'tests/structural_organization/test_f2h1_public_operation_boundary.py', 'tests/structural_organization/test_f2h2_operation_contract.py', 'tests/structural_organization/test_f2h3_operation_bridge.py', 'tests/structural_organization/test_oi09_r2a_intent_roundtrip.py', 'tests/structural_organization/test_f2f1_witness_boundary.py', 'tests/structural_organization/test_oi09_r2b1_legacy_binding.py', 'tests/structural_organization/test_f2k6c1_current_conformance.py', 'tests/structural_organization/test_f2k6c2_mutation_conformance.py', 'tests/structural_organization/test_oi10_r4c3p6e_migration_and_guards.py', 'tests/structural_organization/test_oi10_r4c3p6f4b1_consumer_ledger.py')})
     return sources

@@ -2983,3 +2983,8 @@ P10.7b compares eight audit modules in two isolated checkouts. Require the paire
 ## P10.7c — Structural preflight
 
 P10.7c preflight indexes both historical structure batches. Keep changes to historical assertions and adoption gated on the P10.7b comparison. [Report](AE-46-S1.47-P10.7c-Structural-Reconciliation-52254527354.md). Authority remains on hold.
+
+
+## P10.7d — Paired adoption
+
+P10.7d adopts the six paired files. Next isolate full historical overlay execution from current traversal conformance. [Report](AE-46-S1.48-P10.7d-Paired-Adoption-52267052212.md). Authority remains on hold.

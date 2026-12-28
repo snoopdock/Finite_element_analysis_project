@@ -1,7 +1,7 @@
 {
   "profiles": {
     "ae32c_core": {
-      "description": "Bounded source snapshot for a graph-first investigation of the AE-32A/B/C audit, graph, provider, and evaluation subsystems.",
+      "description": "Bounded AE-32A/B/C graph pilot with providers, public graph service, builder, analysis and queries. Excludes backend implementation and domain-specific graph modules.",
       "graph_min_cross_module_reads": 3,
       "graph_query_depth": 2,
       "graph_query_max_results": 30,
@@ -17,7 +17,10 @@
         "tests/semantic_audit/test_ae32c_patch2_graph_workflow_fidelity.py",
         "tests/semantic_audit/test_ae32c_g942_investigator_contract_regressions.py",
         "tests/semantic_audit/test_ae32c_phase_e5_independence.py",
-        "tests/semantic_audit/test_ae32c_patch4_incident_evaluation.py"
+        "tests/semantic_audit/test_ae32c_patch4_incident_evaluation.py",
+        "audit_engine/semantic_audit/graph/__init__.py",
+        "audit_engine/semantic_audit/graph/builder.py",
+        "audit_engine/semantic_audit/graph/service.py"
       ],
       "max_bytes": 2000000,
       "max_files": 110,
@@ -59,8 +62,9 @@
         "audit_engine/semantic_audit/ae32b",
         "audit_engine/semantic_audit/ae32c",
         "audit_engine/semantic_audit/core",
-        "audit_engine/semantic_audit/graph",
-        "providers"
+        "providers",
+        "audit_engine/semantic_audit/graph/queries",
+        "audit_engine/semantic_audit/graph/analysis"
       ]
     }
   },

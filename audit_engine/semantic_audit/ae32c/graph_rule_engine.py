@@ -333,6 +333,38 @@ def _match_positive_patterns(
     ))
 
 
+def _verified_source_status(coverage, entries):
+    """Translate a verified v1 denominator only when every unit is represented."""
+    status = coverage.get("status", "UNKNOWN")
+    if status != "COMPLETE_WITH_DECLARED_EXCLUSIONS":
+        return status
+    fields = ("source_unit_count", "represented_count", "excluded_count", "unaccounted_count")
+    if coverage.get("schema") != "ae32c/graph-coverage/v1" or any(
+        type(coverage.get(key)) is not int for key in fields
+    ):
+        return status
+    count, represented, excluded, unaccounted = (coverage[key] for key in fields)
+    units = coverage.get("source_units")
+    if (count < 1 or count != represented or excluded or unaccounted
+            or not isinstance(units, list) or len(units) != count):
+        return status
+    paths = set()
+    for unit in units:
+        if not isinstance(unit, Mapping) or unit.get("status") != "represented":
+            return status
+        path = unit.get("path")
+        if type(path) is not str or not path or path in paths:
+            return status
+        paths.add(path)
+    if not isinstance(entries, list) or len(entries) != count:
+        return status
+    for entry in entries:
+        if not isinstance(entry, Mapping) or type(entry.get("path")) is not str or entry["path"] not in paths:
+            return status
+        paths.remove(entry["path"])
+    return "COMPLETE" if not paths else status
+
+
 def evaluate_graph_rule(
     *, rule_id: str, tools: Any,
     installation: AE32BProjectionInstallation,
@@ -382,7 +414,10 @@ def evaluate_graph_rule(
     if graph_content_sha256 != expected_graph_sha256:
         raise GraphRuleEvaluationError("verified_graph_content_digest_mismatch")
 
-    coverage_status = (installation.v2_manifest.get("coverage") or {}).get("status", "UNKNOWN")
+    coverage_status = _verified_source_status(
+        installation.v2_manifest.get("coverage") or {},
+        installation.source_manifest.get("source_inventory", {}).get("entries"),
+    )
     matches, unbound = _match_positive_patterns(graph_records, rule)
     if matches and coverage_status == "COMPLETE":
         status = "MATCHES_FOUND_WITHIN_DECLARED_SCOPE"

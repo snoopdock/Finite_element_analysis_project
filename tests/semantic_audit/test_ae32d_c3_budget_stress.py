@@ -421,7 +421,23 @@ def test_candidate_runtime_profile_fails_closed_when_recovery_context_cannot_fit
             "not-json",
         ], on_chat=append_recovery_final)
         provider_holder["provider"] = provider
-        report = session.run(provider)
+        # Drive an actual oversized recovery prompt through every compaction
+        # variant. Leave provider dispatch, cost accounting and admission intact.
+        from unittest.mock import patch
+        from audit_engine.semantic_audit.ae32c.investigator import RepositoryInvestigator
+        original = RepositoryInvestigator._finalization_context_messages
+        attempts = []
+
+        def large_recovery(self, **kwargs):
+            messages = original(self, **kwargs)
+            if kwargs["round_number"] == 4:
+                attempts.append(len(messages))
+                messages = [*messages, {"role": "user", "content": "x" * (4 * self.limits.max_total_tokens)}]
+            return messages
+
+        with patch.object(RepositoryInvestigator, "_finalization_context_messages", large_recovery):
+            report = session.run(provider)
+        assert attempts, "the overflow control must exercise recovery compaction"
 
         assert report["status"] == "incomplete"
         assert report["stop_reason"] == "finalization_context_budget_unavailable"
