@@ -3018,3 +3018,8 @@ P9 remains closed in its bounded scope. P10.7g accepted for environment evidence
 ## P10.8 — Consolidated qualification decision
 
 P10.7h accepted. P10.8 concludes the bounded investigation subject to decision validation. P9 remains closed. C09 stays blocked and unrestricted migration remains open. [Report](AE-46-S1.54-P10.8-Consolidated-Decision-52312990272.md). Authority remains on hold.
+
+
+## P10.8 accepted — bounded investigation complete
+
+P10.8 accepted at f2c148627935. The bounded P10 investigation is complete. P9 remains closed. The separate C09 integration work starts from 365 modules outside the profile. [Report](AE-46-S1.55-P10-Acceptance-and-C09-Inventory-52316101810.md). Authority remains on hold.

@@ -609,3 +609,8 @@ Manual 52305978310 passed 3,834 targeted and 60 engine cases. All seven jobs in 
 ## P10.8 — Consolidated qualification decision
 
 Manual 52313085831 passed 3,835 targeted and 60 engine cases. All eight jobs in 52312990272 passed. The isolated SNAP worker passed three successor checks including 14 parity queries. No original host passes added. [Report](AE-46-S1.54-P10.8-Consolidated-Decision-52312990272.md). Authority remains on hold.
+
+
+## P10.8 accepted — bounded investigation complete
+
+Run 52316101810 accepted f2c148627935 with 16 successful steps, 3,836 targeted tests, 60 engine tests and 14 decision controls. The 510-module inventory distinguishes the accepted profile from historical evidence. [Report](AE-46-S1.55-P10-Acceptance-and-C09-Inventory-52316101810.md). Authority remains on hold.

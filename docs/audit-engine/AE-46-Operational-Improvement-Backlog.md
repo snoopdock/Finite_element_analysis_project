@@ -2599,3 +2599,8 @@ Keep C09, OI-10 and OI-12 open. Distinguish isolated SNAP coverage from host imp
 ## P10.8 — Consolidated qualification decision
 
 OI-10 and OI-12 stay open. Require current integrated evidence or reviewed equivalence for C09. Preserve Q01–Q10 and R1–R13. Profile the mutation census under controlled conditions and track Node action deprecations separately. [Report](AE-46-S1.54-P10.8-Consolidated-Decision-52312990272.md). Authority remains on hold.
+
+
+## P10.8 accepted — bounded investigation complete
+
+OI-10 / C09 remains blocked. Collect the 365 deferred modules on one frozen revision, compare with 5,980 historical identities, and review additions, removals, environment gaps and interactions. OI-12, Q01–Q10 and R1–R13 retain their dispositions. [Report](AE-46-S1.55-P10-Acceptance-and-C09-Inventory-52316101810.md). Authority remains on hold.
