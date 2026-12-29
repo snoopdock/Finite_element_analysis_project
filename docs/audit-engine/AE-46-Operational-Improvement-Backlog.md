@@ -2634,3 +2634,8 @@ OI-10 NetworkX full repository measurement pending. Keep 52 native and 1,125 str
 ## NX2 — Bounded NetworkX candidate
 
 OI-10 NetworkX correction under evaluation. Retain all 52 native and 1,125 structural exceptions and the NetworkX qualification item. [Report](AE-46-S1.61-NX2-Bounded-NetworkX-Candidate.md). Authority remains on hold.
+
+
+## NX3 — Independent NetworkX confirmation
+
+OI-10 NetworkX observed 128.928 seconds of margin. Keep the qualification item, 52 historical native cases and 1,125 structural outcomes open pending reconciliation. [Report](AE-46-S1.62-NX3-NetworkX-Independent-Confirmation.md). Authority remains on hold.

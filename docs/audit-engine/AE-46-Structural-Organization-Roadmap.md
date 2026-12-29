@@ -3053,3 +3053,8 @@ NX1 profiles the frozen workload before NX2 bounded repair and NX3 independent c
 ## NX2 — Bounded NetworkX candidate
 
 NX1 measured 592.303 seconds. NX2 introduces a bounded walk candidate. NX3 independent confirmation remains pending. [Report](AE-46-S1.61-NX2-Bounded-NetworkX-Candidate.md). Authority remains on hold.
+
+
+## NX3 — Independent NetworkX confirmation
+
+NX2 passed on the frozen workload. NX3 repeats the candidate twice without sampling or lookup counters. Independent results pending. [Report](AE-46-S1.62-NX3-NetworkX-Independent-Confirmation.md). Authority remains on hold.

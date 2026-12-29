@@ -1,0 +1,556 @@
+{
+  "accepted": {
+    "bundle_sha256": "fa5d6cf87265674debe32b1b85b2b2e7f22cd667193c7779f764c0c276ea6f51",
+    "byte_size": 32619117,
+    "engine_commit_sha": "11bc91b80e236172ffa1c253cfd0c77c7840a356",
+    "github_run_attempt": "1",
+    "github_run_id": "52439681899",
+    "report_sha256": "e70b7c9f390c96e2abab3e1413a3b6a50e9f1043ac4af670bc2ff6fa03ff03b4",
+    "schema_version": "validation-evidence-cas-receipt/v1",
+    "source_commit_sha": "cd6fc300f3e4aa20ce6b71b35a1b9a938f18030b",
+    "source_profile_id": "G3.0.115"
+  },
+  "after": {
+    ".github/workflows/oi10_r4c3_p6f5a_native_supplement.yml": "0d720c0c504e270a51e1a2a94677e32edbd1e43f"
+  },
+  "artifacts": {
+    "18110008217": "064e64a35e8c57bb36f9cdd96467f7e58234c9cd5ad30c3dcc6c4e7ecbdf72ab",
+    "18110702236": "7c33909ac2e2cd285b87b7bf7b869355850f4e13bab2194b3cf40db36b2fa40c"
+  },
+  "authority": "HOLD",
+  "controls": {
+    "depth_to_total_and_local_guards": {
+      "1": [
+        7,
+        0
+      ],
+      "12": [
+        7,
+        0
+      ],
+      "32": [
+        7,
+        0
+      ],
+      "4": [
+        7,
+        0
+      ]
+    },
+    "fallbacks": 3,
+    "mutation_targets": 3,
+    "parity_refusal": true
+  },
+  "counts": {
+    "covered": 294,
+    "fallback": 0
+  },
+  "decision": {
+    "authority": "HOLD",
+    "closure": false,
+    "decision": "BLOCKED",
+    "negative_controls": 10,
+    "production": false,
+    "sample_executions": 402,
+    "source_tree": "d20cd9099e0c60d7d2d99b6603e932571c77d48d",
+    "unique_supplement": 132,
+    "unresolved": {
+      "native_history": 52,
+      "networkx": 1,
+      "structural": 1125
+    }
+  },
+  "expected": [
+    3837,
+    60,
+    3163,
+    3060
+  ],
+  "native": ".github/workflows/oi10_r4c3_p6f5a_native_supplement.yml",
+  "nx2": {
+    "attempt": "1",
+    "case": "tests/semantic_graph/test_m74_full_repository_task_campaign.py::test_m74_full_repository_source_derived_task_campaign[networkx]",
+    "dispatcher": "cd6fc300f3e4aa20ce6b71b35a1b9a938f18030b",
+    "elapsed_seconds": 471.072,
+    "exit_code": 0,
+    "run": "52439602124",
+    "status": "passed"
+  },
+  "originals": {
+    ".github/workflows/oi10_r4c3_p6f5a_native_supplement.yml": "91765ad2f83371bf08d32254e965c8f5153e4d53",
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "127fa25351c36ec4dce382f5e51da016f8a3399f",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "d6ca95141d2059023fe638ea1dcfed24af22bbc3",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "a79dda65e744574dd357b612fd7efaacb4aed0cd",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "238704ae3d92673d732a5e5c27961d0b823fe829"
+  },
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      88548,
+      "c3b1ea553a205471fd01b8ee82972e8873b40ea842b957a6221c6261f134c3b3",
+      "e0ff34fc609ba93f5dc8ea7e65c59c894cbad5a8106bdbc26417b3497dd697be"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      785087,
+      "2c83a2ea25126a977d383ebacb23fc46f82cb5ad835dbb4b5037dd8465d6d557",
+      "a6229c7683905da9d86e9b6f8497b39acf04824eca1f2aee4c90d0a6841f1224"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      610911,
+      "91412f3311e57b90fe91e77ffe207618838604dfabfb9260037ebadce58b0be6",
+      "34088b31a1373061ce41810d35aff85cd642c962e986bcee1bd06cfc20a34324"
+    ]
+  },
+  "previous_native": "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",
+  "profile": {
+    "elapsed": 470.8002758110001,
+    "exclusive": {
+      "fixture-or-assertions/m74-full-repository-change-impact|other": 1,
+      "fixture-or-assertions/m74-full-repository-change-impact|semantic_graph.py:to_dict": 2,
+      "fixture-or-assertions/setup|ast.py:walk": 72,
+      "fixture-or-assertions/setup|identity.py:_sort_graph_records": 39,
+      "fixture-or-assertions/setup|identity.py:graph_fingerprint": 16,
+      "fixture-or-assertions/setup|networkx_traversal.py:_verify_projection": 7,
+      "fixture-or-assertions/setup|other": 479,
+      "fixture-or-assertions/setup|semantic_graph.py:to_dict": 21,
+      "fixture-or-assertions/setup|snapshot_integrity.py:matches_witness": 13,
+      "fixture-or-assertions/setup|snapshot_integrity.py:plain_payload": 9,
+      "networkx/m74-full-repository-change-impact|identity.py:_sort_graph_records": 161,
+      "networkx/m74-full-repository-change-impact|identity.py:graph_fingerprint": 50,
+      "networkx/m74-full-repository-change-impact|impact.py:analyze": 3,
+      "networkx/m74-full-repository-change-impact|networkx_traversal.py:_assert_source_unchanged": 50,
+      "networkx/m74-full-repository-change-impact|networkx_traversal.py:_verify_projection": 202,
+      "networkx/m74-full-repository-change-impact|networkx_traversal.py:walk": 38,
+      "networkx/m74-full-repository-change-impact|semantic_graph.py:to_dict": 291,
+      "networkx/m74-full-repository-change-impact|service.py:analyze": 4,
+      "networkx/m74-full-repository-change-impact|snapshot_integrity.py:matches_witness": 1582,
+      "networkx/m74-full-repository-change-impact|snapshot_integrity.py:plain_payload": 88,
+      "networkx/m74-full-repository-change-impact|traversal.py:walk": 989,
+      "networkx/m74-full-repository-dependency|identity.py:_sort_graph_records": 10,
+      "networkx/m74-full-repository-dependency|identity.py:graph_fingerprint": 3,
+      "networkx/m74-full-repository-dependency|networkx_traversal.py:_assert_source_unchanged": 5,
+      "networkx/m74-full-repository-dependency|networkx_traversal.py:_verify_projection": 14,
+      "networkx/m74-full-repository-dependency|networkx_traversal.py:walk": 2,
+      "networkx/m74-full-repository-dependency|semantic_graph.py:to_dict": 26,
+      "networkx/m74-full-repository-dependency|service.py:analyze": 1,
+      "networkx/m74-full-repository-dependency|snapshot_integrity.py:matches_witness": 134,
+      "networkx/m74-full-repository-dependency|snapshot_integrity.py:plain_payload": 5,
+      "networkx/m74-full-repository-dependency|traversal.py:walk": 62,
+      "networkx/m74-full-repository-path|identity.py:_sort_graph_records": 10,
+      "networkx/m74-full-repository-path|identity.py:graph_fingerprint": 3,
+      "networkx/m74-full-repository-path|networkx_traversal.py:_assert_source_unchanged": 5,
+      "networkx/m74-full-repository-path|networkx_traversal.py:_verify_projection": 13,
+      "networkx/m74-full-repository-path|networkx_traversal.py:walk": 1,
+      "networkx/m74-full-repository-path|semantic_graph.py:to_dict": 24,
+      "networkx/m74-full-repository-path|service.py:analyze": 2,
+      "networkx/m74-full-repository-path|snapshot_integrity.py:matches_witness": 139,
+      "networkx/m74-full-repository-path|snapshot_integrity.py:plain_payload": 6,
+      "networkx/m74-full-repository-path|traversal.py:walk": 60,
+      "networkx/m74-full-repository-structural|identity.py:_sort_graph_records": 8,
+      "networkx/m74-full-repository-structural|identity.py:graph_fingerprint": 4,
+      "networkx/m74-full-repository-structural|networkx_traversal.py:_assert_source_unchanged": 3,
+      "networkx/m74-full-repository-structural|networkx_traversal.py:_verify_projection": 14,
+      "networkx/m74-full-repository-structural|networkx_traversal.py:walk": 3,
+      "networkx/m74-full-repository-structural|semantic_graph.py:to_dict": 22,
+      "networkx/m74-full-repository-structural|snapshot_integrity.py:matches_witness": 134,
+      "networkx/m74-full-repository-structural|snapshot_integrity.py:plain_payload": 7,
+      "networkx/m74-full-repository-structural|traversal.py:walk": 60,
+      "outside|other": 8,
+      "reference/m74-full-repository-change-impact|identity.py:_sort_graph_records": 84,
+      "reference/m74-full-repository-change-impact|identity.py:graph_fingerprint": 34,
+      "reference/m74-full-repository-change-impact|impact.py:analyze": 20,
+      "reference/m74-full-repository-change-impact|semantic_graph.py:to_dict": 24,
+      "reference/m74-full-repository-change-impact|service.py:analyze": 4,
+      "reference/m74-full-repository-change-impact|snapshot_integrity.py:matches_witness": 39,
+      "reference/m74-full-repository-change-impact|snapshot_integrity.py:plain_payload": 1,
+      "reference/m74-full-repository-change-impact|traversal.py:walk": 962,
+      "reference/m74-full-repository-dependency|dependency.py:analyze": 1,
+      "reference/m74-full-repository-dependency|identity.py:_sort_graph_records": 5,
+      "reference/m74-full-repository-dependency|identity.py:graph_fingerprint": 2,
+      "reference/m74-full-repository-dependency|semantic_graph.py:to_dict": 9,
+      "reference/m74-full-repository-dependency|service.py:analyze": 4,
+      "reference/m74-full-repository-dependency|snapshot_integrity.py:matches_witness": 39,
+      "reference/m74-full-repository-dependency|traversal.py:walk": 61,
+      "reference/m74-full-repository-path|identity.py:_sort_graph_records": 5,
+      "reference/m74-full-repository-path|identity.py:graph_fingerprint": 2,
+      "reference/m74-full-repository-path|path.py:analyze": 1,
+      "reference/m74-full-repository-path|semantic_graph.py:to_dict": 8,
+      "reference/m74-full-repository-path|service.py:analyze": 3,
+      "reference/m74-full-repository-path|snapshot_integrity.py:matches_witness": 40,
+      "reference/m74-full-repository-path|snapshot_integrity.py:plain_payload": 2,
+      "reference/m74-full-repository-path|traversal.py:walk": 60,
+      "reference/m74-full-repository-structural|identity.py:_sort_graph_records": 4,
+      "reference/m74-full-repository-structural|identity.py:graph_fingerprint": 2,
+      "reference/m74-full-repository-structural|semantic_graph.py:to_dict": 6,
+      "reference/m74-full-repository-structural|service.py:analyze": 1,
+      "reference/m74-full-repository-structural|snapshot_integrity.py:matches_witness": 40,
+      "reference/m74-full-repository-structural|snapshot_integrity.py:plain_payload": 4,
+      "reference/m74-full-repository-structural|structural.py:analyze": 1,
+      "reference/m74-full-repository-structural|traversal.py:walk": 61
+    },
+    "finished": true,
+    "inclusive": {
+      "fixture-or-assertions/m74-full-repository-change-impact|semantic_graph.py:to_dict": 2,
+      "fixture-or-assertions/setup|ast.py:walk": 72,
+      "fixture-or-assertions/setup|identity.py:_sort_graph_records": 39,
+      "fixture-or-assertions/setup|identity.py:graph_fingerprint": 66,
+      "fixture-or-assertions/setup|networkx_traversal.py:_assert_source_unchanged": 16,
+      "fixture-or-assertions/setup|networkx_traversal.py:_verify_projection": 23,
+      "fixture-or-assertions/setup|semantic_graph.py:to_dict": 21,
+      "fixture-or-assertions/setup|snapshot_integrity.py:matches_witness": 16,
+      "fixture-or-assertions/setup|snapshot_integrity.py:plain_payload": 18,
+      "networkx/m74-full-repository-change-impact|identity.py:_sort_graph_records": 161,
+      "networkx/m74-full-repository-change-impact|identity.py:graph_fingerprint": 241,
+      "networkx/m74-full-repository-change-impact|impact.py:analyze": 3406,
+      "networkx/m74-full-repository-change-impact|networkx_traversal.py:_assert_source_unchanged": 1933,
+      "networkx/m74-full-repository-change-impact|networkx_traversal.py:_verify_projection": 757,
+      "networkx/m74-full-repository-change-impact|networkx_traversal.py:walk": 3383,
+      "networkx/m74-full-repository-change-impact|semantic_graph.py:to_dict": 291,
+      "networkx/m74-full-repository-change-impact|service.py:analyze": 3458,
+      "networkx/m74-full-repository-change-impact|snapshot_integrity.py:matches_witness": 1931,
+      "networkx/m74-full-repository-change-impact|snapshot_integrity.py:plain_payload": 349,
+      "networkx/m74-full-repository-change-impact|traversal.py:walk": 1869,
+      "networkx/m74-full-repository-dependency|dependency.py:analyze": 210,
+      "networkx/m74-full-repository-dependency|identity.py:_sort_graph_records": 10,
+      "networkx/m74-full-repository-dependency|identity.py:graph_fingerprint": 14,
+      "networkx/m74-full-repository-dependency|networkx_traversal.py:_assert_source_unchanged": 118,
+      "networkx/m74-full-repository-dependency|networkx_traversal.py:_verify_projection": 48,
+      "networkx/m74-full-repository-dependency|networkx_traversal.py:walk": 210,
+      "networkx/m74-full-repository-dependency|semantic_graph.py:to_dict": 26,
+      "networkx/m74-full-repository-dependency|service.py:analyze": 262,
+      "networkx/m74-full-repository-dependency|snapshot_integrity.py:matches_witness": 164,
+      "networkx/m74-full-repository-dependency|snapshot_integrity.py:plain_payload": 30,
+      "networkx/m74-full-repository-dependency|traversal.py:walk": 117,
+      "networkx/m74-full-repository-path|identity.py:_sort_graph_records": 10,
+      "networkx/m74-full-repository-path|identity.py:graph_fingerprint": 15,
+      "networkx/m74-full-repository-path|networkx_traversal.py:_assert_source_unchanged": 123,
+      "networkx/m74-full-repository-path|networkx_traversal.py:_verify_projection": 48,
+      "networkx/m74-full-repository-path|networkx_traversal.py:walk": 212,
+      "networkx/m74-full-repository-path|path.py:analyze": 212,
+      "networkx/m74-full-repository-path|semantic_graph.py:to_dict": 24,
+      "networkx/m74-full-repository-path|service.py:analyze": 263,
+      "networkx/m74-full-repository-path|snapshot_integrity.py:matches_witness": 167,
+      "networkx/m74-full-repository-path|snapshot_integrity.py:plain_payload": 28,
+      "networkx/m74-full-repository-path|traversal.py:walk": 117,
+      "networkx/m74-full-repository-structural|identity.py:_sort_graph_records": 8,
+      "networkx/m74-full-repository-structural|identity.py:graph_fingerprint": 14,
+      "networkx/m74-full-repository-structural|networkx_traversal.py:_assert_source_unchanged": 115,
+      "networkx/m74-full-repository-structural|networkx_traversal.py:_verify_projection": 47,
+      "networkx/m74-full-repository-structural|networkx_traversal.py:walk": 206,
+      "networkx/m74-full-repository-structural|semantic_graph.py:to_dict": 22,
+      "networkx/m74-full-repository-structural|service.py:analyze": 255,
+      "networkx/m74-full-repository-structural|snapshot_integrity.py:matches_witness": 161,
+      "networkx/m74-full-repository-structural|snapshot_integrity.py:plain_payload": 27,
+      "networkx/m74-full-repository-structural|structural.py:analyze": 206,
+      "networkx/m74-full-repository-structural|traversal.py:walk": 113,
+      "reference/m74-full-repository-change-impact|identity.py:_sort_graph_records": 84,
+      "reference/m74-full-repository-change-impact|identity.py:graph_fingerprint": 136,
+      "reference/m74-full-repository-change-impact|impact.py:analyze": 1118,
+      "reference/m74-full-repository-change-impact|semantic_graph.py:to_dict": 24,
+      "reference/m74-full-repository-change-impact|service.py:analyze": 1168,
+      "reference/m74-full-repository-change-impact|snapshot_integrity.py:matches_witness": 46,
+      "reference/m74-full-repository-change-impact|snapshot_integrity.py:plain_payload": 7,
+      "reference/m74-full-repository-change-impact|traversal.py:walk": 1079,
+      "reference/m74-full-repository-dependency|dependency.py:analyze": 70,
+      "reference/m74-full-repository-dependency|identity.py:_sort_graph_records": 5,
+      "reference/m74-full-repository-dependency|identity.py:graph_fingerprint": 8,
+      "reference/m74-full-repository-dependency|semantic_graph.py:to_dict": 9,
+      "reference/m74-full-repository-dependency|service.py:analyze": 121,
+      "reference/m74-full-repository-dependency|snapshot_integrity.py:matches_witness": 47,
+      "reference/m74-full-repository-dependency|snapshot_integrity.py:plain_payload": 8,
+      "reference/m74-full-repository-dependency|traversal.py:walk": 69,
+      "reference/m74-full-repository-path|identity.py:_sort_graph_records": 5,
+      "reference/m74-full-repository-path|identity.py:graph_fingerprint": 8,
+      "reference/m74-full-repository-path|path.py:analyze": 69,
+      "reference/m74-full-repository-path|semantic_graph.py:to_dict": 8,
+      "reference/m74-full-repository-path|service.py:analyze": 121,
+      "reference/m74-full-repository-path|snapshot_integrity.py:matches_witness": 49,
+      "reference/m74-full-repository-path|snapshot_integrity.py:plain_payload": 9,
+      "reference/m74-full-repository-path|traversal.py:walk": 68,
+      "reference/m74-full-repository-structural|identity.py:_sort_graph_records": 4,
+      "reference/m74-full-repository-structural|identity.py:graph_fingerprint": 7,
+      "reference/m74-full-repository-structural|semantic_graph.py:to_dict": 6,
+      "reference/m74-full-repository-structural|service.py:analyze": 119,
+      "reference/m74-full-repository-structural|snapshot_integrity.py:matches_witness": 49,
+      "reference/m74-full-repository-structural|snapshot_integrity.py:plain_payload": 9,
+      "reference/m74-full-repository-structural|structural.py:analyze": 69,
+      "reference/m74-full-repository-structural|traversal.py:walk": 68
+    },
+    "max_gap": 1.2571735519999265,
+    "samples": 6434,
+    "schema": "nx1/v1",
+    "timeline": [
+      [
+        0.051,
+        "outside"
+      ],
+      [
+        0.316,
+        "fixture-or-assertions/setup"
+      ],
+      [
+        56.623,
+        "networkx/m74-full-repository-structural"
+      ],
+      [
+        74.452,
+        "reference/m74-full-repository-structural"
+      ],
+      [
+        82.584,
+        "networkx/m74-full-repository-dependency"
+      ],
+      [
+        101.013,
+        "reference/m74-full-repository-dependency"
+      ],
+      [
+        109.844,
+        "networkx/m74-full-repository-path"
+      ],
+      [
+        128.298,
+        "reference/m74-full-repository-path"
+      ],
+      [
+        136.569,
+        "networkx/m74-full-repository-change-impact"
+      ],
+      [
+        385.725,
+        "reference/m74-full-repository-change-impact"
+      ],
+      [
+        469.719,
+        "fixture-or-assertions/m74-full-repository-change-impact"
+      ],
+      [
+        470.144,
+        "outside"
+      ]
+    ],
+    "top_frames": [
+      [
+        "snapshot_integrity.py:equal_ordered:49",
+        891
+      ],
+      [
+        "snapshot_integrity.py:<genexpr>:55",
+        543
+      ],
+      [
+        "snapshot_integrity.py:equal_ordered:57",
+        462
+      ],
+      [
+        "inspect.py:_static_getmro:1763",
+        385
+      ],
+      [
+        "semantic_graph.py:<listcomp>:259",
+        380
+      ],
+      [
+        "inspect.py:_shadowed_dict:1796",
+        355
+      ],
+      [
+        "snapshot_integrity.py:equal_ordered:55",
+        279
+      ],
+      [
+        "inspect.py:_shadowed_dict:1794",
+        279
+      ],
+      [
+        "inspect.py:_shadowed_dict:1800",
+        176
+      ],
+      [
+        "encoder.py:iterencode:258",
+        173
+      ],
+      [
+        "inspect.py:_static_getmro:1762",
+        149
+      ],
+      [
+        "ast.py:parse:50",
+        135
+      ],
+      [
+        "inspect.py:getattr_static:1846",
+        135
+      ],
+      [
+        "inspect.py:_check_class:1780",
+        131
+      ],
+      [
+        "traversal.py:__call__:312",
+        128
+      ],
+      [
+        "snapshot_integrity.py:<genexpr>:22",
+        100
+      ],
+      [
+        "traversal.py:<genexpr>:306",
+        98
+      ],
+      [
+        "inspect.py:_shadowed_dict:1790",
+        76
+      ],
+      [
+        "identity.py:<listcomp>:47",
+        71
+      ],
+      [
+        "networkx_traversal.py:_p6e_matches:117",
+        63
+      ],
+      [
+        "optional_backend_support.py:projection_equal:191",
+        60
+      ],
+      [
+        "semantic_graph.py:<listcomp>:240",
+        53
+      ],
+      [
+        "optional_backend_support.py:projection_equal:178",
+        46
+      ],
+      [
+        "optional_backend_support.py:<genexpr>:195",
+        45
+      ],
+      [
+        "inspect.py:getattr_static:1804",
+        45
+      ],
+      [
+        "identity.py:deterministic_id:28",
+        42
+      ],
+      [
+        "ast.py:iter_fields:262",
+        36
+      ],
+      [
+        "identity.py:_sort_graph_records:51",
+        34
+      ],
+      [
+        "<string>:__init__:2",
+        31
+      ],
+      [
+        "traversal.py:__call__:302",
+        31
+      ],
+      [
+        "identity.py:<listcomp>:54",
+        30
+      ],
+      [
+        "snapshot_integrity.py:<genexpr>:35",
+        29
+      ],
+      [
+        "inspect.py:_check_class:1774",
+        27
+      ],
+      [
+        "snapshot_integrity.py:<genexpr>:19",
+        22
+      ],
+      [
+        "<string>:__init__:3",
+        22
+      ],
+      [
+        "ast.py:generic_visit:None",
+        21
+      ],
+      [
+        "traversal.py:<genexpr>:302",
+        21
+      ],
+      [
+        "bounded_traversal.py:<lambda>:45",
+        21
+      ],
+      [
+        "identity.py:_sort_graph_records:57",
+        20
+      ],
+      [
+        "networkx_traversal.py:walk:496",
+        19
+      ],
+      [
+        "traversal.py:_unified_builder:322",
+        19
+      ],
+      [
+        "<string>:__init__:4",
+        18
+      ],
+      [
+        "networkx_traversal.py:<setcomp>:277",
+        16
+      ],
+      [
+        "ast.py:iter_child_nodes:None",
+        15
+      ],
+      [
+        "networkx_traversal.py:_verify_projection:292",
+        15
+      ],
+      [
+        "bounded_traversal.py:sort:45",
+        15
+      ],
+      [
+        "traversal.py:visited_nodes:76",
+        15
+      ],
+      [
+        "ast.py:visit:417",
+        14
+      ],
+      [
+        "optional_backend_support.py:projection_equal:190",
+        14
+      ],
+      [
+        "bounded_traversal.py:stopped:127",
+        14
+      ]
+    ]
+  },
+  "report": "076e64123a6df99e4c4e93f2d9c585a2e2e33bd1",
+  "schema": "ae46/nx3/v1",
+  "tree": "d20cd9099e0c60d7d2d99b6603e932571c77d48d",
+  "workflow": "e42b274b1a0d3c1b6b935e8233626105807177be",
+  "workload": {
+    "backend": "networkx",
+    "dependency_chain": [
+      "module:analysis.acquisition_adapter",
+      "module:research.evidence",
+      "module:research.article_sectioner"
+    ],
+    "graph_edge_occurrences": 73757,
+    "graph_nodes": 19167,
+    "impact_candidates": 61,
+    "impact_owner": "module:analysis.acquisition_adapter",
+    "impact_source": "file:analysis/acquisition_adapter.py",
+    "impact_status": "incomplete",
+    "native_queries_attempted": 19,
+    "repository_files": 3088,
+    "structural_source": "module:analysis.acquisition_adapter",
+    "structural_target": "module:research.evidence"
+  }
+}

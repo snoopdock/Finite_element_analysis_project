@@ -644,3 +644,8 @@ Run 52411182545 validated the C09.5 blocked decision at 69419cb1fe53 with 3,837 
 ## NX2 — Bounded NetworkX candidate
 
 NX1 runs 52433952845 and 52434023287 passed. Manual validation passed 3,837 targeted and 60 engine tests. NX2 candidate validation pending. [Report](AE-46-S1.61-NX2-Bounded-NetworkX-Candidate.md). Authority remains on hold.
+
+
+## NX3 — Independent NetworkX confirmation
+
+NX2 runs 52439602124 and 52439681899 passed at cd6fc300f3e4. All 294 lookups exercised the candidate. Manual validation passed 3,837 targeted and 60 engine tests. [Report](AE-46-S1.62-NX3-NetworkX-Independent-Confirmation.md). Authority remains on hold.
