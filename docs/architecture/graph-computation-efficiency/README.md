@@ -2,7 +2,7 @@
 
 GCE studies how much work one graph operation causes across consumers, storage, verification and native libraries. The goal is to make local work scale with the information requested while preserving graph identity, evidence and publication rules.
 
-**Current state** — GCE.2 baseline accepted for its measured scope. [GCE.3 snapshot ownership](snapshot-protocol.md) is under independent qualification. Production remains on hold.
+**Current state** — GCE.3 snapshot isolation accepted for its measured scope. [GCE.4 query session reuse](session-protocol.md) is under independent qualification. Production remains on hold.
 
 - [GCE.1 findings and evidence boundaries](../../audit-engine/AE-46-S1.63-GCE1-Cross-Engine-Census.md)
 - [Literature, design choices and limitations](literature.md)
@@ -27,7 +27,7 @@ Reuse the [graph evolution foundation](../G3.2.0_graph_evolution_foundation.md) 
 | GCE.6 | Evaluate version deltas and conservative invalidation against full reconstruction. | Compare insertions, deletions, metadata and relationship changes, dependency drift, stale versions and uncertain update history. Require safe rebuild on uncertainty. |
 | GCE.7 | Repeat on independent runners and representative source graphs. Decide adoption per mechanism. | Reconcile correctness, operation counts, elapsed time, memory, fallbacks and rollback. Publish accept, defer or reject decisions with evidence. |
 
-Only GCE.3 is active. A failed gate returns to that stage for correction. No subsequent stage inherits performance credit from an earlier fixture. The existing 600-second campaign bound and separate 480-second robustness indicator remain unchanged.
+Only GCE.4 is active. A failed gate returns to that stage for correction. No subsequent stage inherits performance credit from an earlier fixture. The existing 600-second campaign bound and separate 480-second robustness indicator remain unchanged.
 
 ## Principles for future experiments
 

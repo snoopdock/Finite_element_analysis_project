@@ -664,3 +664,8 @@ Runs 52457001255 and 52457060134 passed at 4f240b20ecf5. The census covered 1,47
 ## GCE.3 — Snapshot ownership and immutability
 
 Runs 52462774027 and 52460536700 passed on c31cf14c4877. Both seeds matched the GCE.2 oracle across 432 walks and 252 incidence comparisons. GCE.3 awaits hosted validation. [Report](AE-46-S1.65-GCE3-Snapshot-Ownership.md). Authority remains on hold.
+
+
+## GCE.4 — Query session reuse
+
+Runs 52464496000 and 52464602492 passed on b18dc820f6fe. Both seeds matched GCE.3 across 36 walks and 54 refusals. GCE.4 awaits hosted validation. [Report](AE-46-S1.66-GCE4-Query-Session-Reuse.md). Authority remains on hold.

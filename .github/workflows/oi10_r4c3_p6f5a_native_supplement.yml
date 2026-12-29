@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Choose GCE.3 snapshot, GCE.2 index or a prior mode
+        description: Choose GCE.4 session, GCE.3 snapshot or a prior mode
         required: false
         type: choice
-        default: snapshot
-        options: [snapshot, index, census, confirm, candidate, profile, qualification]
+        default: session
+        options: [session, snapshot, index, census, confirm, candidate, profile, qualification]
 
 permissions:
   contents: read
@@ -1785,7 +1785,7 @@ jobs:
 
   gce-snapshot:
     name: GCE.3 / snapshot isolation and retention ${{ matrix.seed }}
-    if: inputs.mode == 'snapshot' || inputs.mode == ''
+    if: inputs.mode == 'snapshot'
     strategy:
       fail-fast: false
       matrix:
@@ -1844,5 +1844,70 @@ jobs:
         if: always()
         with:
           name: gce3-snapshot-${{ matrix.seed }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+
+  gce-session:
+    name: GCE.4 / query session reuse ${{ matrix.seed }}
+    if: inputs.mode == 'session' || inputs.mode == ''
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [17, 83]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONHASHSEED: ${{ matrix.seed }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b18dc820f6fe979d7e693f994c4c05b11c526eb0
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: proposal
+          persist-credentials: false
+          sparse-checkout: docs/architecture/graph-computation-efficiency
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the isolated candidate against the frozen model
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+          mkdir results
+          cd source
+          git rev-parse HEAD HEAD^{tree} > ../results/source.txt
+          test "$(git rev-parse HEAD^{tree})" = acc5e7db6836a95d8cbde1acf5fd2196da4b0a99
+          echo "$GITHUB_SHA" > ../results/dispatcher.txt
+          python -m pip install -r requirements.txt 'jsonschema>=4.20,<5'
+          python -m pip freeze --all > ../results/dependencies.txt
+          dir=../proposal/docs/architecture/graph-computation-efficiency
+          doc="$dir/session-protocol.md"
+          cp "$dir/session.patch" ../results/session.patch
+          echo "f24e87d86cdfa8a7946f691ec2256c6a8b95d397d3f2021eaad02add907cee71  $doc" | sha256sum -c -
+          echo "0e9a5d060654f900a4da5a801851a1ac53d83283237bac4a7e5440d28a8f141f  ../results/session.patch" | sha256sum -c -
+          sed -n '/^```python$/,/^```$/p' "$doc" | sed '1d;$d' > ../results/test.py
+          echo "9f76bf5551226a77594e90fa0e7d94a3ff68fb4d72fddfa96d6809bd8900f4e5  ../results/test.py" | sha256sum -c -
+          cp docs/architecture/graph-computation-efficiency/index.patch ../results/index.patch
+          cp docs/architecture/graph-computation-efficiency/snapshot.patch ../results/snapshot.patch
+          mkdir "$RUNNER_TEMP/gce4"
+          (cd "$RUNNER_TEMP/gce4" && git apply "$GITHUB_WORKSPACE/results/index.patch" "$GITHUB_WORKSPACE/results/snapshot.patch" "$GITHUB_WORKSPACE/results/session.patch")
+          export SNAPSHOT_DIR="$RUNNER_TEMP/gce4"
+          timeout 600 python -B -c "$(cat ../results/test.py)" | tee ../results/session.json
+          python -m json.tool ../results/session.json >/dev/null
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Checksum available evidence
+        if: always()
+        run: |
+          cd results
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gce4-session-${{ matrix.seed }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: error

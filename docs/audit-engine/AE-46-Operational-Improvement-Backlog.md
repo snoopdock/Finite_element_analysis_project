@@ -2654,3 +2654,8 @@ OI-10 / GCE.2 compares lookup work, storage, occurrence identity and traversal p
 ## GCE.3 — Snapshot ownership and immutability
 
 OI-10 / GCE.3 retains the full source check before current use. No concurrency or publication credit. GCE.4 session reuse depends on qualification. [Report](AE-46-S1.65-GCE3-Snapshot-Ownership.md). Authority remains on hold.
+
+
+## GCE.4 — Query session reuse
+
+OI-10 / GCE.4 retains typed boundary checks and analyzer fingerprints. Native adapters remain pending GCE.5. [Report](AE-46-S1.66-GCE4-Query-Session-Reuse.md). Authority remains on hold.

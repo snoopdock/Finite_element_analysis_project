@@ -3073,3 +3073,8 @@ GCE.1 baseline reconciled. GCE.2 tests a detached node and bidirectional edge oc
 ## GCE.3 — Snapshot ownership and immutability
 
 GCE.2 isolated indexing passed. GCE.3 qualifies immutable reader generations, typed payloads, stale-source rejection and cleanup. [Report](AE-46-S1.65-GCE3-Snapshot-Ownership.md). Authority remains on hold.
+
+
+## GCE.4 — Query session reuse
+
+GCE.3 snapshot controls passed. GCE.4 tests reuse across real impact walks in isolation. [Report](AE-46-S1.66-GCE4-Query-Session-Reuse.md). Authority remains on hold.
