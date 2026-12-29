@@ -2629,3 +2629,8 @@ OI-10 / C09 remains open. Address repeated source witness work in NetworkX, qual
 ## NX1 — NetworkX workload profiling
 
 OI-10 NetworkX full repository measurement pending. Keep 52 native and 1,125 structural outcomes open. [Report](AE-46-S1.60-NX1-NetworkX-Workload-Profiling.md). Authority remains on hold.
+
+
+## NX2 — Bounded NetworkX candidate
+
+OI-10 NetworkX correction under evaluation. Retain all 52 native and 1,125 structural exceptions and the NetworkX qualification item. [Report](AE-46-S1.61-NX2-Bounded-NetworkX-Candidate.md). Authority remains on hold.

@@ -639,3 +639,8 @@ Manual 52370897730 passed 3,837 targeted and 60 engine tests. 52370821439 passed
 ## NX1 — NetworkX workload profiling
 
 Run 52411182545 validated the C09.5 blocked decision at 69419cb1fe53 with 3,837 targeted and 60 engine passes. [Report](AE-46-S1.60-NX1-NetworkX-Workload-Profiling.md). Authority remains on hold.
+
+
+## NX2 — Bounded NetworkX candidate
+
+NX1 runs 52433952845 and 52434023287 passed. Manual validation passed 3,837 targeted and 60 engine tests. NX2 candidate validation pending. [Report](AE-46-S1.61-NX2-Bounded-NetworkX-Candidate.md). Authority remains on hold.

@@ -3048,3 +3048,8 @@ C09.5 concludes the five-step review with acceptance BLOCKED. C09.4 passed its b
 ## NX1 — NetworkX workload profiling
 
 NX1 profiles the frozen workload before NX2 bounded repair and NX3 independent confirmation. C09 stays blocked. [Report](AE-46-S1.60-NX1-NetworkX-Workload-Profiling.md). Authority remains on hold.
+
+
+## NX2 — Bounded NetworkX candidate
+
+NX1 measured 592.303 seconds. NX2 introduces a bounded walk candidate. NX3 independent confirmation remains pending. [Report](AE-46-S1.61-NX2-Bounded-NetworkX-Candidate.md). Authority remains on hold.

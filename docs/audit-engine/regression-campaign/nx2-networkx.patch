@@ -1,0 +1,109 @@
+--- a/audit_engine/semantic_audit/graph/backend/networkx_traversal.py
++++ b/audit_engine/semantic_audit/graph/backend/networkx_traversal.py
+@@ -122,6 +122,48 @@
+ 
+ 
+ # End P6f.3 compatibility facade.
++
++
++# NX2: the proof is scoped to one synchronous native walk. No receiver
++# cache survives return, error, nested traversal or a subsequent query.
++from contextvars import ContextVar
++from audit_engine.semantic_audit.graph.backend.networkx_adapter import NetworkXAdapter
++
++_walk_scope = ContextVar("networkx_verified_walk", default=None)
++_original_lookup = NetworkXAdapter.iter_adjacent_edge_occurrences
++_original_record = NetworkXAdapter._edge_record
++_original_matches = _p6e_matches
++_diagnostic_counts = None
++
++
++class _WalkScope:
++    def __init__(self, engine):
++        self.engine = engine
++        self.witness = engine._p6e_witness
++        self.adapter = engine.adapter
++        self.graph = engine.graph
++        self.caller = engine._caller_graph
++        self.outgoing = {}
++        self.active = True
++
++    def covers(self, engine, outgoing):
++        return (self.active and self.engine is engine and outgoing is self.outgoing
++                and self.witness is engine._p6e_witness and self.adapter is engine.adapter
++                and self.graph is engine.graph and self.caller is engine._caller_graph
++                and engine._can_batch_checks())
++
++
++def _ordinary_walk(args, kwargs):
++    if len(args) != 1 or type(args[0]) is not str:
++        return False
++    if type(kwargs.get("direction", "outgoing")) not in (str, TraversalDirection):
++        return False
++    if any(type(kwargs.get(k)) not in (int, type(None))
++           for k in ("max_depth", "max_steps", "max_visited_nodes")):
++        return False
++    relations = kwargs.get("relation_types")
++    return relations is None or (type(relations) in (tuple, list, set, frozenset)
++                                 and all(type(r) is str for r in relations))
+ 
+ 
+ class NetworkXGraphTraversalEngine(GraphTraversalEngine):
+@@ -273,8 +315,23 @@
+         """Audit the full projection, then traverse native local adjacency."""
+         self._verify_projection()
+         self._assert_source_unchanged("canonical_graph_changed_after_networkx_projection")
++        scope = _walk_scope.get()
++        if scope is not None and scope.active and scope.engine is self:
++            return scope.outgoing, {}
+         return {}, {}
+ 
++    def _can_batch_checks(self):
++        if (type(self) is not NetworkXGraphTraversalEngine or not _binding_policy(self)
++                or self.verify_parity is not True or self._p6e_witness is None
++                or _p6e_matches is not _original_matches or not _p6e_original_bindings()
++                or type(self.adapter) is not NetworkXAdapter
++                or type(self.native_graph) is not nx.MultiDiGraph
++                or self.adapter.graph is not self.native_graph):
++            return False
++        return (NetworkXAdapter.iter_adjacent_edge_occurrences is _original_lookup
++                and NetworkXAdapter._edge_record is _original_record
++                and "iter_adjacent_edge_occurrences" not in vars(self.adapter)
++                and "_edge_record" not in vars(self.adapter))
+ 
+     def _candidate_edges(
+         self,
+@@ -286,7 +343,12 @@
+         incoming: dict[str, list[SemanticEdge]],
+     ) -> list[tuple[SemanticEdge, str]]:
+         """Use the adapter's typed native local-adjacency contract only."""
+-        self._assert_source_unchanged("canonical_graph_changed_after_networkx_projection")
++        scope = _walk_scope.get()
++        covered = scope is not None and scope.covers(self, outgoing)
++        if _diagnostic_counts is not None:
++            _diagnostic_counts["covered" if covered else "fallback"] += 1
++        if not covered:
++            self._assert_source_unchanged("canonical_graph_changed_after_networkx_projection")
+         if node_id not in self.native_graph:
+             raise BackendProjectionError("networkx_projection_node_missing_during_query")
+         canonical_node = self.graph.get_node(node_id)
+@@ -417,7 +479,18 @@
+         }
+         try:
+             self._assert_source_unchanged("canonical_graph_changed_after_networkx_projection")
+-            result = super().walk(*args, **kwargs)
++            # Scope only the native traversal. Keep both full projection
++            # audits, local occurrence validation and all publication guards.
++            scope = None
++            if _ordinary_walk(args, kwargs) and self._can_batch_checks():
++                scope = _WalkScope(self)
++            token = _walk_scope.set(scope)
++            try:
++                result = super().walk(*args, **kwargs)
++            finally:
++                if scope is not None:
++                    scope.active = False
++                _walk_scope.reset(token)
+             self._assert_source_unchanged("canonical_graph_changed_during_networkx_query")
+             if self.verify_parity:
+                 reference = GraphTraversalEngine(self.graph).walk(*args, **kwargs)
