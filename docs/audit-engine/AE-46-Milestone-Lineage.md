@@ -634,3 +634,8 @@ Run 52324552668 failed one of 3,837 targeted tests. The extra identity was the s
 ## C09.5 — Integrated acceptance blocked
 
 Manual 52370897730 passed 3,837 targeted and 60 engine tests. 52370821439 passed 15 of 16 jobs, including 61 corrected public checks and 402 interaction executions. The frozen NetworkX case timed out again. [Report](AE-46-S1.59-C09-Final-Decision-52370821439.md). Authority remains on hold.
+
+
+## NX1 — NetworkX workload profiling
+
+Run 52411182545 validated the C09.5 blocked decision at 69419cb1fe53 with 3,837 targeted and 60 engine passes. [Report](AE-46-S1.60-NX1-NetworkX-Workload-Profiling.md). Authority remains on hold.

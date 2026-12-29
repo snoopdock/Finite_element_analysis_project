@@ -3043,3 +3043,8 @@ C09.1 accepted. C09.2 and C09.3 measured on 99677ffe1a36. C09.4 compares ten mod
 ## C09.5 — Integrated acceptance blocked
 
 C09.5 concludes the five-step review with acceptance BLOCKED. C09.4 passed its bounded sample. Keep P10 closed within scope and retain production HOLD. [Report](AE-46-S1.59-C09-Final-Decision-52370821439.md). Authority remains on hold.
+
+
+## NX1 — NetworkX workload profiling
+
+NX1 profiles the frozen workload before NX2 bounded repair and NX3 independent confirmation. C09 stays blocked. [Report](AE-46-S1.60-NX1-NetworkX-Workload-Profiling.md). Authority remains on hold.
