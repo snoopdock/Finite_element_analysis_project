@@ -3103,3 +3103,8 @@ The seven GCE experiments are complete. Qualify prepared sessions first. Keep na
 ## GCE-A1 — Public session qualification
 
 GCE adoption 1/3 tests the public service against an independent unmodified checkout. Lifecycle and worker decisions remain pending. [Report](AE-46-S1.71-GCE-A1-Public-Session-Qualification.md). Authority remains on hold.
+
+
+## GCE-A2 lifecycle and cost
+
+A1 accepted. A2 combines lifecycle, allocation, fault recovery, controlled overlap, native parity and public cost. A3 requires live workers, real consumers, regression and adoption review. A4 is conditional on explicit production approval and rollback testing. [Report](AE-46-S1.72-GCE-A2-Lifecycle-and-Cost.md). Authority remains on hold.

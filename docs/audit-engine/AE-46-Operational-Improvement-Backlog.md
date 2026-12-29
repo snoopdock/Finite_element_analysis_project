@@ -2684,3 +2684,8 @@ OI-10 remains open. Address snapshot admission limits, retained memory, duplicat
 ## GCE-A1 — Public session qualification
 
 OI-10 / GCE-A1 preserves admission budgets and the existing reference route. Retained memory, other capacity refusals, concurrency and worker qualification remain open. [Report](AE-46-S1.71-GCE-A1-Public-Session-Qualification.md). Authority remains on hold.
+
+
+## GCE-A2 lifecycle and cost
+
+OI-10 remains open. Check publication atomicity, payload limits, retained native storage and full service costs. Track the slower validation separately. Preserve OI-12 and the C09 block. [Report](AE-46-S1.72-GCE-A2-Lifecycle-and-Cost.md). Authority remains on hold.

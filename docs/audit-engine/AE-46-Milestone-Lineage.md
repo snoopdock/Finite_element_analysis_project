@@ -694,3 +694,8 @@ Runs 52502956835 and 52503047696 at 4f074a543f97 passed. Five of 46 workloads me
 ## GCE-A1 — Public session qualification
 
 Manual run 52508224630 passed consolidation at b3a673f1ffa3. GCE-A1 has local public service evidence and awaits hosted validation. [Report](AE-46-S1.71-GCE-A1-Public-Session-Qualification.md). Authority remains on hold.
+
+
+## GCE-A2 lifecycle and cost
+
+Runs 52512594366 and 52512686901 accepted ed6ad29533c6. Both A1 receipts reproduced exactly. A2 awaits both hosted seeds and G3.0.115. [Report](AE-46-S1.72-GCE-A2-Lifecycle-and-Cost.md). Authority remains on hold.
