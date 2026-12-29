@@ -2649,3 +2649,8 @@ OI-10 / GCE.1 tracks linear identity searches, repeated verification, projection
 ## GCE.2 — Canonical graph indexing
 
 OI-10 / GCE.2 compares lookup work, storage, occurrence identity and traversal parity. Source ownership, mutation handling and publication remain separate gates. [Report](AE-46-S1.64-GCE2-Canonical-Graph-Indexing.md). Authority remains on hold.
+
+
+## GCE.3 — Snapshot ownership and immutability
+
+OI-10 / GCE.3 retains the full source check before current use. No concurrency or publication credit. GCE.4 session reuse depends on qualification. [Report](AE-46-S1.65-GCE3-Snapshot-Ownership.md). Authority remains on hold.

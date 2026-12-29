@@ -3068,3 +3068,8 @@ Start the seven-stage [Graph Computation Efficiency programme](../architecture/g
 ## GCE.2 — Canonical graph indexing
 
 GCE.1 baseline reconciled. GCE.2 tests a detached node and bidirectional edge occurrence index. Production unchanged. [Report](AE-46-S1.64-GCE2-Canonical-Graph-Indexing.md). Authority remains on hold.
+
+
+## GCE.3 — Snapshot ownership and immutability
+
+GCE.2 isolated indexing passed. GCE.3 qualifies immutable reader generations, typed payloads, stale-source rejection and cleanup. [Report](AE-46-S1.65-GCE3-Snapshot-Ownership.md). Authority remains on hold.

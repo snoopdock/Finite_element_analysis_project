@@ -1,0 +1,141 @@
+--- /dev/null
++++ b/owned_snapshot.py
+@@ -0,0 +1,138 @@
++"""Experimental single-writer snapshots. Caller must stabilize input during capture and checks."""
++from dataclasses import dataclass
++from types import MappingProxyType
++from graph_engine.model.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge
++from graph_engine.model.snapshot_integrity import plain_payload, UNSUPPORTED, freeze_ordered, equal_ordered
++from ordered_index import OrderedIndex
++
++_TO_DICT = SemanticGraph.to_dict
++
++
++class UnsupportedPayload(ValueError):
++    """No fast-path credit. The caller must reject or use its existing verifier."""
++
++
++class StaleSnapshot(RuntimeError):
++    pass
++
++
++def _payload(graph):
++    data = plain_payload(graph, _TO_DICT)
++    if data is UNSUPPORTED:
++        raise UnsupportedPayload("ordinary semantic records required")
++    for group in data.values():
++        for row in group:
++            if type(row["attributes"]) is not dict or type(row["metadata"]) is not dict:
++                raise UnsupportedPayload("mapping fields required")
++    return data
++
++
++def _thaw(pair):
++    kind, value = pair
++    if kind is dict:
++        return {key: _thaw(child) for key,child in value}
++    if kind is list:
++        return [_thaw(child) for child in value]
++    if kind is float:
++        return float.fromhex(value)
++    return value
++
++
++def _node(row):
++    x = _thaw(row)
++    return SemanticNode(x["id"], x["type"], x["attributes"], x["metadata"])
++
++
++def _edge(row):
++    x = _thaw(row)
++    return SemanticEdge(x["source"], x["target"], x["relation"], x["attributes"], x["metadata"])
++
++
++@dataclass(frozen=True, slots=True, eq=False, weakref_slot=True)
++class Snapshot:
++    generation: int
++    _ordered: tuple
++    _nodes: tuple
++    _edges: tuple
++    _positions: MappingProxyType
++    _adjacency: MappingProxyType
++
++    def get_node(self, key):
++        pos = self._positions.get(key)
++        return None if pos is None else _node(self._nodes[pos])
++
++    def has_node(self, key):
++        return key in self._positions
++
++    def incident(self, key, direction):
++        if direction not in ("outgoing","incoming","both"):
++            raise ValueError("invalid direction")
++        return self._adjacency.get((key,direction), ())
++
++    def occurrence(self, ordinal):
++        if type(ordinal) is not int or not 0 <= ordinal < len(self._edges):
++            raise IndexError("invalid edge occurrence")
++        return _edge(self._edges[ordinal])
++
++    def export(self):
++        return SemanticGraph([_node(r) for r in self._nodes], [_edge(r) for r in self._edges])
++
++    def matches(self, graph):
++        try:
++            return equal_ordered(_payload(graph), self._ordered)
++        except (ValueError,TypeError,AttributeError,RecursionError):
++            return False
++
++
++def _capture(graph, generation):
++    try:
++        witness = freeze_ordered(_payload(graph))
++    except (ValueError,TypeError,AttributeError,RecursionError) as error:
++        raise UnsupportedPayload("cannot freeze ordered payload") from error
++    fields = dict(witness[1])
++    nodes, edges = fields["nodes"][1], fields["edges"][1]
++    # Build from the witness, never from a second reading of caller-owned lists.
++    index = OrderedIndex(map(_node,nodes), map(_edge,edges))
++    positions = {dict(row[1])["id"][1]: i for i,row in enumerate(nodes)}
++    adjacency = {(key,d): index.incident(key,d) for key in positions
++                 for d in ("outgoing","incoming","both")}
++    snapshot = Snapshot(generation,witness,nodes,edges,
++                        MappingProxyType(positions),MappingProxyType(adjacency))
++    if not snapshot.matches(graph):
++        raise StaleSnapshot("source changed during capture")
++    return snapshot
++
++
++class SnapshotOwner:
++    """Single writer. Older generations live only as long as readers retain them."""
++    __slots__ = ("_state","_last")
++
++    def __init__(self):
++        self._state = None
++        self._last = 0
++
++    @property
++    def current(self):
++        return self._state[0] if self._state is not None else None
++
++    def replace(self, graph, *, expected):
++        if self.current is not expected:
++            raise StaleSnapshot("unexpected predecessor")
++        candidate = _capture(graph, self._last+1)
++        if self.current is not expected:
++            raise StaleSnapshot("predecessor changed")
++        self._state = (candidate,graph)
++        self._last = candidate.generation
++        return candidate
++
++    def require_current(self, view):
++        if view is None or view is not self.current:
++            raise StaleSnapshot("foreign, retired or missing generation")
++        if not view.matches(self._state[1]):
++            raise StaleSnapshot("source drift")
++        return view
++
++    def retire(self, *, expected):
++        if expected is None or self.current is not expected:
++            raise StaleSnapshot("cannot retire")
++        self._state = None
