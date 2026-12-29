@@ -3123,3 +3123,8 @@ GCE-A3 accepted. Close the assessment and retain ordinary routes. A4 is unnecess
 ## C09-R1 structural reconciliation
 
 R1 maps 23 structural modules to current controls. R2 covers historical native identities and the original NetworkX campaign. R3 reconciles remaining gaps and decides integrated acceptance. [Case analysis](AE-46-S1.75-C09-R1-Structural-Reconciliation.md). Authority remains on hold.
+
+
+## C09-R2 native and NetworkX qualification
+
+R1 controls accepted. R2 tests 52 historical native IDs on two compatible routes and repeats the original frozen NetworkX case. R3 must review results and structural gaps before deciding acceptance. [Protocol](AE-46-S1.76-C09-R2-Native-and-NetworkX.md). Authority remains on hold.

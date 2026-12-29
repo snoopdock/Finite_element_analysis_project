@@ -714,3 +714,8 @@ Runs 52536618950 and 52536720071 accepted 254c7746f85a. Ten native jobs reconcil
 ## C09-R1 structural reconciliation
 
 Run 52541215059 accepted GCE closure at 0960fba4a423. R1 builds on 11a78e9e46b8. The 1,125 historical identities receive no new pass credit. [Case analysis](AE-46-S1.75-C09-R1-Structural-Reconciliation.md). Authority remains on hold.
+
+
+## C09-R2 native and NetworkX qualification
+
+Manual validation 52564166343 accepted 8cd0905e10fd. All 272 current R1 controls passed. R2 preserves the historical source and separately qualifies the current runtime. [Protocol](AE-46-S1.76-C09-R2-Native-and-NetworkX.md). Authority remains on hold.

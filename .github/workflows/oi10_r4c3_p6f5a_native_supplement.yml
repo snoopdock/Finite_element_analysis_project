@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Choose GCE-A3 consumers, GCE-A2 lifecycle or a prior mode
+        description: Choose C09-R2, GCE-A3 consumers or a prior mode
         required: false
         type: choice
-        default: consumers
-        options: [consumers, lifecycle, boundary, assessment, adapters, session, snapshot, index, census, confirm, candidate, profile, qualification]
+        default: c09-r2
+        options: [c09-r2, consumers, lifecycle, boundary, assessment, adapters, session, snapshot, index, census, confirm, candidate, profile, qualification]
 
 permissions:
   contents: read
@@ -2457,7 +2457,7 @@ jobs:
 
   gce-consumers:
     name: GCE-A3 / consumers ${{ matrix.route }} ${{ matrix.seed }}
-    if: inputs.mode == 'consumers' || inputs.mode == ''
+    if: inputs.mode == 'consumers'
     strategy:
       fail-fast: false
       matrix:
@@ -2612,3 +2612,185 @@ jobs:
           assert seen==expected and len(signatures)==1
           print("Ten reports agree. Retain ordinary routes. Manual regression required.")
           PY
+
+  c09-r2-native:
+    name: C09-R2 / native ${{ matrix.route }}
+    if: inputs.mode == 'c09-r2' || inputs.mode == ''
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [graph-tool, snap]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CONDA_OVERRIDE_ARCHSPEC: x86_64
+      ROUTE: ${{ matrix.route }}
+      AE32C_SNAP_WORKER_IMAGE: ae46-gce7:ci
+      PYTHONHASHSEED: '17'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8cd0905e10fddc981a13c1479364f7a245a1644c
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: proposal
+          persist-credentials: false
+          sparse-checkout: docs/audit-engine
+      - uses: actions/setup-python@v5
+        if: matrix.route != 'graph-tool'
+        with:
+          python-version: '3.11'
+      - uses: mamba-org/setup-micromamba@v2
+        if: matrix.route == 'graph-tool'
+        with:
+          environment-file: source/.github/environments/e85-graph-tool.yml
+          environment-name: gce7
+          cache-environment: false
+          init-shell: bash
+      - name: Record environment and verify frozen source
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+          mkdir results
+          cd source
+          git rev-parse HEAD HEAD^{tree} > ../results/source.txt
+          test "$(git rev-parse HEAD^{tree})" = a1566d9190801a1fb74a462c5e274ada41be3047
+          echo "$GITHUB_SHA" > ../results/dispatcher.txt
+          if [[ "$ROUTE" == graph-tool ]]; then
+            micromamba install -y -n gce7 -c conda-forge 'graph-tool-base=3.9=py311*_100' pip jsonschema 'cryptography>=44,<47'
+            micromamba list --explicit -n gce7 > ../results/dependencies.txt
+            test "$CONDA_OVERRIDE_ARCHSPEC" = x86_64
+            package="$(grep '/graph-tool-base-' ../results/dependencies.txt)"
+            [[ "$package" =~ ^https://conda\.anaconda\.org/conda-forge/linux-64/graph-tool-base-3\.9-py311[a-zA-Z0-9]+_100\.conda$ ]]
+            echo "$package" > ../results/graph-tool-build.txt
+            micromamba run -n gce7 python -c 'import sys;print(sys.executable)' > ../results/python.txt
+          else
+            python -m pip install -r requirements.txt 'jsonschema>=4.20,<5'
+            python -m pip freeze --all > ../results/dependencies.txt
+          fi
+      - name: Build isolated SNAP worker
+        if: matrix.route == 'snap'
+        run: |
+          set -euo pipefail
+          cd source
+          dir="$(mktemp -d)"
+          for p in .github/snap-worker/Dockerfile .github/environments/e85-snap-python39-requirements.txt tools/snap_worker.py; do
+            install -D "$p" "$dir/$p"
+          done
+          docker build --pull --file "$dir/.github/snap-worker/Dockerfile" --tag "$AE32C_SNAP_WORKER_IMAGE" "$dir"
+          image="$(docker image inspect "$AE32C_SNAP_WORKER_IMAGE" --format '{{.Id}}')"
+          [[ "$image" =~ ^sha256:[a-f0-9]{64}$ ]]
+          echo "AE32C_SNAP_WORKER_IMAGE_ID=$image" >> "$GITHUB_ENV"
+          echo "$image" > ../results/image.txt
+      - name: Verify the R2 plan and run isolated native successors
+        run: |
+          set -euo pipefail
+          if [[ "$ROUTE" == graph-tool ]]; then
+            export PATH="$(dirname "$(cat results/python.txt)"):$PATH"
+          fi
+          python -m pip install 'setuptools>=61' wheel
+          python -m pip freeze --all > results/pip-final.txt
+          export AE46_F2K6D1_BACKEND="$ROUTE"
+          export AE46_SOURCE_SHA="$(git -C source rev-parse HEAD)"
+          echo "e93bb3fcba77b79edbac78cc6b2088481830932250cec70851d635c516d146d8  proposal/docs/audit-engine/AE-46-S1.76-C09-R2-Native-and-NetworkX.md" | sha256sum -c -
+          sed -n '/^```python$/,/^```$/p' proposal/docs/audit-engine/AE-46-S1.76-C09-R2-Native-and-NetworkX.md | sed '1d;$d' > results/probe.py
+          python - <<'PY'
+          import json,pathlib
+          plan=json.loads(pathlib.Path("proposal/docs/audit-engine/AE-46-S1.76-C09-R2-Native-and-NetworkX.json").read_bytes())["plan"]
+          pathlib.Path("results/plan.json").write_text(json.dumps(plan,sort_keys=True,indent=2)+"\n")
+          PY
+          echo "2f74dee03d01866f4545b3089db1dfeca0247f9f2f6596ed28c230eb57b415f7  results/plan.json" | sha256sum -c -
+          echo "b27a38e901c56cc3e64a8e84dfc592ee6a0e3fa9be3f7e4030f21412f0bec709  results/probe.py" | sha256sum -c -
+          trial="$RUNNER_TEMP/c09-r2-$ROUTE"
+          git -C source worktree add --detach "$trial" HEAD
+          trap 'git -C "$GITHUB_WORKSPACE/source" worktree remove --force "$trial"' EXIT
+          (cd "$trial" && python -B "$GITHUB_WORKSPACE/results/probe.py") 2>&1 | tee results/execution.log
+          test -z "$(git -C source status --porcelain --untracked-files=no)"
+      - name: Confirm SNAP cleanup
+        if: always() && matrix.route == 'snap' && env.AE32C_SNAP_WORKER_IMAGE_ID != ''
+        run: |
+          set -euo pipefail
+          ids="$(docker ps -aq --filter "ancestor=$AE32C_SNAP_WORKER_IMAGE_ID")"
+          if [[ -n "$ids" ]]; then
+            docker rm -f $ids
+            exit 1
+          fi
+      - name: Checksum available evidence
+        if: always()
+        run: |
+          cd results
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c09-r2-${{ matrix.route }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+
+  c09-r2-networkx:
+    if: inputs.mode == 'c09-r2' || inputs.mode == ''
+    name: C09-R2 / original NetworkX workload
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 99677ffe1a36608a932f4155f3c8b884905c118b
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Repeat the same case under the original 600 second limit
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+          cd source
+          test "$(git rev-parse HEAD)" = 99677ffe1a36608a932f4155f3c8b884905c118b
+          test "$(git rev-parse HEAD^{tree})" = 06ec11a4aff48e041f5cefd10e8a1176fc10407f
+          git rev-parse HEAD HEAD^{tree} > ../results/source.txt
+          python -m pip install -r requirements.txt 'jsonschema>=4.20,<5'
+          python -m pip freeze --all > ../results/dependencies.txt
+          test -z "$(git status --porcelain --untracked-files=no)"
+          python - <<'PY'
+          import json, os, pathlib, sys, xml.etree.ElementTree as ET
+          sys.path.insert(0,"docs/audit-engine/regression-campaign")
+          from run_p6_batch import run_command
+          node = "tests/semantic_graph/test_m74_full_repository_task_campaign.py::test_m74_full_repository_source_derived_task_campaign[networkx]"
+          root = pathlib.Path.cwd()
+          out = root.parent/"results"
+          cmd = [sys.executable,"-m","pytest",node]
+          collect = run_command(cmd+["--collect-only","-q"],root,out/"collection.log",180)
+          if collect["status"]!="passed" or (out/"collection.log").read_text().splitlines().count(node)!=1:
+              raise RuntimeError("unexpected selection")
+          result = run_command(cmd+["-o","faulthandler_timeout=60","-s","-vv","-ra","--tb=short","--durations=20",
+              "-o","junit_family=xunit1","--junitxml",str(out/"results.xml")],root,out/"execution.log",600)
+          (out/"execution.json").write_text(json.dumps(dict(result,case=node,dispatcher=os.environ["GITHUB_SHA"],
+              run=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"])))
+          print(result)
+          if result["status"]!="passed":
+              raise RuntimeError(result["status"])
+          case, = ET.parse(out/"results.xml").iter("testcase")
+          if case.get("name") != node.split("::")[1] or any(case.find(k) is not None for k in ("skipped","error","failure")):
+              raise RuntimeError("NetworkX did not pass")
+          PY
+      - name: Verify source and checksum evidence
+        if: always()
+        run: |
+          test -z "$(git -C source status --porcelain --untracked-files=no)"
+          cd results
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c09-r2-networkx-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+
