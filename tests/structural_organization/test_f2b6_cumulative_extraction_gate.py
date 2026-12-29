@@ -3697,7 +3697,19 @@ def r4_2a_inverse_engine(raw):
     return restored
 
 
+OI10_GCE_DOC = 'docs/audit-engine/AE-46-Operational-Improvement-Backlog.md'
+OI10_GCE_ORIGINALS = {'tests/structural_organization/test_f2b6_cumulative_extraction_gate.py': 'feaec6b69d88624066fbef8caedf35f76541cff8', 'docs/audit-engine/AE-46-Operational-Improvement-Backlog.md': 'a199b7c714cc75a3bdd4282797e348962b9e391d'}
+
+
+def gce_end_backlog_predecessor(rows):
+    assert dict((p,h) for p,_,h in rows)[OI10_GCE_DOC] == '81d58b0094d4d39c140c8a6ab7003736c2db9a4b'
+    restored = restore_rows(rows, OI10_GCE_ORIGINALS, set())
+    assert git_tree(restored) == "4136f5e1ff0c27919f7e7c406a122544646991d7"
+    return restored
+
+
 def gce_end_predecessor_rows(rows):
+    rows = gce_end_backlog_predecessor(rows)
     assert {p:h for p,mode,h in rows}.get(GCE_END_MANIFEST)==GCE_END_BLOB
     current = {p:h for p,_,h in rows}
     assert all(current.get(p) == h for p,h in {P10_7H_WORKFLOW:gce_end_manifest()["workflow"]}.items())
@@ -3717,6 +3729,10 @@ def gce_end_parent_doc(path,rows):
     n,old,tail=gce_end_manifest()["prefixes"][path]
     raw=(ROOT/path).read_bytes()
     assert blob_id(raw)=={p:h for p,mode,h in rows}[path]
+    if path == OI10_GCE_DOC:
+        assert hashlib.sha256(raw[788832:]).hexdigest() == "15eb5363f1a74bc16a04ff84a19491b0adeda365cfe2675031af8fe30a9c5e40"
+        raw = raw[:788832]
+        assert blob_id(raw) == OI10_GCE_ORIGINALS[path]
     assert hashlib.sha256(raw[:n]).hexdigest()==old and hashlib.sha256(raw[n:]).hexdigest()==tail
     assert blob_id(raw[:n])==GCE_END_ORIGINALS[path]
     return raw[:n]

@@ -2699,3 +2699,23 @@ OI-10 remains open. All complete A2 cases exceeded the Python peak limit. Requir
 ## GCE assessment closed
 
 OI-10 remains open for representation cost, publication atomicity and original NetworkX qualification. Keep OI-12 and C09 open. All 1,178 outstanding identities remain outside the latest targeted results. [Decision and module inventory](AE-46-S1.74-GCE-Assessment-Closure.md). Authority remains on hold.
+
+## OI-10 — Deferred GCE follow-up on time and memory complexity
+
+**Status** Open engineering work, deferred behind C09. The [GCE assessment](AE-46-S1.74-GCE-Assessment-Closure.md) closed with ordinary production routes retained. No production performance improvement was deployed. GCE-B is a possible future work plan. It has no activation authority and is not a prerequisite for C09.
+
+### Evidence to reproduce first
+
+- [A2 public service measurements](AE-46-S1.72-GCE-A2-Lifecycle-and-Cost.md) and [raw paired trials](AE-46-S1.73-GCE-A3-Consumer-and-Worker-Decision.json) from [52517855347](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52517855347). On 81 nodes, four repeated four-source requests took 53.6–54.0% less elapsed time with preparation, but peak traced Python allocation increased 30.6%. One single-source request took 54.4–56.8% longer and peaked 68.4% higher. No complete case passed both limits. Eight-source cases truncated. The 501-node case exercised fallback.
+- [A3 reconciliation](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52536618950/job/162543934863) verified five adapters at two seeds. Four varied requests reduced checked reads from 257 to 218 per job. The single-source request saved none. This is a work count, with no speed or memory claim. Controlled SNAP replacement passed. Mid-frame crashes remain untested.
+- [Consolidation](AE-46-S1.70-GCE-Consolidation-and-Selective-Adoption.md) covers incremental invalidation and repeated freezing when history is missing. Keep validation suite duration separate from application latency.
+
+### Restart sequence for the next complexity review
+
+1. Reproduce the [A2 protocol](../architecture/graph-computation-efficiency/lifecycle-protocol.md) and [A3 protocol](../architecture/graph-computation-efficiency/consumer-protocol.md) before changing code. Measure preparation, whole-graph comparisons, local walks, final checks, publication and teardown separately. Vary total nodes, edges and payload bytes at fixed reached neighborhood, then vary reached occurrences, depth, fan-out and reuse at fixed graph size. Record cold and warm time, operation counts, bytes copied, Python peak and retained allocations, native and worker RSS and RPC traffic. Report scaling separately from fixed-fixture ratios.
+2. Attribute overlapping lifetimes of caller graph, analysis copy, canonical bytes, decoded records and incidence index. Test a compact immutable owner with shared indexes only if measured duplication warrants it. Keep graph ownership neutral and audit admission and publication policy in the Audit Engine.
+3. Compare incremental invalidation with full rebuild on known edits, missing history and stale generations. Measure repeated encoding and freezing. Keep independent typed mutation checks, including unvisited edits, Boolean versus integer and signed zero. Prove atomicity between final validation and publication before concurrent use.
+4. Qualify explicit consumers and adapters independently. Preserve ordinary fallback for unsupported capacity, refuse integrity failures without writing or silently retrying, and invalidate worker state on restart. Require exact oracle agreement, rollback and historical regression.
+5. Seek separate production approval only for complete workloads meeting both existing screens on every runner. Median paired end-to-end time ratio must be at most 0.90 and maximum paired Python peak ratio at most 1.25. Require positive read savings in every native reuse trial. Keep existing representation and timeout limits. Verify improvement in the actual enabled consumer before claiming a production gain.
+
+C09 remains the next priority. Preserve its original NetworkX campaign, 52 historical native cases and 1,125 structural outcomes independently of this item.
