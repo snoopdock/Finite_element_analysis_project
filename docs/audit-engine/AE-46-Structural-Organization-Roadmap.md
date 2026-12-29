@@ -3093,3 +3093,8 @@ GCE.5a restores the generic graph-tool build constraint. GCE.6 qualification dep
 ## GCE.7 — Independent assessment
 
 GCE.5a and GCE.6 passed in isolation. GCE.7 tests repository import and ownership graphs on independent runners. [Report](AE-46-S1.69-GCE7-Independent-Assessment.md). Authority remains on hold.
+
+
+## GCE consolidation and selective adoption
+
+The seven GCE experiments are complete. Qualify prepared sessions first. Keep native caching and incremental repair disabled in production. [Report](AE-46-S1.70-GCE-Consolidation-and-Selective-Adoption.md). Authority remains on hold.

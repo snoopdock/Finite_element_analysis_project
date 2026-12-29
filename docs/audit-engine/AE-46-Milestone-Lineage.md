@@ -684,3 +684,8 @@ Runs 52471099679 and 52471247832 at d99f3e18d6ff produced eight adapter passes, 
 ## GCE.7 — Independent assessment
 
 Runs 52474429602 and 52474509712 at 9f08c0ade997 passed ten native jobs, two delta jobs and manual validation. GCE.7 awaits hosted assessment. [Report](AE-46-S1.69-GCE7-Independent-Assessment.md). Authority remains on hold.
+
+
+## GCE consolidation and selective adoption
+
+Runs 52502956835 and 52503047696 at 4f074a543f97 passed. Five of 46 workloads met the review criteria. Three complete warm cases advance to integration assessment. No production authorization. [Report](AE-46-S1.70-GCE-Consolidation-and-Selective-Adoption.md). Authority remains on hold.

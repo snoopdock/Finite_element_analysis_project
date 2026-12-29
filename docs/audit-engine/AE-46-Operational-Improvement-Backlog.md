@@ -2674,3 +2674,8 @@ OI-10 / GCE.5 remains open after two provisioning failures. GCE.6 retains full s
 ## GCE.7 — Independent assessment
 
 OI-10 / GCE.7 separates setup, reuse and fallback costs. Production remains deferred pending independent evidence. OI-12 remains open. [Report](AE-46-S1.69-GCE7-Independent-Assessment.md). Authority remains on hold.
+
+
+## GCE consolidation and selective adoption
+
+OI-10 remains open. Address snapshot admission limits, retained memory, duplicate freezing on unknown history and conditional SNAP reuse. Preserve OI-12 and the C09 block. [Report](AE-46-S1.70-GCE-Consolidation-and-Selective-Adoption.md). Authority remains on hold.

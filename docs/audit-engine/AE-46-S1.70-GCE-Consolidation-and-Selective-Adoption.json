@@ -1,0 +1,149 @@
+{
+  "accepted": {
+    "bundle_sha256": "c90f0500ad96e9c8dfeb76e31250d06fd727b94328f4f808e898c3b3613be37a",
+    "byte_size": 32673559,
+    "engine_commit_sha": "11bc91b80e236172ffa1c253cfd0c77c7840a356",
+    "github_run_attempt": "1",
+    "github_run_id": "52503047696",
+    "report_sha256": "7792cd466aa897285ff592e1eefba91d9b4ab0b6e200c4eab996300d85e13d98",
+    "schema_version": "validation-evidence-cas-receipt/v1",
+    "source_commit_sha": "4f074a543f979d78e1adaddd869b00b507da2b59",
+    "source_profile_id": "G3.0.115"
+  },
+  "after": {
+    ".github/workflows/oi10_r4c3_p6f5a_native_supplement.yml": "9f990e83094e03167284f2a83e370a9f94632af6",
+    "docs/architecture/graph-computation-efficiency/README.md": "c55769d45743fc4430b73d780619f6c336990d8e"
+  },
+  "artifacts": {
+    "18135184727": {
+      "name": "gce7-snap-17-52502956835-1",
+      "sha256": "2575e70f4b71551981a1042c1e7d11472420b0792bf0cf1ca544b8cf8580bdc5"
+    },
+    "18136228671": {
+      "name": "gce7-review-52502956835-1",
+      "sha256": "c163cf85a226abb4d685333600eb5c7a178eb1c6796a8d566e4447985f74f041"
+    },
+    "18136319754": {
+      "name": "gce7-igraph-83-52502956835-1",
+      "sha256": "0eb3ebb1deafeb406f4e37219f645253c48125108608f699c20b717e53e5af58"
+    },
+    "18136362652": {
+      "name": "gce7-graph-tool-83-52502956835-1",
+      "sha256": "1cc0f7cab0e0524375a427207495d2790df30fba1f3b23da5ca3873841506696"
+    },
+    "18136497756": {
+      "name": "gce7-networkx-17-52502956835-1",
+      "sha256": "3c5265d428a11be20ff24810a650e48aee0ad80795e6fc9767d2e69cb08bd3f4"
+    },
+    "18136508654": {
+      "name": "gce7-graph-tool-17-52502956835-1",
+      "sha256": "8bc0d55fa087683c10d260e359db19603357cee99c8bc5d793c462194f819983"
+    },
+    "18136717356": {
+      "name": "gce7-snap-83-52502956835-1",
+      "sha256": "1c71b34b343386b2e850d9238ee11fd9325e91d922481032377e5da9069814eb"
+    },
+    "18137047313": {
+      "name": "gce7-networkx-83-52502956835-1",
+      "sha256": "e7cc5a5622020e2099f207f2da3a2666968e03b16292d2d0ba990f5b644c2154"
+    },
+    "18137217166": {
+      "name": "gce7-igraph-17-52502956835-1",
+      "sha256": "cb7b92e2e68190f30b9d937431755bc93762d0e57a0df33ee43c0ce30a389242"
+    },
+    "18137587020": {
+      "name": "manual-validation-evidence-52503047696-1",
+      "sha256": "0e98e827560803d7cd74d09a30eff974d10c9d4b94fe5f93413f3ffff6bf175f"
+    },
+    "18137635455": {
+      "name": "gce7-scipy-17-52502956835-1",
+      "sha256": "ca8c210a5dc1f2315266db404342ba91c97ca35e892a3b8c2c985aaf100ba2c7"
+    },
+    "18137795341": {
+      "name": "gce7-scipy-83-52502956835-1",
+      "sha256": "99303695bdeda978540ce593d71d8ebcb0491752a43cadcb20b6261e9e209a57"
+    }
+  },
+  "authority": "HOLD",
+  "closure": false,
+  "current_status": "**Current state** \u2014 GCE.1 through GCE.7 are complete for the measured workloads. [Selective adoption decision](selective-adoption.md) and [hosted evidence with local pilot](assessment-evidence.json). Production remains on hold.",
+  "decision": {
+    "authority": "HOLD",
+    "closure": false,
+    "decision": "BLOCKED",
+    "negative_controls": 10,
+    "production": false,
+    "sample_executions": 402,
+    "source_tree": "9ff31ca3c90d66c7fd1e376e63e24e7d123eefc0",
+    "unique_supplement": 132,
+    "unresolved": {
+      "native_history": 52,
+      "networkx": 1,
+      "structural": 1125
+    }
+  },
+  "documents": {
+    "docs/architecture/graph-computation-efficiency/assessment-evidence.json": "86756e9a56d8bdb1ca400c8b7eaa08296f8c992d",
+    "docs/architecture/graph-computation-efficiency/selective-adoption.md": "f6ad389a410600413a07052c12934aee8dbbc34c"
+  },
+  "expected": [
+    3837,
+    60,
+    3196,
+    3060
+  ],
+  "junit": {
+    "errors": "0",
+    "failures": "0",
+    "hostname": "runnervmdxvd2",
+    "name": "pytest",
+    "skipped": "0",
+    "tests": "3837",
+    "time": "626.508",
+    "timestamp": "2026-12-29T10:40:56.042384+00:00"
+  },
+  "native": ".github/workflows/oi10_r4c3_p6f5a_native_supplement.yml",
+  "originals": {
+    "docs/architecture/graph-computation-efficiency/README.md": "5b427381f50260e1bef18d042c1761cd3de48ce4",
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "48d309a10efb1f783f413b58f9576ef26bef9194",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "e063765705b69732852cbe5ad45bdbe65503cd8e",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "c026f39f4555fe3ae4a1c417f3028a22c10e6402",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "293ac1f352426641789007a0ea032104277fb89e"
+  },
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      90767,
+      "99571537747011c143149a317c274bd594cb04555bf83e5eb188fb8e7a6eea3d",
+      "52e87b7b148214f7fd57d3bfed41361c7703dc870446fe666e9cc29531f1c043"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      787268,
+      "62e1c471f77dd62d326e922f75167b7cfb72e801fa5983261967023fb760122c",
+      "ebc70fb44b277eb24bd23c60c05212e5a031807024c8295dab248eeff81e3b52"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      612904,
+      "fca313a752a7d024706aac3995f0fb47e8b78482c0b02665a3b6fbe9327d9603",
+      "59d92163f73182a1b7f0d045961426435f7b5bbb9188e8474f3acd8a839362b8"
+    ]
+  },
+  "prior_status": "**Current state** \u2014 GCE.5a and GCE.6 accepted for the isolated fixtures. [GCE.7 independent assessment](assessment-protocol.md) awaits hosted results. Production remains on hold.",
+  "production": false,
+  "programme": "experimental assessment complete",
+  "properties": 3060,
+  "qualified": [
+    "warm/81/1",
+    "warm/501/1",
+    "warm/501/4"
+  ],
+  "readme": "docs/architecture/graph-computation-efficiency/README.md",
+  "report": "6945daacca7a57bf912770e4ccc9dc5da069698d",
+  "restricted": [
+    "warm/81/8",
+    "snap/81/4"
+  ],
+  "schema": "ae46/gce-consolidation/v1",
+  "tree": "9ff31ca3c90d66c7fd1e376e63e24e7d123eefc0",
+  "units": 60,
+  "workflow": "e42b274b1a0d3c1b6b935e8233626105807177be"
+}
