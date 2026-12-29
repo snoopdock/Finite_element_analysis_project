@@ -2694,3 +2694,8 @@ OI-10 remains open. Check publication atomicity, payload limits, retained native
 ## GCE-A3 consumer and worker decision
 
 OI-10 remains open. All complete A2 cases exceeded the Python peak limit. Require smaller representation and atomic publication before reconsideration. Preserve OI-12 and the C09 block. [Report](AE-46-S1.73-GCE-A3-Consumer-and-Worker-Decision.md). Authority remains on hold.
+
+
+## GCE assessment closed
+
+OI-10 remains open for representation cost, publication atomicity and original NetworkX qualification. Keep OI-12 and C09 open. All 1,178 outstanding identities remain outside the latest targeted results. [Decision and module inventory](AE-46-S1.74-GCE-Assessment-Closure.md). Authority remains on hold.

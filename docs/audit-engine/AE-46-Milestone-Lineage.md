@@ -704,3 +704,8 @@ Runs 52512594366 and 52512686901 accepted ed6ad29533c6. Both A1 receipts reprodu
 ## GCE-A3 consumer and worker decision
 
 Runs 52517702941 and 52517855347 accepted 9785672fad5d. A3 awaits ten hosted reports, reconciliation and G3.0.115. [Report](AE-46-S1.73-GCE-A3-Consumer-and-Worker-Decision.md). Authority remains on hold.
+
+
+## GCE assessment closed
+
+Runs 52536618950 and 52536720071 accepted 254c7746f85a. Ten native jobs reconciled, including live SNAP restart. No production authorization or C09 pass credit. [Decision and module inventory](AE-46-S1.74-GCE-Assessment-Closure.md). Authority remains on hold.

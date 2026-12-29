@@ -3113,3 +3113,8 @@ A1 accepted. A2 combines lifecycle, allocation, fault recovery, controlled overl
 ## GCE-A3 consumer and worker decision
 
 A2 accepted. A3 assesses five explicit routes, consumer parity and worker replacement. Retain ordinary production routes. No A4 activation under current evidence. [Report](AE-46-S1.73-GCE-A3-Consumer-and-Worker-Decision.md). Authority remains on hold.
+
+
+## GCE assessment closed
+
+GCE-A3 accepted. Close the assessment and retain ordinary routes. A4 is unnecessary. Resume C09 with structural assertion mapping, native source verification and separate NetworkX disposition. [Decision and module inventory](AE-46-S1.74-GCE-Assessment-Closure.md). Authority remains on hold.

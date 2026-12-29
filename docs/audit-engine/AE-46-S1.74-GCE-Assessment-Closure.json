@@ -1,0 +1,835 @@
+{
+  "accepted": {
+    "bundle_sha256": "6a94670275485c39803d33fdced153a445818b07ee24745b3f334d71dae79658",
+    "byte_size": 32698791,
+    "engine_commit_sha": "11bc91b80e236172ffa1c253cfd0c77c7840a356",
+    "github_run_attempt": "1",
+    "github_run_id": "52536720071",
+    "report_sha256": "fd769fb5eca99db81cb2b9e78b62451b1de3a82659a8bef82b8cf994cc2cd34a",
+    "schema_version": "validation-evidence-cas-receipt/v1",
+    "source_commit_sha": "254c7746f85a7f65a964bb5f6356179bc57717a7",
+    "source_profile_id": "G3.0.115"
+  },
+  "after": {
+    "docs/architecture/graph-computation-efficiency/README.md": "ecb7bce845cf43c3a750d5fd4cc70a56a779bc56"
+  },
+  "assessment": "CLOSED",
+  "authority": "HOLD",
+  "c09": "BLOCKED",
+  "closure": false,
+  "credit": 0,
+  "current_status": "**Assessment closed.** [Decision and C09 handoff](../../audit-engine/AE-46-S1.74-GCE-Assessment-Closure.md). Retain ordinary production routes. [Public boundary](boundary-protocol.md), [lifecycle and costs](lifecycle-protocol.md), [consumers and worker recovery](consumer-protocol.md). No activation.",
+  "decision": "RETAIN",
+  "manual_archive": "3490a4d719ab1a29b05cc766c713c525a4a733526a1380b1c43aba21c50d409b",
+  "matrix": "52536618950",
+  "modules": {
+    "native_history": {
+      "tests/structural_organization/test_f2k6d1_optional_native.py": 11,
+      "tests/structural_organization/test_f2k6d2_native_integrity.py": 16,
+      "tests/structural_organization/test_f2k6d3_consumer_operational.py": 18,
+      "tests/structural_organization/test_oi09_r2b3_native_intent.py": 7
+    },
+    "structural_error": {
+      "tests/structural_organization/test_f2e2_identity_contract.py": 2,
+      "tests/structural_organization/test_f2k6b2d2d_operational_qualification.py": 25
+    },
+    "structural_failure": {
+      "tests/structural_organization/test_f1_residual_compatibility.py": 1,
+      "tests/structural_organization/test_f2d1_query_boundary.py": 1,
+      "tests/structural_organization/test_f2e1_identity_boundary.py": 1,
+      "tests/structural_organization/test_f2f1_witness_boundary.py": 1,
+      "tests/structural_organization/test_f2f2_witness_contract.py": 1,
+      "tests/structural_organization/test_f2g2_binding_contract.py": 1,
+      "tests/structural_organization/test_f2i1_shared_walk_admission.py": 1,
+      "tests/structural_organization/test_f2i3a_selector_extraction.py": 27,
+      "tests/structural_organization/test_f2k1_traversal_boundary.py": 1,
+      "tests/structural_organization/test_f2k5a_reference_qualification.py": 1,
+      "tests/structural_organization/test_f2k5b_occurrence_observation.py": 1,
+      "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py": 15,
+      "tests/structural_organization/test_f2k5d_comparative_feasibility.py": 258,
+      "tests/structural_organization/test_f2k5e_finite_candidate_qualification.py": 76,
+      "tests/structural_organization/test_f2k6_production_traversal.py": 174,
+      "tests/structural_organization/test_f2k6b2_correction_candidates.py": 158,
+      "tests/structural_organization/test_f2k6b2d2a_unified_producer.py": 126,
+      "tests/structural_organization/test_f2k6b2d2b_effective_binding.py": 105,
+      "tests/structural_organization/test_f2k6b2d2c_materialized_candidate.py": 40,
+      "tests/structural_organization/test_f2k6b2d_p_finite_qualification.py": 66,
+      "tests/structural_organization/test_f2k6b_occurrence_compatibility.py": 43
+    },
+    "timeout": {
+      "tests/semantic_graph/test_m74_full_repository_task_campaign.py": 1
+    }
+  },
+  "originals": {
+    "docs/architecture/graph-computation-efficiency/README.md": "2a2c014460b8b65063e3b0220ba00db71034117c",
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "fb05e67a869d9214add7a6079ccca1e0805f4a51",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "e7158e8d1f1a906c1b95c29c4bca9864f6821b99",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "70dbbe01a8b0de4f785aad057a8b4ea15a5ec4a3",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "a17322297dce9c0c294a9d082eca94f73723d702"
+  },
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      91860,
+      "af7f150f4f47b8bbcfa36668b64b94cf510cf1c84ae1d124b42969484521b8fa",
+      "d4da743da7dc8fc8671ea1799c1ffb05578b58b689eb93e1a038fb581c577b7d"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      788500,
+      "6c2f967c82b26cfc0547c67c3bef3da2e514d4d82599c0bac853bb8096375b75",
+      "fef3bcf5bce22f3417c25a42d15ab0f14562db49184f18dcdefbde71c2fb3d2d"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      614119,
+      "89bb770ed5ab286ec332fac08ca4fbbf378c6463e35c7e584ac79ecacd06c2e7",
+      "1296a6f905286ae7309e159df76b995963e603c45ac193dd8a5648f736ec6e05"
+    ]
+  },
+  "prior_status": "**Current state** \u2014 Experimental consolidation passed. [Adoption step 1 of 3](boundary-protocol.md) tests opt-in public impact analysis in isolation. [Decision](selective-adoption.md) and [evidence](assessment-evidence.json). Production remains on hold.",
+  "production": false,
+  "readme": "docs/architecture/graph-computation-efficiency/README.md",
+  "report": "bbe4aa381d0fee5fe188f944df12fed773893357",
+  "reports": [
+    {
+      "artifact": 18150118522,
+      "digest": "sha256:ae815bd9cc693ba935940e642d4ae36e796120c99d5d7faba28c888f11a8d4b5",
+      "image": null,
+      "job": 162543430327,
+      "report": {
+        "baseline": [
+          {
+            "checks": 17,
+            "hits": 0,
+            "reads": 34
+          },
+          {
+            "checks": 41,
+            "hits": 0,
+            "reads": 102
+          },
+          {
+            "checks": 32,
+            "hits": 0,
+            "reads": 80
+          },
+          {
+            "checks": 19,
+            "hits": 0,
+            "reads": 41
+          }
+        ],
+        "cached": [
+          {
+            "checks": 17,
+            "hits": 0,
+            "reads": 34
+          },
+          {
+            "checks": 41,
+            "hits": 20,
+            "reads": 82
+          },
+          {
+            "checks": 32,
+            "hits": 16,
+            "reads": 64
+          },
+          {
+            "checks": 19,
+            "hits": 3,
+            "reads": 38
+          }
+        ],
+        "oracle": [
+          "c234459330350bc72cd79a5609fe956fd16bfe797c1c2ab66177f1bd92059298",
+          "1108ce57585b880ed40513ded520ecb4b0d8434ecac9d07c5c95b90b9dc65e0f",
+          "28662b2badbed6ff67bffa5db974c7629588e3395f065d339f7369e041ab0d20",
+          "aa1799007a0621a8136ea75e50ad5cac22f0f88d6b24158a1fa99435e0b59192"
+        ],
+        "production": false,
+        "public": [
+          "4b313cccc3e04a63d42e36b9d76ffa15465699ac5f22cf8dbc8a5aa3c37d496a",
+          "f42bfc27fa8b095acccf818c22c6df116e6d8e1e9756a2efd98629126ea7c2a7",
+          "21498e467b17c8f83588128834c0b0335f49b043aab5da7400595bc1689640d1",
+          "1e013874d80975e5c378cc4065ea27a6dbcc7de16b4bac26bd76a61a194592e5"
+        ],
+        "refusals": [
+          "late refusal"
+        ],
+        "replay": "16fbc5c0c5609d849b604f4b27ec8380ef1482fbc6284b30f0d87dd9e6ff2547",
+        "route": "scipy",
+        "seed": 83,
+        "source": "0d1e71352c465b59db48bd17fce46a7ed004191818e2393fd2e396010df06a92",
+        "workers": 0
+      }
+    },
+    {
+      "artifact": 18150714247,
+      "digest": "sha256:5dacb391695d0c226c6f187e401832a23eee44299c90a1b42a5d3ff0bcb50d70",
+      "image": null,
+      "job": 162543430216,
+      "report": {
+        "baseline": [
+          {
+            "checks": 17,
+            "hits": 0,
+            "reads": 34
+          },
+          {
+            "checks": 41,
+            "hits": 0,
+            "reads": 102
+          },
+          {
+            "checks": 32,
+            "hits": 0,
+            "reads": 80
+          },
+          {
+            "checks": 19,
+            "hits": 0,
+            "reads": 41
+          }
+        ],
+        "cached": [
+          {
+            "checks": 17,
+            "hits": 0,
+            "reads": 34
+          },
+          {
+            "checks": 41,
+            "hits": 20,
+            "reads": 82
+          },
+          {
+            "checks": 32,
+            "hits": 16,
+            "reads": 64
+          },
+          {
+            "checks": 19,
+            "hits": 3,
+            "reads": 38
+          }
+        ],
+        "oracle": [
+          "c234459330350bc72cd79a5609fe956fd16bfe797c1c2ab66177f1bd92059298",
+          "1108ce57585b880ed40513ded520ecb4b0d8434ecac9d07c5c95b90b9dc65e0f",
+          "28662b2badbed6ff67bffa5db974c7629588e3395f065d339f7369e041ab0d20",
+          "aa1799007a0621a8136ea75e50ad5cac22f0f88d6b24158a1fa99435e0b59192"
+        ],
+        "production": false,
+        "public": [
+          "4b313cccc3e04a63d42e36b9d76ffa15465699ac5f22cf8dbc8a5aa3c37d496a",
+          "f42bfc27fa8b095acccf818c22c6df116e6d8e1e9756a2efd98629126ea7c2a7",
+          "21498e467b17c8f83588128834c0b0335f49b043aab5da7400595bc1689640d1",
+          "1e013874d80975e5c378cc4065ea27a6dbcc7de16b4bac26bd76a61a194592e5"
+        ],
+        "refusals": [
+          "late refusal"
+        ],
+        "replay": "16fbc5c0c5609d849b604f4b27ec8380ef1482fbc6284b30f0d87dd9e6ff2547",
+        "route": "networkx",
+        "seed": 17,
+        "source": "0d1e71352c465b59db48bd17fce46a7ed004191818e2393fd2e396010df06a92",
+        "workers": 0
+      }
+    },
+    {
+      "artifact": 18151116714,
+      "digest": "sha256:c64b1f2da8a9cfcd657bbe70198f251cbaf13e6e309de9663b11494d2f4956b7",
+      "image": "sha256:dcb0b4321eef22839d166c6bb5abfa503470e43a5218579a7fa077ba9237a519",
+      "job": 162543429497,
+      "report": {
+        "baseline": [
+          {
+            "checks": 17,
+            "hits": 0,
+            "reads": 34
+          },
+          {
+            "checks": 41,
+            "hits": 0,
+            "reads": 102
+          },
+          {
+            "checks": 32,
+            "hits": 0,
+            "reads": 80
+          },
+          {
+            "checks": 19,
+            "hits": 0,
+            "reads": 41
+          }
+        ],
+        "cached": [
+          {
+            "checks": 17,
+            "hits": 0,
+            "reads": 34
+          },
+          {
+            "checks": 41,
+            "hits": 20,
+            "reads": 82
+          },
+          {
+            "checks": 32,
+            "hits": 16,
+            "reads": 64
+          },
+          {
+            "checks": 19,
+            "hits": 3,
+            "reads": 38
+          }
+        ],
+        "oracle": [
+          "c234459330350bc72cd79a5609fe956fd16bfe797c1c2ab66177f1bd92059298",
+          "1108ce57585b880ed40513ded520ecb4b0d8434ecac9d07c5c95b90b9dc65e0f",
+          "28662b2badbed6ff67bffa5db974c7629588e3395f065d339f7369e041ab0d20",
+          "aa1799007a0621a8136ea75e50ad5cac22f0f88d6b24158a1fa99435e0b59192"
+        ],
+        "production": false,
+        "public": [
+          "4b313cccc3e04a63d42e36b9d76ffa15465699ac5f22cf8dbc8a5aa3c37d496a",
+          "f42bfc27fa8b095acccf818c22c6df116e6d8e1e9756a2efd98629126ea7c2a7",
+          "21498e467b17c8f83588128834c0b0335f49b043aab5da7400595bc1689640d1",
+          "1e013874d80975e5c378cc4065ea27a6dbcc7de16b4bac26bd76a61a194592e5"
+        ],
+        "refusals": [
+          "late refusal"
+        ],
+        "replay": "16fbc5c0c5609d849b604f4b27ec8380ef1482fbc6284b30f0d87dd9e6ff2547",
+        "route": "snap",
+        "seed": 83,
+        "source": "0d1e71352c465b59db48bd17fce46a7ed004191818e2393fd2e396010df06a92",
+        "workers": 2
+      }
+    },
+    {
+      "artifact": 18151206759,
+      "digest": "sha256:b27f6c45033229d19158bee668623997ea63729bae2ea09ecbdf94dc56b647f3",
+      "image": null,
+      "job": 162543430207,
+      "report": {
+        "baseline": [
+          {
+            "checks": 17,
+            "hits": 0,
+            "reads": 34
+          },
+          {
+            "checks": 41,
+            "hits": 0,
+            "reads": 102
+          },
+          {
+            "checks": 32,
+            "hits": 0,
+            "reads": 80
+          },
+          {
+            "checks": 19,
+            "hits": 0,
+            "reads": 41
+          }
+        ],
+        "cached": [
+          {
+            "checks": 17,
+            "hits": 0,
+            "reads": 34
+          },
+          {
+            "checks": 41,
+            "hits": 20,
+            "reads": 82
+          },
+          {
+            "checks": 32,
+            "hits": 16,
+            "reads": 64
+          },
+          {
+            "checks": 19,
+            "hits": 3,
+            "reads": 38
+          }
+        ],
+        "oracle": [
+          "c234459330350bc72cd79a5609fe956fd16bfe797c1c2ab66177f1bd92059298",
+          "1108ce57585b880ed40513ded520ecb4b0d8434ecac9d07c5c95b90b9dc65e0f",
+          "28662b2badbed6ff67bffa5db974c7629588e3395f065d339f7369e041ab0d20",
+          "aa1799007a0621a8136ea75e50ad5cac22f0f88d6b24158a1fa99435e0b59192"
+        ],
+        "production": false,
+        "public": [
+          "4b313cccc3e04a63d42e36b9d76ffa15465699ac5f22cf8dbc8a5aa3c37d496a",
+          "f42bfc27fa8b095acccf818c22c6df116e6d8e1e9756a2efd98629126ea7c2a7",
+          "21498e467b17c8f83588128834c0b0335f49b043aab5da7400595bc1689640d1",
+          "1e013874d80975e5c378cc4065ea27a6dbcc7de16b4bac26bd76a61a194592e5"
+        ],
+        "refusals": [
+          "late refusal"
+        ],
+        "replay": "16fbc5c0c5609d849b604f4b27ec8380ef1482fbc6284b30f0d87dd9e6ff2547",
+        "route": "graph-tool",
+        "seed": 83,
+        "source": "0d1e71352c465b59db48bd17fce46a7ed004191818e2393fd2e396010df06a92",
+        "workers": 0
+      }
+    },
+    {
+      "artifact": 18151252916,
+      "digest": "sha256:7426118d5cdf11376f815bba227ed275a8d5ec8ad62c51de3a01a449456195ac",
+      "image": null,
+      "job": 162543430052,
+      "report": {
+        "baseline": [
+          {
+            "checks": 17,
+            "hits": 0,
+            "reads": 34
+          },
+          {
+            "checks": 41,
+            "hits": 0,
+            "reads": 102
+          },
+          {
+            "checks": 32,
+            "hits": 0,
+            "reads": 80
+          },
+          {
+            "checks": 19,
+            "hits": 0,
+            "reads": 41
+          }
+        ],
+        "cached": [
+          {
+            "checks": 17,
+            "hits": 0,
+            "reads": 34
+          },
+          {
+            "checks": 41,
+            "hits": 20,
+            "reads": 82
+          },
+          {
+            "checks": 32,
+            "hits": 16,
+            "reads": 64
+          },
+          {
+            "checks": 19,
+            "hits": 3,
+            "reads": 38
+          }
+        ],
+        "oracle": [
+          "c234459330350bc72cd79a5609fe956fd16bfe797c1c2ab66177f1bd92059298",
+          "1108ce57585b880ed40513ded520ecb4b0d8434ecac9d07c5c95b90b9dc65e0f",
+          "28662b2badbed6ff67bffa5db974c7629588e3395f065d339f7369e041ab0d20",
+          "aa1799007a0621a8136ea75e50ad5cac22f0f88d6b24158a1fa99435e0b59192"
+        ],
+        "production": false,
+        "public": [
+          "4b313cccc3e04a63d42e36b9d76ffa15465699ac5f22cf8dbc8a5aa3c37d496a",
+          "f42bfc27fa8b095acccf818c22c6df116e6d8e1e9756a2efd98629126ea7c2a7",
+          "21498e467b17c8f83588128834c0b0335f49b043aab5da7400595bc1689640d1",
+          "1e013874d80975e5c378cc4065ea27a6dbcc7de16b4bac26bd76a61a194592e5"
+        ],
+        "refusals": [
+          "late refusal"
+        ],
+        "replay": "16fbc5c0c5609d849b604f4b27ec8380ef1482fbc6284b30f0d87dd9e6ff2547",
+        "route": "networkx",
+        "seed": 83,
+        "source": "0d1e71352c465b59db48bd17fce46a7ed004191818e2393fd2e396010df06a92",
+        "workers": 0
+      }
+    },
+    {
+      "artifact": 18151401052,
+      "digest": "sha256:5e94bfc391aba0ce8eafc81a74d759137485be833303004487596d4dcfc1759f",
+      "image": null,
+      "job": 162543429942,
+      "report": {
+        "baseline": [
+          {
+            "checks": 17,
+            "hits": 0,
+            "reads": 34
+          },
+          {
+            "checks": 41,
+            "hits": 0,
+            "reads": 102
+          },
+          {
+            "checks": 32,
+            "hits": 0,
+            "reads": 80
+          },
+          {
+            "checks": 19,
+            "hits": 0,
+            "reads": 41
+          }
+        ],
+        "cached": [
+          {
+            "checks": 17,
+            "hits": 0,
+            "reads": 34
+          },
+          {
+            "checks": 41,
+            "hits": 20,
+            "reads": 82
+          },
+          {
+            "checks": 32,
+            "hits": 16,
+            "reads": 64
+          },
+          {
+            "checks": 19,
+            "hits": 3,
+            "reads": 38
+          }
+        ],
+        "oracle": [
+          "c234459330350bc72cd79a5609fe956fd16bfe797c1c2ab66177f1bd92059298",
+          "1108ce57585b880ed40513ded520ecb4b0d8434ecac9d07c5c95b90b9dc65e0f",
+          "28662b2badbed6ff67bffa5db974c7629588e3395f065d339f7369e041ab0d20",
+          "aa1799007a0621a8136ea75e50ad5cac22f0f88d6b24158a1fa99435e0b59192"
+        ],
+        "production": false,
+        "public": [
+          "4b313cccc3e04a63d42e36b9d76ffa15465699ac5f22cf8dbc8a5aa3c37d496a",
+          "f42bfc27fa8b095acccf818c22c6df116e6d8e1e9756a2efd98629126ea7c2a7",
+          "21498e467b17c8f83588128834c0b0335f49b043aab5da7400595bc1689640d1",
+          "1e013874d80975e5c378cc4065ea27a6dbcc7de16b4bac26bd76a61a194592e5"
+        ],
+        "refusals": [
+          "late refusal"
+        ],
+        "replay": "16fbc5c0c5609d849b604f4b27ec8380ef1482fbc6284b30f0d87dd9e6ff2547",
+        "route": "igraph",
+        "seed": 83,
+        "source": "0d1e71352c465b59db48bd17fce46a7ed004191818e2393fd2e396010df06a92",
+        "workers": 0
+      }
+    },
+    {
+      "artifact": 18151436723,
+      "digest": "sha256:e20d083a6d4be5228e17b867417b3e4dbf21e58b092954420cc4a0b714ca02be",
+      "image": null,
+      "job": 162543430184,
+      "report": {
+        "baseline": [
+          {
+            "checks": 17,
+            "hits": 0,
+            "reads": 34
+          },
+          {
+            "checks": 41,
+            "hits": 0,
+            "reads": 102
+          },
+          {
+            "checks": 32,
+            "hits": 0,
+            "reads": 80
+          },
+          {
+            "checks": 19,
+            "hits": 0,
+            "reads": 41
+          }
+        ],
+        "cached": [
+          {
+            "checks": 17,
+            "hits": 0,
+            "reads": 34
+          },
+          {
+            "checks": 41,
+            "hits": 20,
+            "reads": 82
+          },
+          {
+            "checks": 32,
+            "hits": 16,
+            "reads": 64
+          },
+          {
+            "checks": 19,
+            "hits": 3,
+            "reads": 38
+          }
+        ],
+        "oracle": [
+          "c234459330350bc72cd79a5609fe956fd16bfe797c1c2ab66177f1bd92059298",
+          "1108ce57585b880ed40513ded520ecb4b0d8434ecac9d07c5c95b90b9dc65e0f",
+          "28662b2badbed6ff67bffa5db974c7629588e3395f065d339f7369e041ab0d20",
+          "aa1799007a0621a8136ea75e50ad5cac22f0f88d6b24158a1fa99435e0b59192"
+        ],
+        "production": false,
+        "public": [
+          "4b313cccc3e04a63d42e36b9d76ffa15465699ac5f22cf8dbc8a5aa3c37d496a",
+          "f42bfc27fa8b095acccf818c22c6df116e6d8e1e9756a2efd98629126ea7c2a7",
+          "21498e467b17c8f83588128834c0b0335f49b043aab5da7400595bc1689640d1",
+          "1e013874d80975e5c378cc4065ea27a6dbcc7de16b4bac26bd76a61a194592e5"
+        ],
+        "refusals": [
+          "late refusal"
+        ],
+        "replay": "16fbc5c0c5609d849b604f4b27ec8380ef1482fbc6284b30f0d87dd9e6ff2547",
+        "route": "scipy",
+        "seed": 17,
+        "source": "0d1e71352c465b59db48bd17fce46a7ed004191818e2393fd2e396010df06a92",
+        "workers": 0
+      }
+    },
+    {
+      "artifact": 18151746072,
+      "digest": "sha256:afda2981fc9cc3b2e2f3bfea0ab49470848f8f0ce3e003b6c11c09b0281a3c57",
+      "image": "sha256:28703a7ed1f0f4a7438d570cf25486d4494263f6365fca948b9d7ecbe8ff724b",
+      "job": 162543430048,
+      "report": {
+        "baseline": [
+          {
+            "checks": 17,
+            "hits": 0,
+            "reads": 34
+          },
+          {
+            "checks": 41,
+            "hits": 0,
+            "reads": 102
+          },
+          {
+            "checks": 32,
+            "hits": 0,
+            "reads": 80
+          },
+          {
+            "checks": 19,
+            "hits": 0,
+            "reads": 41
+          }
+        ],
+        "cached": [
+          {
+            "checks": 17,
+            "hits": 0,
+            "reads": 34
+          },
+          {
+            "checks": 41,
+            "hits": 20,
+            "reads": 82
+          },
+          {
+            "checks": 32,
+            "hits": 16,
+            "reads": 64
+          },
+          {
+            "checks": 19,
+            "hits": 3,
+            "reads": 38
+          }
+        ],
+        "oracle": [
+          "c234459330350bc72cd79a5609fe956fd16bfe797c1c2ab66177f1bd92059298",
+          "1108ce57585b880ed40513ded520ecb4b0d8434ecac9d07c5c95b90b9dc65e0f",
+          "28662b2badbed6ff67bffa5db974c7629588e3395f065d339f7369e041ab0d20",
+          "aa1799007a0621a8136ea75e50ad5cac22f0f88d6b24158a1fa99435e0b59192"
+        ],
+        "production": false,
+        "public": [
+          "4b313cccc3e04a63d42e36b9d76ffa15465699ac5f22cf8dbc8a5aa3c37d496a",
+          "f42bfc27fa8b095acccf818c22c6df116e6d8e1e9756a2efd98629126ea7c2a7",
+          "21498e467b17c8f83588128834c0b0335f49b043aab5da7400595bc1689640d1",
+          "1e013874d80975e5c378cc4065ea27a6dbcc7de16b4bac26bd76a61a194592e5"
+        ],
+        "refusals": [
+          "late refusal"
+        ],
+        "replay": "16fbc5c0c5609d849b604f4b27ec8380ef1482fbc6284b30f0d87dd9e6ff2547",
+        "route": "snap",
+        "seed": 17,
+        "source": "0d1e71352c465b59db48bd17fce46a7ed004191818e2393fd2e396010df06a92",
+        "workers": 2
+      }
+    },
+    {
+      "artifact": 18151930659,
+      "digest": "sha256:c2b4493822ed6176ee277d110148d6a8c183511ca13f34c70e062cccba257c3b",
+      "image": null,
+      "job": 162543430200,
+      "report": {
+        "baseline": [
+          {
+            "checks": 17,
+            "hits": 0,
+            "reads": 34
+          },
+          {
+            "checks": 41,
+            "hits": 0,
+            "reads": 102
+          },
+          {
+            "checks": 32,
+            "hits": 0,
+            "reads": 80
+          },
+          {
+            "checks": 19,
+            "hits": 0,
+            "reads": 41
+          }
+        ],
+        "cached": [
+          {
+            "checks": 17,
+            "hits": 0,
+            "reads": 34
+          },
+          {
+            "checks": 41,
+            "hits": 20,
+            "reads": 82
+          },
+          {
+            "checks": 32,
+            "hits": 16,
+            "reads": 64
+          },
+          {
+            "checks": 19,
+            "hits": 3,
+            "reads": 38
+          }
+        ],
+        "oracle": [
+          "c234459330350bc72cd79a5609fe956fd16bfe797c1c2ab66177f1bd92059298",
+          "1108ce57585b880ed40513ded520ecb4b0d8434ecac9d07c5c95b90b9dc65e0f",
+          "28662b2badbed6ff67bffa5db974c7629588e3395f065d339f7369e041ab0d20",
+          "aa1799007a0621a8136ea75e50ad5cac22f0f88d6b24158a1fa99435e0b59192"
+        ],
+        "production": false,
+        "public": [
+          "4b313cccc3e04a63d42e36b9d76ffa15465699ac5f22cf8dbc8a5aa3c37d496a",
+          "f42bfc27fa8b095acccf818c22c6df116e6d8e1e9756a2efd98629126ea7c2a7",
+          "21498e467b17c8f83588128834c0b0335f49b043aab5da7400595bc1689640d1",
+          "1e013874d80975e5c378cc4065ea27a6dbcc7de16b4bac26bd76a61a194592e5"
+        ],
+        "refusals": [
+          "late refusal"
+        ],
+        "replay": "16fbc5c0c5609d849b604f4b27ec8380ef1482fbc6284b30f0d87dd9e6ff2547",
+        "route": "graph-tool",
+        "seed": 17,
+        "source": "0d1e71352c465b59db48bd17fce46a7ed004191818e2393fd2e396010df06a92",
+        "workers": 0
+      }
+    },
+    {
+      "artifact": 18152080521,
+      "digest": "sha256:c868cdb2e11f3e41f9963bb82dc6079f6f2fe9d930221edd588b9de433660a52",
+      "image": null,
+      "job": 162543430197,
+      "report": {
+        "baseline": [
+          {
+            "checks": 17,
+            "hits": 0,
+            "reads": 34
+          },
+          {
+            "checks": 41,
+            "hits": 0,
+            "reads": 102
+          },
+          {
+            "checks": 32,
+            "hits": 0,
+            "reads": 80
+          },
+          {
+            "checks": 19,
+            "hits": 0,
+            "reads": 41
+          }
+        ],
+        "cached": [
+          {
+            "checks": 17,
+            "hits": 0,
+            "reads": 34
+          },
+          {
+            "checks": 41,
+            "hits": 20,
+            "reads": 82
+          },
+          {
+            "checks": 32,
+            "hits": 16,
+            "reads": 64
+          },
+          {
+            "checks": 19,
+            "hits": 3,
+            "reads": 38
+          }
+        ],
+        "oracle": [
+          "c234459330350bc72cd79a5609fe956fd16bfe797c1c2ab66177f1bd92059298",
+          "1108ce57585b880ed40513ded520ecb4b0d8434ecac9d07c5c95b90b9dc65e0f",
+          "28662b2badbed6ff67bffa5db974c7629588e3395f065d339f7369e041ab0d20",
+          "aa1799007a0621a8136ea75e50ad5cac22f0f88d6b24158a1fa99435e0b59192"
+        ],
+        "production": false,
+        "public": [
+          "4b313cccc3e04a63d42e36b9d76ffa15465699ac5f22cf8dbc8a5aa3c37d496a",
+          "f42bfc27fa8b095acccf818c22c6df116e6d8e1e9756a2efd98629126ea7c2a7",
+          "21498e467b17c8f83588128834c0b0335f49b043aab5da7400595bc1689640d1",
+          "1e013874d80975e5c378cc4065ea27a6dbcc7de16b4bac26bd76a61a194592e5"
+        ],
+        "refusals": [
+          "late refusal"
+        ],
+        "replay": "16fbc5c0c5609d849b604f4b27ec8380ef1482fbc6284b30f0d87dd9e6ff2547",
+        "route": "igraph",
+        "seed": 17,
+        "source": "0d1e71352c465b59db48bd17fce46a7ed004191818e2393fd2e396010df06a92",
+        "workers": 0
+      }
+    }
+  ],
+  "review_job": 162543934863,
+  "schema": "ae46/gce-closure/v1",
+  "targeted": [
+    3837,
+    0,
+    0,
+    0,
+    3060,
+    60
+  ],
+  "tree": "13b5b8e37bf360014739039427a673674fffca98",
+  "workflow": "e42b274b1a0d3c1b6b935e8233626105807177be"
+}

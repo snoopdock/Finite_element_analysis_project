@@ -2,7 +2,7 @@
 
 GCE studies how much work one graph operation causes across consumers, storage, verification and native libraries. The goal is to make local work scale with the information requested while preserving graph identity, evidence and publication rules.
 
-**Current state** — Experimental consolidation passed. [Adoption step 1 of 3](boundary-protocol.md) tests opt-in public impact analysis in isolation. [Decision](selective-adoption.md) and [evidence](assessment-evidence.json). Production remains on hold.
+**Assessment closed.** [Decision and C09 handoff](../../audit-engine/AE-46-S1.74-GCE-Assessment-Closure.md). Retain ordinary production routes. [Public boundary](boundary-protocol.md), [lifecycle and costs](lifecycle-protocol.md), [consumers and worker recovery](consumer-protocol.md). No activation.
 
 - [GCE.1 findings and evidence boundaries](../../audit-engine/AE-46-S1.63-GCE1-Cross-Engine-Census.md)
 - [Literature, design choices and limitations](literature.md)
