@@ -2644,3 +2644,8 @@ OI-10 NetworkX observed 128.928 seconds of margin. Keep the qualification item, 
 ## GCE.1 — Cross-engine computation census
 
 OI-10 / GCE.1 tracks linear identity searches, repeated verification, projection rebuilds and worker transport. NX3 passed both seeds. Production adoption and reconciliation of C09 remain open. [Report](AE-46-S1.63-GCE1-Cross-Engine-Census.md). Authority remains on hold.
+
+
+## GCE.2 — Canonical graph indexing
+
+OI-10 / GCE.2 compares lookup work, storage, occurrence identity and traversal parity. Source ownership, mutation handling and publication remain separate gates. [Report](AE-46-S1.64-GCE2-Canonical-Graph-Indexing.md). Authority remains on hold.

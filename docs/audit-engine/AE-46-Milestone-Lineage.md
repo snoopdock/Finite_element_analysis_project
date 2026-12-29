@@ -654,3 +654,8 @@ NX2 runs 52439602124 and 52439681899 passed at cd6fc300f3e4. All 294 lookups exe
 ## GCE.1 — Cross-engine computation census
 
 NX3 runs 52442686234 and 52442762535 passed on 6f18339df9b7. GCE.1 records 115 source files and 32 local experimental cells. Full census pending. [Report](AE-46-S1.63-GCE1-Cross-Engine-Census.md). Authority remains on hold.
+
+
+## GCE.2 — Canonical graph indexing
+
+Runs 52457001255 and 52457060134 passed at 4f240b20ecf5. The census covered 1,471 files and 40 route cells. GCE.2 awaits independent validation. [Report](AE-46-S1.64-GCE2-Canonical-Graph-Indexing.md). Authority remains on hold.

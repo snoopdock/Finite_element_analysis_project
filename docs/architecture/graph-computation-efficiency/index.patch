@@ -1,0 +1,82 @@
+--- /dev/null
++++ b/ordered_index.py
+@@ -0,0 +1,79 @@
++"""Experimental ordered index. Only the detached builder owns mutable records."""
++from copy import deepcopy
++from types import MappingProxyType
++from graph_engine.model.semantic_graph import SemanticGraph
++
++
++class _Builder(SemanticGraph):
++    def __init__(self):
++        super().__init__()
++        self.positions = {}
++        self.probes = 0
++
++    def get_node(self, node_id):
++        self.probes += 1
++        position = self.positions.get(node_id)
++        return None if position is None else self.nodes[position]
++
++    def add_node(self, node):
++        if type(node.node_id) is not str:
++            raise ValueError("plain string identity required")
++        super().add_node(node)
++        self.positions[node.node_id] = len(self.nodes) - 1
++
++    def add_edge(self, edge):
++        if any(type(s) is not str for s in (edge.source_id, edge.target_id, edge.relation_type)):
++            raise ValueError("plain string identity required")
++        super().add_edge(edge)
++
++
++class OrderedIndex:
++    """One detached generation for ordinary semantic records and JSON payloads.
++
++    Construction must be synchronous. No public mutable graph is cached.
++    Rebuild for a different version. The caller retains publication policy.
++    """
++    __slots__ = ("_nodes", "_edges", "_positions", "_out", "_in", "build_probes")
++
++    def __init__(self, nodes, edges):
++        builder = _Builder()
++        for node in nodes:
++            builder.add_node(deepcopy(node))
++        outgoing, incoming = {}, {}
++        for ordinal, edge in enumerate(edges):
++            builder.add_edge(deepcopy(edge))
++            outgoing.setdefault(edge.source_id, []).append(ordinal)
++            incoming.setdefault(edge.target_id, []).append(ordinal)
++        self._nodes = tuple(builder.nodes)
++        self._edges = tuple(builder.edges)
++        self._positions = MappingProxyType(builder.positions)
++        self._out = MappingProxyType({k: tuple(v) for k,v in outgoing.items()})
++        self._in = MappingProxyType({k: tuple(v) for k,v in incoming.items()})
++        self.build_probes = builder.probes
++
++    def get_node(self, key):
++        pos = self._positions.get(key)
++        return None if pos is None else deepcopy(self._nodes[pos])
++
++    def has_node(self, key):
++        return key in self._positions
++
++    def occurrence(self, ordinal):
++        if type(ordinal) is not int or not 0 <= ordinal < len(self._edges):
++            raise IndexError("invalid edge occurrence")
++        return deepcopy(self._edges[ordinal])
++
++    def incident(self, key, direction):
++        if direction == "outgoing":
++            return self._out.get(key, ())
++        if direction == "incoming":
++            return self._in.get(key, ())
++        if direction != "both":
++            raise ValueError("unknown direction")
++        # A self-loop has one ordinal in each index. Separate parallel edges
++        # keep separate ordinals even when their payloads are identical.
++        return self._out.get(key, ()) + tuple(i for i in self._in.get(key, ())
++                                              if self._edges[i].source_id != key)
++
++    def export(self):
++        return SemanticGraph(deepcopy(list(self._nodes)), deepcopy(list(self._edges)))

@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Choose GCE.1 census or a prior validation mode
+        description: Choose GCE.2 index, GCE.1 census or a prior mode
         required: false
         type: choice
-        default: census
-        options: [census, confirm, candidate, profile, qualification]
+        default: index
+        options: [index, census, confirm, candidate, profile, qualification]
 
 permissions:
   contents: read
@@ -1648,7 +1648,7 @@ jobs:
 
   gce-census:
     name: GCE.1 / baseline census and route controls
-    if: inputs.mode == 'census' || inputs.mode == ''
+    if: inputs.mode == 'census'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
@@ -1717,5 +1717,68 @@ jobs:
         if: always()
         with:
           name: gce1-census-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+
+  gce-index:
+    name: GCE.2 / ordered index and reference parity ${{ matrix.seed }}
+    if: inputs.mode == 'index' || inputs.mode == ''
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [17, 83]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONHASHSEED: ${{ matrix.seed }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4f240b20ecf530df388067440f507754316b925a
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: proposal
+          persist-credentials: false
+          sparse-checkout: docs/architecture/graph-computation-efficiency
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the isolated candidate against the frozen model
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+          mkdir results
+          cd source
+          git rev-parse HEAD HEAD^{tree} > ../results/source.txt
+          test "$(git rev-parse HEAD^{tree})" = 80b28d800b7d157dcfb7b61b40efba53fd15f253
+          echo "$GITHUB_SHA" > ../results/dispatcher.txt
+          python -m pip install -r requirements.txt 'jsonschema>=4.20,<5'
+          python -m pip freeze --all > ../results/dependencies.txt
+          dir=../proposal/docs/architecture/graph-computation-efficiency
+          doc="$dir/index-protocol.md"
+          cp "$dir/index.patch" ../results/index.patch
+          echo "a243e48a4852172ea2687de13803c8bdd5e0c9cdd67771354d177ce75ece5399  $doc" | sha256sum -c -
+          echo "b9f952f479be30e0ca9edebf287716e1269449bed6aff191bdffdc0f09a59f81  ../results/index.patch" | sha256sum -c -
+          sed -n '/^```python$/,/^```$/p' "$doc" | sed '1d;$d' > ../results/test.py
+          echo "35d501a5af3f1870f8db7740958e3e6af29e9b771a197c5dadac34230fcd3aa1  ../results/test.py" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/gce2"
+          (cd "$RUNNER_TEMP/gce2" && git apply "$GITHUB_WORKSPACE/results/index.patch")
+          export INDEX_MODULE="$RUNNER_TEMP/gce2/ordered_index.py"
+          timeout 600 python -B -c "$(cat ../results/test.py)" | tee ../results/index.json
+          python -m json.tool ../results/index.json >/dev/null
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Checksum available evidence
+        if: always()
+        run: |
+          cd results
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gce2-index-${{ matrix.seed }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: error

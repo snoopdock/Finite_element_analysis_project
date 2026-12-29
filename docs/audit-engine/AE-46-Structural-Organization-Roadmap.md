@@ -3063,3 +3063,8 @@ NX2 passed on the frozen workload. NX3 repeats the candidate twice without sampl
 ## GCE.1 — Cross-engine computation census
 
 Start the seven-stage [Graph Computation Efficiency programme](../architecture/graph-computation-efficiency/README.md). GCE.1 establishes the baseline before indexing or ownership changes. [Report](AE-46-S1.63-GCE1-Cross-Engine-Census.md). Authority remains on hold.
+
+
+## GCE.2 — Canonical graph indexing
+
+GCE.1 baseline reconciled. GCE.2 tests a detached node and bidirectional edge occurrence index. Production unchanged. [Report](AE-46-S1.64-GCE2-Canonical-Graph-Indexing.md). Authority remains on hold.
