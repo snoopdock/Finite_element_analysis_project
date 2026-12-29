@@ -699,3 +699,8 @@ Manual run 52508224630 passed consolidation at b3a673f1ffa3. GCE-A1 has local pu
 ## GCE-A2 lifecycle and cost
 
 Runs 52512594366 and 52512686901 accepted ed6ad29533c6. Both A1 receipts reproduced exactly. A2 awaits both hosted seeds and G3.0.115. [Report](AE-46-S1.72-GCE-A2-Lifecycle-and-Cost.md). Authority remains on hold.
+
+
+## GCE-A3 consumer and worker decision
+
+Runs 52517702941 and 52517855347 accepted 9785672fad5d. A3 awaits ten hosted reports, reconciliation and G3.0.115. [Report](AE-46-S1.73-GCE-A3-Consumer-and-Worker-Decision.md). Authority remains on hold.

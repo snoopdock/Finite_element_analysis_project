@@ -2689,3 +2689,8 @@ OI-10 / GCE-A1 preserves admission budgets and the existing reference route. Ret
 ## GCE-A2 lifecycle and cost
 
 OI-10 remains open. Check publication atomicity, payload limits, retained native storage and full service costs. Track the slower validation separately. Preserve OI-12 and the C09 block. [Report](AE-46-S1.72-GCE-A2-Lifecycle-and-Cost.md). Authority remains on hold.
+
+
+## GCE-A3 consumer and worker decision
+
+OI-10 remains open. All complete A2 cases exceeded the Python peak limit. Require smaller representation and atomic publication before reconsideration. Preserve OI-12 and the C09 block. [Report](AE-46-S1.73-GCE-A3-Consumer-and-Worker-Decision.md). Authority remains on hold.

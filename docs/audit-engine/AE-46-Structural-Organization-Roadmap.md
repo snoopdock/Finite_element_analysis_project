@@ -3108,3 +3108,8 @@ GCE adoption 1/3 tests the public service against an independent unmodified chec
 ## GCE-A2 lifecycle and cost
 
 A1 accepted. A2 combines lifecycle, allocation, fault recovery, controlled overlap, native parity and public cost. A3 requires live workers, real consumers, regression and adoption review. A4 is conditional on explicit production approval and rollback testing. [Report](AE-46-S1.72-GCE-A2-Lifecycle-and-Cost.md). Authority remains on hold.
+
+
+## GCE-A3 consumer and worker decision
+
+A2 accepted. A3 assesses five explicit routes, consumer parity and worker replacement. Retain ordinary production routes. No A4 activation under current evidence. [Report](AE-46-S1.73-GCE-A3-Consumer-and-Worker-Decision.md). Authority remains on hold.
