@@ -3128,3 +3128,8 @@ R1 maps 23 structural modules to current controls. R2 covers historical native i
 ## C09-R2 native and NetworkX qualification
 
 R1 controls accepted. R2 tests 52 historical native IDs on two compatible routes and repeats the original frozen NetworkX case. R3 must review results and structural gaps before deciding acceptance. [Protocol](AE-46-S1.76-C09-R2-Native-and-NetworkX.md). Authority remains on hold.
+
+
+## C09-R2a native result ownership
+
+R2 manual validation passed. Repeat both native suites under R2a before R3 integration. [Protocol](AE-46-S1.77-C09-R2a-Native-Ownership.md). Authority remains on hold.

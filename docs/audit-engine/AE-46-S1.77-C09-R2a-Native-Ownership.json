@@ -1,0 +1,315 @@
+{
+  "accepted": {
+    "bundle_sha256": "44e62d430a47ec19c8f0ec46d5d26f405b64d8978e0cea349fac703de70e8c5e",
+    "byte_size": 32708427,
+    "engine_commit_sha": "11bc91b80e236172ffa1c253cfd0c77c7840a356",
+    "github_run_attempt": "1",
+    "github_run_id": "52571708718",
+    "report_sha256": "e1bb01de58e3c89e8bd8319bf5c989eea88a2b426d6215d82e1e2fadfb1dbd8a",
+    "schema_version": "validation-evidence-cas-receipt/v1",
+    "source_commit_sha": "d649654bea3a9ee40bb39a2adacd55ca1d9385cb",
+    "source_profile_id": "G3.0.115"
+  },
+  "after": {
+    ".github/workflows/oi10_r4c3_p6f5a_native_supplement.yml": "7e3b0c3dde91e464862bc86068d77b1a318dc975"
+  },
+  "authority": "HOLD",
+  "closure": false,
+  "credit": 0,
+  "decision": "BLOCKED",
+  "evidence": {
+    "graph-tool": {
+      "artifact": 18165507953,
+      "failed": [
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_installed_bound_intent",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[dep_unbounded]",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[path_all]",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[path_none]",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[path_unbounded]",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[struct_all]",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[struct_none]"
+      ],
+      "receipts": 39,
+      "sha256": "806e7cd1ef7d531c6642f40df9d595302301a87b6594f5049f8a9fa87589920f"
+    },
+    "manual": {
+      "artifact": 18165954107,
+      "sha256": "dd1d036f605ba1248c120c3007a609581939398cb53bbcc0f184e54311f5f2fc"
+    },
+    "networkx": {
+      "artifact": 18167790748,
+      "execution": {
+        "argv": [
+          "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+          "-m",
+          "pytest",
+          "tests/semantic_graph/test_m74_full_repository_task_campaign.py::test_m74_full_repository_source_derived_task_campaign[networkx]",
+          "-o",
+          "faulthandler_timeout=60",
+          "-s",
+          "-vv",
+          "-ra",
+          "--tb=short",
+          "--durations=20",
+          "-o",
+          "junit_family=xunit1",
+          "--junitxml",
+          "/home/runner/work/Finite_element_analysis_project/Finite_element_analysis_project/results/results.xml"
+        ],
+        "attempt": "1",
+        "case": "tests/semantic_graph/test_m74_full_repository_task_campaign.py::test_m74_full_repository_source_derived_task_campaign[networkx]",
+        "dispatcher": "d649654bea3a9ee40bb39a2adacd55ca1d9385cb",
+        "elapsed_seconds": 593.055,
+        "exit_code": 0,
+        "run": "52571651571",
+        "status": "passed"
+      },
+      "sha256": "1a182a822b596032db7b6a8b31c6f14ce456fea46319e0be005cbd60463b458b"
+    },
+    "snap": {
+      "artifact": 18165483217,
+      "failed": [
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_installed_bound_intent",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[dep_unbounded]",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[path_all]",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[path_none]",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[path_unbounded]",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[struct_all]",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[struct_none]"
+      ],
+      "receipts": 46,
+      "sha256": "77fc2077151159fc6e3f99f0157115dc200b32c5cef780c529482ecfff0a172e"
+    }
+  },
+  "native": ".github/workflows/oi10_r4c3_p6f5a_native_supplement.yml",
+  "originals": {
+    ".github/workflows/oi10_r4c3_p6f5a_native_supplement.yml": "02a7d4fd6dcc77f219b157405f06f030c8e7fc18",
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "1e013321c59f5f95c5d6dd780ce298fc34ec0701",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "2f034bd0d21b7cc15db0a1dfa2dbaa9a8ac246fc",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "4191fd03e3bfb46ef081e2bbdf0243be970854ed",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "779082e3825f161679468c8e036b81f50de5e70b"
+  },
+  "plan": {
+    "changes": {
+      "tests/structural_organization/test_f2k6d1_optional_native.py": [
+        [
+          "1e52884f4f36625a09189f766dd0a1c969cdb842",
+          "cfeddb02eb7af30256ad231b242d7ff8ec999716"
+        ]
+      ],
+      "tests/structural_organization/test_f2k6d3_consumer_operational.py": [
+        [
+          "hexdigest()==\"a37689e97cb07430417f401028d3e6f62f6c65e2",
+          "hexdigest()==\"b30a0548e564e44155d5ad23c4dff7b629509ce6"
+        ],
+        [
+          "\"source_blob\":\"a37689e97cb07430417f401028d3e6f62f6c65e2",
+          "\"source_blob\":\"b30a0548e564e44155d5ad23c4dff7b629509ce6"
+        ]
+      ],
+      "tests/structural_organization/test_oi09_r2b3_native_intent.py": [
+        [
+          "67c2bc41d87207acd6266772bc34ff8824a48019",
+          "454b7a86744e8a7d4d66f7b8790c1a6f3bd88c53"
+        ],
+        [
+          "f54566467ec85e7fd3c3c85ce7fc0e1fb52f2a1b",
+          "54ac07a115503ec3d92d2bc611fbdae1ee1f0ddb"
+        ],
+        [
+          "{**prior.PINS, **legacy.PINS}",
+          "{**prior.PINS, **legacy.PINS, **{'audit_engine/semantic_audit/graph/analysis/engine.py': '8f45666ca9423bc621026a464022da0d3e4ce636', 'audit_engine/semantic_audit/graph/analysis/results.py': 'b7b06528480550dd56bd93b77c008876347fed21', 'audit_engine/semantic_audit/graph/analysis/serialization.py': '7992545cdfd542df5fd187095c272128627ea667'}}"
+        ],
+        [
+          "assert service.memory.get(result.analysis_id) is result and len(service.memory) == 1",
+          "assert len(service.memory) == 1\n        snapshot = candidate.wire(result.to_dict())\n        read = service.memory.get(result.analysis_id)\n        assert type(read) is type(result) and read is not result\n        assert read == result and candidate.wire(read.to_dict()) == snapshot\n        marker = \"__c09_r2a_read_probe__\"\n        assert marker not in read.metadata\n        read.metadata[marker] = True\n        fresh = service.memory.get(result.analysis_id)\n        assert fresh is not read and fresh is not result and type(fresh) is type(result)\n        assert fresh == result and len(service.memory) == 1\n        assert candidate.wire(fresh.to_dict()) == candidate.wire(result.to_dict()) == snapshot"
+        ]
+      ]
+    },
+    "current_runtime_overrides": {
+      "audit_engine/semantic_audit/graph/analysis/engine.py": "8f45666ca9423bc621026a464022da0d3e4ce636",
+      "audit_engine/semantic_audit/graph/analysis/results.py": "b7b06528480550dd56bd93b77c008876347fed21",
+      "audit_engine/semantic_audit/graph/analysis/serialization.py": "7992545cdfd542df5fd187095c272128627ea667"
+    },
+    "expected": {
+      "graph-tool": [
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[both_loops]",
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[depth_two]",
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[diamond]",
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[empty_selector]",
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[incoming]",
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[isolated]",
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[step_cap]",
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[visited_cap]",
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_environment_and_native_identity",
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_native_delivery_fault[duplicate]",
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_native_delivery_fault[missing]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[both_loops]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[depth_two]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[diamond]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[empty_selector]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[incoming]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[isolated]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[step_cap]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[visited_cap]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_reached_native_integrity_fault[native_occurrence]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_reached_native_integrity_fault[native_relation]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_actual_optional_native_service[DEPENDENCY]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_actual_optional_native_service[IMPACT]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_actual_optional_native_service[PATH]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_actual_optional_native_service[STRUCTURAL]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_effect_failure_accounting[interrupt]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_effect_failure_accounting[memory_error]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_installed_optional_native",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_default_intent_replay_characterization[DEPENDENCY]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_default_intent_replay_characterization[PATH]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_operational_budget[depth_zero-options0-0-0-0]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_operational_budget[exact_steps-options3-64-64-64]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_operational_budget[step_one-options1-64-1-1]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_operational_budget[visited_one-options2-64-1-0]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_predecessor_reference_replay[DEPENDENCY]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_predecessor_reference_replay[PATH]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_observer_source_equivalence",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_repeated_lifecycle",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_service_native_refusal_before_publication",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_installed_bound_intent",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[dep_unbounded]",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[path_all]",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[path_none]",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[path_unbounded]",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[struct_all]",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[struct_none]"
+      ],
+      "snap": [
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[both_loops]",
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[depth_two]",
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[diamond]",
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[empty_selector]",
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[incoming]",
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[isolated]",
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[step_cap]",
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[visited_cap]",
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_environment_and_native_identity",
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_native_delivery_fault[duplicate]",
+        "tests/structural_organization/test_f2k6d1_optional_native.py::test_native_delivery_fault[missing]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_multipage_stream",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[both_loops]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[depth_two]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[diamond]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[empty_selector]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[incoming]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[isolated]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[step_cap]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[visited_cap]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_reached_native_integrity_fault[bad_count]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_reached_native_integrity_fault[bad_json]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_reached_native_integrity_fault[bad_offset]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_reached_native_integrity_fault[eof]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_reached_native_integrity_fault[native_occurrence]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_reached_native_integrity_fault[native_slot]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_reached_native_integrity_fault[timeout]",
+        "tests/structural_organization/test_f2k6d2_native_integrity.py::test_reached_native_integrity_fault[wrong_id]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_actual_optional_native_service[DEPENDENCY]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_actual_optional_native_service[IMPACT]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_actual_optional_native_service[PATH]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_actual_optional_native_service[STRUCTURAL]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_effect_failure_accounting[interrupt]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_effect_failure_accounting[memory_error]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_installed_optional_native",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_default_intent_replay_characterization[DEPENDENCY]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_default_intent_replay_characterization[PATH]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_operational_budget[depth_zero-options0-0-0-0]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_operational_budget[exact_steps-options3-64-64-64]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_operational_budget[step_one-options1-64-1-1]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_operational_budget[visited_one-options2-64-1-0]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_predecessor_reference_replay[DEPENDENCY]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_predecessor_reference_replay[PATH]",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_observer_source_equivalence",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_repeated_lifecycle",
+        "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_service_native_refusal_before_publication",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_installed_bound_intent",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[dep_unbounded]",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[path_all]",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[path_none]",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[path_unbounded]",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[struct_all]",
+        "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[struct_none]"
+      ]
+    },
+    "legacy_runtime": {
+      "audit_engine/semantic_audit/graph/analysis/dependency.py": "516f0dc2eaaea40b46573d2df74554a40811df87",
+      "audit_engine/semantic_audit/graph/analysis/engine.py": "ffd87a826eb67fe40f6a9a25d2b501410bc38511",
+      "audit_engine/semantic_audit/graph/analysis/helpers.py": "303bf586465d173cbce01104303d396c64bcb57a",
+      "audit_engine/semantic_audit/graph/analysis/path.py": "66baeaa9a651c99ccf106de4dd67caef2a364d6a",
+      "audit_engine/semantic_audit/graph/analysis/results.py": "ddbfebe12ef4519afb25f17559ef6432862ccddc",
+      "audit_engine/semantic_audit/graph/analysis/serialization.py": "7c260855ce25be31faa6d24498a47e9a24181ccd",
+      "audit_engine/semantic_audit/graph/analysis/structural.py": "f056140e633d6df41e6fa2f10d18e588e2d3f93f"
+    },
+    "modules": [
+      "tests/structural_organization/test_f2k6d1_optional_native.py",
+      "tests/structural_organization/test_f2k6d2_native_integrity.py",
+      "tests/structural_organization/test_f2k6d3_consumer_operational.py",
+      "tests/structural_organization/test_oi09_r2b3_native_intent.py"
+    ],
+    "networkx": "tests/semantic_graph/test_m74_full_repository_task_campaign.py::test_m74_full_repository_source_derived_task_campaign[networkx]",
+    "observers": [
+      "tests/structural_organization/test_f2k6c3_consumer_conformance.py",
+      "tests/structural_organization/test_f2k6d3_consumer_operational.py"
+    ],
+    "patched": {
+      "tests/structural_organization/test_f2k6d1_optional_native.py": "5ae813c437a2d365fedacd3f23030094ab9e4aea",
+      "tests/structural_organization/test_f2k6d3_consumer_operational.py": "18690509a5d062be50e50dfb5a21e9db64fe0d58",
+      "tests/structural_organization/test_oi09_r2b3_native_intent.py": "152c0c121e7eadefcb5d4775331c6da53ab4c4c5"
+    },
+    "pins": {
+      ".github/environments/e85-graph-tool.yml": "9e5f47ff53078053be3ccd5a0be6a0fcd06acd39",
+      ".github/environments/e85-snap-python39-requirements.txt": "a0fb902d64c160cd8339c51f9c72d6146bcdcfcb",
+      ".github/snap-worker/Dockerfile": "b91389dcc0f6afff0f5253f75c60e95f92936c19",
+      "audit_engine/semantic_audit/graph/analysis/dependency.py": "516f0dc2eaaea40b46573d2df74554a40811df87",
+      "audit_engine/semantic_audit/graph/analysis/engine.py": "8f45666ca9423bc621026a464022da0d3e4ce636",
+      "audit_engine/semantic_audit/graph/analysis/helpers.py": "303bf586465d173cbce01104303d396c64bcb57a",
+      "audit_engine/semantic_audit/graph/analysis/path.py": "66baeaa9a651c99ccf106de4dd67caef2a364d6a",
+      "audit_engine/semantic_audit/graph/analysis/results.py": "b7b06528480550dd56bd93b77c008876347fed21",
+      "audit_engine/semantic_audit/graph/analysis/serialization.py": "7992545cdfd542df5fd187095c272128627ea667",
+      "audit_engine/semantic_audit/graph/analysis/structural.py": "f056140e633d6df41e6fa2f10d18e588e2d3f93f",
+      "audit_engine/semantic_audit/graph/analysis/traversal.py": "7a78668b4c8e18375448d03381c433e32f91f7fd",
+      "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "cfeddb02eb7af30256ad231b242d7ff8ec999716",
+      "audit_engine/semantic_audit/graph/backend/graph_tool_adapter.py": "d00e200739464bb485f09fc39229f377894a6b43",
+      "audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py": "df66bcf305dbcac1430c3deccedf8cefe97ea303",
+      "graph_engine/algorithms/bounded_traversal.py": "8c20fdca919402b10226e01467889d90967ca8d1",
+      "tests/structural_organization/test_f2k5a_reference_qualification.py": "1f30eb1162f5c1106409d4d853f97d22d215c364",
+      "tests/structural_organization/test_f2k5b_occurrence_observation.py": "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+      "tests/structural_organization/test_f2k6c3_consumer_conformance.py": "b30a0548e564e44155d5ad23c4dff7b629509ce6",
+      "tests/structural_organization/test_f2k6d1_optional_native.py": "82fc50ac9fde636329a31f25adc0cdf0572f3be3",
+      "tests/structural_organization/test_f2k6d2_native_integrity.py": "3d16cac5bfc0a35ed86cbd35ad5cdac4555431ae",
+      "tests/structural_organization/test_f2k6d3_consumer_operational.py": "e42b9fdf99b1816f02f6985cd25ef58445489aa3",
+      "tests/structural_organization/test_oi09_r2a_intent_roundtrip.py": "454b7a86744e8a7d4d66f7b8790c1a6f3bd88c53",
+      "tests/structural_organization/test_oi09_r2b1_legacy_binding.py": "54ac07a115503ec3d92d2bc611fbdae1ee1f0ddb",
+      "tests/structural_organization/test_oi09_r2b3_native_intent.py": "759e6134c199451742fccc89dd0cca7039e89f35",
+      "tools/snap_worker.py": "404434fb9494f965144a8b0d908cc36499cb22e9"
+    },
+    "source": "8cd0905e10fddc981a13c1479364f7a245a1644c"
+  },
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      92720,
+      "44433c29da15fa9f77c8d2eac26754feaa4351b1261aae26d25a186e04a820ab",
+      "11e1dc2142878b1ce317efd98a9ad10266c920434fc2fdd688fa7c771c1c2b77"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      793289,
+      "131cae5e441d8e77f09096de8cc50e846b6810d279442037ee0b7fe0f7b3a0f4",
+      "e0592760f7f0bc252588190a0aa4f66a8cc91a3e920684580965a0c79171fd8c"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      615089,
+      "49f66b9c6aa0aa702005b45f3eade2e007849316e7665ab2f71ae3678d0d3fd8",
+      "d8219e1f59c41d45fc0d917f7e725823eb522db98c0cf401d4e5e40eea509bfa"
+    ]
+  },
+  "previous_native": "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",
+  "production": false,
+  "report": "0d9bc10adb2de6f4ad42b2648d6aa43e6eca599a",
+  "schema": "ae46/c09-r2a/v1",
+  "tree": "9db7cd7dc6e584c1cacafa181dddd5837acebf4c"
+}

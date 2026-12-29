@@ -719,3 +719,8 @@ Run 52541215059 accepted GCE closure at 0960fba4a423. R1 builds on 11a78e9e46b8.
 ## C09-R2 native and NetworkX qualification
 
 Manual validation 52564166343 accepted 8cd0905e10fd. All 272 current R1 controls passed. R2 preserves the historical source and separately qualifies the current runtime. [Protocol](AE-46-S1.76-C09-R2-Native-and-NetworkX.md). Authority remains on hold.
+
+
+## C09-R2a native result ownership
+
+Manual 52571708718 passed at d649654bea3a. Supplement 52571651571 passed NetworkX and exposed seven obsolete ownership checks per native route. R2a qualifies detached reads. [Protocol](AE-46-S1.77-C09-R2a-Native-Ownership.md). Authority remains on hold.

@@ -2729,3 +2729,8 @@ Keep C09 blocked. Resolve 29 behavioral or instrumentation outcomes and the chil
 ## C09-R2 native and NetworkX qualification
 
 Keep OI-10 and OI-12 open. Record native successors separately. Preserve the NetworkX 600-second limit and the 480-second robustness indicator. No GCE activation. [Protocol](AE-46-S1.76-C09-R2-Native-and-NetworkX.md). Authority remains on hold.
+
+
+## C09-R2a native result ownership
+
+OI-10 remains open. NetworkX completed in 593.055 s with 6.945 s margin and missed the 480 s target. Retain OI-12 and the original adverse record. [Protocol](AE-46-S1.77-C09-R2a-Native-Ownership.md). Authority remains on hold.
