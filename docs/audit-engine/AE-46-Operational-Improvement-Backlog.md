@@ -2679,3 +2679,8 @@ OI-10 / GCE.7 separates setup, reuse and fallback costs. Production remains defe
 ## GCE consolidation and selective adoption
 
 OI-10 remains open. Address snapshot admission limits, retained memory, duplicate freezing on unknown history and conditional SNAP reuse. Preserve OI-12 and the C09 block. [Report](AE-46-S1.70-GCE-Consolidation-and-Selective-Adoption.md). Authority remains on hold.
+
+
+## GCE-A1 — Public session qualification
+
+OI-10 / GCE-A1 preserves admission budgets and the existing reference route. Retained memory, other capacity refusals, concurrency and worker qualification remain open. [Report](AE-46-S1.71-GCE-A1-Public-Session-Qualification.md). Authority remains on hold.

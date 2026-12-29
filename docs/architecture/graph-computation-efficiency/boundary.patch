@@ -1,0 +1,124 @@
+--- /dev/null
++++ b/prepared.py
+@@ -0,0 +1,35 @@
++"""Experimental single-writer binding between a neutral version and incidence index."""
++from dataclasses import dataclass
++from graph_engine.model.versioned_snapshot import (
++    SnapshotRegistry, encode_working_graph, decode_graph, MAX_VALUES,
++)
++from owned_snapshot import StaleSnapshot, _capture
++
++
++@dataclass(frozen=True, eq=False)
++class Binding:
++    owner: object
++    version: object
++    index: object
++
++    def require(self, token, caller, working):
++        if token is not self.version or self.owner.capture().version is not token:
++            raise StaleSnapshot("stale or foreign handle")
++        if not self.index.matches(caller) or not self.index.matches(working):
++            raise StaleSnapshot("source or analysis copy changed")
++        if self.owner.capture().version is not token:
++            raise StaleSnapshot("version changed")
++        return self.index
++
++
++def prepare(caller, working):
++    # Only a capacity miss before opting in can take the ordinary path.
++    if 3 + 5*len(working.nodes) + 6*len(working.edges) > MAX_VALUES:
++        return None
++    raw = encode_working_graph(working)
++    owner = SnapshotRegistry().open("local", raw)
++    immutable = owner.capture()
++    view = _capture(decode_graph(immutable.raw), immutable.version.revision)
++    binding = Binding(owner, immutable.version, view)
++    binding.require(binding.version, caller, working)
++    return binding
+--- a/audit_engine/semantic_audit/graph/service.py
++++ b/audit_engine/semantic_audit/graph/service.py
+@@ -35,5 +35,13 @@
+             verify_backend_parity=verify_backend_parity,
+         )
+ 
+-    def analyze(self, query: GraphQuery) -> GraphAnalysisResult:
+-        return self.engine.execute(query)
++    def prepare_reference(self):
++        return self.engine.prepare_reference()
++
++    def discard_prepared(self):
++        self.engine.discard_prepared()
++
++    def analyze(self, query: GraphQuery, *, prepared=None) -> GraphAnalysisResult:
++        if prepared is None:
++            return self.engine.execute(query)
++        return self.engine.execute(query, prepared=prepared)
+--- a/audit_engine/semantic_audit/graph/analysis/engine.py
++++ b/audit_engine/semantic_audit/graph/analysis/engine.py
+@@ -157,6 +157,7 @@
+         This does not publish or alter any analysis record. Callers must not
+         reuse a closed resource-owning traversal.
+         """
++        self.discard_prepared()
+         close = getattr(self.traversal_engine, "close", None)
+         if callable(close):
+             close()
+@@ -211,7 +212,19 @@
+             }
+         return record
+ 
+-    def execute(self, query: GraphQuery) -> GraphAnalysisResult:
++    def prepare_reference(self):
++        from prepared import prepare
++        if self.traversal_backend != "reference":
++            raise ValueError("reference preparation requires reference backend")
++        self._assert_snapshot_unchanged("before_prepare")
++        binding = prepare(self._caller_graph, self.graph)
++        self._prepared_binding = binding
++        return None if binding is None else binding.version
++
++    def discard_prepared(self):
++        self._prepared_binding = None
++
++    def execute(self, query: GraphQuery, *, prepared=None) -> GraphAnalysisResult:
+         """Execute one synchronous analysis; do not interleave engine calls."""
+         self._assert_snapshot_unchanged("before_analysis")
+         validate_query(query, self.graph)
+@@ -223,7 +236,23 @@
+             )
+ 
+         counter_before = self.traversal_engine.native_execution_counter_snapshot()
+-        primitive_result = analyzer.analyze(query)
++        if prepared is None:
++            primitive_result = analyzer.analyze(query)
++        else:
++            from owned_snapshot import StaleSnapshot
++            from query_session import _Reader
++            if self.traversal_backend != "reference" or query.query_type is not QueryType.IMPACT:
++                raise ValueError("prepared route requires reference impact")
++            binding = getattr(self, "_prepared_binding", None)
++            if binding is None:
++                raise StaleSnapshot("no active generation")
++            view = binding.require(prepared, self._caller_graph, self.graph)
++            reader = _Reader(view, self._source_fingerprint)
++            try:
++                primitive_result = ImpactAnalyzer(self.graph, traversal_engine=reader).analyze(query)
++            finally:
++                reader.graph = None
++                reader._fingerprint = None
+         self._assert_snapshot_unchanged("after_analysis")
+         execution_metadata = self._analysis_execution_metadata(counter_before, primitive_result)
+         result_metadata = dict(primitive_result.metadata)
+@@ -243,5 +272,11 @@
+             ),
+         )
+         self._assert_snapshot_unchanged("before_publish")
++        if prepared is not None:
++            if result.graph_fingerprint != self._source_fingerprint or result.query_id != query.query_id:
++                raise StaleSnapshot("analysis identity mismatch")
++            if self._prepared_binding is not binding:
++                raise StaleSnapshot("generation replaced before publication")
++            binding.require(prepared, self._caller_graph, self.graph)
+         self.memory.record(result)
+         return result

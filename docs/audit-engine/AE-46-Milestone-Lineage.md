@@ -689,3 +689,8 @@ Runs 52474429602 and 52474509712 at 9f08c0ade997 passed ten native jobs, two del
 ## GCE consolidation and selective adoption
 
 Runs 52502956835 and 52503047696 at 4f074a543f97 passed. Five of 46 workloads met the review criteria. Three complete warm cases advance to integration assessment. No production authorization. [Report](AE-46-S1.70-GCE-Consolidation-and-Selective-Adoption.md). Authority remains on hold.
+
+
+## GCE-A1 — Public session qualification
+
+Manual run 52508224630 passed consolidation at b3a673f1ffa3. GCE-A1 has local public service evidence and awaits hosted validation. [Report](AE-46-S1.71-GCE-A1-Public-Session-Qualification.md). Authority remains on hold.

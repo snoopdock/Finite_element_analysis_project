@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Choose GCE.7 assessment, GCE.5 adapters or a prior mode
+        description: Choose GCE-A1 boundary, GCE.7 assessment or a prior mode
         required: false
         type: choice
-        default: assessment
-        options: [assessment, adapters, session, snapshot, index, census, confirm, candidate, profile, qualification]
+        default: boundary
+        options: [boundary, assessment, adapters, session, snapshot, index, census, confirm, candidate, profile, qualification]
 
 permissions:
   contents: read
@@ -2098,7 +2098,7 @@ jobs:
 
   gce-assessment:
     name: GCE.7 / assessment ${{ matrix.route }} ${{ matrix.seed }}
-    if: inputs.mode == 'assessment' || inputs.mode == ''
+    if: inputs.mode == 'assessment'
     strategy:
       fail-fast: false
       matrix:
@@ -2307,4 +2307,75 @@ jobs:
         with:
           name: gce7-review-${{ github.run_id }}-${{ github.run_attempt }}
           path: decision.json
+          if-no-files-found: error
+
+  gce-boundary:
+    name: GCE-A1 / public session ${{ matrix.seed }}
+    if: inputs.mode == 'boundary' || inputs.mode == ''
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [17, 83]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONHASHSEED: ${{ matrix.seed }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b3a673f1ffa396608ea1bffb2f7ec325789f463b
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: proposal
+          persist-credentials: false
+          sparse-checkout: docs/architecture/graph-computation-efficiency
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the isolated candidate against the frozen model
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+          mkdir results
+          cd source
+          git rev-parse HEAD HEAD^{tree} > ../results/source.txt
+          test "$(git rev-parse HEAD^{tree})" = e4ddf5c5a392ebe89798ad8a1535dad19a15b8c1
+          echo "$GITHUB_SHA" > ../results/dispatcher.txt
+          python -m pip install -r requirements.txt 'jsonschema>=4.20,<5'
+          python -m pip freeze --all > ../results/dependencies.txt
+          dir=../proposal/docs/architecture/graph-computation-efficiency
+          doc="$dir/boundary-protocol.md"
+          cp "$dir/boundary.patch" ../results/boundary.patch
+          echo "97e1bb2d237d7877e26cc8e88149cf72efa3b882878729d69c9d7ce8012376ab  $doc" | sha256sum -c -
+          echo "bc700778aecd432eb5e4cda292fd27dbf059ebd94f8b43b2e3640c59a3088ef4  ../results/boundary.patch" | sha256sum -c -
+          sed -n '/^```python$/,/^```$/p' "$doc" | sed '1d;$d' > ../results/test.py
+          echo "8f2514729eb2db803e8238d0ece421443e2a3ef97af3c35ed68fb15576bda00f  ../results/test.py" | sha256sum -c -
+          cp docs/architecture/graph-computation-efficiency/{index,snapshot,session,assessment}.patch ../results/
+          export TRIAL_ROOT="$RUNNER_TEMP/gce-a1"
+          mkdir -p "$TRIAL_ROOT/inputs"
+          (cd "$TRIAL_ROOT/inputs" && git apply "$GITHUB_WORKSPACE"/results/{index,snapshot,session,assessment}.patch)
+          cp -a audit_engine graph_engine "$TRIAL_ROOT/"
+          (cd "$TRIAL_ROOT" && git apply "$GITHUB_WORKSPACE/results/boundary.patch")
+          export PYTHONPATH="$TRIAL_ROOT/inputs"
+          export ORACLE="$GITHUB_WORKSPACE/results/oracle.json"
+          timeout 600 bash -euo pipefail -c '
+            python -B -c "$(cat ../results/test.py)" oracle
+            python -B -c "$(cat ../results/test.py)" candidate
+          ' | tee ../results/boundary.json
+          python -m json.tool ../results/boundary.json >/dev/null
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Checksum available evidence
+        if: always()
+        run: |
+          cd results
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gce-a1-boundary-${{ matrix.seed }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
           if-no-files-found: error

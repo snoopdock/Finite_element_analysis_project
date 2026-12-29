@@ -3098,3 +3098,8 @@ GCE.5a and GCE.6 passed in isolation. GCE.7 tests repository import and ownershi
 ## GCE consolidation and selective adoption
 
 The seven GCE experiments are complete. Qualify prepared sessions first. Keep native caching and incremental repair disabled in production. [Report](AE-46-S1.70-GCE-Consolidation-and-Selective-Adoption.md). Authority remains on hold.
+
+
+## GCE-A1 — Public session qualification
+
+GCE adoption 1/3 tests the public service against an independent unmodified checkout. Lifecycle and worker decisions remain pending. [Report](AE-46-S1.71-GCE-A1-Public-Session-Qualification.md). Authority remains on hold.
