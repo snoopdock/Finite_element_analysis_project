@@ -2719,3 +2719,8 @@ OI-10 remains open for representation cost, publication atomicity and original N
 5. Seek separate production approval only for complete workloads meeting both existing screens on every runner. Median paired end-to-end time ratio must be at most 0.90 and maximum paired Python peak ratio at most 1.25. Require positive read savings in every native reuse trial. Keep existing representation and timeout limits. Verify improvement in the actual enabled consumer before claiming a production gain.
 
 C09 remains the next priority. Preserve its original NetworkX campaign, 52 historical native cases and 1,125 structural outcomes independently of this item.
+
+
+## C09-R1 structural reconciliation
+
+Keep C09 blocked. Resolve 29 behavioral or instrumentation outcomes and the child-process failure independently of source drift. Preserve historical pins and retain deferred OI-10 and OI-12 work. [Case analysis](AE-46-S1.75-C09-R1-Structural-Reconciliation.md). Authority remains on hold.

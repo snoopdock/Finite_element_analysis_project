@@ -3118,3 +3118,8 @@ A2 accepted. A3 assesses five explicit routes, consumer parity and worker replac
 ## GCE assessment closed
 
 GCE-A3 accepted. Close the assessment and retain ordinary routes. A4 is unnecessary. Resume C09 with structural assertion mapping, native source verification and separate NetworkX disposition. [Decision and module inventory](AE-46-S1.74-GCE-Assessment-Closure.md). Authority remains on hold.
+
+
+## C09-R1 structural reconciliation
+
+R1 maps 23 structural modules to current controls. R2 covers historical native identities and the original NetworkX campaign. R3 reconciles remaining gaps and decides integrated acceptance. [Case analysis](AE-46-S1.75-C09-R1-Structural-Reconciliation.md). Authority remains on hold.
