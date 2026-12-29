@@ -1,0 +1,75 @@
+--- /dev/null
++++ b/delta.py
+@@ -0,0 +1,72 @@
++"""Experimental single-writer incidence repair. No derived result survives a generation."""
++from types import MappingProxyType
++from itertools import zip_longest
++import owned_snapshot as model
++
++
++def changed(before, after):
++    return tuple(i for i, (a, b) in enumerate(zip_longest(before, after)) if a != b)
++
++
++def repair(old, witness, nodes, edges, edits):
++    # Replace each affected ordinal once, even when both endpoints coincide.
++    dirty = set()
++    added = {}
++    for i in edits:
++        if i < len(old._edges):
++            edge = old.occurrence(i)
++            dirty.update((edge.source_id, edge.target_id))
++        if i < len(edges):
++            edge = model._edge(edges[i])
++            if (any(type(x) is not str or not x.strip()
++                    for x in (edge.source_id, edge.target_id, edge.relation_type))
++                    or not old.has_node(edge.source_id) or not old.has_node(edge.target_id)):
++                raise ValueError("invalid edge delta")
++            dirty.update((edge.source_id, edge.target_id))
++            added.setdefault((edge.source_id, "outgoing"), []).append(i)
++            added.setdefault((edge.target_id, "incoming"), []).append(i)
++    remove = set(edits)
++    rows = dict(old._adjacency)
++    for node in dirty:
++        for d in ("outgoing", "incoming"):
++            keep = [i for i in old.incident(node, d) if i not in remove]
++            rows[node, d] = tuple(sorted(keep + added.get((node, d), [])))
++        outgoing = rows[node, "outgoing"]
++        seen = set(outgoing)
++        rows[node, "both"] = outgoing + tuple(i for i in rows[node, "incoming"] if i not in seen)
++    return model.Snapshot(old.generation+1, witness, nodes, edges, old._positions,
++                          MappingProxyType(rows)), len(dirty)*3
++
++
++class Owner(model.SnapshotOwner):
++    def __init__(self, source, dependency):
++        super().__init__()
++        self.replace(source, expected=None)
++        self.dependency = model.freeze_ordered(dependency)
++
++    def advance(self, graph, *, expected, dependency, history):
++        old = self.require_current(expected)
++        token = model.freeze_ordered(dependency)
++        witness = model.freeze_ordered(model._payload(graph))
++        fields = dict(witness[1])
++        nodes, edges = fields["nodes"][1], fields["edges"][1]
++        reason = None
++        if token != self.dependency:
++            reason = "dependency"
++        elif nodes != old._nodes:
++            reason = "nodes"
++        elif (type(history) is not tuple or any(type(i) is not int for i in history)
++              or history != changed(old._edges, edges)):
++            reason = "history"
++        if reason:
++            candidate = model._capture(graph, old.generation+1)
++            count = len(candidate._adjacency)
++        else:
++            candidate, count = repair(old, witness, nodes, edges, history)
++        if candidate._ordered != witness or not candidate.matches(graph):
++            raise model.StaleSnapshot("candidate drift")
++        self.require_current(old)
++        self._state = (candidate, graph)
++        self._last = candidate.generation
++        self.dependency = token
++        return candidate, reason or "repair", count

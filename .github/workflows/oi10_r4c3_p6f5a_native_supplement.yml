@@ -1923,6 +1923,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
+      CONDA_OVERRIDE_ARCHSPEC: x86_64
       ROUTE: ${{ matrix.route }}
       AE32C_SNAP_WORKER_IMAGE: ae46-gce5:ci
       PYTHONHASHSEED: ${{ matrix.seed }}
@@ -1960,9 +1961,12 @@ jobs:
           test "$(git rev-parse HEAD^{tree})" = 68252d6affeb5e078237de1ca6f784ab3339bf9d
           echo "$GITHUB_SHA" > ../results/dispatcher.txt
           if [[ "$ROUTE" == graph-tool ]]; then
-            micromamba install -y -n gce5 -c conda-forge pip jsonschema 'cryptography>=44,<47'
+            micromamba install -y -n gce5 -c conda-forge 'graph-tool-base=3.9=py311*_100' pip jsonschema 'cryptography>=44,<47'
             micromamba list --explicit -n gce5 > ../results/dependencies.txt
-            grep -E 'graph-tool-base-.*_100\.conda$' ../results/dependencies.txt
+            test "$CONDA_OVERRIDE_ARCHSPEC" = x86_64
+            package="$(grep '/graph-tool-base-' ../results/dependencies.txt)"
+            [[ "$package" =~ ^https://conda\.anaconda\.org/conda-forge/linux-64/graph-tool-base-3\.9-py311[a-zA-Z0-9]+_100\.conda$ ]]
+            echo "$package" > ../results/graph-tool-build.txt
             micromamba run -n gce5 python -c 'import sys;print(sys.executable)' > ../results/python.txt
           else
             python -m pip install -r requirements.txt 'jsonschema>=4.20,<5'
@@ -2023,5 +2027,71 @@ jobs:
         if: always()
         with:
           name: gce5-adapters-${{ matrix.route }}-${{ matrix.seed }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+
+  gce-delta:
+    name: GCE.6 / incremental invalidation ${{ matrix.seed }}
+    needs: gce-adapters
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [17, 83]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONHASHSEED: ${{ matrix.seed }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d99f3e18d6ff4815860904631f6f47694e29ef46
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: proposal
+          persist-credentials: false
+          sparse-checkout: docs/architecture/graph-computation-efficiency
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the isolated candidate against the frozen model
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+          mkdir results
+          cd source
+          git rev-parse HEAD HEAD^{tree} > ../results/source.txt
+          test "$(git rev-parse HEAD^{tree})" = 7ad8868b71eb921f082cd4566c11f196f09a44b0
+          echo "$GITHUB_SHA" > ../results/dispatcher.txt
+          python -m pip install -r requirements.txt 'jsonschema>=4.20,<5'
+          python -m pip freeze --all > ../results/dependencies.txt
+          dir=../proposal/docs/architecture/graph-computation-efficiency
+          doc="$dir/delta-protocol.md"
+          cp "$dir/delta.patch" ../results/delta.patch
+          echo "00ca717e9b02fcd7c2bae29553d1e5890dbac477c1f0bc513b2938951a0f3267  $doc" | sha256sum -c -
+          echo "a967722993113cb10554b00461e3b006140f5c58858f7398f10911010b5520ca  ../results/delta.patch" | sha256sum -c -
+          sed -n '/^```python$/,/^```$/p' "$doc" | sed '1d;$d' > ../results/test.py
+          echo "987893f9c5b816134fac8160f3fab3bdbfce00c6b628d364f63b4dae3703a54e  ../results/test.py" | sha256sum -c -
+          cp docs/architecture/graph-computation-efficiency/index.patch ../results/index.patch
+          cp docs/architecture/graph-computation-efficiency/snapshot.patch ../results/snapshot.patch
+          cp docs/architecture/graph-computation-efficiency/session.patch ../results/session.patch
+          mkdir "$RUNNER_TEMP/gce6"
+          (cd "$RUNNER_TEMP/gce6" && git apply "$GITHUB_WORKSPACE/results/index.patch" "$GITHUB_WORKSPACE/results/snapshot.patch" "$GITHUB_WORKSPACE/results/session.patch" "$GITHUB_WORKSPACE/results/delta.patch")
+          export SNAPSHOT_DIR="$RUNNER_TEMP/gce6"
+          timeout 600 python -B -c "$(cat ../results/test.py)" | tee ../results/delta.json
+          python -m json.tool ../results/delta.json >/dev/null
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Checksum available evidence
+        if: always()
+        run: |
+          cd results
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gce6-delta-${{ matrix.seed }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: error

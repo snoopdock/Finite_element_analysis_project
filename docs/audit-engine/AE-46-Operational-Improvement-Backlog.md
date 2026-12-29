@@ -2664,3 +2664,8 @@ OI-10 / GCE.4 retains typed boundary checks and analyzer fingerprints. Native ad
 ## GCE.5 — Native adapter reuse
 
 OI-10 / GCE.5 retains per-request projection checks. OI-12 remains open. Track suite duration separately from native campaign limits. [Report](AE-46-S1.67-GCE5-Native-Adapter-Reuse.md). Authority remains on hold.
+
+
+## GCE.5a and conditional GCE.6 — Invalidation
+
+OI-10 / GCE.5 remains open after two provisioning failures. GCE.6 retains full source validation and rebuilds on uncertainty. [Report](AE-46-S1.68-GCE5a-Guard-and-GCE6-Invalidation.md). Authority remains on hold.

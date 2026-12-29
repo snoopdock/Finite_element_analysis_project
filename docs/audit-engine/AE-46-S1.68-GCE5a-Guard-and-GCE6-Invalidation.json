@@ -1,0 +1,2230 @@
+{
+  "accepted": {
+    "bundle_sha256": "fc961346c03af7c2e91046c7ea4c8a5e364ce11e316144339504592cb8377fde",
+    "byte_size": 32660209,
+    "engine_commit_sha": "11bc91b80e236172ffa1c253cfd0c77c7840a356",
+    "github_run_attempt": "1",
+    "github_run_id": "52471247832",
+    "report_sha256": "bde594271da36f3ad88eb909382dfe8705b3a864e29cb8f8a9664be4e5d2d4b9",
+    "schema_version": "validation-evidence-cas-receipt/v1",
+    "source_commit_sha": "d99f3e18d6ff4815860904631f6f47694e29ef46",
+    "source_profile_id": "G3.0.115"
+  },
+  "after": {
+    ".github/workflows/oi10_r4c3_p6f5a_native_supplement.yml": "401a32c46772be78b6a61fec02cfa89358e93b24",
+    "docs/architecture/graph-computation-efficiency/README.md": "b4dc6f1157679a4f80b96d4e88c9053bbb007b28"
+  },
+  "artifacts": {
+    "18122234325": "243aec9bcdff1b57349a00ed904caea1be68e9dc99b9645347a02887509e575d",
+    "18122239605": "0e7fb520601940d90b2c81bacb6a011e1964304a47d10cc71885e0a734821612",
+    "18122439036": "e31a1deffc544e62bd8d22fdb04429f5ce460f59aa0ecee0950d98c5bd54577e",
+    "18122603517": "15311813cef114c1b446ea5c9ede04f4c5bf6b51c5e104e9cfdebb3601cddc21",
+    "18122867915": "7d4cee82ce43df21d3b510e299fe706fc4894cbd56374ebdc08c4c696ac97e40",
+    "18122894235": "f58c91f4e4285b777616c276a8bb4b5c4c08ca4a9f92f643f77f47be0adb9218",
+    "18122989972": "6a5066d15c703fc139b08e09d6090697164489e35c5002a0c17b082bb11498d3",
+    "18123038424": "cb472e9a5f3acf36de1ece0ab9d5128bdf6c4fa75f2709c49ebb8799d6d3be4f",
+    "18123981383": "2d934086c61e43255ab6179b5ec27fbf3f5587742b0c5076dfc3816027faffbc",
+    "18124146601": "5ef2e8ca753e18c52fcf394ee07debfc0a6d32f581fe20cc1dba17c7b7def5e4",
+    "18124660204": "a21933d7a1a57c82a99a25f1fdcee9c1aed657cf19455bb6fe98b7ee977114b9"
+  },
+  "authority": "HOLD",
+  "closure": false,
+  "current_status": "**Current state** \u2014 GCE.5a awaits a corrected graph-tool run. [GCE.6 incremental invalidation](delta-protocol.md) runs only after all adapter jobs pass. Production remains on hold.",
+  "decision": {
+    "authority": "HOLD",
+    "closure": false,
+    "decision": "BLOCKED",
+    "negative_controls": 10,
+    "production": false,
+    "sample_executions": 402,
+    "source_tree": "7ad8868b71eb921f082cd4566c11f196f09a44b0",
+    "unique_supplement": 132,
+    "unresolved": {
+      "native_history": 52,
+      "networkx": 1,
+      "structural": 1125
+    }
+  },
+  "documents": {
+    "docs/architecture/graph-computation-efficiency/delta-protocol.md": "889f11c05adb05e112e83a1c4bfcf20e565802f6",
+    "docs/architecture/graph-computation-efficiency/delta.patch": "3fec8ddd3dc6e923c57e4027bd1fc109207045fd"
+  },
+  "expected": [
+    3837,
+    60,
+    3188,
+    3060
+  ],
+  "failed": [
+    [
+      "graph-tool-17",
+      "https://conda.anaconda.org/conda-forge/linux-64/graph-tool-base-3.9-py311h982a46f_400.conda"
+    ],
+    [
+      "graph-tool-83",
+      "https://conda.anaconda.org/conda-forge/linux-64/graph-tool-base-3.9-py311h982a46f_400.conda"
+    ]
+  ],
+  "hosted": [
+    {
+      "audit_ns": 1686681,
+      "candidate": "d71d9cd440a8facaf040c265951073e56dc32055f4c53a2a50516840b668471d",
+      "capture_ns": 915142,
+      "cases": [
+        {
+          "cached": {
+            "checks": 6,
+            "hits": 0,
+            "ns": 2016740,
+            "reads": 12,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 6,
+            "hits": 0,
+            "ns": 1963334,
+            "reads": 12,
+            "wire": {}
+          },
+          "sources": 1,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 12,
+            "hits": 9,
+            "ns": 3715381,
+            "reads": 24,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 12,
+            "hits": 0,
+            "ns": 4015476,
+            "reads": 33,
+            "wire": {}
+          },
+          "sources": 4,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 36,
+            "hits": 45,
+            "ns": 10430349,
+            "reads": 72,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 36,
+            "hits": 0,
+            "ns": 20945805,
+            "reads": 117,
+            "wire": {}
+          },
+          "sources": 16,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 9,
+            "hits": 3,
+            "ns": 2892821,
+            "reads": 18,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 9,
+            "hits": 0,
+            "ns": 3002435,
+            "reads": 21,
+            "wire": {}
+          },
+          "sources": 4,
+          "steps": 13,
+          "visited": 9
+        },
+        {
+          "cached": {
+            "checks": 16,
+            "hits": 0,
+            "ns": 5683957,
+            "reads": 32,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 16,
+            "hits": 0,
+            "ns": 5590361,
+            "reads": 32,
+            "wire": {}
+          },
+          "sources": 16,
+          "steps": 16,
+          "visited": 16
+        }
+      ],
+      "counters": {
+        "csc_column_lookups": 437,
+        "csr_row_lookups": 228,
+        "native_adjacency_lookups": 469,
+        "native_edge_occurrences_read": 723,
+        "native_pair_entries_read": 687
+      },
+      "coverage": 96,
+      "host_peak_kib": 75952,
+      "observed": {
+        "both": 196,
+        "incoming": 241,
+        "outgoing": 32
+      },
+      "production": false,
+      "projection_ns": 681670,
+      "refusals": [
+        "missing",
+        "duplicate",
+        "boolean ordinal",
+        "late payload"
+      ],
+      "route": "scipy",
+      "seed": 83,
+      "total": 469,
+      "version": "1.18.1"
+    },
+    {
+      "audit_ns": 2357220,
+      "candidate": "d71d9cd440a8facaf040c265951073e56dc32055f4c53a2a50516840b668471d",
+      "capture_ns": 1118071,
+      "cases": [
+        {
+          "cached": {
+            "checks": 6,
+            "hits": 0,
+            "ns": 2765247,
+            "reads": 12,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 6,
+            "hits": 0,
+            "ns": 2592547,
+            "reads": 12,
+            "wire": {}
+          },
+          "sources": 1,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 12,
+            "hits": 9,
+            "ns": 4908193,
+            "reads": 24,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 12,
+            "hits": 0,
+            "ns": 5710905,
+            "reads": 33,
+            "wire": {}
+          },
+          "sources": 4,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 36,
+            "hits": 45,
+            "ns": 10918690,
+            "reads": 72,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 36,
+            "hits": 0,
+            "ns": 12978911,
+            "reads": 117,
+            "wire": {}
+          },
+          "sources": 16,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 9,
+            "hits": 3,
+            "ns": 3235479,
+            "reads": 18,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 9,
+            "hits": 0,
+            "ns": 3142797,
+            "reads": 21,
+            "wire": {}
+          },
+          "sources": 4,
+          "steps": 13,
+          "visited": 9
+        },
+        {
+          "cached": {
+            "checks": 16,
+            "hits": 0,
+            "ns": 5811019,
+            "reads": 32,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 16,
+            "hits": 0,
+            "ns": 5719416,
+            "reads": 32,
+            "wire": {}
+          },
+          "sources": 16,
+          "steps": 16,
+          "visited": 16
+        }
+      ],
+      "counters": {
+        "incoming_incident_edge_lookups": 437,
+        "native_adjacency_lookups": 469,
+        "native_edge_occurrences_read": 723,
+        "outgoing_incident_edge_lookups": 228
+      },
+      "coverage": 96,
+      "host_peak_kib": 54572,
+      "observed": {
+        "both": 196,
+        "incoming": 241,
+        "outgoing": 32
+      },
+      "production": false,
+      "projection_ns": 55351402,
+      "refusals": [
+        "missing",
+        "duplicate",
+        "boolean ordinal",
+        "late payload"
+      ],
+      "route": "igraph",
+      "seed": 83,
+      "total": 469,
+      "version": "1.0.0"
+    },
+    {
+      "audit_ns": 1594161,
+      "candidate": "d71d9cd440a8facaf040c265951073e56dc32055f4c53a2a50516840b668471d",
+      "capture_ns": 786500,
+      "cases": [
+        {
+          "cached": {
+            "checks": 6,
+            "hits": 0,
+            "ns": 1614001,
+            "reads": 12,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 6,
+            "hits": 0,
+            "ns": 1821710,
+            "reads": 12,
+            "wire": {}
+          },
+          "sources": 1,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 12,
+            "hits": 9,
+            "ns": 2929949,
+            "reads": 24,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 12,
+            "hits": 0,
+            "ns": 3317466,
+            "reads": 33,
+            "wire": {}
+          },
+          "sources": 4,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 36,
+            "hits": 45,
+            "ns": 8138178,
+            "reads": 72,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 36,
+            "hits": 0,
+            "ns": 10553893,
+            "reads": 117,
+            "wire": {}
+          },
+          "sources": 16,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 9,
+            "hits": 3,
+            "ns": 2248245,
+            "reads": 18,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 9,
+            "hits": 0,
+            "ns": 2457256,
+            "reads": 21,
+            "wire": {}
+          },
+          "sources": 4,
+          "steps": 13,
+          "visited": 9
+        },
+        {
+          "cached": {
+            "checks": 16,
+            "hits": 0,
+            "ns": 4244335,
+            "reads": 32,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 16,
+            "hits": 0,
+            "ns": 4339246,
+            "reads": 32,
+            "wire": {}
+          },
+          "sources": 16,
+          "steps": 16,
+          "visited": 16
+        }
+      ],
+      "coverage": 96,
+      "host_peak_kib": 41184,
+      "observed": {
+        "both": 196,
+        "incoming": 241,
+        "outgoing": 32
+      },
+      "production": false,
+      "projection_ns": 542798,
+      "refusals": [
+        "missing",
+        "duplicate",
+        "boolean ordinal",
+        "late payload"
+      ],
+      "route": "networkx",
+      "seed": 17,
+      "total": 469,
+      "version": "3.7"
+    },
+    {
+      "audit_ns": 60444121,
+      "candidate": "d71d9cd440a8facaf040c265951073e56dc32055f4c53a2a50516840b668471d",
+      "capture_ns": 883974,
+      "cases": [
+        {
+          "cached": {
+            "checks": 6,
+            "hits": 0,
+            "ns": 10225921,
+            "reads": 12,
+            "wire": {
+              "frames": 22,
+              "received": 12750,
+              "requests": 12,
+              "sent": 2196
+            }
+          },
+          "direct": {
+            "checks": 6,
+            "hits": 0,
+            "ns": 10129106,
+            "reads": 12,
+            "wire": {
+              "frames": 22,
+              "received": 12747,
+              "requests": 12,
+              "sent": 2196
+            }
+          },
+          "sources": 1,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 12,
+            "hits": 9,
+            "ns": 19644165,
+            "reads": 24,
+            "wire": {
+              "frames": 46,
+              "received": 23462,
+              "requests": 24,
+              "sent": 4368
+            }
+          },
+          "direct": {
+            "checks": 12,
+            "hits": 0,
+            "ns": 26415359,
+            "reads": 33,
+            "wire": {
+              "frames": 64,
+              "received": 33411,
+              "requests": 33,
+              "sent": 6021
+            }
+          },
+          "sources": 4,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 36,
+            "hits": 45,
+            "ns": 58569838,
+            "reads": 72,
+            "wire": {
+              "frames": 142,
+              "received": 66406,
+              "requests": 72,
+              "sent": 13080
+            }
+          },
+          "direct": {
+            "checks": 36,
+            "hits": 0,
+            "ns": 92197394,
+            "reads": 117,
+            "wire": {
+              "frames": 232,
+              "received": 116175,
+              "requests": 117,
+              "sent": 21345
+            }
+          },
+          "sources": 16,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 9,
+            "hits": 3,
+            "ns": 15093113,
+            "reads": 18,
+            "wire": {
+              "frames": 36,
+              "received": 18106,
+              "requests": 18,
+              "sent": 3264
+            }
+          },
+          "direct": {
+            "checks": 9,
+            "hits": 0,
+            "ns": 17446706,
+            "reads": 21,
+            "wire": {
+              "frames": 42,
+              "received": 21550,
+              "requests": 21,
+              "sent": 3816
+            }
+          },
+          "sources": 4,
+          "steps": 13,
+          "visited": 9
+        },
+        {
+          "cached": {
+            "checks": 16,
+            "hits": 0,
+            "ns": 25987307,
+            "reads": 32,
+            "wire": {
+              "frames": 64,
+              "received": 29620,
+              "requests": 32,
+              "sent": 5740
+            }
+          },
+          "direct": {
+            "checks": 16,
+            "hits": 0,
+            "ns": 26926309,
+            "reads": 32,
+            "wire": {
+              "frames": 64,
+              "received": 29620,
+              "requests": 32,
+              "sent": 5740
+            }
+          },
+          "sources": 16,
+          "steps": 16,
+          "visited": 16
+        }
+      ],
+      "counters": {
+        "incoming_native_edge_id_lookups": 437,
+        "native_adjacency_lookups": 469,
+        "native_edge_occurrences_read": 723,
+        "outgoing_native_edge_id_lookups": 228
+      },
+      "coverage": 96,
+      "host_peak_kib": 29564,
+      "observed": {
+        "both": 196,
+        "incoming": 241,
+        "outgoing": 32
+      },
+      "planned_restarts": 1,
+      "production": false,
+      "projection_ns": 1033606593,
+      "refusals": [
+        "missing",
+        "duplicate",
+        "boolean ordinal",
+        "late payload"
+      ],
+      "replay_traffic": {
+        "frames": 144,
+        "received": 84737,
+        "requests": 97,
+        "sent": 17548
+      },
+      "restart_ns": 627040648,
+      "route": "snap",
+      "seed": 17,
+      "total": 469,
+      "traffic": {
+        "frames": 1055,
+        "received": 552748,
+        "requests": 585,
+        "sent": 106150
+      },
+      "unexpected_restarts": 0,
+      "version": "6.0.0",
+      "worker": {
+        "audit_memory": {
+          "completed": 2,
+          "max": {
+            "cgroup_current_bytes": 28078080,
+            "cgroup_peak_bytes": 28348416,
+            "peak_rss_bytes": 49299456
+          },
+          "samples": [
+            {
+              "audit": 1,
+              "cgroup_current_bytes": 28078080,
+              "peak_rss_bytes": 49299456,
+              "rss_anon_kib": 25644
+            },
+            {
+              "audit": 2,
+              "cgroup_current_bytes": 27570176,
+              "peak_rss_bytes": 49299456,
+              "rss_anon_kib": 25644
+            }
+          ]
+        },
+        "container_image": "ae46-gce5:ci",
+        "container_image_id": "sha256:6ae2e99276c574a0cf3fbb9888b7dc1966068ed97df525d54e27b61cf39b8cdd",
+        "container_policy": {
+          "capabilities": "all_dropped",
+          "cpu_limit": 1,
+          "ipc": "none",
+          "memory_limit": "512m",
+          "memory_swap_limit": "512m",
+          "network": "none",
+          "pid_limit": 64,
+          "provider_credentials_passed": false,
+          "repository_mount": false,
+          "root_filesystem": "read_only",
+          "writable_mounts": []
+        },
+        "edge_occurrence_count": 25,
+        "graph_fingerprint": "graph:7c0ac7161eca5ffdb7603a19c8d92f1b",
+        "initialization_batches": 2,
+        "last_memory": {
+          "cgroup_current_bytes": 27549696,
+          "cgroup_events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0
+          },
+          "cgroup_peak_bytes": 28348416,
+          "cgroup_stat_bytes": {
+            "anon": 26308608,
+            "file": 12288,
+            "kernel": 839680,
+            "slab": 544560
+          },
+          "container_memory_bytes": 536870912,
+          "guard_bytes": 402653184,
+          "peak_rss_bytes": 49299456,
+          "process_kib": {
+            "RssAnon": 25644,
+            "RssFile": 22832,
+            "VmHWM": 48476,
+            "VmRSS": 48476
+          }
+        },
+        "memory": {
+          "cgroup_current_bytes": 20492288,
+          "cgroup_events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0
+          },
+          "cgroup_peak_bytes": 20492288,
+          "cgroup_stat_bytes": {
+            "anon": 19107840,
+            "file": 12288,
+            "kernel": 708608,
+            "slab": 426728
+          },
+          "container_memory_bytes": 536870912,
+          "guard_bytes": 402653184,
+          "peak_rss_bytes": 41132032,
+          "process_kib": {
+            "RssAnon": 18612,
+            "RssFile": 21768,
+            "VmHWM": 40380,
+            "VmRSS": 40380
+          }
+        },
+        "native_attribute_access": "resolved_integer_column_indices",
+        "native_attribute_columns": {
+          "edge_occurrence": 0,
+          "edge_record": 1,
+          "node_record": 0
+        },
+        "node_count": 32,
+        "payload_bytes": 4792,
+        "payload_representation": "native_integer_record_slots_and_sealed_json_bytes",
+        "payload_sha256": "f0dfdd9d3770c0fbd38a75b5b29d918241222120f08561707c993b7ea3c8c8d2",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.36",
+        "python_version": "3.9.25",
+        "request_timeout_enforced": true,
+        "request_timeout_seconds": 120.0,
+        "snap_version": "6.0.0",
+        "transport": {
+          "edge_occurrence_count": 25,
+          "largest_record_bytes": 110,
+          "legacy_init_frame_bytes": 5008,
+          "max_frame_bytes": 16777216,
+          "max_result_bytes": 100663296,
+          "max_snapshot_bytes": 67108864,
+          "metrics": {
+            "max_request_frame_bytes": 2830,
+            "max_response_frame_bytes": 3267,
+            "max_response_stream_bytes": 6088,
+            "response_pages": 470
+          },
+          "native_attribute_access": "resolved_integer_column_indices",
+          "node_count": 32,
+          "payload_bytes": 4792,
+          "payload_representation": "native_integer_record_slots_and_sealed_json_bytes",
+          "payload_sha256": "f0dfdd9d3770c0fbd38a75b5b29d918241222120f08561707c993b7ea3c8c8d2",
+          "protocol": "ae32c/snap-worker/v4",
+          "target_frame_bytes": 1048576
+        }
+      }
+    },
+    {
+      "audit_ns": 73944491,
+      "candidate": "d71d9cd440a8facaf040c265951073e56dc32055f4c53a2a50516840b668471d",
+      "capture_ns": 1140310,
+      "cases": [
+        {
+          "cached": {
+            "checks": 6,
+            "hits": 0,
+            "ns": 12600247,
+            "reads": 12,
+            "wire": {
+              "frames": 22,
+              "received": 12751,
+              "requests": 12,
+              "sent": 2196
+            }
+          },
+          "direct": {
+            "checks": 6,
+            "hits": 0,
+            "ns": 11948818,
+            "reads": 12,
+            "wire": {
+              "frames": 22,
+              "received": 12754,
+              "requests": 12,
+              "sent": 2196
+            }
+          },
+          "sources": 1,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 12,
+            "hits": 9,
+            "ns": 24350622,
+            "reads": 24,
+            "wire": {
+              "frames": 46,
+              "received": 23463,
+              "requests": 24,
+              "sent": 4368
+            }
+          },
+          "direct": {
+            "checks": 12,
+            "hits": 0,
+            "ns": 31571246,
+            "reads": 33,
+            "wire": {
+              "frames": 64,
+              "received": 33422,
+              "requests": 33,
+              "sent": 6021
+            }
+          },
+          "sources": 4,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 36,
+            "hits": 45,
+            "ns": 72163393,
+            "reads": 72,
+            "wire": {
+              "frames": 142,
+              "received": 66376,
+              "requests": 72,
+              "sent": 13080
+            }
+          },
+          "direct": {
+            "checks": 36,
+            "hits": 0,
+            "ns": 112076175,
+            "reads": 117,
+            "wire": {
+              "frames": 232,
+              "received": 116195,
+              "requests": 117,
+              "sent": 21345
+            }
+          },
+          "sources": 16,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 9,
+            "hits": 3,
+            "ns": 18160591,
+            "reads": 18,
+            "wire": {
+              "frames": 36,
+              "received": 18114,
+              "requests": 18,
+              "sent": 3264
+            }
+          },
+          "direct": {
+            "checks": 9,
+            "hits": 0,
+            "ns": 21166508,
+            "reads": 21,
+            "wire": {
+              "frames": 42,
+              "received": 21552,
+              "requests": 21,
+              "sent": 3816
+            }
+          },
+          "sources": 4,
+          "steps": 13,
+          "visited": 9
+        },
+        {
+          "cached": {
+            "checks": 16,
+            "hits": 0,
+            "ns": 34947959,
+            "reads": 32,
+            "wire": {
+              "frames": 64,
+              "received": 29624,
+              "requests": 32,
+              "sent": 5740
+            }
+          },
+          "direct": {
+            "checks": 16,
+            "hits": 0,
+            "ns": 32813326,
+            "reads": 32,
+            "wire": {
+              "frames": 64,
+              "received": 29624,
+              "requests": 32,
+              "sent": 5740
+            }
+          },
+          "sources": 16,
+          "steps": 16,
+          "visited": 16
+        }
+      ],
+      "counters": {
+        "incoming_native_edge_id_lookups": 437,
+        "native_adjacency_lookups": 469,
+        "native_edge_occurrences_read": 723,
+        "outgoing_native_edge_id_lookups": 228
+      },
+      "coverage": 96,
+      "host_peak_kib": 29808,
+      "observed": {
+        "both": 196,
+        "incoming": 241,
+        "outgoing": 32
+      },
+      "planned_restarts": 1,
+      "production": false,
+      "projection_ns": 788050686,
+      "refusals": [
+        "missing",
+        "duplicate",
+        "boolean ordinal",
+        "late payload"
+      ],
+      "replay_traffic": {
+        "frames": 144,
+        "received": 84739,
+        "requests": 97,
+        "sent": 17548
+      },
+      "restart_ns": 717998748,
+      "route": "snap",
+      "seed": 83,
+      "total": 469,
+      "traffic": {
+        "frames": 1055,
+        "received": 552794,
+        "requests": 585,
+        "sent": 106150
+      },
+      "unexpected_restarts": 0,
+      "version": "6.0.0",
+      "worker": {
+        "audit_memory": {
+          "completed": 2,
+          "max": {
+            "cgroup_current_bytes": 27787264,
+            "cgroup_peak_bytes": 28262400,
+            "peak_rss_bytes": 49348608
+          },
+          "samples": [
+            {
+              "audit": 1,
+              "cgroup_current_bytes": 27623424,
+              "peak_rss_bytes": 49348608,
+              "rss_anon_kib": 25648
+            },
+            {
+              "audit": 2,
+              "cgroup_current_bytes": 27787264,
+              "peak_rss_bytes": 49348608,
+              "rss_anon_kib": 25648
+            }
+          ]
+        },
+        "container_image": "ae46-gce5:ci",
+        "container_image_id": "sha256:90c3c90ffc103dc428ef005d6ceffbdc8742385b5ddab6806e56e289cbe0bf52",
+        "container_policy": {
+          "capabilities": "all_dropped",
+          "cpu_limit": 1,
+          "ipc": "none",
+          "memory_limit": "512m",
+          "memory_swap_limit": "512m",
+          "network": "none",
+          "pid_limit": 64,
+          "provider_credentials_passed": false,
+          "repository_mount": false,
+          "root_filesystem": "read_only",
+          "writable_mounts": []
+        },
+        "edge_occurrence_count": 25,
+        "graph_fingerprint": "graph:7c0ac7161eca5ffdb7603a19c8d92f1b",
+        "initialization_batches": 2,
+        "last_memory": {
+          "cgroup_current_bytes": 27762688,
+          "cgroup_events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0
+          },
+          "cgroup_peak_bytes": 28262400,
+          "cgroup_stat_bytes": {
+            "anon": 26312704,
+            "file": 12288,
+            "kernel": 819200,
+            "slab": 527232
+          },
+          "container_memory_bytes": 536870912,
+          "guard_bytes": 402653184,
+          "peak_rss_bytes": 49348608,
+          "process_kib": {
+            "RssAnon": 25648,
+            "RssFile": 22808,
+            "VmHWM": 48456,
+            "VmRSS": 48456
+          }
+        },
+        "memory": {
+          "cgroup_current_bytes": 20135936,
+          "cgroup_events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0
+          },
+          "cgroup_peak_bytes": 20307968,
+          "cgroup_stat_bytes": {
+            "anon": 19111936,
+            "file": 12288,
+            "kernel": 692224,
+            "slab": 414800
+          },
+          "container_memory_bytes": 536870912,
+          "guard_bytes": 402653184,
+          "peak_rss_bytes": 41259008,
+          "process_kib": {
+            "RssAnon": 18616,
+            "RssFile": 21756,
+            "VmHWM": 40372,
+            "VmRSS": 40372
+          }
+        },
+        "native_attribute_access": "resolved_integer_column_indices",
+        "native_attribute_columns": {
+          "edge_occurrence": 0,
+          "edge_record": 1,
+          "node_record": 0
+        },
+        "node_count": 32,
+        "payload_bytes": 4792,
+        "payload_representation": "native_integer_record_slots_and_sealed_json_bytes",
+        "payload_sha256": "56b47af82366093639d47e45fdf2ec72ba6d14f21a5f2907173e7c2654afa2ce",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.36",
+        "python_version": "3.9.25",
+        "request_timeout_enforced": true,
+        "request_timeout_seconds": 120.0,
+        "snap_version": "6.0.0",
+        "transport": {
+          "edge_occurrence_count": 25,
+          "largest_record_bytes": 110,
+          "legacy_init_frame_bytes": 5008,
+          "max_frame_bytes": 16777216,
+          "max_result_bytes": 100663296,
+          "max_snapshot_bytes": 67108864,
+          "metrics": {
+            "max_request_frame_bytes": 2830,
+            "max_response_frame_bytes": 3267,
+            "max_response_stream_bytes": 6088,
+            "response_pages": 470
+          },
+          "native_attribute_access": "resolved_integer_column_indices",
+          "node_count": 32,
+          "payload_bytes": 4792,
+          "payload_representation": "native_integer_record_slots_and_sealed_json_bytes",
+          "payload_sha256": "56b47af82366093639d47e45fdf2ec72ba6d14f21a5f2907173e7c2654afa2ce",
+          "protocol": "ae32c/snap-worker/v4",
+          "target_frame_bytes": 1048576
+        }
+      }
+    },
+    {
+      "audit_ns": 4614029,
+      "candidate": "d71d9cd440a8facaf040c265951073e56dc32055f4c53a2a50516840b668471d",
+      "capture_ns": 1289057,
+      "cases": [
+        {
+          "cached": {
+            "checks": 6,
+            "hits": 0,
+            "ns": 5275944,
+            "reads": 12,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 6,
+            "hits": 0,
+            "ns": 5326355,
+            "reads": 12,
+            "wire": {}
+          },
+          "sources": 1,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 12,
+            "hits": 9,
+            "ns": 5363536,
+            "reads": 24,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 12,
+            "hits": 0,
+            "ns": 6060513,
+            "reads": 33,
+            "wire": {}
+          },
+          "sources": 4,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 36,
+            "hits": 45,
+            "ns": 15334546,
+            "reads": 72,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 36,
+            "hits": 0,
+            "ns": 18216825,
+            "reads": 117,
+            "wire": {}
+          },
+          "sources": 16,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 9,
+            "hits": 3,
+            "ns": 4156469,
+            "reads": 18,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 9,
+            "hits": 0,
+            "ns": 4455246,
+            "reads": 21,
+            "wire": {}
+          },
+          "sources": 4,
+          "steps": 13,
+          "visited": 9
+        },
+        {
+          "cached": {
+            "checks": 16,
+            "hits": 0,
+            "ns": 7926040,
+            "reads": 32,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 16,
+            "hits": 0,
+            "ns": 8074742,
+            "reads": 32,
+            "wire": {}
+          },
+          "sources": 16,
+          "steps": 16,
+          "visited": 16
+        }
+      ],
+      "counters": {
+        "incoming_incident_edge_lookups": 437,
+        "native_adjacency_lookups": 469,
+        "native_edge_occurrences_read": 723,
+        "outgoing_incident_edge_lookups": 228
+      },
+      "coverage": 96,
+      "host_peak_kib": 54532,
+      "observed": {
+        "both": 196,
+        "incoming": 241,
+        "outgoing": 32
+      },
+      "production": false,
+      "projection_ns": 90219060,
+      "refusals": [
+        "missing",
+        "duplicate",
+        "boolean ordinal",
+        "late payload"
+      ],
+      "route": "igraph",
+      "seed": 17,
+      "total": 469,
+      "version": "1.0.0"
+    },
+    {
+      "audit_ns": 1841251,
+      "candidate": "d71d9cd440a8facaf040c265951073e56dc32055f4c53a2a50516840b668471d",
+      "capture_ns": 914347,
+      "cases": [
+        {
+          "cached": {
+            "checks": 6,
+            "hits": 0,
+            "ns": 2056376,
+            "reads": 12,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 6,
+            "hits": 0,
+            "ns": 1996969,
+            "reads": 12,
+            "wire": {}
+          },
+          "sources": 1,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 12,
+            "hits": 9,
+            "ns": 3755957,
+            "reads": 24,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 12,
+            "hits": 0,
+            "ns": 4127033,
+            "reads": 33,
+            "wire": {}
+          },
+          "sources": 4,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 36,
+            "hits": 45,
+            "ns": 11048329,
+            "reads": 72,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 36,
+            "hits": 0,
+            "ns": 12414915,
+            "reads": 117,
+            "wire": {}
+          },
+          "sources": 16,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 9,
+            "hits": 3,
+            "ns": 2932840,
+            "reads": 18,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 9,
+            "hits": 0,
+            "ns": 3013339,
+            "reads": 21,
+            "wire": {}
+          },
+          "sources": 4,
+          "steps": 13,
+          "visited": 9
+        },
+        {
+          "cached": {
+            "checks": 16,
+            "hits": 0,
+            "ns": 5646204,
+            "reads": 32,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 16,
+            "hits": 0,
+            "ns": 5617780,
+            "reads": 32,
+            "wire": {}
+          },
+          "sources": 16,
+          "steps": 16,
+          "visited": 16
+        }
+      ],
+      "coverage": 96,
+      "host_peak_kib": 41040,
+      "observed": {
+        "both": 196,
+        "incoming": 241,
+        "outgoing": 32
+      },
+      "production": false,
+      "projection_ns": 503273,
+      "refusals": [
+        "missing",
+        "duplicate",
+        "boolean ordinal",
+        "late payload"
+      ],
+      "route": "networkx",
+      "seed": 83,
+      "total": 469,
+      "version": "3.7"
+    },
+    {
+      "audit_ns": 1706526,
+      "candidate": "d71d9cd440a8facaf040c265951073e56dc32055f4c53a2a50516840b668471d",
+      "capture_ns": 898327,
+      "cases": [
+        {
+          "cached": {
+            "checks": 6,
+            "hits": 0,
+            "ns": 1988580,
+            "reads": 12,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 6,
+            "hits": 0,
+            "ns": 2018004,
+            "reads": 12,
+            "wire": {}
+          },
+          "sources": 1,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 12,
+            "hits": 9,
+            "ns": 3673978,
+            "reads": 24,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 12,
+            "hits": 0,
+            "ns": 4088224,
+            "reads": 33,
+            "wire": {}
+          },
+          "sources": 4,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 36,
+            "hits": 45,
+            "ns": 21737769,
+            "reads": 72,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 36,
+            "hits": 0,
+            "ns": 12359044,
+            "reads": 117,
+            "wire": {}
+          },
+          "sources": 16,
+          "steps": 3000,
+          "visited": 500
+        },
+        {
+          "cached": {
+            "checks": 9,
+            "hits": 3,
+            "ns": 2894751,
+            "reads": 18,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 9,
+            "hits": 0,
+            "ns": 3055833,
+            "reads": 21,
+            "wire": {}
+          },
+          "sources": 4,
+          "steps": 13,
+          "visited": 9
+        },
+        {
+          "cached": {
+            "checks": 16,
+            "hits": 0,
+            "ns": 5583044,
+            "reads": 32,
+            "wire": {}
+          },
+          "direct": {
+            "checks": 16,
+            "hits": 0,
+            "ns": 5695597,
+            "reads": 32,
+            "wire": {}
+          },
+          "sources": 16,
+          "steps": 16,
+          "visited": 16
+        }
+      ],
+      "counters": {
+        "csc_column_lookups": 437,
+        "csr_row_lookups": 228,
+        "native_adjacency_lookups": 469,
+        "native_edge_occurrences_read": 723,
+        "native_pair_entries_read": 687
+      },
+      "coverage": 96,
+      "host_peak_kib": 75460,
+      "observed": {
+        "both": 196,
+        "incoming": 241,
+        "outgoing": 32
+      },
+      "production": false,
+      "projection_ns": 705935,
+      "refusals": [
+        "missing",
+        "duplicate",
+        "boolean ordinal",
+        "late payload"
+      ],
+      "route": "scipy",
+      "seed": 17,
+      "total": 469,
+      "version": "1.18.1"
+    }
+  ],
+  "junit": {
+    "errors": "0",
+    "failures": "0",
+    "hostname": "runnervmdxvd2",
+    "name": "pytest",
+    "skipped": "0",
+    "tests": "3837",
+    "time": "664.469",
+    "timestamp": "2026-12-29T07:16:25.132263+00:00"
+  },
+  "local": [
+    {
+      "candidate": "4d63f5a3e731ef183a2b7f296ea29fd0f40328cd5fa4a0084de00327378dd716",
+      "comparisons": 114,
+      "metrics": [
+        {
+          "advance_ns": 743001,
+          "full_ns": 3777028,
+          "name": "unchanged",
+          "route": "repair",
+          "rows": 0,
+          "total": 96
+        },
+        {
+          "advance_ns": 666146,
+          "full_ns": 907269,
+          "name": "parallel insert",
+          "route": "repair",
+          "rows": 6,
+          "total": 96
+        },
+        {
+          "advance_ns": 573565,
+          "full_ns": 854129,
+          "name": "typed metadata",
+          "route": "repair",
+          "rows": 6,
+          "total": 96
+        },
+        {
+          "advance_ns": 637411,
+          "full_ns": 2972094,
+          "name": "relation",
+          "route": "repair",
+          "rows": 6,
+          "total": 96
+        },
+        {
+          "advance_ns": 667457,
+          "full_ns": 941200,
+          "name": "loop rewire",
+          "route": "repair",
+          "rows": 9,
+          "total": 96
+        },
+        {
+          "advance_ns": 601457,
+          "full_ns": 1960318,
+          "name": "tail deletion",
+          "route": "repair",
+          "rows": 3,
+          "total": 96
+        },
+        {
+          "advance_ns": 1988120,
+          "full_ns": 1599654,
+          "name": "ordinal shift",
+          "route": "history",
+          "rows": 96,
+          "total": 96
+        },
+        {
+          "advance_ns": 4877930,
+          "full_ns": 1354483,
+          "name": "omitted edit",
+          "route": "history",
+          "rows": 96,
+          "total": 96
+        },
+        {
+          "advance_ns": 11807416,
+          "full_ns": 1566002,
+          "name": "boolean ordinal",
+          "route": "history",
+          "rows": 96,
+          "total": 96
+        },
+        {
+          "advance_ns": 2820376,
+          "full_ns": 821450,
+          "name": "unknown",
+          "route": "history",
+          "rows": 96,
+          "total": 96
+        },
+        {
+          "advance_ns": 3713443,
+          "full_ns": 1298419,
+          "name": "node payload",
+          "route": "nodes",
+          "rows": 96,
+          "total": 96
+        },
+        {
+          "advance_ns": 2894127,
+          "full_ns": 2109102,
+          "name": "node insertion",
+          "route": "nodes",
+          "rows": 99,
+          "total": 99
+        },
+        {
+          "advance_ns": 2333041,
+          "full_ns": 1075583,
+          "name": "node deletion",
+          "route": "nodes",
+          "rows": 96,
+          "total": 96
+        },
+        {
+          "advance_ns": 2055802,
+          "full_ns": 2874567,
+          "name": "dependency drift",
+          "route": "dependency",
+          "rows": 96,
+          "total": 96
+        },
+        {
+          "advance_ns": 757213,
+          "full_ns": 814319,
+          "name": "pair-0",
+          "route": "repair",
+          "rows": 21,
+          "total": 96
+        },
+        {
+          "advance_ns": 629720,
+          "full_ns": 804223,
+          "name": "pair-1",
+          "route": "repair",
+          "rows": 21,
+          "total": 96
+        },
+        {
+          "advance_ns": 672454,
+          "full_ns": 825866,
+          "name": "pair-2",
+          "route": "repair",
+          "rows": 18,
+          "total": 96
+        },
+        {
+          "advance_ns": 716952,
+          "full_ns": 2960356,
+          "name": "pair-3",
+          "route": "repair",
+          "rows": 24,
+          "total": 96
+        },
+        {
+          "advance_ns": 637262,
+          "full_ns": 902682,
+          "name": "pair-4",
+          "route": "repair",
+          "rows": 24,
+          "total": 96
+        },
+        {
+          "advance_ns": 623220,
+          "full_ns": 848881,
+          "name": "pair-5",
+          "route": "repair",
+          "rows": 24,
+          "total": 96
+        },
+        {
+          "advance_ns": 737283,
+          "full_ns": 973629,
+          "name": "pair-6",
+          "route": "repair",
+          "rows": 21,
+          "total": 96
+        },
+        {
+          "advance_ns": 909302,
+          "full_ns": 897244,
+          "name": "pair-7",
+          "route": "repair",
+          "rows": 21,
+          "total": 96
+        },
+        {
+          "advance_ns": 729521,
+          "full_ns": 986128,
+          "name": "pair-8",
+          "route": "repair",
+          "rows": 24,
+          "total": 96
+        },
+        {
+          "advance_ns": 1212219,
+          "full_ns": 4235120,
+          "name": "pair-9",
+          "route": "repair",
+          "rows": 24,
+          "total": 96
+        },
+        {
+          "advance_ns": 2371368,
+          "full_ns": 3541398,
+          "name": "pair-10",
+          "route": "repair",
+          "rows": 21,
+          "total": 96
+        },
+        {
+          "advance_ns": 626445,
+          "full_ns": 1170476,
+          "name": "pair-11",
+          "route": "repair",
+          "rows": 24,
+          "total": 96
+        },
+        {
+          "advance_ns": 1127762,
+          "full_ns": 1070495,
+          "name": "pair-12",
+          "route": "repair",
+          "rows": 18,
+          "total": 96
+        },
+        {
+          "advance_ns": 860378,
+          "full_ns": 1240251,
+          "name": "pair-13",
+          "route": "repair",
+          "rows": 24,
+          "total": 96
+        },
+        {
+          "advance_ns": 870994,
+          "full_ns": 1541766,
+          "name": "pair-14",
+          "route": "repair",
+          "rows": 21,
+          "total": 96
+        },
+        {
+          "advance_ns": 647798,
+          "full_ns": 791515,
+          "name": "pair-15",
+          "route": "repair",
+          "rows": 21,
+          "total": 96
+        },
+        {
+          "advance_ns": 1780837,
+          "full_ns": 1292590,
+          "name": "pair-16",
+          "route": "repair",
+          "rows": 21,
+          "total": 96
+        },
+        {
+          "advance_ns": 1616319,
+          "full_ns": 958696,
+          "name": "pair-17",
+          "route": "repair",
+          "rows": 18,
+          "total": 96
+        },
+        {
+          "advance_ns": 939167,
+          "full_ns": 828861,
+          "name": "pair-18",
+          "route": "repair",
+          "rows": 21,
+          "total": 96
+        },
+        {
+          "advance_ns": 4083212,
+          "full_ns": 1298429,
+          "name": "pair-19",
+          "route": "repair",
+          "rows": 21,
+          "total": 96
+        },
+        {
+          "advance_ns": 1384519,
+          "full_ns": 830694,
+          "name": "pair-20",
+          "route": "repair",
+          "rows": 24,
+          "total": 96
+        },
+        {
+          "advance_ns": 925787,
+          "full_ns": 1093205,
+          "name": "pair-21",
+          "route": "repair",
+          "rows": 24,
+          "total": 96
+        },
+        {
+          "advance_ns": 1081081,
+          "full_ns": 1766886,
+          "name": "pair-22",
+          "route": "repair",
+          "rows": 21,
+          "total": 96
+        },
+        {
+          "advance_ns": 1649670,
+          "full_ns": 928491,
+          "name": "pair-23",
+          "route": "repair",
+          "rows": 18,
+          "total": 96
+        }
+      ],
+      "production": false,
+      "refusals": [
+        "unchanged stale",
+        "parallel insert stale",
+        "typed metadata stale",
+        "relation stale",
+        "loop rewire stale",
+        "tail deletion stale",
+        "ordinal shift stale",
+        "omitted edit stale",
+        "boolean ordinal stale",
+        "unknown stale",
+        "node payload stale",
+        "node insertion stale",
+        "node deletion stale",
+        "dependency drift stale",
+        "pair-0 stale",
+        "pair-1 stale",
+        "pair-2 stale",
+        "pair-3 stale",
+        "pair-4 stale",
+        "pair-5 stale",
+        "pair-6 stale",
+        "pair-7 stale",
+        "pair-8 stale",
+        "pair-9 stale",
+        "pair-10 stale",
+        "pair-11 stale",
+        "pair-12 stale",
+        "pair-13 stale",
+        "pair-14 stale",
+        "pair-15 stale",
+        "pair-16 stale",
+        "pair-17 stale",
+        "pair-18 stale",
+        "pair-19 stale",
+        "pair-20 stale",
+        "pair-21 stale",
+        "pair-22 stale",
+        "pair-23 stale",
+        "foreign",
+        "dangling",
+        "duplicate",
+        "nonfinite",
+        "capture drift",
+        "source drift"
+      ],
+      "seed": 17
+    },
+    {
+      "candidate": "4d63f5a3e731ef183a2b7f296ea29fd0f40328cd5fa4a0084de00327378dd716",
+      "comparisons": 114,
+      "metrics": [
+        {
+          "advance_ns": 1319411,
+          "full_ns": 4140458,
+          "name": "unchanged",
+          "route": "repair",
+          "rows": 0,
+          "total": 96
+        },
+        {
+          "advance_ns": 780828,
+          "full_ns": 1123195,
+          "name": "parallel insert",
+          "route": "repair",
+          "rows": 6,
+          "total": 96
+        },
+        {
+          "advance_ns": 1056124,
+          "full_ns": 1626444,
+          "name": "typed metadata",
+          "route": "repair",
+          "rows": 6,
+          "total": 96
+        },
+        {
+          "advance_ns": 1210938,
+          "full_ns": 1202434,
+          "name": "relation",
+          "route": "repair",
+          "rows": 6,
+          "total": 96
+        },
+        {
+          "advance_ns": 2635066,
+          "full_ns": 4013056,
+          "name": "loop rewire",
+          "route": "repair",
+          "rows": 9,
+          "total": 96
+        },
+        {
+          "advance_ns": 1151377,
+          "full_ns": 1701197,
+          "name": "tail deletion",
+          "route": "repair",
+          "rows": 3,
+          "total": 96
+        },
+        {
+          "advance_ns": 3041019,
+          "full_ns": 826617,
+          "name": "ordinal shift",
+          "route": "history",
+          "rows": 96,
+          "total": 96
+        },
+        {
+          "advance_ns": 5698799,
+          "full_ns": 1878695,
+          "name": "omitted edit",
+          "route": "history",
+          "rows": 96,
+          "total": 96
+        },
+        {
+          "advance_ns": 2264066,
+          "full_ns": 3487082,
+          "name": "boolean ordinal",
+          "route": "history",
+          "rows": 96,
+          "total": 96
+        },
+        {
+          "advance_ns": 2909991,
+          "full_ns": 902642,
+          "name": "unknown",
+          "route": "history",
+          "rows": 96,
+          "total": 96
+        },
+        {
+          "advance_ns": 2962531,
+          "full_ns": 1644411,
+          "name": "node payload",
+          "route": "nodes",
+          "rows": 96,
+          "total": 96
+        },
+        {
+          "advance_ns": 4386779,
+          "full_ns": 924966,
+          "name": "node insertion",
+          "route": "nodes",
+          "rows": 99,
+          "total": 99
+        },
+        {
+          "advance_ns": 4738180,
+          "full_ns": 1013289,
+          "name": "node deletion",
+          "route": "nodes",
+          "rows": 96,
+          "total": 96
+        },
+        {
+          "advance_ns": 6314338,
+          "full_ns": 1613876,
+          "name": "dependency drift",
+          "route": "dependency",
+          "rows": 96,
+          "total": 96
+        },
+        {
+          "advance_ns": 1285881,
+          "full_ns": 1747276,
+          "name": "pair-0",
+          "route": "repair",
+          "rows": 18,
+          "total": 96
+        },
+        {
+          "advance_ns": 778675,
+          "full_ns": 2746394,
+          "name": "pair-1",
+          "route": "repair",
+          "rows": 21,
+          "total": 96
+        },
+        {
+          "advance_ns": 781390,
+          "full_ns": 3454854,
+          "name": "pair-2",
+          "route": "repair",
+          "rows": 24,
+          "total": 96
+        },
+        {
+          "advance_ns": 2592492,
+          "full_ns": 985737,
+          "name": "pair-3",
+          "route": "repair",
+          "rows": 24,
+          "total": 96
+        },
+        {
+          "advance_ns": 800908,
+          "full_ns": 1098958,
+          "name": "pair-4",
+          "route": "repair",
+          "rows": 24,
+          "total": 96
+        },
+        {
+          "advance_ns": 1355465,
+          "full_ns": 2224948,
+          "name": "pair-5",
+          "route": "repair",
+          "rows": 18,
+          "total": 96
+        },
+        {
+          "advance_ns": 1812065,
+          "full_ns": 1028803,
+          "name": "pair-6",
+          "route": "repair",
+          "rows": 21,
+          "total": 96
+        },
+        {
+          "advance_ns": 1121402,
+          "full_ns": 1246090,
+          "name": "pair-7",
+          "route": "repair",
+          "rows": 21,
+          "total": 96
+        },
+        {
+          "advance_ns": 3239959,
+          "full_ns": 1396978,
+          "name": "pair-8",
+          "route": "repair",
+          "rows": 21,
+          "total": 96
+        },
+        {
+          "advance_ns": 604472,
+          "full_ns": 2082402,
+          "name": "pair-9",
+          "route": "repair",
+          "rows": 24,
+          "total": 96
+        },
+        {
+          "advance_ns": 823282,
+          "full_ns": 1048822,
+          "name": "pair-10",
+          "route": "repair",
+          "rows": 18,
+          "total": 96
+        },
+        {
+          "advance_ns": 2019918,
+          "full_ns": 876192,
+          "name": "pair-11",
+          "route": "repair",
+          "rows": 24,
+          "total": 96
+        },
+        {
+          "advance_ns": 1068793,
+          "full_ns": 947550,
+          "name": "pair-12",
+          "route": "repair",
+          "rows": 21,
+          "total": 96
+        },
+        {
+          "advance_ns": 962983,
+          "full_ns": 1265920,
+          "name": "pair-13",
+          "route": "repair",
+          "rows": 24,
+          "total": 96
+        },
+        {
+          "advance_ns": 2061120,
+          "full_ns": 1737512,
+          "name": "pair-14",
+          "route": "repair",
+          "rows": 24,
+          "total": 96
+        },
+        {
+          "advance_ns": 1347293,
+          "full_ns": 881249,
+          "name": "pair-15",
+          "route": "repair",
+          "rows": 24,
+          "total": 96
+        },
+        {
+          "advance_ns": 615559,
+          "full_ns": 1902416,
+          "name": "pair-16",
+          "route": "repair",
+          "rows": 24,
+          "total": 96
+        },
+        {
+          "advance_ns": 1135113,
+          "full_ns": 1312580,
+          "name": "pair-17",
+          "route": "repair",
+          "rows": 24,
+          "total": 96
+        },
+        {
+          "advance_ns": 1095433,
+          "full_ns": 1827457,
+          "name": "pair-18",
+          "route": "repair",
+          "rows": 21,
+          "total": 96
+        },
+        {
+          "advance_ns": 1020810,
+          "full_ns": 2031125,
+          "name": "pair-19",
+          "route": "repair",
+          "rows": 18,
+          "total": 96
+        },
+        {
+          "advance_ns": 2173379,
+          "full_ns": 1164167,
+          "name": "pair-20",
+          "route": "repair",
+          "rows": 21,
+          "total": 96
+        },
+        {
+          "advance_ns": 2341964,
+          "full_ns": 1650972,
+          "name": "pair-21",
+          "route": "repair",
+          "rows": 18,
+          "total": 96
+        },
+        {
+          "advance_ns": 875662,
+          "full_ns": 1655377,
+          "name": "pair-22",
+          "route": "repair",
+          "rows": 18,
+          "total": 96
+        },
+        {
+          "advance_ns": 922983,
+          "full_ns": 1518551,
+          "name": "pair-23",
+          "route": "repair",
+          "rows": 18,
+          "total": 96
+        }
+      ],
+      "production": false,
+      "refusals": [
+        "unchanged stale",
+        "parallel insert stale",
+        "typed metadata stale",
+        "relation stale",
+        "loop rewire stale",
+        "tail deletion stale",
+        "ordinal shift stale",
+        "omitted edit stale",
+        "boolean ordinal stale",
+        "unknown stale",
+        "node payload stale",
+        "node insertion stale",
+        "node deletion stale",
+        "dependency drift stale",
+        "pair-0 stale",
+        "pair-1 stale",
+        "pair-2 stale",
+        "pair-3 stale",
+        "pair-4 stale",
+        "pair-5 stale",
+        "pair-6 stale",
+        "pair-7 stale",
+        "pair-8 stale",
+        "pair-9 stale",
+        "pair-10 stale",
+        "pair-11 stale",
+        "pair-12 stale",
+        "pair-13 stale",
+        "pair-14 stale",
+        "pair-15 stale",
+        "pair-16 stale",
+        "pair-17 stale",
+        "pair-18 stale",
+        "pair-19 stale",
+        "pair-20 stale",
+        "pair-21 stale",
+        "pair-22 stale",
+        "pair-23 stale",
+        "foreign",
+        "dangling",
+        "duplicate",
+        "nonfinite",
+        "capture drift",
+        "source drift"
+      ],
+      "seed": 83
+    }
+  ],
+  "native": ".github/workflows/oi10_r4c3_p6f5a_native_supplement.yml",
+  "originals": {
+    ".github/workflows/oi10_r4c3_p6f5a_native_supplement.yml": "3552f5a734452b6d82bae8c096c3645b20dda345",
+    "docs/architecture/graph-computation-efficiency/README.md": "190da4c107ea8d8a61df28a5a08de53071b7cd4b",
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "04d78a113bec7a758928fb32a3fc926536a17df2",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "ab92f587d6c5398f6b77554349bfdabe9902008c",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "460aae6d8f475758143b848bdf0bc61a5d1664ae",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "e7d411699fc3618a9721d830784a02842a6b3cd4"
+  },
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      90200,
+      "370d0b720abd0b8441b6c2ce8311396b799f66f2fc80e1c6bca8f6c0f206dd18",
+      "a990aa84abc7cd8994a525069316781fc1c2a600678af76e4991ce49d2e1d47d"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      786748,
+      "bccc3eafcb23d3f0dfd21c9e7bbfb7bc03c57806e34ef539099b84fd173c2fa7",
+      "83c814e46918a4b872ec9ba6fc471f84634a7c2371acf2f6a5edac1fac574784"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      612420,
+      "b86c4296408a93564f8e63a47f605deecc3b90279bd3ece73efe52b849d9dc47",
+      "8db05aff9658f649ff80b0c560db35489ab038d792b3c913d937f22dd1cd8943"
+    ]
+  },
+  "previous_native": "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",
+  "prior_status": "**Current state** \u2014 GCE.4 query session reuse accepted for its measured scope. [GCE.5 native adapter reuse](adapters-protocol.md) is under independent qualification. Production remains on hold.",
+  "production": false,
+  "properties": 3060,
+  "readme": "docs/architecture/graph-computation-efficiency/README.md",
+  "report": "2f9a5a069a561ad416818e690741f8173d6f5a61",
+  "schema": "ae46/gce6/v1",
+  "tree": "7ad8868b71eb921f082cd4566c11f196f09a44b0",
+  "units": 60,
+  "workflow": "e42b274b1a0d3c1b6b935e8233626105807177be"
+}

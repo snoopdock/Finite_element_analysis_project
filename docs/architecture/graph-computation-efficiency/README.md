@@ -2,7 +2,7 @@
 
 GCE studies how much work one graph operation causes across consumers, storage, verification and native libraries. The goal is to make local work scale with the information requested while preserving graph identity, evidence and publication rules.
 
-**Current state** — GCE.4 query session reuse accepted for its measured scope. [GCE.5 native adapter reuse](adapters-protocol.md) is under independent qualification. Production remains on hold.
+**Current state** — GCE.5a awaits a corrected graph-tool run. [GCE.6 incremental invalidation](delta-protocol.md) runs only after all adapter jobs pass. Production remains on hold.
 
 - [GCE.1 findings and evidence boundaries](../../audit-engine/AE-46-S1.63-GCE1-Cross-Engine-Census.md)
 - [Literature, design choices and limitations](literature.md)

@@ -674,3 +674,8 @@ Runs 52464496000 and 52464602492 passed on b18dc820f6fe. Both seeds matched GCE.
 ## GCE.5 — Native adapter reuse
 
 Runs 52467448919 and 52467550603 passed on 1c5e5c401891. GCE.4 matched 294 walks and 14 refusals. GCE.5 awaits hosted validation. [Report](AE-46-S1.67-GCE5-Native-Adapter-Reuse.md). Authority remains on hold.
+
+
+## GCE.5a and conditional GCE.6 — Invalidation
+
+Runs 52471099679 and 52471247832 at d99f3e18d6ff produced eight adapter passes, two graph-tool provisioning failures and a clean manual suite. No graph-tool credit. [Report](AE-46-S1.68-GCE5a-Guard-and-GCE6-Invalidation.md). Authority remains on hold.
