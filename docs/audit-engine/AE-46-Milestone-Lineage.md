@@ -724,3 +724,8 @@ Manual validation 52564166343 accepted 8cd0905e10fd. All 272 current R1 controls
 ## C09-R2a native result ownership
 
 Manual 52571708718 passed at d649654bea3a. Supplement 52571651571 passed NetworkX and exposed seven obsolete ownership checks per native route. R2a qualifies detached reads. [Protocol](AE-46-S1.77-C09-R2a-Native-Ownership.md). Authority remains on hold.
+
+
+## C09-R3 integrated assessment
+
+Manual 52585464767 and native 52585486942 passed on dispatcher 266cddd9d0e8. The frozen R1 runtime passed 46 graph-tool and 53 SNAP cases. R3 preserves historical outcomes and adds scientific consumer and delivery checks. [Assessment](AE-46-S1.78-C09-R3-Integrated-Assessment.md). Authority remains on hold.

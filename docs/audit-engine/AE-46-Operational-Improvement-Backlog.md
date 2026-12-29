@@ -2734,3 +2734,8 @@ Keep OI-10 and OI-12 open. Record native successors separately. Preserve the Net
 ## C09-R2a native result ownership
 
 OI-10 remains open. NetworkX completed in 593.055 s with 6.945 s margin and missed the 480 s target. Retain OI-12 and the original adverse record. [Protocol](AE-46-S1.77-C09-R2a-Native-Ownership.md). Authority remains on hold.
+
+
+## C09-R3 integrated assessment
+
+Keep OI-10 and OI-12 open. Prioritize four private frame, six igraph and nineteen legacy behavior cases. Preserve the 1,095 prerequisite failures separately. Schedule RDFLib and Actions runtime deprecation review. [Assessment](AE-46-S1.78-C09-R3-Integrated-Assessment.md). Authority remains on hold.

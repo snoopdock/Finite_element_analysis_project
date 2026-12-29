@@ -1,0 +1,1731 @@
+{
+  "accepted": {
+    "bundle_sha256": "2ec95ca6cd37dc26b3bc4ee2f06b013a156288c2b3224e28faa2d2c2e07b4213",
+    "byte_size": 32712240,
+    "engine_commit_sha": "11bc91b80e236172ffa1c253cfd0c77c7840a356",
+    "github_run_attempt": "1",
+    "github_run_id": "52585464767",
+    "report_sha256": "c85e5651faebe0cfde19c04d477d7d8cd6ab33dd412dbedc5b00dc79c1a583b2",
+    "schema_version": "validation-evidence-cas-receipt/v1",
+    "source_commit_sha": "266cddd9d0e8d2edb21d32363b1fcccbb3b95ce7",
+    "source_profile_id": "G3.0.115"
+  },
+  "artifact": 18173456128,
+  "authority": "HOLD",
+  "closure": false,
+  "controls": [
+    "tests/semantic_graph/test_f1_compatibility_inventory.py::test_f1_pinned_repository_inventory",
+    "tests/semantic_graph/test_f1_compatibility_inventory.py::test_f1_scanner_reads_pinned_objects_not_dirty_worktree",
+    "tests/structural_organization/test_f2d4_qualification.py::test_operand_and_operation_admission[overrides0]",
+    "tests/structural_organization/test_f2d4_qualification.py::test_operand_and_operation_admission[overrides1]",
+    "tests/structural_organization/test_f2d4_qualification.py::test_operand_and_operation_admission[overrides2]",
+    "tests/structural_organization/test_f2d4_qualification.py::test_operand_and_operation_admission[overrides3]",
+    "tests/structural_organization/test_f2d4_qualification.py::test_operand_and_operation_admission[overrides4]",
+    "tests/structural_organization/test_f2d4_qualification.py::test_operand_and_operation_admission[overrides5]",
+    "tests/structural_organization/test_f2d4_qualification.py::test_operand_and_operation_admission[overrides6]",
+    "tests/structural_organization/test_f2d4_qualification.py::test_operand_and_operation_admission[overrides7]",
+    "tests/structural_organization/test_f2d5_membership.py::test_both_consumers_bind_and_call_neutral_leaf",
+    "tests/structural_organization/test_f2e3_identity_qualification.py::test_content_occurrence_and_execution_preimages",
+    "tests/structural_organization/test_f2e3_identity_qualification.py::test_literal_preimages[-9007199254740991--9007199254740991]",
+    "tests/structural_organization/test_f2e3_identity_qualification.py::test_literal_preimages[0-0]",
+    "tests/structural_organization/test_f2e3_identity_qualification.py::test_literal_preimages[9007199254740991-9007199254740991]",
+    "tests/structural_organization/test_f2e3_identity_qualification.py::test_literal_preimages[False-false]",
+    "tests/structural_organization/test_f2e3_identity_qualification.py::test_literal_preimages[None-null]",
+    "tests/structural_organization/test_f2e3_identity_qualification.py::test_literal_preimages[True-true]",
+    "tests/structural_organization/test_f2e3_identity_qualification.py::test_literal_preimages[\\x00\\x08\\t\\n\\x0c\\r\"\\\\/-\"\\u0000\\b\\t\\n\\f\\r\\\"\\\\/\"]",
+    "tests/structural_organization/test_f2e3_identity_qualification.py::test_literal_preimages[\\xe9-\"\\xc3\\xa9\"]",
+    "tests/structural_organization/test_f2e3_identity_qualification.py::test_literal_preimages[e\\u0301-\"e\\xcc\\x81\"]",
+    "tests/structural_organization/test_f2e3_identity_qualification.py::test_literal_preimages[value10-{\"\\xf0\\x90\\x80\\x80\":1,\"\\xee\\x80\\x80\":2}]",
+    "tests/structural_organization/test_f2e3_identity_qualification.py::test_literal_preimages[value11-{\"a\":[],\"z\":[{\"a\":1,\"b\":2}]}]",
+    "tests/structural_organization/test_f2e3_identity_qualification.py::test_literal_preimages[value9-[true,1,null]]",
+    "tests/structural_organization/test_f2e3_identity_qualification.py::test_namespace_inclusive_boundaries_and_preimage",
+    "tests/structural_organization/test_f2e3_identity_qualification.py::test_namespace_refusal[1]",
+    "tests/structural_organization/test_f2e3_identity_qualification.py::test_namespace_refusal[Graph]",
+    "tests/structural_organization/test_f2e3_identity_qualification.py::test_namespace_refusal[\\xe9]",
+    "tests/structural_organization/test_f2e3_identity_qualification.py::test_namespace_refusal[]",
+    "tests/structural_organization/test_f2e3_identity_qualification.py::test_namespace_refusal[a:b]",
+    "tests/structural_organization/test_f2e3_identity_qualification.py::test_namespace_refusal[a\\x00b]",
+    "tests/structural_organization/test_f2e3_identity_qualification.py::test_namespace_refusal[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]",
+    "tests/structural_organization/test_f2f3_witness_qualification.py::test_detached_ownership_and_run_binding",
+    "tests/structural_organization/test_f2f3_witness_qualification.py::test_existing_writer_and_consumer_projection",
+    "tests/structural_organization/test_f2f3_witness_qualification.py::test_literal_bindings_and_authority_separation",
+    "tests/structural_organization/test_f2f3_witness_qualification.py::test_rehashed_contradictions_refused[backend]",
+    "tests/structural_organization/test_f2f3_witness_qualification.py::test_rehashed_contradictions_refused[content]",
+    "tests/structural_organization/test_f2f3_witness_qualification.py::test_rehashed_contradictions_refused[count]",
+    "tests/structural_organization/test_f2f3_witness_qualification.py::test_rehashed_contradictions_refused[depth]",
+    "tests/structural_organization/test_f2f3_witness_qualification.py::test_rehashed_contradictions_refused[disposition]",
+    "tests/structural_organization/test_f2f3_witness_qualification.py::test_rehashed_contradictions_refused[duplicate]",
+    "tests/structural_organization/test_f2f3_witness_qualification.py::test_rehashed_contradictions_refused[extra]",
+    "tests/structural_organization/test_f2f3_witness_qualification.py::test_rehashed_contradictions_refused[hit_path]",
+    "tests/structural_organization/test_f2f3_witness_qualification.py::test_rehashed_contradictions_refused[missing]",
+    "tests/structural_organization/test_f2f3_witness_qualification.py::test_rehashed_contradictions_refused[occurrence]",
+    "tests/structural_organization/test_f2f3_witness_qualification.py::test_rehashed_contradictions_refused[ordinal]",
+    "tests/structural_organization/test_f2f3_witness_qualification.py::test_rehashed_contradictions_refused[orientation]",
+    "tests/structural_organization/test_f2f3_witness_qualification.py::test_rehashed_contradictions_refused[outcome]",
+    "tests/structural_organization/test_f2f3_witness_qualification.py::test_rehashed_contradictions_refused[termination]",
+    "tests/structural_organization/test_f2g1_analyzer_binding.py::test_constructor_owned_graph_shared_traversal_and_service_memory",
+    "tests/structural_organization/test_f2g1_analyzer_binding.py::test_graph_mutation_during_analysis_is_refused_before_publish",
+    "tests/structural_organization/test_f2i2_selector_preparation_contract.py::test_failed_preparation_propagates_original_exception_before_traversal[iterator-failure]",
+    "tests/structural_organization/test_f2i2_selector_preparation_contract.py::test_failed_preparation_propagates_original_exception_before_traversal[second-conversion-failure]",
+    "tests/structural_organization/test_f2i2_selector_preparation_contract.py::test_preparation_example_matches_actual_selector_at_computation_boundary[all]",
+    "tests/structural_organization/test_f2i2_selector_preparation_contract.py::test_preparation_example_matches_actual_selector_at_computation_boundary[bare-string]",
+    "tests/structural_organization/test_f2i2_selector_preparation_contract.py::test_preparation_example_matches_actual_selector_at_computation_boundary[changing-label]",
+    "tests/structural_organization/test_f2i2_selector_preparation_contract.py::test_preparation_example_matches_actual_selector_at_computation_boundary[empty]",
+    "tests/structural_organization/test_f2i2_selector_preparation_contract.py::test_preparation_example_matches_actual_selector_at_computation_boundary[first-blank]",
+    "tests/structural_organization/test_f2i2_selector_preparation_contract.py::test_preparation_example_matches_actual_selector_at_computation_boundary[numeric-label]",
+    "tests/structural_organization/test_f2i2_selector_preparation_contract.py::test_preparation_example_matches_actual_selector_at_computation_boundary[one-shot]",
+    "tests/structural_organization/test_f2i2_selector_preparation_contract.py::test_preparation_example_matches_actual_selector_at_computation_boundary[second-blank]",
+    "tests/structural_organization/test_f2i2_selector_preparation_contract.py::test_preparation_example_matches_actual_selector_at_computation_boundary[whitespace-duplicates]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_distinction[duplicate_cap]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_distinction[ineligible_raw_index]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_distinction[isolated_identity]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_distinction[renamed_parent]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_distinction[tie_parent]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_distinction[transpose_orientation]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P1-1-0-2]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P1-2-0-16]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P1-3-0-64]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P1-3-128-192]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P1-3-192-256]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P1-3-256-320]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P1-3-320-384]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P1-3-384-448]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P1-3-448-512]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P1-3-64-128]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P2-1-0-2]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P2-2-0-4]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P2-2-12-16]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P2-2-4-8]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P2-2-8-12]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P3-M1-0-1]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P3-M2-0-1]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P3-M3-0-1]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P3-M4-0-1]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P3-M5-0-1]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P3-M6-0-1]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P3-M7-0-1]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_finite_shard[P3-M8-0-1]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_pair[depth]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_pair[duplicate]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_pair[extend_step]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_pair[extend_visited]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_pair[ineligible]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_pair[isolate]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_pair[rename]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_pair[reorder]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_pair[transpose]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_actual_production_source",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_bounds[depth_zero]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_bounds[exact_steps]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_bounds[step_one]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_bounds[visited_one]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_exhaustion",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_growth[128-chain]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_growth[128-parallel]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_growth[128-star]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_growth[256-chain]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_growth[256-parallel]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_growth[256-star]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_growth[64-chain]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_growth[64-parallel]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_growth[64-star]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_injected_fault[effect]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_injected_fault[finish]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_injected_fault[provider]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_injected_fault[seal]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_injected_fault[sort]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_installed_identity",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_legacy_and_alias",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_lifetime",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_native_boundary[igraph]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_native_boundary[networkx]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_native_boundary[reference]",
+    "tests/structural_organization/test_f2k6b2e_production_u.py::test_native_boundary[scipy]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[both_loops-igraph]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[both_loops-networkx]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[both_loops-reference]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[both_loops-scipy]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[depth_two-igraph]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[depth_two-networkx]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[depth_two-reference]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[depth_two-scipy]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[diamond-igraph]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[diamond-networkx]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[diamond-reference]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[diamond-scipy]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[empty_selector-igraph]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[empty_selector-networkx]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[empty_selector-reference]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[empty_selector-scipy]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[incoming-igraph]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[incoming-networkx]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[incoming-reference]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[incoming-scipy]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[isolated-igraph]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[isolated-networkx]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[isolated-reference]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[isolated-scipy]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[step_cap-igraph]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[step_cap-networkx]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[step_cap-reference]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[step_cap-scipy]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[visited_cap-igraph]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[visited_cap-networkx]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[visited_cap-reference]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_actual_trusted_delivery_and_effect[visited_cap-scipy]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_observer_iterator_single_pass_and_identity",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_trusted_effect_before_visited_refusal[igraph]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_trusted_effect_before_visited_refusal[networkx]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_trusted_effect_before_visited_refusal[reference]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_trusted_effect_before_visited_refusal[scipy]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_trusted_native_retrieval_before_begin[igraph]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_trusted_native_retrieval_before_begin[networkx]",
+    "tests/structural_organization/test_f2k6c1_current_conformance.py::test_trusted_native_retrieval_before_begin[scipy]",
+    "tests/structural_organization/test_f2k6c2_mutation_conformance.py::test_reached_current_production_mutation[collapse_parallel]",
+    "tests/structural_organization/test_f2k6c2_mutation_conformance.py::test_reached_current_production_mutation[duplicate_both_loop]",
+    "tests/structural_organization/test_f2k6c2_mutation_conformance.py::test_reached_current_production_mutation[false_exact_cap]",
+    "tests/structural_organization/test_f2k6c2_mutation_conformance.py::test_reached_current_production_mutation[fifo_to_lifo]",
+    "tests/structural_organization/test_f2k6c2_mutation_conformance.py::test_reached_current_production_mutation[mark_on_pop]",
+    "tests/structural_organization/test_f2k6c2_mutation_conformance.py::test_reached_current_production_mutation[reverse_direction]",
+    "tests/structural_organization/test_f2k6c2_mutation_conformance.py::test_reached_current_production_mutation[step_off_by_one]",
+    "tests/structural_organization/test_f2k6c2_mutation_conformance.py::test_reached_current_production_mutation[visited_before_exam]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_actual_service_analyzer_consumes_shared_walk[DEPENDENCY]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_actual_service_analyzer_consumes_shared_walk[IMPACT]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_actual_service_analyzer_consumes_shared_walk[PATH]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_actual_service_analyzer_consumes_shared_walk[STRUCTURAL]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_actual_v1_writer_and_schema_reader_do_not_reconstruct_walk",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_actual_walk_options_distinguish_intent_from_analyzer_policy[dependency-2-8-12-None-expected1]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_actual_walk_options_distinguish_intent_from_analyzer_policy[path-2-8-12-c-expected2]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_actual_walk_options_distinguish_intent_from_analyzer_policy[structural-1-None-None-None-expected0]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_replay_refusal_precedes_drive[source]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_replay_refusal_precedes_drive[target]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_actual_service_consumers[DEPENDENCY-igraph]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_actual_service_consumers[DEPENDENCY-networkx]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_actual_service_consumers[DEPENDENCY-reference]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_actual_service_consumers[DEPENDENCY-scipy]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_actual_service_consumers[IMPACT-igraph]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_actual_service_consumers[IMPACT-networkx]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_actual_service_consumers[IMPACT-reference]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_actual_service_consumers[IMPACT-scipy]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_actual_service_consumers[PATH-igraph]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_actual_service_consumers[PATH-networkx]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_actual_service_consumers[PATH-reference]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_actual_service_consumers[PATH-scipy]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_actual_service_consumers[STRUCTURAL-igraph]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_actual_service_consumers[STRUCTURAL-networkx]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_actual_service_consumers[STRUCTURAL-reference]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_actual_service_consumers[STRUCTURAL-scipy]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_native_occurrence_fault[duplicate-igraph]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_native_occurrence_fault[duplicate-networkx]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_native_occurrence_fault[duplicate-scipy]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_native_occurrence_fault[missing-igraph]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_native_occurrence_fault[missing-networkx]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_native_occurrence_fault[missing-scipy]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_replay_successor[DEPENDENCY]",
+    "tests/structural_organization/test_f2k6c3_consumer_conformance.py::test_trusted_replay_successor[PATH]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_actual_operation_counterexample[bypass-networkx]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_actual_operation_counterexample[bypass-scipy]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_actual_operation_counterexample[ignored_perturbed-networkx]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_actual_operation_counterexample[ignored_perturbed-scipy]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_adjacency_override",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_alias_swap_discriminator",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_effective_binding_override[class-igraph]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_effective_binding_override[class-networkx]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_effective_binding_override[class-reference]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_effective_binding_override[class-scipy]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_effective_binding_override[instance-igraph]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_effective_binding_override[instance-networkx]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_effective_binding_override[instance-reference]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_effective_binding_override[instance-scipy]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_forged_return[exact_instance]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_forged_return[unknown_subclass]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_legacy_container_operations[append]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_legacy_container_operations[append_sort]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_legacy_container_operations[base_reverse]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_legacy_container_operations[clear]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_legacy_container_operations[del_slice]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_legacy_container_operations[delitem]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_legacy_container_operations[extend]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_legacy_container_operations[iadd]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_legacy_container_operations[imul]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_legacy_container_operations[insert]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_legacy_container_operations[pop]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_legacy_container_operations[remove]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_legacy_container_operations[reverse]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_legacy_container_operations[setitem]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_legacy_container_operations[slice_assign]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_legacy_container_operations[sort]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_legacy_iterator",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_legacy_step_refusal[2]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_legacy_step_refusal[3]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_native_final_integrity[igraph]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_native_final_integrity[networkx]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_native_final_integrity[scipy]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_offline_ab_controls[alternate_parent]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_offline_ab_controls[bad_distance]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_offline_ab_controls[bad_orientation]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_offline_ab_controls[collapse_parallel]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_offline_ab_controls[duplicate_loop]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_offline_ab_controls[false_exact_cap]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_offline_ab_controls[missing_candidate]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_offline_ab_controls[missing_closure]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_offline_ab_controls[omit_non_tree]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_offline_ab_controls[premature_visited]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_offline_ab_controls[swap_order]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_offline_ab_controls[wrong_evidence]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_offline_capture_controls[cross_walk]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_offline_capture_controls[missing_batch]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_offline_capture_controls[missing_end]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_offline_capture_controls[wrong_mapping]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_reference_final_fingerprint_fault",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_selector_leaf",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_static_descriptor",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_untagged_provider[copy]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_untagged_provider[iterator]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_untagged_provider[list]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_untagged_provider[slice]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_current_untagged_provider[tuple]",
+    "tests/structural_organization/test_f2k6c4_historical_disposition.py::test_finite_manifest_current"
+  ],
+  "credit": 0,
+  "decision": "BLOCKED",
+  "native": {
+    "graph-tool": {
+      "artifact": 18171983186,
+      "diff": "62988e8c9a9f8be9fbcccafe18a1f8f4030b88850a59ddb914fdeda901a666bf",
+      "dispatcher": "266cddd9d0e8d2edb21d32363b1fcccbb3b95ce7",
+      "installed": [
+        {
+          "after_hits": [
+            "b",
+            "c"
+          ],
+          "before_hits": [
+            "b"
+          ],
+          "binding_sha256": "e2ca2f17825b08d411590a289f4b476f045551240af793e990ec6f6a2fbc0207",
+          "case": "struct_all",
+          "native_counters_after": {
+            "analysis_status": "completed",
+            "native_adjacency_lookups": 1,
+            "native_edge_occurrences_read": 2,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_counters_before": {
+            "analysis_status": "completed",
+            "native_adjacency_lookups": 1,
+            "native_edge_occurrences_read": 1,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_result_sha256": "ebba74d1877ca05ff686b6cacf17c7442f89bb5ea59772f57314fb730c7875ab",
+          "new_semantic_instance": "d30286458dd2c0b8f45714b0bd82559e8f22fef055e906938c51829da4372382",
+          "old_call": [
+            "a",
+            "outgoing",
+            null,
+            1,
+            null,
+            null
+          ],
+          "old_semantic_instance": "5ec14d457639ea4dda282ceaf4daf5b5ff9cb7f77ed0651f3897d82d4b6dd068",
+          "plan": {
+            "depth": {
+              "kind": "FINITE",
+              "value": 1
+            },
+            "direction": "outgoing",
+            "normalization": "restricted-legacy-effective/v1",
+            "operation": "structural",
+            "ordered_relations": [],
+            "selector": "ALL",
+            "source_entities": [
+              "a"
+            ],
+            "steps": null,
+            "target": null,
+            "visited": null
+          },
+          "reference_result_sha256": "71cb7a737ad855245dc7b0698eecabcecaae756f2e4059d11a9529b653610ff8",
+          "refusal_analysis_calls": 0,
+          "refusals": [
+            "binding_digest",
+            "ambiguous_intent"
+          ],
+          "request_sha256": "adb02c865c2100b885b95eca3a176c6033b5467ac2ef5beb3db45ff43be7ddf5",
+          "route": "bound_original",
+          "snapshot_changed": true,
+          "successor_call": [
+            "a",
+            "outgoing",
+            null,
+            1,
+            null,
+            null
+          ]
+        },
+        {
+          "after_hits": [],
+          "before_hits": [],
+          "binding_sha256": "ad6ad8f93cb04abe39bacef328b727d0408a37a74fd061cc221167ffa25094f1",
+          "case": "struct_none",
+          "native_counters_after": {
+            "analysis_status": "no_match",
+            "native_adjacency_lookups": 1,
+            "native_edge_occurrences_read": 2,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_counters_before": {
+            "analysis_status": "no_match",
+            "native_adjacency_lookups": 1,
+            "native_edge_occurrences_read": 1,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_result_sha256": "40b17cd3957792eb1dcb15900d17f768331c94f737c91f3120a6254ccb7249b7",
+          "new_semantic_instance": "e27532599ad24dc956ec20334daa72e657f4e6957ed23c93b7eab68574d9836f",
+          "old_call": [
+            "a",
+            "outgoing",
+            [],
+            1,
+            null,
+            null
+          ],
+          "old_semantic_instance": "9889a70cef8e8367f5759cc5f50c6afcb62a5e0ba87183a4498e3b66ba3c9822",
+          "plan": {
+            "depth": {
+              "kind": "FINITE",
+              "value": 1
+            },
+            "direction": "outgoing",
+            "normalization": "restricted-legacy-effective/v1",
+            "operation": "structural",
+            "ordered_relations": [],
+            "selector": "NONE",
+            "source_entities": [
+              "a"
+            ],
+            "steps": null,
+            "target": null,
+            "visited": null
+          },
+          "reference_result_sha256": "f82db42cc711ce14fb8b25d249a55c793d5892e0a8c53e0dfc2d2360a188e4c7",
+          "refusal_analysis_calls": 0,
+          "refusals": [
+            "binding_digest",
+            "ambiguous_intent"
+          ],
+          "request_sha256": "a72ec8819c4be45dc6940c91cc92d6f1b0f0067cbb5780130315661718b0cba9",
+          "route": "bound_original",
+          "snapshot_changed": true,
+          "successor_call": [
+            "a",
+            "outgoing",
+            [],
+            1,
+            null,
+            null
+          ]
+        },
+        {
+          "after_hits": [
+            "b",
+            "c"
+          ],
+          "before_hits": [
+            "b",
+            "c"
+          ],
+          "binding_sha256": "6a037f851c3878c0b821be31929b1f0d10ff5ddeabd3fc32dc2789714b1a94eb",
+          "case": "dep_unbounded",
+          "native_counters_after": {
+            "analysis_status": "completed",
+            "native_adjacency_lookups": 3,
+            "native_edge_occurrences_read": 3,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_counters_before": {
+            "analysis_status": "completed",
+            "native_adjacency_lookups": 3,
+            "native_edge_occurrences_read": 2,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_result_sha256": "4db43d8e727e8f0910c5e6f84b137e6809ed074113946ff8915c5f708746368e",
+          "new_semantic_instance": "e4f6788315b829d953490c3ceb57981f384eba7d614eadddfa11ff710291b19f",
+          "old_call": [
+            "a",
+            "outgoing",
+            [
+              "IMPORTS",
+              "DEPENDS_ON"
+            ],
+            null,
+            null,
+            null
+          ],
+          "old_semantic_instance": "9a68023d3ad7b33c8f7325f1505f340d72b1bf97abfe94a8c83d388c03d42353",
+          "plan": {
+            "depth": {
+              "kind": "UNBOUNDED"
+            },
+            "direction": "outgoing",
+            "normalization": "restricted-legacy-effective/v1",
+            "operation": "dependency",
+            "ordered_relations": [
+              "IMPORTS",
+              "DEPENDS_ON"
+            ],
+            "selector": "ONLY",
+            "source_entities": [
+              "a"
+            ],
+            "steps": null,
+            "target": null,
+            "visited": null
+          },
+          "reference_result_sha256": "f48b59a50dbee072bda1c347b8ad5530bc11df208e988eeb93c4215ad24f6d8c",
+          "refusal_analysis_calls": 0,
+          "refusals": [
+            "binding_digest"
+          ],
+          "request_sha256": "2b8f39fa3474714f81534b4c4a517400629f30e01b2652b8576d478c2ec905b6",
+          "route": "bound_original",
+          "snapshot_changed": true,
+          "successor_call": [
+            "a",
+            "outgoing",
+            [
+              "IMPORTS",
+              "DEPENDS_ON"
+            ],
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "after_hits": [
+            "c"
+          ],
+          "before_hits": [
+            "c"
+          ],
+          "binding_sha256": "ba029b8cd5211212f3909fe79b39f2c1090a1dcf1a16d7f4595f686cd3184c06",
+          "case": "path_all",
+          "native_counters_after": {
+            "analysis_status": "completed",
+            "native_adjacency_lookups": 3,
+            "native_edge_occurrences_read": 3,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_counters_before": {
+            "analysis_status": "completed",
+            "native_adjacency_lookups": 3,
+            "native_edge_occurrences_read": 2,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_result_sha256": "1448f24beae95be514c91614b2126382cbf542c8aa4f02e867a504c1991fb5a9",
+          "new_semantic_instance": "5fd8ccd3c40f3bed0db44939a060ebc5ebe105eed200149feee53ebf555d161c",
+          "old_call": [
+            "a",
+            "outgoing",
+            null,
+            10,
+            null,
+            null
+          ],
+          "old_semantic_instance": "7b1f590503272476738857674035ef323bd6bb1b52c20dd1a3c5f2b546e74b67",
+          "plan": {
+            "depth": {
+              "kind": "FINITE",
+              "value": 10
+            },
+            "direction": "outgoing",
+            "normalization": "restricted-legacy-effective/v1",
+            "operation": "path",
+            "ordered_relations": [],
+            "selector": "ALL",
+            "source_entities": [
+              "a"
+            ],
+            "steps": null,
+            "target": "c",
+            "visited": null
+          },
+          "reference_result_sha256": "14bbd9d8489521c7765dde6121355864abe4d900452b96a432644d760e7a523d",
+          "refusal_analysis_calls": 0,
+          "refusals": [
+            "binding_digest",
+            "ambiguous_intent"
+          ],
+          "request_sha256": "8d6961e4de91dff0a59191d3055435072acc6ebbcb83f508a94d4f9df7f70e8e",
+          "route": "bound_original",
+          "snapshot_changed": true,
+          "successor_call": [
+            "a",
+            "outgoing",
+            null,
+            10,
+            null,
+            null
+          ]
+        },
+        {
+          "after_hits": [],
+          "before_hits": [],
+          "binding_sha256": "ca1e55107c4b93f651e06ad0b3d87929fa2c48280db40cc8cd38dd1a02f7a7f8",
+          "case": "path_none",
+          "native_counters_after": {
+            "analysis_status": "no_match",
+            "native_adjacency_lookups": 1,
+            "native_edge_occurrences_read": 2,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_counters_before": {
+            "analysis_status": "no_match",
+            "native_adjacency_lookups": 1,
+            "native_edge_occurrences_read": 1,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_result_sha256": "61dc588ad203110964373c40776b317b8794f9eee670c629ff5fd74902aebdd5",
+          "new_semantic_instance": "083bc39d3b70faef9cb5349cc0a1a85a5c69c1cf2bdd0b79c792551b2587beac",
+          "old_call": [
+            "a",
+            "outgoing",
+            [],
+            10,
+            null,
+            null
+          ],
+          "old_semantic_instance": "3edf151f3c380d93e808aaa0fd66a58f24edd495de86a0aaeaf4b2c73a5fb028",
+          "plan": {
+            "depth": {
+              "kind": "FINITE",
+              "value": 10
+            },
+            "direction": "outgoing",
+            "normalization": "restricted-legacy-effective/v1",
+            "operation": "path",
+            "ordered_relations": [],
+            "selector": "NONE",
+            "source_entities": [
+              "a"
+            ],
+            "steps": null,
+            "target": "c",
+            "visited": null
+          },
+          "reference_result_sha256": "3f00e68970bc73b5103bf4f7ddd416c296d4999dbf30b7106c0339f096503a1a",
+          "refusal_analysis_calls": 0,
+          "refusals": [
+            "binding_digest",
+            "ambiguous_intent"
+          ],
+          "request_sha256": "105c63420557fc46d128ca425191e10c31dae33342773dc135c2a1c218af58ac",
+          "route": "bound_original",
+          "snapshot_changed": true,
+          "successor_call": [
+            "a",
+            "outgoing",
+            [],
+            10,
+            null,
+            null
+          ]
+        },
+        {
+          "after_hits": [
+            "c"
+          ],
+          "before_hits": [
+            "c"
+          ],
+          "binding_sha256": "a1c189b620f1536933749593f437c75d3773017aa32aaea77eada17c7ab2e381",
+          "case": "path_unbounded",
+          "native_counters_after": {
+            "analysis_status": "completed",
+            "native_adjacency_lookups": 3,
+            "native_edge_occurrences_read": 3,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_counters_before": {
+            "analysis_status": "completed",
+            "native_adjacency_lookups": 3,
+            "native_edge_occurrences_read": 2,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_result_sha256": "fe41a6ef04f2c5e4c729c577c65a263834b51662f39cb65dabdb4bd00d58d123",
+          "new_semantic_instance": "59d156f90539afa58e71e1438e37b161c4d4f71fd436a6d73bb3e93711134896",
+          "old_call": [
+            "a",
+            "outgoing",
+            [
+              "IMPORTS",
+              "DEPENDS_ON"
+            ],
+            null,
+            null,
+            null
+          ],
+          "old_semantic_instance": "3130354640bde16f2107dba792e27de6241fd6c3729bba9c6b29ef62f7bfdca0",
+          "plan": {
+            "depth": {
+              "kind": "UNBOUNDED"
+            },
+            "direction": "outgoing",
+            "normalization": "restricted-legacy-effective/v1",
+            "operation": "path",
+            "ordered_relations": [
+              "IMPORTS",
+              "DEPENDS_ON"
+            ],
+            "selector": "ONLY",
+            "source_entities": [
+              "a"
+            ],
+            "steps": null,
+            "target": "c",
+            "visited": null
+          },
+          "reference_result_sha256": "f317ffe4e7ea86d8488827985e7fcbb1b12b329dc1c5115a82b6087dc9ebdd26",
+          "refusal_analysis_calls": 0,
+          "refusals": [
+            "binding_digest"
+          ],
+          "request_sha256": "d5db7adb056b9a41425703947fa67f41bc6831c6b9a8db3ceda24f1d5460589e",
+          "route": "bound_original",
+          "snapshot_changed": true,
+          "successor_call": [
+            "a",
+            "outgoing",
+            [
+              "IMPORTS",
+              "DEPENDS_ON"
+            ],
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "properties": [
+        "f2k6d1_delivery_both_loops",
+        "f2k6d1_delivery_depth_two",
+        "f2k6d1_delivery_diamond",
+        "f2k6d1_delivery_empty_selector",
+        "f2k6d1_delivery_incoming",
+        "f2k6d1_delivery_isolated",
+        "f2k6d1_delivery_step_cap",
+        "f2k6d1_delivery_visited_cap",
+        "f2k6d1_environment",
+        "f2k6d1_fault_duplicate",
+        "f2k6d1_fault_missing",
+        "f2k6d2_fault_native_occurrence",
+        "f2k6d2_fault_native_relation",
+        "f2k6d2_trace_both_loops",
+        "f2k6d2_trace_depth_two",
+        "f2k6d2_trace_diamond",
+        "f2k6d2_trace_empty_selector",
+        "f2k6d2_trace_incoming",
+        "f2k6d2_trace_isolated",
+        "f2k6d2_trace_step_cap",
+        "f2k6d2_trace_visited_cap",
+        "f2k6d3_budget_depth_zero",
+        "f2k6d3_budget_exact_steps",
+        "f2k6d3_budget_step_one",
+        "f2k6d3_budget_visited_one",
+        "f2k6d3_default_replay_DEPENDENCY",
+        "f2k6d3_default_replay_PATH",
+        "f2k6d3_effect_KeyboardInterrupt",
+        "f2k6d3_effect_MemoryError",
+        "f2k6d3_installed",
+        "f2k6d3_lifecycle",
+        "f2k6d3_observer_equivalence",
+        "f2k6d3_replay_DEPENDENCY",
+        "f2k6d3_replay_PATH",
+        "f2k6d3_service_DEPENDENCY",
+        "f2k6d3_service_IMPACT",
+        "f2k6d3_service_PATH",
+        "f2k6d3_service_STRUCTURAL",
+        "f2k6d3_service_fault",
+        "oi09_r2b3_dep_unbounded",
+        "oi09_r2b3_installed",
+        "oi09_r2b3_path_all",
+        "oi09_r2b3_path_none",
+        "oi09_r2b3_path_unbounded",
+        "oi09_r2b3_struct_all",
+        "oi09_r2b3_struct_none"
+      ],
+      "report": {
+        "historical_credit": 0,
+        "nodes": [
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[both_loops]",
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[depth_two]",
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[diamond]",
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[empty_selector]",
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[incoming]",
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[isolated]",
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[step_cap]",
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[visited_cap]",
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_environment_and_native_identity",
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_native_delivery_fault[duplicate]",
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_native_delivery_fault[missing]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[both_loops]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[depth_two]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[diamond]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[empty_selector]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[incoming]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[isolated]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[step_cap]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[visited_cap]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_reached_native_integrity_fault[native_occurrence]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_reached_native_integrity_fault[native_relation]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_actual_optional_native_service[DEPENDENCY]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_actual_optional_native_service[IMPACT]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_actual_optional_native_service[PATH]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_actual_optional_native_service[STRUCTURAL]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_effect_failure_accounting[interrupt]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_effect_failure_accounting[memory_error]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_installed_optional_native",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_default_intent_replay_characterization[DEPENDENCY]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_default_intent_replay_characterization[PATH]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_operational_budget[depth_zero-options0-0-0-0]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_operational_budget[exact_steps-options3-64-64-64]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_operational_budget[step_one-options1-64-1-1]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_operational_budget[visited_one-options2-64-1-0]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_predecessor_reference_replay[DEPENDENCY]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_predecessor_reference_replay[PATH]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_observer_source_equivalence",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_repeated_lifecycle",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_service_native_refusal_before_publication",
+          "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_installed_bound_intent",
+          "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[dep_unbounded]",
+          "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[path_all]",
+          "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[path_none]",
+          "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[path_unbounded]",
+          "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[struct_all]",
+          "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[struct_none]"
+        ],
+        "production": false,
+        "receipts": 46,
+        "route": "graph-tool",
+        "source": "8cd0905e10fddc981a13c1479364f7a245a1644c"
+      },
+      "sha256": "444fc4d39becd95d0c91cc431d1a1cc8f128d2e67815c6afa9d292f023a90112"
+    },
+    "snap": {
+      "artifact": 18172742033,
+      "diff": "62988e8c9a9f8be9fbcccafe18a1f8f4030b88850a59ddb914fdeda901a666bf",
+      "dispatcher": "266cddd9d0e8d2edb21d32363b1fcccbb3b95ce7",
+      "installed": [
+        {
+          "after_hits": [
+            "b",
+            "c"
+          ],
+          "before_hits": [
+            "b"
+          ],
+          "binding_sha256": "d9ea426d22b20402b4fd4fbc80f5867ed7534498092423e6ed189979973814d8",
+          "case": "struct_all",
+          "native_counters_after": {
+            "analysis_status": "completed",
+            "native_adjacency_lookups": 1,
+            "native_edge_occurrences_read": 2,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_counters_before": {
+            "analysis_status": "completed",
+            "native_adjacency_lookups": 1,
+            "native_edge_occurrences_read": 1,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_result_sha256": "ba400e608bc9e71fbef4c48e372ebee4255fd9af384cf6f6022b601289651284",
+          "new_semantic_instance": "d30286458dd2c0b8f45714b0bd82559e8f22fef055e906938c51829da4372382",
+          "old_call": [
+            "a",
+            "outgoing",
+            null,
+            1,
+            null,
+            null
+          ],
+          "old_semantic_instance": "5ec14d457639ea4dda282ceaf4daf5b5ff9cb7f77ed0651f3897d82d4b6dd068",
+          "plan": {
+            "depth": {
+              "kind": "FINITE",
+              "value": 1
+            },
+            "direction": "outgoing",
+            "normalization": "restricted-legacy-effective/v1",
+            "operation": "structural",
+            "ordered_relations": [],
+            "selector": "ALL",
+            "source_entities": [
+              "a"
+            ],
+            "steps": null,
+            "target": null,
+            "visited": null
+          },
+          "reference_result_sha256": "71cb7a737ad855245dc7b0698eecabcecaae756f2e4059d11a9529b653610ff8",
+          "refusal_analysis_calls": 0,
+          "refusals": [
+            "binding_digest",
+            "ambiguous_intent"
+          ],
+          "request_sha256": "adb02c865c2100b885b95eca3a176c6033b5467ac2ef5beb3db45ff43be7ddf5",
+          "route": "bound_original",
+          "snapshot_changed": true,
+          "successor_call": [
+            "a",
+            "outgoing",
+            null,
+            1,
+            null,
+            null
+          ]
+        },
+        {
+          "after_hits": [],
+          "before_hits": [],
+          "binding_sha256": "1e6edcf3ecf05e3232af32ab9402f6ac9cb4e207c5eaebd6937b240b782c6611",
+          "case": "struct_none",
+          "native_counters_after": {
+            "analysis_status": "no_match",
+            "native_adjacency_lookups": 1,
+            "native_edge_occurrences_read": 2,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_counters_before": {
+            "analysis_status": "no_match",
+            "native_adjacency_lookups": 1,
+            "native_edge_occurrences_read": 1,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_result_sha256": "3eeadf0efcc6c604cb0d317b592028d75f854f9ef09e27dcc7da27f3b2259f11",
+          "new_semantic_instance": "e27532599ad24dc956ec20334daa72e657f4e6957ed23c93b7eab68574d9836f",
+          "old_call": [
+            "a",
+            "outgoing",
+            [],
+            1,
+            null,
+            null
+          ],
+          "old_semantic_instance": "9889a70cef8e8367f5759cc5f50c6afcb62a5e0ba87183a4498e3b66ba3c9822",
+          "plan": {
+            "depth": {
+              "kind": "FINITE",
+              "value": 1
+            },
+            "direction": "outgoing",
+            "normalization": "restricted-legacy-effective/v1",
+            "operation": "structural",
+            "ordered_relations": [],
+            "selector": "NONE",
+            "source_entities": [
+              "a"
+            ],
+            "steps": null,
+            "target": null,
+            "visited": null
+          },
+          "reference_result_sha256": "f82db42cc711ce14fb8b25d249a55c793d5892e0a8c53e0dfc2d2360a188e4c7",
+          "refusal_analysis_calls": 0,
+          "refusals": [
+            "binding_digest",
+            "ambiguous_intent"
+          ],
+          "request_sha256": "a72ec8819c4be45dc6940c91cc92d6f1b0f0067cbb5780130315661718b0cba9",
+          "route": "bound_original",
+          "snapshot_changed": true,
+          "successor_call": [
+            "a",
+            "outgoing",
+            [],
+            1,
+            null,
+            null
+          ]
+        },
+        {
+          "after_hits": [
+            "b",
+            "c"
+          ],
+          "before_hits": [
+            "b",
+            "c"
+          ],
+          "binding_sha256": "a06c066f8fcac128be0bb6411646ae4626f798be4f7a3f37339db03330901c3f",
+          "case": "dep_unbounded",
+          "native_counters_after": {
+            "analysis_status": "completed",
+            "native_adjacency_lookups": 3,
+            "native_edge_occurrences_read": 3,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_counters_before": {
+            "analysis_status": "completed",
+            "native_adjacency_lookups": 3,
+            "native_edge_occurrences_read": 2,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_result_sha256": "f11702a83f565dcde5b24abce6f3590ec3f4bf649b26fa03269c516bf5d2a30d",
+          "new_semantic_instance": "e4f6788315b829d953490c3ceb57981f384eba7d614eadddfa11ff710291b19f",
+          "old_call": [
+            "a",
+            "outgoing",
+            [
+              "IMPORTS",
+              "DEPENDS_ON"
+            ],
+            null,
+            null,
+            null
+          ],
+          "old_semantic_instance": "9a68023d3ad7b33c8f7325f1505f340d72b1bf97abfe94a8c83d388c03d42353",
+          "plan": {
+            "depth": {
+              "kind": "UNBOUNDED"
+            },
+            "direction": "outgoing",
+            "normalization": "restricted-legacy-effective/v1",
+            "operation": "dependency",
+            "ordered_relations": [
+              "IMPORTS",
+              "DEPENDS_ON"
+            ],
+            "selector": "ONLY",
+            "source_entities": [
+              "a"
+            ],
+            "steps": null,
+            "target": null,
+            "visited": null
+          },
+          "reference_result_sha256": "f48b59a50dbee072bda1c347b8ad5530bc11df208e988eeb93c4215ad24f6d8c",
+          "refusal_analysis_calls": 0,
+          "refusals": [
+            "binding_digest"
+          ],
+          "request_sha256": "2b8f39fa3474714f81534b4c4a517400629f30e01b2652b8576d478c2ec905b6",
+          "route": "bound_original",
+          "snapshot_changed": true,
+          "successor_call": [
+            "a",
+            "outgoing",
+            [
+              "IMPORTS",
+              "DEPENDS_ON"
+            ],
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "after_hits": [
+            "c"
+          ],
+          "before_hits": [
+            "c"
+          ],
+          "binding_sha256": "1f20ce426271ff8a425ab61c0f10232f1802121961100b76788f427ebdecae89",
+          "case": "path_all",
+          "native_counters_after": {
+            "analysis_status": "completed",
+            "native_adjacency_lookups": 3,
+            "native_edge_occurrences_read": 3,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_counters_before": {
+            "analysis_status": "completed",
+            "native_adjacency_lookups": 3,
+            "native_edge_occurrences_read": 2,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_result_sha256": "c2c2e5a7b07b73d45695ac8066868e3c8c123ef3b1124b676295f59728ecf922",
+          "new_semantic_instance": "5fd8ccd3c40f3bed0db44939a060ebc5ebe105eed200149feee53ebf555d161c",
+          "old_call": [
+            "a",
+            "outgoing",
+            null,
+            10,
+            null,
+            null
+          ],
+          "old_semantic_instance": "7b1f590503272476738857674035ef323bd6bb1b52c20dd1a3c5f2b546e74b67",
+          "plan": {
+            "depth": {
+              "kind": "FINITE",
+              "value": 10
+            },
+            "direction": "outgoing",
+            "normalization": "restricted-legacy-effective/v1",
+            "operation": "path",
+            "ordered_relations": [],
+            "selector": "ALL",
+            "source_entities": [
+              "a"
+            ],
+            "steps": null,
+            "target": "c",
+            "visited": null
+          },
+          "reference_result_sha256": "14bbd9d8489521c7765dde6121355864abe4d900452b96a432644d760e7a523d",
+          "refusal_analysis_calls": 0,
+          "refusals": [
+            "binding_digest",
+            "ambiguous_intent"
+          ],
+          "request_sha256": "8d6961e4de91dff0a59191d3055435072acc6ebbcb83f508a94d4f9df7f70e8e",
+          "route": "bound_original",
+          "snapshot_changed": true,
+          "successor_call": [
+            "a",
+            "outgoing",
+            null,
+            10,
+            null,
+            null
+          ]
+        },
+        {
+          "after_hits": [],
+          "before_hits": [],
+          "binding_sha256": "1527edbb6e14ee9a47e72543572a28eb1a71be67d5705ad8ff59c483149b08b4",
+          "case": "path_none",
+          "native_counters_after": {
+            "analysis_status": "no_match",
+            "native_adjacency_lookups": 1,
+            "native_edge_occurrences_read": 2,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_counters_before": {
+            "analysis_status": "no_match",
+            "native_adjacency_lookups": 1,
+            "native_edge_occurrences_read": 1,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_result_sha256": "4089219dbae6c0b46b1eee4c1d781b2f98f08a9a0eaedd1ed6bed4f7e44d29e4",
+          "new_semantic_instance": "083bc39d3b70faef9cb5349cc0a1a85a5c69c1cf2bdd0b79c792551b2587beac",
+          "old_call": [
+            "a",
+            "outgoing",
+            [],
+            10,
+            null,
+            null
+          ],
+          "old_semantic_instance": "3edf151f3c380d93e808aaa0fd66a58f24edd495de86a0aaeaf4b2c73a5fb028",
+          "plan": {
+            "depth": {
+              "kind": "FINITE",
+              "value": 10
+            },
+            "direction": "outgoing",
+            "normalization": "restricted-legacy-effective/v1",
+            "operation": "path",
+            "ordered_relations": [],
+            "selector": "NONE",
+            "source_entities": [
+              "a"
+            ],
+            "steps": null,
+            "target": "c",
+            "visited": null
+          },
+          "reference_result_sha256": "3f00e68970bc73b5103bf4f7ddd416c296d4999dbf30b7106c0339f096503a1a",
+          "refusal_analysis_calls": 0,
+          "refusals": [
+            "binding_digest",
+            "ambiguous_intent"
+          ],
+          "request_sha256": "105c63420557fc46d128ca425191e10c31dae33342773dc135c2a1c218af58ac",
+          "route": "bound_original",
+          "snapshot_changed": true,
+          "successor_call": [
+            "a",
+            "outgoing",
+            [],
+            10,
+            null,
+            null
+          ]
+        },
+        {
+          "after_hits": [
+            "c"
+          ],
+          "before_hits": [
+            "c"
+          ],
+          "binding_sha256": "63695209db5362b4a8dffdf5b78409e167ebf4aa9bd11c04543b461903818847",
+          "case": "path_unbounded",
+          "native_counters_after": {
+            "analysis_status": "completed",
+            "native_adjacency_lookups": 3,
+            "native_edge_occurrences_read": 3,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_counters_before": {
+            "analysis_status": "completed",
+            "native_adjacency_lookups": 3,
+            "native_edge_occurrences_read": 2,
+            "parity_failures": 0,
+            "parity_verified_walks": 1,
+            "schema_version": "graph_analysis_execution/v1",
+            "scope": "all_traversal_walks_in_analysis",
+            "walks_attempted": 1,
+            "walks_failed": 0,
+            "walks_succeeded": 1
+          },
+          "native_result_sha256": "38c62af74454b70b4c29cdcfe011b7120afb793ec13895e586c63339a6f94b27",
+          "new_semantic_instance": "59d156f90539afa58e71e1438e37b161c4d4f71fd436a6d73bb3e93711134896",
+          "old_call": [
+            "a",
+            "outgoing",
+            [
+              "IMPORTS",
+              "DEPENDS_ON"
+            ],
+            null,
+            null,
+            null
+          ],
+          "old_semantic_instance": "3130354640bde16f2107dba792e27de6241fd6c3729bba9c6b29ef62f7bfdca0",
+          "plan": {
+            "depth": {
+              "kind": "UNBOUNDED"
+            },
+            "direction": "outgoing",
+            "normalization": "restricted-legacy-effective/v1",
+            "operation": "path",
+            "ordered_relations": [
+              "IMPORTS",
+              "DEPENDS_ON"
+            ],
+            "selector": "ONLY",
+            "source_entities": [
+              "a"
+            ],
+            "steps": null,
+            "target": "c",
+            "visited": null
+          },
+          "reference_result_sha256": "f317ffe4e7ea86d8488827985e7fcbb1b12b329dc1c5115a82b6087dc9ebdd26",
+          "refusal_analysis_calls": 0,
+          "refusals": [
+            "binding_digest"
+          ],
+          "request_sha256": "d5db7adb056b9a41425703947fa67f41bc6831c6b9a8db3ceda24f1d5460589e",
+          "route": "bound_original",
+          "snapshot_changed": true,
+          "successor_call": [
+            "a",
+            "outgoing",
+            [
+              "IMPORTS",
+              "DEPENDS_ON"
+            ],
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "properties": [
+        "f2k6d1_delivery_both_loops",
+        "f2k6d1_delivery_depth_two",
+        "f2k6d1_delivery_diamond",
+        "f2k6d1_delivery_empty_selector",
+        "f2k6d1_delivery_incoming",
+        "f2k6d1_delivery_isolated",
+        "f2k6d1_delivery_step_cap",
+        "f2k6d1_delivery_visited_cap",
+        "f2k6d1_environment",
+        "f2k6d1_fault_duplicate",
+        "f2k6d1_fault_missing",
+        "f2k6d2_fault_bad_count",
+        "f2k6d2_fault_bad_json",
+        "f2k6d2_fault_bad_offset",
+        "f2k6d2_fault_eof",
+        "f2k6d2_fault_native_occurrence",
+        "f2k6d2_fault_native_slot",
+        "f2k6d2_fault_timeout",
+        "f2k6d2_fault_wrong_id",
+        "f2k6d2_multipage",
+        "f2k6d2_trace_both_loops",
+        "f2k6d2_trace_depth_two",
+        "f2k6d2_trace_diamond",
+        "f2k6d2_trace_empty_selector",
+        "f2k6d2_trace_incoming",
+        "f2k6d2_trace_isolated",
+        "f2k6d2_trace_step_cap",
+        "f2k6d2_trace_visited_cap",
+        "f2k6d3_budget_depth_zero",
+        "f2k6d3_budget_exact_steps",
+        "f2k6d3_budget_step_one",
+        "f2k6d3_budget_visited_one",
+        "f2k6d3_default_replay_DEPENDENCY",
+        "f2k6d3_default_replay_PATH",
+        "f2k6d3_effect_KeyboardInterrupt",
+        "f2k6d3_effect_MemoryError",
+        "f2k6d3_installed",
+        "f2k6d3_lifecycle",
+        "f2k6d3_observer_equivalence",
+        "f2k6d3_replay_DEPENDENCY",
+        "f2k6d3_replay_PATH",
+        "f2k6d3_service_DEPENDENCY",
+        "f2k6d3_service_IMPACT",
+        "f2k6d3_service_PATH",
+        "f2k6d3_service_STRUCTURAL",
+        "f2k6d3_service_fault",
+        "oi09_r2b3_dep_unbounded",
+        "oi09_r2b3_installed",
+        "oi09_r2b3_path_all",
+        "oi09_r2b3_path_none",
+        "oi09_r2b3_path_unbounded",
+        "oi09_r2b3_struct_all",
+        "oi09_r2b3_struct_none"
+      ],
+      "report": {
+        "historical_credit": 0,
+        "nodes": [
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[both_loops]",
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[depth_two]",
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[diamond]",
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[empty_selector]",
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[incoming]",
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[isolated]",
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[step_cap]",
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_actual_native_delivery[visited_cap]",
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_environment_and_native_identity",
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_native_delivery_fault[duplicate]",
+          "tests/structural_organization/test_f2k6d1_optional_native.py::test_native_delivery_fault[missing]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_multipage_stream",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[both_loops]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[depth_two]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[diamond]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[empty_selector]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[incoming]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[isolated]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[step_cap]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_actual_native_operation_trace[visited_cap]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_reached_native_integrity_fault[bad_count]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_reached_native_integrity_fault[bad_json]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_reached_native_integrity_fault[bad_offset]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_reached_native_integrity_fault[eof]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_reached_native_integrity_fault[native_occurrence]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_reached_native_integrity_fault[native_slot]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_reached_native_integrity_fault[timeout]",
+          "tests/structural_organization/test_f2k6d2_native_integrity.py::test_reached_native_integrity_fault[wrong_id]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_actual_optional_native_service[DEPENDENCY]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_actual_optional_native_service[IMPACT]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_actual_optional_native_service[PATH]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_actual_optional_native_service[STRUCTURAL]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_effect_failure_accounting[interrupt]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_effect_failure_accounting[memory_error]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_installed_optional_native",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_default_intent_replay_characterization[DEPENDENCY]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_default_intent_replay_characterization[PATH]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_operational_budget[depth_zero-options0-0-0-0]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_operational_budget[exact_steps-options3-64-64-64]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_operational_budget[step_one-options1-64-1-1]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_operational_budget[visited_one-options2-64-1-0]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_predecessor_reference_replay[DEPENDENCY]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_native_predecessor_reference_replay[PATH]",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_observer_source_equivalence",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_repeated_lifecycle",
+          "tests/structural_organization/test_f2k6d3_consumer_operational.py::test_service_native_refusal_before_publication",
+          "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_installed_bound_intent",
+          "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[dep_unbounded]",
+          "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[path_all]",
+          "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[path_none]",
+          "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[path_unbounded]",
+          "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[struct_all]",
+          "tests/structural_organization/test_oi09_r2b3_native_intent.py::test_native_bound_intent[struct_none]"
+        ],
+        "production": false,
+        "receipts": 53,
+        "route": "snap",
+        "source": "8cd0905e10fddc981a13c1479364f7a245a1644c"
+      },
+      "sha256": "3bb8f44ecd1a08a42a6cfd9d9d49e7614b5532a5dba9502bd1c9999e45ac5209"
+    }
+  },
+  "networkx": {
+    "artifact": 18167790748,
+    "execution": {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+        "-m",
+        "pytest",
+        "tests/semantic_graph/test_m74_full_repository_task_campaign.py::test_m74_full_repository_source_derived_task_campaign[networkx]",
+        "-o",
+        "faulthandler_timeout=60",
+        "-s",
+        "-vv",
+        "-ra",
+        "--tb=short",
+        "--durations=20",
+        "-o",
+        "junit_family=xunit1",
+        "--junitxml",
+        "/home/runner/work/Finite_element_analysis_project/Finite_element_analysis_project/results/results.xml"
+      ],
+      "attempt": "1",
+      "case": "tests/semantic_graph/test_m74_full_repository_task_campaign.py::test_m74_full_repository_source_derived_task_campaign[networkx]",
+      "dispatcher": "d649654bea3a9ee40bb39a2adacd55ca1d9385cb",
+      "elapsed_seconds": 593.055,
+      "exit_code": 0,
+      "run": "52571651571",
+      "status": "passed"
+    },
+    "sha256": "1a182a822b596032db7b6a8b31c6f14ce456fea46319e0be005cbd60463b458b"
+  },
+  "originals": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "5d841f432b06541dc4a588e4d1ebf7324d0c57ad",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "7d0db61788337152b2e635f0cbf64946fe444ae5",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "6c8e75e4637001f9f7724ae36c036f034336844c",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "e6a275bbbb74749eaf7d1a49a87f877d20c5804c"
+  },
+  "partitions": {
+    "inapplicable": {
+      "count": 6,
+      "digest": "76af1fbb72de19113603c7b1811f1e183ec5ba8229676dc405bd06fd364484ce"
+    },
+    "native_history": {
+      "count": 52,
+      "digest": "f64884cedcddcb77ffb2bf32b36636445d7ff1fbecfc4f8f2d8888d232285cde"
+    },
+    "snap_review": {
+      "count": 3,
+      "digest": "a92549e539c55b2169b23ff2ad3533cc1f4ae1ff57f9a1de4f2b4938d27a2183"
+    },
+    "structural_error": {
+      "count": 27,
+      "digest": "99a5904562e3cbe421b81a291c4e7aaa97b641d282d9a4f54cb5338601063d2e"
+    },
+    "structural_failure": {
+      "count": 1098,
+      "digest": "d01d66defe223fb140e949d8fd8fb9af62056e47d18e83bd5e824ba084a5409e"
+    },
+    "supplement_failure": {
+      "count": 6,
+      "digest": "b121bc42fca2e3f954cf431d263f3e96e8e13c5302c2b3e4682944e0e95dc765"
+    },
+    "supplement_skipped": {
+      "count": 126,
+      "digest": "a326a920d95125d36ba302f665f8c39291751fd937143d650b1326986fe4e38e"
+    },
+    "timeout": {
+      "count": 1,
+      "digest": "aec2d915ff18a0d6670527790487c45d491c96ee11c7599e9c9d32b04e754ce0"
+    },
+    "wide_pass": {
+      "count": 8499,
+      "digest": "796b7b4c93ff35fc0d7d7aadd1e1f26962a598fdc72b7a9eb29284a4600bc7e8"
+    }
+  },
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      93012,
+      "6882fe4f1ecd181379451d3b49316728934d6f95bfc6aa0826c7f11fcbb92d51",
+      "7aae97dddc65a9e3d517b703178d02651206e358cbe01fe310c6d740122c3e82"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      793554,
+      "33addd45850c82a4445744b59a3b6413a8e64eef559a66080c856e641645fef9",
+      "1c1461962d1bada139bcd8c94f40f15fa241ce8f11cb5d349dcacfbd6f609adf"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      615295,
+      "466c0a17fa263e5efaf6b3f82ef41e878928f239c948cbdd8ad906c2891db503",
+      "2c425b5a515737320e14f44ef74a8a59f0e7d3a4de868511df9e16da773528d7"
+    ]
+  },
+  "production": false,
+  "report": "c0cac9dce0a4cc7229818c10fc8d39a3c5742bf7",
+  "run": "52585486942",
+  "schema": "ae46/c09-r3/v1",
+  "sha256": "e23fcf3ef12b2b1d83397f8229600815737209bb2f4fd8977c8eedb3d7859e3f",
+  "sites": {
+    "test_f1_residual_compatibility.py:244": [
+      "census",
+      1
+    ],
+    "test_f2d1_query_boundary.py:39": [
+      "census",
+      1
+    ],
+    "test_f2e1_identity_boundary.py:61": [
+      "census",
+      1
+    ],
+    "test_f2e2_identity_contract.py:112": [
+      "census",
+      2
+    ],
+    "test_f2f1_witness_boundary.py:66": [
+      "census",
+      1
+    ],
+    "test_f2f2_witness_contract.py:121": [
+      "census",
+      1
+    ],
+    "test_f2g2_binding_contract.py:42": [
+      "census",
+      1
+    ],
+    "test_f2i1_shared_walk_admission.py:77": [
+      "census",
+      1
+    ],
+    "test_f2i3a_selector_extraction.py:42": [
+      "blob",
+      27
+    ],
+    "test_f2k1_traversal_boundary.py:53": [
+      "blob",
+      1
+    ],
+    "test_f2k5a_reference_qualification.py:366": [
+      "blob",
+      1
+    ],
+    "test_f2k5b_occurrence_observation.py:373": [
+      "blob",
+      1
+    ],
+    "test_f2k5c_mutation_and_exclusion.py:224": [
+      "blob",
+      1
+    ],
+    "test_f2k5c_mutation_and_exclusion.py:307": [
+      "behavior_or_instrumentation",
+      4
+    ],
+    "test_f2k5c_mutation_and_exclusion.py:48": [
+      "blob",
+      10
+    ],
+    "test_f2k5d_comparative_feasibility.py:422": [
+      "blob",
+      2
+    ],
+    "test_f2k5d_comparative_feasibility.py:55": [
+      "rewrite",
+      778
+    ],
+    "test_f2k6_production_traversal.py:226": [
+      "subprocess",
+      1
+    ],
+    "test_f2k6_production_traversal.py:257": [
+      "behavior_or_instrumentation",
+      6
+    ],
+    "test_f2k6_production_traversal.py:45": [
+      "blob",
+      167
+    ],
+    "test_f2k6b2_correction_candidates.py:199": [
+      "blob",
+      2
+    ],
+    "test_f2k6b2_correction_candidates.py:311": [
+      "removed_api",
+      5
+    ],
+    "test_f2k6b2_correction_candidates.py:538": [
+      "removed_api",
+      1
+    ],
+    "test_f2k6b2_correction_candidates.py:80": [
+      "removed_api",
+      66
+    ],
+    "test_f2k6b_occurrence_compatibility.py:107": [
+      "blob",
+      1
+    ],
+    "test_f2k6b_occurrence_compatibility.py:237": [
+      "behavior_or_instrumentation",
+      5
+    ],
+    "test_f2k6b_occurrence_compatibility.py:240": [
+      "behavior_or_instrumentation",
+      1
+    ],
+    "test_f2k6b_occurrence_compatibility.py:244": [
+      "behavior_or_instrumentation",
+      1
+    ],
+    "test_f2k6b_occurrence_compatibility.py:246": [
+      "behavior_or_instrumentation",
+      8
+    ],
+    "test_f2k6b_occurrence_compatibility.py:268": [
+      "behavior_or_instrumentation",
+      1
+    ],
+    "test_f2k6b_occurrence_compatibility.py:281": [
+      "behavior_or_instrumentation",
+      1
+    ],
+    "test_f2k6b_occurrence_compatibility.py:295": [
+      "behavior_or_instrumentation",
+      1
+    ],
+    "test_f2k6b_occurrence_compatibility.py:400": [
+      "behavior_or_instrumentation",
+      1
+    ],
+    "test_f2k6b_occurrence_compatibility.py:98": [
+      "removed_api",
+      23
+    ]
+  },
+  "tree": "85cf1478bf7f7ca85a7f61bed8215f7a3df3b8d8"
+}
