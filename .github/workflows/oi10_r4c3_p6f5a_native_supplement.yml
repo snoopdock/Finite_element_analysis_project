@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Select NX3 confirmation, NX2 candidate, NX1 profile or qualification
+        description: Choose GCE.1 census or a prior validation mode
         required: false
         type: choice
-        default: confirm
-        options: [confirm, candidate, profile, qualification]
+        default: census
+        options: [census, confirm, candidate, profile, qualification]
 
 permissions:
   contents: read
@@ -1432,7 +1432,7 @@ jobs:
           if-no-files-found: error
 
   networkx-confirmation-nx3:
-    if: inputs.mode == 'confirm' || inputs.mode == ''
+    if: inputs.mode == 'confirm'
     name: NX3 / NetworkX independent confirmation ${{ matrix.seed }}
     strategy:
       fail-fast: false
@@ -1643,5 +1643,79 @@ jobs:
         if: always()
         with:
           name: nx3-confirm-${{ matrix.seed }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+
+  gce-census:
+    name: GCE.1 / baseline census and route controls
+    if: inputs.mode == 'census' || inputs.mode == ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONHASHSEED: '17'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6f18339df9b7fc3c42d0612522ca21806f39d554
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: proposal
+          persist-credentials: false
+          sparse-checkout: docs/architecture/graph-computation-efficiency
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inventory pinned Python sources and measure dependency queries
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+          export GCE_OUT="$GITHUB_WORKSPACE/results"
+          mkdir "$GCE_OUT"
+          cd source
+          git rev-parse HEAD HEAD^{tree} > ../results/source.txt
+          echo "$GITHUB_SHA" > ../results/dispatcher.txt
+          doc=../proposal/docs/architecture/graph-computation-efficiency/protocol.md
+          echo "433eeaf0258490cd1babf0b5259f424b6966378a5839255c8ac871ebbe296c07  $doc" | sha256sum -c -
+          sed -n '/^```python$/,/^```$/p' "$doc" | sed '1d;$d' > ../results/probe.py
+          echo "8272d94bafed54e213134381c94cab5e80f8729b9d78a45152a1fe2fba817016  ../results/probe.py" | sha256sum -c -
+          python -B -c "$(cat ../results/probe.py)" scan
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          full = json.loads(Path("../results/inventory.json").read_bytes())
+          prefixes = ("graph_engine/", "audit_engine/semantic_audit/graph/", "audit_engine/semantic_audit/evolution/")
+          files = {p:h for p,h in full["blobs"].items() if p.startswith(prefixes) or p == "tools/snap_worker.py"}
+          sites = [s for s in full["locations"] if s[0] in files]
+          digest = hashlib.sha256(json.dumps([files, sites], sort_keys=True).encode()).hexdigest()
+          if len(files) != 115 or len(sites) != 401 or digest != "5bb9749f9787b122c9f10f48c3cb3c3e715bd871ed19f18fac67bfdf76d25716":
+              raise RuntimeError("local and hosted inventory disagree")
+          print("Local inventory reconciled", len(files), len(sites), digest)
+          PY
+          python -m pip install -r requirements.txt 'jsonschema>=4.20,<5'
+          python -m pip freeze --all > ../results/dependencies.txt
+          module=audit_engine/semantic_audit/graph/backend/networkx_traversal.py
+          export NX2_MODULE="$RUNNER_TEMP/nx2/$module"
+          mkdir -p "$(dirname "$NX2_MODULE")"
+          cp "$module" "$NX2_MODULE"
+          (cd "$RUNNER_TEMP/nx2" && git apply "$GITHUB_WORKSPACE/source/docs/audit-engine/regression-campaign/nx2-networkx.patch")
+          fail=0
+          for route in reference networkx nx2 scipy igraph; do
+            timeout 600 python -B -c "$(cat ../results/probe.py)" "$route" || fail=1
+          done
+          test "$fail" = 0
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Checksum available evidence
+        if: always()
+        run: |
+          cd results
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gce1-census-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: error

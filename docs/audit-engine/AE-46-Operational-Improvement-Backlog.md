@@ -2639,3 +2639,8 @@ OI-10 NetworkX correction under evaluation. Retain all 52 native and 1,125 struc
 ## NX3 — Independent NetworkX confirmation
 
 OI-10 NetworkX observed 128.928 seconds of margin. Keep the qualification item, 52 historical native cases and 1,125 structural outcomes open pending reconciliation. [Report](AE-46-S1.62-NX3-NetworkX-Independent-Confirmation.md). Authority remains on hold.
+
+
+## GCE.1 — Cross-engine computation census
+
+OI-10 / GCE.1 tracks linear identity searches, repeated verification, projection rebuilds and worker transport. NX3 passed both seeds. Production adoption and reconciliation of C09 remain open. [Report](AE-46-S1.63-GCE1-Cross-Engine-Census.md). Authority remains on hold.

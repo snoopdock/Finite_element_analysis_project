@@ -1,0 +1,4810 @@
+{
+  "after": {
+    ".github/workflows/oi10_r4c3_p6f5a_native_supplement.yml": "aa3e4a50e236f8910676c17b637c89d0be54187e"
+  },
+  "authority": "HOLD",
+  "closure": false,
+  "documents": {
+    "docs/architecture/graph-computation-efficiency/README.md": "faba979a33c86879aa7475605fc271dc4cc569b0",
+    "docs/architecture/graph-computation-efficiency/literature.md": "a0d8552f60da143c0e67ac2a4a0f88e68e455c0e",
+    "docs/architecture/graph-computation-efficiency/protocol.md": "64162dcfca2be2704af652422a4e158d531b5d0f"
+  },
+  "expected": [
+    3837,
+    60,
+    3168,
+    3060
+  ],
+  "inventory": {
+    "blobs": {
+      "audit_engine/semantic_audit/evolution/__init__.py": "55d1463bf087f8ff2383f0be7d3396f3f9dd6ab4",
+      "audit_engine/semantic_audit/evolution/_freeze.py": "9a4d62eca0f81cb75d287008da83e50317903b30",
+      "audit_engine/semantic_audit/evolution/canonical_admission.py": "a00d11e723771afa337f8c5dc0266c7410810abd",
+      "audit_engine/semantic_audit/evolution/conservative_path.py": "dee72d84e3609751e42eee869f56db6bcfa22ef5",
+      "audit_engine/semantic_audit/evolution/delta.py": "eb2f5d1ded60a6df2675bbeb305a616dcfb6ff4a",
+      "audit_engine/semantic_audit/evolution/envelope_admission.py": "914f9a4d764a37a497ddadb2443e12bbb65114b1",
+      "audit_engine/semantic_audit/evolution/envelope_archive.py": "566051fb89edf4b3fd5c665abec3e172b187cc3a",
+      "audit_engine/semantic_audit/evolution/envelope_catalog.py": "8e40ebdff71fc224bdb7068941b20d7edbf1029e",
+      "audit_engine/semantic_audit/evolution/envelope_lifecycle.py": "84f11bc26d6fe1906abd4dba1ae5bc3f4797918b",
+      "audit_engine/semantic_audit/evolution/envelope_link.py": "99495c5c647a8b0873988162dc282d10232826c6",
+      "audit_engine/semantic_audit/evolution/envelope_planning.py": "1041ad486d8f26aa4d3d0d96d01f8ac21a37b5ec",
+      "audit_engine/semantic_audit/evolution/envelope_preparation.py": "1074d8bc73da35a74d02bd560c6ae605b49fabf4",
+      "audit_engine/semantic_audit/evolution/envelope_replay.py": "fc78d063bee7b618bf725d07ebbd09c9b382eed9",
+      "audit_engine/semantic_audit/evolution/execution.py": "94cb494051f94557686f90a41e15d393211b29c7",
+      "audit_engine/semantic_audit/evolution/execution_memory.py": "5d002a9f333e359bd6535fcf22c0bfa3be92eec4",
+      "audit_engine/semantic_audit/evolution/impact.py": "65c71bd1246735fd72367e5a9e19b52ef5d73d87",
+      "audit_engine/semantic_audit/evolution/incremental.py": "e724c9c6102293a804fbd26f3130f52cc2ad4724",
+      "audit_engine/semantic_audit/evolution/intent_archive.py": "d5cdc3ed853001ee43acb10a27c57f93a6a0da76",
+      "audit_engine/semantic_audit/evolution/intent_execution.py": "909e2b87c405f19825a6381e00d5c501142944c2",
+      "audit_engine/semantic_audit/evolution/intent_replay.py": "df5a3e31b5a49b14e40ab6285505004fc1d57a6e",
+      "audit_engine/semantic_audit/evolution/invalidation.py": "5e5c50ad6fbe9e7089ed7c684e5ade7049c98749",
+      "audit_engine/semantic_audit/evolution/legacy_intent.py": "e023bee94b8b0b9c0a086e3cdd7b76f2d7f20bb5",
+      "audit_engine/semantic_audit/evolution/memory.py": "08ed2eb5944fa2263e7432ddfe2ff55cd49eadcf",
+      "audit_engine/semantic_audit/evolution/memory_queries.py": "560407d756562250ea61a77a137f5f6dfeeca870",
+      "audit_engine/semantic_audit/evolution/ordered_admission.py": "66a4d6791124b90d0b5b3e8355324a06a7d08593",
+      "audit_engine/semantic_audit/evolution/propagation.py": "62e77c9513d1af1ea476b53eca73108db380f13c",
+      "audit_engine/semantic_audit/evolution/reconciliation.py": "5711411518bc1362293256945a184503fc482247",
+      "audit_engine/semantic_audit/evolution/replay.py": "eb0728eb67e8ff1a7c1831d7076e65bc3a61602e",
+      "audit_engine/semantic_audit/evolution/reverification.py": "076989c1c23fed2363d745bac603d4df4be2bb23",
+      "audit_engine/semantic_audit/evolution/serialization.py": "e24e39d26dd532a309bfade9e221bafb7972706f",
+      "audit_engine/semantic_audit/evolution/service.py": "1f219944fc557376d1149f265952beb2191a81fd",
+      "audit_engine/semantic_audit/evolution/snapshots.py": "aba4fa4576d0b75a364e0a0d48508cdd08194abc",
+      "audit_engine/semantic_audit/evolution/topology.py": "064e2aa656ed6ce907693c34eff3995e1bfcd2e4",
+      "audit_engine/semantic_audit/graph/__init__.py": "2dc95e8c43c6f1b48933f728d9620ec9585ef734",
+      "audit_engine/semantic_audit/graph/analysis/__init__.py": "7b12ef4d19c904427259d40124ceaed5fc33ed9b",
+      "audit_engine/semantic_audit/graph/analysis/canonical_capture.py": "b0bd4fafeb9c583c3dac77e076206b8dedddd765",
+      "audit_engine/semantic_audit/graph/analysis/context.py": "5dc0f205aa77ebc51808a3d1be49e1ba9f4a779b",
+      "audit_engine/semantic_audit/graph/analysis/dependency.py": "516f0dc2eaaea40b46573d2df74554a40811df87",
+      "audit_engine/semantic_audit/graph/analysis/engine.py": "8f45666ca9423bc621026a464022da0d3e4ce636",
+      "audit_engine/semantic_audit/graph/analysis/evidence.py": "0f3ad4ed9a9ea29af99c6e71bfa1a36f5bba0ee2",
+      "audit_engine/semantic_audit/graph/analysis/helpers.py": "303bf586465d173cbce01104303d396c64bcb57a",
+      "audit_engine/semantic_audit/graph/analysis/identity.py": "d98d7c832a49bd1f1fe0f172186d448c796244be",
+      "audit_engine/semantic_audit/graph/analysis/impact.py": "9a82c241e4dbfa12cd0b06159079e65dbe15cda6",
+      "audit_engine/semantic_audit/graph/analysis/intent_capture.py": "4c34204f9cd9548589a2856df521fc803f0478a7",
+      "audit_engine/semantic_audit/graph/analysis/memory.py": "01099ae0037f54e2b792dc7f84efc4dd25f21ba4",
+      "audit_engine/semantic_audit/graph/analysis/models.py": "1f2a4bfc595579199861b6bbaada6f6239a004cb",
+      "audit_engine/semantic_audit/graph/analysis/observations.py": "3a5a3628fa0515ae59335a22f9549e07164e6d7c",
+      "audit_engine/semantic_audit/graph/analysis/ordered_capture.py": "669e3ccef1d456b5b11f665a866fb811ff0804ee",
+      "audit_engine/semantic_audit/graph/analysis/path.py": "66baeaa9a651c99ccf106de4dd67caef2a364d6a",
+      "audit_engine/semantic_audit/graph/analysis/results.py": "b7b06528480550dd56bd93b77c008876347fed21",
+      "audit_engine/semantic_audit/graph/analysis/serialization.py": "7992545cdfd542df5fd187095c272128627ea667",
+      "audit_engine/semantic_audit/graph/analysis/structural.py": "f056140e633d6df41e6fa2f10d18e588e2d3f93f",
+      "audit_engine/semantic_audit/graph/analysis/traversal.py": "7a78668b4c8e18375448d03381c433e32f91f7fd",
+      "audit_engine/semantic_audit/graph/backend/__init__.py": "1a3ef5cbe75c3565b225f9243db3a4b4a4134273",
+      "audit_engine/semantic_audit/graph/backend/adapter_interface.py": "544a17ccba56c7cf29d3b7bf0d2d919f9977bae9",
+      "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "cfeddb02eb7af30256ad231b242d7ff8ec999716",
+      "audit_engine/semantic_audit/graph/backend/artifact_metadata.py": "6e607797ecaa603651595e4dad37ea9f9e5691a2",
+      "audit_engine/semantic_audit/graph/backend/backend_benchmark.py": "460f01879cc3f6bfdc828a5eeeaec85d5b701402",
+      "audit_engine/semantic_audit/graph/backend/backend_benchmark_campaign.py": "12014404e57ee4063368e870b3b481109d0cdf64",
+      "audit_engine/semantic_audit/graph/backend/backend_factory.py": "abd1e28e6d09a44258a59cc871ce27e47e93d94a",
+      "audit_engine/semantic_audit/graph/backend/backend_pipeline.py": "b64e86d025e0a8674947bc39b183b6704e2b9f9f",
+      "audit_engine/semantic_audit/graph/backend/backend_selector.py": "87ea5b9c8b1c1eb9a1667c96cb53c232d5e6760c",
+      "audit_engine/semantic_audit/graph/backend/capability_registry.py": "0e6bf5f15bee71ed14eddd54dd41838e7466681f",
+      "audit_engine/semantic_audit/graph/backend/execution_context.py": "9d8b43e9c7ae0775383f0e29f4846bb9bbfc3d19",
+      "audit_engine/semantic_audit/graph/backend/execution_result.py": "30e689aa97006089ac0e085a9dc9a6283146373f",
+      "audit_engine/semantic_audit/graph/backend/graph_tool_adapter.py": "d00e200739464bb485f09fc39229f377894a6b43",
+      "audit_engine/semantic_audit/graph/backend/igraph_adapter.py": "e0632fa6ecab44d39faba111d78723dd315cc571",
+      "audit_engine/semantic_audit/graph/backend/networkx_adapter.py": "3b770bc3fb54820cd4190114e0fc8eab39003f93",
+      "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "8cc928a2f6d3eec235c41beb5e2305dbea5027da",
+      "audit_engine/semantic_audit/graph/backend/optional_backend_support.py": "7c45d22632375c9ec1eb872eb943177a63165a80",
+      "audit_engine/semantic_audit/graph/backend/provenance.py": "a379c05f05b02a63bd79173a322f0c0393ded00a",
+      "audit_engine/semantic_audit/graph/backend/provenance_artifact.py": "23db21a337a54f19eb1e937306cc195e5f1d567e",
+      "audit_engine/semantic_audit/graph/backend/provenance_serializer.py": "c81e6a9dbaa33fc2bb4bc5ec2f64c724730b16b1",
+      "audit_engine/semantic_audit/graph/backend/scipy_adapter.py": "023b66efe032f5878919c4789404e5d83a19edeb",
+      "audit_engine/semantic_audit/graph/backend/snap_adapter.py": "bb6a0d6b5cbde18b3ff1a0596b2e5dae38f6a129",
+      "audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py": "df66bcf305dbcac1430c3deccedf8cefe97ea303",
+      "audit_engine/semantic_audit/graph/builder.py": "deea00b87f0e32bc851ff7122375936d40863f5d",
+      "audit_engine/semantic_audit/graph/domain_integration.py": "0d83d6f1fb874e57c63e525721089ac2a1f27c1a",
+      "audit_engine/semantic_audit/graph/native_impact_analysis.py": "188a5ed40fe7cb3b8604647bff7b6d4f7cea30c8",
+      "audit_engine/semantic_audit/graph/owl_constraints.py": "8b5652895423f4eceedec7a7722851385adbbcdb",
+      "audit_engine/semantic_audit/graph/owl_ontology.py": "a0d0e47ede2da839027392fa1e7039fa1605a49b",
+      "audit_engine/semantic_audit/graph/persistent_domain_state.py": "fd53ea65201ed5c8e87ffa893378a6ca0c4f837a",
+      "audit_engine/semantic_audit/graph/queries/__init__.py": "9dcc4f58713ee202a9bdcaa6ca9ea89a215b29a6",
+      "audit_engine/semantic_audit/graph/queries/models.py": "1495b70f881f8c2251fbdf3d7b4399eb3b5aee22",
+      "audit_engine/semantic_audit/graph/queries/results.py": "b07c24505a2cc3bf0d470d85e5cb6a802981bcaf",
+      "audit_engine/semantic_audit/graph/queries/validation.py": "92ea62399c043552c0e9c525e98683361de52633",
+      "audit_engine/semantic_audit/graph/rdf_export.py": "8e8a8f7d0c4895a181259aa335d0454a28082825",
+      "audit_engine/semantic_audit/graph/rdf_interoperability.py": "0d79c7838ee20360a2eccc5a5c2c52c4ce9cb974",
+      "audit_engine/semantic_audit/graph/rdflib_interoperability_campaign.py": "34bd4ac7fa374de4f07701aa192233a33638798c",
+      "audit_engine/semantic_audit/graph/rdflib_production_integration.py": "cfc3bd29a9ad56aa180cf59743926f34487c1c02",
+      "audit_engine/semantic_audit/graph/rdflib_provenance_audit.py": "7623b26452c86ca1fd53522bca59b86f108b83bd",
+      "audit_engine/semantic_audit/graph/rdflib_query_layer.py": "d6f172fe730cd79025706b5f2ed7610e082b33fb",
+      "audit_engine/semantic_audit/graph/rdflib_scientific_index.py": "fe3c25be2ebc3df01af39e744a3b7653e2162107",
+      "audit_engine/semantic_audit/graph/reasoning_change_review.py": "96cee3595397e94f4537347bcf6b1762ae6e637c",
+      "audit_engine/semantic_audit/graph/reasoning_document_review.py": "a2a5bf35820c2eb5d3c3d3f9240a34ab29c0ba82",
+      "audit_engine/semantic_audit/graph/section_impact_integration.py": "2f8805c4ec7d6a72ef9d4d60f9d14a470566c61b",
+      "audit_engine/semantic_audit/graph/serializer.py": "ec76e3e9d94690d66c3d6147d24d4aa919b61b21",
+      "audit_engine/semantic_audit/graph/service.py": "835eb3eaebe64135cc2bd3d9938598241e4e8b33",
+      "audit_engine/semantic_audit/graph/structural_reasoning.py": "0e7481533b35c6273bf6121ef3ee5269062e247c",
+      "graph_engine/__init__.py": "9462e14249eed0335c20a576b7c509b716e1357a",
+      "graph_engine/algorithms/__init__.py": "f25088e07463a7be41dea93fe39ce56ec49933a5",
+      "graph_engine/algorithms/bounded_traversal.py": "8c20fdca919402b10226e01467889d90967ca8d1",
+      "graph_engine/algorithms/strong_components.py": "20cba3839d4555f589523febc86adc9eb715e609",
+      "graph_engine/contracts/__init__.py": "cfd8281b845894b17383d4507a151603903408f5",
+      "graph_engine/contracts/selector_preparation.py": "b5235b6a841a3d42788f050227b282c88dc8a481",
+      "graph_engine/contracts/traversal.py": "717b062a1f8153a558e86ab1f2378c26610a0bdd",
+      "graph_engine/model/__init__.py": "9f038d871d3590d30b7256b08a5c5950ac70395f",
+      "graph_engine/model/edge_projection.py": "b0ca1dcc0cf584609277683293964a08f5b219f9",
+      "graph_engine/model/semantic_graph.py": "b174b838bec42b8a34f721afc0b52ee8824dd975",
+      "graph_engine/model/snapshot_integrity.py": "c2ce596f2b3c5cfe38a82df91fbab98576946506",
+      "graph_engine/model/versioned_snapshot.py": "f144af4d52bd0f7d39fcbfbcc59d398433cfdff7",
+      "graph_engine/queries/__init__.py": "8cf154edd8c782e3ee206121c912e77f29454864",
+      "graph_engine/queries/membership.py": "77dd262609e402f0c2e25e5c213840a7113e4c4f",
+      "graph_engine/queries/results.py": "1f8999a867e9cafa2e61477866f356462d99a1b3",
+      "tools/snap_worker.py": "404434fb9494f965144a8b0d908cc36499cb22e9"
+    },
+    "categories": {
+      "consumer": 39,
+      "identity": 55,
+      "lookup": 44,
+      "materialization": 229,
+      "projection": 25,
+      "transport": 9
+    },
+    "files": 115,
+    "locations": [
+      [
+        "audit_engine/semantic_audit/evolution/delta.py",
+        26,
+        15,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/delta.py",
+        27,
+        16,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/delta.py",
+        53,
+        22,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/delta.py",
+        54,
+        21,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/delta.py",
+        96,
+        28,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/delta.py",
+        97,
+        30,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/delta.py",
+        98,
+        31,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/delta.py",
+        99,
+        28,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/delta.py",
+        100,
+        30,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/delta.py",
+        102,
+        38,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/delta.py",
+        138,
+        34,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_admission.py",
+        178,
+        26,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_admission.py",
+        179,
+        58,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_admission.py",
+        180,
+        46,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_admission.py",
+        230,
+        19,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_lifecycle.py",
+        121,
+        16,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_lifecycle.py",
+        128,
+        46,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_lifecycle.py",
+        132,
+        16,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_lifecycle.py",
+        134,
+        58,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_lifecycle.py",
+        138,
+        15,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_lifecycle.py",
+        139,
+        54,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_lifecycle.py",
+        145,
+        58,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_lifecycle.py",
+        148,
+        21,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_lifecycle.py",
+        149,
+        40,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_lifecycle.py",
+        152,
+        64,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_lifecycle.py",
+        174,
+        59,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_lifecycle.py",
+        175,
+        62,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_lifecycle.py",
+        176,
+        57,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_lifecycle.py",
+        185,
+        34,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_lifecycle.py",
+        216,
+        41,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_lifecycle.py",
+        244,
+        45,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_lifecycle.py",
+        306,
+        48,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_lifecycle.py",
+        307,
+        74,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_lifecycle.py",
+        308,
+        59,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_lifecycle.py",
+        309,
+        48,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_lifecycle.py",
+        310,
+        74,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_link.py",
+        112,
+        11,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_link.py",
+        114,
+        41,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_planning.py",
+        64,
+        28,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_planning.py",
+        201,
+        65,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_preparation.py",
+        147,
+        32,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_preparation.py",
+        148,
+        22,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_preparation.py",
+        221,
+        19,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_preparation.py",
+        277,
+        63,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_preparation.py",
+        281,
+        67,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_preparation.py",
+        282,
+        93,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_replay.py",
+        98,
+        11,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/envelope_replay.py",
+        100,
+        41,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/execution.py",
+        65,
+        30,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/execution.py",
+        113,
+        32,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/execution.py",
+        114,
+        29,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/execution.py",
+        115,
+        25,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/execution.py",
+        116,
+        28,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/execution.py",
+        117,
+        25,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/execution.py",
+        118,
+        28,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/execution.py",
+        119,
+        25,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/execution.py",
+        282,
+        32,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/execution.py",
+        283,
+        29,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/execution.py",
+        317,
+        11,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/execution_memory.py",
+        43,
+        24,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/execution_memory.py",
+        49,
+        49,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/execution_memory.py",
+        54,
+        49,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/execution_memory.py",
+        59,
+        49,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/execution_memory.py",
+        64,
+        49,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/impact.py",
+        325,
+        25,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/incremental.py",
+        30,
+        29,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/incremental.py",
+        31,
+        35,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_archive.py",
+        119,
+        40,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_archive.py",
+        120,
+        39,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_archive.py",
+        122,
+        39,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_archive.py",
+        123,
+        38,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_archive.py",
+        171,
+        25,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_archive.py",
+        173,
+        54,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_archive.py",
+        174,
+        25,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_archive.py",
+        206,
+        65,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        83,
+        38,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        142,
+        41,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        143,
+        40,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        152,
+        38,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        153,
+        37,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        154,
+        28,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        155,
+        43,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        156,
+        45,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        157,
+        42,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        158,
+        42,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        159,
+        39,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        182,
+        22,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        207,
+        56,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        213,
+        66,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        238,
+        61,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        240,
+        22,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        240,
+        62,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        241,
+        24,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        247,
+        24,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        255,
+        20,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        282,
+        26,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        348,
+        26,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_execution.py",
+        353,
+        55,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_replay.py",
+        114,
+        22,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_replay.py",
+        118,
+        20,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_replay.py",
+        130,
+        13,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_replay.py",
+        131,
+        37,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_replay.py",
+        293,
+        11,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/intent_replay.py",
+        295,
+        39,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/invalidation.py",
+        72,
+        26,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/legacy_intent.py",
+        110,
+        28,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/legacy_intent.py",
+        111,
+        10,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/legacy_intent.py",
+        117,
+        39,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/legacy_intent.py",
+        156,
+        13,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/legacy_intent.py",
+        157,
+        32,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/legacy_intent.py",
+        167,
+        26,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/memory.py",
+        86,
+        15,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/memory.py",
+        86,
+        37,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/memory.py",
+        129,
+        24,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/memory.py",
+        135,
+        37,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/memory_queries.py",
+        47,
+        24,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/memory_queries.py",
+        88,
+        22,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/memory_queries.py",
+        106,
+        52,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/propagation.py",
+        73,
+        24,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/propagation.py",
+        74,
+        24,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/reconciliation.py",
+        211,
+        22,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/reconciliation.py",
+        238,
+        17,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/reconciliation.py",
+        244,
+        19,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/reconciliation.py",
+        247,
+        18,
+        "consumer",
+        "SemanticGraphAnalysisService"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/reconciliation.py",
+        252,
+        21,
+        "consumer",
+        "analyze"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/reconciliation.py",
+        255,
+        19,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/reconciliation.py",
+        256,
+        54,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/replay.py",
+        105,
+        54,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/replay.py",
+        111,
+        13,
+        "consumer",
+        "SemanticGraphAnalysisService"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/replay.py",
+        111,
+        13,
+        "consumer",
+        "analyze"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/reverification.py",
+        113,
+        22,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/serialization.py",
+        15,
+        18,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/serialization.py",
+        22,
+        19,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/service.py",
+        37,
+        31,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/service.py",
+        38,
+        30,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/service.py",
+        39,
+        27,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/service.py",
+        40,
+        31,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/service.py",
+        41,
+        30,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/service.py",
+        42,
+        30,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/service.py",
+        43,
+        35,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/snapshots.py",
+        44,
+        40,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/snapshots.py",
+        72,
+        31,
+        "identity",
+        "edge_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/snapshots.py",
+        146,
+        35,
+        "identity",
+        "edge_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/snapshots.py",
+        151,
+        19,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/snapshots.py",
+        184,
+        32,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/snapshots.py",
+        187,
+        22,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/snapshots.py",
+        188,
+        22,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/topology.py",
+        69,
+        24,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/topology.py",
+        87,
+        55,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/topology.py",
+        88,
+        53,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/topology.py",
+        136,
+        31,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/topology.py",
+        137,
+        39,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/topology.py",
+        186,
+        20,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/topology.py",
+        226,
+        27,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/evolution/topology.py",
+        227,
+        35,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/canonical_capture.py",
+        24,
+        12,
+        "consumer",
+        "SemanticGraph"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/context.py",
+        50,
+        52,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/dependency.py",
+        31,
+        79,
+        "consumer",
+        "GraphTraversalEngine"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/dependency.py",
+        48,
+        20,
+        "consumer",
+        "walk"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/engine.py",
+        59,
+        11,
+        "identity",
+        "capture_witness"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/engine.py",
+        67,
+        11,
+        "identity",
+        "matches_witness"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/engine.py",
+        80,
+        15,
+        "consumer",
+        "GraphTraversalEngine"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/engine.py",
+        115,
+        35,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/engine.py",
+        123,
+        26,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/engine.py",
+        167,
+        20,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/engine.py",
+        170,
+        20,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/engine.py",
+        216,
+        8,
+        "identity",
+        "_assert_snapshot_unchanged"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/engine.py",
+        226,
+        27,
+        "consumer",
+        "analyze"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/engine.py",
+        227,
+        8,
+        "identity",
+        "_assert_snapshot_unchanged"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/engine.py",
+        245,
+        8,
+        "identity",
+        "_assert_snapshot_unchanged"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/evidence.py",
+        35,
+        47,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/evidence.py",
+        40,
+        24,
+        "identity",
+        "edge_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/evidence.py",
+        58,
+        26,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/identity.py",
+        64,
+        14,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/impact.py",
+        47,
+        66,
+        "consumer",
+        "GraphTraversalEngine"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/impact.py",
+        203,
+        19,
+        "lookup",
+        "get_node"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/impact.py",
+        225,
+        73,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/impact.py",
+        285,
+        16,
+        "lookup",
+        "get_node"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/impact.py",
+        286,
+        17,
+        "lookup",
+        "get_node"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/impact.py",
+        286,
+        71,
+        "lookup",
+        "get_node"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/impact.py",
+        307,
+        22,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/impact.py",
+        416,
+        16,
+        "identity",
+        "edge_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/impact.py",
+        443,
+        86,
+        "identity",
+        "edge_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/impact.py",
+        525,
+        20,
+        "consumer",
+        "walk"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/impact.py",
+        577,
+        21,
+        "consumer",
+        "walk"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/impact.py",
+        624,
+        29,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/impact.py",
+        670,
+        34,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/impact.py",
+        680,
+        30,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/intent_capture.py",
+        161,
+        67,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/intent_capture.py",
+        237,
+        14,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/intent_capture.py",
+        239,
+        75,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/intent_capture.py",
+        260,
+        19,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/intent_capture.py",
+        262,
+        24,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/intent_capture.py",
+        269,
+        12,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/intent_capture.py",
+        304,
+        17,
+        "consumer",
+        "walk"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/intent_capture.py",
+        341,
+        20,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/intent_capture.py",
+        344,
+        19,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/intent_capture.py",
+        369,
+        28,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/intent_capture.py",
+        372,
+        17,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/intent_capture.py",
+        372,
+        72,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/intent_capture.py",
+        387,
+        27,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/intent_capture.py",
+        389,
+        50,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/memory.py",
+        51,
+        17,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/memory.py",
+        83,
+        15,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/observations.py",
+        64,
+        24,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/ordered_capture.py",
+        72,
+        14,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/ordered_capture.py",
+        102,
+        29,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/ordered_capture.py",
+        140,
+        25,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/ordered_capture.py",
+        141,
+        25,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/ordered_capture.py",
+        142,
+        25,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/ordered_capture.py",
+        143,
+        25,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/ordered_capture.py",
+        162,
+        48,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/ordered_capture.py",
+        162,
+        77,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/path.py",
+        23,
+        79,
+        "consumer",
+        "GraphTraversalEngine"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/path.py",
+        38,
+        20,
+        "consumer",
+        "walk"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/results.py",
+        50,
+        32,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/results.py",
+        54,
+        29,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/results.py",
+        55,
+        25,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/results.py",
+        57,
+        26,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/results.py",
+        58,
+        24,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/serialization.py",
+        19,
+        15,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/serialization.py",
+        27,
+        24,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/structural.py",
+        22,
+        79,
+        "consumer",
+        "GraphTraversalEngine"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/structural.py",
+        32,
+        20,
+        "consumer",
+        "walk"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/traversal.py",
+        60,
+        21,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/traversal.py",
+        210,
+        15,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/traversal.py",
+        228,
+        29,
+        "projection",
+        "_build_adjacency"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/traversal.py",
+        235,
+        19,
+        "lookup",
+        "_candidate_edges"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/analysis/traversal.py",
+        269,
+        30,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        67,
+        11,
+        "identity",
+        "capture_witness"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        78,
+        15,
+        "identity",
+        "matches_witness"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        111,
+        17,
+        "projection",
+        "make_projection"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        123,
+        11,
+        "consumer",
+        "SemanticGraph"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        161,
+        35,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        162,
+        29,
+        "materialization",
+        "_clone_validated_graph"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        166,
+        27,
+        "materialization",
+        "_clone_validated_graph"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        221,
+        12,
+        "projection",
+        "_build_adjacency"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        251,
+        20,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        254,
+        20,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        258,
+        8,
+        "identity",
+        "_assert_source_unchanged"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        275,
+        28,
+        "projection",
+        "iter_native_nodes"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        292,
+        28,
+        "projection",
+        "iter_native_edges"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        319,
+        8,
+        "identity",
+        "_assert_source_unchanged"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        337,
+        19,
+        "lookup",
+        "_candidate_edges"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        345,
+        22,
+        "lookup",
+        "iter_adjacent_edge_occurrences"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        381,
+        12,
+        "identity",
+        "_assert_source_unchanged"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        382,
+        21,
+        "consumer",
+        "walk"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        383,
+        12,
+        "identity",
+        "_assert_source_unchanged"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        385,
+        28,
+        "consumer",
+        "GraphTraversalEngine"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        385,
+        28,
+        "consumer",
+        "walk"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        386,
+        16,
+        "identity",
+        "_assert_source_unchanged"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        395,
+        12,
+        "projection",
+        "_build_adjacency"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        396,
+        12,
+        "identity",
+        "_assert_source_unchanged"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        430,
+        39,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        471,
+        16,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        474,
+        16,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        476,
+        39,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        485,
+        30,
+        "projection",
+        "iter_native_nodes"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py",
+        490,
+        30,
+        "projection",
+        "iter_native_edges"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/backend_benchmark.py",
+        75,
+        11,
+        "consumer",
+        "SemanticGraph"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/backend_benchmark.py",
+        197,
+        36,
+        "projection",
+        "iter_native_edges"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/backend_benchmark.py",
+        265,
+        57,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/backend_benchmark.py",
+        342,
+        43,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/backend_benchmark.py",
+        353,
+        43,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/graph_tool_adapter.py",
+        22,
+        15,
+        "projection",
+        "make_projection"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/graph_tool_adapter.py",
+        47,
+        48,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/graph_tool_adapter.py",
+        58,
+        53,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/graph_tool_adapter.py",
+        170,
+        27,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/graph_tool_adapter.py",
+        171,
+        25,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/igraph_adapter.py",
+        18,
+        15,
+        "projection",
+        "make_projection"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/igraph_adapter.py",
+        80,
+        28,
+        "lookup",
+        "incident"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/igraph_adapter.py",
+        83,
+        28,
+        "lookup",
+        "incident"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/igraph_adapter.py",
+        109,
+        27,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/igraph_adapter.py",
+        110,
+        25,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_adapter.py",
+        37,
+        28,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_adapter.py",
+        38,
+        27,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_adapter.py",
+        39,
+        25,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_adapter.py",
+        48,
+        25,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_adapter.py",
+        49,
+        27,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_adapter.py",
+        50,
+        25,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_adapter.py",
+        68,
+        18,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_adapter.py",
+        122,
+        23,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_adapter.py",
+        123,
+        21,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_adapter.py",
+        132,
+        27,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_adapter.py",
+        133,
+        25,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        60,
+        17,
+        "projection",
+        "make_projection"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        80,
+        11,
+        "consumer",
+        "SemanticGraph"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        110,
+        11,
+        "identity",
+        "capture_witness"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        118,
+        11,
+        "identity",
+        "matches_witness"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        140,
+        35,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        142,
+        29,
+        "materialization",
+        "_clone_validated_graph"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        145,
+        27,
+        "materialization",
+        "_clone_validated_graph"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        196,
+        8,
+        "projection",
+        "_verify_projection"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        204,
+        20,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        207,
+        20,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        233,
+        8,
+        "identity",
+        "_assert_source_unchanged"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        274,
+        8,
+        "projection",
+        "_verify_projection"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        275,
+        8,
+        "identity",
+        "_assert_source_unchanged"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        289,
+        8,
+        "identity",
+        "_assert_source_unchanged"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        292,
+        25,
+        "lookup",
+        "get_node"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        304,
+        23,
+        "lookup",
+        "iter_adjacent_edge_occurrences"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        373,
+        12,
+        "projection",
+        "_verify_projection"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        377,
+        21,
+        "lookup",
+        "_candidate_edges"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        383,
+        31,
+        "consumer",
+        "GraphTraversalEngine"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        385,
+        52,
+        "projection",
+        "_build_adjacency"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        387,
+        24,
+        "lookup",
+        "_candidate_edges"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        391,
+        32,
+        "identity",
+        "edge_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        392,
+        35,
+        "identity",
+        "edge_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        396,
+        12,
+        "projection",
+        "_verify_projection"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        397,
+        12,
+        "identity",
+        "_assert_source_unchanged"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        419,
+        12,
+        "identity",
+        "_assert_source_unchanged"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        420,
+        21,
+        "consumer",
+        "walk"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        421,
+        12,
+        "identity",
+        "_assert_source_unchanged"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        423,
+        28,
+        "consumer",
+        "GraphTraversalEngine"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        423,
+        28,
+        "consumer",
+        "walk"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        424,
+        16,
+        "identity",
+        "_assert_source_unchanged"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        430,
+        12,
+        "projection",
+        "_verify_projection"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        431,
+        12,
+        "identity",
+        "_assert_source_unchanged"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        482,
+        16,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py",
+        485,
+        16,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/optional_backend_support.py",
+        104,
+        26,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/optional_backend_support.py",
+        104,
+        65,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/optional_backend_support.py",
+        118,
+        58,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/optional_backend_support.py",
+        119,
+        24,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/optional_backend_support.py",
+        141,
+        54,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/optional_backend_support.py",
+        142,
+        25,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/provenance_artifact.py",
+        23,
+        16,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/provenance_artifact.py",
+        25,
+        21,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/provenance_artifact.py",
+        27,
+        25,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/provenance_serializer.py",
+        17,
+        16,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/provenance_serializer.py",
+        21,
+        16,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/provenance_serializer.py",
+        25,
+        16,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/provenance_serializer.py",
+        36,
+        12,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/scipy_adapter.py",
+        28,
+        27,
+        "projection",
+        "make_projection"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/scipy_adapter.py",
+        37,
+        24,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/scipy_adapter.py",
+        38,
+        30,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/scipy_adapter.py",
+        39,
+        28,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/scipy_adapter.py",
+        61,
+        30,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/scipy_adapter.py",
+        62,
+        28,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/scipy_adapter.py",
+        77,
+        26,
+        "materialization",
+        "tocsc"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/scipy_adapter.py",
+        90,
+        35,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/scipy_adapter.py",
+        91,
+        26,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/scipy_adapter.py",
+        92,
+        24,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/scipy_adapter.py",
+        109,
+        12,
+        "materialization",
+        "tocsc"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/scipy_adapter.py",
+        141,
+        38,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/scipy_adapter.py",
+        142,
+        36,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/scipy_adapter.py",
+        178,
+        27,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/scipy_adapter.py",
+        179,
+        25,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/scipy_adapter.py",
+        242,
+        57,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/scipy_adapter.py",
+        243,
+        25,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/snap_adapter.py",
+        27,
+        15,
+        "projection",
+        "make_projection"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py",
+        96,
+        27,
+        "projection",
+        "make_projection"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py",
+        99,
+        28,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py",
+        257,
+        19,
+        "transport",
+        "_request"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py",
+        585,
+        21,
+        "transport",
+        "_request"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py",
+        613,
+        8,
+        "projection",
+        "_ensure_audit"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py",
+        616,
+        8,
+        "projection",
+        "_ensure_audit"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py",
+        620,
+        20,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py",
+        620,
+        29,
+        "projection",
+        "_ensure_audit"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py",
+        625,
+        21,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py",
+        629,
+        24,
+        "projection",
+        "_ensure_audit"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py",
+        641,
+        17,
+        "transport",
+        "_request"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py",
+        667,
+        27,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py",
+        668,
+        25,
+        "materialization",
+        "deepcopy"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py",
+        678,
+        17,
+        "transport",
+        "_request"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/backend/snap_worker_adapter.py",
+        744,
+        24,
+        "transport",
+        "_request"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/builder.py",
+        17,
+        21,
+        "consumer",
+        "SemanticGraph"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/builder.py",
+        26,
+        15,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/builder.py",
+        47,
+        15,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/builder.py",
+        134,
+        19,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/domain_integration.py",
+        87,
+        15,
+        "identity",
+        "graph_fingerprint"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/domain_integration.py",
+        91,
+        15,
+        "consumer",
+        "SemanticGraphAnalysisService"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/domain_integration.py",
+        91,
+        15,
+        "consumer",
+        "analyze"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/domain_integration.py",
+        94,
+        18,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/domain_integration.py",
+        145,
+        12,
+        "consumer",
+        "SemanticGraph"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/domain_integration.py",
+        223,
+        12,
+        "consumer",
+        "SemanticGraph"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/domain_integration.py",
+        262,
+        12,
+        "consumer",
+        "SemanticGraph"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/domain_integration.py",
+        265,
+        15,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/native_impact_analysis.py",
+        198,
+        13,
+        "consumer",
+        "analyze"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/persistent_domain_state.py",
+        172,
+        12,
+        "consumer",
+        "SemanticGraph"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/persistent_domain_state.py",
+        239,
+        23,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/persistent_domain_state.py",
+        240,
+        26,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/queries/validation.py",
+        43,
+        15,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/rdf_interoperability.py",
+        190,
+        13,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/reasoning_change_review.py",
+        189,
+        15,
+        "consumer",
+        "analyze"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/reasoning_change_review.py",
+        217,
+        17,
+        "consumer",
+        "analyze"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/section_impact_integration.py",
+        171,
+        13,
+        "consumer",
+        "analyze"
+      ],
+      [
+        "audit_engine/semantic_audit/graph/serializer.py",
+        26,
+        11,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "graph_engine/model/semantic_graph.py",
+        117,
+        11,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "graph_engine/model/semantic_graph.py",
+        167,
+        15,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "graph_engine/model/semantic_graph.py",
+        172,
+        15,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "graph_engine/model/semantic_graph.py",
+        217,
+        15,
+        "lookup",
+        "get_node"
+      ],
+      [
+        "graph_engine/model/snapshot_integrity.py",
+        26,
+        11,
+        "materialization",
+        "to_dict"
+      ],
+      [
+        "graph_engine/model/versioned_snapshot.py",
+        267,
+        11,
+        "consumer",
+        "SemanticGraph"
+      ],
+      [
+        "graph_engine/queries/membership.py",
+        18,
+        51,
+        "lookup",
+        "has_node"
+      ],
+      [
+        "tools/snap_worker.py",
+        270,
+        15,
+        "lookup",
+        "GetNI"
+      ],
+      [
+        "tools/snap_worker.py",
+        375,
+        11,
+        "lookup",
+        "GetNI"
+      ],
+      [
+        "tools/snap_worker.py",
+        489,
+        8,
+        "transport",
+        "_stream"
+      ],
+      [
+        "tools/snap_worker.py",
+        489,
+        39,
+        "transport",
+        "_audit_nodes"
+      ],
+      [
+        "tools/snap_worker.py",
+        489,
+        66,
+        "transport",
+        "_audit_edges"
+      ],
+      [
+        "tools/snap_worker.py",
+        493,
+        8,
+        "transport",
+        "_stream"
+      ]
+    ],
+    "matched_files": 68,
+    "scope": "graph, evolution and SNAP worker",
+    "sites": 401,
+    "source": "6f18339df9b7fc3c42d0612522ca21806f39d554",
+    "tree": "2e5a1c918b29e5511cbc20e74d1ce8f43e076e8e"
+  },
+  "native": ".github/workflows/oi10_r4c3_p6f5a_native_supplement.yml",
+  "nx3": {
+    "17": {
+      "artifact_sha256": "a47b45301e6fadf42188643d1f6d91ca1d59ab6a54d93f89bc02077650df16ea",
+      "closure": false,
+      "margin_seconds": 246.37,
+      "production": false,
+      "seconds": 353.63,
+      "seed": "17",
+      "within_480_seconds": true,
+      "workload": {
+        "backend": "networkx",
+        "dependency_chain": [
+          "module:analysis.acquisition_adapter",
+          "module:research.evidence",
+          "module:research.article_sectioner"
+        ],
+        "graph_edge_occurrences": 73757,
+        "graph_nodes": 19167,
+        "impact_candidates": 61,
+        "impact_owner": "module:analysis.acquisition_adapter",
+        "impact_source": "file:analysis/acquisition_adapter.py",
+        "impact_status": "incomplete",
+        "native_queries_attempted": 19,
+        "repository_files": 3088,
+        "structural_source": "module:analysis.acquisition_adapter",
+        "structural_target": "module:research.evidence"
+      }
+    },
+    "83": {
+      "artifact_sha256": "ece9ad0854096ec46c7b50110bb2f88e46a1c7ba4fab07f19a3a797592341caf",
+      "closure": false,
+      "margin_seconds": 191.618,
+      "production": false,
+      "seconds": 408.382,
+      "seed": "83",
+      "within_480_seconds": true,
+      "workload": {
+        "backend": "networkx",
+        "dependency_chain": [
+          "module:analysis.acquisition_adapter",
+          "module:research.evidence",
+          "module:research.article_sectioner"
+        ],
+        "graph_edge_occurrences": 73757,
+        "graph_nodes": 19167,
+        "impact_candidates": 61,
+        "impact_owner": "module:analysis.acquisition_adapter",
+        "impact_source": "file:analysis/acquisition_adapter.py",
+        "impact_status": "incomplete",
+        "native_queries_attempted": 19,
+        "repository_files": 3088,
+        "structural_source": "module:analysis.acquisition_adapter",
+        "structural_target": "module:research.evidence"
+      }
+    }
+  },
+  "originals": {
+    ".github/workflows/oi10_r4c3_p6f5a_native_supplement.yml": "0d720c0c504e270a51e1a2a94677e32edbd1e43f",
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "527d334b1ecce644113d6e206480b23220870395",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "250d84eda2945a7c00af785242abef17bdf2561e",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "ded938c575ae57e6c6c2968af804e83fad4c40c9",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "876ebcbe1421bb43ded60f4cb39129fb08ea2b81"
+  },
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      88850,
+      "0eeb8e5041dcc6268e5598056db4b40424ea80a63ad3e313229a3bec2a51069c",
+      "48488cfa8949a13d930d0be19283fd37dbaa64103938eca837d7a80e1080f4a3"
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      785392,
+      "357ae537c6fbceaa42973025ec34336e683ae0c72b3061e9462bd57f36e522f6",
+      "324959308dba855bf7e080a641260d0c2c15388192108622a55f2e9f69a2fb11"
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      611183,
+      "cec9fb83a357221eb42d52f877f82dcb6413b9cd8e3e374ac4b8151c13f6d332",
+      "fcb9f5f6cd7c9928e2a2bd3eb2cf88d9194b08c7d00a84a1c4685bc8feffb312"
+    ]
+  },
+  "previous_native": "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",
+  "production": false,
+  "report": "9faabbd324f4aec424be786a02b5f5f2864e1e2e",
+  "routes": {
+    "networkx": {
+      "candidate": null,
+      "library": "3.6.1",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "process_peak_kib": 42992,
+      "python": "3.12.16",
+      "route": "networkx",
+      "rows": [
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 296,
+            "semantic_graph.py.has_node": 296
+          },
+          "depth": 1,
+          "edges": 98,
+          "nodes": 100,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 172,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 2,
+            "identity.py.graph_fingerprint": 2,
+            "networkx_adapter.py.iter_adjacent_edge_occurrences": 1,
+            "networkx_traversal.py._assert_source_unchanged": 8,
+            "networkx_traversal.py._build_adjacency": 1,
+            "networkx_traversal.py._candidate_edges": 1,
+            "networkx_traversal.py._verify_projection": 2,
+            "networkx_traversal.py.walk": 1,
+            "semantic_graph.py.get_node": 4,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 24,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 22,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 1,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "copy.py.deepcopy": 2286,
+            "identity.py.graph_fingerprint": 4,
+            "networkx_traversal.py._assert_source_unchanged": 1,
+            "networkx_traversal.py._clone_validated_graph": 2,
+            "networkx_traversal.py._verify_projection": 1,
+            "optional_backend_support.py.make_projection": 2,
+            "semantic_graph.py.to_dict": 10,
+            "snapshot_integrity.py.capture_witness": 2,
+            "snapshot_integrity.py.matches_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              21003660,
+              21005658
+            ],
+            [
+              18075343,
+              18006501
+            ],
+            [
+              28812569,
+              28815425
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 296,
+            "semantic_graph.py.has_node": 296
+          },
+          "depth": 4,
+          "edges": 98,
+          "nodes": 100,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 340,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 8,
+            "identity.py.graph_fingerprint": 2,
+            "networkx_adapter.py.iter_adjacent_edge_occurrences": 4,
+            "networkx_traversal.py._assert_source_unchanged": 11,
+            "networkx_traversal.py._build_adjacency": 1,
+            "networkx_traversal.py._candidate_edges": 4,
+            "networkx_traversal.py._verify_projection": 2,
+            "networkx_traversal.py.walk": 1,
+            "semantic_graph.py.get_node": 7,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 30,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 28,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 4,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "copy.py.deepcopy": 2286,
+            "identity.py.graph_fingerprint": 4,
+            "networkx_traversal.py._assert_source_unchanged": 1,
+            "networkx_traversal.py._clone_validated_graph": 2,
+            "networkx_traversal.py._verify_projection": 1,
+            "optional_backend_support.py.make_projection": 2,
+            "semantic_graph.py.to_dict": 10,
+            "snapshot_integrity.py.capture_witness": 2,
+            "snapshot_integrity.py.matches_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              24404220,
+              24402346
+            ],
+            [
+              24031288,
+              24032015
+            ],
+            [
+              25890000,
+              25887562
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 296,
+            "semantic_graph.py.has_node": 296
+          },
+          "depth": 12,
+          "edges": 98,
+          "nodes": 100,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 788,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 24,
+            "identity.py.graph_fingerprint": 2,
+            "networkx_adapter.py.iter_adjacent_edge_occurrences": 12,
+            "networkx_traversal.py._assert_source_unchanged": 19,
+            "networkx_traversal.py._build_adjacency": 1,
+            "networkx_traversal.py._candidate_edges": 12,
+            "networkx_traversal.py._verify_projection": 2,
+            "networkx_traversal.py.walk": 1,
+            "semantic_graph.py.get_node": 15,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 46,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 44,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 12,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "copy.py.deepcopy": 2286,
+            "identity.py.graph_fingerprint": 4,
+            "networkx_traversal.py._assert_source_unchanged": 1,
+            "networkx_traversal.py._clone_validated_graph": 2,
+            "networkx_traversal.py._verify_projection": 1,
+            "optional_backend_support.py.make_projection": 2,
+            "semantic_graph.py.to_dict": 10,
+            "snapshot_integrity.py.capture_witness": 2,
+            "snapshot_integrity.py.matches_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              37619322,
+              37619118
+            ],
+            [
+              36956944,
+              36955061
+            ],
+            [
+              42921795,
+              42921042
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 296,
+            "semantic_graph.py.has_node": 296
+          },
+          "depth": 32,
+          "edges": 98,
+          "nodes": 100,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 1908,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 64,
+            "identity.py.graph_fingerprint": 2,
+            "networkx_adapter.py.iter_adjacent_edge_occurrences": 32,
+            "networkx_traversal.py._assert_source_unchanged": 39,
+            "networkx_traversal.py._build_adjacency": 1,
+            "networkx_traversal.py._candidate_edges": 32,
+            "networkx_traversal.py._verify_projection": 2,
+            "networkx_traversal.py.walk": 1,
+            "semantic_graph.py.get_node": 35,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 86,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 84,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 32,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "copy.py.deepcopy": 2286,
+            "identity.py.graph_fingerprint": 4,
+            "networkx_traversal.py._assert_source_unchanged": 1,
+            "networkx_traversal.py._clone_validated_graph": 2,
+            "networkx_traversal.py._verify_projection": 1,
+            "optional_backend_support.py.make_projection": 2,
+            "semantic_graph.py.to_dict": 10,
+            "snapshot_integrity.py.capture_witness": 2,
+            "snapshot_integrity.py.matches_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              69692087,
+              69693064
+            ],
+            [
+              80089395,
+              80075324
+            ],
+            [
+              72010322,
+              72008696
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 1496,
+            "semantic_graph.py.has_node": 1496
+          },
+          "depth": 1,
+          "edges": 498,
+          "nodes": 500,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 172,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 2,
+            "identity.py.graph_fingerprint": 2,
+            "networkx_adapter.py.iter_adjacent_edge_occurrences": 1,
+            "networkx_traversal.py._assert_source_unchanged": 8,
+            "networkx_traversal.py._build_adjacency": 1,
+            "networkx_traversal.py._candidate_edges": 1,
+            "networkx_traversal.py._verify_projection": 2,
+            "networkx_traversal.py.walk": 1,
+            "semantic_graph.py.get_node": 4,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 24,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 22,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 1,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "copy.py.deepcopy": 11486,
+            "identity.py.graph_fingerprint": 4,
+            "networkx_traversal.py._assert_source_unchanged": 1,
+            "networkx_traversal.py._clone_validated_graph": 2,
+            "networkx_traversal.py._verify_projection": 1,
+            "optional_backend_support.py.make_projection": 2,
+            "semantic_graph.py.to_dict": 10,
+            "snapshot_integrity.py.capture_witness": 2,
+            "snapshot_integrity.py.matches_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              118671242,
+              118648851
+            ],
+            [
+              138255903,
+              137272688
+            ],
+            [
+              168259149,
+              168243431
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 1496,
+            "semantic_graph.py.has_node": 1496
+          },
+          "depth": 4,
+          "edges": 498,
+          "nodes": 500,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 340,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 8,
+            "identity.py.graph_fingerprint": 2,
+            "networkx_adapter.py.iter_adjacent_edge_occurrences": 4,
+            "networkx_traversal.py._assert_source_unchanged": 11,
+            "networkx_traversal.py._build_adjacency": 1,
+            "networkx_traversal.py._candidate_edges": 4,
+            "networkx_traversal.py._verify_projection": 2,
+            "networkx_traversal.py.walk": 1,
+            "semantic_graph.py.get_node": 7,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 30,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 28,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 4,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "copy.py.deepcopy": 11486,
+            "identity.py.graph_fingerprint": 4,
+            "networkx_traversal.py._assert_source_unchanged": 1,
+            "networkx_traversal.py._clone_validated_graph": 2,
+            "networkx_traversal.py._verify_projection": 1,
+            "optional_backend_support.py.make_projection": 2,
+            "semantic_graph.py.to_dict": 10,
+            "snapshot_integrity.py.capture_witness": 2,
+            "snapshot_integrity.py.matches_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              166293313,
+              166280022
+            ],
+            [
+              155895450,
+              155875224
+            ],
+            [
+              192360796,
+              192344183
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 1496,
+            "semantic_graph.py.has_node": 1496
+          },
+          "depth": 12,
+          "edges": 498,
+          "nodes": 500,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 788,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 24,
+            "identity.py.graph_fingerprint": 2,
+            "networkx_adapter.py.iter_adjacent_edge_occurrences": 12,
+            "networkx_traversal.py._assert_source_unchanged": 19,
+            "networkx_traversal.py._build_adjacency": 1,
+            "networkx_traversal.py._candidate_edges": 12,
+            "networkx_traversal.py._verify_projection": 2,
+            "networkx_traversal.py.walk": 1,
+            "semantic_graph.py.get_node": 15,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 46,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 44,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 12,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "copy.py.deepcopy": 11486,
+            "identity.py.graph_fingerprint": 4,
+            "networkx_traversal.py._assert_source_unchanged": 1,
+            "networkx_traversal.py._clone_validated_graph": 2,
+            "networkx_traversal.py._verify_projection": 1,
+            "optional_backend_support.py.make_projection": 2,
+            "semantic_graph.py.to_dict": 10,
+            "snapshot_integrity.py.capture_witness": 2,
+            "snapshot_integrity.py.matches_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              288673768,
+              288291287
+            ],
+            [
+              328315167,
+              328025586
+            ],
+            [
+              233760093,
+              233443543
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 1496,
+            "semantic_graph.py.has_node": 1496
+          },
+          "depth": 32,
+          "edges": 498,
+          "nodes": 500,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 1908,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 64,
+            "identity.py.graph_fingerprint": 2,
+            "networkx_adapter.py.iter_adjacent_edge_occurrences": 32,
+            "networkx_traversal.py._assert_source_unchanged": 39,
+            "networkx_traversal.py._build_adjacency": 1,
+            "networkx_traversal.py._candidate_edges": 32,
+            "networkx_traversal.py._verify_projection": 2,
+            "networkx_traversal.py.walk": 1,
+            "semantic_graph.py.get_node": 35,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 86,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 84,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 32,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "copy.py.deepcopy": 11486,
+            "identity.py.graph_fingerprint": 4,
+            "networkx_traversal.py._assert_source_unchanged": 1,
+            "networkx_traversal.py._clone_validated_graph": 2,
+            "networkx_traversal.py._verify_projection": 1,
+            "optional_backend_support.py.make_projection": 2,
+            "semantic_graph.py.to_dict": 10,
+            "snapshot_integrity.py.capture_witness": 2,
+            "snapshot_integrity.py.matches_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              573113980,
+              572678140
+            ],
+            [
+              505274485,
+              503803664
+            ],
+            [
+              978086526,
+              966068030
+            ]
+          ]
+        }
+      ],
+      "seed": "17",
+      "source": "6f18339df9b7fc3c42d0612522ca21806f39d554"
+    },
+    "nx2": {
+      "candidate": "86fb5409d538385950b1cc8611b82775de380aee6c4069643e55b60a421bb57d",
+      "library": "3.6.1",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "process_peak_kib": 42624,
+      "python": "3.12.16",
+      "route": "nx2",
+      "rows": [
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 296,
+            "semantic_graph.py.has_node": 296
+          },
+          "depth": 1,
+          "edges": 98,
+          "nodes": 100,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 172,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 2,
+            "identity.py.graph_fingerprint": 2,
+            "networkx_adapter.py.iter_adjacent_edge_occurrences": 1,
+            "networkx_traversal.py._assert_source_unchanged": 7,
+            "networkx_traversal.py._build_adjacency": 1,
+            "networkx_traversal.py._candidate_edges": 1,
+            "networkx_traversal.py._verify_projection": 2,
+            "networkx_traversal.py.walk": 1,
+            "semantic_graph.py.get_node": 4,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 22,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 20,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 1,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "copy.py.deepcopy": 2286,
+            "identity.py.graph_fingerprint": 4,
+            "networkx_traversal.py._assert_source_unchanged": 1,
+            "networkx_traversal.py._clone_validated_graph": 2,
+            "networkx_traversal.py._verify_projection": 1,
+            "optional_backend_support.py.make_projection": 2,
+            "semantic_graph.py.to_dict": 10,
+            "snapshot_integrity.py.capture_witness": 2,
+            "snapshot_integrity.py.matches_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              19208437,
+              19209868
+            ],
+            [
+              17399260,
+              17400439
+            ],
+            [
+              19445374,
+              19444768
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 296,
+            "semantic_graph.py.has_node": 296
+          },
+          "depth": 4,
+          "edges": 98,
+          "nodes": 100,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 340,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 8,
+            "identity.py.graph_fingerprint": 2,
+            "networkx_adapter.py.iter_adjacent_edge_occurrences": 4,
+            "networkx_traversal.py._assert_source_unchanged": 7,
+            "networkx_traversal.py._build_adjacency": 1,
+            "networkx_traversal.py._candidate_edges": 4,
+            "networkx_traversal.py._verify_projection": 2,
+            "networkx_traversal.py.walk": 1,
+            "semantic_graph.py.get_node": 7,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 22,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 20,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 4,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "copy.py.deepcopy": 2286,
+            "identity.py.graph_fingerprint": 4,
+            "networkx_traversal.py._assert_source_unchanged": 1,
+            "networkx_traversal.py._clone_validated_graph": 2,
+            "networkx_traversal.py._verify_projection": 1,
+            "optional_backend_support.py.make_projection": 2,
+            "semantic_graph.py.to_dict": 10,
+            "snapshot_integrity.py.capture_witness": 2,
+            "snapshot_integrity.py.matches_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              24176376,
+              24176691
+            ],
+            [
+              30805028,
+              30803709
+            ],
+            [
+              17703087,
+              17703611
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 296,
+            "semantic_graph.py.has_node": 296
+          },
+          "depth": 12,
+          "edges": 98,
+          "nodes": 100,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 788,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 24,
+            "identity.py.graph_fingerprint": 2,
+            "networkx_adapter.py.iter_adjacent_edge_occurrences": 12,
+            "networkx_traversal.py._assert_source_unchanged": 7,
+            "networkx_traversal.py._build_adjacency": 1,
+            "networkx_traversal.py._candidate_edges": 12,
+            "networkx_traversal.py._verify_projection": 2,
+            "networkx_traversal.py.walk": 1,
+            "semantic_graph.py.get_node": 15,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 22,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 20,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 12,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "copy.py.deepcopy": 2286,
+            "identity.py.graph_fingerprint": 4,
+            "networkx_traversal.py._assert_source_unchanged": 1,
+            "networkx_traversal.py._clone_validated_graph": 2,
+            "networkx_traversal.py._verify_projection": 1,
+            "optional_backend_support.py.make_projection": 2,
+            "semantic_graph.py.to_dict": 10,
+            "snapshot_integrity.py.capture_witness": 2,
+            "snapshot_integrity.py.matches_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              26116901,
+              26117465
+            ],
+            [
+              22009469,
+              22011022
+            ],
+            [
+              27206393,
+              27196078
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 296,
+            "semantic_graph.py.has_node": 296
+          },
+          "depth": 32,
+          "edges": 98,
+          "nodes": 100,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 1908,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 64,
+            "identity.py.graph_fingerprint": 2,
+            "networkx_adapter.py.iter_adjacent_edge_occurrences": 32,
+            "networkx_traversal.py._assert_source_unchanged": 7,
+            "networkx_traversal.py._build_adjacency": 1,
+            "networkx_traversal.py._candidate_edges": 32,
+            "networkx_traversal.py._verify_projection": 2,
+            "networkx_traversal.py.walk": 1,
+            "semantic_graph.py.get_node": 35,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 22,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 20,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 32,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "copy.py.deepcopy": 2286,
+            "identity.py.graph_fingerprint": 4,
+            "networkx_traversal.py._assert_source_unchanged": 1,
+            "networkx_traversal.py._clone_validated_graph": 2,
+            "networkx_traversal.py._verify_projection": 1,
+            "optional_backend_support.py.make_projection": 2,
+            "semantic_graph.py.to_dict": 10,
+            "snapshot_integrity.py.capture_witness": 2,
+            "snapshot_integrity.py.matches_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              22424695,
+              22425658
+            ],
+            [
+              19333235,
+              19335345
+            ],
+            [
+              20767597,
+              20767894
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 1496,
+            "semantic_graph.py.has_node": 1496
+          },
+          "depth": 1,
+          "edges": 498,
+          "nodes": 500,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 172,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 2,
+            "identity.py.graph_fingerprint": 2,
+            "networkx_adapter.py.iter_adjacent_edge_occurrences": 1,
+            "networkx_traversal.py._assert_source_unchanged": 7,
+            "networkx_traversal.py._build_adjacency": 1,
+            "networkx_traversal.py._candidate_edges": 1,
+            "networkx_traversal.py._verify_projection": 2,
+            "networkx_traversal.py.walk": 1,
+            "semantic_graph.py.get_node": 4,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 22,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 20,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 1,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "copy.py.deepcopy": 11486,
+            "identity.py.graph_fingerprint": 4,
+            "networkx_traversal.py._assert_source_unchanged": 1,
+            "networkx_traversal.py._clone_validated_graph": 2,
+            "networkx_traversal.py._verify_projection": 1,
+            "optional_backend_support.py.make_projection": 2,
+            "semantic_graph.py.to_dict": 10,
+            "snapshot_integrity.py.capture_witness": 2,
+            "snapshot_integrity.py.matches_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              166537600,
+              166526152
+            ],
+            [
+              203297671,
+              200495782
+            ],
+            [
+              98013052,
+              98012662
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 1496,
+            "semantic_graph.py.has_node": 1496
+          },
+          "depth": 4,
+          "edges": 498,
+          "nodes": 500,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 340,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 8,
+            "identity.py.graph_fingerprint": 2,
+            "networkx_adapter.py.iter_adjacent_edge_occurrences": 4,
+            "networkx_traversal.py._assert_source_unchanged": 7,
+            "networkx_traversal.py._build_adjacency": 1,
+            "networkx_traversal.py._candidate_edges": 4,
+            "networkx_traversal.py._verify_projection": 2,
+            "networkx_traversal.py.walk": 1,
+            "semantic_graph.py.get_node": 7,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 22,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 20,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 4,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "copy.py.deepcopy": 11486,
+            "identity.py.graph_fingerprint": 4,
+            "networkx_traversal.py._assert_source_unchanged": 1,
+            "networkx_traversal.py._clone_validated_graph": 2,
+            "networkx_traversal.py._verify_projection": 1,
+            "optional_backend_support.py.make_projection": 2,
+            "semantic_graph.py.to_dict": 10,
+            "snapshot_integrity.py.capture_witness": 2,
+            "snapshot_integrity.py.matches_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              138323258,
+              138321207
+            ],
+            [
+              279377283,
+              277858752
+            ],
+            [
+              189818071,
+              188626137
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 1496,
+            "semantic_graph.py.has_node": 1496
+          },
+          "depth": 12,
+          "edges": 498,
+          "nodes": 500,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 788,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 24,
+            "identity.py.graph_fingerprint": 2,
+            "networkx_adapter.py.iter_adjacent_edge_occurrences": 12,
+            "networkx_traversal.py._assert_source_unchanged": 7,
+            "networkx_traversal.py._build_adjacency": 1,
+            "networkx_traversal.py._candidate_edges": 12,
+            "networkx_traversal.py._verify_projection": 2,
+            "networkx_traversal.py.walk": 1,
+            "semantic_graph.py.get_node": 15,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 22,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 20,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 12,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "copy.py.deepcopy": 11486,
+            "identity.py.graph_fingerprint": 4,
+            "networkx_traversal.py._assert_source_unchanged": 1,
+            "networkx_traversal.py._clone_validated_graph": 2,
+            "networkx_traversal.py._verify_projection": 1,
+            "optional_backend_support.py.make_projection": 2,
+            "semantic_graph.py.to_dict": 10,
+            "snapshot_integrity.py.capture_witness": 2,
+            "snapshot_integrity.py.matches_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              177088642,
+              177085326
+            ],
+            [
+              119234439,
+              119233379
+            ],
+            [
+              168512558,
+              168476252
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 1496,
+            "semantic_graph.py.has_node": 1496
+          },
+          "depth": 32,
+          "edges": 498,
+          "nodes": 500,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 1908,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 64,
+            "identity.py.graph_fingerprint": 2,
+            "networkx_adapter.py.iter_adjacent_edge_occurrences": 32,
+            "networkx_traversal.py._assert_source_unchanged": 7,
+            "networkx_traversal.py._build_adjacency": 1,
+            "networkx_traversal.py._candidate_edges": 32,
+            "networkx_traversal.py._verify_projection": 2,
+            "networkx_traversal.py.walk": 1,
+            "semantic_graph.py.get_node": 35,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 22,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 20,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 32,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "copy.py.deepcopy": 11486,
+            "identity.py.graph_fingerprint": 4,
+            "networkx_traversal.py._assert_source_unchanged": 1,
+            "networkx_traversal.py._clone_validated_graph": 2,
+            "networkx_traversal.py._verify_projection": 1,
+            "optional_backend_support.py.make_projection": 2,
+            "semantic_graph.py.to_dict": 10,
+            "snapshot_integrity.py.capture_witness": 2,
+            "snapshot_integrity.py.matches_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              300024836,
+              299983357
+            ],
+            [
+              168925994,
+              168912620
+            ],
+            [
+              191036736,
+              190250585
+            ]
+          ]
+        }
+      ],
+      "seed": "17",
+      "source": "6f18339df9b7fc3c42d0612522ca21806f39d554"
+    },
+    "reference": {
+      "candidate": null,
+      "library": null,
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "process_peak_kib": 22100,
+      "python": "3.12.16",
+      "route": "reference",
+      "rows": [
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 296,
+            "semantic_graph.py.has_node": 296
+          },
+          "depth": 1,
+          "edges": 98,
+          "nodes": 100,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 127,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 1,
+            "identity.py.graph_fingerprint": 1,
+            "semantic_graph.py.get_node": 2,
+            "semantic_graph.py.has_node": 2,
+            "semantic_graph.py.to_dict": 7,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 6,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 1,
+            "traversal.py.walk": 1
+          },
+          "setup": {
+            "copy.py.deepcopy": 2681,
+            "identity.py.graph_fingerprint": 2,
+            "semantic_graph.py.to_dict": 4,
+            "snapshot_integrity.py.capture_witness": 1
+          },
+          "wall_cpu_ns": [
+            [
+              7276914,
+              7256565
+            ],
+            [
+              8854563,
+              8854199
+            ],
+            [
+              5136786,
+              5135102
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 296,
+            "semantic_graph.py.has_node": 296
+          },
+          "depth": 4,
+          "edges": 98,
+          "nodes": 100,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 274,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 4,
+            "identity.py.graph_fingerprint": 1,
+            "semantic_graph.py.get_node": 2,
+            "semantic_graph.py.has_node": 2,
+            "semantic_graph.py.to_dict": 7,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 6,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 4,
+            "traversal.py.walk": 1
+          },
+          "setup": {
+            "copy.py.deepcopy": 2681,
+            "identity.py.graph_fingerprint": 2,
+            "semantic_graph.py.to_dict": 4,
+            "snapshot_integrity.py.capture_witness": 1
+          },
+          "wall_cpu_ns": [
+            [
+              5618673,
+              5617889
+            ],
+            [
+              6630629,
+              6631125
+            ],
+            [
+              8519177,
+              8519822
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 296,
+            "semantic_graph.py.has_node": 296
+          },
+          "depth": 12,
+          "edges": 98,
+          "nodes": 100,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 666,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 12,
+            "identity.py.graph_fingerprint": 1,
+            "semantic_graph.py.get_node": 2,
+            "semantic_graph.py.has_node": 2,
+            "semantic_graph.py.to_dict": 7,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 6,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 12,
+            "traversal.py.walk": 1
+          },
+          "setup": {
+            "copy.py.deepcopy": 2681,
+            "identity.py.graph_fingerprint": 2,
+            "semantic_graph.py.to_dict": 4,
+            "snapshot_integrity.py.capture_witness": 1
+          },
+          "wall_cpu_ns": [
+            [
+              9601254,
+              9603197
+            ],
+            [
+              16985523,
+              16985313
+            ],
+            [
+              8065463,
+              8066729
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 296,
+            "semantic_graph.py.has_node": 296
+          },
+          "depth": 32,
+          "edges": 98,
+          "nodes": 100,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 1646,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 32,
+            "identity.py.graph_fingerprint": 1,
+            "semantic_graph.py.get_node": 2,
+            "semantic_graph.py.has_node": 2,
+            "semantic_graph.py.to_dict": 7,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 6,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 32,
+            "traversal.py.walk": 1
+          },
+          "setup": {
+            "copy.py.deepcopy": 2681,
+            "identity.py.graph_fingerprint": 2,
+            "semantic_graph.py.to_dict": 4,
+            "snapshot_integrity.py.capture_witness": 1
+          },
+          "wall_cpu_ns": [
+            [
+              9975963,
+              9977278
+            ],
+            [
+              11592441,
+              11548482
+            ],
+            [
+              9102968,
+              9102287
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 1496,
+            "semantic_graph.py.has_node": 1496
+          },
+          "depth": 1,
+          "edges": 498,
+          "nodes": 500,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 127,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 1,
+            "identity.py.graph_fingerprint": 1,
+            "semantic_graph.py.get_node": 2,
+            "semantic_graph.py.has_node": 2,
+            "semantic_graph.py.to_dict": 7,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 6,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 1,
+            "traversal.py.walk": 1
+          },
+          "setup": {
+            "copy.py.deepcopy": 13481,
+            "identity.py.graph_fingerprint": 2,
+            "semantic_graph.py.to_dict": 4,
+            "snapshot_integrity.py.capture_witness": 1
+          },
+          "wall_cpu_ns": [
+            [
+              52455703,
+              52424991
+            ],
+            [
+              46756776,
+              46758445
+            ],
+            [
+              55924355,
+              55923090
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 1496,
+            "semantic_graph.py.has_node": 1496
+          },
+          "depth": 4,
+          "edges": 498,
+          "nodes": 500,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 274,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 4,
+            "identity.py.graph_fingerprint": 1,
+            "semantic_graph.py.get_node": 2,
+            "semantic_graph.py.has_node": 2,
+            "semantic_graph.py.to_dict": 7,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 6,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 4,
+            "traversal.py.walk": 1
+          },
+          "setup": {
+            "copy.py.deepcopy": 13481,
+            "identity.py.graph_fingerprint": 2,
+            "semantic_graph.py.to_dict": 4,
+            "snapshot_integrity.py.capture_witness": 1
+          },
+          "wall_cpu_ns": [
+            [
+              42217284,
+              42215008
+            ],
+            [
+              115631082,
+              114101731
+            ],
+            [
+              37788737,
+              37775331
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 1496,
+            "semantic_graph.py.has_node": 1496
+          },
+          "depth": 12,
+          "edges": 498,
+          "nodes": 500,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 666,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 12,
+            "identity.py.graph_fingerprint": 1,
+            "semantic_graph.py.get_node": 2,
+            "semantic_graph.py.has_node": 2,
+            "semantic_graph.py.to_dict": 7,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 6,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 12,
+            "traversal.py.walk": 1
+          },
+          "setup": {
+            "copy.py.deepcopy": 13481,
+            "identity.py.graph_fingerprint": 2,
+            "semantic_graph.py.to_dict": 4,
+            "snapshot_integrity.py.capture_witness": 1
+          },
+          "wall_cpu_ns": [
+            [
+              57244325,
+              57241870
+            ],
+            [
+              48250288,
+              48250077
+            ],
+            [
+              52294193,
+              52293251
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 1496,
+            "semantic_graph.py.has_node": 1496
+          },
+          "depth": 32,
+          "edges": 498,
+          "nodes": 500,
+          "query": {
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 1646,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 32,
+            "identity.py.graph_fingerprint": 1,
+            "semantic_graph.py.get_node": 2,
+            "semantic_graph.py.has_node": 2,
+            "semantic_graph.py.to_dict": 7,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 6,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 32,
+            "traversal.py.walk": 1
+          },
+          "setup": {
+            "copy.py.deepcopy": 13481,
+            "identity.py.graph_fingerprint": 2,
+            "semantic_graph.py.to_dict": 4,
+            "snapshot_integrity.py.capture_witness": 1
+          },
+          "wall_cpu_ns": [
+            [
+              50177715,
+              50177802
+            ],
+            [
+              45393779,
+              45379781
+            ],
+            [
+              56572911,
+              56504895
+            ]
+          ]
+        }
+      ],
+      "seed": "17",
+      "source": "6f18339df9b7fc3c42d0612522ca21806f39d554"
+    },
+    "scipy": {
+      "candidate": null,
+      "library": "1.17.1",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "process_peak_kib": 59572,
+      "python": "3.12.16",
+      "route": "scipy",
+      "rows": [
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 296,
+            "semantic_graph.py.has_node": 296
+          },
+          "depth": 1,
+          "edges": 98,
+          "nodes": 100,
+          "query": {
+            "_csr.py.tocsc": 2,
+            "adapter_traversal.py._assert_source_unchanged": 8,
+            "adapter_traversal.py._build_adjacency": 2,
+            "adapter_traversal.py._candidate_edges": 1,
+            "adapter_traversal.py.walk": 1,
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 1792,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 2,
+            "identity.py.graph_fingerprint": 2,
+            "provenance.py.to_dict": 1,
+            "scipy_adapter.py.iter_adjacent_edge_occurrences": 1,
+            "semantic_graph.py.get_node": 3,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 24,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 22,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 1,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "_csr.py.tocsc": 2,
+            "adapter_traversal.py._assert_source_unchanged": 2,
+            "adapter_traversal.py._build_adjacency": 1,
+            "adapter_traversal.py._clone_validated_graph": 2,
+            "copy.py.deepcopy": 3935,
+            "identity.py.graph_fingerprint": 8,
+            "optional_backend_support.py.make_projection": 3,
+            "semantic_graph.py.to_dict": 12,
+            "snapshot_integrity.py.capture_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              33557049,
+              33557962
+            ],
+            [
+              38113741,
+              38110519
+            ],
+            [
+              51671899,
+              51669509
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 296,
+            "semantic_graph.py.has_node": 296
+          },
+          "depth": 4,
+          "edges": 98,
+          "nodes": 100,
+          "query": {
+            "_csr.py.tocsc": 2,
+            "adapter_traversal.py._assert_source_unchanged": 8,
+            "adapter_traversal.py._build_adjacency": 2,
+            "adapter_traversal.py._candidate_edges": 4,
+            "adapter_traversal.py.walk": 1,
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 1960,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 8,
+            "identity.py.graph_fingerprint": 2,
+            "provenance.py.to_dict": 1,
+            "scipy_adapter.py.iter_adjacent_edge_occurrences": 4,
+            "semantic_graph.py.get_node": 3,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 24,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 22,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 4,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "_csr.py.tocsc": 2,
+            "adapter_traversal.py._assert_source_unchanged": 2,
+            "adapter_traversal.py._build_adjacency": 1,
+            "adapter_traversal.py._clone_validated_graph": 2,
+            "copy.py.deepcopy": 3680,
+            "identity.py.graph_fingerprint": 8,
+            "optional_backend_support.py.make_projection": 3,
+            "semantic_graph.py.to_dict": 12,
+            "snapshot_integrity.py.capture_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              31089807,
+              31086610
+            ],
+            [
+              40242441,
+              40238631
+            ],
+            [
+              110302652,
+              110299231
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 296,
+            "semantic_graph.py.has_node": 296
+          },
+          "depth": 12,
+          "edges": 98,
+          "nodes": 100,
+          "query": {
+            "_csr.py.tocsc": 2,
+            "adapter_traversal.py._assert_source_unchanged": 8,
+            "adapter_traversal.py._build_adjacency": 2,
+            "adapter_traversal.py._candidate_edges": 12,
+            "adapter_traversal.py.walk": 1,
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 2408,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 24,
+            "identity.py.graph_fingerprint": 2,
+            "provenance.py.to_dict": 1,
+            "scipy_adapter.py.iter_adjacent_edge_occurrences": 12,
+            "semantic_graph.py.get_node": 3,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 24,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 22,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 12,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "_csr.py.tocsc": 2,
+            "adapter_traversal.py._assert_source_unchanged": 2,
+            "adapter_traversal.py._build_adjacency": 1,
+            "adapter_traversal.py._clone_validated_graph": 2,
+            "copy.py.deepcopy": 3680,
+            "identity.py.graph_fingerprint": 8,
+            "optional_backend_support.py.make_projection": 3,
+            "semantic_graph.py.to_dict": 12,
+            "snapshot_integrity.py.capture_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              53315578,
+              53312771
+            ],
+            [
+              44386602,
+              44384833
+            ],
+            [
+              42286514,
+              42284341
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 296,
+            "semantic_graph.py.has_node": 296
+          },
+          "depth": 32,
+          "edges": 98,
+          "nodes": 100,
+          "query": {
+            "_csr.py.tocsc": 2,
+            "adapter_traversal.py._assert_source_unchanged": 8,
+            "adapter_traversal.py._build_adjacency": 2,
+            "adapter_traversal.py._candidate_edges": 32,
+            "adapter_traversal.py.walk": 1,
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 3528,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 64,
+            "identity.py.graph_fingerprint": 2,
+            "provenance.py.to_dict": 1,
+            "scipy_adapter.py.iter_adjacent_edge_occurrences": 32,
+            "semantic_graph.py.get_node": 3,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 24,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 22,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 32,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "_csr.py.tocsc": 2,
+            "adapter_traversal.py._assert_source_unchanged": 2,
+            "adapter_traversal.py._build_adjacency": 1,
+            "adapter_traversal.py._clone_validated_graph": 2,
+            "copy.py.deepcopy": 3680,
+            "identity.py.graph_fingerprint": 8,
+            "optional_backend_support.py.make_projection": 3,
+            "semantic_graph.py.to_dict": 12,
+            "snapshot_integrity.py.capture_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              47301167,
+              47300426
+            ],
+            [
+              45536035,
+              45537956
+            ],
+            [
+              52717135,
+              52716896
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 1496,
+            "semantic_graph.py.has_node": 1496
+          },
+          "depth": 1,
+          "edges": 498,
+          "nodes": 500,
+          "query": {
+            "_csr.py.tocsc": 2,
+            "adapter_traversal.py._assert_source_unchanged": 8,
+            "adapter_traversal.py._build_adjacency": 2,
+            "adapter_traversal.py._candidate_edges": 1,
+            "adapter_traversal.py.walk": 1,
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 8192,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 2,
+            "identity.py.graph_fingerprint": 2,
+            "provenance.py.to_dict": 1,
+            "scipy_adapter.py.iter_adjacent_edge_occurrences": 1,
+            "semantic_graph.py.get_node": 3,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 24,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 22,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 1,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "_csr.py.tocsc": 2,
+            "adapter_traversal.py._assert_source_unchanged": 2,
+            "adapter_traversal.py._build_adjacency": 1,
+            "adapter_traversal.py._clone_validated_graph": 2,
+            "copy.py.deepcopy": 18480,
+            "identity.py.graph_fingerprint": 8,
+            "optional_backend_support.py.make_projection": 3,
+            "semantic_graph.py.to_dict": 12,
+            "snapshot_integrity.py.capture_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              124035548,
+              123309373
+            ],
+            [
+              110010592,
+              109998615
+            ],
+            [
+              139863739,
+              139847640
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 1496,
+            "semantic_graph.py.has_node": 1496
+          },
+          "depth": 4,
+          "edges": 498,
+          "nodes": 500,
+          "query": {
+            "_csr.py.tocsc": 2,
+            "adapter_traversal.py._assert_source_unchanged": 8,
+            "adapter_traversal.py._build_adjacency": 2,
+            "adapter_traversal.py._candidate_edges": 4,
+            "adapter_traversal.py.walk": 1,
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 8360,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 8,
+            "identity.py.graph_fingerprint": 2,
+            "provenance.py.to_dict": 1,
+            "scipy_adapter.py.iter_adjacent_edge_occurrences": 4,
+            "semantic_graph.py.get_node": 3,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 24,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 22,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 4,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "_csr.py.tocsc": 2,
+            "adapter_traversal.py._assert_source_unchanged": 2,
+            "adapter_traversal.py._build_adjacency": 1,
+            "adapter_traversal.py._clone_validated_graph": 2,
+            "copy.py.deepcopy": 18480,
+            "identity.py.graph_fingerprint": 8,
+            "optional_backend_support.py.make_projection": 3,
+            "semantic_graph.py.to_dict": 12,
+            "snapshot_integrity.py.capture_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              139960871,
+              139936827
+            ],
+            [
+              186519188,
+              186483624
+            ],
+            [
+              173418630,
+              173412778
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 1496,
+            "semantic_graph.py.has_node": 1496
+          },
+          "depth": 12,
+          "edges": 498,
+          "nodes": 500,
+          "query": {
+            "_csr.py.tocsc": 2,
+            "adapter_traversal.py._assert_source_unchanged": 8,
+            "adapter_traversal.py._build_adjacency": 2,
+            "adapter_traversal.py._candidate_edges": 12,
+            "adapter_traversal.py.walk": 1,
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 8808,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 24,
+            "identity.py.graph_fingerprint": 2,
+            "provenance.py.to_dict": 1,
+            "scipy_adapter.py.iter_adjacent_edge_occurrences": 12,
+            "semantic_graph.py.get_node": 3,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 24,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 22,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 12,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "_csr.py.tocsc": 2,
+            "adapter_traversal.py._assert_source_unchanged": 2,
+            "adapter_traversal.py._build_adjacency": 1,
+            "adapter_traversal.py._clone_validated_graph": 2,
+            "copy.py.deepcopy": 18480,
+            "identity.py.graph_fingerprint": 8,
+            "optional_backend_support.py.make_projection": 3,
+            "semantic_graph.py.to_dict": 12,
+            "snapshot_integrity.py.capture_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              169789597,
+              169756474
+            ],
+            [
+              163921633,
+              162762165
+            ],
+            [
+              171235887,
+              171194462
+            ]
+          ]
+        },
+        {
+          "construction": {
+            "semantic_graph.py.get_node": 1496,
+            "semantic_graph.py.has_node": 1496
+          },
+          "depth": 32,
+          "edges": 498,
+          "nodes": 500,
+          "query": {
+            "_csr.py.tocsc": 2,
+            "adapter_traversal.py._assert_source_unchanged": 8,
+            "adapter_traversal.py._build_adjacency": 2,
+            "adapter_traversal.py._candidate_edges": 32,
+            "adapter_traversal.py.walk": 1,
+            "context.py.to_dict": 1,
+            "copy.py.deepcopy": 9928,
+            "dependency.py.analyze": 1,
+            "engine.py._assert_snapshot_unchanged": 3,
+            "identity.py.edge_fingerprint": 64,
+            "identity.py.graph_fingerprint": 2,
+            "provenance.py.to_dict": 1,
+            "scipy_adapter.py.iter_adjacent_edge_occurrences": 32,
+            "semantic_graph.py.get_node": 3,
+            "semantic_graph.py.has_node": 3,
+            "semantic_graph.py.to_dict": 24,
+            "service.py.analyze": 1,
+            "snapshot_integrity.py.matches_witness": 22,
+            "traversal.py._build_adjacency": 1,
+            "traversal.py._candidate_edges": 32,
+            "traversal.py.walk": 2
+          },
+          "setup": {
+            "_csr.py.tocsc": 2,
+            "adapter_traversal.py._assert_source_unchanged": 2,
+            "adapter_traversal.py._build_adjacency": 1,
+            "adapter_traversal.py._clone_validated_graph": 2,
+            "copy.py.deepcopy": 18480,
+            "identity.py.graph_fingerprint": 8,
+            "optional_backend_support.py.make_projection": 3,
+            "semantic_graph.py.to_dict": 12,
+            "snapshot_integrity.py.capture_witness": 2
+          },
+          "wall_cpu_ns": [
+            [
+              205763694,
+              205733301
+            ],
+            [
+              169427850,
+              169421596
+            ],
+            [
+              216957937,
+              216814610
+            ]
+          ]
+        }
+      ],
+      "seed": "17",
+      "source": "6f18339df9b7fc3c42d0612522ca21806f39d554"
+    }
+  },
+  "schema": "ae46/gce1/v1",
+  "source": "6f18339df9b7fc3c42d0612522ca21806f39d554",
+  "tree": "2e5a1c918b29e5511cbc20e74d1ce8f43e076e8e",
+  "workflow": "e42b274b1a0d3c1b6b935e8233626105807177be"
+}

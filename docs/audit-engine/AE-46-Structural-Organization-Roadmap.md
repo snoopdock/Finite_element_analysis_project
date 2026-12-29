@@ -3058,3 +3058,8 @@ NX1 measured 592.303 seconds. NX2 introduces a bounded walk candidate. NX3 indep
 ## NX3 — Independent NetworkX confirmation
 
 NX2 passed on the frozen workload. NX3 repeats the candidate twice without sampling or lookup counters. Independent results pending. [Report](AE-46-S1.62-NX3-NetworkX-Independent-Confirmation.md). Authority remains on hold.
+
+
+## GCE.1 — Cross-engine computation census
+
+Start the seven-stage [Graph Computation Efficiency programme](../architecture/graph-computation-efficiency/README.md). GCE.1 establishes the baseline before indexing or ownership changes. [Report](AE-46-S1.63-GCE1-Cross-Engine-Census.md). Authority remains on hold.

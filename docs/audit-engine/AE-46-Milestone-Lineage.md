@@ -649,3 +649,8 @@ NX1 runs 52433952845 and 52434023287 passed. Manual validation passed 3,837 targ
 ## NX3 — Independent NetworkX confirmation
 
 NX2 runs 52439602124 and 52439681899 passed at cd6fc300f3e4. All 294 lookups exercised the candidate. Manual validation passed 3,837 targeted and 60 engine tests. [Report](AE-46-S1.62-NX3-NetworkX-Independent-Confirmation.md). Authority remains on hold.
+
+
+## GCE.1 — Cross-engine computation census
+
+NX3 runs 52442686234 and 52442762535 passed on 6f18339df9b7. GCE.1 records 115 source files and 32 local experimental cells. Full census pending. [Report](AE-46-S1.63-GCE1-Cross-Engine-Census.md). Authority remains on hold.
