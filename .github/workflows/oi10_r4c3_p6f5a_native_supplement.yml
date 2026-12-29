@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Choose GCE.5 adapters, GCE.4 session or a prior mode
+        description: Choose GCE.7 assessment, GCE.5 adapters or a prior mode
         required: false
         type: choice
-        default: adapters
-        options: [adapters, session, snapshot, index, census, confirm, candidate, profile, qualification]
+        default: assessment
+        options: [assessment, adapters, session, snapshot, index, census, confirm, candidate, profile, qualification]
 
 permissions:
   contents: read
@@ -1914,7 +1914,7 @@ jobs:
 
   gce-adapters:
     name: GCE.5 / native ${{ matrix.route }} ${{ matrix.seed }}
-    if: inputs.mode == 'adapters' || inputs.mode == ''
+    if: inputs.mode == 'adapters'
     strategy:
       fail-fast: false
       matrix:
@@ -2094,4 +2094,217 @@ jobs:
         with:
           name: gce6-delta-${{ matrix.seed }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
+          if-no-files-found: error
+
+  gce-assessment:
+    name: GCE.7 / assessment ${{ matrix.route }} ${{ matrix.seed }}
+    if: inputs.mode == 'assessment' || inputs.mode == ''
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [17, 83]
+        route: [networkx, scipy, igraph, graph-tool, snap]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CONDA_OVERRIDE_ARCHSPEC: x86_64
+      ROUTE: ${{ matrix.route }}
+      AE32C_SNAP_WORKER_IMAGE: ae46-gce7:ci
+      PYTHONHASHSEED: ${{ matrix.seed }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9f08c0ade9979b5a30f7e79d7a332fa92cec90f2
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: proposal
+          persist-credentials: false
+          sparse-checkout: docs/architecture/graph-computation-efficiency
+      - uses: actions/setup-python@v5
+        if: matrix.route != 'graph-tool'
+        with:
+          python-version: '3.12'
+      - uses: mamba-org/setup-micromamba@v2
+        if: matrix.route == 'graph-tool'
+        with:
+          environment-file: source/.github/environments/e85-graph-tool.yml
+          environment-name: gce7
+          cache-environment: false
+          init-shell: bash
+      - name: Record environment and verify frozen source
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+          mkdir results
+          cd source
+          git rev-parse HEAD HEAD^{tree} > ../results/source.txt
+          test "$(git rev-parse HEAD^{tree})" = 9acf10d7176020cd7aac1cf619522805678de7e6
+          echo "$GITHUB_SHA" > ../results/dispatcher.txt
+          if [[ "$ROUTE" == graph-tool ]]; then
+            micromamba install -y -n gce7 -c conda-forge 'graph-tool-base=3.9=py311*_100' pip jsonschema 'cryptography>=44,<47'
+            micromamba list --explicit -n gce7 > ../results/dependencies.txt
+            test "$CONDA_OVERRIDE_ARCHSPEC" = x86_64
+            package="$(grep '/graph-tool-base-' ../results/dependencies.txt)"
+            [[ "$package" =~ ^https://conda\.anaconda\.org/conda-forge/linux-64/graph-tool-base-3\.9-py311[a-zA-Z0-9]+_100\.conda$ ]]
+            echo "$package" > ../results/graph-tool-build.txt
+            micromamba run -n gce7 python -c 'import sys;print(sys.executable)' > ../results/python.txt
+          else
+            python -m pip install -r requirements.txt 'jsonschema>=4.20,<5'
+            python -m pip freeze --all > ../results/dependencies.txt
+          fi
+      - name: Build isolated SNAP worker
+        if: matrix.route == 'snap'
+        run: |
+          set -euo pipefail
+          cd source
+          dir="$(mktemp -d)"
+          for p in .github/snap-worker/Dockerfile .github/environments/e85-snap-python39-requirements.txt tools/snap_worker.py; do
+            install -D "$p" "$dir/$p"
+          done
+          docker build --pull --file "$dir/.github/snap-worker/Dockerfile" --tag "$AE32C_SNAP_WORKER_IMAGE" "$dir"
+          image="$(docker image inspect "$AE32C_SNAP_WORKER_IMAGE" --format '{{.Id}}')"
+          [[ "$image" =~ ^sha256:[a-f0-9]{64}$ ]]
+          echo "AE32C_SNAP_WORKER_IMAGE_ID=$image" >> "$GITHUB_ENV"
+          echo "$image" > ../results/image.txt
+      - name: Compare checked reads with and without session reuse
+        run: |
+          set -euo pipefail
+          cd source
+          if [[ "$ROUTE" == graph-tool ]]; then
+            export PATH="$(dirname "$(cat ../results/python.txt)"):$PATH"
+          fi
+          dir=../proposal/docs/architecture/graph-computation-efficiency
+          doc="$dir/assessment-protocol.md"
+          cp "$dir/assessment.patch" ../results/assessment.patch
+          echo "02cd27a120e5e20f3917c4aa73708438a79c1daf6495377f5f75d5e5c37286d9  $doc" | sha256sum -c -
+          echo "76345e9c1916bea48a3df9ed607ec29869831084e214740feb76c3337a304a9c  ../results/assessment.patch" | sha256sum -c -
+          sed -n '/^```python$/,/^```$/p' "$doc" | sed '1d;$d' > ../results/test.py
+          echo "8d9906b8ab815bfd230b139f40812fb381f0e64a2f383876f9b63f261ef7033f  ../results/test.py" | sha256sum -c -
+          cp docs/architecture/graph-computation-efficiency/index.patch ../results/index.patch
+          cp docs/architecture/graph-computation-efficiency/snapshot.patch ../results/snapshot.patch
+          cp docs/architecture/graph-computation-efficiency/session.patch ../results/session.patch
+          cp docs/architecture/graph-computation-efficiency/{adapters,delta}.patch ../results/
+          mkdir "$RUNNER_TEMP/gce7"
+          (cd "$RUNNER_TEMP/gce7" && git apply "$GITHUB_WORKSPACE/results/index.patch" "$GITHUB_WORKSPACE/results/snapshot.patch" "$GITHUB_WORKSPACE/results/session.patch" "$GITHUB_WORKSPACE/results/adapters.patch" "$GITHUB_WORKSPACE/results/delta.patch" "$GITHUB_WORKSPACE/results/assessment.patch")
+          export SNAPSHOT_DIR="$RUNNER_TEMP/gce7"
+          timeout 600 python -B -c "$(cat ../results/test.py)" | tee ../results/assessment.json
+          python -m json.tool ../results/assessment.json >/dev/null
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Confirm SNAP cleanup
+        if: always() && matrix.route == 'snap' && env.AE32C_SNAP_WORKER_IMAGE_ID != ''
+        run: |
+          set -euo pipefail
+          ids="$(docker ps -aq --filter "ancestor=$AE32C_SNAP_WORKER_IMAGE_ID")"
+          if [[ -n "$ids" ]]; then
+            docker rm -f $ids
+            exit 1
+          fi
+      - name: Checksum available evidence
+        if: always()
+        run: |
+          cd results
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gce7-${{ matrix.route }}-${{ matrix.seed }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+
+  gce-review:
+    name: GCE.7 / reconcile independent results
+    needs: gce-assessment
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gce7-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+      - name: Verify all ten reports and compare paired measurements
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, json, hashlib, statistics
+          from pathlib import Path
+          from collections import defaultdict
+
+          def require(test):
+              if not test:
+                  raise RuntimeError("inconsistent or incomplete assessment")
+
+          def summarize(rows, routes):
+              require(sorted((r["route"],r["seed"]) for r in rows)==sorted((k,s) for k in routes for s in (17,83)))
+              identities=set()
+              trials=defaultdict(list)
+              def collect(label,ratios,memory=1):
+                  trials[label].append(dict(median=statistics.median(ratios),low=min(ratios),high=max(ratios),memory=memory))
+              for r in rows:
+                  require(r["production"] is False and r["candidate"]=="3983fb2f73b30aae61ea35ff37268b8f28e27cb9296a5609de71a6b5221ffa99")
+                  require(r["source"]=="0d1e71352c465b59db48bd17fce46a7ed004191818e2393fd2e396010df06a92")
+                  require(r["refusals"].count("retired")==16 and r["refusals"].count("corruption")==2)
+                  require([(g["nodes"],g["edges"]) for g in r["graphs"]]==[(81,384),(501,804)])
+                  identities.add(tuple((c["oracle"],c["truncated"]) for g in r["graphs"] for c in g["cases"]))
+                  for g in r["graphs"]:
+                      require(g["coverage"]==3*g["nodes"] and [c["sources"] for c in g["cases"]]==[1,8,4])
+                      require(g["capture_ns"]>0 and g["projection_ns"]>0)
+                      for c in g["cases"]:
+                          samples=c["samples"]
+                          require(len(samples)==4)
+                          for s in samples:
+                              d,b=s["direct"],s["cached"]
+                              require(d["reads"]==b["reads"]+b["hits"] and b["reads"]==2*b["checks"]>0)
+                              if r["route"]=="snap":
+                                  require(all(u["reads"]==u["wire"]["requests"] and u["wire"]["received"]>0 for u in (b,d)))
+                          peak=c["peak_python_bytes"]
+                          label=f'/{g["nodes"]}/{c["sources"]}'
+                          for k in ("warm","cold"):
+                              collect(k+label,[s[k]/s["reference"] for s in samples],peak[k]/peak["reference"])
+                          collect(r["route"]+label,[s["cached"]["ns"]/s["direct"]["ns"] for s in samples],peak["cached"]/peak["direct"])
+                          trials[r["route"]+label][-1]["saved"]=min(s["cached"]["hits"] for s in samples)
+                      for path in ("repair","history"):
+                          updates=[x for x in g["updates"] if x["path"]==path]
+                          require(len(updates)==4 and all((x["rows"]==g["coverage"])==(path=="history") for x in updates))
+                          collect(path+"/"+str(g["nodes"]),[x["advance_ns"]/x["rebuild_ns"] for x in updates])
+              require(len(identities)==1)
+              output={}
+              for k,group in trials.items():
+                  med=[g["median"] for g in group]
+                  memory=max(g["memory"] for g in group) if not k.startswith(("history/","repair/")) else None
+                  screen=all(g.get("saved",1)>0 for g in group) and max(med)<=0.90 and memory is not None and memory<=1.25
+                  output[k]=dict(runner_medians=sorted(med),min_sample=min(g["low"] for g in group),
+                                 max_sample=max(g["high"] for g in group),max_python_peak_ratio=memory,
+                                 disposition="retain for review" if screen else "defer")
+              return dict(authority="HOLD",production=False,measurements=output)
+
+          if __name__=="__main__":
+              rows=[]
+              for p in sorted(Path("evidence").glob("*/assessment.json")):
+                  folder=p.parent
+                  pins={}
+                  for line in (folder/"SHA256SUMS").read_text().splitlines():
+                      h,f=line.split()
+                      require(f.startswith("./") and "/" not in f[2:] and f not in pins)
+                      require(hashlib.sha256((folder/f).read_bytes()).hexdigest()==h)
+                      pins[f]=h
+                  require({"./assessment.json","./dispatcher.txt","./source.txt","./test.py","./assessment.patch"}<=set(pins))
+                  require((folder/"dispatcher.txt").read_text().strip()==os.environ["GITHUB_SHA"])
+                  require((folder/"source.txt").read_text().split()==["9f08c0ade9979b5a30f7e79d7a332fa92cec90f2","9acf10d7176020cd7aac1cf619522805678de7e6"])
+                  require(pins["./test.py"]=="8d9906b8ab815bfd230b139f40812fb381f0e64a2f383876f9b63f261ef7033f" and pins["./assessment.patch"]=="76345e9c1916bea48a3df9ed607ec29869831084e214740feb76c3337a304a9c")
+                  row=json.loads(p.read_bytes())
+                  require(folder.name==f'gce7-{row["route"]}-{row["seed"]}-'+os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"])
+                  rows.append(row)
+              result=summarize(rows,["networkx","scipy","igraph","graph-tool","snap"])
+              Path("decision.json").write_text(json.dumps(result,sort_keys=True,indent=2))
+              print(json.dumps(result,sort_keys=True))
+
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gce7-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: decision.json
           if-no-files-found: error

@@ -3088,3 +3088,8 @@ GCE.4 synchronous query reuse passed. GCE.5 isolates five adapters and compares 
 ## GCE.5a and conditional GCE.6 — Invalidation
 
 GCE.5a restores the generic graph-tool build constraint. GCE.6 qualification depends on all ten corrected jobs. [Report](AE-46-S1.68-GCE5a-Guard-and-GCE6-Invalidation.md). Authority remains on hold.
+
+
+## GCE.7 — Independent assessment
+
+GCE.5a and GCE.6 passed in isolation. GCE.7 tests repository import and ownership graphs on independent runners. [Report](AE-46-S1.69-GCE7-Independent-Assessment.md). Authority remains on hold.

@@ -2669,3 +2669,8 @@ OI-10 / GCE.5 retains per-request projection checks. OI-12 remains open. Track s
 ## GCE.5a and conditional GCE.6 — Invalidation
 
 OI-10 / GCE.5 remains open after two provisioning failures. GCE.6 retains full source validation and rebuilds on uncertainty. [Report](AE-46-S1.68-GCE5a-Guard-and-GCE6-Invalidation.md). Authority remains on hold.
+
+
+## GCE.7 — Independent assessment
+
+OI-10 / GCE.7 separates setup, reuse and fallback costs. Production remains deferred pending independent evidence. OI-12 remains open. [Report](AE-46-S1.69-GCE7-Independent-Assessment.md). Authority remains on hold.

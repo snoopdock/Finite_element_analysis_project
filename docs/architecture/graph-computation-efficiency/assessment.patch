@@ -1,0 +1,46 @@
+--- /dev/null
++++ b/study.py
+@@ -0,0 +1,43 @@
++"""Static in-scope import observations and optional top-level ownership edges."""
++import ast
++import hashlib
++from pathlib import Path
++from graph_engine.model.semantic_graph import SemanticGraph, SemanticNode, SemanticEdge
++
++def source_graph(expand):
++    files = sorted(p for root in ("graph_engine","audit_engine/semantic_audit/graph")
++                   for p in Path(root).rglob("*.py"))
++    modules = {}
++    manifest = hashlib.sha256()
++    for path in files:
++        raw = path.read_bytes()
++        manifest.update(path.as_posix().encode()+b"\0"+hashlib.sha256(raw).digest())
++        parts = path.with_suffix("").parts
++        package = parts[:-1]
++        name = ".".join(package if parts[-1]=="__init__" else parts)
++        if name in modules:
++            raise ValueError("ambiguous module")
++        modules[name] = (package,ast.parse(raw,filename=str(path)))
++    nodes = [SemanticNode(k,"Module") for k in modules]
++    edges = []
++    for name,(package,tree) in modules.items():
++        for item in ast.walk(tree):
++            targets = []
++            if isinstance(item,ast.Import):
++                targets = [a.name for a in item.names]
++            elif isinstance(item,ast.ImportFrom):
++                prefix = list(package[:len(package)+1-item.level]) if item.level else []
++                base = ".".join(prefix+([item.module] if item.module else []))
++                for alias in item.names:
++                    child = base+"."+alias.name
++                    targets.append(child if child in modules else base)
++            for target in targets:
++                if target in modules:
++                    edges.append(SemanticEdge(name,target,"IMPORTS",{"line":item.lineno}))
++        if expand:
++            for item in tree.body:
++                if isinstance(item,(ast.ClassDef,ast.FunctionDef,ast.AsyncFunctionDef)):
++                    key = f"{name}:{item.name}:{item.lineno}"
++                    nodes.append(SemanticNode(key,"Symbol"))
++                    edges.append(SemanticEdge(name,key,"DEFINES"))
++    return SemanticGraph(nodes,edges),manifest.hexdigest()

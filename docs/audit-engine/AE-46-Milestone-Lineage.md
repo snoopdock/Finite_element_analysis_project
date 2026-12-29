@@ -679,3 +679,8 @@ Runs 52467448919 and 52467550603 passed on 1c5e5c401891. GCE.4 matched 294 walks
 ## GCE.5a and conditional GCE.6 — Invalidation
 
 Runs 52471099679 and 52471247832 at d99f3e18d6ff produced eight adapter passes, two graph-tool provisioning failures and a clean manual suite. No graph-tool credit. [Report](AE-46-S1.68-GCE5a-Guard-and-GCE6-Invalidation.md). Authority remains on hold.
+
+
+## GCE.7 — Independent assessment
+
+Runs 52474429602 and 52474509712 at 9f08c0ade997 passed ten native jobs, two delta jobs and manual validation. GCE.7 awaits hosted assessment. [Report](AE-46-S1.69-GCE7-Independent-Assessment.md). Authority remains on hold.
