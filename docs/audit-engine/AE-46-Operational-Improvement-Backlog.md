@@ -2659,3 +2659,8 @@ OI-10 / GCE.3 retains the full source check before current use. No concurrency o
 ## GCE.4 — Query session reuse
 
 OI-10 / GCE.4 retains typed boundary checks and analyzer fingerprints. Native adapters remain pending GCE.5. [Report](AE-46-S1.66-GCE4-Query-Session-Reuse.md). Authority remains on hold.
+
+
+## GCE.5 — Native adapter reuse
+
+OI-10 / GCE.5 retains per-request projection checks. OI-12 remains open. Track suite duration separately from native campaign limits. [Report](AE-46-S1.67-GCE5-Native-Adapter-Reuse.md). Authority remains on hold.

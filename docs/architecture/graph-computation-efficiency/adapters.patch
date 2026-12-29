@@ -1,0 +1,74 @@
+--- /dev/null
++++ b/native_session.py
+@@ -0,0 +1,71 @@
++"""Experimental native occurrence reader over the GCE.4 reference walk."""
++import query_session as base
++from graph_engine.model.snapshot_integrity import freeze_ordered, equal_ordered
++
++
++class ProjectionError(ValueError):
++    pass
++
++
++class Reader(base._Reader):
++    def __init__(self, view, fingerprint, adapter, reuse):
++        super().__init__(view, fingerprint)
++        self.adapter = adapter
++        self.reuse = reuse
++        self.cache = {}
++        self.reads = self.hits = self.checks = 0
++
++    def checked(self, node, direction):
++        self.reads += 1
++        records = tuple(self.adapter.iter_adjacent_edge_occurrences(node, direction))
++        expected = self.graph.incident(node, direction.value)
++        ids = tuple(row.occurrence_id for row in records)
++        if (any(type(i) is not int for i in ids) or len(set(ids)) != len(ids)
++                or set(ids) != set(expected)):
++            raise ProjectionError("missing, duplicate or invalid occurrence")
++        for r in records:
++            edge = self.graph.occurrence(r.occurrence_id)
++            observed = [r.source_id, r.target_id, r.relation_type, r.attributes, r.metadata]
++            wanted = [edge.source_id, edge.target_id, edge.relation_type, edge.attributes, edge.metadata]
++            if not equal_ordered(observed, freeze_ordered(wanted)):
++                raise ProjectionError("typed edge disagreement")
++        return tuple(sorted(ids))
++
++    def _candidate_edges(self, node_id, *, direction, relation_types):
++        key = (node_id, direction)
++        if self.reuse and key in self.cache:
++            self.hits += 1
++            ids = self.cache[key]
++        else:
++            ids = self.checked(*key)
++            self.cache[key] = ids
++        rows = []
++        for ordinal in ids:
++            edge = self.graph.occurrence(ordinal)
++            if relation_types is None or edge.relation_type in relation_types:
++                other = edge.target_id if edge.source_id == node_id else edge.source_id
++                rows.append((edge, other))
++        rows.sort(key=lambda x: (x[1], x[0].relation_type, x[0].source_id, x[0].target_id))
++        return rows
++
++    def confirm(self):
++        for key, ids in self.cache.items():
++            if self.checked(*key) != ids:
++                raise ProjectionError("projection changed")
++            self.checks += 1
++
++
++def analyze(owner, view, query, adapter, reuse):
++    owner.require_current(view)
++    working = view.export()
++    reader = Reader(view, base.graph_fingerprint(working), adapter, reuse)
++    try:
++        result = base.ImpactAnalyzer(working, traversal_engine=reader).analyze(query)
++        reader.confirm()
++        if not view.matches(working):
++            raise base.StaleSnapshot("analysis copy changed")
++        owner.require_current(view)
++        return result, dict(reads=reader.reads, hits=reader.hits, checks=reader.checks)
++    finally:
++        reader.cache.clear()
++        reader.adapter = reader.graph = None

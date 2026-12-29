@@ -3078,3 +3078,8 @@ GCE.2 isolated indexing passed. GCE.3 qualifies immutable reader generations, ty
 ## GCE.4 — Query session reuse
 
 GCE.3 snapshot controls passed. GCE.4 tests reuse across real impact walks in isolation. [Report](AE-46-S1.66-GCE4-Query-Session-Reuse.md). Authority remains on hold.
+
+
+## GCE.5 — Native adapter reuse
+
+GCE.4 synchronous query reuse passed. GCE.5 isolates five adapters and compares checked native reads. [Report](AE-46-S1.67-GCE5-Native-Adapter-Reuse.md). Authority remains on hold.

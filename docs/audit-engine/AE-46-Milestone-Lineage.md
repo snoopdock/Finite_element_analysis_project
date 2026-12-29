@@ -669,3 +669,8 @@ Runs 52462774027 and 52460536700 passed on c31cf14c4877. Both seeds matched the 
 ## GCE.4 — Query session reuse
 
 Runs 52464496000 and 52464602492 passed on b18dc820f6fe. Both seeds matched GCE.3 across 36 walks and 54 refusals. GCE.4 awaits hosted validation. [Report](AE-46-S1.66-GCE4-Query-Session-Reuse.md). Authority remains on hold.
+
+
+## GCE.5 — Native adapter reuse
+
+Runs 52467448919 and 52467550603 passed on 1c5e5c401891. GCE.4 matched 294 walks and 14 refusals. GCE.5 awaits hosted validation. [Report](AE-46-S1.67-GCE5-Native-Adapter-Reuse.md). Authority remains on hold.
