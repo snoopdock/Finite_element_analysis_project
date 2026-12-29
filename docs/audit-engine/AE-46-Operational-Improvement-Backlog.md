@@ -2739,3 +2739,8 @@ OI-10 remains open. NetworkX completed in 593.055 s with 6.945 s margin and miss
 ## C09-R3 integrated assessment
 
 Keep OI-10 and OI-12 open. Prioritize four private frame, six igraph and nineteen legacy behavior cases. Preserve the 1,095 prerequisite failures separately. Schedule RDFLib and Actions runtime deprecation review. [Assessment](AE-46-S1.78-C09-R3-Integrated-Assessment.md). Authority remains on hold.
+
+
+## C09-R4 behavioral reconciliation
+
+Keep OI-10 and OI-12 open. Require 29 distinct successor traces including real igraph. Next review the 1,095 blocked prerequisite cases by source site. [Assessment](AE-46-S1.79-C09-R4-Behavioral-Reconciliation.md). Authority remains on hold.

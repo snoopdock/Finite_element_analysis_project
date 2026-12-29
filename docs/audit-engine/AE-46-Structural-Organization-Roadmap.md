@@ -3138,3 +3138,8 @@ R2 manual validation passed. Repeat both native suites under R2a before R3 integ
 ## C09-R3 integrated assessment
 
 R2a passed. R3 records a blocked integrated decision pending assertion-level structural review and common-revision interaction evidence. Validate this assessment with G3.0.115. [Assessment](AE-46-S1.78-C09-R3-Integrated-Assessment.md). Authority remains on hold.
+
+
+## C09-R4 behavioral reconciliation
+
+R3 assessment validated. R4 qualifies 29 behavioral successors under G3.0.115. Integrated acceptance remains blocked pending validation and prerequisite review. [Assessment](AE-46-S1.79-C09-R4-Behavioral-Reconciliation.md). Authority remains on hold.

@@ -729,3 +729,8 @@ Manual 52571708718 passed at d649654bea3a. Supplement 52571651571 passed Network
 ## C09-R3 integrated assessment
 
 Manual 52585464767 and native 52585486942 passed on dispatcher 266cddd9d0e8. The frozen R1 runtime passed 46 graph-tool and 53 SNAP cases. R3 preserves historical outcomes and adds scientific consumer and delivery checks. [Assessment](AE-46-S1.78-C09-R3-Integrated-Assessment.md). Authority remains on hold.
+
+
+## C09-R4 behavioral reconciliation
+
+Manual 52591663886 passed on f70d2035a429. R4 compares four fault boundaries, six igraph cases and nineteen extension behaviors. Preserve historical outcomes. [Assessment](AE-46-S1.79-C09-R4-Behavioral-Reconciliation.md). Authority remains on hold.
