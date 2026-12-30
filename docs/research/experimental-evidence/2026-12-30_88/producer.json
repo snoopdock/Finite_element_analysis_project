@@ -1,0 +1,458 @@
+{
+ "credit": 0,
+ "rows": {
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_networkx]": {
+   "examined": 2,
+   "scope": "alias rows effects stop"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_reference]": {
+   "examined": 2,
+   "scope": "alias rows effects stop"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_reference_owned]": {
+   "examined": 2,
+   "scope": "alias rows effects stop"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_scipy]": {
+   "examined": 2,
+   "scope": "alias rows effects stop"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_swap]": {
+   "examined": 2,
+   "scope": "alias reversal rejected"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_both_loops]": {
+   "examined": 4,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_depth_two]": {
+   "examined": 4,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_diamond]": {
+   "examined": 5,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_empty_selector]": {
+   "examined": 0,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_incoming]": {
+   "examined": 2,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_isolated]": {
+   "examined": 0,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_step_cap]": {
+   "examined": 1,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_visited_cap]": {
+   "examined": 1,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_both_loops]": {
+   "examined": 4,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_depth_two]": {
+   "examined": 4,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_diamond]": {
+   "examined": 5,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_empty_selector]": {
+   "examined": 0,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_incoming]": {
+   "examined": 2,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_isolated]": {
+   "examined": 0,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_step_cap]": {
+   "examined": 1,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_visited_cap]": {
+   "examined": 1,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_both_loops]": {
+   "examined": 4,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_depth_two]": {
+   "examined": 4,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_diamond]": {
+   "examined": 5,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_empty_selector]": {
+   "examined": 0,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_incoming]": {
+   "examined": 2,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_isolated]": {
+   "examined": 0,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_step_cap]": {
+   "examined": 1,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_visited_cap]": {
+   "examined": 1,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[adjacency_append]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "1b3724a354fa809fb5fc70f19b527a61c4dbd4dda8dcce14dab3bb39db50cd5d"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[association_storage]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "f9bdde5b44b429944ed180b9ebf629dbc8c00f73f5df4bba9ee1592ae5718560"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[cap_2]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "b48ff5d8e1f4995e1271530614f3c07f419addcd11fbf40110812d3d10166e47"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[cap_3]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "9c11e7f7555926c820bde36f0f20f77d9726b482540acd59f5bcfb4ecb257782"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_append]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "b1fd257c57dbb2748c5e6bd5b81e738e55c9d929d24ffc09124e7f18337fcf54"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_append_sort]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "0b578479847515549e5424a2ee22f763bef681aa12b42231dc6a074ed39742b6"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_base_reverse]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "39351586ff06fbc5de6d1b6f922a36b5ff7bbc4a86ed506423a5b883550f8431"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_clear]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "56ee129f356ee199bb5490d53167a01c5e8951c349adc9cd2506e6a9c770e114"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_del_slice]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "4d58229e64898df4034d9e5f5d155beb2f4d602484e6b019cff99830e3a3f741"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_delitem]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "5a1a7e976299910d5bd0d08d0635585bcb0f78bfe3525a38de6d83a5983e25cc"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_extend]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "337a32a15c9402add1f90dbbbf582ae234e4bbf0c3681b42bc29fbe8a0f82cdf"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_iadd]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "b1fd257c57dbb2748c5e6bd5b81e738e55c9d929d24ffc09124e7f18337fcf54"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_imul]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "c12568a5f8a2ebc20198566db60de17f67939b147d5bf84c75ec20ca0c95c0ec"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_insert]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "4b71d2239dde936e0d0085d5cdcaa2c76146790cd90f71c2ab8fc7d2d4d256ae"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_pop]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "5a1a7e976299910d5bd0d08d0635585bcb0f78bfe3525a38de6d83a5983e25cc"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_remove]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "546ad91be596c688ef949681ad5c7800bdf68c0faa8224c2b69e5c4adb6fffed"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_reverse]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "39351586ff06fbc5de6d1b6f922a36b5ff7bbc4a86ed506423a5b883550f8431"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_setitem]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "11790bf9ae5bfb57379de2220b109b33952650ddbe0ad24aa42714cbbd0eea77"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_slice_assign]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "9fa79039939da2ab544ddeef835f05ee222efd92d87eb98f6e79f3a543d29fc3"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_sort]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "3c44dfe54bae11729a678b3ff83d55bca7736e7a2985eb7fe51c08aeca729c5c"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[exact_list]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "b50eee3fcfeefabe45a9cc64adb959505b2df74ef90a402981eade5d31c2b257"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[forced_fallback]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "6ffba253875dab5f2ee65130b87df824d93f37f922b9b6c3a134d20993f73486"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_both_loops]": {
+   "examined": 4,
+   "scope": "igraph batches and effect indices"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_depth_two]": {
+   "examined": 4,
+   "scope": "igraph batches and effect indices"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_diamond]": {
+   "examined": 5,
+   "scope": "igraph batches and effect indices"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_empty_selector]": {
+   "examined": 0,
+   "scope": "igraph batches and effect indices"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_incoming]": {
+   "examined": 2,
+   "scope": "igraph batches and effect indices"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_isolated]": {
+   "examined": 0,
+   "scope": "igraph batches and effect indices"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_step_cap]": {
+   "examined": 1,
+   "scope": "igraph batches and effect indices"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_visited_cap]": {
+   "examined": 1,
+   "scope": "igraph batches and effect indices"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[legacy_alias_reverse]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "8e636e449200cc9da7df8876fa8de1224ad7216d1f63d857958b3600b9c154e1"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_legacy_igraph]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "049dc0d67532c69ff1f72f6406344fe4f494a816cd35e2f24c80165897a3dd09"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_legacy_networkx]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "e16befa509263539243ec8770bcc4d5d1572b624474c9477e6cac91c4576c126"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_legacy_scipy]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "049dc0d67532c69ff1f72f6406344fe4f494a816cd35e2f24c80165897a3dd09"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_both_loops]": {
+   "examined": 4,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_depth_two]": {
+   "examined": 4,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_diamond]": {
+   "examined": 5,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_empty_selector]": {
+   "examined": 0,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_incoming]": {
+   "examined": 2,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_isolated]": {
+   "examined": 0,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_step_cap]": {
+   "examined": 1,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_visited_cap]": {
+   "examined": 1,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_both_loops]": {
+   "examined": 4,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_depth_two]": {
+   "examined": 4,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_diamond]": {
+   "examined": 5,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_empty_selector]": {
+   "examined": 0,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_incoming]": {
+   "examined": 2,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_isolated]": {
+   "examined": 0,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_step_cap]": {
+   "examined": 1,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_visited_cap]": {
+   "examined": 1,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_both_loops]": {
+   "examined": 4,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_depth_two]": {
+   "examined": 4,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_diamond]": {
+   "examined": 5,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_empty_selector]": {
+   "examined": 0,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_incoming]": {
+   "examined": 2,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_isolated]": {
+   "examined": 0,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_step_cap]": {
+   "examined": 1,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_visited_cap]": {
+   "examined": 1,
+   "scope": "rows effects stop counters"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_append]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "e54bae58b8d0a206e758a4a7e3c2f335efb71ffd8f4e9eaca246ea54c9a48f95"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_append_sort]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "73eaa17f953b414889f22069080df37cbcba2b02ee4892721e914f271e4ac356"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_base_reverse]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "4c6c2572316273d25cef8fffe8699415080633d118d2031d5729972fb3d1da34"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_clear]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "6dfcc025fa8486f6e09a46d1f8cf18b9406c7fe11bffe56f16f827dd903ed7f6"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_del_slice]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "c5272cf4a8b03a27c48bbb9edb95da9c116a7f34b9e77f84d683526ab1b999e8"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_delitem]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "33bdf0bdfe7763b303e96e462ffe0727cef1b91f12dc678bf5d0b0f997ee8033"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_extend]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "56eefd4cd9e8ed47b00b5e21c5e7eadbad748454991468d29a4a381209b92457"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_iadd]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "e54bae58b8d0a206e758a4a7e3c2f335efb71ffd8f4e9eaca246ea54c9a48f95"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_imul]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "690b6e9272a62eb0a83180753bac801d801960d1b510350fd8493f71a26abbd6"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_insert]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "8aece1c4e9e3713d8543a109b94cb9c23ee2d14d9e1848b56a1163c3ebbba944"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_pop]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "33bdf0bdfe7763b303e96e462ffe0727cef1b91f12dc678bf5d0b0f997ee8033"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_remove]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "1c610ee523eb2eccb18d0fa237ab456457177bafafc4d974dd26655ea55ff659"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_reverse]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "4c6c2572316273d25cef8fffe8699415080633d118d2031d5729972fb3d1da34"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_setitem]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "4da3a44ab5846efd42edbd0abae722a5103c3f11361e18194d3c6edf55d77e9a"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_slice_assign]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "b77dff6c08f97deb6c2ac1d7f2b3bb8d13d14e0a63de2eed2358d05e6c9dae41"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_sort]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "a70a5d99be173e771673d9ee4b5196c71bc8d6bcbe7fba32bb4e0908ec6e7ba1"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[sort_fault]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "9a08c736b9cb8ae9e0e678f1c51d516adfb9680f3ba260a9d70093b31e600226"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[sort_visibility]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "1a5ab51cebb2a774dda2cef2bf0862daa06b0c1ca1502c551bc214e9761c2a67"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[trusted_alias]": {
+   "examined": 2,
+   "scope": "trusted alias effects"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[trusted_bypass]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "19decd74deb60539d78cd1e2f9cf290380c0e1ba1bf4566f32c95758e7264202"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[trusted_growth]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "48c2cdd12e4625a038130f9779e93f25df75e4bb94cc6935982b8c4d674e77c3"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_copy]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "3d4f9c2a6b05bb3e66be7def29fad5232d02fa6021566b43e8b17030f8f669ad"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_iterator]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "3d4f9c2a6b05bb3e66be7def29fad5232d02fa6021566b43e8b17030f8f669ad"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_list]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "3d4f9c2a6b05bb3e66be7def29fad5232d02fa6021566b43e8b17030f8f669ad"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_slice]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "3d4f9c2a6b05bb3e66be7def29fad5232d02fa6021566b43e8b17030f8f669ad"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_tuple]": {
+   "scope": "P receipt digest and U observations",
+   "sha256": "3d4f9c2a6b05bb3e66be7def29fad5232d02fa6021566b43e8b17030f8f669ad"
+  }
+ },
+ "wrapper": "INSUFFICIENT_EVIDENCE"
+}

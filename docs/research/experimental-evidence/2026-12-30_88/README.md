@@ -20,4 +20,22 @@ All 18 fault comparisons, including six E observations from S1.87, agree on the 
 
 Use the seven ZIPs named by artifact ID in [runs.md](runs.md) in a single directory. From this folder run `python -m unittest -v test_qualify` and `python qualify.py /path/to/zips > rebuilt.json`. Compare with report.json (SHA-256 30ff2fafacd332dd3b5a664860f8ab9bcae423d4eb577e16e9b1ba5d05d20ed7). The checker verifies input hashes before reading members. Typed comparisons distinguish Boolean and integer tokens and retain the recorded NaN parameter. No code from the ZIPs runs.
 
-Next, observe the 51 remaining producer passes and the paired cohort under the original procedure with receiver identity preserved. Compare the historical P and U paths separately. Keep E and mutation obligations separate and require independent sensitivity checks before any full-case equivalence claim.
+## Supplemental comparisons
+
+[Producer checks](producer.py) · [113 results](producer.json) · [Helper comparison](witnesses.py) · [153 results](witnesses.json)
+
+The 51 remaining producer passes reproduced the exact historical live P receipt SHA-256 after deterministic serialization, including the baseline metadata. Every observation field also matched the historical U record. The current inner procedure used a profiling context in place of installation. These are matches to the recorded outputs. They supply no evidence of a fresh dual installation.
+
+For the other 62 cases the comparison uses the unwrapped clean receiver. The 48 native and P6 cases matched ordered candidate indices, effects, examined count, stop and counter delta. Eight igraph cases matched candidate batches and effect indices separately, with parity verified. This projection does not compare the interleaving or edge IDs. Four alias cases matched candidate indices, effects, count and stop. One trusted alias matched effect tuples, count and stop. One reversed occurrence test retained the public result while the position discriminator rejected the swap. Empty rows do not exercise occurrence identity.
+
+For the separate 153 method identity cases, 91 had identical nonempty ordered helper pass sites. Of 3,875 aligned pass events, 3,274 explanation strings matched and 601 differed. In 587 the differences were confined to 12-digit hexadecimal strings. The mask is diagnostic only and never grants equivalence. The other 14 differences occur in 14 cases. Across the 91 cases, 43 explanations reached the length limit. The remaining 62 method cases lack an alignment under this strict site rule. They are distinct from the 62 receiver controls.
+
+The witness index uses zero-based offsets into the ordered helper pass events, excluding the entry module. To inspect either side, use helpers(doc, key) on the historical epoch JSON and unwrapped.json. Preserve differences even when they look incidental. Neither abbreviated displays nor recorded truth values prove semantic identity.
+
+From the same directory run `python producer.py /path/to/zips > rebuilt-producer.json` and `python witnesses.py /path/to/zips > rebuilt-witnesses.json`. Compare with the checked-in JSON files. Run `python -m unittest -v test_qualify test_producer` for six controls including receipt substitution and same-neighbor occurrence reversal.
+
+## Remaining work
+
+The 14 remaining differences comprise eight exception displays with traceback length reduced by one frame, two dictionary displays with changed decimal keys, and four abbreviated receipts showing different checkout paths. The index records the differing offsets. Source paths were checked independently on complete nested receipts. The shortened tracebacks do not establish which frame disappeared.
+
+Prioritize truncated observations, unavailable helper alignments and exception propagation. Keep the 54 direct failures, historical E and mutation obligations, P/U installation and source checks open. An independent replay with identity-preserving instrumentation and negative controls is required before upgrading a full wrapper.

@@ -1,0 +1,3080 @@
+{
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_invalid-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   11,
+   25
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-no-parity-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   15,
+   29
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-parity-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   18,
+   32
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_reiterable-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   16,
+   30
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_invalid-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   11,
+   25
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-no-parity-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   15,
+   29
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-parity-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   18,
+   32
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_reiterable-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   16,
+   30
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_DEPENDENCY-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   46,
+   61
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_IMPACT-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   102,
+   117
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_PATH-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   62,
+   77
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_STRUCTURAL-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   46,
+   61
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_DEPENDENCY-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   34,
+   49
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_IMPACT-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   58,
+   73
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_PATH-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   38,
+   53
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_STRUCTURAL-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   34,
+   49
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_DEPENDENCY-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   48,
+   63
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_IMPACT-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   108,
+   123
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_PATH-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   66,
+   81
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_STRUCTURAL-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   48,
+   63
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_False-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   6,
+   21
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_True-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   5,
+   20
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_1-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   33,
+   47
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_None-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   48,
+   62
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_D-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   103,
+   118
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[legacy_pickle-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   10,
+   25
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_networkx-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   67,
+   82
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_reference-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   25,
+   41
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_scipy-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   69,
+   84
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_both_endpoints-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   55,
+   70
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_duplicate-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   4,
+   19
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_equal_payload-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   55,
+   70
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_missing-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   19,
+   34
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_reverse_ties-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   179,
+   194
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_networkx-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   6,
+   21
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_scipy-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   6,
+   21
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_owned_alias_old-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   16,
+   31
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_both_endpoints-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   31,
+   46
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_equal_payload-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   31,
+   46
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_reverse_ties-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   91,
+   106
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_both_endpoints-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   59,
+   74
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_duplicate-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   4,
+   19
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_equal_payload-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   57,
+   72
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_missing-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   19,
+   34
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_reverse_ties-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   183,
+   198
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_cross_walk-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   119,
+   134
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_batch-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   127,
+   142
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_end-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   122,
+   137
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_bypass-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   39,
+   54
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_ignored_perturbed-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   47,
+   62
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_bypass-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   39,
+   54
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_ignored_perturbed-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   47,
+   62
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_wrong_mapping-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   130,
+   145
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_networkx-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   10,
+   25
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_reference-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   6,
+   21
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_scipy-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   10,
+   25
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_networkx-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   7,
+   22
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_reference-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   8,
+   23
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_scipy-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   7,
+   22
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_publication-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   7,
+   22
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_networkx-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   11,
+   26
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_scipy-B]": {
+  "alignment": "unavailable",
+  "counts": [
+   11,
+   26
+  ],
+  "epoch": "e46"
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[admission_fault_adjacency]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   15,
+   15
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[admission_fault_selector_exception_identity]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   12,
+   12
+  ],
+  "different": [
+   6,
+   7,
+   10
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7
+  ],
+  "other": {
+   "10": "traceback one frame shorter"
+  }
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[admission_fault_visited]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   15,
+   15
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_invalid]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   17,
+   17
+  ],
+  "different": [
+   6,
+   7,
+   14
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   14
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_one-shot-no-parity]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   9
+  ],
+  "counts": [
+   22,
+   22
+  ],
+  "different": [
+   6,
+   7,
+   8
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_one-shot-parity]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   25,
+   25
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_reiterable]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   10
+  ],
+  "counts": [
+   23,
+   23
+  ],
+  "different": [
+   6,
+   7
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_invalid]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   17,
+   17
+  ],
+  "different": [
+   6,
+   7,
+   14
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   14
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_one-shot-no-parity]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   9
+  ],
+  "counts": [
+   22,
+   22
+  ],
+  "different": [
+   6,
+   7,
+   8
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_one-shot-parity]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   25,
+   25
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_reiterable]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   10
+  ],
+  "counts": [
+   23,
+   23
+  ],
+  "different": [
+   6,
+   7
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_DEPENDENCY]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   56
+  ],
+  "counts": [
+   60,
+   60
+  ],
+  "different": [
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   35,
+   39,
+   42,
+   53
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   35,
+   39,
+   42,
+   53
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_IMPACT]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   112
+  ],
+  "counts": [
+   116,
+   116
+  ],
+  "different": [
+   6,
+   7,
+   9,
+   11,
+   13,
+   14,
+   15,
+   45,
+   91,
+   95,
+   98,
+   109
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   9,
+   11,
+   13,
+   14,
+   15,
+   45,
+   91,
+   95,
+   98,
+   109
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_PATH]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   72
+  ],
+  "counts": [
+   76,
+   76
+  ],
+  "different": [
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   50,
+   54,
+   57,
+   68
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   50,
+   54,
+   57,
+   68
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_STRUCTURAL]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   56
+  ],
+  "counts": [
+   60,
+   60
+  ],
+  "different": [
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   35,
+   39,
+   42,
+   53
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   35,
+   39,
+   42,
+   53
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_DEPENDENCY]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   44
+  ],
+  "counts": [
+   48,
+   48
+  ],
+  "different": [
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   23,
+   27,
+   30,
+   41
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   23,
+   27,
+   30,
+   41
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_IMPACT]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   68
+  ],
+  "counts": [
+   72,
+   72
+  ],
+  "different": [
+   6,
+   7,
+   9,
+   11,
+   13,
+   14,
+   15,
+   25,
+   47,
+   51,
+   54,
+   65
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   9,
+   11,
+   13,
+   14,
+   15,
+   25,
+   47,
+   51,
+   54,
+   65
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_PATH]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   48
+  ],
+  "counts": [
+   52,
+   52
+  ],
+  "different": [
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   26,
+   30,
+   33,
+   44
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   26,
+   30,
+   33,
+   44
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_STRUCTURAL]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   44
+  ],
+  "counts": [
+   48,
+   48
+  ],
+  "different": [
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   23,
+   27,
+   30,
+   41
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   23,
+   27,
+   30,
+   41
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_DEPENDENCY]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   58
+  ],
+  "counts": [
+   62,
+   62
+  ],
+  "different": [
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   32,
+   37,
+   41,
+   44,
+   55
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   32,
+   37,
+   41,
+   44,
+   55
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_IMPACT]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   118
+  ],
+  "counts": [
+   122,
+   122
+  ],
+  "different": [
+   6,
+   7,
+   9,
+   11,
+   13,
+   14,
+   15,
+   37,
+   42,
+   47,
+   75,
+   92,
+   97,
+   101,
+   104,
+   115
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   9,
+   11,
+   13,
+   14,
+   15,
+   37,
+   42,
+   47,
+   75,
+   92,
+   97,
+   101,
+   104,
+   115
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_PATH]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   76
+  ],
+  "counts": [
+   80,
+   80
+  ],
+  "different": [
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   32,
+   49,
+   54,
+   58,
+   61,
+   72
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   32,
+   49,
+   54,
+   58,
+   61,
+   72
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_STRUCTURAL]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   58
+  ],
+  "counts": [
+   62,
+   62
+  ],
+  "different": [
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   32,
+   37,
+   41,
+   44,
+   55
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   32,
+   37,
+   41,
+   44,
+   55
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_context_False]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   18,
+   18
+  ],
+  "different": [
+   6,
+   7,
+   15,
+   16
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   15,
+   16
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_context_True]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   17,
+   17
+  ],
+  "different": [
+   6,
+   7,
+   14,
+   15
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   14,
+   15
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_exclusion_C_1]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   43,
+   43
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   11,
+   20,
+   21,
+   22,
+   23,
+   30,
+   33
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   11,
+   20,
+   21,
+   22,
+   23,
+   30,
+   33
+  ],
+  "other": {
+   "8": "two decimal dictionary keys"
+  }
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_exclusion_C_None]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   58,
+   58
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   11,
+   15,
+   18,
+   22,
+   25,
+   35,
+   36,
+   37,
+   38,
+   45,
+   48
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   11,
+   15,
+   18,
+   22,
+   25,
+   35,
+   36,
+   37,
+   38,
+   45,
+   48
+  ],
+  "other": {
+   "8": "two decimal dictionary keys"
+  }
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_exclusion_D]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   92,
+   97
+  ],
+  "counts": [
+   114,
+   114
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   76,
+   80,
+   83,
+   87,
+   90,
+   100,
+   107
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   76,
+   80,
+   83,
+   87,
+   90,
+   100,
+   107
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_legacy_pickle]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   21,
+   21
+  ],
+  "different": [
+   6,
+   7
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_alias_old_networkx]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   78,
+   78
+  ],
+  "different": [
+   6,
+   7,
+   9,
+   12,
+   16,
+   19,
+   21,
+   58,
+   62,
+   65
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   9,
+   12,
+   16,
+   19,
+   21,
+   58,
+   62,
+   65
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_alias_old_reference]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   36,
+   36
+  ],
+  "different": [
+   6,
+   7,
+   9,
+   12,
+   16,
+   19
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   9,
+   12,
+   16,
+   19
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_alias_old_scipy]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   80,
+   80
+  ],
+  "different": [
+   6,
+   7,
+   9,
+   12,
+   16,
+   19,
+   21,
+   46,
+   60,
+   64,
+   67
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   9,
+   12,
+   16,
+   19,
+   21,
+   46,
+   60,
+   64,
+   67
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_both_endpoints]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   66,
+   66
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   45,
+   49,
+   52
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   45,
+   49,
+   52
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_duplicate]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   15,
+   15
+  ],
+  "different": [
+   6,
+   7,
+   8
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_equal_payload]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   66,
+   66
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   45,
+   49,
+   52
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   45,
+   49,
+   52
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_missing]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   30,
+   30
+  ],
+  "different": [
+   6,
+   7,
+   8
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_reverse_ties]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   94,
+   183
+  ],
+  "counts": [
+   190,
+   190
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   68,
+   72,
+   75,
+   79,
+   82,
+   84,
+   87,
+   97,
+   157,
+   161,
+   164,
+   168,
+   171,
+   173,
+   176
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   68,
+   72,
+   75,
+   79,
+   82,
+   84,
+   87,
+   97,
+   157,
+   161,
+   164,
+   168,
+   171,
+   173,
+   176
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_one_shot_networkx]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   17,
+   17
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_one_shot_scipy]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   17,
+   17
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_owned_alias_old]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   27,
+   27
+  ],
+  "different": [
+   6,
+   7,
+   9,
+   11
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   9,
+   11
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_reference_both_endpoints]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   42,
+   42
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   21,
+   25,
+   28
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   21,
+   25,
+   28
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_reference_equal_payload]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   42,
+   42
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   21,
+   25,
+   28
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   21,
+   25,
+   28
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_reference_reverse_ties]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   50,
+   95
+  ],
+  "counts": [
+   102,
+   102
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   24,
+   28,
+   31,
+   35,
+   38,
+   40,
+   43,
+   53,
+   69,
+   73,
+   76,
+   80,
+   83,
+   85,
+   88
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   24,
+   28,
+   31,
+   35,
+   38,
+   40,
+   43,
+   53,
+   69,
+   73,
+   76,
+   80,
+   83,
+   85,
+   88
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_both_endpoints]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   70,
+   70
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   27,
+   44,
+   49,
+   53,
+   56
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   27,
+   44,
+   49,
+   53,
+   56
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_duplicate]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   15,
+   15
+  ],
+  "different": [
+   6,
+   7,
+   8
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_equal_payload]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   68,
+   68
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   33,
+   47,
+   51,
+   54
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   33,
+   47,
+   51,
+   54
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_missing]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   30,
+   30
+  ],
+  "different": [
+   6,
+   7,
+   8
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_reverse_ties]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   96,
+   187
+  ],
+  "counts": [
+   194,
+   194
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   39,
+   56,
+   70,
+   74,
+   77,
+   81,
+   84,
+   86,
+   89,
+   99,
+   130,
+   147,
+   161,
+   165,
+   168,
+   172,
+   175,
+   177,
+   180
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   39,
+   56,
+   70,
+   74,
+   77,
+   81,
+   84,
+   86,
+   89,
+   99,
+   130,
+   147,
+   161,
+   165,
+   168,
+   172,
+   175,
+   177,
+   180
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_cross_walk]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   94,
+   124
+  ],
+  "counts": [
+   130,
+   130
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   68,
+   72,
+   75,
+   79,
+   82,
+   84,
+   87,
+   98,
+   102,
+   105,
+   109,
+   112,
+   114,
+   117
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   68,
+   72,
+   75,
+   79,
+   82,
+   84,
+   87,
+   98,
+   102,
+   105,
+   109,
+   112,
+   114,
+   117
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_missing_batch]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   94,
+   132
+  ],
+  "counts": [
+   138,
+   138
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   68,
+   72,
+   75,
+   79,
+   82,
+   84,
+   87,
+   106,
+   110,
+   113,
+   117,
+   120,
+   122,
+   125
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   68,
+   72,
+   75,
+   79,
+   82,
+   84,
+   87,
+   106,
+   110,
+   113,
+   117,
+   120,
+   122,
+   125
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_missing_end]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   94,
+   127
+  ],
+  "counts": [
+   133,
+   133
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   68,
+   72,
+   75,
+   79,
+   82,
+   84,
+   87,
+   101,
+   105,
+   108,
+   112,
+   115,
+   117,
+   120
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   68,
+   72,
+   75,
+   79,
+   82,
+   84,
+   87,
+   101,
+   105,
+   108,
+   112,
+   115,
+   117,
+   120
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_networkx_bypass]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   37
+  ],
+  "counts": [
+   50,
+   50
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   11,
+   15,
+   18,
+   22,
+   25,
+   27,
+   30
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   11,
+   15,
+   18,
+   22,
+   25,
+   27,
+   30
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_networkx_ignored_perturbed]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   37
+  ],
+  "counts": [
+   58,
+   58
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   11,
+   15,
+   18,
+   22,
+   25,
+   27,
+   30
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   11,
+   15,
+   18,
+   22,
+   25,
+   27,
+   30
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_scipy_bypass]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   37
+  ],
+  "counts": [
+   50,
+   50
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   11,
+   15,
+   18,
+   22,
+   25,
+   27,
+   30
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   11,
+   15,
+   18,
+   22,
+   25,
+   27,
+   30
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_scipy_ignored_perturbed]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   37
+  ],
+  "counts": [
+   58,
+   58
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   11,
+   15,
+   18,
+   22,
+   25,
+   27,
+   30
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   11,
+   15,
+   18,
+   22,
+   25,
+   27,
+   30
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_wrong_mapping]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   94,
+   135
+  ],
+  "counts": [
+   141,
+   141
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   68,
+   72,
+   75,
+   79,
+   82,
+   84,
+   87,
+   109,
+   113,
+   116,
+   120,
+   123,
+   125,
+   128
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   68,
+   72,
+   75,
+   79,
+   82,
+   84,
+   87,
+   109,
+   113,
+   116,
+   120,
+   123,
+   125,
+   128
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_effect_networkx]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   21,
+   21
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   15,
+   20
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   15
+  ],
+  "other": {
+   "20": "checkout paths visible in abbreviated receipt"
+  }
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_effect_reference]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   17,
+   17
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   16
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8
+  ],
+  "other": {
+   "16": "checkout paths visible in abbreviated receipt"
+  }
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_effect_scipy]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   21,
+   21
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   15,
+   20
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   15
+  ],
+  "other": {
+   "20": "checkout paths visible in abbreviated receipt"
+  }
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_final_networkx]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   18,
+   18
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   10
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   10
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_final_reference]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   19,
+   19
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   9,
+   18
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "other": {
+   "18": "checkout paths visible in abbreviated receipt"
+  }
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_final_scipy]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   18,
+   18
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   10
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   10
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_publication]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   12
+  ],
+  "counts": [
+   18,
+   18
+  ],
+  "different": [
+   6,
+   7,
+   9,
+   10,
+   13,
+   14
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   9,
+   10,
+   13,
+   14
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_retrieval_networkx]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   22,
+   22
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   17
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   17
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_retrieval_scipy]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   22,
+   22
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   17
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   17
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_bool-false]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   12,
+   12
+  ],
+  "different": [
+   6,
+   7
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_bool-true]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   12,
+   12
+  ],
+  "different": [
+   6,
+   7
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_fractional]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   12,
+   12
+  ],
+  "different": [
+   6,
+   7
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_nan]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   12,
+   12
+  ],
+  "different": [
+   6,
+   7
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[legacy_plain]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   28,
+   28
+  ],
+  "different": [
+   6,
+   7,
+   9,
+   10,
+   11,
+   14,
+   18,
+   21,
+   23,
+   24
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   9,
+   10,
+   11,
+   14,
+   18,
+   21,
+   23,
+   24
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_adjacency]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   11,
+   11
+  ],
+  "different": [
+   6,
+   7,
+   8
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7
+  ],
+  "other": {
+   "8": "traceback one frame shorter"
+  }
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_depth]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   11,
+   11
+  ],
+  "different": [
+   6,
+   7,
+   8
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7
+  ],
+  "other": {
+   "8": "traceback one frame shorter"
+  }
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_direction]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   11,
+   11
+  ],
+  "different": [
+   6,
+   7,
+   8
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7
+  ],
+  "other": {
+   "8": "traceback one frame shorter"
+  }
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_iterable]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   11,
+   11
+  ],
+  "different": [
+   6,
+   7,
+   8
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7
+  ],
+  "other": {
+   "8": "traceback one frame shorter"
+  }
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_membership]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   11,
+   11
+  ],
+  "different": [
+   6,
+   7,
+   8
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7
+  ],
+  "other": {
+   "8": "traceback one frame shorter"
+  }
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_steps]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   11,
+   11
+  ],
+  "different": [
+   6,
+   7,
+   8
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7
+  ],
+  "other": {
+   "8": "traceback one frame shorter"
+  }
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_visited]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   11,
+   11
+  ],
+  "different": [
+   6,
+   7,
+   8
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7
+  ],
+  "other": {
+   "8": "traceback one frame shorter"
+  }
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[replay_DEPENDENCY]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   10
+  ],
+  "counts": [
+   13,
+   13
+  ],
+  "different": [
+   6,
+   7
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[replay_PATH]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   10
+  ],
+  "counts": [
+   13,
+   13
+  ],
+  "different": [
+   6,
+   7
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_all_1]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   10
+  ],
+  "counts": [
+   20,
+   20
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_bare-string_1]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   20,
+   20
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_changing-label_1]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   10
+  ],
+  "counts": [
+   20,
+   20
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_empty_1]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   20,
+   20
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_first-blank_1]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   20,
+   20
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_iterator-failure_1]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   16,
+   16
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_numeric-label_1]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   20,
+   20
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_one-shot_0]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   20,
+   20
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_one-shot_1]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   10
+  ],
+  "counts": [
+   20,
+   20
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_second-blank_1]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   20,
+   20
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_second-conversion-failure_1]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [],
+  "counts": [
+   16,
+   16
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_whitespace-duplicates_1]": {
+  "absent": [],
+  "alignment": "ordered pass sites",
+  "at_limit": [
+   10
+  ],
+  "counts": [
+   20,
+   20
+  ],
+  "different": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "epoch": "e54",
+  "hex_only": [
+   6,
+   7,
+   8,
+   9
+  ]
+ }
+}
