@@ -1,5 +1,7 @@
 # Research evidence on main
 
+[S1.87 composite review](2026-12-30_87/README.md) covers 336 historical failures, instrumented replays, adverse controls and validation. Browse the [individual decisions](s187/cases.json) or [run index](2026-12-30_87/runs.md).
+
 Start with the [December findings](2026-12-29_30/README.md), [47-run index](2026-12-29_30/runs.md) or [artifact catalog](2026-12-29_30/manifest.json). Search by investigation, run, artifact name, digest or review. [Research releases](https://github.com/snoopdock/Finite_element_analysis_project/releases) hold original ZIP bytes separately from Git history.
 
 ## For future investigations
