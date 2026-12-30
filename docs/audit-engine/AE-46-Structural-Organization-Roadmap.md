@@ -3153,3 +3153,8 @@ R4 validated all 29 successors. R5 joins the remaining 1,095 cases to four repla
 ## C09-R6 applicability and interaction review
 
 R5 validated. R6 reviews 1,095 cases and prepares 857 current identities in isolation and two shared orders. Require G3.0.115 and c09-r6 on the same revision before the acceptance review. [Assessment](AE-46-S1.81-C09-R6-Applicability-and-Interactions.md). Authority remains on hold.
+
+
+## C09-R7 final decision
+
+R1–R7 review complete. Integrated C09 acceptance BLOCKED. R6 exercised 3,914 distinct IDs out of 9,818. Require fresh evidence or reviewed equivalence for remaining applicable obligations before reopening. [Assessment](AE-46-S1.82-C09-R7-Final-Decision.md). Authority remains on hold.

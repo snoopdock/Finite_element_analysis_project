@@ -2754,3 +2754,8 @@ Keep OI-10 and OI-12 open. Require an explicit rationale for retiring frozen ass
 ## C09-R6 applicability and interaction review
 
 Keep OI-10 and OI-12 open. Separate old source prerequisites from live behavior. Review order effects and unmatched assertions independently of original outcomes. [Assessment](AE-46-S1.81-C09-R6-Applicability-and-Interactions.md). Authority remains on hold.
+
+
+## C09-R7 final decision
+
+OI-11 owns wide replay, platform and native evidence including 20 changed public-service cases. OI-12 owns assertion correspondence for 1,125 structural outcomes. OI-10 retains the NetworkX timing margin and GCE memory and time work. No new timeout or adoption. [Assessment](AE-46-S1.82-C09-R7-Final-Decision.md). Authority remains on hold.

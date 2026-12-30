@@ -744,3 +744,8 @@ Manual 52664595293 passed on 20a7f5302632 including igraph 1.0.0. R5 reconciles 
 ## C09-R6 applicability and interaction review
 
 Manual 52670709518 accepted R5 on d9258d0b1ded. R6 preserves all ten C09.4 modules and adds twenty modules covering all 272 mapped controls and current integration boundaries. [Assessment](AE-46-S1.81-C09-R6-Applicability-and-Interactions.md). Authority remains on hold.
+
+
+## C09-R7 final decision
+
+52677222983 and 52677272053 validated R6 at ea35dc3bcedf. The 780 shared IDs count once. Preserve all original exceptions and six exclusions. R7 completes the review with integrated acceptance BLOCKED. [Assessment](AE-46-S1.82-C09-R7-Final-Decision.md). Authority remains on hold.
