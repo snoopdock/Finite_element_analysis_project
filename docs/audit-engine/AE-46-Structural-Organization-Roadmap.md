@@ -3143,3 +3143,8 @@ R2a passed. R3 records a blocked integrated decision pending assertion-level str
 ## C09-R4 behavioral reconciliation
 
 R3 assessment validated. R4 qualifies 29 behavioral successors under G3.0.115. Integrated acceptance remains blocked pending validation and prerequisite review. [Assessment](AE-46-S1.79-C09-R4-Behavioral-Reconciliation.md). Authority remains on hold.
+
+
+## C09-R5 prerequisite reconciliation
+
+R4 validated all 29 successors. R5 joins the remaining 1,095 cases to four replay groups and checks current traversal across 29,160 inputs. Validate with G3.0.115 before applicability and interaction review. [Assessment](AE-46-S1.80-C09-R5-Prerequisite-Reconciliation.md). Authority remains on hold.

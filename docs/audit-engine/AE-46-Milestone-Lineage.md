@@ -734,3 +734,8 @@ Manual 52585464767 and native 52585486942 passed on dispatcher 266cddd9d0e8. The
 ## C09-R4 behavioral reconciliation
 
 Manual 52591663886 passed on f70d2035a429. R4 compares four fault boundaries, six igraph cases and nineteen extension behaviors. Preserve historical outcomes. [Assessment](AE-46-S1.79-C09-R4-Behavioral-Reconciliation.md). Authority remains on hold.
+
+
+## C09-R5 prerequisite reconciliation
+
+Manual 52664595293 passed on 20a7f5302632 including igraph 1.0.0. R5 reconciles 23 prerequisite sites with the original P10 replay and current traversal evidence. [Assessment](AE-46-S1.80-C09-R5-Prerequisite-Reconciliation.md). Authority remains on hold.

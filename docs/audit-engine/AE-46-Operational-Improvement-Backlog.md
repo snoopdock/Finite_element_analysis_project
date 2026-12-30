@@ -2744,3 +2744,8 @@ Keep OI-10 and OI-12 open. Prioritize four private frame, six igraph and ninetee
 ## C09-R4 behavioral reconciliation
 
 Keep OI-10 and OI-12 open. Require 29 distinct successor traces including real igraph. Next review the 1,095 blocked prerequisite cases by source site. [Assessment](AE-46-S1.79-C09-R4-Behavioral-Reconciliation.md). Authority remains on hold.
+
+
+## C09-R5 prerequisite reconciliation
+
+Keep OI-10 and OI-12 open. Require an explicit rationale for retiring frozen assertions and common-revision interaction evidence. Historical replay supplies no current pass credit. [Assessment](AE-46-S1.80-C09-R5-Prerequisite-Reconciliation.md). Authority remains on hold.
