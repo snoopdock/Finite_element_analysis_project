@@ -3163,3 +3163,8 @@ R1–R7 review complete. Integrated C09 acceptance BLOCKED. R6 exercised 3,914 d
 ## C09-M1 environment replay
 
 Four steps cover environment replay, wider replay, assertion review and integrated decision. M1 prepares 132 recoveries, interaction replay and two bounded NetworkX trials. [Assessment](AE-46-S1.83-C09-M1-Environment-Replay.md). Authority remains on hold.
+
+
+## C09-M2 wide replay
+
+M1 environment evidence verified. NetworkX repeatability failed. M2 prepares 4,585 wide cases and separate native and NetworkX trials on the same M1 source. [Assessment](AE-46-S1.84-C09-M2-Wide-Replay.md). Authority remains on hold.

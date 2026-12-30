@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Choose C09-M1 environment replay or an earlier mode
+        description: Choose C09-M2 wide replay or an earlier mode
         required: false
         type: choice
-        default: c09-m1
-        options: [c09-m1, c09-r6, c09-r2a, c09-r2, consumers, lifecycle, boundary, assessment, adapters, session, snapshot, index, census, confirm, candidate, profile, qualification]
+        default: c09-m2
+        options: [c09-m2, c09-m1, c09-r6, c09-r2a, c09-r2, consumers, lifecycle, boundary, assessment, adapters, session, snapshot, index, census, confirm, candidate, profile, qualification]
 
 permissions:
   contents: read
@@ -155,7 +155,7 @@ env:
 
 jobs:
   graph-tool-native:
-    if: inputs.mode == 'qualification' || inputs.mode == 'c09-m1' || inputs.mode == ''
+    if: inputs.mode == 'qualification' || inputs.mode == 'c09-m1'
     name: C09.3 native / ${{ matrix.group }}
     runs-on: ubuntu-24.04
     timeout-minutes: 55
@@ -244,7 +244,7 @@ jobs:
           retention-days: 30
 
   snap-isolated-worker:
-    if: inputs.mode == 'qualification' || inputs.mode == 'c09-m1' || inputs.mode == ''
+    if: inputs.mode == 'qualification' || inputs.mode == 'c09-m1'
     name: C09.3 native / ${{ matrix.group }}
     runs-on: ubuntu-24.04
     timeout-minutes: 55
@@ -358,7 +358,7 @@ jobs:
           retention-days: 30
 
   live-public-native:
-    if: inputs.mode == 'qualification' || inputs.mode == 'c09-m1' || inputs.mode == ''
+    if: inputs.mode == 'qualification' || inputs.mode == 'c09-m1'
     name: P8.2b public native — ${{ matrix.backend }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -493,7 +493,7 @@ jobs:
           retention-days: 30
 
   snap-public-worker:
-    if: inputs.mode == 'qualification' || inputs.mode == 'c09-m1' || inputs.mode == ''
+    if: inputs.mode == 'qualification' || inputs.mode == 'c09-m1'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
@@ -615,7 +615,7 @@ jobs:
           retention-days: 30
 
   environment:
-    if: inputs.mode == 'qualification' || inputs.mode == 'c09-m1' || inputs.mode == ''
+    if: inputs.mode == 'qualification' || inputs.mode == 'c09-m1'
     name: P10.7g / ${{ matrix.group }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
@@ -730,7 +730,7 @@ jobs:
           if-no-files-found: error
 
   snap:
-    if: inputs.mode == 'qualification' || inputs.mode == 'c09-m1' || inputs.mode == ''
+    if: inputs.mode == 'qualification' || inputs.mode == 'c09-m1'
     name: P10.7h / isolated SNAP successors
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -2914,7 +2914,7 @@ jobs:
           if-no-files-found: error
 
   c09-r6-interactions:
-    if: inputs.mode == 'c09-r6' || inputs.mode == 'c09-m1' || inputs.mode == ''
+    if: inputs.mode == 'c09-r6' || inputs.mode == 'c09-m1'
     name: C09-R6 / current isolated and shared module orders
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -3048,7 +3048,7 @@ jobs:
           if-no-files-found: error
 
   c09-m1-networkx:
-    if: inputs.mode == 'c09-m1' || inputs.mode == ''
+    if: inputs.mode == 'c09-m1'
     name: C09-M1 / current NetworkX ${{ matrix.slot }}
     strategy:
       fail-fast: false
@@ -3113,4 +3113,523 @@ jobs:
         with:
           name: c09-m1-networkx-${{ matrix.slot }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
+          if-no-files-found: error
+
+  c09-m2-candidate:
+    if: inputs.mode == 'c09-m2' || inputs.mode == ''
+    name: C09-M2 / isolated NetworkX candidate ${{ matrix.seed }}
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [17, 83]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONHASHSEED: ${{ matrix.seed }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 383c47094522f21d1f62235def77b4f3ffcf3dd6
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: proposal
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /docs/audit-engine/regression-campaign/nx2-networkx.patch
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Confirm the unprofiled full repository case under the original 600 second limit
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+          cd source
+          test "$(git rev-parse HEAD)" = 383c47094522f21d1f62235def77b4f3ffcf3dd6
+          test "$(git rev-parse HEAD^{tree})" = 673ec5ebe2d53d2a48d20a1fabf677f8a10ed24e
+          git rev-parse HEAD HEAD^{tree} > ../results/source.txt
+          python -m pip install -r requirements.txt 'jsonschema>=4.20,<5'
+          python -m pip freeze --all > ../results/dependencies.txt
+          test -z "$(git status --porcelain --untracked-files=no)"
+          module=audit_engine/semantic_audit/graph/backend/networkx_traversal.py
+          export NX2_MODULE="$RUNNER_TEMP/nx2/$module"
+          mkdir -p "$(dirname "$NX2_MODULE")"
+          cp "$module" "$NX2_MODULE"
+          cp ../proposal/docs/audit-engine/regression-campaign/nx2-networkx.patch ../results/candidate.patch
+          echo "403688f37a132b71cfb39cef3e8aa853cf84d669c3268e1cf0d0ef2c5dbfd849  $module" | sha256sum -c -
+          echo "b7d10454c9141bc78c7f933bc45379537eab5f9515c88d0f6dc98a6751986d8e  ../results/candidate.patch" | sha256sum -c -
+          (cd "$RUNNER_TEMP/nx2" && git apply "$GITHUB_WORKSPACE/results/candidate.patch")
+          echo "86fb5409d538385950b1cc8611b82775de380aee6c4069643e55b60a421bb57d  $NX2_MODULE" | sha256sum -c -
+          sha256sum "$module" "$NX2_MODULE" > ../results/adapter.txt
+          cat > ../results/loader.py <<'LOADER'
+          # Execute only the candidate adapter from the temporary directory.
+          # All repository source discovery continues to see the frozen checkout.
+          import importlib.util
+          import os
+          import pathlib
+          import sys
+
+          target = "audit_engine.semantic_audit.graph.backend.networkx_traversal"
+          class Candidate:
+              @staticmethod
+              def find_spec(fullname, path=None, target=None):
+                  if fullname == "audit_engine.semantic_audit.graph.backend.networkx_traversal":
+                      return importlib.util.spec_from_file_location(fullname, os.environ["NX2_MODULE"])
+
+          if target in sys.modules:
+              raise RuntimeError("adapter already imported")
+          sys.meta_path.insert(0, Candidate)
+          from audit_engine.semantic_audit.graph.backend import networkx_traversal as loaded
+          if not pathlib.Path(loaded.__file__).samefile(os.environ["NX2_MODULE"]):
+              raise RuntimeError("wrong candidate")
+          if loaded._diagnostic_counts is not None or sys.getprofile() is not None or sys.gettrace() is not None:
+              raise RuntimeError("unexpected instrumentation")
+          LOADER
+          cat > ../results/controls.py <<'CONTROLS'
+          import json
+          import sys
+          from unittest.mock import patch
+          from audit_engine.semantic_audit.graph.backend import networkx_traversal as nx
+
+          def build(parity=True):
+              graph = nx.SemanticGraph(
+                  [nx.SemanticNode(str(i), "Module", {"nested": [True]}) for i in range(42)],
+                  [nx.SemanticEdge(str(i), str(i+1), "LINK") for i in range(39)])
+              return nx.NetworkXGraphTraversalEngine(graph, verify_parity=parity)
+
+          def counts(engine, depth):
+              calls = []
+              code = nx.NetworkXGraphTraversalEngine._assert_source_unchanged.__code__
+              before = engine.native_execution_counter_snapshot()
+              def observe(frame, event, arg):
+                  if event == "call" and frame.f_code is code:
+                      calls.append(frame.f_back.f_code.co_name)
+              previous = sys.getprofile()
+              sys.setprofile(observe)
+              try:
+                  actual = engine.walk("0", max_depth=depth)
+              finally:
+                  sys.setprofile(previous)
+              assert actual == nx.GraphTraversalEngine(engine.graph).walk("0", max_depth=depth)
+              assert engine.native_execution_counter_snapshot()["native_adjacency_lookups"] - before["native_adjacency_lookups"] == depth
+              return [len(calls), calls.count("_candidate_edges")]
+
+          def refuse(engine, exc):
+              before = engine.native_execution_counter_snapshot()
+              try:
+                  engine.walk("0", max_depth=5)
+              except exc:
+                  pass
+              else:
+                  raise AssertionError("corruption accepted")
+              after = engine.native_execution_counter_snapshot()
+              assert after["queries_failed"] == before["queries_failed"] + 1
+              assert after["queries_succeeded"] == before["queries_succeeded"]
+              assert nx._walk_scope.get() is None
+
+          engine = build()
+          measured = {depth: counts(engine, depth) for depth in (1, 4, 12, 32)}
+          assert all(pair == [7, 0] for pair in measured.values()), measured
+          assert counts(build(False), 5)[1] == 5
+          engine = build()
+          engine._p6e_witness = None
+          assert counts(engine, 5)[1] == 5
+          engine = build()
+          with patch.object(engine.adapter, "iter_adjacent_edge_occurrences", wraps=engine.adapter.iter_adjacent_edge_occurrences):
+              assert counts(engine, 5)[1] == 5
+          # Inject after entering the optimized branch. No adapter replacement.
+          for target in ("caller", "owned", "native"):
+              engine = build()
+              payload = {"caller":engine._caller_graph.nodes[-1].attributes,
+                         "owned":engine.graph.nodes[-1].attributes,
+                         "native":engine.native_graph.nodes["41"]["attributes"]}[target]
+              original = nx._unified_builder
+              reached = []
+              def inject(receiver):
+                  if receiver is engine and nx._walk_scope.get() is not None:
+                      payload["nested"][0] = 1
+                      reached.append(True)
+                  return original(receiver)
+              with patch.object(nx, "_unified_builder", inject):
+                  refuse(engine, nx.BackendProjectionError)
+              assert reached and type(payload["nested"][0]) is int
+              payload["nested"][0] = True
+              assert counts(engine, 5) == [7, 0]
+          engine = build()
+          with patch.object(nx, "_f2k6b_finish", lambda rows: []):
+              refuse(engine, nx.BackendParityError)
+          engine = build()
+          with patch.object(nx, "_unified_builder", side_effect=RuntimeError("injected")):
+              refuse(engine, RuntimeError)
+          assert counts(engine, 5) == [7, 0]
+          print(json.dumps({"depth_to_total_and_local_guards":measured, "mutation_targets":3, "fallbacks":3, "parity_refusal":True}))
+
+          CONTROLS
+          python -c "$(cat ../results/loader.py ../results/controls.py)" | tee ../results/controls.json
+          python - <<'PY'
+          import resource, json, os, pathlib, sys, xml.etree.ElementTree as ET
+          sys.path.insert(0,"docs/audit-engine/regression-campaign")
+          from run_p6_batch import run_command
+          node = "tests/semantic_graph/test_m74_full_repository_task_campaign.py::test_m74_full_repository_source_derived_task_campaign[networkx]"
+          root = pathlib.Path.cwd()
+          out = root.parent/"results"
+          cmd = [sys.executable,"-m","pytest",node]
+          collect = run_command(cmd+["--collect-only","-q"],root,out/"collection.log",180)
+          if collect["status"]!="passed" or (out/"collection.log").read_text().splitlines().count(node)!=1:
+              raise RuntimeError("unexpected selection")
+          cmd = [sys.executable, "-c", (out/"loader.py").read_text() + "\nimport runpy\nrunpy.run_module('pytest', run_name='__main__', alter_sys=True)", node]
+          result = run_command(cmd+["-o","faulthandler_timeout=60","-s","-vv","-ra","--tb=short","--durations=20",
+              "-o","junit_family=xunit1","--junitxml",str(out/"results.xml")],root,out/"execution.log",600)
+          (out/"execution.json").write_text(json.dumps(dict(result,child_peak_rss_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,case=node,dispatcher=os.environ["GITHUB_SHA"],
+              run=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"])))
+          print(result["status"])
+          import ast
+          import math
+          expected = {'backend': 'networkx', 'repository_files': 3154, 'graph_nodes': 19418, 'graph_edge_occurrences': 74899, 'structural_source': 'module:analysis.acquisition_adapter', 'structural_target': 'module:research.evidence', 'dependency_chain': ['module:analysis.acquisition_adapter', 'module:research.evidence', 'module:research.article_sectioner'], 'impact_source': 'file:analysis/acquisition_adapter.py', 'impact_owner': 'module:analysis.acquisition_adapter', 'impact_status': 'incomplete', 'impact_candidates': 61, 'native_queries_attempted': 19}
+          def confirm(result, log, xml):
+              elapsed = result["elapsed_seconds"]
+              if (result["status"] != "passed" or type(result["exit_code"]) is not int
+                      or result["exit_code"] != 0 or type(elapsed) not in (float, int)
+                      or not math.isfinite(elapsed) or not 0 < elapsed <= 600):
+                  raise RuntimeError("execution failed or outside deadline")
+              document = ET.parse(xml)
+              suite, = document.iter("testsuite")
+              if [suite.get(k) for k in ("tests","errors","failures","skipped")] != ["1","0","0","0"]:
+                  raise RuntimeError("unexpected suite totals")
+              case, = document.iter("testcase")
+              if case.get("file") != node.split("::")[0]:
+                  raise RuntimeError("unexpected source test")
+              if case.get("name") != node.split("::")[1] or any(case.find(k) is not None for k in ("skipped","error","failure")):
+                  raise RuntimeError("unexpected NetworkX outcome")
+              lines = (s.removeprefix(node).strip() for s in log.splitlines())
+              line, = [s for s in lines if s.startswith("{'backend': 'networkx'")]
+              actual = ast.literal_eval(line)
+              if json.dumps(actual,sort_keys=True) != json.dumps(expected,sort_keys=True):
+                  raise RuntimeError("frozen campaign summary changed")
+              return dict(workload=actual, seconds=elapsed, margin_seconds=round(600-elapsed,3),
+                          within_480_seconds=elapsed <= 480, seed=os.environ["PYTHONHASHSEED"],
+                          production=False, closure=False)
+          confirmation = confirm(result, (out/"execution.log").read_text(), out/"results.xml")
+          (out/"confirmation.json").write_text(json.dumps(confirmation, sort_keys=True))
+          print(confirmation)
+          PY
+      - name: Verify source and checksum evidence
+        if: always()
+        run: |
+          test -z "$(git -C source status --porcelain --untracked-files=no)"
+          cd results
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c09-m2-candidate-${{ matrix.seed }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+
+
+  c09-m2-native:
+    name: C09-M2 / isolated native ${{ matrix.route }}
+    if: inputs.mode == 'c09-m2' || inputs.mode == ''
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [graph-tool, snap]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CONDA_OVERRIDE_ARCHSPEC: x86_64
+      ROUTE: ${{ matrix.route }}
+      AE32C_SNAP_WORKER_IMAGE: ae46-gce7:ci
+      PYTHONHASHSEED: '17'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 383c47094522f21d1f62235def77b4f3ffcf3dd6
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: proposal
+          persist-credentials: false
+          sparse-checkout: docs/audit-engine
+      - uses: actions/setup-python@v5
+        if: matrix.route != 'graph-tool'
+        with:
+          python-version: '3.11'
+      - uses: mamba-org/setup-micromamba@v2
+        if: matrix.route == 'graph-tool'
+        with:
+          environment-file: source/.github/environments/e85-graph-tool.yml
+          environment-name: gce7
+          cache-environment: false
+          init-shell: bash
+      - name: Record environment and verify frozen source
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+          mkdir results
+          cd source
+          git rev-parse HEAD HEAD^{tree} > ../results/source.txt
+          test "$(git rev-parse HEAD^{tree})" = 673ec5ebe2d53d2a48d20a1fabf677f8a10ed24e
+          echo "$GITHUB_SHA" > ../results/dispatcher.txt
+          if [[ "$ROUTE" == graph-tool ]]; then
+            micromamba install -y -n gce7 -c conda-forge 'graph-tool-base=3.9=py311*_100' pip jsonschema 'cryptography>=44,<47'
+            micromamba list --explicit -n gce7 > ../results/dependencies.txt
+            test "$CONDA_OVERRIDE_ARCHSPEC" = x86_64
+            package="$(grep '/graph-tool-base-' ../results/dependencies.txt)"
+            [[ "$package" =~ ^https://conda\.anaconda\.org/conda-forge/linux-64/graph-tool-base-3\.9-py311[a-zA-Z0-9]+_100\.conda$ ]]
+            echo "$package" > ../results/graph-tool-build.txt
+            micromamba run -n gce7 python -c 'import sys;print(sys.executable)' > ../results/python.txt
+          else
+            python -m pip install -r requirements.txt 'jsonschema>=4.20,<5'
+            python -m pip freeze --all > ../results/dependencies.txt
+          fi
+      - name: Build isolated SNAP worker
+        if: matrix.route == 'snap'
+        run: |
+          set -euo pipefail
+          cd source
+          dir="$(mktemp -d)"
+          for p in .github/snap-worker/Dockerfile .github/environments/e85-snap-python39-requirements.txt tools/snap_worker.py; do
+            install -D "$p" "$dir/$p"
+          done
+          docker build --pull --file "$dir/.github/snap-worker/Dockerfile" --tag "$AE32C_SNAP_WORKER_IMAGE" "$dir"
+          image="$(docker image inspect "$AE32C_SNAP_WORKER_IMAGE" --format '{{.Id}}')"
+          [[ "$image" =~ ^sha256:[a-f0-9]{64}$ ]]
+          echo "AE32C_SNAP_WORKER_IMAGE_ID=$image" >> "$GITHUB_ENV"
+          echo "$image" > ../results/image.txt
+      - name: Verify the R2a plan and run isolated native successors
+        run: |
+          set -euo pipefail
+          if [[ "$ROUTE" == graph-tool ]]; then
+            export PATH="$(dirname "$(cat results/python.txt)"):$PATH"
+          fi
+          python -m pip install 'setuptools>=61' wheel
+          python -m pip freeze --all > results/pip-final.txt
+          export AE46_F2K6D1_BACKEND="$ROUTE"
+          export AE46_SOURCE_SHA="$(git -C source rev-parse HEAD)"
+          echo "decad4cc0f65557c0f0e5977a223acb199da3235f11ec72aefc00b69087e5a42  proposal/docs/audit-engine/AE-46-S1.77-C09-R2a-Native-Ownership.md" | sha256sum -c -
+          sed -n '/^```python$/,/^```$/p' proposal/docs/audit-engine/AE-46-S1.77-C09-R2a-Native-Ownership.md | sed '1d;$d' > results/probe.py
+          python - <<'PY'
+          import json,pathlib
+          plan=json.loads(pathlib.Path("proposal/docs/audit-engine/AE-46-S1.77-C09-R2a-Native-Ownership.json").read_bytes())["plan"]
+          plan["source"]="383c47094522f21d1f62235def77b4f3ffcf3dd6"
+          pathlib.Path("results/plan.json").write_text(json.dumps(plan,sort_keys=True,indent=2)+"\n")
+          PY
+          echo "b6d55a0fb23395a8c5728e37b41f9d4369a31bb1721627522b3b46097c581e84  results/plan.json" | sha256sum -c -
+          echo "b27a38e901c56cc3e64a8e84dfc592ee6a0e3fa9be3f7e4030f21412f0bec709  results/probe.py" | sha256sum -c -
+          trial="$RUNNER_TEMP/c09-m2-native-$ROUTE"
+          git -C source worktree add --detach "$trial" HEAD
+          trap 'git -C "$GITHUB_WORKSPACE/source" worktree remove --force "$trial"' EXIT
+          (cd "$trial" && python -B "$GITHUB_WORKSPACE/results/probe.py") 2>&1 | tee results/execution.log
+          test -z "$(git -C source status --porcelain --untracked-files=no)"
+      - name: Confirm SNAP cleanup
+        if: always() && matrix.route == 'snap' && env.AE32C_SNAP_WORKER_IMAGE_ID != ''
+        run: |
+          set -euo pipefail
+          ids="$(docker ps -aq --filter "ancestor=$AE32C_SNAP_WORKER_IMAGE_ID")"
+          if [[ -n "$ids" ]]; then
+            docker rm -f $ids
+            exit 1
+          fi
+      - name: Checksum available evidence
+        if: always()
+        run: |
+          cd results
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c09-m2-native-${{ matrix.route }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+
+
+  c09-m2-wide:
+    if: inputs.mode == 'c09-m2' || inputs.mode == ''
+    name: C09-M2 / ${{ matrix.batch }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        batch: [after, assurance-1, assurance-2, audit-1, audit-2, audit-3, before, graph-1, graph-3, igraph, root-1, root-2, root-3, scipy, structure-1, structure-2]
+    steps:
+      - name: Initialize evidence directory
+        run: mkdir -p p106-evidence
+      - name: Checkout dispatched source
+        uses: actions/checkout@v4
+        with:
+          ref: 383c47094522f21d1f62235def77b4f3ffcf3dd6
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: proposal
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /docs/audit-engine/AE-46-S1.84-C09-M2-Wide-Replay.json
+      - name: Checkout immutable AE32D candidate fixture
+        if: matrix.batch == 'audit-3'
+        uses: actions/checkout@v4
+        with:
+          ref: afcb1cba064de6f3d680f6be3085a365c6687c7b
+          path: .ae32d-candidate-source
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Checkout immutable AE32D case fixture
+        if: matrix.batch == 'audit-3'
+        uses: actions/checkout@v4
+        with:
+          ref: dd80be6e7a3e0a912beace92ce0fac446ea6ed61
+          path: .ae32d-case-source
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Checkout immutable AE32D extended fixture
+        if: matrix.batch == 'audit-3'
+        uses: actions/checkout@v4
+        with:
+          ref: c0d700c0a2599aabda8957f54e750a812ea2ef5d
+          path: .ae32d-extended-source
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify fixed source and diagnostic identities
+        shell: bash
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          {
+            test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+            test "$(git -C source rev-parse HEAD)" = "383c47094522f21d1f62235def77b4f3ffcf3dd6"
+            git -C source rev-parse HEAD 'HEAD^{tree}'
+            cd source
+            test "$(git hash-object docs/audit-engine/regression-campaign/run_p6_batch.py)" = 66c955dfe8400cc20a02a8b2363fd52b3340d701
+            test "$(git hash-object docs/audit-engine/regression-campaign/p6f5a-regression-plan.json)" = eab68af31d9096e8b2758d0e97ed604f79695ff5
+            test "$(git hash-object docs/audit-engine/regression-campaign/p6f5a-graph2-plan.json)" = 45850b2e217af3dcabc535472b21009ca7651506
+            test "$(git hash-object validation/profiles/G3.0.115.yaml)" = 8a2c6708401ef84fbcde20d124dd61367df84f76
+            cd ..
+            if [[ "$BATCH" == audit-3 ]]; then
+              test "$(git -C .ae32d-candidate-source rev-parse HEAD)" = "afcb1cba064de6f3d680f6be3085a365c6687c7b"
+              test "$(git -C .ae32d-candidate-source rev-parse 'HEAD^{tree}')" = "5c9698d05a3ca3b6ded1f8f3fad5b6a902220c6a"
+              echo "fixture_candidate_commit=$(git -C .ae32d-candidate-source rev-parse HEAD)"
+              echo "fixture_candidate_tree=$(git -C .ae32d-candidate-source rev-parse 'HEAD^{tree}')" 
+              test "$(git -C .ae32d-case-source rev-parse HEAD)" = "dd80be6e7a3e0a912beace92ce0fac446ea6ed61"
+              test "$(git -C .ae32d-case-source rev-parse 'HEAD^{tree}')" = "592378024c64b1cb3da7c91126a2d59a6e99d606"
+              echo "fixture_case_commit=$(git -C .ae32d-case-source rev-parse HEAD)"
+              echo "fixture_case_tree=$(git -C .ae32d-case-source rev-parse 'HEAD^{tree}')" 
+              test "$(git -C .ae32d-extended-source rev-parse HEAD)" = "c0d700c0a2599aabda8957f54e750a812ea2ef5d"
+              test "$(git -C .ae32d-extended-source rev-parse 'HEAD^{tree}')" = "a1ea7a4c1373851975430be417236bccae06982c"
+              echo "fixture_extended_commit=$(git -C .ae32d-extended-source rev-parse HEAD)"
+              echo "fixture_extended_tree=$(git -C .ae32d-extended-source rev-parse 'HEAD^{tree}')" 
+            fi
+          } 2>&1 | tee p106-evidence/source-verification.log
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install declared dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            python --version
+            python -m pip install -r source/requirements.txt 'jsonschema>=4.20,<5'
+            python -m pip check
+          } 2>&1 | tee p106-evidence/setup.log
+      - name: Execute source-bound batch
+        shell: bash
+        env:
+          BATCH: ${{ matrix.batch }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          test -z "${PYTEST_ADDOPTS:-}"
+          test -z "${AE32C_M74_BACKEND:-}"
+          if [[ "$BATCH" == audit-3 ]]; then
+            export AE32D_CANDIDATE_SOURCE_ROOT="$GITHUB_WORKSPACE/.ae32d-candidate-source"
+            export AE32D_CASE_SOURCE_ROOT="$GITHUB_WORKSPACE/.ae32d-case-source"
+            export AE32D_EXTENDED_SOURCE_ROOT="$GITHUB_WORKSPACE/.ae32d-extended-source"
+          fi
+          export PYTHONHASHSEED=17
+          python -m pip freeze --all > p106-evidence/dependencies.txt
+          python -B - <<'PYTHON'
+          import os,sys,json,hashlib,subprocess,xml.etree.ElementTree as ET
+          from pathlib import Path
+          root=Path("source").resolve()
+          out=Path("p106-evidence").resolve()
+          batch=os.environ["BATCH"]
+          sys.path.insert(0,str(root/"docs/audit-engine/regression-campaign"))
+          from run_p6_batch import run_command
+          def require(ok,reason):
+              if not ok:
+                  raise RuntimeError(reason)
+          def git(*args):
+              return subprocess.check_output(["git",*args],cwd=root,text=True).strip()
+          def clean():
+              require(git("rev-parse","HEAD")=="383c47094522f21d1f62235def77b4f3ffcf3dd6" and git("rev-parse","HEAD^{tree}")=="673ec5ebe2d53d2a48d20a1fabf677f8a10ed24e","source mismatch")
+              require(not git("status","--porcelain","--untracked-files=no"),"tracked change")
+          clean()
+          plan=json.loads(Path("proposal/docs/audit-engine/AE-46-S1.84-C09-M2-Wide-Replay.json").read_bytes())["batches"]
+          require(hashlib.sha256(json.dumps(plan,sort_keys=True).encode()).hexdigest()=="efe81bdc873ca525625c280ae0ba52aba42f24d171e805402065dd860976714a","batch plan changed")
+          ids=plan[batch]
+          (out/"ids.json").write_text(json.dumps(ids))
+          report=dict(batch=batch,source=git("rev-parse","HEAD"),tree=git("rev-parse","HEAD^{tree}"),dispatcher=os.environ["GITHUB_SHA"],
+                      run=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],planned=len(ids),status="blocked")
+          driver="""import json,sys,pytest,pathlib
+          out=pathlib.Path(sys.argv[1])
+          phase=sys.argv[2]
+          ids=json.loads((out/'ids.json').read_text())
+          class Trace:
+              def pytest_collection_finish(self,session):
+                  actual=[item.nodeid for item in session.items]
+                  (out/(phase+'.json')).write_text(json.dumps(actual))
+                  if sorted(actual)!=ids or len(ids)!=len(set(ids)):
+                      pytest.exit('identity drift',returncode=5)
+              def pytest_runtest_logstart(self,nodeid,location):
+                  with (out/'starts.jsonl').open('a') as f:
+                      print(json.dumps(nodeid),file=f)
+          raise SystemExit(pytest.main(ids+sys.argv[3:],plugins=[Trace()]))"""
+          def run(phase,args,deadline):
+              result=run_command([sys.executable,"-c",driver,str(out),phase,*args],root,out/(phase+".log"),deadline)
+              report[phase]={k:result[k] for k in ("elapsed_seconds","status","exit_code")}
+              require(result["status"]=="passed",phase+" "+result["status"])
+              require(sorted(json.loads((out/(phase+".json")).read_bytes()))==ids,"selection")
+              clean()
+          def pair(node):
+              left,br,par=node.partition("[")
+              path,*classes,name=left.split("::")
+              return ".".join([path[:-3].replace("/",".")]+classes),name+br+par
+          try:
+              run("collection",["--collect-only","-q"],180)
+              run("execution",["-vv","-ra","--tb=short","--durations=20","-o","junit_family=xunit1","--junitxml",str(out/"results.xml")],600 if batch in ("igraph","scipy") else 1500)
+              starts=[json.loads(line) for line in (out/"starts.jsonl").read_text().splitlines()]
+              require(starts==json.loads((out/"execution.json").read_bytes())==json.loads((out/"collection.json").read_bytes()),"execution order")
+              xml=ET.parse(out/"results.xml")
+              require(not any(list(xml.iter(tag)) for tag in ("failure","error","skipped")),"non-pass")
+              require([(e.get("classname"),e.get("name")) for e in xml.iter("testcase")]==[pair(n) for n in starts],"JUnit identities")
+              report["status"]="passed"
+          finally:
+              (out/"receipt.json").write_text(json.dumps(report,sort_keys=True))
+              print(report)
+              clean()
+          PYTHON
+      - name: Preserve partial evidence
+        if: always()
+        run: |
+          cd p106-evidence
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c09-m2-wide-${{ matrix.batch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: p106-evidence/
           if-no-files-found: error

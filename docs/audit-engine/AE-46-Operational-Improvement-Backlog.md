@@ -2764,3 +2764,8 @@ OI-11 owns wide replay, platform and native evidence including 20 changed public
 ## C09-M1 environment replay
 
 OI-11 requires full ID matching across 152 route executions. OI-10 retains the 480-second robustness criterion separately from the 600-second limit. OI-12 remains open for M3. [Assessment](AE-46-S1.83-C09-M1-Environment-Replay.md). Authority remains on hold.
+
+
+## C09-M2 wide replay
+
+OI-10 remains open after 588.807 seconds and a timeout. Preserve the 600-second limit. OI-11 recovered 132 identities. Recheck the 52 native predecessors separately and retain three SNAP successors and six exclusions without original pass credit. [Assessment](AE-46-S1.84-C09-M2-Wide-Replay.md). Authority remains on hold.

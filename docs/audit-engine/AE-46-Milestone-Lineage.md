@@ -754,3 +754,8 @@ Manual 52670709518 accepted R5 on d9258d0b1ded. R6 preserves all ten C09.4 modul
 ## C09-M1 environment replay
 
 Manual 52683389611 confirmed the R7 blocked decision at 0e6f61e621f9. M1 requires G3.0.115 and c09-m1 on the same commit. [Assessment](AE-46-S1.83-C09-M1-Environment-Replay.md). Authority remains on hold.
+
+
+## C09-M2 wide replay
+
+Manual 52686837351 and supplement 52686786011 assessed 383c47094522. M2 preserves the timeout and separates isolated correction trials from original results. [Assessment](AE-46-S1.84-C09-M2-Wide-Replay.md). Authority remains on hold.
