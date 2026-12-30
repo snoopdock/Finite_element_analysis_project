@@ -2769,3 +2769,8 @@ OI-11 requires full ID matching across 152 route executions. OI-10 retains the 4
 ## C09-M2 wide replay
 
 OI-10 remains open after 588.807 seconds and a timeout. Preserve the 600-second limit. OI-11 recovered 132 identities. Recheck the 52 native predecessors separately and retain three SNAP successors and six exclusions without original pass credit. [Assessment](AE-46-S1.84-C09-M2-Wide-Replay.md). Authority remains on hold.
+
+
+## C09-M3 assertion correspondence
+
+OI-11 records 4,585 exact passes and separate transformed native probes. OI-10 retains the 29 ms minimum isolated margin. OI-12 retains unmatched assertions, composite procedures and wheel identity. [Assessment](AE-46-S1.85-C09-M3-Assertion-Correspondence.md). Authority remains on hold.

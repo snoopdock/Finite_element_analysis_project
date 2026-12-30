@@ -759,3 +759,8 @@ Manual 52683389611 confirmed the R7 blocked decision at 0e6f61e621f9. M1 require
 ## C09-M2 wide replay
 
 Manual 52686837351 and supplement 52686786011 assessed 383c47094522. M2 preserves the timeout and separates isolated correction trials from original results. [Assessment](AE-46-S1.84-C09-M2-Wide-Replay.md). Authority remains on hold.
+
+
+## C09-M3 assertion correspondence
+
+Manual 52691548994 validated f6099e392525. Supplement 52691597094 used source 383c47094522. Both isolated trials met 480 seconds. The production timeout remains unresolved. [Assessment](AE-46-S1.85-C09-M3-Assertion-Correspondence.md). Authority remains on hold.

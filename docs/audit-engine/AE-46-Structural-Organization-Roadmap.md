@@ -3168,3 +3168,8 @@ Four steps cover environment replay, wider replay, assertion review and integrat
 ## C09-M2 wide replay
 
 M1 environment evidence verified. NetworkX repeatability failed. M2 prepares 4,585 wide cases and separate native and NetworkX trials on the same M1 source. [Assessment](AE-46-S1.84-C09-M2-Wide-Replay.md). Authority remains on hold.
+
+
+## C09-M3 assertion correspondence
+
+M2 passed all 20 jobs. M3 maps 1,125 structural IDs to source checks, exercises 13 faults and replays 24 operational probes. M4 remains the decision point. [Assessment](AE-46-S1.85-C09-M3-Assertion-Correspondence.md). Authority remains on hold.
