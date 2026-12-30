@@ -1,0 +1,44 @@
+{
+  "authority": "HOLD",
+  "credit": 0,
+  "decision": "BLOCKED",
+  "entry": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "86b64f599c06da49f81e69a2cc53d224c0f3002b",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "bd1a24a2c6499d972cb35c7a3cc87675aaf6c184",
+    "docs/audit-engine/AE-46-S1.87-OI12-Assertion-Correspondence-Entry.md": "bf7ffb6532e415bcb1919715880e8e3cd9f0af84",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "1113bae9b07fabfb3b80974f90654e2a4ff1cc2b"
+  },
+  "files": {
+    "docs/audit-engine/AE-46-S1.87-OI12-Assertion-Correspondence-Entry.md": "bf7ffb6532e415bcb1919715880e8e3cd9f0af84",
+    "docs/audit-engine/AE-46-S1.87-OI12-Composite-Review.md": "3054511c31e4028e4d0c8625f1456efc408a46e3"
+  },
+  "observer_sha256": "72651a2cba7a2401cdbcfb07f516be58c44a31aeb835e47266b80b7b60e4f0f7",
+  "originals": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "b7b9b5a5e7a4b77e65c90085ba91112683080a72",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "3295d860a973657ac3e24431d15c3be5f618f977",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "6876e3930c471245178883a6c1c5ae0a17926960",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "a6bd27d6c19942c96b73556d17b05f3f55566695"
+  },
+  "prefixes": {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": [
+      95673,
+      "5ec638c2ad1f549d93c73bde675c9110055c41e1f9ce7c8e0f3078adb1a3869a",
+      "320fa551987241ee06430344ed43a95b809d2d67259bdf7c853a732ac445326c",
+      97023
+    ],
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": [
+      796495,
+      "e85978da0debeaf050a0bfff9a551250531f31cc70defeed33e44962823fa789",
+      "320fa551987241ee06430344ed43a95b809d2d67259bdf7c853a732ac445326c",
+      797845
+    ],
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": [
+      618006,
+      "6317109a8634d09bf0962de3e2b48fee6cb80c363a54dfad54d06c50cc4b3a09",
+      "320fa551987241ee06430344ed43a95b809d2d67259bdf7c853a732ac445326c",
+      619356
+    ]
+  },
+  "schema": "ae46/s187/v1",
+  "tree": "3299542cb1a689eaf4ea1c08d228185ec4098e55"
+}
