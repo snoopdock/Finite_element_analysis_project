@@ -2774,3 +2774,8 @@ OI-10 remains open after 588.807 seconds and a timeout. Preserve the 600-second 
 ## C09-M3 assertion correspondence
 
 OI-11 records 4,585 exact passes and separate transformed native probes. OI-10 retains the 29 ms minimum isolated margin. OI-12 retains unmatched assertions, composite procedures and wheel identity. [Assessment](AE-46-S1.85-C09-M3-Assertion-Correspondence.md). Authority remains on hold.
+
+
+## C09-M4 integrated decision
+
+OI-10 retains the NetworkX timeout and quadratic chain path references. OI-11 retains 52 transformed native and 3 SNAP host obligations. OI-12 retains 1,125 structural dispositions, including 336 composite cases. Reopen with specific evidence changes. [Assessment](AE-46-S1.86-C09-M4-Integrated-Decision.md). Authority remains on hold.

@@ -764,3 +764,8 @@ Manual 52686837351 and supplement 52686786011 assessed 383c47094522. M2 preserve
 ## C09-M3 assertion correspondence
 
 Manual 52691548994 validated f6099e392525. Supplement 52691597094 used source 383c47094522. Both isolated trials met 480 seconds. The production timeout remains unresolved. [Assessment](AE-46-S1.85-C09-M3-Assertion-Correspondence.md). Authority remains on hold.
+
+
+## C09-M4 integrated decision
+
+Manual 52723647804 validated edc3b74d7654, including 13 detected faults and 24 completed source probes. M4 preserves original execution credit on 383c47094522 and records a blocked decision. [Assessment](AE-46-S1.86-C09-M4-Integrated-Decision.md). Authority remains on hold.

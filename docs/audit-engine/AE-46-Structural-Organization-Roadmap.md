@@ -3173,3 +3173,8 @@ M1 environment evidence verified. NetworkX repeatability failed. M2 prepares 4,5
 ## C09-M3 assertion correspondence
 
 M2 passed all 20 jobs. M3 maps 1,125 structural IDs to source checks, exercises 13 faults and replays 24 operational probes. M4 remains the decision point. [Assessment](AE-46-S1.85-C09-M3-Assertion-Correspondence.md). Authority remains on hold.
+
+
+## C09-M4 integrated decision
+
+M1–M4 review complete. Integrated acceptance BLOCKED. Of 9,818 IDs, 8,631 have clean original outcomes, 6 are excluded and 1,181 require further evidence. No automatic follow-on series. [Assessment](AE-46-S1.86-C09-M4-Integrated-Decision.md). Authority remains on hold.
