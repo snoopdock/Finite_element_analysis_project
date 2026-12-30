@@ -57,12 +57,12 @@ def main():
         assert w._binding_policy(engine)
         controls=[]
         for name in ('walk','_build_adjacency','_candidate_edges','context_edges'):
-            bound=getattr(engine,name)
-            with patch.object(engine,name,bound):
+            bound=getattr(engine,name,None)
+            with patch.object(engine,name,bound,create=True):
                 assert not w._binding_policy(engine)
                 assert c.obs.call(engine,case)==before
             assert w._binding_policy(engine)
-            controls.append(name)
+            controls.append(name if bound is not None else "added "+name)
         for owner in type(engine).__mro__:
             if owner not in w._binding_policy.expected:
                 continue
