@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Choose C09-R2a, C09-R2, GCE-A3 consumers or a prior mode
+        description: Choose C09-R6 interactions or an earlier mode
         required: false
         type: choice
-        default: c09-r2a
-        options: [c09-r2a, c09-r2, consumers, lifecycle, boundary, assessment, adapters, session, snapshot, index, census, confirm, candidate, profile, qualification]
+        default: c09-r6
+        options: [c09-r6, c09-r2a, c09-r2, consumers, lifecycle, boundary, assessment, adapters, session, snapshot, index, census, confirm, candidate, profile, qualification]
 
 permissions:
   contents: read
@@ -2797,7 +2797,7 @@ jobs:
 
   c09-r2a-native:
     name: C09-R2a / native ${{ matrix.route }}
-    if: inputs.mode == 'c09-r2a' || inputs.mode == ''
+    if: inputs.mode == 'c09-r2a'
     strategy:
       fail-fast: false
       matrix:
@@ -2910,5 +2910,139 @@ jobs:
         if: always()
         with:
           name: c09-r2a-${{ matrix.route }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+
+  c09-r6-interactions:
+    if: inputs.mode == 'c09-r6' || inputs.mode == ''
+    name: C09-R6 / current isolated and shared module orders
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONHASHSEED: '17'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Record revision and environment
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$GITHUB_REF" = refs/heads/stage1/section-uuids
+          test "$(git -C source rev-parse HEAD)" = "$GITHUB_SHA"
+          git -C source rev-parse HEAD 'HEAD^{tree}' > results/source.txt
+          python -m pip install -r source/requirements.txt 'jsonschema>=4.20,<5' 'setuptools>=61' wheel
+          python -m pip freeze --all > results/dependencies.txt
+      - name: Compare execution traces and JUnit outcomes
+        working-directory: source
+        run: |
+          python -B - <<'PY'
+          import os, json, hashlib, subprocess, sys
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          root = Path.cwd()
+          out = root.parent / "results"
+          def digest(data):
+              return hashlib.sha256(json.dumps(data,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+
+          def require(ok, label):
+              if not ok:
+                  raise RuntimeError(label)
+
+          def git(*args):
+              return subprocess.check_output(["git",*args],text=True).strip()
+
+          def clean():
+              require(git("rev-parse","HEAD") == source and git("rev-parse","HEAD^{tree}") == tree,"source changed")
+              require(not git("status","--porcelain","--untracked-files=no"),"tracked changes")
+
+          worker = """
+          import json, os, sys, pytest
+          from pathlib import Path
+          trace = Path(sys.argv[1])
+          start = Path.cwd()
+          seen = []
+          class Observer:
+              def pytest_runtest_logstart(self, nodeid, location):
+                  if Path.cwd() != start:
+                      raise RuntimeError("working directory drift before "+nodeid)
+                  seen.append(nodeid)
+          code = pytest.main(sys.argv[2:],plugins=[Observer()])
+          trace.write_text(json.dumps(seen))
+          if Path.cwd() != start:
+              raise RuntimeError("working directory drift at exit")
+          raise SystemExit(code)
+          """
+
+          def verify(paths,started,xml,plan):
+              owners = [n.split("::",1)[0] for n in started]
+              blocks = [p for i,p in enumerate(owners) if i == 0 or owners[i-1] != p]
+              require(blocks == paths,"wrong module order or interleaved modules")
+              expected = [n for p in paths for n in plan["ids"][p]]
+              require(len(set(started)) == len(started) and sorted(started) == sorted(expected),"test identity drift")
+              require(not any(list(xml.iter(tag)) for tag in ("skipped","failure","error")),"non-pass JUnit")
+              pairs = [(x.get("classname"),x.get("name")) for x in xml.iter("testcase")]
+              wanted = []
+              for node in expected:
+                  p,*classes,name = node.split("::")
+                  wanted.append((".".join([p[:-3].replace("/",".")]+classes),name))
+              require(sorted(pairs) == sorted(wanted),"JUnit identity drift")
+              return dict(order=blocks,count=len(started),identities=digest(sorted(expected)),sequence=digest(started))
+
+          def run(label,paths):
+              trace = out/(label+".json")
+              xml = out/(label+".xml")
+              args = [sys.executable,"-B","-c",worker,str(trace),"-q","--tb=short","-p","no:cacheprovider",
+                      "-o","junit_family=xunit1","--junitxml",str(xml),*paths]
+              clean()
+              with (out/(label+".log")).open("wb") as stream:
+                  status = subprocess.run(args,stdout=stream,stderr=subprocess.STDOUT,timeout=600)
+              clean()
+              if status.returncode:
+                  print((out/(label+".log")).read_text(errors="replace")[-3500:])
+                  raise RuntimeError(label+" failed")
+              started = json.loads(trace.read_bytes())
+              summary[label] = verify(paths,started,ET.parse(xml),plan)
+              (out/"observations.json").write_text(json.dumps(summary,sort_keys=True))
+              print(label,len(started),"passed",flush=True)
+              return started
+
+          source = os.environ["GITHUB_SHA"]
+          tree = git("rev-parse","HEAD^{tree}")
+          clean()
+          plan = json.loads(Path("docs/audit-engine/AE-46-S1.81-C09-R6-Applicability-and-Interactions.json").read_bytes())["plan"]
+          require(digest(plan) == "2736048c3f5d72d327bae0ea1060cda03187b9bc690d2253425444161618fff1","plan changed")
+          (out/"plan.json").write_text(json.dumps(plan,sort_keys=True))
+          modules = plan["modules"]
+          require(len(set(modules)) == len(modules) == 30,"module count")
+          for path in modules:
+              require(git("rev-parse","HEAD:"+path) == plan["blobs"][path],path)
+          summary = {}
+          isolated = {p:run("isolated-%02d"%i,[p]) for i,p in enumerate(modules)}
+          for label,order in (("forward",modules),("reverse",modules[::-1])):
+              sequence = run(label,order)
+              require(sequence == [n for p in order for n in isolated[p]],"within-module order drift")
+          require(len(summary) == 32 and sum(v["count"] for v in summary.values()) == 2571,"campaign size")
+          clean()
+          (out/"receipt.json").write_text(json.dumps(dict(run=os.environ["GITHUB_RUN_ID"],
+              attempt=os.environ["GITHUB_RUN_ATTEMPT"],source=source,tree=tree,plan=digest(plan),
+              observations=digest(summary),unique=857,executions=2571,closure=False,production=False),sort_keys=True))
+          PY
+      - name: Checksum available evidence
+        if: always()
+        run: |
+          cd results
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c09-r6-interactions-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: error

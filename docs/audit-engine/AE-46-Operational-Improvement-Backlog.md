@@ -2749,3 +2749,8 @@ Keep OI-10 and OI-12 open. Require 29 distinct successor traces including real i
 ## C09-R5 prerequisite reconciliation
 
 Keep OI-10 and OI-12 open. Require an explicit rationale for retiring frozen assertions and common-revision interaction evidence. Historical replay supplies no current pass credit. [Assessment](AE-46-S1.80-C09-R5-Prerequisite-Reconciliation.md). Authority remains on hold.
+
+
+## C09-R6 applicability and interaction review
+
+Keep OI-10 and OI-12 open. Separate old source prerequisites from live behavior. Review order effects and unmatched assertions independently of original outcomes. [Assessment](AE-46-S1.81-C09-R6-Applicability-and-Interactions.md). Authority remains on hold.

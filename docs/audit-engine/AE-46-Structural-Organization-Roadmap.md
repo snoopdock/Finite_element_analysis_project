@@ -3148,3 +3148,8 @@ R3 assessment validated. R4 qualifies 29 behavioral successors under G3.0.115. I
 ## C09-R5 prerequisite reconciliation
 
 R4 validated all 29 successors. R5 joins the remaining 1,095 cases to four replay groups and checks current traversal across 29,160 inputs. Validate with G3.0.115 before applicability and interaction review. [Assessment](AE-46-S1.80-C09-R5-Prerequisite-Reconciliation.md). Authority remains on hold.
+
+
+## C09-R6 applicability and interaction review
+
+R5 validated. R6 reviews 1,095 cases and prepares 857 current identities in isolation and two shared orders. Require G3.0.115 and c09-r6 on the same revision before the acceptance review. [Assessment](AE-46-S1.81-C09-R6-Applicability-and-Interactions.md). Authority remains on hold.

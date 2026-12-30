@@ -739,3 +739,8 @@ Manual 52591663886 passed on f70d2035a429. R4 compares four fault boundaries, si
 ## C09-R5 prerequisite reconciliation
 
 Manual 52664595293 passed on 20a7f5302632 including igraph 1.0.0. R5 reconciles 23 prerequisite sites with the original P10 replay and current traversal evidence. [Assessment](AE-46-S1.80-C09-R5-Prerequisite-Reconciliation.md). Authority remains on hold.
+
+
+## C09-R6 applicability and interaction review
+
+Manual 52670709518 accepted R5 on d9258d0b1ded. R6 preserves all ten C09.4 modules and adds twenty modules covering all 272 mapped controls and current integration boundaries. [Assessment](AE-46-S1.81-C09-R6-Applicability-and-Interactions.md). Authority remains on hold.
