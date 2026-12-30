@@ -1,0 +1,74 @@
+name: S1.87 split publication recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/s187-recover.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          ref: 7bc0961fbb92ae975de4c3acca74195460813baa
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: engine
+          ref: 87564233c3b00b85cb99b7ce4266799a60bf1c4b
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch digest-pinned original job artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18252366535/zip" > original.zip
+          echo "02cd1dbe4e2438d27b6238b653c6eddfea1f674006216a0a97a39897b29fc2e4  original.zip" | sha256sum -c -
+          unzip -q original.zip -d original
+      - name: Verify original, separate a copy and verify the derived report
+        run: |
+          set -euo pipefail
+          python -m pip install 'jsonschema>=4.20,<5'
+          verify_report() {
+            python engine/tools/verify_validation_evidence.py --evidence-dir "$1" --require-pass \
+              --repository source --engine-repository engine --expected-branch stage1/section-uuids \
+              --expected-run-id 52774154792 --expected-run-attempt 1 --require-engine-tests
+          }
+          verify_report original
+          cp -r original derived
+          PYTHONPATH=engine/tools python - <<'PY'
+          import json, pathlib, validation_registry_runner as runner
+          root=pathlib.Path('derived')
+          d=json.loads((root/'validation_report.json').read_bytes())
+          assert d['schema_version']=='1.1' and d['profile_id']=='G3.0.115'
+          t=d['results']['targeted']
+          assert t['counts']==dict(tests=3837,errors=0,failures=0,skipped=0)
+          xml=root/'targeted.xml'
+          meta=runner.layout.separate_file(xml,'targeted')
+          assert meta['original_xml']['sha256']==t['junit']['sha256']
+          assert runner.junit_counts(xml)==t['counts']
+          t['investigation_evidence']=meta
+          t['junit']=runner.file_record(xml,root)
+          d['schema_version']='1.2'
+          runner.emit_report(d,root)
+          PY
+          verify_report derived
+      - name: Publish derived bundle and independently verify catalog
+        run: |
+          set -euo pipefail
+          python engine/tools/publish_split_validation_evidence.py --evidence-dir derived --store-dir bundles
+          python engine/tools/validation_catalog.py build --evidence-dir derived
+          python engine/tools/validation_catalog.py verify --evidence-dir derived
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s187-derived-split-${{ github.run_id }}-${{ github.run_attempt }}
+          path: derived/
+          if-no-files-found: error
+          retention-days: 30

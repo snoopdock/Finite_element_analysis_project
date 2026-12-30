@@ -119,7 +119,7 @@ jobs:
           TARGET_BRANCH: stage1/section-uuids
           TARGET_PROFILE: G3.0.115
           REGRESSION_MODE: profile
-          SEPARATE_EVIDENCE: false
+          SEPARATE_EVIDENCE: true
         run: |
           set -euo pipefail
           args=()
@@ -160,7 +160,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ "false" = "true" ]; then
+          if [ "true" = "true" ]; then
             python validation-engine/tools/publish_split_validation_evidence.py \
               --evidence-dir validation-artifacts --store-dir validation-bundles
           else
