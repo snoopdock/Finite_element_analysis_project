@@ -3188,3 +3188,11 @@ M1–M4 review complete. Integrated acceptance BLOCKED. Of 9,818 IDs, 8,631 have
 ## S1.87 composite review
 
 [Observer and inventory](AE-46-S1.87-OI12-Composite-Review.md). Preserve the 336 original failures. The historical comparison and current probes have separate receipts. C09 BLOCKED. OI-10, OI-11 and OI-12 OPEN. Authority HOLD.
+
+## S1.88 historical predicate separation and equivalence qualification
+
+[Research record](https://github.com/snoopdock/Finite_element_analysis_project/tree/096e532516c2c97f02a40c5ed66f4ec9806056a6/docs/research/experimental-evidence/2026-12-30_88) · [Verified archive](https://github.com/snoopdock/Finite_element_analysis_project/releases/tag/research-2026-12-30_88)
+
+The review covers 336 historical IDs on 7bc0961fbb92. The current inner probe recorded 212 passes and 54 failures, with 70 cases outside its selection. All 54 failures occur in the 62 paired receiver cases. Forwarding changes trust and token availability. Preserve all failures. The separate 153 identity probes agree on recorded payloads except for variant ID and 12 source locations. The prior 18 fault discrepancies isolate to indexed source fields. One FIFO mutation diagnostic differs by a generator address.
+
+Full wrapper equivalence remains unproved. Keep source identity, installation and behavioral evidence separate. Next examine the 51 remaining producer passes and 62 paired controls without replacing registered methods, then qualify sensitivity, E and mutation coverage separately. No historical credit. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.

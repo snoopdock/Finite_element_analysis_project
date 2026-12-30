@@ -3765,7 +3765,24 @@ OI10_GCE_DOC = 'docs/audit-engine/AE-46-Operational-Improvement-Backlog.md'
 OI10_GCE_ORIGINALS = {'tests/structural_organization/test_f2b6_cumulative_extraction_gate.py': 'feaec6b69d88624066fbef8caedf35f76541cff8', 'docs/audit-engine/AE-46-Operational-Improvement-Backlog.md': 'a199b7c714cc75a3bdd4282797e348962b9e391d'}
 
 
+S88_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "206d654494245fa63ad5e0601196b88cbe2f2ce6",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "63b02681335c5a735c322cd350e55128c43b615e",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "10d7215fddce36c599e2403f692587f4a86bd26b",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "30a141cee5f11c4ebbe483269f4e3858fb6fab52"
+}
+S88_TAIL = "\n## S1.88 historical predicate separation and equivalence qualification\n\n[Research record](https://github.com/snoopdock/Finite_element_analysis_project/tree/096e532516c2c97f02a40c5ed66f4ec9806056a6/docs/research/experimental-evidence/2026-12-30_88) · [Verified archive](https://github.com/snoopdock/Finite_element_analysis_project/releases/tag/research-2026-12-30_88)\n\nThe review covers 336 historical IDs on 7bc0961fbb92. The current inner probe recorded 212 passes and 54 failures, with 70 cases outside its selection. All 54 failures occur in the 62 paired receiver cases. Forwarding changes trust and token availability. Preserve all failures. The separate 153 identity probes agree on recorded payloads except for variant ID and 12 source locations. The prior 18 fault discrepancies isolate to indexed source fields. One FIFO mutation diagnostic differs by a generator address.\n\nFull wrapper equivalence remains unproved. Keep source identity, installation and behavioral evidence separate. Next examine the 51 remaining producer passes and 62 paired controls without replacing registered methods, then qualify sensitivity, E and mutation coverage separately. No historical credit. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n".encode()
+S88_TREE = '4a29109c227bbb7d47971fba24dfab357166fbbf'
+
+
+def s88_predecessor_rows(rows):
+    restored = restore_rows(rows, S88_ORIGINALS, set())
+    assert git_tree(restored) == S88_TREE
+    return restored
+
+
 def s87_predecessor_rows(rows):
+    rows = s88_predecessor_rows(rows)
     assert dict((p,h) for p,_,h in rows)[S87_MANIFEST] == S87_BLOB
     restored = restore_rows(rows,S87_ORIGINALS,S87_ADDITIONS)
     assert len(restored) == 3232 and git_tree(restored) == "3299542cb1a689eaf4ea1c08d228185ec4098e55"
@@ -3787,6 +3804,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S88_TAIL)
+    raw = raw[:-len(S88_TAIL)]
+    assert blob_id(raw) == S88_ORIGINALS[path]
     assert hashlib.sha256(raw[n:]).hexdigest() == tail
     assert blob_id(raw[:n]) == S87_ORIGINALS[path]
     assert blob_id(raw[:cut]) == s87_manifest()["entry"][path]
@@ -18574,5 +18594,19 @@ def s87_review(rows, record):
         assert r5["cases"][i][0]==site[0]
         assert r5["cases"][i][2]==("e46" if "test_qualified_prior_control" in i else "e54")
     assert m["credit"]==0 and m["decision"]=="BLOCKED" and m["authority"]=="HOLD"
+    # Rebuild the partition from historical IDs. Execution evidence stays on main.
+    omitted = {i for i in selected if i.endswith("-E]") or "[mutation_" in i}
+    paired = {i for i in selected if i.split("[",1)[1].startswith(
+        ("p6_", "native_", "igraph_", "alias_", "trusted_alias"))
+        and "[native_legacy" not in i and "comparative_feasibility" not in i}
+    identity = {i for i in selected if i not in omitted and "unified_producer" not in i
+                and "[alias_" not in i and "[p6_" not in i}
+    remaining = set(selected) - omitted - paired - identity
+    assert list(map(len,(omitted,paired,identity,remaining))) == [70,62,153,51]
+    assert all("unified_producer" in i for i in remaining)
+    record("s88_review",json.dumps(dict(predecessor=S88_TREE,
+        report_sha256="30ff2fafacd332dd3b5a664860f8ab9bcae423d4eb577e16e9b1ba5d05d20ed7",
+        omitted=len(omitted),paired=len(paired),identity=len(identity),remaining=len(remaining),
+        inventory_only=True,credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s87_review",json.dumps(dict(ids=len(selected),remaining=789,
         inventory=c09_1_digest(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
