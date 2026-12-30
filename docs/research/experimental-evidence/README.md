@@ -1,0 +1,15 @@
+# Research evidence on main
+
+Start with the [December findings](2026-12-29_30/README.md), [47-run index](2026-12-29_30/runs.md) or [artifact catalog](2026-12-29_30/manifest.json). Search by investigation, run, artifact name, digest or review. [Research releases](https://github.com/snoopdock/Finite_element_analysis_project/releases) hold original ZIP bytes separately from Git history.
+
+## For future investigations
+
+Keep each batch under this directory on main. Keep development on its working branch. Save results even when adoption is deferred or rejected. Include the tested revision, hypotheses, scope, measurements, adverse results, decision, reusable checks and conditions that justify another experiment. Pin links to the procedures and experimental patches. Include local-only results in reviewed project files before the workspace expires.
+
+For Actions results, create a dated directory using digits, underscores and hyphens. Supply README.md, runs.md and manifest.json following the December example. Use the GitHub artifact ID, size and digest, preserve all run references and store identical payloads once. Review public suitability before dispatch. Run **Preserve research evidence** on main with the new directory name before the originals expire. Only the initial December manifest has a push trigger. The workflow accepts GitHub Actions ZIPs in this repository. It inspects nested files without running them and rejects unrecognized types or selected sensitive patterns. Automated checks cannot guarantee absence of private data.
+
+A manifest records intended custody. Confirm the published prerelease and compare its assets to SHA256SUMS before relying on preservation. If an upload stops, inspect the draft and retain the original sources. Never overwrite a published batch. Use a new batch for corrections with links to the earlier decision.
+
+## Retrieval and reuse
+
+Find the artifact in the catalog. Select the corresponding group ZIP and read the member named by its numeric artifact ID with the .zip extension. Compare its SHA-256 to the committed manifest. The workflow head can identify a dispatcher. Use the original receipt to identify the tested checkout, runtime, fixtures, parameters and limits. Preserve original failures, exclusions and timeouts. Reuse unchanged observations within their scope. Recheck affected behavior when dependencies, inputs, execution order, source or assumptions change. A successful archive confers no test credit.

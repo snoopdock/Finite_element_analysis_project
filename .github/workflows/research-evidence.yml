@@ -1,0 +1,39 @@
+name: Preserve research evidence
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/research/experimental-evidence/2026-12-29_30/manifest.json
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: Reviewed batch directory on main
+        required: true
+        default: '2026-12-29_30'
+        type: string
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: preserve-research-evidence
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/research/experimental-evidence
+      - name: Check archive controls
+        working-directory: docs/research/experimental-evidence
+        run: python3 -m unittest -v test_preserve
+      - name: Verify originals, package and publish evidence
+        working-directory: docs/research/experimental-evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BATCH: ${{ inputs.batch || '2026-12-29_30' }}
+        run: python3 preserve.py "$BATCH"
