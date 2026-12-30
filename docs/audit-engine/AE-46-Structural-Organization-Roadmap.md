@@ -3158,3 +3158,8 @@ R5 validated. R6 reviews 1,095 cases and prepares 857 current identities in isol
 ## C09-R7 final decision
 
 R1–R7 review complete. Integrated C09 acceptance BLOCKED. R6 exercised 3,914 distinct IDs out of 9,818. Require fresh evidence or reviewed equivalence for remaining applicable obligations before reopening. [Assessment](AE-46-S1.82-C09-R7-Final-Decision.md). Authority remains on hold.
+
+
+## C09-M1 environment replay
+
+Four steps cover environment replay, wider replay, assertion review and integrated decision. M1 prepares 132 recoveries, interaction replay and two bounded NetworkX trials. [Assessment](AE-46-S1.83-C09-M1-Environment-Replay.md). Authority remains on hold.

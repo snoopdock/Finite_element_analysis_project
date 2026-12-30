@@ -749,3 +749,8 @@ Manual 52670709518 accepted R5 on d9258d0b1ded. R6 preserves all ten C09.4 modul
 ## C09-R7 final decision
 
 52677222983 and 52677272053 validated R6 at ea35dc3bcedf. The 780 shared IDs count once. Preserve all original exceptions and six exclusions. R7 completes the review with integrated acceptance BLOCKED. [Assessment](AE-46-S1.82-C09-R7-Final-Decision.md). Authority remains on hold.
+
+
+## C09-M1 environment replay
+
+Manual 52683389611 confirmed the R7 blocked decision at 0e6f61e621f9. M1 requires G3.0.115 and c09-m1 on the same commit. [Assessment](AE-46-S1.83-C09-M1-Environment-Replay.md). Authority remains on hold.
