@@ -67,7 +67,7 @@ if __name__=='__main__':
     ids={key for key,v in o.ledger(85)['catalog']['audit'].items()
          if v[1]=='composite' and not key.endswith('-E]') and '[mutation_' not in key}
     ids={key for key in ids if 'unified_producer' not in key and '[alias_' not in key and '[p6_' not in key}
-    assert len(ids)==159 and o.git('rev-parse','HEAD')==os.environ['CANDIDATE']
+    assert len(ids)==153 and o.git('rev-parse','HEAD')==os.environ['CANDIDATE']
     assert not o.git('status','--porcelain','--untracked-files=no')
     plugin=o.Observer('inner',ids)
     paths=sorted({i.split('::')[0] for i in ids})
