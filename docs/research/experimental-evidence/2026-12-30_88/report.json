@@ -1,0 +1,4213 @@
+{
+ "authority": "HOLD",
+ "candidate": "7bc0961fbb92ae975de4c3acca74195460813baa",
+ "credit": 0,
+ "decision": "BLOCKED",
+ "rows": {
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_invalid-B]": {
+   "binding_calls": 1,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    11,
+    25,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_invalid-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-no-parity-B]": {
+   "binding_calls": 3,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    15,
+    29,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-no-parity-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-parity-B]": {
+   "binding_calls": 8,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    18,
+    32,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-parity-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_reiterable-B]": {
+   "binding_calls": 8,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    16,
+    30,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_reiterable-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_invalid-B]": {
+   "binding_calls": 3,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    11,
+    25,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_invalid-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-no-parity-B]": {
+   "binding_calls": 9,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    15,
+    29,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-no-parity-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-parity-B]": {
+   "binding_calls": 12,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    18,
+    32,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-parity-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_reiterable-B]": {
+   "binding_calls": 14,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    16,
+    30,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_reiterable-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_DEPENDENCY-B]": {
+   "binding_calls": 10,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    46,
+    61,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_DEPENDENCY-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_IMPACT-B]": {
+   "binding_calls": 24,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    102,
+    117,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_IMPACT-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_PATH-B]": {
+   "binding_calls": 14,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    62,
+    77,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_PATH-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_STRUCTURAL-B]": {
+   "binding_calls": 10,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    46,
+    61,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_STRUCTURAL-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_DEPENDENCY-B]": {
+   "binding_calls": 6,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    34,
+    49,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_DEPENDENCY-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_IMPACT-B]": {
+   "binding_calls": 14,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    58,
+    73,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_IMPACT-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_PATH-B]": {
+   "binding_calls": 8,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    38,
+    53,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_PATH-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_STRUCTURAL-B]": {
+   "binding_calls": 6,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    34,
+    49,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_STRUCTURAL-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_DEPENDENCY-B]": {
+   "binding_calls": 16,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    48,
+    63,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_DEPENDENCY-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_IMPACT-B]": {
+   "binding_calls": 34,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    108,
+    123,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_IMPACT-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_PATH-B]": {
+   "binding_calls": 20,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    66,
+    81,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_PATH-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_STRUCTURAL-B]": {
+   "binding_calls": 16,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    48,
+    63,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_STRUCTURAL-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_False-B]": {
+   "binding_calls": 3,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    6,
+    21,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_False-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_True-B]": {
+   "binding_calls": 3,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    5,
+    20,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_True-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_1-B]": {
+   "binding_calls": 10,
+   "boundary": "rewrite",
+   "different_fields": [
+    "receipts",
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    33,
+    47,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "fault",
+   "source_only": "/0/1/original_state/source",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_1-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "fault",
+   "source_only": "/0/1/original_state/source",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_None-B]": {
+   "binding_calls": 16,
+   "boundary": "rewrite",
+   "different_fields": [
+    "receipts",
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    48,
+    62,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "fault",
+   "source_only": "/0/1/original_state/source",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_None-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "fault",
+   "source_only": "/0/1/original_state/source",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_D-B]": {
+   "binding_calls": 14,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    103,
+    118,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_D-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[legacy_pickle-B]": {
+   "binding_calls": 3,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    10,
+    25,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[legacy_pickle-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_networkx-B]": {
+   "binding_calls": 14,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    67,
+    82,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_networkx-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_reference-B]": {
+   "binding_calls": 8,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    25,
+    41,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_reference-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_scipy-B]": {
+   "binding_calls": 20,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    69,
+    84,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_scipy-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_both_endpoints-B]": {
+   "binding_calls": 7,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    55,
+    70,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_both_endpoints-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_duplicate-B]": {
+   "binding_calls": 2,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    4,
+    19,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_duplicate-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_equal_payload-B]": {
+   "binding_calls": 7,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    55,
+    70,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_equal_payload-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_missing-B]": {
+   "binding_calls": 9,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    19,
+    34,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_missing-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_reverse_ties-B]": {
+   "binding_calls": 18,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    179,
+    194,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_reverse_ties-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_networkx-B]": {
+   "binding_calls": 7,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    6,
+    21,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_networkx-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_scipy-B]": {
+   "binding_calls": 9,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    6,
+    21,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_scipy-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_owned_alias_old-B]": {
+   "binding_calls": 4,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    16,
+    31,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_owned_alias_old-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_both_endpoints-B]": {
+   "binding_calls": 4,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    31,
+    46,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_both_endpoints-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_equal_payload-B]": {
+   "binding_calls": 4,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    31,
+    46,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_equal_payload-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_reverse_ties-B]": {
+   "binding_calls": 10,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    91,
+    106,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_reverse_ties-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_both_endpoints-B]": {
+   "binding_calls": 10,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    59,
+    74,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_both_endpoints-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_duplicate-B]": {
+   "binding_calls": 4,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    4,
+    19,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_duplicate-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_equal_payload-B]": {
+   "binding_calls": 10,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    57,
+    72,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_equal_payload-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_missing-B]": {
+   "binding_calls": 11,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    19,
+    34,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_missing-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_reverse_ties-B]": {
+   "binding_calls": 24,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    183,
+    198,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_reverse_ties-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_cross_walk-B]": {
+   "binding_calls": 9,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    119,
+    134,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_cross_walk-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_batch-B]": {
+   "binding_calls": 9,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    127,
+    142,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_batch-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_end-B]": {
+   "binding_calls": 9,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    122,
+    137,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_end-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_bypass-B]": {
+   "binding_calls": 21,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    39,
+    54,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_bypass-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_ignored_perturbed-B]": {
+   "binding_calls": 21,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    47,
+    62,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_ignored_perturbed-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_bypass-B]": {
+   "binding_calls": 26,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    39,
+    54,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_bypass-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_ignored_perturbed-B]": {
+   "binding_calls": 26,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    47,
+    62,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_ignored_perturbed-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_wrong_mapping-B]": {
+   "binding_calls": 9,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    130,
+    145,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_wrong_mapping-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_networkx-B]": {
+   "binding_calls": 12,
+   "boundary": "rewrite",
+   "different_fields": [
+    "receipts",
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    10,
+    25,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "fault",
+   "source_only": "/0/1/reached/0/state/source",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_networkx-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "fault",
+   "source_only": "/0/1/reached/0/state/source",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_reference-B]": {
+   "binding_calls": 9,
+   "boundary": "rewrite",
+   "different_fields": [
+    "receipts",
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    6,
+    21,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "fault",
+   "source_only": "/0/1/reached/0/state/source",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_reference-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "fault",
+   "source_only": "/0/1/reached/0/state/source",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_scipy-B]": {
+   "binding_calls": 18,
+   "boundary": "rewrite",
+   "different_fields": [
+    "receipts",
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    10,
+    25,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "fault",
+   "source_only": "/0/1/reached/0/state/source",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_scipy-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "fault",
+   "source_only": "/0/1/reached/0/state/source",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_networkx-B]": {
+   "binding_calls": 27,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    7,
+    22,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_networkx-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_reference-B]": {
+   "binding_calls": 15,
+   "boundary": "rewrite",
+   "different_fields": [
+    "receipts",
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    8,
+    23,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "fault",
+   "source_only": "/0/1/reached/0/source",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_reference-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "fault",
+   "source_only": "/0/1/reached/0/source",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_scipy-B]": {
+   "binding_calls": 34,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    7,
+    22,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_scipy-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_publication-B]": {
+   "binding_calls": 6,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    7,
+    22,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_publication-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_networkx-B]": {
+   "binding_calls": 20,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    11,
+    26,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_networkx-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_scipy-B]": {
+   "binding_calls": 26,
+   "boundary": "rewrite",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    11,
+    26,
+    false
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_scipy-E]": {
+   "boundary": "rewrite",
+   "inner": "excluded",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[admission_fault_adjacency]": {
+   "binding_calls": 1,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    15,
+    15,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "exact/admission_fault_adjacency",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[admission_fault_selector_exception_identity]": {
+   "binding_calls": 2,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    12,
+    12,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "exact/admission_fault_selector_exception_identity",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[admission_fault_visited]": {
+   "binding_calls": 1,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    15,
+    15,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "exact/admission_fault_visited",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_networkx]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    88,
+    17,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 2,
+   "prior": "alias/networkx",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_reference]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    65,
+    17,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 2,
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_reference_owned]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    65,
+    17,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 2,
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_scipy]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    90,
+    17,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 2,
+   "prior": "alias/scipy",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_swap]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    65,
+    10,
+    false
+   ],
+   "inner": "token attribute absent",
+   "paired_examined": 2,
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_invalid]": {
+   "binding_calls": 1,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    17,
+    17,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_one-shot-no-parity]": {
+   "binding_calls": 3,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    22,
+    22,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_one-shot-parity]": {
+   "binding_calls": 8,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    25,
+    25,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_reiterable]": {
+   "binding_calls": 8,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    23,
+    23,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_invalid]": {
+   "binding_calls": 3,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    17,
+    17,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_one-shot-no-parity]": {
+   "binding_calls": 9,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    22,
+    22,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_one-shot-parity]": {
+   "binding_calls": 12,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    25,
+    25,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_reiterable]": {
+   "binding_calls": 14,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    23,
+    23,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_DEPENDENCY]": {
+   "binding_calls": 10,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    60,
+    60,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_IMPACT]": {
+   "binding_calls": 24,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    116,
+    116,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_PATH]": {
+   "binding_calls": 14,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    76,
+    76,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_STRUCTURAL]": {
+   "binding_calls": 10,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    60,
+    60,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_DEPENDENCY]": {
+   "binding_calls": 6,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    48,
+    48,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_IMPACT]": {
+   "binding_calls": 14,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    72,
+    72,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_PATH]": {
+   "binding_calls": 8,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    52,
+    52,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_STRUCTURAL]": {
+   "binding_calls": 6,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    48,
+    48,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_DEPENDENCY]": {
+   "binding_calls": 16,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    62,
+    62,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_IMPACT]": {
+   "binding_calls": 34,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    122,
+    122,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_PATH]": {
+   "binding_calls": 20,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    80,
+    80,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_STRUCTURAL]": {
+   "binding_calls": 16,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    62,
+    62,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_context_False]": {
+   "binding_calls": 3,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    18,
+    18,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_context_True]": {
+   "binding_calls": 3,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    17,
+    17,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_exclusion_C_1]": {
+   "binding_calls": 10,
+   "boundary": "blob",
+   "different_fields": [
+    "receipts",
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    43,
+    43,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "fault",
+   "source_only": "/0/1/original_state/source",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_exclusion_C_None]": {
+   "binding_calls": 16,
+   "boundary": "blob",
+   "different_fields": [
+    "receipts",
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    58,
+    58,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "fault",
+   "source_only": "/0/1/original_state/source",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_exclusion_D]": {
+   "binding_calls": 14,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    114,
+    114,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_legacy_pickle]": {
+   "binding_calls": 3,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    21,
+    21,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_alias_old_networkx]": {
+   "binding_calls": 14,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    78,
+    78,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_alias_old_reference]": {
+   "binding_calls": 8,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    36,
+    36,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_alias_old_scipy]": {
+   "binding_calls": 20,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    80,
+    80,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_both_endpoints]": {
+   "binding_calls": 7,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    66,
+    66,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_duplicate]": {
+   "binding_calls": 2,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    15,
+    15,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_equal_payload]": {
+   "binding_calls": 7,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    66,
+    66,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_missing]": {
+   "binding_calls": 9,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    30,
+    30,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_reverse_ties]": {
+   "binding_calls": 18,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    190,
+    190,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_one_shot_networkx]": {
+   "binding_calls": 7,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    17,
+    17,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_one_shot_scipy]": {
+   "binding_calls": 9,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    17,
+    17,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_owned_alias_old]": {
+   "binding_calls": 4,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    27,
+    27,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_reference_both_endpoints]": {
+   "binding_calls": 4,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    42,
+    42,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_reference_equal_payload]": {
+   "binding_calls": 4,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    42,
+    42,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_reference_reverse_ties]": {
+   "binding_calls": 10,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    102,
+    102,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_both_endpoints]": {
+   "binding_calls": 10,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    70,
+    70,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_duplicate]": {
+   "binding_calls": 4,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    15,
+    15,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_equal_payload]": {
+   "binding_calls": 10,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    68,
+    68,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_missing]": {
+   "binding_calls": 11,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    30,
+    30,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_reverse_ties]": {
+   "binding_calls": 24,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    194,
+    194,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_cross_walk]": {
+   "binding_calls": 9,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    130,
+    130,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_missing_batch]": {
+   "binding_calls": 9,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    138,
+    138,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_missing_end]": {
+   "binding_calls": 9,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    133,
+    133,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_networkx_bypass]": {
+   "binding_calls": 21,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    50,
+    50,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_networkx_ignored_perturbed]": {
+   "binding_calls": 21,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    58,
+    58,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_scipy_bypass]": {
+   "binding_calls": 26,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    50,
+    50,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_scipy_ignored_perturbed]": {
+   "binding_calls": 26,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    58,
+    58,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_wrong_mapping]": {
+   "binding_calls": 9,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    141,
+    141,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_effect_networkx]": {
+   "binding_calls": 12,
+   "boundary": "blob",
+   "different_fields": [
+    "receipts",
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    21,
+    21,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "fault",
+   "source_only": "/0/1/reached/0/state/source",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_effect_reference]": {
+   "binding_calls": 9,
+   "boundary": "blob",
+   "different_fields": [
+    "receipts",
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    17,
+    17,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "fault",
+   "source_only": "/0/1/reached/0/state/source",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_effect_scipy]": {
+   "binding_calls": 18,
+   "boundary": "blob",
+   "different_fields": [
+    "receipts",
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    21,
+    21,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "fault",
+   "source_only": "/0/1/reached/0/state/source",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_final_networkx]": {
+   "binding_calls": 27,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    18,
+    18,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_final_reference]": {
+   "binding_calls": 15,
+   "boundary": "blob",
+   "different_fields": [
+    "receipts",
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    19,
+    19,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "fault",
+   "source_only": "/0/1/reached/0/source",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_final_scipy]": {
+   "binding_calls": 34,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    18,
+    18,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_publication]": {
+   "binding_calls": 6,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    18,
+    18,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_retrieval_networkx]": {
+   "binding_calls": 20,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    22,
+    22,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_retrieval_scipy]": {
+   "binding_calls": 26,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    22,
+    22,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_bool-false]": {
+   "binding_calls": 2,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    12,
+    12,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_bool-true]": {
+   "binding_calls": 3,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    12,
+    12,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_fractional]": {
+   "binding_calls": 5,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    12,
+    12,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_nan]": {
+   "binding_calls": 6,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    12,
+    12,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[legacy_plain]": {
+   "binding_calls": 4,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    28,
+    28,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_collapse_parallel]": {
+   "boundary": "blob",
+   "inner": "excluded",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_duplicate_both_loop]": {
+   "boundary": "blob",
+   "inner": "excluded",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_false_exact_cap]": {
+   "boundary": "blob",
+   "inner": "excluded",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_fifo_to_lifo]": {
+   "boundary": "blob",
+   "distance_diagnostic": "generator address only",
+   "inner": "excluded",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_mark_on_pop]": {
+   "boundary": "blob",
+   "inner": "excluded",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_reverse_direction]": {
+   "boundary": "blob",
+   "inner": "excluded",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_step_off_by_one]": {
+   "boundary": "blob",
+   "inner": "excluded",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_visited_before_exam]": {
+   "boundary": "blob",
+   "inner": "excluded",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_both_loops]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    138,
+    17,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 4,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_depth_two]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    155,
+    17,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 4,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_diamond]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    166,
+    18,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 5,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_empty_selector]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    75,
+    75,
+    true
+   ],
+   "inner": "pass",
+   "paired_examined": 0,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_incoming]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    95,
+    15,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 2,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_isolated]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    43,
+    43,
+    true
+   ],
+   "inner": "pass",
+   "paired_examined": 0,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_step_cap]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    83,
+    14,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 1,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_visited_cap]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    76,
+    14,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 1,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_both_loops]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    73,
+    17,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 4,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_depth_two]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    109,
+    17,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 4,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_diamond]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    108,
+    18,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 5,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_empty_selector]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    37,
+    37,
+    true
+   ],
+   "inner": "pass",
+   "paired_examined": 0,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_incoming]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    61,
+    15,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 2,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_isolated]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    37,
+    37,
+    true
+   ],
+   "inner": "pass",
+   "paired_examined": 0,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_step_cap]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    53,
+    14,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 1,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_visited_cap]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    46,
+    14,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 1,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_both_loops]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    134,
+    17,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 4,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_depth_two]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    161,
+    17,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 4,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_diamond]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    174,
+    18,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 5,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_empty_selector]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    77,
+    77,
+    true
+   ],
+   "inner": "pass",
+   "paired_examined": 0,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_incoming]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    99,
+    15,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 2,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_isolated]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    45,
+    45,
+    true
+   ],
+   "inner": "pass",
+   "paired_examined": 0,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_step_cap]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    81,
+    14,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 1,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_visited_cap]": {
+   "boundary": "blob",
+   "helper_pass_sites": [
+    74,
+    14,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 1,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_adjacency]": {
+   "binding_calls": 1,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    11,
+    11,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_depth]": {
+   "binding_calls": 1,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    11,
+    11,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_direction]": {
+   "binding_calls": 1,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    11,
+    11,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_iterable]": {
+   "binding_calls": 2,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    11,
+    11,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_membership]": {
+   "binding_calls": 1,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    11,
+    11,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_steps]": {
+   "binding_calls": 1,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    11,
+    11,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_visited]": {
+   "binding_calls": 1,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    11,
+    11,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[replay_DEPENDENCY]": {
+   "binding_calls": 5,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    13,
+    13,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "exact/replay_DEPENDENCY",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[replay_PATH]": {
+   "binding_calls": 5,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    13,
+    13,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "exact/replay_PATH",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_all_1]": {
+   "binding_calls": 5,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    20,
+    20,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_bare-string_1]": {
+   "binding_calls": 5,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    20,
+    20,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_changing-label_1]": {
+   "binding_calls": 5,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    20,
+    20,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_empty_1]": {
+   "binding_calls": 5,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    20,
+    20,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_first-blank_1]": {
+   "binding_calls": 5,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    20,
+    20,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_iterator-failure_1]": {
+   "binding_calls": 3,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    16,
+    16,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_numeric-label_1]": {
+   "binding_calls": 5,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    20,
+    20,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_one-shot_0]": {
+   "binding_calls": 3,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    20,
+    20,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_one-shot_1]": {
+   "binding_calls": 5,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    20,
+    20,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_second-blank_1]": {
+   "binding_calls": 5,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    20,
+    20,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_second-conversion-failure_1]": {
+   "binding_calls": 3,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    16,
+    16,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_whitespace-duplicates_1]": {
+   "binding_calls": 5,
+   "boundary": "blob",
+   "different_fields": [
+    "variant_id"
+   ],
+   "helper_pass_sites": [
+    20,
+    20,
+    true
+   ],
+   "identity_probe": "pass",
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[adjacency_append]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    144,
+    29,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[association_storage]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    100,
+    7,
+    false
+   ],
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[cap_2]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    144,
+    29,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[cap_3]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    144,
+    29,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_append]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    104,
+    9,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_append_sort]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    104,
+    9,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_base_reverse]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    104,
+    9,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_clear]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    104,
+    9,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_del_slice]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    104,
+    9,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_delitem]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    104,
+    9,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_extend]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    104,
+    9,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_iadd]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    104,
+    9,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_imul]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    104,
+    9,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_insert]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    104,
+    9,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_pop]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    104,
+    9,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_remove]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    104,
+    9,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_reverse]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    104,
+    9,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_setitem]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    104,
+    9,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_slice_assign]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    104,
+    9,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_sort]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    104,
+    9,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[exact_list]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    142,
+    28,
+    false
+   ],
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[forced_fallback]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    144,
+    29,
+    false
+   ],
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_both_loops]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    200,
+    16,
+    false
+   ],
+   "inner": "null index",
+   "paired_examined": 4,
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_depth_two]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    260,
+    11,
+    false
+   ],
+   "inner": "null index",
+   "paired_examined": 4,
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_diamond]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    250,
+    11,
+    false
+   ],
+   "inner": "null index",
+   "paired_examined": 5,
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_empty_selector]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    158,
+    36,
+    false
+   ],
+   "inner": "pass",
+   "paired_examined": 0,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_incoming]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    180,
+    11,
+    false
+   ],
+   "inner": "null index",
+   "paired_examined": 2,
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_isolated]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    140,
+    27,
+    false
+   ],
+   "inner": "pass",
+   "paired_examined": 0,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_step_cap]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    168,
+    13,
+    false
+   ],
+   "inner": "null index",
+   "paired_examined": 1,
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_visited_cap]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    154,
+    13,
+    false
+   ],
+   "inner": "null index",
+   "paired_examined": 1,
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[legacy_alias_reverse]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    144,
+    29,
+    false
+   ],
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_legacy_igraph]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    150,
+    32,
+    false
+   ],
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_legacy_networkx]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    150,
+    32,
+    false
+   ],
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_legacy_scipy]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    150,
+    32,
+    false
+   ],
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_both_loops]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    388,
+    32,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 4,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_depth_two]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    422,
+    32,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 4,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_diamond]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    444,
+    33,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 5,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_empty_selector]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    262,
+    86,
+    false
+   ],
+   "inner": "trusted reach absent",
+   "paired_examined": 0,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_incoming]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    302,
+    30,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 2,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_isolated]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    198,
+    54,
+    false
+   ],
+   "inner": "trusted reach absent",
+   "paired_examined": 0,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_step_cap]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    278,
+    29,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 1,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_visited_cap]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    264,
+    29,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 1,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_both_loops]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    262,
+    32,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 4,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_depth_two]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    334,
+    32,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 4,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_diamond]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    332,
+    33,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 5,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_empty_selector]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    190,
+    50,
+    false
+   ],
+   "inner": "trusted reach absent",
+   "paired_examined": 0,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_incoming]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    238,
+    30,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 2,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_isolated]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    190,
+    50,
+    false
+   ],
+   "inner": "trusted reach absent",
+   "paired_examined": 0,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_step_cap]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    222,
+    29,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 1,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_visited_cap]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    208,
+    29,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 1,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_both_loops]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    380,
+    32,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 4,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_depth_two]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    434,
+    32,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 4,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_diamond]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    460,
+    33,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 5,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_empty_selector]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    266,
+    89,
+    false
+   ],
+   "inner": "legacy reach present",
+   "paired_examined": 0,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_incoming]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    310,
+    30,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 2,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_isolated]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    202,
+    57,
+    false
+   ],
+   "inner": "legacy reach present",
+   "paired_examined": 0,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_step_cap]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    274,
+    29,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 1,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_visited_cap]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    260,
+    29,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 1,
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_append]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    144,
+    29,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_append_sort]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    144,
+    29,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_base_reverse]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    144,
+    29,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_clear]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    144,
+    29,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_del_slice]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    144,
+    29,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_delitem]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    144,
+    29,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_extend]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    144,
+    29,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_iadd]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    144,
+    29,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_imul]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    144,
+    29,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_insert]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    144,
+    29,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_pop]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    144,
+    29,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_remove]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    144,
+    29,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_reverse]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    144,
+    29,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_setitem]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    144,
+    29,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_slice_assign]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    144,
+    29,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_sort]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    144,
+    29,
+    false
+   ],
+   "inner": "pass",
+   "prior": "inner",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[sort_fault]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    96,
+    5,
+    false
+   ],
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[sort_visibility]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    96,
+    5,
+    false
+   ],
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[trusted_alias]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    196,
+    11,
+    false
+   ],
+   "inner": "token absent",
+   "paired_examined": 2,
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[trusted_bypass]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    102,
+    8,
+    false
+   ],
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[trusted_growth]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    96,
+    5,
+    false
+   ],
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_copy]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    98,
+    6,
+    false
+   ],
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_iterator]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    98,
+    6,
+    false
+   ],
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_list]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    98,
+    6,
+    false
+   ],
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_slice]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    98,
+    6,
+    false
+   ],
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_tuple]": {
+   "boundary": "rewrite",
+   "helper_pass_sites": [
+    98,
+    6,
+    false
+   ],
+   "inner": "pass",
+   "prior": "residual",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  }
+ },
+ "tree": "4a29109c227bbb7d47971fba24dfab357166fbbf"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "group": "observations",
+    "run": 52784794259,
+    "artifact": 18253678982,
+    "name": "s188-binding-52784794259-1",
+    "bytes": 4220,
+    "sha256": "0b66e72d8a4cb920f2dcdf4e71ef873995a5c8106aa03ca1f8cf734720aa67a1",
+    "workflow_head": "8c423718abe1f9baba086c9204946549f8b43edc",
+    "original_expiry": "2027-01-29T15:50:31Z",
+    "local_copies": 1,
+    "review": "https://github.com/snoopdock/Finite_element_analysis_project/blob/main/docs/research/experimental-evidence/2026-12-30_88/README.md"
+  },
+  {
+    "group": "observations",
+    "run": 52784369069,
+    "artifact": 18254656716,
+    "name": "s188-measure-52784369069-1",
+    "bytes": 1247564,
+    "sha256": "94f8cb6cefe2ae9670e6e45cd218b681dda6a8b15024c9aaf0bf5a6392a7a5c9",
+    "workflow_head": "c1d19412f9ddd59f0bd4c6ffb78021f3b1c51110",
+    "original_expiry": "2027-01-29T15:48:25Z",
+    "local_copies": 1,
+    "review": "https://github.com/snoopdock/Finite_element_analysis_project/blob/main/docs/research/experimental-evidence/2026-12-30_88/README.md"
+  },
+  {
+    "group": "observations",
+    "run": 52785093161,
+    "artifact": 18253649208,
+    "name": "s188-unwrapped-52785093161-1",
+    "bytes": 889971,
+    "sha256": "97713f4c7f5094aa7ec00802554ceed2ae82657ed4b1cd69c1048b28f9d35ef3",
+    "workflow_head": "4abc6e5278dc0cd5926401b8cad24d56e7712b11",
+    "original_expiry": "2027-01-29T15:52:25Z",
+    "local_copies": 1,
+    "review": "https://github.com/snoopdock/Finite_element_analysis_project/blob/main/docs/research/experimental-evidence/2026-12-30_88/README.md"
+  },
+  {
+    "group": "observations",
+    "run": 52786173744,
+    "artifact": 18256137131,
+    "name": "s188-structure-52786173744-1",
+    "bytes": 1691,
+    "sha256": "52d7d21a1c6d6da320149c08d3eb5ca380ab2e20d7c893094571adddfebbf039",
+    "workflow_head": "59bd2b8c41f9987f1b4714c320185df9f0a8d02e",
+    "original_expiry": "2027-01-29T15:58:14Z",
+    "local_copies": 1,
+    "review": "https://github.com/snoopdock/Finite_element_analysis_project/blob/main/docs/research/experimental-evidence/2026-12-30_88/README.md"
+  }
+]
