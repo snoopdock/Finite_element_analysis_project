@@ -35,7 +35,7 @@ jobs:
       - name: Verify original, separate a copy and verify the derived report
         run: |
           set -euo pipefail
-          python -m pip install 'jsonschema>=4.20,<5'
+          python -m pip install -r source/requirements.txt 'jsonschema>=4.20,<5'
           verify_report() {
             python engine/tools/verify_validation_evidence.py --evidence-dir "$1" --require-pass \
               --repository source --engine-repository engine --expected-branch stage1/section-uuids \
