@@ -1,0 +1,55 @@
+name: Preserve S1.101 research evidence
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/research/experimental-evidence/2026-12-31_101/manifest.json
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: preserve-research-evidence
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/research/experimental-evidence
+      - name: Check archive controls
+        working-directory: docs/research/experimental-evidence
+        run: |
+          python3 -m unittest -v test_preserve
+          cd 2026-12-31_101
+          python3 -m unittest -v test_review101
+      - name: Check targeted counts and gate binding
+        working-directory: docs/research/experimental-evidence/2026-12-31_101
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18331739565/zip" > "$RUNNER_TEMP/result.zip"
+          python3 - <<'PY'
+          import hashlib,os,zipfile,xml.etree.ElementTree as ET
+          from pathlib import Path
+          path=Path(os.environ['RUNNER_TEMP'])/'result.zip'
+          assert hashlib.sha256(path.read_bytes()).hexdigest()=='a79b14a06b7e272824fbb5d0d29d4f61f8dcc0fcb837ab2fe6c982f75ea5c762'
+          with zipfile.ZipFile(path) as z:
+              suite=ET.fromstring(z.read('targeted.xml')).find('testsuite')
+              print('JUnit results',suite.attrib)
+              assert [suite.get(k) for k in ('tests','errors','failures','skipped')]==['3837','0','0','0']
+              assert Path('candidate.txt').read_bytes().strip() in z.read('validation_report.json')
+              assert b'Ran 60 tests' in z.read('engine-unit-tests.log')
+              digest=hashlib.sha256(Path('summary101.json').read_bytes()).hexdigest().encode()
+              assert any(b's101_review' in z.read(n) and digest in z.read(n) for n in z.namelist() if n.startswith('targeted-properties'))
+          PY
+      - name: Verify originals, package and publish evidence
+        working-directory: docs/research/experimental-evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BATCH: '2026-12-31_101'
+        run: python3 preserve.py "$BATCH"

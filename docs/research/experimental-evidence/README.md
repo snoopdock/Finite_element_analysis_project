@@ -1,5 +1,7 @@
 # Research evidence on main
 
+[S1.101 adverse controls and execution routes](2026-12-31_101/README.md) · [Route ledger](2026-12-31_101/routes.csv) · [Run index](2026-12-31_101/runs.md)
+
 [S1.100 assertion and occurrence reconciliation](2026-12-31_100/README.md) · [Occurrence ledger](2026-12-31_100/occurrences.csv) · [Run index](2026-12-31_100/runs.md)
 
 [S1.99 source prerequisites and replacement obligations](2026-12-31_99/README.md) · [Per-ID mapping](2026-12-31_99/obligations.csv) · [Run index](2026-12-31_99/runs.md)
