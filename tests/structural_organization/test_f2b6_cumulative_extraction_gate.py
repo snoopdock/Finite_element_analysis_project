@@ -3785,7 +3785,24 @@ S89_TAIL = "\n## S1.89 identity-preserving instrumentation and assertion sensiti
 S89_TREE = '17b452be177e26566401e6345e61fa5b30dfd1c5'
 
 
+S90_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "cc61dd7fc34c84e1266b05c5bc8538ce4dcd8898",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "10973ba415c6356319ed433633a82f92ec7dceed",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "94ab5bf94cad2b373597ed19176b2d9ec7541728",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "55f5e37134c1e70a507290e43b141307c769efd3"
+}
+S90_TAIL = "\n## S1.90 producer instrumentation and receiver trust\n\n[Per-ID review](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2026-12-31_90/) · [Observer pairs](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52891406833) · [Token sensitivity](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52891663063) · [Strict qualification](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52891854190)\n\nOn the pinned S1.87 target the forwarding observer reproduced 54 failures and eight passes. A return observer kept registered methods in place. All 62 inner cases passed. Of these, 29 matched the B payload apart from variant identity and 33 matched historical P digests and U observations. The alias reversal uses a replacement immutable sequence. Fourteen cases examined no edges. Keep the 54 original probe outcomes and all historical wrapper dispositions.\n\nThe 47 other cases rejected a missing pending token but accepted Boolean False for integer zero under their earlier predicates. The strict research observer rejected all 47 substitutions while retaining all 62 clean outcomes and 131 examined effects. This qualifies the observer only. No production trust change. Next separate remaining installation and mutation obligations, including E and live P/U equivalence. C09 BLOCKED. OI-10, OI-11 and OI-12 OPEN. Authority HOLD. Zero historical credit.\n".encode()
+S90_TREE = 'bfd7f13ea22aa1f26bd8b962602a3843642daddf'
+
+
+def s90_predecessor_rows(rows):
+    restored = restore_rows(rows, S90_ORIGINALS, set())
+    assert git_tree(restored) == S90_TREE
+    return restored
+
+
 def s89_predecessor_rows(rows):
+    rows = s90_predecessor_rows(rows)
     restored = restore_rows(rows, S89_ORIGINALS, set())
     assert git_tree(restored) == S89_TREE
     return restored
@@ -3821,6 +3838,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S90_TAIL)
+    raw = raw[:-len(S90_TAIL)]
+    assert blob_id(raw) == S90_ORIGINALS[path]
     assert raw.endswith(S89_TAIL)
     raw = raw[:-len(S89_TAIL)]
     assert blob_id(raw) == S89_ORIGINALS[path]
@@ -18631,6 +18651,19 @@ def s87_review(rows, record):
     exception_labels.add("admission_fault_selector_exception_identity")
     sensitivity = {i for i in identity if i.split("[",1)[1][:-1] in exception_labels}
     assert len(sensitivity)==8 and all(r5["cases"][i][2]=="e54" for i in sensitivity)
+    # Reconstruct the paired receiver groups without using the experiment results.
+    assert Counter(i.split("::")[1].split("[")[0] for i in paired)=={
+        "test_actual_focused_control":29,"test_u_reapply_comparative_controls":33}
+    assert all(r5["cases"][i][2]=="e54" for i in paired)
+    empty={i for i in paired if i.endswith(("_isolated]","_empty_selector]"))}
+    reversal={i for i in paired if i.endswith("[alias_swap]")}
+    faults=paired-empty-reversal
+    assert (len(empty),len(reversal),len(faults))==(14,1,47)
+    record("s90_review",json.dumps(dict(predecessor=S90_TREE,
+        report_sha256="614f4191c49d4ff2a50e7d395f5b7981e9bd0fb949ed0a2abe3dce662af6ba2a",
+        inventory=c09_1_digest(paired),controls=c09_1_digest(faults),cases=len(paired),
+        empty=len(empty),reversal=len(reversal),fault_cases=len(faults),inventory_only=True,
+        credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s89_review",json.dumps(dict(predecessor=S89_TREE,
         report_sha256="0fbfd537c5a85b916a1f52d23e53e9ed18bbfc5245f0ddd13ee5884c66ec9067",
         inventory=c09_1_digest(sorted(identity)),controls=c09_1_digest(sorted(sensitivity)),
