@@ -1,0 +1,127 @@
+{
+  "authority": "HOLD",
+  "decision": "BLOCKED",
+  "exact_import_templates": [
+    1,
+    0,
+    0
+  ],
+  "historical": {
+    "B constructor historical": 62,
+    "B source pin historical": 128,
+    "E installer historical": 62,
+    "P/U installation historical": 84
+  },
+  "links_sha256": "309304d2ff6e1b491774975533d0c32a737e35eff3d9a0b6b89783f272ebe803",
+  "live_review": {
+    "B admission and occurrence order": 62,
+    "builder isolation only": 1,
+    "paired B helper": 62,
+    "producer reach, projection and occurrence mapping": 78,
+    "registered methods, kernel and binding policy": 128,
+    "untagged provider only": 5
+  },
+  "methods": {
+    "GraphTraversalEngine._build_adjacency": {
+      "admissions": 0,
+      "equal": true,
+      "operand_reversals": 0,
+      "projection_checks": []
+    },
+    "GraphTraversalEngine._candidate_edges": {
+      "admissions": 0,
+      "equal": true,
+      "operand_reversals": 0,
+      "projection_checks": []
+    },
+    "GraphTraversalEngine.walk": {
+      "admissions": 1,
+      "equal": false,
+      "operand_reversals": 0,
+      "projection_checks": []
+    },
+    "NativeAdapterGraphTraversalEngine._build_adjacency": {
+      "admissions": 0,
+      "equal": false,
+      "operand_reversals": 0,
+      "projection_checks": [
+        "projection_equal(observed_nodes, expected_nodes)",
+        "projection_equal(item.get('attributes'), edge.attributes)",
+        "projection_equal(item.get('metadata'), edge.metadata)"
+      ]
+    },
+    "NativeAdapterGraphTraversalEngine._candidate_edges": {
+      "admissions": 0,
+      "equal": false,
+      "operand_reversals": 0,
+      "projection_checks": [
+        "projection_equal(record.attributes, edge.attributes)",
+        "projection_equal(record.metadata, edge.metadata)"
+      ]
+    },
+    "NetworkXGraphTraversalEngine._candidate_edges": {
+      "admissions": 0,
+      "equal": false,
+      "operand_reversals": 2,
+      "projection_checks": [
+        "projection_equal(native_node, {'entity_type': canonical_node.entity_type, 'attributes': canonical_node.attributes, 'metadata': canonical_node.metadata})",
+        "projection_equal(record.attributes, edge.attributes)",
+        "projection_equal(record.metadata, edge.metadata)"
+      ]
+    }
+  },
+  "open_wrappers": 336,
+  "projection": {
+    "integer key": {
+      "projection_equal": false,
+      "python_equal": true
+    },
+    "mapping order": {
+      "projection_equal": true,
+      "python_equal": true
+    },
+    "nested boolean": {
+      "projection_equal": false,
+      "python_equal": true
+    },
+    "numeric type": {
+      "projection_equal": false,
+      "python_equal": true
+    },
+    "sequence order": {
+      "projection_equal": false,
+      "python_equal": false
+    },
+    "signed zero": {
+      "projection_equal": false,
+      "python_equal": true
+    }
+  },
+  "snapshots_sha256": "e2d748ab34dc06e2083653c76e4d4440f4ae35a7d4d41597ab7efc10a08d5480",
+  "sources": {
+    "B": {
+      "audit_engine/semantic_audit/graph/analysis/traversal.py": "338045c173af1ec9cf50734ba344e3fbe4d4ca4a",
+      "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "d340c2303438752825aa1c12e37b9b500c69c78a",
+      "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "f7cd9f751bbb789a9a5e538efaf0fcd94ad47589"
+    },
+    "E": {
+      "audit_engine/semantic_audit/graph/analysis/traversal.py": "3dff8a7d92c6ac598cae1ecc24c54ccaf163976e",
+      "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "d340c2303438752825aa1c12e37b9b500c69c78a",
+      "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "f7cd9f751bbb789a9a5e538efaf0fcd94ad47589"
+    },
+    "P": {
+      "audit_engine/semantic_audit/graph/analysis/traversal.py": "38db53ef1e4aaf2896d3247455cfa158914e156c",
+      "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "8eb5af3a792f7c40f14a9c0d67929d84336a14ed",
+      "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "9e8f0764a5dd88d54bfb23f589bf977a76678896"
+    },
+    "U": {
+      "audit_engine/semantic_audit/graph/analysis/traversal.py": "33404d2da2fed289cb82ab14882fda70ba9b259a",
+      "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "919265df7343ec6af56dfc6bde2ce8935ba473cb",
+      "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "b9a280da51e7ff7b9279b7d596640af8129e17a5"
+    },
+    "normalized_measured": {
+      "audit_engine/semantic_audit/graph/analysis/traversal.py": "3f11771dd8c3854ebf49d20601c8f07fcdeb3c5c"
+    }
+  },
+  "wrapper_credit": 0
+}

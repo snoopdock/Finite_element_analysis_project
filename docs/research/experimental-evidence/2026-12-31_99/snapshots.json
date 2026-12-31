@@ -1,0 +1,52 @@
+{
+  "e46": {
+    "blobs": {
+      "audit_engine/semantic_audit/graph/analysis/traversal.py": "76b32561681fbc2d65ede06e3d9a3fab984bda7c",
+      "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "7abf3a93e397db94ec80ad1024cc28c38566d85a",
+      "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "4d790feecd44f45d0b12141c02723b4bf030a75d",
+      "tests/structural_organization/test_f2k5d_comparative_feasibility.py": "7616499f5f794b1446602129ee5635e07dae18aa"
+    },
+    "commit": "0ecdc677975285aa7f032a6603ffc9ae60316fb1"
+  },
+  "e54": {
+    "blobs": {
+      "audit_engine/semantic_audit/graph/analysis/traversal.py": "0b321e8a3e1c2d6e750c8dcca47db13ae1de6b91",
+      "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "2c9b97d0b66caa5b462762a45871b46fa9462581",
+      "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "62fc7941844a42e87af68862a8353179982350fe",
+      "graph_engine/algorithms/bounded_traversal.py": "0590dd76d33970d8e2e9618ee6a4073265c830a8",
+      "tests/structural_organization/test_f2k5d_comparative_feasibility.py": "7616499f5f794b1446602129ee5635e07dae18aa",
+      "tests/structural_organization/test_f2k6_production_traversal.py": "3cc226d392de855a8d73d4056eed3c2f23d64047",
+      "tests/structural_organization/test_f2k6b2_correction_candidates.py": "3711651607f9d63f70b96789c35001c25a01f8e5",
+      "tests/structural_organization/test_f2k6b2d2a_unified_producer.py": "e4add8beddd1a6b3765839cc4d746edcc1ada3a4"
+    },
+    "commit": "1a169dfbd543458676b499a22d96b5e1cbeccfa2"
+  },
+  "measured": {
+    "blobs": {
+      "audit_engine/semantic_audit/graph/analysis/traversal.py": "7a78668b4c8e18375448d03381c433e32f91f7fd",
+      "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "cfeddb02eb7af30256ad231b242d7ff8ec999716",
+      "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "8cc928a2f6d3eec235c41beb5e2305dbea5027da",
+      "audit_engine/semantic_audit/graph/backend/optional_backend_support.py": "7c45d22632375c9ec1eb872eb943177a63165a80",
+      "graph_engine/algorithms/bounded_traversal.py": "8c20fdca919402b10226e01467889d90967ca8d1",
+      "tests/structural_organization/test_f2k5d_comparative_feasibility.py": "7616499f5f794b1446602129ee5635e07dae18aa",
+      "tests/structural_organization/test_f2k6_production_traversal.py": "3cc226d392de855a8d73d4056eed3c2f23d64047",
+      "tests/structural_organization/test_f2k6b2_correction_candidates.py": "3711651607f9d63f70b96789c35001c25a01f8e5",
+      "tests/structural_organization/test_f2k6b2d2a_unified_producer.py": "e4add8beddd1a6b3765839cc4d746edcc1ada3a4"
+    },
+    "commit": "7bc0961fbb92ae975de4c3acca74195460813baa"
+  },
+  "stage": {
+    "blobs": {
+      "audit_engine/semantic_audit/graph/analysis/traversal.py": "7a78668b4c8e18375448d03381c433e32f91f7fd",
+      "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "cfeddb02eb7af30256ad231b242d7ff8ec999716",
+      "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "8cc928a2f6d3eec235c41beb5e2305dbea5027da",
+      "audit_engine/semantic_audit/graph/backend/optional_backend_support.py": "7c45d22632375c9ec1eb872eb943177a63165a80",
+      "graph_engine/algorithms/bounded_traversal.py": "8c20fdca919402b10226e01467889d90967ca8d1",
+      "tests/structural_organization/test_f2k5d_comparative_feasibility.py": "7616499f5f794b1446602129ee5635e07dae18aa",
+      "tests/structural_organization/test_f2k6_production_traversal.py": "3cc226d392de855a8d73d4056eed3c2f23d64047",
+      "tests/structural_organization/test_f2k6b2_correction_candidates.py": "3711651607f9d63f70b96789c35001c25a01f8e5",
+      "tests/structural_organization/test_f2k6b2d2a_unified_producer.py": "e4add8beddd1a6b3765839cc4d746edcc1ada3a4"
+    },
+    "commit": "aad2ab30bccf13799522ad47e64757a4e7956b50"
+  }
+}

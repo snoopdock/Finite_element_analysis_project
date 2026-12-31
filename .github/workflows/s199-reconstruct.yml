@@ -1,0 +1,87 @@
+name: S1.99 independent source reconstruction
+on:
+  push:
+    branches: [main]
+    paths: ['docs/research/experimental-evidence/2026-12-31_99/summary99.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: archive
+          persist-credentials: false
+          sparse-checkout: docs/research/experimental-evidence
+      - uses: actions/checkout@v4
+        with:
+          path: snapshots/e46
+          ref: '0ecdc677975285aa7f032a6603ffc9ae60316fb1'
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /audit_engine/semantic_audit/graph/analysis/traversal.py
+            /audit_engine/semantic_audit/graph/backend/adapter_traversal.py
+            /audit_engine/semantic_audit/graph/backend/networkx_traversal.py
+            /tests/structural_organization/test_f2k5d_comparative_feasibility.py
+      - uses: actions/checkout@v4
+        with:
+          path: snapshots/e54
+          ref: '1a169dfbd543458676b499a22d96b5e1cbeccfa2'
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /audit_engine/semantic_audit/graph/analysis/traversal.py
+            /audit_engine/semantic_audit/graph/backend/adapter_traversal.py
+            /audit_engine/semantic_audit/graph/backend/networkx_traversal.py
+            /graph_engine/algorithms/bounded_traversal.py
+            /tests/structural_organization/test_f2k5d_comparative_feasibility.py
+            /tests/structural_organization/test_f2k6_production_traversal.py
+            /tests/structural_organization/test_f2k6b2_correction_candidates.py
+            /tests/structural_organization/test_f2k6b2d2a_unified_producer.py
+      - uses: actions/checkout@v4
+        with:
+          path: snapshots/measured
+          ref: '7bc0961fbb92ae975de4c3acca74195460813baa'
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /audit_engine/semantic_audit/graph/analysis/traversal.py
+            /audit_engine/semantic_audit/graph/backend/adapter_traversal.py
+            /audit_engine/semantic_audit/graph/backend/networkx_traversal.py
+            /audit_engine/semantic_audit/graph/backend/optional_backend_support.py
+            /graph_engine/algorithms/bounded_traversal.py
+            /tests/structural_organization/test_f2k5d_comparative_feasibility.py
+            /tests/structural_organization/test_f2k6_production_traversal.py
+            /tests/structural_organization/test_f2k6b2_correction_candidates.py
+            /tests/structural_organization/test_f2k6b2d2a_unified_producer.py
+      - uses: actions/checkout@v4
+        with:
+          path: snapshots/stage
+          ref: 'aad2ab30bccf13799522ad47e64757a4e7956b50'
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /audit_engine/semantic_audit/graph/analysis/traversal.py
+            /audit_engine/semantic_audit/graph/backend/adapter_traversal.py
+            /audit_engine/semantic_audit/graph/backend/networkx_traversal.py
+            /audit_engine/semantic_audit/graph/backend/optional_backend_support.py
+            /graph_engine/algorithms/bounded_traversal.py
+            /tests/structural_organization/test_f2k5d_comparative_feasibility.py
+            /tests/structural_organization/test_f2k6_production_traversal.py
+            /tests/structural_organization/test_f2k6b2_correction_candidates.py
+            /tests/structural_organization/test_f2k6b2d2a_unified_producer.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconstruct sources and compare published obligations
+        working-directory: archive/docs/research/experimental-evidence/2026-12-31_99
+        run: |
+          set -euo pipefail
+          python -m unittest -v test_source99
+          python source99.py "$GITHUB_WORKSPACE/snapshots" ../2026-12-31_98/wrappers.csv "$RUNNER_TEMP/result"
+          cmp "$RUNNER_TEMP/result/summary99.json" summary99.json
+          cmp "$RUNNER_TEMP/result/obligations.csv" obligations.csv
