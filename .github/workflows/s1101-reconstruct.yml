@@ -2,7 +2,7 @@ name: S1.101 independent route reconstruction
 on:
   push:
     branches: [main]
-    paths: ['docs/research/experimental-evidence/2026-12-31_101/summary101.json']
+    paths: ['docs/research/experimental-evidence/2026-12-31_101/summary101.json', 'docs/research/experimental-evidence/2026-12-31_101/review101.py']
   workflow_dispatch:
 permissions:
   contents: read

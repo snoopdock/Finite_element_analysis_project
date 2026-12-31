@@ -228,7 +228,7 @@ def build(paths,output,root=ROOT):
     occurrences = root/'2026-12-31_100/occurrences.csv'
     positions = root/'2026-12-31_93/positions.json'
     same(sha(occurrences),'d5c062ca87eb84fad01646ab5e54ee3fde7fdc42493db4235c7102ed2cad0b7b','occurrences')
-    same(sha(positions),'f607cee817c691080cee833e1f0524e76f00f654b58d914f5ca035490c73c639','positions')
+    same(sha(positions),'732d30054e6548a95cdda2e9ba2d37e7331e3987cdc9a5285548e5aa7cb2c7a2','positions')
     with occurrences.open() as f:
         rows = {r['nodeid']:r for r in csv.DictReader(f)}
     routes,token,native,why = paths
