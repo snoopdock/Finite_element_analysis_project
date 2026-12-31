@@ -1,0 +1,40 @@
+{
+  "archive": "51f07f0b20605466f644ed05b042264894bccb85d0f09bd620ebcc9e00d93a9e",
+  "authority": "HOLD",
+  "boolean": 47,
+  "credit": 0,
+  "decision": "BLOCKED",
+  "files": {
+    "sites.csv": "84009daf03cec06808ad680f43707fd8feb780cbca8230253afab27b363be457",
+    "wrappers.csv": "6fd47655424c9a4df40b6068ba7f90feb8da803f9725bca9471f514d5992f9fe"
+  },
+  "frozen_only": 317,
+  "groups": {
+    "92": 58,
+    "94-B": 62,
+    "94-E": 62,
+    "95": 83,
+    "96": 51,
+    "97": 20
+  },
+  "ids_with_absent_sites": 336,
+  "measured_only": 0,
+  "missing_subset": 6,
+  "shared": 34,
+  "sites": 351,
+  "sites_with_absent_ids": 344,
+  "stops": {
+    "frozen adjacency rewrite": 124,
+    "frozen producer rewrite": 84,
+    "normalized production blob": 128
+  },
+  "totals": {
+    "absent_sites": 13341,
+    "additional_sites": 0,
+    "common_site_prefix": 3116,
+    "frozen": 40109,
+    "measured": 3116
+  },
+  "unguarded_ids": "b3376049918fa66ca9b582577efc1fa0bc46a4d59ba96ebc2d231a3624cc905e",
+  "wrappers": 336
+}

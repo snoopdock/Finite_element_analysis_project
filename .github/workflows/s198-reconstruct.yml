@@ -1,0 +1,38 @@
+name: S1.98 independent decision reconstruction
+on:
+  push:
+    branches: [main]
+    paths: ['docs/research/experimental-evidence/2026-12-31_98/summary98.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/research/experimental-evidence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch pinned evidence ZIPs without executing members
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 18251226582; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$id.zip"
+          done
+      - name: Check negative controls and reproduce all decisions
+        working-directory: docs/research/experimental-evidence/2026-12-31_98
+        run: |
+          set -euo pipefail
+          python -m unittest -v test_consolidate98
+          python consolidate98.py "$RUNNER_TEMP/18251226582.zip" "$RUNNER_TEMP/rebuilt"
+          for name in wrappers.csv sites.csv summary98.json; do
+            cmp "$RUNNER_TEMP/rebuilt/$name" "$name"
+          done
