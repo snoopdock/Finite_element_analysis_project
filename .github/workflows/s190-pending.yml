@@ -1,0 +1,65 @@
+name: S1.90 pending token sensitivity
+on:
+  push:
+    branches: [main]
+    paths: ['docs/research/experimental-evidence/2026-12-31_90/pending.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  CANDIDATE: '7bc0961fbb92ae975de4c3acca74195460813baa'
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: archive
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: measured
+          ref: '7bc0961fbb92ae975de4c3acca74195460813baa'
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Record dependencies and verify observer
+        run: |
+          set -euo pipefail
+          mkdir results
+          python -m pip install -r measured/requirements.txt 'jsonschema>=4.20,<5' setuptools wheel
+          python -m pip check
+          python -m pip freeze --all > results/dependencies.txt
+          python - <<'PY'
+          import hashlib,json,pathlib,os
+          p=pathlib.Path('archive/docs/research/experimental-evidence/s187')
+          pin=json.loads(pathlib.Path('measured/docs/audit-engine/AE-46-S1.87-OI12-Composite-Review.json').read_bytes())
+          assert (p/'candidate.txt').read_text().strip()==os.environ['CANDIDATE']
+          assert hashlib.sha256((p/'observe.py').read_bytes()).hexdigest()==pin['observer_sha256']
+          PY
+      - name: Observe current IDs only
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          PYTHONHASHSEED: '17'
+        run: |
+          set -euo pipefail
+          export REVIEW_ROOT="$PWD/measured"
+          script="$PWD/archive/docs/research/experimental-evidence/2026-12-31_90/pending.py"
+          out="$PWD/results"
+          cd measured
+          status=0
+          for mode in baseline missing boolean strict; do
+            python "$script" "$mode" "$out/$mode.json" > "$out/$mode.log" 2>&1 || status=1
+            tail -15 "$out/$mode.log"
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s190-pending-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
+
