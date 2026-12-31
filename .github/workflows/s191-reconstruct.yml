@@ -1,0 +1,37 @@
+name: S1.91 independent evidence reconstruction
+on:
+  push:
+    branches: [main]
+    paths: ['docs/research/experimental-evidence/2026-12-31_91/report91.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/research/experimental-evidence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch pinned evidence ZIPs without executing members
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 18301213242 18251581427 18301499072; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$id.zip"
+          done
+      - name: Verify typed controls and reproduce every row
+        working-directory: docs/research/experimental-evidence/2026-12-31_91
+        run: |
+          set -euo pipefail
+          python -m unittest -v test_review91
+          python review91.py "$RUNNER_TEMP"/{18301213242,18251581427}.zip > "$RUNNER_TEMP/rebuilt.json"
+          cmp "$RUNNER_TEMP/rebuilt.json" report91.json
+          python split_review.py "$RUNNER_TEMP/18301499072.zip"

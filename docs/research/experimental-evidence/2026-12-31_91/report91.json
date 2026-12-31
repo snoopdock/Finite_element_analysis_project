@@ -1,0 +1,4761 @@
+{
+ "authority": "HOLD",
+ "credit": 0,
+ "decision": "BLOCKED",
+ "rows": {
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_invalid-B]": {
+   "aligned": 7,
+   "boundary": "rewrite",
+   "calls": 1,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_invalid-E]": {
+   "boundary": "rewrite",
+   "calls": 1,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 0,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-no-parity-B]": {
+   "aligned": 11,
+   "boundary": "rewrite",
+   "calls": 3,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-no-parity-E]": {
+   "boundary": "rewrite",
+   "calls": 3,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-parity-B]": {
+   "aligned": 14,
+   "boundary": "rewrite",
+   "calls": 8,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-parity-E]": {
+   "boundary": "rewrite",
+   "calls": 8,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_reiterable-B]": {
+   "aligned": 12,
+   "boundary": "rewrite",
+   "calls": 8,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_reiterable-E]": {
+   "boundary": "rewrite",
+   "calls": 8,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_invalid-B]": {
+   "aligned": 7,
+   "boundary": "rewrite",
+   "calls": 3,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_invalid-E]": {
+   "boundary": "rewrite",
+   "calls": 3,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 0,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-no-parity-B]": {
+   "aligned": 11,
+   "boundary": "rewrite",
+   "calls": 9,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-no-parity-E]": {
+   "boundary": "rewrite",
+   "calls": 9,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-parity-B]": {
+   "aligned": 14,
+   "boundary": "rewrite",
+   "calls": 12,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-parity-E]": {
+   "boundary": "rewrite",
+   "calls": 12,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_reiterable-B]": {
+   "aligned": 12,
+   "boundary": "rewrite",
+   "calls": 14,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_reiterable-E]": {
+   "boundary": "rewrite",
+   "calls": 14,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_DEPENDENCY-B]": {
+   "aligned": 46,
+   "boundary": "rewrite",
+   "calls": 10,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_DEPENDENCY-E]": {
+   "boundary": "rewrite",
+   "calls": 10,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_IMPACT-B]": {
+   "aligned": 102,
+   "boundary": "rewrite",
+   "calls": 24,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_IMPACT-E]": {
+   "boundary": "rewrite",
+   "calls": 24,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 8,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_PATH-B]": {
+   "aligned": 62,
+   "boundary": "rewrite",
+   "calls": 14,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_PATH-E]": {
+   "boundary": "rewrite",
+   "calls": 14,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_STRUCTURAL-B]": {
+   "aligned": 46,
+   "boundary": "rewrite",
+   "calls": 10,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_STRUCTURAL-E]": {
+   "boundary": "rewrite",
+   "calls": 10,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_DEPENDENCY-B]": {
+   "aligned": 34,
+   "boundary": "rewrite",
+   "calls": 6,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_DEPENDENCY-E]": {
+   "boundary": "rewrite",
+   "calls": 6,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_IMPACT-B]": {
+   "aligned": 58,
+   "boundary": "rewrite",
+   "calls": 14,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_IMPACT-E]": {
+   "boundary": "rewrite",
+   "calls": 14,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_PATH-B]": {
+   "aligned": 38,
+   "boundary": "rewrite",
+   "calls": 8,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_PATH-E]": {
+   "boundary": "rewrite",
+   "calls": 8,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_STRUCTURAL-B]": {
+   "aligned": 34,
+   "boundary": "rewrite",
+   "calls": 6,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_STRUCTURAL-E]": {
+   "boundary": "rewrite",
+   "calls": 6,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_DEPENDENCY-B]": {
+   "aligned": 48,
+   "boundary": "rewrite",
+   "calls": 16,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_DEPENDENCY-E]": {
+   "boundary": "rewrite",
+   "calls": 16,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_IMPACT-B]": {
+   "aligned": 108,
+   "boundary": "rewrite",
+   "calls": 34,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_IMPACT-E]": {
+   "boundary": "rewrite",
+   "calls": 34,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 8,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_PATH-B]": {
+   "aligned": 66,
+   "boundary": "rewrite",
+   "calls": 20,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_PATH-E]": {
+   "boundary": "rewrite",
+   "calls": 20,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_STRUCTURAL-B]": {
+   "aligned": 48,
+   "boundary": "rewrite",
+   "calls": 16,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_STRUCTURAL-E]": {
+   "boundary": "rewrite",
+   "calls": 16,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_False-B]": {
+   "aligned": 6,
+   "boundary": "rewrite",
+   "calls": 3,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_False-E]": {
+   "boundary": "rewrite",
+   "calls": 3,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 0,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_True-B]": {
+   "aligned": 5,
+   "boundary": "rewrite",
+   "calls": 3,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_True-E]": {
+   "boundary": "rewrite",
+   "calls": 3,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 0,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_1-B]": {
+   "aligned": 32,
+   "boundary": "rewrite",
+   "calls": 10,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_1-E]": {
+   "boundary": "rewrite",
+   "calls": 10,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": true,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_None-B]": {
+   "aligned": 47,
+   "boundary": "rewrite",
+   "calls": 16,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_None-E]": {
+   "boundary": "rewrite",
+   "calls": 16,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": true,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_D-B]": {
+   "aligned": 103,
+   "boundary": "rewrite",
+   "calls": 14,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_D-E]": {
+   "boundary": "rewrite",
+   "calls": 14,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[legacy_pickle-B]": {
+   "aligned": 10,
+   "boundary": "rewrite",
+   "calls": 3,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[legacy_pickle-E]": {
+   "boundary": "rewrite",
+   "calls": 3,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_networkx-B]": {
+   "aligned": 67,
+   "boundary": "rewrite",
+   "calls": 14,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_networkx-E]": {
+   "boundary": "rewrite",
+   "calls": 14,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_reference-B]": {
+   "aligned": 25,
+   "boundary": "rewrite",
+   "calls": 8,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_reference-E]": {
+   "boundary": "rewrite",
+   "calls": 8,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_scipy-B]": {
+   "aligned": 69,
+   "boundary": "rewrite",
+   "calls": 20,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_scipy-E]": {
+   "boundary": "rewrite",
+   "calls": 20,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_both_endpoints-B]": {
+   "aligned": 55,
+   "boundary": "rewrite",
+   "calls": 7,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_both_endpoints-E]": {
+   "boundary": "rewrite",
+   "calls": 7,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_duplicate-B]": {
+   "aligned": 4,
+   "boundary": "rewrite",
+   "calls": 2,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_duplicate-E]": {
+   "boundary": "rewrite",
+   "calls": 2,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_equal_payload-B]": {
+   "aligned": 55,
+   "boundary": "rewrite",
+   "calls": 7,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_equal_payload-E]": {
+   "boundary": "rewrite",
+   "calls": 7,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_missing-B]": {
+   "aligned": 19,
+   "boundary": "rewrite",
+   "calls": 9,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_missing-E]": {
+   "boundary": "rewrite",
+   "calls": 9,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_reverse_ties-B]": {
+   "aligned": 179,
+   "boundary": "rewrite",
+   "calls": 18,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_reverse_ties-E]": {
+   "boundary": "rewrite",
+   "calls": 18,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_networkx-B]": {
+   "aligned": 6,
+   "boundary": "rewrite",
+   "calls": 7,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_networkx-E]": {
+   "boundary": "rewrite",
+   "calls": 7,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_scipy-B]": {
+   "aligned": 6,
+   "boundary": "rewrite",
+   "calls": 9,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_scipy-E]": {
+   "boundary": "rewrite",
+   "calls": 9,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_owned_alias_old-B]": {
+   "aligned": 16,
+   "boundary": "rewrite",
+   "calls": 4,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_owned_alias_old-E]": {
+   "boundary": "rewrite",
+   "calls": 4,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_both_endpoints-B]": {
+   "aligned": 31,
+   "boundary": "rewrite",
+   "calls": 4,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_both_endpoints-E]": {
+   "boundary": "rewrite",
+   "calls": 4,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_equal_payload-B]": {
+   "aligned": 31,
+   "boundary": "rewrite",
+   "calls": 4,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_equal_payload-E]": {
+   "boundary": "rewrite",
+   "calls": 4,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_reverse_ties-B]": {
+   "aligned": 91,
+   "boundary": "rewrite",
+   "calls": 10,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_reverse_ties-E]": {
+   "boundary": "rewrite",
+   "calls": 10,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_both_endpoints-B]": {
+   "aligned": 59,
+   "boundary": "rewrite",
+   "calls": 10,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_both_endpoints-E]": {
+   "boundary": "rewrite",
+   "calls": 10,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_duplicate-B]": {
+   "aligned": 4,
+   "boundary": "rewrite",
+   "calls": 4,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_duplicate-E]": {
+   "boundary": "rewrite",
+   "calls": 4,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_equal_payload-B]": {
+   "aligned": 57,
+   "boundary": "rewrite",
+   "calls": 10,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_equal_payload-E]": {
+   "boundary": "rewrite",
+   "calls": 10,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_missing-B]": {
+   "aligned": 19,
+   "boundary": "rewrite",
+   "calls": 11,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_missing-E]": {
+   "boundary": "rewrite",
+   "calls": 11,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_reverse_ties-B]": {
+   "aligned": 183,
+   "boundary": "rewrite",
+   "calls": 24,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_reverse_ties-E]": {
+   "boundary": "rewrite",
+   "calls": 24,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_cross_walk-B]": {
+   "aligned": 119,
+   "boundary": "rewrite",
+   "calls": 9,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_cross_walk-E]": {
+   "boundary": "rewrite",
+   "calls": 9,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_batch-B]": {
+   "aligned": 127,
+   "boundary": "rewrite",
+   "calls": 9,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_batch-E]": {
+   "boundary": "rewrite",
+   "calls": 9,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_end-B]": {
+   "aligned": 122,
+   "boundary": "rewrite",
+   "calls": 9,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_end-E]": {
+   "boundary": "rewrite",
+   "calls": 9,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_bypass-B]": {
+   "aligned": 39,
+   "boundary": "rewrite",
+   "calls": 21,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_bypass-E]": {
+   "boundary": "rewrite",
+   "calls": 21,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_ignored_perturbed-B]": {
+   "aligned": 47,
+   "boundary": "rewrite",
+   "calls": 21,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_ignored_perturbed-E]": {
+   "boundary": "rewrite",
+   "calls": 21,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_bypass-B]": {
+   "aligned": 39,
+   "boundary": "rewrite",
+   "calls": 26,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_bypass-E]": {
+   "boundary": "rewrite",
+   "calls": 26,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_ignored_perturbed-B]": {
+   "aligned": 47,
+   "boundary": "rewrite",
+   "calls": 26,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_ignored_perturbed-E]": {
+   "boundary": "rewrite",
+   "calls": 26,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_wrong_mapping-B]": {
+   "aligned": 130,
+   "boundary": "rewrite",
+   "calls": 9,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_wrong_mapping-E]": {
+   "boundary": "rewrite",
+   "calls": 9,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_networkx-B]": {
+   "aligned": 10,
+   "boundary": "rewrite",
+   "calls": 12,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_networkx-E]": {
+   "boundary": "rewrite",
+   "calls": 12,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": true,
+   "states": 5,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_reference-B]": {
+   "aligned": 6,
+   "boundary": "rewrite",
+   "calls": 9,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_reference-E]": {
+   "boundary": "rewrite",
+   "calls": 9,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": true,
+   "states": 3,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_scipy-B]": {
+   "aligned": 10,
+   "boundary": "rewrite",
+   "calls": 18,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_scipy-E]": {
+   "boundary": "rewrite",
+   "calls": 18,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": true,
+   "states": 5,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_networkx-B]": {
+   "aligned": 7,
+   "boundary": "rewrite",
+   "calls": 27,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_networkx-E]": {
+   "boundary": "rewrite",
+   "calls": 27,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 6,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_reference-B]": {
+   "aligned": 8,
+   "boundary": "rewrite",
+   "calls": 15,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_reference-E]": {
+   "boundary": "rewrite",
+   "calls": 15,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": true,
+   "states": 3,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_scipy-B]": {
+   "aligned": 7,
+   "boundary": "rewrite",
+   "calls": 34,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_scipy-E]": {
+   "boundary": "rewrite",
+   "calls": 34,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 6,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_publication-B]": {
+   "aligned": 7,
+   "boundary": "rewrite",
+   "calls": 6,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_publication-E]": {
+   "boundary": "rewrite",
+   "calls": 6,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_networkx-B]": {
+   "aligned": 11,
+   "boundary": "rewrite",
+   "calls": 20,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_networkx-E]": {
+   "boundary": "rewrite",
+   "calls": 20,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 5,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_scipy-B]": {
+   "aligned": 11,
+   "boundary": "rewrite",
+   "calls": 26,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_scipy-E]": {
+   "boundary": "rewrite",
+   "calls": 26,
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "prior_inner": "excluded",
+   "scope": "historical E",
+   "source_difference": false,
+   "states": 5,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[admission_fault_adjacency]": {
+   "aligned": 15,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[admission_fault_selector_exception_identity]": {
+   "aligned": 12,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[admission_fault_visited]": {
+   "aligned": 15,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_networkx]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 2,
+   "historical_A_calls": 7,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_reference]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 2,
+   "historical_A_calls": 4,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_reference_owned]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 2,
+   "historical_A_calls": 4,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_scipy]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 2,
+   "historical_A_calls": 10,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_swap]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 2,
+   "historical_A_calls": 4,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token attribute absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_invalid]": {
+   "aligned": 17,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_one-shot-no-parity]": {
+   "aligned": 22,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_one-shot-parity]": {
+   "aligned": 25,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_reiterable]": {
+   "aligned": 23,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_invalid]": {
+   "aligned": 17,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_one-shot-no-parity]": {
+   "aligned": 22,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_one-shot-parity]": {
+   "aligned": 25,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_reiterable]": {
+   "aligned": 23,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_DEPENDENCY]": {
+   "aligned": 60,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 5,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_IMPACT]": {
+   "aligned": 116,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 12,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_PATH]": {
+   "aligned": 76,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 7,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_STRUCTURAL]": {
+   "aligned": 60,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 5,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_DEPENDENCY]": {
+   "aligned": 48,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 3,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_IMPACT]": {
+   "aligned": 72,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 7,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_PATH]": {
+   "aligned": 52,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 4,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_STRUCTURAL]": {
+   "aligned": 48,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 3,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_DEPENDENCY]": {
+   "aligned": 62,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 8,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_IMPACT]": {
+   "aligned": 122,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 17,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_PATH]": {
+   "aligned": 80,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 10,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_STRUCTURAL]": {
+   "aligned": 62,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 8,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_context_False]": {
+   "aligned": 18,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_context_True]": {
+   "aligned": 17,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_exclusion_C_1]": {
+   "aligned": 43,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_exclusion_C_None]": {
+   "aligned": 58,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_exclusion_D]": {
+   "aligned": 114,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_legacy_pickle]": {
+   "aligned": 21,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_alias_old_networkx]": {
+   "aligned": 78,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_alias_old_reference]": {
+   "aligned": 36,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_alias_old_scipy]": {
+   "aligned": 80,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_both_endpoints]": {
+   "aligned": 66,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_duplicate]": {
+   "aligned": 15,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_equal_payload]": {
+   "aligned": 66,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_missing]": {
+   "aligned": 30,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_reverse_ties]": {
+   "aligned": 190,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_one_shot_networkx]": {
+   "aligned": 17,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_one_shot_scipy]": {
+   "aligned": 17,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_owned_alias_old]": {
+   "aligned": 27,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_reference_both_endpoints]": {
+   "aligned": 42,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_reference_equal_payload]": {
+   "aligned": 42,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_reference_reverse_ties]": {
+   "aligned": 102,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_both_endpoints]": {
+   "aligned": 70,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_duplicate]": {
+   "aligned": 15,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_equal_payload]": {
+   "aligned": 68,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_missing]": {
+   "aligned": 30,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_reverse_ties]": {
+   "aligned": 194,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_cross_walk]": {
+   "aligned": 130,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_missing_batch]": {
+   "aligned": 138,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_missing_end]": {
+   "aligned": 133,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_networkx_bypass]": {
+   "aligned": 50,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_networkx_ignored_perturbed]": {
+   "aligned": 58,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_scipy_bypass]": {
+   "aligned": 50,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_scipy_ignored_perturbed]": {
+   "aligned": 58,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_wrong_mapping]": {
+   "aligned": 141,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_effect_networkx]": {
+   "aligned": 21,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_effect_reference]": {
+   "aligned": 17,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_effect_scipy]": {
+   "aligned": 21,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_final_networkx]": {
+   "aligned": 18,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_final_reference]": {
+   "aligned": 19,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_final_scipy]": {
+   "aligned": 18,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_publication]": {
+   "aligned": 18,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_retrieval_networkx]": {
+   "aligned": 22,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_retrieval_scipy]": {
+   "aligned": 22,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_bool-false]": {
+   "aligned": 12,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_bool-true]": {
+   "aligned": 12,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_fractional]": {
+   "aligned": 12,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_nan]": {
+   "aligned": 12,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[legacy_plain]": {
+   "aligned": 28,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 4,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_collapse_parallel]": {
+   "boundary": "blob",
+   "compiled": [
+    "_candidate_edges"
+   ],
+   "current": "failed",
+   "executed": [
+    "_candidate_edges"
+   ],
+   "historical_A_calls": 5,
+   "mutation": {
+    "math": "accept",
+    "order": "reject",
+    "trusted_mutant": false
+   },
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "excluded",
+   "scope": "mutation",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_duplicate_both_loop]": {
+   "boundary": "blob",
+   "compiled": [
+    "_candidate_edges"
+   ],
+   "current": "failed",
+   "executed": [
+    "_candidate_edges"
+   ],
+   "historical_A_calls": 4,
+   "mutation": {
+    "math": "accept",
+    "order": "reject",
+    "trusted_mutant": false
+   },
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "excluded",
+   "scope": "mutation",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_false_exact_cap]": {
+   "boundary": "blob",
+   "compiled": [
+    "finish"
+   ],
+   "current": "failed",
+   "executed": [
+    "finish"
+   ],
+   "historical_A_calls": 4,
+   "mutation": {
+    "math": "accept",
+    "order": "reject",
+    "trusted_mutant": true
+   },
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "excluded",
+   "scope": "mutation",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_fifo_to_lifo]": {
+   "boundary": "blob",
+   "compiled": [
+    "next_expansion"
+   ],
+   "current": "failed",
+   "executed": [
+    "next_expansion"
+   ],
+   "historical_A_calls": 7,
+   "mutation": {
+    "math": "reject",
+    "order": "reject",
+    "trusted_mutant": true
+   },
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "excluded",
+   "scope": "mutation",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_mark_on_pop]": {
+   "boundary": "blob",
+   "compiled": [
+    "commit",
+    "next_expansion"
+   ],
+   "current": "failed",
+   "executed": [
+    "commit",
+    "next_expansion"
+   ],
+   "historical_A_calls": 6,
+   "mutation": {
+    "math": "reject",
+    "order": "reject",
+    "trusted_mutant": true
+   },
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "excluded",
+   "scope": "mutation",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_reverse_direction]": {
+   "boundary": "blob",
+   "compiled": [
+    "walk"
+   ],
+   "current": "failed",
+   "executed": [
+    "walk"
+   ],
+   "historical_A_calls": 5,
+   "mutation": {
+    "math": "reject",
+    "order": "reject",
+    "trusted_mutant": false
+   },
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "excluded",
+   "scope": "mutation",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_step_off_by_one]": {
+   "boundary": "blob",
+   "compiled": [
+    "begin"
+   ],
+   "current": "failed",
+   "executed": [
+    "begin"
+   ],
+   "historical_A_calls": 3,
+   "mutation": {
+    "math": "accept",
+    "order": "reject",
+    "trusted_mutant": true
+   },
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "excluded",
+   "scope": "mutation",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_visited_before_exam]": {
+   "boundary": "blob",
+   "compiled": [
+    "begin",
+    "commit"
+   ],
+   "current": "failed",
+   "executed": [
+    "begin"
+   ],
+   "historical_A_calls": 3,
+   "mutation": {
+    "math": "accept",
+    "order": "reject",
+    "trusted_mutant": true
+   },
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "excluded",
+   "scope": "mutation",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_both_loops]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 4,
+   "historical_A_calls": 7,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_depth_two]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 4,
+   "historical_A_calls": 9,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_diamond]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 5,
+   "historical_A_calls": 11,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_empty_selector]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 0,
+   "historical_A_calls": 5,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_incoming]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 2,
+   "historical_A_calls": 7,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_isolated]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 0,
+   "historical_A_calls": 5,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_step_cap]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 1,
+   "historical_A_calls": 5,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_visited_cap]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 1,
+   "historical_A_calls": 5,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_both_loops]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 4,
+   "historical_A_calls": 4,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_depth_two]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 4,
+   "historical_A_calls": 5,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_diamond]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 5,
+   "historical_A_calls": 6,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_empty_selector]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 0,
+   "historical_A_calls": 3,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_incoming]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 2,
+   "historical_A_calls": 4,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_isolated]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 0,
+   "historical_A_calls": 3,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_step_cap]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 1,
+   "historical_A_calls": 3,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_visited_cap]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 1,
+   "historical_A_calls": 3,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_both_loops]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 4,
+   "historical_A_calls": 10,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_depth_two]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 4,
+   "historical_A_calls": 12,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_diamond]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 5,
+   "historical_A_calls": 14,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_empty_selector]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 0,
+   "historical_A_calls": 8,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_incoming]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 2,
+   "historical_A_calls": 10,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_isolated]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 0,
+   "historical_A_calls": 8,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_step_cap]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 1,
+   "historical_A_calls": 8,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_visited_cap]": {
+   "boundary": "blob",
+   "current": "failed",
+   "examined": 1,
+   "historical_A_calls": 8,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "token absent",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_adjacency]": {
+   "aligned": 11,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_depth]": {
+   "aligned": 11,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_direction]": {
+   "aligned": 11,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_iterable]": {
+   "aligned": 11,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_membership]": {
+   "aligned": 11,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_steps]": {
+   "aligned": 11,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_visited]": {
+   "aligned": 11,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[replay_DEPENDENCY]": {
+   "aligned": 13,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 9,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[replay_PATH]": {
+   "aligned": 13,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 10,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_all_1]": {
+   "aligned": 20,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_bare-string_1]": {
+   "aligned": 20,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_changing-label_1]": {
+   "aligned": 20,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_empty_1]": {
+   "aligned": 20,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_first-blank_1]": {
+   "aligned": 20,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_iterator-failure_1]": {
+   "aligned": 16,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_numeric-label_1]": {
+   "aligned": 20,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_one-shot_0]": {
+   "aligned": 20,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_one-shot_1]": {
+   "aligned": 20,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_second-blank_1]": {
+   "aligned": 20,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_second-conversion-failure_1]": {
+   "aligned": 16,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_whitespace-duplicates_1]": {
+   "aligned": 20,
+   "boundary": "blob",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k6_production_traversal.py:45"
+   ],
+   "prior_inner": "pass",
+   "scope": "registered methods",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[adjacency_append]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "1b3724a354fa809fb5fc70f19b527a61c4dbd4dda8dcce14dab3bb39db50cd5d",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[association_storage]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "f9bdde5b44b429944ed180b9ebf629dbc8c00f73f5df4bba9ee1592ae5718560",
+   "prior_inner": "pass",
+   "producer": "builder/provider only",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[cap_2]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "b48ff5d8e1f4995e1271530614f3c07f419addcd11fbf40110812d3d10166e47",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[cap_3]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "9c11e7f7555926c820bde36f0f20f77d9726b482540acd59f5bcfb4ecb257782",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_append]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "b1fd257c57dbb2748c5e6bd5b81e738e55c9d929d24ffc09124e7f18337fcf54",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_append_sort]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "0b578479847515549e5424a2ee22f763bef681aa12b42231dc6a074ed39742b6",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_base_reverse]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "39351586ff06fbc5de6d1b6f922a36b5ff7bbc4a86ed506423a5b883550f8431",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_clear]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "56ee129f356ee199bb5490d53167a01c5e8951c349adc9cd2506e6a9c770e114",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_del_slice]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "4d58229e64898df4034d9e5f5d155beb2f4d602484e6b019cff99830e3a3f741",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_delitem]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "5a1a7e976299910d5bd0d08d0635585bcb0f78bfe3525a38de6d83a5983e25cc",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_extend]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "337a32a15c9402add1f90dbbbf582ae234e4bbf0c3681b42bc29fbe8a0f82cdf",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_iadd]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "b1fd257c57dbb2748c5e6bd5b81e738e55c9d929d24ffc09124e7f18337fcf54",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_imul]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "c12568a5f8a2ebc20198566db60de17f67939b147d5bf84c75ec20ca0c95c0ec",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_insert]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "4b71d2239dde936e0d0085d5cdcaa2c76146790cd90f71c2ab8fc7d2d4d256ae",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_pop]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "5a1a7e976299910d5bd0d08d0635585bcb0f78bfe3525a38de6d83a5983e25cc",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_remove]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "546ad91be596c688ef949681ad5c7800bdf68c0faa8224c2b69e5c4adb6fffed",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_reverse]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "39351586ff06fbc5de6d1b6f922a36b5ff7bbc4a86ed506423a5b883550f8431",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_setitem]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "11790bf9ae5bfb57379de2220b109b33952650ddbe0ad24aa42714cbbd0eea77",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_slice_assign]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "9fa79039939da2ab544ddeef835f05ee222efd92d87eb98f6e79f3a543d29fc3",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_sort]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "3c44dfe54bae11729a678b3ff83d55bca7736e7a2985eb7fe51c08aeca729c5c",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[exact_list]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "b50eee3fcfeefabe45a9cc64adb959505b2df74ef90a402981eade5d31c2b257",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[forced_fallback]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "6ffba253875dab5f2ee65130b87df824d93f37f922b9b6c3a134d20993f73486",
+   "prior_inner": "pass",
+   "producer": "paired/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_both_loops]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 4,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "6bc477f85f3179e86f0b35bdcdc8bc2eacad90fa146bda0d70e99d85052f9f3b",
+   "prior_inner": "null index",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_depth_two]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 4,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "50167a439e3ebc4967b902a56f01e22301e24aded7ad3e9a92bbddb0bad09883",
+   "prior_inner": "null index",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_diamond]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 5,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "54cdf4467fb4ec4bf417379a42ff9e1e0ff68bbae6af8a445f6b869af69ca3d5",
+   "prior_inner": "null index",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_empty_selector]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 0,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "b8ece940902a08e8def773f54356cd275ee376b6d9527c8c2a5c4e86e1e582ff",
+   "prior_inner": "pass",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_incoming]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 2,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "d888873fbc24f3709c8bbd05cb4a7ebc33006075996d66cad6657dbfcb4f71fe",
+   "prior_inner": "null index",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_isolated]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 0,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "97450f03eaaf665641627cfc52ab5e525471e8c84d807ee1d31e4a44ecea79b6",
+   "prior_inner": "pass",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_step_cap]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 1,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "279c3775549847d36a8ecb7bb5193c739470f2a899386eb4fa331f55747f36c0",
+   "prior_inner": "null index",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_visited_cap]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 1,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "a5cb2a98840152e4bd309d7ff9361e7df3b781e28625a20a9cd99db71e40fe78",
+   "prior_inner": "null index",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[legacy_alias_reverse]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "8e636e449200cc9da7df8876fa8de1224ad7216d1f63d857958b3600b9c154e1",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_legacy_igraph]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "049dc0d67532c69ff1f72f6406344fe4f494a816cd35e2f24c80165897a3dd09",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_legacy_networkx]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "e16befa509263539243ec8770bcc4d5d1572b624474c9477e6cac91c4576c126",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_legacy_scipy]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "049dc0d67532c69ff1f72f6406344fe4f494a816cd35e2f24c80165897a3dd09",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_both_loops]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 4,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "3e973b24b80431d1a50bd673fa758a2287d5cdda93cf54bfb9379827cf2e6830",
+   "prior_inner": "token absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_depth_two]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 4,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "0dde5c594e649f02d6969f253ea502bfb852a14b1a27eae92873dbc94d98a3ef",
+   "prior_inner": "token absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_diamond]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 5,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "28a4034591e1810667da406d5748373981d65a2a936701354800a87f43eab7f9",
+   "prior_inner": "token absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_empty_selector]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 0,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "4506b629e72dcef9d033dcb71cb5b86b0d2be912bdf996320cad39f5b53a76b8",
+   "prior_inner": "trusted reach absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_incoming]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 2,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "dc2230313fdd79318bd1ab907abb34f2861200993705b71f4cc15703d959de03",
+   "prior_inner": "token absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_isolated]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 0,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "138629391dffc2b4ee6542b5f3fc3e94f96d09ef128b5919cc950e06193f77bd",
+   "prior_inner": "trusted reach absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_step_cap]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 1,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "dbbbcef4469ed9e16381c4c132a498e81c1221d367c8619b5fdb38fcbab11974",
+   "prior_inner": "token absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_visited_cap]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 1,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "2011d3ed39ca6148c17cbc9eea85d6b44523cc3239601eac1d420cd5b902e997",
+   "prior_inner": "token absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_both_loops]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 4,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "6776cbca7e58a894205bcba0cebc91df3447adf32dbf6a9710ee89c21bf87530",
+   "prior_inner": "token absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_depth_two]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 4,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "b113ca78586e1f5c971a307889b0bccb2bee607151a909caf081cb3217dede0d",
+   "prior_inner": "token absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_diamond]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 5,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "eb86806d492567b6e37f21e8aa415597ced9ade4ec35288953153d4a7a0313f6",
+   "prior_inner": "token absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_empty_selector]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 0,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "d6bbfbd57d89e23786f631d5fb64e3e1e5bd7b927094f67407afcddb4cbaba0c",
+   "prior_inner": "trusted reach absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_incoming]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 2,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "e9c8209fe734df5b0cc57312b62c5f2c4c97bab23dfcfef910e2a20bdfc094db",
+   "prior_inner": "token absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_isolated]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 0,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "d6bbfbd57d89e23786f631d5fb64e3e1e5bd7b927094f67407afcddb4cbaba0c",
+   "prior_inner": "trusted reach absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_step_cap]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 1,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "a429a92f4c17e8196cb9cc50b33c72ddfa62b7d721a8cdbf220e69043b8ce2fb",
+   "prior_inner": "token absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_visited_cap]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 1,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "55d68b5e9b86864e2041b2f538b72d2added22ebca7afe0e1d2022ec5b195c21",
+   "prior_inner": "token absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_both_loops]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 4,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "c81ee8b81f6d08fbd3b8569e16827627bd7c85c7c3a6a19043ac89af548f07b2",
+   "prior_inner": "token absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_depth_two]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 4,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "2b0b71386da86950f74d0beb0465d731b59334acdce3f164908cb7b9b2d12af4",
+   "prior_inner": "token absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_diamond]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 5,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "95ed0e7af9557c7eab62627c5fedc0ef93145c370f1b03713d7e9d710d0b7300",
+   "prior_inner": "token absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_empty_selector]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 0,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "f6aa23d54bd4216d3c79b5cc653820e3415e09d25548d8a87ff1987f5f5650c0",
+   "prior_inner": "legacy reach present",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_incoming]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 2,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "c58f060241cd00befee462c94184dfff6a190873a5fad1440e15c01510dc7a8f",
+   "prior_inner": "token absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_isolated]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 0,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "7879bc3202b12ff688c8bc7f52c34b06424aeb2a98ad00978a14bb9a667f1216",
+   "prior_inner": "legacy reach present",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_step_cap]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 1,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "b479c62de3a8818d86324594f8f346cc6c05c548374cc86f292b922559483fcb",
+   "prior_inner": "token absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_visited_cap]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 1,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "c185b25bbefef6029604b584cbe59de0891e49a394027227bfc22b162e7e7f2a",
+   "prior_inner": "token absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_append]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "e54bae58b8d0a206e758a4a7e3c2f335efb71ffd8f4e9eaca246ea54c9a48f95",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_append_sort]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "73eaa17f953b414889f22069080df37cbcba2b02ee4892721e914f271e4ac356",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_base_reverse]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "4c6c2572316273d25cef8fffe8699415080633d118d2031d5729972fb3d1da34",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_clear]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "6dfcc025fa8486f6e09a46d1f8cf18b9406c7fe11bffe56f16f827dd903ed7f6",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_del_slice]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "c5272cf4a8b03a27c48bbb9edb95da9c116a7f34b9e77f84d683526ab1b999e8",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_delitem]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "33bdf0bdfe7763b303e96e462ffe0727cef1b91f12dc678bf5d0b0f997ee8033",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_extend]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "56eefd4cd9e8ed47b00b5e21c5e7eadbad748454991468d29a4a381209b92457",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_iadd]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "e54bae58b8d0a206e758a4a7e3c2f335efb71ffd8f4e9eaca246ea54c9a48f95",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_imul]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "690b6e9272a62eb0a83180753bac801d801960d1b510350fd8493f71a26abbd6",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_insert]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "8aece1c4e9e3713d8543a109b94cb9c23ee2d14d9e1848b56a1163c3ebbba944",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_pop]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "33bdf0bdfe7763b303e96e462ffe0727cef1b91f12dc678bf5d0b0f997ee8033",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_remove]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "1c610ee523eb2eccb18d0fa237ab456457177bafafc4d974dd26655ea55ff659",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_reverse]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "4c6c2572316273d25cef8fffe8699415080633d118d2031d5729972fb3d1da34",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_setitem]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "4da3a44ab5846efd42edbd0abae722a5103c3f11361e18194d3c6edf55d77e9a",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_slice_assign]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "b77dff6c08f97deb6c2ac1d7f2b3bb8d13d14e0a63de2eed2358d05e6c9dae41",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_sort]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "a70a5d99be173e771673d9ee4b5196c71bc8d6bcbe7fba32bb4e0908ec6e7ba1",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[sort_fault]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "9a08c736b9cb8ae9e0e678f1c51d516adfb9680f3ba260a9d70093b31e600226",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[sort_visibility]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "1a5ab51cebb2a774dda2cef2bf0862daa06b0c1ca1502c551bc214e9761c2a67",
+   "prior_inner": "pass",
+   "producer": "legacy/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[trusted_alias]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "examined": 2,
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "280bb957513f45f9e369763c9da0c630cf6ced7c84efb07c9828f5f29c4d4003",
+   "prior_inner": "token absent",
+   "producer": "paired/U",
+   "scope": "receiver pairs",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[trusted_bypass]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "19decd74deb60539d78cd1e2f9cf290380c0e1ba1bf4566f32c95758e7264202",
+   "prior_inner": "pass",
+   "producer": "paired/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[trusted_growth]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "48c2cdd12e4625a038130f9779e93f25df75e4bb94cc6935982b8c4d674e77c3",
+   "prior_inner": "pass",
+   "producer": "paired/U",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_copy]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "3d4f9c2a6b05bb3e66be7def29fad5232d02fa6021566b43e8b17030f8f669ad",
+   "prior_inner": "pass",
+   "producer": "builder/provider only",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_iterator]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "3d4f9c2a6b05bb3e66be7def29fad5232d02fa6021566b43e8b17030f8f669ad",
+   "prior_inner": "pass",
+   "producer": "builder/provider only",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_list]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "3d4f9c2a6b05bb3e66be7def29fad5232d02fa6021566b43e8b17030f8f669ad",
+   "prior_inner": "pass",
+   "producer": "builder/provider only",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_slice]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "3d4f9c2a6b05bb3e66be7def29fad5232d02fa6021566b43e8b17030f8f669ad",
+   "prior_inner": "pass",
+   "producer": "builder/provider only",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_tuple]": {
+   "boundary": "rewrite",
+   "current": "failed",
+   "historical_A_calls": 0,
+   "original": [
+    "structural_failure",
+    "test_f2k5d_comparative_feasibility.py:55"
+   ],
+   "pair_sha256": "3d4f9c2a6b05bb3e66be7def29fad5232d02fa6021566b43e8b17030f8f669ad",
+   "prior_inner": "pass",
+   "producer": "builder/provider only",
+   "scope": "producer receipt",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  }
+ }
+}
