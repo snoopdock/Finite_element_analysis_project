@@ -1,5 +1,7 @@
 # Research evidence on main
 
+[S1.93 explicit occurrence rejection](2026-12-31_93/README.md) · [Run index and archive](2026-12-31_93/runs.md)
+
 [S1.92 historical applicability and successor equivalence](2026-12-31_92/README.md) · [Run index and archive](2026-12-31_92/runs.md)
 
 [S1.91 historical installation and mutation qualification](2026-12-31_91/README.md) · [Run index and archive](2026-12-31_91/runs.md)

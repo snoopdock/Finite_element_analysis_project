@@ -28,3 +28,9 @@ cmp rebuilt.json report93.json
 [Independent reconstruction](review93.py) verifies ZIP and guard hashes, revision trees, dependency fingerprint, exact case sets, typed event order and receipts, rejection sites, lane coverage and restoration counts. It removes only the S1.90 pending_probe instrumentation receipt from the measured baseline. See [per-ID results](report93.json), [S1.90](../2026-12-31_90/README.md) and [S1.92](../2026-12-31_92/README.md).
 
 S1.92 remains at 58 verified narrow predicates and 278 insufficient. All 336 full historical wrappers stay open with zero credit. The remaining 789 structural cases are unchanged. OI-10, OI-11 and OI-12 remain open. C09 stays blocked and authority remains on hold. Next assess the applicability of the 62 Alternative E cases against their paired B controls.
+
+## Validation
+
+[Stage 1 commit](https://github.com/snoopdock/Finite_element_analysis_project/commit/e08d028952a76dd69afc01d9f901599d5315628d) · [Run index](runs.md) · [Manifest](manifest.json)
+
+Seven Stage 1 push workflows passed. G3.0.115 attempt 1 timed out at 99% without a final JUnit report. Preserve it as incomplete. Attempt 2 on the same commit and engine with the same 1,800-second limit passed 3,837 targeted tests in 1,134.537 seconds with zero failures, errors or skips, plus 60 independent engine tests. Evidence and provenance catalog verification passed. The s93_review challenged ID digest and report hash match reconstruction. The observed runtime variation remains a validation risk.
