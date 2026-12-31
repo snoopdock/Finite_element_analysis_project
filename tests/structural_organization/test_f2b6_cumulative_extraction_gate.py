@@ -3845,7 +3845,24 @@ S95_TAIL = "\n## S1.95 — Remaining registered-method predicates\n\nRun 5292302
 S95_TREE = '2be7479c0644c210df904c7af71460f66a996dde'
 
 
+S96_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "f641bc38f33c9628f4d311d045cde91ee8f8cea4",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "87c76f6e3b4e7c4b604f8c5e6f5daf381a25470c",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "773dd30f92acaf35617db37db743030018acfdef",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "d4c487301635c93dd702b5bdf6eabe12b111f6f2"
+}
+S96_TAIL = "\n## S1.96 — Producer, builder and provider predicate qualification\n\nRun 52929148205 isolated 51 IDs on frozen e54 P and U and on the registered S1.87 path. All 153 clean procedure invocations passed. Separate interventions on P, U and the measured path rejected 153 altered witnesses at the selected assertions. The 45 producer cases comprise 42 legacy and three trusted cases. Each path executed 104 producer method calls in matching order. One builder case and five untagged provider cases exercised no graph producer. The independent verifier checks the S1.91 call census and original receipts. See main docs/research/experimental-evidence/2026-12-31_96/report96.json (SHA-256 72f802392e8a3be86e239dd9163f631355e7938563b1e80d47d94a85b9bcc3e2).\n\nAcross 336 IDs, 254 have a qualified named predicate, 62 have a historical E installation disposition and 20 await classification. Next examine the 14 empty traversals and six historical igraph rejections separately. No full wrapper credit or production changes. Preserve all 336 original failures. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n".encode()
+S96_TREE = '5bfeafcb6661e40403fd0ee74083562c2111a777'
+
+
+def s96_predecessor_rows(rows):
+    restored = restore_rows(rows, S96_ORIGINALS, set())
+    assert git_tree(restored) == S96_TREE
+    return restored
+
+
 def s95_predecessor_rows(rows):
+    rows = s96_predecessor_rows(rows)
     restored = restore_rows(rows, S95_ORIGINALS, set())
     assert git_tree(restored) == S95_TREE
     return restored
@@ -3923,6 +3940,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S96_TAIL)
+    raw = raw[:-len(S96_TAIL)]
+    assert blob_id(raw) == S96_ORIGINALS[path]
     assert raw.endswith(S95_TAIL)
     raw = raw[:-len(S95_TAIL)]
     assert blob_id(raw) == S95_ORIGINALS[path]
@@ -18801,6 +18821,23 @@ def s87_review(rows, record):
     open95 = set(selected) - qualified95 - alternate
     assert open95 == remaining | empty | null_index
     assert (len(qualified95),len(alternate),len(open95)) == (203,62,71)
+    builder96 = {i for i in providers if i.endswith("[association_storage]")}
+    trusted96 = {i for i in remaining if i.endswith(("[trusted_growth]", "[trusted_bypass]", "[forced_fallback]"))}
+    legacy96 = remaining - providers - trusted96
+    assert c09_1_digest(remaining) == "5a6dd10adcd8eac72b1fc98821a03fbdadb9da27e6da55a472fb4ad7b691c711"
+    assert c09_1_digest(legacy96) == "94b5d583002359feed503083a59799f28c2c7fd77bced469011580ba64ea2423"
+    assert c09_1_digest(trusted96) == "7d5669cc651158a037f79c121fb944ae213f869c1284e2ee83465775ff1e0b32"
+    assert c09_1_digest(providers) == "1a50a005c9ce7c1bb7d3379231f02b1c8def1b0fe574587f63100ca1e7502e13"
+    assert (len(legacy96),len(trusted96),len(builder96),len(providers-builder96)) == (42,3,1,5)
+    qualified96 = qualified95 | remaining
+    open96 = open95 - remaining
+    assert open96 == empty | null_index
+    assert (len(qualified96),len(alternate),len(open96)) == (254,62,20)
+    record("s96_review",json.dumps(dict(predecessor=S96_TREE,report_sha256="72f802392e8a3be86e239dd9163f631355e7938563b1e80d47d94a85b9bcc3e2",
+        ids=c09_1_digest(remaining),legacy=len(legacy96),trusted=len(trusted96),
+        builder=len(builder96),untagged=len(providers-builder96),qualified=len(qualified96),
+        unclassified=len(open96),wrappers_open=len(selected),credit=0,
+        decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s95_review",json.dumps(dict(predecessor=S95_TREE,report_sha256="40c913f8388e0b0c566fbd6ee93cb6b5a02739db669b5122a3ba3b635fd27d1c",
         focused_ids=c09_1_digest(focused95),focused=len(focused95),nonentry=len(zero95),
         registered=len(identity),qualified=len(qualified95),unclassified=len(open95),
