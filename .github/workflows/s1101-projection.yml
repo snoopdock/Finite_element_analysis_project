@@ -1,0 +1,52 @@
+name: S1.101 native occurrence projection challenges
+on:
+  push:
+    branches: [main]
+    paths: ['docs/research/experimental-evidence/2026-12-31_101/projection101.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  CANDIDATE: '9c9bc3f370de3aba213263d14f45add439778145'
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: archive
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: stage
+          ref: '9c9bc3f370de3aba213263d14f45add439778145'
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Record dependencies and verify observer
+        run: |
+          set -euo pipefail
+          mkdir results
+          python -m pip install -r stage/requirements.txt 'jsonschema>=4.20,<5' setuptools wheel
+          python -m pip check
+          python -m pip freeze --all > results/dependencies.txt
+      - name: Trace positive and negative controls separately
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          PYTHONHASHSEED: '17'
+        run: |
+          set -euo pipefail
+          test "$(git -C stage rev-parse HEAD)" = "$CANDIDATE"
+          script="$PWD/archive/docs/research/experimental-evidence/2026-12-31_101/projection101.py"
+          out="$PWD/results"
+          (cd stage && python "$script" "$out/projection.json") 2>&1 | tee "$out/projection.log"
+          git -C stage diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s1101-projection-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
