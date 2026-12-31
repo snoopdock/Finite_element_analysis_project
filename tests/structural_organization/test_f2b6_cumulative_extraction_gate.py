@@ -3875,6 +3875,16 @@ S98_TAIL = "\n## S1.98 — Historical equivalence consolidation and finite closu
 S98_TREE = '08ec598abab25e116a34122b9a46e5dc412f8008'
 
 
+S101_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "1e18d9066803d898dad3864fd3a8e97359def61e",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "d7d300720616ba1fe9b75f252bd7b935d6b47b37",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "e28b4875b65bf613a4ceb6efda3eb0582572a6dd",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "71670601bd2a49f0d15d28218f4be5d202f6c655"
+}
+S101_TAIL = "\n## S1.101 — Adverse controls and execution routes\n\n[Route ledger and reproducible checks](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2026-12-31_101) · Summary SHA-256 327dd101aad7f9e1a1c30c863c7c4322186baaeccab34d9902dd83f1be1e56a0\n\nOf 274 successor IDs, 268 entered registered methods, 233 entered drive and 140 called projection_equal. The 62 E IDs retain historical scope. At sites 47, 63 and 91 the probe challenged 471 historical passes and 314 passes on each of the measured and S1.100 trees. All reached local rejection. Four historical and three successor challenges returned normally because their enclosing checks accepted a different reason with the same prefix.\n\nKeep the two wrong_mapping result-binding substitutions and the false_exact_cap event substitution open under OI-12. Require exact failure discrimination before relying on those checks. Separately, unguarded observers accepted all 47 Boolean substitutions and six missing tokens caused incidental TypeError. Research guards rejected all invalid tokens. The 32 NetworkX and SciPy occurrence controls rejected type-sensitive payload changes and restored clean behavior.\n\nS1.102 owns independent disposition. No production changes or historical credit. All 336 failures remain open. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n".encode()
+S101_TREE = 'e038e700fcb9afa37dc9dad11a730426e2f9d3c6'
+
+
 S100_ORIGINALS = {
     "docs/audit-engine/AE-46-Milestone-Lineage.md": "bc5936e5d3805923c2f57fc0c2f9fed2d4e6cd66",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "992df5b4fbc0e823c8bb7fea534f32a2e6401833",
@@ -3895,7 +3905,14 @@ S99_TAIL = "\n## S1.99 — Source prerequisite applicability and replacement obl
 S99_TREE = '85f704dc360772a19961da8b61a83bc51ea6ad54'
 
 
+def s101_predecessor_rows(rows):
+    restored = restore_rows(rows, S101_ORIGINALS, set())
+    assert git_tree(restored) == S101_TREE
+    return restored
+
+
 def s100_predecessor_rows(rows):
+    rows = s101_predecessor_rows(rows)
     restored = restore_rows(rows, S100_ORIGINALS, set())
     assert git_tree(restored) == S100_TREE
     return restored
@@ -4008,6 +4025,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S101_TAIL)
+    raw = raw[:-len(S101_TAIL)]
+    assert blob_id(raw) == S101_ORIGINALS[path]
     assert raw.endswith(S100_TAIL)
     raw = raw[:-len(S100_TAIL)]
     assert blob_id(raw) == S100_ORIGINALS[path]
@@ -18937,6 +18957,15 @@ def s87_review(rows, record):
     assert lanes100.isdisjoint(verified | controls_b | focused95)
     assert len(controls_b | focused95 | (empty - unified)) == 151
     assert named97 == lanes100 | verified | controls_b | focused95 | (empty - unified)
+    caught101 = {i for i in named97 if i.endswith(("[p7_wrong_mapping-B]",
+        "[control_p7_wrong_mapping]", "[mutation_false_exact_cap]"))}
+    assert len(caught101) == 3 and len(caught101 & controls_b) == 1
+    assert len(caught101 & blob98) == 2 and caught101.isdisjoint(faults)
+    assert len(named97 - providers) == 268
+    record("s101_review",json.dumps(dict(predecessor=S101_TREE,
+        summary_sha256="327dd101aad7f9e1a1c30c863c7c4322186baaeccab34d9902dd83f1be1e56a0",
+        reason_gaps=sorted(caught101),boolean_cases=len(faults),incidental=len(null_index),
+        wrappers_open=len(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s100_review",json.dumps(dict(predecessor=S100_TREE,
         summary_sha256="5acc9e387d4be0a2f9f8cbe59d77d364e2e43cf4124a53bcbef3fae3923ae33d",
         paired_lane_ids=len(lanes100),historical_links=len(alternate),

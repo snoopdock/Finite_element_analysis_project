@@ -888,3 +888,13 @@ Next S1.100 joins the source dispositions to ordered assertion occurrences and p
 Of 40,109 historical passes at 351 sites, 3,116 reached the measured prefix, 289 have a direct narrow probe link, 62 have a paired B reference only and 36,642 remain unmatched. All 336 IDs retain gaps across 314 sites. Fifty receipt or mutation observations remain separate from individual assertions. The 128 residual explanation differences at site 253 concern the source text under the import count. Passing the count establishes no source identity.
 
 S1.101 must challenge actual route entry, repeated visits and adverse behavior, retaining the 47 Boolean cases and six missing-token cases. S1.102 owns independent disposition. Preserve all wrapper failures and zero credit. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.
+
+## S1.101 — Adverse controls and execution routes
+
+[Route ledger and reproducible checks](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2026-12-31_101) · Summary SHA-256 327dd101aad7f9e1a1c30c863c7c4322186baaeccab34d9902dd83f1be1e56a0
+
+Of 274 successor IDs, 268 entered registered methods, 233 entered drive and 140 called projection_equal. The 62 E IDs retain historical scope. At sites 47, 63 and 91 the probe challenged 471 historical passes and 314 passes on each of the measured and S1.100 trees. All reached local rejection. Four historical and three successor challenges returned normally because their enclosing checks accepted a different reason with the same prefix.
+
+Keep the two wrong_mapping result-binding substitutions and the false_exact_cap event substitution open under OI-12. Require exact failure discrimination before relying on those checks. Separately, unguarded observers accepted all 47 Boolean substitutions and six missing tokens caused incidental TypeError. Research guards rejected all invalid tokens. The 32 NetworkX and SciPy occurrence controls rejected type-sensitive payload changes and restored clean behavior.
+
+S1.102 owns independent disposition. No production changes or historical credit. All 336 failures remain open. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.
