@@ -36,3 +36,9 @@ python -m unittest -v test_review97
 python review97.py 18318329798.zip > rebuilt.json
 cmp rebuilt.json report97.json
 ```
+
+## Validation
+
+[Stage 1 commit](https://github.com/snoopdock/Finite_element_analysis_project/commit/df5fd0b30607718504526fdaa2924bceb8987583) · [Run index](runs.md) · [Manifest](manifest.json)
+
+Seven Stage 1 push workflows passed. G3.0.115 passed on the first attempt within the existing 1,800-second limit. JUnit recorded 3,837 targeted passes in 1,349.775 seconds with zero skips, failures or errors. All 60 independent tests passed. Evidence and catalog verification succeeded. The empty traversal and explicit failure ID digests and report hash match the independent reconstruction. The passing gate preserves the six adverse findings.

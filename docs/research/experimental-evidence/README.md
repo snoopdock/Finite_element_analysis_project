@@ -1,5 +1,7 @@
 # Research evidence on main
 
+[S1.97 empty traversal and igraph rejection](2026-12-31_97/README.md) · [Run index and archive](2026-12-31_97/runs.md)
+
 [S1.96 producer, builder and provider predicates](2026-12-31_96/README.md) · [Run index and archive](2026-12-31_96/runs.md)
 
 [S1.95 remaining registered-method predicates](2026-12-31_95/README.md) · [Run index and archive](2026-12-31_95/runs.md)
