@@ -924,3 +924,13 @@ Three G3.0.115 attempts on decab27391db exceeded 1,800 seconds. The first two lo
 S1.103a reuses one successful S1.88–103a reconstruction only when every ordered path, mode, object ID, predecessor pin and tree digest matches. A miss runs the complete original reconstruction. Each caller gets detached rows. The S1.87 manifest is still read and checked on every invocation. P10 full-tree bypass, resource bounds, target selection and timeout remain unchanged. Reject changed rows, pin drift and duplicates. Compare the result directly to uncached reconstruction and replay the 50 controls on the new revision. Measure validation separately from any causal performance claim.
 
 [Evidence and limitations](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2026-12-31_103) · OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.
+
+## S1.104 — Source transformations and compiled-method identity
+
+[Occurrence ledger, replay and source comparison](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2026-12-31_104) · Summary SHA-256 12c7add3ecc8668133158a71911bfe46f424e8664ff0ceaeec998f3e0c5eac24
+
+The five sites cover 8,800 gaps in 216 IDs. The replay matched all 9,568 selected historical passes including 768 already in the measured prefix. Site counts are 2,682 at 187, 2,590 at 195, 1,680 at 283, 1,008 at 284 and 840 at 337. Isolated adverse checks rejected 11,482 substitutions for the gap occurrences.
+
+The 274 successor routes invoked only site 195 of these five, with 1,380 historical A comparison visits. In 48 IDs twelve historical visits became six. Keep the 576 affected occurrences separate. Another 20 checks concern mutation construction. All five producer argument lists match the registered source. All three module ASTs differ after removing producers. Require specific evidence for changed logic, mutation reach and repeated visits before any transfer.
+
+This classifies 8,800 gaps and leaves 27,842 outside this review. All 36,642 remain unmatched for credit. Preserve the 336 original failures. No production change. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.

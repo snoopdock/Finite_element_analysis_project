@@ -3875,6 +3875,15 @@ S98_TAIL = "\n## S1.98 — Historical equivalence consolidation and finite closu
 S98_TREE = '08ec598abab25e116a34122b9a46e5dc412f8008'
 
 
+S104_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "d2e07880022246b24399e0b804b49f3811d8469e",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "b123e173b45f5eafbc8c535576f134a01bdfc1a8",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "8e3743355c10c469ac7c94dbb47b09422731b0f2",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "9c0ac1486bbaacc8018e53e7f81543a22096b985"
+}
+S104_TAIL = "\n## S1.104 — Source transformations and compiled-method identity\n\n[Occurrence ledger, replay and source comparison](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2026-12-31_104) · Summary SHA-256 12c7add3ecc8668133158a71911bfe46f424e8664ff0ceaeec998f3e0c5eac24\n\nThe five sites cover 8,800 gaps in 216 IDs. The replay matched all 9,568 selected historical passes including 768 already in the measured prefix. Site counts are 2,682 at 187, 2,590 at 195, 1,680 at 283, 1,008 at 284 and 840 at 337. Isolated adverse checks rejected 11,482 substitutions for the gap occurrences.\n\nThe 274 successor routes invoked only site 195 of these five, with 1,380 historical A comparison visits. In 48 IDs twelve historical visits became six. Keep the 576 affected occurrences separate. Another 20 checks concern mutation construction. All five producer argument lists match the registered source. All three module ASTs differ after removing producers. Require specific evidence for changed logic, mutation reach and repeated visits before any transfer.\n\nThis classifies 8,800 gaps and leaves 27,842 outside this review. All 36,642 remain unmatched for credit. Preserve the 336 original failures. No production change. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n".encode()
+S104_TREE = "b109c3b19ddaba42aa4075721735ec4c3da2213a"
+
 S103A_ORIGINALS = {
     "docs/audit-engine/AE-46-Milestone-Lineage.md": "173dbceade262812da786f76daa9def963984d8f",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "0d78a50b503c14ef42fab5125bf31a011a283d57",
@@ -3932,7 +3941,14 @@ S99_TAIL = "\n## S1.99 — Source prerequisite applicability and replacement obl
 S99_TREE = '85f704dc360772a19961da8b61a83bc51ea6ad54'
 
 
+def s104_predecessor_rows(rows):
+    restored = restore_rows(rows, S104_ORIGINALS, set())
+    assert git_tree(restored) == S104_TREE
+    return restored
+
+
 def s103a_predecessor_rows(rows):
+    rows = s104_predecessor_rows(rows)
     restored = restore_rows(rows, S103A_ORIGINALS, set())
     assert git_tree(restored) == S103A_TREE
     return restored
@@ -4055,7 +4071,7 @@ def s88_predecessor_rows(rows):
         snapshot.append(tuple(row))
     # Keep mutable manifest reads and S1.87 checks outside this pure segment.
     pins = tuple((globals()[prefix+"_TREE"],tuple(globals()[prefix+"_ORIGINALS"].items()))
-                 for prefix in [f"S{i}" for i in range(88,104)] + ["S103A"])
+                 for prefix in [f"S{i}" for i in range(88,104)] + ["S103A", "S104"])
     return [list(row) for row in s103a_verified(tuple(snapshot),pins)]
 
 
@@ -4094,6 +4110,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S104_TAIL)
+    raw = raw[:-len(S104_TAIL)]
+    assert blob_id(raw) == S104_ORIGINALS[path]
     assert raw.endswith(S103A_TAIL)
     raw = raw[:-len(S103A_TAIL)]
     assert blob_id(raw) == S103A_ORIGINALS[path]
@@ -19046,6 +19065,23 @@ def s87_review(rows, record):
     assert c09_1_digest(failed102) == "df55271c261ee5fa664af8960e6811a8ee4acf9c9cafdc0ad215eaf3a3837246"
     assert c09_1_digest(insufficient102) == "ce0a4236ca7ff7c5e7fa1af401234ff045c0da7760ddc9e068c1fad6bd551422"
     assert c09_1_digest(alternate) == "1106f6a3183642547351a6a17a75f07b3a8d135c21865b2b20ece70fa1e6c748"
+    scope104 = adjacency98 | producer98 | mutants
+    assert len(scope104) == 216 and set(selected) - scope104 == blob98 - mutants
+    assert c09_1_digest(scope104) == "ccf3cf623bdab338d65e47e2f19cdb6a97a4114d01ccca0d10053e93d7323487"
+    sources104 = {
+        "audit_engine/semantic_audit/graph/analysis/traversal.py": "7a78668b4c8e18375448d03381c433e32f91f7fd",
+        "audit_engine/semantic_audit/graph/backend/adapter_traversal.py": "cfeddb02eb7af30256ad231b242d7ff8ec999716",
+        "audit_engine/semantic_audit/graph/backend/networkx_traversal.py": "8cc928a2f6d3eec235c41beb5e2305dbea5027da",
+        "tests/structural_organization/test_f2k5d_comparative_feasibility.py": "7616499f5f794b1446602129ee5635e07dae18aa",
+        "tests/structural_organization/test_f2k6b2_correction_candidates.py": "3711651607f9d63f70b96789c35001c25a01f8e5",
+        "tests/structural_organization/test_f2k6b2d2a_unified_producer.py": "e4add8beddd1a6b3765839cc4d746edcc1ada3a4"
+    }
+    for path, oid in sources104.items():
+        assert tracked[path] == blob_id((ROOT/path).read_bytes()) == oid
+    record("s104_review",json.dumps(dict(predecessor=S104_TREE,inventory=c09_1_digest(scope104),
+        summary_sha256="12c7add3ecc8668133158a71911bfe46f424e8664ff0ceaeec998f3e0c5eac24",
+        sites=[187,195,283,284,337],ids=len(scope104),prefix=len(blob98)*6,
+        wrappers_open=len(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     s103a_reuse_controls(rows,record)
     record("s103_review",json.dumps(dict(predecessor=S103_TREE,inventory=c09_1_digest(failed102),
         reason_cases=len(caught101),token_cases=len(faults),incidental=len(null_index),
