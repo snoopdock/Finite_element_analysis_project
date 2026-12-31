@@ -58,3 +58,9 @@ The report SHA-256 is 6dcf45e9020859320ea7631d486ce02cff8f8cc5add282b1b1669a2a4b
 ## Remaining decision
 
 Classify exact source and obsolete installer requirements separately from enduring behavior. Preserve all original failures, six producer non-entry cases, four E state non-entry cases, and 789 other structural cases. All full wrapper dispositions remain INSUFFICIENT_EVIDENCE. OI-12 OPEN, C09 BLOCKED, authority HOLD.
+
+## Validation
+
+[Run index](runs.md) · [Manifest](manifest.json) · [Stage1 commit](https://github.com/snoopdock/Finite_element_analysis_project/commit/e378b1375dcc3b23ad16c50aaa22ef27380b6cc1)
+
+G3.0.115 passed 3,837 targeted tests with zero skips, errors or failures in 1,373.104 seconds, plus 60 independent engine tests. Evidence verification, split publication and catalog verification succeeded. Seven automatic stage1 workflows passed. The s91_review inventory records 336 IDs and separate group digests. A separate clean runner reproduced the experiment report byte for byte. The measured code remains at the pinned S1.87 target. The stage1 commit updates the cumulative gate and milestone records only.

@@ -1,0 +1,50 @@
+[
+  {
+    "group": "superseded",
+    "run": 52897213291,
+    "artifact": 18301559507,
+    "name": "s191-observations-52897213291-1",
+    "bytes": 121591,
+    "sha256": "ba8281d7a7f9acf52c6c205e2f73671bf49e301aa624ad536a108a111d123c40",
+    "workflow_head": "e66f4071e02f68ca10df286f982d706ad0b56719",
+    "original_expiry": "2027-01-30T03:56:11Z",
+    "local_copies": 1,
+    "review": "https://github.com/snoopdock/Finite_element_analysis_project/blob/main/docs/research/experimental-evidence/2026-12-31_91/README.md"
+  },
+  {
+    "group": "observations",
+    "run": 52897516702,
+    "artifact": 18301213242,
+    "name": "s191-observations-52897516702-1",
+    "bytes": 117923,
+    "sha256": "242b0bbecb055ababa04417c0ee33dfcd824aa9f88fdb03aab841d1b151351e6",
+    "workflow_head": "a7c7fe645d8aa51650c1b9f1a62cd0c2f6321a9e",
+    "original_expiry": "2027-01-30T03:58:40Z",
+    "local_copies": 1,
+    "review": "https://github.com/snoopdock/Finite_element_analysis_project/blob/main/docs/research/experimental-evidence/2026-12-31_91/README.md"
+  },
+  {
+    "group": "observations",
+    "run": 52898085095,
+    "artifact": 18301499072,
+    "name": "s191-split-52898085095-1",
+    "bytes": 1293,
+    "sha256": "a8d019686f60dd4d2118d253abcc5abaf2812b743374bdb583ab80e022055f09",
+    "workflow_head": "97cacb181edd4adfac46f800905c1bfdb1a1a345",
+    "original_expiry": "2027-01-30T04:01:54Z",
+    "local_copies": 1,
+    "review": "https://github.com/snoopdock/Finite_element_analysis_project/blob/main/docs/research/experimental-evidence/2026-12-31_91/README.md"
+  },
+  {
+    "group": "validation",
+    "run": 52897987785,
+    "artifact": 18302673075,
+    "name": "manual-validation-evidence-52897987785-1",
+    "bytes": 13038151,
+    "sha256": "c28431cc29c914e072a88f47f86356310db57119fbf5755462007ec365a531b0",
+    "workflow_head": "5c77616887d2dd02ecd370cb6ef991df6d18f2c1",
+    "original_expiry": "2027-01-30T04:24:12Z",
+    "local_copies": 1,
+    "review": "https://github.com/snoopdock/Finite_element_analysis_project/blob/main/docs/research/experimental-evidence/2026-12-31_91/README.md"
+  }
+]
