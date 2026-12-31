@@ -3795,7 +3795,24 @@ S90_TAIL = "\n## S1.90 producer instrumentation and receiver trust\n\n[Per-ID re
 S90_TREE = 'bfd7f13ea22aa1f26bd8b962602a3843642daddf'
 
 
+S91_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "6899721b7447b52ef22a51363e65f86b4f3c7daa",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "d8b840522b42ab47ce675e89d3e89edea4b44211",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "6d3869912ac43e19c3f6360674850003ed86db0b",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "e0c196dbbe542f5371851f5dc7041125c155aca4"
+}
+S91_TAIL = "\n## S1.91 historical installation and mutation qualification\n\n[Reconciled evidence](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2026-12-31_91/) · [Exact method census](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52897516702)\n\nFrozen replays passed all 336 cases. All 336 current wrappers still fail at source checks on the measured S1.87 target. The five disjoint review groups cover 153 registered-method cases, 62 paired receivers, 51 producer receipts, 62 alternative E cases and eight mutations. The 84 P/U comparisons overlap these groups. All 84 matched, with 36 paired and 42 legacy routes reaching U counterparts. Six exercised only storage or untagged providers. All 62 E cases invoked variant code. Four did not enter traversal state.\n\nAll eight mutations reached markers and failed the ordered check. Three also failed the mathematical check. The visited-before-examination mutant stopped in begin without executing its changed commit method. Preserve this distinction and the three adapted untrusted mutants. No current live variant installation is certified. Zero historical credit. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD. Next decide which historical installations remain applicable and which enduring behavioral predicates require independent successor coverage.\n".encode()
+S91_TREE = '8cab6a04c915fb0ee04d351fd3409a3eba27a9f1'
+
+
+def s91_predecessor_rows(rows):
+    restored = restore_rows(rows, S91_ORIGINALS, set())
+    assert git_tree(restored) == S91_TREE
+    return restored
+
+
 def s90_predecessor_rows(rows):
+    rows = s91_predecessor_rows(rows)
     restored = restore_rows(rows, S90_ORIGINALS, set())
     assert git_tree(restored) == S90_TREE
     return restored
@@ -3838,6 +3855,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S91_TAIL)
+    raw = raw[:-len(S91_TAIL)]
+    assert blob_id(raw) == S91_ORIGINALS[path]
     assert raw.endswith(S90_TAIL)
     raw = raw[:-len(S90_TAIL)]
     assert blob_id(raw) == S90_ORIGINALS[path]
@@ -18659,6 +18679,23 @@ def s87_review(rows, record):
     reversal={i for i in paired if i.endswith("[alias_swap]")}
     faults=paired-empty-reversal
     assert (len(empty),len(reversal),len(faults))==(14,1,47)
+    # Separate historical comparison groups from the disjoint review partition.
+    alternate={i for i in omitted if i.endswith("-E]")}
+    mutants=omitted-alternate
+    unified={i for i in selected if "unified_producer" in i}
+    providers={i for i in unified if "[untagged_" in i or i.endswith("[association_storage]")}
+    assert (len(alternate),len(mutants),len(unified),len(providers))==(62,8,84,6)
+    assert {i[:-2]+"B]" for i in alternate} <= identity
+    assert {i.split("[mutation_")[1][:-1] for i in mutants}=={
+        "fifo_to_lifo","collapse_parallel","duplicate_both_loop","step_off_by_one",
+        "mark_on_pop","false_exact_cap","visited_before_exam","reverse_direction"}
+    assert unified == remaining | (paired & unified)
+    assert providers <= remaining
+    record("s91_review",json.dumps(dict(predecessor=S91_TREE,
+        report_sha256="6dcf45e9020859320ea7631d486ce02cff8f8cc5add282b1b1669a2a4b6ac3f6",
+        alternate=c09_1_digest(alternate),mutants=c09_1_digest(mutants),unified=c09_1_digest(unified),
+        providers=c09_1_digest(providers),cases=len(selected),inventory_only=True,
+        credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s90_review",json.dumps(dict(predecessor=S90_TREE,
         report_sha256="614f4191c49d4ff2a50e7d395f5b7981e9bd0fb949ed0a2abe3dce662af6ba2a",
         inventory=c09_1_digest(paired),controls=c09_1_digest(faults),cases=len(paired),
