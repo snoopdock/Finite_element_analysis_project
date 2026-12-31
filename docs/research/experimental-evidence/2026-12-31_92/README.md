@@ -64,3 +64,9 @@ cmp rebuilt.json decisions.json
 Decisions SHA-256 is bc51e366b42bda058d1c21e6e9e0965051f8d988163e037a7acb89e682887be8. The checker rebuilds the S1.89 and S1.91 reports before applying S1.92 decisions. Follow the exact ID into [S1.87](../s187/cases.json) for the original failure, fixture and source references, [S1.89](../2026-12-31_89/report89.json) for helper offsets, [S1.90](../2026-12-31_90/report90.json) for producer receipts and [S1.91](../2026-12-31_91/report91.json) for installation reach. The original JUnit and archive records remain authoritative.
 
 Keep the other 789 structural cases and all other M4 populations unchanged. OI-12 OPEN, C09 BLOCKED, authority HOLD. Next address explicit absent-token and Boolean rejection in the successor observer, including the six igraph routes.
+
+## Validation
+
+[Run index](runs.md) · [Manifest](manifest.json) · [Stage1 commit](https://github.com/snoopdock/Finite_element_analysis_project/commit/3d09ee86a587bad4d5ce4c0f31ebd122b8e6cedf)
+
+G3.0.115 passed 3,837 targeted tests with zero skips, errors or failures in 1,616.058 seconds, plus 60 independent engine tests. Evidence verification, split publication and catalog verification succeeded. Seven automatic stage1 workflows passed. Both s92_review inventory digests match the independently grouped full IDs in decisions.json. A separate clean runner reproduced the decision file byte for byte. The stage1 commit updates the cumulative gate and milestone records only.
