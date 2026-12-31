@@ -2,7 +2,7 @@
   "branch": "stage1/section-uuids",
   "source_commit": "2f87e057bdc87e902b4f2d66a78b64dc08df71e0",
   "graphify_version": "0.9.112",
-  "generated_at_utc": "2026-12-31T10:41:28.158948+00:00",
+  "generated_at_utc": "2026-12-31T10:44:25.853933+00:00",
   "node_count": 29313,
   "edge_count": 80905,
   "graph_json_sha256": "d6010418c1296e5af1254fd49bffcfea0cdfab500c61fc4d3639b3074e02ac86",
