@@ -880,3 +880,11 @@ All 336 S1.98 IDs retain their original failures and zero credit. The [source as
 Compared with reconstructed U, two reference producer methods match structurally. The walk adds receiver admission. Three backend methods contain eight type-sensitive projection checks including two reversed NetworkX operand pairs. Four isolated comparator controls differ from ordinary Python equality. These differences require review, not a presumption of regression or equivalence. The pinned measured and S1.98 snapshots share the audited files. No complete runtime or environment equivalence follows.
 
 Next S1.100 joins the source dispositions to ordered assertion occurrences and prior probes. S1.101 retains adverse controls and S1.102 the independent decision. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.
+
+## S1.100 — Assertion and occurrence reconciliation
+
+[Occurrence ledger and reproduction](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2026-12-31_100) · Summary SHA-256 5acc9e387d4be0a2f9f8cbe59d77d364e2e43cf4124a53bcbef3fae3923ae33d
+
+Of 40,109 historical passes at 351 sites, 3,116 reached the measured prefix, 289 have a direct narrow probe link, 62 have a paired B reference only and 36,642 remain unmatched. All 336 IDs retain gaps across 314 sites. Fifty receipt or mutation observations remain separate from individual assertions. The 128 residual explanation differences at site 253 concern the source text under the import count. Passing the count establishes no source identity.
+
+S1.101 must challenge actual route entry, repeated visits and adverse behavior, retaining the 47 Boolean cases and six missing-token cases. S1.102 owns independent disposition. Preserve all wrapper failures and zero credit. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.

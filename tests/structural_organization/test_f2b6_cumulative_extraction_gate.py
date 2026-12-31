@@ -3875,6 +3875,16 @@ S98_TAIL = "\n## S1.98 — Historical equivalence consolidation and finite closu
 S98_TREE = '08ec598abab25e116a34122b9a46e5dc412f8008'
 
 
+S100_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "bc5936e5d3805923c2f57fc0c2f9fed2d4e6cd66",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "992df5b4fbc0e823c8bb7fea534f32a2e6401833",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "6c64b90aaa7c3ed14a2b08478c6b820a2cbcba83",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "4966dae5f329827d00857bd9694ea0b8b38505e1"
+}
+S100_TAIL = "\n## S1.100 — Assertion and occurrence reconciliation\n\n[Occurrence ledger and reproduction](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2026-12-31_100) · Summary SHA-256 5acc9e387d4be0a2f9f8cbe59d77d364e2e43cf4124a53bcbef3fae3923ae33d\n\nOf 40,109 historical passes at 351 sites, 3,116 reached the measured prefix, 289 have a direct narrow probe link, 62 have a paired B reference only and 36,642 remain unmatched. All 336 IDs retain gaps across 314 sites. Fifty receipt or mutation observations remain separate from individual assertions. The 128 residual explanation differences at site 253 concern the source text under the import count. Passing the count establishes no source identity.\n\nS1.101 must challenge actual route entry, repeated visits and adverse behavior, retaining the 47 Boolean cases and six missing-token cases. S1.102 owns independent disposition. Preserve all wrapper failures and zero credit. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n".encode()
+S100_TREE = '9f878c5b69a4d3d20207eea126ce732a0ae68355'
+
+
 S99_ORIGINALS = {
     "docs/audit-engine/AE-46-Milestone-Lineage.md": "44a8525163a93b14cc1375c71c8aed191b01dd21",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "a7c4e0b96d401f0e4b4daeaa9d41fa9cdcf6ccfe",
@@ -3885,7 +3895,14 @@ S99_TAIL = "\n## S1.99 — Source prerequisite applicability and replacement obl
 S99_TREE = '85f704dc360772a19961da8b61a83bc51ea6ad54'
 
 
+def s100_predecessor_rows(rows):
+    restored = restore_rows(rows, S100_ORIGINALS, set())
+    assert git_tree(restored) == S100_TREE
+    return restored
+
+
 def s99_predecessor_rows(rows):
+    rows = s100_predecessor_rows(rows)
     restored = restore_rows(rows, S99_ORIGINALS, set())
     assert git_tree(restored) == S99_TREE
     return restored
@@ -3991,6 +4008,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S100_TAIL)
+    raw = raw[:-len(S100_TAIL)]
+    assert blob_id(raw) == S100_ORIGINALS[path]
     assert raw.endswith(S99_TAIL)
     raw = raw[:-len(S99_TAIL)]
     assert blob_id(raw) == S99_ORIGINALS[path]
@@ -18912,6 +18932,15 @@ def s87_review(rows, record):
     assert len(producer99) == 78 and len(providers-builder96) == 5
     owners99 = {i[:-2]+"B]" if i in alternate else i for i in selected}
     assert owners99 == named97 and len(owners99) == 274
+    lanes100 = remaining | ((empty | null_index) & unified)
+    assert len(lanes100) == 65 and lanes100 <= producer98
+    assert lanes100.isdisjoint(verified | controls_b | focused95)
+    assert len(controls_b | focused95 | (empty - unified)) == 151
+    assert named97 == lanes100 | verified | controls_b | focused95 | (empty - unified)
+    record("s100_review",json.dumps(dict(predecessor=S100_TREE,
+        summary_sha256="5acc9e387d4be0a2f9f8cbe59d77d364e2e43cf4124a53bcbef3fae3923ae33d",
+        paired_lane_ids=len(lanes100),historical_links=len(alternate),
+        wrappers_open=len(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s99_review",json.dumps(dict(predecessor=S99_TREE,summary_sha256="52026a77732dd380e08f70a3cf697312a742a929aa2b152cede6443d6778cc70",
         historical_E=len(alternate),B=len(controls_b),registered=len(blob98),
         producer_review=len(producer99),builder=len(builder96),untagged=len(providers-builder96),
