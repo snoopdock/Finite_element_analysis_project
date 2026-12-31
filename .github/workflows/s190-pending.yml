@@ -1,4 +1,4 @@
-name: S1.90 pending token sensitivity
+name: S1.90 strict token qualification
 on:
   push:
     branches: [main]
@@ -50,7 +50,7 @@ jobs:
           out="$PWD/results"
           cd measured
           status=0
-          for mode in baseline missing boolean strict; do
+          for mode in baseline strict; do
             python "$script" "$mode" "$out/$mode.json" > "$out/$mode.log" 2>&1 || status=1
             tail -15 "$out/$mode.log"
           done
@@ -58,7 +58,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: s190-pending-${{ github.run_id }}-${{ github.run_attempt }}
+          name: s190-qualified-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: error
           retention-days: 30

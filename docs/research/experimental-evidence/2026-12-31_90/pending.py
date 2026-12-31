@@ -49,8 +49,8 @@ class PendingProbe(probe.CaptureBridge):
                         evidence['pending'].append((arg.token,arg.current,arg.neighbor,arg.depth))
                         if type(arg.token) is not int:
                             evidence['invalid'].append(len(evidence['pending'])-1)
-                            if MODE=='strict':
-                                require_integer(arg.token)
+                        if MODE in ('strict','baseline'):
+                            require_integer(arg.token)
             sys.setprofile(profile)
             try:
                 yield
