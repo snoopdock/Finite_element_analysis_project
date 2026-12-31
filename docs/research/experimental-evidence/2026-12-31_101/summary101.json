@@ -1,0 +1,37 @@
+{
+  "authority": "HOLD",
+  "binding": {
+    "eligible": 87,
+    "ineligible": 96,
+    "mixed": 85,
+    "unobserved": 6
+  },
+  "boolean_accepted": 47,
+  "counts": {
+    "caught": 3,
+    "challenged": 148,
+    "drivers": 233,
+    "frozen": 471,
+    "frozen_caught": 4,
+    "measured": 314,
+    "methods": 268,
+    "native_pairs": 32,
+    "previously_rejected": 8,
+    "projection_calls": 7983,
+    "projection_ids": 140
+  },
+  "credit": 0,
+  "decision": "BLOCKED",
+  "inputs": [
+    "e5a4420f297d72fa8a1dfed00bdcab6ea162ac2a9423835f11133aefca8c8465",
+    "169703941afd9155607b8ee8007ff233af1fd3de2fd575aeda5bc1269f6059f0",
+    "55dd4ba971ecf50d33d895f04b1104f015541ddcc09b8b99a9ef6b299d61f788",
+    "2fc183dff7168684575a6c932c92944f985a929e635b8f298c8526ad866414e1"
+  ],
+  "missing": {
+    "explicit": 41,
+    "incidental": 6
+  },
+  "routes_sha256": "ec28bf9b12b96920b036d9afcf624a21d0e9112c43d136d766d6062362ff2478",
+  "wrappers_open": 336
+}
