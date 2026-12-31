@@ -17,3 +17,7 @@ The first_gap column is a one-based occurrence in the S1.100 site_order for the 
 ## Reproduction
 
 From this directory run `python3 -m unittest -v test_disposition`, then `python3 disposition.py` and `git diff --exit-code -- disposition.csv summary102.json`. Python 3.11 or newer suffices. The verifier uses five SHA-256 pinned CSVs from main commit 52c020b60aedefba45dd59b64c25cdaf2c877dea and imports no previous decision logic. This independently reconciles recorded observations. It does not repeat the original experiments. Stage 1 separately derives and checks the three ID set digests.
+
+## Validation
+
+[Validation and replay](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52977394093) passed on the pinned candidate after a retry of the validation job. Attempt one passed the independent replay and 60 engine tests but timed out at 1,800 seconds during the targeted suite. Its failed verification prevented catalog publication. Keep artifact 18336262800 in diagnostics.zip. The retry used the unchanged candidate, profile and timeout. All seven Stage 1 push workflows passed. The archive check requires 3,837 targeted passes with zero skips, failures or errors, 60 engine tests, and the S1.102 summary digest in the gate evidence. [Manifest](manifest.json) · [Preserved evidence](https://github.com/snoopdock/Finite_element_analysis_project/releases/tag/research-2026-12-31_102)
