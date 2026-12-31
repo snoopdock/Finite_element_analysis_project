@@ -54,7 +54,7 @@ class Probe(o.Observer):
         while frame and not frame.f_code.co_filename.startswith(str(o.TESTS)+'/'):
             frame = frame.f_back
         if frame:
-            self.row['events'].append([location(frame)[0],lineno,'pass',expl])
+            self.row['events'].append([frame.f_code.co_filename.removeprefix(str(o.ROOT)+'/'),lineno,'pass',expl])
 
 
 def main(mode, output):
