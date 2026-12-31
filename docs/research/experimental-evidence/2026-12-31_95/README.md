@@ -36,3 +36,9 @@ cmp rebuilt.json report95.json
 The registered-method group now has a named predicate on each of 153 IDs (8 exception, 62 B and 83 focused). Across 336 IDs this yields 203 with a qualified predicate, 62 historical E installations and 71 without a named disposition. The remaining group consists of 51 producer cases, 14 empty cases and six historical igraph cases. The successor guard in S1.93 leaves the historical igraph limitation intact. Next examine producer-side evidence and separate builder-only cases.
 
 All 336 original wrapper failures retain zero credit. The other 789 structural cases remain separate. OI-10, OI-11 and OI-12 remain open. C09 stays blocked and authority remains on hold.
+
+## Validation
+
+[Stage 1 commit](https://github.com/snoopdock/Finite_element_analysis_project/commit/c2e4f187d943c267bc80842180891222ed10414b) · [Run index](runs.md) · [Manifest](manifest.json)
+
+Seven Stage 1 push workflows passed. G3.0.115 passed on the first attempt within the existing 1,800-second limit. JUnit recorded 3,837 targeted passes in 1,318.763 seconds with zero skips, failures or errors. All 60 independent tests passed. Evidence and catalog verification succeeded. The focused ID digest and report hash match the independent reconstruction. One successful run does not resolve the runtime variation seen in S1.93 and S1.94.
