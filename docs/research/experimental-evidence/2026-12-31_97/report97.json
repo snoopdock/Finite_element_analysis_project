@@ -1,0 +1,711 @@
+{
+ "artifact_sha256": "6e643c200275eb2b3cf732ab7f6c2fff20a4510f1c3ab47b86953cda7d6c8587",
+ "authority": "HOLD",
+ "credit": 0,
+ "decision": "BLOCKED",
+ "explicit_rejection_failures": 6,
+ "groups": {
+  "S1.92": {
+   "count": 58,
+   "ids_sha256": "35cccae913c252bf1a991c9711d728a24cd11f0060737cb3d02b5e4888462149"
+  },
+  "S1.94 B": {
+   "count": 62,
+   "ids_sha256": "b79f35db9803a5054e3c01585cab0a6280ff1b7d14d9b1e6e7b0b811cfd87971"
+  },
+  "S1.94 E historical": {
+   "count": 62,
+   "ids_sha256": "1106f6a3183642547351a6a17a75f07b3a8d135c21865b2b20ece70fa1e6c748"
+  },
+  "S1.95": {
+   "count": 83,
+   "ids_sha256": "cd8ab7ed6a790aad26de1ee7498a7b60318eb44276e2d427c9b53c94c3944628"
+  },
+  "S1.96": {
+   "count": 51,
+   "ids_sha256": "5a6dd10adcd8eac72b1fc98821a03fbdadb9da27e6da55a472fb4ad7b691c711"
+  },
+  "S1.97 empty": {
+   "count": 14,
+   "ids_sha256": "f8eadebd4f28caccb80fd49086afd98297578f658502c97451bf4ad820ba2789"
+  },
+  "S1.97 igraph": {
+   "count": 6,
+   "ids_sha256": "7d8a16f62407f2b197b48f6d04300929fc3a71b633c78bfa6476d3c49b71c3a0"
+  }
+ },
+ "historical_E": 62,
+ "open_wrappers": 336,
+ "ordered_or_other_named_predicate": 274,
+ "rows": {
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_empty_selector]": {
+   "challenges": [
+    "omit batch",
+    "invent effect"
+   ],
+   "credit": 0,
+   "events": [
+    [
+     "candidates",
+     "a",
+     []
+    ]
+   ],
+   "examined": 0,
+   "hits": 0,
+   "ordered_events": "CURRENT_EQUIVALENCE_VERIFIED",
+   "route": "B",
+   "steps": 0,
+   "stop_reason": null,
+   "token_rejection": "not exercised",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_isolated]": {
+   "challenges": [
+    "omit batch",
+    "invent effect"
+   ],
+   "credit": 0,
+   "events": [
+    [
+     "candidates",
+     "a",
+     []
+    ]
+   ],
+   "examined": 0,
+   "hits": 0,
+   "ordered_events": "CURRENT_EQUIVALENCE_VERIFIED",
+   "route": "B",
+   "steps": 0,
+   "stop_reason": null,
+   "token_rejection": "not exercised",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_empty_selector]": {
+   "challenges": [
+    "omit batch",
+    "invent effect"
+   ],
+   "credit": 0,
+   "events": [
+    [
+     "candidates",
+     "a",
+     []
+    ]
+   ],
+   "examined": 0,
+   "hits": 0,
+   "ordered_events": "CURRENT_EQUIVALENCE_VERIFIED",
+   "route": "B",
+   "steps": 0,
+   "stop_reason": null,
+   "token_rejection": "not exercised",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_isolated]": {
+   "challenges": [
+    "omit batch",
+    "invent effect"
+   ],
+   "credit": 0,
+   "events": [
+    [
+     "candidates",
+     "a",
+     []
+    ]
+   ],
+   "examined": 0,
+   "hits": 0,
+   "ordered_events": "CURRENT_EQUIVALENCE_VERIFIED",
+   "route": "B",
+   "steps": 0,
+   "stop_reason": null,
+   "token_rejection": "not exercised",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_empty_selector]": {
+   "challenges": [
+    "omit batch",
+    "invent effect"
+   ],
+   "credit": 0,
+   "events": [
+    [
+     "candidates",
+     "a",
+     []
+    ]
+   ],
+   "examined": 0,
+   "hits": 0,
+   "ordered_events": "CURRENT_EQUIVALENCE_VERIFIED",
+   "route": "B",
+   "steps": 0,
+   "stop_reason": null,
+   "token_rejection": "not exercised",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_isolated]": {
+   "challenges": [
+    "omit batch",
+    "invent effect"
+   ],
+   "credit": 0,
+   "events": [
+    [
+     "candidates",
+     "a",
+     []
+    ]
+   ],
+   "examined": 0,
+   "hits": 0,
+   "ordered_events": "CURRENT_EQUIVALENCE_VERIFIED",
+   "route": "B",
+   "steps": 0,
+   "stop_reason": null,
+   "token_rejection": "not exercised",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_both_loops]": {
+   "challenges": [
+    "changed position",
+    "missing token"
+   ],
+   "credit": 0,
+   "events": [
+    [
+     "candidates",
+     "a",
+     [
+      [
+       0,
+       "a"
+      ],
+      [
+       1,
+       "a"
+      ],
+      [
+       3,
+       "b"
+      ]
+     ]
+    ],
+    [
+     "effect",
+     0,
+     "edge:2e5837ec698ff25270847d53"
+    ],
+    [
+     "effect",
+     1,
+     "edge:2e5837ec698ff25270847d53"
+    ],
+    [
+     "effect",
+     3,
+     "edge:97da501141ba4d16d7fdca94"
+    ],
+    [
+     "candidates",
+     "b",
+     [
+      [
+       3,
+       "a"
+      ]
+     ]
+    ],
+    [
+     "effect",
+     3,
+     "edge:97da501141ba4d16d7fdca94"
+    ]
+   ],
+   "examined": 4,
+   "explicit_rejection": "CURRENT_BEHAVIOR_FAILS",
+   "guarded": "S1.93 explicit missing at line 262",
+   "hits": 1,
+   "ordered_events": "CURRENT_EQUIVALENCE_VERIFIED",
+   "route": "P",
+   "steps": 4,
+   "stop_reason": null,
+   "unguarded": "TypeError at effect line 264",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_depth_two]": {
+   "challenges": [
+    "changed position",
+    "missing token"
+   ],
+   "credit": 0,
+   "events": [
+    [
+     "candidates",
+     "a",
+     [
+      [
+       0,
+       "b"
+      ],
+      [
+       1,
+       "c"
+      ]
+     ]
+    ],
+    [
+     "effect",
+     0,
+     "edge:97da501141ba4d16d7fdca94"
+    ],
+    [
+     "effect",
+     1,
+     "edge:2f0fc729a250a282c34f9ee6"
+    ],
+    [
+     "candidates",
+     "b",
+     [
+      [
+       2,
+       "e"
+      ]
+     ]
+    ],
+    [
+     "effect",
+     2,
+     "edge:624afee938332708dd6882d2"
+    ],
+    [
+     "candidates",
+     "c",
+     [
+      [
+       3,
+       "d"
+      ]
+     ]
+    ],
+    [
+     "effect",
+     3,
+     "edge:5512711168f944b4aa0a35df"
+    ]
+   ],
+   "examined": 4,
+   "explicit_rejection": "CURRENT_BEHAVIOR_FAILS",
+   "guarded": "S1.93 explicit missing at line 262",
+   "hits": 4,
+   "ordered_events": "CURRENT_EQUIVALENCE_VERIFIED",
+   "route": "P",
+   "steps": 4,
+   "stop_reason": null,
+   "unguarded": "TypeError at effect line 264",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_diamond]": {
+   "challenges": [
+    "changed position",
+    "missing token"
+   ],
+   "credit": 0,
+   "events": [
+    [
+     "candidates",
+     "a",
+     [
+      [
+       0,
+       "b"
+      ],
+      [
+       1,
+       "c"
+      ]
+     ]
+    ],
+    [
+     "effect",
+     0,
+     "edge:97da501141ba4d16d7fdca94"
+    ],
+    [
+     "effect",
+     1,
+     "edge:2f0fc729a250a282c34f9ee6"
+    ],
+    [
+     "candidates",
+     "b",
+     [
+      [
+       2,
+       "d"
+      ]
+     ]
+    ],
+    [
+     "effect",
+     2,
+     "edge:a81474208538ae450c496078"
+    ],
+    [
+     "candidates",
+     "c",
+     [
+      [
+       3,
+       "d"
+      ]
+     ]
+    ],
+    [
+     "effect",
+     3,
+     "edge:5512711168f944b4aa0a35df"
+    ],
+    [
+     "candidates",
+     "d",
+     [
+      [
+       4,
+       "a"
+      ]
+     ]
+    ],
+    [
+     "effect",
+     4,
+     "edge:3aba8fad8218daef1b3935e9"
+    ]
+   ],
+   "examined": 5,
+   "explicit_rejection": "CURRENT_BEHAVIOR_FAILS",
+   "guarded": "S1.93 explicit missing at line 262",
+   "hits": 3,
+   "ordered_events": "CURRENT_EQUIVALENCE_VERIFIED",
+   "route": "P",
+   "steps": 5,
+   "stop_reason": null,
+   "unguarded": "TypeError at effect line 264",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_empty_selector]": {
+   "challenges": [
+    "omit batch",
+    "invent effect"
+   ],
+   "credit": 0,
+   "events": [
+    [
+     "candidates",
+     "a",
+     []
+    ]
+   ],
+   "examined": 0,
+   "hits": 0,
+   "ordered_events": "CURRENT_EQUIVALENCE_VERIFIED",
+   "route": "P",
+   "steps": 0,
+   "stop_reason": null,
+   "token_rejection": "not exercised",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_incoming]": {
+   "challenges": [
+    "changed position",
+    "missing token"
+   ],
+   "credit": 0,
+   "events": [
+    [
+     "candidates",
+     "a",
+     [
+      [
+       0,
+       "b"
+      ]
+     ]
+    ],
+    [
+     "effect",
+     0,
+     "edge:a45b3a96bf7b3c8c74650694"
+    ],
+    [
+     "candidates",
+     "b",
+     [
+      [
+       1,
+       "a"
+      ]
+     ]
+    ],
+    [
+     "effect",
+     1,
+     "edge:97da501141ba4d16d7fdca94"
+    ]
+   ],
+   "examined": 2,
+   "explicit_rejection": "CURRENT_BEHAVIOR_FAILS",
+   "guarded": "S1.93 explicit missing at line 262",
+   "hits": 1,
+   "ordered_events": "CURRENT_EQUIVALENCE_VERIFIED",
+   "route": "P",
+   "steps": 2,
+   "stop_reason": null,
+   "unguarded": "TypeError at effect line 264",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_isolated]": {
+   "challenges": [
+    "omit batch",
+    "invent effect"
+   ],
+   "credit": 0,
+   "events": [
+    [
+     "candidates",
+     "a",
+     []
+    ]
+   ],
+   "examined": 0,
+   "hits": 0,
+   "ordered_events": "CURRENT_EQUIVALENCE_VERIFIED",
+   "route": "P",
+   "steps": 0,
+   "stop_reason": null,
+   "token_rejection": "not exercised",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_step_cap]": {
+   "challenges": [
+    "changed position",
+    "missing token"
+   ],
+   "credit": 0,
+   "events": [
+    [
+     "candidates",
+     "a",
+     [
+      [
+       0,
+       "b"
+      ],
+      [
+       1,
+       "b"
+      ],
+      [
+       2,
+       "b"
+      ]
+     ]
+    ],
+    [
+     "effect",
+     0,
+     "edge:97da501141ba4d16d7fdca94"
+    ]
+   ],
+   "examined": 1,
+   "explicit_rejection": "CURRENT_BEHAVIOR_FAILS",
+   "guarded": "S1.93 explicit missing at line 262",
+   "hits": 1,
+   "ordered_events": "CURRENT_EQUIVALENCE_VERIFIED",
+   "route": "P",
+   "steps": 1,
+   "stop_reason": "max_traversal_steps",
+   "unguarded": "TypeError at effect line 264",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_visited_cap]": {
+   "challenges": [
+    "changed position",
+    "missing token"
+   ],
+   "credit": 0,
+   "events": [
+    [
+     "candidates",
+     "a",
+     [
+      [
+       0,
+       "b"
+      ],
+      [
+       1,
+       "b"
+      ],
+      [
+       2,
+       "b"
+      ]
+     ]
+    ],
+    [
+     "effect",
+     0,
+     "edge:3102d64f6862a6482de13356"
+    ]
+   ],
+   "examined": 1,
+   "explicit_rejection": "CURRENT_BEHAVIOR_FAILS",
+   "guarded": "S1.93 explicit missing at line 262",
+   "hits": 0,
+   "ordered_events": "CURRENT_EQUIVALENCE_VERIFIED",
+   "route": "P",
+   "steps": 1,
+   "stop_reason": "max_visited_nodes",
+   "unguarded": "TypeError at effect line 264",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_empty_selector]": {
+   "challenges": [
+    "omit batch",
+    "invent effect"
+   ],
+   "credit": 0,
+   "events": [
+    [
+     "candidates",
+     "a",
+     []
+    ]
+   ],
+   "examined": 0,
+   "hits": 0,
+   "ordered_events": "CURRENT_EQUIVALENCE_VERIFIED",
+   "route": "P",
+   "steps": 0,
+   "stop_reason": null,
+   "token_rejection": "not exercised",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_isolated]": {
+   "challenges": [
+    "omit batch",
+    "invent effect"
+   ],
+   "credit": 0,
+   "events": [
+    [
+     "candidates",
+     "a",
+     []
+    ]
+   ],
+   "examined": 0,
+   "hits": 0,
+   "ordered_events": "CURRENT_EQUIVALENCE_VERIFIED",
+   "route": "P",
+   "steps": 0,
+   "stop_reason": null,
+   "token_rejection": "not exercised",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_empty_selector]": {
+   "challenges": [
+    "omit batch",
+    "invent effect"
+   ],
+   "credit": 0,
+   "events": [
+    [
+     "candidates",
+     "a",
+     []
+    ]
+   ],
+   "examined": 0,
+   "hits": 0,
+   "ordered_events": "CURRENT_EQUIVALENCE_VERIFIED",
+   "route": "P",
+   "steps": 0,
+   "stop_reason": null,
+   "token_rejection": "not exercised",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_isolated]": {
+   "challenges": [
+    "omit batch",
+    "invent effect"
+   ],
+   "credit": 0,
+   "events": [
+    [
+     "candidates",
+     "a",
+     []
+    ]
+   ],
+   "examined": 0,
+   "hits": 0,
+   "ordered_events": "CURRENT_EQUIVALENCE_VERIFIED",
+   "route": "P",
+   "steps": 0,
+   "stop_reason": null,
+   "token_rejection": "not exercised",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_empty_selector]": {
+   "challenges": [
+    "omit batch",
+    "invent effect"
+   ],
+   "credit": 0,
+   "events": [
+    [
+     "candidates",
+     "a",
+     []
+    ]
+   ],
+   "examined": 0,
+   "hits": 0,
+   "ordered_events": "CURRENT_EQUIVALENCE_VERIFIED",
+   "route": "P",
+   "steps": 0,
+   "stop_reason": null,
+   "token_rejection": "not exercised",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_isolated]": {
+   "challenges": [
+    "omit batch",
+    "invent effect"
+   ],
+   "credit": 0,
+   "events": [
+    [
+     "candidates",
+     "a",
+     []
+    ]
+   ],
+   "examined": 0,
+   "hits": 0,
+   "ordered_events": "CURRENT_EQUIVALENCE_VERIFIED",
+   "route": "P",
+   "steps": 0,
+   "stop_reason": null,
+   "token_rejection": "not exercised",
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  }
+ }
+}
