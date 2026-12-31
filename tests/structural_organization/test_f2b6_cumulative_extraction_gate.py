@@ -3875,7 +3875,24 @@ S98_TAIL = "\n## S1.98 — Historical equivalence consolidation and finite closu
 S98_TREE = '08ec598abab25e116a34122b9a46e5dc412f8008'
 
 
+S99_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "44a8525163a93b14cc1375c71c8aed191b01dd21",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "a7c4e0b96d401f0e4b4daeaa9d41fa9cdcf6ccfe",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "04b775f85b98b0cf8fdf48a186b83413cbecdf90",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "04cc31339400918a5699dc7e9c54b62af891a4a3"
+}
+S99_TAIL = "\n## S1.99 — Source prerequisite applicability and replacement obligations\n\nAll 336 S1.98 IDs retain their original failures and zero credit. The [source assessment](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2026-12-31_99) maps each fixture to the remaining review. Summary SHA-256 52026a77732dd380e08f70a3cf697312a742a929aa2b152cede6443d6778cc70.\n\n| Original source prerequisite | Historical scope | Required successor evidence |\n| --- | --- | --- |\n| 124 adjacency rewrites | Construct the frozen B/E comparison. Rebuilt B equals all three normalized e54 files. | Check the 62 B controls and map the 62 E helpers to their B counterparts. Preserve occurrence order, direction, aliasing, admission and stop behavior. |\n| 128 production blob checks | Bind the original B cut to the exact measured source. Both backend import templates also differ behind the observed reference failure. | Establish actual registered method, kernel and receiver eligibility on each applicable route, including rejection and restoration. |\n| 84 producer rewrites | Construct P and U from the former return sites. | Review 78 producer-related IDs, one builder and five untagged providers separately. Require call evidence before crediting producer reach. |\n\nCompared with reconstructed U, two reference producer methods match structurally. The walk adds receiver admission. Three backend methods contain eight type-sensitive projection checks including two reversed NetworkX operand pairs. Four isolated comparator controls differ from ordinary Python equality. These differences require review, not a presumption of regression or equivalence. The pinned measured and S1.98 snapshots share the audited files. No complete runtime or environment equivalence follows.\n\nNext S1.100 joins the source dispositions to ordered assertion occurrences and prior probes. S1.101 retains adverse controls and S1.102 the independent decision. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n".encode()
+S99_TREE = '85f704dc360772a19961da8b61a83bc51ea6ad54'
+
+
+def s99_predecessor_rows(rows):
+    restored = restore_rows(rows, S99_ORIGINALS, set())
+    assert git_tree(restored) == S99_TREE
+    return restored
+
+
 def s98_predecessor_rows(rows):
+    rows = s99_predecessor_rows(rows)
     restored = restore_rows(rows, S98_ORIGINALS, set())
     assert git_tree(restored) == S98_TREE
     return restored
@@ -3974,6 +3991,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S99_TAIL)
+    raw = raw[:-len(S99_TAIL)]
+    assert blob_id(raw) == S99_ORIGINALS[path]
     assert raw.endswith(S98_TAIL)
     raw = raw[:-len(S98_TAIL)]
     assert blob_id(raw) == S98_ORIGINALS[path]
@@ -18887,6 +18907,15 @@ def s87_review(rows, record):
     assert adjacency98 | blob98 | producer98 == set(selected)
     assert c09_1_digest(faults) == "b3376049918fa66ca9b582577efc1fa0bc46a4d59ba96ebc2d231a3624cc905e"
     assert null_index < faults <= named97 and len(faults & producer98) == 25
+    producer99 = producer98 - providers
+    assert producer99 == (unified & paired) | trusted96 | legacy96
+    assert len(producer99) == 78 and len(providers-builder96) == 5
+    owners99 = {i[:-2]+"B]" if i in alternate else i for i in selected}
+    assert owners99 == named97 and len(owners99) == 274
+    record("s99_review",json.dumps(dict(predecessor=S99_TREE,summary_sha256="52026a77732dd380e08f70a3cf697312a742a929aa2b152cede6443d6778cc70",
+        historical_E=len(alternate),B=len(controls_b),registered=len(blob98),
+        producer_review=len(producer99),builder=len(builder96),untagged=len(providers-builder96),
+        wrappers_open=len(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s98_review",json.dumps(dict(predecessor=S98_TREE,summary_sha256="c7df75ab043c7890c4835e7e8a3be0f0ab5c2755e7a12c01983a074ed0551879",
         adjacency=len(adjacency98),blob=len(blob98),producer=len(producer98),
         boolean_failures=len(faults),missing_subset=len(null_index),common_mode=len(faults & producer98),

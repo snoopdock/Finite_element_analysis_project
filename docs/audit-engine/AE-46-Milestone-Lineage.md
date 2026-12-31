@@ -866,3 +866,17 @@ The unguarded witness accepts Boolean zero on 47 IDs, including all six igraph I
 | S1.102 | Independent disposition | Rebuild each of the 336 decisions from pinned evidence, challenge falsified mappings, then record accepted, failed, historical or insufficient obligations. Stop with named blockers where proof is absent. |
 
 No automatic C09 reopening. Reconsider only after the separate 789 structural cases and M4 environment, native, interaction, timing and memory obligations are reconciled on an applicable revision. All 336 wrapper failures retain zero credit. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.
+
+## S1.99 — Source prerequisite applicability and replacement obligations
+
+All 336 S1.98 IDs retain their original failures and zero credit. The [source assessment](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2026-12-31_99) maps each fixture to the remaining review. Summary SHA-256 52026a77732dd380e08f70a3cf697312a742a929aa2b152cede6443d6778cc70.
+
+| Original source prerequisite | Historical scope | Required successor evidence |
+| --- | --- | --- |
+| 124 adjacency rewrites | Construct the frozen B/E comparison. Rebuilt B equals all three normalized e54 files. | Check the 62 B controls and map the 62 E helpers to their B counterparts. Preserve occurrence order, direction, aliasing, admission and stop behavior. |
+| 128 production blob checks | Bind the original B cut to the exact measured source. Both backend import templates also differ behind the observed reference failure. | Establish actual registered method, kernel and receiver eligibility on each applicable route, including rejection and restoration. |
+| 84 producer rewrites | Construct P and U from the former return sites. | Review 78 producer-related IDs, one builder and five untagged providers separately. Require call evidence before crediting producer reach. |
+
+Compared with reconstructed U, two reference producer methods match structurally. The walk adds receiver admission. Three backend methods contain eight type-sensitive projection checks including two reversed NetworkX operand pairs. Four isolated comparator controls differ from ordinary Python equality. These differences require review, not a presumption of regression or equivalence. The pinned measured and S1.98 snapshots share the audited files. No complete runtime or environment equivalence follows.
+
+Next S1.100 joins the source dispositions to ordered assertion occurrences and prior probes. S1.101 retains adverse controls and S1.102 the independent decision. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.
