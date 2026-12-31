@@ -1,0 +1,33 @@
+name: S1.103 timeout comparison
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/s1103-timing.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Compare original logs against last completed test order
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib,io,os,subprocess,zipfile,xml.etree.ElementTree as ET
+          def data(i,h):
+              raw=subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/artifacts/'+str(i)+'/zip'])
+              assert hashlib.sha256(raw).hexdigest()==h
+              return zipfile.ZipFile(io.BytesIO(raw))
+          old=data(18338162414,'4a2a6905f6f29c5708392cd1c336250bd5fd58bf6faab6d8a72af1a9037a719c')
+          cases=list(ET.fromstring(old.read('targeted.xml')).iter('testcase'))
+          for i,t in sorted(enumerate(cases),key=lambda p:-float(p[1].get('time')))[:12]:
+              print('prior',i,t.get('time'),t.get('name')[:100])
+          for i,h in [[18343977889,"5a739b879c7f314f185b720ea77fdf1c60a69436127c0d200125b5360f195126"],[18343276181,"aa1223edd599a89894b5c75fb9027e163a0f891220a8fdc9b2c56bdc1b14bc8a"]]:
+              z=data(i,h)
+              log=z.read('targeted.log').decode()
+              print('attempt artifact',i,'length',len(log),'progress tail',repr(log[-440:]))
+              print('progress counts',log.count('.'),log.count('F'),log.count('E'))
+          PY
