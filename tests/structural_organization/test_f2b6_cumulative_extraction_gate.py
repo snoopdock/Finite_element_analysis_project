@@ -3855,7 +3855,24 @@ S96_TAIL = "\n## S1.96 — Producer, builder and provider predicate qualificatio
 S96_TREE = '5bfeafcb6661e40403fd0ee74083562c2111a777'
 
 
+S97_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "800a49b4ee9e617ddde0bb2ff008297c73043b09",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "9c9be4b3f7f0077624e7368bf102ab14d0f07b76",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "566b250fd5eb7d5ce37358e96ab52a83c4466145",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "81b7b13dd248194fe702c3574b00ba8f1e02e41a"
+}
+S97_TAIL = "\n## S1.97 — Empty traversals and historical igraph rejection\n\nRun 52938922886 tested the final 20 IDs on frozen e54 and the S1.87 registered-method path. Fourteen empty traversals returned one empty candidate batch each. All 72 omitted-batch and extra-effect challenges failed at the ordered-event assertion. Six nonempty igraph cases rejected 18 changed positions there. In all 18 missing-token challenges the unguarded observer failed at list indexing before the assertion. Explicit missing-token rejection therefore fails for those six IDs. The S1.93 successor guard remains separately qualified. See main docs/research/experimental-evidence/2026-12-31_97/report97.json (SHA-256 e46c85030e8123d758bcf1fb3002c1ef813f44e1f056440abccaf631a3592132).\n\nThe 336-ID narrow classification inventory is complete. Of 274 IDs with a qualified named predicate, six also fail the explicit-rejection requirement. The other 62 have a historical E installation disposition. No full wrapper pass transfers. All 336 original failures retain zero credit. Next reconcile remaining wrapper-level obligations, counterexamples, source prerequisites and same-revision requirements before any closure decision. The 789 other structural cases remain separate. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n".encode()
+S97_TREE = '75327268496e0dd0d574ebbdf2b989d278eb5ad6'
+
+
+def s97_predecessor_rows(rows):
+    restored = restore_rows(rows, S97_ORIGINALS, set())
+    assert git_tree(restored) == S97_TREE
+    return restored
+
+
 def s96_predecessor_rows(rows):
+    rows = s97_predecessor_rows(rows)
     restored = restore_rows(rows, S96_ORIGINALS, set())
     assert git_tree(restored) == S96_TREE
     return restored
@@ -3940,6 +3957,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S97_TAIL)
+    raw = raw[:-len(S97_TAIL)]
+    assert blob_id(raw) == S97_ORIGINALS[path]
     assert raw.endswith(S96_TAIL)
     raw = raw[:-len(S96_TAIL)]
     assert blob_id(raw) == S96_ORIGINALS[path]
@@ -18833,6 +18853,17 @@ def s87_review(rows, record):
     open96 = open95 - remaining
     assert open96 == empty | null_index
     assert (len(qualified96),len(alternate),len(open96)) == (254,62,20)
+    assert c09_1_digest(empty) == "f8eadebd4f28caccb80fd49086afd98297578f658502c97451bf4ad820ba2789"
+    assert c09_1_digest(null_index) == "7d8a16f62407f2b197b48f6d04300929fc3a71b633c78bfa6476d3c49b71c3a0"
+    assert (len(empty-unified),len(empty & unified),len(null_index & unified)) == (6,8,6)
+    named97 = qualified96 | empty | null_index
+    assert named97.isdisjoint(alternate) and named97 | alternate == set(selected)
+    assert (len(named97),len(alternate),len(selected)) == (274,62,336)
+    record("s97_review",json.dumps(dict(predecessor=S97_TREE,report_sha256="e46c85030e8123d758bcf1fb3002c1ef813f44e1f056440abccaf631a3592132",
+        empty_ids=c09_1_digest(empty),explicit_failure_ids=c09_1_digest(null_index),
+        named=len(named97),historical_E=len(alternate),explicit_failures=len(null_index),
+        unclassified=len(set(selected)-named97-alternate),wrappers_open=len(selected),
+        credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s96_review",json.dumps(dict(predecessor=S96_TREE,report_sha256="72f802392e8a3be86e239dd9163f631355e7938563b1e80d47d94a85b9bcc3e2",
         ids=c09_1_digest(remaining),legacy=len(legacy96),trusted=len(trusted96),
         builder=len(builder96),untagged=len(providers-builder96),qualified=len(qualified96),
