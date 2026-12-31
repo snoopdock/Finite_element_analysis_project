@@ -6,6 +6,8 @@
 
 Start with the [December findings](2026-12-29_30/README.md), [47-run index](2026-12-29_30/runs.md) or [artifact catalog](2026-12-29_30/manifest.json). Search by investigation, run, artifact name, digest or review. [Research releases](https://github.com/snoopdock/Finite_element_analysis_project/releases) hold original ZIP bytes separately from Git history.
 
+[S1.88 validation and disposition](2026-12-31_88/README.md) · [Validation archive](https://github.com/snoopdock/Finite_element_analysis_project/releases/tag/research-2026-12-31_88)
+
 ## For future investigations
 
 Keep each batch under this directory on main. Keep development on its working branch. Save results even when adoption is deferred or rejected. Include the tested revision, hypotheses, scope, measurements, adverse results, decision, reusable checks and conditions that justify another experiment. Pin links to the procedures and experimental patches. Include local-only results in reviewed project files before the workspace expires.

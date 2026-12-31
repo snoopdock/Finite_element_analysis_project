@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - docs/research/experimental-evidence/2026-12-30_88/manifest.json
+      - docs/research/experimental-evidence/2026-12-31_88/manifest.json
 permissions:
   contents: write
   actions: read
@@ -25,11 +25,11 @@ jobs:
         run: |
           python3 -m unittest -v test_preserve
           cd 2026-12-30_88
-          python3 -m unittest -v test_qualify
+          python3 -m unittest -v test_qualify test_producer
       - name: Verify originals, package and publish evidence
         working-directory: docs/research/experimental-evidence
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          BATCH: '2026-12-30_88'
+          BATCH: '2026-12-31_88'
         run: python3 preserve.py "$BATCH"
