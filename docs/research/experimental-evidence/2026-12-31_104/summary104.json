@@ -1,0 +1,47 @@
+{
+  "authority": "HOLD",
+  "credit": 0,
+  "decision": "BLOCKED",
+  "gap_rejections": 11482,
+  "ids104.csv": "6fa33e4458cc8f51f9870e0528cf88e9016651795a3b3245aba83a6c55689073",
+  "inputs": [
+    "d2cac8e890c811f52a67569e374a0b0ff31d7b523367a77bc8acc244df9c27ae",
+    "3b1d370d1815b4e254b70b3bc33d3c79edc3d7c3e05dbd0f6f1406d24addeb71"
+  ],
+  "live_visits": 1380,
+  "occurrences104.csv": "5a5e0ec84413d9a469b7a60e633b05f417dbfb524773f5990937434f9feca84a",
+  "prior_prefix": 768,
+  "relations": {
+    "historical E only": 62,
+    "neither": 36,
+    "prior prefix only": 8,
+    "same comparison": 120,
+    "successor only": 62,
+    "two comparisons to one": 48
+  },
+  "reviewed": 8800,
+  "roles": {
+    "6b2-legacy compilation": 420,
+    "6b2-paired compilation": 420,
+    "6b2d2a-U compilation": 420,
+    "A comparison": 576,
+    "B compilation": 372,
+    "B/E construction": 992,
+    "E compilation": 372,
+    "P construction": 1680,
+    "P signature": 1680,
+    "U signature": 840,
+    "mutation construction": 20,
+    "non-producer AST": 1008
+  },
+  "selected_ids": 216,
+  "sites": {
+    "187": 2682,
+    "195": 2590,
+    "283": 1680,
+    "284": 1008,
+    "337": 840
+  },
+  "unreviewed": 27842,
+  "wrappers_open": 336
+}
