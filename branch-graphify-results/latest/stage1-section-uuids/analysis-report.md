@@ -3,7 +3,7 @@
 - Branch: `stage1/section-uuids`
 - Source commit: `df5fd0b30607718504526fdaa2924bceb8987583`
 - Graphify version: `0.9.112`
-- Generated (UTC): 2026-12-31T09:30:28.945646+00:00
+- Generated (UTC): 2026-12-31T09:52:12.897733+00:00
 - Nodes: 29311
 - Edges: 80897
 - Graph JSON SHA-256: `ad87885ca151a22673a8dedafb202b4c091c1036c91a55746d6cb94583531ef4`
