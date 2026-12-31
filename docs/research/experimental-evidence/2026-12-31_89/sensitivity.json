@@ -1,0 +1,18 @@
+{
+ "explanations": {
+  "checkout path visible": 4,
+  "decimal keys": 4,
+  "hexadecimal text": 952,
+  "traceback length": 8
+ },
+ "offline_rejections": {
+  "altered reach": 153,
+  "mislabelled property": 153,
+  "missing calls": 153
+ },
+ "source": {
+  "bytes": 11360,
+  "raw": "76b32561681fbc2d65ede06e3d9a3fab984bda7c",
+  "restored": "48e136af7a14f1a3217d4202a6319c4b158912b1"
+ }
+}

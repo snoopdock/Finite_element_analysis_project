@@ -1,0 +1,45 @@
+name: S1.89 independent evidence reconstruction
+on:
+  push:
+    branches: [main]
+    paths: ['docs/research/experimental-evidence/2026-12-31_89/report89.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  CANDIDATE: '7bc0961fbb92ae975de4c3acca74195460813baa'
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: archive
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: measured
+          ref: '7bc0961fbb92ae975de4c3acca74195460813baa'
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: e46
+          ref: '0ecdc677975285aa7f032a6603ffc9ae60316fb1'
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Rebuild both reports from the pinned ZIP and source snapshots
+        working-directory: archive/docs/research/experimental-evidence/2026-12-31_89
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18298027370/zip" > "$RUNNER_TEMP/probe89.zip"
+          python -m unittest -v test_review89
+          python review89.py "$RUNNER_TEMP/probe89.zip" > "$RUNNER_TEMP/review.json"
+          cmp "$RUNNER_TEMP/review.json" report89.json
+          python sensitivity.py "$RUNNER_TEMP/probe89.zip" "$GITHUB_WORKSPACE/measured" "$GITHUB_WORKSPACE/e46" > "$RUNNER_TEMP/sensitivity.json"
+          cmp "$RUNNER_TEMP/sensitivity.json" sensitivity.json
