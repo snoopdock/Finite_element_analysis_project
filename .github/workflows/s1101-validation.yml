@@ -1,0 +1,131 @@
+name: S1.101 execution route validation
+on:
+  push:
+    branches: [main]
+    paths: ['docs/research/experimental-evidence/2026-12-31_101/candidate.txt']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  CANDIDATE: '4df2aa172aee7ce44a957ff1fad46e92120b70b8'
+jobs:
+  validate:
+    name: Validate selected branch using main engine
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+
+    steps:
+      - name: Checkout requested development branch
+        uses: actions/checkout@v4
+        with:
+          ref: '4df2aa172aee7ce44a957ff1fad46e92120b70b8'
+          path: source
+          persist-credentials: false
+
+      - name: Checkout central validation engine
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: validation-engine
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install target and engine dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -r source/requirements.txt
+          python -m pip install 'jsonschema>=4.20,<5'
+
+      - name: Validate engine with independent unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p validation-artifacts
+          python -m unittest discover -s validation-engine/tools/tests -p 'test_*.py' -v \
+            2>&1 | tee validation-artifacts/engine-unit-tests.log
+
+      - name: Run declared pytest targets and generate evidence
+        shell: bash
+        env:
+          TARGET_BRANCH: stage1/section-uuids
+          TARGET_PROFILE: G3.0.115
+          REGRESSION_MODE: profile
+          SEPARATE_EVIDENCE: true
+        run: |
+          set -euo pipefail
+          args=()
+          if [ "$SEPARATE_EVIDENCE" = "true" ]; then args+=(--separate-investigation-evidence); fi
+          python validation-engine/tools/validation_registry_runner.py "${args[@]}" \
+            --repository source \
+            --profile "$TARGET_PROFILE" \
+            --branch "$TARGET_BRANCH" \
+            --regression-mode "$REGRESSION_MODE" \
+            --require-provenance \
+            --engine-unit-log validation-artifacts/engine-unit-tests.log \
+            --evidence-dir validation-artifacts
+
+      - name: Verify detached evidence digest and artifact checksums
+        id: verify_evidence
+        if: always()
+        shell: bash
+        env:
+          EXPECTED_BRANCH: stage1/section-uuids
+        run: |
+          if [ -f validation-artifacts/validation_report.json ]; then
+            python validation-engine/tools/verify_validation_evidence.py \
+              --evidence-dir validation-artifacts \
+              --repository source \
+              --engine-repository validation-engine \
+              --expected-branch "$EXPECTED_BRANCH" \
+              --expected-run-id "$GITHUB_RUN_ID" \
+              --expected-run-attempt "$GITHUB_RUN_ATTEMPT" \
+              --require-engine-tests
+          else
+            echo 'No evidence report produced; earlier job step failed.'
+            exit 1
+          fi
+
+      - name: Publish verified evidence into immutable bundle
+        id: publish_bundle
+        if: ${{ always() && steps.verify_evidence.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "true" = "true" ]; then
+            python validation-engine/tools/publish_split_validation_evidence.py \
+              --evidence-dir validation-artifacts --store-dir validation-bundles
+          else
+            PYTHONPATH=source python source/tools/publish_validation_evidence_bundle.py \
+              --evidence-dir validation-artifacts --store-dir validation-bundles
+          fi
+
+      - name: Build provenance catalog from verified content-addressed evidence
+        if: ${{ always() && steps.publish_bundle.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python validation-engine/tools/validation_catalog.py build \
+            --evidence-dir validation-artifacts
+
+      - name: Independently verify published provenance catalog
+        if: ${{ always() && steps.publish_bundle.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python validation-engine/tools/validation_catalog.py verify \
+            --evidence-dir validation-artifacts
+
+      - name: Upload validation evidence (even when tests fail)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-validation-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: validation-artifacts/
+          if-no-files-found: error
+          retention-days: 30
+
