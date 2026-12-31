@@ -3815,7 +3815,24 @@ S92_TAIL = "\n## S1.92 historical applicability and successor-equivalence adjudi
 S92_TREE = 'e824ffb929bc651cf0846db02325fa22805a8a8e'
 
 
+S93_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "be8854cd39da948daac39cb395930c85058dcd0c",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "971d1d1c4a24e712015ac42965ae8339e6ea5699",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "828e48595be51445612879f45705ba25cf6076ef",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "796816986811812a3cb9117d3065bea02d181606"
+}
+S93_TAIL = "\n## S1.93 — Explicit occurrence rejection in the successor observer\n\nControl run 52907096800 on main used the pinned S1.87 measured tree and frozen e54. The observer checks each pending token against the saved S1.90 occurrence before the effect reads it. All 62 measured clean cases (131 effects including the alias reversal) and 47 frozen controls retained their original receipts. Each missing-token and False-for-zero challenge was rejected explicitly on 47 measured and 72 frozen lanes, including independent P and U attempts for 25 cases. All six igraph cases reject missing tokens before indexing. Each injection was restored and followed by clean replay. See main docs/research/experimental-evidence/2026-12-31_93/report93.json (SHA-256 0edc723c018ef556e5345e5da3ee8e1bf1cc71294524d7f0fc56189be7a05e0f).\n\nThe cumulative gate exercises the identical guard. No production changes or historical reclassification. The successor guard alone cannot establish historical sensitivity. S1.92 remains 58 narrow predicates verified, 278 insufficient, 336 full wrappers open and zero credit. Next examine E applicability and outstanding sensitivity with matched controls. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n".encode()
+S93_TREE = '13a747a1483fd46b09f41c61a28b3248e914a359'
+
+
+def s93_predecessor_rows(rows):
+    restored = restore_rows(rows, S93_ORIGINALS, set())
+    assert git_tree(restored) == S93_TREE
+    return restored
+
+
 def s92_predecessor_rows(rows):
+    rows = s93_predecessor_rows(rows)
     restored = restore_rows(rows, S92_ORIGINALS, set())
     assert git_tree(restored) == S92_TREE
     return restored
@@ -3872,6 +3889,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S93_TAIL)
+    raw = raw[:-len(S93_TAIL)]
+    assert blob_id(raw) == S93_ORIGINALS[path]
     assert raw.endswith(S92_TAIL)
     raw = raw[:-len(S92_TAIL)]
     assert blob_id(raw) == S92_ORIGINALS[path]
@@ -18719,6 +18739,11 @@ def s87_review(rows, record):
     pending=set(selected)-verified
     assert len(verified)==58 and len(pending)==278
     assert pending==alternate | (identity-sensitivity) | remaining | empty | null_index
+    s93_token_controls()
+    record("s93_review",json.dumps(dict(predecessor=S93_TREE,report_sha256="0edc723c018ef556e5345e5da3ee8e1bf1cc71294524d7f0fc56189be7a05e0f",
+        paired=len(paired),challenged=len(faults),igraph=len(null_index),both_lanes=len(faults & unified),
+        challenged_ids=c09_1_digest(faults),pending=len(pending),historical_credit=0,
+        decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s92_review",json.dumps(dict(predecessor=S92_TREE,
         report_sha256="bc51e366b42bda058d1c21e6e9e0965051f8d988163e037a7acb89e682887be8",
         verified_ids=c09_1_digest(verified),pending_ids=c09_1_digest(pending),
@@ -18745,3 +18770,43 @@ def s87_review(rows, record):
         inventory_only=True,credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s87_review",json.dumps(dict(ids=len(selected),remaining=789,
         inventory=c09_1_digest(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
+
+
+
+def s93_token_controls():
+    from pathlib import Path
+    import hashlib
+
+    source = Path(__file__).read_bytes().split(b"# S1.93 guard begins here\n")[-1]
+    assert hashlib.sha256(source).hexdigest() == "3b4c52d0f4513172366c1a866a850f350fd651adca378e4a901d49b8ce577712"
+    for expected in (0, 1, 3):
+        assert require_occurrence(expected, expected) is expected
+        for value, reason in ((None, "missing"), (bool(expected), "non-integer"),
+                              (float(expected), "non-integer"), (str(expected), "non-integer"),
+                              (-1, "wrong position"), (expected + 1, "wrong position")):
+            try:
+                require_occurrence(value, expected)
+            except OccurrenceTokenError as exc:
+                assert str(exc) == reason
+            else:
+                raise AssertionError((value, expected))
+
+
+# S1.93 guard begins here
+"""Validate a pending occurrence against its independent positional witness."""
+
+
+class OccurrenceTokenError(ValueError):
+    pass
+
+
+def require_occurrence(value, expected):
+    if type(expected) is not int or expected < 0:
+        raise ValueError("invalid occurrence oracle")
+    if value is None:
+        raise OccurrenceTokenError("missing")
+    if type(value) is not int:
+        raise OccurrenceTokenError("non-integer")
+    if value != expected:
+        raise OccurrenceTokenError("wrong position")
+    return value
