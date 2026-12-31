@@ -3805,7 +3805,24 @@ S91_TAIL = "\n## S1.91 historical installation and mutation qualification\n\n[Re
 S91_TREE = '8cab6a04c915fb0ee04d351fd3409a3eba27a9f1'
 
 
+S92_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "922a46d1fccdf9a5d550dfd912f10ebef47b7a45",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "7ffd5a3f67fac7c1f089c0c6f9d08a6336e95c5f",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "0b76fbe833e2d5544052e939e7e62e92717b1471",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "987d6e7a26909824f77c8e8d22d340112b0e9b30"
+}
+S92_TAIL = "\n## S1.92 historical applicability and successor-equivalence adjudication\n\n[Decisions and methods](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2026-12-31_92/) · [Matched challenge](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52901979669) · [Symmetric and strict controls](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52902239606)\n\nRetain 128 exact normalized source identities and 208 historical rewrite prerequisites for replay only. Current behavioral obligations remain. On the pinned measurement target, 58 IDs have one verified predicate each (41 explicit absent-effect rejections, eight exception checks, eight ordered mutant rejections with restoration and one alias reversal). For 278 others the selected behavioral comparison remains insufficient. All 336 full wrappers remain unverified. Keep all original failures and zero credit.\n\nThe historical P/U receipt check rejected 25 asymmetric Boolean substitutions but accepted the same wrong type on both sides. All 47 unguarded current effect witnesses accepted False for zero. Strict research controls rejected all 47. Six missing-token cases failed incidentally by null indexing. These are observer limitations. Do not infer ordinary production corruption. Next require explicit token validation at observation and qualify the six rejection paths, then prioritize outstanding predicate sensitivity and E applicability. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n".encode()
+S92_TREE = 'e824ffb929bc651cf0846db02325fa22805a8a8e'
+
+
+def s92_predecessor_rows(rows):
+    restored = restore_rows(rows, S92_ORIGINALS, set())
+    assert git_tree(restored) == S92_TREE
+    return restored
+
+
 def s91_predecessor_rows(rows):
+    rows = s92_predecessor_rows(rows)
     restored = restore_rows(rows, S91_ORIGINALS, set())
     assert git_tree(restored) == S91_TREE
     return restored
@@ -3855,6 +3872,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S92_TAIL)
+    raw = raw[:-len(S92_TAIL)]
+    assert blob_id(raw) == S92_ORIGINALS[path]
     assert raw.endswith(S91_TAIL)
     raw = raw[:-len(S91_TAIL)]
     assert blob_id(raw) == S91_ORIGINALS[path]
@@ -18691,6 +18711,19 @@ def s87_review(rows, record):
         "mark_on_pop","false_exact_cap","visited_before_exam","reverse_direction"}
     assert unified == remaining | (paired & unified)
     assert providers <= remaining
+    # Reconstruct the scope of named predicate decisions only. No wrapper credit.
+    null_index={i for i in faults if "[igraph_" in i}
+    explicit=faults-null_index
+    assert (len(null_index),len(explicit),len(faults & unified))==(6,41,25)
+    verified=explicit | sensitivity | mutants | reversal
+    pending=set(selected)-verified
+    assert len(verified)==58 and len(pending)==278
+    assert pending==alternate | (identity-sensitivity) | remaining | empty | null_index
+    record("s92_review",json.dumps(dict(predecessor=S92_TREE,
+        report_sha256="bc51e366b42bda058d1c21e6e9e0965051f8d988163e037a7acb89e682887be8",
+        verified_ids=c09_1_digest(verified),pending_ids=c09_1_digest(pending),
+        predicates=len(verified),pending=len(pending),wrappers_open=len(selected),
+        inventory_only=True,credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s91_review",json.dumps(dict(predecessor=S91_TREE,
         report_sha256="6dcf45e9020859320ea7631d486ce02cff8f8cc5add282b1b1669a2a4b6ac3f6",
         alternate=c09_1_digest(alternate),mutants=c09_1_digest(mutants),unified=c09_1_digest(unified),
