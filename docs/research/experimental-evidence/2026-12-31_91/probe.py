@@ -17,6 +17,7 @@ class Census(o.Observer):
         row=self.rows[pyfuncitem.nodeid]
         saved={(cls,name):getattr(cls,name) for _,cls,names in c.CLASSES.values() for name in names}
         row.update(calls=Counter(),installations=[],compiled=[],pairs=[],checks=[])
+        compiled={}
         def record(name,value):
             row['receipts'].append([name,json.loads(value)])
         def profile(frame,event,arg):
@@ -25,12 +26,13 @@ class Census(o.Observer):
             code=frame.f_code
             path=code.co_filename
             if event=='call':
-                if path.startswith('<f2k5d:'):
+                if id(code) in compiled and compiled[id(code)] is code:
                     row['calls'][path]+=1
                 return
             if not path.startswith(str(o.TESTS)+'/'):
                 return
             if code.co_name=='compile_method' and callable(arg):
+                compiled[id(arg.__code__)]=arg.__code__
                 row['compiled'].append([arg.__code__.co_filename,
                     hashlib.sha256(frame.f_locals['source'].encode()).hexdigest()])
             if code.co_name in ('installed','production_observed') and dis.opname[code.co_code[frame.f_lasti]]=='YIELD_VALUE':
