@@ -898,3 +898,13 @@ Of 274 successor IDs, 268 entered registered methods, 233 entered drive and 140 
 Keep the two wrong_mapping result-binding substitutions and the false_exact_cap event substitution open under OI-12. Require exact failure discrimination before relying on those checks. Separately, unguarded observers accepted all 47 Boolean substitutions and six missing tokens caused incidental TypeError. Research guards rejected all invalid tokens. The 32 NetworkX and SciPy occurrence controls rejected type-sensitive payload changes and restored clean behavior.
 
 S1.102 owns independent disposition. No production changes or historical credit. All 336 failures remain open. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.
+
+## S1.102 — Independent disposition of the 336 historical failures
+
+[Decision ledger and reproduction instructions](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2026-12-31_102) · Summary SHA-256 9c03b0bf34093919cde7a03a5aa4461ca90a15cbcadcb5e03e9fc3605ccb3f42
+
+The independent join of five pinned tables found 62 historical E installations, 50 successor IDs with a failed control and 224 with insufficient evidence. No complete successor was accepted. All 336 original failures retain zero credit. Across 351 sites, 36,642 of 40,109 historical assertion occurrences remain unmatched.
+
+The 50 comprise 47 unguarded Boolean substitutions (including 25 shared P/U cases and six incidental missing-token exceptions) and three enclosing checks accepting the wrong reason. The historical E counterpart adds no successor. These findings concern test evidence. Production behavior is unchanged.
+
+Stop the S1.99–102 review here. Before reassessment, require exact rejection reasons for both wrong_mapping controls and false_exact_cap, explicit token validation before indexing, and an occurrence-level justification or replacement for each gap. Keep the separate 789 structural cases and M4 environment, native, interaction, timing and memory requirements open. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.

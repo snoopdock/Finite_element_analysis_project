@@ -3875,6 +3875,15 @@ S98_TAIL = "\n## S1.98 — Historical equivalence consolidation and finite closu
 S98_TREE = '08ec598abab25e116a34122b9a46e5dc412f8008'
 
 
+S102_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "b42f416c8604ed8fe3f2e95cce0bee5b4392a149",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "1547eea6fa250e45853781d3a6d05443ca562b65",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "645a20800c1d2e233c333c1e3835ac5c6d028541",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "3ade3caa8f9ece1f0bbdd1aa6b060e748a921a0a"
+}
+S102_TAIL = "\n## S1.102 — Independent disposition of the 336 historical failures\n\n[Decision ledger and reproduction instructions](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2026-12-31_102) · Summary SHA-256 9c03b0bf34093919cde7a03a5aa4461ca90a15cbcadcb5e03e9fc3605ccb3f42\n\nThe independent join of five pinned tables found 62 historical E installations, 50 successor IDs with a failed control and 224 with insufficient evidence. No complete successor was accepted. All 336 original failures retain zero credit. Across 351 sites, 36,642 of 40,109 historical assertion occurrences remain unmatched.\n\nThe 50 comprise 47 unguarded Boolean substitutions (including 25 shared P/U cases and six incidental missing-token exceptions) and three enclosing checks accepting the wrong reason. The historical E counterpart adds no successor. These findings concern test evidence. Production behavior is unchanged.\n\nStop the S1.99–102 review here. Before reassessment, require exact rejection reasons for both wrong_mapping controls and false_exact_cap, explicit token validation before indexing, and an occurrence-level justification or replacement for each gap. Keep the separate 789 structural cases and M4 environment, native, interaction, timing and memory requirements open. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n".encode()
+S102_TREE = "9e304013c0deba9ab260afc7d82d598e26e4252a"
+
 S101_ORIGINALS = {
     "docs/audit-engine/AE-46-Milestone-Lineage.md": "1e18d9066803d898dad3864fd3a8e97359def61e",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "d7d300720616ba1fe9b75f252bd7b935d6b47b37",
@@ -3905,7 +3914,14 @@ S99_TAIL = "\n## S1.99 — Source prerequisite applicability and replacement obl
 S99_TREE = '85f704dc360772a19961da8b61a83bc51ea6ad54'
 
 
+def s102_predecessor_rows(rows):
+    restored = restore_rows(rows, S102_ORIGINALS, set())
+    assert git_tree(restored) == S102_TREE
+    return restored
+
+
 def s101_predecessor_rows(rows):
+    rows = s102_predecessor_rows(rows)
     restored = restore_rows(rows, S101_ORIGINALS, set())
     assert git_tree(restored) == S101_TREE
     return restored
@@ -4025,6 +4041,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S102_TAIL)
+    raw = raw[:-len(S102_TAIL)]
+    assert blob_id(raw) == S102_ORIGINALS[path]
     assert raw.endswith(S101_TAIL)
     raw = raw[:-len(S101_TAIL)]
     assert blob_id(raw) == S101_ORIGINALS[path]
@@ -18962,6 +18981,16 @@ def s87_review(rows, record):
     assert len(caught101) == 3 and len(caught101 & controls_b) == 1
     assert len(caught101 & blob98) == 2 and caught101.isdisjoint(faults)
     assert len(named97 - providers) == 268
+    failed102 = faults | caught101
+    insufficient102 = named97 - failed102
+    assert failed102 <= named97 and len(failed102) == 50 and len(insufficient102) == 224
+    assert c09_1_digest(failed102) == "df55271c261ee5fa664af8960e6811a8ee4acf9c9cafdc0ad215eaf3a3837246"
+    assert c09_1_digest(insufficient102) == "ce0a4236ca7ff7c5e7fa1af401234ff045c0da7760ddc9e068c1fad6bd551422"
+    assert c09_1_digest(alternate) == "1106f6a3183642547351a6a17a75f07b3a8d135c21865b2b20ece70fa1e6c748"
+    record("s102_review",json.dumps(dict(predecessor=S102_TREE,
+        summary_sha256="9c03b0bf34093919cde7a03a5aa4461ca90a15cbcadcb5e03e9fc3605ccb3f42",
+        failed_controls=len(failed102),insufficient=len(insufficient102),historical=len(alternate),
+        accepted=0,wrappers_open=len(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s101_review",json.dumps(dict(predecessor=S101_TREE,
         summary_sha256="327dd101aad7f9e1a1c30c863c7c4322186baaeccab34d9902dd83f1be1e56a0",
         reason_gaps=sorted(caught101),boolean_cases=len(faults),incidental=len(null_index),
