@@ -1,0 +1,2205 @@
+{
+ "artifact_sha256": "afc0c7249410dbf564ec614e509787e4b3ecddbd0f6795a748cf502f796807b7",
+ "authority": "HOLD",
+ "credit": 0,
+ "decision": "BLOCKED",
+ "rows": {
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[admission_fault_adjacency]": {
+   "aligned": 15,
+   "binding_true": 0,
+   "calls": 1,
+   "credit": 0,
+   "expression": "assert after[3][0] is (spec.ConversionError if mode == 'adjacency' else legacy.GraphTraversalError)",
+   "hit": [
+    "after",
+    null,
+    [
+     "ConversionError",
+     "ValueError"
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "f97d180972ac63d796b3f71a2a18d39f8ea5800759e3fdac1171a867726534da",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    190
+   ],
+   "source_frame": false,
+   "states": 0,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[admission_fault_visited]": {
+   "aligned": 15,
+   "binding_true": 0,
+   "calls": 1,
+   "credit": 0,
+   "expression": "assert after[3][0] is (spec.ConversionError if mode == 'adjacency' else legacy.GraphTraversalError)",
+   "hit": [
+    "after",
+    null,
+    [
+     "GraphTraversalError",
+     "ValueError"
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "f97d180972ac63d796b3f71a2a18d39f8ea5800759e3fdac1171a867726534da",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    190
+   ],
+   "source_frame": false,
+   "states": 0,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_invalid]": {
+   "aligned": 17,
+   "binding_true": 1,
+   "calls": 1,
+   "credit": 0,
+   "expression": "assert counters['queries_attempted'] == 1",
+   "hit": [
+    "counters",
+    "queries_attempted",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "2ea7a59b8f0c2251e088a7d90b81bffb0b68fba90d8f6a9fbd3cd4f30095a8d7",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    287
+   ],
+   "source_frame": false,
+   "states": 0,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_one-shot-no-parity]": {
+   "aligned": 22,
+   "binding_true": 2,
+   "calls": 3,
+   "credit": 0,
+   "expression": "assert counters['queries_attempted'] == 1",
+   "hit": [
+    "counters",
+    "queries_attempted",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "f15e2eefe353e04d80add3be4bd75dd44ddebd84fa283a007c6c2710d479d246",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    287
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_one-shot-parity]": {
+   "aligned": 25,
+   "binding_true": 5,
+   "calls": 8,
+   "credit": 0,
+   "expression": "assert counters['queries_attempted'] == 1",
+   "hit": [
+    "counters",
+    "queries_attempted",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "0ae0363f4f685fed0b202f65816412ee4ae4e9bff1314fb960abe68c7c88fe14",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    287
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_reiterable]": {
+   "aligned": 23,
+   "binding_true": 5,
+   "calls": 8,
+   "credit": 0,
+   "expression": "assert counters['queries_attempted'] == 1",
+   "hit": [
+    "counters",
+    "queries_attempted",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "59822800a33f7e75e430f885f4c67f81c984b0855b3634bfb813f64dfba0195f",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    287
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_invalid]": {
+   "aligned": 17,
+   "binding_true": 3,
+   "calls": 3,
+   "credit": 0,
+   "expression": "assert counters['queries_attempted'] == 1",
+   "hit": [
+    "counters",
+    "queries_attempted",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "2ea7a59b8f0c2251e088a7d90b81bffb0b68fba90d8f6a9fbd3cd4f30095a8d7",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    287
+   ],
+   "source_frame": false,
+   "states": 0,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_one-shot-no-parity]": {
+   "aligned": 22,
+   "binding_true": 6,
+   "calls": 9,
+   "credit": 0,
+   "expression": "assert counters['queries_attempted'] == 1",
+   "hit": [
+    "counters",
+    "queries_attempted",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "f15e2eefe353e04d80add3be4bd75dd44ddebd84fa283a007c6c2710d479d246",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    287
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_one-shot-parity]": {
+   "aligned": 25,
+   "binding_true": 8,
+   "calls": 12,
+   "credit": 0,
+   "expression": "assert counters['queries_attempted'] == 1",
+   "hit": [
+    "counters",
+    "queries_attempted",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "0ae0363f4f685fed0b202f65816412ee4ae4e9bff1314fb960abe68c7c88fe14",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    287
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_reiterable]": {
+   "aligned": 23,
+   "binding_true": 9,
+   "calls": 14,
+   "credit": 0,
+   "expression": "assert counters['queries_attempted'] == 1",
+   "hit": [
+    "counters",
+    "queries_attempted",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "59822800a33f7e75e430f885f4c67f81c984b0855b3634bfb813f64dfba0195f",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    287
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_DEPENDENCY]": {
+   "aligned": 60,
+   "binding_true": 5,
+   "calls": 10,
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "bbfad1e13ce060edb22f1578db849c177492afec0746d872385313513b9dcc25",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_IMPACT]": {
+   "aligned": 116,
+   "binding_true": 12,
+   "calls": 24,
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     2,
+     3
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "f394ff5d4d2f66f79047cc8b7225873be1c734bd0c3f4983bdd187710e123b55",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 8,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_PATH]": {
+   "aligned": 76,
+   "binding_true": 7,
+   "calls": 14,
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "953c6a19383c1a82117fdaffc2b155684db1a7d66baf1c77d18399f5885f2a98",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_STRUCTURAL]": {
+   "aligned": 60,
+   "binding_true": 5,
+   "calls": 10,
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "bbfad1e13ce060edb22f1578db849c177492afec0746d872385313513b9dcc25",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_DEPENDENCY]": {
+   "aligned": 48,
+   "binding_true": 3,
+   "calls": 6,
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "a40fed25175efc71ebc7f64541221e796750849098b680d36c43c1b0e157bfa7",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_IMPACT]": {
+   "aligned": 72,
+   "binding_true": 7,
+   "calls": 14,
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     2,
+     3
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "5311f4c9f8d1bdf03c377f8cc0e752dda3bc04633d10bc3bffe8f39a53ab71a1",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_PATH]": {
+   "aligned": 52,
+   "binding_true": 4,
+   "calls": 8,
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "be558e65b8ba73eb001443b745e9190ce9d3c4525b15f16f5f2199734706c55f",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_STRUCTURAL]": {
+   "aligned": 48,
+   "binding_true": 3,
+   "calls": 6,
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "a40fed25175efc71ebc7f64541221e796750849098b680d36c43c1b0e157bfa7",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_DEPENDENCY]": {
+   "aligned": 62,
+   "binding_true": 9,
+   "calls": 16,
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "b02217564e3fc6b386576c2095a78fc9b62cbdd98088b37d56fde102db1b08e0",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_IMPACT]": {
+   "aligned": 122,
+   "binding_true": 18,
+   "calls": 34,
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     2,
+     3
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "f41c3814695a2e62ae79e7bb60f1c1a0b1723954d5655e2387dbeda04d155141",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 8,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_PATH]": {
+   "aligned": 80,
+   "binding_true": 11,
+   "calls": 20,
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "b9c104035b3dbf22acd7cc4c96a63c43de4554356ec2cd5fb11c18c5c0b0f38b",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_STRUCTURAL]": {
+   "aligned": 62,
+   "binding_true": 9,
+   "calls": 16,
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "b02217564e3fc6b386576c2095a78fc9b62cbdd98088b37d56fde102db1b08e0",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_context_False]": {
+   "aligned": 18,
+   "binding_true": 3,
+   "calls": 3,
+   "credit": 0,
+   "expression": "assert context['adjacency_queries_attempted'] == 1",
+   "hit": [
+    "context",
+    "adjacency_queries_attempted",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "a4e099a2345325efb147cfa3c8cc6368b4a0c294b25337c6f68bc3ad14f060b7",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    600
+   ],
+   "source_frame": false,
+   "states": 0,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_context_True]": {
+   "aligned": 17,
+   "binding_true": 3,
+   "calls": 3,
+   "credit": 0,
+   "expression": "assert context['adjacency_queries_attempted'] == 1",
+   "hit": [
+    "context",
+    "adjacency_queries_attempted",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "594db82acc9bb412e9b5147f67489752fe450bb3178610b749b6f5cbc2c67dd5",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    600
+   ],
+   "source_frame": false,
+   "states": 0,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_exclusion_C_1]": {
+   "aligned": 43,
+   "binding_true": 0,
+   "calls": 10,
+   "credit": 0,
+   "expression": "assert (old['examined'], old['steps'], old['hits'], old['stop']) == (1, 0, 0, None)",
+   "hit": [
+    "old",
+    "examined",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "165640f9bd46f4e5e22b7e29c5d12686cfdd241f85caed1c436c6eaf846b44be",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    520
+   ],
+   "source_frame": true,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_exclusion_C_None]": {
+   "aligned": 58,
+   "binding_true": 0,
+   "calls": 16,
+   "credit": 0,
+   "expression": "assert (old['examined'], old['steps'], old['hits'], old['stop']) == (1, 0, 0, None)",
+   "hit": [
+    "old",
+    "examined",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "3fe9e3e60ce0f6128d51ac18af3124f64574dc1dfd30d86d2c79f03cd5444458",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    520
+   ],
+   "source_frame": true,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_exclusion_D]": {
+   "aligned": 114,
+   "binding_true": 5,
+   "calls": 14,
+   "credit": 0,
+   "expression": "assert tree[0] == ('a', 'b')",
+   "hit": [
+    "tree",
+    null,
+    [
+     [
+      [
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c"
+      ]
+     ],
+     [
+      [
+       "a",
+       "c"
+      ],
+      [
+       "a",
+       "b"
+      ]
+     ]
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "a419263c9b2a8ecb5157b5528dd7cb3096ea3e8ac1f1dc89fff7e4320bb028fa",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    561
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_legacy_pickle]": {
+   "aligned": 21,
+   "binding_true": 3,
+   "calls": 3,
+   "credit": 0,
+   "expression": "assert type(restored) is walk.TraversalResult and restored == result",
+   "hit": [
+    "restored",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "ddc9a739d84fa06f04519addbfc1ecf98d3e4672f78705f50c36c25f141c45fc",
+   "site": [
+    "tests/structural_organization/test_f2k1_traversal_boundary.py",
+    "cd94d74100ddd937689e1f83e53a563a7ab6b670",
+    245
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_alias_old_networkx]": {
+   "aligned": 78,
+   "binding_true": 7,
+   "calls": 14,
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "1759b5db010b4d1f5065b2fd56d988c838c8577f9377466207585baa8ebf9202",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_alias_old_reference]": {
+   "aligned": 36,
+   "binding_true": 4,
+   "calls": 8,
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "276ab7aa99c640d49496c6c38ff206ff51995ff81b99e38c6325f2dbdb22b306",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_alias_old_scipy]": {
+   "aligned": 80,
+   "binding_true": 11,
+   "calls": 20,
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "7776472eb73dc66e5b0882f67be25fff2a8d06fc2711ed43b086411313530861",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_both_endpoints]": {
+   "aligned": 66,
+   "binding_true": 0,
+   "calls": 7,
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "c826aecb57af049188d1a3292465533be73cda1e00c4242c1c0e303c6499f2b9",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_duplicate]": {
+   "aligned": 15,
+   "binding_true": 0,
+   "calls": 2,
+   "credit": 0,
+   "expression": "assert reached == [(0, 1, 2)] and counts['queries_failed'] == 1 and (counts['queries_succeeded'] == 0)",
+   "hit": [
+    "counts",
+    "queries_failed",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "928e803ca57956ba493cbdb782cc9ed0b48628f6b2abaf2ef05436af3552afe8",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    502
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_equal_payload]": {
+   "aligned": 66,
+   "binding_true": 0,
+   "calls": 7,
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "8e495aa394fcfe178545b726e72f3732f3cfc7ee7aab63ca50974fb886876a42",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_missing]": {
+   "aligned": 30,
+   "binding_true": 0,
+   "calls": 9,
+   "credit": 0,
+   "expression": "assert reached == [(0, 1, 2)] and counts['queries_failed'] == 1 and (counts['queries_succeeded'] == 0)",
+   "hit": [
+    "counts",
+    "queries_failed",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "80ab90cf6b35233d67202766a461a3755a278b29e691fceec2505990977601c0",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    502
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_reverse_ties]": {
+   "aligned": 190,
+   "binding_true": 0,
+   "calls": 18,
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "2cdb09559c378368be6e5b475719ec97f68fc68696b85a947585dfd7ec3cdc43",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_one_shot_networkx]": {
+   "aligned": 17,
+   "binding_true": 0,
+   "calls": 7,
+   "credit": 0,
+   "expression": "assert counts['queries_succeeded'] == counts['parity_verified_queries'] == 0",
+   "hit": [
+    "counts",
+    "queries_succeeded",
+    [
+     0,
+     1
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "ca5609646d42ba59ac1404c96994f7f32b052097b428593eb9cfacb076bd5834",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    530
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_one_shot_scipy]": {
+   "aligned": 17,
+   "binding_true": 1,
+   "calls": 9,
+   "credit": 0,
+   "expression": "assert counts['queries_succeeded'] == counts['parity_verified_queries'] == 0",
+   "hit": [
+    "counts",
+    "queries_succeeded",
+    [
+     0,
+     1
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "ca5609646d42ba59ac1404c96994f7f32b052097b428593eb9cfacb076bd5834",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    530
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_owned_alias_old]": {
+   "aligned": 27,
+   "binding_true": 0,
+   "calls": 4,
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "aa6393e8550541a90c643c28703676cbc1a7991da3a6501a61a3c2cfd2c3fc04",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_reference_both_endpoints]": {
+   "aligned": 42,
+   "binding_true": 0,
+   "calls": 4,
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "c84b498dc94ba7ee5ae559a690298a89331e3a121b10c7dce8bd4a83c203ef08",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_reference_equal_payload]": {
+   "aligned": 42,
+   "binding_true": 0,
+   "calls": 4,
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "ef19bcbc0fe1b6953711010cb99b15e919c03cbdd86c18dd3bc08ad4d09e52a0",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_reference_reverse_ties]": {
+   "aligned": 102,
+   "binding_true": 0,
+   "calls": 10,
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "983e3c2b8fe2dc8938205298ffde364cd7cbaac085ad7aca8726849aa1fd4761",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_both_endpoints]": {
+   "aligned": 70,
+   "binding_true": 1,
+   "calls": 10,
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "61884e6581b6a73c501a60c4e67c240521ccbe57a2905416f275b09a32401a4d",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_duplicate]": {
+   "aligned": 15,
+   "binding_true": 1,
+   "calls": 4,
+   "credit": 0,
+   "expression": "assert reached == [(0, 1, 2)] and counts['queries_failed'] == 1 and (counts['queries_succeeded'] == 0)",
+   "hit": [
+    "counts",
+    "queries_failed",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "928e803ca57956ba493cbdb782cc9ed0b48628f6b2abaf2ef05436af3552afe8",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    502
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_equal_payload]": {
+   "aligned": 68,
+   "binding_true": 1,
+   "calls": 10,
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "006bc7a5bf7b20ad6443f3b2075c6374c86bf82abd7ec095a31daabba4735e44",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_missing]": {
+   "aligned": 30,
+   "binding_true": 1,
+   "calls": 11,
+   "credit": 0,
+   "expression": "assert reached == [(0, 1, 2)] and counts['queries_failed'] == 1 and (counts['queries_succeeded'] == 0)",
+   "hit": [
+    "counts",
+    "queries_failed",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "468bc0c22bcaa616e975e35fb300bcd17e39814a8599df5dc39117a3718bbdfa",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    502
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_reverse_ties]": {
+   "aligned": 194,
+   "binding_true": 2,
+   "calls": 24,
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "8c1f94442919cbfaf15daed9a5d3a64f17c236bb7fb778f694f5d7996a67ba38",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_cross_walk]": {
+   "aligned": 130,
+   "binding_true": 0,
+   "calls": 9,
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "a08a2713a658088ddea0ad3e3adadddb105d4594b343522576b9c1d4411083b1",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_missing_batch]": {
+   "aligned": 138,
+   "binding_true": 0,
+   "calls": 9,
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "810dd18829f4513c3b9b26e36388565deba3feb20f5c729c58676faf63ad226a",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_missing_end]": {
+   "aligned": 133,
+   "binding_true": 0,
+   "calls": 9,
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "eeb0a7cb7c97414255a5e8fce2922711d6bd4b8f987499b0ad56562fe68cd24a",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_networkx_bypass]": {
+   "aligned": 50,
+   "binding_true": 9,
+   "calls": 21,
+   "credit": 0,
+   "expression": "assert reached and result == original",
+   "hit": [
+    "original",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "d125b6436c39f5a4c3b08ec69631b536bc93c9c05edf811be34e5ca4fa2307a4",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    636
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_networkx_ignored_perturbed]": {
+   "aligned": 58,
+   "binding_true": 9,
+   "calls": 21,
+   "credit": 0,
+   "expression": "assert reached and result == original",
+   "hit": [
+    "original",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "7eaa08dc0a009d2e9ba0407b997eb5947a28f30e9f5c1c655a4de1f42b8a8dfb",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    636
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_scipy_bypass]": {
+   "aligned": 50,
+   "binding_true": 12,
+   "calls": 26,
+   "credit": 0,
+   "expression": "assert reached and result == original",
+   "hit": [
+    "original",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "d125b6436c39f5a4c3b08ec69631b536bc93c9c05edf811be34e5ca4fa2307a4",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    636
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_scipy_ignored_perturbed]": {
+   "aligned": 58,
+   "binding_true": 12,
+   "calls": 26,
+   "credit": 0,
+   "expression": "assert reached and result == original",
+   "hit": [
+    "original",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "762f21916fdb4e140cc561cca6059d881296da7cedbb87903be77637162e1cc5",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    636
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_wrong_mapping]": {
+   "aligned": 141,
+   "binding_true": 0,
+   "calls": 9,
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "ee6f6c4436eb7f1ded438de5e813feb7bc7514747b1f6968234698d08aee716b",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_effect_networkx]": {
+   "aligned": 21,
+   "binding_true": 10,
+   "calls": 12,
+   "credit": 0,
+   "expression": "assert (state['examined'], state['steps'], state['hits'], state['stop'], state['visited']) == (1, 0, 0, None, ['a'])",
+   "hit": [
+    "state",
+    "examined",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "0fdceb5b9c0b70effd5d37238561e36df4319076a772ec82b440b07e18fca98a",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    365
+   ],
+   "source_frame": true,
+   "states": 5,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_effect_reference]": {
+   "aligned": 17,
+   "binding_true": 6,
+   "calls": 9,
+   "credit": 0,
+   "expression": "assert (state['examined'], state['steps'], state['hits'], state['stop'], state['visited']) == (1, 0, 0, None, ['a'])",
+   "hit": [
+    "state",
+    "examined",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "aae259368e323beb87ad3bc4d34f09782d4e74da840af8d47c4229af00823954",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    365
+   ],
+   "source_frame": true,
+   "states": 3,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_effect_scipy]": {
+   "aligned": 21,
+   "binding_true": 15,
+   "calls": 18,
+   "credit": 0,
+   "expression": "assert (state['examined'], state['steps'], state['hits'], state['stop'], state['visited']) == (1, 0, 0, None, ['a'])",
+   "hit": [
+    "state",
+    "examined",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "0fdceb5b9c0b70effd5d37238561e36df4319076a772ec82b440b07e18fca98a",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    365
+   ],
+   "source_frame": true,
+   "states": 5,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_final_networkx]": {
+   "aligned": 18,
+   "binding_true": 18,
+   "calls": 27,
+   "credit": 0,
+   "expression": "assert counts['parity_verified_queries'] == 1",
+   "hit": [
+    "counts",
+    "parity_verified_queries",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "51a9da3e192784b7a2087b196334332ec3ef9af1b409ac3acc7707ef1aa25dbf",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    433
+   ],
+   "source_frame": false,
+   "states": 6,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_final_reference]": {
+   "aligned": 19,
+   "binding_true": 10,
+   "calls": 15,
+   "credit": 0,
+   "expression": "assert len(reached) == 1 and row['end'] == 'fault'",
+   "hit": [
+    "reached",
+    null,
+    [
+     1,
+     0
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "5b3a4927fa13d7d6984562b11be2c01ceccd8818547aa6f95fa532d65301ccb9",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    393
+   ],
+   "source_frame": true,
+   "states": 3,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_final_scipy]": {
+   "aligned": 18,
+   "binding_true": 23,
+   "calls": 34,
+   "credit": 0,
+   "expression": "assert counts['parity_verified_queries'] == 1",
+   "hit": [
+    "counts",
+    "parity_verified_queries",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "51a9da3e192784b7a2087b196334332ec3ef9af1b409ac3acc7707ef1aa25dbf",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    433
+   ],
+   "source_frame": false,
+   "states": 6,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_publication]": {
+   "aligned": 18,
+   "binding_true": 3,
+   "calls": 6,
+   "credit": 0,
+   "expression": "assert len(reached) == 1 and reached[0].analysis_id == conflict.analysis_id",
+   "hit": [
+    "reached",
+    null,
+    [
+     1,
+     0
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "02c2368b2d9995a4dbfe7eb969032a8194e299486f9962ce974fa3773977f33d",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    464
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_retrieval_networkx]": {
+   "aligned": 22,
+   "binding_true": 18,
+   "calls": 20,
+   "credit": 0,
+   "expression": "assert counts['native_adjacency_lookups'] == 1 and counts['native_edge_occurrences_read'] == 0",
+   "hit": [
+    "counts",
+    "native_adjacency_lookups",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "40a7d5734958baa2f01c3d197ee9f08996fe8179d6a8b2a60e01382c1aecb347",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    340
+   ],
+   "source_frame": false,
+   "states": 5,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_retrieval_scipy]": {
+   "aligned": 22,
+   "binding_true": 23,
+   "calls": 26,
+   "credit": 0,
+   "expression": "assert counts['native_adjacency_lookups'] == 1 and counts['native_edge_occurrences_read'] == 0",
+   "hit": [
+    "counts",
+    "native_adjacency_lookups",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "40a7d5734958baa2f01c3d197ee9f08996fe8179d6a8b2a60e01382c1aecb347",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    340
+   ],
+   "source_frame": false,
+   "states": 5,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_bool-false]": {
+   "aligned": 12,
+   "binding_true": 2,
+   "calls": 2,
+   "credit": 0,
+   "expression": "assert result.examined_edges == examined and (not result.truncated)",
+   "hit": [
+    "examined",
+    null,
+    [
+     0,
+     1
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "9740972311b59b032d1dd92e0ad3ed14368d708433c31ac2af75d705520cebed",
+   "site": [
+    "tests/structural_organization/test_f2i1_shared_walk_admission.py",
+    "104f51680a560fdca97d3d1d18f73c78321a13ed",
+    219
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_bool-true]": {
+   "aligned": 12,
+   "binding_true": 3,
+   "calls": 3,
+   "credit": 0,
+   "expression": "assert result.examined_edges == examined and (not result.truncated)",
+   "hit": [
+    "examined",
+    null,
+    [
+     2,
+     3
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "9740972311b59b032d1dd92e0ad3ed14368d708433c31ac2af75d705520cebed",
+   "site": [
+    "tests/structural_organization/test_f2i1_shared_walk_admission.py",
+    "104f51680a560fdca97d3d1d18f73c78321a13ed",
+    219
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_fractional]": {
+   "aligned": 12,
+   "binding_true": 5,
+   "calls": 5,
+   "credit": 0,
+   "expression": "assert result.examined_edges == examined and (not result.truncated)",
+   "hit": [
+    "examined",
+    null,
+    [
+     3,
+     4
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "9740972311b59b032d1dd92e0ad3ed14368d708433c31ac2af75d705520cebed",
+   "site": [
+    "tests/structural_organization/test_f2i1_shared_walk_admission.py",
+    "104f51680a560fdca97d3d1d18f73c78321a13ed",
+    219
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_nan]": {
+   "aligned": 12,
+   "binding_true": 6,
+   "calls": 6,
+   "credit": 0,
+   "expression": "assert result.examined_edges == examined and (not result.truncated)",
+   "hit": [
+    "examined",
+    null,
+    [
+     3,
+     4
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "9740972311b59b032d1dd92e0ad3ed14368d708433c31ac2af75d705520cebed",
+   "site": [
+    "tests/structural_organization/test_f2i1_shared_walk_admission.py",
+    "104f51680a560fdca97d3d1d18f73c78321a13ed",
+    219
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[legacy_plain]": {
+   "aligned": 28,
+   "binding_true": 0,
+   "calls": 4,
+   "credit": 0,
+   "expression": "assert result == baseline",
+   "hit": [
+    "baseline",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "44a9f64d38ff71e2d2a243c58a6ffffd47de6f62b43a4aa235894256f400def4",
+   "site": [
+    "tests/structural_organization/test_f2k5d_comparative_feasibility.py",
+    "7616499f5f794b1446602129ee5635e07dae18aa",
+    520
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[replay_DEPENDENCY]": {
+   "aligned": 13,
+   "binding_true": 5,
+   "calls": 5,
+   "credit": 0,
+   "expression": "assert actual.to_dict() == expected.to_dict() and actual.analysis == expected.analysis",
+   "hit": [
+    "actual",
+    null,
+    [
+     "original",
+     "extra field"
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "3f47dae1a55eced4973021a003caf30081ebf888930380c20aea7d00400ca129",
+   "site": [
+    "tests/structural_organization/test_f2k5d_comparative_feasibility.py",
+    "7616499f5f794b1446602129ee5635e07dae18aa",
+    872
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[replay_PATH]": {
+   "aligned": 13,
+   "binding_true": 5,
+   "calls": 5,
+   "credit": 0,
+   "expression": "assert actual.to_dict() == expected.to_dict() and actual.analysis == expected.analysis",
+   "hit": [
+    "actual",
+    null,
+    [
+     "original",
+     "extra field"
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "3f47dae1a55eced4973021a003caf30081ebf888930380c20aea7d00400ca129",
+   "site": [
+    "tests/structural_organization/test_f2k5d_comparative_feasibility.py",
+    "7616499f5f794b1446602129ee5635e07dae18aa",
+    872
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_all_1]": {
+   "aligned": 20,
+   "binding_true": 0,
+   "calls": 5,
+   "credit": 0,
+   "expression": "assert trace == ['adjacency'] + effects + (['candidates'] if depth and failure is None else []), 'effect trace'",
+   "hit": [
+    "trace",
+    null,
+    [
+     [
+      "adjacency",
+      "candidates"
+     ],
+     [
+      "adjacency",
+      "candidates",
+      "S195-extra-effect"
+     ]
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "1805ed2d5e2ee7a6af80c6a20ab9b163b1e696e7ff681b76caa6fe4085aa6dd7",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    148
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_bare-string_1]": {
+   "aligned": 20,
+   "binding_true": 0,
+   "calls": 5,
+   "credit": 0,
+   "expression": "assert trace == ['adjacency'] + effects + (['candidates'] if depth and failure is None else []), 'effect trace'",
+   "hit": [
+    "trace",
+    null,
+    [
+     [
+      "adjacency",
+      "candidates"
+     ],
+     [
+      "adjacency",
+      "candidates",
+      "S195-extra-effect"
+     ]
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "1805ed2d5e2ee7a6af80c6a20ab9b163b1e696e7ff681b76caa6fe4085aa6dd7",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    148
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_changing-label_1]": {
+   "aligned": 20,
+   "binding_true": 0,
+   "calls": 5,
+   "credit": 0,
+   "expression": "assert trace == ['adjacency'] + effects + (['candidates'] if depth and failure is None else []), 'effect trace'",
+   "hit": [
+    "trace",
+    null,
+    [
+     [
+      "adjacency",
+      "str:1",
+      "str:2",
+      "candidates"
+     ],
+     [
+      "adjacency",
+      "str:1",
+      "str:2",
+      "candidates",
+      "S195-extra-effect"
+     ]
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "1805ed2d5e2ee7a6af80c6a20ab9b163b1e696e7ff681b76caa6fe4085aa6dd7",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    148
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_empty_1]": {
+   "aligned": 20,
+   "binding_true": 0,
+   "calls": 5,
+   "credit": 0,
+   "expression": "assert trace == ['adjacency'] + effects + (['candidates'] if depth and failure is None else []), 'effect trace'",
+   "hit": [
+    "trace",
+    null,
+    [
+     [
+      "adjacency",
+      "candidates"
+     ],
+     [
+      "adjacency",
+      "candidates",
+      "S195-extra-effect"
+     ]
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "1805ed2d5e2ee7a6af80c6a20ab9b163b1e696e7ff681b76caa6fe4085aa6dd7",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    148
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_first-blank_1]": {
+   "aligned": 20,
+   "binding_true": 0,
+   "calls": 5,
+   "credit": 0,
+   "expression": "assert trace == ['adjacency'] + effects + (['candidates'] if depth and failure is None else []), 'effect trace'",
+   "hit": [
+    "trace",
+    null,
+    [
+     [
+      "adjacency",
+      "str:1",
+      "candidates"
+     ],
+     [
+      "adjacency",
+      "str:1",
+      "candidates",
+      "S195-extra-effect"
+     ]
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "1805ed2d5e2ee7a6af80c6a20ab9b163b1e696e7ff681b76caa6fe4085aa6dd7",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    148
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_iterator-failure_1]": {
+   "aligned": 16,
+   "binding_true": 0,
+   "calls": 3,
+   "credit": 0,
+   "expression": "assert trace == ['adjacency'] + effects + (['candidates'] if depth and failure is None else []), 'effect trace'",
+   "hit": [
+    "trace",
+    null,
+    [
+     [
+      "adjacency",
+      "iterate",
+      "raise"
+     ],
+     [
+      "adjacency",
+      "iterate",
+      "raise",
+      "S195-extra-effect"
+     ]
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "86065c271c0e1b9f3e72cd9b596ae77057e5dcaf2de360677f54da9af42d4000",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    148
+   ],
+   "source_frame": false,
+   "states": 0,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_numeric-label_1]": {
+   "aligned": 20,
+   "binding_true": 0,
+   "calls": 5,
+   "credit": 0,
+   "expression": "assert trace == ['adjacency'] + effects + (['candidates'] if depth and failure is None else []), 'effect trace'",
+   "hit": [
+    "trace",
+    null,
+    [
+     [
+      "adjacency",
+      "candidates"
+     ],
+     [
+      "adjacency",
+      "candidates",
+      "S195-extra-effect"
+     ]
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "1805ed2d5e2ee7a6af80c6a20ab9b163b1e696e7ff681b76caa6fe4085aa6dd7",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    148
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_one-shot_0]": {
+   "aligned": 20,
+   "binding_true": 0,
+   "calls": 3,
+   "credit": 0,
+   "expression": "assert trace == ['adjacency'] + effects + (['candidates'] if depth and failure is None else []), 'effect trace'",
+   "hit": [
+    "trace",
+    null,
+    [
+     [
+      "adjacency",
+      "iterate",
+      "exhausted"
+     ],
+     [
+      "adjacency",
+      "iterate",
+      "exhausted",
+      "S195-extra-effect"
+     ]
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "b5a0d3602cfa6d76036807fb9ca2fd6195b08fc0bd159ad05ef7b69d03e0bbb4",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    148
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_one-shot_1]": {
+   "aligned": 20,
+   "binding_true": 0,
+   "calls": 5,
+   "credit": 0,
+   "expression": "assert trace == ['adjacency'] + effects + (['candidates'] if depth and failure is None else []), 'effect trace'",
+   "hit": [
+    "trace",
+    null,
+    [
+     [
+      "adjacency",
+      "iterate",
+      "exhausted",
+      "candidates"
+     ],
+     [
+      "adjacency",
+      "iterate",
+      "exhausted",
+      "candidates",
+      "S195-extra-effect"
+     ]
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "1805ed2d5e2ee7a6af80c6a20ab9b163b1e696e7ff681b76caa6fe4085aa6dd7",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    148
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_second-blank_1]": {
+   "aligned": 20,
+   "binding_true": 0,
+   "calls": 5,
+   "credit": 0,
+   "expression": "assert trace == ['adjacency'] + effects + (['candidates'] if depth and failure is None else []), 'effect trace'",
+   "hit": [
+    "trace",
+    null,
+    [
+     [
+      "adjacency",
+      "str:1",
+      "str:2",
+      "candidates"
+     ],
+     [
+      "adjacency",
+      "str:1",
+      "str:2",
+      "candidates",
+      "S195-extra-effect"
+     ]
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "1805ed2d5e2ee7a6af80c6a20ab9b163b1e696e7ff681b76caa6fe4085aa6dd7",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    148
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_second-conversion-failure_1]": {
+   "aligned": 16,
+   "binding_true": 0,
+   "calls": 3,
+   "credit": 0,
+   "expression": "assert trace == ['adjacency'] + effects + (['candidates'] if depth and failure is None else []), 'effect trace'",
+   "hit": [
+    "trace",
+    null,
+    [
+     [
+      "adjacency",
+      "str:1",
+      "str:2"
+     ],
+     [
+      "adjacency",
+      "str:1",
+      "str:2",
+      "S195-extra-effect"
+     ]
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "86065c271c0e1b9f3e72cd9b596ae77057e5dcaf2de360677f54da9af42d4000",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    148
+   ],
+   "source_frame": false,
+   "states": 0,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_whitespace-duplicates_1]": {
+   "aligned": 20,
+   "binding_true": 0,
+   "calls": 5,
+   "credit": 0,
+   "expression": "assert trace == ['adjacency'] + effects + (['candidates'] if depth and failure is None else []), 'effect trace'",
+   "hit": [
+    "trace",
+    null,
+    [
+     [
+      "adjacency",
+      "candidates"
+     ],
+     [
+      "adjacency",
+      "candidates",
+      "S195-extra-effect"
+     ]
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "sequence_sha256": "1805ed2d5e2ee7a6af80c6a20ab9b163b1e696e7ff681b76caa6fe4085aa6dd7",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    148
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  }
+ }
+}
