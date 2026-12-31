@@ -2926,3 +2926,11 @@ Stop the S1.99–102 review here. Before reassessment, require exact rejection r
 The cumulative gate provides a checked successor runner for the 50 S1.102 IDs. It requires the exact assertion type, originating function, diagnostic and visit for two keyed-reference controls and the terminal control. It validates each effect token against a separate positional witness before graph indexing, including six igraph cases and 25 shared P/U cases. Only the measured successor route is in scope. Frozen wrappers and production modules remain unchanged.
 
 Require clean execution, adversarial rejection, restoration and clean replay on the pinned candidate. The G3.0.115 inventory alone cannot establish this behavior. Retain the original failed controls, all 336 wrapper failures and 36,642 unmatched occurrences with zero credit. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.
+
+## S1.103a — Repeated predecessor validation
+
+Three G3.0.115 attempts on decab27391db exceeded 1,800 seconds. The first two logs recorded 467 and 3,830 passing markers respectively. These incomplete runs confer no regression credit. The separate 50-control experiment passed.
+
+S1.103a reuses one successful S1.88–103a reconstruction only when every ordered path, mode, object ID, predecessor pin and tree digest matches. A miss runs the complete original reconstruction. Each caller gets detached rows. The S1.87 manifest is still read and checked on every invocation. P10 full-tree bypass, resource bounds, target selection and timeout remain unchanged. Reject changed rows, pin drift and duplicates. Compare the result directly to uncached reconstruction and replay the 50 controls on the new revision. Measure validation separately from any causal performance claim.
+
+[Evidence and limitations](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2026-12-31_103) · OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.

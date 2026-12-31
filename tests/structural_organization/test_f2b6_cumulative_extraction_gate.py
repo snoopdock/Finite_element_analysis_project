@@ -3875,6 +3875,15 @@ S98_TAIL = "\n## S1.98 — Historical equivalence consolidation and finite closu
 S98_TREE = '08ec598abab25e116a34122b9a46e5dc412f8008'
 
 
+S103A_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "173dbceade262812da786f76daa9def963984d8f",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "0d78a50b503c14ef42fab5125bf31a011a283d57",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "eebb17fd716a72b7ec540095de33762b3f3b7404",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "3c5250d7343204bca4493fe731c6d2b5ed05d8ae"
+}
+S103A_TAIL = "\n## S1.103a — Repeated predecessor validation\n\nThree G3.0.115 attempts on decab27391db exceeded 1,800 seconds. The first two logs recorded 467 and 3,830 passing markers respectively. These incomplete runs confer no regression credit. The separate 50-control experiment passed.\n\nS1.103a reuses one successful S1.88–103a reconstruction only when every ordered path, mode, object ID, predecessor pin and tree digest matches. A miss runs the complete original reconstruction. Each caller gets detached rows. The S1.87 manifest is still read and checked on every invocation. P10 full-tree bypass, resource bounds, target selection and timeout remain unchanged. Reject changed rows, pin drift and duplicates. Compare the result directly to uncached reconstruction and replay the 50 controls on the new revision. Measure validation separately from any causal performance claim.\n\n[Evidence and limitations](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2026-12-31_103) · OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n".encode()
+S103A_TREE = "aa322a52c1232fdbcd8cc857dc535a276a8782b6"
+
 S103_ORIGINALS = {
     "docs/audit-engine/AE-46-Milestone-Lineage.md": "eb0035a4240c0dd4fceca081dcad77bec6ccad62",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "31f933c162ea7bfd7b7a007260fd5bd05c96ae14",
@@ -3923,7 +3932,14 @@ S99_TAIL = "\n## S1.99 — Source prerequisite applicability and replacement obl
 S99_TREE = '85f704dc360772a19961da8b61a83bc51ea6ad54'
 
 
+def s103a_predecessor_rows(rows):
+    restored = restore_rows(rows, S103A_ORIGINALS, set())
+    assert git_tree(restored) == S103A_TREE
+    return restored
+
+
 def s103_predecessor_rows(rows):
+    rows = s103a_predecessor_rows(rows)
     restored = restore_rows(rows, S103_ORIGINALS, set())
     assert git_tree(restored) == S103_TREE
     return restored
@@ -4028,6 +4044,27 @@ def s89_predecessor_rows(rows):
 
 
 def s88_predecessor_rows(rows):
+    if type(rows) is not list or len(rows) != 3235:
+        return s88_reconstruct(rows)
+    snapshot = []
+    for row in rows:
+        if (type(row) is not list or len(row) != 3 or
+                any(type(v) is not str for v in row) or
+                len(row[0]) > 512 or len(row[1]) != 6 or len(row[2]) != 40):
+            return s88_reconstruct(rows)
+        snapshot.append(tuple(row))
+    # Keep mutable manifest reads and S1.87 checks outside this pure segment.
+    pins = tuple((globals()[prefix+"_TREE"],tuple(globals()[prefix+"_ORIGINALS"].items()))
+                 for prefix in [f"S{i}" for i in range(88,104)] + ["S103A"])
+    return [list(row) for row in s103a_verified(tuple(snapshot),pins)]
+
+
+@lru_cache(maxsize=1)
+def s103a_verified(snapshot, pins):
+    return tuple(tuple(row) for row in s88_reconstruct([list(r) for r in snapshot]))
+
+
+def s88_reconstruct(rows):
     rows = s89_predecessor_rows(rows)
     restored = restore_rows(rows, S88_ORIGINALS, set())
     assert git_tree(restored) == S88_TREE
@@ -4057,6 +4094,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S103A_TAIL)
+    raw = raw[:-len(S103A_TAIL)]
+    assert blob_id(raw) == S103A_ORIGINALS[path]
     assert raw.endswith(S103_TAIL)
     raw = raw[:-len(S103_TAIL)]
     assert blob_id(raw) == S103_ORIGINALS[path]
@@ -19006,6 +19046,7 @@ def s87_review(rows, record):
     assert c09_1_digest(failed102) == "df55271c261ee5fa664af8960e6811a8ee4acf9c9cafdc0ad215eaf3a3837246"
     assert c09_1_digest(insufficient102) == "ce0a4236ca7ff7c5e7fa1af401234ff045c0da7760ddc9e068c1fad6bd551422"
     assert c09_1_digest(alternate) == "1106f6a3183642547351a6a17a75f07b3a8d135c21865b2b20ece70fa1e6c748"
+    s103a_reuse_controls(rows,record)
     record("s103_review",json.dumps(dict(predecessor=S103_TREE,inventory=c09_1_digest(failed102),
         reason_cases=len(caught101),token_cases=len(faults),incidental=len(null_index),
         common_mode=len(faults & producer98),inventory_only=True,wrappers_open=len(selected),
@@ -19082,6 +19123,41 @@ def s87_review(rows, record):
     record("s87_review",json.dumps(dict(ids=len(selected),remaining=789,
         inventory=c09_1_digest(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
 
+
+
+def s103a_reuse_controls(rows, record):
+    from unittest.mock import patch
+    cache = s103a_verified
+    cache.cache_clear()
+    try:
+        baseline = s88_reconstruct(rows)
+        first = s88_predecessor_rows(rows)
+        assert first == baseline
+        first[0][2] = "0"*40
+        assert s88_predecessor_rows([r[:] for r in rows]) == baseline
+        assert cache.cache_info().hits == cache.cache_info().misses == 1
+        i = next(i for i,r in enumerate(rows) if r[0] not in S103A_ORIGINALS)
+        for column, value in ((0, "invalid-path"), (1, "100755" if rows[i][1]=="100644" else "100644"),
+                              (2, "f"*40)):
+            altered = [r[:] for r in rows]
+            altered[i][column] = value
+            with pytest.raises(AssertionError):
+                s88_predecessor_rows(altered)
+        with pytest.raises(AssertionError):
+            s88_predecessor_rows([rows[1],*rows[1:]])
+        with patch.dict(globals(), {"S103A_TREE":"0"*40}):
+            with pytest.raises(AssertionError):
+                s88_predecessor_rows(rows)
+        with patch.dict(S103A_ORIGINALS, {next(iter(S103A_ORIGINALS)):"0"*40}):
+            with pytest.raises(AssertionError):
+                s88_predecessor_rows(rows)
+        assert s88_predecessor_rows(rows) == baseline
+        info = cache.cache_info()
+        assert (info.hits,info.misses,info.currsize,info.maxsize) == (2,7,1,1)
+        record("s103a_reuse",json.dumps(dict(predecessor=S103A_TREE,controls=6,
+               rows=len(rows),hits=info.hits,misses=info.misses,credit=0),sort_keys=True))
+    finally:
+        cache.cache_clear()
 
 
 class SuccessorControlError(ValueError):
