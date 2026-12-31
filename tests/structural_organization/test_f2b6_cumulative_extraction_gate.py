@@ -3875,6 +3875,15 @@ S98_TAIL = "\n## S1.98 — Historical equivalence consolidation and finite closu
 S98_TREE = '08ec598abab25e116a34122b9a46e5dc412f8008'
 
 
+S103_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "eb0035a4240c0dd4fceca081dcad77bec6ccad62",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "31f933c162ea7bfd7b7a007260fd5bd05c96ae14",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "7aaf954ffdae5c7a03e1476ba96e5134d691656f",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "f5d2cf1c428f3efc2cd3fe08a076fde306eeff91"
+}
+S103_TAIL = "\n## S1.103 — Corrective qualification of the 50 failed successor controls\n\n[Qualification protocol and results](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2026-12-31_103)\n\nThe cumulative gate provides a checked successor runner for the 50 S1.102 IDs. It requires the exact assertion type, originating function, diagnostic and visit for two keyed-reference controls and the terminal control. It validates each effect token against a separate positional witness before graph indexing, including six igraph cases and 25 shared P/U cases. Only the measured successor route is in scope. Frozen wrappers and production modules remain unchanged.\n\nRequire clean execution, adversarial rejection, restoration and clean replay on the pinned candidate. The G3.0.115 inventory alone cannot establish this behavior. Retain the original failed controls, all 336 wrapper failures and 36,642 unmatched occurrences with zero credit. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n".encode()
+S103_TREE = "fc56007e30d01a48571598d2637ff401e57a51a0"
+
 S102_ORIGINALS = {
     "docs/audit-engine/AE-46-Milestone-Lineage.md": "b42f416c8604ed8fe3f2e95cce0bee5b4392a149",
     "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "1547eea6fa250e45853781d3a6d05443ca562b65",
@@ -3914,7 +3923,14 @@ S99_TAIL = "\n## S1.99 — Source prerequisite applicability and replacement obl
 S99_TREE = '85f704dc360772a19961da8b61a83bc51ea6ad54'
 
 
+def s103_predecessor_rows(rows):
+    restored = restore_rows(rows, S103_ORIGINALS, set())
+    assert git_tree(restored) == S103_TREE
+    return restored
+
+
 def s102_predecessor_rows(rows):
+    rows = s103_predecessor_rows(rows)
     restored = restore_rows(rows, S102_ORIGINALS, set())
     assert git_tree(restored) == S102_TREE
     return restored
@@ -4041,6 +4057,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S103_TAIL)
+    raw = raw[:-len(S103_TAIL)]
+    assert blob_id(raw) == S103_ORIGINALS[path]
     assert raw.endswith(S102_TAIL)
     raw = raw[:-len(S102_TAIL)]
     assert blob_id(raw) == S102_ORIGINALS[path]
@@ -18987,6 +19006,10 @@ def s87_review(rows, record):
     assert c09_1_digest(failed102) == "df55271c261ee5fa664af8960e6811a8ee4acf9c9cafdc0ad215eaf3a3837246"
     assert c09_1_digest(insufficient102) == "ce0a4236ca7ff7c5e7fa1af401234ff045c0da7760ddc9e068c1fad6bd551422"
     assert c09_1_digest(alternate) == "1106f6a3183642547351a6a17a75f07b3a8d135c21865b2b20ece70fa1e6c748"
+    record("s103_review",json.dumps(dict(predecessor=S103_TREE,inventory=c09_1_digest(failed102),
+        reason_cases=len(caught101),token_cases=len(faults),incidental=len(null_index),
+        common_mode=len(faults & producer98),inventory_only=True,wrappers_open=len(selected),
+        credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s102_review",json.dumps(dict(predecessor=S102_TREE,
         summary_sha256="9c03b0bf34093919cde7a03a5aa4461ca90a15cbcadcb5e03e9fc3605ccb3f42",
         failed_controls=len(failed102),insufficient=len(insufficient102),historical=len(alternate),
@@ -19059,6 +19082,72 @@ def s87_review(rows, record):
     record("s87_review",json.dumps(dict(ids=len(selected),remaining=789,
         inventory=c09_1_digest(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
 
+
+
+class SuccessorControlError(ValueError):
+    """A negative control failed for a different reason or at a different visit."""
+
+
+def s103_checked_route(nodeid, run, positions=None):
+    """Run one selected successor in isolation, leaving historical helpers intact."""
+    from unittest.mock import patch
+    import test_f2k5d_comparative_feasibility as candidate
+
+    mapping = nodeid.endswith(("[p7_wrong_mapping-B]", "[control_p7_wrong_mapping]"))
+    terminal = nodeid.endswith("[mutation_false_exact_cap]")
+    visits = []
+    if mapping or terminal:
+        if positions is not None:
+            raise ValueError("unexpected occurrence oracle")
+        module, name = ((candidate.obs, "check_capture") if mapping else
+                        (candidate.spec, "check_prefix"))
+        original = getattr(module, name)
+        origin = candidate.obs.check_record if mapping else original
+        reason = "C: keyed reference" if mapping else "B: terminal"
+
+        def checked(*args, **kwargs):
+            visits.append("pass")
+            try:
+                return original(*args, **kwargs)
+            except AssertionError as exc:
+                tb = exc.__traceback__
+                while tb.tb_next:
+                    tb = tb.tb_next
+                # Pytest appends its rewritten expression after the message.
+                actual = str(exc).partition("\n")[0]
+                if (type(exc) is not AssertionError or len(visits) != 2 or
+                        tb.tb_frame.f_code is not origin.__code__ or actual != reason):
+                    raise SuccessorControlError(actual) from exc
+                visits[-1] = reason
+                raise
+
+        with patch.object(module, name, checked):
+            run()
+        if visits != ["pass", reason] + ([] if mapping else ["pass"]):
+            raise SuccessorControlError("missing or extra rejection visit")
+    else:
+        if not positions:
+            raise ValueError("missing occurrence oracle")
+        locate = candidate.locate_state
+
+        def guarded_location():
+            state, source = locate()
+            if sys._getframe(1).f_code.co_name != "effect":
+                return state, source
+            if state is None or state.pending is None or len(visits) >= len(positions):
+                raise SuccessorControlError("unexpected effect")
+            pending = state.pending
+            expected, *context = positions[len(visits)]
+            if [pending.current, pending.neighbor, pending.depth] != context:
+                raise SuccessorControlError("effect context")
+            visits.append(require_occurrence(pending.token, expected))
+            return state, source
+
+        with patch.object(candidate, "locate_state", guarded_location):
+            run()
+        if len(visits) != len(positions):
+            raise SuccessorControlError("missing effect")
+    return visits
 
 
 def s93_token_controls():
