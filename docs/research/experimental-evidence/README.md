@@ -1,5 +1,7 @@
 # Research evidence on main
 
+[S1.96 producer, builder and provider predicates](2026-12-31_96/README.md) · [Run index and archive](2026-12-31_96/runs.md)
+
 [S1.95 remaining registered-method predicates](2026-12-31_95/README.md) · [Run index and archive](2026-12-31_95/runs.md)
 
 [S1.94 Alternative E applicability and paired B controls](2026-12-31_94/README.md) · [Run index and archive](2026-12-31_94/runs.md)

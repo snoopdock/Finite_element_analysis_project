@@ -34,3 +34,9 @@ cmp rebuilt.json report96.json
 ## Disposition
 
 Across the 336 IDs, 254 have a named predicate result, 62 E installation obligations are historical and 20 IDs await classification. Next address 14 empty traversals separately from six historical igraph cases. All 336 original wrapper failures retain zero credit. The other 789 structural cases remain separate. OI-10, OI-11 and OI-12 remain open. C09 stays blocked and authority remains on hold.
+
+## Validation
+
+[Stage 1 commit](https://github.com/snoopdock/Finite_element_analysis_project/commit/4049116267cfeb638556096f4fdd1f1415173fbc) · [Run index](runs.md) · [Manifest](manifest.json)
+
+Seven Stage 1 push workflows passed. G3.0.115 passed on the first attempt within the existing 1,800-second limit. JUnit recorded 3,837 targeted passes in 1,332.313 seconds with zero skips, failures or errors. All 60 independent tests passed. Evidence and catalog verification succeeded. The 51-ID digest and report hash match the independent reconstruction.
