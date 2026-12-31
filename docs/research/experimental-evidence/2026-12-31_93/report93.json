@@ -1,0 +1,2505 @@
+{
+  "archives": [
+    "a64bb9a5d6956e9e41134667133d570928f152bfd0cf60cdd17c3f06445b9c05",
+    "d02dd99ff6e36c839b0cb46d43d4914fef6f70a3d8e366079a1e9eb01f1ec0e1",
+    "e437411331d8913b1dc72ee537ff9ec75729973084db28a636a6120f5282c936"
+  ],
+  "authority": "HOLD",
+  "credit": 0,
+  "decision": "BLOCKED",
+  "rows": {
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_networkx]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 2,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_reference]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 2,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_reference_owned]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 2,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_scipy]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 2,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_swap]": {
+      "credit": 0,
+      "events": 2,
+      "measured": {
+        "lanes": [
+          "single"
+        ],
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_both_loops]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 4,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_depth_two]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 4,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_diamond]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 5,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_empty_selector]": {
+      "credit": 0,
+      "events": 0,
+      "measured": {
+        "lanes": [
+          "single"
+        ],
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_incoming]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 2,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_isolated]": {
+      "credit": 0,
+      "events": 0,
+      "measured": {
+        "lanes": [
+          "single"
+        ],
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_step_cap]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 1,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_visited_cap]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 1,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_both_loops]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 4,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_depth_two]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 4,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_diamond]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 5,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_empty_selector]": {
+      "credit": 0,
+      "events": 0,
+      "measured": {
+        "lanes": [
+          "single"
+        ],
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_incoming]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 2,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_isolated]": {
+      "credit": 0,
+      "events": 0,
+      "measured": {
+        "lanes": [
+          "single"
+        ],
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_step_cap]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 1,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_visited_cap]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 1,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_both_loops]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 4,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_depth_two]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 4,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_diamond]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 5,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_empty_selector]": {
+      "credit": 0,
+      "events": 0,
+      "measured": {
+        "lanes": [
+          "single"
+        ],
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_incoming]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 2,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_isolated]": {
+      "credit": 0,
+      "events": 0,
+      "measured": {
+        "lanes": [
+          "single"
+        ],
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_step_cap]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 1,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_visited_cap]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 1,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_both_loops]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ],
+          "U": [
+            "non-integer",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ],
+          "U": [
+            "missing",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 4,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_depth_two]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ],
+          "U": [
+            "non-integer",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ],
+          "U": [
+            "missing",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 4,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_diamond]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ],
+          "U": [
+            "non-integer",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ],
+          "U": [
+            "missing",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 5,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_empty_selector]": {
+      "credit": 0,
+      "events": 0,
+      "measured": {
+        "lanes": [
+          "single"
+        ],
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_incoming]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ],
+          "U": [
+            "non-integer",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ],
+          "U": [
+            "missing",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 2,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_isolated]": {
+      "credit": 0,
+      "events": 0,
+      "measured": {
+        "lanes": [
+          "single"
+        ],
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_step_cap]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ],
+          "U": [
+            "non-integer",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ],
+          "U": [
+            "missing",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 1,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_visited_cap]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ],
+          "U": [
+            "non-integer",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ],
+          "U": [
+            "missing",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 1,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "test_real_igraph_local_occurrence_and_parity.<locals>.effect",
+            262
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_both_loops]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 4,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_depth_two]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 4,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_diamond]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 5,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_empty_selector]": {
+      "credit": 0,
+      "events": 0,
+      "measured": {
+        "lanes": [
+          "single"
+        ],
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_incoming]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 2,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_isolated]": {
+      "credit": 0,
+      "events": 0,
+      "measured": {
+        "lanes": [
+          "single"
+        ],
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_step_cap]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 1,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_visited_cap]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 1,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_both_loops]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 4,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_depth_two]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 4,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_diamond]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 5,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_empty_selector]": {
+      "credit": 0,
+      "events": 0,
+      "measured": {
+        "lanes": [
+          "single"
+        ],
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_incoming]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 2,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_isolated]": {
+      "credit": 0,
+      "events": 0,
+      "measured": {
+        "lanes": [
+          "single"
+        ],
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_step_cap]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 1,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_visited_cap]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 1,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_both_loops]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 4,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_depth_two]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 4,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_diamond]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 5,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_empty_selector]": {
+      "credit": 0,
+      "events": 0,
+      "measured": {
+        "lanes": [
+          "single"
+        ],
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_incoming]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 2,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_isolated]": {
+      "credit": 0,
+      "events": 0,
+      "measured": {
+        "lanes": [
+          "single"
+        ],
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_step_cap]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 1,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_visited_cap]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 1,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    },
+    "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[trusted_alias]": {
+      "credit": 0,
+      "e54": {
+        "boolean": {
+          "P": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "P",
+          "U"
+        ],
+        "missing": {
+          "P": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ],
+          "U": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      },
+      "events": 2,
+      "measured": {
+        "boolean": {
+          "single": [
+            "non-integer",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "lanes": [
+          "single"
+        ],
+        "missing": {
+          "single": [
+            "missing",
+            "TokenCapture.installed.<locals>.effect",
+            373
+          ]
+        },
+        "receipts_equal": true
+      }
+    }
+  }
+}
