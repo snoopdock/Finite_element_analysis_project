@@ -1,0 +1,1514 @@
+{
+ "artifact_sha256": "df4cda5146a197aca13f529e04338f091d660069b9b13af4d2283fd569778027",
+ "authority": "HOLD",
+ "credit": 0,
+ "decision": "BLOCKED",
+ "rows": {
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_invalid-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_invalid-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "non-entry",
+   "credit": 0,
+   "expression": "assert counters['queries_attempted'] == 1",
+   "hit": [
+    "counters",
+    "queries_attempted",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    287
+   ],
+   "source_frame": false,
+   "states": 0,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-no-parity-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-no-parity-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert counters['queries_attempted'] == 1",
+   "hit": [
+    "counters",
+    "queries_attempted",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    287
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-parity-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-parity-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert counters['queries_attempted'] == 1",
+   "hit": [
+    "counters",
+    "queries_attempted",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    287
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_reiterable-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_reiterable-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert counters['queries_attempted'] == 1",
+   "hit": [
+    "counters",
+    "queries_attempted",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    287
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_invalid-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_invalid-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "non-entry",
+   "credit": 0,
+   "expression": "assert counters['queries_attempted'] == 1",
+   "hit": [
+    "counters",
+    "queries_attempted",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    287
+   ],
+   "source_frame": false,
+   "states": 0,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-no-parity-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-no-parity-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert counters['queries_attempted'] == 1",
+   "hit": [
+    "counters",
+    "queries_attempted",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    287
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-parity-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-parity-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert counters['queries_attempted'] == 1",
+   "hit": [
+    "counters",
+    "queries_attempted",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    287
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_reiterable-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_reiterable-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert counters['queries_attempted'] == 1",
+   "hit": [
+    "counters",
+    "queries_attempted",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2i3a_selector_extraction.py",
+    "d6a42f4eec9ef76f3ac88bbe2d17b90566c168be",
+    287
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_DEPENDENCY-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_DEPENDENCY-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_IMPACT-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_IMPACT-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     2,
+     3
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 8,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_PATH-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_PATH-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_STRUCTURAL-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_STRUCTURAL-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_DEPENDENCY-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_DEPENDENCY-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_IMPACT-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_IMPACT-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     2,
+     3
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_PATH-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_PATH-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_STRUCTURAL-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_STRUCTURAL-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_DEPENDENCY-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_DEPENDENCY-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_IMPACT-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_IMPACT-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     2,
+     3
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 8,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_PATH-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_PATH-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_STRUCTURAL-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_STRUCTURAL-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert len(requests) == len(cap.calls) == expected",
+   "hit": [
+    "expected",
+    null,
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    564
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_False-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_False-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "non-entry",
+   "credit": 0,
+   "expression": "assert context['adjacency_queries_attempted'] == 1",
+   "hit": [
+    "context",
+    "adjacency_queries_attempted",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    600
+   ],
+   "source_frame": false,
+   "states": 0,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_True-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_True-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "non-entry",
+   "credit": 0,
+   "expression": "assert context['adjacency_queries_attempted'] == 1",
+   "hit": [
+    "context",
+    "adjacency_queries_attempted",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    600
+   ],
+   "source_frame": false,
+   "states": 0,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_1-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_1-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert (old['examined'], old['steps'], old['hits'], old['stop']) == (1, 0, 0, None)",
+   "hit": [
+    "old",
+    "examined",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    520
+   ],
+   "source_frame": true,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_None-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_None-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert (old['examined'], old['steps'], old['hits'], old['stop']) == (1, 0, 0, None)",
+   "hit": [
+    "old",
+    "examined",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    520
+   ],
+   "source_frame": true,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_D-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_D-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert tree[0] == ('a', 'b')",
+   "hit": [
+    "tree",
+    null,
+    [
+     [
+      [
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c"
+      ]
+     ],
+     [
+      [
+       "a",
+       "c"
+      ],
+      [
+       "a",
+       "b"
+      ]
+     ]
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    561
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[legacy_pickle-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[legacy_pickle-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert type(restored) is walk.TraversalResult and restored == result",
+   "hit": [
+    "restored",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k1_traversal_boundary.py",
+    "cd94d74100ddd937689e1f83e53a563a7ab6b670",
+    245
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_networkx-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_networkx-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_reference-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_reference-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_scipy-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_scipy-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_both_endpoints-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_both_endpoints-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_duplicate-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_duplicate-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert reached == [(0, 1, 2)] and counts['queries_failed'] == 1 and (counts['queries_succeeded'] == 0)",
+   "hit": [
+    "counts",
+    "queries_failed",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    502
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_equal_payload-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_equal_payload-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_missing-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_missing-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert reached == [(0, 1, 2)] and counts['queries_failed'] == 1 and (counts['queries_succeeded'] == 0)",
+   "hit": [
+    "counts",
+    "queries_failed",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    502
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_reverse_ties-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_reverse_ties-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_networkx-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_networkx-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert counts['queries_succeeded'] == counts['parity_verified_queries'] == 0",
+   "hit": [
+    "counts",
+    "queries_succeeded",
+    [
+     0,
+     1
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    530
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_scipy-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_scipy-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert counts['queries_succeeded'] == counts['parity_verified_queries'] == 0",
+   "hit": [
+    "counts",
+    "queries_succeeded",
+    [
+     0,
+     1
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    530
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_owned_alias_old-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_owned_alias_old-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_both_endpoints-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_both_endpoints-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_equal_payload-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_equal_payload-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_reverse_ties-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_reverse_ties-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_both_endpoints-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_both_endpoints-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_duplicate-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_duplicate-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert reached == [(0, 1, 2)] and counts['queries_failed'] == 1 and (counts['queries_succeeded'] == 0)",
+   "hit": [
+    "counts",
+    "queries_failed",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    502
+   ],
+   "source_frame": false,
+   "states": 1,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_equal_payload-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_equal_payload-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_missing-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_missing-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert reached == [(0, 1, 2)] and counts['queries_failed'] == 1 and (counts['queries_succeeded'] == 0)",
+   "hit": [
+    "counts",
+    "queries_failed",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    502
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_reverse_ties-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_reverse_ties-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_cross_walk-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_cross_walk-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_batch-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_batch-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_end-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_end-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_bypass-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_bypass-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert reached and result == original",
+   "hit": [
+    "original",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    636
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_ignored_perturbed-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_ignored_perturbed-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert reached and result == original",
+   "hit": [
+    "original",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    636
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_bypass-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_bypass-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert reached and result == original",
+   "hit": [
+    "original",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    636
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_ignored_perturbed-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_ignored_perturbed-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert reached and result == original",
+   "hit": [
+    "original",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    636
+   ],
+   "source_frame": false,
+   "states": 4,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_wrong_mapping-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_wrong_mapping-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert row['result'] is result, 'C: result binding'",
+   "hit": [
+    "result",
+    null,
+    [
+     "TraversalResult",
+     null
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5b_occurrence_observation.py",
+    "5b2bc5c4f373a48b759af2ea403957bed03ade32",
+    329
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_networkx-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_networkx-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert (state['examined'], state['steps'], state['hits'], state['stop'], state['visited']) == (1, 0, 0, None, ['a'])",
+   "hit": [
+    "state",
+    "examined",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    365
+   ],
+   "source_frame": true,
+   "states": 5,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_reference-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_reference-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert (state['examined'], state['steps'], state['hits'], state['stop'], state['visited']) == (1, 0, 0, None, ['a'])",
+   "hit": [
+    "state",
+    "examined",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    365
+   ],
+   "source_frame": true,
+   "states": 3,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_scipy-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_scipy-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert (state['examined'], state['steps'], state['hits'], state['stop'], state['visited']) == (1, 0, 0, None, ['a'])",
+   "hit": [
+    "state",
+    "examined",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    365
+   ],
+   "source_frame": true,
+   "states": 5,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_networkx-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_networkx-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert counts['parity_verified_queries'] == 1",
+   "hit": [
+    "counts",
+    "parity_verified_queries",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    433
+   ],
+   "source_frame": false,
+   "states": 6,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_reference-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_reference-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert len(reached) == 1 and row['end'] == 'fault'",
+   "hit": [
+    "reached",
+    null,
+    [
+     1,
+     0
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    393
+   ],
+   "source_frame": true,
+   "states": 3,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_scipy-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_scipy-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert counts['parity_verified_queries'] == 1",
+   "hit": [
+    "counts",
+    "parity_verified_queries",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    433
+   ],
+   "source_frame": false,
+   "states": 6,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_publication-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_publication-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert len(reached) == 1 and reached[0].analysis_id == conflict.analysis_id",
+   "hit": [
+    "reached",
+    null,
+    [
+     1,
+     0
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    464
+   ],
+   "source_frame": false,
+   "states": 2,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_networkx-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_networkx-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert counts['native_adjacency_lookups'] == 1 and counts['native_edge_occurrences_read'] == 0",
+   "hit": [
+    "counts",
+    "native_adjacency_lookups",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    340
+   ],
+   "source_frame": false,
+   "states": 5,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_scipy-E]": {
+   "B": "tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_scipy-B]",
+   "E_installation": "HISTORICAL_ONLY_OR_INAPPLICABLE_WITH_REASON",
+   "applicability": "shared helper on B",
+   "credit": 0,
+   "expression": "assert counts['native_adjacency_lookups'] == 1 and counts['native_edge_occurrences_read'] == 0",
+   "hit": [
+    "counts",
+    "native_adjacency_lookups",
+    [
+     1,
+     2
+    ]
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "site": [
+    "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py",
+    "863b41b08397dadd145119a8f45e5e07f4f091d1",
+    340
+   ],
+   "source_frame": false,
+   "states": 5,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  }
+ }
+}
