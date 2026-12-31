@@ -1,0 +1,47 @@
+name: S1.104 independent source reconstruction
+on:
+  push:
+    branches: [main]
+    paths: ['docs/research/experimental-evidence/2026-12-31_104/sources104.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sources:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: archive
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: old
+          ref: 1a169dfbd543458676b499a22d96b5e1cbeccfa2
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: stage
+          ref: 14874760a1374aa07d311d84d226fde1212a521d
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Bind independent source and historical receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          folder="archive/docs/research/experimental-evidence/2026-12-31_104/"
+          python "${folder}sources104.py" old stage
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18251226582/zip" > prior.zip
+          python "${folder}baseline104.py" prior.zip
+          sha256sum "${folder}"*.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s1104-sources-${{ github.run_id }}
+          path: archive/docs/research/experimental-evidence/2026-12-31_104/*.json
+          if-no-files-found: error
+          retention-days: 30
