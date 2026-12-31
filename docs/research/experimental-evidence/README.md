@@ -1,5 +1,7 @@
 # Research evidence on main
 
+[S1.98 equivalence consolidation and closure assessment](2026-12-31_98/README.md) · [Wrapper work list](2026-12-31_98/wrappers.csv) · [Assertion sites](2026-12-31_98/sites.csv)
+
 [S1.97 empty traversal and igraph rejection](2026-12-31_97/README.md) · [Run index and archive](2026-12-31_97/runs.md)
 
 [S1.96 producer, builder and provider predicates](2026-12-31_96/README.md) · [Run index and archive](2026-12-31_96/runs.md)

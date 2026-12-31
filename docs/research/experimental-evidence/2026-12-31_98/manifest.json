@@ -1,0 +1,14 @@
+[
+  {
+    "group": "validation",
+    "run": 52943839828,
+    "artifact": 18321553557,
+    "name": "manual-validation-evidence-52943839828-1",
+    "bytes": 13040310,
+    "sha256": "37a4afb91164c3f30355030eb1cf0824ca6cf9690588e4fce2e71553df258475",
+    "workflow_head": "ea16270ece62c148563ae078eb8773bcd7475486",
+    "original_expiry": "2027-01-30T10:21:34Z",
+    "local_copies": 1,
+    "review": "https://github.com/snoopdock/Finite_element_analysis_project/blob/main/docs/research/experimental-evidence/2026-12-31_98/README.md"
+  }
+]
