@@ -3825,7 +3825,24 @@ S93_TAIL = "\n## S1.93 — Explicit occurrence rejection in the successor observ
 S93_TREE = '13a747a1483fd46b09f41c61a28b3248e914a359'
 
 
+S94_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "7d7d54b43208b113a8c84f58a4e84c61539839d2",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "471ba43057ed9a2d769254eb6dfd2cfc11e9e85c",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "85b8a976f50b8b397d8f37409882132700d70f21",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "ebd0f74497e63db5cbcca8f32f737ab04c3b7889"
+}
+S94_TAIL = "\n## S1.94 — Alternative E applicability and paired B controls\n\nAlternative B was selected at G3.0.46. The E installer and E-specific driver comparison are historical. The shared helper obligations remain applicable on B. Run 52915034793 challenged one named predicate per pair on frozen e46 E, frozen e46 B and the S1.87 registered B path. All 186 clean executions passed and 186 altered witnesses failed at the intended assertion. Of 62 pairs, 58 entered State and four checked non-entry. Six source-frame differences are recorded separately. The ledger on main is docs/research/experimental-evidence/2026-12-31_94/report94.json (SHA-256 a8229f4f6f159ad15d9f93cf3526ddb9415a0d3d3977d43bdbab321214220e7d).\n\nThe 62 B IDs add narrow evidence to the prior 58. Of 336 IDs, 120 now have a qualified named predicate, 62 E variants have a historical installation disposition with their shared check mapped to B, and 154 await a named predicate disposition. No full wrapper passes are transferred. All 336 wrapper failures retain zero credit. Next assess the remaining 83 registered-method IDs and their negative controls. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n".encode()
+S94_TREE = '957bf97015f0a4ba39d58f2d79b2683b640a1c21'
+
+
+def s94_predecessor_rows(rows):
+    restored = restore_rows(rows, S94_ORIGINALS, set())
+    assert git_tree(restored) == S94_TREE
+    return restored
+
+
 def s93_predecessor_rows(rows):
+    rows = s94_predecessor_rows(rows)
     restored = restore_rows(rows, S93_ORIGINALS, set())
     assert git_tree(restored) == S93_TREE
     return restored
@@ -3889,6 +3906,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S94_TAIL)
+    raw = raw[:-len(S94_TAIL)]
+    assert blob_id(raw) == S94_ORIGINALS[path]
     assert raw.endswith(S93_TAIL)
     raw = raw[:-len(S93_TAIL)]
     assert blob_id(raw) == S93_ORIGINALS[path]
@@ -18739,6 +18759,22 @@ def s87_review(rows, record):
     pending=set(selected)-verified
     assert len(verified)==58 and len(pending)==278
     assert pending==alternate | (identity-sensitivity) | remaining | empty | null_index
+    controls_b = {i[:-2]+"B]" for i in alternate}
+    nonentry_e = {i for i in alternate if "[context_" in i or
+                  ("[admission_" in i and i.endswith("_invalid-E]"))}
+    frame_e = {i for i in alternate if "[p8_effect_" in i or "[exclusion_C_" in i
+               or i.endswith("[p8_final_reference-E]")}
+    assert controls_b <= pending & identity and alternate <= pending
+    assert c09_1_digest(alternate) == "1106f6a3183642547351a6a17a75f07b3a8d135c21865b2b20ece70fa1e6c748"
+    assert c09_1_digest(controls_b) == "b79f35db9803a5054e3c01585cab0a6280ff1b7d14d9b1e6e7b0b811cfd87971"
+    assert c09_1_digest(nonentry_e) == "f5d9614809ed081d359b732283fbdc198d43dea8efab69ad510476091393e330"
+    assert c09_1_digest(frame_e) == "31fe7a6cfc167b9cd3a0ea55cc345d528184579db8c290c01af9f813596eb800"
+    assert (len(alternate-nonentry_e),len(nonentry_e),len(frame_e)) == (58,4,6)
+    record("s94_review",json.dumps(dict(predecessor=S94_TREE,report_sha256="a8229f4f6f159ad15d9f93cf3526ddb9415a0d3d3977d43bdbab321214220e7d",
+        historical_E=c09_1_digest(alternate),applicable_B=c09_1_digest(controls_b),
+        paired=len(controls_b),nonentry=len(nonentry_e),frames=len(frame_e),
+        narrow_B_total=len(verified|controls_b),unclassified=len(pending-controls_b-alternate),
+        wrappers_open=len(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     s93_token_controls()
     record("s93_review",json.dumps(dict(predecessor=S93_TREE,report_sha256="0edc723c018ef556e5345e5da3ee8e1bf1cc71294524d7f0fc56189be7a05e0f",
         paired=len(paired),challenged=len(faults),igraph=len(null_index),both_lanes=len(faults & unified),
