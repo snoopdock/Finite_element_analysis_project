@@ -47,3 +47,9 @@ The report SHA-256 is 614f4191c49d4ff2a50e7d395f5b7981e9bd0fb949ed0a2abe3dce662a
 ## Remaining obligations
 
 Keep all 336 original wrapper failures and the 789 other structural cases. The former 54 direct failures have paired successor evidence, with the alias intervention qualified separately. The next review should distinguish the 62 E and eight mutation cases excluded from direct measurement and the frozen P/U installation assertions from current behavioral checks. No new historical credit. OI-12 OPEN, C09 BLOCKED, authority HOLD.
+
+## Validation
+
+[Run index](runs.md) · [Manifest](manifest.json) · [Stage1 commit](https://github.com/snoopdock/Finite_element_analysis_project/commit/c1230a2480a07f497e2aa617ab8323b4efcfc6cf)
+
+G3.0.115 passed 3,837 targeted tests with zero skips, errors or failures in 1,183.412 seconds, plus 60 independent engine tests. Evidence verification, split publication and catalog verification succeeded. Seven automatic stage1 workflows passed. The s90_review inventory records 47 fault cases, 14 empty cases and one alias reversal. A separate clean runner reproduced the experiment report byte for byte. The measured code remains at the pinned S1.87 target. The stage1 commit updates the cumulative gate and milestone records only.
