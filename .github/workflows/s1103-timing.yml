@@ -31,9 +31,7 @@ jobs:
               print('attempt artifact',i,'length',len(log),'progress tail',repr(log[-440:]))
               import re
               lines=log.split('TIMEOUT:')[0].splitlines()
-              progress=[re.match(r'^([.FEsxX]+)(?: +\[ *[0-9]+%\])?
-          PY
-,line) for line in lines]
+              progress=[re.match(r'^([.FEsxX]+)(?: +\[ *[0-9]+%\])?$',line) for line in lines]
               marks=''.join(m[1] for m in progress if m)
               print('test markers',len(marks),'adverse',[(j,t) for j,t in enumerate(marks) if t!='.'][:30])
               print('other lines',[(j,line[:160]) for j,line in enumerate(lines) if not progress[j]][:14])
