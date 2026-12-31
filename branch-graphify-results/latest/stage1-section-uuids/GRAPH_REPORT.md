@@ -1,4 +1,4 @@
-# Graph Report - stage1-section-uuids  (2026-12-30)
+# Graph Report - stage1-section-uuids  (2026-12-31)
 
 ## Corpus Check
 - cluster-only mode — file stats not available
