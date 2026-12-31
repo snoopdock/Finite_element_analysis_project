@@ -1,0 +1,35 @@
+name: Preserve S1.100 research evidence
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/research/experimental-evidence/2026-12-31_100/manifest.json
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: preserve-research-evidence
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/research/experimental-evidence
+      - name: Check archive controls
+        working-directory: docs/research/experimental-evidence
+        run: |
+          python3 -m unittest -v test_preserve
+          cd 2026-12-31_100
+          python3 -m unittest -v test_reconcile100
+      - name: Verify originals, package and publish evidence
+        working-directory: docs/research/experimental-evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BATCH: '2026-12-31_100'
+        run: python3 preserve.py "$BATCH"
