@@ -1,5 +1,7 @@
 # Research evidence on main
 
+[S1.103 checked successor controls](2026-12-31_103/README.md) · [Remaining assertion sites](2026-12-31_103/gaps.csv)
+
 [S1.102 independent disposition](2026-12-31_102/README.md) · [Decision ledger](2026-12-31_102/disposition.csv)
 
 [S1.101 adverse controls and execution routes](2026-12-31_101/README.md) · [Route ledger](2026-12-31_101/routes.csv) · [Run index](2026-12-31_101/runs.md)

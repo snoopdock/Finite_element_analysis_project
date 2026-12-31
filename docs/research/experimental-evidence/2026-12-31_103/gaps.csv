@@ -1,0 +1,315 @@
+site,file,blob,line,expression,G,ids,FAILED,INSUFFICIENT,HISTORICAL
+187,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,55,"assert source.count(old) == 1, old",2682,216,509,1677,496
+195,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,231,assert actual.__code__.co_filename == filename,2590,216,598,1620,372
+283,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,129,assert ast.dump(a.args) == ast.dump(z.args),1680,84,500,1180,0
+284,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,132,assert ast.dump(before) == ast.dump(after),1008,84,300,708,0
+337,tests/structural_organization/test_f2k6b2d2a_unified_producer.py,e4add8beddd1a6b3765839cc4d746edcc1ada3a4,129,assert ast.dump(a.args) == ast.dump(z.args),840,84,250,590,0
+338,tests/structural_organization/test_f2k6b2d2a_unified_producer.py,e4add8beddd1a6b3765839cc4d746edcc1ada3a4,130,assert ast.dump(a) != ast.dump(z),840,84,250,590,0
+72,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,256,"assert type(token) is int and 0 <= token < len(case.edges), 'C: token range'",767,105,320,308,139
+73,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,257,"assert (u, v, r, attributes, metadata) == (*case.edges[token][:3], {'variant': case.edges[token][3]}, {}), 'C: occurrence payload'",767,105,320,308,139
+191,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,199,"assert ast.dump(a, include_attributes=False) != ast.dump(b, include_attributes=False)",744,124,6,366,372
+192,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,200,"assert ast.dump(a.args, include_attributes=False) == ast.dump(b.args, include_attributes=False)",744,124,6,366,372
+263,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,138,"assert getattr(cls, name) is PRODUCTION[cls, name]",576,48,216,360,0
+257,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,53,"assert mut.blob(source.encode()) == candidate.PINS[path], path",540,84,183,357,0
+333,tests/structural_organization/test_f2k6b2d2a_unified_producer.py,e4add8beddd1a6b3765839cc4d746edcc1ada3a4,105,assert text.count('_f2k6b_builder()') == expected,504,84,150,354,0
+336,tests/structural_organization/test_f2k6b2d2a_unified_producer.py,e4add8beddd1a6b3765839cc4d746edcc1ada3a4,121,assert restored == text,504,84,150,354,0
+339,tests/structural_organization/test_f2k6b2d2a_unified_producer.py,e4add8beddd1a6b3765839cc4d746edcc1ada3a4,133,assert ast.dump(old_ast) == ast.dump(new_ast),504,84,150,354,0
+196,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,233,"assert '__class__' in actual.__code__.co_freevars, 'cooperative super binding'",472,208,112,298,62
+197,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,235,assert actual.__closure__[actual.__code__.co_freevars.index('__class__')].cell_contents is cls,472,208,112,298,62
+74,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,262,"assert ref == (u, v, key), 'C: keyed reference'",445,60,167,188,90
+55,tests/structural_organization/test_f2k5a_reference_qualification.py,1f30eb1162f5c1106409d4d853f97d22d215c364,207,"assert step.traversed_from == current and step.depth == depth, 'A: path continuity'",443,152,164,198,81
+56,tests/structural_organization/test_f2k5a_reference_qualification.py,1f30eb1162f5c1106409d4d853f97d22d215c364,209,"assert any((row[:3] == (u, v, r) for row in case.edges)), 'A: edge membership'",443,152,164,198,81
+57,tests/structural_organization/test_f2k5a_reference_qualification.py,1f30eb1162f5c1106409d4d853f97d22d215c364,210,"assert case.selector is None or r in case.selector, 'A: eligibility'",443,152,164,198,81
+58,tests/structural_organization/test_f2k5a_reference_qualification.py,1f30eb1162f5c1106409d4d853f97d22d215c364,212,"assert case.direction != 'incoming' and (u, v) == (current, nxt) or (case.direction != 'outgoing' and (v, u) == (current, nxt)), 'A: orientation'",443,152,164,198,81
+59,tests/structural_organization/test_f2k5a_reference_qualification.py,1f30eb1162f5c1106409d4d853f97d22d215c364,214,"assert distance.get(nxt) == depth, 'A: parent descent'",443,152,164,198,81
+93,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,333,"assert expansion['ordinal'] == i and expansion['direction'] == case.direction, 'C: expansion binding'",395,162,137,176,82
+94,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,334,"assert expansion['selector'] == (None if case.selector is None else tuple(sorted(case.selector))), 'C: effective selector'",395,162,137,176,82
+254,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,45,"assert mut.blob(rows[path].encode()) == BLOBS[path], path",384,128,72,312,0
+194,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,209,"assert ast.dump(before, include_attributes=False) == ast.dump(after, include_attributes=False), path",372,124,3,183,186
+54,tests/structural_organization/test_f2k5a_reference_qualification.py,1f30eb1162f5c1106409d4d853f97d22d215c364,204,"assert len(hit.path) == hit.depth, 'A: path length'",345,152,127,155,63
+60,tests/structural_organization/test_f2k5a_reference_qualification.py,1f30eb1162f5c1106409d4d853f97d22d215c364,216,"assert current == hit.node_id, 'A: path target'",345,152,127,155,63
+75,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,264,"assert ref == ('scipy', case.vertices.index(u), case.vertices.index(v), token), 'C: sparse reference'",319,45,151,120,48
+76,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,271,"assert len(batches) == 1, 'C: missing or duplicate local native call'",271,109,90,122,59
+77,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,276,"assert (batch['node'], batch['direction']) == (node, case.direction), 'C: request binding'",268,109,90,120,58
+51,tests/structural_organization/test_f2k5a_reference_qualification.py,1f30eb1162f5c1106409d4d853f97d22d215c364,197,"assert len(found) == len(result.hits) and case.root not in found, 'A: vertex domain'",266,177,79,139,48
+52,tests/structural_organization/test_f2k5a_reference_qualification.py,1f30eb1162f5c1106409d4d853f97d22d215c364,200,"assert all((v in radius and radius[v] == d for v, d in found.items())), 'A: distance'",265,177,79,138,48
+71,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,128,"assert cap.current is None, 'observer reentrancy unsupported'",257,208,62,136,59
+253,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,43,assert raw.count(IMPORT) == 1,256,128,48,208,0
+78,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,281,"assert tokens == (expected_ids if backend == 'networkx' else tuple(sorted(expected_ids))), 'C: delivered occurrence order/membership'",253,97,88,112,53
+87,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,319,"assert expansion['candidates'] == tuple((((t,), v) for t, v in eligible)), 'C: delivered/candidate correlation'",253,97,88,112,53
+282,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,107,assert architecture in ARCHITECTURES,252,84,75,177,0
+350,tests/structural_organization/test_f2k6b2d_p_finite_qualification.py,c72387b31e105e0c473401f29edf13f6118ad7e8,39,"assert {p: mut.sha(s.encode()) for p, s in sources.items()} == P_SOURCE",252,84,75,177,0
+351,tests/structural_organization/test_f2k6b2d_p_finite_qualification.py,c72387b31e105e0c473401f29edf13f6118ad7e8,44,assert hashlib.sha256(spec.wire(material).encode()).hexdigest() == P_ID,252,84,75,177,0
+64,tests/structural_organization/test_f2k5a_reference_qualification.py,1f30eb1162f5c1106409d4d853f97d22d215c364,346,"assert tuple((actual_step(s) for s in result.steps)) == steps, 'B: ordered steps'",243,171,79,120,44
+65,tests/structural_organization/test_f2k5a_reference_qualification.py,1f30eb1162f5c1106409d4d853f97d22d215c364,347,"assert tuple(((h.node_id, h.depth, tuple((actual_step(s) for s in h.path))) for h in result.hits)) == hits, 'B: parent and presentation'",243,171,79,120,44
+66,tests/structural_organization/test_f2k5a_reference_qualification.py,1f30eb1162f5c1106409d4d853f97d22d215c364,349,"assert result.examined_edges == len(steps), 'B: examination count'",243,171,79,120,44
+67,tests/structural_organization/test_f2k5a_reference_qualification.py,1f30eb1162f5c1106409d4d853f97d22d215c364,350,"assert result.truncated is (reason is not None) and result.stop_reason == reason, 'B: terminal'",242,171,78,120,44
+68,tests/structural_organization/test_f2k5a_reference_qualification.py,1f30eb1162f5c1106409d4d853f97d22d215c364,351,"assert tuple((e.to_dict() for e in result.evidence)) == evidence, 'B: evidence projection'",242,171,78,120,44
+69,tests/structural_organization/test_f2k5a_reference_qualification.py,1f30eb1162f5c1106409d4d853f97d22d215c364,352,"assert result.start_node == case.root and result.direction.value == case.direction, 'B: input'",242,171,78,120,44
+70,tests/structural_organization/test_f2k5a_reference_qualification.py,1f30eb1162f5c1106409d4d853f97d22d215c364,353,"assert result.graph_fingerprint == expected_graph_id(case), 'B: snapshot content identity'",242,171,78,120,44
+53,tests/structural_organization/test_f2k5a_reference_qualification.py,1f30eb1162f5c1106409d4d853f97d22d215c364,202,"assert found == radius, 'A: closure'",229,158,56,127,46
+199,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,308,assert reach['state'] > 0,228,228,25,145,58
+200,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,309,assert reach['driver_B'] == reach['state'] if architecture == 'B' else reach['driver_B'] == 0,228,228,25,145,58
+264,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,142,"assert all((getattr(cls, name) is fn for (cls, name), fn in PRODUCTION.items()))",224,176,60,164,0
+79,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,291,assert kind == 'keyed',221,54,88,90,43
+80,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,293,"assert (u, v, key) == record[-1], 'C: raw key/record'",221,54,88,90,43
+88,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,323,"assert row['id'] == expected_id and row['backend'] == backend, 'C: walk binding'",214,162,64,105,45
+89,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,324,"assert row['snapshot_order'] == spec.digest({'vertices': list(case.vertices), 'edges': [spec.payload(e) for e in case.edges]}), 'C: snapshot order binding'",214,162,64,105,45
+90,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,326,"assert row['selector_input'] == (None if case.selector is None else tuple(sorted(case.selector))), 'C: selector binding'",214,162,64,105,45
+92,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,330,"assert (row['root'], row['direction'], row['depth'], row['K'], row['B']) == (case.root, case.direction, case.depth, case.K, case.B), 'C: input binding'",211,162,64,103,44
+63,tests/structural_organization/test_f2k5a_reference_qualification.py,1f30eb1162f5c1106409d4d853f97d22d215c364,345,"assert observed.events == events, 'B: ordered candidate/effect events'",209,151,67,98,44
+201,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,367,assert self.engine.graph.edges[token] is edge,203,42,201,2,0
+207,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,396,"assert token in group, 'C: actual candidate token/object group'",203,42,201,2,0
+228,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,607,assert prior,186,186,2,122,62
+256,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,51,assert set(PINNED_SOURCES) == set(candidate.CLASSES),180,84,61,119,0
+202,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,373,assert state is not None and state.pending is not None,169,43,165,4,0
+334,tests/structural_organization/test_f2k6b2d2a_unified_producer.py,e4add8beddd1a6b3765839cc4d746edcc1ada3a4,108,assert unified.count('defaultdict(_f2k6b_builder)') == 2,168,84,50,118,0
+335,tests/structural_organization/test_f2k6b2d2a_unified_producer.py,e4add8beddd1a6b3765839cc4d746edcc1ada3a4,112,"assert unified.count('_traversal_kernel.token_at(rows, index)') == 2",168,84,50,118,0
+349,tests/structural_organization/test_f2k6b2d_p_finite_qualification.py,c72387b31e105e0c473401f29edf13f6118ad7e8,37,assert mut.blob((ROOT / P_MODULE).read_bytes()) == P_BLOB,168,84,50,118,0
+203,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,376,assert self.engine.graph.edges[pending.token] is edge,167,42,165,2,0
+209,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,410,"assert token in event[1], 'C: actual effect token/object group'",167,42,165,2,0
+210,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,412,"assert (current, neighbor, depth) == (step.traversed_from, step.traversed_to, step.depth)",167,42,165,2,0
+91,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,329,"assert row['result'] is result, 'C: result binding'",160,126,62,71,27
+206,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,391,assert node == expansion['node'] and len(tokens) == len(expansion['candidates']),150,55,129,21,0
+81,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,295,"assert Counter(raw_tokens) == Counter(raw_expected), 'C: raw keyed reads'",149,56,47,68,34
+208,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,403,assert event[1] == expansion['node'],149,54,129,20,0
+255,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,46,assert candidate.variant_id(rows) == VARIANT,128,128,24,104,0
+259,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,109,"assert all((getattr(cls, name) is fn for (cls, name), fn in saved.items()))",128,128,24,104,0
+265,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,146,"assert len(rows) == 1, (label, rows)",128,128,24,104,0
+266,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,148,assert key.startswith('f2k5'),128,128,24,104,0
+267,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,149,assert value['architecture'] == 'B' and value['variant_id'] == VARIANT,128,128,24,104,0
+189,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,160,"assert ref.count(cut) == 1 and ref.rstrip().endswith('examined_edges=examined_edges,\n        )')",124,124,1,61,62
+190,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,162,assert admission.endswith('        normalized_relations = prepare_relation_types(relation_types)\n\n'),124,124,1,61,62
+193,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,206,"assert admitted(a) == admitted(b), 'G0: unchanged admission prefix'",124,124,1,61,62
+198,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,304,"assert all((getattr(cls, method) is original for (cls, method), original in saved.items()))",124,124,1,61,62
+95,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,338,"assert not expansion['native_batches'], 'C: reference native claim'",118,47,47,50,21
+83,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,309,assert kind == 'pair',115,39,55,44,16
+84,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,312,"assert len(ids) == count and all((r[-1][1:3] == (i, j) for r in records)), 'C: pair/side-channel'",115,39,55,44,16
+82,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,298,"assert index == {v: i for i, v in enumerate(case.vertices)}, 'C: canonical node-position mapping'",104,41,41,44,19
+85,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,314,"assert actual_pairs == expected_pairs, 'C: raw sparse pairs'",104,41,41,44,19
+86,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,315,"assert Counter(raw_tokens) == Counter(raw_expected), 'C: side-channel multiplicity'",104,41,41,44,19
+285,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,153,"assert all((getattr(cls, name) is fn for (cls, name), fn in ORIGINAL.items()))",84,84,25,59,0
+286,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,154,assert kernel.drive is DRIVE and walk.GraphTraversalEngine.walk is WALK,84,84,25,59,0
+287,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,173,"assert all((getattr(cls, name) is fn for (cls, name), fn in ORIGINAL.items()))",84,84,25,59,0
+288,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,174,assert kernel.drive is DRIVE and walk.GraphTraversalEngine.walk is WALK,84,84,25,59,0
+340,tests/structural_organization/test_f2k6b2d2a_unified_producer.py,e4add8beddd1a6b3765839cc4d746edcc1ada3a4,157,assert architecture == 'P',84,84,25,59,0
+341,tests/structural_organization/test_f2k6b2d2a_unified_producer.py,e4add8beddd1a6b3765839cc4d746edcc1ada3a4,160,"assert all((getattr(cls, name) is fn for (cls, name), fn in comp.ORIGINAL.items()))",84,84,25,59,0
+342,tests/structural_organization/test_f2k6b2d2a_unified_producer.py,e4add8beddd1a6b3765839cc4d746edcc1ada3a4,161,assert kernel.drive is comp.DRIVE and walk.GraphTraversalEngine.walk is comp.WALK,84,84,25,59,0
+343,tests/structural_organization/test_f2k6b2d2a_unified_producer.py,e4add8beddd1a6b3765839cc4d746edcc1ada3a4,181,"assert all((getattr(cls, name) is fn for (cls, name), fn in comp.ORIGINAL.items()))",84,84,25,59,0
+344,tests/structural_organization/test_f2k6b2d2a_unified_producer.py,e4add8beddd1a6b3765839cc4d746edcc1ada3a4,182,assert kernel.drive is comp.DRIVE and walk.GraphTraversalEngine.walk is comp.WALK,84,84,25,59,0
+345,tests/structural_organization/test_f2k6b2d2a_unified_producer.py,e4add8beddd1a6b3765839cc4d746edcc1ada3a4,245,assert comp.installed is P_INSTALLED,84,84,25,59,0
+346,tests/structural_organization/test_f2k6b2d2a_unified_producer.py,e4add8beddd1a6b3765839cc4d746edcc1ada3a4,249,assert len(baseline) == len(actual) == 1,84,84,25,59,0
+347,tests/structural_organization/test_f2k6b2d2a_unified_producer.py,e4add8beddd1a6b3765839cc4d746edcc1ada3a4,250,assert baseline[0][0] == actual[0][0] == 'f2k6b2_P_' + label,84,84,25,59,0
+348,tests/structural_organization/test_f2k6b2d2a_unified_producer.py,e4add8beddd1a6b3765839cc4d746edcc1ada3a4,251,"assert actual == baseline, label",84,84,25,59,0
+204,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,384,assert len(self.cap.calls) == 1,80,55,60,20,0
+205,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,389,assert len(self.rows) == len(row['expansions']),80,55,60,20,0
+211,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,415,assert candidate_i == len(self.rows) and effect_i == len(self.effects),79,54,60,19,0
+289,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,192,assert reach['GraphTraversalEngine._build_adjacency:legacy'] > 0,74,37,0,74,0
+290,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,193,assert reach['GraphTraversalEngine._candidate_edges:legacy'] > 0,74,37,0,74,0
+270,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,249,"assert r.backend_edge_ref == ('igraph', token, token)",54,7,46,8,0
+271,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,250,"assert (r.source_id, r.target_id, r.relation_type, r.attributes, r.metadata) == (*case.edges[token][:3], {'variant': case.edges[token][3]}, {})",54,7,46,8,0
+308,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,391,assert result == expected and delta == original_delta,48,24,36,12,0
+309,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,393,assert cap.cap.parity_calls == int(backend != 'reference'),48,24,36,12,0
+310,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,394,assert any((k.endswith(':trusted') for k in reach)),48,24,36,12,0
+311,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,395,assert not any((k.endswith(':legacy') for k in reach)),48,24,36,12,0
+116,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,552,"assert selector is None or isinstance(selector, (list, tuple, set, frozenset))",45,36,0,30,15
+294,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,246,assert a is not None and ax is None and (not at),38,19,0,38,0
+295,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,249,assert b == a and be == ae and (bx is None),38,19,0,38,0
+296,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,250,"assert bt == [(None, n) for n in ae]",38,19,0,38,0
+115,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,544,assert service.engine._analyzers[qtype].traversal is engine,36,36,0,24,12
+118,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,565,assert cap.parity_calls == expected * int(backend != 'reference'),36,36,0,24,12
+119,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,568,assert report.analysis_type.value == kind.lower() and report.evidence,36,36,0,24,12
+120,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,569,assert all((row['result'].graph_fingerprint == report.graph_fingerprint for row in cap.calls)),36,36,0,24,12
+121,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,570,assert service.memory.get(report.analysis_id) == report,36,36,0,24,12
+222,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,579,assert service.memory.get(report.analysis_id) == report,36,36,0,24,12
+223,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,595,assert service_wire(*args) == reference_wire,36,36,0,24,12
+275,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,277,assert set(ids) == expected,36,8,30,6,0
+273,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,262,assert state is not None and state.pending is not None,34,6,34,0,0
+274,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,264,assert engine.graph.edges[token] is edge,34,6,34,0,0
+291,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,233,assert type(rows) is list,32,16,0,32,0
+293,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,237,"assert [kernel.token_at(rows, i) for i in range(len(rows))] == [None] * len(rows)",32,16,0,32,0
+28,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,269,assert v is raw,30,18,0,20,10
+61,tests/structural_organization/test_f2k5a_reference_qualification.py,1f30eb1162f5c1106409d4d853f97d22d215c364,311,assert len(positions) == len(case.edges),30,14,3,25,2
+62,tests/structural_organization/test_f2k5a_reference_qualification.py,1f30eb1162f5c1106409d4d853f97d22d215c364,339,"assert len(raw) == 1, 'B: reference adjacency build count'",30,14,3,25,2
+269,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,246,"assert tuple((r.occurrence_id for r in rows)) == tuple(sorted((t for t, _ in expected)))",30,8,26,4,0
+272,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,257,"assert all((engine.graph.edges[token] is edge for (token, _), (edge, _) in zip(pairs, rows)))",30,8,26,4,0
+9,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,133,"assert all((v is raw for _, v in preparations)), 'raw argument identity'",28,14,0,28,0
+29,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,285,assert before[:4] == after[:4] and before[4] == [],24,24,0,16,8
+131,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,147,"assert modified.count(old) == 1, (label, old)",24,6,0,16,8
+212,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,464,assert result == plain == expected and measured_delta == plain_delta == original_delta,24,24,18,6,0
+213,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,467,assert capture.cap.parity_calls == int(backend != 'reference'),24,24,18,6,0
+260,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,115,assert mut.blob(raw.encode()) == sel.NEW_BLOB,22,22,0,22,0
+261,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,116,assert raw.count(sel.IMPORT) == raw.count(sel.NEW_BLOCK) == 1,22,22,0,22,0
+262,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,118,assert mut.blob(old) == sel.OLD_BLOB,22,22,0,22,0
+36,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,296,"assert trace == ([] if mode == 'reiterable' else ['yield', 'exhausted'])",18,18,0,12,6
+37,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,297,"assert prepared == {'reiterable': [['IMPORTS'], ['IMPORTS']], 'one-shot-parity': [['IMPORTS'], []], 'one-shot-no-parity': [['IMPORTS']]}[mode]",18,18,0,12,6
+38,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,302,assert counters['native_adjacency_lookups'] > 0,18,18,0,12,6
+39,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,303,assert counters['native_edge_occurrences_read'] > 0,18,18,0,12,6
+44,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,314,assert counters['queries_failed'] == counters['parity_failures'] == int(mode == 'one-shot-parity'),18,18,0,12,6
+45,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,315,assert counters['queries_succeeded'] == int(mode != 'one-shot-parity'),18,18,0,12,6
+46,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,316,assert counters['parity_verified_queries'] == int(mode == 'reiterable'),18,18,0,12,6
+96,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,408,assert len(graph.edges) == 2 and graph.edges[0] is graph.edges[1],18,15,2,12,4
+138,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,313,assert counts['queries_attempted'] == counts['queries_failed'] == 1,18,18,0,12,6
+139,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,314,assert counts['queries_succeeded'] == 0 and counts['parity_failures'] == 0,18,18,0,12,6
+5,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,42,assert blob(source) == NEW_BLOB,16,16,0,8,8
+6,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,44,assert source.count(imp) == source.count(new) == 1,16,16,0,8,8
+7,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,45,assert old not in source,16,16,0,8,8
+8,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,47,assert blob(restored) == OLD_BLOB,16,16,0,8,8
+214,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,469,assert measured_delta['native_adjacency_lookups'] == checked['native_calls'],16,16,12,4,0
+215,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,470,assert measured_delta['native_edge_occurrences_read'] == checked['returned_occurrences'],16,16,12,4,0
+268,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,238,"assert isinstance(engine.adapter.graph, igraph.Graph)",16,8,12,4,0
+276,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,287,assert len(tokens) == result.examined_edges,16,8,12,4,0
+277,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,288,"assert [(node, mode) for node, _ in batches for mode in (('out', 'in') if case.direction == 'both' else ('out',) if case.direction == 'outgoing' else ('in',))] == [(node, mode) for node, mode, _ in raw]",16,8,12,4,0
+278,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,292,assert counts['native_adjacency_lookups'] == len(batches),16,8,12,4,0
+279,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,293,"assert counts['native_edge_occurrences_read'] == sum((len(ids) for _, ids in batches))",16,8,12,4,0
+280,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,295,"assert obs.call(parity, case) == result",16,8,12,4,0
+281,tests/structural_organization/test_f2k6_production_traversal.py,3cc226d392de855a8d73d4056eed3c2f23d64047,296,assert obs.snapshot(parity)['parity_verified_queries'] == 1,16,8,12,4,0
+312,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,408,assert len(receipts) == 1 and receipts[0][1]['parity_verified'],16,8,12,4,0
+313,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,409,assert reach['NativeAdapterGraphTraversalEngine._candidate_edges:trusted'] > 0,16,8,12,4,0
+10,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,147,"assert positions == [1], 'P3 reached once after adjacency'",12,12,0,12,0
+19,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,170,assert before[:4] == after[:4] and before[4] == [],12,12,0,12,0
+43,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,313,"assert error is None and result.visited_nodes == ('b',) and (result.examined_edges == 1)",12,12,0,8,4
+107,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,503,assert counts['parity_verified_queries'] == 0,12,12,0,8,4
+173,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,515,"assert len(effect) == 1 and effect[0]['position'] == (0,)",12,6,0,8,4
+174,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,516,assert cap.calls[0]['end'] == 'fault' and 'result' not in cap.calls[0],12,6,0,8,4
+322,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,499,assert type(rows) is list,12,3,0,12,0
+14,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,154,"assert error is None and result is not None, 'return outcome'",10,10,0,10,0
+17,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,160,"assert result.visited_nodes == hits and result.examined_edges == len(hits), 'known answer'",10,10,0,10,0
+18,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,161,assert not result.truncated and result.stop_reason is None,10,10,0,10,0
+20,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,175,"assert wire == json.dumps(asdict(before[2]), sort_keys=True, ensure_ascii=False)",10,10,0,10,0
+231,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,700,"assert ast.dump(a, include_attributes=False) != ast.dump(b, include_attributes=False)",10,8,1,9,0
+303,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,324,"assert [h.node for h in result.hits] == ['0', '1', '2']",10,5,0,10,0
+15,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,157,"assert selectors == [(expected_type, expected)], 'selector witness'",9,9,0,9,0
+48,tests/structural_organization/test_f2k1_traversal_boundary.py,cd94d74100ddd937689e1f83e53a563a7ab6b670,246,assert type(restored.steps[0]) is walk.TraversalStep,9,3,0,6,3
+49,tests/structural_organization/test_f2k1_traversal_boundary.py,cd94d74100ddd937689e1f83e53a563a7ab6b670,247,assert type(restored.hits[0]) is walk.TraversalHit,9,3,0,6,3
+97,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,420,assert result == expected and result.examined_edges == 2 and (len(result.evidence) == 1),9,9,0,6,3
+100,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,455,assert outputs[0][0].examined_edges == 2 and len(outputs[0][0].evidence) == 1,9,9,0,6,3
+101,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,458,assert a.graph_fingerprint == b.graph_fingerprint and a.hits[0].path != b.hits[0].path,9,9,0,6,3
+102,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,461,"assert result.examined_edges == 2 and tuple((s.traversed_from for s in result.steps)) == ('a', 'b')",9,9,0,6,3
+122,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,572,"assert report.discovered_entities == ('b',) and report.metadata['path_length'] == 1",9,9,0,6,3
+148,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,363,"assert len(reached) == 1 and reached[0]['position'] == (0,)",9,9,0,6,3
+150,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,366,"assert row['end'] == 'fault' and row['error'] == ('BoundaryFault', 'evidence_projection_sentinel')",9,9,0,6,3
+151,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,367,assert len(row['events']) == 1 and row['events'][0][0] == 'candidates',9,9,0,6,3
+154,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,373,"assert obs.call(engine, case) == baseline",9,9,0,6,3
+230,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,692,assert good == original and good_trace == original_trace,8,8,1,7,0
+232,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,703,"assert ast.dump(old_ast, include_attributes=False) == ast.dump(new_ast, include_attributes=False)",8,8,1,7,0
+233,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,718,assert reached and all((x[0] == name for x in reached)) and (result != good),8,8,1,7,0
+234,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,720,assert a[0] == ('reject' if name in mut.A_REJECT else 'accept'),8,8,1,7,0
+243,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,739,assert restored == good and restored_trace == good_trace,8,8,1,7,0
+2,tests/structural_organization/test_f2i1_shared_walk_admission.py,104f51680a560fdca97d3d1d18f73c78321a13ed,204,assert events == expected,7,7,0,7,0
+252,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,957,assert reach['state'] == reach['driver_B'] == 0,7,7,0,7,0
+31,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,289,assert error[0] is legacy.GraphTraversalError,6,6,0,4,2
+32,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,290,assert error[1] == 'max_visited_nodes must be a positive integer or None.',6,6,0,4,2
+33,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,291,assert trace == prepared == [] and result is None,6,6,0,4,2
+34,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,292,assert counters['queries_failed'] == 1,6,6,0,4,2
+35,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,293,"assert all((v == 0 for k, v in counters.items() if k not in ('queries_attempted', 'queries_failed')))",6,6,0,4,2
+40,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,309,assert error[0] is expected_error,6,6,0,4,2
+41,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,310,assert error[1] == backend + '_reference_traversal_parity_mismatch',6,6,0,4,2
+42,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,311,assert result is None,6,6,0,4,2
+47,tests/structural_organization/test_f2k1_traversal_boundary.py,cd94d74100ddd937689e1f83e53a563a7ab6b670,245,assert type(restored) is walk.TraversalResult and restored == result,6,3,0,4,2
+99,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,428,assert engine.graph is not graph and engine.graph.edges[0] is not engine.graph.edges[1],6,6,0,4,2
+108,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,505,assert cap.calls[0]['end'] == 'fault' and (not cap.calls[0]['events']),6,6,0,4,2
+109,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,509,assert cap.calls[0]['end'] == 'returned' and counts['parity_failures'] == 1,6,6,0,4,2
+110,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,526,assert cap.calls[0]['end'] == 'returned' and cap.parity_calls == 1,6,6,0,4,2
+111,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,527,assert cap.calls[0]['selector_input'] == 'unstable_iterator',6,6,0,4,2
+112,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,528,"assert cap.calls[0]['expansions'][0]['selector'] == ('R',)",6,6,0,4,2
+113,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,529,assert counts['queries_failed'] == counts['parity_failures'] == 1,6,6,0,4,2
+124,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,596,"assert len(calls) == 1 and tuple((r[0] for r in calls[0])) == (0, 1, 2)",6,6,0,4,2
+125,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,599,assert counts['queries_attempted'] == 0,6,6,0,4,2
+127,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,601,assert context['adjacency_queries_failed'] == context['parity_failures'] == int(fault),6,6,0,4,2
+128,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,602,assert context['adjacency_queries_succeeded'] == context['parity_verified'] == int(not fault),6,6,0,4,2
+132,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,152,assert modified != original,6,6,0,4,2
+133,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,163,assert original_methods.keys() == modified_methods.keys(),6,6,0,4,2
+134,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,164,assert {n for n in original_methods if original_methods[n] != modified_methods[n]} == {method},6,6,0,4,2
+135,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,170,"assert ast.dump(original_ast, include_attributes=False) == ast.dump(modified_ast, include_attributes=False)",6,6,0,4,2
+136,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,188,assert variant.__code__.co_filename == filename,6,6,0,4,2
+140,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,332,"assert reached == [('a', 'outgoing')] and row['end'] == 'fault'",6,6,0,4,2
+141,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,333,"assert row['error'] == ('BoundaryFault', 'native_retrieval_sentinel')",6,6,0,4,2
+142,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,334,assert len(row['expansions']) == 1 and row['events'] == [],6,6,0,4,2
+143,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,335,assert row['expansions'][0]['candidates'] is None,6,6,0,4,2
+144,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,337,assert batch['end'] == 'fault' and batch['returned'] is None,6,6,0,4,2
+146,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,341,assert counts['parity_verified_queries'] == cap.parity_calls == 0,6,6,0,4,2
+147,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,342,"assert obs.call(engine, case) == baseline",6,6,0,4,2
+152,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,371,assert counts['parity_verified_queries'] == cap.parity_calls == 0,6,6,0,4,2
+153,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,372,assert counts['native_adjacency_lookups'] == 1 and counts['native_edge_occurrences_read'] == 3,6,6,0,4,2
+162,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,427,assert reached == [final] and row['end'] == 'returned' and (row['result'] == baseline),6,6,0,4,2
+163,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,428,assert cap.parity_calls == 1,6,6,0,4,2
+165,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,436,"assert obs.call(engine, case) == baseline",6,6,0,4,2
+172,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,501,assert total == good,6,6,0,4,2
+176,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,522,"assert (late['examined'], late['steps'], late['hits'], late['stop']) == expected",6,6,0,4,2
+177,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,523,"assert reached == [('late_projection', *expected)]",6,6,0,4,2
+178,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,524,assert old_trace['events'] != late_trace['events'] if B is None else old['steps'] != late['steps'],6,6,0,4,2
+181,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,550,assert u in depths and v not in depths,6,3,0,4,2
+224,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,600,assert reach['state'] == reach['driver_B'] == 0,6,6,0,4,2
+225,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,602,assert reach['state'] == reach['driver_B'] == 0,6,6,0,4,2
+226,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,603,"assert reach['methods'].get('NetworkXGraphTraversalEngine._candidate_edges', 0) > 0",6,6,0,4,2
+227,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,604,"assert reach['methods'].get('GraphTraversalEngine._candidate_edges', 0) > 0",6,6,0,4,2
+323,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,522,assert result == original and delta == original_delta,6,3,0,6,0
+325,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,524,"assert result.examined_edges == 4 and result.visited_nodes == ('b', 'c', 'd')",6,3,0,6,0
+326,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,525,assert delta['native_adjacency_lookups'] == 1 and delta['native_edge_occurrences_read'] == 3,6,3,0,6,0
+327,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,526,assert delta['queries_succeeded'] == 1 and delta['parity_verified_queries'] == 0,6,3,0,6,0
+328,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,527,assert reach[base.__name__ + '._candidate_edges:legacy'] > 0,6,3,0,6,0
+329,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,528,assert not any((k.endswith(':trusted') for k in reach)),6,3,0,6,0
+3,tests/structural_organization/test_f2i1_shared_walk_admission.py,104f51680a560fdca97d3d1d18f73c78321a13ed,218,assert result.visited_nodes == discovered,4,4,0,4,0
+130,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,48,assert blob(raw) == BASE_BLOB,4,4,0,2,2
+216,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,489,assert (target.graph.edges[0] is target.graph.edges[1]) == (kind == 'reference'),4,4,4,0,0
+217,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,493,assert result == baseline and result.examined_edges == 2 and (len(result.evidence) == 1),4,4,4,0,0
+218,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,496,"assert capture.rows[0] == ('a', (0, 1))",4,4,4,0,0
+219,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,497,"assert [x[0] for x in capture.effects] == [0, 1]",4,4,4,0,0
+300,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,287,assert type(rows) is list and rows[0] is rows[1],4,1,0,4,0
+306,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,364,assert type(rows) is list,4,1,0,4,0
+50,tests/structural_organization/test_f2k1_traversal_boundary.py,cd94d74100ddd937689e1f83e53a563a7ab6b670,248,assert result.hits[0].to_dict()['path'] == [result.steps[0].to_dict()],3,3,0,2,1
+98,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,423,assert engine.graph.edges[0] is engine.graph.edges[1],3,3,0,2,1
+103,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,470,assert engine.graph is not graph and engine.graph.edges[0] is not graph.edges[0],3,3,0,2,1
+104,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,471,assert engine.graph.edges[0] is engine.graph.edges[1],3,3,0,2,1
+105,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,475,assert result.examined_edges == 2 and len(result.evidence) == 1,3,3,0,2,1
+123,tests/structural_organization/test_f2k5b_occurrence_observation.py,5b2bc5c4f373a48b759af2ea403957bed03ade32,595,"assert tuple((positions(engine.graph)[id(e)] for e in edges)) == ((0,), (1,), (2,))",3,3,0,2,1
+137,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,204,"assert str(exc).startswith('A:'), str(exc)",3,3,0,3,0
+155,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,386,assert graph is engine.graph,3,3,0,2,1
+157,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,394,"assert row['error'] == ('BoundaryFault', 'final_graph_fingerprint_sentinel')",3,3,0,2,1
+158,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,395,assert reached[0]['examined'] == reached[0]['steps'] == baseline.examined_edges == 4,3,3,0,2,1
+159,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,396,assert reached[0]['hits'] == len(baseline.hits) == 2,3,3,0,2,1
+160,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,397,assert obs.positional_events(row) == spec.prefix_spec(case)[0],3,3,0,2,1
+161,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,398,"assert 'result' not in row and obs.call(engine, case) == baseline",3,3,0,2,1
+166,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,449,assert service.memory.get(result.analysis_id) == result,3,3,0,2,1
+167,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,453,assert len(target.memory) == 1,3,3,0,2,1
+169,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,465,assert reached[0].to_dict() == result.to_dict() and reached[0].to_dict() != conflict.to_dict(),3,3,0,2,1
+170,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,466,assert len(cap.calls) == 1 and cap.calls[0]['end'] == 'returned',3,3,0,2,1
+171,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,467,assert target.memory.get(conflict.analysis_id) == conflict and len(target.memory) == 1,3,3,0,2,1
+179,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,543,"assert isinstance(native, networkx.MultiDiGraph) and native.number_of_edges() == 5",3,3,0,2,1
+180,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,547,"assert tree == (('a', 'b'), ('a', 'c'))",3,3,0,2,1
+182,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,552,assert depths == spec.support_distances(case),3,3,0,2,1
+183,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,553,assert baseline.examined_edges == 5 and len(tree) == 2,3,3,0,2,1
+184,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,559,assert bounded_result.truncated and bounded_result.examined_edges == 1,3,3,0,2,1
+185,tests/structural_organization/test_f2k5c_mutation_and_exclusion.py,863b41b08397dadd145119a8f45e5e07f4f091d1,560,assert bounded_result.hits == () and bounded_result.steps[0].traversed_to == 'a',3,3,0,2,1
+245,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,850,assert reach['state'] == reach['driver_B'] == 0,3,3,0,3,0
+12,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,151,"assert error == (spec.ConversionError, failure, None, None), 'exception outcome'",2,2,0,2,0
+13,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,152,"assert result is None and selectors == [], 'no traversal on failure'",2,2,0,2,0
+21,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,187,assert before == after,2,2,0,2,0
+22,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,188,assert after[4] == [] and after[1] == [] and (after[2] is None),2,2,0,2,0
+23,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,189,assert after[0] == (['adjacency'] if mode == 'adjacency' else []),2,2,0,2,0
+220,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,499,"assert capture.cap.calls[0]['expansions'][0]['candidates'] == (((0, 1), 'b'), ((0, 1), 'b'))",2,2,2,0,0
+244,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,837,assert reach['state'] == reach['driver_B'] == 0,2,2,0,2,0
+248,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,873,assert actual.analysis.to_dict() == expected.analysis.to_dict(),2,2,0,2,0
+314,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,423,"assert cap.rows[0] == ('a', (0, 1)) and [x[0] for x in cap.effects] == [0, 1]",2,1,2,0,0
+315,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,433,assert rows[0][0] is rows[1][0],2,1,0,2,0
+316,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,435,"assert before == [0, 1]",2,1,0,2,0
+320,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,481,assert reach['NativeAdapterGraphTraversalEngine._build_adjacency:trusted'] > 0,2,1,0,2,0
+321,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,482,assert reach['GraphTraversalEngine._candidate_edges:trusted'] > 0,2,1,0,2,0
+330,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,551,assert rows[0] is rows[1],2,1,0,2,0
+332,tests/structural_organization/test_f2k6b2_correction_candidates.py,3711651607f9d63f70b96789c35001c25a01f8e5,561,assert len(builder.finish()) == 3,2,1,0,2,0
+16,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,159,"assert selectors == [], 'zero depth candidate absence'",1,1,0,1,0
+25,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,196,assert type(first) is type(second) is set and first is not second,1,1,0,1,0
+26,tests/structural_organization/test_f2i3a_selector_extraction.py,d6a42f4eec9ef76f3ac88bbe2d17b90566c168be,198,assert second == set(),1,1,0,1,0
+229,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,675,assert name == 'false_exact_cap',1,1,1,0,0
+235,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,723,assert {h.node_id: h.depth for h in result.hits}['d'] == 3,1,1,0,1,0
+236,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,725,assert sum((h.node_id == 'd' for h in result.hits)) == 2,1,1,0,1,0
+237,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,727,assert result.examined_edges == 2,1,1,0,1,0
+238,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,729,assert result.examined_edges == 6,1,1,0,1,0
+239,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,731,assert 'c' not in result.visited_nodes,1,1,0,1,0
+240,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,733,assert result.examined_edges == 2,1,1,0,1,0
+241,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,735,assert result.examined_edges == 0 and result.stop_reason == 'max_visited_nodes',1,1,0,1,0
+242,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,737,assert result.examined_edges == 1 and result.truncated and (result.stop_reason == 'max_traversal_steps'),1,1,1,0,0
+249,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,891,"assert rows.tokens == [0, 1] and rows[0][0] is rows[1][0]",1,1,0,1,0
+250,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,899,"assert reached == [('a', (1, 0))] and result == baseline",1,1,0,1,0
+251,tests/structural_organization/test_f2k5d_comparative_feasibility.py,7616499f5f794b1446602129ee5635e07dae18aa,901,"assert [x[0] for x in capture.effects] == [1, 0]",1,1,0,1,0

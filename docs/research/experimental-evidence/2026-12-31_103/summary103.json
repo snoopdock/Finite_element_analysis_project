@@ -1,0 +1,15 @@
+{
+  "adverse": {
+    "boolean": 47,
+    "missing": 47,
+    "substitute": 3,
+    "wrong": 129
+  },
+  "archive_sha256": "ef87edef06847bfdc5c99fc661128fa0b9b51b7a080d99b9ae16883f7dfeeacb",
+  "authority": "HOLD",
+  "clean_replays": 50,
+  "controls": 50,
+  "credit": 0,
+  "decision": "BLOCKED",
+  "wrappers_open": 336
+}
