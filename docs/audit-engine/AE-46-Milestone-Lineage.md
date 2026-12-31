@@ -787,3 +787,11 @@ Manual 52723647804 validated edc3b74d7654, including 13 detected faults and 24 c
 The review covers 336 historical IDs on 7bc0961fbb92. The current inner probe recorded 212 passes and 54 failures, with 70 cases outside its selection. All 54 failures occur in the 62 paired receiver cases. Forwarding changes trust and token availability. Preserve all failures. The separate 153 identity probes agree on recorded payloads except for variant ID and 12 source locations. The prior 18 fault discrepancies isolate to indexed source fields. One FIFO mutation diagnostic differs by a generator address.
 
 Full wrapper equivalence remains unproved. Keep source identity, installation and behavioral evidence separate. Next examine the 51 remaining producer passes and 62 paired controls without replacing registered methods, then qualify sensitivity, E and mutation coverage separately. No historical credit. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.
+
+## S1.89 identity-preserving instrumentation and assertion sensitivity
+
+[Replay 52887352124](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52887352124) · [Per-ID review](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2026-12-31_89/)
+
+On the unchanged S1.87 measurement target, all 153 selected cases passed both frozen and current positive probes. The review aligned 6,579 helper pass events by source blob, line and order after retaining 34 historical and 955 current setup or source events separately. The eight shorter exception traces differ only by the historical forwarding observer at line 98. Seven message substitutions and one same-message exception replacement failed at the expected assertions in both environments. These 16 expected rejections test captured witnesses after propagation.
+
+Keep the historical source checks, full wrapper obligations, 54 direct failures, unresolved E and mutation coverage, and 789 other structural cases separate. No original credit. C09 BLOCKED. OI-10, OI-11 and OI-12 OPEN. Authority HOLD. Next address producer instrumentation under the actual receiver trust policy and distinguish the remaining installation predicates.

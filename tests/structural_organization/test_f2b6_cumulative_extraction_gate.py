@@ -3775,7 +3775,24 @@ S88_TAIL = "\n## S1.88 historical predicate separation and equivalence qualifica
 S88_TREE = '4a29109c227bbb7d47971fba24dfab357166fbbf'
 
 
+S89_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "067a286dd1d575cadf4ab92c9a29e8e260a887eb",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "eb4c2714193c8dbcc9dc1df407e084737f9df71d",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "075db85e8a82740fa2e753b2924511ea873eda14",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "e4986d82d9fbf7f480499e57c0cdeabfb9756d30"
+}
+S89_TAIL = "\n## S1.89 identity-preserving instrumentation and assertion sensitivity\n\n[Replay 52887352124](https://github.com/snoopdock/Finite_element_analysis_project/actions/runs/52887352124) · [Per-ID review](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2026-12-31_89/)\n\nOn the unchanged S1.87 measurement target, all 153 selected cases passed both frozen and current positive probes. The review aligned 6,579 helper pass events by source blob, line and order after retaining 34 historical and 955 current setup or source events separately. The eight shorter exception traces differ only by the historical forwarding observer at line 98. Seven message substitutions and one same-message exception replacement failed at the expected assertions in both environments. These 16 expected rejections test captured witnesses after propagation.\n\nKeep the historical source checks, full wrapper obligations, 54 direct failures, unresolved E and mutation coverage, and 789 other structural cases separate. No original credit. C09 BLOCKED. OI-10, OI-11 and OI-12 OPEN. Authority HOLD. Next address producer instrumentation under the actual receiver trust policy and distinguish the remaining installation predicates.\n".encode()
+S89_TREE = '17b452be177e26566401e6345e61fa5b30dfd1c5'
+
+
+def s89_predecessor_rows(rows):
+    restored = restore_rows(rows, S89_ORIGINALS, set())
+    assert git_tree(restored) == S89_TREE
+    return restored
+
+
 def s88_predecessor_rows(rows):
+    rows = s89_predecessor_rows(rows)
     restored = restore_rows(rows, S88_ORIGINALS, set())
     assert git_tree(restored) == S88_TREE
     return restored
@@ -3804,6 +3821,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S89_TAIL)
+    raw = raw[:-len(S89_TAIL)]
+    assert blob_id(raw) == S89_ORIGINALS[path]
     assert raw.endswith(S88_TAIL)
     raw = raw[:-len(S88_TAIL)]
     assert blob_id(raw) == S88_ORIGINALS[path]
@@ -18604,6 +18624,18 @@ def s87_review(rows, record):
     remaining = set(selected) - omitted - paired - identity
     assert list(map(len,(omitted,paired,identity,remaining))) == [70,62,153,51]
     assert all("unified_producer" in i for i in remaining)
+    # Reconstruct the frozen replay split and the exception cohort independently.
+    assert Counter(r5["cases"][i][2] for i in identity) == {"e46":62,"e54":91}
+    exception_labels = {"precedence_"+n for n in
+                        ("depth","direction","steps","visited","membership","adjacency","iterable")}
+    exception_labels.add("admission_fault_selector_exception_identity")
+    sensitivity = {i for i in identity if i.split("[",1)[1][:-1] in exception_labels}
+    assert len(sensitivity)==8 and all(r5["cases"][i][2]=="e54" for i in sensitivity)
+    record("s89_review",json.dumps(dict(predecessor=S89_TREE,
+        report_sha256="0fbfd537c5a85b916a1f52d23e53e9ed18bbfc5245f0ddd13ee5884c66ec9067",
+        inventory=c09_1_digest(sorted(identity)),controls=c09_1_digest(sorted(sensitivity)),
+        cases=len(identity),sensitivity_cases=len(sensitivity),inventory_only=True,
+        credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s88_review",json.dumps(dict(predecessor=S88_TREE,
         report_sha256="30ff2fafacd332dd3b5a664860f8ab9bcae423d4eb577e16e9b1ba5d05d20ed7",
         omitted=len(omitted),paired=len(paired),identity=len(identity),remaining=len(remaining),
