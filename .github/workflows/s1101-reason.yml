@@ -38,6 +38,7 @@ jobs:
           PYTHONHASHSEED: '17'
         run: |
           set -euo pipefail
+          export REVIEW_ROOT="$PWD/stage"
           test "$(git -C stage rev-parse HEAD)" = "$CANDIDATE"
           script="$PWD/archive/docs/research/experimental-evidence/2026-12-31_101/reason101.py"
           out="$PWD/results"

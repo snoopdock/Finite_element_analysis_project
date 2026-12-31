@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 import sys
 import pytest
-import routes101 as routes
+import routes101 as routes  # uses REVIEW_ROOT from the checkout
 
 o = routes.o
 routes.historical = False
