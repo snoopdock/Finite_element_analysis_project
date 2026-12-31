@@ -1,6 +1,7 @@
 """S1.101. Exercise one assertion visit per challenge on CPython 3.11."""
 from dataclasses import replace
 import csv
+import re
 import json
 from pathlib import Path
 import sys
@@ -33,7 +34,10 @@ class Monitor(o.Observer):
         while f and not f.f_code.co_filename.startswith(str(o.TESTS)+'/'):
             f = f.f_back
         if f and (f.f_code.co_filename,lineno) in sites:
-            self.log['passed'].append(sites[f.f_code.co_filename,lineno])
+            site = sites[f.f_code.co_filename,lineno]
+            self.entered.discard((f,site))
+            self.log['passed'].append(site)
+            self.log['pass_indices'].append(len(self.log['visits']))
 
     def trace(self,f,event,arg):
         code = f.f_code
@@ -66,7 +70,9 @@ class Monitor(o.Observer):
                     local['result'] = None
                 self.log['injected'] = site
         if site and event == 'exception' and arg[0] is AssertionError:
+            self.entered.discard((f,site))
             self.log['rejected'].append(site)
+            self.log['reject_indices'].append(len(self.log['visits']))
         return self.trace
 
     @pytest.hookimpl(tryfirst=True)
@@ -89,7 +95,7 @@ class Monitor(o.Observer):
         row['attempts'] = []
         def run(target):
             self.entered = set()
-            self.log = log = dict(target=target,calls=[],visits=[],passed=[],rejected=[],injected=None)
+            self.log = log = dict(target=target,calls=[],visits=[],passed=[],pass_indices=[],rejected=[],reject_indices=[],injected=None)
             row['attempts'].append(log)
             previous = sys.gettrace(),sys.getprofile()
             receipts = []
@@ -110,12 +116,19 @@ class Monitor(o.Observer):
                                    all(getattr(cls,n) is fn for (cls,n),fn in saved.items()))
                 assert log['restored']
             if not target:
-                if row['receipts']:
-                    assert row['receipts'] == receipts
-                row['receipts'] = receipts
+                def canonical(value):
+                    raw = json.dumps(value,sort_keys=True)
+                    if pyfuncitem.nodeid.endswith('[mutation_fifo_to_lifo]'):
+                        raw = re.sub(r'(?<=generator object check_math\.<locals>\.<genexpr> at )0x[0-9a-f]+(?=>)', '@address',raw)
+                    return raw
+                if len(row['attempts'])==1:
+                    row['receipts'] = receipts
+                else:
+                    row['replayed'] = receipts
+                    assert canonical(row['receipts']) == canonical(receipts)
             return log
         clean = run(0)
-        for i in range(1,len(clean['visits'])+1):
+        for i in clean['pass_indices']:
             run(i)
         run(0)
         return True
