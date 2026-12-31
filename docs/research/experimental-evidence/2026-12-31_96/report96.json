@@ -1,0 +1,1556 @@
+{
+ "artifact_sha256": "0fe7fefd4363f60160b88db7004752a5ee7d4a072f87dcaba78204cd420b6e33",
+ "authority": "HOLD",
+ "credit": 0,
+ "decision": "BLOCKED",
+ "rows": {
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[adjacency_append]": {
+   "assertion": "assert data['effects'] == ['b', 'b', 'c', 'd']",
+   "before_assertion": 2,
+   "change": [
+    [
+     "b",
+     "b",
+     "c",
+     "d"
+    ],
+    [
+     "b",
+     "b",
+     "c",
+     "d",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "data",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "1b3724a354fa809fb5fc70f19b527a61c4dbd4dda8dcce14dab3bb39db50cd5d",
+   "scope": "legacy",
+   "site": 276,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[association_storage]": {
+   "assertion": "assert len(rows) == 2 and [kernel.token_at(rows, i) for i in range(2)] == [0, 1]",
+   "before_assertion": 0,
+   "change": [
+    2,
+    0
+   ],
+   "credit": 0,
+   "local": "rows",
+   "method_order": [],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "f9bdde5b44b429944ed180b9ebf629dbc8c00f73f5df4bba9ee1592ae5718560",
+   "scope": "builder",
+   "site": 560,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[cap_2]": {
+   "assertion": "assert data['examined'] == cap and data['stop'] == 'max_traversal_steps'",
+   "before_assertion": 2,
+   "change": [
+    2,
+    3
+   ],
+   "credit": 0,
+   "local": "data",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "b48ff5d8e1f4995e1271530614f3c07f419addcd11fbf40110812d3d10166e47",
+   "scope": "legacy",
+   "site": 269,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[cap_3]": {
+   "assertion": "assert data['examined'] == cap and data['stop'] == 'max_traversal_steps'",
+   "before_assertion": 2,
+   "change": [
+    3,
+    4
+   ],
+   "credit": 0,
+   "local": "data",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "9c11e7f7555926c820bde36f0f20f77d9726b482540acd59f5bcfb4ecb257782",
+   "scope": "legacy",
+   "site": 269,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_append]": {
+   "assertion": "assert actual == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "b",
+     "c",
+     "d",
+     "b"
+    ],
+    [
+     "b",
+     "c",
+     "d",
+     "b",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "actual",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "b1fd257c57dbb2748c5e6bd5b81e738e55c9d929d24ffc09124e7f18337fcf54",
+   "scope": "legacy",
+   "site": 236,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_append_sort]": {
+   "assertion": "assert actual == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "b",
+     "b",
+     "c",
+     "d"
+    ],
+    [
+     "b",
+     "b",
+     "c",
+     "d",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "actual",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "0b578479847515549e5424a2ee22f763bef681aa12b42231dc6a074ed39742b6",
+   "scope": "legacy",
+   "site": 236,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_base_reverse]": {
+   "assertion": "assert actual == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "d",
+     "c",
+     "b"
+    ],
+    [
+     "d",
+     "c",
+     "b",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "actual",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "39351586ff06fbc5de6d1b6f922a36b5ff7bbc4a86ed506423a5b883550f8431",
+   "scope": "legacy",
+   "site": 236,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_clear]": {
+   "assertion": "assert actual == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [],
+    [
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "actual",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "56ee129f356ee199bb5490d53167a01c5e8951c349adc9cd2506e6a9c770e114",
+   "scope": "legacy",
+   "site": 236,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_del_slice]": {
+   "assertion": "assert actual == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "d"
+    ],
+    [
+     "d",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "actual",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "4d58229e64898df4034d9e5f5d155beb2f4d602484e6b019cff99830e3a3f741",
+   "scope": "legacy",
+   "site": 236,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_delitem]": {
+   "assertion": "assert actual == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "c",
+     "d"
+    ],
+    [
+     "c",
+     "d",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "actual",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "5a1a7e976299910d5bd0d08d0635585bcb0f78bfe3525a38de6d83a5983e25cc",
+   "scope": "legacy",
+   "site": 236,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_extend]": {
+   "assertion": "assert actual == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "b",
+     "c",
+     "d",
+     "d",
+     "b"
+    ],
+    [
+     "b",
+     "c",
+     "d",
+     "d",
+     "b",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "actual",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "337a32a15c9402add1f90dbbbf582ae234e4bbf0c3681b42bc29fbe8a0f82cdf",
+   "scope": "legacy",
+   "site": 236,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_iadd]": {
+   "assertion": "assert actual == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "b",
+     "c",
+     "d",
+     "b"
+    ],
+    [
+     "b",
+     "c",
+     "d",
+     "b",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "actual",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "b1fd257c57dbb2748c5e6bd5b81e738e55c9d929d24ffc09124e7f18337fcf54",
+   "scope": "legacy",
+   "site": 236,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_imul]": {
+   "assertion": "assert actual == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "b",
+     "c",
+     "d",
+     "b",
+     "c",
+     "d"
+    ],
+    [
+     "b",
+     "c",
+     "d",
+     "b",
+     "c",
+     "d",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "actual",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "c12568a5f8a2ebc20198566db60de17f67939b147d5bf84c75ec20ca0c95c0ec",
+   "scope": "legacy",
+   "site": 236,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_insert]": {
+   "assertion": "assert actual == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "b",
+     "d",
+     "c",
+     "d"
+    ],
+    [
+     "b",
+     "d",
+     "c",
+     "d",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "actual",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "4b71d2239dde936e0d0085d5cdcaa2c76146790cd90f71c2ab8fc7d2d4d256ae",
+   "scope": "legacy",
+   "site": 236,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_pop]": {
+   "assertion": "assert actual == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "c",
+     "d"
+    ],
+    [
+     "c",
+     "d",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "actual",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "5a1a7e976299910d5bd0d08d0635585bcb0f78bfe3525a38de6d83a5983e25cc",
+   "scope": "legacy",
+   "site": 236,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_remove]": {
+   "assertion": "assert actual == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "b",
+     "d"
+    ],
+    [
+     "b",
+     "d",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "actual",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "546ad91be596c688ef949681ad5c7800bdf68c0faa8224c2b69e5c4adb6fffed",
+   "scope": "legacy",
+   "site": 236,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_reverse]": {
+   "assertion": "assert actual == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "d",
+     "c",
+     "b"
+    ],
+    [
+     "d",
+     "c",
+     "b",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "actual",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "39351586ff06fbc5de6d1b6f922a36b5ff7bbc4a86ed506423a5b883550f8431",
+   "scope": "legacy",
+   "site": 236,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_setitem]": {
+   "assertion": "assert actual == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "d",
+     "c",
+     "d"
+    ],
+    [
+     "d",
+     "c",
+     "d",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "actual",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "11790bf9ae5bfb57379de2220b109b33952650ddbe0ad24aa42714cbbd0eea77",
+   "scope": "legacy",
+   "site": 236,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_slice_assign]": {
+   "assertion": "assert actual == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "d",
+     "b",
+     "d"
+    ],
+    [
+     "d",
+     "b",
+     "d",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "actual",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "9fa79039939da2ab544ddeef835f05ee222efd92d87eb98f6e79f3a543d29fc3",
+   "scope": "legacy",
+   "site": 236,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_sort]": {
+   "assertion": "assert actual == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "d",
+     "c",
+     "b"
+    ],
+    [
+     "d",
+     "c",
+     "b",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "actual",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "3c44dfe54bae11729a678b3ff83d55bca7736e7a2985eb7fe51c08aeca729c5c",
+   "scope": "legacy",
+   "site": 236,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[exact_list]": {
+   "assertion": "assert result == expected",
+   "before_assertion": 2,
+   "change": [
+    "TraversalResult",
+    null
+   ],
+   "credit": 0,
+   "local": "expected",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "b50eee3fcfeefabe45a9cc64adb959505b2df74ef90a402981eade5d31c2b257",
+   "scope": "legacy",
+   "site": 370,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[forced_fallback]": {
+   "assertion": "assert tuple(((kernel.token_at(rows, i), n) for i, (_, n) in enumerate(rows))) == tuple(expected)",
+   "before_assertion": 4,
+   "change": [
+    [
+     [
+      0,
+      "b"
+     ],
+     [
+      1,
+      "b"
+     ],
+     [
+      2,
+      "b"
+     ]
+    ],
+    []
+   ],
+   "credit": 0,
+   "local": "expected",
+   "method_order": [
+    "NativeAdapterGraphTraversalEngine._build_adjacency",
+    "NativeAdapterGraphTraversalEngine._build_adjacency",
+    "NativeAdapterGraphTraversalEngine._candidate_edges",
+    "GraphTraversalEngine._candidate_edges",
+    "NativeAdapterGraphTraversalEngine._build_adjacency",
+    "NativeAdapterGraphTraversalEngine._candidate_edges",
+    "GraphTraversalEngine._candidate_edges",
+    "NativeAdapterGraphTraversalEngine._candidate_edges",
+    "GraphTraversalEngine._candidate_edges",
+    "NativeAdapterGraphTraversalEngine._candidate_edges",
+    "GraphTraversalEngine._candidate_edges",
+    "NativeAdapterGraphTraversalEngine._build_adjacency"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "6ffba253875dab5f2ee65130b87df824d93f37f922b9b6c3a134d20993f73486",
+   "scope": "trusted",
+   "site": 478,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[legacy_alias_reverse]": {
+   "assertion": "assert result == expected and tokens == [None, None]",
+   "before_assertion": 3,
+   "change": [
+    [
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "tokens",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "8e636e449200cc9da7df8876fa8de1224ad7216d1f63d857958b3600b9c154e1",
+   "scope": "legacy",
+   "site": 301,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_legacy_igraph]": {
+   "assertion": "assert tokens == [(None, n) for n in ('b', 'c', 'd', 'b')]",
+   "before_assertion": 4,
+   "change": [
+    [
+     [
+      null,
+      "b"
+     ],
+     [
+      null,
+      "c"
+     ],
+     [
+      null,
+      "d"
+     ],
+     [
+      null,
+      "b"
+     ]
+    ],
+    [
+     [
+      null,
+      "b"
+     ],
+     [
+      null,
+      "c"
+     ],
+     [
+      null,
+      "d"
+     ],
+     [
+      null,
+      "b"
+     ],
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "tokens",
+   "method_order": [
+    "NativeAdapterGraphTraversalEngine._build_adjacency",
+    "NativeAdapterGraphTraversalEngine._build_adjacency",
+    "NativeAdapterGraphTraversalEngine._candidate_edges",
+    "NativeAdapterGraphTraversalEngine._build_adjacency"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "049dc0d67532c69ff1f72f6406344fe4f494a816cd35e2f24c80165897a3dd09",
+   "scope": "legacy",
+   "site": 523,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_legacy_networkx]": {
+   "assertion": "assert tokens == [(None, n) for n in ('b', 'c', 'd', 'b')]",
+   "before_assertion": 1,
+   "change": [
+    [
+     [
+      null,
+      "b"
+     ],
+     [
+      null,
+      "c"
+     ],
+     [
+      null,
+      "d"
+     ],
+     [
+      null,
+      "b"
+     ]
+    ],
+    [
+     [
+      null,
+      "b"
+     ],
+     [
+      null,
+      "c"
+     ],
+     [
+      null,
+      "d"
+     ],
+     [
+      null,
+      "b"
+     ],
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "tokens",
+   "method_order": [
+    "NetworkXGraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "e16befa509263539243ec8770bcc4d5d1572b624474c9477e6cac91c4576c126",
+   "scope": "legacy",
+   "site": 523,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_legacy_scipy]": {
+   "assertion": "assert tokens == [(None, n) for n in ('b', 'c', 'd', 'b')]",
+   "before_assertion": 4,
+   "change": [
+    [
+     [
+      null,
+      "b"
+     ],
+     [
+      null,
+      "c"
+     ],
+     [
+      null,
+      "d"
+     ],
+     [
+      null,
+      "b"
+     ]
+    ],
+    [
+     [
+      null,
+      "b"
+     ],
+     [
+      null,
+      "c"
+     ],
+     [
+      null,
+      "d"
+     ],
+     [
+      null,
+      "b"
+     ],
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "tokens",
+   "method_order": [
+    "NativeAdapterGraphTraversalEngine._build_adjacency",
+    "NativeAdapterGraphTraversalEngine._build_adjacency",
+    "NativeAdapterGraphTraversalEngine._candidate_edges",
+    "NativeAdapterGraphTraversalEngine._build_adjacency"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "049dc0d67532c69ff1f72f6406344fe4f494a816cd35e2f24c80165897a3dd09",
+   "scope": "legacy",
+   "site": 523,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_append]": {
+   "assertion": "assert data['effects'] == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "b",
+     "c",
+     "d",
+     "b"
+    ],
+    [
+     "b",
+     "c",
+     "d",
+     "b",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "data",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "e54bae58b8d0a206e758a4a7e3c2f335efb71ffd8f4e9eaca246ea54c9a48f95",
+   "scope": "legacy",
+   "site": 260,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_append_sort]": {
+   "assertion": "assert data['effects'] == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "b",
+     "b",
+     "c",
+     "d"
+    ],
+    [
+     "b",
+     "b",
+     "c",
+     "d",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "data",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "73eaa17f953b414889f22069080df37cbcba2b02ee4892721e914f271e4ac356",
+   "scope": "legacy",
+   "site": 260,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_base_reverse]": {
+   "assertion": "assert data['effects'] == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "d",
+     "c",
+     "b"
+    ],
+    [
+     "d",
+     "c",
+     "b",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "data",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "4c6c2572316273d25cef8fffe8699415080633d118d2031d5729972fb3d1da34",
+   "scope": "legacy",
+   "site": 260,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_clear]": {
+   "assertion": "assert data['effects'] == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [],
+    [
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "data",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "6dfcc025fa8486f6e09a46d1f8cf18b9406c7fe11bffe56f16f827dd903ed7f6",
+   "scope": "legacy",
+   "site": 260,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_del_slice]": {
+   "assertion": "assert data['effects'] == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "d"
+    ],
+    [
+     "d",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "data",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "c5272cf4a8b03a27c48bbb9edb95da9c116a7f34b9e77f84d683526ab1b999e8",
+   "scope": "legacy",
+   "site": 260,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_delitem]": {
+   "assertion": "assert data['effects'] == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "c",
+     "d"
+    ],
+    [
+     "c",
+     "d",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "data",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "33bdf0bdfe7763b303e96e462ffe0727cef1b91f12dc678bf5d0b0f997ee8033",
+   "scope": "legacy",
+   "site": 260,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_extend]": {
+   "assertion": "assert data['effects'] == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "b",
+     "c",
+     "d",
+     "d",
+     "b"
+    ],
+    [
+     "b",
+     "c",
+     "d",
+     "d",
+     "b",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "data",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "56eefd4cd9e8ed47b00b5e21c5e7eadbad748454991468d29a4a381209b92457",
+   "scope": "legacy",
+   "site": 260,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_iadd]": {
+   "assertion": "assert data['effects'] == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "b",
+     "c",
+     "d",
+     "b"
+    ],
+    [
+     "b",
+     "c",
+     "d",
+     "b",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "data",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "e54bae58b8d0a206e758a4a7e3c2f335efb71ffd8f4e9eaca246ea54c9a48f95",
+   "scope": "legacy",
+   "site": 260,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_imul]": {
+   "assertion": "assert data['effects'] == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "b",
+     "c",
+     "d",
+     "b",
+     "c",
+     "d"
+    ],
+    [
+     "b",
+     "c",
+     "d",
+     "b",
+     "c",
+     "d",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "data",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "690b6e9272a62eb0a83180753bac801d801960d1b510350fd8493f71a26abbd6",
+   "scope": "legacy",
+   "site": 260,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_insert]": {
+   "assertion": "assert data['effects'] == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "b",
+     "d",
+     "c",
+     "d"
+    ],
+    [
+     "b",
+     "d",
+     "c",
+     "d",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "data",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "8aece1c4e9e3713d8543a109b94cb9c23ee2d14d9e1848b56a1163c3ebbba944",
+   "scope": "legacy",
+   "site": 260,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_pop]": {
+   "assertion": "assert data['effects'] == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "c",
+     "d"
+    ],
+    [
+     "c",
+     "d",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "data",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "33bdf0bdfe7763b303e96e462ffe0727cef1b91f12dc678bf5d0b0f997ee8033",
+   "scope": "legacy",
+   "site": 260,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_remove]": {
+   "assertion": "assert data['effects'] == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "b",
+     "d"
+    ],
+    [
+     "b",
+     "d",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "data",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "1c610ee523eb2eccb18d0fa237ab456457177bafafc4d974dd26655ea55ff659",
+   "scope": "legacy",
+   "site": 260,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_reverse]": {
+   "assertion": "assert data['effects'] == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "d",
+     "c",
+     "b"
+    ],
+    [
+     "d",
+     "c",
+     "b",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "data",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "4c6c2572316273d25cef8fffe8699415080633d118d2031d5729972fb3d1da34",
+   "scope": "legacy",
+   "site": 260,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_setitem]": {
+   "assertion": "assert data['effects'] == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "d",
+     "c",
+     "d"
+    ],
+    [
+     "d",
+     "c",
+     "d",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "data",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "4da3a44ab5846efd42edbd0abae722a5103c3f11361e18194d3c6edf55d77e9a",
+   "scope": "legacy",
+   "site": 260,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_slice_assign]": {
+   "assertion": "assert data['effects'] == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "d",
+     "b",
+     "d"
+    ],
+    [
+     "d",
+     "b",
+     "d",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "data",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "b77dff6c08f97deb6c2ac1d7f2b3bb8d13d14e0a63de2eed2358d05e6c9dae41",
+   "scope": "legacy",
+   "site": 260,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_sort]": {
+   "assertion": "assert data['effects'] == ['bcd'[i] for i in expected]",
+   "before_assertion": 2,
+   "change": [
+    [
+     "d",
+     "c",
+     "b"
+    ],
+    [
+     "d",
+     "c",
+     "b",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "data",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "a70a5d99be173e771673d9ee4b5196c71bc8d6bcbe7fba32bb4e0908ec6e7ba1",
+   "scope": "legacy",
+   "site": 260,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[sort_fault]": {
+   "assertion": "assert failure.value is marker and seen == ['b', 'c'] and (rows == before)",
+   "before_assertion": 2,
+   "change": [
+    [
+     "b",
+     "c"
+    ],
+    [
+     "b",
+     "c",
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "seen",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "9a08c736b9cb8ae9e0e678f1c51d516adfb9680f3ba260a9d70093b31e600226",
+   "scope": "legacy",
+   "site": 342,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[sort_visibility]": {
+   "assertion": "assert seen == [0, 0, 0] and [r[1] for r in rows] == ['d', 'c', 'b']",
+   "before_assertion": 2,
+   "change": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "seen",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "1a5ab51cebb2a774dda2cef2bf0862daa06b0c1ca1502c551bc214e9761c2a67",
+   "scope": "legacy",
+   "site": 355,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[trusted_bypass]": {
+   "assertion": "assert [kernel.token_at(rows, i) for i in range(len(rows))] == before",
+   "before_assertion": 2,
+   "change": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "credit": 0,
+   "local": "before",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "19decd74deb60539d78cd1e2f9cf290380c0e1ba1bf4566f32c95758e7264202",
+   "scope": "trusted",
+   "site": 443,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[trusted_growth]": {
+   "assertion": "assert len(rows) == 3 and [kernel.token_at(rows, i) for i in range(3)] == [0, 1, 2]",
+   "before_assertion": 2,
+   "change": [
+    3,
+    0
+   ],
+   "credit": 0,
+   "local": "rows",
+   "method_order": [
+    "GraphTraversalEngine._build_adjacency",
+    "GraphTraversalEngine._candidate_edges"
+   ],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "48c2cdd12e4625a038130f9779e93f25df75e4bb94cc6935982b8c4d674e77c3",
+   "scope": "trusted",
+   "site": 463,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_copy]": {
+   "assertion": "assert calls == [(None, i) for i in range(3)] and result.examined == 3",
+   "before_assertion": 0,
+   "change": [
+    [
+     [
+      null,
+      0
+     ],
+     [
+      null,
+      1
+     ],
+     [
+      null,
+      2
+     ]
+    ],
+    [
+     [
+      null,
+      0
+     ],
+     [
+      null,
+      1
+     ],
+     [
+      null,
+      2
+     ],
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "calls",
+   "method_order": [],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "3d4f9c2a6b05bb3e66be7def29fad5232d02fa6021566b43e8b17030f8f669ad",
+   "scope": "untagged",
+   "site": 323,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_iterator]": {
+   "assertion": "assert calls == [(None, i) for i in range(3)] and result.examined == 3",
+   "before_assertion": 0,
+   "change": [
+    [
+     [
+      null,
+      0
+     ],
+     [
+      null,
+      1
+     ],
+     [
+      null,
+      2
+     ]
+    ],
+    [
+     [
+      null,
+      0
+     ],
+     [
+      null,
+      1
+     ],
+     [
+      null,
+      2
+     ],
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "calls",
+   "method_order": [],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "3d4f9c2a6b05bb3e66be7def29fad5232d02fa6021566b43e8b17030f8f669ad",
+   "scope": "untagged",
+   "site": 323,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_list]": {
+   "assertion": "assert calls == [(None, i) for i in range(3)] and result.examined == 3",
+   "before_assertion": 0,
+   "change": [
+    [
+     [
+      null,
+      0
+     ],
+     [
+      null,
+      1
+     ],
+     [
+      null,
+      2
+     ]
+    ],
+    [
+     [
+      null,
+      0
+     ],
+     [
+      null,
+      1
+     ],
+     [
+      null,
+      2
+     ],
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "calls",
+   "method_order": [],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "3d4f9c2a6b05bb3e66be7def29fad5232d02fa6021566b43e8b17030f8f669ad",
+   "scope": "untagged",
+   "site": 323,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_slice]": {
+   "assertion": "assert calls == [(None, i) for i in range(3)] and result.examined == 3",
+   "before_assertion": 0,
+   "change": [
+    [
+     [
+      null,
+      0
+     ],
+     [
+      null,
+      1
+     ],
+     [
+      null,
+      2
+     ]
+    ],
+    [
+     [
+      null,
+      0
+     ],
+     [
+      null,
+      1
+     ],
+     [
+      null,
+      2
+     ],
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "calls",
+   "method_order": [],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "3d4f9c2a6b05bb3e66be7def29fad5232d02fa6021566b43e8b17030f8f669ad",
+   "scope": "untagged",
+   "site": 323,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  },
+  "tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_tuple]": {
+   "assertion": "assert calls == [(None, i) for i in range(3)] and result.examined == 3",
+   "before_assertion": 0,
+   "change": [
+    [
+     [
+      null,
+      0
+     ],
+     [
+      null,
+      1
+     ],
+     [
+      null,
+      2
+     ]
+    ],
+    [
+     [
+      null,
+      0
+     ],
+     [
+      null,
+      1
+     ],
+     [
+      null,
+      2
+     ],
+     "extra"
+    ]
+   ],
+   "credit": 0,
+   "local": "calls",
+   "method_order": [],
+   "predicate": "CURRENT_EQUIVALENCE_VERIFIED",
+   "receipt_sha256": "3d4f9c2a6b05bb3e66be7def29fad5232d02fa6021566b43e8b17030f8f669ad",
+   "scope": "untagged",
+   "site": 323,
+   "wrapper": "INSUFFICIENT_EVIDENCE"
+  }
+ }
+}
