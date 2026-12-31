@@ -1,0 +1,59 @@
+name: S1.101 effect witness controls
+on:
+  push:
+    branches: [main]
+    paths: ['docs/research/experimental-evidence/2026-12-31_101/token-target.txt']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  CANDIDATE: '9c9bc3f370de3aba213263d14f45add439778145'
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: archive
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: stage
+          ref: '9c9bc3f370de3aba213263d14f45add439778145'
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Record dependencies and verify observer
+        run: |
+          set -euo pipefail
+          mkdir results
+          python -m pip install -r stage/requirements.txt 'jsonschema>=4.20,<5' setuptools wheel
+          python -m pip check
+          python -m pip freeze --all > results/dependencies.txt
+      - name: Trace positive and negative controls separately
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          PYTHONHASHSEED: '17'
+        run: |
+          set -euo pipefail
+          export REVIEW_ROOT="$PWD/stage"
+          root="$PWD/archive/docs/research/experimental-evidence"
+          export CANDIDATE="$(cat "$root/2026-12-31_101/token-target.txt")"
+          out="$PWD/results"
+          for mode in clean boolean missing; do
+            for path in 92/witness 93/challenge; do
+              script="$root/2026-12-31_$path.py"
+              name="$(basename "$path")-$mode"
+              (cd stage && python "$script" measured "$mode" "$out/$name.json") > "$out/$name.log" 2>&1 || { tail -20 "$out/$name.log"; exit 1; }
+              tail -3 "$out/$name.log"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s1101-tokens-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
