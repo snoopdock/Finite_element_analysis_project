@@ -3258,3 +3258,20 @@ Across 336 IDs, 254 have a qualified named predicate, 62 have a historical E ins
 Run 52938922886 tested the final 20 IDs on frozen e54 and the S1.87 registered-method path. Fourteen empty traversals returned one empty candidate batch each. All 72 omitted-batch and extra-effect challenges failed at the ordered-event assertion. Six nonempty igraph cases rejected 18 changed positions there. In all 18 missing-token challenges the unguarded observer failed at list indexing before the assertion. Explicit missing-token rejection therefore fails for those six IDs. The S1.93 successor guard remains separately qualified. See main docs/research/experimental-evidence/2026-12-31_97/report97.json (SHA-256 e46c85030e8123d758bcf1fb3002c1ef813f44e1f056440abccaf631a3592132).
 
 The 336-ID narrow classification inventory is complete. Of 274 IDs with a qualified named predicate, six also fail the explicit-rejection requirement. The other 62 have a historical E installation disposition. No full wrapper pass transfers. All 336 original failures retain zero credit. Next reconcile remaining wrapper-level obligations, counterexamples, source prerequisites and same-revision requirements before any closure decision. The 789 other structural cases remain separate. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.
+
+## S1.98 — Historical equivalence consolidation and finite closure assessment
+
+Close the narrow inventory only. Preserve 274 named predicate results and 62 historical E installation dispositions. The 336 measured S1.87 wrappers all fail before completing. The three source stops are 124 frozen adjacency rewrites, 128 normalized production blob checks and 84 frozen producer rewrites. Each measured pass-site sequence is a strict prefix of its frozen counterpart. The archive contains 40,109 frozen assertion passes and 3,116 measured passes. Of 351 source sites, 317 have no measured pass anywhere and 27 more lack a measured pass for some original IDs. The 13,341 absent ID/site combinations guide review. They are neither distinct defects nor a count of unresolved predicates after separate probes.
+
+The unguarded witness accepts Boolean zero on 47 IDs, including all six igraph IDs with incidental null-index errors. The successor guard is separate evidence. No production defect is inferred from injected observations. See [S1.98 evidence and work list](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2026-12-31_98) and summary98.json (SHA-256 c7df75ab043c7890c4835e7e8a3be0f0ab5c2755e7a12c01983a074ed0551879).
+
+### Proposed finite review sequence
+
+| Step | Scope | Exit evidence |
+| --- | --- | --- |
+| S1.99 | Source prerequisites | For each of three source stops, bind original intent to the measured replacement, retain exact fixtures and identify checks requiring a live successor. |
+| S1.100 | Remaining assertions | Reconcile all 351 sites against each applicable ID and ordered occurrence, including changed multiplicities, expected exceptions and helpers. Carry forward prior proofs only within scope. |
+| S1.101 | Adverse controls | Reassess 47 Boolean substitutions, six missing tokens and the 25 common-mode P/U cases. Separate observer eligibility, actual backend reach and production behavior. |
+| S1.102 | Independent disposition | Rebuild each of the 336 decisions from pinned evidence, challenge falsified mappings, then record accepted, failed, historical or insufficient obligations. Stop with named blockers where proof is absent. |
+
+No automatic C09 reopening. Reconsider only after the separate 789 structural cases and M4 environment, native, interaction, timing and memory obligations are reconciled on an applicable revision. All 336 wrapper failures retain zero credit. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.

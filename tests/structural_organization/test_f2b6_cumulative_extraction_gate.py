@@ -3865,7 +3865,24 @@ S97_TAIL = "\n## S1.97 — Empty traversals and historical igraph rejection\n\nR
 S97_TREE = '75327268496e0dd0d574ebbdf2b989d278eb5ad6'
 
 
+S98_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "987b6ef826f2920c2a7d52b334ea7f22fe6b8a21",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "f7ad9b334e721e09f3d915ea7c63164be93a78bc",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "f80faf617918cab1a4b248a1d49014153e0f271c",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "a9d6ba2c90ecbcfd20a3cfca384761e632d1e4a3"
+}
+S98_TAIL = "\n## S1.98 — Historical equivalence consolidation and finite closure assessment\n\nClose the narrow inventory only. Preserve 274 named predicate results and 62 historical E installation dispositions. The 336 measured S1.87 wrappers all fail before completing. The three source stops are 124 frozen adjacency rewrites, 128 normalized production blob checks and 84 frozen producer rewrites. Each measured pass-site sequence is a strict prefix of its frozen counterpart. The archive contains 40,109 frozen assertion passes and 3,116 measured passes. Of 351 source sites, 317 have no measured pass anywhere and 27 more lack a measured pass for some original IDs. The 13,341 absent ID/site combinations guide review. They are neither distinct defects nor a count of unresolved predicates after separate probes.\n\nThe unguarded witness accepts Boolean zero on 47 IDs, including all six igraph IDs with incidental null-index errors. The successor guard is separate evidence. No production defect is inferred from injected observations. See [S1.98 evidence and work list](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2026-12-31_98) and summary98.json (SHA-256 c7df75ab043c7890c4835e7e8a3be0f0ab5c2755e7a12c01983a074ed0551879).\n\n### Proposed finite review sequence\n\n| Step | Scope | Exit evidence |\n| --- | --- | --- |\n| S1.99 | Source prerequisites | For each of three source stops, bind original intent to the measured replacement, retain exact fixtures and identify checks requiring a live successor. |\n| S1.100 | Remaining assertions | Reconcile all 351 sites against each applicable ID and ordered occurrence, including changed multiplicities, expected exceptions and helpers. Carry forward prior proofs only within scope. |\n| S1.101 | Adverse controls | Reassess 47 Boolean substitutions, six missing tokens and the 25 common-mode P/U cases. Separate observer eligibility, actual backend reach and production behavior. |\n| S1.102 | Independent disposition | Rebuild each of the 336 decisions from pinned evidence, challenge falsified mappings, then record accepted, failed, historical or insufficient obligations. Stop with named blockers where proof is absent. |\n\nNo automatic C09 reopening. Reconsider only after the separate 789 structural cases and M4 environment, native, interaction, timing and memory obligations are reconciled on an applicable revision. All 336 wrapper failures retain zero credit. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n".encode()
+S98_TREE = '08ec598abab25e116a34122b9a46e5dc412f8008'
+
+
+def s98_predecessor_rows(rows):
+    restored = restore_rows(rows, S98_ORIGINALS, set())
+    assert git_tree(restored) == S98_TREE
+    return restored
+
+
 def s97_predecessor_rows(rows):
+    rows = s98_predecessor_rows(rows)
     restored = restore_rows(rows, S97_ORIGINALS, set())
     assert git_tree(restored) == S97_TREE
     return restored
@@ -3957,6 +3974,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S98_TAIL)
+    raw = raw[:-len(S98_TAIL)]
+    assert blob_id(raw) == S98_ORIGINALS[path]
     assert raw.endswith(S97_TAIL)
     raw = raw[:-len(S97_TAIL)]
     assert blob_id(raw) == S97_ORIGINALS[path]
@@ -18859,6 +18879,19 @@ def s87_review(rows, record):
     named97 = qualified96 | empty | null_index
     assert named97.isdisjoint(alternate) and named97 | alternate == set(selected)
     assert (len(named97),len(alternate),len(selected)) == (274,62,336)
+    adjacency98 = {i for i in selected if "::test_qualified_prior_control_on_actual_variant[" in i}
+    blob98 = {i for i in selected if "::test_actual_focused_control[" in i}
+    producer98 = {i for i in selected if "::test_u_reapply_comparative_controls[" in i}
+    assert (len(adjacency98),len(blob98),len(producer98)) == (124,128,84)
+    assert adjacency98 == alternate | controls_b and producer98 == unified
+    assert adjacency98 | blob98 | producer98 == set(selected)
+    assert c09_1_digest(faults) == "b3376049918fa66ca9b582577efc1fa0bc46a4d59ba96ebc2d231a3624cc905e"
+    assert null_index < faults <= named97 and len(faults & producer98) == 25
+    record("s98_review",json.dumps(dict(predecessor=S98_TREE,summary_sha256="c7df75ab043c7890c4835e7e8a3be0f0ab5c2755e7a12c01983a074ed0551879",
+        adjacency=len(adjacency98),blob=len(blob98),producer=len(producer98),
+        boolean_failures=len(faults),missing_subset=len(null_index),common_mode=len(faults & producer98),
+        named=len(named97),historical_E=len(alternate),wrappers_open=len(selected),
+        credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s97_review",json.dumps(dict(predecessor=S97_TREE,report_sha256="e46c85030e8123d758bcf1fb3002c1ef813f44e1f056440abccaf631a3592132",
         empty_ids=c09_1_digest(empty),explicit_failure_ids=c09_1_digest(null_index),
         named=len(named97),historical_E=len(alternate),explicit_failures=len(null_index),
