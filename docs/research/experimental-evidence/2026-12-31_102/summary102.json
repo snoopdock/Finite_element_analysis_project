@@ -1,0 +1,22 @@
+{
+  "accepted": 0,
+  "authority": "HOLD",
+  "common_mode": 25,
+  "credit": 0,
+  "decision": "BLOCKED",
+  "inputs": {
+    "100/coverage.csv": "de88c955e5942c27e35e6e32f3748ad99f912b5847caad68440a0c49d20492b1",
+    "100/occurrences.csv": "d5c062ca87eb84fad01646ab5e54ee3fde7fdc42493db4235c7102ed2cad0b7b",
+    "101/routes.csv": "ec28bf9b12b96920b036d9afcf624a21d0e9112c43d136d766d6062362ff2478",
+    "98/wrappers.csv": "6fd47655424c9a4df40b6068ba7f90feb8da803f9725bca9471f514d5992f9fe",
+    "99/obligations.csv": "309304d2ff6e1b491774975533d0c32a737e35eff3d9a0b6b89783f272ebe803"
+  },
+  "ledger": "ed9e359d1e520ad130b35718c4b59fd71795bcad4f43144d37000c054fcca85e",
+  "successor": {
+    "FAILED": 50,
+    "HISTORICAL": 62,
+    "INSUFFICIENT": 224
+  },
+  "unmatched": 36642,
+  "wrappers_open": 336
+}
