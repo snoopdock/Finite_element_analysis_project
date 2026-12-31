@@ -29,5 +29,13 @@ jobs:
               z=data(i,h)
               log=z.read('targeted.log').decode()
               print('attempt artifact',i,'length',len(log),'progress tail',repr(log[-440:]))
-              print('progress counts',log.count('.'),log.count('F'),log.count('E'))
+              import re
+              lines=log.split('TIMEOUT:')[0].splitlines()
+              progress=[re.match(r'^([.FEsxX]+)(?: +\[ *[0-9]+%\])?
+          PY
+,line) for line in lines]
+              marks=''.join(m[1] for m in progress if m)
+              print('test markers',len(marks),'adverse',[(j,t) for j,t in enumerate(marks) if t!='.'][:30])
+              print('other lines',[(j,line[:160]) for j,line in enumerate(lines) if not progress[j]][:14])
+              print('prior boundary',[(j,cases[j].get('name')[:80]) for j in range(len(marks),min(len(marks)+3,len(cases)))])
           PY
