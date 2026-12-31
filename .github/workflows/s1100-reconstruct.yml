@@ -1,0 +1,37 @@
+name: S1.100 independent occurrence reconstruction
+on:
+  push:
+    branches: [main]
+    paths: ['docs/research/experimental-evidence/2026-12-31_100/summary100.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/research/experimental-evidence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch pinned evidence ZIPs without executing members
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download research-2026-12-30_87 --pattern observations.zip --dir "$RUNNER_TEMP"
+          unzip -p "$RUNNER_TEMP/observations.zip" 18251226582.zip > "$RUNNER_TEMP/18251226582.zip"
+      - name: Check negative controls and reproduce all decisions
+        working-directory: docs/research/experimental-evidence/2026-12-31_100
+        run: |
+          set -euo pipefail
+          python -m unittest -v test_reconcile100
+          python reconcile100.py "$RUNNER_TEMP/18251226582.zip" "$RUNNER_TEMP/rebuilt"
+          for name in occurrences.csv coverage.csv summary100.json; do
+            cmp "$RUNNER_TEMP/rebuilt/$name" "$name"
+          done
