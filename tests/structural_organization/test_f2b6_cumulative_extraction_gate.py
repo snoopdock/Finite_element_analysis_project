@@ -3835,7 +3835,24 @@ S94_TAIL = "\n## S1.94 — Alternative E applicability and paired B controls\n\n
 S94_TREE = '957bf97015f0a4ba39d58f2d79b2683b640a1c21'
 
 
+S95_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "75636dc1945e96dbf5e236fbd3222f15e3bb0959",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "e0d5a9392d08fb07ffa9b95399a5b9c464b79f68",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "95f013b7d24b444e265d8127e17346974c8aa4e8",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "7a3532d118469ebca00a26b27bc80df6e873765b"
+}
+S95_TAIL = "\n## S1.95 — Remaining registered-method predicates\n\nRun 52923022407 exercised 83 focused IDs on frozen e54 and the measured S1.87 registered-method path. All 166 clean invocations passed and all 166 altered witnesses failed at the selected assertion. Each revision matched 3,786 ordered helper passes. Eight IDs intentionally avoided State. The 62 repeated procedures have distinct focused IDs and were rerun independently. This establishes one predicate per ID across 20 assertion sites. It does not establish every check in each wrapper or universal trusted binding. See main docs/research/experimental-evidence/2026-12-31_95/report95.json (SHA-256 40c913f8388e0b0c566fbd6ee93cb6b5a02739db669b5122a3ba3b635fd27d1c).\n\nThe registered-method group now covers 153 IDs with narrow evidence. Across 336 IDs, 203 have a qualified predicate, 62 have a historical E installation disposition and 71 remain unclassified (51 producer cases, 14 empty cases and six igraph cases). Next examine the 51 producer cases. Preserve all 336 original wrapper failures with zero credit. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n".encode()
+S95_TREE = '2be7479c0644c210df904c7af71460f66a996dde'
+
+
+def s95_predecessor_rows(rows):
+    restored = restore_rows(rows, S95_ORIGINALS, set())
+    assert git_tree(restored) == S95_TREE
+    return restored
+
+
 def s94_predecessor_rows(rows):
+    rows = s95_predecessor_rows(rows)
     restored = restore_rows(rows, S94_ORIGINALS, set())
     assert git_tree(restored) == S94_TREE
     return restored
@@ -3906,6 +3923,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S95_TAIL)
+    raw = raw[:-len(S95_TAIL)]
+    assert blob_id(raw) == S95_ORIGINALS[path]
     assert raw.endswith(S94_TAIL)
     raw = raw[:-len(S94_TAIL)]
     assert blob_id(raw) == S94_ORIGINALS[path]
@@ -18770,6 +18790,21 @@ def s87_review(rows, record):
     assert c09_1_digest(nonentry_e) == "f5d9614809ed081d359b732283fbdc198d43dea8efab69ad510476091393e330"
     assert c09_1_digest(frame_e) == "31fe7a6cfc167b9cd3a0ea55cc345d528184579db8c290c01af9f813596eb800"
     assert (len(alternate-nonentry_e),len(nonentry_e),len(frame_e)) == (58,4,6)
+    focused95 = identity - sensitivity - controls_b
+    assert len(focused95) == 83 and all("::test_actual_focused_control[" in i for i in focused95)
+    assert c09_1_digest(focused95) == "cd8ab7ed6a790aad26de1ee7498a7b60318eb44276e2d427c9b53c94c3944628"
+    zero95 = {i for i in focused95 if "[admission_fault_" in i or "[control_context_" in i
+              or ("[control_admission_" in i and i.endswith("_invalid]"))
+              or i.endswith(("[selector_iterator-failure_1]", "[selector_second-conversion-failure_1]"))}
+    assert c09_1_digest(zero95) == "1ed08f09644e79e1228fd6cdceb08aa1c1fb73567878d0f8a836d145f3d6f27d"
+    qualified95 = verified | controls_b | focused95
+    open95 = set(selected) - qualified95 - alternate
+    assert open95 == remaining | empty | null_index
+    assert (len(qualified95),len(alternate),len(open95)) == (203,62,71)
+    record("s95_review",json.dumps(dict(predecessor=S95_TREE,report_sha256="40c913f8388e0b0c566fbd6ee93cb6b5a02739db669b5122a3ba3b635fd27d1c",
+        focused_ids=c09_1_digest(focused95),focused=len(focused95),nonentry=len(zero95),
+        registered=len(identity),qualified=len(qualified95),unclassified=len(open95),
+        wrappers_open=len(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s94_review",json.dumps(dict(predecessor=S94_TREE,report_sha256="a8229f4f6f159ad15d9f93cf3526ddb9415a0d3d3977d43bdbab321214220e7d",
         historical_E=c09_1_digest(alternate),applicable_B=c09_1_digest(controls_b),
         paired=len(controls_b),nonentry=len(nonentry_e),frames=len(frame_e),
