@@ -34,3 +34,11 @@ cmp rebuilt.json report94.json
 ```
 
 The first probe had a missing logger function. Its archive is retained as a harness failure and excluded from every result above. Next examine the other 83 registered-method cases.
+
+## Validation
+
+[Stage 1 commit](https://github.com/snoopdock/Finite_element_analysis_project/commit/58c95e66b2aa76c06bb3f6a05118602065e776ac) · [Run index](runs.md) · [Manifest](manifest.json)
+
+Seven Stage 1 push workflows passed. The first G3.0.115 attempt timed out after reporting 90% progress. The same commit and engine passed on attempt 2 with the original 1,800-second limit. JUnit recorded 3,837 targeted passes in 1,264.050 seconds with zero skips, failures or errors. All 60 independent tests passed. Evidence and catalog verification succeeded. Both ID digests and the report hash match the independent reconstruction.
+
+S1.93 and S1.94 both reached the timeout on the first attempt. The cause remains unresolved. Retain the incomplete evidence and compare per-test timings and runner conditions before changing validation. Keep the existing scope and deadline.
