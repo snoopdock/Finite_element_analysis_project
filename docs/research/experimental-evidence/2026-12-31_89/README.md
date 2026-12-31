@@ -36,3 +36,9 @@ cmp supplemental.json sensitivity.json
 ```
 
 The supplemental checker rejects 153 missing call records, 153 altered reach records and 153 property substitutions. These are offline checker controls. The 16 live negative tests above are independent. Compare the original event arrays at the zero-based historical and current offsets in the report. Refer to the immutable ZIP for full explanations, receipts, entry events, sources, pytest output and dependencies. For the next investigation preserve the actual producer trust boundary and separate source installation from live behavior.
+
+## Validation
+
+[Run index](runs.md) · [Manifest](manifest.json) · [Stage1 commit](https://github.com/snoopdock/Finite_element_analysis_project/commit/0698279b7a6f0a48ed1e9c6157f95c4238d536f9)
+
+G3.0.115 passed 3,837 targeted tests with zero skips, errors or failures in 1,127.395 seconds, plus 60 independent engine tests. Evidence verification, split publication and catalog verification succeeded. Seven automatic stage1 workflows passed. A separate clean runner reproduced both reports byte for byte. The measured code remains at the pinned S1.87 target. The stage1 commit updates the cumulative gate and milestone records only.

@@ -1,5 +1,7 @@
 # Research evidence on main
 
+[S1.89 exception propagation and sensitivity](2026-12-31_89/README.md) · [Run index and archive](2026-12-31_89/runs.md)
+
 [S1.88 predicate review](2026-12-30_88/README.md) reconciles the 54 failures and 19 prior discrepancies. [Per-ID report](2026-12-30_88/report.json)
 
 [S1.87 composite review](2026-12-30_87/README.md) covers 336 historical failures, instrumented replays, adverse controls and validation. Browse the [individual decisions](s187/cases.json) or [run index](2026-12-30_87/runs.md).
