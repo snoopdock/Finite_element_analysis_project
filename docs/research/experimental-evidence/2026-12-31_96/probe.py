@@ -44,7 +44,10 @@ class Probe(o.Observer):
             src=code.co_filename
             if src.startswith(('<f2k5d:6b2-legacy:', '<f2k5d:6b2-paired:', '<f2k5d:6b2d2a-U:')):
                 _,tag,cls,method=src[:-1].split(':')
-                self.row['producers'].append([tag,cls+'.'+method])
+                if code.co_name==method:
+                    self.row['producers'].append([tag,cls+'.'+method])
+                else:
+                    self.row['other_frames']+=1
             elif code in self.methods and sys.getprofile() is not None:
                 receiver=f.f_locals[code.co_varnames[0]]
                 route='trusted' if self.comp.walk._binding_policy(receiver) else 'legacy'
@@ -86,7 +89,7 @@ class Probe(o.Observer):
         self.methods={fn.__code__:cls.__name__+'.'+name for (cls,name),fn in comp.ORIGINAL.items()}
         item=pyfuncitem
         self.row=self.rows[item.nodeid]
-        self.row.update(hits=[],producers=[],passes=[],rejections=[])
+        self.row.update(hits=[],other_frames=0,producers=[],passes=[],rejections=[])
         self.line,self.name=target(item.callspec.params['label'])
         self.fn=item.callspec.params['procedure'].__name__
         self.path=str(o.ROOT/P)
