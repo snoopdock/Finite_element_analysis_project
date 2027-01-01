@@ -3875,6 +3875,22 @@ S98_TAIL = "\n## S1.98 — Historical equivalence consolidation and finite closu
 S98_TREE = '08ec598abab25e116a34122b9a46e5dc412f8008'
 
 
+S110_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "b01f6e44c216a7390b356f1a4760aeb4f1e82107",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "2d4d018302918ea7e7ef6e25304d89b7b1a755ee",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "ddb1e730b2e38ab80d1e11f37505ea11d740b5af",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "ee07b1e1b19178269d36a183b3ada108cbc61392"
+}
+S110_TAIL = "\n## S1.110 — NetworkX adjacency delivery, occurrence order and counters\n\n[Review and occurrence ledger](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2027-01-01_110/) · Summary SHA-256 8e835670264462ca4fb5a2b77f03004f165797a6d7ad5bfba1c07eb07eb8bd0c\n\nSites 123–129 contribute 27 gaps across six IDs, including two historical E IDs. Preserve 12 W and six E links at sites 126 and 129 separately. Both context fixtures log three raw records. The positive case returns occurrence IDs 0, 1 and 2 in order. The fault injection returns only 0 and 1 and triggers a parity failure. Both record one adjacency attempt and zero walk attempts. The deliberate bypass and ignored-read controls give equal traversal results despite different adapter activity.\n\nThe isolated predicates rejected 72 of 204 changes on historical gap visits. The new test helper checks typed fixture observations, including raw records, returned IDs and counter values. Production and historical observers remain unchanged. Of 274 current routes, 12 match selected sequences and 262 have no selected visits. Keep 62 historical E routes separate. S1.104–110 classify 20,222 disjoint gaps, leaving 16,420 outside review. All 36,642 remain unmatched for credit and all 336 wrapper failures remain open. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n".encode("utf-8")
+S110_TREE = "2b1bd7346dbf543aeccf8f44a0e6513d104f57f0"
+
+
+def s110_predecessor_rows(rows):
+    restored = restore_rows(rows, S110_ORIGINALS, set())
+    assert git_tree(restored) == S110_TREE
+    return restored
+
+
 S109_ORIGINALS = {
     "docs/audit-engine/AE-46-Milestone-Lineage.md": "de22b58d98fe9eb7639cd0acce10f74134609060",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "37d7db862f3b068e3e3915044ef108336856a854",
@@ -3886,6 +3902,7 @@ S109_TREE = "d6739c7763c479719a22c32ab9247ccc52793ca2"
 
 
 def s109_predecessor_rows(rows):
+    rows = s110_predecessor_rows(rows)
     restored = restore_rows(rows, S109_ORIGINALS, set())
     assert git_tree(restored) == S109_TREE
     return restored
@@ -4154,7 +4171,7 @@ def s88_predecessor_rows(rows):
         snapshot.append(tuple(row))
     # Keep mutable manifest reads and S1.87 checks outside this pure segment.
     pins = tuple((globals()[prefix+"_TREE"],tuple(globals()[prefix+"_ORIGINALS"].items()))
-                 for prefix in [f"S{i}" for i in range(88,104)] + ["S103A", "S104", "S105", "S106", "S107", "S108", "S109"])
+                 for prefix in [f"S{i}" for i in range(88,104)] + ["S103A", "S104", "S105", "S106", "S107", "S108", "S109", "S110"])
     return [list(row) for row in s103a_verified(tuple(snapshot),pins)]
 
 
@@ -4193,6 +4210,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S110_TAIL)
+    raw = raw[:-len(S110_TAIL)]
+    assert blob_id(raw) == S110_ORIGINALS[path]
     assert raw.endswith(S109_TAIL)
     raw = raw[:-len(S109_TAIL)]
     assert blob_id(raw) == S109_ORIGINALS[path]
@@ -19200,6 +19220,14 @@ def s87_review(rows, record):
     scope109 = s109_scope(selected)
     assert len(scope109) == 54 and len(scope109 & alternate) == 18
     assert c09_1_digest(scope109) == "4ac26b6e5656db6fe043039706fb6171abd70df17ebc83702d68cd80da0823a5"
+    s110_controls()
+    scope110 = s110_scope(selected)
+    assert len(scope110) == 6 and len(scope110 & alternate) == 2
+    assert c09_1_digest(scope110) == "316f5f6790628c75d123026c9f91a50ff1996c211ee816d7ae8f639bfb485cf8"
+    record("s110_review",json.dumps(dict(predecessor=S110_TREE,inventory=c09_1_digest(scope110),
+        summary_sha256="8e835670264462ca4fb5a2b77f03004f165797a6d7ad5bfba1c07eb07eb8bd0c",
+        sites=list(range(123,130)),ids=len(scope110),historical_E=len(scope110 & alternate),
+        wrappers_open=len(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s109_review",json.dumps(dict(predecessor=S109_TREE,inventory=c09_1_digest(scope109),
         summary_sha256="bea59a7a293a4668653c24ba9bf81348e4009ed0fa811f31abc0d5a4364eb477",
         sites=list(range(107,123)),ids=len(scope109),historical_E=len(scope109 & alternate),
@@ -19301,6 +19329,57 @@ def s87_review(rows, record):
     record("s87_review",json.dumps(dict(ids=len(selected),remaining=789,
         inventory=c09_1_digest(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
 
+
+
+def s110_scope(selected):
+    names = {f"test_qualified_prior_control_on_actual_variant[context_{fault}-{variant}]"
+             for fault in (True,False) for variant in ("B","E")}
+    names.update(f"test_actual_focused_control[control_context_{fault}]" for fault in (True,False))
+    return {k for k in selected if k.split("::")[-1] in names}
+
+
+def s110_expected(backend, mode):
+    if mode in ("bypass", "ignored_perturbed") and backend in ("networkx", "scipy"):
+        reads = () if mode == "bypass" else (("a",(0,1)),("b",(3,)),("c",()))
+        return {"129": (("a","b","c"),True,reads)}
+    if backend != "networkx" or mode not in ("positive","missing"):
+        raise ValueError("route")
+    failed = int(mode == "missing")
+    records = tuple((i,"a","b","R",{"variant":v},{},("a","b",i)) for i,v in enumerate((0,0,1)))
+    delivered = (0,1) if failed else (0,1,2)
+    expected = {"124": ((records,), (("a",delivered),)), "125": (0,), "126": (1,),
+                "127": (failed,failed), "128": (1-failed,1-failed)}
+    if not failed:
+        expected["123"] = ((0,),(1,),(2,))
+    return expected
+
+
+def s110_checked_binding(site, backend, mode, observed):
+    from audit_engine.semantic_audit.graph.backend.optional_backend_support import projection_equal
+    rows = s110_expected(backend,mode)
+    if site not in rows or not projection_equal(observed,rows[site]):
+        raise ValueError(site)
+
+
+def s110_controls():
+    for backend,mode in [("networkx","positive"),("networkx","missing")] + [
+            (b,m) for b in ("networkx","scipy") for m in ("bypass","ignored_perturbed")]:
+        for site,value in s110_expected(backend,mode).items():
+            s110_checked_binding(site,backend,mode,value)
+            with pytest.raises(ValueError,match="^"+site+"$"):
+                s110_checked_binding(site,backend,mode,value[:-1])
+            if site in ("125","126","127","128"):
+                with pytest.raises(ValueError,match="^"+site+"$"):
+                    s110_checked_binding(site,backend,mode,(bool(value[0]),*value[1:]))
+    good = s110_expected("networkx","positive")
+    bad = s110_expected("networkx","missing")
+    for site in ("123","124","127","128"):
+        with pytest.raises(ValueError,match="^"+site+"$"):
+            s110_checked_binding(site,"networkx","missing",good[site])
+    with pytest.raises(ValueError,match="^124$"):
+        s110_checked_binding("124","networkx","positive",bad["124"])
+    with pytest.raises(ValueError,match="^route$"):
+        s110_checked_binding("124","scipy","positive",good["124"])
 
 
 def s109_scope(selected):
