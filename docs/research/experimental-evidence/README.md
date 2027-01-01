@@ -1,5 +1,7 @@
 # Research evidence on main
 
+[S1.107 request and expansion qualification](2027-01-01_107/README.md) · [IDs](2027-01-01_107/ids107.csv) · [1,119 occurrences](2027-01-01_107/occurrences107.csv)
+
 [S1.106 occurrence and reference qualification](2027-01-01_106/README.md) · [IDs](2027-01-01_106/ids106.csv) · [5,278 occurrences](2027-01-01_106/occurrences106.csv)
 
 [S1.105 method and closure qualification](2027-01-01_105/README.md) · [Dispatch and restoration](2027-01-01_105/ids105.csv) · [4,644 occurrences](2027-01-01_105/occurrences105.csv)

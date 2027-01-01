@@ -1,0 +1,19 @@
+{
+  "candidate": "1593da0f19d13667fddc489df157869f77f91ced",
+  "checked_rejected": 2854,
+  "controls": {
+    "batch": 400,
+    "bool": 256,
+    "float": 338,
+    "ordinary": 1860
+  },
+  "credit": 0,
+  "legacy_accepted": 994,
+  "replay": "a2b456fc0071958cf2487203fba59a738e68d97001712b3ff4ee7a01c8ace7d9",
+  "sites": {
+    "92": 142,
+    "93": 266,
+    "94": 266,
+    "95": 80
+  }
+}

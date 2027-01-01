@@ -1,0 +1,62 @@
+name: Preserve S1.107 research evidence
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/research/experimental-evidence/2027-01-01_107/manifest.json
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: preserve-research-evidence
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/research/experimental-evidence
+      - name: Check archive controls
+        working-directory: docs/research/experimental-evidence
+        run: |
+          python3 -m unittest -v test_preserve
+          cd 2026-12-31_102
+          python3 -m unittest -v test_disposition
+      - name: Check targeted counts and gate binding
+        working-directory: docs/research/experimental-evidence/2027-01-01_107
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18388604207/zip" > "$RUNNER_TEMP/result.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18388760491/zip" > "$RUNNER_TEMP/probe.zip"
+
+          python3 review107.py "$RUNNER_TEMP/probe.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18388922029/zip" > "$RUNNER_TEMP/replay.zip"
+          python3 verify_candidate.py "$RUNNER_TEMP/probe.zip" "$RUNNER_TEMP/replay.zip"
+          python3 challenge107.py "$RUNNER_TEMP/probe.zip" "$RUNNER_TEMP/replay.zip"
+          git diff --exit-code -- ids107.csv occurrences107.csv summary107.json candidate_summary.json
+          python3 - <<'PY'
+          import hashlib,os,zipfile,xml.etree.ElementTree as ET
+          from pathlib import Path
+          path=Path(os.environ['RUNNER_TEMP'])/'result.zip'
+          assert hashlib.sha256(path.read_bytes()).hexdigest()=='8a7a8706727654a598575d9a9247ee010607923372721630ed2756fa7432611b'
+          with zipfile.ZipFile(path) as z:
+              suite=ET.fromstring(z.read('targeted.xml')).find('testsuite')
+              print('JUnit results',suite.attrib)
+              assert [suite.get(k) for k in ('tests','errors','failures','skipped')]==['3837','0','0','0']
+              assert Path('candidate.txt').read_bytes().strip() in z.read('validation_report.json')
+              assert b'Ran 60 tests' in z.read('engine-unit-tests.log')
+              digest=hashlib.sha256(Path('summary107.json').read_bytes()).hexdigest().encode()
+              assert any(b's107_review' in z.read(n) and digest in z.read(n) for n in z.namelist() if n.startswith('targeted-properties'))
+          PY
+      - name: Verify originals, package and publish evidence
+        working-directory: docs/research/experimental-evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BATCH: '2027-01-01_107'
+        run: python3 preserve.py "$BATCH"
