@@ -1,5 +1,6 @@
 """S1.110. NetworkX context delivery and separate walk and adjacency counters."""
 import ast
+import types
 from copy import copy
 from types import SimpleNamespace as Box
 import csv
@@ -14,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT/'2027-01-01_105'))
 import probe105 as parent
 routes,o=parent.routes,parent.o
+state,unwind,node_hash,admission=parent.state,parent.unwind,parent.node_hash,parent.admission
 PINS=dict(parent.PINS,stage='fa59e3afa25282555d69ac069aa0c5b783101b91')
 TARGETS = set(map(str,range(123,130)))
 
@@ -107,26 +109,74 @@ checked=None
 class Observer(parent.Observer):
     @pytest.hookimpl(tryfirst=True)
     def pytest_pyfunc_call(self,pyfuncitem):
+        if not routes.historical:
+            import test_f2k6_production_traversal as p
+            assert all(getattr(cls,n) is fn for (cls,n),fn in p.PRODUCTION.items())
+            if not registry:
+                for path,(module,cls,names) in p.candidate.CLASSES.items():
+                    source = (o.ROOT/path).read_bytes()
+                    parsed = ast.parse(source)
+                    owner, = [c for c in parsed.body if isinstance(c,ast.ClassDef) and c.name==cls.__name__]
+                    for name in names:
+                        fn = p.PRODUCTION[cls,name]
+                        code = fn.__code__
+                        assert Path(code.co_filename).resolve()==(o.ROOT/path).resolve()
+                        assert fn.__globals__ is vars(module)
+                        method, = [x for x in owner.body if isinstance(x,ast.FunctionDef) and x.name==name]
+                        root = compile(source,code.co_filename,'exec',dont_inherit=True)
+                        for part in (cls.__name__,name):
+                            root, = [v for v in root.co_consts if isinstance(v,types.CodeType) and v.co_name==part]
+                        assert root==code and root.co_firstlineno==code.co_firstlineno
+                        registry[cls.__name__+'.'+name]=[path,o.git('hash-object',path),digest(ast.dump(method.args)),
+                            node_hash(method),admission(method) if name=='walk' else None]
+                        if '__class__' in code.co_freevars:
+                            assert fn.__closure__[code.co_freevars.index('__class__')].cell_contents is cls
+        import test_f2k5d_comparative_feasibility as c
+        if epoch=='e46':
+            kernel=c.neutral
+        else:
+            import test_f2k6_production_traversal as prior
+            kernel=prior.kernel
+        saved=state(c,kernel)
+        if not unwind_results:
+            unwind_results.update(unwind(c,kernel))
+        names={id(fn.__code__):cls.__name__+'.'+n for (cls,n),fn in saved.items() if cls is not kernel and cls is not kernel.State}
+        calls=[]
         self.delivery=[]
-        if not any(x in pyfuncitem.nodeid for x in ('context_False','context_True','_bypass','_ignored_perturbed')):
-            return super().pytest_pyfunc_call(pyfuncitem)
-        previous=sys.getprofile()
-        def observe(frame,event,value):
-            if event!='return' or frame.f_code.co_name not in ('observed','perturbed'):
+        def returned(frame,event,value):
+            if event=='return' and value is not None:
+                assert type(value) in (tuple,type(iter(())))
+                ids=tuple(r.occurrence_id for r in copy(value))
+                self.delivery.append((frame.f_locals['node'],ids))
+            return returned
+        def trace(frame,event,arg):
+            if event!='call':
                 return
-            if not frame.f_code.co_filename.endswith('/test_f2k5b_occurrence_observation.py'):
-                return
-            if value is None:
-                return
-            assert type(value) in (tuple,type(iter(())))
-            ids=tuple(r.occurrence_id for r in copy(value))
-            self.delivery.append((frame.f_locals['node'],ids))
+            code=frame.f_code
+            if code.co_name in ('observed','perturbed') and code.co_filename.endswith('/test_f2k5b_occurrence_observation.py'):
+                return returned
+            name=names.get(id(code))
+            if name or code.co_filename.startswith('<f2k5d:') and code.co_name in ('_candidate_edges','walk','_build_adjacency'):
+                owner=frame.f_locals.get('__class__')
+                if '__class__' in code.co_freevars:
+                    assert owner is not None and owner is next(cls for _,cls,_ in c.CLASSES.values() if cls.__name__==owner.__name__)
+                calls.append([name or code.co_filename,type(frame.f_locals.get('self')).__name__,owner.__name__ if owner else None])
+        previous=sys.gettrace(),sys.getprofile()
+        self.position = 0
+        self.active = True
         try:
-            sys.setprofile(observe)
-            return super().pytest_pyfunc_call(pyfuncitem)
+            sys.settrace(trace)
+            routes.route(pyfuncitem,lambda *args:None)
         finally:
-            sys.setprofile(previous)
-            assert sys.getprofile() is previous
+            self.active = False
+            sys.settrace(previous[0])
+            assert previous==(sys.gettrace(),sys.getprofile())
+            assert all(getattr(cls,n) is fn for (cls,n),fn in saved.items())
+        row=self.rows[pyfuncitem.nodeid]
+        row['dispatch']=calls
+        row['restored']=len(saved)
+        return True
+
 
     def pytest_assertion_pass(self,item,lineno,orig,expl):
         if not getattr(self,'active',False):
