@@ -3875,6 +3875,22 @@ S98_TAIL = "\n## S1.98 — Historical equivalence consolidation and finite closu
 S98_TREE = '08ec598abab25e116a34122b9a46e5dc412f8008'
 
 
+S112_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "0bc06f67e321d23254666cd40e7b9f407d0c286a",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "57063ecb88fca2afbe0c36442f0a0e67c70e1db3",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "157928d14d150ca137ffe6752c7a09d44528b78b",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "cc7914f472439c4ff2433fc933c0288e9dab5d44"
+}
+S112_TAIL = "\n## S1.112 — Traversal, observation, fault and recovery batch\n\n[Review and occurrence ledger](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2027-01-01_112/) · Summary SHA-256 a1ede3fb72b9d9460cf9ae12c94540550308ef5456bd9bdebf073ac572cd044a\n\nAll remaining gaps in three modules were classified together. The 6,137 positions at 63 sites across 225 IDs include 3,215 direct matches, 1,624 sharing a successor, 127 without a live visit and 1,171 historical E positions. Preserve 254 earlier links separately. Site 61 has 38 diagnostic differences involving decimal object identities. The original assertions accepted 6,355 numeric substitutions. The test-only replay checks pinned operand representations, including numeric types. It does not replace production assertions.\n\nCumulative classification reaches 26,420 of 36,642. Batch the remaining 10,222 by related modules, starting with production traversal and unified producer. C09 BLOCKED, authority HOLD, 336 historical wrapper failures open, zero acceptance credit. OI-10/11/12 remain open. Candidate validation and archive results belong in the linked review.\n".encode("utf-8")
+S112_TREE = "edc443f3ccde8627d7d873e3890e8ebf9c0b24c8"
+
+
+def s112_predecessor_rows(rows):
+    restored = restore_rows(rows, S112_ORIGINALS, set())
+    assert git_tree(restored) == S112_TREE
+    return restored
+
+
 S111_ORIGINALS = {
     "docs/audit-engine/AE-46-Milestone-Lineage.md": "c15fb10fc8bdb488818e6e6c1ab038f1d151bccd",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "afe2289c6eede2d2dd75a4c3b8c6bc6c714f7cb9",
@@ -3886,6 +3902,7 @@ S111_TREE = "88f472d4c6dfa87092eca0c178de4406c8d01f14"
 
 
 def s111_predecessor_rows(rows):
+    rows = s112_predecessor_rows(rows)
     restored = restore_rows(rows, S111_ORIGINALS, set())
     assert git_tree(restored) == S111_TREE
     return restored
@@ -4188,7 +4205,7 @@ def s88_predecessor_rows(rows):
         snapshot.append(tuple(row))
     # Keep mutable manifest reads and S1.87 checks outside this pure segment.
     pins = tuple((globals()[prefix+"_TREE"],tuple(globals()[prefix+"_ORIGINALS"].items()))
-                 for prefix in [f"S{i}" for i in range(88,104)] + ["S103A", "S104", "S105", "S106", "S107", "S108", "S109", "S110", "S111"])
+                 for prefix in [f"S{i}" for i in range(88,104)] + ["S103A", "S104", "S105", "S106", "S107", "S108", "S109", "S110", "S111", "S112"])
     return [list(row) for row in s103a_verified(tuple(snapshot),pins)]
 
 
@@ -4227,6 +4244,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S112_TAIL)
+    raw = raw[:-len(S112_TAIL)]
+    assert blob_id(raw) == S112_ORIGINALS[path]
     assert raw.endswith(S111_TAIL)
     raw = raw[:-len(S111_TAIL)]
     assert blob_id(raw) == S111_ORIGINALS[path]
@@ -19250,6 +19270,13 @@ def s87_review(rows, record):
     assert c09_1_digest(scope111) == "87d85caacbe2a1f2cf28e738d4cd76c79e44285e92f65455e34c1a9502e35ce3"
     mutation111 = "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py"
     assert tracked[mutation111] == blob_id((ROOT/mutation111).read_bytes()) == "863b41b08397dadd145119a8f45e5e07f4f091d1"
+    s112_controls()
+    scope112 = s112_scope(selected)
+    assert len(scope112) == 225 and len(scope112 & alternate) == 51
+    assert c09_1_digest(scope112) == "b8ca4f22472f87e698f2b825381ad2c30784e5805572739c60ddd50652a69e0d"
+    record("s112_review",json.dumps(dict(predecessor=S112_TREE,inventory=c09_1_digest(scope112),
+        summary_sha256="a1ede3fb72b9d9460cf9ae12c94540550308ef5456bd9bdebf073ac572cd044a",sites=63,ids=len(scope112),historical_E=len(scope112 & alternate),
+        wrappers_open=len(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s111_review",json.dumps(dict(predecessor=S111_TREE,inventory=c09_1_digest(scope111),
         summary_sha256="1f8ce6bf5f9713dacb680cb03c7cb0f221fd6079a6ce07b557ea18f6728aeb80",
         sites=list(range(130,138)),ids=len(scope111),historical_E=len(scope111 & alternate),
@@ -19359,6 +19386,263 @@ def s87_review(rows, record):
     record("s87_review",json.dumps(dict(ids=len(selected),remaining=789,
         inventory=c09_1_digest(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
 
+
+
+def s112_scope(selected):
+    names = {
+        'test_actual_focused_control[alias_networkx]',
+        'test_actual_focused_control[alias_reference]',
+        'test_actual_focused_control[alias_reference_owned]',
+        'test_actual_focused_control[alias_scipy]',
+        'test_actual_focused_control[alias_swap]',
+        'test_actual_focused_control[control_consumer_networkx_DEPENDENCY]',
+        'test_actual_focused_control[control_consumer_networkx_IMPACT]',
+        'test_actual_focused_control[control_consumer_networkx_PATH]',
+        'test_actual_focused_control[control_consumer_networkx_STRUCTURAL]',
+        'test_actual_focused_control[control_consumer_reference_DEPENDENCY]',
+        'test_actual_focused_control[control_consumer_reference_IMPACT]',
+        'test_actual_focused_control[control_consumer_reference_PATH]',
+        'test_actual_focused_control[control_consumer_reference_STRUCTURAL]',
+        'test_actual_focused_control[control_consumer_scipy_DEPENDENCY]',
+        'test_actual_focused_control[control_consumer_scipy_IMPACT]',
+        'test_actual_focused_control[control_consumer_scipy_PATH]',
+        'test_actual_focused_control[control_consumer_scipy_STRUCTURAL]',
+        'test_actual_focused_control[control_exclusion_C_1]',
+        'test_actual_focused_control[control_exclusion_C_None]',
+        'test_actual_focused_control[control_exclusion_D]',
+        'test_actual_focused_control[control_p5_alias_old_networkx]',
+        'test_actual_focused_control[control_p5_alias_old_reference]',
+        'test_actual_focused_control[control_p5_alias_old_scipy]',
+        'test_actual_focused_control[control_p5_networkx_both_endpoints]',
+        'test_actual_focused_control[control_p5_networkx_duplicate]',
+        'test_actual_focused_control[control_p5_networkx_equal_payload]',
+        'test_actual_focused_control[control_p5_networkx_missing]',
+        'test_actual_focused_control[control_p5_networkx_reverse_ties]',
+        'test_actual_focused_control[control_p5_one_shot_networkx]',
+        'test_actual_focused_control[control_p5_one_shot_scipy]',
+        'test_actual_focused_control[control_p5_owned_alias_old]',
+        'test_actual_focused_control[control_p5_reference_both_endpoints]',
+        'test_actual_focused_control[control_p5_reference_equal_payload]',
+        'test_actual_focused_control[control_p5_reference_reverse_ties]',
+        'test_actual_focused_control[control_p5_scipy_both_endpoints]',
+        'test_actual_focused_control[control_p5_scipy_duplicate]',
+        'test_actual_focused_control[control_p5_scipy_equal_payload]',
+        'test_actual_focused_control[control_p5_scipy_missing]',
+        'test_actual_focused_control[control_p5_scipy_reverse_ties]',
+        'test_actual_focused_control[control_p7_cross_walk]',
+        'test_actual_focused_control[control_p7_missing_batch]',
+        'test_actual_focused_control[control_p7_missing_end]',
+        'test_actual_focused_control[control_p7_networkx_bypass]',
+        'test_actual_focused_control[control_p7_networkx_ignored_perturbed]',
+        'test_actual_focused_control[control_p7_scipy_bypass]',
+        'test_actual_focused_control[control_p7_scipy_ignored_perturbed]',
+        'test_actual_focused_control[control_p7_wrong_mapping]',
+        'test_actual_focused_control[control_p8_effect_networkx]',
+        'test_actual_focused_control[control_p8_effect_reference]',
+        'test_actual_focused_control[control_p8_effect_scipy]',
+        'test_actual_focused_control[control_p8_final_networkx]',
+        'test_actual_focused_control[control_p8_final_reference]',
+        'test_actual_focused_control[control_p8_final_scipy]',
+        'test_actual_focused_control[control_p8_publication]',
+        'test_actual_focused_control[control_p8_retrieval_networkx]',
+        'test_actual_focused_control[control_p8_retrieval_scipy]',
+        'test_actual_focused_control[legacy_plain]',
+        'test_actual_focused_control[mutation_collapse_parallel]',
+        'test_actual_focused_control[mutation_duplicate_both_loop]',
+        'test_actual_focused_control[mutation_false_exact_cap]',
+        'test_actual_focused_control[mutation_fifo_to_lifo]',
+        'test_actual_focused_control[mutation_mark_on_pop]',
+        'test_actual_focused_control[mutation_reverse_direction]',
+        'test_actual_focused_control[mutation_step_off_by_one]',
+        'test_actual_focused_control[mutation_visited_before_exam]',
+        'test_actual_focused_control[p6_networkx_both_loops]',
+        'test_actual_focused_control[p6_networkx_depth_two]',
+        'test_actual_focused_control[p6_networkx_diamond]',
+        'test_actual_focused_control[p6_networkx_empty_selector]',
+        'test_actual_focused_control[p6_networkx_incoming]',
+        'test_actual_focused_control[p6_networkx_isolated]',
+        'test_actual_focused_control[p6_networkx_step_cap]',
+        'test_actual_focused_control[p6_networkx_visited_cap]',
+        'test_actual_focused_control[p6_reference_both_loops]',
+        'test_actual_focused_control[p6_reference_depth_two]',
+        'test_actual_focused_control[p6_reference_diamond]',
+        'test_actual_focused_control[p6_reference_empty_selector]',
+        'test_actual_focused_control[p6_reference_incoming]',
+        'test_actual_focused_control[p6_reference_isolated]',
+        'test_actual_focused_control[p6_reference_step_cap]',
+        'test_actual_focused_control[p6_reference_visited_cap]',
+        'test_actual_focused_control[p6_scipy_both_loops]',
+        'test_actual_focused_control[p6_scipy_depth_two]',
+        'test_actual_focused_control[p6_scipy_diamond]',
+        'test_actual_focused_control[p6_scipy_empty_selector]',
+        'test_actual_focused_control[p6_scipy_incoming]',
+        'test_actual_focused_control[p6_scipy_isolated]',
+        'test_actual_focused_control[p6_scipy_step_cap]',
+        'test_actual_focused_control[p6_scipy_visited_cap]',
+        'test_qualified_prior_control_on_actual_variant[consumer_networkx_DEPENDENCY-B]',
+        'test_qualified_prior_control_on_actual_variant[consumer_networkx_DEPENDENCY-E]',
+        'test_qualified_prior_control_on_actual_variant[consumer_networkx_IMPACT-B]',
+        'test_qualified_prior_control_on_actual_variant[consumer_networkx_IMPACT-E]',
+        'test_qualified_prior_control_on_actual_variant[consumer_networkx_PATH-B]',
+        'test_qualified_prior_control_on_actual_variant[consumer_networkx_PATH-E]',
+        'test_qualified_prior_control_on_actual_variant[consumer_networkx_STRUCTURAL-B]',
+        'test_qualified_prior_control_on_actual_variant[consumer_networkx_STRUCTURAL-E]',
+        'test_qualified_prior_control_on_actual_variant[consumer_reference_DEPENDENCY-B]',
+        'test_qualified_prior_control_on_actual_variant[consumer_reference_DEPENDENCY-E]',
+        'test_qualified_prior_control_on_actual_variant[consumer_reference_IMPACT-B]',
+        'test_qualified_prior_control_on_actual_variant[consumer_reference_IMPACT-E]',
+        'test_qualified_prior_control_on_actual_variant[consumer_reference_PATH-B]',
+        'test_qualified_prior_control_on_actual_variant[consumer_reference_PATH-E]',
+        'test_qualified_prior_control_on_actual_variant[consumer_reference_STRUCTURAL-B]',
+        'test_qualified_prior_control_on_actual_variant[consumer_reference_STRUCTURAL-E]',
+        'test_qualified_prior_control_on_actual_variant[consumer_scipy_DEPENDENCY-B]',
+        'test_qualified_prior_control_on_actual_variant[consumer_scipy_DEPENDENCY-E]',
+        'test_qualified_prior_control_on_actual_variant[consumer_scipy_IMPACT-B]',
+        'test_qualified_prior_control_on_actual_variant[consumer_scipy_IMPACT-E]',
+        'test_qualified_prior_control_on_actual_variant[consumer_scipy_PATH-B]',
+        'test_qualified_prior_control_on_actual_variant[consumer_scipy_PATH-E]',
+        'test_qualified_prior_control_on_actual_variant[consumer_scipy_STRUCTURAL-B]',
+        'test_qualified_prior_control_on_actual_variant[consumer_scipy_STRUCTURAL-E]',
+        'test_qualified_prior_control_on_actual_variant[exclusion_C_1-B]',
+        'test_qualified_prior_control_on_actual_variant[exclusion_C_1-E]',
+        'test_qualified_prior_control_on_actual_variant[exclusion_C_None-B]',
+        'test_qualified_prior_control_on_actual_variant[exclusion_C_None-E]',
+        'test_qualified_prior_control_on_actual_variant[exclusion_D-B]',
+        'test_qualified_prior_control_on_actual_variant[exclusion_D-E]',
+        'test_qualified_prior_control_on_actual_variant[p5_alias_old_networkx-B]',
+        'test_qualified_prior_control_on_actual_variant[p5_alias_old_networkx-E]',
+        'test_qualified_prior_control_on_actual_variant[p5_alias_old_reference-B]',
+        'test_qualified_prior_control_on_actual_variant[p5_alias_old_reference-E]',
+        'test_qualified_prior_control_on_actual_variant[p5_alias_old_scipy-B]',
+        'test_qualified_prior_control_on_actual_variant[p5_alias_old_scipy-E]',
+        'test_qualified_prior_control_on_actual_variant[p5_networkx_both_endpoints-B]',
+        'test_qualified_prior_control_on_actual_variant[p5_networkx_both_endpoints-E]',
+        'test_qualified_prior_control_on_actual_variant[p5_networkx_duplicate-B]',
+        'test_qualified_prior_control_on_actual_variant[p5_networkx_duplicate-E]',
+        'test_qualified_prior_control_on_actual_variant[p5_networkx_equal_payload-B]',
+        'test_qualified_prior_control_on_actual_variant[p5_networkx_equal_payload-E]',
+        'test_qualified_prior_control_on_actual_variant[p5_networkx_missing-B]',
+        'test_qualified_prior_control_on_actual_variant[p5_networkx_missing-E]',
+        'test_qualified_prior_control_on_actual_variant[p5_networkx_reverse_ties-B]',
+        'test_qualified_prior_control_on_actual_variant[p5_networkx_reverse_ties-E]',
+        'test_qualified_prior_control_on_actual_variant[p5_one_shot_networkx-B]',
+        'test_qualified_prior_control_on_actual_variant[p5_one_shot_networkx-E]',
+        'test_qualified_prior_control_on_actual_variant[p5_one_shot_scipy-B]',
+        'test_qualified_prior_control_on_actual_variant[p5_one_shot_scipy-E]',
+        'test_qualified_prior_control_on_actual_variant[p5_owned_alias_old-B]',
+        'test_qualified_prior_control_on_actual_variant[p5_owned_alias_old-E]',
+        'test_qualified_prior_control_on_actual_variant[p5_reference_both_endpoints-B]',
+        'test_qualified_prior_control_on_actual_variant[p5_reference_both_endpoints-E]',
+        'test_qualified_prior_control_on_actual_variant[p5_reference_equal_payload-B]',
+        'test_qualified_prior_control_on_actual_variant[p5_reference_equal_payload-E]',
+        'test_qualified_prior_control_on_actual_variant[p5_reference_reverse_ties-B]',
+        'test_qualified_prior_control_on_actual_variant[p5_reference_reverse_ties-E]',
+        'test_qualified_prior_control_on_actual_variant[p5_scipy_both_endpoints-B]',
+        'test_qualified_prior_control_on_actual_variant[p5_scipy_both_endpoints-E]',
+        'test_qualified_prior_control_on_actual_variant[p5_scipy_duplicate-B]',
+        'test_qualified_prior_control_on_actual_variant[p5_scipy_duplicate-E]',
+        'test_qualified_prior_control_on_actual_variant[p5_scipy_equal_payload-B]',
+        'test_qualified_prior_control_on_actual_variant[p5_scipy_equal_payload-E]',
+        'test_qualified_prior_control_on_actual_variant[p5_scipy_missing-B]',
+        'test_qualified_prior_control_on_actual_variant[p5_scipy_missing-E]',
+        'test_qualified_prior_control_on_actual_variant[p5_scipy_reverse_ties-B]',
+        'test_qualified_prior_control_on_actual_variant[p5_scipy_reverse_ties-E]',
+        'test_qualified_prior_control_on_actual_variant[p7_cross_walk-B]',
+        'test_qualified_prior_control_on_actual_variant[p7_cross_walk-E]',
+        'test_qualified_prior_control_on_actual_variant[p7_missing_batch-B]',
+        'test_qualified_prior_control_on_actual_variant[p7_missing_batch-E]',
+        'test_qualified_prior_control_on_actual_variant[p7_missing_end-B]',
+        'test_qualified_prior_control_on_actual_variant[p7_missing_end-E]',
+        'test_qualified_prior_control_on_actual_variant[p7_networkx_bypass-B]',
+        'test_qualified_prior_control_on_actual_variant[p7_networkx_bypass-E]',
+        'test_qualified_prior_control_on_actual_variant[p7_networkx_ignored_perturbed-B]',
+        'test_qualified_prior_control_on_actual_variant[p7_networkx_ignored_perturbed-E]',
+        'test_qualified_prior_control_on_actual_variant[p7_scipy_bypass-B]',
+        'test_qualified_prior_control_on_actual_variant[p7_scipy_bypass-E]',
+        'test_qualified_prior_control_on_actual_variant[p7_scipy_ignored_perturbed-B]',
+        'test_qualified_prior_control_on_actual_variant[p7_scipy_ignored_perturbed-E]',
+        'test_qualified_prior_control_on_actual_variant[p7_wrong_mapping-B]',
+        'test_qualified_prior_control_on_actual_variant[p7_wrong_mapping-E]',
+        'test_qualified_prior_control_on_actual_variant[p8_effect_networkx-B]',
+        'test_qualified_prior_control_on_actual_variant[p8_effect_networkx-E]',
+        'test_qualified_prior_control_on_actual_variant[p8_effect_reference-B]',
+        'test_qualified_prior_control_on_actual_variant[p8_effect_reference-E]',
+        'test_qualified_prior_control_on_actual_variant[p8_effect_scipy-B]',
+        'test_qualified_prior_control_on_actual_variant[p8_effect_scipy-E]',
+        'test_qualified_prior_control_on_actual_variant[p8_final_networkx-B]',
+        'test_qualified_prior_control_on_actual_variant[p8_final_networkx-E]',
+        'test_qualified_prior_control_on_actual_variant[p8_final_reference-B]',
+        'test_qualified_prior_control_on_actual_variant[p8_final_reference-E]',
+        'test_qualified_prior_control_on_actual_variant[p8_final_scipy-B]',
+        'test_qualified_prior_control_on_actual_variant[p8_final_scipy-E]',
+        'test_qualified_prior_control_on_actual_variant[p8_publication-B]',
+        'test_qualified_prior_control_on_actual_variant[p8_publication-E]',
+        'test_qualified_prior_control_on_actual_variant[p8_retrieval_networkx-B]',
+        'test_qualified_prior_control_on_actual_variant[p8_retrieval_networkx-E]',
+        'test_qualified_prior_control_on_actual_variant[p8_retrieval_scipy-B]',
+        'test_qualified_prior_control_on_actual_variant[p8_retrieval_scipy-E]',
+        'test_u_reapply_comparative_controls[forced_fallback]',
+        'test_u_reapply_comparative_controls[igraph_both_loops]',
+        'test_u_reapply_comparative_controls[igraph_depth_two]',
+        'test_u_reapply_comparative_controls[igraph_diamond]',
+        'test_u_reapply_comparative_controls[igraph_empty_selector]',
+        'test_u_reapply_comparative_controls[igraph_incoming]',
+        'test_u_reapply_comparative_controls[igraph_isolated]',
+        'test_u_reapply_comparative_controls[igraph_step_cap]',
+        'test_u_reapply_comparative_controls[igraph_visited_cap]',
+        'test_u_reapply_comparative_controls[native_networkx_both_loops]',
+        'test_u_reapply_comparative_controls[native_networkx_depth_two]',
+        'test_u_reapply_comparative_controls[native_networkx_diamond]',
+        'test_u_reapply_comparative_controls[native_networkx_empty_selector]',
+        'test_u_reapply_comparative_controls[native_networkx_incoming]',
+        'test_u_reapply_comparative_controls[native_networkx_isolated]',
+        'test_u_reapply_comparative_controls[native_networkx_step_cap]',
+        'test_u_reapply_comparative_controls[native_networkx_visited_cap]',
+        'test_u_reapply_comparative_controls[native_reference_both_loops]',
+        'test_u_reapply_comparative_controls[native_reference_depth_two]',
+        'test_u_reapply_comparative_controls[native_reference_diamond]',
+        'test_u_reapply_comparative_controls[native_reference_empty_selector]',
+        'test_u_reapply_comparative_controls[native_reference_incoming]',
+        'test_u_reapply_comparative_controls[native_reference_isolated]',
+        'test_u_reapply_comparative_controls[native_reference_step_cap]',
+        'test_u_reapply_comparative_controls[native_reference_visited_cap]',
+        'test_u_reapply_comparative_controls[native_scipy_both_loops]',
+        'test_u_reapply_comparative_controls[native_scipy_depth_two]',
+        'test_u_reapply_comparative_controls[native_scipy_diamond]',
+        'test_u_reapply_comparative_controls[native_scipy_empty_selector]',
+        'test_u_reapply_comparative_controls[native_scipy_incoming]',
+        'test_u_reapply_comparative_controls[native_scipy_isolated]',
+        'test_u_reapply_comparative_controls[native_scipy_step_cap]',
+        'test_u_reapply_comparative_controls[native_scipy_visited_cap]',
+        'test_u_reapply_comparative_controls[trusted_alias]',
+    }
+    return {k for k in selected if k.split("::")[-1] in names}
+
+
+S112_FIXTURES = "587ba828e4e0b5b13ab614500098bdde6d853c3c5c7bd627ad93567cc40a69de"
+
+
+def s112_checked_binding(witness, position, site, material):
+    if (type(position) is not int or position < 1 or type(site) is not str
+            or type(witness) is not list or len(witness) != 3
+            or type(witness[0]) is not int or type(witness[1]) is not str
+            or witness[:2] != [position, site]
+            or witness[2] != hashlib.sha256(json.dumps(material, sort_keys=True).encode()).hexdigest()):
+        raise ValueError(site)
+
+
+def s112_controls():
+    pin = [1, "66", hashlib.sha256(b"[1, 1]").hexdigest()]
+    s112_checked_binding(pin, 1, "66", [1, 1])
+    for args in ((pin, True, "66", [1, 1]), (pin, 1, "67", [1, 1]),
+                 (pin, 1, "66", [True, 1]), (pin, 1, "66", [1, 1.0]),
+                 (pin, 1, "66", [2, 2]), ([], 1, "66", [1, 1])):
+        try:
+            s112_checked_binding(*args)
+        except ValueError as error:
+            assert error.args == (args[2],)
+        else:
+            raise AssertionError("S1.112 invalid binding accepted")
 
 
 def s111_scope(selected):

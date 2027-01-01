@@ -3006,3 +3006,11 @@ AE-46 remains in S1. P8 and P9 closed within scope, P10 completed its bounded in
 Sites 130–137 add 61 gaps across nine IDs. There are 36 matching visits at the original sites, three relocated mutation diagnostics, two source snapshot substitutions and 20 historical E visits. The substitutions do not execute the old source assertion. The test helper checks the pinned four-edit sequence, isolated walk method, residual syntax tree, compiled method and diagnostic origins. No production changes.
 
 S1.104–111 classify 20,283 disjoint gaps, leaving 16,359 outside review. All 36,642 gaps retain zero credit and all 336 historical wrapper failures remain open. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.
+
+## S1.112 — Traversal, observation, fault and recovery batch
+
+[Review and occurrence ledger](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2027-01-01_112/) · Summary SHA-256 a1ede3fb72b9d9460cf9ae12c94540550308ef5456bd9bdebf073ac572cd044a
+
+All remaining gaps in three modules were classified together. The 6,137 positions at 63 sites across 225 IDs include 3,215 direct matches, 1,624 sharing a successor, 127 without a live visit and 1,171 historical E positions. Preserve 254 earlier links separately. Site 61 has 38 diagnostic differences involving decimal object identities. The original assertions accepted 6,355 numeric substitutions. The test-only replay checks pinned operand representations, including numeric types. It does not replace production assertions.
+
+Cumulative classification reaches 26,420 of 36,642. Batch the remaining 10,222 by related modules, starting with production traversal and unified producer. C09 BLOCKED, authority HOLD, 336 historical wrapper failures open, zero acceptance credit. OI-10/11/12 remain open. Candidate validation and archive results belong in the linked review.
