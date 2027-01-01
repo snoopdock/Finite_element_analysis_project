@@ -3875,6 +3875,22 @@ S98_TAIL = "\n## S1.98 — Historical equivalence consolidation and finite closu
 S98_TREE = '08ec598abab25e116a34122b9a46e5dc412f8008'
 
 
+S109_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "de22b58d98fe9eb7639cd0acce10f74134609060",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "37d7db862f3b068e3e3915044ef108336856a854",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "ecde6d7c72961ee03340a338bde20d6c4f78c6d2",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "a8fe77cf4d65c33b0e070913d8fe6108f65b41e9"
+}
+S109_TAIL = "\n## S1.109 — Parity failure accounting, one-shot selectors and service reports\n\n[Review and occurrence ledger](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2027-01-01_109/) · Summary SHA-256 bea59a7a293a4668653c24ba9bf81348e4009ed0fa811f31abc0d5a4364eb477\n\nSites 107–122 contribute 282 gaps across 54 IDs, including 18 historical E IDs. Preserve 28 W and 14 E links at sites 114 and 117 separately. Duplicate native occurrences fault locally. Missing occurrences and one-shot selectors can return locally before the outer parity failure. These outcomes remain distinct. The service checks bind analyzer identity, ordered selectors, walk and parity counts, report evidence IDs, fingerprints, memory equality and path details to the recorded fixtures.\n\nThe isolated predicates rejected 453 of 855 changes on gap visits. The test helper checks ordered, type-sensitive observations. Production and historical observers remain unchanged. Of 274 current routes, 36 match the selected sequences and 238 have no selected visits. Keep 62 historical E routes separate. S1.104–109 classify 20,195 disjoint gaps, leaving 16,447 outside review. All 36,642 remain unmatched for credit and all 336 wrapper failures remain open. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n".encode("utf-8")
+S109_TREE = "d6739c7763c479719a22c32ab9247ccc52793ca2"
+
+
+def s109_predecessor_rows(rows):
+    restored = restore_rows(rows, S109_ORIGINALS, set())
+    assert git_tree(restored) == S109_TREE
+    return restored
+
+
 S108_ORIGINALS = {
     "docs/audit-engine/AE-46-Milestone-Lineage.md": "07c437e9d289dda10a152bc8e1448a2731c5a84d",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "2d8d0ab556e1128610d93744ecb3c769101be923",
@@ -3886,6 +3902,7 @@ S108_TREE = "031b9fb12ecf4d118cc4f85d7d248cfe4be3d5b6"
 
 
 def s108_predecessor_rows(rows):
+    rows = s109_predecessor_rows(rows)
     restored = restore_rows(rows, S108_ORIGINALS, set())
     assert git_tree(restored) == S108_TREE
     return restored
@@ -4137,7 +4154,7 @@ def s88_predecessor_rows(rows):
         snapshot.append(tuple(row))
     # Keep mutable manifest reads and S1.87 checks outside this pure segment.
     pins = tuple((globals()[prefix+"_TREE"],tuple(globals()[prefix+"_ORIGINALS"].items()))
-                 for prefix in [f"S{i}" for i in range(88,104)] + ["S103A", "S104", "S105", "S106", "S107", "S108"])
+                 for prefix in [f"S{i}" for i in range(88,104)] + ["S103A", "S104", "S105", "S106", "S107", "S108", "S109"])
     return [list(row) for row in s103a_verified(tuple(snapshot),pins)]
 
 
@@ -4176,6 +4193,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S109_TAIL)
+    raw = raw[:-len(S109_TAIL)]
+    assert blob_id(raw) == S109_ORIGINALS[path]
     assert raw.endswith(S108_TAIL)
     raw = raw[:-len(S108_TAIL)]
     assert blob_id(raw) == S108_ORIGINALS[path]
@@ -19176,6 +19196,14 @@ def s87_review(rows, record):
     scope108 = s108_scope(selected)
     assert len(scope108) == 42 and len(scope108 & alternate) == 13
     assert c09_1_digest(scope108) == "994af1979b16a573ebf1af1c4a8ea81e6005e06b0d6fe7ca6e5123ee9c505f40"
+    s109_controls()
+    scope109 = s109_scope(selected)
+    assert len(scope109) == 54 and len(scope109 & alternate) == 18
+    assert c09_1_digest(scope109) == "4ac26b6e5656db6fe043039706fb6171abd70df17ebc83702d68cd80da0823a5"
+    record("s109_review",json.dumps(dict(predecessor=S109_TREE,inventory=c09_1_digest(scope109),
+        summary_sha256="bea59a7a293a4668653c24ba9bf81348e4009ed0fa811f31abc0d5a4364eb477",
+        sites=list(range(107,123)),ids=len(scope109),historical_E=len(scope109 & alternate),
+        wrappers_open=len(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s108_review",json.dumps(dict(predecessor=S108_TREE,inventory=c09_1_digest(scope108),
         summary_sha256="028eca0800d91f049364d763dda866aaeab7ff75ef51156ee2e36f2c2c6124fc",
         sites=list(range(96,106)),ids=len(scope108),historical_E=len(scope108 & alternate),
@@ -19273,6 +19301,82 @@ def s87_review(rows, record):
     record("s87_review",json.dumps(dict(ids=len(selected),remaining=789,
         inventory=c09_1_digest(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
 
+
+
+def s109_scope(selected):
+    names = {f"consumer_{backend}_{kind}" for backend in ("networkx","scipy","reference")
+             for kind in ("STRUCTURAL","DEPENDENCY","IMPACT","PATH")}
+    for backend in ("networkx","scipy"):
+        names.update((f"p5_{backend}_missing",f"p5_{backend}_duplicate",f"p5_one_shot_{backend}"))
+    targets = {f"test_qualified_prior_control_on_actual_variant[{name}-{variant}]"
+               for name in names for variant in ("B","E")}
+    targets.update(f"test_actual_focused_control[control_{name}]" for name in names)
+    return {k for k in selected if k.split("::")[-1] in targets}
+
+
+def s109_expected(backend, kind):
+    """Ordered observations for the recorded native faults and four service fixtures."""
+    if backend not in ("networkx","scipy","reference"):
+        raise ValueError("backend")
+    if kind in ("duplicate","missing","one_shot"):
+        if backend == "reference":
+            raise ValueError("backend")
+        if kind == "one_shot":
+            return [("110",("returned",1)), ("111",("unstable_iterator",)),
+                    ("112",(("R",),)), ("113",(1,1)), ("114",(0,0))]
+        return [("107",(0,)), ("108",("fault","list",0)) if kind == "duplicate" else ("109",("returned",1))]
+    selectors = {
+        "STRUCTURAL": (None,),
+        "PATH": (None,),
+        "DEPENDENCY": (("DEPENDS_ON","IMPORTS"),),
+        "IMPACT": (("DEFINES","IMPLEMENTED_BY","IMPLEMENTS","MEMBER_OF"),
+                   ("CALLS","DEPENDS_ON","IMPORTS","INVOKES","TESTS")),
+    }
+    if kind not in selectors:
+        raise ValueError("kind")
+    fp = "graph:c305083019349fc0a6cf76390fe22db9"
+    n = len(selectors[kind])
+    evidence = ("edge:adaf9fb506de12692f31e299","edge:bf84e7daa773971f9c9a385e")[:n]
+    rows = [("115",(True,))]
+    rows.extend(("116",(type(v).__name__,v)) for v in selectors[kind])
+    rows.extend([("117",(n,n,n)), ("118",(0 if backend=="reference" else n,)),
+                 ("119",(kind.lower(),evidence)), ("120",(fp,(fp,)*n)), ("121",(True,))])
+    if kind == "PATH":
+        rows.append(("122",(("b",),1)))
+    return rows
+
+
+def s109_checked_binding(site, backend, kind, index, observed):
+    from audit_engine.semantic_audit.graph.backend.optional_backend_support import projection_equal
+    rows = s109_expected(backend, kind)
+    if type(index) is not int or not 0 <= index < len(rows):
+        raise ValueError("index")
+    if not projection_equal((site,observed), rows[index]):
+        raise ValueError(site)
+
+
+def s109_controls():
+    for backend in ("networkx","scipy","reference"):
+        for kind in ("duplicate","missing","one_shot","DEPENDENCY","STRUCTURAL","PATH","IMPACT"):
+            if backend=="reference" and kind.islower():
+                with pytest.raises(ValueError,match="^backend$"):
+                    s109_expected(backend,kind)
+                continue
+            rows = s109_expected(backend,kind)
+            for i,(site,value) in enumerate(rows):
+                s109_checked_binding(site,backend,kind,i,value)
+                with pytest.raises(ValueError,match="^"+site+"$"):
+                    s109_checked_binding(site,backend,kind,i,value[:-1])
+            if kind == "IMPACT":
+                for index,site,bad in ((1,"116",rows[2][1]),(5,"119",("impact",rows[5][1][1][::-1])),
+                                       (6,"120",(rows[6][1][0],()))):
+                    with pytest.raises(ValueError,match="^"+site+"$"):
+                        s109_checked_binding(site,backend,kind,index,bad)
+    for index in (False,-1,2):
+        with pytest.raises(ValueError,match="^index$"):
+            s109_checked_binding("107","networkx","missing",index,(0,))
+    with pytest.raises(ValueError,match="^107$"):
+        s109_checked_binding("107","networkx","missing",0,(False,))
 
 
 def s108_scope(selected):
