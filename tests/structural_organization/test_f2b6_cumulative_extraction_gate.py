@@ -3875,6 +3875,22 @@ S98_TAIL = "\n## S1.98 — Historical equivalence consolidation and finite closu
 S98_TREE = '08ec598abab25e116a34122b9a46e5dc412f8008'
 
 
+S107_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "8820130ea5ac6ca81e95b1038993fa656af21894",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "bdec25a27a338d2119ccdc4eefde4244d2c4cc13",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "0e96b44f6c7c8d148982e8a876e70b7a1ae7e993",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "c6ec241faf03aa111c7584b56d0d02cc4375af1d"
+}
+S107_TAIL = "\n## S1.107 — Request and expansion binding\n\n[Review and occurrence ledger](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2027-01-01_107/) · Summary SHA-256 9dbd8502b04cfc248bd9afc08b44493fa176a2e1fd64db4bf587fda565135bd7\n\nSites 92–95 account for 1,119 gaps across the same 162 IDs as S1.106. The review covers 211 request bindings, 395 expansion ordinals and directions, 395 effective selectors and 118 reference batch checks. The isolated predicates rejected 2,762 ordinary changes and accepted 1,473 substitutions involving numeric equality or false values in place of the empty list. The new test helper checks the observed field types and values against the fixture, enumeration index and reference capture format. Production and historical observers remain unchanged.\n\nThere are 754 current visits. Of 274 routes, 101 match once, 25 have two historical sequences for one current sequence and 148 have no selected visits. Keep 62 historical E IDs separate. S1.104–107 classify 19,841 disjoint gaps with 16,801 outside review. All 36,642 remain unmatched for credit and all 336 wrapper failures remain open. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n"
+S107_TREE = "23c5b91654e67add4c54401e43b45840f7db6b57"
+
+
+def s107_predecessor_rows(rows):
+    restored = restore_rows(rows, S107_ORIGINALS, set())
+    assert git_tree(restored) == S107_TREE
+    return restored
+
+
 S106_ORIGINALS = {
     "docs/audit-engine/AE-46-Milestone-Lineage.md": "0bd637159f21c2b4d397757dcb39daa13076abf6",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "ec164f4756ecb32bca33cc5938eed021311a2c07",
@@ -3960,6 +3976,7 @@ S99_TREE = '85f704dc360772a19961da8b61a83bc51ea6ad54'
 
 
 def s106_predecessor_rows(rows):
+    rows = s107_predecessor_rows(rows)
     restored = restore_rows(rows, S106_ORIGINALS, set())
     assert git_tree(restored) == S106_TREE
     return restored
@@ -4103,7 +4120,7 @@ def s88_predecessor_rows(rows):
         snapshot.append(tuple(row))
     # Keep mutable manifest reads and S1.87 checks outside this pure segment.
     pins = tuple((globals()[prefix+"_TREE"],tuple(globals()[prefix+"_ORIGINALS"].items()))
-                 for prefix in [f"S{i}" for i in range(88,104)] + ["S103A", "S104", "S105", "S106"])
+                 for prefix in [f"S{i}" for i in range(88,104)] + ["S103A", "S104", "S105", "S106", "S107"])
     return [list(row) for row in s103a_verified(tuple(snapshot),pins)]
 
 
@@ -4142,6 +4159,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S107_TAIL)
+    raw = raw[:-len(S107_TAIL)]
+    assert blob_id(raw) == S107_ORIGINALS[path]
     assert raw.endswith(S106_TAIL)
     raw = raw[:-len(S106_TAIL)]
     assert blob_id(raw) == S106_ORIGINALS[path]
@@ -19125,12 +19145,17 @@ def s87_review(rows, record):
     owner = NativeAdapterGraphTraversalEngine
     method = owner._candidate_edges
     assert method.__closure__[method.__code__.co_freevars.index("__class__")].cell_contents is owner
+    s107_controls()
     s106_controls()
     scope106 = s106_scope(selected)
     assert len(scope106) == 162 and len(scope106 & alternate) == 36
     assert c09_1_digest(scope106) == "5dc0d716d3ff55e4103da515e0ba55f5484363fad93472325a0d3066e3ef7b1d"
     capture106 = "tests/structural_organization/test_f2k5b_occurrence_observation.py"
     assert tracked[capture106] == blob_id((ROOT/capture106).read_bytes()) == "5b2bc5c4f373a48b759af2ea403957bed03ade32"
+    record("s107_review",json.dumps(dict(predecessor=S107_TREE,inventory=c09_1_digest(scope106),
+        summary_sha256="9dbd8502b04cfc248bd9afc08b44493fa176a2e1fd64db4bf587fda565135bd7",
+        sites=list(range(92,96)),ids=len(scope106),historical_E=len(scope106 & alternate),
+        wrappers_open=len(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s106_review",json.dumps(dict(predecessor=S106_TREE,inventory=c09_1_digest(scope106),
         summary_sha256="c2a1f038c2496798dbc92cc69201f2fc2652000f6fd0b5cc93a09f0210c41fa6",
         sites=list(range(72,92)),ids=len(scope106),historical_E=len(scope106 & alternate),
@@ -19220,6 +19245,51 @@ def s87_review(rows, record):
     record("s87_review",json.dumps(dict(ids=len(selected),remaining=789,
         inventory=c09_1_digest(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
 
+
+
+def s107_checked_binding(case, site, observed, index, backend):
+    """Check the fields at one observed assertion using the fixture and enumeration index."""
+    from audit_engine.semantic_audit.graph.backend.optional_backend_support import projection_equal
+    if backend not in ("reference", "networkx", "scipy"):
+        raise ValueError("backend")
+    if site == "92":
+        expected = {k: getattr(case, k) for k in ("root", "direction", "depth", "K", "B")}
+    elif site in ("93", "94", "95"):
+        if type(index) is not int or index < 0:
+            raise ValueError("index")
+        if site == "93":
+            expected = {"ordinal": index, "direction": case.direction}
+        elif site == "94":
+            expected = {"selector": None if case.selector is None else tuple(sorted(case.selector))}
+        else:
+            if backend != "reference":
+                raise ValueError("backend")
+            expected = {"native_batches": []}
+    else:
+        raise ValueError("site")
+    for key, value in expected.items():
+        if key not in observed or type(observed[key]) is not type(value) or not projection_equal(observed[key], value):
+            raise ValueError(key)
+
+
+def s107_controls():
+    from types import SimpleNamespace
+    case = SimpleNamespace(root="v", direction="out", depth=1, K=0, B=2, selector={"x","y"})
+    for site, row, changes in (
+        ("92", vars(case), {"depth": True, "K": False, "B": 2.0, "direction": "in", "root": "u"}),
+        ("93", {"ordinal": 0, "direction": "out"}, {"ordinal": False, "direction": "in"}),
+        ("94", {"selector": ("x","y")}, {"selector": ("y","x")}),
+        ("95", {"native_batches": []}, {"native_batches": None}),
+    ):
+        s107_checked_binding(case, site, row, 0, "reference")
+        for key, bad in changes.items():
+            for changed in ({**row, key: bad}, {k:v for k,v in row.items() if k != key}):
+                with pytest.raises(ValueError, match="^"+key+"$"):
+                    s107_checked_binding(case, site, changed, 0, "reference")
+    with pytest.raises(ValueError, match="^backend$"):
+        s107_checked_binding(case, "95", {"native_batches": []}, 0, "networkx")
+    with pytest.raises(ValueError, match="^index$"):
+        s107_checked_binding(case, "93", {"ordinal": 0, "direction": "out"}, False, "reference")
 
 
 def s106_scope(selected):
